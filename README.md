@@ -1,4 +1,4 @@
-# # Assessing Multi-Dataset Transcriptional Changes in Alzheimer's Disease
+# Assessing Multi-Dataset Transcriptional Changes in Alzheimer's Disease
 
 ## Project Goal
 
