@@ -29,6 +29,12 @@ As part of this we need to ask how reliable are the agentic analyses, so within 
 
 ## Repo Organisation
 
+### NEMO Project Path
+
+```bash
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot
+```
+
 TBC
 
 ## Interesting Links
