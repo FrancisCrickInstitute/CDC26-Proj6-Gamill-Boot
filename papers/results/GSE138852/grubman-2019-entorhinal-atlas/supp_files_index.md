@@ -1,0 +1,117 @@
+# Supplementary files for GSE138852 (not converted to Markdown)
+
+Directory: `/mnt/user-data/uploads/cdc/papers/papers_and_sup/GSE138852`
+
+
+## 41593_2019_539_MOESM3_ESM.xlsx (0.9 MB)
+
+- sheet `Supplementary Table 1` (dims A1:I18):
+    - Supplementary Table 1 : Patient pathology and clinical histo |  |  |  |  |  |  |  | 
+    - Case# | Age | Gender | PMI | Diagnosis | ApoE | Braak | Describe the contents of the file | Clinical History
+    - AD1_AD2 donor 1 | 91 | Male | 8 | AD | NA | VI | Patient pathology and clinical history. Clinical traits of t | Cause of death: Dementia Alzheimer's - 11 years, Colonic can
+    - AD1_AD2 donor 2 | 83.8 | Male | 10 | AD | E3/E4 | VI | Numerous diffuse and neuritic Abeta plaque | Cause of death: Congestive Cardiac Failure, Generalised Athe
+- sheet `Supplementary Table 2` (dims A1:P97):
+    - Supplementary Table 2 : Novel cell type marker genes. Cell-t |  |  |  |  |  |  |  |  |  | Legend:  group = identified cell type using BRETIGEA markers |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 3` (dims A1:M105):
+    - Supplementary Table 3 : Comparison with Mathys et al. List o |  |  |  |  |  | Legend: Concordance - (TRUE) Directionality of upregulation/ |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 4a` (dims A1:O160):
+    - Supplementary Table 4a : List of genes associated with diffe |  |  |  |  |  |  |  |  | Legend:  cond = a priori condition (AD or Control)    cellTy |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 4b` (dims A1:O1510):
+    - Supplementary Table 4b : List of genes associated with diffe |  |  |  |  |  |  |  |  | Legend:  cond = a priori condition (AD or Control)    cellTy |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 4c` (dims A1:O503):
+    - Supplementary Table 4c : List of genes associated with diffe |  |  |  |  |  |  |  |  | Legend:  cond = a priori condition (AD or Control)    cellTy |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 4d` (dims A1:O2083):
+    - Supplementary Table 4d : List of genes associated with diffe |  |  |  |  |  |  |  |  | Legend:  cond = a priori condition (AD or Control)    cellTy |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 4e` (dims A1:O386):
+    - Supplementary Table 4e : List of genes associated with diffe |  |  |  |  |  |  |  |  | Legend:  cond = a priori condition (AD or Control)    cellTy |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 4f` (dims A1:I67):
+    - Supplementary Table 4f : List of genes associated with diffe |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 5a` (dims A1:O573):
+    - Supplementary Table 5a : List of genes associated with sex.  |  |  |  |  |  |  |  |  | Legend:  cond = a priori condition (AD or Control)    cellTy |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 5b` (dims A1:O1069):
+    - Supplementary Table 5b : List of genes associated with sex.  |  |  |  |  |  |  |  |  | Legend:  cond = a priori condition (AD or Control)    cellTy |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 5c` (dims A1:O573):
+    - Supplementary Table 5c : List of genes associated with sex.  |  |  |  |  |  |  |  |  | Legend:  cond = a priori condition (AD or Control)    cellTy |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 5d` (dims A1:O938):
+    - Supplementary Table 5d : List of genes associated with sex.  |  |  |  |  |  |  |  |  | Legend:  cond = a priori condition (AD or Control)    cellTy |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 5e` (dims A1:O111):
+    - Supplementary Table 5e : List of genes associated with sex.  |  |  |  |  |  |  |  |  | Legend:  cond = a priori condition (AD or Control)    cellTy |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 5f` (dims A1:O27):
+    - Supplementary Table 5f : List of genes associated with sex.  |  |  |  |  |  |  |  |  | Legend:  cond = a priori condition (AD or Control)    cellTy |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 6` (dims A1:K15):
+    - Supplementary Table 6 : Number of genes detected as differen |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 7` (dims A1:Q75):
+    - Supplementary Table 7: Gene Set Enrichment Analysis (GSEA) r |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 8a` (dims A1:M933):
+    - Supplementary Table 8a : Genes associated with AD and AD-rel |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 8b` (dims A1:M1052):
+    - Supplementary Table 8b : Genes associated with AD and AD-rel |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 8c` (dims A1:M75):
+    - Supplementary Table 8c : Genes associated with AD and AD-rel |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 8d` (dims A1:M30):
+    - Supplementary Table 8d : Genes associated with AD and AD-rel |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Supplementary Table 9` (dims A1:Q2764):
+    - Supplementary Table 9 : Subcluster-specific differentially e |  |  |  |  |  |  |  |  |  |  | Legend:   cellType = identified cell type using BRETIGEA mar |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 

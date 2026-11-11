@@ -1,0 +1,127 @@
+# Supplementary files for GSE202210 (not converted to Markdown)
+
+Directory: `/mnt/user-data/uploads/cdc/papers/papers_and_sup/GSE202210`
+
+
+## abo1997_data_file_s1.xlsx (0.5 MB)
+
+- sheet `table S1 Postmortem Brain Cases` (dims A1:R17):
+    - ID # | CASE # | DIAGNOSIS | SEX | AGE | PMI | Brain Weight | ApoE | Race | Tau Braak stage | Clinical diagnosis | Duration (years) | Mapping ratio | Cell number
+    - HC01 | hSDG07 | CTR | F | 81 | 8 | 1025 | 3,3 | B | Braak I | normal control | 0 | 0.882 | 4813
+    - HC02 | hSDG13 | CTR | F | 65 | 19 | 1207 | 3,3 | W | Braak 0 | normal control | 0 | 0.9105 | 5092
+    - HC03 | hSDG101 | CTR | F | 72 | 7 | 1406 | 2,3 | W | Braak II | normal control | 0 | 0.908 | 5863
+- sheet `table S2 Brain Cell Type` (dims A1:E14):
+    -  | HC | PD | HC cell type percentage | PD cell type percentage
+    - ExN1 | 5252 | 8116 | 0.14967227130236535 | 0.19189483141816807
+    - ExN2 | 1531 | 1962 | 0.043630664006839556 | 0.04638955880266705
+    - ExN3 | 2123 | 2522 | 0.06050156739811912 | 0.05963020759445784
+- sheet `table S3 - ExN.DEGs` (dims A1:F55):
+    -  | p_val | avg_logFC | pct.1 | pct.2 | p_val_adj
+    - NLGN4Y | 0 | 0.476878678462875 | 0.603 | 0.365 | 0
+    - TTTY14 | 0 | 0.468614404056121 | 0.595 | 0.363 | 0
+    - XIST | 0 | -0.657843347817826 | 0.288 | 0.533 | 0
+- sheet `table S3 - InN.DEGs` (dims A1:F23):
+    -  | p_val | avg_logFC | pct.1 | pct.2 | p_val_adj
+    - XIST | 1.46207960562927e-117 | -0.464773185970914 | 0.331 | 0.515 | 4.90352258135944e-113
+    - TTTY14 | 3.73016148111977e-104 | 0.334625211952352 | 0.59 | 0.409 | 1.25102155753795e-99
+    - ARL17B | 2.12226635817841e-87 | -0.273145495963813 | 0.319 | 0.48 | 7.11765691205874e-83
+- sheet `table S3 - Oligo.DEGs` (dims A1:F105):
+    -  | p_val | avg_logFC | pct.1 | pct.2 | p_val_adj
+    - HSPA1A | 0 | 0.968715530889342 | 0.529 | 0.353 | 0
+    - HSPA1B | 0 | 0.904669734438298 | 0.322 | 0.064 | 0
+    - NEAT1 | 0 | 0.554340731762636 | 0.946 | 0.882 | 0
+- sheet `table S3 - Astro.DEGs` (dims A1:F249):
+    -  | p_val | avg_logFC | pct.1 | pct.2 | p_val_adj
+    - SLC1A3 | 1.67790573639423e-244 | -0.555954718651452 | 0.945 | 0.987 | 5.62736025871897e-240
+    - DPP10 | 3.78737201787258e-211 | 0.619978964859172 | 0.843 | 0.555 | 1.27020882735411e-206
+    - FAS | 3.48383901107014e-194 | -0.471638840721114 | 0.05 | 0.294 | 1.1684099275327e-189
+- sheet `table S3 - MG.DEGs` (dims A1:F377):
+    -  | p_val | avg_logFC | pct.1 | pct.2 | p_val_adj
+    - FRMD4A | 6.34196877495297e-120 | -0.547995391521703 | 0.911 | 0.963 | 2.12696948774373e-115
+    - SPP1 | 2.49883472071216e-119 | 0.491497068041689 | 0.882 | 0.628 | 8.38059188632443e-115
+    - HSPA1A | 1.43022605312045e-97 | 1.06526907996701 | 0.558 | 0.295 | 4.79669213695538e-93
+- sheet `table S3 - OPC.DEGs` (dims A1:F34):
+    -  | p_val | avg_logFC | pct.1 | pct.2 | p_val_adj
+    - NAV2 | 3.4845840715114e-73 | -0.262595337942787 | 0.943 | 0.972 | 1.16865980590349e-68
+    - SPRY4 | 3.26274478878539e-62 | -0.392170995068255 | 0.369 | 0.577 | 1.09425934726284e-57
+    - PHACTR3 | 1.14613977475092e-46 | 0.338226676426803 | 0.886 | 0.872 | 3.84392357655962e-42
+- sheet `table S3 - Endo.DEGs` (dims A1:F724):
+    -  | p_val | avg_logFC | pct.1 | pct.2 | p_val_adj
+    - PTPRG | 2.14892438567014e-13 | -0.372639746131893 | 0.716 | 0.927 | 7.20706260466052e-09
+    - KCNIP4 | 2.9231935445003e-13 | 0.948550306848877 | 0.556 | 0.324 | 9.80380650954511e-09
+    - GGT5 | 8.47654710968941e-13 | -0.666765322240963 | 0.319 | 0.56 | 2.84286436964763e-08
+- sheet `table S3 - Tcell.DEGs` (dims A1:F1648):
+    -  | p_val | avg_logFC | pct.1 | pct.2 | p_val_adj
+    - SIKE1 | 9.14512283267656e-09 | -0.779600493080534 | 0.037 | 0.303 | 0.000306709129562307
+    - AC004687.1 | 8.0979656825286e-07 | -1.05882452151453 | 0.091 | 0.394 | 0.0271589573060644
+    - MPP5 | 5.61454912125137e-06 | -0.584664903506847 | 0.037 | 0.242 | 0.188300748428529
+- sheet `table S4 - HC_count_network` (dims A1:C65):
+    - SOURCE | TARGET | count
+    - Endo | Endo | 124
+    - Endo | ExN | 185
+    - Endo | InN | 158
+- sheet `table S4 - PD_count_network` (dims A1:C65):
+    - SOURCE | TARGET | count
+    - MG | MG | 34
+    - MG | Oligo | 37
+    - MG | ExN | 75
+- sheet `table S4 - HC_significant_means` (dims A1:BX1239):
+    - id_cp_interaction | interacting_pair | partner_a | partner_b | gene_a | gene_b | secreted | receptor_a | receptor_b | annotation_strategy | is_integrin | rank | Astro/Astro | Astro/Endo
+    - CPI-SS0D5E30C6C | NRG3_ERBB4 | simple:P56975 | simple:Q15303 | NRG3 | ERBB4 | True | False | True | curated | False | 0.312 | 37.803 | 26.263
+    - CPI-SS09808DEAE | CD74_APP | simple:P04233 | simple:P05067 | CD74 | APP | False | True | False | curated | False | 0.219 |  | 
+    - CPI-SS034D36D2F | HLA-C_FAM3C | simple:HLAC | simple:Q92520 | HLA-C | FAM3C | True | True | False | InnateDB-All | False | 0.562 |  | 
+- sheet `table S4 - PD_significant_means` (dims A1:BX1225):
+    - id_cp_interaction | interacting_pair | partner_a | partner_b | gene_a | gene_b | secreted | receptor_a | receptor_b | annotation_strategy | is_integrin | rank | Astro/Astro | Astro/Endo
+    - CPI-SS0D5E30C6C | NRG3_ERBB4 | simple:P56975 | simple:Q15303 | NRG3 | ERBB4 | True | False | True | curated | False | 0.312 | 36.503 | 24.876
+    - CPI-SS09808DEAE | CD74_APP | simple:P04233 | simple:P05067 | CD74 | APP | False | True | False | curated | False | 0.172 |  | 
+    - CPI-SS034D36D2F | HLA-C_FAM3C | simple:HLAC | simple:Q92520 | HLA-C | FAM3C | True | True | False | InnateDB-All | False | 0.469 |  | 
+- sheet `table S5-Sun et al.DEGs (early)` (dims A1:F95):
+    -  | # genes | Gene names |  | # genes | Gene names
+    - Upregulated | 32 | 'SPP1' | Downregulated | 94 | 'RNF150'
+    -  |  | 'APOE' |  |  | 'NAV2'
+    -  |  | 'DDIT4' |  |  | 'IFI44L'
+- sheet `table S5-Sun et al. DEGs (late)` (dims A1:G97):
+    -  | # genes | Gene names |  | # genes | Gene names | 
+    - Upregulated | 24 | 'SPP1' | Downregulated | 95 | 'NHSL1' | 
+    -  |  | 'CACNA1A' |  |  | 'MT-ND3' | 
+    -  |  | 'APOE' |  |  | 'MT-CO2' | 
+- sheet `table S5-Sun et al. GO (early)` (dims A1:P107):
+    -  | # pathways | GO names |  |  |  |  |  |  |  |  |  |  | 
+    - Upregulated | 106 | 'myeloid cell differentiation' |  |  |  |  |  |  |  |  |  |  | Downregulated
+    -  |  | 'regulation of hemopoiesis' |  |  |  |  |  |  |  |  |  |  | 
+    -  |  | 'positive regulation of hemopoiesis' |  |  |  |  |  |  |  |  |  |  | 
+- sheet `table S5 - Sun et al. GO (late)` (dims A1:P14):
+    -  | # pathways | GO names |  |  |  |  |  |  |  |  |  |  | 
+    - Upregulated | 13 | 'regulation of hemopoiesis' |  |  |  |  |  |  |  |  |  |  | Downregulated
+    -  |  | 'regulation of leukocyte differentiation' |  |  |  |  |  |  |  |  |  |  | 
+    -  |  | 'myeloid leukocyte differentiation' |  |  |  |  |  |  |  |  |  |  | 
+- sheet `table S5-Kamath et al. DEG_ExN` (dims A1:F39):
+    - CALB1_CALCR |  |  |  |  | 
+    -  | # genes | Gene names |  | # genes | Gene names
+    - Upregulated | 4 | "USP9Y"  "SYN3"   "NLGN4Y" "PARD3"  | Downregulated | 14 | "SERPINB9" "PDE10A"   "TRPM3"    "SH3RF3"   "HSP90AA1" "DNHD
+    -  |  |  |  |  | 
+- sheet `table S5-Kamath et al. DEG_InN` (dims A1:G40):
+    - CALB1_CALCR |  |  |  |  |  | 
+    -  | # genes | Gene names |  | # genes | Gene names | 
+    - Upregulated | 9 | "FGF17"    "PDZRN3"   "USP9Y"    "SYN3"     "UTY"      "NLGN | Downregulated | 20 | "CIRBP"    "PDE10A"   "FGF9"     "HSP90AA1" "ARL17B"   "NAAL | 
+    -  |  |  |  |  |  | 
+- sheet `table S5 - Kamath et al. GO_ExN` (dims A1:F39):
+    - CALB1_CALCR |  |  |  |  | 
+    -  | # pathways | GO names |  | # pathways | GO names
+    - Upregulated | 0 |  | Downregulated | 20 | "protein folding" "response to topologically incorrect prote
+    -  |  |  |  |  | 
+- sheet `table S5 - Kamath et al. GO_InN` (dims A1:F39):
+    - CALB1_CALCR |  |  |  |  | 
+    -  | # pathways | GO names |  | # pathways | GO names
+    - Upregulated | 0 |  | Downregulated | 5 | "protein folding" "response to topologically incorrect prote
+    -  |  |  |  |  | 
+- sheet `table S5 - Langston et al. DEGs` (dims A1:P52):
+    -  | # pathways | GO names |  |  |  |  |  |  |  |  |  |  | 
+    - Upregulated | 51 | 'myeloid cell differentiation' |  |  |  |  |  |  |  |  |  |  | Downregulated
+    -  |  | 'regulation of T cell activation' |  |  |  |  |  |  |  |  |  |  | 
+    -  |  | 'myeloid cell homeostasis' |  |  |  |  |  |  |  |  |  |  | 
+- sheet `table S5 - Langston et al. GO` (dims A1:P52):
+    -  | # pathways | GO names |  |  |  |  |  |  |  |  |  |  | 
+    - Upregulated | 51 | 'myeloid cell differentiation' |  |  |  |  |  |  |  |  |  |  | Downregulated
+    -  |  | 'regulation of T cell activation' |  |  |  |  |  |  |  |  |  |  | 
+    -  |  | 'myeloid cell homeostasis' |  |  |  |  |  |  |  |  |  |  | 
