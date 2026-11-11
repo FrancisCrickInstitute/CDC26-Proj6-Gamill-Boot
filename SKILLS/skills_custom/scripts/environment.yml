@@ -1,0 +1,36 @@
+# mamba env create -f environment.yml ; conda activate scrna-custom
+# GPU: install scvi-tools / rapids-singlecell per their docs. CellBender needs its own env (pip install cellbender).
+name: scrna-custom
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - scanpy>=1.11
+  - anndata>=0.11
+  - python-igraph
+  - leidenalg
+  - scikit-misc            # seurat_v3 HVG flavour
+  - scikit-image           # Scrublet automatic doublet threshold
+  - umap-learn
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - matplotlib
+  - seaborn
+  - pyyaml
+  - h5py
+  - pip
+  - pip:
+      - phate>=1.0.11         # PHATE (graphtools, s_gd2)
+      - pyclustree            # clustree for scanpy
+      - harmonypy             # Harmony
+      - celltypist>=1.6       # classifier-based annotation
+      - decoupler>=2.0        # pseudobulk + filtering (2.x API: dc.pp.pseudobulk)
+      - pydeseq2>=0.5         # DESeq2 in Python
+      - scib-metrics          # integration benchmarking
+      - scvi-tools>=1.2       # optional: scVI / scANVI / scArches / SOLO (GPU recommended)
+      - pertpy                # optional, future: Milo / scCODA differential abundance
+      - rds2py                # optional: SingleCellExperiment .rds -> AnnData
+      - py8rds                # optional: Seurat .rds -> AnnData

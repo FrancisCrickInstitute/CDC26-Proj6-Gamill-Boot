@@ -1,0 +1,4 @@
+sample_id,path,format,species,assay,donor,condition,sex,age,pmi,region,chemistry,batch,study,counts_layer,transpose
+AD01_PFC,data/AD01_PFC/filtered_feature_bc_matrix,10x_mtx,human,sn,AD01,AD,F,82,6.5,PFC,10x3v3,run1,studyA,,
+CTL01_PFC,data/CTL01_PFC/cellbender_filtered.h5,cellbender_h5,human,sn,CTL01,control,M,79,5.0,PFC,10x3v3,run1,studyA,,
+AD02_MTG,data/studyB/AD02.h5ad,h5ad,human,sn,AD02,AD,M,88,4.2,MTG,10x3v3,run2,studyB,raw,
