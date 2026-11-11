@@ -105,9 +105,15 @@ Tool versions and API changes checked on 2026-11-11: `references/tool-versions.m
 
 ## Scripts and assets
 
+All paths in this skill are relative to the skill's own folder, `${CLAUDE_SKILL_DIR}` (shown
+as the skill's base directory when it loads). Copy templates into the project rather than
+editing them in place, and when a template needs the helper scripts' location (the R
+template's `SKILL_SCRIPTS`), set it to `${CLAUDE_SKILL_DIR}/scripts/R` resolved to an
+absolute path.
+
 - `scripts/python/qc_utils.py`: per-sample MAD outlier flags, QC summary table, platform
   doublet rate. No scanpy dependency; has a self-test (`python qc_utils.py`).
-- `scripts/R/qc_utils.R`: the same in base R, on a metadata data frame (`obj.data` or
+- `scripts/R/qc_utils.R`: the same in base R, on a metadata data frame (`obj@meta.data` or
   `as.data.frame(colData(sce))`).
 - `scripts/python/pseudobulk_pydeseq2.py`: pseudobulk with decoupler 2.x and PyDESeq2,
   one cell type at a time, with replicate checks and LFC shrinkage. CLI and importable.

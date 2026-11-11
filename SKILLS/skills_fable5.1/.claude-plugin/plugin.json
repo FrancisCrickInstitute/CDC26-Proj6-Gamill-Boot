@@ -1,0 +1,21 @@
+{
+  "name": "scrnaseq-best-practices",
+  "displayName": "scRNA-seq best practices",
+  "version": "0.1.0",
+  "description": "Best-practice, statistically sound single-cell RNA-seq analysis from loading through QC, normalisation, clustering, integration and annotation to pseudobulk differential expression, in Python (scanpy) or R (Seurat, Bioconductor).",
+  "author": {
+    "name": "jamesboot"
+  },
+  "repository": "https://github.com/FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot",
+  "keywords": [
+    "single-cell",
+    "scrna-seq",
+    "snrna-seq",
+    "scanpy",
+    "seurat",
+    "bioconductor",
+    "pseudobulk",
+    "differential-expression",
+    "bioinformatics"
+  ]
+}

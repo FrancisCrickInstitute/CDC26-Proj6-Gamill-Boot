@@ -1,0 +1,17 @@
+{
+  "name": "cdc26-proj6-gamill-boot",
+  "owner": {
+    "name": "jamesboot"
+  },
+  "description": "Claude Code plugins from the CDC26 Project 6 repository.",
+  "plugins": [
+    {
+      "name": "scrnaseq-best-practices",
+      "source": "./SKILLS/skills_fable5.1",
+      "description": "Best-practice single-cell RNA-seq analysis from loading to pseudobulk differential expression, in Python or R.",
+      "version": "0.1.0",
+      "category": "bioinformatics",
+      "tags": ["single-cell", "scrna-seq", "scanpy", "seurat", "differential-expression"]
+    }
+  ]
+}
