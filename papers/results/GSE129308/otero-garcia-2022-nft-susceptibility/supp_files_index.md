@@ -1,0 +1,447 @@
+# Supplementary files for GSE129308 (not converted to Markdown)
+
+Directory: `/mnt/user-data/uploads/cdc/papers/papers_and_sup/GSE129308`
+
+
+## 1-s2.0-S0896627322006006-mmc2.xlsx (7.6 MB)
+
+- sheet `SUMMARY` (dims A1:M53):
+    - Table S2. Clustering, cell type annotations, and DGE between |  |  |  |  |  |  |  |  |  |  |  | 
+    - Clusters from the combined AT8-/AT8+ dataset. Gene markers f |  |  |  |  |  |  |  |  |  |  |  | 
+    - Summary of DE genes |  |  |  |  |  |  |  |  |  |  |  | 
+    - Cluster | # cells    (total) | # cells      (AT8-) | # cells     (AT8+) | # genes background | # DE genes | # DE genes  upregulated | # DE genes  downregulated |  |  |  |  | 
+- sheet `Gene Markers` (dims A1:J697018):
+    - Gene | p_val | avg_logFC | pct.1 | pct.2 | p_val_adj | Cluster ID/Cell Type |  |  | 
+    - SERPINE2 | 0 | 1.117025118538 | 0.494 | 0.096 | 0 | Ex1 | CUX2+LAMP5+ |  | 
+    - HPCAL1 | 0 | 0.983382242989365 | 0.644 | 0.236 | 0 | Ex1 | CUX2+LAMP5+ |  | 
+    - LAMP5 | 0 | 0.815095559596585 | 0.333 | 0.059 | 0 | Ex1 | CUX2+LAMP5+ |  | 
+- sheet `Cell Counts` (dims A1:W31):
+    - SAMPLE | TOTAL  CELLS | Ex1 | Ex2 | Ex3 | Ex4 | Ex5 | Ex6 | Ex7 | Ex8 | Ex9 | Ex10 | Ex11 | In1
+    -  |  | CUX2+ LAMP5+ | CUX2+ COL5A2+ | RORB+ GAL+ | RORB+ GABRG1+ | RORB+ RPRM+ | RORB+ PCP4+ | NFIA+ THEMIS+ | FEZF2+ ROBO3 | FEZF2- NR4A2+ NTNG2+ | FEZF2+ NR4A2-COL5A2+ | FEZF2+ NR4A2+ CTGF+ | PVALB
+    - 1 (MAP2+AT8) | 8843 | 1536 | 1618 | 438 | 779 | 288 | 1207 | 953 | 207 | 87 | 160 | 360 | 376
+    - 2 (MAP2+AT8) | 9484 | 1559 | 1123 | 273 | 535 | 397 | 1295 | 895 | 227 | 97 | 76 | 525 | 759
+- sheet `DGE - Ex1` (dims A1:N5359):
+    - Differential gene expression between cells with and without  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - Ex1 (CUX2+LAMP5+) |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - pct.1 = fraction of AT8+ cells expressing the gene; pct.2 =  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `DGE - Ex2` (dims A1:N5054):
+    - Differential gene expression between cells with and without  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - Ex2 (CUX2+COL5A2+) |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - pct.1 = fraction of AT8+ cells expressing the gene; pct.2 =  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `DGE - Ex3` (dims A1:N5079):
+    - Differential gene expression between cells with and without  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - Ex3 (RORB+GAL+) |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - pct.1 = fraction of AT8+ cells expressing the gene; pct.2 =  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `DGE - Ex4&5` (dims A1:N4900):
+    - Differential gene expression between cells with and without  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - Ex4/5 (RORB+GABRG1+) |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - pct.1 = fraction of AT8+ cells expressing the gene; pct.2 =  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `DGE - Ex6` (dims A1:N5374):
+    - Differential gene expression between cells with and without  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - Ex6 (RORB+RPRM+) |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - pct.1 = fraction of AT8+ cells expressing the gene; pct.2 =  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `DGE - Ex7` (dims A1:N6455):
+    - Differential gene expression between cells with and without  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - Ex7 (RORB+PCP4+) |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - pct.1 = fraction of AT8+ cells expressing the gene; pct.2 =  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `DGE - Ex8` (dims A1:N4853):
+    - Differential gene expression between cells with and without  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - Ex8 (PCP4+ROBO3+) |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - pct.1 = fraction of AT8+ cells expressing the gene; pct.2 =  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `DGE - Ex10` (dims A1:N5975):
+    - Differential gene expression between cells with and without  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - Ex10 (NFIA+THEMIS+) |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - pct.1 = fraction of AT8+ cells expressing the gene; pct.2 =  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `DGE - Ex13` (dims A1:N5429):
+    - Differential gene expression between cells with and without  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - Ex13 (FEZF2+SEMA3D+CTGF+) |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - pct.1 = fraction of AT8+ cells expressing the gene; pct.2 =  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+- sheet `DGE - In2` (dims A1:N4433):
+    - Differential gene expression between cells with and without  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - In2 (PALVB+SCUBE3+) |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - pct.1 = fraction of AT8+ cells expressing the gene; pct.2 =  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+## 1-s2.0-S0896627322006006-mmc3.xlsx (1.7 MB)
+
+- sheet `ELF1 (Ex3)` (dims A1:L647):
+    - gene_names | type | Ensembl.Gene.ID | kMEblue | kMEblack | kMEgreenyellow | kMEturquoise | kMEyellow | kMEgrey60 | kMElightgreen | kMEred | kMEgrey
+    - SDF4 | Background | ENSG00000078808 | 0.255299289157587 | 0.693892675325341 | 0.276975914844525 | 0.35502920971132 | 0.617930321553677 | 0.32280764043672 | 0.0372202155160466 | 0.0159242791711254 | 0.454895355044882
+    - AURKAIP1 | Background | ENSG00000175756 | 0.473574117856213 | 0.803359097845842 | 0.42907534873229 | 0.268142768873919 | 0.375161366144421 | 0.377613811655865 | -0.0553436968666408 | -0.117096061288691 | 0.484511386854388
+    - CCNL2 | Background | ENSG00000221978 | -0.0980205953256552 | 0.391036466067998 | 0.358920271924764 | 0.522222909346201 | 0.730845498569786 | 0.132548736835127 | 0.400172529231161 | 0.297884785043571 | 0.468413909381367
+- sheet `GABPA (Ex3)` (dims A1:L697):
+    - gene_names | type | Ensembl.Gene.ID | kMEblue | kMEblack | kMEgreenyellow | kMEturquoise | kMEyellow | kMEgrey60 | kMElightgreen | kMEred | kMEgrey
+    - SDF4 | Background | ENSG00000078808 | 0.255299289157587 | 0.693892675325341 | 0.276975914844525 | 0.35502920971132 | 0.617930321553677 | 0.32280764043672 | 0.0372202155160466 | 0.0159242791711254 | 0.454895355044882
+    - UBE2J2 | Background | ENSG00000160087 | 0.244993449119926 | 0.688368019500408 | 0.336743191116026 | 0.252005772280655 | 0.454554720664103 | 0.528131495987784 | 0.228436556965703 | 0.0877959335500655 | 0.460452918777254
+    - CPSF3L | Background | ENSG00000127054 | 0.0743178773169136 | 0.495483691554518 | 0.299402592822433 | 0.48539390637379 | 0.847225151512001 | 0.309078251931504 | 0.328845610178434 | 0.231734852313003 | 0.577803999079461
+- sheet `NFIC (Ex3)` (dims A1:L139):
+    - gene_names | type | Ensembl.Gene.ID | kMEblue | kMEblack | kMEgreenyellow | kMEturquoise | kMEyellow | kMEgrey60 | kMElightgreen | kMEred | kMEgrey
+    - FABP3 | Background | ENSG00000121769 | 0.804769540085851 | 0.441406168145781 | 0.320000901731277 | -0.0461639239255443 | 0.168698298768207 | 0.267451397797712 | -0.18417611802152 | -0.208493462171059 | 0.365424368886824
+    - ACOT11 | Background | ENSG00000162390 | 0.243920385903598 | 0.298392961021183 | 0.294730765814905 | 0.279232164575542 | 0.69215485815252 | 0.181742460688608 | 0.236178314061012 | 0.0862578021191632 | 0.575561887184835
+    - JUN | DEG | ENSG00000177606 | 0.164571498362523 | 0.278955459442844 | 0.0699612052262833 | 0.0983166720534281 | 0.229350908590949 | 0.519486731328994 | 0.148994905202863 | 0.40866875067535 | 0.209698809017068
+- sheet `RXRA (Ex3)` (dims A1:L38):
+    - gene_names | type | Ensembl.Gene.ID | kMEblue | kMEblack | kMEgreenyellow | kMEturquoise | kMEyellow | kMEgrey60 | kMElightgreen | kMEred | kMEgrey
+    - DDAH1 | Background | ENSG00000153904 | 0.338395330452395 | -0.0190099436758152 | 0.63272229691306 | 0.170719869648105 | 0.120399195090793 | 0.198535850012136 | 0.577740449932579 | 0.369086875868706 | 0.508327511866268
+    - RTN4 | DEG | ENSG00000115310 | 0.548479067510186 | 0.589263958296243 | 0.69032701986142 | 0.375136099548027 | 0.212518031528105 | 0.0851257935991595 | -0.0571862953110125 | -0.227474511794785 | 0.460894100925015
+    - AAK1 | Background | ENSG00000115977 | 0.866277824911999 | 0.314271166169452 | 0.553392578671772 | -0.164010378051117 | 0.163818570725398 | 0.307407004192099 | 0.00406664123589442 | -0.0906412357145846 | 0.515481982775644
+- sheet `ZBTB33 (Ex3)` (dims A1:L427):
+    - gene_names | type | Ensembl.Gene.ID | kMEblue | kMEblack | kMEgreenyellow | kMEturquoise | kMEyellow | kMEgrey60 | kMElightgreen | kMEred | kMEgrey
+    - AURKAIP1 | Background | ENSG00000175756 | 0.473574117856213 | 0.803359097845842 | 0.42907534873229 | 0.268142768873919 | 0.375161366144421 | 0.377613811655865 | -0.0553436968666408 | -0.117096061288691 | 0.484511386854388
+    - TARDBP | Background | ENSG00000120948 | 0.116177456703931 | 0.69322444188589 | 0.538345032606657 | 0.523588400585383 | 0.564834218044593 | 0.327607094585963 | 0.309774482148504 | 0.169806752440726 | 0.56062790055823
+    - EXOSC10 | Background | ENSG00000171824 | 0.223333723591311 | 0.482957331290797 | 0.470963528177624 | 0.423552837016569 | 0.795812466682121 | 0.0608751837777027 | 0.253819687380593 | 0.175399375844798 | 0.612229393408657
+- sheet `REST (shared)` (dims A1:L1064):
+    - gene_names | type | Ensembl.Gene.ID | kMEblue | kMEblack | kMEgreenyellow | kMEturquoise | kMEyellow | kMEgrey60 | kMElightgreen | kMEred | kMEgrey
+    - MRPL20 | Background | ENSG00000242485 | 0.253077643635265 | 0.596466976440848 | 0.448027926894174 | 0.381181656380723 | 0.596677741028124 | 0.138600845801205 | 0.112254186365291 | 0.0194221192648612 | 0.566858741358575
+    - GNB1 | DEG | ENSG00000078369 | 0.789685424660263 | 0.517326780528562 | 0.663365898844816 | 0.0490007066023709 | 0.175101371779007 | 0.270086339141349 | 0.1029966395426 | -0.168829928759997 | 0.57852811114668
+    - FAM213B | Background | ENSG00000157870 | 0.643016642911598 | 0.372848022975865 | 0.478428956678478 | -0.00494626283311553 | 0.38061575542318 | 0.358614197251419 | 0.220314086232664 | 0.0818860003867514 | 0.606924917714246
+- sheet `CTCF (shared)` (dims A1:L1246):
+    - gene_names | type | Ensembl.Gene.ID | kMEblue | kMEblack | kMEgreenyellow | kMEturquoise | kMEyellow | kMEgrey60 | kMElightgreen | kMEred | kMEgrey
+    - DVL1 | Background | ENSG00000107404 | 0.321937159886217 | 0.297611817322653 | 0.438483982903677 | 0.41020858194422 | 0.484894033519905 | 0.54630579850786 | 0.549287415902096 | 0.320609450659303 | 0.583831739043787
+    - NOL9 | Background | ENSG00000162408 | 0.39834480570267 | 0.339062393512936 | 0.578603315179951 | 0.30337637953178 | 0.424927711070762 | 0.0989940948421922 | 0.266708793045965 | -0.117861074509658 | 0.621051210518768
+    - DNAJC11 | Background | ENSG00000007923 | 0.598575047255977 | 0.776534221257882 | 0.590052418775403 | 0.259947879723968 | 0.491277183543175 | 0.337834501131341 | 0.0564248867444784 | -0.149551553031191 | 0.652936883918231
+- sheet `GATA2 (shared)` (dims A1:L847):
+    - gene_names | type | Ensembl.Gene.ID | kMEblue | kMEblack | kMEgreenyellow | kMEturquoise | kMEyellow | kMEgrey60 | kMElightgreen | kMEred | kMEgrey
+    - RERE | Background | ENSG00000142599 | 0.43921110943124 | 0.646730523091651 | 0.523243971274731 | 0.429639466330518 | 0.578854411563114 | 0.55729531326779 | 0.370907017593089 | 0.111746582298182 | 0.679579354806664
+    - EXOSC10 | Background | ENSG00000171824 | 0.223333723591311 | 0.482957331290797 | 0.470963528177624 | 0.423552837016569 | 0.795812466682121 | 0.0608751837777027 | 0.253819687380593 | 0.175399375844798 | 0.612229393408657
+    - MTOR | Background | ENSG00000198793 | 0.558386842423111 | 0.541965082831324 | 0.716320191311704 | 0.268427258427095 | 0.494321075145678 | 0.173184944032889 | 0.22850918085233 | -0.104309728006106 | 0.701644965461025
+- sheet `NRF1 (shared)` (dims A1:L954):
+    - gene_names | type | Ensembl.Gene.ID | kMEblue | kMEblack | kMEgreenyellow | kMEturquoise | kMEyellow | kMEgrey60 | kMElightgreen | kMEred | kMEgrey
+    - CPSF3L | Background | ENSG00000127054 | 0.0743178773169136 | 0.495483691554518 | 0.299402592822433 | 0.48539390637379 | 0.847225151512001 | 0.309078251931504 | 0.328845610178434 | 0.231734852313003 | 0.577803999079461
+    - MRPL20 | Background | ENSG00000242485 | 0.253077643635265 | 0.596466976440848 | 0.448027926894174 | 0.381181656380723 | 0.596677741028124 | 0.138600845801205 | 0.112254186365291 | 0.0194221192648612 | 0.566858741358575
+    - MIB2 | Background | ENSG00000197530 | 0.555089250011203 | 0.48839304625942 | 0.422897500195327 | 0.206083908731613 | 0.693747770492421 | 0.420983077188736 | 0.232467129627432 | -0.014984458894776 | 0.686685928832556
+- sheet `PBX3 (shared)` (dims A1:L914):
+    - gene_names | type | Ensembl.Gene.ID | kMEblue | kMEblack | kMEgreenyellow | kMEturquoise | kMEyellow | kMEgrey60 | kMElightgreen | kMEred | kMEgrey
+    - HES4 | Background | ENSG00000188290 | 0.107715650821895 | -0.177438816299822 | 0.184391591646614 | 0.021476253093548 | 0.169930964511352 | 0.244789644069451 | 0.372600134122711 | 0.353127118012831 | 0.25376275969951
+    - CDK11B | Background | ENSG00000248333 | 0.211157881990175 | 0.877575687093828 | 0.15329047097832 | 0.337530696021131 | 0.381547489587353 | 0.389718784229553 | -0.0769782383543821 | -0.0815426667885656 | 0.267330278465181
+    - TPRG1L | DEG | ENSG00000158109 | 0.769169314863752 | 0.114647654293554 | 0.581593313331299 | -0.113676505979501 | 0.123859897525443 | 0.26979229852764 | 0.227804583477962 | 0.0389380936483108 | 0.560275537515695
+- sheet `TAF1 (shared)` (dims A1:L1213):
+    - gene_names | type | Ensembl.Gene.ID | kMEblue | kMEblack | kMEgreenyellow | kMEturquoise | kMEyellow | kMEgrey60 | kMElightgreen | kMEred | kMEgrey
+    - CPSF3L | Background | ENSG00000127054 | 0.0743178773169136 | 0.495483691554518 | 0.299402592822433 | 0.48539390637379 | 0.847225151512001 | 0.309078251931504 | 0.328845610178434 | 0.231734852313003 | 0.577803999079461
+    - AURKAIP1 | Background | ENSG00000175756 | 0.473574117856213 | 0.803359097845842 | 0.42907534873229 | 0.268142768873919 | 0.375161366144421 | 0.377613811655865 | -0.0553436968666408 | -0.117096061288691 | 0.484511386854388
+    - MRPL20 | Background | ENSG00000242485 | 0.253077643635265 | 0.596466976440848 | 0.448027926894174 | 0.381181656380723 | 0.596677741028124 | 0.138600845801205 | 0.112254186365291 | 0.0194221192648612 | 0.566858741358575
+- sheet `TEAD4 (shared)` (dims A1:L175):
+    - gene_names | type | Ensembl.Gene.ID | kMEblue | kMEblack | kMEgreenyellow | kMEturquoise | kMEyellow | kMEgrey60 | kMElightgreen | kMEred | kMEgrey
+    - SH2D5 | Background | ENSG00000189410 | 0.764591292877053 | 0.0862584431458973 | 0.318986222328942 | -0.300975775852435 | 0.0289520892391005 | -0.0423905585204253 | -0.186785671461695 | -0.15957534680654 | 0.269076740120378
+    - TRAPPC3 | Background | ENSG00000054116 | 0.338430784805511 | 0.279709852704365 | 0.63467311771479 | 0.302399205682214 | 0.325104073621615 | 0.166870102410701 | 0.275494053818228 | -0.0134622263354436 | 0.620600986702186
+    - ACOT11 | Background | ENSG00000162390 | 0.243920385903598 | 0.298392961021183 | 0.294730765814905 | 0.279232164575542 | 0.69215485815252 | 0.181742460688608 | 0.236178314061012 | 0.0862578021191632 | 0.575561887184835
+- sheet `USF1 (shared)` (dims A1:L1245):
+    - gene_names | type | Ensembl.Gene.ID | kMEblue | kMEblack | kMEgreenyellow | kMEturquoise | kMEyellow | kMEgrey60 | kMElightgreen | kMEred | kMEgrey
+    - SDF4 | Background | ENSG00000078808 | 0.255299289157587 | 0.693892675325341 | 0.276975914844525 | 0.35502920971132 | 0.617930321553677 | 0.32280764043672 | 0.0372202155160466 | 0.0159242791711254 | 0.454895355044882
+    - AURKAIP1 | Background | ENSG00000175756 | 0.473574117856213 | 0.803359097845842 | 0.42907534873229 | 0.268142768873919 | 0.375161366144421 | 0.377613811655865 | -0.0553436968666408 | -0.117096061288691 | 0.484511386854388
+    - MRPL20 | Background | ENSG00000242485 | 0.253077643635265 | 0.596466976440848 | 0.448027926894174 | 0.381181656380723 | 0.596677741028124 | 0.138600845801205 | 0.112254186365291 | 0.0194221192648612 | 0.566858741358575
+- sheet `YY1 (shared)` (dims A1:L1400):
+    - gene_names | type | Ensembl.Gene.ID | kMEblue | kMEblack | kMEgreenyellow | kMEturquoise | kMEyellow | kMEgrey60 | kMElightgreen | kMEred | kMEgrey
+    - UBE2J2 | Background | ENSG00000160087 | 0.244993449119926 | 0.688368019500408 | 0.336743191116026 | 0.252005772280655 | 0.454554720664103 | 0.528131495987784 | 0.228436556965703 | 0.0877959335500655 | 0.460452918777254
+    - AURKAIP1 | Background | ENSG00000175756 | 0.473574117856213 | 0.803359097845842 | 0.42907534873229 | 0.268142768873919 | 0.375161366144421 | 0.377613811655865 | -0.0553436968666408 | -0.117096061288691 | 0.484511386854388
+    - CCNL2 | DEG | ENSG00000221978 | -0.0980205953256552 | 0.391036466067998 | 0.358920271924764 | 0.522222909346201 | 0.730845498569786 | 0.132548736835127 | 0.400172529231161 | 0.297884785043571 | 0.468413909381367
+
+## 1-s2.0-S0896627322006006-mmc4.xlsx (0.1 MB)
+
+- sheet `SUMMARY` (dims A1:G24):
+    - Table S4. Functional enrichment analysis of NFT-associated g |  |  |  |  |  | 
+    - Genes, nodes and annotated clusters from an enrichment map i |  |  |  |  |  | 
+    - Summary |  |  |  |  |  | 
+    - Cluster ID | Autoannotate app (WorldCloud; 3 words) | Number of Nodes | Number of Genes | Description |  | 
+- sheet `cluster #1 nodes` (dims A1:D52):
+    - Autoannotated Cluster #1. Synaptic signaling |  |  | 
+    - GO ID | GO TERM | # GENES | GENES
+    - GO:0099177 | REGULATION OF TRANS-SYNAPTIC SIGNALING | 143 | ["CALM1","YWHAH","MAP1A","CLSTN1","MAP1B","SYT4","APP","NTRK
+    - GO:0050804  | MODULATION OF CHEMICAL SYNAPTIC TRANSMISSION | 142 | ["CALM1","YWHAH","MAP1A","CLSTN1","MAP1B","SYT4","APP","NTRK
+- sheet `cluster #1 genes` (dims A1:H367):
+    - Autoannotated Cluster #1. Synaptic signaling |  |  |  |  |  |  | 
+    - Neuronal subtypes: |  |  |  |  |  |  | 
+    - Ex1 (CUX2+LAMP5+) |  |  |  |  |  |  | 
+    - Ex2 (CUX2+COL5A2+) |  |  |  |  |  |  | 
+- sheet `cluster #2 nodes` (dims A1:D39):
+    - Autoannotated Cluster #2. Calcium homeostasis |  |  | 
+    - GO ID | GO TERM | # GENES | GENES
+    - GO:0034765  | REGULATION OF ION TRANSMEMBRANE TRANSPORT | 80 | ["UBQLN1","CALM1","YWHAE","YWHAH","SCN2A","APP","CHCHD10","K
+    - GO:0032409  | REGULATION OF TRANSPORTER ACTIVITY | 67 | ["UBQLN1","CALM1","YWHAE","YWHAH","APP","CHCHD10","GRIN2B","
+- sheet `cluster #2 genes` (dims A1:H195):
+    - Autoannotated Cluster #2. Calcium homeostasis |  |  |  |  |  |  | 
+    - Neuronal subtypes: |  |  |  |  |  |  | 
+    - Ex1 (CUX2+LAMP5+) |  |  |  |  |  |  | 
+    - Ex2 (CUX2+COL5A2+) |  |  |  |  |  |  | 
+- sheet `cluster #3 nodes` (dims A1:D57):
+    - Autoannotated Cluster #3. Microtubule polymerization dynamic |  |  | 
+    - GO ID | GO TERM | # GENES | GENES
+    - GO:0043254  | REGULATION OF PROTEIN COMPLEX ASSEMBLY | 87 | ["EVL","DDX3X","MAP1B","GMFB","PINK1","TMSB10","ADD2","STUB1
+    - GO:0032535  | REGULATION OF CELLULAR COMPONENT SIZE | 76 | ["BMPR2","ANXA7","L1CAM","EVL","MAP1B","GDI1","PAFAH1B1","GM
+- sheet `cluster #3 genes` (dims A1:H214):
+    - Autoannotated Cluster #3. Microtubule polymerization dynamic |  |  |  |  |  |  | 
+    - Neuronal subtypes: |  |  |  |  |  |  | 
+    - Ex1 (CUX2+LAMP5+) |  |  |  |  |  |  | 
+    - Ex2 (CUX2+COL5A2+) |  |  |  |  |  |  | 
+- sheet `cluster #4 nodes` (dims A1:D44):
+    - Autoannotated Cluster #4. Glucose metabolism |  |  | 
+    - GO ID | GO TERM | # GENES | GENES
+    - GO:0002283  | NEUTROPHIL ACTIVATION INVOLVED IN IMMUNE RESPONSE | 49 | ["PPIA","MIF","DYNLL1","LAMP1","SNAP25","TMEM30A","DYNC1H1",
+    - GO:0002446  | NEUTROPHIL MEDIATED IMMUNITY | 49 | ["PPIA","MIF","DYNLL1","LAMP1","SNAP25","TMEM30A","DYNC1H1",
+- sheet `cluster #4 genes` (dims A1:E85):
+    - Autoannotated Cluster #4. Glucose metabolism |  |  |  | 
+    - Neuronal subtypes: |  |  |  | 
+    - Ex1 (CUX2+LAMP5+) |  |  |  | 
+    - Ex2 (CUX2+COL5A2+) |  |  |  | 
+- sheet `cluster #5 nodes` (dims A1:D28):
+    - Autoannotated Cluster #5. Axonal remodeling |  |  | 
+    - GO ID | GO TERM | # GENES | GENES
+    - GO:0007409  | AXONOGENESIS | 120 | ["MAP2K1","APBB1","PLXNA2","MAP1A","EVL","PLXNA1","MAP1B","Z
+    - GO:0022604  | REGULATION OF CELL MORPHOGENESIS | 107 | ["MAP2K1","ANXA7","YWHAH","PLXNA2","PLXNA1","MAP1B","ZSWIM8"
+- sheet `cluster #5 genes` (dims A1:H264):
+    - Autoannotated Cluster #5. Axonal remodeling |  |  |  |  |  |  | 
+    - Neuronal subtypes: |  |  |  |  |  |  | 
+    - Ex1 (CUX2+LAMP5+) |  |  |  |  |  |  | 
+    - Ex2 (CUX2+COL5A2+) |  |  |  |  |  |  | 
+- sheet `cluster #6 nodes` (dims A1:D19):
+    - Autoannotated Cluster #6. Dendritic spine remodeling |  |  | 
+    - GO ID | GO TERM | # GENES | GENES
+    - GO:0050808  | SYNAPSE ORGANIZATION | 124 | ["CLSTN1","MAP1B","APP","NTRK2","GRIN2B","NEUROD2","NRXN3","
+    - GO:0016358  | DENDRITE DEVELOPMENT | 67 | ["RBFOX2","YWHAH","MAP1A","SLITRK5","MAP1B","APP","PAFAH1B1"
+- sheet `cluster #6 genes` (dims A1:H191):
+    - Autoannotated Cluster #6. Dendritic spine remodeling |  |  |  |  |  |  | 
+    - Neuronal subtypes: |  |  |  |  |  |  | 
+    - Ex1 (CUX2+LAMP5+) |  |  |  |  |  |  | 
+    - Ex2 (CUX2+COL5A2+) |  |  |  |  |  |  | 
+- sheet `cluster# 7 nodes` (dims A1:D16):
+    - Autoannotated Cluster #7.  Oxidative phosphorylation |  |  | 
+    - GO ID | GO TERM | # GENES | GENES
+    - GO:0046034  | ATP METABOLIC PROCESS | 69 | ["ALDOC","COX4I1","NDUFS5","ENO1","PGM2L1","NDUFB8","ATP5G1"
+    - GO:0015980  | ENERGY DERIVATION BY OXIDATION OF ORGANIC COMPOUNDS | 46 | ["COX4I1","CALM1","NDUFS5","GFPT1","PGM2L1","NDUFB8","PTGES3
+- sheet `cluster #7 genes` (dims A1:E94):
+    - Autoannotated Cluster #7. Oxidative phosphorylation |  |  |  | 
+    - Neuronal subtypes: |  |  |  | 
+    - Ex1 (CUX2+LAMP5+) |  |  |  | 
+    - Ex2 (CUX2+COL5A2+) |  |  |  | 
+- sheet `cluster #8 nodes` (dims A1:D14):
+    - Autoannotated Cluster #8. Microtubule-based transport |  |  | 
+    - GO ID | GO TERM | # GENES | GENES
+    - GO:0030705  | CYTOSKELETON-DEPENDENT INTRACELLULAR TRANSPORT | 56 | ["MAP1A","MAP1B","KIF3A","APP","PAFAH1B1","ACTN4","MYO5A","K
+    - GO:0051656  | ESTABLISHMENT OF ORGANELLE LOCALIZATION | 49 | ["MAP1B","KIF3A","PAFAH1B1","MAP4","PINK1","YWHAZ","MYO5A","
+- sheet `cluster #8 genes` (dims A1:H104):
+    - Autoannotated Cluster #8. Microtubule-based transport |  |  |  |  |  |  | 
+    - Neuronal subtypes: |  |  |  |  |  |  | 
+    - Ex1 (CUX2+LAMP5+) |  |  |  |  |  |  | 
+    - Ex2 (CUX2+COL5A2+) |  |  |  |  |  |  | 
+- sheet `cluster #9 nodes` (dims A1:D12):
+    - Autoannotated Cluster #9. Intracellular protein transport |  |  | 
+    - GO ID | GO TERM | # GENES | GENES
+    - GO:1990778  | PROTEIN LOCALIZATION TO CELL PERIPHERY | 68 | ["CLSTN1","GOPC","FAM126B","GRIN2A","PALM","DPP6","MYO5A","K
+    - GO:1903829  | POSITIVE REGULATION OF CELLULAR PROTEIN LOCALIZATION | 65 | ["YWHAE","YWHAH","MAP1A","KIF3A","CHRM1","YWHAG","YWHAZ","CC
+- sheet `cluster #9 genes` (dims A1:G160):
+    - Autoannotated Cluster #9. Intracellular protein transport |  |  |  |  |  | 
+    - Neuronal subtypes: |  |  |  |  |  | 
+    - Ex1 (CUX2+LAMP5+) |  |  |  |  |  | 
+    - Ex2 (CUX2+COL5A2+) |  |  |  |  |  | 
+- sheet `cluster #10 nodes` (dims A1:D12):
+    - Autoannotated Cluster #10. Response to amonium ion |  |  | 
+    - GO ID | GO TERM | # GENES | GENES
+    - GO:0060359  | RESPONSE TO AMMONIUM ION | 40 | ["GPI","ATF4","ARPP19","RGS4","MAPK3","GNB1","CHRM1","CDK5R1
+    - GO:0071242  | CELLULAR RESPONSE TO AMMONIUM ION | 27 | ["ATF4","ARPP19","RGS4","MAPK3","GNB1","CHRM1","CDK5R1","GAB
+- sheet `cluster #10 genes` (dims A1:F64):
+    - Autoannotated Cluster #10. Response to amonium ion |  |  |  |  | 
+    - Neuronal subtypes: |  |  |  |  | 
+    - Ex1 (CUX2+LAMP5+) |  |  |  |  | 
+    - Ex2 (CUX2+COL5A2+) |  |  |  |  | 
+- sheet `cluster #11 nodes` (dims A1:D9):
+    - Autoannotated Cluster #11. Mitochondrial apoptotic pathway |  |  | 
+    - GO ID | GO TERM | # GENES | GENES
+    - GO:0090150  | ESTABLISHMENT OF PROTEIN LOCALIZATION TO MEMBRANE | 49 | ["CALM1","YWHAE","YWHAH","CLSTN1","GDI1","ARL6IP1","SGTB","N
+    - GO:0072655  | ESTABLISHMENT OF PROTEIN LOCALIZATION TO MITOCHONDRION | 27 | ["BAP1","CALM1","YWHAE","YWHAH","MOAP1","DNAJA1","HSPA4","PI
+- sheet `cluster #11 genes` (dims A1:G102):
+    - Autoannotated Cluster #11.  Mitochondrial apoptotic pathway |  |  |  |  |  | 
+    - Neuronal subtypes: |  |  |  |  |  | 
+    - Ex1 (CUX2+LAMP5+) |  |  |  |  |  | 
+    - Ex2 (CUX2+COL5A2+) |  |  |  |  |  | 
+- sheet `cluster #12 nodes` (dims A1:D8):
+    - Autoannotated Cluster #12. Apoptosis |  |  | 
+    - GO ID | GO TERM | # GENES | GENES
+    - GO:0070997  | NEURON DEATH | 76 | ["CDC34","CD200","SRPK2","SCN2A","APP","NTRK2","GRIN2B","PIN
+    - GO:1901214  | REGULATION OF NEURON DEATH | 67 | ["CDC34","CD200","SRPK2","NTRK2","GRIN2B","PINK1","TRIM2","A
+- sheet `cluster #12 genes` (dims A1:H85):
+    - Autoannotated Cluster #12.  Apoptosis |  |  |  |  |  |  | 
+    - Neuronal subtypes: |  |  |  |  |  |  | 
+    - Ex1 (CUX2+LAMP5+) |  |  |  |  |  |  | 
+    - Ex2 (CUX2+COL5A2+) |  |  |  |  |  |  | 
+
+## 1-s2.0-S0896627322006006-mmc5.xlsx (0.2 MB)
+
+- sheet `Summary` (dims A1:H7):
+    - Table S5. Enrichment analysis of synaptic transmission genes |  |  |  |  |  |  | 
+    - Summary |  |  |  |  |  |  | 
+    - Sheet 1 | Ranked list of DE genes between cells with and without NFTs  |  |  |  |  |  | 
+    - Sheet 2 | Input gene list, custom background gene list, and output gen |  |  |  |  |  | 
+- sheet `Sheet1` (dims A1:M230):
+    - Ranked list of DE genes between cells with and without NFTs  |  |  |  |  |  |  |  |  |  |  |  | 
+    - Genes | Cluster Ex1 |  | Cluster Ex2 |  | Cluster Ex3 |  | Cluster Ex7 |  | Cluster Ex10 |  | # clusters with DE genes | p_val_adj (average 5 clusters)
+    -  | avg_logFC | p_val_adj | avg_logFC | p_val_adj | avg_logFC | p_val_adj | avg_logFC | p_val_adj | avg_logFC | p_val_adj |  | 
+    - GRIN2B | 0.246195791623792 | 1.21432040161995e-46 | 0.413448245478824 | 1.31615227153024e-101 | 0.276664293021052 | 1.70575194193944e-16 | 0.303890191035481 | 1.48510924647247e-63 | 0.301178842372925 | 1.03407029987958e-18 | 5 | 3.4321852898764715e-17
+- sheet `Sheet2` (dims A1:T6847):
+    - Column A. Input data for SynGO analysis: list of genes (n =  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - Column B. Background genes for SynGO analysis: list of genes |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - Column C. Output data from SynGO analysis: list of genes (n  |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - INPUT | BACKGROUND | OUTPUT |  |  |  |  |  |  |  |  |  |  | 
+- sheet `Sheet3` (dims A1:E512):
+    - Input gene list and matching gene IDs available in SynGO |  |  |  | 
+    - input gene list | gene hgnc_id | gene symbol | gene name | gene synonyms
+    - ABHD17A | HGNC:28756 | ABHD17A | abhydrolase domain containing 17A | MGC5244
+    - ABR | HGNC:81 | ABR | ABR, RhoGEF and GTPase activating protein | MDB
+- sheet `Sheet4` (dims A1:I605):
+    - SynGO annotations matching the input gene list (using string |  |  |  |  |  |  |  | 
+    - gene list input | gene hgnc_id | gene symbol | gene name | gene synonyms | GO term ID | GO term name | GO domain | SynGO annotation ID
+    - NPTN | HGNC:17867 | NPTN | neuroplastin | SDR1, GP55, GP65, np65, np55 | GO:0097060 | synaptic membrane (GO:0097060) | CC | 31
+    - SNAP25 | HGNC:11132 | SNAP25 | synaptosome associated protein 25 | SNAP-25, RIC-4, RIC4, SEC9, bA416N4.2, dJ1068F16.2 | GO:0098888 | extrinsic component of presynaptic membrane (GO:0098888) | CC | 38
+- sheet `Sheet5` (dims A1:J286):
+    - SynGO ontologies with annotations matching the input gene li |  |  |  |  |  |  |  |  | 
+    - GO term ID | GO domain | GO term name | GO term name - hierarchical structure | GO parent term ID | GSEA p-value | GSEA 'gene cluster' FDR corrected p-value | genes - hgnc_id | genes - hgnc_symbol | genes - gene list input
+    - GO:0045202 | CC | synapse | synapse |  | 4.3643555569911765e-41 | 1.309306667097353e-39 | HGNC:9246;HGNC:9248;HGNC:10831;HGNC:4077;HGNC:1753;HGNC:2007 | PPFIA2;PPFIA4;SH3GL2;GABRA3;CDH13;USP46;EPS15;LIN7C;NPTN;DPY | PPFIA2;PPFIA4;SH3GL2;GABRA3;CDH13;USP46;EPS15;LIN7C;NPTN;DPY
+    - GO:0097060 | CC | synaptic membrane | ├─ synaptic membrane | GO:0045202 |  |  | HGNC:17867 | NPTN | NPTN
+
+## 1-s2.0-S0896627322006006-mmc6.xlsx (1.8 MB)
+
+- sheet `SUMMARY` (dims A1:N26):
+    - Table S6. Differential gene expression between non-AD, AD-AT |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - Numbers of DE genes in AD-AT8- vs. non-AD, AD-AT8+ vs. non-A |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - Summary |  |  |  |  |  |  |  |  |  |  |  |  | 
+    -  | Number of somas profiled |  |  |  | Number of DE genes |  |  |  |  |  |  |  | 
+- sheet `Ex1` (dims A1:J1707):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - MTRNR2L12 | 0.098 | 0.308 | 0.071 | -0.789479762111638 | 4.35383511433899e-306 | -0.997422340022816 | 3.85214262257357e-296 |  | 
+    - UNC5D | 0.124 | 0.203 | 0.088 | -0.213558468884925 | 3.23997228944687e-72 | -0.331871591840316 | 2.65360198328805e-78 |  | 
+    - NRG3 | 0.097 | 0.207 | 0.088 | -0.348826243623515 | 1.33176101464249e-93 | -0.393624135575682 | 7.80078279910415e-71 |  | 
+- sheet `Ex2` (dims A1:J1860):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - MTRNR2L12 | 0.1 | 0.239 | 0.05 | -0.706359226440172 | 8.17885277227581e-200 | -0.949796437172588 | 1.53792876709485e-277 |  | 
+    - NNAT | 0.279 | 0.093 | 0.083 | 0.888089544714488 | 5.01482020525396e-140 |  |  | 0.860491230255464 | 1.37490651177968e-156
+    - HGSNAT | 0.09 | 0.218 | 0.091 | -0.523360598898804 | 1.74832343061362e-121 | -0.451373865772821 | 4.00515370108763e-93 |  | 
+- sheet `Ex3` (dims A1:J1467):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - MTRNR2L12 | 0.058 | 0.25 | 0.055 | -1.04686004816523 | 6.56825419189587e-73 | -1.13350015785534 | 2.52793169746402e-84 |  | 
+    - PLCG2 | 0.064 | 0.27 | 0.087 | -1.02455605885363 | 1.21204357058178e-65 | -0.980610066920617 | 4.85360511940068e-68 |  | 
+    - ZNF483 | 0.089 | 0.21 | 0.103 | -0.55684866633157 | 6.40007694732799e-30 | -0.538439300212034 | 3.00886524016726e-31 |  | 
+- sheet `Ex4` (dims A1:J1324):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - PLCG2 | 0.046 | 0.317 | 0.068 | -1.27374560945289 | 8.55105478781409e-24 | -1.18403260176218 | 8.50573218219408e-100 |  | 
+    - MTRNR2L12 | 0.103 | 0.318 | 0.068 | -1.03673063597665 | 1.01654163956256e-19 | -1.3132778619639 | 5.25943871172102e-141 |  | 
+    - TRANK1 | 0.049 | 0.2 | 0.087 | -0.767967887698236 | 3.82510696465644e-12 | -0.570684285329317 | 8.69879686008157e-35 |  | 
+- sheet `Ex5` (dims A1:J612):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - MTRNR2L12 | 0.143 | 0.262 | 0.07 | -0.63279096879751 | 0.000607144370547601 | -1.12906801428123 | 1.9177145855701e-42 |  | 
+    - MTR |  | 0.204 | 0.1 |  |  | -0.49692538090462 | 7.24668265377475e-11 |  | 
+    - POU2F1 |  | 0.212 | 0.11 |  |  | -0.451825624860001 | 0.00504596717958676 |  | 
+- sheet `Ex6` (dims A1:J1123):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - SYT17 | 0.2 | 0.051 | 0.05 | 0.505478148881452 | 0.00332256377964094 |  |  | 0.465878472893887 | 2.07116081343295e-16
+    - C14orf132 | 0.229 |  | 0.069 |  |  |  |  | 0.533612041232431 | 1.24623723605427e-13
+    - PLCG2 | 0.108 | 0.3 | 0.078 | -1.05208051988252 | 3.95385095921084e-18 | -1.01529929368167 | 2.89996114350477e-42 |  | 
+- sheet `Ex7` (dims A1:J1888):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - GRIN3A | 0.207 | 0.093 | 0.081 | 0.321306187852278 | 7.63538029145171e-21 |  |  | 0.361824378551513 | 1.92333222681058e-49
+    - MTRNR2L12 | 0.159 | 0.267 | 0.084 | -0.727364434078849 | 1.11492695720516e-70 | -1.02761160704417 | 3.57003501721264e-127 |  | 
+    - DDN | 0.236 | 0.109 | 0.095 | 0.340761662498299 | 3.33426943883336e-24 |  |  | 0.390735599372776 | 9.15614930088439e-61
+- sheet `Ex8` (dims A1:J783):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - DDIT3 | 0.207 | 0.058 | 0.073 | 0.721800059634095 | 0.000301651902029502 |  |  | 0.539076202713351 | 4.28021953178785e-06
+    - PLCG2 | 0.082 | 0.26 | 0.075 | -0.891762674224747 | 8.67849654821612e-10 | -0.95444918574002 | 5.10814454087587e-16 |  | 
+    - MTR | 0.076 | 0.207 | 0.085 | -0.684660644376326 | 2.07200014607735e-15 | -0.661735562633959 | 9.32234879410835e-14 |  | 
+- sheet `Ex9` (dims A1:J741):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - TBC1D32 |  | 0.241 | 0.046 |  |  | -0.617469043202157 | 0.00915167797387227 |  | 
+    - TLNRD1 | 0.419 | 0.069 | 0.069 |  |  |  |  | 1.04666106316173 | 0.02995462942969
+    - NNAT | 0.465 | 0.074 | 0.074 |  |  |  |  | 0.988631660577103 | 0.00800784362743629
+- sheet `Ex10` (dims A1:J2087):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - DDIT3 | 0.214 | 0.053 | 0.071 | 0.503201430827765 | 4.03890591001292e-14 |  |  | 0.437675211388774 | 1.91646270018784e-35
+    - MTRNR2L12 | 0.173 | 0.231 | 0.076 | -0.376704107379552 | 1.8258374074776e-16 | -0.842089551000179 | 5.50102066102786e-78 |  | 
+    - COL24A1 | 0.039 | 0.207 | 0.09 | -0.856834409272223 | 1.13315689272089e-48 | -0.577488124626209 | 1.83165676055826e-27 |  | 
+- sheet `Ex11` (dims A1:J638):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - PLCG2 |  | 0.286 | 0.082 |  |  | -0.964450107857332 | 9.23387859906804e-21 |  | 
+    - MTRNR2L12 |  | 0.301 | 0.087 |  |  | -1.08908384304446 | 2.4082371360265e-27 |  | 
+    - MIR137HG |  | 0.228 | 0.091 |  |  | -0.517532504555093 | 2.08288744088062e-13 |  | 
+- sheet `Ex12` (dims A1:J322):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - MTRNR2L12 |  | 0.249 | 0.073 |  |  | -1.10367614284209 | 1.71960027698457e-20 |  | 
+    - RPS12 |  | 0.212 | 0.082 |  |  | -0.691879076316985 | 0.00701069380190773 |  | 
+    - RNF157 |  | 0.229 | 0.102 |  |  | -0.543887790985484 | 1.56291662674457e-05 |  | 
+- sheet `Ex13` (dims A1:J1286):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - MTRNR2L12 | 0.201 | 0.272 | 0.077 | -0.557555207916234 | 1.99381485892167e-07 | -1.0895463161087 | 1.28359598935333e-36 | 0.53199110819247 | 8.34822925407638e-08
+    - TRANK1 | 0.086 | 0.2 | 0.093 | -0.657253906808199 | 8.58790709951506e-16 | -0.570858205144111 | 1.07785364574043e-18 |  | 
+    - DANT2 | 0.066 | 0.202 | 0.095 | -0.791994930256882 | 1.70578144582618e-18 | -0.514420899659447 | 2.06024770406693e-21 |  | 
+- sheet `In1` (dims A1:J768):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - MT-ATP8 | 0.057 | 0.204 | 0.041 | -0.698779446955863 | 3.23676457456419e-05 | -0.815881029053595 | 6.82490882070961e-119 |  | 
+    - PLCG2 | 0.043 | 0.294 | 0.064 | -1.1699347060213 | 8.13562687959838e-07 | -1.09032809561803 | 1.25666724489232e-144 |  | 
+    - GATAD1 | 0.078 | 0.223 | 0.087 | -0.547652700253344 | 0.00201944760700113 | -0.56500524463467 | 5.34014980209589e-68 |  | 
+- sheet `In2` (dims A1:J113):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - VGF | 0.064 | 0.304 | 0.052 | -1.27431448715614 | 1.11827876436722e-05 | -1.34829647935468 | 7.93733678452351e-10 |  | 
+    - PCDH18 | 0.242 |  | 0.052 |  |  |  |  | 0.789958373397845 | 3.25346026671251e-05
+    - KIT | 0.248 | 0.038 | 0.054 | 0.978425435828786 | 0.000781286054664368 |  |  | 0.874451254383156 | 0.000117820293360958
+- sheet `In3` (dims A1:J554):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - PLCG2 |  | 0.214 | 0.053 |  |  | -0.957561249952376 | 5.0284725186344e-16 |  | 
+    - MTRNR2L12 | 0.065 | 0.311 | 0.054 | -1.46400381515638 | 0.022692822705666 | -1.49073995747756 | 7.13433541538295e-49 |  | 
+    - LRP8 |  | 0.26 | 0.081 |  |  | -0.902455177587743 | 4.82936825911616e-16 |  | 
+- sheet `In4` (dims A1:J132):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - MEG3 | 1 | 1 |  | -0.700197083699488 | 0.000201934111551241 |  |  |  | 
+    - ITFG1 | 0.947 | 0.266 |  |  |  |  |  | 0.989098769281589 | 0.00548605055062229
+    -  |  |  |  |  |  |  |  |  | 
+- sheet `In5` (dims A1:J528):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - PLCG2 |  | 0.246 | 0.059 |  |  | -1.0243744893681 | 1.50737829991916e-14 |  | 
+    - MAN2A2 |  | 0.2 | 0.075 |  |  | -0.576009449733762 | 2.39247295849385e-06 |  | 
+    - NRBP2 |  | 0.204 | 0.085 |  |  | -0.590178880321772 | 2.29747750424244e-08 |  | 
+- sheet `In6` (dims A1:J701):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - PLCG2 |  | 0.237 | 0.042 |  |  | -0.997480905095287 | 6.6821804462205e-30 |  | 
+    - MTRNR2L12 |  | 0.287 | 0.054 |  |  | -1.48272646357521 | 4.29357048434719e-49 |  | 
+    - CLSTN2 |  | 0.201 | 0.075 |  |  | -0.570483745356762 | 3.80957047734226e-11 |  | 
+- sheet `In7` (dims A1:J873):
+    - Gene | pct.1 (AD-AT8+) | pct.2 (non-AD) | pct.3 (AD-AT8-) | AD-AT8+ vs non-AD avg_log2FC | AD-AT8+ vs non-AD p_val_adj | AD-AT8- vs non-AD avg_log2FC | AD-AT8- vs non-AD p_val_adj | AD-AT8+ vs AD-AT8- avg_log2FC | AD-AT8+ vs AD-AT8- p_val_adj
+    - HSP90AA1 | 0.691 | 0.678 | 0.54 | 0.6355514616216 | 3.35941435910347e-39 |  |  | 0.744173468508865 | 3.44288996405807e-15
+    - EEF1A1 | 0.425 | 0.616 | 0.561 | -0.474142438524288 | 0.0383631973773983 | 0.219700510881693 | 9.1802064574748e-44 | -0.693842949405981 | 2.1505494654683e-07
+    - FAIM2 | 0.465 | 0.544 | 0.61 |  |  | 0.687444616863061 | 1.35820535227807e-101 | -0.653239743246472 | 6.36157419450148e-07
+
+## 1-s2.0-S0896627322006006-mmc7.xlsx (0.2 MB)
+
+- sheet `Summary` (dims A1:N30):
+    - Table S7. Functional enrichment analysis of AD-associated an |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - Genes, nodes, and annotated clusters from functional enrichm |  |  |  |  |  |  |  |  |  |  |  |  | 
+    - Ex1 (L2-3 CUX2/LAMP5) |  |  | Ex2 (L2-4 CUX2/COL5A2) |  |  | Ex3 (L4-5 RORB/GAL) |  |  | Ex7 (L5 RORB/PCP4) |  |  | Ex10 (L5-6 NFIA/THEMIS) | 
+    - Autoannotate App. Cluster  | Number of nodes |  | Autoannotate App. Cluster  | Number of nodes |  | Autoannotate App. Cluster  | Number of nodes |  | Autoannotate App. Cluster  | Number of nodes |  | Autoannotate App. Cluster  | Number of nodes
+- sheet `Ex1 (CUX2+LAMP5+)` (dims A1:I214):
+    - Ex1 (L2-3 CUX2/LAMP5) |  |  |  |  |  |  |  | 
+    - Autoannotate Cluster Constellation | GO ID | GO TERM | GENES | # GENES | p-val (AD-AT8- vs non-AD) | p-val (AD-AT8+ vs non-AD) | p-val (AD-AT8+ vs AD-AT8-) | Dataset enrichment
+    - regulation presynapse assembly | GO:0050808 | SYNAPSE ORGANIZATION | ["NRCAM","NTRK2","GRIN2B","PTPRD","LRRTM3","UNC13A","DHX36", | 108 | 2.81872233704353e-16 | 1.91453145575416e-07 | 2.07271108962338e-19 | [1,1,1]
+    -  | GO:0010975 | REGULATION OF NEURON PROJECTION DEVELOPMENT | ["STMN2","NTRK2","PTPRD","DHX36","MAP1B","NTRK3","CDKL5","PA | 76 | 3.33835123870938e-09 | 0.00265023351376562 | 6.85922067249975e-05 | [1,1,1]
+- sheet `Ex2 (CUX2+COL5A2+)` (dims A1:I300):
+    - Ex2 (L2-4 CUX2/COL5A2) |  |  |  |  |  |  |  | 
+    - Autoannotate Cluster Constellation | GO ID | GO TERM | GENES | # GENES | p-val (AD-AT8- vs non-AD) | p-val (AD-AT8+ vs non-AD) | p-val (AD-AT8+ vs AD-AT8-) | Dataset enrichment
+    - long term synaptic | GO:0050804 | MODULATION OF CHEMICAL SYNAPTIC TRANSMISSION | ["PPP3R1","MEF2C","CALM3","CAMK2B","PPP3CA","CDH2","NLGN2"," | 123 | 6.3385521769966e-14 | 7.40425458552551e-18 | 4.19900941662981e-22 | [1,1,1]
+    -  | GO:0099177 | REGULATION OF TRANS-SYNAPTIC SIGNALING | ["PPP3R1","MEF2C","CALM3","CAMK2B","PPP3CA","CDH2","NLGN2"," | 123 | 6.97854127483728e-14 | 8.81603528053392e-18 | 4.85068886192335e-22 | [1,1,1]
+- sheet `Ex3 (RORB+GAL+)` (dims A1:I212):
+    - Ex3 (L4-5 RORB/GAL) |  |  |  |  |  |  |  | 
+    - Autoannotate Cluster Constellation | GO ID | GO TERM | GENES | # GENES | p-val (AD-AT8- vs non-AD) | p-val (AD-AT8+ vs non-AD) | p-val (AD-AT8+ vs AD-AT8-) | Dataset enrichment
+    - postsynapse organization dendrite | GO:0010975 | REGULATION OF NEURON PROJECTION DEVELOPMENT | ["BRSK2","DNM3","CFL1","NEGR1","NTRK3","CHN1","TSC1","ACTR2" | 80 | 0.00456729914563606 | 3.09795031218983e-12 | 0.0010753889284856 | [1,1,1]
+    -  | GO:0050808 | SYNAPSE ORGANIZATION | ["ADGRB1","SNCB","PCLO","ACTB","DNM3","CFL1","ANK3","SYN1"," | 65 | 1.04115962947613e-11 | 3.73534038242464e-11 |  | [1,1,0]
+- sheet `Ex7 (RORB+PCP4+)` (dims A1:I218):
+    - Ex7 (L5 RORB/PCP4) |  |  |  |  |  |  |  | 
+    - Autoannotate Cluster Constellation | GO ID | GO TERM | GENES | # GENES | p-val (AD-AT8- vs non-AD) | p-val (AD-AT8+ vs non-AD) | p-val (AD-AT8+ vs AD-AT8-) | Dataset enrichment
+    - postsynapse organization projection | GO:0050808 | SYNAPSE ORGANIZATION | ["SNCB","PCLO","SYN1","MEF2C","PRNP","NFASC","DHX36","ACTB", | 118 | 5.77671777534676e-17 | 2.3942437107576e-18 | 2.34458949226589e-10 | [1,1,1]
+    -  | GO:0007409 | AXONOGENESIS | ["ATL1","RPS6KA5","BCL11A","KIF5C","NPTX1","CHN1","NFASC","A | 96 | 0.000205887422497154 | 2.78561208546325e-08 | 1.89574396905107e-09 | [1,1,1]
+- sheet `Ex10 (NFIA+THEMIS+)` (dims A1:I310):
+    - Ex10 (L5-6 THEMIS/NFIA) |  |  |  |  |  |  |  | 
+    - Autoannotate Cluster Constellation | GO ID | GO TERM | GENES | # GENES | p-val (AD-AT8- vs non-AD) | p-val (AD-AT8+ vs non-AD) | p-val (AD-AT8+ vs AD-AT8-) | Dataset enrichment
+    - neurotransmitter synaptic vesicle | GO:0050804 | MODULATION OF CHEMICAL SYNAPTIC TRANSMISSION | ["CALM2","SYN1","VAMP2","CLSTN1","PRKAR1B","SYT1","SYT7","MA | 123 | 2.83045889017577e-11 | 1.93809637257498e-17 | 1.50219665400069e-17 | [1,1,1]
+    -  | GO:0099177 | REGULATION OF TRANS-SYNAPTIC SIGNALING | ["CALM2","SYN1","VAMP2","CLSTN1","PRKAR1B","SYT1","SYT7","MA | 123 | 3.16607490123496e-11 | 2.28808178664006e-17 | 1.71907890894632e-17 | [1,1,1]

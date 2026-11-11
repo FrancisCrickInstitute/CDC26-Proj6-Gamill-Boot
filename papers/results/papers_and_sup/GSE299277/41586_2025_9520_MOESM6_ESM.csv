@@ -1,0 +1,254 @@
+cluster,GO_pathway,N_genes_overlap,pvalue,gene
+0,Regulation Of I-kappaB kinase/NF-kappaB Signaling (GO:0043122),7,0.009908711,SLC35B2;DDX21;TFG;RNF31;TRIM62;PELI1;TRAF4
+0,Negative Regulation Of Neuron Death (GO:1901215),5,0.002222639,CPEB4;TOX3;ATF4;PPT1;PTPRZ1
+0,Response To Ionizing Radiation (GO:0010212),4,0.004870313,GADD45A;BRSK1;UIMC1;MTA1
+0,Regulation Of Dephosphorylation (GO:0035303),3,0.002403072,MTMR3;PPP1R16B;MTMR1
+0,Positive Regulation Of Cellular Metabolic Process (GO:0031325),3,0.002403072,IL10RB;MORC3;GADD45A
+0,Regulation Of Sprouting Angiogenesis (GO:1903670),3,0.002403072,JAK1;PPP1R16B;DLL1
+0,Positive Regulation Of Sprouting Angiogenesis (GO:1903672),2,0.007474585,JAK1;DLL1
+0,Negative Regulation Of Interleukin-10 Production (GO:0032693),2,0.007474585,DLL1;TNFRSF21
+1,Chemical Synaptic Transmission (GO:0007268),11,0.000385585,PDE7B;HRH3;PNOC;CHRNA2;GABRA3;GRID2;CACNB2;NLGN1;CHRNA7;SHISA6;CACNA1E
+1,Cell-Cell Adhesion Via Plasma-Membrane Adhesion Molecules (GO:0098742),9,1.6752750712121686e-05,NLGN1;GRID2;FAT4;CDH22;LRFN5;CDH10;CDH9;CDH12;ROBO1
+1,External Encapsulating Structure Organization (GO:0045229),6,0.000653988,GFOD2;COL7A1;MMP17;PXDN;HPSE2;COL5A2
+1,Extracellular Structure Organization (GO:0043062),6,0.000653988,GFOD2;COL7A1;MMP17;PXDN;HPSE2;COL5A2
+1,Extracellular Matrix Organization (GO:0030198),6,0.007047583,GFOD2;COL7A1;MMP17;PXDN;HPSE2;COL5A2
+1,Cell Junction Assembly (GO:0034329),5,0.006789468,NLGN1;CDH22;CDH10;CDH9;CDH12
+1,Calcium-Dependent Cell-Cell Adhesion Via Plasma Membrane Cell Adhesion Molecules (GO:0016339),5,8.474839641514471e-05,NLGN1;CDH22;CDH10;CDH9;CDH12
+1,Cell-Cell Adhesion Mediated By Cadherin (GO:0044331),4,0.000715107,CDH22;CDH12;CDH10;CDH9
+1,Sensory Perception (GO:0007600),4,0.002901074,NIPSNAP1;PNOC;PCDH15;CHRNA7
+1,Adherens Junction Organization (GO:0034332),4,0.002901074,CDH22;CDH12;CDH10;CDH9
+1,Positive Regulation Of Cell Junction Assembly (GO:1901890),4,0.004870313,NLGN1;CNTNAP2;NELL1;GRID2
+1,Regulation Of Postsynaptic Membrane Potential (GO:0060078),3,0.005624077,INSYN2B;GABRA3;GRID2
+1,Positive Regulation Of Filopodium Assembly (GO:0051491),3,0.005624077,BCAS3;NLGN1;NELL1
+1,Autonomic Nervous System Development (GO:0048483),2,0.007474585,PHACTR4;NELL1
+1,Regulation Of Cellular Response To Growth Factor Stimulus (GO:0090287),2,0.007474585,PCSK6;NELL1
+1,Artery Development (GO:0060840),2,0.007474585,ROBO1;NELL1
+1,Regulation Of Lipase Activity (GO:0060191),2,0.007474585,PCSK6;PCSK5
+1,Regulation Of Retinal Ganglion Cell Axon Guidance (GO:0090259),2,0.007474585,PTPRO;NELL1
+2,"mRNA Splicing, Via Spliceosome (GO:0000398)",8,0.009678909,HNRNPH3;SRSF10;SRPK1;HNRNPA2B1;SRSF12;SNRPA1;LSM8;CWC25
+2,Macromolecule Catabolic Process (GO:0009057),5,0.004184172,RAB12;CLN8;DIS3;LRSAM1;RNASEH2B
+2,Spliceosomal Complex Assembly (GO:0000245),4,0.000625667,SRSF10;SNRPA1;LUC7L;SRPK1
+2,mRNA Splice Site Recognition (GO:0006376),3,0.005093759,SRSF12;SRSF10;LUC7L
+2,Canonical Wnt Signaling Pathway (GO:0060070),3,0.009561852,LRRK2;WNT2B;CDH3
+2,Water-Soluble Vitamin Metabolic Process (GO:0006767),3,0.009561852,MTHFS;DHFR;SLC23A2
+2,Diol Biosynthetic Process (GO:0034312),2,0.00697642,DHFR;QDPR
+2,Regulation Of Receptor Signaling Pathway Via STAT (GO:1904892),2,0.00697642,PPARG;JAK2
+2,Regulation Of MHC Class II Biosynthetic Process (GO:0045346),2,0.00697642,TAF7;JAK2
+3,Gene Expression (GO:0010467),6,0.00455586,RPLP1;RPL17;FASTKD2;RPL7A;RPL28;RPL32
+3,Translation (GO:0006412),6,0.000647182,RPLP1;RPL17;FASTKD2;RPL7A;RPL28;RPL32
+3,Protein Localization (GO:0008104),6,0.006136475,HDAC6;SHROOM3;SEC31A;STXBP1;CROCC;ARFIP1
+3,Peptide Biosynthetic Process (GO:0043043),5,0.001498347,RPLP1;RPL17;RPL7A;RPL28;RPL32
+3,Cytoplasmic Translation (GO:0002181),5,0.000344333,RPLP1;RPL17;RPL7A;RPL28;RPL32
+3,Macromolecule Biosynthetic Process (GO:0009059),5,0.004318623,RPLP1;RPL17;RPL7A;RPL28;RPL32
+3,Glucose Metabolic Process (GO:0006006),4,0.000291714,GALM;PGK1;HECTD4;ENO2
+3,Histone Modification (GO:0016570),3,0.004573749,ING3;HDAC6;HDAC3
+3,Protein Acylation (GO:0043543),2,0.009873019,ZDHHC5;ZDHHC3
+3,Pyruvate Metabolic Process (GO:0006090),2,0.009873019,PGK1;ENO2
+3,Carbohydrate Catabolic Process (GO:0016052),2,0.006051646,PGK1;ENO2
+3,Mitochondrial RNA Metabolic Process (GO:0000959),2,0.006051646,SLC25A33;FASTKD2
+3,Mitochondrial Genome Maintenance (GO:0000002),2,0.003091281,SLC25A33;LONP1
+3,Protein Deacylation (GO:0035601),2,0.003091281,HDAC6;HDAC3
+3,Glycolytic Process (GO:0006096),2,0.003091281,PGK1;ENO2
+3,"Regulation Of Synaptic Transmission, GABAergic (GO:0032228)",2,0.003091281,STXBP1;ZDHHC3
+3,Regulation Of Actin Nucleation (GO:0051125),2,0.003091281,ARFIP1;WASHC5
+3,Cytoplasmic Sequestering Of Transcription Factor (GO:0042994),2,0.003091281,PKD1;G3BP2
+3,Neural Tube Development (GO:0021915),2,0.001052773,INTU;PKD1
+3,Protein Palmitoylation (GO:0018345),2,0.009873019,ZDHHC5;ZDHHC3
+4,Positive Regulation Of Developmental Process (GO:0051094),6,0.005964901,MCU;ARID4A;FMR1;DDHD1;BMPR1A;ARID2
+4,Dephosphorylation (GO:0016311),4,0.004321109,BTRC;PTPRK;PPP2R5E;SGPP1
+4,Regulation Of Mitotic Cell Cycle (GO:0007346),4,0.008678394,ANGEL2;CYLD;ANAPC1;TTC28
+4,Carbohydrate Biosynthetic Process (GO:0016051),3,0.001856933,EXT2;EXT1;FUT8
+4,Negative Regulation Of Epithelial Cell Proliferation (GO:0050680),3,0.004848604,NFIB;PTPRK;CASK
+4,Regulation Of Insulin Secretion (GO:0050796),3,0.007024076,MCU;MYRIP;BRSK2
+4,Regulation Of Post-Transcriptional Gene Silencing By RNA (GO:1900368),2,0.002218431,FMR1;PUM2
+4,"Heparan Sulfate Proteoglycan Biosynthetic Process, Polysaccharide Chain Biosynthetic Process (GO:0015014)",2,0.002218431,EXT2;EXT1
+4,Regulation Of Apoptotic Signaling Pathway (GO:2001233),2,0.002218431,CRADD;CYLD
+4,Glycosaminoglycan Metabolic Process (GO:0030203),2,0.006448972,EXT2;EXT1
+4,"Regulation Of Retrograde Protein Transport, ER To Cytosol (GO:1904152)",2,0.006448972,UBAC2;BRSK2
+4,Negative Regulation Of Platelet-Derived Growth Factor Receptor Signaling Pathway (GO:0010642),2,0.006448972,HGS;APOD
+4,Negative Regulation Of Microtubule Polymerization Or Depolymerization (GO:0031111),2,0.006448972,TTBK2;HDGFL3
+4,Negative Regulation Of Microtubule Depolymerization (GO:0007026),2,0.006448972,TTBK2;HDGFL3
+4,Aminoglycan Biosynthetic Process (GO:0006023),2,0.006448972,EXT2;EXT1
+4,Positive Regulation Of Ubiquitin-Protein Transferase Activity (GO:0051443),2,0.006448972,DCUN1D4;BTRC
+5,Regulation Of Stem Cell Division (GO:2000035),3,0.000623415,PRDM15;SMYD5;NCOA3
+5,Regulation Of Triglyceride Biosynthetic Process (GO:0010866),3,0.002335324,LDLR;FITM2;NR1H3
+5,Positive Regulation Of Transporter Activity (GO:0032411),2,0.007330499,PPARD;NR1H3
+5,Microtubule Anchoring (GO:0034453),2,0.007330499,BICD2;DAG1
+5,Cellular Response To pH (GO:0071467),2,0.007330499,CHP1;KCNK4
+5,Synaptic Vesicle Docking (GO:0016081),2,0.007330499,STX1B;UNC13B
+5,L-glutamate Import (GO:0051938),2,0.007330499,SLC1A6;SLC17A7
+5,L-glutamate Transmembrane Transport (GO:0015813),2,0.007330499,SLC1A6;SLC17A7
+6,Cilium Assembly (GO:0060271),12,0.00403873,DISC1;TCTN1;TBC1D32;DYNC2LI1;CEP162;BBS9;DYNLL1;CEP126;RILPL1;BBS1;IFT140;ARMC9
+6,Inositol Phosphate Metabolic Process (GO:0043647),4,0.005663427,NUDT9;INPP4A;ITPKB;IPPK
+6,Positive Regulation Of mRNA 3'-End Processing (GO:0031442),3,0.001809551,CPEB3;CPEB1;LEO1
+6,Peptidyl-Cysteine Modification (GO:0018198),3,0.00658067,PRDX3;NOS1;HHAT
+6,Positive Regulation Of Establishment Of Protein Localization To Telomere (GO:1904851),3,0.00658067,CCT4;CCT7;CCT6A
+6,Positive Regulation Of Cation Channel Activity (GO:2001259),3,0.00658067,ATPSCKMT;CALM1;AKAP6
+6,Positive Regulation Of Protein Localization To Cajal Body (GO:1904871),3,0.00658067,CCT4;CCT7;CCT6A
+6,Regulation Of Establishment Of Protein Localization To Telomere (GO:0070203),3,0.00658067,CCT4;CCT7;CCT6A
+6,Regulation Of Protein Localization To Cajal Body (GO:1904869),3,0.00658067,CCT4;CCT7;CCT6A
+7,Activation Of Protein Kinase Activity (GO:0032147),6,0.00034774,TGFB2;PARK7;PHB2;OSBPL8;CAB39L;MALT1
+7,Cellular Respiration (GO:0045333),4,0.00566283,NDUFA11;COX7A2;NDUFV2;NDUFS3
+7,Aerobic Respiration (GO:0009060),4,0.009370475,NDUFA11;NIPSNAP2;NDUFV2;NDUFS3
+7,Negative Regulation Of Peptidase Activity (GO:0010466),3,0.001106575,UBXN1;SPOCK3;PARK7
+7,DNA Replication Initiation (GO:0006270),3,0.004085423,POLA1;ORC6;POLA2
+7,Vesicle Cytoskeletal Trafficking (GO:0099518),3,0.004085423,TANC2;CCDC186;MYO1E
+7,Negative Regulation Of Proteasomal Ubiquitin-Dependent Protein Catabolic Process (GO:0032435),3,0.009431112,TLK2;UBXN1;PARK7
+8,Defense Response To Symbiont (GO:0140546),3,0.003532468,BCL2L1;SAMHD1;STAT2
+8,Negative Regulation Of Cytokine-Mediated Signaling Pathway (GO:0001960),3,0.004742192,PADI2;SAMHD1;STAT2
+8,Response To Peptide Hormone (GO:0043434),3,0.00617349,SLC27A1;SORT1;STAT2
+8,Defense Response To Virus (GO:0051607),3,0.007836131,BCL2L1;SAMHD1;STAT2
+8,Negative Regulation Of Type I Interferon-Mediated Signaling Pathway (GO:0060339),2,0.001080118,SAMHD1;STAT2
+8,Regulation Of Type I Interferon-Mediated Signaling Pathway (GO:0060338),2,0.001080118,SAMHD1;STAT2
+8,Ribosomal Large Subunit Assembly (GO:0000027),2,0.003170669,RPL5;RPL10
+8,Actin Filament Depolymerization (GO:0030042),2,0.006205298,CFL2;DSTN
+8,Glucose Import (GO:0046323),2,0.006205298,SLC27A1;SORT1
+8,Phosphatidylcholine Biosynthetic Process (GO:0006656),2,0.006205298,CHKA;SLC27A1
+8,Regulation Of Exocytosis (GO:0017157),2,0.006205298,RAB9A;SEPTIN2
+8,Ribosomal Large Subunit Biogenesis (GO:0042273),2,0.006205298,RPL5;RPL10
+8,Regulation Of Megakaryocyte Differentiation (GO:0045652),2,0.006205298,FAXDC2;MTURN
+9,Positive Regulation Of DNA-templated Transcription (GO:0045893),15,0.001175547,MICAL2;HIF1A;PICALM;CNBP;TBL1X;TCF4;RUNX2;PAXBP1;BRD4;CREBRF;AGO1;DAB2;PRKN;DHX9;NFKBIA
+9,Negative Regulation Of DNA-templated Transcription (GO:0045892),15,0.000548319,IKZF1;SCMH1;ZNF254;ARID5A;HIF1A;BHLHE41;TRPS1;EZH1;CNBP;RUNX2;TBL1X;DAB2;PRKN;SINHCAF;CBX3
+9,Positive Regulation Of Transcription By RNA Polymerase II (GO:0045944),14,0.000273396,MICAL2;HIF1A;CNBP;TCF4;TBL1X;RUNX2;PAXBP1;BRD4;CREBRF;AGO1;DAB2;PRKN;DHX9;NFKBIA
+9,Negative Regulation Of Transcription By RNA Polymerase II (GO:0000122),11,0.003161616,BHLHE41;ZNF254;ARID5A;TRPS1;EZH1;CNBP;TBL1X;DAB2;PRKN;SINHCAF;CBX3
+9,Proteolysis (GO:0006508),6,0.00765052,LACTB;ADAM28;FBXW2;TBL1X;HTRA1;SRGN
+9,Cellular Response To Cytokine Stimulus (GO:0071345),6,0.001490691,ZFP36L1;HIF1A;ZFP36L2;CCR1;DHX9;NFKBIA
+9,Positive Regulation Of GTPase Activity (GO:0043547),6,0.005956941,BCAR3;PICALM;RASGRP3;SRGAP3;ARHGAP24;TBC1D2B
+9,Positive Regulation Of Cellular Biosynthetic Process (GO:0031328),5,0.003759259,LPGAT1;EEF2;HIF1A;UPF3A;CLEC7A
+9,Cellular Response To Tumor Necrosis Factor (GO:0071356),4,0.000581548,ZFP36L2;ZFP36L1;DHX9;NFKBIA
+9,Response To Tumor Necrosis Factor (GO:0034612),4,0.00128103,ZFP36L2;ZFP36L1;DHX9;NFKBIA
+9,Positive Regulation Of Translation (GO:0045727),4,0.006469586,UPF3A;DHX9;EEF2;CNBP
+9,Heterochromatin Organization (GO:0070828),3,0.002469162,EZH1;SCMH1;CBX3
+9,Heterochromatin Formation (GO:0031507),3,0.003826179,EZH1;SCMH1;CBX3
+9,Positive Regulation Of Cell Cycle G2/M Phase Transition (GO:1902751),3,0.003826179,BRD4;RRM2B;RAB11A
+9,Regulation Of G2/M Transition Of Mitotic Cell Cycle (GO:0010389),3,0.003826179,BRD4;RRM2B;RAB11A
+9,Negative Regulation Of Mitotic Cell Cycle (GO:0045930),3,0.002469162,ZFP36L2;ZFP36L1;NABP1
+9,Regulation Of Receptor-Mediated Endocytosis (GO:0048259),3,0.002469162,MKLN1;PICALM;BMP2K
+9,Regulation Of Interleukin-8 Production (GO:0032677),3,0.007691885,ANXA4;CD14;CLEC7A
+9,"Regulation Of Nuclear-Transcribed mRNA Catabolic Process, Deadenylation-Dependent Decay (GO:1900151)",3,0.000752266,ZFP36L2;ZFP36L1;DHX9
+9,Negative Regulation Of Mitotic Cell Cycle Phase Transition (GO:1901991),2,0.005472549,ZFP36L2;ZFP36L1
+9,Regulation Of Lymphocyte Differentiation (GO:0045619),2,0.001877674,ZFP36L2;ZFP36L1
+9,Cellular Response To Corticosteroid Stimulus (GO:0071384),2,0.001877674,ZFP36L2;ZFP36L1
+9,Heterotypic Cell-Cell Adhesion (GO:0034113),2,0.005472549,CTNNA3;CXADR
+9,3'-UTR-mediated mRNA Destabilization (GO:0061158),2,0.005472549,ZFP36L2;ZFP36L1
+9,Negative Regulation Of Biomineral Tissue Development (GO:0070168),2,0.005472549,SRGN;CCR1
+9,Regulation Of Mitochondrial Fusion (GO:0010635),2,0.005472549,TFRC;PRKN
+9,"Positive Regulation Of Nuclear-Transcribed mRNA Catabolic Process, Deadenylation-Dependent Decay (GO:1900153)",2,0.005472549,ZFP36L2;ZFP36L1
+9,Negative Regulation Of Cell Cycle Phase Transition (GO:1901988),2,0.001877674,ZFP36L2;ZFP36L1
+9,T Cell Differentiation In Thymus (GO:0033077),2,0.001877674,ZFP36L2;ZFP36L1
+9,ERK1 And ERK2 Cascade (GO:0070371),2,0.005472549,ZFP36L2;ZFP36L1
+9,Cellular Response To Glucocorticoid Stimulus (GO:0071385),2,0.001877674,ZFP36L2;ZFP36L1
+9,RISC Complex Assembly (GO:0070922),2,0.001877674,AGO1;DHX9
+9,Positive Regulation Of DNA Replication (GO:0045740),2,0.001877674,BCAR3;DHX9
+9,Response To Fibroblast Growth Factor (GO:0071774),2,0.001877674,ZFP36L2;ZFP36L1
+9,Response To Glucocorticoid (GO:0051384),2,0.001877674,ZFP36L2;ZFP36L1
+9,Negative Regulation Of Mitochondrial Fusion (GO:0010637),2,0.001877674,TFRC;PRKN
+9,T Cell Differentiation (GO:0030217),2,0.001877674,ZFP36L2;ZFP36L1
+9,Regulation Of B Cell Activation (GO:0050864),2,0.005472549,ZFP36L2;ZFP36L1
+10,Negative Regulation Of DNA-templated Transcription (GO:0045892),12,0.001585146,DNAJA3;BHLHE40;ID4;CIPC;TCF7L2;NFKB1;MDFIC;DKK3;DDX5;HIVEP1;ZNF608;ID2
+10,Negative Regulation Of Transcription By RNA Polymerase II (GO:0000122),9,0.005443623,DNAJA3;BHLHE40;ID4;NFKB1;TCF7L2;DDX5;HIVEP1;ZNF608;ID2
+10,Negative Regulation Of Nucleic Acid-Templated Transcription (GO:1903507),7,0.007232968,BHLHE40;ID4;CIPC;TCF7L2;MDFIC;DKK3;ID2
+10,Nuclear-Transcribed mRNA Catabolic Process (GO:0000956),3,0.005090434,DDX5;CNOT9;CNOT6L
+10,Receptor Clustering (GO:0043113),2,0.006518104,DNAJA3;NRXN2
+10,Response To Interleukin-1 (GO:0070555),2,0.006518104,PRKCA;NFKB1
+10,Pancreas Development (GO:0031016),2,0.006518104,SELENOT;TCF7L2
+10,Regulation Of Bone Resorption (GO:0045124),2,0.006518104,PRKCA;UBASH3B
+10,"Nuclear-Transcribed mRNA Catabolic Process, Deadenylation-Dependent Decay (GO:0000288)",2,0.006518104,CNOT9;CNOT6L
+10,Regulation Of miRNA Metabolic Process (GO:2000628),2,0.001135859,DDX5;NFKB1
+10,Nuclear-Transcribed mRNA poly(A) Tail Shortening (GO:0000289),2,0.001135859,CNOT9;CNOT6L
+10,Positive Regulation Of Macrophage Differentiation (GO:0045651),2,0.003332393,PRKCA;ID2
+10,Response To Hexose (GO:0009746),2,0.003332393,SELENOT;TCF7L2
+10,Regulation Of Macrophage Differentiation (GO:0045649),2,0.003332393,PRKCA;ID2
+10,Myoblast Differentiation (GO:0045445),2,0.003332393,DDX5;TCF7L2
+10,Negative Regulation Of Alcohol Biosynthetic Process (GO:1902931),2,0.001135859,NFKB1;DKK3
+10,Maintenance Of DNA Repeat Elements (GO:0043570),2,0.003332393,TCF7L2;MSH3
+11,Regulation Of Apoptotic Process (GO:0042981),17,0.000567894,DNM2;PTK2;DNAJC3;RRP1B;LATS1;ACTB;ANO6;HSP90B1;HSPD1;FLCN;CALR;KCNMA1;HSP90AA1;HSPB1;HSPA9;HSPA5;DNAJA1
+11,Response To Endoplasmic Reticulum Stress (GO:0034976),11,5.03811915982664e-07,ATP2A2;OS9;EIF2AK3;PDIA6;ITPR1;PDIA3;UBQLN1;HERPUD1;HSP90B1;P4HB;HSPA5
+11,Proteasome-Mediated Ubiquitin-Dependent Protein Catabolic Process (GO:0043161),11,0.009809003,OS9;KLHDC10;UBQLN1;ANAPC16;HERPUD1;HSP90B1;NEDD4L;CALR;APPBP2;CANX;HSPA5
+11,Regulation Of Autophagy (GO:0010506),9,0.000227601,FOXK2;ITPR1;UBQLN1;FLCN;MTMR4;GPR137B;HSPB1;STAT3;ATP6V1A
+11,Positive Regulation Of Programmed Cell Death (GO:0043068),9,0.001067422,DNM2;RRP1B;LATS1;ANO6;HSPD1;FLCN;KCNMA1;TMEM164;DNAJA1
+11,Positive Regulation Of Apoptotic Process (GO:0043065),8,0.00445292,DNM2;RRP1B;LATS1;ANO6;HSPD1;FLCN;KCNMA1;DNAJA1
+11,Regulation Of GTPase Activity (GO:0043087),8,0.001491582,PTK2;SH3BP1;MAPRE2;FLCN;ARHGAP27;GPR137B;RGL3;RRP1B
+11,ERAD Pathway (GO:0036503),7,0.000562298,OS9;UBQLN1;HSP90B1;HERPUD1;CALR;CANX;HSPA5
+11,Ubiquitin-Dependent ERAD Pathway (GO:0030433),7,0.000145796,OS9;UBQLN1;HSP90B1;HERPUD1;CALR;CANX;HSPA5
+11,Positive Regulation Of Phosphorylation (GO:0042327),7,0.005500371,PTK2;PTGES3;DSCAM;FLCN;HSP90AA1;MOB3A;FXR1
+11,Regulation Of Protein Phosphorylation (GO:0001932),7,0.00771865,PTK2;EIF2AK3;FLCN;HSP90AA1;MOB3A;HSPB1;FXR1
+11,Response To Unfolded Protein (GO:0006986),7,2.3505468049416156e-05,HSP90AB1;HSPH1;HERPUD1;HSPD1;HSP90AA1;HSPB1;DNAJA1
+11,Regulation Of Protein Ubiquitination (GO:0031396),6,0.006534251,DNAJA1;RIPK2;UBQLN1;HSP90AB1;HSP90AA1;USP4
+11,Negative Regulation Of Intracellular Signal Transduction (GO:1902532),6,0.00955029,SH3BP1;ITPR1;HERPUD1;FLCN;SH2B3;DUSP16
+11,Regulation Of Phosphorylation (GO:0042325),5,0.000445987,PTK2;PTGES3;FLCN;HSPB1;DSCAM
+11,Regulation Of Protein Kinase B Signaling (GO:0051896),5,0.004275058,PTK2;HSP90AB1;FLCN;SH2B3;HSP90AA1
+11,Regulation Of Cell Adhesion (GO:0030155),5,0.004275058,PTK2;MIA3;FLCN;P4HB;DSCAM
+11,Chaperone-Mediated Protein Complex Assembly (GO:0051131),4,0.001150481,HSP90AB1;PTGES3;HSP90AA1;HSPD1
+11,Negative Regulation Of Protein Localization (GO:1903828),4,0.006559829,LATS1;FLCN;GOPC;NEDD4L
+11,Regulation Of Translational Initiation (GO:0006446),4,0.004614197,DNAJC3;EIF2AK3;KHDRBS1;HSPB1
+11,Regulation Of Intrinsic Apoptotic Signaling Pathway (GO:2001242),4,0.004614197,P4HB;EIF2AK3;HERPUD1;UBQLN1
+11,Positive Regulation Of Peptidyl-Serine Phosphorylation (GO:0033138),4,0.00898157,LATS1;HSP90AB1;HSP90AA1;RIPK2
+11,Regulation Of Cellular Catabolic Process (GO:0031329),4,0.00898157,HSPB1;MTMR4;GPR137B;ITPR1
+11,Positive Regulation Of DNA Biosynthetic Process (GO:2000573),4,0.003098484,HSP90AB1;PTGES3;CCT3;HSP90AA1
+11,'De Novo' Post-Translational Protein Folding (GO:0051084),4,0.003098484,ST13;PTGES3;HSPA5;HSPA9
+11,Chaperone Cofactor-Dependent Protein Refolding (GO:0051085),4,0.001962007,ST13;PTGES3;HSPA5;HSPA9
+11,Regulation Of Oxidative Stress-Induced Intrinsic Apoptotic Signaling Pathway (GO:1902175),3,0.005257828,HSPB1;P4HB;UBQLN1
+11,Vesicle Cargo Loading (GO:0035459),3,0.005257828,MIA3;SEC23B;SEC24D
+11,Endoplasmic Reticulum To Cytosol Transport (GO:1903513),3,0.005257828,OS9;HSP90B1;HERPUD1
+11,Regulation Of Telomerase Activity (GO:0051972),3,0.005257828,HSP90AB1;PTGES3;HSP90AA1
+11,Positive Regulation Of Telomerase Activity (GO:0051973),3,0.005257828,HSP90AB1;PTGES3;HSP90AA1
+11,RNA-templated DNA Biosynthetic Process (GO:0006278),3,0.002766285,HSP90AB1;PTGES3;HSP90AA1
+11,COPII-coated Vesicle Cargo Loading (GO:0090110),3,0.002766285,MIA3;SEC23B;SEC24D
+11,Cellular Response To Peptide (GO:1901653),3,0.002766285,NOD1;RIPK2;CACNA1A
+11,Protein Exit From Endoplasmic Reticulum (GO:0032527),3,0.008745778,OS9;HSP90B1;HERPUD1
+11,Telomere Maintenance Via Telomerase (GO:0007004),3,0.002766285,HSP90AB1;PTGES3;HSP90AA1
+11,G2/M Transition Of Mitotic Cell Cycle (GO:0000086),3,0.008745778,DNM2;KHDRBS1;LATS1
+11,"Retrograde Protein Transport, ER To Cytosol (GO:0030970)",3,0.005257828,OS9;HSP90B1;HERPUD1
+11,Telomere Maintenance Via Telomere Lengthening (GO:0010833),3,0.002766285,HSP90AB1;PTGES3;HSP90AA1
+11,Regulation Of Protein Localization To Cell Surface (GO:2000008),3,0.005257828,HSP90AB1;GOPC;NEDD4L
+11,Regulation Of ER-associated Ubiquitin-Dependent Protein Catabolic Process (GO:1903069),2,0.004571834,HERPUD1;UBQLN1
+11,Positive Regulation Of ER-associated Ubiquitin-Dependent Protein Catabolic Process (GO:1903071),2,0.004571834,HERPUD1;UBQLN1
+11,Regulation Of Establishment Of Protein Localization (GO:0070201),2,0.004571834,CEP295;DNAJA1
+11,Response To Muramyl Dipeptide (GO:0032495),2,0.004571834,NOD1;RIPK2
+11,Endoplasmic Reticulum Calcium Ion Homeostasis (GO:0032469),2,0.004571834,ATP2A2;HERPUD1
+11,Polarized Epithelial Cell Differentiation (GO:0030859),2,0.004571834,SH3BP1;ZDHHC7
+11,Positive Regulation Of Tau-Protein Kinase Activity (GO:1902949),2,0.004571834,HSP90AB1;HSP90AA1
+11,Regulation Of Tau-Protein Kinase Activity (GO:1902947),2,0.004571834,HSP90AB1;HSP90AA1
+11,Cellular Response To Muramyl Dipeptide (GO:0071225),2,0.004571834,NOD1;RIPK2
+11,Nucleotide-Binding Oligomerization Domain Containing 2 Signaling Pathway (GO:0070431),2,0.004571834,RIPK2;OTULIN
+11,Establishment Of Apical/Basal Cell Polarity (GO:0035089),2,0.004571834,FSCN1;SH3BP1
+12,DNA Synthesis Involved In DNA Repair (GO:0000731),5,9.623257590542998e-05,VCP;WRNIP1;TNFSF13B;POLD3;ZBTB1
+12,Antigen Receptor-Mediated Signaling Pathway (GO:0050851),5,0.002962322,NFKBIZ;MAP3K7;CD247;PLEKHA1;FCHO1
+12,Protein-Containing Complex Organization (GO:0043933),5,0.001272938,NUP205;FANCC;CD247;RANBP9;NUP133
+12,Cell Morphogenesis Involved In Neuron Differentiation (GO:0048667),4,0.007547333,NRCAM;SHTN1;MAP1S;FGFR2
+12,Axon Development (GO:0061564),4,0.004310094,NRCAM;SHTN1;MAP1S;FGFR2
+12,Translesion Synthesis (GO:0019985),4,0.000122633,VCP;ZBTB1;TNFSF13B;POLD3
+12,T Cell Receptor Signaling Pathway (GO:0050852),4,0.009638798,MAP3K7;CD247;FCHO1;NFKBIZ
+12,Protein Complex Oligomerization (GO:0051259),4,0.002169434,ZBTB1;KCNC1;HOMER1;LRRC8C
+12,Nuclear Transport (GO:0051169),3,0.0029169,NUP133;RANBP2;NUP205
+12,Postreplication Repair (GO:0006301),3,0.001519767,VCP;ZBTB1;TNFSF13B
+12,Plasma Membrane Organization (GO:0007009),3,0.004899152,FLOT1;SNX18;ABCA7
+12,Protein Tetramerization (GO:0051262),3,0.004899152,KCNC1;HOMER1;GLS
+12,Nucleocytoplasmic Transport (GO:0006913),3,0.004899152,NUP133;RANBP2;NUP205
+12,Fc Receptor Signaling Pathway (GO:0038093),3,0.0029169,MAP3K7;CD247;MAPK9
+12,Positive Regulation Of Protein Exit From Endoplasmic Reticulum (GO:0070863),2,0.003031062,TMEM30A;SAR1B
+12,Positive Regulation Of Phospholipid Transport (GO:2001140),2,0.003031062,ABCA7;TMEM30A
+12,Cellular Response To Potassium Ion (GO:0035865),2,0.003031062,SLC12A2;CRHBP
+12,Regulation Of Telomere Maintenance In Response To DNA Damage (GO:1904505),2,0.003031062,UCHL5;RTEL1
+12,Regulation Of Protein Exit From Endoplasmic Reticulum (GO:0070861),2,0.003031062,TMEM30A;SAR1B
+12,Skeletal System Morphogenesis (GO:0048705),2,0.008763031,RFLNA;FGFR2
+12,Digestive Tract Morphogenesis (GO:0048546),2,0.008763031,BBS7;FGFR2
+12,Phosphatidylinositol-3-Phosphate Biosynthetic Process (GO:0036092),2,0.008763031,PIK3C2A;PIK3C3
+12,Regulation Of Establishment Of Cell Polarity (GO:2000114),2,0.008763031,SHTN1;RAP1B
+12,Regulation Of Establishment Or Maintenance Of Cell Polarity (GO:0032878),2,0.008763031,SHTN1;RAP1B
+12,Response To Potassium Ion (GO:0035864),2,0.003031062,SLC12A2;CRHBP
+13,Cilium Assembly (GO:0060271),9,0.002190019,CFAP70;TTC26;TXNDC15;WDR35;RPGRIP1L;AVIL;BBS4;CEP41;IFT122
+13,Cilium Organization (GO:0044782),8,0.005173075,CFAP70;TTC26;TXNDC15;WDR35;AVIL;BBS4;CEP41;IFT122
+13,Protein Localization To Cilium (GO:0061512),4,0.003390504,WDR35;BBS4;TTC26;IFT122
+13,Learning (GO:0007612),3,0.009364784,SLC8A3;SHANK3;SYT11
+13,Plasma Membrane Repair (GO:0001778),2,0.004801109,CHMP4A;SYT11
+13,Phospholipid Catabolic Process (GO:0009395),2,0.004801109,PLA2G4C;GPCPD1
+14,RNA Processing (GO:0006396),7,0.000116584,TARDBP;EXOSC3;SRSF2;DHX15;HNRNPA0;CPSF6;RBM4
+14,Chromatin Organization (GO:0006325),6,0.008515785,SUDS3;SMARCC2;SMARCA1;NAP1L1;CHD1;L3MBTL1
+14,Nucleosome Organization (GO:0034728),4,0.000307212,NAP1L1;CHD1;CHD2;SMARCC2
+14,DNA Replication (GO:0006260),4,0.00186858,NAP1L1;MCM9;RFC3;WRN
+14,mRNA Metabolic Process (GO:0016071),4,0.002599629,DHX15;CPSF6;HNRNPA0;SRSF2
+14,Carboxylic Acid Transport (GO:0046942),3,0.007378594,SLC38A2;SLC17A5;SLC13A3
+14,B Cell Activation Involved In Immune Response (GO:0002312),2,0.00667646,EXOSC3;MSH6
+14,Somatic Recombination Of Immunoglobulin Genes Involved In Immune Response (GO:0002204),2,0.00667646,EXOSC3;MSH6
