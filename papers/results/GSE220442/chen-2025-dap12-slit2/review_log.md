@@ -156,3 +156,16 @@ The repository covers arm M only, up to cell-type annotation. There is no code f
 
 - Whether the agent under test is to be given the per-spot AT8+ annotation (and the level and noise labels) from the generating study's website. Without it, 9 of the 19 GSE220442 rows (P2, P3, P19, R1–R5, C1, C2) are unscorable and the ground-truth reviewer's verdict stays Insufficient.
 - Whether the Nasu–Hakola sentence should go back into background section 7. It was removed because paper.md first cites it in the Results, not the Introduction; the sentence there introduces the oligodendrocyte analysis, so `boundary.md` would also permit keeping it.
+
+## Paper-versus-code annotation (2026-11-11)
+
+Every place where the paper and the authors' repository disagree is now tagged `[paper≠code]` in ground_truth.md section A, carries a "Paper vs code" line in its section B block, and is tagged in the rubric Item cell with both sides stated in the Expected cell. Points, row ids and step numbers are unchanged. The superseded "Discrepancy" lines of steps 8, 12 and 13 were folded into the new lines rather than kept twice.
+
+- Step 0 (rubric R6): sample set; paper twelve mice in four genotypes, code nine in three (no Dap12−/− tau−); figures follow the paper. Step 0 has no row; R6 (nuclei yield) carries it.
+- Step 8 (rubric T4): ambient RNA; paper CellBender then SoupX, code SoupX only; figures appear to follow the paper.
+- Step 9 (rubric P7): QC; code adds UMI < 20,000 and `min.features` = 200; figures inferred to follow the code.
+- Step 12 (rubric T6, P11): integration; absent from the methods, code runs Seurat anchor integration (dims 1:30, within then across genotypes); figures follow the code.
+- Step 13 (rubric T7): embedding; paper t-SNE, code UMAP; figures follow the code. Also PCA features (paper all genes, code integrated variable features); no row scores this, figures undeterminable.
+- Step 14 (rubric P12): code drops cluster 5 ("unknown, mixed"); figures undeterminable. Also marker-test settings (code only); no row scores these, T8 unaffected because both sides use MAST.
+
+Not tagged: the pseudobulk item (step 17) is paper text against the paper's own supplementary tables, with no code, so it is a within-paper inconsistency and is left as it was. No code exists for arm H, so no GSE220442 row is affected.

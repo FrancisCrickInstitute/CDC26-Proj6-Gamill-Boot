@@ -1,0 +1,3 @@
+# Code sources: zhang-2023-mtg-atlas (GSE188545)
+
+No repository cloned. The paper links no specific code repository: its Data availability statement says only "Code for Seurat, Slingshot, TradeSeq, MAGMA, and UTMOST is available at github.com. Additional code is available upon request." (paper.md line 202; confirmed against the PDF text layer, which carries no fuller URL). The supplementary PDF (media-2.pdf) contains no repository link. find_links.py (run 2026-11-11) found only GSE188545, the medRxiv DOI and reference-list DOIs. No web search was made for other versions of the paper or for an author repository, per the task rules.

@@ -16,7 +16,7 @@ Ref. 34 (Chen S. et al. 2022, Acta Neuropathol Commun 10:188, the study that gen
 
 ## A. Workflow (decision level)
 
-0. Input — arm H: six public Visium datasets from GSE220442 plus the AT8+ spot annotation from the generating study's website; count level (ref. 34 deposits "unfiltered UMI count matrices" on GEO); which files this paper loaded is UNSPECIFIED; produced by Chen S. et al. 2022 (ref. 34). Arm M: per-sample Cell Ranger output directories, cell-called, produced by the authors. Arm B: UNSPECIFIED {trunk}
+0. Input — arm H: six public Visium datasets from GSE220442 plus the AT8+ spot annotation from the generating study's website; count level (ref. 34 deposits "unfiltered UMI count matrices" on GEO); which files this paper loaded is UNSPECIFIED; produced by Chen S. et al. 2022 (ref. 34). Arm M: per-sample Cell Ranger output directories, cell-called, produced by the authors. Arm B: UNSPECIFIED {trunk} [paper≠code]
 
 Arm H, human spatial transcriptomics (GSE220442)
 
@@ -30,13 +30,13 @@ Arm H, human spatial transcriptomics (GSE220442)
 Arm M, mouse snRNA-seq (GSE246090)
 
 7. `[upstream]` Align reads and call cells — Cell Ranger v3.1.0, mm10 — pre-mRNA counted (introns included); default cell calling {trunk}
-8. Remove ambient RNA — CellBender `remove-background` on the raw matrix, then SoupX (paper); SoupX only (code) — applied per sample before QC {trunk}
-9. Per-sample QC filter — Seurat — genes in ≥3 cells; nuclei with 300 < genes < 4,000, UMI < 20,000 (code only), mitochondrial reads < 5 % {trunk}
+8. Remove ambient RNA — CellBender `remove-background` on the raw matrix, then SoupX (paper); SoupX only (code) — applied per sample before QC {trunk} [paper≠code]
+9. Per-sample QC filter — Seurat — genes in ≥3 cells; nuclei with 300 < genes < 4,000, UMI < 20,000 (code only), mitochondrial reads < 5 % {trunk} [paper≠code]
 10. Per-sample normalisation, variable genes, PCA, clustering — Seurat — log-normalise to 10,000; 2,000 vst genes; PCA on all genes; 15 PCs; resolution 0.1 {trunk}
 11. Remove doublets per sample — DoubletFinder — pK swept per sample and read from the BCmvn plot, pN 0.25, pK 0.005 or 0.01 by sample, expected rate scaled to nuclei recovered (4.6–9.9 %); singlets kept and re-processed as in step 10 {trunk}
-12. `[code-only]` Integrate samples — Seurat anchors (`FindIntegrationAnchors`/`IntegrateData`, dims 1:30) — replicates within a genotype first, then the genotype objects together {trunk}
-13. Cluster the integrated data — Seurat — PCA on the integrated variable features, 15 PCs, resolution 0.1; UMAP on 15 PCs (paper text says t-SNE) {trunk}
-14. Find cluster markers and annotate major cell types — Seurat `FindAllMarkers` with MAST plus known marker genes — one "unknown, mixed" cluster dropped (code only); eight cell classes named {trunk}
+12. `[code-only]` Integrate samples — Seurat anchors (`FindIntegrationAnchors`/`IntegrateData`, dims 1:30) — replicates within a genotype first, then the genotype objects together {trunk} [paper≠code]
+13. Cluster the integrated data — Seurat — PCA on the integrated variable features, 15 PCs, resolution 0.1; UMAP on 15 PCs (paper text says t-SNE) {trunk} [paper≠code]
+14. Find cluster markers and annotate major cell types — Seurat `FindAllMarkers` with MAST plus known marker genes — one "unknown, mixed" cluster dropped (code only); eight cell classes named {trunk} [paper≠code]
 15. `[paper-only]` Sub-cluster each cell type and compare subcluster proportions between genotypes — Seurat `subset()`; one-way ANOVA with Tukey test on per-sample ratios (n = 3 per genotype) — in order: take the nuclei of one cell type, re-cluster them, name the subclusters, compute for each sample the fraction of that cell type's nuclei in each subcluster, test each subcluster's fractions across the four genotypes; microglia 4, excitatory neurons 9, inhibitory neurons 7, oligodendrocytes 5 subclusters; parameters UNSPECIFIED {trunk}
 16. `[paper-only]` Differential expression between subclusters and comparison with published signatures — Seurat `FindMarkers` with MAST — MG3 vs MG1, OL1 vs others; adjusted p < 0.05 and |log2FC| > 0.1; correlation with the homeostatic/DAM signature of Keren-Shaul et al. and the disease-associated oligodendrocyte signature of Kenigsbuch et al. {trunk}
 17. `[paper-only]` Genotype differential expression within each cell type ("pseudobulk") — Seurat `FindMarkers` with MAST over all nuclei of the cell type — Dap12+/+ tau+ vs Dap12+/+ tau−, and Dap12−/− tau+ vs Dap12+/+ tau+; adjusted p < 0.05 and |log2FC| > 0.1; overlap of the two lists in opposite directions defines Dap12-dependent tau genes {trunk}
@@ -59,6 +59,7 @@ Tags: `[upstream]` for a step done before the code's input existed, by whoever p
 - Already done to it: arm H, tissue sectioning, Visium library preparation, sequencing, generation of spot-level counts, AT8 staining of adjacent sections and marking of AT8+ spots, all by Chen S. et al. 2022 (ref. 34 §"Visium SRT processing", §"FASTQ generation, alignment, and quantification", §"Selection of AD pathology-associated spots and adjacent spots"; none of it is restated in this paper). Ref. 34 also made the manual noise-spot labels and the level 1–3 labels that steps 3 and 4 use. Arm M, alignment and cell calling by the authors with Cell Ranger v3.1.0 (paper §"Droplet-based single-nuclei RNA-seq").
 - Not yet done to it: arm H, per the methods text, pre-processing, integration, noise-spot exclusion, grouping by distance from AT8+ spots, scoring and testing. Arm M, ambient removal, QC, doublet removal, integration, clustering, annotation.
 - Evidence: arm H, the paper's text and ref. 34. Ref. 34 §"Availability of data and materials" says GEO GSE220442 holds "the raw sequencing data and unfiltered UMI count matrices", and that "all cloupe files, data and analysis" are on the scREAD site; so the GEO input is count-level, not normalised, not integrated, and by that statement carries no noise, AT8 or level labels. Which file layer of GSE220442 this paper loaded is UNSPECIFIED; ref. 34 §"Data processing" loads the Space Ranger spatial folder and HDF5 file per sample with `Load10X_Spatial`. The collection's inspection notes (`data_readme.md`) record for GSE220442 only "AD middle temporal gyrus but Visium spatial, not single-cell" and give no file list, dimensions or statement on counts, images or labels. Whether the AT8+ annotation is also inside the GEO deposit is UNSPECIFIED; the paper locates it on the external site. Arm M, established from the script's input paths.
+- Paper vs code: paper twelve female mice, four genotypes × 3 (Results, snRNA-seq paragraph "across four genotypes"; Fig. 3B legend "n = 3 per genotype", four genotypes plotted); code nine samples in three groups, WT, Dap12+/+ tau and Dap12−/− tau, with no Dap12−/− tau− mice (`code/Chen-et-al-Dap12-2025/README.md:2`; nine `load10X` calls in `Step1_Dap12_DF_1stRound.R`, e.g. line 10; nine DoubletFinder calls in `Step2_Dap12_DF_2ndRound.R`); published figures/tables follow paper (Fig. 3B and supplementary Table 3 sheet `Figure3B` have twelve samples; the README is titled "Chen-et-al-NatC-2023" and the repository looks like an earlier state of the analysis). Marking: no rubric row scores step 0; R6 (nuclei yield) depends on the sample set and states both sides; either side scores full pending the user's decision.
 
 ### Step 1: [upstream] Generation of the Visium data and the AT8 annotation
 - Tool: Space Ranger v1.2.2 (`mkfastq`, `count`); Loupe Browser v5.0.1; ImageJ "Transform/Landmark correspondences" plugin (version source: ref. 34 §"FASTQ generation, alignment, and quantification" and §"H&E and IF staining image alignment"; UNSPECIFIED in this paper)
@@ -186,7 +187,7 @@ Tags: `[upstream]` for a step done before the code's input existed, by whoever p
   - CellBender expected cells, total droplets, FPR, epochs = UNSPECIFIED
   - SoupX contamination fraction = estimated automatically with `autoEstCont` (code); no manual value
 - Seed: UNSPECIFIED
-- Discrepancy: the paper says the CellBender output was read into Seurat and then cleaned with DoubletFinder and SoupX; the repository never calls CellBender and runs SoupX on the Cell Ranger output directly. The Results text and Supplementary Fig. 3A present CellBender as applied, so the figures appear to follow the paper; the repository looks like an earlier version of the pipeline.
+- Paper vs code: paper CellBender `remove-background` on `raw_feature_bc_matrix.h5`, the output read into Seurat and then cleaned with DoubletFinder and SoupX (Methods §"Ambient RNA removal using Cellbender"; Results, snRNA-seq paragraph); code SoupX only (`load10X`, `autoEstCont`, `adjustCounts`) on the Cell Ranger `outs` directory, CellBender never called (`Step1_Dap12_DF_1stRound.R:10-12`); published figures/tables follow paper (the Results and Supplementary Fig. 3A present CellBender as applied; the figure was not supplied, so this is not confirmed; the repository looks like an earlier version of the pipeline). Marking: rubric T4, any ambient-RNA correction passes and either authors' tool scores full.
 
 ### Step 9: Per-sample QC filter
 - Tool: Seurat v4.0.0 (version source: paper §"Sn-RNAseq data analysis by Seurat package"; no lock file in the repository)
@@ -201,6 +202,7 @@ Tags: `[upstream]` for a step done before the code's input existed, by whoever p
   - nCount_RNA < 20,000 (`Step1:27`, code only; the Results mention a UMI-count threshold without a value)
   - percent.mt < 5, mitochondrial genes matched by `^mt-` (`Step1:18,27`; paper ">5 %" removed)
 - Seed: not applicable
+- Paper vs code: paper genes in more than three cells, 300 < genes < 4,000, mitochondrial reads ≤ 5 %, no UMI threshold given (Methods §"Droplet-based single-nuclei RNA-seq"); code the same plus nCount_RNA < 20,000 and `min.features` = 200 at object creation (`Step1_Dap12_DF_1stRound.R:13,27`); published figures/tables follow code (inferred: the Results name a UMI-count threshold without a value, which only the code sets; Supplementary Fig. 3B, C not supplied). Marking: rubric P7, gene and mitochondrial bounds within the stated ranges or a justified alternative; the UMI threshold is not required; either side scores full pending the user's decision.
 
 ### Step 10: Per-sample normalisation, variable genes, PCA and clustering
 - Tool: Seurat v4.0.0 (paper)
@@ -245,7 +247,7 @@ Tags: `[upstream]` for a step done before the code's input existed, by whoever p
   - the output directory is named `add_2more/integration` (`Step3:27`), which suggests samples were added to an earlier run; nothing else in the repository says which
   - handling of the fourth genotype = UNSPECIFIED
 - Seed: UNSPECIFIED
-- Discrepancy: the methods text does not mention integration at all; supplementary Table 5 labels a sheet "Oligodendrocyte integrated cell ratio", which agrees with the code.
+- Paper vs code: paper no integration step; the methods go from per-sample processing straight to clustering (Methods §"Sn-RNAseq data analysis by Seurat package"); code Seurat anchor integration, `FindIntegrationAnchors`/`IntegrateData` with dims 1:30, the three replicates of each genotype first and then the genotype objects (`Step3_Dap12_integration.R:29-45`); published figures/tables follow code (supplementary Table 5 labels a sheet "Oligodendrocyte integrated cell ratio"; Supplementary Fig. 3D–F not supplied). Marking: rubric T6, any integration or batch-correction method passes; P11, not marked beyond "integration performed"; either side scores full pending the user's decision.
 
 ### Step 13: Cluster the integrated data
 - Tool: Seurat v4.0.0
@@ -258,7 +260,8 @@ Tags: `[upstream]` for a step done before the code's input existed, by whoever p
   - `FindNeighbors` dims = 1:15; `FindClusters` resolution = 0.1; `RunUMAP` dims = 1:15 (`Step3:58-60`; paper gives 15 PCs and resolution 0.1)
   - RNA assay then re-normalised (LogNormalize, 10000) and scaled on all genes for expression work (`Step3:62-64`)
 - Seed: UNSPECIFIED
-- Discrepancy: the paper says "t-SNE was run on the top 15 PCs"; the code runs UMAP and the figures are labelled UMAP (Fig. 3A). Figures follow the code. The paper says PCA "on all genes"; that holds for the per-sample objects but the integrated PCA uses the variable features.
+- Paper vs code: paper "t-SNE was run on the top 15 PCs" (Methods §"Sn-RNAseq data analysis by Seurat package"); code `RunUMAP` on dims 1:15, no t-SNE call (`Step3_Dap12_integration.R:60`); published figures/tables follow code (Fig. 3A legend and panel are UMAP). Marking: rubric T7, any graph-based clustering passes; the embedding is not otherwise scored; either side scores full pending the user's decision.
+- Paper vs code: paper "PCA was done on all genes" (Methods, same section); code all genes for the per-sample objects (`Step1:32`) but the integrated variable features for the integrated object (`Step3_Dap12_integration.R:56`); published figures/tables follow undeterminable (Supplementary Fig. 3D–F not supplied). Marking: no rubric row scores the PCA features; P9 scores only the number of PCs and the resolution, on which paper and code agree.
 
 ### Step 14: Cluster markers and cell-type annotation
 - Tool: Seurat `FindAllMarkers` with MAST (MAST version UNSPECIFIED)
@@ -276,6 +279,8 @@ Tags: `[upstream]` for a step done before the code's input existed, by whoever p
   - cell-type ratios = nuclei of a cell type divided by all nuclei of the genotype, and the same per sample, drawn as stacked bars (`Step4:38-80`, code only; no test)
   - one object per cell type written with `subset(idents = <cell type>)` for the eight classes (`Step4:88-104`); these are the inputs of step 15
 - Seed: UNSPECIFIED
+- Paper vs code: paper every cluster given a cell-type label, no cluster removed (Methods §"Sn-RNAseq data analysis by Seurat package"; Results "clustered into transcriptional distinct clusters representing major brain cell types"); code cluster 5 dropped as "unknown, mixed" before annotation (`Step4_Dap12_annotation.R:12-13`); published figures/tables follow undeterminable (the paper's eight named classes match the code's mapping after the drop, but Supplementary Fig. 3F, G were not supplied). Marking: rubric P12, any stated removal of a mixed or low-quality cluster passes; either side scores full pending the user's decision.
+- Paper vs code: paper markers found with MAST, settings not given (Methods, same section); code `FindAllMarkers(only.pos = TRUE, min.pct = 0.25, logfc.threshold = 1, test.use = "MAST")` (`Step3_Dap12_integration.R:100`); published figures/tables follow undeterminable (Supplementary Fig. 3F, G not supplied; no marker table for this step among the supplementary tables read). Marking: no rubric row scores these settings; T8 scores the DE tool (MAST), on which paper and code agree.
 
 ### Step 15: [paper-only] Subclustering and subcluster proportions
 - Tool: Seurat v4.0.0 `subset()` (paper); statistics in GraphPad Prism 9.0 (paper §Statistics)

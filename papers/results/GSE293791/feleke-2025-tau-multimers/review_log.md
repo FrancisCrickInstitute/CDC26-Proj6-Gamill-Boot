@@ -238,6 +238,18 @@ Inconsistencies inside the paper and its tables (not paper versus code, but a ma
 - Supplementary Table 5 coefficients range from −162 to +106, which are not plausible log2 fold changes.
 - Supplementary Table 4a: the "total" and "ratio" rows for Intermediate (12,452 nuclei) and Double-Positive (19,630) are not the sums of the donor rows printed above them (16,035 and 16,047). In every cell-type column the printed totals equal the sums with PDC7 and PDC59 exchanged between the two groups. Supplementary Table 1b and the classification rule (AT8 particles: PDC7 = 1, PDC59 = 6) put PDC7 in Intermediate and PDC59 in Double-Positive. Whether steps 11 to 17 used the Table 1b grouping or the exchanged one is unknown; the user may want to decide which the marker should follow. Background section 3 follows Table 1b. Ground truth R1 and R4 and rubric R1 and R4 give both versions.
 
+## Paper-versus-code annotation (2026-11-11)
+
+Requested by the user: every place where the paper and the authors' code disagree is noted in both the rubric and the ground truth. Ground-truth steps are tagged `[paper≠code]` in section A (placed before `{trunk}` so each line still ends with its path tag), with a "Paper vs code" line in each step's section B block; rubric rows are tagged in the Item cell, with the Expected cell restated as "Paper / Code / Figures follow". No points, row ids or step numbers changed.
+
+- Step 1, rubric P1: reference annotation, Ensembl 93 (Methods) against a custom `premrna_ens99` reference (`Mapping_Count_Generation.R:24`); figures follow undeterminable.
+- Step 1, rubric P1: Cell Ranger `--expect-cells 10000` exists only in the code; immaterial because the raw matrix is carried forward.
+- Step 11, rubric P13: DEG fold-change threshold, log2(1.5) (Methods, Fig. 7 legend) against "log fold change > 0.25" (`code/tauPLA/README.md:31`); figures follow the paper.
+- Step 16, rubric P16: AD GWAS and SNP-to-gene mapping, Jansen 2019 with dbSNP build 147 (Methods) against `SavageJansen_2018.sumstats.gz` and `make_annot.py` (`code/VPA/Codes/LDSC_ANALYSIS.R:7–12,40`, another study's script); figures follow the paper for the GWAS.
+- Step 16, rubric P17: gene window and reference files, none stated (Methods) against 100 kb, 1000 Genomes Phase 3 EUR and `weights_hm3_no_hla` (`LDSC_ANALYSIS.R:10,11,25,41`); figures follow undeterminable.
+
+Not tagged: discrepancy items 5 (no code for steps 3 to 15 and 17; an absence, not a disagreement) and 6 (the script is a job template), and the CellBender `--cuda` flag (code-only, no effect on results). Scoring rules: "Either side scores full pending the user's decision" added to the Tolerance cells of P1, P13 and P16; P17's rule already accepts any stated choice. In the step 1, 11 and 16 blocks the old Discrepancy lines were replaced by the Paper vs code lines, with their remaining content kept as "Discrepancy (other)" lines. Possible further disagreement left for the user: the README describes the differential expression as "tau-seeded and control nuclei" (`code/tauPLA/README.md:28`), whereas the paper runs three pairwise group comparisons; this is a prose summary rather than a parameter and was not in the discrepancy list, so it is not tagged.
+
 ## Judgement calls made at authoring
 
 - Step 17 (astrocyte pseudotime) is classed as trunk although its only display is Supplementary Fig. 10, because it has its own Methods and Results subsections and a sentence in the abstract. Under the strict figure rule it would be `branch(Supplementary Fig. 10)`; the rubric notes say which rows that would move (T12, P19, R11, C4).

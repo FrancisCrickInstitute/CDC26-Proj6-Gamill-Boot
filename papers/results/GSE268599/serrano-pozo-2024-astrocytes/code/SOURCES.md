@@ -1,0 +1,3 @@
+# Code sources
+
+- https://github.com/mindds/ad-progression-study — commit c21eecdc4a6d871955c42d7d8fe51304bf46a116 (tag `ADProgression`, 13 Aug 2024). The paper cites the repository and a Zenodo DOI (10.5281/zenodo.13315411) but names no tag or commit; the `ADProgression` tag is the release closest in date to the Zenodo deposit (the Zenodo record itself was not fetched), so it was checked out. Default-branch HEAD on 2026-11-11 is bd7edaa35c0fe60d0e986daa67c927e2d7a69898 (Mar 2025), which differs from the tag only in README.md. Clone options: `git clone --depth 1`, then `git fetch --depth 50 origin tag ADProgression tag Pre-release` and `git checkout ADProgression`. Repository size about 29 MB, so no partial clone was needed. Nothing was executed.

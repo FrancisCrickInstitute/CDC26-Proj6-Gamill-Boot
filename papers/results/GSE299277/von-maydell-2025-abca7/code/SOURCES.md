@@ -1,0 +1,7 @@
+# Code sources
+
+- https://github.com/djunamay/ABCA7lof2 — checked out at e30884dfae1be79dfaa0592dd33ff2a704600010 (default branch `main` HEAD on 2026-11-11; commit dated 2025-09-09). Not pinned by a tag or commit in the paper: the paper cites the GitHub repository and a Zenodo deposit (https://doi.org/10.5281/zenodo.15722817). The repository's only tag, `version-1` (880445e9713384a34067001ce3910e86b4944f61, 2025-06-23), is probably the release Zenodo archived, but this could not be confirmed because zenodo.org was refused by the egress proxy. `git diff version-1 HEAD` shows no change to any code under `analyses/bulkRNAseq/` except one README line; under `analyses/snRNAseq_*` there are only README, notebook-header and comment changes. The `envs/` package lists exist only after the tag. Clone options: `git clone --filter=blob:limit=1m` (partial clone: blobs over 1 MB, mainly images and data, are not fetched). Nothing from the clone was executed.
+- Zenodo 10.5281/zenodo.15722817 (the paper's code archive): not downloaded, because zenodo.org is blocked by the session's egress policy.
+- Third-party tools named in the Methods (Harmony, METIS) were not cloned, because they are not the authors' analysis code.
+
+Delivery note (2026-11-11): ABCA7lof2.zip omits git history and the rendered figure PDFs under paper/ (main.pdf and paper/extended_plots/*.pdf, about 190 MB); everything else in the repository at the commit above is included.

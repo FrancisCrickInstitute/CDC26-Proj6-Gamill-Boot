@@ -1,0 +1,5 @@
+# Code sources
+
+- https://github.com/LieberInstitute/LFF_spatial_ERC — commit 8d898bc775eb174b816abed214c40445ef9fa466 (branch `devel`, committed 2026-11-10) — default-branch HEAD on 2026-11-11; the paper did not pin a commit (it cites a Zenodo archive, ref 96, without a version or DOI in the text) — clone options: `git clone --depth 1 --filter=blob:limit=1m --no-checkout`, then a non-cone sparse checkout of `/README.md`, `/code/**/*.{R,sh,py,md}` and nine small sample-metadata CSVs under `processed-data/` (sample info, ancestry, pathology, droplet-QC summary, cluster-info tables). Plots, logs, `.rds`/`.Rdata` objects and other processed data were not checked out. A full unfiltered clone timed out (the repository tracks about 23,000 files, mostly plots and logs).
+
+Note: HEAD postdates the preprint (posted 2025-11-20). Some neuron subcluster labels in the code (`28_subcluster_update_sce.R` reads `cell_type_anno_preprint` and renames neurons) differ from the labels used in the preprint and its supplementary tables. The preprint-era commit could not be identified from a depth-1 clone.
