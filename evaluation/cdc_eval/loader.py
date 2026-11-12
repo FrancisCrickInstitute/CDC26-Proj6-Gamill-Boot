@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 from typing import Any
 
 from cdc_eval.graders import load_case_graders, lookup
-from cdc_eval.model import SOURCE_TYPES, Case, HarnessError, Source, Suite, Variant
+from cdc_eval.model import SOURCE_TYPES, Case, FetchItem, HarnessError, Source, Suite, Variant
 
 BASELINE = "baseline"
 NOT_INHERITED = ("id", "extra_prompt")
@@ -27,6 +28,8 @@ VARIANT_FIELDS = {
 }
 # Ids become directory names under the job directory.
 SLUG = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9._-]*")
+# rsync hands the remote path to a shell on the cluster, so it may hold nothing a shell would expand or split.
+REMOTE_PATH = re.compile(r"/[A-Za-z0-9_@%+=:,./-]+")
 
 
 def _read_json(path: Path) -> Any:
@@ -58,9 +61,31 @@ def _source(raw: Any, case_dir: Path, variant_id: str) -> Source:
     if not isinstance(raw.get("path"), str) or not raw["path"]:
         raise HarnessError(f"{where}: a {raw['type']} source needs a path string")
     path = (case_dir / raw["path"]).resolve()
-    if not path.exists():
+    fetch = _fetch_items(raw.get("fetch", []), path, where)
+    # A source that is fetched may not exist until `cdc-eval fetch` has run.
+    if not fetch and not path.exists():
         raise HarnessError(f"{where}: source path {path} does not exist")
-    return Source(raw["type"], path)
+    return Source(raw["type"], path, fetch)
+
+
+def _fetch_item(raw: Any, path: Path, where: str) -> FetchItem:
+    if not isinstance(raw, dict) or not all(isinstance(raw.get(key), str) for key in ("remote", "to")):
+        raise HarnessError(f"{where}: each fetch entry needs a remote and a to path string")
+    remote, to = raw["remote"], raw["to"]
+    if not REMOTE_PATH.fullmatch(remote) or ".." in remote.split("/"):
+        raise HarnessError(
+            f"{where}: fetch remote {remote!r} must be an absolute path of plain characters with no '..'"
+        )
+    local = (path / to).resolve()
+    if local == path or not local.is_relative_to(path):
+        raise HarnessError(f"{where}: fetch to {to!r} must be a relative path inside the source path {path}")
+    return FetchItem(remote, to)
+
+
+def _fetch_items(raw: Any, path: Path, where: str) -> tuple[FetchItem, ...]:
+    if not isinstance(raw, list):
+        raise HarnessError(f"{where}: source.fetch must be a list")
+    return tuple(_fetch_item(item, path, where) for item in raw)
 
 
 def _grader_names(raw: Any, where: str) -> tuple[str, ...]:
@@ -130,11 +155,24 @@ def _case(case_dir: Path, suite_dir: Path) -> Case:
     return Case(case_dir.name, case_dir, task.read_text(), variants)
 
 
+def _nemo_helper(config: dict, suite_dir: Path) -> Path | None:
+    # The helper's location differs by machine, so the environment overrides the suite file.
+    raw = os.environ.get("NEMO_SSH_HELPER") or config.get("nemo_helper")
+    if raw is None:
+        return None
+    if not isinstance(raw, str):
+        raise HarnessError(f"{suite_dir / 'suite.json'}: nemo_helper must be a path string")
+    return (suite_dir / raw).resolve()
+
+
 def load_suite(suite_dir: Path) -> Suite:
     suite_dir = suite_dir.resolve()
     config = _read_json(suite_dir / "suite.json")
     if not isinstance(config, dict):
         raise HarnessError(f"{suite_dir / 'suite.json'} must be an object")
+    nemo_host = config.get("nemo_host", "nemo")
+    if not isinstance(nemo_host, str) or not SLUG.fullmatch(nemo_host):
+        raise HarnessError(f"{suite_dir / 'suite.json'}: nemo_host must be an SSH host alias")
     cases_dir = suite_dir / "cases"
     case_dirs = sorted(p for p in cases_dir.iterdir() if p.is_dir()) if cases_dir.is_dir() else []
     if not case_dirs:
@@ -144,4 +182,6 @@ def load_suite(suite_dir: Path) -> Suite:
         dir=suite_dir,
         nemo_allowed_roots=tuple(config.get("nemo_allowed_roots", ())),
         cases=tuple(_case(case_dir, suite_dir) for case_dir in case_dirs),
+        nemo_helper=_nemo_helper(config, suite_dir),
+        nemo_host=nemo_host,
     )

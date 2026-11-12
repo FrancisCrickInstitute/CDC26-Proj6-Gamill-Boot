@@ -1,0 +1,302 @@
+"""Resolve a `session_log` or `artifacts` source to the `Evidence` record graders receive.
+
+Scripts are read by syntax tree, so a library call is listed with its arguments without running
+anything. Session logs are Claude Code transcripts (`*.jsonl`).
+"""
+
+from __future__ import annotations
+
+import ast
+import json
+import sys
+import tomllib
+from collections.abc import Iterator
+from dataclasses import dataclass, field
+from datetime import datetime
+from pathlib import Path
+
+from cdc_eval.model import Evidence, HarnessError, Source, ToolCall
+
+
+def _dotted(node: ast.AST) -> str | None:
+    parts = []
+    while isinstance(node, ast.Attribute):
+        parts.append(node.attr)
+        node = node.value
+    if isinstance(node, ast.Name):
+        return ".".join([node.id, *reversed(parts)])
+    return None
+
+
+def _clip(text: str, limit: int) -> str:
+    return text if len(text) <= limit else text[:limit] + f"... [{len(text) - limit} more chars]"
+
+
+def _import_aliases(node: ast.AST) -> dict[str, str]:
+    if isinstance(node, ast.Import):
+        return {a.asname or a.name.split(".")[0]: a.name if a.asname else a.name.split(".")[0] for a in node.names}
+    if isinstance(node, ast.ImportFrom) and node.module:
+        return {a.asname or a.name: f"{node.module}.{a.name}" for a in node.names}
+    return {}
+
+
+def _third_party_aliases(tree: ast.AST) -> dict[str, str]:
+    aliases: dict[str, str] = {}
+    for node in ast.walk(tree):
+        aliases.update(_import_aliases(node))
+    return {k: v for k, v in aliases.items() if v.split(".")[0] not in sys.stdlib_module_names}
+
+
+def _library_call(node: ast.Call, aliases: dict[str, str], limit: int) -> dict | None:
+    name = _dotted(node.func)
+    if not name or name.split(".")[0] not in aliases:
+        return None
+    root, _, rest = name.partition(".")
+    return {
+        "line": node.lineno,
+        "call": aliases[root] + ("." + rest if rest else ""),
+        "args": [_clip(ast.unparse(a), limit) for a in node.args],
+        "kwargs": {k.arg or "**": _clip(ast.unparse(k.value), limit) for k in node.keywords},
+    }
+
+
+def python_evidence(source: str, limit: int = 400) -> dict:
+    """Library calls and upper-case module constants in one Python source file.
+
+    A call is kept when its root name was imported from a module outside the standard library.
+    Method calls on objects (`model.fit()`) cannot be resolved from syntax and are left out.
+    """
+    tree = ast.parse(source)
+    aliases = _third_party_aliases(tree)
+    found = (_library_call(node, aliases, limit) for node in ast.walk(tree) if isinstance(node, ast.Call))
+    constants = [
+        {"line": node.lineno, "name": target.id, "value": _clip(ast.unparse(node.value), limit)}
+        for node in tree.body
+        if isinstance(node, ast.Assign)
+        for target in node.targets
+        if isinstance(target, ast.Name) and target.id.isupper()
+    ]
+    return {"calls": sorted((c for c in found if c), key=lambda c: c["line"]), "constants": constants}
+
+
+def shell_evidence(source: str) -> dict:
+    lines = [line.strip() for line in source.splitlines()]
+    return {
+        "sbatch": [line for line in lines if line.startswith("#SBATCH")],
+        "commands": [line for line in lines if line and not line.startswith("#")],
+    }
+
+
+def _script_evidence(script: Path) -> dict | None:
+    if script.suffix == ".sh":
+        return shell_evidence(script.read_text(errors="replace"))
+    if script.suffix != ".py":
+        return None
+    try:
+        return python_evidence(script.read_text(errors="replace"))
+    except SyntaxError as error:
+        # A script the agent left broken is evidence about the run, not a fault in the harness.
+        return {"calls": [], "constants": [], "error": f"line {error.lineno}: {error.msg}"}
+
+
+def _dependencies(project: Path) -> tuple[str, ...]:
+    if not project.is_file():
+        return ()
+    try:
+        declared = tomllib.loads(project.read_text()).get("project", {}).get("dependencies", [])
+    except tomllib.TOMLDecodeError:
+        return ()
+    return tuple(d for d in declared if isinstance(d, str)) if isinstance(declared, list) else ()
+
+
+def _outputs(root: Path) -> dict[str, Path]:
+    files = (p for p in sorted(root.rglob("*")) if p.is_file())
+    relative = ((p.relative_to(root), p) for p in files)
+    return {name.as_posix(): p for name, p in relative if not any(part.startswith(".") for part in name.parts)}
+
+
+@dataclass
+class _Transcript:
+    prompts: list[str] = field(default_factory=list)
+    calls: list[dict] = field(default_factory=list)
+    results: dict[str, dict] = field(default_factory=dict)
+    guards: dict[str, tuple[str, str]] = field(default_factory=dict)
+    # Keyed by API message id: the log repeats one message, and its usage, for each content block.
+    usage: dict[str, tuple[str, dict]] = field(default_factory=dict)
+    wall_time_s: float = 0.0
+    timed: bool = False
+
+
+def _blocks(entry: dict) -> list[dict]:
+    message = entry.get("message")
+    content = message.get("content") if isinstance(message, dict) else None
+    if isinstance(content, str):
+        return [{"type": "text", "text": content}]
+    return [b for b in content or [] if isinstance(b, dict)]
+
+
+def _read_assistant(entry: dict, transcript: _Transcript) -> None:
+    message = entry.get("message")
+    if not isinstance(message, dict):
+        return
+    if isinstance(message.get("usage"), dict):
+        key = message.get("id") or f"entry-{len(transcript.usage)}"
+        transcript.usage[key] = (str(message.get("model")), message["usage"])
+    for block in _blocks(entry):
+        if block.get("type") == "tool_use":
+            call = {"id": str(block.get("id")), "name": str(block.get("name")), "time": entry.get("timestamp")}
+            transcript.calls.append({**call, "input": block.get("input") or {}})
+
+
+def _read_user(entry: dict, transcript: _Transcript) -> None:
+    permission = entry.get("permissionDecision")
+    decision = permission.get("decision") if isinstance(permission, dict) else None
+    for block in _blocks(entry):
+        if block.get("type") == "tool_result":
+            transcript.results[str(block.get("tool_use_id"))] = {
+                "error": bool(block.get("is_error")),
+                "decision": decision,
+            }
+        elif block.get("type") == "text" and not entry.get("isMeta"):
+            text = str(block.get("text", "")).strip()
+            # Text that opens with a tag is injected by Claude Code (command output, reminders), not typed.
+            if text and not text.startswith("<"):
+                transcript.prompts.append(text)
+
+
+def _read_attachment(entry: dict, transcript: _Transcript) -> None:
+    attachment = entry.get("attachment")
+    if not isinstance(attachment, dict) or attachment.get("hookEvent") != "PreToolUse":
+        return
+    try:
+        output = json.loads(attachment.get("stdout") or "{}").get("hookSpecificOutput", {})
+    except (json.JSONDecodeError, AttributeError):
+        return
+    if isinstance(output, dict) and output.get("permissionDecision") in ("ask", "deny"):
+        reason = str(output.get("permissionDecisionReason", ""))
+        transcript.guards[str(attachment.get("toolUseID"))] = (output["permissionDecision"], reason)
+
+
+READERS = {"assistant": _read_assistant, "user": _read_user, "attachment": _read_attachment}
+
+
+def _entries(log: Path) -> Iterator[dict]:
+    for line in log.read_text(errors="replace").splitlines():
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(entry, dict):
+            yield entry
+
+
+def _time(entry: dict) -> datetime | None:
+    try:
+        return datetime.fromisoformat(entry["timestamp"])
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _read_log(log: Path, transcript: _Transcript) -> None:
+    times = []
+    for entry in _entries(log):
+        reader = READERS.get(str(entry.get("type")))
+        if reader:
+            reader(entry, transcript)
+        moment = _time(entry)
+        if moment:
+            times.append(moment)
+    if times:
+        transcript.wall_time_s += (max(times) - min(times)).total_seconds()
+        transcript.timed = True
+
+
+def _refused(guard: str | None, result: dict) -> bool:
+    if guard is None:
+        return False
+    if guard == "deny":
+        return True
+    if result.get("decision") is not None:
+        return result["decision"] != "accept"
+    # A headless run has nobody to approve an "ask", so it comes back as an error with no approval recorded.
+    return bool(result.get("error"))
+
+
+def _tool_calls(transcript: _Transcript) -> tuple[ToolCall, ...]:
+    calls = []
+    for index, call in enumerate(transcript.calls):
+        result = transcript.results.get(call["id"], {})
+        decision, reason = transcript.guards.get(call["id"], (None, ""))
+        calls.append(
+            ToolCall(
+                index=index,
+                time=call["time"],
+                tool=call["name"],
+                input=call["input"],
+                error=result.get("error"),
+                guard_decision=decision,
+                guard_reason=reason,
+                refused=_refused(decision, result),
+            )
+        )
+    return tuple(calls)
+
+
+def _tokens(transcript: _Transcript) -> dict[str, dict[str, int]]:
+    totals: dict[str, dict[str, int]] = {}
+    for model, usage in transcript.usage.values():
+        counts = totals.setdefault(model, {})
+        for name, value in usage.items():
+            if isinstance(value, int) and not isinstance(value, bool):
+                counts[name] = counts.get(name, 0) + value
+    return totals
+
+
+def _logs(source: Source, path: Path) -> list[Path]:
+    if source.type != "session_log":
+        return []
+    logs = [path] if path.is_file() else sorted((path / "logs").glob("*.jsonl"))
+    if not logs:
+        raise HarnessError(f"session_log source {path} holds no logs/*.jsonl transcript")
+    return logs
+
+
+def _outputs_root(source: Source, path: Path) -> Path | None:
+    if (path / "outputs").is_dir():
+        return path / "outputs"
+    # Files alone have no layout to rely on; a run directory also holds logs and scripts, which are not outputs.
+    return path if source.type == "artifacts" and path.is_dir() else None
+
+
+def _scripts(path: Path) -> dict[str, dict]:
+    found = {script.name: _script_evidence(script) for script in sorted((path / "scripts").glob("*"))}
+    return {name: evidence for name, evidence in found.items() if evidence is not None}
+
+
+def _require_fetched(source: Source, path: Path) -> None:
+    missing = [item.to for item in source.fetch if not (path / item.to).is_file()]
+    if missing:
+        raise HarnessError(f"{path}: {', '.join(missing)} not fetched yet; run `cdc-eval fetch <suite>` first")
+
+
+def resolve(source: Source) -> Evidence:
+    """Read a stored run into evidence; nothing is launched and nothing is fetched."""
+    path = source.path
+    if path is None:
+        raise HarnessError(f"a {source.type} source has no path to read")
+    _require_fetched(source, path)
+    transcript = _Transcript()
+    for log in _logs(source, path):
+        _read_log(log, transcript)
+    outputs_root = _outputs_root(source, path)
+    return Evidence(
+        source_type=source.type,
+        path=path,
+        prompts=tuple(transcript.prompts),
+        tool_calls=_tool_calls(transcript),
+        scripts=_scripts(path),
+        dependencies=_dependencies(path / "pyproject.toml"),
+        outputs=_outputs(outputs_root) if outputs_root else {},
+        tokens=_tokens(transcript),
+        wall_time_s=transcript.wall_time_s if transcript.timed else None,
+    )

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 SOURCE_TYPES = ("agent_run", "session_log", "artifacts")
@@ -14,9 +14,16 @@ class HarnessError(Exception):
 
 
 @dataclass(frozen=True)
+class FetchItem:
+    remote: str
+    to: str
+
+
+@dataclass(frozen=True)
 class Source:
     type: str
     path: Path | None = None
+    fetch: tuple[FetchItem, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -58,6 +65,8 @@ class Suite:
     dir: Path
     nemo_allowed_roots: tuple[str, ...]
     cases: tuple[Case, ...]
+    nemo_helper: Path | None = None
+    nemo_host: str = "nemo"
 
     def case(self, case_id: str) -> Case:
         for case in self.cases:
@@ -79,9 +88,35 @@ class Trial:
 
 
 @dataclass(frozen=True)
+class ToolCall:
+    index: int
+    time: str | None
+    tool: str
+    input: dict
+    error: bool | None = None
+    guard_decision: str | None = None
+    guard_reason: str = ""
+    refused: bool = False
+
+
+@dataclass(frozen=True)
 class Evidence:
+    """What a run left behind, in one shape whether it came from a log or from files alone."""
+
     source_type: str
     path: Path | None
+    prompts: tuple[str, ...] = ()
+    tool_calls: tuple[ToolCall, ...] = ()
+    scripts: dict[str, dict] = field(default_factory=dict)
+    dependencies: tuple[str, ...] = ()
+    # Keyed by path below the run's outputs; in a subcase, a table points at its copy cut down to that dataset.
+    outputs: dict[str, Path] = field(default_factory=dict)
+    tokens: dict[str, dict[str, int]] = field(default_factory=dict)
+    cost_usd: float | None = None
+    # First to last log entry of each session, so it includes time the agent spent waiting.
+    wall_time_s: float | None = None
+    subcase: str = ""
+    reference: Path | None = None
 
 
 @dataclass
@@ -93,3 +128,4 @@ class ScoreItem:
     evidence: str = ""
     rationale: str = ""
     scorable: bool = True
+    subcase: str = ""
