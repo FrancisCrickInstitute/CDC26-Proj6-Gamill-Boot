@@ -62,11 +62,17 @@ equivalent exists (and then as an optional, clearly marked alternative).
 
 ```bash
 # environment (conda/mamba); CellBender lives in its own env, see references/01_loading.md
-mamba env create -f SKILLS/skills_custom/scripts/environment.yml
+mamba env create -f "${CLAUDE_SKILL_DIR}/scripts/environment.yml"
 # config: copy the template, edit paths/keys/thresholds
-cp SKILLS/skills_custom/scripts/config_template.yaml config.yaml
+cp "${CLAUDE_SKILL_DIR}/scripts/config_template.yaml" config.yaml
 # sample sheet: one row per sample (dataset x library), see assets/sample_sheet_template.csv
 ```
+
+All `scripts/`, `references/` and `assets/` paths in this file are relative to this skill's
+directory (`${CLAUDE_SKILL_DIR}`), not to the user's working directory. Run the step scripts
+from the user's project as `python "${CLAUDE_SKILL_DIR}/scripts/0X_*.py" --config config.yaml`;
+relative paths inside `config.yaml` (e.g. `assets/markers_human_brain.csv`) are looked up in
+the working directory, then next to the config, then in the skill directory.
 
 Conventions used by all scripts (`scripts/0X_*.py --config config.yaml [--input] [--output]`):
 
