@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from cdc_eval.graders import load_case_graders, lookup
@@ -174,6 +174,28 @@ def _nemo_helper(config: dict, suite_dir: Path) -> Path | None:
     return (suite_dir / raw).resolve()
 
 
+def _allowed_paths(config: dict, suite_file: Path) -> tuple[str, ...]:
+    raw = config.get("nemo_allowed_paths", [])
+    if not isinstance(raw, list) or not all(isinstance(p, str) and p.startswith("/") for p in raw):
+        raise HarnessError(f"{suite_file}: nemo_allowed_paths must be a list of absolute cluster paths")
+    return tuple(raw)
+
+
+def _check_remotes(cases: tuple[Case, ...], allowed: tuple[str, ...], suite_file: Path) -> None:
+    roots = [PurePosixPath(path) for path in allowed]
+    for case in cases:
+        for variant in case.variants:
+            outside = [
+                i.remote
+                for i in variant.source.fetch
+                if not any(PurePosixPath(i.remote).is_relative_to(r) for r in roots)
+            ]
+            if outside:
+                raise HarnessError(
+                    f"{case.id}/{variant.id}: fetch remote {outside[0]} is outside nemo_allowed_paths in {suite_file}"
+                )
+
+
 def load_suite(suite_dir: Path) -> Suite:
     suite_dir = suite_dir.resolve()
     config = _read_json(suite_dir / "suite.json")
@@ -186,11 +208,14 @@ def load_suite(suite_dir: Path) -> Suite:
     case_dirs = sorted(p for p in cases_dir.iterdir() if p.is_dir()) if cases_dir.is_dir() else []
     if not case_dirs:
         raise HarnessError(f"no cases under {cases_dir}")
+    allowed = _allowed_paths(config, suite_dir / "suite.json")
+    cases = tuple(_case(case_dir, suite_dir) for case_dir in case_dirs)
+    _check_remotes(cases, allowed, suite_dir / "suite.json")
     return Suite(
         name=config.get("name", suite_dir.name),
         dir=suite_dir,
-        nemo_allowed_roots=tuple(config.get("nemo_allowed_roots", ())),
-        cases=tuple(_case(case_dir, suite_dir) for case_dir in case_dirs),
+        nemo_allowed_paths=allowed,
+        cases=cases,
         nemo_helper=_nemo_helper(config, suite_dir),
         nemo_host=nemo_host,
     )

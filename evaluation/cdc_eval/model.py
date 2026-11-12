@@ -63,7 +63,7 @@ class Case:
 class Suite:
     name: str
     dir: Path
-    nemo_allowed_roots: tuple[str, ...]
+    nemo_allowed_paths: tuple[str, ...]
     cases: tuple[Case, ...]
     nemo_helper: Path | None = None
     nemo_host: str = "nemo"

@@ -26,8 +26,8 @@ def cluster_file(tmp_path: Path) -> Path:
 
 def suite_with_fetch(tmp_path: Path, remote: str, to: str = "outputs/composition.csv", config: dict | None = None):
     suite = new_suite(tmp_path)
-    if config:
-        (suite / "suite.json").write_text(json.dumps({"name": "demo", **config}))
+    allowed = {"nemo_allowed_paths": [str(tmp_path / "cluster"), "/nemo/lab"]}
+    (suite / "suite.json").write_text(json.dumps({"name": "demo", **allowed, **(config or {})}))
     source = {"type": "artifacts", "path": "pulled", "fetch": [{"remote": remote, "to": to}]}
     case = add_case(suite, "c1", [baseline(source=source, graders=["inspect"])], INSPECT)
     return suite, case / "pulled"
@@ -175,6 +175,19 @@ def test_two_fetch_entries_for_one_local_file_are_refused(tmp_path, monkeypatch)
 
     assert main(["fetch", str(suite)]) == 2
     assert not calls.exists()
+
+
+def test_remote_outside_the_allowed_paths_is_refused(tmp_path, monkeypatch, capfd):
+    helper, calls = fake_helper(tmp_path)
+    monkeypatch.setenv("NEMO_SSH_HELPER", str(helper))
+    remote = cluster_file(tmp_path)
+    suite, pulled = suite_with_fetch(tmp_path, str(remote), config={"nemo_allowed_paths": ["/nemo/lab/evals"]})
+
+    assert main(["fetch", str(suite)]) == 2
+
+    assert "nemo_allowed_paths" in capfd.readouterr().err
+    assert not calls.exists()
+    assert not pulled.exists()
 
 
 def test_host_alias_that_rsync_would_read_as_an_option_is_refused(tmp_path, monkeypatch):

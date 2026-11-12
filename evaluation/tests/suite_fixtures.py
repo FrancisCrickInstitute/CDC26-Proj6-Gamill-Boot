@@ -40,7 +40,7 @@ def {name}(trial, evidence):
 def new_suite(tmp_path: Path) -> Path:
     suite = tmp_path / "suite"
     suite.mkdir()
-    (suite / "suite.json").write_text(json.dumps({"name": "demo", "nemo_allowed_roots": ["/nemo/x/evals"]}))
+    (suite / "suite.json").write_text(json.dumps({"name": "demo", "nemo_allowed_paths": ["/nemo/x/evals"]}))
     return suite
 
 
