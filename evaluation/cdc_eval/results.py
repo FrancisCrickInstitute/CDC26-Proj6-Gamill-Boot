@@ -17,14 +17,24 @@ Scores = dict[tuple[str, str], list[ScoreItem]]
 
 
 def rewards(scores: Scores) -> dict[str, float]:
-    """Weighted mean of each grader's scorable items, per subcase; a grader with none is left out."""
+    """Weighted mean of each grader's scorable items, per subcase, and each raw metric as `<grader>.<item>`.
+
+    A grader with no scorable item has no mean; a metric is a non-scorable item that carries a value.
+    """
     out: dict[str, float] = {}
     for (subcase, grader), items in scores.items():
-        scorable = [(i.value, i.weight) for i in items if i.scorable and i.value is not None]
-        weight = sum(w for _, w in scorable)
-        if weight:
-            out[f"{subcase}/{grader}" if subcase else grader] = sum(v * w for v, w in scorable) / weight
+        key = f"{subcase}/{grader}" if subcase else grader
+        mean = _weighted_mean(items)
+        if mean is not None:
+            out[key] = mean
+        out.update({f"{key}.{i.item}": i.value for i in items if not i.scorable and i.value is not None})
     return out
+
+
+def _weighted_mean(items: list[ScoreItem]) -> float | None:
+    scorable = [(i.value, i.weight) for i in items if i.scorable and i.value is not None]
+    weight = sum(w for _, w in scorable)
+    return sum(v * w for v, w in scorable) / weight if weight else None
 
 
 def write_trial_scores(trial_dir: Path, scores: Scores) -> None:

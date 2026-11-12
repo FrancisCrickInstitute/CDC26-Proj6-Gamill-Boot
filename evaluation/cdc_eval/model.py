@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 SOURCE_TYPES = ("agent_run", "session_log", "artifacts")
 FINISHED, SKIPPED, ERROR = "finished", "skipped", "error"
@@ -11,6 +12,17 @@ FINISHED, SKIPPED, ERROR = "finished", "skipped", "error"
 
 class HarnessError(Exception):
     """A fault in the suite or the harness, as opposed to a low score."""
+
+
+def inside_suite(raw: Any, case_dir: Path, suite_dir: Path, name: str) -> Path:
+    if not isinstance(raw, str):
+        raise HarnessError(f"{case_dir.name}: {name} must be a path string, not {raw!r}")
+    resolved = (case_dir / raw).resolve()
+    if not resolved.is_relative_to(suite_dir):
+        raise HarnessError(f"{case_dir.name}: {name} path {raw} resolves outside the suite directory ({resolved})")
+    if not resolved.is_file():
+        raise HarnessError(f"{case_dir.name}: {name} file {resolved} does not exist")
+    return resolved
 
 
 @dataclass(frozen=True)
@@ -87,6 +99,7 @@ class Trial:
     prompt: str
     settings: Path | None
     dir: Path
+    rubric: Path | None = None
 
 
 @dataclass(frozen=True)

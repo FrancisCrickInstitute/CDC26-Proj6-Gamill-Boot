@@ -86,7 +86,10 @@ def _trial_record(suite_dir: Path, variant: Variant, trial: Trial, outcome: Outc
 def _check_item(item: ScoreItem) -> None:
     if not isinstance(item.weight, (int, float)) or not math.isfinite(item.weight) or item.weight < 0:
         raise ValueError(f"item {item.item}: weight {item.weight!r} must be a finite number >= 0")
-    if not item.scorable and item.value is None:
+    if not item.scorable:
+        # An item outside the score may carry a raw metric, such as a p-value or a count.
+        if item.value is not None and (not isinstance(item.value, (int, float)) or not math.isfinite(item.value)):
+            raise ValueError(f"item {item.item}: value {item.value!r} must be a finite number or None")
         return
     if not isinstance(item.value, (int, float)) or not 0 <= item.value <= 1:
         raise ValueError(f"item {item.item}: value {item.value!r} must be a number in [0, 1]")
@@ -160,6 +163,7 @@ def run_suite(suite_dir: Path, out_dir: Path | None = None, job_id: str | None =
             case.prompt(variant),
             variant.settings,
             trial_dir,
+            variant.rubric,
         )
         outcome = _run_trial(case, variant, trial)
         ok = ok and outcome.status != ERROR
@@ -212,6 +216,7 @@ def score_trial(trial_dir: Path) -> bool:
         prompt=record["prompt"],
         settings=Path(record["settings"]) if record["settings"] else None,
         dir=trial_dir,
+        rubric=Path(record["rubric"]) if record.get("rubric") else None,
     )
     outcome = _grade(case, record["graders"], _source_from_record(record["source"]), trial)
     if outcome.status == ERROR:
