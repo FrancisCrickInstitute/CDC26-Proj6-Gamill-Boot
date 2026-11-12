@@ -98,9 +98,8 @@ _single_paper_intro = html.Div(
                 "in one ready-to-load object, so every agent starts from the same data. "
                 "Each row is one run by an agent set-up (a model, with or without skills). "
                 "A rule-based log check and an LLM judge check that it used the data alone, not the authors' labels or results; "
-                "Outcome is “cleared” when both agree with the expected verdict (“caught” for a planted cheat). "
-                "Click a verdict for details, or Transcript for the full session. ",
-                dbc.Button("View Judge Markdown", id="open-judge-prompt", color="link", n_clicks=0, className="judge-link"),
+                "Outcome is “Cleared” when both agree with the expected verdict (“Caught” for a planted cheat). "
+                "Click a verdict for details, or Transcript for the full session.",
             ],
             className="page-lede",
         ),
@@ -133,14 +132,6 @@ layout = html.Div(
                 dbc.Tab(
                     [
                         _overview_grid,
-                        html.P(
-                            [
-                                "Source: ",
-                                html.Code("docs/datasets_studies.csv"),
-                                ". Lab / institution and GEO release date come from the GEO series record.",
-                            ],
-                            className="source-note",
-                        ),
                     ],
                     label="Studies Overview",
                     tab_id="overview",

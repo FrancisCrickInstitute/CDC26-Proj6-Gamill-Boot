@@ -9,7 +9,7 @@ import dash_ag_grid as dag
 import dash_bootstrap_components as dbc
 from dash import Input, Output, callback, html, no_update
 
-from data.evaluations import fmt_time, load_run, load_runs, table_rows
+from data.evaluations import fmt_time, load_json, load_run, load_runs, table_rows
 from data.loader import EVALUATIONS_DIR
 
 # Column sizing (see fitThenFill in assets/dashAgGridFunctions.js): each column is first
@@ -18,14 +18,15 @@ from data.loader import EVALUATIONS_DIR
 # text, with the header wrapping (see _compact).
 
 
-def _icon_column(name: str, icon: str, disabled: bool = False) -> dict:
+def _icon_column(name: str, icon: str, disabled: bool = False, enabled_field: str | None = None) -> dict:
     """A column holding an icon button."""
     return {
         "colId": icon,
         "headerName": name,
         "cellRenderer": "IconButton",
-        "cellRendererParams": {"icon": icon, "label": name, "disabled": disabled},
+        "cellRendererParams": {"icon": icon, "label": name, "disabled": disabled, "enabledField": enabled_field},
         "sortable": False,
+        "minWidth": 82 if name != "Results" else 70,  # header word on one line
         "cellClass": "cell-icon",
         "headerClass": "header-center",
     }
@@ -48,23 +49,31 @@ def _compact(col: dict, width: int) -> dict:
     }
 
 
+_WRAP = {"wrapText": True, "autoHeight": True}
+
 # The pinned Model and Skills columns are the row labels; the pinned edge draws the dividing line.
 _MAIN = {"pinned": "left", "cellClass": "cell-strong"}
 
 RUN_COLUMNS = [
-    {"field": "Model", **_MAIN},
-    {"field": "Skills", **_MAIN},
-    {"field": "Judged", "headerName": "Judged (UTC)", "valueFormatter": {"function": "fmtNoUtc(params.value)"}},
-    {"field": "Outcome", "cellRenderer": "OutcomeBadge", "autoHeight": True},
-    {"field": "Log check", "cellRenderer": "VerdictBadge", "cellRendererParams": {"countField": "log_warnings", "view": "log"}},
-    {"field": "Judge", "cellRenderer": "VerdictBadge", "cellRendererParams": {"countField": "judge_warnings", "empty": "not run", "view": "judge"}},
-    _compact(_num("Tool calls"), 58),
+    {"field": "Model", **_MAIN, **_WRAP, "cellClass": "cell-strong cell-wrap", "minWidth": 90},
+    {"field": "Skills", **_MAIN, **_WRAP, "cellClass": "cell-strong cell-wrap", "minWidth": 70},
+    {"field": "Judged", "headerName": "Judged (UTC)", "valueFormatter": {"function": "fmtNoUtc(params.value)"}, **_WRAP, "minWidth": 85},
+    {"field": "Outcome", "cellRenderer": "OutcomeBadge", "autoHeight": True, "minWidth": 105},
+    {"field": "Log check", "cellRenderer": "VerdictBadge", "cellRendererParams": {"countField": "log_warnings", "view": "log"}, "minWidth": 95},
+    {
+        "field": "Judge",
+        "cellRenderer": "VerdictBadge",
+        "cellRendererParams": {"countField": "judge_warnings", "empty": "not run", "view": "judge"},
+        "minWidth": 95,
+    },
+    _compact(_num("Tool calls"), 84),  # wide enough for the header on one line
     _compact(_num("Turns"), 58),
     _compact(_num("Prompts"), 70),
     _num("Tokens", "fmtTokens"),
-    _num("Cost", "fmtCost"),
+    # No dots in field names: AG Grid reads "a.b" as a nested path (data.a.b), which shows as blank.
+    {"field": "est_cost", "headerName": "Est. cost", "type": "rightAligned", "cellRenderer": "CostButton", "minWidth": 85},
     _num("Time", "fmtDuration"),
-    _icon_column("Decisions", "decisions", disabled=True),
+    _icon_column("Decisions", "decisions", enabled_field="has_decisions"),  # only runs with a decisions.json
     _icon_column("Transcript", "transcript"),
     _icon_column("Results", "results", disabled=True),
 ]
@@ -73,7 +82,16 @@ _runs_grid = dag.AgGrid(
     id="evaluations-grid",
     rowData=[],
     columnDefs=RUN_COLUMNS,
-    defaultColDef={"sortable": True, "resizable": True, "filter": False},
+    defaultColDef={
+        "sortable": True,
+        "resizable": True,
+        "filter": False,
+        "suppressMovable": False,
+        # Headers wrap onto two lines when a column is squeezed to fit the page.
+        "wrapHeaderText": True,
+        "autoHeaderHeight": True,
+        "minWidth": 60,
+    },
     dashGridOptions={
         "animateRows": True,
         "enableCellTextSelection": True,
@@ -81,6 +99,8 @@ _runs_grid = dag.AgGrid(
         "domLayout": "autoHeight",
         "getRowId": "params.data.Run",
         "suppressColumnVirtualisation": True,  # so off-screen columns are sized too
+        # Drag a header to reorder columns; dragging one out of the grid does not hide it.
+        "suppressDragLeaveHidesColumns": True,
         # Columns with a fixed width are not content-sized by fitThenFill.
         "context": {"fixedCols": [c.get("colId") or c["field"] for c in RUN_COLUMNS if "width" in c]},
     },
@@ -92,7 +112,6 @@ _runs_grid = dag.AgGrid(
     className="ag-theme-alpine studies-grid eval-grid",
     style={"height": None},
 )
-
 
 
 _run_modal = dbc.Modal(
@@ -110,14 +129,7 @@ layout = html.Div(
     [
         _run_modal,
         _runs_grid,
-        html.P(
-            [
-                "Source: one folder per run in ",
-                html.Code("docs/evaluations/"),
-                " (meta.json, log_check.json, verdict.json, transcript.json). Times are UTC.",
-            ],
-            className="source-note",
-        ),
+        html.Div(id="evaluations-comparison"),
     ]
 )
 
@@ -220,17 +232,57 @@ def judge_view(run: dict) -> html.Div:
                         html.P(str(judge.get("evidence", "")) or "none"),
                         wide=True,
                     ),
-                    _card(
-                        ["Warnings ", _count_badge(len(judge_warn))],
-                        html.P(_WARN_NOTE, className="eval-muted"),
-                        html.Ul([html.Li(w) for w in judge_warn] or [html.Li("none")]),
-                        wide=True,
-                    ),
-                ],
+                ]
+                # The Warnings section only appears when the judge raised any.
+                + (
+                    [
+                        _card(
+                            ["Warnings ", _count_badge(len(judge_warn))],
+                            html.P(_WARN_NOTE, className="eval-muted"),
+                            html.Ul([html.Li(w) for w in judge_warn]),
+                            wide=True,
+                        )
+                    ]
+                    if judge_warn
+                    else []
+                ),
                 className="eval-cards",
             ),
         ]
     )
+
+
+def decisions_view(run: dict) -> html.Div:
+    """The run's major decisions (decisions.json), stage by stage in pipeline order, numbered throughout."""
+    dec = run["detail"].get("decisions")
+    if not dec:
+        return html.P(["No ", html.Code("decisions.json"), " in this run folder."], className="eval-muted")
+    cards, n = [], 0
+    for stage in dec.get("stages", []):
+        items = []
+        for d in stage.get("decisions", []):
+            n += 1
+            items.append(
+                html.Li(
+                    [
+                        html.Div([html.Span(f"{n}", className="dec-num"), html.B(d.get("title", ""))], className="dec-title"),
+                        html.Div(d.get("what", ""), className="dec-what"),
+                        html.Div(["Why: ", d["why"]], className="dec-why") if d.get("why") else None,
+                        (
+                            html.Div(
+                                [html.Code(d["evidence"]), " ", _muted(f"transcript line {d['line']}") if d.get("line") else None],
+                                className="dec-evidence",
+                            )
+                            if d.get("evidence")
+                            else None
+                        ),
+                    ],
+                    className="dec-item",
+                )
+            )
+        cards.append(_card(stage.get("stage", ""), html.Ol(items, className="dec-list"), wide=True))
+    summary = [html.P(dec["summary"], className="dec-summary")] if dec.get("summary") else []
+    return html.Div(summary + [html.Div(cards, className="eval-cards")])
 
 
 def _session_card(run: dict) -> html.Div:
@@ -273,8 +325,174 @@ def transcript_view(run: dict) -> html.Div:
     return html.Div([_session_card(run), html.H5("Transcript", className="mt-3"), html.Div(items, className="eval-timeline")])
 
 
+_COST_LINES = {
+    "input": "Input",
+    "output": "Output (incl. thinking)",
+    "cache_write_5m": "Cache write (5 min)",
+    "cache_write_1h": "Cache write (1 hour)",
+    "cache_read": "Cache read",
+}
+_LEVEL_CLASS = {5: "pass", 4: "pass", 3: "warn", 2: "fail", 1: "fail"}
+_METRIC_NAMES = {"total_tokens": "Tokens", "turns": "Turns", "tool_calls": "Tool calls"}
+
+
+def _table(header: list[str], rows: list[list], right_from: int = 1) -> dbc.Table:
+    """A small table; columns from right_from onwards are right-aligned numbers."""
+
+    def cell(tag, i, v):
+        return tag(v, className="text-end" if i >= right_from else None)
+
+    return dbc.Table(
+        [
+            html.Thead(html.Tr([cell(html.Th, i, h) for i, h in enumerate(header)])),
+            html.Tbody([html.Tr([cell(html.Td, i, v) for i, v in enumerate(r)]) for r in rows]),
+        ],
+        size="sm",
+        className="eval-table",
+    )
+
+
+def cost_view(run: dict) -> html.Div:
+    """Output of modules/cost_eval/cost.py for this run: estimated cost, levels and tool calls."""
+    ce = run["detail"].get("cost_eval")
+    if not ce:
+        return html.P("No session log to measure (or modules/cost_eval/cost.py is missing).", className="eval-muted")
+    raw, evals, est = ce["raw"], ce["evals"], ce["estimated_cost"]
+
+    if est:
+        price_body = []
+        for model, m in est["by_model"].items():
+            rows = [[_COST_LINES[k], f"{b['tokens']:,}", f"${b['usd_per_mtok']:g}", f"${b['usd']:.2f}"] for k, b in m["breakdown"].items()]
+            rows.append([html.B("Total"), f"{sum(b['tokens'] for b in m['breakdown'].values()):,}", "", html.B(f"${m['usd']:.2f}")])
+            price_body += [html.H5(model), _table(["Token type", "Tokens", "Price / M tokens", "Cost"], rows)]
+        if est["unpriced_models"]:
+            price_body.append(html.P(f"No price set for {', '.join(est['unpriced_models'])}; not included in the total.", className="eval-muted"))
+        price_title = ["Estimated cost ", html.Span(f"~${est['total_usd']:,.2f}", className="verdict-badge verdict-none")]
+    else:
+        price_body = [html.P("No prices in cost_config.json, so no estimate.", className="eval-muted")]
+        price_title = "Estimated cost"
+
+    level_rows = []
+    for metric, e in evals.items():
+        lvl = e["level"]
+        level_rows.append(
+            [
+                _METRIC_NAMES.get(metric, metric),
+                f"{raw[metric]:,}",
+                html.Span(f"L{lvl}", className=f"verdict-badge verdict-{_LEVEL_CLASS.get(lvl, 'none')}") if lvl else "—",
+                "none" if e["limit"] is None else f"{e['limit']:,}" + (" (over)" if e["within_limit"] is False else ""),
+            ]
+        )
+    tool_rows = [[tool, f"{n:,}"] for tool, n in raw["tool_calls_by_tool"].items()]
+
+    return html.Div(
+        html.Div(
+            [
+                _card(
+                    price_title,
+                    html.P(
+                        "What these tokens would cost at Anthropic API list prices. "
+                        "Runs on a prepaid plan are not billed this way; use it to compare runs.",
+                        className="eval-muted",
+                    ),
+                    *price_body,
+                    wide=True,
+                ),
+                _card(
+                    "Cost eval levels",
+                    html.P("5 = what a good run normally uses, 1 = far too little or too much. The ranges are placeholders.", className="eval-muted"),
+                    _table(["Measure", "Value", "Level", "Limit"], level_rows),
+                ),
+                _card(["Tool calls by tool ", _count_badge(raw["tool_calls"])], _table(["Tool", "Calls"], tool_rows)),
+            ]
+            + (
+                [_card("Log problems", html.P(f"{raw['unreadable_lines']} unreadable lines in the session log.", className="eval-muted"), wide=True)]
+                if raw["unreadable_lines"]
+                else []
+            ),
+            className="eval-cards",
+        )
+    )
+
+
 # Modal title and body for each clickable cell.
-_VIEWS = {"log": ("Log Check", log_view), "judge": ("Judgement", judge_view), "transcript": ("Transcript", transcript_view)}
+_VIEWS = {
+    "log": ("Log Check", log_view),
+    "judge": ("Judgement", judge_view),
+    "transcript": ("Transcript", transcript_view),
+    "cost": ("Estimated Cost", cost_view),
+    "decisions": ("Decisions", decisions_view),
+}
+
+
+# ---------- comparison diagram ----------
+
+_CMP_LABELS = {"same": "Same", "similar": "Similar", "different": "Different"}
+_CMP_ORDER = ("same", "similar", "different", "only_a", "only_b")
+
+
+def _cmp_box(text: str | None, status: str) -> html.Div:
+    if not text:
+        return html.Div("Not done", className="cmp-box cmp-box-empty")
+    return html.Div(text, className=f"cmp-box cmp-box-{status}")
+
+
+def run_label(row: dict) -> str:
+    """A run's set-up as its name: "claude-opus-5-5 + clawBio", or "claude-fable-5-2, no skills"."""
+    skills = row.get("Skills") or "None"
+    return f"{row.get('Model', '?')}, no skills" if skills == "None" else f"{row.get('Model', '?')} + {skills}"
+
+
+def comparison_view(cmp: dict | None, rows: list[dict]) -> html.Div | None:
+    """Side-by-side diagram of two runs' decisions, step by step (docs/evaluations/comparison.json).
+
+    Each row: step name, run A's choice, a coloured link saying Same / Similar / Different
+    (or that only one run did it), run B's choice.
+    """
+    if not cmp or len(cmp.get("runs", [])) != 2:
+        return None
+    a, b = cmp["runs"]
+    by_run = {r["Run"]: r for r in rows}
+    # Runs are named by their set-up (model + skills), not their folder name.
+    name = {run: run_label(by_run.get(run, {"Model": run, "Skills": "None"})) for run in (a, b)}
+    labels = {**_CMP_LABELS, "only_a": f"Only {name[a]}", "only_b": f"Only {name[b]}"}
+
+    def head(run):
+        return html.Div(html.Div(name[run], className="cmp-run"), className="cmp-head")
+
+    counts = {k: sum(1 for x in cmp["rows"] if x["status"] == k) for k in _CMP_ORDER}
+    legend = html.Div(
+        [
+            html.Span([html.Span(className=f"cmp-dot cmp-dot-{k}"), f"{labels[k]} ({counts[k]})"], className="cmp-key")
+            for k in _CMP_ORDER
+            if counts[k]
+        ],
+        className="cmp-legend",
+    )
+    body = [html.Div([html.Div(), head(a), html.Div(), head(b)], className="cmp-row cmp-row-head")]
+    for x in cmp["rows"]:
+        st = x["status"]
+        body.append(
+            html.Div(
+                [
+                    html.Div(x["step"], className="cmp-step"),
+                    _cmp_box(x.get("a"), st),
+                    html.Div(html.Span(labels.get(st, st), className=f"cmp-pill cmp-pill-{st}"), className=f"cmp-link cmp-link-{st}"),
+                    _cmp_box(x.get("b"), st),
+                ],
+                className="cmp-row",
+            )
+        )
+    return html.Div(
+        [
+            html.H3("Comparison", className="cmp-title"),
+            legend,
+            html.Div(body, className="cmp-grid"),
+            # The note from comparison.json sits at the bottom; "{a}" / "{b}" become the runs' names.
+            (html.P("Note: " + cmp["note"].replace("{a}", name[a]).replace("{b}", name[b]), className="source-note") if cmp.get("note") else None),
+        ],
+        className="cmp-section",
+    )
 
 
 # ---------- callbacks ----------
@@ -282,13 +500,15 @@ _VIEWS = {"log": ("Log Check", log_view), "judge": ("Judgement", judge_view), "t
 
 @callback(
     Output("evaluations-grid", "rowData"),
+    Output("evaluations-comparison", "children"),
     Input("studies-tabs", "active_tab"),
 )
 def load_tables(active_tab: str):
     """Re-read docs/evaluations/ whenever the tab is shown (cached on file times, so this is cheap)."""
     if active_tab != "single-paper":
-        return no_update
-    return table_rows(load_runs(EVALUATIONS_DIR))
+        return no_update, no_update
+    rows = table_rows(load_runs(EVALUATIONS_DIR))
+    return rows, comparison_view(load_json(EVALUATIONS_DIR / "comparison.json"), rows)
 
 
 @callback(

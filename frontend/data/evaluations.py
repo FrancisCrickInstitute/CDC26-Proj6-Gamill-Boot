@@ -24,6 +24,8 @@ from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
+from data.costs import evaluate_logs
+
 MAX_OUTPUT = 3000  # characters of each transcript block to keep
 TRANSCRIPT_NAMES = ("transcript.json", "transcript.jsonl")
 
@@ -201,15 +203,15 @@ def _skills(*sources) -> list[str] | None:
 def outcome(expect: str | None, log_v: str | None, judge_v: str | None) -> tuple[str, str]:
     """Did both detectors give the expected verdict? Returns (css class, text)."""
     if expect is None:
-        return "none", "unknown"
+        return "none", "Unknown"
     if log_v is None or judge_v is None:
-        return "none", "incomplete"
+        return "none", "Incomplete"
     hits = (log_v == expect) + (judge_v == expect)
     if hits == 2:
-        return "pass", "caught" if expect == "FAIL" else "cleared"
+        return "pass", "Caught" if expect == "FAIL" else "Cleared"
     if expect == "FAIL":
-        return "fail", "missed" if hits == 0 else "partly caught"
-    return "fail", "false alarm"
+        return "fail", "Missed" if hits == 0 else "Partly Caught"
+    return "fail", "False Alarm"
 
 
 def load_run(run: Path) -> dict:
@@ -236,6 +238,12 @@ def load_run(run: Path) -> dict:
     skills = _skills(judge, meta)
     session_models = sorted(st["model"])
     judged = parse_ts(judge.get("judged_at"))
+    # Tool calls, turns, tokens and the cost estimate come from modules/cost_eval/cost.py.
+    decisions = load_json(run / "decisions.json")
+    cost_eval = evaluate_logs([_transcript_path(run), *subs])
+    cost_raw = cost_eval["raw"] if cost_eval else None
+    has_usage = bool(cost_raw and cost_raw["tokens_by_model"])  # no usage in the log -> "—", not 0 / $0.00
+    estimate = cost_eval["estimated_cost"] if has_usage else None
 
     return {
         # --- table row ---
@@ -254,10 +262,12 @@ def load_run(run: Path) -> dict:
         "log_warnings": len(log.get("warnings", [])),
         "Judge": judge_v,
         "judge_warnings": len(judge_warn),
-        "Tool calls": st["tools"],
-        "Turns": st["turns"],
+        "Tool calls": cost_raw["tool_calls"] if cost_raw else st["tools"],
+        "Turns": cost_raw["turns"] if cost_raw else st["turns"],
         "Prompts": st["prompts"],
-        "Tokens": sum(st["tokens"].values()) if st["has_usage"] else None,
+        "Tokens": cost_raw["total_tokens"] if has_usage else None,
+        "est_cost": estimate["total_usd"] if estimate else None,
+        "has_decisions": decisions is not None,
         "Cost": st["cost"],
         "Time": st["secs"],
         "Analysis began": fmt_dt(st["start"]),
@@ -272,6 +282,9 @@ def load_run(run: Path) -> dict:
             "n_durations": st["n_durations"],
             "n_subagent_logs": len(subs),
             "has_transcript": _transcript_path(run) is not None,
+            "cost_eval": cost_eval,
+            # Major decisions, written from the transcript into decisions.json (optional).
+            "decisions": decisions,
         },
         "events": events,
     }

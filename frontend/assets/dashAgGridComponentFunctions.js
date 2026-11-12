@@ -92,11 +92,12 @@ function icon(name, size) {
     );
 }
 
-// Icon button; params: icon, label, and disabled (button has no action yet).
+// Icon button; params: icon, label, disabled (button has no action yet) and
+// enabledField (row field that must be true for this row's button to work).
 // Clicking sends the icon name to Dash as cellRendererData.value.
 dagcomponentfuncs.IconButton = function (props) {
     var attrs = {type: "button", className: "icon-button", title: props.label, "aria-label": props.label};
-    if (props.disabled) {
+    if (props.disabled || (props.enabledField && !props.data[props.enabledField])) {
         attrs.disabled = true;
         attrs.title = props.label + " (not available yet)";
     } else {
@@ -134,6 +135,26 @@ dagcomponentfuncs.VerdictBadge = function (props) {
             onClick: function () { props.setData(props.view); },
         },
         children
+    );
+};
+
+// Estimated cost (USD) with the "open" icon; clicking opens the cost breakdown (cellRendererData.value = "cost").
+dagcomponentfuncs.CostButton = function (props) {
+    if (isBlank(props.value)) return emptyCell();
+    return React.createElement(
+        "button",
+        {
+            type: "button",
+            className: "badge-button cost-button",
+            title: "Show cost breakdown",
+            onClick: function () { props.setData("cost"); },
+        },
+        React.createElement(
+            "span",
+            {className: "badge-row"},
+            React.createElement("span", {className: "cost-value"}, "~$" + Number(props.value).toFixed(2)),
+            React.createElement("span", {className: "open-icon"}, icon("open", 13))
+        )
     );
 };
 

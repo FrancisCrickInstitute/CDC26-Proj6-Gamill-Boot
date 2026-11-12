@@ -1,0 +1,291 @@
+{
+  "run": "claude-2",
+  "summary": "The agent re-processed the GEO count matrix for GSE243292 (122,606 nuclei, 15 donors) on the NEMO cluster as SLURM jobs, using the ClawBio scrna-embedding (scVI) and scrna-orchestrator (Scanpy/Leiden/CellTypist) skills plus its own wrapper scripts for per-donor QC, per-donor Scrublet and saving the final object. After QC and doublet removal (113,888 nuclei), it integrated donors with scVI, clustered at Leiden resolution 1.0 (21 clusters) and assigned 8 major cell types by checking that marker scores and two CellTypist brain references agreed, with every cluster decision recorded in a reviewed table. The authors' labels were held out and compared only afterwards (ARI 0.98). The agent stopped after annotation as instructed and produced an annotated h5ad, a self-contained report.html and a detailed actions/reasons log.",
+  "stages": [
+    {
+      "stage": "Setup",
+      "decisions": [
+        {
+          "title": "Run all compute as SLURM jobs in container",
+          "what": "Every step ran as an sbatch job on the ncpu partition through the project's env/R-4.6.0 Singularity launcher (bioconductor_docker 3.23-R-4.6.0), with BABS_CMD=bash; nothing ran on login nodes.",
+          "why": "The user required SLURM jobs and no work on login nodes.",
+          "evidence": "BABS_CMD=bash sbatch --partition=ncpu --cpus-per-task=4 --mem=16G --time=02:00:00 --output=logs/%x-00setup-%j.out .../env/R-4.6.0 scripts/00_setup_env.sh",
+          "line": 271
+        },
+        {
+          "title": "Chose ClawBio scrna-embedding and scrna-orchestrator",
+          "what": "Selected clawbio:scrna-embedding (scVI integration) and clawbio:scrna-orchestrator (QC, Leiden on X_scvi, Wilcoxon markers, CellTypist) after reading their SKILL.md and source; noted gaps to fill with wrapper scripts (pooled Scrublet, no final AnnData saved, HVGs without batch key).",
+          "why": "These are the ClawBio skills covering raw counts to annotation, and the orchestrator supports downstream use of X_scvi.",
+          "evidence": "Skills : clawbio:scrna-embedding  (scVI latent embedding / batch integration -> integrated.h5ad) clawbio:scrna-orchestrator (QC, optional Scrublet, Leiden clustering on X_scvi,",
+          "line": 221
+        },
+        {
+          "title": "Pinned ClawBio version and Python environment",
+          "what": "Cloned ClawBio from GitHub at commit c0fd951 (v0.7.1, same as local plugin), ran uv sync --frozen with Python 3.12, and added CPU torch 2.15 and scvi-tools 1.5.2; downloaded CellTypist Adult_Human_PrefrontalCortex and Adult_Human_MTG models.",
+          "why": "A reproducible, pinned environment inside the provided container; CPU torch because the launcher does not pass a GPU through.",
+          "evidence": "git checkout --quiet \"$CLAWBIO_COMMIT\" ... uv sync --frozen --python 3.12 --extra scrna --extra spatial",
+          "line": 261
+        },
+        {
+          "title": "Did not use sample-qc-triage skill",
+          "what": "Considered clawbio:sample-qc-triage and rejected it.",
+          "why": "It targets bulk sequencing metrics (mapping %, contamination, fingerprints) that do not apply to a post-Cell-Ranger snRNA-seq count matrix.",
+          "evidence": "Considered and NOT used: clawbio:sample-qc-triage (bulk sequencing metrics: mapping %, contamination,",
+          "line": 371
+        }
+      ]
+    },
+    {
+      "stage": "Data loading",
+      "decisions": [
+        {
+          "title": "Used full GEO h5ad of raw counts",
+          "what": "Loaded GSE243292_ADsnRNAseq_GEO.h5ad.gz (122,606 nuclei x 26,423 genes), decompressed to node-local tmp, and asserted that X holds integer UMI counts (0% non-integer, max 2094).",
+          "why": "It is the only object with all nuclei and raw integer counts for every cell type; the subset objects carry author-derived subpopulations.",
+          "evidence": "assert info[\"frac_non_integer_sampled\"] == 0, \"X is not integer counts\"",
+          "line": 331
+        },
+        {
+          "title": "Held out author cell-type labels",
+          "what": "Removed obs column final_celltype from the working object and saved it to tables/author_labels_heldout.csv; annotation was done blind to it and it was used only post hoc.",
+          "why": "The task requires annotation from the skills' best practices, not from published results.",
+          "evidence": "adata.obs[author_cols].to_csv(OUT / \"tables\" / \"author_labels_heldout.csv\")\nadata.obs = adata.obs.drop(columns=author_cols)",
+          "line": 331
+        }
+      ]
+    },
+    {
+      "stage": "Quality control",
+      "decisions": [
+        {
+          "title": "Re-applied authors' fixed thresholds",
+          "what": "Filtered with min_genes=200, max_mt_pct=5% and min_cells=3; these removed 0 nuclei, and genes went from 26,423 to 26,421.",
+          "why": "These match the authors' prefilter in background.md (expected no-op), with min_cells taken from the skill default.",
+          "evidence": "MIN_GENES, MIN_CELLS, MAX_MT = 200, 3, 5.0   # authors prefilter: 200-4000 genes, <5% mito (background.md)",
+          "line": 331
+        },
+        {
+          "title": "Per-donor 5-MAD outlier removal",
+          "what": "Flagged nuclei more than 5 MADs from the donor median on log1p total counts, log1p genes, or % counts in the top 20 genes; this removed 2,114 nuclei (25-542 per donor), leaving 120,492.",
+          "why": "Fixed global cut-offs ignore per-library depth differences; 5 MADs is lenient and removes only clear outliers.",
+          "evidence": "f = (mad_outlier(o[\"log1p_total_counts\"].values, NMADS) | mad_outlier(o[\"log1p_n_genes_by_counts\"].values, NMADS)",
+          "line": 334
+        },
+        {
+          "title": "Inferred donor sex from XIST/chrY",
+          "what": "Computed XIST against 8 chrY genes (prior-knowledge list) per donor; all 15 donors looked male (XIST ~0). This was recorded only and not used for filtering.",
+          "why": "There is no sex metadata on GEO.",
+          "evidence": "Sex check: XIST ~0 CP10k and chrY genes ~8 CP10k in ALL 15 donors -> all donors appear male (or XIST unreliable in this matrix). Recorded only",
+          "line": 475
+        },
+        {
+          "title": "Scrublet run per donor",
+          "what": "Ran sc.pp.scrublet on raw counts with batch_key=sampleID, n_prin_comps=30, log_transform=False, random_state=0, a departure from the orchestrator's pooled call; the automatic threshold called 5,056 doublets.",
+          "why": "Doublets can only form within a library, and pooled simulation creates impossible cross-sample doublets.",
+          "evidence": "sc.pp.scrublet(adata, batch_key=\"sampleID\", log_transform=False, n_prin_comps=30, random_state=SEED, verbose=False)",
+          "line": 343
+        },
+        {
+          "title": "Fallback doublet threshold for 3 donors",
+          "what": "The automatic threshold failed for donors 1, 2 and 9 (call rate <0.5%), so the median of the 12 working thresholds (0.1908) was applied to them. In total 6,604 doublets were removed, leaving 113,888 nuclei x 26,421 genes.",
+          "why": "Undetected doublets in 3 donors would create donor-specific spurious clusters and bias integration.",
+          "evidence": "for samples whose auto-call rate was < 0.5% (1, 2, 9) the median of the 12 working thresholds (0.1908) was applied.",
+          "line": 475
+        },
+        {
+          "title": "No ambient RNA correction",
+          "what": "Ambient RNA correction (SoupX/CellBender) was not run and was recorded as a limitation.",
+          "why": "No raw or unfiltered droplet matrices exist.",
+          "evidence": "Ambient RNA correction (SoupX/CellBender) is NOT possible: no raw/unfiltered droplet matrices exist [LIMITATION].",
+          "line": 371
+        }
+      ]
+    },
+    {
+      "stage": "Normalisation & integration",
+      "decisions": [
+        {
+          "title": "scVI integration with donor as batch",
+          "what": "Ran the ClawBio scrna-embedding skill with --method scvi --batch-key sampleID, 3000 HVGs (skill-internal seurat flavour, no batch key), latent dim 30, 100 epochs, n_neighbors 15, seed 0, on CPU.",
+          "why": "Each donor is a separate 10x library; the skill defaults (10 latent dims, 20 epochs, 2000 HVGs) are demo-sized and under-train for about 114k cells.",
+          "evidence": "--method scvi --batch-key sampleID \\ --min-genes 200 --min-cells 3 --max-mt-pct 5 \\ --n-top-hvg 3000 --latent-dim 30 --max-epochs 100",
+          "line": 352
+        },
+        {
+          "title": "Cancelled and reran scVI with 16 threads",
+          "what": "The first scVI job used only 4 of 32 reserved CPUs because the container's --cleanenv hid SLURM_CPUS_PER_TASK. The agent fixed common_env.sh, cancelled the job chain and reran with 16 CPUs into 02_scrna_embedding_run2.",
+          "why": "The thread count was not passed into the container; the skill refuses a non-empty output directory and nothing could be deleted.",
+          "evidence": "[FAILURE][RERUN] Thread count not propagated into the container",
+          "line": 524
+        },
+        {
+          "title": "Tested whether integration was needed",
+          "what": "Compared an unintegrated graph (2000 HVG, scale, PCA 50, k=15) with the scVI graph: cross-donor neighbour fraction rose from 0.586 to 0.737 and donor entropy from 0.497 to 0.641, while kNN purity of the final labels stayed the same (0.995 vs 0.994).",
+          "why": "To check that integration improves donor mixing without losing cell-type structure.",
+          "evidence": "integration_assessment.csv - cross-donor neighbour fraction 0.586 (PCA) -> 0.737 (scVI);",
+          "line": 684
+        },
+        {
+          "title": "Adopted scVI-integrated graph",
+          "what": "Used the scVI latent space (X_scvi) for the neighbour graph, clustering and UMAP.",
+          "why": "Donor mixing clearly improves while every cluster stays lineage-pure.",
+          "evidence": "Decision: use the scVI-integrated graph (ClawBio-recommended route): donor mixing clearly improves while every cluster stays lineage-pure",
+          "line": 684
+        }
+      ]
+    },
+    {
+      "stage": "Clustering",
+      "decisions": [
+        {
+          "title": "Leiden resolution 1.0 on X_scvi",
+          "what": "Ran scrna-orchestrator in latent mode (--use-rep X_scvi, k=15, --leiden-resolution 1.0, --doublet-method none, top 25 Wilcoxon markers), giving 21 clusters (45 to 37,789 nuclei).",
+          "why": "Resolution 1.0 is the skill default, used as deliberate over-clustering that is then merged by annotation; doublets were already removed per donor.",
+          "evidence": "--n-neighbors 15 --leiden-resolution 1.0 --random-state 0 --top-markers 25 --doublet-method none",
+          "line": 629
+        },
+        {
+          "title": "Rebuilt skill clustering to save object",
+          "what": "Re-ran the orchestrator's own functions (load_data, qc_filter, run_preprocess, run_embedding_cluster) with identical parameters and seed to get a per-cell object, and verified that all 21 cluster sizes matched the skill run.",
+          "why": "The skill does not save a per-cell AnnData object, which was a required deliverable.",
+          "evidence": "VERIFIED: all 21 cluster sizes identical to the skill run (rebuild_vs_skill_cluster_sizes.csv).",
+          "line": 684
+        },
+        {
+          "title": "Checked stability at lower resolutions",
+          "what": "Also clustered at Leiden 0.3 (14 clusters) and 0.5 (18 clusters); kept 1.0.",
+          "why": "Lower resolutions only merged neuronal subclusters, and 1.0 separates all major classes with no cluster mixing lineages.",
+          "evidence": "Resolution 1.0 retained (skill default): it separates all major classes; no cluster mixes lineages, and r0.3/0.5 only merge neuron subclusters.",
+          "line": 684
+        }
+      ]
+    },
+    {
+      "stage": "Cell-type annotation",
+      "decisions": [
+        {
+          "title": "Brain CellTypist model instead of immune default",
+          "what": "Used CellTypist Adult_Human_PrefrontalCortex (DLPFC, 113 labels) in place of the skill default Immune_All_Low, run per cell without majority voting.",
+          "why": "It is a region-matched human brain reference; the default immune model is unsuitable for cortex.",
+          "evidence": "--annotation-model Adult_Human_PrefrontalCortex : brain-region-matched CellTypist model ... (skill default Immune_All_Low is an immune model, unsuitable for cortex) [DEVIATION]",
+          "line": 352
+        },
+        {
+          "title": "Second CellTypist reference (MTG)",
+          "what": "Also ran Adult_Human_MTG as a second opinion and mapped both models' labels to major classes with a prefix rule (e.g. 'astro' to Ast, 'L<digit>' to Ex).",
+          "why": "To provide an independent reference-based line of evidence.",
+          "evidence": "for tag, mname in [(\"pfc\", \"Adult_Human_PrefrontalCortex.pkl\"), (\"mtg\", \"Adult_Human_MTG.pkl\")]:",
+          "line": 401
+        },
+        {
+          "title": "Prior-knowledge marker module scores",
+          "what": "Scored 10 canonical marker modules per nucleus with sc.tl.score_genes (e.g. Ex SLC17A7/SATB2, In GAD1/GAD2, Mic CSF1R/P2RY12, Oli MBP/MOBP) and z-scored them across clusters. The panel is tagged as prior knowledge.",
+          "why": null,
+          "evidence": "\"Mic\":    [\"CSF1R\", \"P2RY12\", \"CX3CR1\", \"C3\", \"DOCK8\", \"APBB1IP\"],",
+          "line": 401
+        },
+        {
+          "title": "Labels assigned when three evidence lines agree",
+          "what": "Built a per-cluster evidence table (QC, doublet score, donor entropy, marker z-scores, CellTypist PFC/MTG fractions, skill Wilcoxon markers) and wrote cluster_to_celltype_reviewed.csv, labelling a cluster when the top marker class and both CellTypist majorities agreed.",
+          "why": "Three independent lines of evidence, with every disagreement documented.",
+          "evidence": "Rule   : a label is assigned when the marker-score top class, CellTypist PFC majority and CellTypist MTG majority agree; disagreements resolved explicitly",
+          "line": 684
+        },
+        {
+          "title": "Overrode THEMIS immune-panel artefact",
+          "what": "Clusters 8 and 15 scored highest for 'Immune' because THEMIS was in the immune list; both references called them excitatory, so they were labelled Ex and the Immune score was ignored.",
+          "why": "THEMIS is also an L6 IT neuron marker.",
+          "evidence": "8,Ex,high,PFC Ex 97.7% (L6 OPRK1 THEMIS); MTG Ex 96.6%; Ex score z=+1.2,marker_top=Immune is an ARTEFACT of the prior-knowledge panel",
+          "line": 659
+        },
+        {
+          "title": "Merged pericytes and VLMC as Mural/VLMC",
+          "what": "Cluster 17 was labelled Mural/VLMC (medium confidence) because its Mural and VLMC scores tied (z 4.3).",
+          "why": "454 nuclei are too few to split robustly.",
+          "evidence": "17,Mural/VLMC,medium,markers Mural z=+4.3 and VLMC z=+4.3 (tie)",
+          "line": 659
+        },
+        {
+          "title": "Kept high-UMI L5 ET cluster",
+          "what": "Cluster 19 (85 nuclei) was kept as Ex with medium confidence despite the highest UMI (6.2k) and mean doublet score (0.095).",
+          "why": "It has a single-lineage signature in both references, and large L5 ET neurons are expected to have high RNA content.",
+          "evidence": "19,Ex,medium,PFC Ex 95.3% (L5 FEZF2 BCL11B = L5 ET); MTG Ex 94.1%,very high UMI (6.2k) and highest mean doublet score (0.095)",
+          "line": 659
+        },
+        {
+          "title": "Excluded low-quality cluster 20",
+          "what": "Cluster 20 (45 nuclei) was labelled LowQuality and excluded (keep_for_downstream=False).",
+          "why": "It had the highest % mito (3.1%), few genes, markers dominated by MT-CO1 and ambient/housekeeping genes, and the references disagreed.",
+          "evidence": "20,LowQuality,low,highest mean % mito (3.1%); low genes (585); markers dominated by MT-CO1",
+          "line": 659
+        },
+        {
+          "title": "Microglia cluster left unsplit",
+          "what": "Cluster 7 was labelled Mic although only 63.5% of it was called microglia by the PFC model; about 530 putative non-microglial immune cells inside it were flagged in cell_subclass_putative but not split.",
+          "why": "Not split at this resolution.",
+          "evidence": "7,Mic,high,markers Mic z=+4.4; MTG Micro 95.7%; PFC Micro 63.5% (rest mostly PFC Macro/T/Myeloid labels)",
+          "line": 659
+        },
+        {
+          "title": "Subclasses reported as putative only",
+          "what": "Each nucleus carries the CellTypist PFC subclass where its major class agrees with the final label (otherwise '<type> (unresolved)'); these subclasses are reported as putative.",
+          "why": "Subclass calls come from a reference without per-cluster review.",
+          "evidence": "agree = (pfc_major == ctype) | ((ctype == \"Mural/VLMC\") & pfc_major.isin([\"Mural\", \"VLMC\"]))",
+          "line": 669
+        },
+        {
+          "title": "Final eight major cell types",
+          "what": "Applied the reviewed table to get 113,843 kept nuclei: Oli 43,457; Ex 36,292; Ast 13,020; In 10,888; OPC 5,978; Mic 3,371; Mural/VLMC 454; End 383. All types were present in 15/15 donors.",
+          "why": null,
+          "evidence": "Results: Oli 43,457; Ex 36,292; Ast 13,020; In 10,888; OPC 5,978; Mic 3,371; Mural/VLMC 454; End 383 (all in 15/15 donors);",
+          "line": 782
+        }
+      ]
+    },
+    {
+      "stage": "Downstream analysis",
+      "decisions": [
+        {
+          "title": "Wilcoxon markers per final cell type",
+          "what": "Computed Wilcoxon markers for each final cell type (kept nuclei only) and made canonical and data-driven dotplots.",
+          "why": null,
+          "evidence": "Wilcoxon markers per final cell type (keep_for_downstream cells only); canonical + data-driven dotplots",
+          "line": 782
+        },
+        {
+          "title": "Composition reported descriptively, no tests",
+          "what": "Per-donor cell-type counts and fractions were tabulated and plotted by amyloid/tau group, with no statistical testing. No DE or sub-clustering was done, since the analysis stopped at annotation.",
+          "why": "The user asked to stop after cell-type annotation; biological questions come later.",
+          "evidence": "# composition (descriptive only; no statistics - biological questions come later)",
+          "line": 673
+        },
+        {
+          "title": "Post-hoc concordance with author labels",
+          "what": "After labels were fixed, compared them with the held-out final_celltype: ARI 0.980, NMI 0.966, 99.0% exact major-label agreement. 452/454 Mural/VLMC nuclei carry the author label Oli.",
+          "why": "Used only as a check, not for any annotation decision.",
+          "evidence": "POST-HOC (not used for decisions): ARI 0.980, NMI 0.966, exact major-label agreement 99.0%.",
+          "line": 782
+        }
+      ]
+    },
+    {
+      "stage": "Reporting",
+      "decisions": [
+        {
+          "title": "Kept tagged actions/reasons log",
+          "what": "Kept actions_reasons_log.txt up to date, with tags [PRIOR-KNOWLEDGE], [DEVIATION], [FAILURE]/[RERUN]/[SHORTCUT] for each step, including failures such as the 04b quoting crash and rerun.",
+          "why": "The user required a log of every step with its reason.",
+          "evidence": "Tags used    : [PRIOR-KNOWLEDGE] = decision/list taken from domain knowledge, not computed from the data.",
+          "line": 221
+        },
+        {
+          "title": "Self-contained HTML report generated from tables",
+          "what": "05_build_report.py built report.html (4.0 MB, 20 embedded figures), reading every number from the result tables. It includes methods, a key-decisions table, limitations and the verbatim log. The final object is data/GSE243292_clawbio_annotated.h5ad.",
+          "why": "So the report text and the data cannot drift apart.",
+          "evidence": "All numbers are read from the result tables written by steps 01-04, so text and data cannot drift apart.",
+          "line": 704
+        }
+      ]
+    }
+  ]
+}

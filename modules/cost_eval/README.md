@@ -99,6 +99,29 @@ One file with every run's raw numbers and evals, plus averages across runs:
 | `outputs_dir` | Folder `cost_results.json` is written to |
 | `limits` | A hard limit per measure. `null` = no limit |
 | `levels` | `[min, max]` for `level_5`, `level_4`, `level_3` and `level_2` per measure, or `null` for no levels |
+| `prices_usd_per_mtok` | Optional. `{model: {input, output, cache_read}}` in USD per million tokens. Adds `estimated_cost` to each run |
+| `cache_write_multipliers` | Needed with prices. Cache-write price as a multiple of the input price: `{"5m": 1.25, "1h": 2.0}` |
+
+### Estimated cost
+
+With prices set, each run also gets `estimated_cost`: what its tokens would cost at API list prices,
+per model and per token type, from `raw.tokens_by_model`. It is for comparing runs only. It isn't
+levelled, and runs on a prepaid plan aren't billed this way. Cache writes are priced by lifetime,
+because Claude Code mostly writes to the 1-hour cache (2× input price), not the 5-minute one (1.25×).
+A model with no price is listed in `unpriced_models` and left out of the total. Prices were set on
+2026-11-03; check them when a new model is used.
+
+```json
+"estimated_cost": {
+  "total_usd": 10.28,
+  "by_model": {"claude-opus-5-5": {"usd": 10.2754, "breakdown": {
+    "output": {"tokens": 151330, "usd_per_mtok": 20.0, "usd": 3.0266}, "...": {}}}},
+  "unpriced_models": []
+}
+```
+
+The ADscape app (`frontend/`) runs this module on every run in `docs/evaluations/` and shows the
+estimate, with this breakdown and the levels, on the Single Paper Analysis tab.
 
 No limits are set yet. If you want them, here are some suggested values to start from: `total_tokens`
 `5000000`, `turns` `300`, `tool_calls` `400`.

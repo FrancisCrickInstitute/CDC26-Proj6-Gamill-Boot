@@ -259,10 +259,6 @@ layout = html.Div(
             className="ag-theme-alpine studies-grid",
             style={"height": "70vh"},
         ),
-        html.P(
-            ["Source: ", html.Code("docs/uos_table_high_cell_type.csv"), " – one row per dataset × area × diagnosis × cell type."],
-            className="source-note",
-        ),
     ]
 )
 

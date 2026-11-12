@@ -689,3 +689,114 @@ a { color: var(--crick-blue); }
 
 /* Single Paper Analysis intro: slightly darker than the default lede. */
 .section-intro .page-lede { color: #4a4b4d; }
+
+/* Estimated cost cell: number plus "open" icon, right-aligned like the other numbers. */
+.cost-button { margin-left: auto; padding: 0; }
+.cost-value { font-variant-numeric: tabular-nums; }
+.badge-button.cost-button:hover .cost-value { color: var(--crick-blue); text-decoration: underline; }
+
+/* Small tables inside the evaluation modals. */
+.eval-table { font-size: 0.8rem; margin-bottom: 0.5rem; }
+.eval-table td, .eval-table th { padding: 0.2rem 0.5rem; }
+.eval-table td { font-variant-numeric: tabular-nums; }
+
+/* Headers can be dragged to reorder columns. */
+.ag-theme-alpine.eval-grid .ag-header-cell { cursor: grab; }
+.ag-theme-alpine.eval-grid .ag-header-cell:active { cursor: grabbing; }
+
+/* Decisions modal: numbered decisions grouped by pipeline stage. */
+.dec-summary { font-size: 0.9rem; color: #3a3b3d; margin-bottom: 0.75rem; }
+.dec-list { list-style: none; margin: 0; padding: 0; }
+.dec-item { padding: 0.5rem 0; border-top: 1px solid var(--crick-grey-25); }
+.dec-item:first-child { border-top: none; padding-top: 0; }
+.dec-title { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+.dec-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 1.5rem; height: 1.5rem; border-radius: 999px;
+    background: var(--crick-blue); color: #fff; font-size: 0.75rem; font-weight: 600;
+}
+.dec-what { margin: 0.2rem 0 0 2rem; font-size: 0.85rem; }
+.dec-why { margin: 0.15rem 0 0 2rem; font-size: 0.8rem; color: var(--crick-grey); font-style: italic; }
+.dec-evidence { margin: 0.25rem 0 0 2rem; font-size: 0.75rem; }
+.dec-evidence code { background: #E8EEF8; color: #1f2328; padding: 0.05rem 0.3rem; border-radius: 3px; }
+
+/* ---------- Run comparison diagram (Single Paper Analysis) ---------- */
+
+.cmp-section {
+    --cmp-same: #7AB51D;      --cmp-same-bg: #EEF6E2;
+    --cmp-similar: #4066AA;   --cmp-similar-bg: #E8EEF8;
+    --cmp-different: #E3001A; --cmp-different-bg: #FDE8EA;
+    --cmp-only: #707173;      --cmp-only-bg: #F1F1F2;
+    margin-top: 2rem;
+}
+.cmp-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem; }
+.cmp-legend { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0.5rem 0 0.75rem; font-size: 0.85rem; }
+.cmp-key { display: inline-flex; align-items: center; gap: 0.35rem; }
+.cmp-dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; display: inline-block; }
+.cmp-dot-same { background: var(--cmp-same); }
+.cmp-dot-similar { background: var(--cmp-similar); }
+.cmp-dot-different { background: var(--cmp-different); }
+.cmp-dot-only_a, .cmp-dot-only_b { background: var(--cmp-only); }
+
+.cmp-grid { display: flex; flex-direction: column; gap: 0.4rem; }
+.cmp-row {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr) 7.5rem minmax(0, 1fr);
+    align-items: stretch;
+}
+.cmp-row-head { align-items: end; margin-bottom: 0.25rem; }
+.cmp-head { padding: 0 0.6rem; }
+.cmp-run { font-weight: 700; }
+.cmp-step { font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; padding-right: 0.5rem; }
+
+.cmp-box {
+    font-size: 0.82rem;
+    line-height: 1.35;
+    padding: 0.45rem 0.6rem;
+    border-radius: 6px;
+    border: 1.5px solid;
+    display: flex;
+    align-items: center;
+}
+.cmp-box-same { border-color: var(--cmp-same); background: var(--cmp-same-bg); }
+.cmp-box-similar { border-color: var(--cmp-similar); background: var(--cmp-similar-bg); }
+.cmp-box-different { border-color: var(--cmp-different); background: var(--cmp-different-bg); }
+.cmp-box-only_a, .cmp-box-only_b { border-color: var(--cmp-only); background: var(--cmp-only-bg); }
+.cmp-box-empty { border: 1.5px dashed var(--crick-grey-50); color: var(--crick-grey); background: #fff; font-style: italic; }
+
+/* The link between the two boxes: a line with the verdict pill on it. */
+.cmp-link { position: relative; display: flex; align-items: center; justify-content: center; }
+.cmp-link::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    border-top: 2px solid var(--cmp-only);
+}
+.cmp-link-same::before { border-top-color: var(--cmp-same); }
+.cmp-link-similar::before { border-top-color: var(--cmp-similar); border-top-style: dashed; }
+.cmp-link-different::before { border-top: none; }  /* diverged: no connecting line */
+.cmp-link-only_a::before, .cmp-link-only_b::before { border-top-style: dotted; }
+.cmp-pill {
+    position: relative;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    color: #fff;
+    white-space: nowrap;
+}
+.cmp-pill-same { background: var(--cmp-same); }
+.cmp-pill-similar { background: var(--cmp-similar); }
+.cmp-pill-different { background: var(--cmp-different); }
+.cmp-pill-only_a, .cmp-pill-only_b { background: var(--cmp-only); }
+
+/* Narrow screens: step name on top, then the two runs stacked with the verdict between them. */
+@media (max-width: 768px) {
+    .cmp-row { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; margin-bottom: 0.6rem; }
+    .cmp-row-head { display: none; }
+    .cmp-link { justify-content: flex-start; }
+    .cmp-link::before { display: none; }
+}
+
+/* "Only <model + skills>" pills can be long: let them wrap inside the link column. */
+.cmp-pill-only_a, .cmp-pill-only_b { white-space: normal; text-align: center; line-height: 1.25; max-width: 100%; }

@@ -38,21 +38,19 @@ dagfuncs.fmtNoUtc = function (v) {
 };
 
 // ---------- Column sizing for the evaluation runs grid ----------
-// Size each column to its content (except context.fixedCols), then stretch all columns to
-// fill the grid width, never narrower than that content size. Used as grid event listeners.
+// Size each column to its content (except context.fixedCols), then scale all columns together so
+// the table is exactly the grid's width: wider than content when there is room, narrower (text and
+// headers wrap) when there is not, so there is never a horizontal scroll. Each column's colDef
+// minWidth is respected. Used as grid event listeners (first data, new data, resize).
 
 dagfuncs.fitThenFill = function (params) {
     var api = params.api;
     if (!api.getDisplayedRowCount()) return; // no rows yet: sized when they arrive
+    if (params.clientWidth === 0) return;    // hidden (another tab): sized when shown
     var fixed = (api.getGridOption("context") || {}).fixedCols || [];
     var ids = api.getColumns().map(function (c) { return c.getColId(); });
     api.autoSizeColumns(ids.filter(function (id) { return fixed.indexOf(id) < 0; }));
-    api.__minWidths = api.getColumns().map(function (c) { return {key: c.getColId(), minWidth: c.getActualWidth()}; });
-    api.sizeColumnsToFit({columnLimits: api.__minWidths});
+    api.sizeColumnsToFit();
 };
 
-dagfuncs.refillWidth = function (params) {
-    var api = params.api;
-    if (!api.__minWidths) return dagfuncs.fitThenFill(params);
-    if (params.clientWidth > 0) api.sizeColumnsToFit({columnLimits: api.__minWidths});
-};
+dagfuncs.refillWidth = dagfuncs.fitThenFill;

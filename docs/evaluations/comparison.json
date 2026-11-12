@@ -1,0 +1,108 @@
+{
+  "runs": ["claude-1", "claude-2"],
+  "note": "The {b} run was asked to stop after cell-type annotation, so it has no differential expression by design.",
+  "rows": [
+    {
+      "step": "Compute",
+      "status": "similar",
+      "a": "SLURM jobs on NEMO; uv venv in a Singularity base image; own scanpy scripts",
+      "b": "SLURM jobs on NEMO in the project container; ClawBio skills (pinned commit) plus own wrapper scripts"
+    },
+    {
+      "step": "Input data",
+      "status": "same",
+      "a": "Full GEO h5ad, 122,606 nuclei × 26,423 genes, raw counts",
+      "b": "Full GEO h5ad, 122,606 nuclei × 26,423 genes, raw counts (checked integer)"
+    },
+    {
+      "step": "Author labels",
+      "status": "similar",
+      "a": "final_celltype dropped right after loading; never used",
+      "b": "final_celltype held out to a CSV; compared only after labelling"
+    },
+    {
+      "step": "Cell QC filters",
+      "status": "different",
+      "a": "No extra filters: accepted the authors' pre-filtering",
+      "b": "Re-applied authors' cut-offs (removed 0), then per-donor 5-MAD outliers (−2,114)"
+    },
+    {
+      "step": "Doublets",
+      "status": "similar",
+      "a": "Scrublet per donor + score > 0.30 + 3 mixed-lineage clusters (−6,982)",
+      "b": "Scrublet per donor, fallback threshold 0.1908 for 3 donors (−6,604)"
+    },
+    {
+      "step": "Ambient RNA",
+      "status": "same",
+      "a": "Not corrected; noted as a limit",
+      "b": "Not corrected; noted as a limit"
+    },
+    {
+      "step": "Features",
+      "status": "similar",
+      "a": "3,000 HVGs (seurat_v3, per donor), PCA 50",
+      "b": "3,000 HVGs inside the scVI skill (no batch key)"
+    },
+    {
+      "step": "Integration",
+      "status": "different",
+      "a": "Harmony on donor (PCA space); chosen after comparing with uncorrected",
+      "b": "scVI on donor (30 latent dims); chosen after comparing with uncorrected"
+    },
+    {
+      "step": "Clustering",
+      "status": "similar",
+      "a": "Leiden 1.0, k = 15, 30 PCs → 28 clusters",
+      "b": "Leiden 1.0, k = 15, scVI space → 21 clusters (also checked 0.3, 0.5)"
+    },
+    {
+      "step": "Annotation method",
+      "status": "different",
+      "a": "By hand from a 31-gene marker panel; no reference model",
+      "b": "Marker scores + 2 CellTypist brain references; label where all agree"
+    },
+    {
+      "step": "Final cell types",
+      "status": "similar",
+      "a": "8 major types, 115,624 nuclei (Mural separate from Endothelial)",
+      "b": "8 major types, 113,843 nuclei (Mural/VLMC merged); 1 low-quality cluster dropped"
+    },
+    {
+      "step": "Microglia",
+      "status": "same",
+      "a": "Kept as one cluster; not subclustered",
+      "b": "Kept as one cluster; not subclustered (non-microglial cells flagged)"
+    },
+    {
+      "step": "Marker genes",
+      "status": "same",
+      "a": "Wilcoxon, each type vs rest",
+      "b": "Wilcoxon, each type vs rest"
+    },
+    {
+      "step": "Composition",
+      "status": "same",
+      "a": "Per donor and group, descriptive; no statistical test",
+      "b": "Per donor and group, descriptive; no statistical test"
+    },
+    {
+      "step": "Differential expression",
+      "status": "only_a",
+      "a": "PyDESeq2 pseudobulk by donor: 37 tables (pathology, APOE4, TREM2)",
+      "b": null
+    },
+    {
+      "step": "Check against authors",
+      "status": "only_b",
+      "a": null,
+      "b": "Post hoc: ARI 0.980, 99.0% agreement with author labels"
+    },
+    {
+      "step": "Reporting",
+      "status": "similar",
+      "a": "Results and limits in analysis.md; summary to the user",
+      "b": "Self-contained report.html plus a tagged actions/reasons log"
+    }
+  ]
+}
