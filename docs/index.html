@@ -5,24 +5,404 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CDC26 Project 6 – Multi-Dataset AD Transcriptomics</title>
   <style>
+    :root {
+      --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --surface: #f6f8fa;
+      --border: #d1d9e0; --link: #0969da; --row-hover: #eef4fb; --warn: #9a6700;
+      --t1: #1a7f37; --t2: #4d8a2a; --t3: #9a6700; --t4: #bc4c00;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --surface: #151b23;
+        --border: #3d444d; --link: #4493f8; --row-hover: #1b2433; --warn: #d29922;
+        --t1: #3fb950; --t2: #7ab648; --t3: #d29922; --t4: #db6d28;
+      }
+    }
+    * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      max-width: 50rem;
-      margin: 0 auto;
+      margin: 0;
       padding: 2rem 1rem;
       line-height: 1.6;
-      color: #1f2328;
-      background: #ffffff;
+      color: var(--fg);
+      background: var(--bg);
     }
+    .narrow { margin: 1rem; }
+    .wide { max-width: 110rem; margin: 0 auto; }
     h1 { line-height: 1.2; }
-    a { color: #0969da; }
+    a { color: var(--link); }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+
+    /* Controls */
+    .controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 1rem 0; }
+    .controls input[type=search] {
+      flex: 1 1 16rem; padding: 0.45rem 0.7rem; font: inherit; font-size: 0.9rem;
+      border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--fg);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip {
+      font: inherit; font-size: 0.8rem; padding: 0.25rem 0.7rem; cursor: pointer;
+      border: 1px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--fg);
+    }
+    .chip[aria-pressed=false] { opacity: 0.45; text-decoration: line-through; }
+    .chip .dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.35rem; vertical-align: 0; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.85rem; line-height: 1.4; }
+    th, td { padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--row-hover); }
+    thead th {
+      position: sticky; top: 0; background: var(--surface); white-space: nowrap;
+      cursor: pointer; user-select: none; font-weight: 600;
+    }
+    thead th:hover { color: var(--link); }
+    thead th .arrow { display: inline-block; width: 1em; color: var(--muted); }
+    td.nowrap { white-space: nowrap; }
+    td.mid { min-width: 12rem; }
+    td.wide-col { min-width: 18rem; }
+    .tier {
+      display: inline-block; min-width: 1.6rem; text-align: center; font-weight: 600;
+      color: #fff; border-radius: 4px; padding: 0 0.35rem;
+    }
+    .links { margin: 0; padding-left: 1.1rem; }
+    .errata { color: var(--warn); }
+    .empty { color: var(--muted); }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem; }
+    .tab {
+      font: inherit; font-size: 0.95rem; padding: 0.5rem 1rem; cursor: pointer; color: var(--muted);
+      background: none; border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--fg); }
+    .tab[aria-selected=true] {
+      color: var(--fg); font-weight: 600; background: var(--bg);
+      border-color: var(--border); border-bottom: 1px solid var(--bg);
+    }
+
+    /* Design table */
+    #design thead th { cursor: default; }
+    #design thead th:hover { color: inherit; }
   </style>
 </head>
 <body>
-  <h1>Assessing Multi-Dataset Transcriptional Changes in Alzheimer's Disease</h1>
-  <p>Crick Data Challenge 2026 – Project 6</p>
+  <div class="narrow">
+    <h1>Crick Data Challenge 2026 – Project 6: Assessing Multi-Dataset Transcriptional Changes in Alzheimer's Disease</h1>
+    <p><a href="https://github.com/FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot">View the repository on GitHub</a></p>
+  </div>
 
+  <div class="wide">
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button class="tab" role="tab" id="tab-overview" data-panel="overview" aria-controls="panel-overview" aria-selected="true">Study Overview</button>
+      <button class="tab" role="tab" id="tab-design" data-panel="design" aria-controls="panel-design" aria-selected="false" tabindex="-1">Design</button>
+    </div>
 
-  <p><a href="https://github.com/FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot">View the repository on GitHub</a></p>
+    <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+    <p class="muted">
+      Public GEO series for AD cortex single-cell analysis, ranked by usability
+      (Tier 1 = load-and-go with rich cell-level metadata; Tier 4 = weak fit).
+      Click a column header to sort, and a GSE ID for that dataset's background notes.
+      Lab / institution and GEO release date come from the GEO series record (submitting contact).
+      Sources: <a href="datasets_studies.csv">datasets_studies.csv</a>,
+      <a href="datasets_ranking.csv">datasets_ranking.csv</a>.
+    </p>
+
+    <div class="controls">
+      <input type="search" id="search" placeholder="Filter datasets (e.g. Nature, UCL, preprint)…" aria-label="Filter datasets">
+      <div class="chips" id="tier-chips" aria-label="Show tiers"></div>
+      <span class="muted" id="count"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table id="studies">
+        <thead></thead>
+        <tbody><tr><td class="empty">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    </section>
+
+    <section id="panel-design" role="tabpanel" aria-labelledby="tab-design" hidden>
+      <p class="muted">
+        Brain regions sequenced in each dataset. GSE, Tier, Title and PMID come from
+        <a href="datasets_studies.csv">datasets_studies.csv</a>; brain regions from
+        <a href="region_overview.csv">region_overview.csv</a>.
+        <span id="design-count"></span>
+      </p>
+      <div class="table-wrap">
+        <table id="design">
+          <thead></thead>
+          <tbody><tr><td class="empty">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Embedded copy of region_overview.csv, used when the page is opened from disk. Keep in sync with the CSV. -->
+  <script type="text/csv" id="region-data">
+GSE,Tier,PMID,Brain regions
+GSE263468,1,41620473,"Prefrontal cortex (BA9), Precuneus (BA7), Primary visual cortex (BA17)"
+GSE243292,1,32840654,"Dorsolateral prefrontal cortex (middle frontal gyrus)"
+GSE303823,1,40826098,"Prefrontal cortex"
+GSE284141,1,40387921,"Frontal cortex grey matter"
+GSE327289,2,42523523,"Inferior temporal gyrus (BA20)"
+GSE138852,2,31768052,"Entorhinal cortex"
+GSE287652,2,,"Entorhinal cortex"
+  </script>
+
+  <!-- Embedded copy of datasets_studies.csv, used when the page is opened from disk. Keep in sync with the CSV. -->
+  <script type="text/csv" id="studies-data">
+GSE,Tier,Rank / score,Title,Publication,DOI,PMID,Lab / institution,GEO release,Linked resources,Known errata
+[GSE263468](datasets/GSE263468/background.md),1,1 / 5,Molecular Signatures of Resilience to Alzheimer's Disease in Neocortical Layer 4 Neurons,"Dharshini SAP et al., Nature Communications (2026)",10.1038/s41467-026-68920-4,41620473,Inma Cobos — Stanford University Medical School,2025-08-24,[BioProject PRJNA1097599](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1097599),"obs['total_counts'] does not match the counts layer sum (stale; recompute QC). GEO text says ~500,000 nuclei, the object has 424,528. 244 GSMs on GEO vs 243 sample IDs in the object. The same PMID is also linked on GEO to GSE129308."
+[GSE243292](datasets/GSE243292/background.md),1,2 / 5,"Single-nucleus RNA sequencing of dorsolateral prefrontal cortex from normal, pathological aging, and Alzheimer's disease human brains","Nguyen AT et al., Acta Neuropathologica (2020)",10.1007/s00401-020-02200-3,32840654,Edward Lee — University of Pennsylvania,2023-10-02,[BioProject PRJNA1017546](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1017546),"Published correction: PMID 37589745 (doi 10.1007/s00401-023-02620-x). The astrocyte object appears to come from a separate astrocyte analysis not linked on GEO, and contains labelled doublets."
+[GSE303823](datasets/GSE303823/background.md),1,3 / 4,Single-nucleus transcriptomics reveals distinct myelin-enriched microglia and increased MSR1-mediated phagocytosis as common features across dementia subtypes,"Chia SY et al., Genome Medicine (2025)",10.1186/s13073-025-01519-4,40826098,Li Zeng — National Neuroscience Institute,2025-07-28,[BioProject PRJNA1297732](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1297732),"RNA@data is identical to counts (not log-normalised). GEO says age/sex are unavailable, but sex is in the object."
+[GSE284141](datasets/GSE284141/background.md),1,4 / 4,Increased APOE abundance in the brain in Down syndrome-Alzheimer's disease compared with early onset-Alzheimer's disease is associated with elevated APP and C-terminal fragment abundance,"Farrell C et al., Acta Neuropathologica (2025)",10.1007/s00401-025-02889-0,40387921,"Lashley Lab, Dept. of Neurodegenerative Diseases — University College London (contact: Yazead Buhidma)",2025-02-27,"[bioRxiv preprint (PMID 40060680)](https://doi.org/10.1101/2025.02.24.639862); [BioProject PRJNA1197438](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1197438); Sister dataset GSE288106 (FTLD, same lab; no overlap)","The .rds.gz is gzip-compressed twice; load with readRDS(gzcon(gzfile(f, ""rb"")))."
+[GSE327289](datasets/GSE327289/background.md),2,5 / 3,Cerebrovascular Single-Nucleus RNA-Seq Reveals Heat Shock Activation and Vascular Remodeling in Alzheimer's Disease and Primary Tauopathies,"Estrella LD et al., Research Square (2026, preprint)",10.21203/rs.3.rs-10197270/v1,42523523,Sudeshna Das — Massachusetts General Hospital,2026-08-05,,"In RAW.tar the 5 control donors' GSM pairs hold identical matrices (6,383 duplicate barcodes); use the RDS (37,265 unique cells)."
+[GSE138852](datasets/GSE138852/background.md),2,6 / 3,A single-cell atlas of the human cortex reveals drivers of transcriptional changes in Alzheimer's disease in specific cell subpopulations,"Grubman A et al., Nature Neuroscience (2019)",10.1038/s41593-019-0539-4,31768052,Gabriel Chew — Duke-NUS Medical School,2019-10-16,[Interactive browser](http://adsn.ddnetbio.com); [BioProject PRJNA577618](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA577618); [SRA SRP225693](https://www.ncbi.nlm.nih.gov/sra?term=SRP225693),
+[GSE287652](datasets/GSE287652/background.md),2,7 / 3,Cell-type specific profiling of human entorhinal cortex at the onset of Alzheimer's disease neuropathology [scRNA-seq],bioRxiv preprint (2024); no publication linked on GEO,10.1101/2024.12.31.630881,,"Jean-Pierre Roussarie, Anatomy & Neurobiology — Boston University School of Medicine",2025-01-22,[PMC11722323](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11722323/); [BioProject PRJNA1214196](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1214196),"No paper linked on GEO (preprint found by web search). All RDS files are gzip-compressed twice. Per GEO, donors C5 and AD1 were excluded from DE because amyloid levels did not match their group."
+[GSE157827](datasets/GSE157827/background.md),3,8 / 3,Single-nucleus transcriptome analysis reveals dysregulation of angiogenic endothelial cells and neuroprotective glia in Alzheimer's disease,"Lau SF et al., PNAS (2020)",10.1073/pnas.2008762117,32989152,Nancy Ip — Hong Kong University of Science and Technology,2020-09-28,"[Jiang Y et al., Nature Aging 2022 (reuses data; PMID 37117777)](https://doi.org/10.1038/s43587-022-00241-9); [BioProject PRJNA662923](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA662923); [SRA SRP282056](https://www.ncbi.nlm.nih.gov/sra?term=SRP282056)","GEO notes that the paper's ""endothelial"" cluster also contains pericytes, SMCs and fibroblasts (Sun et al., Nat Neurosci 2023)."
+[GSE268599](datasets/GSE268599/background.md),3,9 / 3,Astrocyte transcriptomic changes along the spatiotemporal progression of Alzheimer's disease,"Serrano-Pozo A et al., Nature Neuroscience (2024)",10.1038/s41593-024-01791-4,39528672,"Sudeshna Das, Neurology — Massachusetts General Hospital",2024-07-22,[AD progression atlas](https://ad-progression-atlas.partners.org); [BioProject PRJNA916657](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA916657),
+[GSE188545](datasets/GSE188545/background.md),3,10 / 3,A single-cell atlas of human brain middle temporal gyrus reveals sex-specific and cell-type-specific gene expression regulation in Alzheimer's disease,"Zhang L et al., medRxiv (2023, preprint)",10.1101/2023.02.18.23286037,36865305,"Le Zhang, Neurology — Yale University",2022-06-01,[BioProject PRJNA779392](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA779392); [SRA SRP345420](https://www.ncbi.nlm.nih.gov/sra?term=SRP345420),
+[GSE129308](datasets/GSE129308/background.md),3,11 / 3,Molecular signatures underlying neurofibrillary tangle susceptibility in Alzheimer's disease,"Otero-Garcia M et al., Neuron (2022)",10.1016/j.neuron.2022.06.021,,Inma Cobos — Stanford University Medical School,2020-08-05,[bioRxiv preprint](https://doi.org/10.1101/2020.05.11.088591); [BioProject PRJNA530780](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA530780); [SRA SRP190819](https://www.ncbi.nlm.nih.gov/sra?term=SRP190819),"GEO's PubMed link (PMID 41620473) points to the 2026 layer-4 resilience paper (GSE263468), not this dataset's paper."
+[GSE272082](datasets/GSE272082/background.md),3,12 / 3,Single-nucleus multiomics reveals the regulatory programs in three brain regions of sporadic early-onset Alzheimer's Disease,"Liu A et al., Science Advances (2025)",10.1126/sciadv.adw4917,41406216,Zhongming Zhao — The University of Texas Health Science Center at Houston,2025-11-19,[BioProject PRJNA1135080](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1135080),"GSM titles for UT04 and UT09 say ""sEOAD"" but their disease-state field says ""Control""; check against the paper."
+[GSE147528](datasets/GSE147528/background.md),3,13 / 3,Molecular characterization of selectively vulnerable neurons in Alzheimer's Disease,"Leng K et al., Nature Neuroscience (2021)",10.1038/s41593-020-00764-7,33432193,"Kun Leng, Institute for Neurodegenerative Diseases — University of California San Francisco",2020-04-05,"[Synapse syn21788402 (per paper, not verified)](https://www.synapse.org/#!Synapse:syn21788402); [BioProject PRJNA615180](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA615180); [SRA SRP254025](https://www.ncbi.nlm.nih.gov/sra?term=SRP254025)",
+[GSE295998](datasets/GSE295998/background.md),4,14 / 2,Single-cell profiling of limbic excitatory neurons reveals dysregulation of metabolic pathways in Parkinson's disease,Unpublished (no publication linked on GEO),,,Mitchell Rezzonico — Genentech,2026-04-29,[BioProject PRJNA1257284](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1257284),
+[GSE186538](datasets/GSE186538/background.md),4,15 / 2,"Transcriptomic Taxonomy and Neurogenic Trajectories of Adult Human, Macaque and Pig Hippocampal and Entorhinal Cells","Franjic D et al., Neuron (2022)",10.1016/j.neuron.2021.10.036,34798047,"Nenad Sestan, Neuroscience — Yale University",2021-11-18,[BioProject PRJNA774338](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA774338); [SRA SRP343046](https://www.ncbi.nlm.nih.gov/sra?term=SRP343046); GSE199762 re-uses 3 human EC donors,
+[GSE146639](datasets/GSE146639/background.md),4,16 / 2,Bulk and single cell sequencing (bc-Smart-seq2 and 10XGenomics) of human microglia from post mortem AD CNS tissue,"Alsema AM et al., Frontiers in Molecular Neuroscience (2020)",10.3389/fnmol.2020.00134,33192286,"Bart Eggen, Section Molecular Neurobiology — UMCG Groningen",2020-09-10,[BioProject PRJNA611563](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA611563); [SRA SRP252065](https://www.ncbi.nlm.nih.gov/sra?term=SRP252065),
+[GSE308007](datasets/GSE308007/background.md),4,17 / 2,Spatial and single cell transcriptomics in the human Entorhinal Cortex across diverse risk of Alzheimer's disease,"Huuki-Myers LA et al., bioRxiv (2025, preprint)",10.1101/2025.11.20.689483,41332786,Keri Martinowich — Lieber Institute for Brain Development,2025-11-14,[BioProject PRJNA1328504](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1328504),The Visium spatial data described in the GEO summary are not in this series.
+[GSE293791](datasets/GSE293791/background.md),4,18 / 2,Seeding-competent early tau multimers are associated with cell type-specific transcriptional signatures,"Feleke R et al., Acta Neuropathologica (2025)",10.1007/s00401-025-02869-4,40183825,Rahel Feleke — Imperial College London,2026-05-01,[BioProject PRJNA1246225](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1246225),
+[GSE175814](datasets/GSE175814/background.md),4,19 / 2,Single cell RNA sequencing analysis of human Alzheimer's disease brain samples reveal neuronal and glial specific cells differential expression,"Soreq L et al., PLoS One (2023)",10.1371/journal.pone.0277630,36827281,"Lilach Soreq, Molecular Neuroscience (John Hardy lab) — UCL",2023-03-08,[ENA PRJEB45359 (controlled-access raw reads)](https://www.ebi.ac.uk/ena/browser/view/PRJEB45359); [BioProject PRJNA733785](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA733785),"GEO processing text names both Cell Ranger 3.1.0 and ""Icell8 ranger""."
+  </script>
+
+  <script>
+    (function () {
+      const CSV_FILE = "datasets_studies.csv";
+      const NUMERIC = new Set(["Tier", "Rank / score", "PMID"]);
+      const NOWRAP = new Set(["GSE", "Tier", "Rank / score", "PMID", "GEO release"]);
+      const MID = new Set(["Publication", "Lab / institution", "DOI"]);
+      const WIDE = new Set(["Title", "Linked resources", "Known errata"]);
+      const TIER_LABELS = { 1: "Load-and-go", 2: "Usable, limited", 3: "Raw counts only", 4: "Weak fit", 5: "Not appropriate" };
+      const tierColor = t => `var(--t${t}, var(--muted))`;
+
+      // On GitHub Pages, Jekyll renders .md files to .html; locally keep the .md link.
+      const MD_EXT = location.hostname.endsWith("github.io") ? ".html" : ".md";
+
+      let header = [], rows = [], tiers = [];
+      let sortCol = "Rank / score", sortDir = 1;
+      const activeTiers = new Set();
+
+      function parseCSV(text) {
+        text = text.replace(/^﻿/, "");
+        const out = []; let row = [], field = "", q = false;
+        for (let i = 0; i < text.length; i++) {
+          const c = text[i];
+          if (q) {
+            if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+            else field += c;
+          } else if (c === '"') q = true;
+          else if (c === ",") { row.push(field); field = ""; }
+          else if (c === "\n" || c === "\r") {
+            if (c === "\r" && text[i + 1] === "\n") i++;
+            row.push(field); out.push(row); row = []; field = "";
+          } else field += c;
+        }
+        if (field || row.length) { row.push(field); out.push(row); }
+        return out.filter(r => r.some(v => v !== ""));
+      }
+
+      function numValue(s) {
+        const m = String(s).replace(/,/g, "").match(/\d+(?:\.\d+)?/);
+        return m ? parseFloat(m[0]) : null;
+      }
+
+      function esc(s) {
+        return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      }
+
+      // Turn [text](url) into links; escape everything else.
+      function mdLinks(s) {
+        let out = "", last = 0;
+        const re = /\[([^\]]+)\]\(([^)\s]+)\)/g; let m;
+        while ((m = re.exec(s))) {
+          out += esc(s.slice(last, m.index));
+          let href = m[2];
+          if (!/^https?:/.test(href)) href = href.replace(/\.md$/, MD_EXT);
+          const ext = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "";
+          out += `<a href="${esc(href)}"${ext}>${esc(m[1])}</a>`;
+          last = re.lastIndex;
+        }
+        return out + esc(s.slice(last));
+      }
+
+      function renderCell(col, v) {
+        if (v === "") return '<span class="empty">–</span>';
+        switch (col) {
+          case "Tier":
+            return `<span class="tier" style="background:${tierColor(v)}" title="${esc(TIER_LABELS[v] || "")}">${esc(v)}</span>`;
+          case "DOI":
+            return `<a href="https://doi.org/${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`;
+          case "PMID":
+            return `<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(v)}/" target="_blank" rel="noopener">${esc(v)}</a>`;
+          case "Linked resources": {
+            const items = v.split(/;\s*/).filter(Boolean);
+            return `<ul class="links">${items.map(i => `<li>${mdLinks(i)}</li>`).join("")}</ul>`;
+          }
+          case "Known errata":
+            return `<span class="errata">${mdLinks(v)}</span>`;
+          default:
+            return mdLinks(v);
+        }
+      }
+
+      function compare(a, b) {
+        const x = a[sortCol] ?? "", y = b[sortCol] ?? "";
+        if (x === "" && y !== "") return 1;      // blanks always last
+        if (y === "" && x !== "") return -1;
+        if (NUMERIC.has(sortCol)) {
+          const nx = numValue(x), ny = numValue(y);
+          if (nx !== null && ny !== null && nx !== ny) return (nx - ny) * sortDir;
+        } else {
+          const c = x.localeCompare(y, undefined, { numeric: true, sensitivity: "base" });
+          if (c) return c * sortDir;
+        }
+        return (numValue(a["Rank / score"]) ?? 99) - (numValue(b["Rank / score"]) ?? 99);
+      }
+
+      function renderHead() {
+        const tr = header.map(col => {
+          const arrow = col === sortCol ? (sortDir > 0 ? "▲" : "▼") : "";
+          const aria = col === sortCol ? (sortDir > 0 ? "ascending" : "descending") : "none";
+          return `<th data-col="${esc(col)}" aria-sort="${aria}" tabindex="0">${esc(col)}<span class="arrow">${arrow}</span></th>`;
+        }).join("");
+        document.querySelector("#studies thead").innerHTML = `<tr>${tr}</tr>`;
+      }
+
+      function renderBody() {
+        const q = document.getElementById("search").value.trim().toLowerCase();
+        const shown = rows
+          .filter(r => activeTiers.has(r.Tier))
+          .filter(r => !q || header.some(c => String(r[c]).toLowerCase().includes(q)))
+          .sort(compare);
+        const html = shown.map(r => "<tr>" + header.map(c => {
+          const cls = [NOWRAP.has(c) ? "nowrap" : "", MID.has(c) ? "mid" : "", WIDE.has(c) ? "wide-col" : ""].join(" ").trim();
+          return `<td class="${cls}">${renderCell(c, r[c])}</td>`;
+        }).join("") + "</tr>").join("");
+        document.querySelector("#studies tbody").innerHTML =
+          html || `<tr><td class="empty" colspan="${header.length}">No datasets match.</td></tr>`;
+        document.getElementById("count").textContent = `${shown.length} of ${rows.length} datasets`;
+      }
+
+      function renderChips() {
+        document.getElementById("tier-chips").innerHTML = tiers.map(t =>
+          `<button class="chip" data-tier="${esc(t)}" aria-pressed="${activeTiers.has(t)}" title="${esc(TIER_LABELS[t] || "")}">` +
+          `<span class="dot" style="background:${tierColor(t)}"></span>Tier ${esc(t)}</button>`).join("");
+      }
+
+      function sortBy(col) {
+        if (col === sortCol) sortDir = -sortDir; else { sortCol = col; sortDir = 1; }
+        renderHead(); renderBody();
+      }
+
+      document.querySelector("#studies thead").addEventListener("click", e => {
+        const th = e.target.closest("th"); if (th) sortBy(th.dataset.col);
+      });
+      document.querySelector("#studies thead").addEventListener("keydown", e => {
+        const th = e.target.closest("th");
+        if (th && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); sortBy(th.dataset.col); }
+      });
+      document.getElementById("tier-chips").addEventListener("click", e => {
+        const b = e.target.closest(".chip"); if (!b) return;
+        const t = b.dataset.tier;
+        activeTiers.has(t) ? activeTiers.delete(t) : activeTiers.add(t);
+        renderChips(); renderBody();
+      });
+      document.getElementById("search").addEventListener("input", renderBody);
+
+      function load(text) {
+        const data = parseCSV(text);
+        header = data[0];
+        rows = data.slice(1).map(r => Object.fromEntries(header.map((h, i) => [h, r[i] ?? ""])));
+        tiers = [...new Set(rows.map(r => r.Tier))].sort((a, b) => a - b);
+        tiers.forEach(t => activeTiers.add(t));
+        renderChips(); renderHead(); renderBody();
+      }
+
+      // ---------- Design tab ----------
+      const REGION_FILE = "region_overview.csv";
+      const gseId = s => (String(s).match(/GSE\d+/) || [""])[0];
+
+      function loadDesign(text) {
+        const data = parseCSV(text);
+        const rh = data[0].map(h => h.trim());
+        const regionsBy = new Map(data.slice(1).map(r => {
+          const o = Object.fromEntries(rh.map((h, i) => [h, (r[i] ?? "").trim()]));
+          return [gseId(o.GSE), o];
+        }));
+
+        // Every study from datasets_studies.csv (keeps its GSE link, Tier, Title, PMID), in rank order,
+        // plus any GSE that appears only in region_overview.csv.
+        const list = [...rows]
+          .sort((a, b) => (numValue(a["Rank / score"]) ?? 99) - (numValue(b["Rank / score"]) ?? 99))
+          .map(r => ({ gse: r.GSE, tier: r.Tier, id: gseId(r.GSE), title: r.Title, pmid: r.PMID }));
+        const known = new Set(list.map(x => x.id));
+        for (const [id, o] of regionsBy)
+          if (id && !known.has(id)) list.push({ gse: id, tier: o.Tier || "", id, title: "", pmid: o.PMID || "" });
+
+        const cols = ["GSE", "Tier", "Title", "PMID", "Brain regions"];
+        document.querySelector("#design thead").innerHTML =
+          "<tr>" + cols.map(c => `<th>${esc(c)}</th>`).join("") + "</tr>";
+
+        const html = list.map(x => {
+          const o = regionsBy.get(x.id);
+          const regions = o && o["Brain regions"]
+            ? esc(o["Brain regions"])
+            : '<span class="empty">Not yet assessed</span>';
+          return "<tr>" +
+            `<td class="nowrap">${renderCell("GSE", x.gse)}</td>` +
+            `<td class="nowrap">${renderCell("Tier", x.tier)}</td>` +
+            `<td class="wide-col">${renderCell("Title", x.title)}</td>` +
+            `<td class="nowrap">${renderCell("PMID", x.pmid || (o && o.PMID) || "")}</td>` +
+            `<td class="wide-col">${regions}</td>` +
+            "</tr>";
+        }).join("");
+        document.querySelector("#design tbody").innerHTML =
+          html || `<tr><td class="empty" colspan="${cols.length}">No datasets.</td></tr>`;
+        const assessed = list.filter(x => regionsBy.has(x.id)).length;
+        document.getElementById("design-count").textContent =
+          `${assessed} of ${list.length} datasets have brain regions listed so far.`;
+      }
+
+      // ---------- Tabs ----------
+      const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
+      function showTab(name, focus) {
+        tabs.forEach(t => {
+          const on = t.dataset.panel === name;
+          t.setAttribute("aria-selected", on);
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+          if (on && focus) t.focus();
+        });
+        history.replaceState(null, "", name === "overview" ? location.pathname + location.search : "#" + name);
+      }
+      document.querySelector(".tabs").addEventListener("click", e => {
+        const t = e.target.closest('[role="tab"]'); if (t) showTab(t.dataset.panel);
+      });
+      document.querySelector(".tabs").addEventListener("keydown", e => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const i = tabs.findIndex(t => t.getAttribute("aria-selected") === "true");
+        const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        showTab(next.dataset.panel, true);
+      });
+      if (location.hash === "#design") showTab("design");
+
+      // Prefer the live CSVs; fall back to the embedded copies (browsers block fetch on file://).
+      const getText = (file, id) => fetch(file)
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .catch(() => document.getElementById(id).textContent.trim());
+      Promise.all([getText(CSV_FILE, "studies-data"), getText(REGION_FILE, "region-data")])
+        .then(([studies, regions]) => { load(studies); loadDesign(regions); });
+    })();
+  </script>
 </body>
 </html>

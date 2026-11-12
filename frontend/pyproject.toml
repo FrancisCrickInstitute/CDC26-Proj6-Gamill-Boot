@@ -1,0 +1,29 @@
+[project]
+name = "adscape"
+version = "0.1.0"
+description = "Explorer for public Alzheimer's disease cortex single-cell datasets"
+requires-python = ">=3.11"
+dependencies = [
+    "dash>=2.17",
+    "dash-bootstrap-components>=1.6",
+    "dash-ag-grid>=31.0",
+    "pandas>=2.2",
+    "gunicorn>=22.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "black>=24.0",
+    "isort>=5.13",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.black]
+line-length = 150
+
+[tool.isort]
+profile = "black"
+line_length = 150

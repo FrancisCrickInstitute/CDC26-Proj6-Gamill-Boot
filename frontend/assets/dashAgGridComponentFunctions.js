@@ -1,0 +1,125 @@
+var dagcomponentfuncs = window.dashAgGridComponentFunctions = window.dashAgGridComponentFunctions || {};
+
+var TIER_LABELS = {1: "Load-and-go", 2: "Usable, limited", 3: "Raw counts only", 4: "Weak fit", 5: "Not appropriate"};
+
+function isBlank(v) {
+    return v === "" || v === null || v === undefined;
+}
+
+function emptyCell() {
+    return React.createElement("span", {className: "cell-empty"}, "–");
+}
+
+function extLink(href, text) {
+    return React.createElement("a", {href: href, target: "_blank", rel: "noopener noreferrer"}, text);
+}
+
+// Turn "text [label](url) more" into a list of strings and <a> elements.
+function mdLinks(s) {
+    var out = [], last = 0, m, re = /\[([^\]]+)\]\(([^)\s]+)\)/g, key = 0;
+    while ((m = re.exec(s))) {
+        if (m.index > last) out.push(s.slice(last, m.index));
+        out.push(React.createElement("a", {key: key++, href: m[2], target: "_blank", rel: "noopener noreferrer"}, m[1]));
+        last = re.lastIndex;
+    }
+    if (last < s.length) out.push(s.slice(last));
+    return out;
+}
+
+// GSE accession as a link-styled button; clicking sends it to Dash to open the background notes.
+dagcomponentfuncs.GseButton = function (props) {
+    if (isBlank(props.value)) return emptyCell();
+    return React.createElement(
+        "button",
+        {
+            className: "gse-button",
+            title: "Open background notes",
+            onClick: function () { props.setData(props.value); },
+        },
+        props.value
+    );
+};
+
+// Source dataset as a coloured lozenge; colours come from cellRendererParams.colours.
+dagcomponentfuncs.SourceChip = function (props) {
+    if (isBlank(props.value)) return emptyCell();
+    var colour = (props.colours || {})[props.value] || "#707173";
+    return React.createElement("span", {className: "source-chip", style: {background: colour}}, props.value);
+};
+
+// Coloured tier badge.
+dagcomponentfuncs.TierBadge = function (props) {
+    if (isBlank(props.value)) return emptyCell();
+    return React.createElement(
+        "span",
+        {className: "tier-badge tier-" + props.value, title: TIER_LABELS[props.value] || ""},
+        props.value
+    );
+};
+
+// Warning count as a red lozenge (grey when there are none).
+dagcomponentfuncs.WarningBadge = function (props) {
+    if (isBlank(props.value)) return emptyCell();
+    var n = Number(props.value);
+    return React.createElement(
+        "span",
+        {className: "warning-badge" + (n > 0 ? "" : " warning-badge-none"), title: n + (n === 1 ? " warning" : " warnings")},
+        n
+    );
+};
+
+// Line icons (24x24, stroke-drawn) for the evaluation table.
+var ICON_PATHS = {
+    // Fork: one path splitting into two choices.
+    decisions: ["M12 21v-9", "M12 12 5 5", "M12 12l7-7", "M5 10V5h5", "M19 10V5h-5"],
+    // Page with lines of text.
+    transcript: ["M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z", "M8 8h8", "M8 12h8", "M8 16h5"],
+    // Bar chart.
+    results: ["M4 20h16", "M7 16v-4", "M12 16V7", "M17 16v-7"],
+};
+
+function icon(name) {
+    return React.createElement(
+        "svg",
+        {
+            viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor",
+            strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true",
+        },
+        (ICON_PATHS[name] || []).map(function (d, i) { return React.createElement("path", {key: i, d: d}); })
+    );
+}
+
+// Icon button with no action yet; params: icon, label.
+dagcomponentfuncs.IconButton = function (props) {
+    return React.createElement(
+        "button",
+        {type: "button", className: "icon-button", title: props.label, "aria-label": props.label},
+        icon(props.icon)
+    );
+};
+
+dagcomponentfuncs.DoiLink = function (props) {
+    if (isBlank(props.value)) return emptyCell();
+    return extLink("https://doi.org/" + props.value, props.value);
+};
+
+dagcomponentfuncs.PmidLink = function (props) {
+    if (isBlank(props.value)) return emptyCell();
+    return extLink("https://pubmed.ncbi.nlm.nih.gov/" + encodeURIComponent(props.value) + "/", props.value);
+};
+
+// "a; b; c" with markdown links -> bulleted list.
+dagcomponentfuncs.MdLinkList = function (props) {
+    if (isBlank(props.value)) return emptyCell();
+    var items = String(props.value).split(/;\s*/).filter(Boolean);
+    return React.createElement(
+        "ul",
+        {className: "cell-links"},
+        items.map(function (item, i) { return React.createElement("li", {key: i}, mdLinks(item)); })
+    );
+};
+
+dagcomponentfuncs.Errata = function (props) {
+    if (isBlank(props.value)) return emptyCell();
+    return React.createElement("span", {className: "cell-errata"}, mdLinks(String(props.value)));
+};
