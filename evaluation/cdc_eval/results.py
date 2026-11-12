@@ -13,19 +13,22 @@ from cdc_eval.model import FINISHED, ScoreItem
 SUMMARY_FIELDS = ["case_id", "variant_id", "metric", "n_trials", "mean", "sd", "min", "max"]
 
 
-def rewards(scores: dict[str, list[ScoreItem]]) -> dict[str, float]:
-    """Weighted mean of each grader's scorable items; a grader with none is left out."""
+Scores = dict[tuple[str, str], list[ScoreItem]]
+
+
+def rewards(scores: Scores) -> dict[str, float]:
+    """Weighted mean of each grader's scorable items, per subcase; a grader with none is left out."""
     out: dict[str, float] = {}
-    for grader, items in scores.items():
+    for (subcase, grader), items in scores.items():
         scorable = [(i.value, i.weight) for i in items if i.scorable and i.value is not None]
         weight = sum(w for _, w in scorable)
         if weight:
-            out[grader] = sum(v * w for v, w in scorable) / weight
+            out[f"{subcase}/{grader}" if subcase else grader] = sum(v * w for v, w in scorable) / weight
     return out
 
 
-def write_trial_scores(trial_dir: Path, scores: dict[str, list[ScoreItem]]) -> None:
-    lines = [json.dumps({"grader": grader, **asdict(item)}) for grader, items in scores.items() for item in items]
+def write_trial_scores(trial_dir: Path, scores: Scores) -> None:
+    lines = [json.dumps({"grader": grader, **asdict(item)}) for (_, grader), items in scores.items() for item in items]
     (trial_dir / "scores.jsonl").write_text("".join(line + "\n" for line in lines))
     (trial_dir / "reward.json").write_text(json.dumps(rewards(scores), indent=2) + "\n")
 

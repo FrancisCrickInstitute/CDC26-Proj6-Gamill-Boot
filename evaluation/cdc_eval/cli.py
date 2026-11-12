@@ -1,7 +1,8 @@
 """Command line of the evaluation harness.
 
 Exit status: 0 when every trial finished or was skipped, whatever it scored; 1 when a grader
-raised; 2 on any other harness error, such as a suite that cannot be loaded.
+raised; 2 on any other harness error, such as a suite that cannot be loaded or a file that
+could not be fetched.
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from cdc_eval.fetch import fetch_suite
 from cdc_eval.model import HarnessError
 from cdc_eval.runner import run_suite, score_trial
 
@@ -23,10 +25,19 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--job-id", help="name of the job directory (default: a timestamp)")
     score = commands.add_parser("score", help="re-grade a finished trial")
     score.add_argument("trial", type=Path)
+    fetch = commands.add_parser(
+        "fetch", help="copy the cluster files the suite's sources name; the only networked step"
+    )
+    fetch.add_argument("suite", type=Path)
     args = parser.parse_args(argv)
 
     try:
-        ok = run_suite(args.suite, args.out, args.job_id) if args.command == "run" else score_trial(args.trial)
+        if args.command == "run":
+            ok = run_suite(args.suite, args.out, args.job_id)
+        elif args.command == "score":
+            ok = score_trial(args.trial)
+        else:
+            ok = fetch_suite(args.suite)
     except HarnessError as error:
         print(f"cdc-eval: {error}", file=sys.stderr)
         return 2

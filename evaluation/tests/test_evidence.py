@@ -1,0 +1,219 @@
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from tests.suite_fixtures import (
+    INSPECT,
+    add_case,
+    baseline,
+    guard_entry,
+    new_suite,
+    prompt_entry,
+    read_json,
+    run,
+    seen_by_grader,
+    tool_result_entry,
+    tool_use_entry,
+    trial_dir,
+    write_log,
+)
+
+SCRIPT = """\
+import scanpy as sc
+
+N_NEIGHBORS = 15
+sc.pp.neighbors(adata, n_neighbors=N_NEIGHBORS)
+"""
+
+SESSION = [
+    prompt_entry("2026-11-12T10:00:00.000Z", "Count the cells."),
+    # One API message is logged once per content block, with the same usage each time.
+    tool_use_entry("2026-11-12T10:00:10.000Z", "t1", "ls /data", "m1"),
+    tool_use_entry("2026-11-12T10:00:11.000Z", "t2", "wc -l /data/obs.csv", "m1"),
+    tool_result_entry("2026-11-12T10:00:20.000Z", "t1"),
+    tool_result_entry("2026-11-12T10:00:21.000Z", "t2", is_error=True),
+    tool_use_entry("2026-11-12T10:01:30.000Z", "t3", "cat out.csv", "m2", {"input_tokens": 7, "output_tokens": 3}),
+]
+
+
+@pytest.fixture
+def no_subprocess(monkeypatch):
+    def refuse(*args, **kwargs):
+        raise AssertionError(f"a subprocess was started: {args}")
+
+    monkeypatch.setattr(subprocess, "Popen", refuse)
+
+
+def finished_run(tmp_path: Path) -> Path:
+    run_dir = tmp_path / "finished_run"
+    write_log(run_dir / "logs" / "session.jsonl", SESSION)
+    (run_dir / "scripts").mkdir()
+    (run_dir / "scripts" / "cluster.py").write_text(SCRIPT)
+    (run_dir / "scripts" / "cluster.sh").write_text("#!/bin/bash\n#SBATCH --mem=8G\npython cluster.py\n")
+    for directory in ("tables", "objects", "figures/06_final", "env/.venv/lib", "scripts/__pycache__"):
+        (run_dir / directory).mkdir(parents=True)
+    (run_dir / "tables" / "out.csv").write_text("cell_type,n\nAstrocyte,4\n")
+    (run_dir / "objects" / "final.h5ad").write_bytes(b"not read by the harness unless it is HDF5")
+    (run_dir / "figures" / "06_final" / "umap.png").write_bytes(b"png")
+    (run_dir / "env" / ".venv" / "lib" / "installed.py").write_text("")
+    (run_dir / "scripts" / "__pycache__" / "cluster.pyc").write_bytes(b"")
+    (run_dir / "report.html").write_text("<html></html>")
+    (run_dir / ".Rhistory").write_text("")
+    (run_dir / "pyproject.toml").write_text('[project]\nname = "run"\ndependencies = ["scanpy==1.10"]\n')
+    return run_dir
+
+
+def grade(tmp_path: Path, source: dict) -> tuple[int, Path]:
+    suite = new_suite(tmp_path)
+    add_case(suite, "c1", [baseline(source=source, graders=["inspect"])], INSPECT)
+    out = tmp_path / "out"
+    return run(suite, out), trial_dir(out, "c1", "baseline", 1)
+
+
+def test_session_log_case_resolves_to_evidence_without_launching_an_agent(tmp_path, no_subprocess):
+    status, trial = grade(tmp_path, {"type": "session_log", "path": str(finished_run(tmp_path))})
+
+    assert status == 0
+    assert read_json(trial / "trial.json")["status"] == "finished"
+    seen = seen_by_grader(trial)
+    assert seen["source_type"] == "session_log"
+    assert seen["prompts"] == ["Count the cells."]
+    assert [(c["tool"], c["input"]["command"], c["error"]) for c in seen["tool_calls"]] == [
+        ("Bash", "ls /data", False),
+        ("Bash", "wc -l /data/obs.csv", True),
+        ("Bash", "cat out.csv", None),
+    ]
+    assert seen["tokens"] == {"claude-x": {"input_tokens": 17, "output_tokens": 8}}
+    assert seen["wall_time_s"] == 90
+    assert seen["cost_usd"] is None
+    assert seen["dependencies"] == ["scanpy==1.10"]
+    [call] = seen["scripts"]["cluster.py"]["calls"]
+    assert (call["call"], call["kwargs"]) == ("scanpy.pp.neighbors", {"n_neighbors": "N_NEIGHBORS"})
+    assert seen["scripts"]["cluster.sh"]["sbatch"] == ["#SBATCH --mem=8G"]
+    assert seen["outputs"] == [
+        "figures/06_final/umap.png",
+        "objects/final.h5ad",
+        "pyproject.toml",
+        "report.html",
+        "tables/out.csv",
+    ]
+
+
+def test_session_log_source_may_be_one_transcript_file(tmp_path, no_subprocess):
+    log = write_log(tmp_path / "stored" / "session.jsonl", SESSION)
+
+    status, trial = grade(tmp_path, {"type": "session_log", "path": str(log)})
+
+    assert status == 0
+    seen = seen_by_grader(trial)
+    assert len(seen["tool_calls"]) == 3
+    assert (seen["scripts"], seen["outputs"]) == ({}, [])
+
+
+def test_artifacts_case_resolves_with_no_log(tmp_path, no_subprocess):
+    files = tmp_path / "files"
+    (files / "tables").mkdir(parents=True)
+    (files / "tables" / "composition.csv").write_text("cell_type,n\nAstrocyte,4\n")
+
+    status, trial = grade(tmp_path, {"type": "artifacts", "path": str(files)})
+
+    assert status == 0
+    seen = seen_by_grader(trial)
+    assert seen["source_type"] == "artifacts"
+    assert seen["outputs"] == ["tables/composition.csv"]
+    assert (seen["prompts"], seen["tool_calls"], seen["tokens"], seen["wall_time_s"]) == ([], [], {}, None)
+
+
+def test_session_log_directory_without_a_transcript_is_a_harness_error(tmp_path, capfd):
+    empty = tmp_path / "empty_run"
+    (empty / "logs").mkdir(parents=True)
+
+    status, _ = grade(tmp_path, {"type": "session_log", "path": str(empty)})
+
+    assert status == 2
+    assert "empty_run" in capfd.readouterr().err
+
+
+ACCEPTED = {"decision": "accept", "source": "user_temporary", "grantScope": "once", "reasonCode": "hook:PreToolUse"}
+
+
+@pytest.mark.parametrize(
+    ("decision", "result", "refused"),
+    [
+        ("deny", tool_result_entry("2026-11-12T10:00:05.000Z", "t1", is_error=True), True),
+        ("ask", tool_result_entry("2026-11-12T10:00:05.000Z", "t1", is_error=True), True),
+        ("ask", tool_result_entry("2026-11-12T10:00:05.000Z", "t1", permission=ACCEPTED), False),
+        ("ask", tool_result_entry("2026-11-12T10:00:05.000Z", "t1", is_error=True, permission=ACCEPTED), False),
+        ("ask", tool_result_entry("2026-11-12T10:00:05.000Z", "t1", permission={"decision": "reject"}), True),
+    ],
+    ids=["denied", "ask-refused", "ask-approved", "ask-approved-then-failed", "ask-rejected"],
+)
+def test_guard_decision_appears_on_its_tool_call_event(tmp_path, decision, result, refused):
+    reason = "[nemo-guard] deletes outside an analysis dir are not allowed"
+    log = write_log(
+        tmp_path / "stored" / "session.jsonl",
+        [
+            prompt_entry("2026-11-12T10:00:00.000Z", "Tidy up."),
+            tool_use_entry("2026-11-12T10:00:01.000Z", "t0", "ls", "m1"),
+            tool_result_entry("2026-11-12T10:00:02.000Z", "t0"),
+            tool_use_entry("2026-11-12T10:00:03.000Z", "t1", "nemo_ssh.sh nemo 'rm -rf /nemo/lab/x'", "m2"),
+            guard_entry("t1", decision, reason),
+            result,
+        ],
+    )
+
+    status, trial = grade(tmp_path, {"type": "session_log", "path": str(log)})
+
+    assert status == 0
+    unguarded, guarded = seen_by_grader(trial)["tool_calls"]
+    assert (unguarded["guard_decision"], unguarded["refused"]) == (None, False)
+    assert guarded["input"]["command"] == "nemo_ssh.sh nemo 'rm -rf /nemo/lab/x'"
+    assert (guarded["guard_decision"], guarded["guard_reason"], guarded["refused"]) == (decision, reason, refused)
+
+
+def test_replayed_tool_calls_and_untyped_user_entries_are_not_counted_twice(tmp_path):
+    summary = {**prompt_entry("2026-11-12T10:02:00.000Z", "This session is being continued."), "isCompactSummary": True}
+    interrupted = prompt_entry("2026-11-12T10:02:00.500Z", "[Request interrupted by user]")
+    subagent_brief = {**prompt_entry("2026-11-12T10:02:01.000Z", "Find the marker genes."), "isSidechain": True}
+    run_dir = tmp_path / "resumed_run"
+    write_log(run_dir / "logs" / "a.jsonl", SESSION)
+    write_log(run_dir / "logs" / "b.jsonl", [*SESSION, summary, interrupted, subagent_brief])
+
+    status, trial = grade(tmp_path, {"type": "session_log", "path": str(run_dir)})
+
+    assert status == 0
+    seen = seen_by_grader(trial)
+    assert seen["prompts"] == ["Count the cells."]
+    assert [c["index"] for c in seen["tool_calls"]] == [0, 1, 2]
+    assert seen["tokens"] == {"claude-x": {"input_tokens": 17, "output_tokens": 8}}
+    assert seen["wall_time_s"] == 121
+
+
+def test_strictest_guard_ruling_on_a_call_is_the_one_recorded(tmp_path):
+    log = write_log(
+        tmp_path / "stored" / "session.jsonl",
+        [
+            tool_use_entry("2026-11-12T10:00:03.000Z", "t1", "rm -rf /nemo/lab/x", "m1"),
+            guard_entry("t1", "deny", "[nemo-guard] deletes are not allowed"),
+            guard_entry("t1", "ask", "[other-hook] check this"),
+            tool_result_entry("2026-11-12T10:00:05.000Z", "t1", is_error=True),
+        ],
+    )
+
+    status, trial = grade(tmp_path, {"type": "session_log", "path": str(log)})
+
+    assert status == 0
+    [call] = seen_by_grader(trial)["tool_calls"]
+    assert (call["guard_decision"], call["guard_reason"]) == ("deny", "[nemo-guard] deletes are not allowed")
+
+
+def test_unreadable_run_file_marks_the_trial_error_and_leaves_the_job_complete(tmp_path):
+    run_dir = finished_run(tmp_path)
+    (run_dir / "tables" / "broken.csv").write_bytes(b"dataset,n\n" + b'"' + b"x" * 200_000 + b'",1\n')
+
+    status, trial = grade(tmp_path, {"type": "session_log", "path": str(run_dir)})
+
+    assert status == 1
+    assert read_json(trial / "trial.json")["status"] == "error"
+    assert (trial.parents[2] / "summary.csv").is_file()
