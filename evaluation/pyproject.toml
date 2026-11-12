@@ -5,6 +5,7 @@ description = "Evaluation harness for agentic scRNA-seq analysis runs: cases, va
 requires-python = ">=3.11"
 dependencies = [
     "h5py>=3.16.0",
+    "pyyaml>=6.0",
 ]
 
 [project.scripts]

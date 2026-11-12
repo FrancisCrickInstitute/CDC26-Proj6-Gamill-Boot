@@ -8,8 +8,9 @@ import re
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from cdc_eval import grader_types  # noqa: F401 - registers the built-in grader types
 from cdc_eval.graders import load_case_graders, lookup
-from cdc_eval.model import SOURCE_TYPES, Case, FetchItem, HarnessError, Source, Suite, Variant
+from cdc_eval.model import SOURCE_TYPES, Case, FetchItem, HarnessError, Source, Suite, Variant, inside_suite
 
 BASELINE = "baseline"
 NOT_INHERITED = ("id", "extra_prompt")
@@ -41,17 +42,6 @@ def _read_json(path: Path) -> Any:
         return json.loads(path.read_text())
     except json.JSONDecodeError as error:
         raise HarnessError(f"{path} is not valid JSON: {error}") from error
-
-
-def _inside_suite(raw: Any, case_dir: Path, suite_dir: Path, field: str) -> Path:
-    if not isinstance(raw, str):
-        raise HarnessError(f"{case_dir.name}: {field} must be a path string, not {raw!r}")
-    resolved = (case_dir / raw).resolve()
-    if not resolved.is_relative_to(suite_dir):
-        raise HarnessError(f"{case_dir.name}: {field} path {raw} resolves outside the suite directory ({resolved})")
-    if not resolved.is_file():
-        raise HarnessError(f"{case_dir.name}: {field} file {resolved} does not exist")
-    return resolved
 
 
 def _source(raw: Any, case_dir: Path, variant_id: str) -> Source:
@@ -110,7 +100,7 @@ def _grader_names(raw: Any, where: str) -> tuple[str, ...]:
 def _variant(raw: dict, baseline: dict, case_dir: Path, suite_dir: Path) -> Variant:
     inherited = {k: v for k, v in baseline.items() if k not in NOT_INHERITED}
     fields = {**inherited, **raw}
-    paths = {f: _inside_suite(fields[f], case_dir, suite_dir, f) for f in SUITE_PATH_FIELDS if fields.get(f)}
+    paths = {f: inside_suite(fields[f], case_dir, suite_dir, f) for f in SUITE_PATH_FIELDS if fields.get(f)}
     repeats = fields.get("repeats", 1)
     if not isinstance(repeats, int) or repeats < 1:
         raise HarnessError(f"{case_dir.name}/{raw['id']}: repeats must be a positive integer")
@@ -160,7 +150,7 @@ def _case(case_dir: Path, suite_dir: Path) -> Case:
     raw_variants = _raw_variants(case_dir)
     baseline = next(v for v in raw_variants if v["id"] == BASELINE)
 
-    load_case_graders(case_dir.name, case_dir / "graders")
+    load_case_graders(case_dir.name, case_dir, suite_dir)
     variants = tuple(_variant(raw, baseline, case_dir, suite_dir) for raw in raw_variants)
     for variant in variants:
         for name in variant.graders:
