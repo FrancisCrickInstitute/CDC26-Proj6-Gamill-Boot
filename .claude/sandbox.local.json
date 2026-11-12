@@ -5,11 +5,11 @@
       "Bash(git *)",
       "WebFetch",
       "WebSearch",
-      "Read(//<path_to_CDC26-Proj6-Gamill-Boot>/papers/results/**)",
-      "Edit(//<path_to_CDC26-Proj6-Gamill-Boot>/papers/results/**)",
+      "Read(//Users/clynn01/cdc2026/CDC26-Proj6-Gamill-Boot/papers/**)",
+      "Edit(//Users/clynn01/cdc2026/CDC26-Proj6-Gamill-Boot/papers/**)",
       "Read(~/.ssh/**)",
       "Edit(~/.ssh/**)",
-      "Edit(//<path_to_CDC26-Proj6-Gamill-Boot>/.claude/sandbox.local.json)"
+      "Edit(//Users/clynn01/cdc2026/CDC26-Proj6-Gamill-Boot/.claude/sandbox.local.json)"
     ]
   },
   "sandbox": {
@@ -18,8 +18,8 @@
     "autoAllowBashIfSandboxed": true,
     "allowUnsandboxedCommands": false,
     "excludedCommands": [
-      "<path_to_nemo-guardrails>/scripts/nemo_ssh.sh *",
-      "\"<path_to_nemo-guardrails>\"/scripts/nemo_ssh.sh *"
+      "Users/clynn01/.claude/plugins/synced/5e6e6bc7-ff7d-4345-b78a-f08dfb6792c1_4cc8d288-82a9-424e-86fc-7f68f9d1c125/nemo-guardrails/scripts/nemo_ssh.sh *",
+      "\"Users/clynn01/.claude/plugins/synced/5e6e6bc7-ff7d-4345-b78a-f08dfb6792c1_4cc8d288-82a9-424e-86fc-7f68f9d1c125/nemo-guardrails\"/scripts/nemo_ssh.sh *"
     ],
     "credentials": {
       "files": [
@@ -34,9 +34,8 @@
         "/private/tmp"
       ],
       "denyRead": [
-        "<path_to_CDC26-Proj6-Gamill-Boot>/papers/results"
+        "/Users/clynn01/cdc2026/CDC26-Proj6-Gamill-Boot/papers"
       ]
     }
   }
 }
-
