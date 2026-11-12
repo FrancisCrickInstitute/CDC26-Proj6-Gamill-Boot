@@ -2,7 +2,7 @@
 
 Every cell type in [`../cell_types_top4.tsv`](../cell_types_top4.tsv) (141 labels, five studies) mapped to the [Cell Ontology (CL)](https://obofoundry.org/ontology/cl.html), release **`cl/releases/2026-06-08`** (`cl-basic.obo`), as an [SSSOM](https://mapping-commons.github.io/sssom/) mapping set.
 
-Mapped with the `celltype-ontology-mapper` skill (ClawBio, v0.2.1). Every label was either accepted automatically on an exact, unrestricted match or adjudicated by hand with a written justification. Nothing was left unreviewed.
+Mapped with the `celltype-ontology-mapper` skill (ClawBio, v0.2.1; re-running with v0.2.2 gives identical output). The skill is in [`SKILLS/skills_clawbio/`](../../../../../SKILLS/skills_clawbio/README_celltype_skills.md). Every label was either accepted automatically on an exact, unrestricted match or adjudicated by hand with a written justification. Nothing was left unreviewed.
 
 ## Files
 
@@ -91,7 +91,7 @@ Subject = the authors' label; object = the CL term. **`skos:broadMatch` means th
 
 ## Reproduce
 
-Requires the ClawBio checkout with the `celltype-ontology-mapper` skill (Python ≥ 3.12, standard library only) and the CL 2026-06-08 `cl-basic.obo`.
+Requires a ClawBio checkout with the `celltype-ontology-mapper` skill installed (see [`SKILLS/skills_clawbio/README_celltype_skills.md`](../../../../../SKILLS/skills_clawbio/README_celltype_skills.md); Python ≥ 3.12, standard library only) and the CL 2026-06-08 `cl-basic.obo`.
 
 ```bash
 # 1. Map with per-study tissue (mapping_input.tsv = cell_types_top4.tsv + tissue_context.tsv columns)

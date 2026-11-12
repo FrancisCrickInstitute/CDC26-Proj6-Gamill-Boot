@@ -1,0 +1,519 @@
+From b00fc35de446ecce6686a131002128e0d28a0a35 Mon Sep 17 00:00:00 2001
+From: Mrinal Joshi <mj@Mrinals-MacBook-Pro.local>
+Date: Thu, 12 Nov 2026 14:41:44 +0000
+Subject: [PATCH 2/4] feat(celltype-ontology-mapper): 0.2.0, five fixes from
+ the first real run
+
+Mapping 141 labels from four published cortex studies exposed five
+general failures; each now has a regression test.
+
+- A label without a parenthetical ('fibrous astrocytes') was auto-
+  accepted to CL:4042008, which CL defines as a layer-1 neocortex cell.
+  Auto-acceptance now also requires the chosen term's definition to carry
+  no location restriction (layer, white/grey matter, pial, perivascular,
+  or a region outside the tissue context).
+- Three of the four studies included underlying white matter. A
+  'forebrain' tissue chain maps them without claiming cortex-only terms.
+- 'VIP_Inhib' stopped at class level. A label-marker subclass within 0.15
+  of a class-level pick, and inside its lineage, now wins.
+- 'In9 : LHX6-SST-NPY' reached 'NPY interneuron'. Earlier markers in a
+  hierarchical label now break ties.
+- State labels with no cell noun found nothing, or a misleading fuzzy
+  hit ('reactive' -> mature microglial cell). The parent's CL term is now
+  always a candidate (0.7) and yields to any label-supported subtype.
+
+Demo output is unchanged; tests 45 -> 52.
+---
+ skills.html                                   |   2 +-
+ skills/catalog.json                           |   2 +-
+ skills/celltype-ontology-mapper/SKILL.md      |  21 +--
+ .../celltype_ontology_mapper.py               |  66 +++++++++-
+ .../examples/cl_subset.provenance.json        |   8 +-
+ .../examples/cl_subset_2026-06-08.obo         | 120 ++++++++++++++++++
+ .../tests/test_celltype_ontology_mapper.py    |  46 +++++++
+ skills/directory.json                         |   2 +-
+ 8 files changed, 250 insertions(+), 17 deletions(-)
+
+diff --git a/skills.html b/skills.html
+index 47c4a8d9..5281d84c 100644
+--- a/skills.html
++++ b/skills.html
+@@ -54,7 +54,7 @@ article{display:flex;flex-direction:column;min-width:0;background:var(--panel);b
+ <article id="biostudies-fetch" data-search-keywords="BioStudies S-BSST S-BIAD BioImage Archive supplementary study data EBI EBI study metadata"><div class="skill-info"><h2 class="name">biostudies-fetch</h2><span class="badge">v0.1.0</span><span class="license">Licence: MIT</span><span class="description">Query metadata and download data from EMBL-EBI BioStudies, the database that describes biological studies and links their data across collections (ArrayExpress, BioImages, BioModels, EGA-linked studies and standalone submissions). Fetch study metadata by accession, list and download attached files, search across collections, and write a harmonised metadata.tsv.</span><span class="keywords"><span class="keyword">biostudies</span><span class="keyword">embl-ebi</span><span class="keyword">data-retrieval</span><span class="keyword">metadata</span><span class="keyword">public-archives</span></span></div><div class="detail"><a aria-label="Documentation for biostudies-fetch" href="https://github.com/ClawBio/ClawBio/blob/main/skills/biostudies-fetch/SKILL.md">Documentation ↗</a></div></article>
+ <article id="busco-assessor" data-search-keywords="genome completeness BUSCO score BUSCO assessment assembly quality check my assembly BUSCO genome mode completeness metrics assembly QC transcriptome completeness protein set completeness auto-lineage busco -m genome how complete is my genome BUSCO bacteria run BUSCO"><div class="skill-info"><h2 class="name">busco-assessor</h2><span class="badge">v0.1.0</span><span class="license">Licence: MIT</span><span class="description">Genome, transcriptome, and protein completeness assessment via BUSCO v6. Agentic lineage routing from organism description, all three BUSCO modes, auto-lineage support, and full demo mode without the BUSCO binary.</span><span class="keywords"><span class="keyword">busco</span><span class="keyword">genome-completeness</span><span class="keyword">assembly-qc</span><span class="keyword">transcriptome</span><span class="keyword">lineage</span><span class="keyword">orthodb</span><span class="keyword">hmmer</span><span class="keyword">prokaryote</span><span class="keyword">eukaryote</span></span></div><div class="detail"><a aria-label="Documentation for busco-assessor" href="https://github.com/ClawBio/ClawBio/blob/main/skills/busco-assessor/SKILL.md">Documentation ↗</a></div></article>
+ <article id="cell-detection" data-search-keywords="cellpose cpsam cell segmentation nucleus segmentation fluorescence microscopy microscopy image image segmentation cell counting segmentation mask"><div class="skill-info"><h2 class="name">cell-detection</h2><span class="badge">v0.1.0</span><span class="license">Licence: MIT</span><span class="description">Cell segmentation in fluorescence microscopy images. Supports Cellpose/cpsam (Cellpose 4.0) with additional backends planned. Produces segmentation masks, per-cell morphology metrics (area, diameter, centroid, eccentricity), overlay figures, and a report.md.</span><span class="keywords"><span class="keyword">microscopy</span><span class="keyword">segmentation</span><span class="keyword">cellpose</span><span class="keyword">fluorescence</span><span class="keyword">imaging</span><span class="keyword">cell-biology</span></span></div><div class="detail"><a aria-label="Documentation for cell-detection" href="https://github.com/ClawBio/ClawBio/blob/main/skills/cell-detection/SKILL.md">Documentation ↗</a></div></article>
+-<article id="celltype-ontology-mapper" data-search-keywords="map cell types to the cell ontology cell ontology mapping CL term for this cell type harmonise cell type labels SSSOM cell type mapping assign CL IDs to clusters"><div class="skill-info"><h2 class="name">celltype-ontology-mapper</h2><span class="badge">v0.1.0</span><span class="license">Licence: MIT</span><span class="description">Map author cell-type labels (cluster names, subtypes, marker-gene labels) to Cell Ontology (CL) terms and write an SSSOM mapping set, using CL names, synonyms, definitions, abbreviations, marker genes and the is_a hierarchy.</span><span class="keywords"><span class="keyword">cell-ontology</span><span class="keyword">ontology-mapping</span><span class="keyword">sssom</span><span class="keyword">cell-type-annotation</span><span class="keyword">single-cell</span><span class="keyword">harmonisation</span></span></div><div class="detail"><a aria-label="Documentation for celltype-ontology-mapper" href="https://github.com/ClawBio/ClawBio/blob/main/skills/celltype-ontology-mapper/SKILL.md">Documentation ↗</a></div></article>
++<article id="celltype-ontology-mapper" data-search-keywords="map cell types to the cell ontology cell ontology mapping CL term for this cell type harmonise cell type labels SSSOM cell type mapping assign CL IDs to clusters"><div class="skill-info"><h2 class="name">celltype-ontology-mapper</h2><span class="badge">v0.2.0</span><span class="license">Licence: MIT</span><span class="description">Map author cell-type labels (cluster names, subtypes, marker-gene labels) to Cell Ontology (CL) terms and write an SSSOM mapping set, using CL names, synonyms, definitions, abbreviations, marker genes and the is_a hierarchy.</span><span class="keywords"><span class="keyword">cell-ontology</span><span class="keyword">ontology-mapping</span><span class="keyword">sssom</span><span class="keyword">cell-type-annotation</span><span class="keyword">single-cell</span><span class="keyword">harmonisation</span></span></div><div class="detail"><a aria-label="Documentation for celltype-ontology-mapper" href="https://github.com/ClawBio/ClawBio/blob/main/skills/celltype-ontology-mapper/SKILL.md">Documentation ↗</a></div></article>
+ <article id="celltype-specificity-profiler" data-search-keywords="cell-type specificity cell type specificity specificity index tau index tau specificity bimodality bimodality coefficient cell-type-specific expression expression specificity marker gene specificity"><div class="skill-info"><h2 class="name">celltype-specificity-profiler</h2><span class="badge">v0.1.0</span><span class="license">Licence: MIT</span><span class="description">Given a gene and a single-cell atlas, compute how cell-type-specific its expression is — the tau specificity index, Sarle&#x27;s expression bimodality coefficient, and the cell types that drive the signal; a pure analytic transform that chains downstream of scrna-embedding.</span><span class="keywords"><span class="keyword">scrna</span><span class="keyword">single-cell</span><span class="keyword">specificity</span><span class="keyword">tau</span><span class="keyword">bimodality</span><span class="keyword">target-prioritization</span><span class="keyword">marker-gene</span><span class="keyword">h5ad</span></span></div><div class="detail"><a aria-label="Documentation for celltype-specificity-profiler" href="https://github.com/ClawBio/ClawBio/blob/main/skills/celltype-specificity-profiler/SKILL.md">Documentation ↗</a></div></article>
+ <article id="claw-amplicon-qc" data-search-keywords="16S amplicon QC 16S primer trimming amplicon preprocessing amplicon QC cutadapt primer trimming DADA2 preprocessing remove primers from FASTQ 18S amplicon QC microbiome QC rRNA amplicon preprocessing"><div class="skill-info"><h2 class="name">claw-amplicon-qc</h2><span class="badge">v0.2.2</span><span class="license">Licence: MIT</span><span class="description">16S/18S rRNA amplicon preprocessing — from raw paired-end FASTQ files through N removal and primer trimming, producing outputs ready for DADA2 quality filtering and denoising. Deliberately stops before quality-filtering decisions that require researcher judgment.</span><span class="keywords"><span class="keyword">amplicon</span><span class="keyword">16S</span><span class="keyword">18S</span><span class="keyword">DADA2</span><span class="keyword">cutadapt</span><span class="keyword">quality-control</span><span class="keyword">environmental</span><span class="keyword">microbiome</span></span></div><div class="detail"><a aria-label="Documentation for claw-amplicon-qc" href="https://github.com/ClawBio/ClawBio/blob/main/skills/claw-amplicon-qc/SKILL.md">Documentation ↗</a></div></article>
+ <article id="claw-ancestry-pca" data-search-keywords=""><div class="skill-info"><h2 class="name">claw-ancestry-pca</h2><span class="badge">v0.1.0</span><span class="license">Licence: MIT</span><span class="description">Ancestry decomposition PCA against the Simons Genome Diversity Project</span><span class="keywords"><span class="keyword">population-genetics</span><span class="keyword">PCA</span><span class="keyword">ancestry</span><span class="keyword">SGDP</span><span class="keyword">global-diversity</span></span></div><div class="detail"><a aria-label="Documentation for claw-ancestry-pca" href="https://github.com/ClawBio/ClawBio/blob/main/skills/claw-ancestry-pca/SKILL.md">Documentation ↗</a></div></article>
+diff --git a/skills/catalog.json b/skills/catalog.json
+index 513f8ab8..ffa129fc 100644
+--- a/skills/catalog.json
++++ b/skills/catalog.json
+@@ -653,7 +653,7 @@
+       "name": "celltype-ontology-mapper",
+       "cli_alias": "celltype-map",
+       "description": "Map author cell-type labels (cluster names, subtypes, marker-gene labels) to Cell Ontology (CL) terms and write an SSSOM mapping set, using CL names, synonyms, definitions, abbreviations, marker genes and the is_a hierarchy.",
+-      "version": "0.1.0",
++      "version": "0.2.0",
+       "status": "planned",
+       "maturity_tier": "cli-registered",
+       "maturity_evidence": {
+diff --git a/skills/celltype-ontology-mapper/SKILL.md b/skills/celltype-ontology-mapper/SKILL.md
+index a78b7636..d12ffbf2 100644
+--- a/skills/celltype-ontology-mapper/SKILL.md
++++ b/skills/celltype-ontology-mapper/SKILL.md
+@@ -6,7 +6,7 @@ description: >-
+   synonyms, definitions, abbreviations, marker genes and the is_a hierarchy.
+ license: MIT
+ metadata:
+-  version: "0.1.0"
++  version: "0.2.0"
+   author: Mrinal Joshi
+   domain: single-cell
+   tags:
+@@ -186,11 +186,13 @@ Demo labels are synthetic and say so (`synthetic_*`). The ontology subset is rea
+ 1. **Normalise** each label: drop parentheticals and `/` aliases, strip a cluster index (`Ex5 :`), lower-case, singularise.
+ 2. **Generate phrases**: the label; its abbreviation expansion; aliases; parenthetical abbreviations; the head cell noun; wording equivalences; and the parent's parenthetical context (`L2/3 IT`).
+ 3. **Score** every non-obsolete CL term: exact name 1.0, EXACT synonym 0.95, RELATED/BROAD/NARROW synonym 0.85, token-overlap ≤ 0.8; multiplied by the phrase source (expansion 0.95, equivalence 0.9, label parenthetical 0.85, head noun 0.8).
+-4. **Marker path**: a CL term named after genes (e.g. `sst GABAergic interneuron`) is offered only if every gene in its name is in the label's markers and it sits under the parent's CL term (score 0.78, +0.03 per extra matched gene).
+-5. **Penalise**: other-species variant −0.4, species variant when species is unknown −0.05 to −0.1, region not in the tissue context −0.3, outside the parent lineage −0.3.
+-6. **Choose** the top score (ties: shorter name, then lower ID). Below 0.5 the label is unmapped (`sssom:NoTermFound`).
+-7. **Refine** to a descendant whose name is the base term plus the study tissue (e.g. `astrocyte` → `astrocyte of the cerebral cortex`).
+-8. **Predicate**: `exactMatch` for exact name/synonym/expansion with nothing left over; `closeMatch` for synonym-type or equivalence matches; `broadMatch` whenever the label is finer than the term (markers, index, state words, parent context, head noun).
++4. **Marker path**: a CL term named after genes (e.g. `sst GABAergic interneuron`) is offered only if every gene in its name is in the label's markers and it sits under the parent's CL term (score 0.78, +0.03 per extra matched gene, −0.005 per position of its first marker, so `LHX6-SST-NPY` reaches the SST class before an NPY term).
++5. **Parent fallback**: the parent's CL term is always a candidate (score 0.7), so labels with no matching words (`CX3CR1 (homeostatic)`) still land in their lineage.
++6. **Penalise**: other-species variant −0.4, species variant when species is unknown −0.05 to −0.1, region not in the tissue context −0.3, outside the parent lineage −0.3.
++7. **Choose** the top score (ties: shorter name, then lower ID), then prefer a more specific in-lineage term: a label-marker subclass within 0.15 of a class-level pick, or any label-supported subtype (≥ 0.5) over the parent fallback. Below 0.5 the label is unmapped (`sssom:NoTermFound`).
++8. **Refine** to a descendant whose name is the base term plus the study tissue (e.g. `astrocyte` → `astrocyte of the cerebral cortex`).
++9. **Predicate**: `exactMatch` for exact name/synonym/expansion with nothing left over; `closeMatch` for synonym-type or equivalence matches; `broadMatch` whenever the label is finer than the term (markers, index, state words, parent context, head noun, parent fallback).
++10. **Auto-accept** only an `exactMatch` scoring ≥ 0.95 with no stripped qualifier and no location restriction (layer, white/grey matter, pial, perivascular, or a region outside the tissue context) in the chosen term's definition.
+ 
+ ## Domain Decisions
+ 
+@@ -200,7 +202,8 @@ Demo labels are synthetic and say so (`synthetic_*`). The ontology subset is rea
+ - **Region**: never choose a region-qualified term (e.g. `… of the primary motor cortex`, `… of the striatum`) for data from another region.
+ - **States**: CL has no microglial or astrocyte state terms (no DAM, ARM, homeostatic or reactive classes in CL 2026-06-08). State clusters map `broadMatch` to their cell class and the state is recorded in the comment.
+ - **Equivalences** (always `closeMatch`): excitatory neuron → glutamatergic neuron; inhibitory neuron → GABAergic interneuron; oligodendrocyte progenitor → oligodendrocyte precursor cell.
+-- **Thresholds**: automatic acceptance needs `exactMatch`, score ≥ 0.95 and no stripped qualifier; everything else is reviewed.
++- **Tissue**: set `--tissue` (or a `tissue` column) from each study's dissection. Use `cerebral cortex` only for grey-matter cortex; use `forebrain` when the authors included underlying white matter, so no cortex-only term is claimed.
++- **Thresholds**: automatic acceptance needs `exactMatch`, score ≥ 0.95, no stripped qualifier and no location restriction in the CL definition; everything else is reviewed.
+ 
+ ## Example Queries
+ 
+@@ -251,7 +254,9 @@ output_directory/
+ 
+ ## Gotchas
+ 
+-- **The model will want to accept a mapping because the names match. Do not.** CL's `fibrous astrocyte` (CL:4042008) is defined as a *layer-1 neocortex* astrocyte; a paper's "fibrous astrocytes" are usually white-matter astrocytes. Always compare the CL definition with the authors' description; the script holds any label with a stripped qualifier for review for this reason.
++- **The model will want to accept a mapping because the names match. Do not.** CL's `fibrous astrocyte` (CL:4042008) is defined as a *layer-1 neocortex* astrocyte; a paper's "fibrous astrocytes" are usually white-matter astrocytes. In the first real run a label with no parenthetical sailed through on name alone; the script now holds any term whose definition restricts location, but always compare the definition with the authors' description.
++- **The model will want to apply one tissue to every study. Do not.** Three of four cortex studies in the first real run included underlying white matter; `astrocyte of the cerebral cortex` would have over-claimed for them. Read each study's dissection and set the tissue per row.
++- **The model will want to accept a lexical hit on a state word.** "reactive" fuzzily matched `mature microglial cell`, whose definition asserts amoeboid morphology and antigen presentation; a transcriptional state label does not establish that. The parent's term is the safe mapping.
+ - **The model will want the most specific-looking term. Do not take species or region variants.** CL holds `L2/3 IT` as species-neutral CL:4030059, human-taxonomy CL:4072037 and motor-cortex CL:4023047. For a prefrontal human study only the neutral term is safe without curation.
+ - **The model will want to follow a marker gene across classes. Do not.** LAMP5 marks both L2/3 IT excitatory neurons and lamp5 GABAergic interneurons. The parent class decides the lineage; the script drops marker candidates outside it.
+ - **The model will want to check subtypes against the tissue-refined parent. Do not.** In CL 2026-06-08, `sst` and `lamp5` interneurons sit under `cerebral cortex GABAergic interneuron` but `pvalb` does not, so checks use the parent's base term (`GABAergic interneuron`).
+diff --git a/skills/celltype-ontology-mapper/celltype_ontology_mapper.py b/skills/celltype-ontology-mapper/celltype_ontology_mapper.py
+index 2e6507b7..f0b569d4 100644
+--- a/skills/celltype-ontology-mapper/celltype_ontology_mapper.py
++++ b/skills/celltype-ontology-mapper/celltype_ontology_mapper.py
+@@ -110,9 +110,17 @@ NON_TOKEN_MARKERS = frozenset({
+ TISSUE_CHAINS = {
+     "cerebral cortex": ("cerebral cortex", "cortex", "cortical", "brain", "central nervous system"),
+     "neocortex": ("cerebral cortex", "cortex", "cortical", "brain", "central nervous system"),
++    # Cortex dissected with its underlying white matter: do not claim cortex-only terms.
++    "forebrain": ("forebrain", "brain", "central nervous system"),
++    "cerebrum": ("forebrain", "brain", "central nervous system"),
+     "cortex": ("cerebral cortex", "cortex", "cortical", "brain", "central nervous system"),
+     "brain": ("brain", "central nervous system"),
+ }
++# A CL definition that pins a cell to a layer or compartment cannot be accepted on name alone.
++LOCATION_IN_DEFINITION = re.compile(
++    r"\b(layers?|white matter|gr[ae]y matter|subpial|pial|perivascular|interlaminar)\b", re.I)
++PARENT_FALLBACK_SCORE = 0.7
++STRONG_SOURCES = ("label", "alias", "expanded", "parent_context")
+ REGION_WORDS = (
+     "primary motor cortex", "striatum", "striatal", "hippocampus", "hippocampal", "dentate", "retina", "retinal",
+     "spinal", "cerebellum", "cerebellar", "olfactory", "amygdala", "thalamic", "thalamus", "hypothalamus",
+@@ -516,6 +524,7 @@ def _rank(row: dict, onto: Ontology, *, anchor: str, markers: list[str],
+                 offer(tid, score * factor, f"fuzzy:{source}", phrase)
+ 
+     lower = {m.lower() for m in markers}
++    order = {m.lower(): i for i, m in enumerate(markers)}
+     if lower:
+         vocab = CL_NAME_MARKERS | marker_vocab
+         for tok in lower:
+@@ -527,11 +536,17 @@ def _rank(row: dict, onto: Ontology, *, anchor: str, markers: list[str],
+                 if anchor and not onto.is_descendant_or_self(tid, anchor):
+                     continue
+                 extra = name_toks - matched - GENERIC_NAME_TOKENS - {"homo", "sapiens", "mmus", "primate"}
+-                score = 0.78 + 0.03 * (len(matched) - 1) - 0.01 * len(extra)
++                # Hierarchical labels (LHX6-SST-NPY) name the broader class first, so an
++                # earlier marker wins a tie against a later one.
++                first = min(order[t] for t in matched)
++                score = 0.78 + 0.03 * (len(matched) - 1) - 0.01 * len(extra) - 0.005 * first
+                 if not anchor:
+                     score -= 0.08
+                 offer(tid, score, "marker", "+".join(sorted(matched)))
+ 
++    if anchor and anchor in idx["texts"]:
++        offer(anchor, PARENT_FALLBACK_SCORE, "parent_class:parent", row.get("parent_class", ""))
++
+     ranked = []
+     for cand in best.values():
+         pen, _ = _penalty(onto.terms[cand.object_id], row.get("species", ""), row.get("tissue", ""))
+@@ -624,6 +639,41 @@ def _unexplained(label_norm: str, term: Term, phrase_used: str) -> list[str]:
+     return out
+ 
+ 
++def _source(c: Candidate) -> str:
++    return c.match_type.partition(":")[2] if ":" in c.match_type else c.match_type
++
++
++def _prefer_specific(ranked: list[Candidate], onto: Ontology, anchor: str, label_markers: set[str]) -> Candidate:
++    """Prefer a better-evidenced, more specific term inside the lineage over a class-level pick."""
++    top = ranked[0]
++    if top.match_type.startswith("parent_class"):
++        # The parent fallback yields to any in-lineage subtype supported by the label itself.
++        for c in ranked[1:]:
++            if (c.score >= REVIEW_THRESHOLD and c.object_id != anchor
++                    and onto.is_descendant_or_self(c.object_id, anchor)
++                    and (c.match_type == "marker" or _source(c) in STRONG_SOURCES)):
++                return c
++        return top
++    if top.match_type != "marker" and label_markers:
++        for c in ranked[1:]:
++            if (c.match_type == "marker" and c.score >= top.score - 0.15
++                    and set(c.matched_text.split("+")) & label_markers
++                    and c.object_id != top.object_id and onto.is_descendant_or_self(c.object_id, top.object_id)):
++                return c
++    return top
++
++
++def _location_restriction(definition: str, tissue: str) -> str:
++    hit = LOCATION_IN_DEFINITION.search(definition or "")
++    if hit:
++        return hit.group(0)
++    context = " ".join(_tissue_chain(tissue))
++    for region in REGION_WORDS:
++        if region in (definition or "").lower() and region not in context:
++            return region
++    return ""
++
++
+ def map_rows(rows: list[dict], onto: Ontology, *, default_tissue: str = "", default_species: str = "",
+              top_k: int = 5) -> list[MappingResult]:
+     rows = normalise_input_rows(rows)
+@@ -652,13 +702,15 @@ def map_rows(rows: list[dict], onto: Ontology, *, default_tissue: str = "", defa
+                 "semapv:LexicalMatching", "needs-review", "none", "",
+                 f"no candidate scored >= {REVIEW_THRESHOLD}; {best}", parent_base_id=anchor, candidates=top))
+             continue
+-        best = ranked[0]
++        label_markers = extract_markers(label, "")
++        best = _prefer_specific(ranked, onto, anchor, {x.lower() for x in label_markers})
+         notes: list[str] = []
+         kind, _, source = best.match_type.partition(":")
++        if kind == "parent_class":
++            notes.append("no CL term finer than the parent class matched; mapped to the parent's CL term")
+         label_norm = normalise_label(label)
+         unexplained = _unexplained(label_norm, onto.terms[best.object_id], best.matched_text)
+-        label_markers = extract_markers(label, "")
+-        specific = (bool(unexplained) or bool(label_markers) or kind == "marker"
++        specific = (bool(unexplained) or bool(label_markers) or kind in ("marker", "parent_class")
+                     or source in ("parent_context", "head", "index") or bool(re.search(r"\d", label_norm)))
+         if specific:
+             predicate = "skos:broadMatch"
+@@ -682,7 +734,11 @@ def map_rows(rows: list[dict], onto: Ontology, *, default_tissue: str = "", defa
+         final = _tissue_refine(best.object_id, onto, row["tissue"])
+         if final != best.object_id:
+             notes.append(f"tissue-refined from {best.object_id} {best.object_label}")
+-        auto = (predicate == "skos:exactMatch" and best.score >= 0.95 and not qualifiers)
++        restriction = _location_restriction(onto.terms[final].definition, row["tissue"])
++        if restriction:
++            notes.append(f"CL definition restricts location ('{restriction}'): confirm the authors' cells "
++                         "come from there")
++        auto = (predicate == "skos:exactMatch" and best.score >= 0.95 and not qualifiers and not restriction)
+         results.append(MappingResult(
+             subject_id=row["subject_id"], subject_label=label, parent_class=row["parent_class"],
+             object_id=final, object_label=onto.terms[final].name, predicate_id=predicate,
+diff --git a/skills/celltype-ontology-mapper/examples/cl_subset.provenance.json b/skills/celltype-ontology-mapper/examples/cl_subset.provenance.json
+index 1ce872c5..88711152 100644
+--- a/skills/celltype-ontology-mapper/examples/cl_subset.provenance.json
++++ b/skills/celltype-ontology-mapper/examples/cl_subset.provenance.json
+@@ -17,6 +17,8 @@
+     "CL:0002453",
+     "CL:0002575",
+     "CL:0002605",
++    "CL:0002629",
++    "CL:0005022",
+     "CL:0010011",
+     "CL:0010012",
+     "CL:0011005",
+@@ -26,22 +28,26 @@
+     "CL:4023008",
+     "CL:4023009",
+     "CL:4023011",
++    "CL:4023016",
+     "CL:4023017",
+     "CL:4023018",
+     "CL:4023036",
+     "CL:4023040",
+     "CL:4023041",
+     "CL:4023047",
++    "CL:4023072",
+     "CL:4030059",
+     "CL:4042007",
+     "CL:4042008",
++    "CL:4042013",
+     "CL:4042037",
++    "CL:4072016",
+     "CL:4072027",
+     "CL:4072029",
+     "CL:4072037",
+     "CL:4072043"
+   ],
+-  "term_count": 87,
++  "term_count": 96,
+   "license": "CC-BY-4.0",
+   "subset_file": "cl_subset_2026-06-08.obo"
+ }
+\ No newline at end of file
+diff --git a/skills/celltype-ontology-mapper/examples/cl_subset_2026-06-08.obo b/skills/celltype-ontology-mapper/examples/cl_subset_2026-06-08.obo
+index ba7e18aa..47c16b3a 100644
+--- a/skills/celltype-ontology-mapper/examples/cl_subset_2026-06-08.obo
++++ b/skills/celltype-ontology-mapper/examples/cl_subset_2026-06-08.obo
+@@ -22,6 +22,35 @@ xref: XAO:0003012
+ xref: ZFA:0009000 {sssom:mapping_justification="https://w3id.org/semapv/vocab/UnspecifiedMatching"}
+ property_value: skos:prefLabel "cell" xsd:string
+ 
++[Term]
++id: CL:0000034
++name: stem cell
++def: "A relatively undifferentiated cell that retains the ability to divide and proliferate throughout life to provide progenitor cells that can differentiate into specialized cells." [GOC:tfm, MESH:D013234]
++subset: cellxgene_subset
++subset: general_cell_types_upper_slim
++subset: human_reference_atlas
++synonym: "animal stem cell" NARROW []
++xref: CALOHA:TS-2086
++xref: FMA:63368
++xref: ZFA:0005957 {sssom:mapping_justification="https://w3id.org/semapv/vocab/UnspecifiedMatching"}
++is_a: CL:0011115 ! precursor cell
++property_value: seeAlso "https://cellxgene.cziscience.com/cellguide/CL_0000034" xsd:string {name="stem cell on CELLxGENE CellGuide"}
++property_value: skos:prefLabel "stem cell" xsd:string
++property_value: terms:description "Stem cells are a unique type of cell that has the remarkable ability to divide and develop into many different types of cells in the body. These cells are undifferentiated, meaning they haven't yet developed into a specific cell type, and they can renew themselves through cell division. As a result, stem cells have the potential to replace damaged or diseased cells in the body, making them a valuable tool in medicine and research.\nThere are two main types of stem cells: embryonic stem cells and adult stem cells. Embryonic stem cells are derived from embryos and can develop into any type of cell in the body. Adult stem cells, on the other hand, are found in various tissues and organs throughout the body and can only develop into certain types of cells.\nStem cells have numerous potential applications in medicine, including the treatment of various diseases and the repair of damaged tissues. For example, they could be used to replace damaged heart tissue after a heart attack or to repair spinal cord injuries. Stem cells also have potential uses in drug development and disease research, as they can be used to model diseases and test potential therapies in vitro.\n\n(This extended description was generated by ChatGPT and reviewed by the CellGuide team, who added references, and by the CL editors, who approved it for inclusion in CL. It may contain information that applies only to some subtypes and species, and so should not be considered definitional.)" xsd:string {xref="DOI:10.1016/j.cell.2016.05.043", xref="DOI:10.1016/j.cell.2018.09.010", xref="DOI:10.1016/j.stem.2023.05.015", xref="DOI:10.1038/nm.4502", xref="https://www.mayoclinic.org/tests-procedures/bone-marrow-transplant/in-depth/stem-cells/art-20048117#:~:text=These%20stem%20cells%20are%20manipulated,injected%20into%20the%20heart%20muscle."}
++
++[Term]
++id: CL:0000048
++name: multi fate stem cell
++def: "A stem cell that can give rise to multiple lineages of cells." [GOC:add]
++synonym: "multi-fate stem cell" EXACT []
++synonym: "multifate stem cell" EXACT []
++synonym: "multipotent cell" EXACT []
++synonym: "multipotent stem cell" EXACT []
++xref: FMA:84789
++xref: ZFA:0009020 {sssom:mapping_justification="https://w3id.org/semapv/vocab/UnspecifiedMatching"}
++is_a: CL:0000034 ! stem cell
++property_value: skos:prefLabel "multi fate stem cell" xsd:string
++
+ [Term]
+ id: CL:0000071
+ name: blood vessel endothelial cell
+@@ -635,6 +664,41 @@ is_a: CL:0012001 ! neuron of the forebrain
+ property_value: terms:contributor https://orcid.org/0000-0003-1980-3228
+ creation_date: 2011-03-06T07:47:12Z
+ 
++[Term]
++id: CL:0002629
++name: mature microglial cell
++def: "A mature microglial cell that has changed shape to an amoeboid morphology and is capable of cytokine production and antigen presentation." [GOC:dsd, PMID:11517395, PMID:14612429, PMID:15246020, PMID:16177057, PMID:18396103, PMID:20021364]
++comment: Mature microglia are reportedly CCR2-positive, CD4-positive, CD9-positive, CD11a-positive, CD11b-positive, CD11c-positive, CD13-positive, CD16-positive, CDw17-positive, CD18-positive, CD21-positive, CD26-negative, CD32-positive, CD35-positive, CD36-positive, CD40-positive, CD44-positive, CD45-positive, CD53-positive, CD54-positive, CD56-negative, CD58-positive, CD63-positive, CD64-positive, CD66-positive, CD80-positive, CD86-positive, CD87-positive, CD92-positive, CD106-positive, CD107a-positive, CD147-positive, CD155-positive, CD162-positive, CD163-positive, CD171-negative, CD200R-positive, CXCR3-positive, CX3CR1-positive, fibronectin-positive, GD3-positive, GLUT1-positive, GLUT3-negative, GLUT5-positive, MHCI-positive, MHCII-positive, P2X4-positive, RFD7-negative, RGS5-negative, alpha-SMA-negative, vimentin-positive, and vwf-negative. Mature microglia are capable of producing BDNF, CCL3, CCL5, CCL7, CCL8, CCL9, CCL19, CCL20,CD40L, CSF, CXCL1, CXCL2, CXCL4, CXCL5, CXCL8, CXCL9, CXCL10, glutamate, IL-1beta, IL-1ra, IL-3, IL-6, IL-10, IL-12, LT, MMP-2, MMP-9, NGF, nitric oxide, ROS, TGF-beta, TNF-alpha.
++subset: cellxgene_subset
++synonym: "activated microglia" EXACT [PMID:18396103]
++synonym: "mature microglia" EXACT []
++synonym: "reactive microglia" EXACT [PMID:18396103]
++is_a: CL:0000129 {is_inferred="true"} ! microglial cell
++property_value: seeAlso "https://cellxgene.cziscience.com/cellguide/CL_0002629" xsd:string {name="mature microglial cell on CELLxGENE CellGuide"}
++property_value: terms:description "Mature microglial cells represented one of the macrophage populations within the central nervous system (CNS). Microglial cells serve as the primary immune defense mechanism within the CNS, playing active roles in maintaining brain homeostasis and responding to pathological processes. In response to pathogens and injuries, microglial cells mature and change their morphology from a ramified shape with small processes (normal state) to an amoeboid shape (mature state).\nMature microglial cells possess multiple functional abilities, thereby enabling them to execute diverse roles in order to maintain the health of surrounding neural cells. They act to clear away cellular debris, dead neurons, or plaque formations through the process of phagocytosis. They are also continuously scanning their environment and are able to detect subtle changes in the neural landscape caused by injury, disease, or infection. Upon detection of such changes, these cells become activated and present antigens and secrete cytokines and chemokines to initiate an inflammation response, which sustains the brain’s defense against injurious agents.\nTheir role is not solely destructive or defensive: mature microglial cells also contribute to neurodevelopment by guiding the formation of neural circuits, synaptogenesis, and remodeling. Furthermore, they assist in managing synaptic plasticity, a key process in learning and memory functions. While the dysregulation of microglial cells has been implicated in various neurodegenerative diseases, they are also regarded as potential therapeutic targets for such conditions, given their crucial roles in maintaining CNS health.\n\n(This extended description was generated by ChatGPT and reviewed by the CellGuide team, who added references, and by the CL editors, who approved it for inclusion in CL. It may contain information that applies only to some subtypes and species, and so should not be considered definitional.)" xsd:string {xref="DOI:10.1111/j.1745-7254.2007.00625.x", xref="DOI:10.1111/jnc.15689", xref="DOI:10.3389/fimmu.2022.997786", xref="DOI:10.4103/1673-5374.226386", xref="DOI:10.4103/1673-5374.322423"}
++
++[Term]
++id: CL:0005020
++name: lymphangioblast
++def: "Lymphatic progenitor cells." [CL:CVS]
++comment: Usually express Prox1, or prox1b.
++xref: ZFA:0009393 {sssom:mapping_justification="https://w3id.org/semapv/vocab/UnspecifiedMatching"}
++is_a: CL:0000048 {is_inferred="true"} ! multi fate stem cell
++is_a: CL:4033054 ! perivascular cell
++property_value: terms:contributor https://orcid.org/0000-0002-2244-7917
++creation_date: 2012-01-12T04:44:34Z
++
++[Term]
++id: CL:0005022
++name: vascular lymphangioblast
++def: "Lymphatic progenitor cells, derived from the veins, that give rise to lymphatic endothelial cells." [CL:CVS]
++subset: cellxgene_subset
++synonym: "parachordal lymphangioblast" NARROW []
++xref: ZFA:0009395 {sssom:mapping_justification="https://w3id.org/semapv/vocab/UnspecifiedMatching"}
++is_a: CL:0005020 {is_inferred="true"} ! lymphangioblast
++property_value: terms:contributor https://orcid.org/0000-0002-2244-7917
++creation_date: 2012-01-12T05:21:09Z
++
+ [Term]
+ id: CL:0008031
+ name: cortical interneuron
+@@ -861,6 +925,30 @@ property_value: seeAlso "https://cellxgene.cziscience.com/cellguide/CL_4023011"
+ property_value: terms:contributor https://orcid.org/0000-0001-7258-9596
+ property_value: terms:description "The lamp5 GABAergic cortical interneuron, also known as Lamp5 interneuron, is a specialized subtype of cortical interneurons predominantly found in cortical layers of the brain. These cells are principally identified by the expression of the lamp5 gene. This specific subclass of GABAergic cortical interneurons are among five subclasses recently defined for their marker gene expression, which include Sst, Pvalb, Vip, Lamp5, and Sncg. In addition, these interneurons synthesize and release gamma-aminobutyric acid (GABA), an inhibitory neurotransmitter, which gives them their GABAergic characteristic.\nWithin the cortical microcircuitry, the lamp5 GABAergic cortical interneurons play crucial roles in modulating neuronal excitability and synaptic transmission. GABA release from these interneurons results in the inhibition of post-synaptic neurons, effectively controlling their activity rates and preventing unchecked excitatory responses, ultimately helping in regulating the balance between excitation and inhibition. This balance is vital for maintaining normal brain functions and its disruption often leads to neuropathological conditions, such as epilepsy and Alzheimer's disease.\n\n(This extended description was generated by ChatGPT and reviewed by the CellGuide team, who added references, and by the CL editors, who approved it for inclusion in CL. It may contain information that applies only to some subtypes and species, and so should not be considered definitional.)" xsd:string {xref="DOI:10.1007/s00401-022-02457-w", xref="DOI:10.1016/j.cell.2020.09.057", xref="DOI:10.1038/s41467-020-18752-7", xref="DOI:10.1371/journal.pone.0157052"}
+ 
++[Term]
++id: CL:4023016
++name: VIP GABAergic interneuron
++def: "A transcriptomically distinct GABAergic neuron derived from the CGE and that expresses the vasoactive intestinal polypeptide. Its soma is located in the forebrain." [https://cellxgene.cziscience.com/e/e4ddac12-f48f-4455-8e8d-c2a48a683437.cxg/, PMID:33186530, PMID:37824655]
++comment: The marker set VIP can identify the Human cell type VIP GABAergic interneuron in the neocortex with a confidence of 0.855531344 (NS-Forest FBeta value). {xref="https://doi.org/10.5281/zenodo.11165918"}
++subset: BDS_subset
++subset: cellxgene_subset
++subset: human_reference_atlas
++synonym: "Vip" RELATED [ILX:0770151]
++synonym: "Vip GABAergic neuron" BROAD [ILX:0770151]
++synonym: "VIP interneuron" BROAD [PMID:33108272]
++synonym: "VIP neuron" BROAD [PMID:33108272]
++synonym: "VIP neuron" RELATED [PMID:36384143]
++synonym: "VIP type" RELATED [PMID:37824655]
++synonym: "VIP-Expressing GABAergic Neuron" BROAD [PMID:35221922]
++synonym: "VIP-IN" RELATED [PMID:33794534]
++xref: ILX:0770151
++is_a: CL:4023064 ! caudal ganglionic eminence derived interneuron
++property_value: IAO:0000028 "VIP interneuron" xsd:string
++property_value: RO:0002175 NCBITaxon:9606
++property_value: seeAlso "https://cellxgene.cziscience.com/cellguide/CL_4023016" xsd:string {name="VIP GABAergic interneuron on CELLxGENE CellGuide"}
++property_value: terms:contributor https://orcid.org/0000-0001-7258-9596
++property_value: terms:description "The vip GABAergic cortical interneurons are a specific subset of inhibitory neurons found in the mammalian cerebral cortex. Named after the neuropeptide they typically release, vasoactive intestinal peptide, these neurons are also characterized by producing and releasing gamma-aminobutyric acid (GABA), which is the primary inhibitory neurotransmitter in the mammalian central nervous system. This specific subclass of GABAergic cortical interneurons are among five subclasses recently defined for their marker gene expression, which include Sst, Pvalb, Vip, Lamp5, and Sncg. These interneurons play a critical role in shaping the dynamics of neural circuitry and modulating the balance between excitation and inhibition in neuronal networks. \nRegarding their function, vip GABAergic cortical interneurons serve as integral regulators of cortical activity. They primarily target other inhibitory interneuron populations such as the somatostatin-expressing sncg GABAergic cortical interneuron and the parvalbumin-expressing pvalb GABAergic cortical interneuron. By inhibiting these neuron populations, vip GABAergic cortical interneurons indirectly promote the activity of excitatory neurons, thereby serving as key facilitators of cortical activation and plasticity. They become particularly engaged during complex cognitive tasks and sensory experiences, highlighting their role in information processing and adaptation to environmental changes.\nFurthermore, vip GABAergic interneurons have a unique feature of long-range axonal projections, allowing their influence to spread over wide cortical areas. Additionally, these cells display diversity in morphological, electrophysiological and molecular properties, indicating their multifunctional role in cortical functioning. Disruptions in the function of vip GABAergic interneurons have been associated with various neurological and psychiatric disorders, including schizophrenia and autism spectrum disorder, underscoring the importance of these cells for normal brain function.\n\n(This extended description was generated by ChatGPT and reviewed by the CellGuide team, who added references, and by the CL editors, who approved it for inclusion in CL. It may contain information that applies only to some subtypes and species, and so should not be considered definitional.)" xsd:string {xref="DOI:10.1016/j.celrep.2023.112628", xref="DOI:10.1038/s41467-018-07162-5", xref="DOI:10.1038/s41586-018-0654-5", xref="DOI:10.1093/cercor/bhy227", xref="DOI:10.3389/fncel.2022.811484"}
++
+ [Term]
+ id: CL:4023017
+ name: sst GABAergic interneuron
+@@ -1004,6 +1092,15 @@ is_a: CL:4023063 ! medial ganglionic eminence derived interneuron
+ property_value: IAO:0000028 "MGE gaba interneuron" xsd:string
+ property_value: terms:contributor https://orcid.org/0000-0001-7258-9596
+ 
++[Term]
++id: CL:4023072
++name: brain vascular cell
++def: "A cell that is part of the brain vasculature." [DOI:10.1101/2022.10.12.511898]
++subset: cellxgene_subset
++subset: human_reference_atlas
++is_a: CL:0002319 ! neural cell
++property_value: terms:contributor http://orcid.org/0000-0001-7258-9596
++
+ [Term]
+ id: CL:4023111
+ name: cerebral cortex pyramidal neuron
+@@ -1067,6 +1164,20 @@ is_a: CL:0000127 ! astrocyte
+ property_value: terms:contributor https://orcid.org/0000-0002-0098-8958
+ property_value: terms:date "2024-04-08T16:29:28Z" xsd:dateTime
+ 
++[Term]
++id: CL:4042013
++name: Lamp5 Lhx6 neuron
++def: "A transcriptomically distinct GABAergic interneuron marked by Lamp5 and Lhx6 expression, derived from the Medial Ganglionic Eminence (MGE), and located in the pallium." [https://cellxgene.cziscience.com/e/e4ddac12-f48f-4455-8e8d-c2a48a683437.cxg/, PMID:34004146, PMID:36007006, PMID:37824655, PMID:37824669]
++comment: The marker set CHST9, LAMP5 can identify the Human cell type Lamp5 Lhx6 neuron in the neocortex with a confidence of 0.821678322 (NS-Forest FBeta value). {xref="https://doi.org/10.5281/zenodo.11165918"}
++subset: human_reference_atlas
++synonym: "Ivy cell" EXACT [PMID:36007006]
++synonym: "Lamp5-Lhx6 type" EXACT [PMID:30382198]
++is_a: CL:4023011 ! lamp5 GABAergic interneuron
++is_a: CL:4023069 ! medial ganglionic eminence derived GABAergic interneuron
++property_value: RO:0002175 NCBITaxon:9606
++property_value: terms:contributor https://orcid.org/0000-0002-0098-8958
++property_value: terms:date "2024-04-23T09:37:55Z" xsd:dateTime
++
+ [Term]
+ id: CL:4042037
+ name: sst GABAergic neuron of the striatum
+@@ -1088,6 +1199,15 @@ is_a: CL:2000029 ! central nervous system neuron
+ property_value: terms:contributor https://orcid.org/0000-0002-0098-8958
+ property_value: terms:date "2024-11-14T11:27:25Z" xsd:dateTime
+ 
++[Term]
++id: CL:4072016
++name: NPY interneuron
++def: "An interneuron that expresses neuropeptide Y (NPY) and is mainly located in cortical layers II–III and VI, as well as in various brain regions such as the medial geniculate and inferior colliculus. The NPY cell population is physiologically diverse, displaying a range of firing behaviors, including adapting, fast-spiking, and accelerating patterns." [PMID:19295167, PMID:32376782]
++synonym: "NPY-expressing neocortical interneuron" RELATED [PMID:19295167]
++synonym: "NPY-expressing neuron" EXACT [PMID:32376782]
++is_a: CL:0011005 ! GABAergic interneuron
++property_value: terms:date "2025-07-07T09:04:45Z" xsd:dateTime
++
+ [Term]
+ id: CL:4072027
+ name: sst GABAergic interneuron (Homo sapiens)
+diff --git a/skills/celltype-ontology-mapper/tests/test_celltype_ontology_mapper.py b/skills/celltype-ontology-mapper/tests/test_celltype_ontology_mapper.py
+index d1bff920..cfa933e6 100644
+--- a/skills/celltype-ontology-mapper/tests/test_celltype_ontology_mapper.py
++++ b/skills/celltype-ontology-mapper/tests/test_celltype_ontology_mapper.py
+@@ -248,6 +248,52 @@ class TestProposals:
+         assert [i for i in issues if i["subject_id"] == "DEMO:10"]
+ 
+ 
++class TestLessonsFromRealData:
++    """Each case below was mis-mapped in the first run on four published cortex studies."""
++
++    def _one(self, onto, **row):
++        row.setdefault("subject_id", "X:1")
++        row.setdefault("tissue", "cerebral cortex")
++        row.setdefault("species", "human")
++        (r,) = m.map_rows([row], onto)
++        return r
++
++    def test_location_restricted_definition_blocks_auto_accept(self, onto):
++        # 'fibrous astrocytes' with no parenthetical still matches a layer-1-only CL term.
++        r = self._one(onto, label="fibrous astrocytes", parent_class="Astrocytes")
++        assert r.object_id == "CL:4042008" and r.status == "needs-review"
++        assert "definition" in r.comment.lower()
++
++    def test_tissue_qualified_definition_matching_context_stays_auto(self, onto):
++        r = self._one(onto, label="Astrocytes")
++        assert (r.object_id, r.status) == ("CL:0002605", "auto")
++
++    def test_forebrain_context_does_not_claim_cortex(self, onto):
++        # Studies that dissected cortex with underlying white matter.
++        assert self._one(onto, label="Astrocytes", tissue="forebrain").object_id == "CL:0012000"
++        assert self._one(onto, label="Pericytes", tissue="forebrain").object_id == "CL:2000043"
++        assert self._one(onto, label="Inhibitory neurons", tissue="forebrain").object_id == "CL:0011005"
++
++    def test_marker_named_subclass_beats_class_level_equivalence(self, onto):
++        r = self._one(onto, label="VIP_Inhib", parent_class="Inhibitory neurons")
++        assert r.object_id == "CL:4023016"
++
++    def test_earliest_marker_in_hierarchical_label_wins_ties(self, onto):
++        # LHX6 > SST > NPY: the SST subclass, not 'NPY interneuron'.
++        r = self._one(onto, label="In9 : LHX6-SST-NPY", parent_class="Inhibitory neuron")
++        assert r.object_id == "CL:4023017"
++
++    def test_unmatched_state_label_falls_back_to_parent_class(self, onto):
++        r = self._one(onto, label="CX3CR1 (homeostatic)", parent_class="Microglia")
++        assert (r.object_id, r.predicate_id) == ("CL:0000129", "skos:broadMatch")
++        assert "parent" in r.comment.lower()
++
++    def test_weak_lexical_hit_does_not_beat_parent(self, onto):
++        # 'reactive' fuzzily hit 'mature microglial cell' (amoeboid, antigen-presenting).
++        r = self._one(onto, label="AIF1 (reactive)", parent_class="Microglia")
++        assert r.object_id == "CL:0000129"
++
++
+ def test_property_result_does_not_depend_on_term_order(onto):
+     stanzas = ["[Term]\n" + s for s in SUBSET.read_text(encoding="utf-8").split("[Term]\n")[1:]]
+     header = SUBSET.read_text(encoding="utf-8").split("[Term]\n")[0]
+diff --git a/skills/directory.json b/skills/directory.json
+index 6e5e3a1d..b781441b 100644
+--- a/skills/directory.json
++++ b/skills/directory.json
+@@ -364,7 +364,7 @@
+       "slug": "celltype-ontology-mapper",
+       "license": "MIT",
+       "description": "Map author cell-type labels (cluster names, subtypes, marker-gene labels) to Cell Ontology (CL) terms and write an SSSOM mapping set, using CL names, synonyms, definitions, abbreviations, marker genes and the is_a hierarchy.",
+-      "version": "0.1.0",
++      "version": "0.2.0",
+       "trigger_keywords": [
+         "map cell types to the cell ontology",
+         "cell ontology mapping",
+-- 
+2.50.1 (Apple Git-155)
+

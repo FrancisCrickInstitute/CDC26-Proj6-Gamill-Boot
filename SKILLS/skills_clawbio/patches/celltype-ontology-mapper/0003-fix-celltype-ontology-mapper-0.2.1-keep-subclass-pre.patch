@@ -1,0 +1,183 @@
+From b4946f3ee22cfd778e836c5960b6032732077906 Mon Sep 17 00:00:00 2001
+From: Mrinal Joshi <mj@Mrinals-MacBook-Pro.local>
+Date: Thu, 12 Nov 2026 14:44:30 +0000
+Subject: [PATCH 3/4] fix(celltype-ontology-mapper): 0.2.1, keep subclass
+ preference to class-level picks
+
+Second real run: 'VIP IN' was pushed from its own subclass to 'spiny VIP
+neuron', and 'SV2C IN' beat the parent fallback through a 0.52 fuzzy hit
+on the generic token 'IN'. The marker-subclass preference now lifts only
+class-level picks (equivalence, head noun, cluster prefix), and a fuzzy
+label match must reach 0.6 to displace the parent; markers and the
+authors' parent context still count from 0.5. Tests 52 -> 54.
+---
+ skills.html                                       |  2 +-
+ skills/catalog.json                               |  2 +-
+ skills/celltype-ontology-mapper/SKILL.md          |  4 ++--
+ .../celltype_ontology_mapper.py                   | 15 ++++++++++++---
+ .../examples/cl_subset.provenance.json            |  3 ++-
+ .../examples/cl_subset_2026-06-08.obo             | 10 ++++++++++
+ .../tests/test_celltype_ontology_mapper.py        | 10 ++++++++++
+ skills/directory.json                             |  2 +-
+ 8 files changed, 39 insertions(+), 9 deletions(-)
+
+diff --git a/skills.html b/skills.html
+index 5281d84c..a66cd45d 100644
+--- a/skills.html
++++ b/skills.html
+@@ -54,7 +54,7 @@ article{display:flex;flex-direction:column;min-width:0;background:var(--panel);b
+ <article id="biostudies-fetch" data-search-keywords="BioStudies S-BSST S-BIAD BioImage Archive supplementary study data EBI EBI study metadata"><div class="skill-info"><h2 class="name">biostudies-fetch</h2><span class="badge">v0.1.0</span><span class="license">Licence: MIT</span><span class="description">Query metadata and download data from EMBL-EBI BioStudies, the database that describes biological studies and links their data across collections (ArrayExpress, BioImages, BioModels, EGA-linked studies and standalone submissions). Fetch study metadata by accession, list and download attached files, search across collections, and write a harmonised metadata.tsv.</span><span class="keywords"><span class="keyword">biostudies</span><span class="keyword">embl-ebi</span><span class="keyword">data-retrieval</span><span class="keyword">metadata</span><span class="keyword">public-archives</span></span></div><div class="detail"><a aria-label="Documentation for biostudies-fetch" href="https://github.com/ClawBio/ClawBio/blob/main/skills/biostudies-fetch/SKILL.md">Documentation ↗</a></div></article>
+ <article id="busco-assessor" data-search-keywords="genome completeness BUSCO score BUSCO assessment assembly quality check my assembly BUSCO genome mode completeness metrics assembly QC transcriptome completeness protein set completeness auto-lineage busco -m genome how complete is my genome BUSCO bacteria run BUSCO"><div class="skill-info"><h2 class="name">busco-assessor</h2><span class="badge">v0.1.0</span><span class="license">Licence: MIT</span><span class="description">Genome, transcriptome, and protein completeness assessment via BUSCO v6. Agentic lineage routing from organism description, all three BUSCO modes, auto-lineage support, and full demo mode without the BUSCO binary.</span><span class="keywords"><span class="keyword">busco</span><span class="keyword">genome-completeness</span><span class="keyword">assembly-qc</span><span class="keyword">transcriptome</span><span class="keyword">lineage</span><span class="keyword">orthodb</span><span class="keyword">hmmer</span><span class="keyword">prokaryote</span><span class="keyword">eukaryote</span></span></div><div class="detail"><a aria-label="Documentation for busco-assessor" href="https://github.com/ClawBio/ClawBio/blob/main/skills/busco-assessor/SKILL.md">Documentation ↗</a></div></article>
+ <article id="cell-detection" data-search-keywords="cellpose cpsam cell segmentation nucleus segmentation fluorescence microscopy microscopy image image segmentation cell counting segmentation mask"><div class="skill-info"><h2 class="name">cell-detection</h2><span class="badge">v0.1.0</span><span class="license">Licence: MIT</span><span class="description">Cell segmentation in fluorescence microscopy images. Supports Cellpose/cpsam (Cellpose 4.0) with additional backends planned. Produces segmentation masks, per-cell morphology metrics (area, diameter, centroid, eccentricity), overlay figures, and a report.md.</span><span class="keywords"><span class="keyword">microscopy</span><span class="keyword">segmentation</span><span class="keyword">cellpose</span><span class="keyword">fluorescence</span><span class="keyword">imaging</span><span class="keyword">cell-biology</span></span></div><div class="detail"><a aria-label="Documentation for cell-detection" href="https://github.com/ClawBio/ClawBio/blob/main/skills/cell-detection/SKILL.md">Documentation ↗</a></div></article>
+-<article id="celltype-ontology-mapper" data-search-keywords="map cell types to the cell ontology cell ontology mapping CL term for this cell type harmonise cell type labels SSSOM cell type mapping assign CL IDs to clusters"><div class="skill-info"><h2 class="name">celltype-ontology-mapper</h2><span class="badge">v0.2.0</span><span class="license">Licence: MIT</span><span class="description">Map author cell-type labels (cluster names, subtypes, marker-gene labels) to Cell Ontology (CL) terms and write an SSSOM mapping set, using CL names, synonyms, definitions, abbreviations, marker genes and the is_a hierarchy.</span><span class="keywords"><span class="keyword">cell-ontology</span><span class="keyword">ontology-mapping</span><span class="keyword">sssom</span><span class="keyword">cell-type-annotation</span><span class="keyword">single-cell</span><span class="keyword">harmonisation</span></span></div><div class="detail"><a aria-label="Documentation for celltype-ontology-mapper" href="https://github.com/ClawBio/ClawBio/blob/main/skills/celltype-ontology-mapper/SKILL.md">Documentation ↗</a></div></article>
++<article id="celltype-ontology-mapper" data-search-keywords="map cell types to the cell ontology cell ontology mapping CL term for this cell type harmonise cell type labels SSSOM cell type mapping assign CL IDs to clusters"><div class="skill-info"><h2 class="name">celltype-ontology-mapper</h2><span class="badge">v0.2.1</span><span class="license">Licence: MIT</span><span class="description">Map author cell-type labels (cluster names, subtypes, marker-gene labels) to Cell Ontology (CL) terms and write an SSSOM mapping set, using CL names, synonyms, definitions, abbreviations, marker genes and the is_a hierarchy.</span><span class="keywords"><span class="keyword">cell-ontology</span><span class="keyword">ontology-mapping</span><span class="keyword">sssom</span><span class="keyword">cell-type-annotation</span><span class="keyword">single-cell</span><span class="keyword">harmonisation</span></span></div><div class="detail"><a aria-label="Documentation for celltype-ontology-mapper" href="https://github.com/ClawBio/ClawBio/blob/main/skills/celltype-ontology-mapper/SKILL.md">Documentation ↗</a></div></article>
+ <article id="celltype-specificity-profiler" data-search-keywords="cell-type specificity cell type specificity specificity index tau index tau specificity bimodality bimodality coefficient cell-type-specific expression expression specificity marker gene specificity"><div class="skill-info"><h2 class="name">celltype-specificity-profiler</h2><span class="badge">v0.1.0</span><span class="license">Licence: MIT</span><span class="description">Given a gene and a single-cell atlas, compute how cell-type-specific its expression is — the tau specificity index, Sarle&#x27;s expression bimodality coefficient, and the cell types that drive the signal; a pure analytic transform that chains downstream of scrna-embedding.</span><span class="keywords"><span class="keyword">scrna</span><span class="keyword">single-cell</span><span class="keyword">specificity</span><span class="keyword">tau</span><span class="keyword">bimodality</span><span class="keyword">target-prioritization</span><span class="keyword">marker-gene</span><span class="keyword">h5ad</span></span></div><div class="detail"><a aria-label="Documentation for celltype-specificity-profiler" href="https://github.com/ClawBio/ClawBio/blob/main/skills/celltype-specificity-profiler/SKILL.md">Documentation ↗</a></div></article>
+ <article id="claw-amplicon-qc" data-search-keywords="16S amplicon QC 16S primer trimming amplicon preprocessing amplicon QC cutadapt primer trimming DADA2 preprocessing remove primers from FASTQ 18S amplicon QC microbiome QC rRNA amplicon preprocessing"><div class="skill-info"><h2 class="name">claw-amplicon-qc</h2><span class="badge">v0.2.2</span><span class="license">Licence: MIT</span><span class="description">16S/18S rRNA amplicon preprocessing — from raw paired-end FASTQ files through N removal and primer trimming, producing outputs ready for DADA2 quality filtering and denoising. Deliberately stops before quality-filtering decisions that require researcher judgment.</span><span class="keywords"><span class="keyword">amplicon</span><span class="keyword">16S</span><span class="keyword">18S</span><span class="keyword">DADA2</span><span class="keyword">cutadapt</span><span class="keyword">quality-control</span><span class="keyword">environmental</span><span class="keyword">microbiome</span></span></div><div class="detail"><a aria-label="Documentation for claw-amplicon-qc" href="https://github.com/ClawBio/ClawBio/blob/main/skills/claw-amplicon-qc/SKILL.md">Documentation ↗</a></div></article>
+ <article id="claw-ancestry-pca" data-search-keywords=""><div class="skill-info"><h2 class="name">claw-ancestry-pca</h2><span class="badge">v0.1.0</span><span class="license">Licence: MIT</span><span class="description">Ancestry decomposition PCA against the Simons Genome Diversity Project</span><span class="keywords"><span class="keyword">population-genetics</span><span class="keyword">PCA</span><span class="keyword">ancestry</span><span class="keyword">SGDP</span><span class="keyword">global-diversity</span></span></div><div class="detail"><a aria-label="Documentation for claw-ancestry-pca" href="https://github.com/ClawBio/ClawBio/blob/main/skills/claw-ancestry-pca/SKILL.md">Documentation ↗</a></div></article>
+diff --git a/skills/catalog.json b/skills/catalog.json
+index ffa129fc..21c9df6d 100644
+--- a/skills/catalog.json
++++ b/skills/catalog.json
+@@ -653,7 +653,7 @@
+       "name": "celltype-ontology-mapper",
+       "cli_alias": "celltype-map",
+       "description": "Map author cell-type labels (cluster names, subtypes, marker-gene labels) to Cell Ontology (CL) terms and write an SSSOM mapping set, using CL names, synonyms, definitions, abbreviations, marker genes and the is_a hierarchy.",
+-      "version": "0.2.0",
++      "version": "0.2.1",
+       "status": "planned",
+       "maturity_tier": "cli-registered",
+       "maturity_evidence": {
+diff --git a/skills/celltype-ontology-mapper/SKILL.md b/skills/celltype-ontology-mapper/SKILL.md
+index d12ffbf2..a22c998c 100644
+--- a/skills/celltype-ontology-mapper/SKILL.md
++++ b/skills/celltype-ontology-mapper/SKILL.md
+@@ -6,7 +6,7 @@ description: >-
+   synonyms, definitions, abbreviations, marker genes and the is_a hierarchy.
+ license: MIT
+ metadata:
+-  version: "0.2.0"
++  version: "0.2.1"
+   author: Mrinal Joshi
+   domain: single-cell
+   tags:
+@@ -189,7 +189,7 @@ Demo labels are synthetic and say so (`synthetic_*`). The ontology subset is rea
+ 4. **Marker path**: a CL term named after genes (e.g. `sst GABAergic interneuron`) is offered only if every gene in its name is in the label's markers and it sits under the parent's CL term (score 0.78, +0.03 per extra matched gene, −0.005 per position of its first marker, so `LHX6-SST-NPY` reaches the SST class before an NPY term).
+ 5. **Parent fallback**: the parent's CL term is always a candidate (score 0.7), so labels with no matching words (`CX3CR1 (homeostatic)`) still land in their lineage.
+ 6. **Penalise**: other-species variant −0.4, species variant when species is unknown −0.05 to −0.1, region not in the tissue context −0.3, outside the parent lineage −0.3.
+-7. **Choose** the top score (ties: shorter name, then lower ID), then prefer a more specific in-lineage term: a label-marker subclass within 0.15 of a class-level pick, or any label-supported subtype (≥ 0.5) over the parent fallback. Below 0.5 the label is unmapped (`sssom:NoTermFound`).
++7. **Choose** the top score (ties: shorter name, then lower ID), then prefer a more specific in-lineage term: a label-marker subclass within 0.15 of a class-level pick (equivalence, head noun or cluster prefix), or a label-supported subtype (≥ 0.5) over the parent fallback. Label support means a marker, the parent's context, or a match on the label itself; a *fuzzy* label match must reach 0.6, so a shared generic token ("IN") cannot win. Below 0.5 the label is unmapped (`sssom:NoTermFound`).
+ 8. **Refine** to a descendant whose name is the base term plus the study tissue (e.g. `astrocyte` → `astrocyte of the cerebral cortex`).
+ 9. **Predicate**: `exactMatch` for exact name/synonym/expansion with nothing left over; `closeMatch` for synonym-type or equivalence matches; `broadMatch` whenever the label is finer than the term (markers, index, state words, parent context, head noun, parent fallback).
+ 10. **Auto-accept** only an `exactMatch` scoring ≥ 0.95 with no stripped qualifier and no location restriction (layer, white/grey matter, pial, perivascular, or a region outside the tissue context) in the chosen term's definition.
+diff --git a/skills/celltype-ontology-mapper/celltype_ontology_mapper.py b/skills/celltype-ontology-mapper/celltype_ontology_mapper.py
+index f0b569d4..037b9c36 100644
+--- a/skills/celltype-ontology-mapper/celltype_ontology_mapper.py
++++ b/skills/celltype-ontology-mapper/celltype_ontology_mapper.py
+@@ -646,15 +646,24 @@ def _source(c: Candidate) -> str:
+ def _prefer_specific(ranked: list[Candidate], onto: Ontology, anchor: str, label_markers: set[str]) -> Candidate:
+     """Prefer a better-evidenced, more specific term inside the lineage over a class-level pick."""
+     top = ranked[0]
++
++    def label_supported(c: Candidate) -> bool:
++        # Markers and the authors' parent context (e.g. a layer) count at any score >= 0.5;
++        # a fuzzy match on the label itself must reach 0.6, so a generic token ("IN") cannot.
++        kind, source = c.match_type.partition(":")[0], _source(c)
++        if c.match_type == "marker" or source == "parent_context":
++            return True
++        return source in STRONG_SOURCES and (kind != "fuzzy" or c.score >= 0.6)
++
+     if top.match_type.startswith("parent_class"):
+         # The parent fallback yields to any in-lineage subtype supported by the label itself.
+         for c in ranked[1:]:
+             if (c.score >= REVIEW_THRESHOLD and c.object_id != anchor
+-                    and onto.is_descendant_or_self(c.object_id, anchor)
+-                    and (c.match_type == "marker" or _source(c) in STRONG_SOURCES)):
++                    and onto.is_descendant_or_self(c.object_id, anchor) and label_supported(c)):
+                 return c
+         return top
+-    if top.match_type != "marker" and label_markers:
++    # Only a class-level pick (equivalence, head noun, cluster prefix) is lifted to a marker subclass.
++    if _source(top) in ("equivalence", "head", "index") and label_markers:
+         for c in ranked[1:]:
+             if (c.match_type == "marker" and c.score >= top.score - 0.15
+                     and set(c.matched_text.split("+")) & label_markers
+diff --git a/skills/celltype-ontology-mapper/examples/cl_subset.provenance.json b/skills/celltype-ontology-mapper/examples/cl_subset.provenance.json
+index 88711152..b6cdebcd 100644
+--- a/skills/celltype-ontology-mapper/examples/cl_subset.provenance.json
++++ b/skills/celltype-ontology-mapper/examples/cl_subset.provenance.json
+@@ -40,6 +40,7 @@
+     "CL:4042007",
+     "CL:4042008",
+     "CL:4042013",
++    "CL:4042014",
+     "CL:4042037",
+     "CL:4072016",
+     "CL:4072027",
+@@ -47,7 +48,7 @@
+     "CL:4072037",
+     "CL:4072043"
+   ],
+-  "term_count": 96,
++  "term_count": 97,
+   "license": "CC-BY-4.0",
+   "subset_file": "cl_subset_2026-06-08.obo"
+ }
+\ No newline at end of file
+diff --git a/skills/celltype-ontology-mapper/examples/cl_subset_2026-06-08.obo b/skills/celltype-ontology-mapper/examples/cl_subset_2026-06-08.obo
+index 47c16b3a..bfa7ed82 100644
+--- a/skills/celltype-ontology-mapper/examples/cl_subset_2026-06-08.obo
++++ b/skills/celltype-ontology-mapper/examples/cl_subset_2026-06-08.obo
+@@ -1178,6 +1178,16 @@ property_value: RO:0002175 NCBITaxon:9606
+ property_value: terms:contributor https://orcid.org/0000-0002-0098-8958
+ property_value: terms:date "2024-04-23T09:37:55Z" xsd:dateTime
+ 
++[Term]
++id: CL:4042014
++name: spiny VIP neuron
++def: "A VIP GABAergic cortical interneuron with a soma located in L1-3 of some neocortex in Mmus. This neuron has a multipolar morphology with spiny dendrites concentrating on L1 of the cortex, and has a burst firing electrophysiological signature with highly dynamic dendritic spines." [PMID:35418660]
++synonym: "multipolar VIP neuron" RELATED [PMID:35418660]
++synonym: "superficial VIP-positive spiny neuron" EXACT [PMID:35418660]
++is_a: CL:4023016 ! VIP GABAergic interneuron
++property_value: terms:contributor https://orcid.org/0000-0002-0098-8958
++property_value: terms:date "2024-07-11T12:09:53Z" xsd:dateTime
++
+ [Term]
+ id: CL:4042037
+ name: sst GABAergic neuron of the striatum
+diff --git a/skills/celltype-ontology-mapper/tests/test_celltype_ontology_mapper.py b/skills/celltype-ontology-mapper/tests/test_celltype_ontology_mapper.py
+index cfa933e6..b44298bf 100644
+--- a/skills/celltype-ontology-mapper/tests/test_celltype_ontology_mapper.py
++++ b/skills/celltype-ontology-mapper/tests/test_celltype_ontology_mapper.py
+@@ -288,6 +288,16 @@ class TestLessonsFromRealData:
+         assert (r.object_id, r.predicate_id) == ("CL:0000129", "skos:broadMatch")
+         assert "parent" in r.comment.lower()
+ 
++    def test_named_subclass_is_not_pushed_to_a_finer_marker_term(self, onto):
++        # 'VIP IN' is the VIP subclass itself; 'spiny VIP neuron' is not supported by the label.
++        r = self._one(onto, label="VIP IN", parent_class="Inhibitory neuron", tissue="forebrain")
++        assert r.object_id == "CL:4023016"
++
++    def test_fuzzy_hit_on_a_generic_token_does_not_beat_parent(self, onto):
++        # 'SV2C IN' shares only 'IN' with 'VIP IN'; no CL class is named for SV2C.
++        r = self._one(onto, label="SV2C IN", parent_class="Inhibitory neuron", tissue="forebrain")
++        assert r.object_id == "CL:0011005"
++
+     def test_weak_lexical_hit_does_not_beat_parent(self, onto):
+         # 'reactive' fuzzily hit 'mature microglial cell' (amoeboid, antigen-presenting).
+         r = self._one(onto, label="AIF1 (reactive)", parent_class="Microglia")
+diff --git a/skills/directory.json b/skills/directory.json
+index b781441b..0224c93e 100644
+--- a/skills/directory.json
++++ b/skills/directory.json
+@@ -364,7 +364,7 @@
+       "slug": "celltype-ontology-mapper",
+       "license": "MIT",
+       "description": "Map author cell-type labels (cluster names, subtypes, marker-gene labels) to Cell Ontology (CL) terms and write an SSSOM mapping set, using CL names, synonyms, definitions, abbreviations, marker genes and the is_a hierarchy.",
+-      "version": "0.2.0",
++      "version": "0.2.1",
+       "trigger_keywords": [
+         "map cell types to the cell ontology",
+         "cell ontology mapping",
+-- 
+2.50.1 (Apple Git-155)
+
