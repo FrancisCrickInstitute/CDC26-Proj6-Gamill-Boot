@@ -5,11 +5,11 @@
       "Bash(git *)",
       "WebFetch",
       "WebSearch",
-      "Read(//<path_to_CDC26-Proj6-Gamill-Boot>/papers/results/**)",
-      "Edit(//<path_to_CDC26-Proj6-Gamill-Boot>/papers/results/**)",
+      "Read(//Users/bootj/Documents/git/CDC26-Proj6-Gamill-Boot/papers/**)",
+      "Edit(//Users/bootj/Documents/git/CDC26-Proj6-Gamill-Boot/papers/**)",
       "Read(~/.ssh/**)",
       "Edit(~/.ssh/**)",
-      "Edit(//<path_to_CDC26-Proj6-Gamill-Boot>/.claude/sandbox.local.json)"
+      "Edit(//Users/bootj/Documents/git/CDC26-Proj6-Gamill-Boot/.claude/sandbox.local.json)"
     ]
   },
   "sandbox": {
@@ -18,8 +18,8 @@
     "autoAllowBashIfSandboxed": true,
     "allowUnsandboxedCommands": false,
     "excludedCommands": [
-      "<path_to_nemo-guardrails>/scripts/nemo_ssh.sh *",
-      "\"<path_to_nemo-guardrails>\"/scripts/nemo_ssh.sh *"
+      "/Users/bootj/.claude/plugins/synced/5e6e6bc7-ff7d-4345-b78a-f08dfb6792c1_0e4aabee-4ce7-44df-9a3f-f6eeac17e19d/nemo-guardrails/scripts/nemo_ssh.sh *",
+      "\"/Users/bootj/.claude/plugins/synced/5e6e6bc7-ff7d-4345-b78a-f08dfb6792c1_0e4aabee-4ce7-44df-9a3f-f6eeac17e19d/nemo-guardrails\"/scripts/nemo_ssh.sh *"
     ],
     "credentials": {
       "files": [
@@ -34,7 +34,7 @@
         "/private/tmp"
       ],
       "denyRead": [
-        "<path_to_CDC26-Proj6-Gamill-Boot>/papers/results"
+        "/Users/bootj/Documents/git/CDC26-Proj6-Gamill-Boot/papers"
       ]
     }
   }
