@@ -1,6 +1,6 @@
 # Paper-to-benchmark results
 
-Each benchmark has two halves. `papers/context/<GSE>/<slug>/background.md` is the only file the agent under test receives. `papers/results/<GSE>/<slug>/` holds what the marker uses (`ground_truth.md`, `rubric.md`), the converted paper and supplement, the code record (`code/SOURCES.md`, plus the authors' own code where they published it) and `review_log.md`. Marking runs use `ground_truth.md`, `rubric.md` and the run transcript only, never `paper.md`.
+Each benchmark has two halves. `papers/context/<GSE>/<slug>/background.md` is the only file the agent under test receives. `papers/results/<GSE>/<slug>/` holds what the marker uses (`ground_truth.md`, `rubric.md`, and `rubric.toml`, which `evaluation/rubric_to_toml.py` generates from `rubric.md` with the fields defined in `rubric.schema.json`), the converted paper and supplement, the code record (`code/SOURCES.md`, plus the authors' own code where they published it) and `review_log.md`. Marking runs use `ground_truth.md`, `rubric.md` and the run transcript only, never `paper.md`.
 
 GSE233567 and GSE240153 come from the same paper (Febbraro 2023) and share the GSE233567 benchmark. GSE295998 and GSE345792 have no publication and have no benchmark.
 

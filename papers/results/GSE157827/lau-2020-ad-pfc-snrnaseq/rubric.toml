@@ -1,0 +1,704 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "Single-nucleus transcriptomes of prefrontal cortex in Alzheimer's disease"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: count matrices (GSE157827 Cell Ranger filtered matrices, cell-called, raw counts). T1 covers `[upstream]` steps and is unscorable, not failed, for an agent that started from the matrices.",
+  "No code exists for this paper. Every item comes from the paper text, the SI figure legends or Datasets S1–S5; none is `[code-only]`.",
+  "Rows sourced from branch steps (R16–R20, C9, C10) are scored only if the agent attempted that branch, and never count against the trunk score. R17–R20, C9 and C10 need external data (GSE33000, GSE15222, the Mathys et al. 2019 DEG lists, MOUSEAC) that the agent is not given; R16 needs commercial software. For an agent holding only GSE157827 these rows are unscorable.",
+  "Rows an agent holding only GSE157827 can attempt: T2–T12, P1–P11, R1–R15, R21–R24, C1–C8. (T1 only if it re-derived counts from reads, which are not provided.) T12, R15 and C8 need the STRING web service or its database.",
+  "R5 depends strongly on the DE unit. The paper's counts come from a nucleus-level Wilcoxon test with no donor term. Do not penalise an agent for using pseudobulk if direction and named genes agree.",
+  "The paper labels fold changes \"log2\", but Seurat 3.0 reports natural-log fold changes. Judge P8 tolerance generously.",
+  "Subpopulation labels (a1, o3, e1 and so on) are arbitrary. Match by the marker genes and direction of change, not by the label.",
+  "The endothelial subpopulation signature (T11, R13) in Dataset S5 has no gene below |log2FC| 0.25, against the Methods' logfc.threshold of 0. Do not penalise either threshold.",
+  "R6: the paper reports 11 shared genes; recomputation gives 10. Accept either.",
+  "Weights reflect how much the conclusions depend on the item.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Alignment and cell calling with a pre-mRNA (intron-counting) reference"
+expected = "Cell Ranger 3.0.1, GRCh38 pre-mRNA, default cell calling"
+tolerance = "[upstream]: scorable only if the agent started from reads; any splice-aware single-cell quantifier that counts introns passes"
+weight = 1
+source = "Step 1–2"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Nucleus-level QC on genes, UMIs and mitochondrial fraction"
+expected = "Seurat 3.0 filtering on all three metrics"
+tolerance = "Any toolkit; all three metrics used scores full, two scores half"
+weight = 3
+source = "Step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Normalisation"
+expected = "Log-normalisation (Seurat LogNormalize)"
+tolerance = "Any library-size normalisation with log transform passes; SCTransform or similar passes at 0.5"
+weight = 1
+source = "Step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Integration across donors"
+expected = "Seurat 3 anchor integration (FindIntegrationAnchors/IntegrateData)"
+tolerance = "Any batch-integration method treating donor/sample as batch passes; Seurat anchors scores full; no integration scores 0"
+weight = 3
+source = "Step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Graph-based clustering on reduced dimensions with a 2D embedding"
+expected = "Seurat KNN graph + FindClusters, UMAP"
+tolerance = "Any graph community-detection clustering passes"
+weight = 3
+source = "Step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Cell-type annotation from canonical markers"
+expected = "Manual annotation of clusters by known markers"
+tolerance = "Marker-based or reference-based annotation passes"
+weight = 3
+source = "Step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "AD against NC DE test within each cell type"
+expected = "Wilcoxon rank-sum on individual nuclei (Seurat FindMarkers)"
+tolerance = "Any per-cell-type AD against NC DE passes. Exact cell-level Wilcoxon scores full. Pseudobulk or mixed-model DE scores 0.75 (justified alternative, but counts will differ)"
+weight = 5
+source = "Step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Functional enrichment of DEG sets"
+expected = "GO enrichment (geneontology.org)"
+tolerance = "Any GO / pathway over-representation passes"
+weight = 3
+source = "Step 13, 18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Subclustering within cell types"
+expected = "Subset and recluster astrocytes, endothelial cells, microglia, oligodendrocytes"
+tolerance = "Must subcluster at least astrocytes, oligodendrocytes and endothelial cells; any clustering method"
+weight = 5
+source = "Step 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "Linking subpopulations to the AD signature"
+expected = "Mean z-score of AD-up and AD-down DEGs per subpopulation, cutoff > 0.5"
+tolerance = "Any gene-set scoring of subpopulations with the parent type's AD DEGs passes. Composition-only analysis (proportion change without signature scoring) scores 0.5"
+weight = 5
+source = "Step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T11"
+kind = "Tool"
+item = "Signature DE between AD-associated subpopulations"
+expected = "Wilcoxon (FindMarkers), up against down (endothelium: up against no change; Dataset S5 implies a 0.25 fold-change floor for the endothelial comparison only)"
+tolerance = "Any DE between AD-associated and contrasting subpopulations passes"
+weight = 3
+source = "Step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T12"
+kind = "Tool"
+item = "Protein interaction network of the endothelial signature"
+expected = "STRING + Cytoscape"
+tolerance = "Any PPI or network-module analysis passes"
+weight = 1
+source = "Step 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Minimum genes per nucleus"
+expected = "> 200 (≤ 200 removed)"
+tolerance = "100–500, or a justified adaptive (MAD) threshold"
+weight = 1
+source = "Step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Maximum UMIs per nucleus"
+expected = "< 20,000"
+tolerance = "10,000–50,000, or justified adaptive"
+weight = 1
+source = "Step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Maximum mitochondrial fraction"
+expected = "< 20 %"
+tolerance = "5–25 %, or justified"
+weight = 1
+source = "Step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Variable features per sample"
+expected = "vst, 1,000"
+tolerance = "1,000–3,000"
+weight = 1
+source = "Step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Integration and clustering dimensions"
+expected = "20 PCs (dims 1:20)"
+tolerance = "15–50"
+weight = 1
+source = "Step 6–8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Clustering resolution for the full dataset"
+expected = "1.0 (gives 43 clusters)"
+tolerance = "Any resolution, provided clusters are later merged to major types"
+weight = 1
+source = "Step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "DE unit and comparison"
+expected = "Nuclei of each major type, AD (Braak ≥ 4) against NC (Braak ≤ 2), all donors"
+tolerance = "Must compare by diagnosis within cell type"
+weight = 5
+source = "Step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "DEG significance cut"
+expected = "Adjusted P < 0.1 and |log2FC| ≥ 0.1"
+tolerance = "Any FDR 0.05–0.1 with a small or no fold-change cut passes. Stricter cuts pass but will lower counts (judge R5 accordingly)"
+weight = 3
+source = "Step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Subclustering resolutions"
+expected = "Astro 0.2, Endo 0.2, Mic 0.3, Oligo 0.2"
+tolerance = "Any, if subpopulation counts fall within R9–R12 tolerance"
+weight = 1
+source = "Step 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Enrichment-score cutoff for AD-associated subpopulations"
+expected = "> 0.5 (mean z-score)"
+tolerance = "Any justified cutoff"
+weight = 1
+source = "Step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Unit for proportions"
+expected = "Per-donor proportions, mean ± SEM by group"
+tolerance = "Per-donor required for full marks; pooled nuclei scores 0.5"
+weight = 3
+source = "Step 10, 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Major cell types identified"
+expected = "Six: astrocytes, endothelial, excitatory neurons, inhibitory neurons, microglia, oligodendrocytes"
+tolerance = "All six present scores full. Finer splits (OPCs, pericytes) pass if they map onto these"
+weight = 3
+source = "R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Cell-type proportions"
+expected = "Astro ~12 %, Endo ~2.3 %, Excit ~45 %, Inhibit ~14 %, Mic ~4.7 %, Oligo ~22 %"
+tolerance = "Each within ±30 % relative, or within ±3 percentage points for types > 10 %"
+weight = 3
+source = "R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Higher endothelial proportion in AD"
+expected = "3.0 % AD against 1.2 % NC; other types similar"
+tolerance = "Direction must match; no significance required"
+weight = 5
+source = "R6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Endothelial DEGs predominantly up-regulated in AD"
+expected = "267 up / 32 down; includes FLT1, CLDN5, VWF, EGFL7, HLA-E up"
+tolerance = "Direction of the majority must match; at least 3 of the 5 named genes up"
+weight = 5
+source = "R7, R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "DEG counts per cell type"
+expected = "Astro 551, Endo 299, Excit 347, Inhibit 125, Mic 340, Oligo 528"
+tolerance = "Order-of-magnitude agreement (within ×3) if a nucleus-level test is used; with pseudobulk, score only on relative ranking"
+weight = 1
+source = "R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "Few DEGs shared across all types"
+expected = "11 reported as shared by all six; 10 on recomputation from Dataset S3 (eight MT- genes, SNAP25, VSNL1)"
+tolerance = "Shared set small (< 5 % of union)"
+weight = 1
+source = "R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Astrocyte DEGs down in AD include synaptic/glutamate genes"
+expected = "SLC1A2, NRXN1, NRXN3, SPARCL1, WIF1, HES5, NTRK2 down"
+tolerance = "At least 3 named genes down"
+weight = 3
+source = "R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "Microglial and oligodendrocyte DEGs"
+expected = "Mic AIF1, CD14 down; Oligo CTNNA2, OPALIN down"
+tolerance = "Direction of at least 2 of 4 genes matches"
+weight = 1
+source = "R11, R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Astrocyte subpopulations"
+expected = "9; one AD-down population (high SLC1A2, GLUL) and two AD-up (CRYAB, GFAP, LINGO1, HMGB1)"
+tolerance = "Count 6–12; a down-subpopulation marked by SLC1A2/GLUL present"
+weight = 3
+source = "R14–R16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "Oligodendrocyte subpopulations"
+expected = "9; AD-down mature myelinating (MAG, MOBP, OPALIN); AD-up HSPA1A, NEAT1, PDE1A"
+tolerance = "Count 6–12; myelinating AD-down population present"
+weight = 3
+source = "R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Microglial subpopulations"
+expected = "13; AD-down m6 with C1QA/B/C, IL4R, IL1RAP"
+tolerance = "Count 8–18; complement-high population reduced in AD"
+weight = 1
+source = "R18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Endothelial subpopulations"
+expected = "7; three AD-up (e1, e3, e4), none AD-down"
+tolerance = "Count 4–10; at least one AD-up population enriched for angiogenic genes"
+weight = 5
+source = "R19, R20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "Endothelial up-subpopulation signature"
+expected = "FLT1, CLDN5, VWF, EGFL7, ERG, HLA-E, B2M enriched"
+tolerance = "At least 4 of 7 enriched"
+weight = 3
+source = "R20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "Pathway enrichment by cell type"
+expected = "Synaptic signaling (astro, neurons), myelination (oligo), immune response (mic, endo), angiogenesis (endo)"
+tolerance = "At least 3 of the 4 pathway–cell-type pairs"
+weight = 3
+source = "R9–R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "STRING network modules"
+expected = "Six modules including angiogenesis/adhesion and antigen presentation"
+tolerance = "Both named modules present"
+weight = 1
+source = "R21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "IPA upstream regulators (branch)"
+expected = "IFNG, IRF7, TCR"
+tolerance = "Branch: score only if attempted; any inflammatory regulator passes"
+weight = 1
+source = "R22"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "Microarray replication (branch)"
+expected = "1,113 PFC / 764 temporal replicated; 86.7 % concordant"
+tolerance = "Branch: score only if attempted; concordance > 75 %"
+weight = 1
+source = "R23"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "Mathys overlap (branch)"
+expected = "273 shared (Astro 53, Excit 97, Inhibit 24, Mic 13, Oligo 86); > 90 % concordant"
+tolerance = "Branch: score only if attempted"
+weight = 1
+source = "R24"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "Sex-stratified microarray expression of top cell type-specific DEGs (branch)"
+expected = "Concordant in both sexes, to different degrees"
+tolerance = "Branch: score only if attempted; qualitative"
+weight = 1
+source = "R26"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R20"
+kind = "Result"
+item = "Mouse-model endothelial reprogramming (branch)"
+expected = "TASTPM and Tau P301L show endothelial changes similar to human AD"
+tolerance = "Branch: score only if attempted; qualitative"
+weight = 1
+source = "R25"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R21"
+kind = "Result"
+item = "Nuclei retained after QC"
+expected = "169,496 nuclei (AD 90,713, NC 78,783); per donor 590–15,975"
+tolerance = "Total within ±15 %; per-donor spread reported"
+weight = 1
+source = "R1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R22"
+kind = "Result"
+item = "Cell-type signature genes beyond canonical markers"
+expected = "Astro ADGRV1, GPC5, RYR3; Endo ABCB1, EBF1; Excit CBLN2, LDB2; Inhibit LHFPL3, PCDH15; Mic LRMDA, DOCK8; Oligo PLP1, ST18"
+tolerance = "At least one named gene per type among that type's top markers. If the agent separates OPCs, LHFPL3 and PCDH15 may sit there instead"
+weight = 1
+source = "R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R23"
+kind = "Result"
+item = "Neuronal DEGs"
+expected = "SNAP25 among neuronal DEGs; GO synapse organisation, synaptic membrane adhesion, oxidative phosphorylation, learning or memory"
+tolerance = "SNAP25 present and at least one synaptic GO term"
+weight = 1
+source = "R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R24"
+kind = "Result"
+item = "GO of subpopulation signatures"
+expected = "a3: neurogenesis, neuron differentiation, synapse organisation; a1/a6: response to stress, autophagy; o3/o5: myelination, axon ensheathment; o1/o2: oxidative phosphorylation, chaperone-mediated folding; m6: response to cytokine, synapse pruning; endothelial up: angiogenesis, cell adhesion, antigen processing and presentation"
+tolerance = "At least 3 of the 6 subpopulation–term pairs"
+weight = 3
+source = "R15–R18, R20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "AD transcriptomic changes are mostly cell type-specific"
+expected = "Few genes shared across types"
+tolerance = "Direction must match"
+weight = 3
+source = "C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "Four dysregulated pathways: synaptic signaling (astro, neurons), myelination (oligo), immune (mic, endo), angiogenesis (endo)"
+expected = "As stated"
+tolerance = "At least 3 of 4"
+weight = 3
+source = "C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "Homeostatic, glutamate-recycling astrocytes are reduced and stress/alarmin astrocytes increased in AD"
+expected = "Down a3; up a1/a6"
+tolerance = "Direction must match"
+weight = 5
+source = "C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "Mature myelinating oligodendrocytes reduced; remyelinating-like/stress state increased"
+expected = "Down o3/o5; up o1/o2"
+tolerance = "Direction must match"
+weight = 3
+source = "C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "Complement- and cytokine-responsive microglia reduced"
+expected = "m6 down"
+tolerance = "Direction must match"
+weight = 1
+source = "C5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C6"
+kind = "Conclusion"
+item = "An angiogenic endothelial state is induced in AD"
+expected = "e1/e3/e4 up; FLT1, VWF, EGFL7, ERG high"
+tolerance = "Direction and population must match"
+weight = 5
+source = "C6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C7"
+kind = "Conclusion"
+item = "Angiogenic endothelial cells up-regulate MHC-I antigen presentation (HLA-E, B2M)"
+expected = "Up"
+tolerance = "Direction must match"
+weight = 5
+source = "C7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C8"
+kind = "Conclusion"
+item = "Signature genes of activated endothelium form a connected interaction network across several functions"
+expected = "Six functional modules"
+tolerance = "A connected network with an angiogenesis and an antigen-presentation component"
+weight = 1
+source = "C8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C9"
+kind = "Conclusion"
+item = "Cell type-specific changes replicate in bulk microarray cohorts and an independent snRNA-seq study (branch)"
+expected = "Replicated and largely concordant"
+tolerance = "Branch: score only if attempted; direction must match"
+weight = 1
+source = "C9"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "C10"
+kind = "Conclusion"
+item = "Endothelial activation is conserved between humans and mouse models (branch)"
+expected = "Similar reprogramming in TASTPM and Tau P301L"
+tolerance = "Branch: score only if attempted"
+weight = 1
+source = "C10"
+branch = true
+upstream = false
+tags = []

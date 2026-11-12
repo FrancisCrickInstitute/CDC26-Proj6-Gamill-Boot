@@ -1,0 +1,1292 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "Single-nucleus multiomics of sporadic early-onset Alzheimer's disease in three brain regions"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: the GSE272082 deposit, i.e. 21 per-library vendor-filtered (cell-called) Multiome HDF5 matrices plus ATAC fragment files, raw counts, no per-cell metadata. Rows for `[upstream]` steps are unscorable, not failed: T1 (ambient RNA removal needs unfiltered droplets, which are not deposited). Outlier-library removal (step 9) is already reflected in the deposit (UT2106 absent) and has no row.",
+  "Items marked `[code-only]` were not recoverable from the paper text: P5 (k-means mitochondrial filter part), P20 (cell-type assignment of links), and the link-width > 3 kb restriction in motif enrichment (no row). Score them only if the marker chooses to.",
+  "Rows sourced from branch steps (T22, T23, P31, P32, R31–R36, R38, R41–R43) are scored only if the agent attempted that branch and never count against the trunk score.",
+  "Where paper and code disagree (P2, P13, P14, P16, P21), either value scores full.",
+  "Paper-versus-code rows: T11, T19, P2, P5, P13, P14, P16, P17, P19, P20, P21, P25, P28. Each states both sides; the user has still to decide which side the marker follows.",
+  "Paper-versus-code differences with no rubric row (recorded in ground_truth.md, no row added): order of doublet removal and annotation (step 6), blacklist removal on the downstream peak set (step 14), the code-only common peak set (step 3), protein-coding restriction (step 7) and cluster-majority clean-up (step 12), the paper-only ChIPseeker annotation (step 26) and the code-only link-width > 3 kb restriction before motif enrichment (step 31).",
+  "Rows an agent holding only GSE272082 can attempt with no external data at all: T2–T4, T6–T12, T14, T15, T22, T23, P1–P8, P10–P20, P24, P32, R1–R15, R18, R19, R31–R33, R38, R39, C1–C4, C8.",
+  "Rows that also need public reference resources but no other study's data: T5, P9 (reference atlases); T13, P21–P23, R21 (JASPAR); T16, P25, R22–R25, R40, C5 (motif collections / cisTarget databases for the GRN); T17, T18, P26, P27, R26–R28, R37, C6 (ligand-receptor and ligand-target prior networks); R41 (Roadmap chromatin-state maps); R16, R17, R20 (ENCODE, SCREEN, psychSCREEN, Li 2023 cCREs, gene annotation).",
+  "Rows that need external genetic data not in GSE272082 (LOAD/other GWAS summary statistics, 1000 Genomes LD panel, sc-eQTL catalogue): T19–T21, P28–P31, R29, R30, R34, R35, R43, C7. R42 needs the published LOAD DEG lists. R36 needs a bulk RNA-seq dataset whose accession the paper does not give; treat as unscorable.",
+  "Weights reflect how much the conclusions depend on the item.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Ambient RNA removal on the RNA modality"
+expected = "CellBender on raw droplets"
+tolerance = "Unscorable from the deposit (no unfiltered matrices); any ambient-correction approach on filtered data or a justified omission passes"
+weight = 1
+source = "step 2 [upstream]"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Per-nucleus QC on both modalities"
+expected = "Gene-count bounds on RNA plus nucleosome signal and TSS enrichment on ATAC"
+tolerance = "Must use both modalities; RNA-only QC scores half"
+weight = 3
+source = "step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Doublet removal"
+expected = "DoubletFinder per library"
+tolerance = "Any per-library doublet detector passes; none scores 0"
+weight = 3
+source = "step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Joint RNA + ATAC representation with sample-level correction"
+expected = "Harmony on RNA PCA and ATAC LSI by library, then WNN"
+tolerance = "Any multimodal joint embedding with batch/sample correction passes; single-modality only scores half"
+weight = 3
+source = "step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Cell-type annotation by reference mapping to published human cortex atlases"
+expected = "Seurat SCT anchor transfer from Mathys 2019 PFC and SEA-AD MTG"
+tolerance = "Any reference-based label transfer passes; marker-only manual annotation scores half; two references with consistency filter scores full"
+weight = 3
+source = "step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Peak calling per cell type"
+expected = "MACS2 via Signac CallPeaks grouped by cell type"
+tolerance = "Any pseudobulk-per-cell-type peak caller passes; using only vendor per-library peaks scores half"
+weight = 3
+source = "step 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Compositional test for cell-type proportions"
+expected = "scCODA (Bayesian compositional model)"
+tolerance = "Any compositional method that accounts for the sum constraint passes; per-type t/Wilcoxon on proportions scores half"
+weight = 3
+source = "step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Single-nucleus DE with covariates"
+expected = "MAST with sex, age, batch"
+tolerance = "Any cell-level DE with these covariates passes"
+weight = 3
+source = "step 18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "DE model with donor as random effect"
+expected = "Negative-binomial GLMM (glmmTMB), donor random intercept, LRT"
+tolerance = "Any donor-aware model (GLMM or pseudobulk) passes"
+weight = 5
+source = "step 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "Consensus DEGs from two models"
+expected = "Intersection of MAST and mixed-model calls"
+tolerance = "Any requirement of agreement between two approaches passes; single model scores half"
+weight = 3
+source = "step 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T11"
+kind = "Tool"
+item = "GO BP enrichment of up- and down-regulated DEGs separately [paper≠code]"
+expected = "Paper: clusterProfiler GSEA, BH, simplify. Code: clusterProfiler enrichGO (over-representation), BH, simplify. Figures follow: code."
+tolerance = "Any GO over-representation or GSEA tool passes"
+weight = 3
+source = "step 22"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T12"
+kind = "Tool"
+item = "Peak-to-gene linkage using paired nuclei"
+expected = "Signac LinkPeaks (Spearman, background-corrected)"
+tolerance = "Any correlation-based link method on paired multiome data passes"
+weight = 5
+source = "step 27"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T13"
+kind = "Tool"
+item = "Motif enrichment in DEG-linked cCREs vs GC-matched background"
+expected = "Signac FindMotifs (hypergeometric) with JASPAR CORE human"
+tolerance = "Any motif enrichment with matched background passes"
+weight = 3
+source = "step 31"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T14"
+kind = "Tool"
+item = "Per-cell motif activity"
+expected = "chromVAR"
+tolerance = "Any per-cell motif deviation score passes"
+weight = 3
+source = "step 32"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T15"
+kind = "Tool"
+item = "TF footprinting with Tn5 bias correction"
+expected = "Signac Footprint"
+tolerance = "Any bias-corrected footprinting passes"
+weight = 1
+source = "step 33"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T16"
+kind = "Tool"
+item = "Enhancer-driven GRN inference from multiome"
+expected = "SCENIC+ (pycisTopic, cisTarget/DEM)"
+tolerance = "Any multiome eGRN method (e.g. FigR, Pando, SCENIC+) passes; RNA-only SCENIC scores half"
+weight = 5
+source = "step 34"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T17"
+kind = "Tool"
+item = "Differential cell-cell communication with sample-level design"
+expected = "MultiNicheNet"
+tolerance = "Any condition-comparative LR method using samples passes; single-condition LR inference scores half"
+weight = 3
+source = "step 37"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T18"
+kind = "Tool"
+item = "Ligand-to-target regulatory potential"
+expected = "NicheNet ligand activity"
+tolerance = "Any prior-knowledge ligand-target model passes"
+weight = 1
+source = "step 38"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T19"
+kind = "Tool"
+item = "LD expansion of GWAS index SNPs [paper≠code]"
+expected = "Paper: LD proxies from 1000 Genomes phase 3 European ancestry. Code: LDlinkR LDproxy, CEU population. Figures follow: undeterminable."
+tolerance = "Any LD-proxy approach with a European panel passes"
+weight = 3
+source = "step 40"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T20"
+kind = "Tool"
+item = "Enrichment test of GWAS SNPs in DEG-linked cCREs"
+expected = "One-sided Fisher's exact test, Holm"
+tolerance = "Any overlap enrichment test against non-linked peaks passes"
+weight = 3
+source = "step 41"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T21"
+kind = "Tool"
+item = "Heritability enrichment"
+expected = "sLDSC 1.0.1"
+tolerance = "Any partitioned-heritability method passes"
+weight = 5
+source = "step 44"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T22"
+kind = "Tool"
+item = "Pseudobulk DE robustness check"
+expected = "DESeq2 on aggregated counts"
+tolerance = "Branch; scored only if attempted"
+weight = 1
+source = "step 23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T23"
+kind = "Tool"
+item = "Power analysis for DE"
+expected = "hierarchicell simulation"
+tolerance = "Branch; any simulation-based power estimate passes"
+weight = 1
+source = "step 25"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Minimum genes per nucleus"
+expected = "> 200"
+tolerance = "100–500 or justified"
+weight = 1
+source = "step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Maximum genes per nucleus [paper≠code]"
+expected = "Paper: < 7,500. Code: < 10,000. Figures follow: undeterminable."
+tolerance = "Either value, or 5,000–12,000, or justified"
+weight = 1
+source = "step 4"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Nucleosome signal"
+expected = "< 2.5"
+tolerance = "2–4 or justified"
+weight = 1
+source = "step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "TSS enrichment"
+expected = "> 2"
+tolerance = "1–4 or justified"
+weight = 3
+source = "step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Mitochondrial filtering [paper≠code]"
+expected = "Paper: percent.mt regressed in SCTransform, no mitochondrial filter. Code: k-means 2 clusters per library, keep low-mito cluster [code-only], plus percent.mt regressed in SCTransform. Figures follow: undeterminable."
+tolerance = "Any mito-based filter or regression passes"
+weight = 1
+source = "steps 5, 8"
+branch = false
+upstream = false
+tags = ["paper≠code", "code-only"]
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Expected doublet rate"
+expected = "5 % per library"
+tolerance = "3–10 % or loading-based estimate"
+weight = 1
+source = "step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Dimensions for joint embedding"
+expected = "RNA PCs 1:30; ATAC LSI 2:50 (drop LSI 1)"
+tolerance = "Dropping the first LSI component is required for full marks; dims within ±50 %"
+weight = 3
+source = "steps 8, 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Integration grouping variable"
+expected = "Library/sample (`individual_ID`)"
+tolerance = "Sample, donor or batch accepted"
+weight = 1
+source = "step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Annotation confidence"
+expected = "Prediction score ≥ 0.95 in both references and labels agree"
+tolerance = "Any stringent score cut-off (≥ 0.8) with removal of ambiguous nuclei passes"
+weight = 3
+source = "step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Rare vascular types excluded from comparisons"
+expected = "Endothelial and VLMC/pericytes excluded (< 200 nuclei)"
+tolerance = "Must note insufficient numbers"
+weight = 1
+source = "step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Composition model reference cell type and FDR"
+expected = "OPC reference; FDR 0.05"
+tolerance = "Any stable reference type; FDR ≤ 0.1"
+weight = 1
+source = "step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "DE covariates"
+expected = "sex, age at death, batch"
+tolerance = "All three for full marks; two scores half"
+weight = 5
+source = "steps 18, 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "Gene detection filter for DE [paper≠code]"
+expected = "Paper: ≥ 25 % of nuclei in each of the two condition groups. Code: ≥ 25 % in either group for MAST (after a > 1 % pre-filter), > 25 % of the cell type overall for the mixed model. Figures follow: undeterminable."
+tolerance = "10–30 % or justified. Either side scores full pending the user's decision."
+weight = 3
+source = "steps 18, 19"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P14"
+kind = "Param"
+item = "DEG significance [paper≠code]"
+expected = "Paper: Bonferroni-adjusted P < 0.05 in both models. Code: Bonferroni adj. P ≤ 0.05 for MAST, BH adj. P ≤ 0.05 for the mixed model. Figures follow: code."
+tolerance = "Any FDR/FWER ≤ 0.05"
+weight = 5
+source = "step 20"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P15"
+kind = "Param"
+item = "DEG effect-size cut-off"
+expected = "|log2FC| > 0.25"
+tolerance = "0.1–0.5 or justified"
+weight = 3
+source = "step 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P16"
+kind = "Param"
+item = "Log-normalisation scale factor [paper≠code]"
+expected = "Paper: 1 × 10⁵. Code: 1 × 10⁴. Figures follow: code."
+tolerance = "Either; or justified"
+weight = 1
+source = "step 17"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P17"
+kind = "Param"
+item = "GO significance [paper≠code]"
+expected = "Paper: BH-adjusted P < 0.05; redundancy reduction with simplify cutoff 0.8. Code: BH-adjusted P < 0.05; simplify with no cutoff argument (tool default 0.7). Figures follow: code."
+tolerance = "Any FDR ≤ 0.05. Either side scores full pending the user's decision."
+weight = 1
+source = "step 22"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P18"
+kind = "Param"
+item = "Peak-gene window"
+expected = "±500 kb from TSS"
+tolerance = "100 kb–1 Mb"
+weight = 3
+source = "step 27"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P19"
+kind = "Param"
+item = "Peak-gene correlation and significance [paper≠code]"
+expected = "Paper: Spearman > 0.05, BH P < 0.05 calculated in each region, positive links only, per cell type. Code: Spearman > 0.05 over all nuclei of the region, BH applied only to links already at nominal P < 0.05 per cell type × direction, keep BH P < 0.05, positive links only. Figures follow: code."
+tolerance = "Positive links required; thresholds within reason. Either side scores full pending the user's decision."
+weight = 3
+source = "step 27"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P20"
+kind = "Param"
+item = "Links attributed to cell type by peak called in that type [paper≠code]"
+expected = "Paper: no attribution rule described. Code: peak must be in that cell type's peak set [code-only]. Figures follow: code."
+tolerance = "Any cell-type restriction passes. Either side scores full pending the user's decision."
+weight = 1
+source = "step 28"
+branch = false
+upstream = false
+tags = ["paper≠code", "code-only"]
+
+[[rows]]
+id = "P21"
+kind = "Param"
+item = "Motif database [paper≠code]"
+expected = "Paper: JASPAR 2020 CORE human, 755 TFs. Code: JASPAR 2024 CORE human, 755 PFMs. Figures follow: code."
+tolerance = "Any JASPAR CORE vertebrate/human release"
+weight = 1
+source = "step 31"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P22"
+kind = "Param"
+item = "TF expression filter for motif hits"
+expected = "TF gene detected in > 25 % of the cell type"
+tolerance = "10–30 % or justified"
+weight = 3
+source = "step 31"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P23"
+kind = "Param"
+item = "Motif enrichment significance"
+expected = "BH P < 0.05"
+tolerance = "Any FDR ≤ 0.05"
+weight = 1
+source = "step 31"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P24"
+kind = "Param"
+item = "Differential chromVAR"
+expected = "Bonferroni P < 0.05, sEOAD vs control within cell type"
+tolerance = "Any multiple-testing control"
+weight = 1
+source = "step 32"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P25"
+kind = "Param"
+item = "eRegulon prioritisation [paper≠code]"
+expected = "Paper: top 5 % positive and bottom 5 % negative TF–cistrome correlation; drop extended when direct exists. Code: fixed per-region Rho cut-offs (PFC −0.66/0.89, EC −0.71/0.86, HIP −0.78/0.93). Figures follow: code."
+tolerance = "Any correlation-based activator/repressor selection"
+weight = 3
+source = "step 35"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P26"
+kind = "Param"
+item = "CCC thresholds"
+expected = "Unadjusted P < 0.05, |logFC| ≥ 0.75, expressed in ≥ 25 % of sender cells, ≥ 10 cells per sample"
+tolerance = "Use of nominal P must be justified by sample size; values within ±50 %"
+weight = 3
+source = "step 37"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P27"
+kind = "Param"
+item = "Number of prioritised LR signals reported"
+expected = "Top 25 per sender/receiver"
+tolerance = "10–50"
+weight = 1
+source = "step 37"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P28"
+kind = "Param"
+item = "LD threshold and panel [paper≠code]"
+expected = "Paper: R² > 0.8, 1000 Genomes phase 3 European ancestry. Code: R² ≥ 0.8, CEU population. Figures follow: undeterminable."
+tolerance = "R² 0.6–0.9. Either side scores full pending the user's decision."
+weight = 3
+source = "step 40"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P29"
+kind = "Param"
+item = "GWAS index SNP sources"
+expected = "148 index SNPs from Kunkle 2019, Jansen 2019, Wightman 2021, Bellenguez 2022"
+tolerance = "Any recent LOAD GWAS set"
+weight = 3
+source = "step 40"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P30"
+kind = "Param"
+item = "sLDSC multiple testing"
+expected = "BH FDR < 0.05 per GWAS"
+tolerance = "Any FDR control"
+weight = 1
+source = "step 44"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P31"
+kind = "Param"
+item = "Cell type-specific cCRE definition"
+expected = "Bonferroni P < 0.01, |log2FC| ≥ 1, LR test with library size"
+tolerance = "Branch; any marker-peak test"
+weight = 1
+source = "step 45"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P32"
+kind = "Param"
+item = "Differentially accessible region call (sEOAD vs control)"
+expected = "Adjusted P < 0.05 (Bonferroni), no fold-change cut-off; LR test with batch and peak count as covariates"
+tolerance = "Branch; any multiple-testing-controlled DA test"
+weight = 1
+source = "step 30"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Nuclei retained"
+expected = "76,173"
+tolerance = "±20 %"
+weight = 3
+source = "C R1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Eight major cell types, oligodendrocytes most abundant"
+expected = "Oli 36.3k, Exc 12.9k, Ast 9.3k, Inh 7.3k, Mic 5.6k, OPC 4.8k, VLMC/Per 183, Endo 105"
+tolerance = "All 8 present; proportions within ±30 % relative"
+weight = 3
+source = "C R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Neurons have lower TSS enrichment and are lost at higher rates in QC"
+expected = "Qualitative"
+tolerance = "Present/absent"
+weight = 1
+source = "C R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Neurons depleted in EC and HIP vs PFC"
+expected = "Exc and Inh credible decrease (inclusion prob. > 0.95)"
+tolerance = "Direction and both neuron classes"
+weight = 3
+source = "C R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Excitatory neurons reduced in sEOAD PFC only"
+expected = "PFC Exc credible decrease (0.982); no credible change elsewhere"
+tolerance = "Direction; no other strong claims"
+weight = 5
+source = "C R6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "DEG totals per region"
+expected = "PFC 1,269; EC 3,348; HIP 2,735"
+tolerance = "Ordering EC > HIP > PFC required; counts within ±50 %"
+weight = 5
+source = "C R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Inhibitory neurons have more down- than up-regulated DEGs in all regions; oligodendrocytes and astrocytes more up"
+expected = "See C R8"
+tolerance = "Pattern in ≥ 2 regions"
+weight = 3
+source = "C R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "Larger effect sizes in EC and HIP"
+expected = "More |log2FC| > 1 DEGs in EC/HIP"
+tolerance = "Direction"
+weight = 1
+source = "C R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "DEGs shared across all three regions"
+expected = "274"
+tolerance = "±50 %"
+weight = 3
+source = "C R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "ZBTB16 up in microglia in all three regions"
+expected = "Up, all regions"
+tolerance = "Gene, cell type and direction"
+weight = 3
+source = "C R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Other named consistent DEGs"
+expected = "CIRBP down and ITGB8 up (Ast); MAML2 down (Oli)"
+tolerance = "≥ 2 of 3"
+weight = 1
+source = "C R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "GRM3 down in astrocytes in PFC and EC"
+expected = "Down in PFC and EC"
+tolerance = "Direction in both"
+weight = 1
+source = "C R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "GO: inhibitory neuron up-DEGs enriched for synaptic transmission terms in all regions; down-DEGs for synaptic vesicle transport, axonogenesis, ATP metabolism"
+expected = "See C R14"
+tolerance = "Synaptic up-term in Inh in ≥ 2 regions"
+weight = 3
+source = "C R14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "Microglial up-DEGs enriched for peptidyl-serine phosphorylation in EC and HIP"
+expected = "Present"
+tolerance = "Present/absent"
+weight = 1
+source = "C R14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "Total cell-type peaks"
+expected = "317,963"
+tolerance = "±50 %"
+weight = 1
+source = "C R18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "Peak overlap with existing catalogues"
+expected = "74.62 % Li 2023, 61.29 % ENCODE, 91.66 % SCREEN, 48.06 % psychSCREEN"
+tolerance = "Each within ±15 percentage points"
+weight = 1
+source = "C R18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "Peak genomic distribution"
+expected = "22.55 % ≤ 3 kb TSS, 46.00 % intronic, 24.18 % distal"
+tolerance = "±10 percentage points"
+weight = 1
+source = "C R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "DEG-linked cCRE counts"
+expected = "PFC 3,802 (727 DEGs), EC 21,467 (2,475), HIP 15,268 (1,821)"
+tolerance = "Ordering EC > HIP > PFC; counts within an order of magnitude"
+weight = 3
+source = "C R20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "Modest link correlations"
+expected = "median Spearman 0.07–0.09; median 3/6/5 cCREs per DEG"
+tolerance = "Median correlation < 0.2"
+weight = 1
+source = "C R20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R20"
+kind = "Result"
+item = "Linked cCREs mostly distal enhancer-like"
+expected = "~52–55 % ENCODE dELS"
+tolerance = "≥ 40 % enhancer-like"
+weight = 1
+source = "C R21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R21"
+kind = "Result"
+item = "Motif enrichment"
+expected = "207 motifs; ZNF148 in all cell types; SPI1 and IKZF1 in microglia; EGR1/3 in excitatory neurons"
+tolerance = "≥ 2 of the named cell type-specific motifs"
+weight = 3
+source = "C R22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R22"
+kind = "Result"
+item = "Regulator counts per region"
+expected = "PFC 19, EC 31, HIP 16"
+tolerance = "EC highest; counts ±50 %"
+weight = 3
+source = "C R23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R23"
+kind = "Result"
+item = "Conserved regulators"
+expected = "RFX4 (Ast); FLI1, IKZF1, MEF2C, RUNX1, FOXN3, POU2F2 (Mic); SOX6 (OPC)"
+tolerance = "RFX4-Ast and IKZF1-Mic required; ≥ 4 of 8 for full"
+weight = 5
+source = "C R25"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R24"
+kind = "Result"
+item = "EC astrocyte activators and RFX4 activity"
+expected = "RFX4, PAX6, RFX2, EMX2, TCF7L2; RFX4 chromVAR higher in sEOAD (BH P = 8.59e-32)"
+tolerance = "RFX4 required; direction of chromVAR change"
+weight = 3
+source = "C R26"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R25"
+kind = "Result"
+item = "IKZF1 and FLI1 targets in EC microglia"
+expected = "71 up, 19 down DEGs; immune terms"
+tolerance = "Mostly up-regulated targets; immune GO"
+weight = 3
+source = "C R26"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R26"
+kind = "Result"
+item = "EC astrocyte outgoing signals down in sEOAD"
+expected = "All top 25 down; EFNA5→EPHA3/EPHA6, PTN→PTPRS/PTPRB"
+tolerance = "Majority down; ≥ 1 named pair"
+weight = 3
+source = "C R28"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R27"
+kind = "Result"
+item = "PSAP–LRP1 (Mic→Ast) down in all regions; TGFB1–ITGB8 (Mic→Ast) up in EC and PFC"
+expected = "Present"
+tolerance = "≥ 1 of the two"
+weight = 3
+source = "C R29"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R28"
+kind = "Result"
+item = "Astrocyte ligands active on excitatory neuron DEGs"
+expected = "SLITRK2, EFNB2, OLFM2, EFNA5; targets EGR1, EGR3, JUN"
+tolerance = "≥ 2 ligands or targets"
+weight = 1
+source = "C R30"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R29"
+kind = "Result"
+item = "LOAD SNP expansion and overlap"
+expected = "148 → 3,180 SNPs; 124 SNPs in cCREs linked to 23 DEGs; HLA-DRB1/HLA-DRA in microglia top; rs9271058"
+tolerance = "HLA-DRB1 microglia required; counts ±50 %"
+weight = 3
+source = "C R32"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R30"
+kind = "Result"
+item = "sLDSC on DEG-linked cCREs"
+expected = "No LOAD enrichment; schizophrenia and bipolar enrichment in Exc/Inh"
+tolerance = "Both halves"
+weight = 5
+source = "C R35"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R31"
+kind = "Result"
+item = "Pseudobulk DE finds fewer DEGs with good overlap"
+expected = "Qualitative"
+tolerance = "Branch"
+weight = 1
+source = "C R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R32"
+kind = "Result"
+item = "Power low in rare types (e.g. EC Inh 0.175 at FC 1.5)"
+expected = "See data S4"
+tolerance = "Branch; ±0.15"
+weight = 1
+source = "C R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R33"
+kind = "Result"
+item = "Region-interaction genes (VIPR1, NEUROD2, SLC26A4, MPPED1, FREM2, INPP5D, AKR1C3, HAPLN1)"
+expected = "≥ 2 named"
+tolerance = "Branch"
+weight = 1
+source = "C R16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R34"
+kind = "Result"
+item = "sc-eQTL overlap: 703 DEGs; CLU in astrocytes"
+expected = "Present"
+tolerance = "Branch"
+weight = 1
+source = "C R33"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R35"
+kind = "Result"
+item = "Cell type-specific cCREs: microglia enriched for LOAD and immune traits; Exc for psychiatric"
+expected = "Present"
+tolerance = "Branch"
+weight = 1
+source = "C R36"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R36"
+kind = "Result"
+item = "IKZF1 up and SOX6 down in independent bulk data"
+expected = "Present"
+tolerance = "Branch; needs external data"
+weight = 1
+source = "C R27"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R37"
+kind = "Result"
+item = "GO of EC astrocyte DEGs targeted by microglial ligands"
+expected = "Down-regulated targets: peptidyl-tyrosine phosphorylation, astrocyte differentiation, axon guidance; up-regulated targets: estradiol response, immune modulation"
+tolerance = "≥ 1 term per direction"
+weight = 1
+source = "C R37"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R38"
+kind = "Result"
+item = "DE calls robust to stricter gene-detection filters"
+expected = "Fewer genes tested; significant DEGs largely unchanged"
+tolerance = "Branch; qualitative"
+weight = 1
+source = "C R38"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R39"
+kind = "Result"
+item = "Marker expression and accessibility confirm the major types"
+expected = "AQP4 (Ast), SLC17A7 (Exc), GAD2 (Inh), CSF1R and CD74 (Mic), MOBP (Oli), PDGFRA (OPC), FLT1 (Endo), PDE5A (VLMC/Per)"
+tolerance = "One supporting marker per type for ≥ 6 of 8 types; any canonical marker accepted"
+weight = 1
+source = "C R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R40"
+kind = "Result"
+item = "Size of the enhancer-driven regulatory networks"
+expected = "Region-to-gene links 161,751 / 443,615 / 144,891 (PFC/EC/HIP), about 70 % positive"
+tolerance = "EC largest; counts within an order of magnitude"
+weight = 1
+source = "C R24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R41"
+kind = "Result"
+item = "Neuronal nuclei show higher chromatin erosion scores"
+expected = "Qualitative"
+tolerance = "Branch; present/absent"
+weight = 1
+source = "C R31"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R42"
+kind = "Result"
+item = "Overlap of PFC DEGs with published LOAD single-nucleus DEG lists"
+expected = "833 PFC DEGs consistent with earlier LOAD studies; 188 matching Anderson 2023 in cell type and direction"
+tolerance = "Branch; ±50 %"
+weight = 1
+source = "C R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R43"
+kind = "Result"
+item = "EOAD index SNP expansion"
+expected = "5 index SNPs → 172 SNPs"
+tolerance = "Branch; ±50 %"
+weight = 1
+source = "C R34"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "sEOAD transcriptomic changes are cell type-specific and larger in EC and HIP than PFC"
+expected = "EC/HIP > PFC"
+tolerance = "Direction must match"
+weight = 5
+source = "C C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "Synaptic signalling dysregulated in neurons and astrocytes, region-dependent"
+expected = "Neurons/astrocytes, synaptic"
+tolerance = "Direction and population"
+weight = 3
+source = "C C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "Excitatory neuron loss in sEOAD PFC"
+expected = "Decrease, PFC Exc"
+tolerance = "Direction must match"
+weight = 3
+source = "C C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "DEG-linked cCREs are mostly distal enhancers with modest correlations"
+expected = "Distal, modest"
+tolerance = "Qualitative"
+weight = 1
+source = "C C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "RFX4 (astrocytes) and IKZF1 (microglia) are key conserved regulators of sEOAD genes"
+expected = "RFX4-Ast, IKZF1-Mic"
+tolerance = "Both required for full; one scores half"
+weight = 5
+source = "C C5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C6"
+kind = "Conclusion"
+item = "Glia-to-neuron signalling altered, astrocyte signals reduced in EC"
+expected = "Down in sEOAD"
+tolerance = "Direction must match"
+weight = 3
+source = "C C6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C7"
+kind = "Conclusion"
+item = "DEG-linked cCREs overlap LOAD loci (HLA-DRB1 microglia) but lack LOAD heritability enrichment and carry psychiatric risk in neurons"
+expected = "As stated"
+tolerance = "Both the absence of LOAD enrichment and neuronal psychiatric enrichment"
+weight = 5
+source = "C C7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C8"
+kind = "Conclusion"
+item = "HLA-DRB1 reduced in sEOAD microglia"
+expected = "Down"
+tolerance = "Direction must match (transcript level)"
+weight = 3
+source = "C C8"
+branch = false
+upstream = false
+tags = []

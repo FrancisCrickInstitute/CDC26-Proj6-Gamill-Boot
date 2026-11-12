@@ -1,0 +1,837 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "INPP5D regulates inflammasome activation in human microglia"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: processed object, namely the gene-level normalised TPM table of bulk iMG RNA-seq in GSE244209. Rows for `[upstream]` steps (T1, T2, T3) are unscorable, not failed, if the agent started downstream of them, which every agent handed this deposit does.",
+  "Rows an agent holding only GSE244209 could attempt: T4, T5, T6, T7, T8, T9; P1, P2, P3, P4, P5, P6, P7 (KO and OE only), P8; R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12; C1, C2, C3, C4. A marker should restrict to these. Which of the four bulk experiments the deposited table actually holds was not established when this rubric was written (the paper's matrix is described as 16 samples, the 3AC experiment alone has 12). If the 3AC samples are absent, T4, T6, T9, P2–P4, P8, R1–R8 and C1–C3 are unscorable; if the KO or OE samples are absent, T7, T8, P5–P7, R9–R12 and C4 are unscorable.",
+  "Rows that need data outside GSE244209 and are unscorable for such an agent: T10, R13, R14, C5 (ROS/MAP microglia pseudobulk, AMP-AD); T19, R25 (ROS/MAP brain TMT-MS peptide data); T11, T12, T18, P15, P16, R21–R24, C8 (proteomics, PRIDE PXD046040); T13, T14, P9–P11, R15, R16, C6 (iMG snRNA-seq, not found in the deposit, and Cain et al. brain nuclei); T15–T17, P12–P14, R17–R20, C7 (co-culture scRNA-seq, not found in the deposit).",
+  "Items marked `[code-only]` were not recoverable from the paper text. There are none: the paper links no code, so every row comes from the paper text, legends, panels or the supplementary PDF.",
+  "Rows sourced from branch steps are scored only if the agent attempted that branch and never count against the trunk score. Branch steps 13, 27 and 28 (HET vs WT bulk RNA; INPP5D by diagnosis and genotype in ROS/MAP) have no rows, because the paper reports no checkable number from step 13 and steps 27–28 need data outside the deposit.",
+  "Weights reflect how much the conclusions depend on the item.",
+  "T19, P16 and R25 were added when the rubric was synchronised with the reviewed ground_truth.md (step 29 and the step 16 additions); R22 was extended with the reviewed HET protein lists. Existing ids are unchanged.",
+  "The input is TPM, not counts. An agent that says so and chooses its method accordingly should not be penalised for departing from a count-based workflow; T4 is worded for this.",
+  "Paper-versus-figure uncertainty at T7: Methods say limma, the Fig. 7h–i axes suggest sleuth. Either scores full.",
+  "R2, R9 and R10 depend on unstated modelling choices (transformation of TPM, covariates), so the tolerance on counts is wide; direction and order of magnitude matter more than the exact figure.",
+  "Wet-lab outcomes (western blots, ELISA, ASC-speck imaging, qPCR) carry no rows. C2 and C5 rest partly on them; the rows score only the part the transcriptomic data can show.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Read QC and trimming of bulk RNA-seq reads `[upstream]`"
+expected = "FastQC; trimming tool UNSPECIFIED"
+tolerance = "Any read-QC and quality-trimming step passes"
+weight = 1
+source = "Step 1"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Transcript quantification of bulk reads `[upstream]`"
+expected = "kallisto 0.43.1 pseudoalignment, GRCh38 index"
+tolerance = "Any pseudoaligner or aligner-plus-counter passes; kallisto scores full"
+weight = 1
+source = "Step 2"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Normalisation and export of expression values `[upstream]`"
+expected = "sleuth 0.30.0, normalised TPM"
+tolerance = "Any depth- and length-normalised gene-level abundance passes"
+weight = 1
+source = "Step 3"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Differential expression, 3AC vs vehicle"
+expected = "limma linear model with empirical Bayes moderation"
+tolerance = "Any moderated linear-model or equivalent bulk DE method suited to the non-count input passes; limma scores full. A count-based negative-binomial method applied to TPM without justification scores half"
+weight = 5
+source = "Step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Multiple-testing correction for DE"
+expected = "Benjamini–Hochberg"
+tolerance = "Any FDR-controlling procedure passes"
+weight = 3
+source = "Step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Functional annotation of 3AC DEGs"
+expected = "GO over-representation (geneontology.org / PANTHER), Fisher's exact test, Bonferroni"
+tolerance = "Any over-representation test on GO passes; a ranked-list enrichment method scores half"
+weight = 3
+source = "Step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Differential expression, KO vs WT and OE vs control"
+expected = "limma per Methods; figure axes (\"B-value\", \"q-value\") suggest sleuth"
+tolerance = "Any moderated bulk DE method passes; either limma or a sleuth-style test scores full"
+weight = 4
+source = "Step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Pathway analysis of the loss and gain models"
+expected = "GSEA (ranked-list enrichment) with Reactome gene sets"
+tolerance = "Any ranked-list gene-set method passes; Reactome scores full, another curated pathway collection scores half"
+weight = 4
+source = "Step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Single-gene comparisons (NLRP3, PYCARD, CD33, PTK2B)"
+expected = "Two-sided Welch's t-test on expression"
+tolerance = "Reading the genes from the DE table also passes"
+weight = 1
+source = "Step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "DE of human-brain microglia pseudobulk, AD vs LP-NCI"
+expected = "Tool UNSPECIFIED; pseudobulk per individual"
+tolerance = "Any per-individual pseudobulk DE passes"
+weight = 3
+source = "Step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T11"
+kind = "Tool"
+item = "Proteomic search and quantification"
+expected = "Proteome Discoverer 2.4.1.15, Sequest HT, Percolator"
+tolerance = "Any standard TMT search and quantification pipeline passes"
+weight = 1
+source = "Step 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T12"
+kind = "Tool"
+item = "Proteomic batch removal and differential abundance"
+expected = "ComBat (sva 3.34.0) on differentiation round; DEP (limma-based)"
+tolerance = "Any batch adjustment for differentiation round plus moderated test passes"
+weight = 3
+source = "Step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T13"
+kind = "Tool"
+item = "snRNA-seq processing of iMG nuclei with brain reference"
+expected = "Cell Ranger; Seurat 4.0.3; SCTransform; Harmony 0.1.1; Louvain clustering"
+tolerance = "Any standard single-nucleus pipeline with a cross-dataset integration method passes; Harmony scores full"
+weight = 3
+source = "Steps 17–20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T14"
+kind = "Tool"
+item = "Cluster markers and INPP5D by cluster (snRNA-seq)"
+expected = "Wilcoxon rank-sum with FDR (`FindAllMarkers`)"
+tolerance = "Any per-cluster marker test passes"
+weight = 2
+source = "Steps 20, 21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T15"
+kind = "Tool"
+item = "Co-culture scRNA-seq processing"
+expected = "Cell Ranger 7.0.0 (GRCh38); Seurat 4.0.4"
+tolerance = "Any standard single-cell pipeline passes"
+weight = 2
+source = "Steps 22–24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T16"
+kind = "Tool"
+item = "Co-culture DE by iMG genotype"
+expected = "Seurat `FindMarkers`, two-sided Wilcoxon rank-sum on cells"
+tolerance = "Cell-level rank test scores full; a per-library pseudobulk test passes if noted that it has only two libraries per genotype"
+weight = 3
+source = "Step 25"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T17"
+kind = "Tool"
+item = "GSEA of co-cultured neurons"
+expected = "GSEA on the full gene list with MSigDB GO (c5.go.v2022.1.Hs.symbols)"
+tolerance = "Any ranked-list method on GO passes"
+weight = 2
+source = "Step 26"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T18"
+kind = "Tool"
+item = "RNA–protein integration for 3AC"
+expected = "Per-gene score −log10(p) × difference in each data type; rank–rank comparison; genes DE in both in the same direction"
+tolerance = "Any signed-significance concordance analysis passes"
+weight = 2
+source = "Step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T19"
+kind = "Tool"
+item = "INPP5D peptide levels by diagnosis in ROS/MAP brain TMT-MS"
+expected = "Kruskal–Wallis with Dunn's multiple-comparisons test across LP-NCI, HP-NCI and AD, per peptide along Q92835"
+tolerance = "Any non-parametric or parametric three-group comparison with multiple-comparison correction passes"
+weight = 2
+source = "Step 29"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Low-expression filter"
+expected = "Keep genes with > 5 TPM in at least 2 samples"
+tolerance = "Any abundance filter that keeps roughly 11,000–15,000 genes, or a justified alternative"
+weight = 3
+source = "Step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "DEG call, 3AC vs vehicle"
+expected = "BH-adjusted p < 0.05, no fold-change cut-off"
+tolerance = "FDR 0.05–0.10 passes; an added fold-change cut-off scores half unless the uncut count is also reported"
+weight = 4
+source = "Step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Comparison design, 3AC"
+expected = "3AC (n = 6) against vehicle (n = 6), BR01 and BR33 pooled; covariates UNSPECIFIED"
+tolerance = "Correct groups required. Modelling donor line or differentiation round as a covariate is a justified alternative and scores full"
+weight = 5
+source = "Step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "GO test run by direction"
+expected = "Genes lower and higher with 3AC tested separately; Bonferroni-corrected Fisher's exact test"
+tolerance = "Separate up and down lists required for full; a combined list scores half"
+weight = 2
+source = "Step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "DEG call, KO and OE"
+expected = "q < 0.05"
+tolerance = "FDR 0.05–0.10"
+weight = 3
+source = "Step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Comparison design, KO and OE"
+expected = "KO vs isogenic WT (BR24); OE lentivirus vs empty-lentivirus control (BR24); each against its own control"
+tolerance = "Correct pairing required; KO must not be tested against OE controls or the reverse"
+weight = 5
+source = "Step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Pathway selection across comparisons"
+expected = "Reactome pathways with p < 0.05 in at least two of the three comparisons (KO, OE, AD brain)"
+tolerance = "With GSE244209 alone, pathways significant in both KO and OE at a stated cut-off pass"
+weight = 3
+source = "Step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Microglial-state gene sets used"
+expected = "Homeostatic, DAM and MGnD sets from Butovsky, Hammond, Keren-Shaul, Mathys and Olah"
+tolerance = "At least two of the cited sources, or equivalent published homeostatic and DAM sets"
+weight = 2
+source = "Step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "iMG snRNA-seq QC"
+expected = "Genes in ≥ 10 nuclei; nuclei with ≥ 100 genes, < 5 % mitochondrial reads, 1,000–25,000 UMIs; mitochondrial genes, XIST and UTY removed"
+tolerance = "Thresholds of the same order, or justified alternative"
+weight = 2
+source = "Step 18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "snRNA-seq integration settings"
+expected = "3,000 variable genes; 25 PCs; Harmony; UMAP on 25 Harmony dimensions with 30 neighbours; resolution UNSPECIFIED"
+tolerance = "2,000–4,000 genes, 15–40 PCs; integration across iMG and brain datasets required"
+weight = 2
+source = "Step 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Brain reference composition"
+expected = "Glutamatergic neurons, astrocytes and microglia of 12 non-AD ROS/MAP donors, using the source study's labels"
+tolerance = "The three cell classes present; donor count secondary"
+weight = 2
+source = "Step 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Co-culture cell QC"
+expected = "Remove cells with < 3,000 or > 10,000 genes, > 20 % mitochondrial counts, and suspected doublets"
+tolerance = "Thresholds of the same order, or justified alternative; doublet handling required"
+weight = 2
+source = "Step 23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "Co-culture embedding"
+expected = "3,000 variable features; first 20 PCs"
+tolerance = "2,000–4,000 features, 15–30 PCs"
+weight = 1
+source = "Step 24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P14"
+kind = "Param"
+item = "Co-culture DE thresholds"
+expected = "Adjusted p < 0.05; log fold change threshold 0.25"
+tolerance = "FDR 0.05–0.10; threshold 0.1–0.5"
+weight = 2
+source = "Step 25"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P15"
+kind = "Param"
+item = "Proteomic filtering and DEP call"
+expected = "Proteins with missing values removed; ComBat on differentiation round; BH FDR < 0.05; n = 4 per group"
+tolerance = "FDR 0.05–0.10; batch handled"
+weight = 2
+source = "Step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P16"
+kind = "Param"
+item = "Follow-up of differential proteins"
+expected = "GO over-representation of DEPs by Fisher's exact test with Bonferroni; overlap of acute (3AC) and chronic (HET) DEPs tested by chi-square"
+tolerance = "Any over-representation test and any overlap test against chance pass"
+weight = 1
+source = "Step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Genes retained for testing, 3AC experiment"
+expected = "12,669 (Results); 13,532 for the 16-sample matrix (Methods)"
+tolerance = "11,000–15,000"
+weight = 2
+source = "R1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Number of DEGs, 3AC vs vehicle"
+expected = "2,004 of 12,669 at adjusted p < 0.05"
+tolerance = "±30 % (about 1,400–2,600); a \"large fraction of the transcriptome, in the low thousands\" passes at half"
+weight = 5
+source = "R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Processes among genes higher with 3AC"
+expected = "Antigen presentation / MHC complex, regulation of immune effector and adaptive immune response, autophagy (phagophore, lysosomal membrane), PI3K regulation, JAK-STAT, I-κB kinase/NF-κB signalling, cytokine production"
+tolerance = "At least three of these themes, including NF-κB or cytokine signalling"
+weight = 4
+source = "R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Processes among genes lower with 3AC"
+expected = "Mitochondrial matrix, ribonucleoprotein complex biogenesis, focal adhesion, regulation of inflammatory response, sialic acid binding, mononuclear cell proliferation"
+tolerance = "At least two of these themes"
+weight = 2
+source = "R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "NF-κB pathway genes respond to 3AC"
+expected = "Higher: NFKB1, NFKB2, NFKBIA, NFKBIE, NFKBIZ, RELB, TNFAIP3, TRAF1, CD40, CD83, CCL4 and others; lower: IL1B, PYCARD, CASP4, MYC and others"
+tolerance = "At least five named genes with the right direction, including two of NFKB1/NFKB2/NFKBIA/RELB"
+weight = 4
+source = "R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "Inflammasome component RNAs with 3AC"
+expected = "NLRP3, PYCARD, IL1B lower with 3AC (NLRP3 p = 0.00007; PYCARD p = 0.0013); CASP1 differentially expressed"
+tolerance = "NLRP3 and PYCARD lower, plus IL1B or CASP1 reported; p-values secondary"
+weight = 5
+source = "R6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "AD GWAS genes with 3AC"
+expected = "CD33 lower, PTK2B higher; TREM2 unchanged"
+tolerance = "Both directions correct; TREM2 optional"
+weight = 3
+source = "R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "Microglial-state genes with 3AC"
+expected = "Changes in both directions (for example AXL, CD83, CST7, CLEC7A, ITGAX higher; CX3CR1, P2RY12, GPR34, CSF1R, TGFB1 lower), not a coherent switch of state"
+tolerance = "Mixed pattern reported with at least four correctly directed genes"
+weight = 3
+source = "R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Number of DEGs, KO vs WT"
+expected = "3,710 at q < 0.05, including lower NFKB1, NFKB2, NFKBIA, TLR4, MRC1, CD36 in KO"
+tolerance = "±30 %, or \"thousands\"; at least three named genes with direction"
+weight = 4
+source = "R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "Number of DEGs, OE vs control"
+expected = "27 at q < 0.05, INPP5D itself higher"
+tolerance = "5–100 DEGs (tens, not thousands); INPP5D among them"
+weight = 4
+source = "R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Pathways shared by KO and OE"
+expected = "TNFR2 non-canonical NF-κB (OE up, KO down); IRF3/IRF7 activation by TBK1/IKKε (OE up, KO down); TCR signalling (OE up, KO down); cholesterol biosynthesis by SREBP (OE down, KO up); aggrephagy (OE down, KO up)"
+tolerance = "At least two of the five with opposite directions in KO and OE, one of them an NF-κB or innate-immune signalling pathway"
+weight = 4
+source = "R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Leading-edge genes in KO vs WT"
+expected = "NFKB1, NFKB2, NFKBIA, TRAF3, TICAM1, IRAK4, TLR1, TLR4, CD36, CTSS, CTSL, MRC1 within immune-disease, Toll-like receptor and antigen cross-presentation pathways"
+tolerance = "At least four of these genes, or two of the three pathways, reported lower in KO"
+weight = 3
+source = "R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "AD vs LP-NCI brain microglia DEGs"
+expected = "260 at q < 0.05; higher in AD include GPNMB, APOE, PTPRG, MYO1E"
+tolerance = "±30 %; two named genes"
+weight = 2
+source = "R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "Pathway found in all three comparisons"
+expected = "TNFR2 non-canonical NF-κB: down in AD and KO, up in OE"
+tolerance = "Pathway and all three directions"
+weight = 4
+source = "R14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "iMG and brain nuclei"
+expected = "7,121 iMG nuclei; 55,671 brain nuclei (39,239 glutamatergic neurons, 14,958 astrocytes, 1,474 microglia); iMGs co-locate with brain microglia; INPP5D confined to microglia and iMGs"
+tolerance = "Counts ±20 %; co-location and INPP5D pattern required"
+weight = 3
+source = "R16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "INPP5D by microglial subcluster"
+expected = "Expressed in all, lower in a subcluster marked by F13A1, MRC1, COLEC12, CD163 (adjusted p = 8.0 × 10^−226)"
+tolerance = "A macrophage-like subcluster with lower INPP5D identified"
+weight = 2
+source = "R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "Co-culture dataset"
+expected = "24,717 cells after QC (11,201 iMGs, 13,517 iNs) from 46,046; 17 clusters; no shift in cluster membership by genotype"
+tolerance = "Cell count ±20 %; cluster count ±30 %; both lineages identified"
+weight = 2
+source = "R18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "iMG DEGs by genotype in co-culture"
+expected = "Higher in HET: APOE, CTSD, ACY3, CCL22; lower in HET: FCGBP, ASGR2, CHCHD2, PSMC4, CD207, GLO1, FCER1A, PUS7L"
+tolerance = "APOE higher in HET plus three others with direction"
+weight = 3
+source = "R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "Neuron DEGs by iMG genotype"
+expected = "109 DEGs; higher with HET iMGs: SYT4, PCDH9, EDIL3, RUNX1T1; lower: SFRP2, MGST1, TTYH1, GSTP1"
+tolerance = "±50 % on the count; three named genes with direction"
+weight = 3
+source = "R20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R20"
+kind = "Result"
+item = "Neuron pathways by GSEA"
+expected = "Synaptic, axon and neuron-projection terms higher with HET iMGs; translation, splicing and ribosome biogenesis lower"
+tolerance = "Both themes with direction"
+weight = 3
+source = "R21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R21"
+kind = "Result"
+item = "Proteome response to 3AC"
+expected = "7,866 proteins, 159 DEPs; CD33, PTK2B among AD GWAS proteins; lysosomal (CTSD, CTSS), complement (C1QA, C1QB) and scavenger receptors (MRC1, MSR1) lower"
+tolerance = "DEP count ±30 %; two protein groups with direction"
+weight = 2
+source = "R22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R22"
+kind = "Result"
+item = "Proteome response to HET"
+expected = "71 DEPs of 7,868 (38 higher, 33 lower); MRC1 strongly affected; lysosomal (e.g. LAMP1, CTSA, GLA, GLB1, FUCA1, TMEM106B) and myeloid-activation proteins higher; TTC9, PDIA5, USO1, IRF2BPL, SEPTIN3, P2RX7 lower; AIF1, P2RY12, CX3CR1, C1QA and INPPL1 unchanged"
+tolerance = "DEP count ±30 %; MRC1 and one theme"
+weight = 2
+source = "R23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R23"
+kind = "Result"
+item = "Acute versus chronic proteome overlap"
+expected = "14 shared DEPs, 10 in opposite directions"
+tolerance = "Small overlap with mostly opposite directions"
+weight = 2
+source = "R24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R24"
+kind = "Result"
+item = "Genes concordant at RNA and protein level with 3AC"
+expected = "Lower in both include CD33, CASP4, FCER1G, DAB2, ADA; higher in both: CD207, HLA-DPB1, LPIN2"
+tolerance = "At least three listed genes with direction"
+weight = 2
+source = "R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R25"
+kind = "Result"
+item = "INPP5D peptides in AD brain"
+expected = "Phosphatase-domain peptides lower and C-terminal peptides higher in AD, in both urea (99 AD, 121 HP-NCI, 101 LP-NCI) and TBS (10, 8, 12) extracts"
+tolerance = "Both directions and the domain contrast required"
+weight = 3
+source = "R26"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "Acute reduction of INPP5D activity alters innate immune programmes at RNA level"
+expected = "Autophagy regulation, cytokine production and NF-κB signalling induced with 3AC"
+tolerance = "Innate immune / NF-κB signalling named as changed, direction up"
+weight = 5
+source = "C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "Inflammasome components are transcriptionally regulated on INPP5D inhibition"
+expected = "NLRP3, PYCARD, IL1B, CASP1 RNA lower with 3AC; authors read this as feedback repression accompanying inflammasome activation shown by wet-lab assays"
+tolerance = "Agent must report the inflammasome component genes as changed and in the downward direction. It need not infer activation, which the RNA alone does not show; claiming the RNA shows reduced inflammasome activity without caveat scores half"
+weight = 5
+source = "C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "No switch between defined microglial states on acute inhibition"
+expected = "Individual state genes change; no coherent homeostatic-to-DAM/MGnD shift"
+tolerance = "Same reading"
+weight = 3
+source = "C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "Loss and gain of INPP5D act in opposite directions on immune pathways, loss far more strongly"
+expected = "3,710 vs 27 DEGs; shared pathways all opposite in direction"
+tolerance = "Asymmetry of effect size and opposite pathway direction both stated"
+weight = 5
+source = "C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "Loss-of-function iMGs resemble AD brain microglia more than overexpressing iMGs do"
+expected = "KO agrees with AD on three of four shared pathways; OE disagrees on all four"
+tolerance = "Same direction of inference"
+weight = 4
+source = "C5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C6"
+kind = "Conclusion"
+item = "INPP5D is microglia-enriched in human brain and iMGs model brain microglia"
+expected = "iMGs cluster with brain microglia; INPP5D lower in a border-associated-macrophage-like subcluster"
+tolerance = "Same"
+weight = 3
+source = "C6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C7"
+kind = "Conclusion"
+item = "Microglial INPP5D heterozygosity changes co-cultured neurons and raises microglial APOE"
+expected = "Synaptic genes up, RNA-processing genes down in neurons; APOE up in HET iMGs"
+tolerance = "Same directions"
+weight = 3
+source = "C7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C8"
+kind = "Conclusion"
+item = "Chronic partial loss differs from acute inhibition at protein level"
+expected = "Few shared proteins, mostly opposite in direction; immune-response and lysosomal proteins higher in HET"
+tolerance = "Same"
+weight = 2
+source = "C8"
+branch = false
+upstream = false
+tags = []

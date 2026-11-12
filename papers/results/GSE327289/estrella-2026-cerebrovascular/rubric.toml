@@ -1,0 +1,655 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "Cerebrovascular single-nucleus transcriptomes in Alzheimer's disease and primary tauopathies"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: the GSE327289 processed Seurat object (already QC-filtered, doublet-filtered and restricted to vascular and immune nuclei). Rows P1 and P2 are for `[upstream]` steps and are unscorable, not failed, for an agent starting from this object. The authors' cell-type labels in the object must not be used; an agent that used them should score 0 on T3, T4, T5, R1–R3 and P6.",
+  "Items marked `[code-only]` (T4, P15; and the denominator in P10, the Bonferroni detail in P9) were not recoverable from the paper text. P14 and the full-intersection count in R10 come from the Supplementary Table, not the paper text.",
+  "Rows sourced from branch steps (R21, C5) are scored only if the agent attempted that branch and never count against the trunk score. Steps 24 (eQTL) and 25 (gene–protein correlation) have no rows, and ground-truth conclusion C5 (eQTL) has no row, because their inputs (genotypes, protein data) are not public.",
+  "Rows attemptable by an agent holding only GSE327289 plus the public Yang et al. 2022 gene list: all rows except P1, P2 (unscorable upstream). P12, T9, R19 need the Yang et al. list (public, outside GSE327289); the microglia and astrocyte columns of Fig. 5A cannot be reproduced from GSE327289, so R19 is judged on the vascular cell types only. R21 and C5 need a per-donor amyloid split, which the deposit's amyloid metadata allows. R22 and R23 need the immune subtypes and enrichment respectively, both attemptable from GSE327289.",
+  "Paper-versus-code points the marker should follow: DE adjusted P is Bonferroni in the data and figures (paper says BH), so P9 accepts either; enrichment in the figures uses GO and Reactome terms (paper says GO), so T8 accepts either.",
+  "Paper-versus-code rows: T6, T8, P6, P8, P9, P11, P12, P13, P15, R19, R22. Each states both sides; the user has still to decide which side the marker follows.",
+  "Paper-versus-code points with no rubric row (recorded in ground_truth.md only): the UpSet plotting tool (step 17; paper ComplexUpset, code ComplexHeatmap), the GWAS heatmap row order (step 22; paper mean scaled log2FC, code mean transformed FC) and the eQTL filtering and gene selection (step 24, branch, inputs not public). No row was added for them.",
+  "P8 and P11 already say how one side is treated, so their rules were left as they stand: P8 requires an adjusted P, so the supplement README's nominal p_val < 0.05 fails while BH and Bonferroni both pass; P11 gives 0.5 for no redundancy reduction, which is what the code's figure path does (non-simplified tables). The user should confirm both.",
+  "Weights reflect how much the conclusions depend on the item.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Integration across samples before clustering"
+expected = "Harmony on sample identity"
+tolerance = "Any batch-integration method keyed on sample/donor passes; Harmony scores full"
+weight = 3
+source = "Step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Graph-based clustering of nuclei"
+expected = "Seurat FindNeighbors/FindClusters on the integrated embedding"
+tolerance = "Any graph-based community clustering passes"
+weight = 2
+source = "Step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Annotation of major types by canonical markers"
+expected = "Manual annotation with CLDN5/VWF, ABCC9/SLC6A12, MYH11/SLIT3, CD163/F13A1, PDGFRA/FBLN1"
+tolerance = "Marker-based or reference-based annotation passes if the six major classes are recovered"
+weight = 3
+source = "Step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Immune subtype annotation [code-only]"
+expected = "Azimuth reference mapping"
+tolerance = "Any reference mapping or marker annotation yielding CD4 T, CD8 T, NK passes"
+weight = 1
+source = "Step 13"
+branch = false
+upstream = false
+tags = ["code-only"]
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Separate sub-analysis of endothelial nuclei for zonation"
+expected = "Endothelial subset re-processed and re-clustered"
+tolerance = "Any approach that assigns arterial/capillary/venous identity passes"
+weight = 3
+source = "Step 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Test for differences in donor-level proportions across diagnoses [paper≠code]"
+expected = "Paper: Kruskal–Wallis, then Dunn's post hoc with BH only when Kruskal–Wallis is significant (Fig. 2 legend). Code: Kruskal–Wallis, then Dunn's post hoc with BH run regardless of the Kruskal–Wallis result. Figures follow: undeterminable."
+tolerance = "Any donor-level test across groups with multiple-testing correction passes; cell-level tests (e.g. chi-square on pooled cells) fail. Either side scores full pending the user's decision."
+weight = 4
+source = "Step 15"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Differential expression method"
+expected = "Seurat FindMarkers with MAST, donor as latent variable"
+tolerance = "Any method that accounts for donor (mixed model, latent variable, or pseudobulk) passes; a cell-level test ignoring donor scores 0.5"
+weight = 5
+source = "Step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Functional enrichment of DEGs [paper≠code]"
+expected = "Paper: GO only, clusterProfiler enrichGO, up and down separately, with redundancy reduction. Code: no enrichment script; the pathway script consumes GO and Reactome results and hard-codes a Reactome term. Figures follow: code (GO + Reactome terms)."
+tolerance = "Any over-representation or ranked enrichment on GO (or Reactome) passes"
+weight = 3
+source = "Step 18"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Cell-type enrichment of AD GWAS genes"
+expected = "Mean log-expression per cell type, z-scored across cell types"
+tolerance = "Any per-cell-type specificity score passes"
+weight = 2
+source = "Step 21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Nucleus QC thresholds [upstream]"
+expected = "800 ≤ genes ≤ 6,000; UMIs < 25,000; mito < 10 %"
+tolerance = "Unscorable if the agent started from the GSE327289 object (already filtered)"
+weight = 1
+source = "Step 2"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Doublet removal [upstream]"
+expected = "Scrublet 0.2.3, 98th-percentile threshold"
+tolerance = "Unscorable if the agent started from the GSE327289 object"
+weight = 1
+source = "Step 4"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Highly variable genes"
+expected = "2,000, vst, per donor"
+tolerance = "1,000–5,000 passes; justified alternative"
+weight = 1
+source = "Step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Integration dimensions"
+expected = "30 PCs into Harmony"
+tolerance = "20–50 passes"
+weight = 1
+source = "Step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Neighbour graph and UMAP dimensions"
+expected = "15 Harmony dims"
+tolerance = "10–30 passes"
+weight = 1
+source = "Steps 9–10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Clustering resolution for major types [paper≠code]"
+expected = "Paper: 0.1, with 0.1–0.5 explored. Code: 0.1 for the labels; marker tables at 0.1–0.3 only. Figures follow: undeterminable (both use 0.1)."
+tolerance = "Any resolution that yields the major classes without splitting them, or justified merging, passes"
+weight = 2
+source = "Step 10"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Comparison design for DE"
+expected = "Each disease vs CTRL separately within each cell type"
+tolerance = "Must be four disease-vs-control contrasts per cell type; pooled tauopathy or disease-vs-rest fails"
+weight = 5
+source = "Step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "DEG thresholds [paper≠code]"
+expected = "Paper: BH-adjusted P < 0.05, absolute log2FC > 0.25, detected in ≥ 5 % of nuclei (supplement README says nominal p_val < 0.05). Code: Seurat p_val_adj (Bonferroni) < 0.05, abs(avg_log2FC) > 0.25, min.pct 0.05. Figures follow: code."
+tolerance = "Adjusted P ≤ 0.05 required; |log2FC| 0.1–0.5 passes; detection 1–10 % passes"
+weight = 3
+source = "Step 17"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Multiple-testing correction for DE [paper≠code]"
+expected = "Paper: BH. Code: Seurat default p_val_adj, Bonferroni over all 17,191 genes. Figures follow: code (Fig. 3A–D counts match Bonferroni exactly)."
+tolerance = "Either BH or Bonferroni passes"
+weight = 1
+source = "Step 16"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Proportion denominator"
+expected = "All nuclei of the donor (including immune and unknown)"
+tolerance = "Denominator of all retained nuclei passes; justified alternative passes"
+weight = 1
+source = "Step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Enrichment redundancy reduction [paper≠code]"
+expected = "Paper: simplify(cutoff = 0.7), with the collapsed outputs used for pathway selection. Code: the pathway script reads only the non-simplified tables. Figures follow: code (non-simplified; redundant parent/child GO terms in the supplement)."
+tolerance = "Any semantic-similarity collapsing passes; absence scores 0.5"
+weight = 1
+source = "Step 18"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "GWAS gene set [paper≠code]"
+expected = "Paper: 651 AD GWAS genes from Yang et al. 2022, of which 588 \"expressed in capillary endothelial cells\". Code: the 651-gene list filtered to the 588 present in the object's rownames, with no expression threshold. Figures follow: code."
+tolerance = "Same list scores full; another published AD GWAS gene list scores 0.5. Either side scores full pending the user's decision."
+weight = 2
+source = "Step 21"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "GWAS ∩ DEG filter [paper≠code]"
+expected = "Paper: BH-adjusted P < 0.05 and absolute log2FC > 0.25 in capillary EC. Code: Seurat p_val_adj (Bonferroni) < 0.05 and abs(avg_log2FC) > 0.25 in capillary EC. Figures follow: code."
+tolerance = "Same as P8"
+weight = 1
+source = "Step 22"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P14"
+kind = "Param"
+item = "GO ontologies used for enrichment"
+expected = "Biological process and cellular component, run separately (inferred from Supplementary Table BgRatio denominators; paper does not state)"
+tolerance = "Any GO ontology choice that includes BP passes"
+weight = 1
+source = "Step 18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P15"
+kind = "Param"
+item = "Choice of representative term per pathway group [code-only] [paper≠code]"
+expected = "Paper: six categories keyword-filtered from the collapsed GO output, terms ranked by P, representative chosen by significance and biological relevance. Code: four keyword groups (heat shock, ribosomal, metallothionein, immune signalling) on non-simplified term tables; term with smallest adjusted P per disease, with manual overrides for AD and PiD immune terms and two gene lists. Figures follow: code."
+tolerance = "Any reproducible rule for picking a representative term per theme passes"
+weight = 1
+source = "Step 19"
+branch = false
+upstream = false
+tags = ["code-only", "paper≠code"]
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Total nuclei and major type counts"
+expected = "37,265; endothelial 10,653, PVM 7,240, immune 6,999, pericytes 5,161, fibroblasts 3,751, SMC 946, unknown 2,515"
+tolerance = "Each class present; counts within ±20 %"
+weight = 3
+source = "C R1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Endothelial zonation"
+expected = "Arterial, capillary and venous EC; capillary the majority"
+tolerance = "All three zones present; capillary largest"
+weight = 3
+source = "C R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Immune subtypes"
+expected = "CD4 T, CD8 T, NK, other T"
+tolerance = "At least T and NK cells distinguished"
+weight = 1
+source = "C R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Capillary EC proportion"
+expected = "Higher in AD than in CBD, PiD and PSP (each significant); AD vs CTRL trend only"
+tolerance = "Direction AD > each tauopathy; at least two of three significant"
+weight = 4
+source = "C R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Pericyte proportion"
+expected = "Higher in CBD and PSP than AD"
+tolerance = "Direction must match; at least one significant"
+weight = 3
+source = "C R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "PVM proportion"
+expected = "Higher in PiD and PSP than AD"
+tolerance = "Direction must match; at least one significant"
+weight = 3
+source = "C R6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Number of DEGs per cell type and disease"
+expected = "Capillary EC 242/105/90/123; pericytes 25/191/331/11; fibroblasts 85/76/4/0; PVM 66/110/71/10 (AD/CBD/PiD/PSP)"
+tolerance = "Ranking of cell types within each disease matches; counts within ±50 %"
+weight = 3
+source = "C R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "Pattern of impact"
+expected = "Capillary EC most affected in AD and PSP; pericytes in PiD and CBD; no SMC DEGs; PSP few DEGs outside capillary EC"
+tolerance = "At least three of four statements reproduced"
+weight = 3
+source = "C R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Capillary-EC DEGs shared by all four diseases"
+expected = "CLDN5, HSP90AA1, RPL3"
+tolerance = "At least two of the three; shared set small (< 10)"
+weight = 4
+source = "C R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "Shared across three tauopathies"
+expected = "Paper: 7 (names CLIC1, H3F3B, MALAT1, PLCG2 beyond the 3 shared by all four). From the Supplementary Table, 7 is the tauopathy-only (exclusive) set AC119673.2, CLIC1, FP236383.3, FP671120.4, H3F3B, MALAT1, PLCG2; the full three-tauopathy intersection is 10"
+tolerance = "A count of 7 (exclusive) or 10 (full intersection) passes if the agent says which it reports; at least PLCG2 and two of CLIC1, H3F3B, MALAT1"
+weight = 2
+source = "C R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Heat shock genes in capillary EC"
+expected = "HSPA1A, HSPA1B, HSPH1, HSP90AA1 up in AD (log2FC 1.66–2.28); HSP90AA1 up in all four"
+tolerance = "HSP90AA1 up in all four; at least two other HSP genes up in AD"
+weight = 5
+source = "C R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Heat shock pathway enrichment"
+expected = "Heat stress response enriched among upregulated genes in AD, CBD, PSP (PiD weaker)"
+tolerance = "Enriched in at least AD and PSP"
+weight = 4
+source = "C R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "Ribosomal genes"
+expected = "Up in AD (40S: RPS11, RPS13, RPS27, RPS27A; 60S: RPL3, RPL9, RPL23A, RPL41; \"cytosolic ribosome\" padj 4.2e-34); down in tauopathies (RPL3 down in CBD, PiD, PSP; CBD \"cytosolic ribosome\" down padj 3.3e-15)"
+tolerance = "Opposite direction AD vs at least two tauopathies"
+weight = 3
+source = "C R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "Metallothioneins"
+expected = "Up in AD only (MT1E, MT2A, MT1X, MT1M, MT1F)"
+tolerance = "Up in AD; not up in tauopathies"
+weight = 3
+source = "C R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "MHC class I genes"
+expected = "Down in CBD and PSP; HLA-B up in AD; unchanged in PiD"
+tolerance = "Down in CBD and PSP"
+weight = 3
+source = "C R14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "CLDN5 in capillary EC"
+expected = "Up in AD; down in CBD, PiD, PSP"
+tolerance = "Opposite direction AD vs tauopathies"
+weight = 4
+source = "C R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "PLCG2 in capillary EC"
+expected = "Up in CBD, PiD, PSP; not changed in AD"
+tolerance = "Up in at least two tauopathies; not up in AD"
+weight = 4
+source = "C R16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "HSP90AA1 in pericytes"
+expected = "Up in PiD and PSP (log2FC ~0.9)"
+tolerance = "Up in at least one of these"
+weight = 1
+source = "C R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "AD GWAS genes in capillary EC [paper≠code]"
+expected = "Paper: 588 of 651 \"expressed in capillary endothelial cells\"; top-enriched set includes BSG, EFNA1, HMCN1 among 40 (Fig. 5A). Code: 588 = genes present in the object's rownames, no expression threshold; same top 40. Figures follow: code."
+tolerance = "Capillary EC shows a capillary-enriched subset of GWAS genes; overlap of top 40 ≥ 30 %. Either side scores full pending the user's decision."
+weight = 2
+source = "C R18"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R20"
+kind = "Result"
+item = "AD GWAS genes among capillary-EC DEGs"
+expected = "AD 14, CBD 6, PiD 4, PSP 5; union 25; mostly unique to one disease"
+tolerance = "AD has the most; counts within ±50 %"
+weight = 3
+source = "C R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R21"
+kind = "Result"
+item = "PSP amyloid split [branch]"
+expected = "Low- and high-amyloid PSP give nearly identical DEGs vs CTRL"
+tolerance = "Similar DEG sets reported"
+weight = 1
+source = "C R17"
+branch = true
+upstream = false
+tags = ["branch"]
+
+[[rows]]
+id = "R22"
+kind = "Result"
+item = "DEGs in the other cell types [paper≠code]"
+expected = "Paper: immune cells tested (Results; Supplemental Fig. 4; Supplementary Table), AD/CBD/PiD/PSP: Venous EC 16/6/1/2; Immune 15/34/4/11; CD8 T 4/0/2/1; NK 0/4/1/2; CD4 T and other T ≤ 1; Arterial EC and SMC 0 in all. Code: no DE script for immune cells (Venous EC, Arterial EC and SMC are tested by the code). Figures follow: undeterminable (Supplemental Fig. 4 not supplied)."
+tolerance = "Few DEGs outside capillary EC, pericytes, fibroblasts and PVM; immune DEGs most numerous in CBD; SMC and arterial EC near zero. Either side scores full pending the user's decision (an agent that, like the code, does not test immune cells is judged on the vascular counts only)."
+weight = 1
+source = "C R22"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R23"
+kind = "Result"
+item = "Representative pathways in capillary EC"
+expected = "Heat stress response up in all four; ribosome up in AD, down in CBD, PiD, PSP; metallothioneins up in AD, metal-ion terms down in tauopathies; MHC class I antigen presentation up in AD, MHC terms down in CBD and PSP"
+tolerance = "Direction matches for at least three of the four themes"
+weight = 2
+source = "C R23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "Conserved heat shock response"
+expected = "Heat shock genes and pathway up across AD and the primary tauopathies in vascular cells, especially capillary EC"
+tolerance = "Direction (up) across diseases must match"
+weight = 5
+source = "C C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "AD vs tauopathy remodelling"
+expected = "Capillary EC relatively more abundant in AD; pericytes and PVM more abundant in tauopathies"
+tolerance = "Direction must match"
+weight = 4
+source = "C C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "Disease-specific programmes"
+expected = "AD-specific CLDN5, ribosomal, metallothionein, immune changes; tauopathy-specific PLCG2 increase"
+tolerance = "At least two of these named as disease-specific with correct direction"
+weight = 4
+source = "C C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "AD risk genes in capillary EC"
+expected = "Capillary EC express many AD risk genes; dysregulated most in AD, mostly disease-specifically"
+tolerance = "Direction must match"
+weight = 3
+source = "C C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "PSP changes independent of amyloid β [branch]"
+expected = "Capillary-EC changes in PSP are likely independent of incidental amyloid β"
+tolerance = "Same conclusion"
+weight = 1
+source = "C C6"
+branch = true
+upstream = false
+tags = ["branch"]
+
+[[rows]]
+id = "C6"
+kind = "Conclusion"
+item = "Cell-type vulnerability"
+expected = "Capillary EC the most affected vascular type across diseases; pericytes most affected in PiD and CBD; SMC unaffected"
+tolerance = "At least two of the three statements"
+weight = 3
+source = "C C7"
+branch = false
+upstream = false
+tags = []

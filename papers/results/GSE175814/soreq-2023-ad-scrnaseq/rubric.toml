@@ -1,0 +1,513 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "Single-nucleus RNA-seq of early-stage Alzheimer's disease and control human brain"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: per-sample count matrices from the GSE175814 supplementary files (cell-called). Alignment, counting and cell calling (step 0) are `[upstream]` and have no rows. The paper describes no doublet removal, ambient-RNA correction or per-cell QC, so an agent that does them is not penalised; there is no row for them.",
+  "No code was linked. Every row comes from the paper text; there are no `[code-only]` items. Step 3 (re-run at lower resolution) is described only in the Results and its parameter is not given.",
+  "Rows sourced from branch steps (B1, from step 13, which needs GSE157827) are scored only if the agent attempted that branch and never count against the trunk score. Step 12 (mouse ageing data, GSE129788) has no row: it produced no figure and no result specific to this study.",
+  "Rows an agent holding only GSE175814 could attempt: T1–T8, P1–P9, R1–R18, C1–C5 (all except B1).",
+  "The paper contradicts itself on several numbers (28 vs 30 clusters; 3,693 vs 3,694 DEGs). Accept either value.",
+  "Sample-to-group mapping for scoring: A1 (GSM5348374) and A3 (GSM5348376) are AD; A2 (GSM5348375) and A4 (GSM5348377) are control (GEO GSE175814 sample records, read 2026-11-11; also given to the agent in background.md section 3). Score R4, R6, R7, C1, C2 and C3 (and P8, T4, T5) against this mapping. Check the agent's mapping first: an agent that follows the paper's sentence labelling sample 4 as AD, or otherwise swaps libraries, will get inverted or diluted group differences; score those rows as the agent's results stand, and note the mislabelling.",
+  "The paper's figures (Fig 2A, Fig 3B) show a 2 + 2 split labelled Control-1/2 and AD-1/2 but never name libraries, so they cannot confirm that the paper's results were computed with A1/A3 as AD. Nothing in the paper's results requires a different mapping; the only conflicting statement is the text's \"sample 4 (AD)\", which contradicts the 2 + 2 design. If an agent using A1/A3 = AD finds microglia less frequent in AD, or astrocytes not leading the up-regulated count, that is evidence the paper used a different labelling; record it in the marking notes rather than changing points.",
+  "GEO and the paper disagree on Braak stage (GEO III–IV, paper I–II) and on region (GEO: BA41/42, BA6/8 and anterior hippocampal cortex for AD, \"Brain tissue\" for controls; paper: hippocampus in one place, frontal cortex in another). No row depends on either; do not penalise an agent for reporting either version or for flagging the conflict.",
+  "The paper's statistics treat nuclei as independent (Fisher's exact on cell counts, cell-level DE). An agent that uses donors as the unit will find far fewer or no significant results with n = 2 per group; score T4/T5/P8 full if the choice is justified, and score R4–R7 on direction and ranking rather than significance.",
+  "Weights reflect how much the conclusions depend on the item.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Joint unsupervised clustering of all four samples together"
+expected = "ICGS2 (AltAnalyze 2.1.4), Louvain-based, on a 5,000-cell PageRank down-sample"
+tolerance = "Any graph-based or iterative clustering of all samples jointly passes; ICGS2 scores full"
+weight = 3
+source = "Step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Cell-type annotation from marker gene sets"
+expected = "Automatic labelling against a marker gene-set database (ICGS2 BioMarker), verified with known markers"
+tolerance = "Any marker-based or reference-based annotation passes"
+weight = 3
+source = "Steps 2, 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Assignment of all cells to a consolidated set of populations"
+expected = "cellHarmony re-classification against centroids of aggregated clusters (MarkerFinder top 60 markers)"
+tolerance = "Any approach that consolidates sample-specific clusters into shared cell types passes (merging, label transfer, lower resolution)"
+weight = 3
+source = "Steps 3–5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Per-population AD vs control differential expression"
+expected = "cellHarmony, empirical Bayes moderated t-test on cells"
+tolerance = "Any per-cell-type DE passes; cell-level moderated t-test scores full; pseudobulk with donors as unit is a justified alternative (score full if justified given n = 2)"
+weight = 5
+source = "Step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Composition comparison between groups"
+expected = "Fisher's exact test on nucleus counts"
+tolerance = "Any count-based test of cell-type frequency passes"
+weight = 3
+source = "Step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Pathway / GO over-representation of up- and down-regulated genes separately"
+expected = "GO-Elite, Fisher's exact"
+tolerance = "Any over-representation or enrichment method passes"
+weight = 3
+source = "Step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Transcription-factor regulatory inference from DEGs"
+expected = "Prior-knowledge TF–target and PPI network built on DEGs"
+tolerance = "Any TF inference (prior TF–target enrichment, regulon scoring) passes"
+weight = 3
+source = "Step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Display of DEG fold changes across populations"
+expected = "Hierarchically clustered heat map of log fold changes (AltAnalyze/cellHarmony HCL)"
+tolerance = "Any clustered heat map or equivalent summary passes"
+weight = 1
+source = "Step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Gene filter"
+expected = "Genes with count > 10 in each sample"
+tolerance = "Any minimum-expression gene filter passes; exact threshold scores full"
+weight = 1
+source = "Step 1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Cell-cycle effects"
+expected = "Not regressed or excluded"
+tolerance = "Pass if not removed, or removal justified"
+weight = 1
+source = "Step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Down-sampling for clustering"
+expected = "5,000 cells"
+tolerance = "Any down-sampling or none; exact scores full"
+weight = 1
+source = "Step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Response to sample-specific clusters"
+expected = "Clusters reduced (lower resolution and/or merged by identity and embedding proximity) so populations span AD and control"
+tolerance = "Pass if sample-dominated clusters were noticed and resolved"
+weight = 3
+source = "Steps 3–4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Re-classification correlation cut-off"
+expected = "rho = 0.5"
+tolerance = "Justified alternative"
+weight = 1
+source = "Step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "DE fold-change threshold"
+expected = "> 1.2 (linear)"
+tolerance = "1.1–1.5 or log2 equivalent"
+weight = 3
+source = "Step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "DE significance threshold"
+expected = "p < 0.05 after FDR correction"
+tolerance = "FDR/adjusted p ≤ 0.1"
+weight = 3
+source = "Step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "DE comparison unit"
+expected = "All AD cells vs all control cells within each population"
+tolerance = "Cell-level or pseudobulk; must be within-population"
+weight = 3
+source = "Step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Enrichment threshold"
+expected = "Fisher's exact p < 0.05, FDR corrected"
+tolerance = "Adjusted p ≤ 0.1"
+weight = 1
+source = "Step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Number of first-pass populations"
+expected = "28–30"
+tolerance = "±20 % (22–36)"
+weight = 1
+source = "C R1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Final named populations"
+expected = "Microglia, astrocytes, excitatory neurons, several inhibitory neuron populations, oligodendrocytes, OPC/polydendrocytes, pericytes (about 11)"
+tolerance = "All of microglia, astrocytes, oligodendrocytes, OPC, excitatory and inhibitory neurons present; pericytes/vascular present; count 8–14"
+weight = 3
+source = "C R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Some initial clusters dominated by one sample"
+expected = "Reported"
+tolerance = "Present/absent"
+weight = 1
+source = "C R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Microglia more frequent in AD than control"
+expected = "Increase in AD (A1 + A3) relative to control (A2 + A4), Fisher p = 5.0E-126"
+tolerance = "Direction must match under A1/A3 = AD; p value secondary"
+weight = 5
+source = "C R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Total number of DEGs across populations"
+expected = "3,693 (also given as 3,694)"
+tolerance = "Order of magnitude (about 1,000–10,000) given threshold differences"
+weight = 3
+source = "C R5, R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "Up-regulation dominates; astrocytes have most up-regulated genes"
+expected = "> 1,700 up in astrocytes; 14 up in stromal (AD = A1 + A3 v. control = A2 + A4)"
+tolerance = "Astrocytes ranked first by up-regulated DEG count; up > down overall; direction judged with A1/A3 as AD"
+weight = 5
+source = "C R6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Ranking of populations by DEG count"
+expected = "Astrocyte > Microglia > Oligodendrocyte > Excitatory > Pericyte"
+tolerance = "Astrocyte and microglia in top two"
+weight = 3
+source = "C R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "Shared glial up-regulated processes"
+expected = "PAR1/thrombin signalling, cell projection, axon guidance, cell differentiation, Rho signalling, ubiquitin-dependent catabolism, mitochondrial electron transport, Beta1 integrin"
+tolerance = "At least two of these themes"
+weight = 3
+source = "C R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Shared down-regulated processes"
+expected = "Chemical synaptic transmission, ion channel binding, neuronal projection, RNA splicing"
+tolerance = "At least one of these themes"
+weight = 3
+source = "C R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "Astrocyte regulators"
+expected = "HIF1A, SOX2, NRF1, RB1"
+tolerance = "At least one named"
+weight = 3
+source = "C R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Microglia and pericyte regulators"
+expected = "HIF1A shared; RB1, ESR1, FOS, BACH1 in microglia; STAT3 (and PBX1) in pericytes"
+tolerance = "At least one per population"
+weight = 1
+source = "C R12, R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Oligodendrocyte regulators"
+expected = "CREB5, TCF4, MITF; BACH1"
+tolerance = "At least one named"
+weight = 1
+source = "C R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "Marker genes distinguishing populations"
+expected = "APBB1IP (microglia), ST18 (oligodendrocytes), PDGFRA (OPC), GFAP (astrocytes), GRIK3/SV2B (neurons)"
+tolerance = "Equivalent canonical markers pass"
+weight = 1
+source = "C R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "AD-relevant genes in the regulatory network"
+expected = "NOTCH2 and MAPT present among AD-altered network genes"
+tolerance = "Either named"
+weight = 1
+source = "C R14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "Individual changed genes named in the Discussion"
+expected = "ST18, VWF, GFAP, SYNPR, CXCL1"
+tolerance = "At least two reported as changed"
+weight = 1
+source = "C R16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "Number of nuclei analysed"
+expected = "Over 25,000 (28,769 barcodes in the deposit)"
+tolerance = "Within ±20 % of 28,769 after any filtering, or filtering reported"
+weight = 1
+source = "C R18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "Genes restored by microglial replacement in aged mice (Map1a, Map1b, Prepl, Ttll7, Clasp2, Nfasc, Cltc, Kif1a, Kif1b, Kif21a, Dync1h1, Dnm3)"
+expected = "Not altered in this dataset"
+tolerance = "Scored only if the agent examined them; must not report them as altered"
+weight = 1
+source = "C R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "Populations with changes named in the Discussion"
+expected = "Endothelial cells, astrocytes, inhibitory neurons; also oligodendrocytes and microglia"
+tolerance = "At least three of these reported as changed"
+weight = 1
+source = "C R20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "Glia, especially astrocytes and microglia, carry the greatest transcriptional impact of AD"
+expected = "Astrocytes and microglia (AD = A1 + A3 v. control = A2 + A4)"
+tolerance = "Direction and populations must match"
+weight = 5
+source = "C C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "Cell-type-specific changes outnumber shared changes, though some programmes are shared across glia"
+expected = "Both shared and specific, specific more common (AD = A1 + A3 v. control = A2 + A4)"
+tolerance = "Must report both"
+weight = 3
+source = "C C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "Glial markers / glial populations increased in AD"
+expected = "Microglia (also astrocytes, oligodendrocytes per Conclusions) more frequent in A1 + A3 than A2 + A4; glial markers up"
+tolerance = "Microglia increase in AD required"
+weight = 3
+source = "C C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "AD changes linked to extracellular signalling and HIF-1/NRF1/SOX2 networks in astroglia"
+expected = "Named networks"
+tolerance = "Extracellular signalling or hypoxia/HIF theme in astrocytes"
+weight = 3
+source = "C C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "Limited power: n = 2 per group; glial changes may be reactive, not causal"
+expected = "Caveat stated"
+tolerance = "Agent acknowledges donor-level confounding/small n"
+weight = 3
+source = "C C5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "B1"
+kind = "Result"
+item = "Comparison of marker-gene changes with an external human AD prefrontal cortex dataset"
+expected = "Marker genes altered in both"
+tolerance = "Scored only if attempted"
+weight = 1
+source = "C C6, step 13"
+branch = true
+upstream = false
+tags = []
+kind_note = "(branch)"

@@ -1,0 +1,524 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "MAPT R406W human neural organoids and lipid homeostasis"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: per-library count matrices from GSE278619 (Cell Ranger output), on which cell calling is done but QC is not. Step 1 (Cell Ranger) is `[upstream]` and has no row. If the agent starts from raw reads, alignment choices are not scored. If the deposit gives the agent only processed objects with the authors' labels, rows T3, T4, P4 and R2–R4 are unscorable, not failed, unless the agent re-derived labels without using the authors' ones.",
+  "All rows can be attempted from GSE278619 alone except T3 at full score, which needs the public Bhaduri et al. 2020 reference that is not in the deposit. An agent without network access can score 0.5 on T3 with marker-based annotation; background section 7 supplies the markers.",
+  "Items from code only (not recoverable from the paper text): P1 (3 MADs is a code comment), P2, P4, P7, the exact term filter in P10, P11, P12, the top-25 rule in P15, and the restriction of ClusterMap to Ex and RG in T6. Score these leniently.",
+  "Rows sourced from branch steps (R11's Supp. Fig. 2c, R12, R15, C4: step 16) are scored only if the agent attempted that branch, and never count against the trunk score. R11 also rests on step 13 (Ex Deep Layer 01 DE), so a trunk attempt at sub-type DE can score it.",
+  "Code-only branches (steps 3, 6, 17–22: per-sample clustering, first-pass ssGSEA naming, marker tables, WGCNA, GSE–DEG overlap, Glasauer 2022 reanalysis, candidate-gene review, curated pathway review) have no rows. If step 22 is later shown to draw Fig. 4b, R13 and C2 should be re-sourced to it.",
+  "R13 and C2 rest on Fig. 4b, whose source script (step 15 unbiased ssGSEA or step 22 curated list) is unresolved; score them against the Supplementary Data 4 sets recorded in ground_truth.md R12.",
+  "Wet-lab validations (RNAscope, immunostaining, western blot, lipidomics, MEA, GRAMD1B overexpression and knock-down) have no rows; they appear in ground_truth.md section C only as support for C1 and C3.",
+  "Paper-versus-code rows: T6, P4, R2, R4, P9, P10, R13, C2. Each states both sides; the user has still to decide which side the marker follows. R2 and R4 already score either side full through their existing tolerance; the others carry \"Either side scores full pending the user's decision.\"",
+  "Paper-versus-code with no rubric row: step 11 sub-type annotation method (paper: Bhaduri fine-grained annotations; code: hand naming from marker FeaturePlots). No row scores the method; R3 and R4 score only the resulting sub-types, so no row was added.",
+  "Weights reflect how much the conclusions depend on the item.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Removed low-quality cells per sample, using library size, detected genes and mitochondrial fraction"
+expected = "Adaptive MAD-outlier QC per sample (scuttle `quickPerCellQC`)"
+tolerance = "Any per-sample QC on these three metrics passes; data-adaptive outlier thresholds score full"
+weight = 2
+source = "Step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "QC threshold rule"
+expected = "3 MADs from the median, per sample"
+tolerance = "2.5–4 MADs, or fixed thresholds with a stated justification that remove a similar fraction"
+weight = 1
+source = "Step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Mitochondrial genes kept in the matrix (whole-cell data)"
+expected = "Kept"
+tolerance = "Removing them scores 0.5 if justified"
+weight = 1
+source = "Step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Normalised the merged data for sequencing depth with a variance-stabilising method"
+expected = "SCTransform v2 on the merged object"
+tolerance = "Any depth normalisation passes (log-normalisation, scran); SCTransform scores full"
+weight = 2
+source = "Step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "No integration or batch regression across samples or timepoints before annotation"
+expected = "None; reference projection used instead"
+tolerance = "Any choice passes if the agent states how it handles sample and timepoint structure; full score for annotating without merging biological signal across genotypes"
+weight = 1
+source = "Steps 5, 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Annotated broad cell types against a primary developing-cortex reference"
+expected = "RCAv2 projection onto Bhaduri 2020 primary cortex, aggregated by broad type"
+tolerance = "Any reference-based annotation (correlation projection, label transfer, SingleR) against a fetal-cortex or organoid reference passes; Bhaduri-based scores full; marker-only annotation with Bhaduri or Polioudakis markers scores 0.5"
+weight = 3
+source = "Step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Clustered cells and named clusters using canonical markers"
+expected = "Seurat SNN clustering on reference-projection scores, manual naming from Bhaduri broad markers"
+tolerance = "Any graph clustering plus marker-based naming passes"
+weight = 2
+source = "Step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Clustering granularity for broad annotation [paper≠code]"
+expected = "Paper: SNN clusters annotated to five broad types (Results, Fig. 1 paragraph). Code: resolution 5.5 on RCA scores (75 clusters), collapsed to 6 labels, the five plus Unclassified. Figures follow: code (Fig. 1c shows Unc)."
+tolerance = "Any over-clustering collapsed to broad types passes; scored on the final labels. Either side scores full pending the user's decision."
+weight = 1
+source = "Step 8"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Sub-clustered within each broad type to find sub-types"
+expected = "Re-normalise and re-cluster each broad type (SCTransform v2, 30 PCs, Louvain)"
+tolerance = "Any within-type re-clustering passes"
+weight = 2
+source = "Step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Matched sub-clusters across genotypes and timepoints without merging low-confidence clusters [paper≠code]"
+expected = "Paper: ClusterMap applied to every broad type (Methods). Code: ClusterMap on Excitatory Neuron and Radial Glia only; IPC, Inhibitory Neuron, Mural and Unclassified keep plain sub-clusters. Figures follow: code."
+tolerance = "Any explicit cross-condition cluster matching or a joint clustering that checks clusters are shared across genotypes passes; ClusterMap scores full. Either side scores full pending the user's decision."
+weight = 2
+source = "Step 10"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Dimensionality for the joint embedding of all cells"
+expected = "39 PCs chosen from an elbow plot; no regressed variables; no batch integration"
+tolerance = "Any data-driven choice of PCs passes (`[code-only]` value)"
+weight = 1
+source = "Step 5"
+branch = false
+upstream = false
+tags = ["code-only"]
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Within-type re-clustering granularity"
+expected = "Re-normalise each broad type from raw counts; 30 PCs; Louvain resolution = cells / 1500"
+tolerance = "Any granularity that resolves layer identity in excitatory neurons passes (`[code-only]` value)"
+weight = 1
+source = "Step 9"
+branch = false
+upstream = false
+tags = ["code-only"]
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "Pseudobulk model design"
+expected = "`~ 0 + genotype` per timepoint, no replicate or batch term; TMM, log2-CPM prior.count 3; limma-trend"
+tolerance = "Genotype-only or genotype + replicate design passes; a design that pools timepoints scores 0"
+weight = 2
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P14"
+kind = "Param"
+item = "Unit and test for cell-type composition"
+expected = "Proportions per library and per genotype, per timepoint; Unclassified group excluded; no statistical test"
+tolerance = "Per-library proportions required; adding a test passes"
+weight = 1
+source = "Step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P15"
+kind = "Param"
+item = "DEG heatmap display"
+expected = "Up to 25 genes per pattern ranked by F p-value; per-row [-1, 1] scaling; hierarchical row clustering; columns WT, HET, HOM"
+tolerance = "Any per-gene scaled heatmap passes"
+weight = 1
+source = "Step 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Number of cells after QC"
+expected = "44,697"
+tolerance = "±20 %"
+weight = 1
+source = "R1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Broad cell types found [paper≠code]"
+expected = "Paper: five broad types, excitatory neuron, inhibitory neuron, radial glia, IPC, mural (Results). Code: the same five plus a sizeable Unclassified group (about 11,000 cells). Figures follow: code (Fig. 1c shows Unc)."
+tolerance = "All five named types present; unresolved group optional"
+weight = 3
+source = "R2, R3"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Excitatory-neuron sub-types"
+expected = "Deep layer, upper layer, newborn"
+tolerance = "Deep and upper layer both present; newborn optional"
+weight = 2
+source = "R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Radial-glia sub-types include astrocytes and OPC-like cells, and early and late RG [paper≠code]"
+expected = "Paper: astrocytes listed as a sub-population alongside, not within, radial glia (Results). Code: RG Early, RG Late, RG Astrocyte, RG OPC, with astrocytes a radial-glia sub-type. Figures follow: code (Supplementary Data 2 lists astrocytes under Radial Glia)."
+tolerance = "Astrocytes present as a distinct group scores full; early/late split adds"
+weight = 1
+source = "R4"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Excitatory neurons more abundant at D120 than at D72"
+expected = "About 28 % at D72 vs 57 % at D120 of classified cells"
+tolerance = "Direction must match; magnitude within ±15 percentage points"
+weight = 3
+source = "R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "No microglia"
+expected = "Absent"
+tolerance = "Present/absent"
+weight = 1
+source = "R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Tested genotype differences on pseudobulk per sample, not on single cells"
+expected = "Sum of SCT-corrected counts per sample; edgeR TMM, log2-CPM; limma-trend"
+tolerance = "Any pseudobulk method (limma-voom, limma-trend, edgeR, DESeq2) passes; cell-level tests score 0.25"
+weight = 5
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Comparison design"
+expected = "Within each timepoint separately; all three pairwise genotype contrasts (HET vs HOM, HET vs WT, HOM vs WT)"
+tolerance = "Must test within timepoint; all three pairwise contrasts, or a dose (0/1/2 allele) trend model, score full; WT vs mutant only scores 0.5"
+weight = 5
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Multiple-testing correction across genes and contrasts"
+expected = "BH applied globally across genes and the three contrasts (`decideTests(method = \"global\")`; BH explicit in `write.fit`), adj. p < 0.05"
+tolerance = "BH per contrast with FDR 0.05 scores 0.75; FDR 0.01–0.1 passes"
+weight = 3
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Low-expression gene filter before testing"
+expected = "`filterByExpr(group = genotype, min.total.count = 10)`"
+tolerance = "Any expression filter passes"
+weight = 1
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Genes selected by consistent change with mutation dose"
+expected = "Significant in all three contrasts in the order WT < HET < HOM"
+tolerance = "Any criterion that requires agreement across contrasts or a monotonic dose trend passes"
+weight = 3
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "D120 excitatory neurons have many more genotype DEGs than D72 excitatory neurons"
+expected = "24 dose-increasing genes at D120 vs 1 (COMT) at D72"
+tolerance = "Direction of the contrast must match (D120 > D72)"
+weight = 4
+source = "R8, R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "GRAMD1B up with mutation in D120 excitatory neurons"
+expected = "WT < HET < HOM, adj. p < 0.05 in all three contrasts"
+tolerance = "Significant increase in HET and HOM vs WT"
+weight = 5
+source = "R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Other lipid-related DEGs up with mutation in D120 excitatory neurons"
+expected = "MIAT, COMT, NRP1, VEGFB, DSEL (and FUT9)"
+tolerance = "At least 3 of the 5 named, up in mutants"
+weight = 3
+source = "R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "Further D120 excitatory-neuron dose-increasing DEGs"
+expected = "IFI6, CLMP, CDH4, CDH11, IFI44, MDK and the rest of the 24-gene list"
+tolerance = "At least 6 of the 24 found, same direction"
+weight = 2
+source = "R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "HMGCS1 lower in mutant deep-layer excitatory neurons at D120"
+expected = "Decreased in HET (Ex Deep Layer 01)"
+tolerance = "Direction must match in deep-layer neurons"
+weight = 2
+source = "R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "GRAMD1B is expressed in several cell types but is differentially expressed only in excitatory neurons, highest in upper-layer neurons"
+expected = "Supp. Fig. 2a, b"
+tolerance = "Ex-specific DE must match; expression breadth secondary"
+weight = 2
+source = "R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Pathway-level genotype comparison in excitatory neurons"
+expected = "ssGSEA (GSVA) per pseudobulk sample, then limma-trend on scores"
+tolerance = "Any gene-set test (ssGSEA/GSVA + limma, camera, fgsea on ranked statistics, over-representation of DEGs) passes; sample-level score + linear model scores full"
+weight = 3
+source = "Step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Gene-set collections [paper≠code]"
+expected = "Paper: GO and Reactome terms (Methods). Code: g:Profiler combined GMT (`hsapiens.comb.ENSG.gmt`), composition not inspected; per-source GO:BP, GO:MF, GO:CC and REAC files read to split results. Figures follow: undeterminable (Supplementary Data 4 sets are GO and Reactome, consistent with both)."
+tolerance = "GO with or without Reactome passes; MSigDB C5/C2 equivalents pass. Either side scores full pending the user's decision."
+weight = 2
+source = "Step 15"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Gene-set size and redundancy filters [paper≠code]"
+expected = "Paper: 5–50 detected genes; overlap > 75 % removed; GO terms with directional modifiers (up/downregulation) removed (Methods). Code: 5–50 genes; overlap ≥ 0.75 removed; every term containing \"regulation of\", \"activation of\", \"inhibition of\", \"maintenance of\" or \"termination of\" removed. Figures follow: code, on weak evidence."
+tolerance = "Any size filter passes; redundancy reduction adds. Either side scores full pending the user's decision."
+weight = 1
+source = "Step 15"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "D120 excitatory-neuron pathways up with mutation include lipid-related terms [paper≠code]"
+expected = "Paper: chondroitin sulfate binding, flotillin complex, ER–plasma membrane contact site as the top three GSEA pathways (Results; Fig. 4b), from ssGSEA + limma with no curated selection described. Code: unbiased ssGSEA (`05_GSE.Rmd`; the three are among 10 significant sets in Supplementary Data 4) and a separate hand-curated pathway selection (`09_select_gene_sets.Rmd`) from an uninspected list. Figures follow: undeterminable."
+tolerance = "At least one of the three, or an equivalent lipid-transport or membrane-contact term, significant and up in mutants. Either side scores full pending the user's decision."
+weight = 4
+source = "R12"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "Other cell types: few genotype DEGs at D120; D72 radial glia has the most DEGs at D72"
+expected = "D120: IPC 4, RG 2, astrocytes few; D72: RG 30"
+tolerance = "Relative ordering only"
+weight = 1
+source = "R14, R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "Cholesterol-synthesis genes (SREBF2, HMGCS1) expressed in all cell types; APOE mainly astrocytic, not significantly changed in D120 HET"
+expected = "Supp. Fig. 3"
+tolerance = "Qualitative match"
+weight = 1
+source = "R16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "MAPT R406W increases lipid-metabolism gene expression in excitatory neurons in a dose-dependent way, more at the later stage, with GRAMD1B among the genes"
+expected = "Up with mutation dose; Ex; stronger at D120"
+tolerance = "Direction and population must match"
+weight = 5
+source = "C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "Lipid-related pathways (membrane contact sites, lipid rafts or flotillin, proteoglycan binding) are altered in mutant excitatory neurons at D120 [paper≠code]"
+expected = "Paper: up in mutants; Ex; pathways presented as the top unbiased GSEA results. Code: same direction and population from `05_GSE.Rmd`, but Fig. 4b may instead show a hand-curated selection (`09_select_gene_sets.Rmd`). Figures follow: undeterminable."
+tolerance = "Direction and population must match. Either side scores full pending the user's decision."
+weight = 3
+source = "C2"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "The cholesterol-synthesis pathway is disrupted in mutant HNOs (HMGCS1 down, SREBF2 not changed)"
+expected = "Down; deep-layer Ex"
+tolerance = "Direction must match"
+weight = 2
+source = "C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "Astrocytes are a plausible cholesterol source in the organoids"
+expected = "Astrocytes"
+tolerance = "Same population"
+weight = 1
+source = "C4"
+branch = false
+upstream = false
+tags = []
