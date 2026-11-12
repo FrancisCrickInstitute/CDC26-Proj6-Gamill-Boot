@@ -15,9 +15,9 @@ from cdc_eval.model import Evidence, HarnessError, ScoreItem, Trial
 from cdc_eval.rubric import (
     PASS_POINTS,
     Marking,
+    load_paper_rubric,
     paper_marking,
     parse_questions,
-    parse_rubric,
     question_marking,
     read_answer,
     rubric_notes,
@@ -37,7 +37,11 @@ PAPER_VERDICTS = """\
 - `fail`: attempted and outside the tolerance, or the tolerance says "scores 0".
 - `not_attempted`: the run did not do this step.
 - `unscorable`: the run could not have done it (an upstream step, a missing resource, or a row
-  conditional on a tool it did not use)."""
+  conditional on a tool it did not use).
+
+A `branch` row is an optional or alternative analysis: mark it `not_attempted` if the run did not
+take that branch. An `upstream` row is a step before the run's starting layer, such as alignment:
+mark it `unscorable` if the run started from processed data."""
 
 QUESTION_VERDICTS = """\
 - `pass`: the run meets the question's pass condition.
@@ -111,9 +115,14 @@ def _checked(text: str, marking: Marking) -> tuple[Any, list[str]]:
     return answer, validate(answer, marking)
 
 
+def _cell(value: object) -> str:
+    # A literal pipe in rubric text would split the cell in the table the judge reads.
+    return str(value).replace("|", "\\|")
+
+
 def _table(rows: list[dict], columns: list[tuple[str, str]]) -> str:
     lines = ["| " + " | ".join(title for title, _ in columns) + " |", "|" + "---|" * len(columns)]
-    lines += ["| " + " | ".join(str(row[key]) for _, key in columns) + " |" for row in rows]
+    lines += ["| " + " | ".join(_cell(row[key]) for _, key in columns) + " |" for row in rows]
     return "\n".join(lines)
 
 
@@ -131,17 +140,24 @@ def _prompt(title: str, table: str, verdicts: str, notes: str, evidence: Evidenc
 
 
 def _rubric(spec: GraderSpec, path: Path, kinds: list[str] | None) -> tuple[list[dict], str]:
-    """The rubric's rows of the selected kinds, and its notes; a selection with no rows is a fault of the case."""
-    text = path.read_text()
+    """The rubric's rows of the selected kinds, and its notes; a selection with no rows is a fault of the case.
+
+    A `rubric.md` path is read through the `rubric.toml` that `rubric_to_toml.py` generates beside it.
+    """
+    toml_path = path.with_suffix(".toml") if path.suffix == ".md" else path
+    if not toml_path.is_file():
+        raise HarnessError(f"{spec.where}: no {toml_path}; generate it with evaluation/rubric_to_toml.py")
     try:
-        rows = parse_rubric(text)
+        rubric = load_paper_rubric(toml_path)
     except ValueError as error:
-        raise HarnessError(f"{spec.where}: rubric {path}: {error}") from error
-    selected = [r for r in rows if kinds is None or r["kind"] in kinds]
+        raise HarnessError(f"{spec.where}: rubric {toml_path}: {error}") from error
+    selected = [r for r in rubric.rows if kinds is None or r["kind"] in kinds]
     if not selected:
-        found = ", ".join(sorted({r["kind"] for r in rows}))
-        raise HarnessError(f"{spec.where}: rubric {path} has no rows of kinds {kinds}; it has {found}")
-    return selected, rubric_notes(text)
+        found = ", ".join(sorted({r["kind"] for r in rubric.rows}))
+        raise HarnessError(f"{spec.where}: rubric {toml_path} has no rows of kinds {kinds}; it has {found}")
+    for row in selected:
+        row["flags"] = ", ".join(flag for flag in ("branch", "upstream") if row[flag])
+    return selected, rubric.notes
 
 
 def _paper_grader(spec: GraderSpec) -> Grader:
@@ -152,7 +168,14 @@ def _paper_grader(spec: GraderSpec) -> Grader:
     fixed = _rubric(spec, spec.path(spec.fields["rubric"]), kinds) if spec.fields.get("rubric") else None
     marking_points = _number(spec, "pass_points", PASS_POINTS, high=1.0)
     model = _model(spec)
-    columns = [("id", "id"), ("Kind", "kind"), ("Item", "item"), ("Expected", "expected"), ("Tolerance", "tolerance")]
+    columns = [
+        ("id", "id"),
+        ("Kind", "kind"),
+        ("Flags", "flags"),
+        ("Item", "item"),
+        ("Expected", "expected"),
+        ("Tolerance", "tolerance"),
+    ]
 
     def grade(trial: Trial, evidence: Evidence) -> list[ScoreItem]:
         if fixed is None and trial.rubric is None:

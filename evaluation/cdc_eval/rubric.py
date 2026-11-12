@@ -4,11 +4,16 @@ from __future__ import annotations
 
 import json
 import re
+import tomllib
 from dataclasses import dataclass
+from pathlib import Path
 
 from cdc_eval.model import ScoreItem
 
-PAPER_ROW = re.compile(r"^\|\s*[A-Z]+\d+\s*\|")
+KINDS = ("Tool", "Param", "Result", "Conclusion")
+ROW_TEXT = ("id", "kind", "item", "expected", "tolerance", "source")
+ROW_FLAGS = ("branch", "upstream")
+ROW_ID = re.compile(r"^[A-Z]+[0-9]+$")
 NEEDS_EVIDENCE = ("full", "pass", "half")
 # Rubrics do not say what a pass is worth relative to the exact method; 0.75 is the harness default.
 PASS_POINTS = 0.75
@@ -32,35 +37,62 @@ def _cells(line: str) -> list[str]:
     return [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
 
 
-def parse_rubric(text: str) -> list[dict]:
-    """Rows of a `papers/results/*/rubric.md` table."""
-    rows = []
-    for line in text.splitlines():
-        if not PAPER_ROW.match(line):
-            continue
-        cells = _cells(line)
-        if len(cells) < 7:
-            raise ValueError(f"rubric row has {len(cells)} cells, expected 7: {line[:80]}")
-        # A literal | inside a cell can only be in the free-text columns; give the surplus to Expected.
-        rows.append(
-            {
-                "id": cells[0],
-                "kind": cells[1].split()[0],
-                "item": cells[2],
-                "expected": " | ".join(cells[3:-3]).strip(),
-                "tolerance": cells[-3],
-                "weight": float(cells[-2]),
-                "source": cells[-1],
-                "branch": "(branch)" in cells[1] + cells[2],
-            }
-        )
-    if not rows:
-        raise ValueError("no rubric rows found")
-    return rows
+class RubricError(ValueError):
+    """A rubric TOML that does not follow `papers/results/rubric.schema.json`."""
+
+
+@dataclass(frozen=True)
+class PaperRubric:
+    """A `papers/results/*/rubric.toml`, laid out by `papers/results/rubric.schema.json`."""
+
+    title: str
+    rows: tuple[dict, ...]
+    # The preamble and the notes after the table, which carry scoring rules that apply to several rows.
+    notes: str
+
+
+def _paper_row(row: object, index: int) -> dict:
+    if not isinstance(row, dict):
+        raise RubricError(f"row {index + 1} is not a table")
+    where = row.get("id", f"row {index + 1}")
+    for key in ROW_TEXT:
+        if not isinstance(row.get(key), str):
+            raise RubricError(f"{where}: {key} must be a string")
+    for key in ROW_FLAGS:
+        if not isinstance(row.get(key), bool):
+            raise RubricError(f"{where}: {key} must be true or false")
+    if not ROW_ID.match(row["id"]):
+        raise RubricError(f"{where}: id must be capital letters then digits")
+    if row["kind"] not in KINDS:
+        raise RubricError(f"{where}: kind {row['kind']!r} is not one of {', '.join(KINDS)}")
+    weight = row.get("weight")
+    if isinstance(weight, bool) or not isinstance(weight, (int, float)) or not weight > 0:
+        raise RubricError(f"{where}: weight must be a number above 0")
+    return {**row, "weight": float(weight)}
+
+
+def load_paper_rubric(path: Path) -> PaperRubric:
+    """Read and check a rubric TOML; any fault in it is a RubricError naming the row."""
+    try:
+        data = tomllib.loads(path.read_text())
+    except tomllib.TOMLDecodeError as error:
+        raise RubricError(f"not valid TOML: {error}") from error
+    rows = data.get("rows")
+    if not isinstance(rows, list) or not rows:
+        raise RubricError("no [[rows]]")
+    checked = [_paper_row(row, i) for i, row in enumerate(rows)]
+    ids = [r["id"] for r in checked]
+    if len(set(ids)) < len(ids):
+        raise RubricError(f"duplicate row ids: {sorted({i for i in ids if ids.count(i) > 1})}")
+    preamble, notes = data.get("preamble", []), data.get("notes", [])
+    if not all(isinstance(x, list) and all(isinstance(s, str) for s in x) for x in (preamble, notes)):
+        raise RubricError("preamble and notes must be lists of strings")
+    text = "\n\n".join([*preamble, "\n".join(f"- {n}" for n in notes)]).strip()
+    return PaperRubric(str(data.get("title", "")), tuple(checked), text)
 
 
 def rubric_notes(text: str) -> str:
-    """The rubric's text outside its table, which carries scoring rules that apply to several rows."""
+    """A grader body's text outside its question table: guidance for the judge."""
     return "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("|")).strip()
 
 

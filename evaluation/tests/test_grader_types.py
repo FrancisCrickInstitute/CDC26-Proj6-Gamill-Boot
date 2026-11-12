@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from cdc_eval.judge import ClaudeJudge, using_judge
-from cdc_eval.rubric import parse_rubric
+from cdc_eval.rubric import load_paper_rubric
 from tests.suite_fixtures import (
     add_case,
     baseline,
@@ -21,16 +21,70 @@ from tests.suite_fixtures import (
 )
 
 PAPER_RUBRIC = """\
-# Rubric: a paper
+title = "a paper"
+preamble = ["Match the agent's population names to the authors' before marking."]
+notes = ["Rows marked [upstream] are unscorable on processed input."]
 
-| id | Kind | Item | Expected | Tolerance | Weight | Source |
-|---|---|---|---|---|---|---|
-| T1 | Tool | Clustering | Leiden | Any graph clustering passes | 2 | Step 1 |
-| T2 | Tool (branch) | Trajectory (branch) | Monocle 3 | Any method | 1 | Step 2 |
-| P1 | Param | HVG count | 2,000 | 1,500–3,000 | 4 | Step 3 |
-| R1 | Result | Microglia share | 3.2 % SECRET-RESULT | ±20 % | 3 | R5 |
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Clustering"
+expected = "Leiden"
+tolerance = "Any graph clustering passes"
+weight = 2
+source = "Step 1"
+branch = false
+upstream = false
+tags = []
 
-Rows marked [upstream] are unscorable on processed input.
+[[rows]]
+id = "T2"
+kind = "Tool"
+kind_note = "(branch)"
+item = "Trajectory (branch)"
+expected = "Monocle 3"
+tolerance = "Any method"
+weight = 1
+source = "Step 2"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "HVG count | log2FC cut"
+expected = "2,000"
+tolerance = "1,500–3,000"
+weight = 4
+source = "Step 3"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T0"
+kind = "Tool"
+item = "Read alignment `[upstream]`"
+expected = "Cell Ranger 3.0"
+tolerance = "Any aligner passes"
+weight = 1
+source = "Step 0"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Microglia share"
+expected = "3.2 % SECRET-RESULT"
+tolerance = "±20 %"
+weight = 3
+source = "R5"
+branch = false
+upstream = false
+tags = []
 """
 
 PAPER_GRADER = """\
@@ -134,7 +188,9 @@ def case_with(tmp_path: Path, graders: dict[str, str], py: str = "", **variant) 
 def paper_case(tmp_path: Path) -> Path:
     suite = new_suite(tmp_path)
     case = add_case(suite, "c1", [baseline(graders=["paper"], rubric="rubric.md")], "")
-    (case / "rubric.md").write_text(PAPER_RUBRIC)
+    # A variant names the rubric.md people edit; the harness reads the rubric.toml generated beside it.
+    (case / "rubric.md").write_text("# Rubric: a paper\n")
+    (case / "rubric.toml").write_text(PAPER_RUBRIC)
     (case / "graders" / "paper.md").write_text(PAPER_GRADER)
     return suite
 
@@ -145,7 +201,9 @@ def by_item(trial: Path) -> dict[str, dict]:
 
 def test_llm_marks_every_selected_row_of_a_paper_rubric(tmp_path):
     suite = paper_case(tmp_path)
-    judge = FakeJudge({"rows": [row("T1", "full"), row("T2", "not_attempted", ""), row("P1", "pass")]})
+    judge = FakeJudge(
+        {"rows": [row("T1", "full"), row("T2", "not_attempted", ""), row("P1", "pass"), row("T0", "unscorable", "")]}
+    )
     out = tmp_path / "out"
 
     with using_judge(judge):
@@ -153,7 +211,7 @@ def test_llm_marks_every_selected_row_of_a_paper_rubric(tmp_path):
 
     trial = trial_dir(out, "c1", "baseline", 1)
     items = by_item(trial)
-    assert set(items) == {"T1", "T2", "P1"}
+    assert set(items) == {"T1", "T2", "P1", "T0"}
     t1 = items["T1"]
     assert (t1["value"], t1["weight"], t1["verdict"]) == (1.0, 2.0, "full")
     assert (t1["evidence"], t1["rationale"]) == ("session:call 1", "because")
@@ -165,6 +223,11 @@ def test_llm_marks_every_selected_row_of_a_paper_rubric(tmp_path):
     assert "Leiden" in prompt and "Mark from the transcript only." in prompt
     assert "SECRET-RESULT" not in prompt
     assert "unscorable on processed input" in prompt
+    assert "Match the agent's population names" in prompt
+    # The row table escapes a literal pipe, and says which rows are branch or upstream.
+    assert "HVG count \\| log2FC cut" in prompt
+    assert "| T2 | Tool | branch |" in prompt and "| T0 | Tool | upstream |" in prompt
+    assert items["T0"]["scorable"] is False
 
 
 def test_llm_marks_each_row_of_a_question_rubric(tmp_path):
@@ -227,7 +290,7 @@ def test_llm_rejects_an_invalid_verdict_set_after_one_retry(tmp_path, answer):
 
 def test_llm_accepts_a_corrected_answer_on_retry(tmp_path):
     suite = paper_case(tmp_path)
-    good = {"rows": [row("T1", "full"), row("T2", "fail"), row("P1", "pass")]}
+    good = {"rows": [row("T1", "full"), row("T2", "fail"), row("P1", "pass"), row("T0", "unscorable", "")]}
     judge = FakeJudge(BAD_ANSWERS["full without evidence"], good)
     out = tmp_path / "out"
 
@@ -340,22 +403,50 @@ LOAD_ERRORS = {
     "unregistered method": {"g": OVERLAP_GRADER.replace("method: overlap", "method: nothing")},
     "llm rubric outside suite": {"g": "---\ntype: llm\nrubric: ../../../rubric.md\n---\n"},
     "llm with no rubric or question": {"g": "---\ntype: llm\n---\n"},
+    "rubric.md with no rubric.toml": {"g": "---\ntype: llm\nrubric: ../../missing.md\n---\n"},
 }
 
 
 @pytest.mark.parametrize("graders", LOAD_ERRORS.values(), ids=list(LOAD_ERRORS))
 def test_a_malformed_grader_file_is_a_harness_error(tmp_path, graders):
     suite, _ = case_with(tmp_path, graders, OVERLAP_METHOD)
-    (tmp_path / "rubric.md").write_text(PAPER_RUBRIC)
-    (suite / "rubric.md").write_text(PAPER_RUBRIC)
+    (tmp_path / "rubric.toml").write_text(PAPER_RUBRIC)
+    (suite / "rubric.toml").write_text(PAPER_RUBRIC)
 
     assert run(suite, tmp_path / "out") == 2
 
 
-def test_rubric_parser_keeps_a_literal_pipe_in_expected():
-    text = "| T9 | Tool | Item | A \\| B or C | any | 1 | Step 9 |\n"
-    [parsed] = parse_rubric(text)
-    assert parsed["expected"] == "A \\| B or C" and parsed["weight"] == 1.0
+def test_paper_rubric_reads_toml_rows_with_their_flags(tmp_path):
+    path = tmp_path / "rubric.toml"
+    path.write_text(PAPER_RUBRIC)
+
+    rubric = load_paper_rubric(path)
+
+    assert [r["id"] for r in rubric.rows] == ["T1", "T2", "P1", "T0", "R1"]
+    assert rubric.rows[1]["branch"] is True and rubric.rows[3]["upstream"] is True
+    assert rubric.rows[2]["item"] == "HVG count | log2FC cut" and rubric.rows[2]["weight"] == 4.0
+    assert rubric.notes.startswith("Match the agent's population names")
+    assert "- Rows marked [upstream]" in rubric.notes
+
+
+RUBRIC_FAULTS = {
+    "not TOML": "rows = [",
+    "no rows": 'title = "x"\npreamble = []\nnotes = []\nrows = []\n',
+    "unknown kind": PAPER_RUBRIC.replace('kind = "Param"', 'kind = "Parameter"'),
+    "duplicate id": PAPER_RUBRIC.replace('id = "T2"', 'id = "T1"'),
+    "missing tolerance": PAPER_RUBRIC.replace('tolerance = "Any method"\n', ""),
+    "weight not positive": PAPER_RUBRIC.replace("weight = 4", "weight = 0"),
+    "branch not a boolean": PAPER_RUBRIC.replace("branch = true", 'branch = "yes"'),
+}
+
+
+@pytest.mark.parametrize("text", RUBRIC_FAULTS.values(), ids=list(RUBRIC_FAULTS))
+def test_a_malformed_rubric_toml_is_rejected(tmp_path, text):
+    path = tmp_path / "rubric.toml"
+    path.write_text(text)
+
+    with pytest.raises(ValueError):
+        load_paper_rubric(path)
 
 
 def test_claude_judge_runs_print_mode_with_every_tool_disabled(tmp_path):
