@@ -1,0 +1,147 @@
+"""Read a suite directory into `Suite`, `Case` and `Variant` records."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+from cdc_eval.graders import load_case_graders, lookup
+from cdc_eval.model import SOURCE_TYPES, Case, HarnessError, Source, Suite, Variant
+
+BASELINE = "baseline"
+NOT_INHERITED = ("id", "extra_prompt")
+SUITE_PATH_FIELDS = ("settings", "rubric")
+VARIANT_FIELDS = {
+    "id",
+    "extra_prompt",
+    "model",
+    "effort",
+    "settings",
+    "analysis_dir",
+    "rubric",
+    "repeats",
+    "source",
+    "graders",
+}
+# Ids become directory names under the job directory.
+SLUG = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9._-]*")
+
+
+def _read_json(path: Path) -> Any:
+    if not path.is_file():
+        raise HarnessError(f"missing {path}")
+    try:
+        return json.loads(path.read_text())
+    except json.JSONDecodeError as error:
+        raise HarnessError(f"{path} is not valid JSON: {error}") from error
+
+
+def _inside_suite(raw: Any, case_dir: Path, suite_dir: Path, field: str) -> Path:
+    if not isinstance(raw, str):
+        raise HarnessError(f"{case_dir.name}: {field} must be a path string, not {raw!r}")
+    resolved = (case_dir / raw).resolve()
+    if not resolved.is_relative_to(suite_dir):
+        raise HarnessError(f"{case_dir.name}: {field} path {raw} resolves outside the suite directory ({resolved})")
+    if not resolved.is_file():
+        raise HarnessError(f"{case_dir.name}: {field} file {resolved} does not exist")
+    return resolved
+
+
+def _source(raw: Any, case_dir: Path, variant_id: str) -> Source:
+    where = f"{case_dir.name}/{variant_id}"
+    if not isinstance(raw, dict) or raw.get("type") not in SOURCE_TYPES:
+        raise HarnessError(f"{where}: source.type must be one of {', '.join(SOURCE_TYPES)}")
+    if raw["type"] == "agent_run":
+        return Source("agent_run")
+    if not isinstance(raw.get("path"), str) or not raw["path"]:
+        raise HarnessError(f"{where}: a {raw['type']} source needs a path string")
+    path = (case_dir / raw["path"]).resolve()
+    if not path.exists():
+        raise HarnessError(f"{where}: source path {path} does not exist")
+    return Source(raw["type"], path)
+
+
+def _grader_names(raw: Any, where: str) -> tuple[str, ...]:
+    if not isinstance(raw, list) or not all(isinstance(name, str) for name in raw):
+        raise HarnessError(f"{where}: graders must be a list of grader names")
+    return tuple(raw)
+
+
+def _variant(raw: dict, baseline: dict, case_dir: Path, suite_dir: Path) -> Variant:
+    inherited = {k: v for k, v in baseline.items() if k not in NOT_INHERITED}
+    fields = {**inherited, **raw}
+    paths = {f: _inside_suite(fields[f], case_dir, suite_dir, f) for f in SUITE_PATH_FIELDS if fields.get(f)}
+    repeats = fields.get("repeats", 1)
+    if not isinstance(repeats, int) or repeats < 1:
+        raise HarnessError(f"{case_dir.name}/{raw['id']}: repeats must be a positive integer")
+    return Variant(
+        id=raw["id"],
+        source=_source(fields.get("source"), case_dir, raw["id"]),
+        graders=_grader_names(fields.get("graders", []), f"{case_dir.name}/{raw['id']}"),
+        repeats=repeats,
+        extra_prompt=raw.get("extra_prompt"),
+        model=fields.get("model"),
+        effort=fields.get("effort"),
+        settings=paths.get("settings"),
+        rubric=paths.get("rubric"),
+        analysis_dir=fields.get("analysis_dir"),
+    )
+
+
+def _check_variant_keys(raw: dict, case_id: str) -> None:
+    if not isinstance(raw.get("id"), str) or not SLUG.fullmatch(raw["id"]):
+        raise HarnessError(f"{case_id}: variant id {raw.get('id')!r} must be letters, digits, '.', '_' or '-'")
+    unknown = sorted(set(raw) - VARIANT_FIELDS)
+    if unknown:
+        raise HarnessError(f"{case_id}/{raw['id']}: unknown fields {', '.join(unknown)}")
+
+
+def _raw_variants(case_dir: Path) -> list[dict]:
+    raw_variants = _read_json(case_dir / "variants.json")
+    if not isinstance(raw_variants, list) or not all(isinstance(v, dict) for v in raw_variants):
+        raise HarnessError(f"{case_dir / 'variants.json'} must be a list of objects")
+    for raw in raw_variants:
+        _check_variant_keys(raw, case_dir.name)
+    ids = [v["id"] for v in raw_variants]
+    duplicates = sorted({i for i in ids if ids.count(i) > 1})
+    if duplicates:
+        raise HarnessError(f"{case_dir.name}: duplicate variant ids {', '.join(duplicates)}")
+    if BASELINE not in ids:
+        raise HarnessError(f"{case_dir.name}: no variant with id {BASELINE!r}")
+    return raw_variants
+
+
+def _case(case_dir: Path, suite_dir: Path) -> Case:
+    if not SLUG.fullmatch(case_dir.name):
+        raise HarnessError(f"case directory name {case_dir.name!r} must be letters, digits, '.', '_' or '-'")
+    task = case_dir / "task.md"
+    if not task.is_file():
+        raise HarnessError(f"missing {task}")
+    raw_variants = _raw_variants(case_dir)
+    baseline = next(v for v in raw_variants if v["id"] == BASELINE)
+
+    load_case_graders(case_dir.name, case_dir / "graders")
+    variants = tuple(_variant(raw, baseline, case_dir, suite_dir) for raw in raw_variants)
+    for variant in variants:
+        for name in variant.graders:
+            lookup(case_dir.name, name)
+    return Case(case_dir.name, case_dir, task.read_text(), variants)
+
+
+def load_suite(suite_dir: Path) -> Suite:
+    suite_dir = suite_dir.resolve()
+    config = _read_json(suite_dir / "suite.json")
+    if not isinstance(config, dict):
+        raise HarnessError(f"{suite_dir / 'suite.json'} must be an object")
+    cases_dir = suite_dir / "cases"
+    case_dirs = sorted(p for p in cases_dir.iterdir() if p.is_dir()) if cases_dir.is_dir() else []
+    if not case_dirs:
+        raise HarnessError(f"no cases under {cases_dir}")
+    return Suite(
+        name=config.get("name", suite_dir.name),
+        dir=suite_dir,
+        nemo_allowed_roots=tuple(config.get("nemo_allowed_roots", ())),
+        cases=tuple(_case(case_dir, suite_dir) for case_dir in case_dirs),
+    )
