@@ -1,0 +1,10 @@
+# scrna-ingest Python dependencies
+anndata>=0.10
+h5py>=3.0
+scipy>=1.9
+pandas>=2.0
+numpy>=1.23
+# optional
+# loompy        # only for .loom inputs
+# pytest        # to run tests/
+# R (Rscript, base packages only) is needed for .rds / .rds.gz inputs
