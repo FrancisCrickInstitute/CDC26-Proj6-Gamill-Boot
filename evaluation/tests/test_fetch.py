@@ -120,8 +120,17 @@ def test_run_grades_fetched_files_with_no_helper_and_no_subprocess(tmp_path, mon
         ("/nemo/lab/../other/out.csv", "out.csv"),
         ("/nemo/lab/$(id)/out.csv", "out.csv"),
         ("/nemo/lab/run dir/out.csv", "out.csv"),
+        ("/nemo/lab/run/outputs/", "outputs"),
     ],
-    ids=["to-escapes", "to-absolute", "remote-relative", "remote-dotdot", "remote-substitution", "remote-space"],
+    ids=[
+        "to-escapes",
+        "to-absolute",
+        "remote-relative",
+        "remote-dotdot",
+        "remote-substitution",
+        "remote-space",
+        "remote-directory",
+    ],
 )
 def test_unsafe_fetch_paths_are_refused_before_anything_is_copied(tmp_path, monkeypatch, remote, to):
     helper, calls = fake_helper(tmp_path)
@@ -130,3 +139,20 @@ def test_unsafe_fetch_paths_are_refused_before_anything_is_copied(tmp_path, monk
 
     assert main(["fetch", str(suite)]) == 2
     assert not calls.exists()
+
+
+def test_host_alias_that_rsync_would_read_as_an_option_is_refused(tmp_path, monkeypatch):
+    helper, calls = fake_helper(tmp_path)
+    monkeypatch.setenv("NEMO_SSH_HELPER", str(helper))
+    suite, _ = suite_with_fetch(tmp_path, str(cluster_file(tmp_path)), config={"nemo_host": "--remove-source-files"})
+
+    assert main(["fetch", str(suite)]) == 2
+    assert not calls.exists()
+
+
+def test_missing_source_stops_the_run_before_a_job_directory_is_written(tmp_path, no_helper):
+    suite, _ = suite_with_fetch(tmp_path, str(cluster_file(tmp_path)))
+    out = tmp_path / "out"
+
+    assert run(suite, out) == 2
+    assert not (out / "job").exists()

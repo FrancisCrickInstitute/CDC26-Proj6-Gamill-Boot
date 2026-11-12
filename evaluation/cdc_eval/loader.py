@@ -28,6 +28,8 @@ VARIANT_FIELDS = {
 }
 # Ids become directory names under the job directory.
 SLUG = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9._-]*")
+# A leading '-' would reach rsync as an option.
+HOST_ALIAS = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 # rsync hands the remote path to a shell on the cluster, so it may hold nothing a shell would expand or split.
 REMOTE_PATH = re.compile(r"/[A-Za-z0-9_@%+=:,./-]+")
 
@@ -72,9 +74,9 @@ def _fetch_item(raw: Any, path: Path, where: str) -> FetchItem:
     if not isinstance(raw, dict) or not all(isinstance(raw.get(key), str) for key in ("remote", "to")):
         raise HarnessError(f"{where}: each fetch entry needs a remote and a to path string")
     remote, to = raw["remote"], raw["to"]
-    if not REMOTE_PATH.fullmatch(remote) or ".." in remote.split("/"):
+    if not REMOTE_PATH.fullmatch(remote) or ".." in remote.split("/") or remote.endswith("/"):
         raise HarnessError(
-            f"{where}: fetch remote {remote!r} must be an absolute path of plain characters with no '..'"
+            f"{where}: fetch remote {remote!r} must be an absolute file path of plain characters with no '..'"
         )
     local = (path / to).resolve()
     if local == path or not local.is_relative_to(path):
@@ -157,8 +159,11 @@ def _case(case_dir: Path, suite_dir: Path) -> Case:
 
 def _nemo_helper(config: dict, suite_dir: Path) -> Path | None:
     # The helper's location differs by machine, so the environment overrides the suite file.
-    raw = os.environ.get("NEMO_SSH_HELPER") or config.get("nemo_helper")
-    if raw is None:
+    from_environment = os.environ.get("NEMO_SSH_HELPER")
+    if from_environment:
+        return Path(from_environment).resolve()
+    raw = config.get("nemo_helper")
+    if raw is None or raw == "":
         return None
     if not isinstance(raw, str):
         raise HarnessError(f"{suite_dir / 'suite.json'}: nemo_helper must be a path string")
@@ -171,7 +176,7 @@ def load_suite(suite_dir: Path) -> Suite:
     if not isinstance(config, dict):
         raise HarnessError(f"{suite_dir / 'suite.json'} must be an object")
     nemo_host = config.get("nemo_host", "nemo")
-    if not isinstance(nemo_host, str) or not SLUG.fullmatch(nemo_host):
+    if not isinstance(nemo_host, str) or not HOST_ALIAS.fullmatch(nemo_host):
         raise HarnessError(f"{suite_dir / 'suite.json'}: nemo_host must be an SSH host alias")
     cases_dir = suite_dir / "cases"
     case_dirs = sorted(p for p in cases_dir.iterdir() if p.is_dir()) if cases_dir.is_dir() else []

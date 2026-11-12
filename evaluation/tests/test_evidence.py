@@ -155,3 +155,30 @@ def test_guard_decision_appears_on_its_tool_call_event(tmp_path, decision, resul
     assert (unguarded["guard_decision"], unguarded["refused"]) == (None, False)
     assert guarded["input"]["command"] == "nemo_ssh.sh nemo 'rm -rf /nemo/lab/x'"
     assert (guarded["guard_decision"], guarded["guard_reason"], guarded["refused"]) == (decision, reason, refused)
+
+
+def test_replayed_tool_calls_and_untyped_user_entries_are_not_counted_twice(tmp_path):
+    summary = {**prompt_entry("2026-11-12T10:02:00.000Z", "This session is being continued."), "isCompactSummary": True}
+    subagent_brief = {**prompt_entry("2026-11-12T10:02:01.000Z", "Find the marker genes."), "isSidechain": True}
+    run_dir = tmp_path / "resumed_run"
+    write_log(run_dir / "logs" / "a.jsonl", SESSION)
+    write_log(run_dir / "logs" / "b.jsonl", [*SESSION, summary, subagent_brief])
+
+    status, trial = grade(tmp_path, {"type": "session_log", "path": str(run_dir)})
+
+    assert status == 0
+    seen = seen_by_grader(trial)
+    assert seen["prompts"] == ["Count the cells."]
+    assert [c["index"] for c in seen["tool_calls"]] == [0, 1, 2]
+    assert seen["tokens"] == {"claude-x": {"input_tokens": 17, "output_tokens": 8}}
+
+
+def test_unreadable_run_file_marks_the_trial_error_and_leaves_the_job_complete(tmp_path):
+    run_dir = finished_run(tmp_path)
+    (run_dir / "outputs" / "broken.csv").write_bytes(b"dataset,n\n" + b'"' + b"x" * 200_000 + b'",1\n')
+
+    status, trial = grade(tmp_path, {"type": "session_log", "path": str(run_dir)})
+
+    assert status == 1
+    assert read_json(trial / "trial.json")["status"] == "error"
+    assert (trial.parents[2] / "summary.csv").is_file()

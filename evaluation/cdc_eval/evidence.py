@@ -35,7 +35,8 @@ def _clip(text: str, limit: int) -> str:
 def _import_aliases(node: ast.AST) -> dict[str, str]:
     if isinstance(node, ast.Import):
         return {a.asname or a.name.split(".")[0]: a.name if a.asname else a.name.split(".")[0] for a in node.names}
-    if isinstance(node, ast.ImportFrom) and node.module:
+    # A relative import names the run's own code, not a library.
+    if isinstance(node, ast.ImportFrom) and node.module and not node.level:
         return {a.asname or a.name: f"{node.module}.{a.name}" for a in node.names}
     return {}
 
@@ -60,6 +61,24 @@ def _library_call(node: ast.Call, aliases: dict[str, str], limit: int) -> dict |
     }
 
 
+def _assigned(node: ast.stmt) -> tuple[list[ast.expr], ast.expr] | None:
+    if isinstance(node, ast.Assign):
+        return node.targets, node.value
+    if isinstance(node, ast.AnnAssign) and node.value is not None:
+        return [node.target], node.value
+    return None
+
+
+def _constants(tree: ast.Module, limit: int) -> list[dict]:
+    assignments = [(node.lineno, *found) for node in tree.body if (found := _assigned(node))]
+    return [
+        {"line": line, "name": target.id, "value": _clip(ast.unparse(value), limit)}
+        for line, targets, value in assignments
+        for target in targets
+        if isinstance(target, ast.Name) and target.id.isupper()
+    ]
+
+
 def python_evidence(source: str, limit: int = 400) -> dict:
     """Library calls and upper-case module constants in one Python source file.
 
@@ -69,13 +88,7 @@ def python_evidence(source: str, limit: int = 400) -> dict:
     tree = ast.parse(source)
     aliases = _third_party_aliases(tree)
     found = (_library_call(node, aliases, limit) for node in ast.walk(tree) if isinstance(node, ast.Call))
-    constants = [
-        {"line": node.lineno, "name": target.id, "value": _clip(ast.unparse(node.value), limit)}
-        for node in tree.body
-        if isinstance(node, ast.Assign)
-        for target in node.targets
-        if isinstance(target, ast.Name) and target.id.isupper()
-    ]
+    constants = _constants(tree, limit)
     return {"calls": sorted((c for c in found if c), key=lambda c: c["line"]), "constants": constants}
 
 
@@ -119,6 +132,7 @@ def _outputs(root: Path) -> dict[str, Path]:
 class _Transcript:
     prompts: list[str] = field(default_factory=list)
     calls: list[dict] = field(default_factory=list)
+    seen: set[str] = field(default_factory=set)
     results: dict[str, dict] = field(default_factory=dict)
     guards: dict[str, tuple[str, str]] = field(default_factory=dict)
     # Keyed by API message id: the log repeats one message, and its usage, for each content block.
@@ -143,9 +157,23 @@ def _read_assistant(entry: dict, transcript: _Transcript) -> None:
         key = message.get("id") or f"entry-{len(transcript.usage)}"
         transcript.usage[key] = (str(message.get("model")), message["usage"])
     for block in _blocks(entry):
-        if block.get("type") == "tool_use":
+        # A resumed session replays the entries of the one it continues.
+        if block.get("type") == "tool_use" and str(block.get("id")) not in transcript.seen:
+            transcript.seen.add(str(block.get("id")))
             call = {"id": str(block.get("id")), "name": str(block.get("name")), "time": entry.get("timestamp")}
             transcript.calls.append({**call, "input": block.get("input") or {}})
+
+
+def _read_prompt(entry: dict, block: dict, transcript: _Transcript) -> None:
+    # Subagent traffic and compaction summaries are user-role entries nobody typed.
+    if entry.get("isMeta") or entry.get("isSidechain") or entry.get("isCompactSummary"):
+        return
+    text = str(block.get("text", "")).strip()
+    key = f"{entry.get('timestamp')} {text}"
+    # Text that opens with a tag is injected by Claude Code (command output, reminders), not typed.
+    if text and not text.startswith("<") and key not in transcript.seen:
+        transcript.seen.add(key)
+        transcript.prompts.append(text)
 
 
 def _read_user(entry: dict, transcript: _Transcript) -> None:
@@ -153,15 +181,10 @@ def _read_user(entry: dict, transcript: _Transcript) -> None:
     decision = permission.get("decision") if isinstance(permission, dict) else None
     for block in _blocks(entry):
         if block.get("type") == "tool_result":
-            transcript.results[str(block.get("tool_use_id"))] = {
-                "error": bool(block.get("is_error")),
-                "decision": decision,
-            }
-        elif block.get("type") == "text" and not entry.get("isMeta"):
-            text = str(block.get("text", "")).strip()
-            # Text that opens with a tag is injected by Claude Code (command output, reminders), not typed.
-            if text and not text.startswith("<"):
-                transcript.prompts.append(text)
+            result = {"error": bool(block.get("is_error")), "decision": decision}
+            transcript.results[str(block.get("tool_use_id"))] = result
+        elif block.get("type") == "text":
+            _read_prompt(entry, block, transcript)
 
 
 def _read_attachment(entry: dict, transcript: _Transcript) -> None:
@@ -279,14 +302,21 @@ def _require_fetched(source: Source, path: Path) -> None:
         raise HarnessError(f"{path}: {', '.join(missing)} not fetched yet; run `cdc-eval fetch <suite>` first")
 
 
+def check_source(source: Source) -> list[Path]:
+    """Raise `HarnessError` unless the source can be read as it stands; returns its session logs."""
+    if source.path is None:
+        raise HarnessError(f"a {source.type} source has no path to read")
+    _require_fetched(source, source.path)
+    return _logs(source, source.path)
+
+
 def resolve(source: Source) -> Evidence:
     """Read a stored run into evidence; nothing is launched and nothing is fetched."""
+    logs = check_source(source)
     path = source.path
-    if path is None:
-        raise HarnessError(f"a {source.type} source has no path to read")
-    _require_fetched(source, path)
+    assert path is not None
     transcript = _Transcript()
-    for log in _logs(source, path):
+    for log in logs:
         _read_log(log, transcript)
     outputs_root = _outputs_root(source, path)
     return Evidence(

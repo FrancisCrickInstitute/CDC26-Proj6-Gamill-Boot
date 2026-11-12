@@ -33,10 +33,11 @@ def _copy(helper: Path, host: str, remote: str, local: Path) -> str:
         )
     except FileNotFoundError as error:
         raise HarnessError("rsync is not installed") from error
-    if done.returncode == 0:
-        return ""
-    lines = done.stderr.strip().splitlines()
-    return lines[-1] if lines else f"rsync exited {done.returncode}"
+    if done.returncode:
+        # The cause is on an early line; rsync and the helper each end with a generic trailer.
+        lines = [line.strip() for line in done.stderr.splitlines() if line.strip()]
+        return " | ".join(lines)[:500] or f"rsync exited {done.returncode}"
+    return "" if local.is_file() else "the remote path is a directory; name one file per fetch entry"
 
 
 def fetch_suite(suite_dir: Path) -> bool:

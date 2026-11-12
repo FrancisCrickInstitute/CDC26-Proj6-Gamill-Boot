@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import shutil
+from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -24,36 +25,39 @@ class Split:
         return [evidence.subcase for evidence in self.evidences if evidence.subcase]
 
 
-def _rows(path: Path) -> list[list[str]]:
+def _rows(path: Path) -> Iterator[list[str]]:
     with path.open(newline="", encoding="utf-8-sig", errors="replace") as handle:
-        return list(csv.reader(handle, delimiter=DELIMITERS[path.suffix]))
+        yield from csv.reader(handle, delimiter=DELIMITERS[path.suffix])
 
 
-def _dataset_tables(outputs: dict[str, Path]) -> dict[str, list[list[str]]]:
-    tables = {name: _rows(path) for name, path in outputs.items() if path.suffix in DELIMITERS}
-    return {name: rows for name, rows in tables.items() if rows and DATASET in rows[0]}
+def _dataset_tables(outputs: dict[str, Path]) -> dict[str, Path]:
+    tables = {name: path for name, path in outputs.items() if path.suffix in DELIMITERS}
+    return {name: path for name, path in tables.items() if DATASET in next(_rows(path), [])}
 
 
-def _datasets(tables: dict[str, list[list[str]]]) -> list[str]:
-    found: set[str] = set()
-    for rows in tables.values():
-        column = rows[0].index(DATASET)
-        found.update(row[column] for row in rows[1:] if len(row) > column and row[column])
-    return sorted(found)
+def _dataset_rows(path: Path) -> Iterator[tuple[str, list[str]]]:
+    """Each row with its dataset; the header comes first, under an empty dataset."""
+    rows = _rows(path)
+    header = next(rows)
+    column = header.index(DATASET)
+    yield "", header
+    yield from ((row[column], row) for row in rows if len(row) > column and row[column])
+
+
+def _datasets(tables: dict[str, Path]) -> list[str]:
+    return sorted({dataset for path in tables.values() for dataset, _ in _dataset_rows(path) if dataset})
 
 
 def _has_ground_truth(directory: Path) -> bool:
     return directory.is_dir() and any(directory.iterdir())
 
 
-def _write_subset(name: str, rows: list[list[str]], dataset: str, directory: Path) -> Path:
-    column = rows[0].index(DATASET)
+def _write_subset(name: str, table: Path, dataset: str, directory: Path) -> Path:
     target = directory / name
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle, delimiter=DELIMITERS[target.suffix])
-        writer.writerow(rows[0])
-        writer.writerows(row for row in rows[1:] if len(row) > column and row[column] == dataset)
+        writer.writerows(row for found, row in _dataset_rows(table) if found in ("", dataset))
     return target
 
 
@@ -72,7 +76,7 @@ def split_by_dataset(evidence: Evidence, case_dir: Path, trial_dir: Path) -> Spl
     scored = [d for d in datasets if SLUG.fullmatch(d) and _has_ground_truth(reference / d)]
     evidences = []
     for dataset in scored:
-        subsets = {name: _write_subset(name, rows, dataset, subcases_dir / dataset) for name, rows in tables.items()}
+        subsets = {name: _write_subset(name, path, dataset, subcases_dir / dataset) for name, path in tables.items()}
         evidences.append(
             replace(evidence, subcase=dataset, reference=reference / dataset, outputs={**evidence.outputs, **subsets})
         )

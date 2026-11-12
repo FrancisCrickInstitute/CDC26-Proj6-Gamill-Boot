@@ -10,12 +10,12 @@ from dataclasses import dataclass, replace
 from datetime import datetime
 from pathlib import Path
 
-from cdc_eval.evidence import resolve
+from cdc_eval.evidence import check_source, resolve
 from cdc_eval.graders import lookup
 from cdc_eval.loader import load_suite
 from cdc_eval.model import ERROR, FINISHED, SKIPPED, Case, FetchItem, HarnessError, ScoreItem, Source, Trial, Variant
 from cdc_eval.results import Scores, write_json, write_summary, write_trial_scores
-from cdc_eval.subcases import split_by_dataset
+from cdc_eval.subcases import Split, split_by_dataset
 
 SCORE_FILES = ("scores.jsonl", "reward.json")
 
@@ -100,10 +100,12 @@ def _check_items(items: object) -> list[ScoreItem]:
 
 def _grade(case: Case, graders: list[str], source: Source, trial: Trial) -> Outcome:
     """Resolve the source to evidence, run the graders on each subcase and write the trial's score files."""
-    split = split_by_dataset(resolve(source), case.dir, trial.dir)
-    subcases = tuple(split.subcases)
+    # An unreadable source is a fault of the suite; anything else that goes wrong below is this trial's alone.
+    check_source(source)
     scores: Scores = {}
+    split = Split(())
     try:
+        split = split_by_dataset(resolve(source), case.dir, trial.dir)
         for evidence in split.evidences:
             for name in graders:
                 items = _check_items(lookup(case.id, name)(trial, evidence))
@@ -113,8 +115,10 @@ def _grade(case: Case, graders: list[str], source: Source, trial: Trial) -> Outc
         # Scores of an earlier grading would otherwise outlive the failure.
         for name in SCORE_FILES:
             (trial.dir / name).unlink(missing_ok=True)
-        return Outcome(ERROR, f"grading failed with {type(error).__name__}: {error}", subcases, split.unscored)
-    return Outcome(FINISHED, "", subcases, split.unscored)
+        note = f"grading failed with {type(error).__name__}: {error}"
+        return Outcome(ERROR, note, tuple(split.subcases), split.unscored)
+    note = "" if split.evidences else "no dataset of this combined run has ground truth in the case"
+    return Outcome(FINISHED, note, tuple(split.subcases), split.unscored)
 
 
 def _planned(cases: tuple[Case, ...]) -> Iterator[tuple[Case, Variant, int]]:
@@ -136,6 +140,10 @@ def run_suite(suite_dir: Path, out_dir: Path | None = None, job_id: str | None =
     job_dir = (out_dir or suite.dir / "results") / (job_id or datetime.now().strftime("%Y%m%dT%H%M%S"))
     if job_dir.exists():
         raise HarnessError(f"job directory {job_dir} already exists")
+    # Checked before the job directory exists, so a source that cannot be read leaves no half-written job.
+    for _, variant, _ in _planned(suite.cases):
+        if variant.source.type != "agent_run":
+            check_source(variant.source)
     ok = True
     for case, variant, repeat in _planned(suite.cases):
         trial_dir = job_dir / case.id / variant.id / f"{repeat:02d}"
