@@ -114,6 +114,8 @@ class Evidence:
     # Keyed by path below the run directory. In a subcase a table with a `dataset` column points at a copy cut
     # down to that dataset; an `.h5ad` is too large to copy, so a grader subsets it by `subcase` itself.
     outputs: dict[str, Path] = field(default_factory=dict)
+    # Column names of each output table, and of `obs` for an `.h5ad`: the factors that file could be split by.
+    columns: dict[str, list[str]] = field(default_factory=dict)
     tokens: dict[str, dict[str, int]] = field(default_factory=dict)
     cost_usd: float | None = None
     # First to last log entry of each session, so it includes time the agent spent waiting.

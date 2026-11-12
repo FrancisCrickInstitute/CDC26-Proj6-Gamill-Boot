@@ -108,6 +108,7 @@ def _grade(case: Case, graders: list[str], source: Source, trial: Trial) -> Outc
     split = Split(())
     try:
         split = split_by_dataset(resolve(source), case.dir, trial.dir, source.split_by)
+        write_json(trial.dir / "columns.json", split.columns)
         for evidence in split.evidences:
             for name in graders:
                 items = _check_items(lookup(case.id, name)(trial, evidence))

@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import csv
+import gzip
 import shutil
 from collections.abc import Iterator
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import h5py
@@ -20,20 +21,46 @@ DELIMITERS = {".csv": ",", ".tsv": "\t"}
 class Split:
     evidences: tuple[Evidence, ...]
     unscored: tuple[str, ...] = ()
+    columns: dict[str, list[str]] = field(default_factory=dict)
 
     @property
     def subcases(self) -> list[str]:
         return [evidence.subcase for evidence in self.evidences if evidence.subcase]
 
 
+def _delimiter(path: Path) -> str | None:
+    name = path.name.removesuffix(".gz")
+    return DELIMITERS.get(Path(name).suffix)
+
+
 def _rows(path: Path) -> Iterator[list[str]]:
-    with path.open(newline="", encoding="utf-8-sig", errors="replace") as handle:
-        yield from csv.reader(handle, delimiter=DELIMITERS[path.suffix])
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", newline="", encoding="utf-8-sig", errors="replace") as handle:
+        yield from csv.reader(handle, delimiter=_delimiter(path) or ",")
 
 
-def _dataset_tables(outputs: dict[str, Path], column: str) -> dict[str, Path]:
-    tables = {name: path for name, path in outputs.items() if path.suffix in DELIMITERS}
-    return {name: path for name, path in tables.items() if column in next(_rows(path), [])}
+def _obs_columns(path: Path) -> list[str] | None:
+    try:
+        with h5py.File(path, "r") as handle:
+            obs = handle["obs"]
+            order = obs.attrs.get("column-order")
+            names = order.tolist() if order is not None else [n for n in obs if not n.startswith("_")]
+            return [name.decode() if isinstance(name, bytes) else str(name) for name in names]
+    except (OSError, KeyError, AttributeError):
+        # Not readable as AnnData: the file stays in the evidence for graders, with no columns listed.
+        return None
+
+
+def _columns(path: Path) -> list[str] | None:
+    if path.suffix == ".h5ad":
+        return _obs_columns(path)
+    return next(_rows(path), None) if _delimiter(path) else None
+
+
+def output_columns(outputs: dict[str, Path]) -> dict[str, list[str]]:
+    """The columns of every output table and the `obs` columns of every `.h5ad`, by output name."""
+    found = {name: _columns(path) for name, path in outputs.items()}
+    return {name: columns for name, columns in found.items() if columns is not None}
 
 
 def _dataset_rows(path: Path, column: str) -> Iterator[tuple[str, list[str]]]:
@@ -58,20 +85,9 @@ def _column_values(column: h5py.Group | h5py.Dataset) -> set[str]:
     return {str(categories[code]) for code in set(column["codes"][:].tolist()) if code >= 0}
 
 
-def _object_datasets(path: Path, column: str) -> set[str] | None:
-    """The datasets named in an AnnData file's `obs`, or None when it lacks the column."""
-    try:
-        with h5py.File(path, "r") as handle:
-            values = handle.get(f"obs/{column}")
-            return _column_values(values) if values is not None else None
-    except (OSError, KeyError):
-        # Not readable as AnnData: the file stays in the evidence for graders, unsplit.
-        return None
-
-
-def _objects_datasets(outputs: dict[str, Path], column: str) -> list[set[str]]:
-    found = (_object_datasets(path, column) for path in outputs.values() if path.suffix == ".h5ad")
-    return [datasets for datasets in found if datasets is not None]
+def _object_datasets(path: Path, column: str) -> set[str]:
+    with h5py.File(path, "r") as handle:
+        return _column_values(handle[f"obs/{column}"])
 
 
 def _has_ground_truth(directory: Path) -> bool:
@@ -97,17 +113,28 @@ def _write_subset(name: str, table: Path, column: str, dataset: str, directory: 
     return target
 
 
+def _holding(
+    outputs: dict[str, Path], columns: dict[str, list[str]], column: str
+) -> tuple[dict[str, Path], list[set[str]]]:
+    """The tables that have the column, and the datasets it names in each `.h5ad` that has it."""
+    holding = {name: outputs[name] for name, names in columns.items() if column in names}
+    # A compressed table is listed but not cut down: it would have to be rewritten whole for every subcase.
+    tables = {name: path for name, path in holding.items() if path.suffix in DELIMITERS}
+    return tables, [_object_datasets(path, column) for path in holding.values() if path.suffix == ".h5ad"]
+
+
 def split_by_dataset(evidence: Evidence, case_dir: Path, trial_dir: Path, column: str = "dataset") -> Split:
     """One evidence record per scored dataset, or the whole run when no table or `.h5ad` has the column."""
     reference = case_dir / "reference"
     subcases_dir = trial_dir / "subcases"
     # A re-grade must not keep the tables of a dataset that has since lost its ground truth.
     shutil.rmtree(subcases_dir, ignore_errors=True)
-    tables = _dataset_tables(evidence.outputs, column)
-    in_objects = _objects_datasets(evidence.outputs, column)
+    columns = output_columns(evidence.outputs)
+    evidence = replace(evidence, columns=columns)
+    tables, in_objects = _holding(evidence.outputs, columns, column)
     if not tables and not in_objects:
         whole = replace(evidence, reference=reference if _has_ground_truth(reference) else None)
-        return Split((whole,))
+        return Split((whole,), columns=columns)
     datasets = sorted(_datasets(tables, column).union(*in_objects) - {""})
     scored = _scored(datasets, reference)
     evidences = []
@@ -117,4 +144,4 @@ def split_by_dataset(evidence: Evidence, case_dir: Path, trial_dir: Path, column
         evidences.append(
             replace(evidence, subcase=dataset, reference=reference / dataset, outputs={**evidence.outputs, **subsets})
         )
-    return Split(tuple(evidences), tuple(d for d in datasets if d not in scored))
+    return Split(tuple(evidences), tuple(d for d in datasets if d not in scored), columns)

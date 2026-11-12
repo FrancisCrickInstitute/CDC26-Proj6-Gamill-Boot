@@ -1,3 +1,4 @@
+import gzip
 import json
 from pathlib import Path
 
@@ -227,3 +228,43 @@ def test_source_may_name_the_column_that_holds_the_dataset(tmp_path):
     assert (trial / "subcases" / "GSE1" / "tables" / "counts.csv").read_text().splitlines() == ["study,n", "GSE1,4"]
     assert main(["score", str(trial)]) == 0
     assert read_json(trial / "trial.json")["subcases"] == ["GSE1"]
+
+
+LIST_COLUMNS = """
+@register("columns")
+def columns(trial, evidence):
+    return [ScoreItem(item="columns", value=1.0, rationale=json.dumps(evidence.columns))]
+"""
+
+
+def test_evidence_and_trial_list_the_columns_each_output_could_be_split_by(tmp_path):
+    suite = new_suite(tmp_path)
+    case = add_case(
+        suite, "c1", [baseline(source={"type": "artifacts", "path": "run"}, graders=["columns"])], LIST_COLUMNS
+    )
+    run_dir = case / "run"
+    (run_dir / "objects").mkdir(parents=True)
+    (run_dir / "tables").mkdir()
+    with h5py.File(run_dir / "objects" / "final.h5ad", "w") as handle:
+        obs = handle.create_group("obs")
+        for name in ("sex", "study", "pmi_hours"):
+            obs.create_dataset(name, data=["a", "b"], dtype=h5py.string_dtype())
+        obs.create_group("_index")
+        obs.attrs["column-order"] = ["study", "sex", "pmi_hours"]
+    (run_dir / "tables" / "per_sample.csv").write_text("sample,condition,age\nS01,AD,80\n")
+    with gzip.open(run_dir / "tables" / "per_cell.csv.gz", "wt") as handle:
+        handle.write(",label,conf\nc1,Ast,0.9\n")
+    (run_dir / "report.html").write_text("<html></html>")
+    out = tmp_path / "out"
+
+    assert run(suite, out) == 0
+
+    trial = trial_dir(out, "c1", "baseline", 1)
+    expected = {
+        "objects/final.h5ad": ["study", "sex", "pmi_hours"],
+        "tables/per_cell.csv.gz": ["", "label", "conf"],
+        "tables/per_sample.csv": ["sample", "condition", "age"],
+    }
+    [row] = read_scores(trial)
+    assert json.loads(row["rationale"]) == expected
+    assert read_json(trial / "columns.json") == expected
