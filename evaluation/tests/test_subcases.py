@@ -201,3 +201,29 @@ def test_score_regrades_every_subcase(tmp_path):
     assert main(["score", str(trial)]) == 0
 
     assert read_json(trial / "reward.json") == {"GSE1/rows": 1.0, "GSE2/rows": 1.0}
+
+
+def test_source_may_name_the_column_that_holds_the_dataset(tmp_path):
+    suite = new_suite(tmp_path)
+    source = {"type": "artifacts", "path": "combined", "split_by": "study"}
+    case = add_case(suite, "c1", [baseline(source=source, graders=["object"])], WHICH_OBJECT)
+    combined = case / "combined" / "objects" / "combined.h5ad"
+    combined.parent.mkdir(parents=True)
+    with h5py.File(combined, "w") as handle:
+        obs = handle.create_group("obs")
+        obs.create_dataset("study", data=["GSE1", "GSE2"], dtype=h5py.string_dtype())
+        obs.create_dataset("dataset", data=["ignored", "ignored"], dtype=h5py.string_dtype())
+    (case / "combined" / "tables").mkdir()
+    (case / "combined" / "tables" / "counts.csv").write_text("study,n\nGSE1,4\nGSE3,1\n")
+    (case / "reference" / "GSE1").mkdir(parents=True)
+    (case / "reference" / "GSE1" / "truth.xlsx").write_bytes(b"opaque")
+    out = tmp_path / "out"
+
+    assert run(suite, out) == 0
+
+    trial = trial_dir(out, "c1", "baseline", 1)
+    record = read_json(trial / "trial.json")
+    assert (record["subcases"], record["unscored_datasets"]) == (["GSE1"], ["GSE2", "GSE3"])
+    assert (trial / "subcases" / "GSE1" / "tables" / "counts.csv").read_text().splitlines() == ["study,n", "GSE1,4"]
+    assert main(["score", str(trial)]) == 0
+    assert read_json(trial / "trial.json")["subcases"] == ["GSE1"]

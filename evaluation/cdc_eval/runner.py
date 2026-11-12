@@ -55,12 +55,14 @@ def _source_record(source: Source) -> dict:
         "type": source.type,
         "path": str(source.path) if source.path else None,
         "fetch": [{"remote": item.remote, "to": item.to} for item in source.fetch],
+        "split_by": source.split_by,
     }
 
 
 def _source_from_record(record: dict) -> Source:
     fetch = tuple(FetchItem(item["remote"], item["to"]) for item in record.get("fetch", []))
-    return Source(record["type"], Path(record["path"]) if record["path"] else None, fetch)
+    path = Path(record["path"]) if record["path"] else None
+    return Source(record["type"], path, fetch, record.get("split_by", "dataset"))
 
 
 def _trial_record(suite_dir: Path, variant: Variant, trial: Trial, outcome: Outcome) -> dict:
@@ -105,7 +107,7 @@ def _grade(case: Case, graders: list[str], source: Source, trial: Trial) -> Outc
     scores: Scores = {}
     split = Split(())
     try:
-        split = split_by_dataset(resolve(source), case.dir, trial.dir)
+        split = split_by_dataset(resolve(source), case.dir, trial.dir, source.split_by)
         for evidence in split.evidences:
             for name in graders:
                 items = _check_items(lookup(case.id, name)(trial, evidence))

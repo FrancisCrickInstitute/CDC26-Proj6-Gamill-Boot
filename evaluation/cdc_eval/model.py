@@ -24,6 +24,8 @@ class Source:
     type: str
     path: Path | None = None
     fetch: tuple[FetchItem, ...] = ()
+    # The column, in an output table or the `obs` of an `.h5ad`, that names the dataset each row or cell is from.
+    split_by: str = "dataset"
 
 
 @dataclass(frozen=True)

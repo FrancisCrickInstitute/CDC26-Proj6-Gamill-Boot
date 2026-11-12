@@ -67,7 +67,14 @@ def _source(raw: Any, case_dir: Path, variant_id: str) -> Source:
     # A source that is fetched may not exist until `cdc-eval fetch` has run.
     if not fetch and not path.exists():
         raise HarnessError(f"{where}: source path {path} does not exist")
-    return Source(raw["type"], path, fetch)
+    return Source(raw["type"], path, fetch, _split_by(raw.get("split_by", "dataset"), where))
+
+
+def _split_by(raw: Any, where: str) -> str:
+    # The name becomes part of an HDF5 path, so it cannot hold a separator.
+    if not isinstance(raw, str) or not raw or "/" in raw:
+        raise HarnessError(f"{where}: source.split_by must be a column name")
+    return raw
 
 
 def _fetch_item(raw: Any, path: Path, where: str) -> FetchItem:
