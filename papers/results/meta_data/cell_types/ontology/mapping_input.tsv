@@ -1,0 +1,142 @@
+gse	study	cell_type_label	parent_class	tissue	species	context
+GSE263468	dharshini-2026	Excitatory neuron	-	cerebral cortex	human	Cluster abundances differ between association cortices and BA17; more DE genes in BA9 than BA17
+GSE263468	dharshini-2026	Inhibitory neuron	-	cerebral cortex	human	All inhibitory clusters well represented across regions; SST clusters In4/In6 vulnerable
+GSE263468	dharshini-2026	Astrocyte	-	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	Microglia	-	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	Oligodendrocyte	-	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	OPC	-	cerebral cortex	human	no compositional change; expresses KCNIP4
+GSE263468	dharshini-2026	Vascular	-	cerebral cortex	human	no change reported; not subclassified further
+GSE263468	dharshini-2026	Ex1 : CUX2-SERPINE2-LAMP5	Excitatory neuron (L2/3 IT)	cerebral cortex	human	Previously-reported vulnerable L2/3 IT cluster; more DE genes across regions/stages; 15-27% of DE genes shared across >=2 conditions
+GSE263468	dharshini-2026	Ex2 : CUX2-RORB-GLIS3-LRRC2	Excitatory neuron (L2/3 IT)	cerebral cortex	human	Prototype vulnerable subtype; KCNIP4 downregulated during cell death; KCNIP4 protein lower in L2/3 at intermediate and high stages (n=6/group)
+GSE263468	dharshini-2026	Ex3 : CUX2-RORB-GLIS3-SV2C	Excitatory neuron (L2/3 IT)	cerebral cortex	human	Vulnerable in BA9; scCODA high vs low log2FC -0.48, PIP 0.99; authors note change is less robust
+GSE263468	dharshini-2026	Ex4 : CUX2-RORB-COL5A2-CLMN	Excitatory neuron (L2/3 IT)	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	Ex5 : RORB-CUX2-EYA4-LAMA3	Excitatory neuron (L4 IT)	cerebral cortex	human	RESILIENT. scCODA high vs low BA9 log2FC 1.75, BA17 0.46; GLMM BA9 FDR 0.008, BA17 p 0.06; >50% of DE genes upregulated early in BA9; KCNIP4 up early
+GSE263468	dharshini-2026	Ex6 : RORB-MME	Excitatory neuron (L4 IT)	cerebral cortex	human	Regional not disease: overrepresented in BA9, rare in BA17; RNAscope validated
+GSE263468	dharshini-2026	Ex7 : RORB-GABRG1	Excitatory neuron (L4 IT)	cerebral cortex	human	Regional not disease: overrepresented in BA9, underrepresented in BA17; RNAscope validated
+GSE263468	dharshini-2026	Ex8 : RORB-TLL1-TMTC4	Excitatory neuron (L5 IT)	cerebral cortex	human	Reduced relative abundance in BA17, GLMM p 0.02 (n.s. after FDR)
+GSE263468	dharshini-2026	Ex9 : RORB-TLL1-PCP4-MID1	Excitatory neuron (L5 IT)	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	Ex10 : RORB-TLL1-PCP4-TYR	Excitatory neuron (L5 IT)	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	Ex11 : RORB-ADGRL4	Excitatory neuron (L5 IT)	cerebral cortex	human	Reduced relative abundance in BA17, GLMM p 0.01 (n.s. after FDR)
+GSE263468	dharshini-2026	Ex12 : THEMIS-PRRX1	Excitatory neuron (L6 IT)	cerebral cortex	human	Reduced relative abundance in BA17, GLMM p 0.01 (n.s. after FDR)
+GSE263468	dharshini-2026	Ex13 : THEMIS-POSTN	Excitatory neuron (L6 IT Car3)	cerebral cortex	human	Reduced relative abundance in BA17, GLMM p 0.05 (n.s. after FDR)
+GSE263468	dharshini-2026	Ex14 : FEZF2-HTR2C	Excitatory neuron (L5/6 NP)	cerebral cortex	human	No disease change; only excitatory cluster not expressing KCNIP4
+GSE263468	dharshini-2026	Ex15 : FEZF2-ADRA1A	Excitatory neuron (L5 ET)	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	Ex16 : FEZF2-SYT6	Excitatory neuron (L6 CT)	cerebral cortex	human	No compositional change; has shared high-confidence DE genes
+GSE263468	dharshini-2026	Ex17 : FEZF2-ZFHX3-SEMA3D	Excitatory neuron (L6b)	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	Ex18 : FEZF2-ZFHX3-SCUBE1	Excitatory neuron (L6b)	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	In1 : LHX6-PVALB-CLMN	Inhibitory neuron	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	In2 : LHX6-PVALB-MEPE	Inhibitory neuron	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	In3 : LHX6-PVALB-COL15A1	Inhibitory neuron	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	In4 : LHX6-SST-MSR1	Inhibitory neuron	cerebral cortex	human	Vulnerable in BA9; authors note change is less robust across analyses
+GSE263468	dharshini-2026	In5 : LHX6-SST-SPON1	Inhibitory neuron	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	In6 : LHX6-SST-SLC9A2	Inhibitory neuron	cerebral cortex	human	Vulnerable in BA17; same robustness caveat
+GSE263468	dharshini-2026	In7 : LHX6-SST-B3GAT2	Inhibitory neuron	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	In8 : LHX6-SST-SEL1L3	Inhibitory neuron	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	In9 : LHX6-SST-NPY	Inhibitory neuron	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	In10 : ADARB2-LAMP5-KIT	Inhibitory neuron	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	In11 : LHX6-ADARB2-LAMP5-HCRTR2	Inhibitory neuron	cerebral cortex	human	no change reported in text
+GSE263468	dharshini-2026	In12 : ADARB2-LAMP5-NDNF	Inhibitory neuron	cerebral cortex	human	No disease change reported here; restricted to L1
+GSE263468	dharshini-2026	In13 : ADARB2-SYT6	Inhibitory neuron	cerebral cortex	human	no change reported in text
+GSE263468	dharshini-2026	In14 : ADARB2-SEMA3C	Inhibitory neuron	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	In15 : ADARB2-VIP-DACH2	Inhibitory neuron	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	In16 : ADARB2-VIP-TAC3-NRP1	Inhibitory neuron	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	In17 : ADARB2-VIP-ABI3BP	Inhibitory neuron	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	In18 : ADARB2-VIP-EXPH5	Inhibitory neuron	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	In19 : ADARB2-CALB2-SCML4	Inhibitory neuron	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	SLC1A2/WIF1 (homeostatic)	Astrocyte	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	SLC1A2/SMTN	Astrocyte	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	GFAP/CHI3L1/OSMR (reactive)	Astrocyte	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	GFAP/AQP1/VCAN (reactive)	Astrocyte	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	CX3CR1 (homeostatic)	Microglia	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	AIF1 (reactive)	Microglia	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	CACNA1B (reactive)	Microglia	cerebral cortex	human	No disease change; the one microglial state expressing KCNIP4
+GSE263468	dharshini-2026	CD163 (reactive)	Microglia	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	OPALIN (myelinating)	Oligodendrocyte	cerebral cortex	human	no change reported
+GSE263468	dharshini-2026	COL18A1	Oligodendrocyte	cerebral cortex	human	no change reported
+GSE243292	nguyen-2020	Oligodendroctyes (Oli) / OLIGODENDROCYTE	-	forebrain	human	no change reported
+GSE243292	nguyen-2020	Excitatory neuron (Ex) / EXCITATORY NEURON	-	forebrain	human	Fewer neurons in A+T+ (pooled with inhibitory); qualitative, no test
+GSE243292	nguyen-2020	Astrocytes (Ast) / ASTROCYTE	-	forebrain	human	Part of expansion of reactive glia in A+T+; qualitative, no test
+GSE243292	nguyen-2020	Inhibitory neuron (In) / INHIBITORY NEURON	-	forebrain	human	Fewer neurons in A+T+ (pooled with excitatory); qualitative, no test
+GSE243292	nguyen-2020	Oligodendrocyte progenitor cells (Opc) / OLI PROGENITOR	-	forebrain	human	no change reported
+GSE243292	nguyen-2020	Microglia (Mic) / MICROGLIA	-	forebrain	human	Part of expansion of reactive glia in A+T+ (qualitative). IHC 48 cases: total PU.1+ microglia similar across cases; significant sexual dimorphism
+GSE243292	nguyen-2020	Endothelial (End) / ENDOTHELIAL	-	forebrain	human	no change reported
+GSE243292	nguyen-2020	motile microglia / MOTILE	Microglia	forebrain	human	Major population in A+T+ cases (qualitative, no p-value); 34 up/20 down vs homeostatic; FGD4 1.1 log2FC adj P 0.04; no significant GO enrichment
+GSE243292	nguyen-2020	amyloid-responsive microglia (ARM) / ARM	Microglia	forebrain	human	7.8% A-T- to 77.5% A+T- (OR 40.53, CI 23.58-73.71, P<0.0001); 25.7% in A+T+ (OR 0.101, P<0.0001); APOE E3/E3 61.2% vs E3/E4 45.5% (OR 0.528, P<0.0001); TREM2 R47H 15.0% (OR 0.509, P<0.0001); CD163 5.1 log2FC adj P 2.48e-7
+GSE243292	nguyen-2020	dystrophic microglia / DYSTROPHIC	Microglia	forebrain	human	Exclusively in A+T- and A+T+ (qualitative, no p-value); 151 up/22 down vs homeostatic; FTL 3.9 log2FC adj P 2.82e-50; end state to ARM
+GSE243292	nguyen-2020	homeostatic microglia / HOMEOSTATIC	Microglia	forebrain	human	Predominated in A-T- cases (qualitative, no p-value); trajectory root; CX3CR1 1.8 log2FC adj P 0.001; TMEM119 and P2RY12 not significant
+GSE243292	nguyen-2020	Oli_microglia / OLI_MICROGLIA	Microglia	forebrain	human	Removed as contaminant (MBP, MOG, OLIG1); authors cannot rule out that it is genuine
+GSE243292	nguyen-2020	Ex_microglia / EX_MICROGLIA	Microglia	forebrain	human	Removed as contaminant (SLC17A7, GRIN1, GRIN2B)
+GSE243292	nguyen-2020	Ast_microglia / AST_MICROGLIA	Microglia	forebrain	human	Removed as contaminant (GFAP, ALDH1L1, AQP4, SLC1A2)
+GSE243292	nguyen-2020	NONE (unannotated nuclei)	-	forebrain	human	Failed consensus annotation; removed from all analysis
+GSE243292	dai-2023	protoplasmic astrocytes	Astrocytes	forebrain	human	Spectrum of reactivity over pseudotime; VIM up, NRXN1 down. Only amyloid pathology correlated (coef 0.118, p=0.040); tau, APOE, TREM2, age all n.s. 196 genes change over pseudotime (52 up incl VIM/CHI3L1, 144 down incl NRXN1/NRG3/GPC5/ERBB4); SOX9 unchanged. TFs enriched among downregulated (p=0.0134, OR 1.930). ERBB4+ of SOX9+ astrocytes 39.2% AD vs 60.3% normal (p=0.0004, OR 2.472); NFIA+ (p<0.0001, OR 9.910). Astrocyte abundance itself unchanged (SOX9+ 26.1% vs 25.9%, p=0.9422)
+GSE243292	dai-2023	fibrous astrocytes	Astrocytes	forebrain	human	Homogeneous, no reactivity spectrum; no factor correlated with pseudotime (amyloid -0.098 p=0.052; tau 0.048 p=0.065; TREM2 0.017 p=0.473; APOE E3/E4 0.039 p=0.183; E4/E4 0.056 p=0.152; age -0.001 p=0.383)
+GSE243292	dai-2023	astrocyte-neuron doublets	Astrocytes	forebrain	human	Artefact of two nuclei per droplet; excluded from all downstream analysis
+GSE243292	dai-2023	astrocyte-oligodendrocyte doublets	Astrocytes	forebrain	human	Artefact of two nuclei per droplet; excluded from all downstream analysis
+GSE303823	chia-2025	Oligodendrocyte	-	forebrain	human	Relatively minor proportion change vs NCI. AD: part of 37 DEGs (77%) in astrocytes+oligodendrocytes. HSPA1A up in all three dementias. Overlapping DEGs with microglia
+GSE303823	chia-2025	Inhibitory neuron	-	forebrain	human	More abundant in DLB and PDD vs NCI; majority of DLB (684) and PDD (478) DEGs; majority of 460 LBD-vs-NCI DEGs
+GSE303823	chia-2025	Excitatory neuron	-	forebrain	human	Reduced across all three dementia subtypes vs NCI, most pronounced in DLB; no effect size or p-value
+GSE303823	chia-2025	Astrocyte	-	forebrain	human	Relatively minor proportion change vs NCI. AD: part of 37 DEGs (77%) in astrocytes+oligodendrocytes
+GSE303823	chia-2025	OPC	-	forebrain	human	Relatively minor proportion change vs NCI; no OPC-specific finding
+GSE303823	chia-2025	Microglia	-	forebrain	human	Elevated proportion in all dementia subtypes vs NCI (no effect size or p-value). DLB vs PDD: 162 DEGs (55%). MSR1 up (DLB log2FC 1.05 p_adj 1.59e-52; PDD 1.54 p_adj 2.09e-11)
+GSE303823	chia-2025	Ependymal cell	-	forebrain	human	No change reported; absent from all DEG tables; extreme DLB skew not commented on
+GSE303823	chia-2025	Endothelial cell	-	forebrain	human	Relatively minor proportion change vs NCI; no pathway or validation finding
+GSE303823	chia-2025	SST IN	Inhibitory neuron	forebrain	human	Specifically enriched in PDD and DLB; no numbers, no statistics
+GSE303823	chia-2025	SV2C IN	Inhibitory neuron	forebrain	human	Specifically enriched in PDD and DLB; no numbers, no statistics
+GSE303823	chia-2025	VIP IN	Inhibitory neuron	forebrain	human	no change reported
+GSE303823	chia-2025	PVALB IN	Inhibitory neuron	forebrain	human	no change reported
+GSE303823	chia-2025	L2/3 EN	Excitatory neuron	forebrain	human	no subcluster-specific change reported
+GSE303823	chia-2025	L4 EN	Excitatory neuron	forebrain	human	no subcluster-specific change reported
+GSE303823	chia-2025	L4/5 EN	Excitatory neuron	forebrain	human	no subcluster-specific change reported
+GSE303823	chia-2025	L5/6 EN	Excitatory neuron	forebrain	human	Only covered by: NCI and AD have higher proportion of lower-layer excitatory neurons
+GSE303823	chia-2025	L5/6-CC EN	Excitatory neuron	forebrain	human	Only covered by the lower-layer statement
+GSE303823	chia-2025	L6 EN	Excitatory neuron	forebrain	human	Only covered by the lower-layer statement
+GSE303823	chia-2025	the distinct microglia / a distinct state of microglia	Microglia	forebrain	human	Co-expresses microglial (P2RY12, PTPRC, APOE, CD74) and oligodendrocyte (PLP1, MBP, ST18) markers. More enriched in AD, DLB and PDD than NCI, notably higher in DLB. No numbers, no denominator, no statistics. Code name: Myelin-enriched microglia (not in paper)
+GSE284141	farrell-2025	Oligodendrocytes (13 clusters)	-	forebrain	human	Fewer but significant changes; several clusters dominated by one donor
+GSE284141	farrell-2025	Excitatory neurons (8 clusters)	-	forebrain	human	Increased transcriptomic variability in DSAD vs EOAD and HA; SYNJ1, CBR1, PFKL, APP up
+GSE284141	farrell-2025	Astrocytes (4 clusters)	-	forebrain	human	Greatest transcriptomic change of any class. APOE up in astrocytes DSAD v EOAD and in a second astrocyte subtype DSAD v HA
+GSE284141	farrell-2025	Inhibitory neurons (4 clusters)	-	forebrain	human	SYNJ1 up in multiple populations; APP and PDXK up across all four clusters in both DSAD comparisons
+GSE284141	farrell-2025	Microglia (2 clusters)	-	forebrain	human	Fewer but significant changes; APOE decreased in a microglial subtype DSAD v EOAD
+GSE284141	farrell-2025	OPCs (2 clusters)	-	forebrain	human	Fewer but significant changes; SYNJ1, S100B, PFKL up
+GSE284141	farrell-2025	Endothelial cells	-	forebrain	human	APOE significantly up DSAD v EOAD; IPA synaptogenesis signalling and mitochondrial dysfunction up
+GSE284141	farrell-2025	Pericytes	-	forebrain	human	APOE significantly up DSAD v EOAD; too few pathways with predicted direction elsewhere
+GSE284141	farrell-2025	Smooth muscle	-	forebrain	human	no change reported; never named in text; absent from all DEG sheets
+GSE284141	farrell-2025	Fibroblasts	-	forebrain	human	no change reported in text; MALAT1 down in all three comparisons
+GSE284141	farrell-2025	T cells	-	forebrain	human	no change reported in text; single MALAT1 result duplicated across all three sheets, unreliable
+GSE284141	farrell-2025	Excit_1	Excitatory neurons	forebrain	human	DSAD v HA 1634 DEGs (1424 up); APP down DSAD v HA (-0.1462, FDR 0.0048); CBR1 up (0.0769)
+GSE284141	farrell-2025	Excit_2	Excitatory neurons	forebrain	human	561/516/602 DEGs; APP, PDXK, SYNJ1, SON, NCAM2, GFAP up
+GSE284141	farrell-2025	Excit_3	Excitatory neurons	forebrain	human	567/624/145 DEGs; APP up (0.5198/0.6028); SYNJ1, PDXK, NCAM2 up
+GSE284141	farrell-2025	Excit_4	Excitatory neurons	forebrain	human	568/18/252 DEGs; STX1B up v EOAD (0.1407, FDR 0.0164); GFAP down v EOAD
+GSE284141	farrell-2025	Excit_5	Excitatory neurons	forebrain	human	223/236/328 DEGs; PFKL up v HA (0.103, FDR 0.0139)
+GSE284141	farrell-2025	Excit_6	Excitatory neurons	forebrain	human	221/436(all down)/580(all down) DEGs
+GSE284141	farrell-2025	Excit_7	Excitatory neurons	forebrain	human	112/166/150 DEGs; NCAM2 up v HA
+GSE284141	farrell-2025	Excit_8	Excitatory neurons	forebrain	human	21/11/7 DEGs; no finding discussed
+GSE284141	farrell-2025	VIP_Inhib	Inhibitory neurons	forebrain	human	329/221/196 DEGs; APP, PDXK, SYNJ1, SON up
+GSE284141	farrell-2025	SST_Inhib	Inhibitory neurons	forebrain	human	141/318/106 DEGs; APP, PDXK, SYNJ1, NCAM2 up
+GSE284141	farrell-2025	PVALB_Inhib	Inhibitory neurons	forebrain	human	367/296/109 DEGs; APP, PDXK, SYNJ1, NCAM2 up
+GSE284141	farrell-2025	LAMP5_Inhib	Inhibitory neurons	forebrain	human	128/72/69 DEGs; APP, PDXK, USP16, NCAM2 up
+GSE284141	farrell-2025	Astro_1	Astrocytes	forebrain	human	Largest DEG count of any cluster: DSAD v HA 1983 (1922 up). APOE up DSAD v HA (0.1241, FDR 5.36e-06, 27.4% v 15.7%); LRP1 up (0.1024)
+GSE284141	farrell-2025	Astro_2	Astrocytes	forebrain	human	APOE up DSAD v EOAD (0.2613, FDR 7.28e-12, 21.1% v 7.3%); APP up (0.4017); CSTB up; IPA: trisomy-21 driven, phagosome formation up
+GSE284141	farrell-2025	Astro_3	Astrocytes	forebrain	human	284/380/276 DEGs; NCAM2, SON, GFAP up; no APOE change
+GSE284141	farrell-2025	Astro_4	Astrocytes	forebrain	human	155/746/774 DEGs; GFAP up; APOE down EOAD v HA (-0.2465, FDR 0.0159)
+GSE284141	farrell-2025	Micro_1	Microglia	forebrain	human	81/761/379 DEGs; APP, PDXK, NCAM2, SON, GFAP up; no APOE change
+GSE284141	farrell-2025	Micro_2	Microglia	forebrain	human	APOE down DSAD v EOAD (-0.1784, FDR 0.00727, 24.7% v 35.0%); APOE up EOAD v HA (0.4309) not discussed
+GSE284141	farrell-2025	OPC_1	OPCs	forebrain	human	618/364/515 DEGs; S100B up v EOAD (0.1134, FDR 4.15e-05); PFKL, SYNJ1, APP up
+GSE284141	farrell-2025	OPC_2	OPCs	forebrain	human	189/457/167 DEGs; APP, PDXK, NCAM2, GFAP up
+GSE284141	farrell-2025	Olig_1	Oligodendrocytes	forebrain	human	242/105/62 DEGs; APP up DSAD v HA (0.2809, FDR 0.00661)
+GSE284141	farrell-2025	Olig_2	Oligodendrocytes	forebrain	human	296/240/1 DEGs; 3473 of 3901 nuclei from DSAD3
+GSE284141	farrell-2025	Olig_3	Oligodendrocytes	forebrain	human	52/156/562 DEGs; PDXK, SON up
+GSE284141	farrell-2025	Olig_4	Oligodendrocytes	forebrain	human	Excluded from both EOAD comparisons (3 EOAD nuclei); DSAD v HA 133 DEGs; 2515 from HA2
+GSE284141	farrell-2025	Olig_5	Oligodendrocytes	forebrain	human	175(all down)/220(all down)/0 DEGs
+GSE284141	farrell-2025	Olig_6	Oligodendrocytes	forebrain	human	no change reported; absent from all DEG sheets; 1962 from DSAD4
+GSE284141	farrell-2025	Olig_7	Oligodendrocytes	forebrain	human	248/166/20 DEGs
+GSE284141	farrell-2025	Olig_8	Oligodendrocytes	forebrain	human	Excluded from both HA comparisons; DSAD v EOAD 928 DEGs; top gene NRXN3 (log2FC 1.99, FDR 7.3e-154)
+GSE284141	farrell-2025	Olig_9	Oligodendrocytes	forebrain	human	0/485/112 DEGs; SON up v HA; 1357 from HA3
+GSE284141	farrell-2025	Olig_10	Oligodendrocytes	forebrain	human	1/77/296 DEGs; NCAM2 up v HA; 894 from HA1
+GSE284141	farrell-2025	Olig_11	Oligodendrocytes	forebrain	human	4/9/8 DEGs; NCAM2 up v HA
+GSE284141	farrell-2025	Olig_12	Oligodendrocytes	forebrain	human	no change reported; absent from all DEG sheets; 338 from EOAD3
+GSE284141	farrell-2025	Olig_13	Oligodendrocytes	forebrain	human	no change reported; absent from all DEG sheets; entirely EOAD2
+GSE284141	farrell-2025	Endothelial	Endothelial cells	forebrain	human	552/74/163 DEGs; APOE up DSAD v EOAD (0.2419, FDR 2.47e-16, 15.4% v 4.6%); APP up in both DSAD comparisons
+GSE284141	farrell-2025	Pericytes	Pericytes	forebrain	human	299/6/84 DEGs; APOE up DSAD v EOAD (0.195, FDR 0.0238, 13.5% v 5.1%); APP up (0.3513)
+GSE284141	farrell-2025	Smooth.musc	Smooth muscle	forebrain	human	no change reported; absent from all DEG sheets
+GSE284141	farrell-2025	Fibroblasts	Fibroblasts	forebrain	human	27/12/16 DEGs; MALAT1 down in all three
+GSE284141	farrell-2025	T.cells	T cells	forebrain	human	Single MALAT1 result (log2FC -0.5175, FDR 0.0243) duplicated across all three sheets; unreliable

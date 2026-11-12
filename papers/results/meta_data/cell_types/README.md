@@ -13,6 +13,8 @@ Published cell-type annotations for the four Tier 1 datasets in [`datasets_ranki
 
 Combined machine-readable version: [`cell_types_top4.tsv`](cell_types_top4.tsv).
 
+**Cell Ontology mapping:** every label is mapped to a CL term in [`ontology/`](ontology/). Start with [`ontology/cell_types_top4_with_cl.tsv`](ontology/cell_types_top4_with_cl.tsv), which adds CL IDs and a `harmonised_class` column for comparing cell types across the four studies.
+
 ## Summary
 
 | | GSE263468 | GSE243292 | GSE303823 | GSE284141 |
@@ -35,7 +37,7 @@ Every supplementary workbook and metadata file was opened to check whether a mis
 | GSE263468 — 37 neuronal clusters had no counts | **Closed.** Supplementary Data 4 (`MOESM6`, sheet `Absolute`) gives nuclei per cluster **per donor per region**. Summed here, with per-region breakdown. |
 | GSE243292 — astrocyte subtypes appeared undescribed | **Closed.** They belong to a companion paper GEO does not link: **Dai, Li & Lee 2023**, *Acta Neuropathol Commun* 11:127. Four subpopulations with counts, pseudotime and validation. |
 | GSE284141 — 38 clusters unlabelled in GEO | **Closed.** Supplementary Information 2 names all 38 with per-donor counts. |
-| GSE303823 — group subtotals vs total nuclei | **Closed.** Reconciled: 87,470 assigned + 3,263 unassigned = 90,733. |
+| GSE303823 — group subtotals vs total nuclei | **Closed.** Both totals are sums of Table S1: 87,470 = the eight cell-type columns, 90,733 = the 'All cell types' column. The net gap of 3,263 is not simply unassigned nuclei: in two donors the cell-type columns exceed their own total (DLB_2 by 12, DLB_4 by 302). |
 | **GSE263468 — 10 glial states** | **Genuinely missing.** Checked Supplementary Data 1–10 (`MOESM3`–`MOESM12`). Data 4 covers neurons only; `MOESM3` is donor metadata, `MOESM4` per-library QC. No glial-state counts exist in any file. |
 | **GSE303823 — 10 neuronal subclusters + the 'distinct microglia'** | **Genuinely missing.** Checked Additional file 1, Tables S1–S10. Table S1 gives major classes only; S3 is donor pathology, S4 is PCR primers; S5–S10 are DEG lists. No subcluster counts anywhere, and Fig. 4d plots a percentage with no denominator. |
 
@@ -59,7 +61,7 @@ Every supplementary workbook and metadata file was opened to check whether a mis
 
 4. **GSE303823 is a DLB study, not an AD study.** It contributes only 4 AD donors against 4 controls, and most of its reported changes concern DLB and PDD. Every change in that table states which comparison it belongs to. Its headline AD claim (*MSR1* up in AD microglia) is not supported by its own supplementary DEG table, where AD microglia have a single retained DEG and *MSR1* is absent.
 
-   Its apparent 87,470-vs-90,733 nuclei discrepancy is **not** a contradiction: Table S1's per-sample totals sum to 90,733, its eight cell-type columns sum to 87,470, and 3,263 nuclei are simply unassigned to any cell type. All eight published percentages reproduce against the 87,470 denominator.
+   Its apparent 87,470-vs-90,733 nuclei discrepancy is **not** a contradiction: Table S1's 'All cell types' column sums to 90,733 and its eight cell-type columns sum to 87,470. The net gap of 3,263 should not be read as unassigned nuclei: for 18 donors the total exceeds the cell-type sum (by 3,577 in all), but for DLB_2 and DLB_4 the cell-type columns exceed the donor's own total (by 12 and 302). The authors do not explain either. All eight published percentages reproduce against the 87,470 denominator.
 
 ## Provenance
 
