@@ -159,8 +159,9 @@ def run_suite(suite_dir: Path, out_dir: Path | None = None, job_id: str | None =
             trial_dir,
         )
         outcome = _run_trial(case, variant, trial)
-        if outcome.status == ERROR:
-            ok = False
+        ok = ok and outcome.status != ERROR
+        # A finished trial carries a note only when it scored nothing, which exit status 0 would hide.
+        if outcome.note and outcome.status != SKIPPED:
             print(f"{case.id}/{variant.id}/{repeat:02d}: {outcome.note}", file=sys.stderr)
         write_json(trial_dir / "trial.json", _trial_record(suite.dir, variant, trial, outcome))
     write_summary(job_dir)

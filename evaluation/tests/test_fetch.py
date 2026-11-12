@@ -141,6 +141,42 @@ def test_unsafe_fetch_paths_are_refused_before_anything_is_copied(tmp_path, monk
     assert not calls.exists()
 
 
+def test_fetch_copies_the_file_a_remote_symlink_points_at(tmp_path, monkeypatch):
+    helper, _ = fake_helper(tmp_path)
+    monkeypatch.setenv("NEMO_SSH_HELPER", str(helper))
+    target = cluster_file(tmp_path)
+    link = target.with_name("published.csv")
+    link.symlink_to(target)
+    suite, pulled = suite_with_fetch(tmp_path, str(link))
+
+    assert main(["fetch", str(suite)]) == 0
+
+    copied = pulled / "outputs" / "composition.csv"
+    assert not copied.is_symlink()
+    assert copied.read_text() == target.read_text()
+
+
+def test_fetch_refuses_a_remote_directory_and_leaves_nothing_behind(tmp_path, monkeypatch):
+    helper, _ = fake_helper(tmp_path)
+    monkeypatch.setenv("NEMO_SSH_HELPER", str(helper))
+    suite, pulled = suite_with_fetch(tmp_path, str(cluster_file(tmp_path).parent))
+
+    assert main(["fetch", str(suite)]) == 2
+    assert not (pulled / "outputs" / "composition.csv").exists()
+
+
+def test_two_fetch_entries_for_one_local_file_are_refused(tmp_path, monkeypatch):
+    helper, calls = fake_helper(tmp_path)
+    monkeypatch.setenv("NEMO_SSH_HELPER", str(helper))
+    suite, _ = suite_with_fetch(tmp_path, str(cluster_file(tmp_path)))
+    variants = json.loads((suite / "cases" / "c1" / "variants.json").read_text())
+    variants[0]["source"]["fetch"].append({"remote": "/nemo/lab/other.csv", "to": "outputs/./composition.csv"})
+    (suite / "cases" / "c1" / "variants.json").write_text(json.dumps(variants))
+
+    assert main(["fetch", str(suite)]) == 2
+    assert not calls.exists()
+
+
 def test_host_alias_that_rsync_would_read_as_an_option_is_refused(tmp_path, monkeypatch):
     helper, calls = fake_helper(tmp_path)
     monkeypatch.setenv("NEMO_SSH_HELPER", str(helper))

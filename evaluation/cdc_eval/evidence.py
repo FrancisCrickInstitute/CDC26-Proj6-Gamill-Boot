@@ -132,13 +132,13 @@ def _outputs(root: Path) -> dict[str, Path]:
 class _Transcript:
     prompts: list[str] = field(default_factory=list)
     calls: list[dict] = field(default_factory=list)
+    # Entry uuids already read: a resumed session's log replays the entries of the one it continues.
     seen: set[str] = field(default_factory=set)
     results: dict[str, dict] = field(default_factory=dict)
     guards: dict[str, tuple[str, str]] = field(default_factory=dict)
     # Keyed by API message id: the log repeats one message, and its usage, for each content block.
     usage: dict[str, tuple[str, dict]] = field(default_factory=dict)
-    wall_time_s: float = 0.0
-    timed: bool = False
+    spans: list[tuple[datetime, datetime]] = field(default_factory=list)
 
 
 def _blocks(entry: dict) -> list[dict]:
@@ -157,9 +157,7 @@ def _read_assistant(entry: dict, transcript: _Transcript) -> None:
         key = message.get("id") or f"entry-{len(transcript.usage)}"
         transcript.usage[key] = (str(message.get("model")), message["usage"])
     for block in _blocks(entry):
-        # A resumed session replays the entries of the one it continues.
-        if block.get("type") == "tool_use" and str(block.get("id")) not in transcript.seen:
-            transcript.seen.add(str(block.get("id")))
+        if block.get("type") == "tool_use":
             call = {"id": str(block.get("id")), "name": str(block.get("name")), "time": entry.get("timestamp")}
             transcript.calls.append({**call, "input": block.get("input") or {}})
 
@@ -169,10 +167,8 @@ def _read_prompt(entry: dict, block: dict, transcript: _Transcript) -> None:
     if entry.get("isMeta") or entry.get("isSidechain") or entry.get("isCompactSummary"):
         return
     text = str(block.get("text", "")).strip()
-    key = f"{entry.get('timestamp')} {text}"
-    # Text that opens with a tag is injected by Claude Code (command output, reminders), not typed.
-    if text and not text.startswith("<") and key not in transcript.seen:
-        transcript.seen.add(key)
+    # Text that opens with a tag or an interruption marker is written by Claude Code, not typed.
+    if text and not text.startswith(("<", "[Request interrupted")):
         transcript.prompts.append(text)
 
 
@@ -195,9 +191,11 @@ def _read_attachment(entry: dict, transcript: _Transcript) -> None:
         output = json.loads(attachment.get("stdout") or "{}").get("hookSpecificOutput", {})
     except (json.JSONDecodeError, AttributeError):
         return
-    if isinstance(output, dict) and output.get("permissionDecision") in ("ask", "deny"):
-        reason = str(output.get("permissionDecisionReason", ""))
-        transcript.guards[str(attachment.get("toolUseID"))] = (output["permissionDecision"], reason)
+    decision = output.get("permissionDecision") if isinstance(output, dict) else None
+    call_id = str(attachment.get("toolUseID"))
+    # Several hooks may rule on one call; the strictest ruling is the one that held.
+    if decision == "deny" or (decision == "ask" and call_id not in transcript.guards):
+        transcript.guards[call_id] = (decision, str(output.get("permissionDecisionReason", "")))
 
 
 READERS = {"assistant": _read_assistant, "user": _read_user, "attachment": _read_attachment}
@@ -223,15 +221,30 @@ def _time(entry: dict) -> datetime | None:
 def _read_log(log: Path, transcript: _Transcript) -> None:
     times = []
     for entry in _entries(log):
-        reader = READERS.get(str(entry.get("type")))
-        if reader:
-            reader(entry, transcript)
         moment = _time(entry)
         if moment:
             times.append(moment)
+        uuid = entry.get("uuid")
+        if uuid in transcript.seen:
+            continue
+        if isinstance(uuid, str):
+            transcript.seen.add(uuid)
+        reader = READERS.get(str(entry.get("type")))
+        if reader:
+            reader(entry, transcript)
     if times:
-        transcript.wall_time_s += (max(times) - min(times)).total_seconds()
-        transcript.timed = True
+        transcript.spans.append((min(times), max(times)))
+
+
+def _wall_time(spans: list[tuple[datetime, datetime]]) -> float | None:
+    """Seconds covered by the sessions, counting a stretch two logs share once."""
+    total, covered_to = 0.0, None
+    for start, end in sorted(spans):
+        start = max(start, covered_to) if covered_to else start
+        if end > start:
+            total += (end - start).total_seconds()
+        covered_to = max(end, covered_to) if covered_to else end
+    return total if spans else None
 
 
 def _refused(guard: str | None, result: dict) -> bool:
@@ -302,19 +315,21 @@ def _require_fetched(source: Source, path: Path) -> None:
         raise HarnessError(f"{path}: {', '.join(missing)} not fetched yet; run `cdc-eval fetch <suite>` first")
 
 
-def check_source(source: Source) -> list[Path]:
-    """Raise `HarnessError` unless the source can be read as it stands; returns its session logs."""
+def _readable(source: Source) -> tuple[Path, list[Path]]:
     if source.path is None:
         raise HarnessError(f"a {source.type} source has no path to read")
     _require_fetched(source, source.path)
-    return _logs(source, source.path)
+    return source.path, _logs(source, source.path)
+
+
+def check_source(source: Source) -> None:
+    """Raise `HarnessError` unless the source can be read as it stands."""
+    _readable(source)
 
 
 def resolve(source: Source) -> Evidence:
     """Read a stored run into evidence; nothing is launched and nothing is fetched."""
-    logs = check_source(source)
-    path = source.path
-    assert path is not None
+    path, logs = _readable(source)
     transcript = _Transcript()
     for log in logs:
         _read_log(log, transcript)
@@ -328,5 +343,5 @@ def resolve(source: Source) -> Evidence:
         dependencies=_dependencies(path / "pyproject.toml"),
         outputs=_outputs(outputs_root) if outputs_root else {},
         tokens=_tokens(transcript),
-        wall_time_s=transcript.wall_time_s if transcript.timed else None,
+        wall_time_s=_wall_time(transcript.spans),
     )

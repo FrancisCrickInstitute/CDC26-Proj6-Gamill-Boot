@@ -103,6 +103,35 @@ def test_dataset_value_that_is_not_a_directory_name_is_left_unscored(tmp_path):
     assert (record["subcases"], record["unscored_datasets"]) == (["GSE1"], ["../GSE1"])
 
 
+def test_dataset_must_match_its_reference_directory_name_exactly(tmp_path):
+    table = "dataset,cell_type,n\nGSE1,Astrocyte,4\ngse1,Microglia,9\n"
+    suite, _ = combined_case(tmp_path, {"GSE1": 1}, table)
+    out = tmp_path / "out"
+
+    assert run(suite, out) == 0
+
+    trial = trial_dir(out, "c1", "baseline", 1)
+    record = read_json(trial / "trial.json")
+    assert (record["subcases"], record["unscored_datasets"]) == (["GSE1"], ["gse1"])
+    assert read_json(trial / "reward.json") == {"GSE1/rows": 1.0}
+
+
+def test_score_regrades_a_trial_recorded_before_subcases_existed(tmp_path):
+    suite, _ = combined_case(tmp_path, {"GSE1": 2})
+    out = tmp_path / "out"
+    assert run(suite, out) == 0
+    trial = trial_dir(out, "c1", "baseline", 1)
+    record = read_json(trial / "trial.json")
+    for key in ("subcases", "unscored_datasets"):
+        del record[key]
+    del record["source"]["fetch"]
+    (trial / "trial.json").write_text(json.dumps(record))
+
+    assert main(["score", str(trial)]) == 0
+
+    assert read_json(trial / "trial.json")["subcases"] == ["GSE1"]
+
+
 def test_run_without_a_dataset_column_is_graded_whole_against_the_case_reference(tmp_path):
     suite, case = combined_case(tmp_path, {}, "cell_type,n\nAstrocyte,4\nMicroglia,2\n")
     (case / "reference").mkdir()

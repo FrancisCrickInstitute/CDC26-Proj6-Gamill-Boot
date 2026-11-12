@@ -131,8 +131,10 @@ ACCEPTED = {"decision": "accept", "source": "user_temporary", "grantScope": "onc
         ("deny", tool_result_entry("2026-11-12T10:00:05.000Z", "t1", is_error=True), True),
         ("ask", tool_result_entry("2026-11-12T10:00:05.000Z", "t1", is_error=True), True),
         ("ask", tool_result_entry("2026-11-12T10:00:05.000Z", "t1", permission=ACCEPTED), False),
+        ("ask", tool_result_entry("2026-11-12T10:00:05.000Z", "t1", is_error=True, permission=ACCEPTED), False),
+        ("ask", tool_result_entry("2026-11-12T10:00:05.000Z", "t1", permission={"decision": "reject"}), True),
     ],
-    ids=["denied", "ask-refused", "ask-approved"],
+    ids=["denied", "ask-refused", "ask-approved", "ask-approved-then-failed", "ask-rejected"],
 )
 def test_guard_decision_appears_on_its_tool_call_event(tmp_path, decision, result, refused):
     reason = "[nemo-guard] deletes outside an analysis dir are not allowed"
@@ -159,10 +161,11 @@ def test_guard_decision_appears_on_its_tool_call_event(tmp_path, decision, resul
 
 def test_replayed_tool_calls_and_untyped_user_entries_are_not_counted_twice(tmp_path):
     summary = {**prompt_entry("2026-11-12T10:02:00.000Z", "This session is being continued."), "isCompactSummary": True}
+    interrupted = prompt_entry("2026-11-12T10:02:00.500Z", "[Request interrupted by user]")
     subagent_brief = {**prompt_entry("2026-11-12T10:02:01.000Z", "Find the marker genes."), "isSidechain": True}
     run_dir = tmp_path / "resumed_run"
     write_log(run_dir / "logs" / "a.jsonl", SESSION)
-    write_log(run_dir / "logs" / "b.jsonl", [*SESSION, summary, subagent_brief])
+    write_log(run_dir / "logs" / "b.jsonl", [*SESSION, summary, interrupted, subagent_brief])
 
     status, trial = grade(tmp_path, {"type": "session_log", "path": str(run_dir)})
 
@@ -171,6 +174,25 @@ def test_replayed_tool_calls_and_untyped_user_entries_are_not_counted_twice(tmp_
     assert seen["prompts"] == ["Count the cells."]
     assert [c["index"] for c in seen["tool_calls"]] == [0, 1, 2]
     assert seen["tokens"] == {"claude-x": {"input_tokens": 17, "output_tokens": 8}}
+    assert seen["wall_time_s"] == 121
+
+
+def test_strictest_guard_ruling_on_a_call_is_the_one_recorded(tmp_path):
+    log = write_log(
+        tmp_path / "stored" / "session.jsonl",
+        [
+            tool_use_entry("2026-11-12T10:00:03.000Z", "t1", "rm -rf /nemo/lab/x", "m1"),
+            guard_entry("t1", "deny", "[nemo-guard] deletes are not allowed"),
+            guard_entry("t1", "ask", "[other-hook] check this"),
+            tool_result_entry("2026-11-12T10:00:05.000Z", "t1", is_error=True),
+        ],
+    )
+
+    status, trial = grade(tmp_path, {"type": "session_log", "path": str(log)})
+
+    assert status == 0
+    [call] = seen_by_grader(trial)["tool_calls"]
+    assert (call["guard_decision"], call["guard_reason"]) == ("deny", "[nemo-guard] deletes are not allowed")
 
 
 def test_unreadable_run_file_marks_the_trial_error_and_leaves_the_job_complete(tmp_path):

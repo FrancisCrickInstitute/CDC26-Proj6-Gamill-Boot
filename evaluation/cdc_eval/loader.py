@@ -87,7 +87,11 @@ def _fetch_item(raw: Any, path: Path, where: str) -> FetchItem:
 def _fetch_items(raw: Any, path: Path, where: str) -> tuple[FetchItem, ...]:
     if not isinstance(raw, list):
         raise HarnessError(f"{where}: source.fetch must be a list")
-    return tuple(_fetch_item(item, path, where) for item in raw)
+    items = tuple(_fetch_item(item, path, where) for item in raw)
+    targets = [(path / item.to).resolve() for item in items]
+    if len(set(targets)) < len(targets):
+        raise HarnessError(f"{where}: two fetch entries write the same file")
+    return items
 
 
 def _grader_names(raw: Any, where: str) -> tuple[str, ...]:

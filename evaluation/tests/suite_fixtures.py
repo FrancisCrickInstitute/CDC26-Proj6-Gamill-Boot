@@ -1,6 +1,7 @@
 """Builders and readers for throwaway suites under tmp_path, shared by the harness test files."""
 
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -159,5 +160,7 @@ def guard_entry(call_id: str, decision: str, reason: str) -> dict:
 
 def write_log(path: Path, entries: list[dict]) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("".join(json.dumps(entry) + "\n" for entry in entries))
+    # Claude Code gives each entry a uuid, and a resumed session's log repeats entries under the same one.
+    stamped = [{"uuid": hashlib.sha1(json.dumps(e, sort_keys=True).encode()).hexdigest(), **e} for e in entries]
+    path.write_text("".join(json.dumps(entry) + "\n" for entry in stamped))
     return path

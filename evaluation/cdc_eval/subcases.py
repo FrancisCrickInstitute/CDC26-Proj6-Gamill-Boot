@@ -52,6 +52,16 @@ def _has_ground_truth(directory: Path) -> bool:
     return directory.is_dir() and any(directory.iterdir())
 
 
+def _scored(datasets: list[str], reference: Path) -> list[str]:
+    """The datasets whose name is exactly that of a non-empty directory under `reference/`."""
+    if not reference.is_dir():
+        return []
+    # Listed rather than probed: a case-insensitive filesystem would let `gse1` open `GSE1/`.
+    held = {p.name for p in reference.iterdir() if _has_ground_truth(p)}
+    # The dataset names a directory, so a value that is not a plain name cannot have ground truth.
+    return [d for d in datasets if SLUG.fullmatch(d) and d in held]
+
+
 def _write_subset(name: str, table: Path, dataset: str, directory: Path) -> Path:
     target = directory / name
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -72,8 +82,7 @@ def split_by_dataset(evidence: Evidence, case_dir: Path, trial_dir: Path) -> Spl
         whole = replace(evidence, reference=reference if _has_ground_truth(reference) else None)
         return Split((whole,))
     datasets = _datasets(tables)
-    # The dataset names a directory, so a value that is not a plain name cannot have ground truth.
-    scored = [d for d in datasets if SLUG.fullmatch(d) and _has_ground_truth(reference / d)]
+    scored = _scored(datasets, reference)
     evidences = []
     for dataset in scored:
         subsets = {name: _write_subset(name, path, dataset, subcases_dir / dataset) for name, path in tables.items()}
