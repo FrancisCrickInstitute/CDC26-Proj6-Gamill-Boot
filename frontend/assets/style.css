@@ -516,7 +516,8 @@ a { color: var(--crick-blue); }
 
 .icon-button:hover { border-color: var(--crick-blue); background: rgba(64, 102, 170, 0.08); }
 
-.cell-icon { display: flex; align-items: center; }
+.cell-icon { display: flex; align-items: center; justify-content: center; }
+.header-center .ag-header-cell-label { justify-content: center; }
 
 .tier-badge {
     display: inline-block;
@@ -569,3 +570,122 @@ a { color: var(--crick-blue); }
 .background-md table { font-size: 0.85rem; margin: 0.5rem 0 1rem; }
 .background-md th, .background-md td { border: 1px solid var(--crick-grey-25); padding: 0.3rem 0.5rem; }
 .background-md th { background: var(--light-grey); }
+
+/* ---------- Evaluation tables (Single Paper Analysis) ---------- */
+
+.eval-muted { color: var(--crick-grey); font-weight: 400; font-size: 0.8rem; }
+
+.badge-cell { line-height: 1.4; padding: 0.35rem 0 0.35rem 0.25rem; }
+.badge-note { color: var(--crick-grey); font-size: 0.75rem; }
+
+.verdict-badge {
+    display: inline-block;
+    padding: 0 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.7;
+}
+.verdict-pass { background: var(--crick-light-green); color: #3d5c0e; }
+.verdict-fail { background: var(--crick-pink); color: #a30013; }
+.verdict-warn { background: var(--crick-light-yellow); color: #7a5b00; }
+.verdict-none { background: var(--crick-grey-25); color: var(--crick-grey); }
+
+.icon-button:disabled { opacity: 0.35; cursor: not-allowed; }
+.icon-button:disabled:hover { border-color: var(--crick-grey-25); background: #fff; }
+
+.eval-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0.75rem;
+    margin: 0.5rem 0;
+}
+.eval-card {
+    border: 1px solid var(--crick-grey-25);
+    border-radius: 8px;
+    padding: 0.6rem 0.75rem;
+    min-width: 0;
+}
+.eval-card-wide { grid-column: 1 / -1; }
+.eval-card h4 { font-size: 0.9rem; font-weight: 700; margin: 0.25rem 0 0.5rem; }
+.eval-card h5 { font-size: 0.85rem; font-weight: 600; margin: 0.5rem 0 0.25rem; }
+.eval-card ul { margin: 0; padding-left: 1.1rem; }
+.eval-card li { margin-bottom: 0.4rem; }
+.eval-card code, .eval-mono, .eval-timeline pre {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+}
+.eval-card code { color: inherit; }
+
+.eval-timeline { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.75rem; }
+.eval-timeline pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+    background: var(--light-grey, #f4f4f4);
+    padding: 0.5rem;
+    border-radius: 6px;
+}
+
+.badge-button {
+    display: block;
+    border: none;
+    background: none;
+    padding: 0.35rem 0 0.35rem 0.25rem;
+    text-align: left;
+    cursor: pointer;
+}
+.badge-button:hover .verdict-badge { box-shadow: 0 0 0 2px var(--crick-blue); }
+.badge-button:focus-visible { outline: 2px solid var(--crick-blue); outline-offset: 2px; }
+
+.cell-strong { font-weight: 600; }
+
+/* Narrow count columns: wrapped header, tighter padding. */
+.ag-header-cell.col-compact, .ag-cell.col-compact { padding-left: 6px; padding-right: 6px; }
+.ag-header-cell.col-compact .ag-header-cell-text { line-height: 1.2; }
+
+/* Evaluation modal header holds only the close button. */
+.run-modal-header { border-bottom: none; padding-bottom: 0; }
+
+/* Transcript entries: a light tint and matching left border per kind. */
+.ev { border-left: 3px solid var(--crick-grey-25); padding-left: 0.6rem; }
+.ev-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 0.1rem; color: var(--crick-grey); }
+
+.ev-prompt { border-color: var(--crick-orange); }
+.ev-prompt pre { background: #FEF1E4; }
+.ev-prompt .ev-label { color: #9a5a1c; }
+
+.ev-text { border-color: var(--crick-purple); }
+.ev-text pre { background: var(--crick-purple-20); }
+.ev-text .ev-label { color: #7a4f7c; }
+
+.ev-tool { border-color: var(--crick-blue); }
+.ev-tool pre { background: #E8EEF8; }
+.ev-tool .ev-label { color: var(--crick-blue); }
+
+.ev-output { border-color: var(--crick-green); }
+.ev-output pre { background: #F0F6E6; }
+.ev-output .ev-label { color: #4f7512; }
+
+.ev-error { border-color: var(--crick-red); }
+.ev-error pre { background: var(--crick-pink); }
+.ev-error .ev-label { color: #a30013; }
+
+.ev-init pre { background: var(--light-grey); }
+
+/* Evaluation runs grid: tight padding so every column fits on the page. */
+.ag-theme-alpine.eval-grid {
+    --ag-cell-horizontal-padding: 6px;
+    --ag-font-size: 13px;
+}
+.ag-theme-alpine.eval-grid .ag-header-cell { padding-left: 6px; padding-right: 6px; }
+.ag-theme-alpine.eval-grid .ag-header-cell-label { gap: 2px; }
+
+/* Small "open" icon beside the clickable Log check / Judge lozenges. */
+.badge-row { display: inline-flex; align-items: center; gap: 4px; }
+.open-icon { display: inline-flex; color: var(--crick-grey); }
+.badge-button:hover .open-icon { color: var(--crick-blue); }
+
+/* Single Paper Analysis intro: slightly darker than the default lede. */
+.section-intro .page-lede { color: #4a4b4d; }

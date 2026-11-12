@@ -1,15 +1,4 @@
-from data.loader import STUDIES_FILE, background_path, gse_id, load_evaluations, load_studies
-
-
-def test_evaluations_columns():
-    df = load_evaluations()
-    assert {"Analysis model", "Skills", "Time of judgement", "Analysis began", "Analysis finished", "Verdict", "Warnings"} <= set(df.columns)
-    assert (df["Skills"] != "").all()
-    assert (df["Warnings"] >= 0).all()
-
-
-def test_evaluations_missing_file(tmp_path):
-    assert load_evaluations(tmp_path / "nope.csv").empty
+from data.loader import STUDIES_FILE, background_path, gse_id, load_studies
 
 
 def test_gse_id_from_markdown_link():
@@ -39,4 +28,4 @@ def test_background_path_rejects_bad_ids():
 def test_every_study_has_background_notes():
     df = load_studies()
     missing = [g for g in df["GSE ID"] if background_path(g) is None]
-    assert not missing, f"No background.md for {missing} (looked under {STUDIES_FILE.parent / 'datasets'})"
+    assert not missing, f"No background.md for {missing} (looked under {STUDIES_FILE.parent / 'datasets_backgrounds'})"

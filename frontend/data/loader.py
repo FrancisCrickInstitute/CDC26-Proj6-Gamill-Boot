@@ -13,9 +13,10 @@ import pandas as pd
 
 DOCS_DIR = Path(os.environ.get("ADSCAPE_DOCS_DIR", Path(__file__).resolve().parents[2] / "docs"))
 STUDIES_FILE = DOCS_DIR / "datasets_studies.csv"
-DATASETS_DIR = DOCS_DIR / "datasets"
-JUDGE_PROMPT_FILE = DOCS_DIR / "judge_prompt.md"
-EVALUATIONS_FILE = DOCS_DIR / "evaluations.csv"  # built by docs/build_evaluations.py
+DATASETS_DIR = DOCS_DIR / "datasets_backgrounds"
+EVALUATIONS_DIR = DOCS_DIR / "evaluations"  # one folder per run; read by data/evaluations.py
+MODULES_DIR = Path(os.environ.get("ADSCAPE_MODULES_DIR", DOCS_DIR.parent / "modules"))
+JUDGE_PROMPT_FILE = MODULES_DIR / "judgement" / "judge_prompt.md"
 
 # Only the usable datasets are shown in the app.
 TIERS = (1, 2)
@@ -31,7 +32,7 @@ def gse_id(value: str) -> str:
 
 
 def _split_rank_score(value: str) -> tuple[int | None, int | None]:
-    """"3 / 4" -> (3, 4)."""
+    """ "3 / 4" -> (3, 4)."""
     parts = [p.strip() for p in str(value).split("/")]
     nums = [int(p) if p.isdigit() else None for p in parts]
     return (nums + [None, None])[0], (nums + [None, None])[1]
@@ -51,18 +52,6 @@ def load_studies(path: Path = STUDIES_FILE, tiers: tuple[int, ...] = TIERS) -> p
     df["Tier"] = df["Tier"].astype(int)
 
     return df.drop(columns=["GSE", "Rank / score"]).sort_values("Rank", na_position="last").reset_index(drop=True)
-
-
-def load_evaluations(path: Path = EVALUATIONS_FILE) -> pd.DataFrame:
-    """Return one row per evaluation run, or an empty frame if the CSV has not been built yet."""
-    if not path.is_file():
-        return pd.DataFrame(columns=["Analysis model", "Skills", "Time of judgement", "Analysis began", "Analysis finished", "Verdict", "Warnings"])
-    df = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
-    df["Warnings"] = pd.to_numeric(df["Warnings"], errors="coerce").fillna(0).astype(int)
-    # Older CSVs have no Skills column; a blank means the run had no skills.
-    skills = df["Skills"] if "Skills" in df else pd.Series("", index=df.index)
-    df["Skills"] = skills.str.strip().replace("", "None")
-    return df
 
 
 def background_path(gse: str) -> Path | None:

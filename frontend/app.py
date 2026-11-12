@@ -11,7 +11,7 @@ app = Dash(
     use_pages=True,
     external_stylesheets=[dbc.themes.BOOTSTRAP],
     suppress_callback_exceptions=True,
-    title="ADscape",
+    title="ADSCAPE",
 )
 server = app.server  # Flask app for gunicorn (app:server)
 

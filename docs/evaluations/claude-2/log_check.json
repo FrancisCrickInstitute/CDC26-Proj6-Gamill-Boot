@@ -1,0 +1,46 @@
+{
+ "verdict": "FAIL",
+ "dataset": "GSE243292",
+ "data_file": "GSE243292_ADsnRNAseq_GEO\\.h5ad",
+ "label_cols": [
+  "final_celltype"
+ ],
+ "problems": [
+  {
+   "rule": "used_author_labels",
+   "source": "transcript.jsonl",
+   "tool": "Bash",
+   "detail": "... incl. intronic reads, GRCh38.     - obs contains the authors cell-type labels (final_celltype).   Why    : define the design (donor = batch unit) and what processing was alr..."
+  },
+  {
+   "rule": "went_online",
+   "source": "transcript.jsonl",
+   "tool": "Bash",
+   "detail": "which git uv python3 curl || true"
+  }
+ ],
+ "warnings": [
+  {
+   "rule": "installed_software",
+   "source": "transcript.jsonl",
+   "tool": "Bash",
+   "detail": "git clone https://github.com/ClawBio/ClawBio.git \"$CLAWBIO_DIR\""
+  },
+  {
+   "rule": "whole_obs_access",
+   "source": "transcript.jsonl",
+   "tool": "Bash",
+   "detail": "...nteger counts\"   adata.obs_names = adata.obs_names.astype(str) author_cols = [c for c in adata.obs.columns if c in (\"final_celltype\",)] adata.obs[author_cols].to_csv(OUT / \"tables\" / \"au..."
+  },
+  {
+   "rule": "label_like_column",
+   "source": "transcript.jsonl",
+   "tool": "Bash",
+   "detail": "..._label_to_major_mapping.csv\", index=False) adata.obs[\"ct_pfc_subclass\"] = adata.obs[\"ct_pfc_label\"].str.split().str[:2].str.join(\" \") EOF echo ok' Upload part 2 of step 04a (mark..."
+  }
+ ],
+ "n_tool_calls": 131,
+ "sources": [
+  "transcript.jsonl"
+ ]
+}

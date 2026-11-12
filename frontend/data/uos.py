@@ -45,7 +45,7 @@ def pmi_value(text: str) -> float | None:
 
 
 def sort_category(text: str) -> str:
-    """"Sorted (FANS…)" -> Sorted, "Unsorted" -> Unsorted, "Mixed: …" -> Mixed."""
+    """ "Sorted (FANS…)" -> Sorted, "Unsorted" -> Unsorted, "Mixed: …" -> Mixed."""
     text = str(text).strip().lower()
     if text.startswith("unsorted"):
         return "Unsorted"
@@ -88,7 +88,7 @@ def share_column(dx_col: str) -> str:
 
 
 def _dx_weight(value: str) -> float:
-    """"Yes" -> 1, "Yes (2 of 7 donors)" -> 2/7, "No" -> 0."""
+    """ "Yes" -> 1, "Yes (2 of 7 donors)" -> 2/7, "No" -> 0."""
     if not str(value).startswith("Yes"):
         return 0.0
     m = re.search(r"(\d+) of (\d+)", value)

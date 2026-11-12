@@ -152,24 +152,26 @@ _filters = html.Div(
                 dbc.Col(
                     _slider_block(
                         "PMI (hours)",
-                        html.Div([
-                            dcc.RangeSlider(
-                                id="explore-pmi",
-                                min=0,
-                                max=_PMI_MAX,
-                                step=1,
-                                value=_DEFAULTS["explore-pmi"],
-                                marks={0: "0", _PMI_MAX: str(_PMI_MAX)},
-                                tooltip=_tooltip(0, _PMI_MAX),
-                                allowCross=False,
-                            ),
-                            dbc.Checkbox(
-                                id="explore-pmi-unknown",
-                                label="Include datasets with unknown PMI",
-                                value=True,
-                                className="pmi-unknown",
-                            ),
-                        ]),
+                        html.Div(
+                            [
+                                dcc.RangeSlider(
+                                    id="explore-pmi",
+                                    min=0,
+                                    max=_PMI_MAX,
+                                    step=1,
+                                    value=_DEFAULTS["explore-pmi"],
+                                    marks={0: "0", _PMI_MAX: str(_PMI_MAX)},
+                                    tooltip=_tooltip(0, _PMI_MAX),
+                                    allowCross=False,
+                                ),
+                                dbc.Checkbox(
+                                    id="explore-pmi-unknown",
+                                    label="Include datasets with unknown PMI",
+                                    value=True,
+                                    className="pmi-unknown",
+                                ),
+                            ]
+                        ),
                         "median or mean per dataset",
                     ),
                     lg=5,
@@ -195,7 +197,13 @@ _COLUMNS = [
     {"field": "Diagnosis / state", "minWidth": 260, "flex": 1.5, "wrapText": True, "autoHeight": True},
     {"field": "Cell class (harmonised)", "headerName": "Cell class", "minWidth": 160},
     {"field": "Donors", "width": 100, "type": "numericColumn"},
-    {"field": "Nuclei (Post Processing)", "headerName": "Nuclei", "width": 110, "type": "numericColumn", "valueFormatter": {"function": "d3.format(',')(params.value)"}},
+    {
+        "field": "Nuclei (Post Processing)",
+        "headerName": "Nuclei",
+        "width": 110,
+        "type": "numericColumn",
+        "valueFormatter": {"function": "d3.format(',')(params.value)"},
+    },
     {"field": "Sorted/Unsorted", "minWidth": 180, "flex": 1, "wrapText": True, "autoHeight": True},
     {"field": "Tissue state", "width": 130},
     {"field": "PMI (hours)", "minWidth": 170, "wrapText": True, "autoHeight": True},
@@ -219,7 +227,10 @@ _summary = html.Div(
         ),
         html.Div(
             [
-                html.Div(["Nuclei by group", html.Span("share of the filtered nuclei; hover a segment for details", className="filter-hint")], className="filter-label"),
+                html.Div(
+                    ["Nuclei by group", html.Span("share of the filtered nuclei; hover a segment for details", className="filter-hint")],
+                    className="filter-label",
+                ),
                 dcc.Graph(id="explore-composition", config={"displayModeBar": False}, className="composition-graph"),
             ],
             className="composition-wrap",
@@ -248,7 +259,10 @@ layout = html.Div(
             className="ag-theme-alpine studies-grid",
             style={"height": "70vh"},
         ),
-        html.P(["Source: ", html.Code("docs/uos_table_high_cell_type.csv"), " – one row per dataset × area × diagnosis × cell type."], className="source-note"),
+        html.P(
+            ["Source: ", html.Code("docs/uos_table_high_cell_type.csv"), " – one row per dataset × area × diagnosis × cell type."],
+            className="source-note",
+        ),
     ]
 )
 

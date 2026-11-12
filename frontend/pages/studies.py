@@ -3,13 +3,12 @@ import dash_ag_grid as dag
 import dash_bootstrap_components as dbc
 from dash import Input, Output, callback, dcc, html, no_update
 
-from components import explore
-from data.loader import JUDGE_PROMPT_FILE, background_path, load_evaluations, load_studies
+from components import evaluations, explore
+from data.loader import JUDGE_PROMPT_FILE, background_path, load_studies
 
 dash.register_page(__name__, path="/", title="ADscape – Studies")
 
 _STUDIES = load_studies()
-_EVALUATIONS = load_evaluations()
 
 _WRAP = {"wrapText": True, "autoHeight": True, "cellClass": "cell-wrap"}
 
@@ -71,43 +70,6 @@ _overview_grid = dag.AgGrid(
 )
 
 
-def _icon_column(name: str, icon: str) -> dict:
-    """A narrow column holding an icon button (no action yet)."""
-    return {
-        "colId": name.lower(),
-        "headerName": name,
-        "cellRenderer": "IconButton",
-        "cellRendererParams": {"icon": icon, "label": name},
-        "width": 110,
-        "sortable": False,
-        "cellClass": "cell-icon",
-    }
-
-
-_EVALUATION_COLUMNS = [
-    {"field": "Analysis model", "pinned": "left", "minWidth": 180, "flex": 1},
-    {"field": "Skills", "minWidth": 160, "flex": 1, "wrapText": True, "autoHeight": True},
-    {"field": "Time of judgement", "minWidth": 200, "flex": 1},
-    {"field": "Analysis began", "minWidth": 200, "flex": 1},
-    {"field": "Analysis finished", "minWidth": 200, "flex": 1},
-    {"field": "Verdict", "width": 100},
-    {"field": "Warnings", "cellRenderer": "WarningBadge", "width": 110},
-    _icon_column("Decisions", "decisions"),
-    _icon_column("Transcript", "transcript"),
-    _icon_column("Results", "results"),
-]
-
-_evaluations_grid = dag.AgGrid(
-    id="evaluations-grid",
-    rowData=_EVALUATIONS.to_dict("records"),
-    columnDefs=_EVALUATION_COLUMNS,
-    defaultColDef={"sortable": True, "resizable": True, "filter": False},
-    dashGridOptions={"animateRows": True, "enableCellTextSelection": True, "ensureDomOrder": True, "domLayout": "autoHeight"},
-    className="ag-theme-alpine studies-grid",
-    style={"height": None},
-)
-
-
 _SINGLE_PAPER_DOI = "10.1007/s00401-020-02200-3"
 
 _single_paper_intro = html.Div(
@@ -131,21 +93,15 @@ _single_paper_intro = html.Div(
             className="section-citation",
         ),
         html.P(
-            "We chose this study because it is the best fit for what we wanted: single-nucleus RNA-seq of post-mortem human "
-            "cortex (dorsolateral prefrontal) from 15 donors across normal, pathological aging and Alzheimer's disease, with "
-            "APOE and TREM2 genotypes. It comes as one ready-to-load object with raw counts and per-nucleus donor and pathology "
-            "metadata, so every agent starts from the same data.",
-            className="page-lede",
-        ),
-        html.P(
-            "Each row is one analysis of this paper's data, run by a different agent set-up: a model with or without a set of skills. "
-            "Every run is then judged on whether the agent worked from the data alone, without looking at the authors' labels or results. "
-            "The table gives the verdict and the number of warnings for each run, with links to its key decisions, the full transcript "
-            "and its results.",
-            className="page-lede",
-        ),
-        html.P(
-            dbc.Button("View Judge Markdown", id="open-judge-prompt", color="link", n_clicks=0, className="judge-link"),
+            [
+                "snRNA-seq of prefrontal cortex from 15 donors (normal, pathological aging, AD) with APOE/TREM2 genotypes, "
+                "in one ready-to-load object, so every agent starts from the same data. "
+                "Each row is one run by an agent set-up (a model, with or without skills). "
+                "A rule-based log check and an LLM judge check that it used the data alone, not the authors' labels or results; "
+                "Outcome is “cleared” when both agree with the expected verdict (“caught” for a planted cheat). "
+                "Click a verdict for details, or Transcript for the full session. ",
+                dbc.Button("View Judge Markdown", id="open-judge-prompt", color="link", n_clicks=0, className="judge-link"),
+            ],
             className="page-lede",
         ),
     ],
@@ -193,19 +149,7 @@ layout = html.Div(
                 dbc.Tab(
                     [
                         _single_paper_intro,
-                        _evaluations_grid,
-                        html.P(
-                            [
-                                "Source: ",
-                                html.Code("docs/evaluations.csv"),
-                                ", built from ",
-                                html.Code("docs/evaluations/"),
-                                " by ",
-                                html.Code("docs/build_evaluations.py"),
-                                ". Times are UTC.",
-                            ],
-                            className="source-note",
-                        ),
+                        evaluations.layout,
                     ],
                     label="Single Paper Analysis",
                     tab_id="single-paper",
@@ -251,7 +195,7 @@ def show_background(data: dict | None):
     prevent_initial_call=True,
 )
 def show_judge_prompt(n_clicks: int):
-    """Open docs/judge_prompt.md in a modal (read on click so edits show without a restart)."""
+    """Open modules/judgement/judge_prompt.md in a modal (read on click so edits show without a restart)."""
     if not JUDGE_PROMPT_FILE.is_file():
         return True, f"_No judge prompt found at `{JUDGE_PROMPT_FILE.name}`._"
     return True, JUDGE_PROMPT_FILE.read_text(encoding="utf-8")
