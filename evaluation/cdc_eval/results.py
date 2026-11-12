@@ -1,0 +1,53 @@
+"""Result files of a trial and of a job."""
+
+from __future__ import annotations
+
+import csv
+import json
+import statistics
+from dataclasses import asdict
+from pathlib import Path
+
+from cdc_eval.model import FINISHED, ScoreItem
+
+SUMMARY_FIELDS = ["case_id", "variant_id", "metric", "n_trials", "mean", "sd", "min", "max"]
+
+
+def rewards(scores: dict[str, list[ScoreItem]]) -> dict[str, float]:
+    """Weighted mean of each grader's scorable items; a grader with none is left out."""
+    out: dict[str, float] = {}
+    for grader, items in scores.items():
+        scorable = [(i.value, i.weight) for i in items if i.scorable and i.value is not None]
+        weight = sum(w for _, w in scorable)
+        if weight:
+            out[grader] = sum(v * w for v, w in scorable) / weight
+    return out
+
+
+def write_trial_scores(trial_dir: Path, scores: dict[str, list[ScoreItem]]) -> None:
+    lines = [json.dumps({"grader": grader, **asdict(item)}) for grader, items in scores.items() for item in items]
+    (trial_dir / "scores.jsonl").write_text("".join(line + "\n" for line in lines))
+    (trial_dir / "reward.json").write_text(json.dumps(rewards(scores), indent=2) + "\n")
+
+
+def write_json(path: Path, record: dict) -> None:
+    path.write_text(json.dumps(record, indent=2) + "\n")
+
+
+def write_summary(job_dir: Path) -> None:
+    """Rebuild `summary.csv` from the reward files of every finished trial in the job."""
+    values: dict[tuple[str, str, str], list[float]] = {}
+    for trial_file in sorted(job_dir.glob("*/*/*/trial.json")):
+        trial = json.loads(trial_file.read_text())
+        reward_file = trial_file.with_name("reward.json")
+        if trial["status"] != FINISHED or not reward_file.is_file():
+            continue
+        for metric, value in json.loads(reward_file.read_text()).items():
+            values.setdefault((trial["case_id"], trial["variant_id"], metric), []).append(value)
+    with (job_dir / "summary.csv").open("w", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(SUMMARY_FIELDS)
+        for (case_id, variant_id, metric), series in sorted(values.items()):
+            sd = statistics.stdev(series) if len(series) > 1 else ""
+            mean = statistics.fmean(series)
+            writer.writerow([case_id, variant_id, metric, len(series), mean, sd, min(series), max(series)])
