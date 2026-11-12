@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git)",
+      "Bash(git *)",
+      "WebFetch",
+      "WebSearch",
+      "Read(//<path_to_CDC26-Proj6-Gamill-Boot>/papers/results/**)",
+      "Edit(//<path_to_CDC26-Proj6-Gamill-Boot>/papers/results/**)",
+      "Read(~/.ssh/**)",
+      "Edit(~/.ssh/**)",
+      "Edit(//<path_to_CDC26-Proj6-Gamill-Boot>/.claude/sandbox.local.json)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
+    "excludedCommands": [
+      "<path_to_nemo-guardrails>/scripts/nemo_ssh.sh *",
+      "\"<path_to_nemo-guardrails>\"/scripts/nemo_ssh.sh *"
+    ],
+    "credentials": {
+      "files": [
+        {
+          "path": "~/.ssh",
+          "mode": "deny"
+        }
+      ]
+    },
+    "filesystem": {
+      "allowWrite": [
+        "/private/tmp"
+      ],
+      "denyRead": [
+        "<path_to_CDC26-Proj6-Gamill-Boot>/papers/results"
+      ]
+    }
+  }
+}
+
