@@ -12,7 +12,12 @@ dependencies = [
 cdc-eval = "cdc_eval.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "mypy>=1.10",
+    "types-pyyaml>=6.0",
+]
 evals = [
     "numpy>=1.26",
     "pandas>=2.2",
