@@ -123,6 +123,17 @@ def run_suite(suite_dir: Path, out_dir: Path | None = None, job_id: str | None =
     return ok
 
 
+def _check_record(record: object, record_file: Path) -> None:
+    if not isinstance(record, dict):
+        raise HarnessError(f"{record_file} is not a trial record")
+    missing = [key for key in RECORD_KEYS if key not in record]
+    source = record.get("source")
+    if missing or not isinstance(source, dict) or not {"type", "path"} <= set(source):
+        raise HarnessError(
+            f"{record_file} is not a complete trial record (missing {', '.join(missing) or 'source fields'})"
+        )
+
+
 def _read_record(trial_dir: Path) -> dict:
     record_file = trial_dir / "trial.json"
     if not record_file.is_file():
@@ -131,12 +142,7 @@ def _read_record(trial_dir: Path) -> dict:
         record = json.loads(record_file.read_text())
     except json.JSONDecodeError as error:
         raise HarnessError(f"{record_file} is not valid JSON: {error}") from error
-    source = record.get("source") if isinstance(record, dict) else None
-    missing = [key for key in RECORD_KEYS if not isinstance(record, dict) or key not in record]
-    if missing or not isinstance(source, dict) or not {"type", "path"} <= set(source):
-        raise HarnessError(
-            f"{record_file} is not a complete trial record (missing {', '.join(missing) or 'source fields'})"
-        )
+    _check_record(record, record_file)
     if record.get("status") == SKIPPED:
         raise HarnessError(f"{trial_dir} was skipped and has nothing to grade")
     return record
