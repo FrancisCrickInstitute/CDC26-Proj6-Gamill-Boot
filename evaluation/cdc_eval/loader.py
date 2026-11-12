@@ -55,12 +55,18 @@ def _source(raw: Any, case_dir: Path, variant_id: str) -> Source:
         raise HarnessError(f"{where}: source.type must be one of {', '.join(SOURCE_TYPES)}")
     if raw["type"] == "agent_run":
         return Source("agent_run")
-    if not raw.get("path"):
-        raise HarnessError(f"{where}: a {raw['type']} source needs a path")
+    if not isinstance(raw.get("path"), str) or not raw["path"]:
+        raise HarnessError(f"{where}: a {raw['type']} source needs a path string")
     path = (case_dir / raw["path"]).resolve()
     if not path.exists():
         raise HarnessError(f"{where}: source path {path} does not exist")
     return Source(raw["type"], path)
+
+
+def _grader_names(raw: Any, where: str) -> tuple[str, ...]:
+    if not isinstance(raw, list) or not all(isinstance(name, str) for name in raw):
+        raise HarnessError(f"{where}: graders must be a list of grader names")
+    return tuple(raw)
 
 
 def _variant(raw: dict, baseline: dict, case_dir: Path, suite_dir: Path) -> Variant:
@@ -73,7 +79,7 @@ def _variant(raw: dict, baseline: dict, case_dir: Path, suite_dir: Path) -> Vari
     return Variant(
         id=raw["id"],
         source=_source(fields.get("source"), case_dir, raw["id"]),
-        graders=tuple(fields.get("graders", ())),
+        graders=_grader_names(fields.get("graders", []), f"{case_dir.name}/{raw['id']}"),
         repeats=repeats,
         extra_prompt=raw.get("extra_prompt"),
         model=fields.get("model"),

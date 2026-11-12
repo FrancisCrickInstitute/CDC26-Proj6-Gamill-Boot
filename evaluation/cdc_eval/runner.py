@@ -15,6 +15,18 @@ from cdc_eval.model import ERROR, FINISHED, SKIPPED, Case, Evidence, HarnessErro
 from cdc_eval.results import write_json, write_summary, write_trial_scores
 
 SCORE_FILES = ("scores.jsonl", "reward.json")
+RECORD_KEYS = (
+    "suite_dir",
+    "case_id",
+    "variant_id",
+    "repeat",
+    "model",
+    "effort",
+    "prompt",
+    "settings",
+    "source",
+    "graders",
+)
 
 
 def _trial_record(suite_dir: Path, variant: Variant, trial: Trial, status: str, note: str) -> dict:
@@ -119,6 +131,12 @@ def _read_record(trial_dir: Path) -> dict:
         record = json.loads(record_file.read_text())
     except json.JSONDecodeError as error:
         raise HarnessError(f"{record_file} is not valid JSON: {error}") from error
+    source = record.get("source") if isinstance(record, dict) else None
+    missing = [key for key in RECORD_KEYS if not isinstance(record, dict) or key not in record]
+    if missing or not isinstance(source, dict) or not {"type", "path"} <= set(source):
+        raise HarnessError(
+            f"{record_file} is not a complete trial record (missing {', '.join(missing) or 'source fields'})"
+        )
     if record.get("status") == SKIPPED:
         raise HarnessError(f"{trial_dir} was skipped and has nothing to grade")
     return record
