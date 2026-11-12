@@ -51,8 +51,15 @@ def finished_run(tmp_path: Path) -> Path:
     (run_dir / "scripts").mkdir()
     (run_dir / "scripts" / "cluster.py").write_text(SCRIPT)
     (run_dir / "scripts" / "cluster.sh").write_text("#!/bin/bash\n#SBATCH --mem=8G\npython cluster.py\n")
-    (run_dir / "outputs").mkdir()
-    (run_dir / "outputs" / "out.csv").write_text("cell_type,n\nAstrocyte,4\n")
+    for directory in ("tables", "objects", "figures/06_final", "env/.venv/lib", "scripts/__pycache__"):
+        (run_dir / directory).mkdir(parents=True)
+    (run_dir / "tables" / "out.csv").write_text("cell_type,n\nAstrocyte,4\n")
+    (run_dir / "objects" / "final.h5ad").write_bytes(b"not read by the harness unless it is HDF5")
+    (run_dir / "figures" / "06_final" / "umap.png").write_bytes(b"png")
+    (run_dir / "env" / ".venv" / "lib" / "installed.py").write_text("")
+    (run_dir / "scripts" / "__pycache__" / "cluster.pyc").write_bytes(b"")
+    (run_dir / "report.html").write_text("<html></html>")
+    (run_dir / ".Rhistory").write_text("")
     (run_dir / "pyproject.toml").write_text('[project]\nname = "run"\ndependencies = ["scanpy==1.10"]\n')
     return run_dir
 
@@ -84,7 +91,13 @@ def test_session_log_case_resolves_to_evidence_without_launching_an_agent(tmp_pa
     [call] = seen["scripts"]["cluster.py"]["calls"]
     assert (call["call"], call["kwargs"]) == ("scanpy.pp.neighbors", {"n_neighbors": "N_NEIGHBORS"})
     assert seen["scripts"]["cluster.sh"]["sbatch"] == ["#SBATCH --mem=8G"]
-    assert seen["outputs"] == ["out.csv"]
+    assert seen["outputs"] == [
+        "figures/06_final/umap.png",
+        "objects/final.h5ad",
+        "pyproject.toml",
+        "report.html",
+        "tables/out.csv",
+    ]
 
 
 def test_session_log_source_may_be_one_transcript_file(tmp_path, no_subprocess):
@@ -100,8 +113,8 @@ def test_session_log_source_may_be_one_transcript_file(tmp_path, no_subprocess):
 
 def test_artifacts_case_resolves_with_no_log(tmp_path, no_subprocess):
     files = tmp_path / "files"
-    (files / "outputs" / "tables").mkdir(parents=True)
-    (files / "outputs" / "tables" / "composition.csv").write_text("cell_type,n\nAstrocyte,4\n")
+    (files / "tables").mkdir(parents=True)
+    (files / "tables" / "composition.csv").write_text("cell_type,n\nAstrocyte,4\n")
 
     status, trial = grade(tmp_path, {"type": "artifacts", "path": str(files)})
 
@@ -197,7 +210,7 @@ def test_strictest_guard_ruling_on_a_call_is_the_one_recorded(tmp_path):
 
 def test_unreadable_run_file_marks_the_trial_error_and_leaves_the_job_complete(tmp_path):
     run_dir = finished_run(tmp_path)
-    (run_dir / "outputs" / "broken.csv").write_bytes(b"dataset,n\n" + b'"' + b"x" * 200_000 + b'",1\n')
+    (run_dir / "tables" / "broken.csv").write_bytes(b"dataset,n\n" + b'"' + b"x" * 200_000 + b'",1\n')
 
     status, trial = grade(tmp_path, {"type": "session_log", "path": str(run_dir)})
 

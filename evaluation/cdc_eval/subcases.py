@@ -8,6 +8,8 @@ from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from pathlib import Path
 
+import h5py
+
 from cdc_eval.loader import SLUG
 from cdc_eval.model import Evidence
 
@@ -48,6 +50,31 @@ def _datasets(tables: dict[str, Path]) -> list[str]:
     return sorted({dataset for path in tables.values() for dataset, _ in _dataset_rows(path) if dataset})
 
 
+def _column_values(column: h5py.Group | h5py.Dataset) -> set[str]:
+    if isinstance(column, h5py.Dataset):
+        values = column.asstr()[:] if h5py.check_string_dtype(column.dtype) else column[:]
+        return {str(value) for value in values.tolist()}
+    categories = column["categories"].asstr()[:].tolist()
+    # A category can outlive its cells after filtering, so only the codes in use count.
+    return {str(categories[code]) for code in set(column["codes"][:].tolist()) if code >= 0}
+
+
+def _object_datasets(path: Path) -> set[str] | None:
+    """The datasets named in an AnnData file's `obs`, or None when it has no `dataset` column."""
+    try:
+        with h5py.File(path, "r") as handle:
+            column = handle.get(f"obs/{DATASET}")
+            return _column_values(column) if column is not None else None
+    except (OSError, KeyError):
+        # Not readable as AnnData: the file stays in the evidence for graders, unsplit.
+        return None
+
+
+def _objects_datasets(outputs: dict[str, Path]) -> list[set[str]]:
+    found = (_object_datasets(path) for path in outputs.values() if path.suffix == ".h5ad")
+    return [datasets for datasets in found if datasets is not None]
+
+
 def _has_ground_truth(directory: Path) -> bool:
     return directory.is_dir() and any(directory.iterdir())
 
@@ -72,16 +99,17 @@ def _write_subset(name: str, table: Path, dataset: str, directory: Path) -> Path
 
 
 def split_by_dataset(evidence: Evidence, case_dir: Path, trial_dir: Path) -> Split:
-    """One evidence record per scored dataset, or the whole run when no output table has a `dataset` column."""
+    """One evidence record per scored dataset, or the whole run when no table or `.h5ad` has a `dataset` column."""
     reference = case_dir / "reference"
     subcases_dir = trial_dir / "subcases"
     # A re-grade must not keep the tables of a dataset that has since lost its ground truth.
     shutil.rmtree(subcases_dir, ignore_errors=True)
     tables = _dataset_tables(evidence.outputs)
-    if not tables:
+    in_objects = _objects_datasets(evidence.outputs)
+    if not tables and not in_objects:
         whole = replace(evidence, reference=reference if _has_ground_truth(reference) else None)
         return Split((whole,))
-    datasets = _datasets(tables)
+    datasets = sorted(set(_datasets(tables)).union(*in_objects) - {""})
     scored = _scored(datasets, reference)
     evidences = []
     for dataset in scored:

@@ -109,7 +109,8 @@ class Evidence:
     tool_calls: tuple[ToolCall, ...] = ()
     scripts: dict[str, dict] = field(default_factory=dict)
     dependencies: tuple[str, ...] = ()
-    # Keyed by path below the run's outputs; in a subcase, a table points at its copy cut down to that dataset.
+    # Keyed by path below the run directory. In a subcase a table with a `dataset` column points at a copy cut
+    # down to that dataset; an `.h5ad` is too large to copy, so a grader subsets it by `subcase` itself.
     outputs: dict[str, Path] = field(default_factory=dict)
     tokens: dict[str, dict[str, int]] = field(default_factory=dict)
     cost_usd: float | None = None

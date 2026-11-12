@@ -1,6 +1,9 @@
 import json
 from pathlib import Path
 
+import h5py
+import pytest
+
 from cdc_eval.cli import main
 from tests.suite_fixtures import add_case, baseline, new_suite, read_json, read_scores, read_summary, run, trial_dir
 
@@ -10,7 +13,7 @@ import csv
 
 @register("rows")
 def rows(trial, evidence):
-    with evidence.outputs["composition.csv"].open(newline="") as handle:
+    with evidence.outputs["tables/composition.csv"].open(newline="") as handle:
         table = list(csv.DictReader(handle))
     expected = None
     if evidence.reference:
@@ -19,7 +22,7 @@ def rows(trial, evidence):
         "subcase": evidence.subcase,
         "datasets": sorted({row.get("dataset", "") for row in table}),
         "n_rows": len(table),
-        "notes": evidence.outputs["notes.txt"].read_text(),
+        "notes": evidence.outputs["tables/notes.txt"].read_text(),
         "reference": evidence.reference.name if evidence.reference else None,
     }
     return [ScoreItem(item="n_rows", value=1.0 if len(table) == expected else 0.0, rationale=json.dumps(seen))]
@@ -40,9 +43,9 @@ def combined_case(tmp_path: Path, references: dict[str, int | None], table: str 
     case = add_case(
         suite, "c1", [baseline(source={"type": "artifacts", "path": "combined"}, graders=["rows"])], COUNT_ROWS
     )
-    (case / "combined" / "outputs").mkdir(parents=True)
-    (case / "combined" / "outputs" / "composition.csv").write_text(table)
-    (case / "combined" / "outputs" / "notes.txt").write_text("shared")
+    (case / "combined" / "tables").mkdir(parents=True)
+    (case / "combined" / "tables" / "composition.csv").write_text(table)
+    (case / "combined" / "tables" / "notes.txt").write_text("shared")
     for dataset, n_rows in references.items():
         (case / "reference" / dataset).mkdir(parents=True)
         if n_rows is not None:
@@ -130,6 +133,46 @@ def test_score_regrades_a_trial_recorded_before_subcases_existed(tmp_path):
     assert main(["score", str(trial)]) == 0
 
     assert read_json(trial / "trial.json")["subcases"] == ["GSE1"]
+
+
+WHICH_OBJECT = """
+@register("object")
+def which_object(trial, evidence):
+    seen = {"subcase": evidence.subcase, "object": str(evidence.outputs["objects/combined.h5ad"])}
+    return [ScoreItem(item="object", value=1.0, rationale=json.dumps(seen))]
+"""
+
+
+def write_categorical(obs: h5py.Group) -> None:
+    column = obs.create_group("dataset")
+    column.create_dataset("categories", data=["GSE1", "GSE2", "GSE9"], dtype=h5py.string_dtype())
+    column.create_dataset("codes", data=[0, 0, 1], dtype="int8")
+
+
+def write_strings(obs: h5py.Group) -> None:
+    obs.create_dataset("dataset", data=["GSE1", "GSE1", "GSE2"], dtype=h5py.string_dtype())
+
+
+@pytest.mark.parametrize("write_column", [write_categorical, write_strings], ids=["categorical", "strings"])
+def test_combined_h5ad_is_split_by_its_obs_dataset_column_without_being_copied(tmp_path, write_column):
+    suite = new_suite(tmp_path)
+    source = {"type": "artifacts", "path": "combined"}
+    case = add_case(suite, "c1", [baseline(source=source, graders=["object"])], WHICH_OBJECT)
+    combined = case / "combined" / "objects" / "combined.h5ad"
+    combined.parent.mkdir(parents=True)
+    with h5py.File(combined, "w") as handle:
+        write_column(handle.create_group("obs"))
+    (case / "reference" / "GSE1").mkdir(parents=True)
+    (case / "reference" / "GSE1" / "truth.xlsx").write_bytes(b"opaque to the harness")
+    out = tmp_path / "out"
+
+    assert run(suite, out) == 0
+
+    trial = trial_dir(out, "c1", "baseline", 1)
+    record = read_json(trial / "trial.json")
+    assert (record["subcases"], record["unscored_datasets"]) == (["GSE1"], ["GSE2"])
+    [row] = read_scores(trial)
+    assert json.loads(row["rationale"]) == {"subcase": "GSE1", "object": str(combined.resolve())}
 
 
 def test_run_without_a_dataset_column_is_graded_whole_against_the_case_reference(tmp_path):

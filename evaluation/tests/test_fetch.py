@@ -108,7 +108,7 @@ def test_run_grades_fetched_files_with_no_helper_and_no_subprocess(tmp_path, mon
     out = tmp_path / "out"
 
     assert run(suite, out) == 0
-    assert seen_by_grader(trial_dir(out, "c1", "baseline", 1))["outputs"] == ["composition.csv"]
+    assert seen_by_grader(trial_dir(out, "c1", "baseline", 1))["outputs"] == ["outputs/composition.csv"]
 
 
 @pytest.mark.parametrize(

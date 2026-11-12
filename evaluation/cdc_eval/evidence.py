@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import sys
 import tomllib
 from collections.abc import Iterator
@@ -16,6 +17,9 @@ from datetime import datetime
 from pathlib import Path
 
 from cdc_eval.model import Evidence, HarnessError, Source, ToolCall
+
+# Top-level directories of a run that hold how it was made, not what it made.
+NOT_OUTPUTS = ("logs", "scripts", "env")
 
 
 def _dotted(node: ast.AST) -> str | None:
@@ -122,10 +126,20 @@ def _dependencies(project: Path) -> tuple[str, ...]:
     return tuple(d for d in declared if isinstance(d, str)) if isinstance(declared, list) else ()
 
 
+def _is_output_dir(name: str, top_level: bool) -> bool:
+    return not (name.startswith(".") or name == "__pycache__" or (top_level and name in NOT_OUTPUTS))
+
+
 def _outputs(root: Path) -> dict[str, Path]:
-    files = (p for p in sorted(root.rglob("*")) if p.is_file())
-    relative = ((p.relative_to(root), p) for p in files)
-    return {name.as_posix(): p for name, p in relative if not any(part.startswith(".") for part in name.parts)}
+    """Every file the run left, keyed by its path below the run directory."""
+    found = {}
+    for directory, subdirs, files in os.walk(root):
+        here = Path(directory)
+        # Pruned in place, so an environment of thousands of files is never walked.
+        subdirs[:] = sorted(d for d in subdirs if _is_output_dir(d, here == root))
+        for name in sorted(f for f in files if not f.startswith(".")):
+            found[(here / name).relative_to(root).as_posix()] = here / name
+    return found
 
 
 @dataclass
@@ -297,13 +311,6 @@ def _logs(source: Source, path: Path) -> list[Path]:
     return logs
 
 
-def _outputs_root(source: Source, path: Path) -> Path | None:
-    if (path / "outputs").is_dir():
-        return path / "outputs"
-    # Files alone have no layout to rely on; a run directory also holds logs and scripts, which are not outputs.
-    return path if source.type == "artifacts" and path.is_dir() else None
-
-
 def _scripts(path: Path) -> dict[str, dict]:
     found = {script.name: _script_evidence(script) for script in sorted((path / "scripts").glob("*"))}
     return {name: evidence for name, evidence in found.items() if evidence is not None}
@@ -333,7 +340,6 @@ def resolve(source: Source) -> Evidence:
     transcript = _Transcript()
     for log in logs:
         _read_log(log, transcript)
-    outputs_root = _outputs_root(source, path)
     return Evidence(
         source_type=source.type,
         path=path,
@@ -341,7 +347,7 @@ def resolve(source: Source) -> Evidence:
         tool_calls=_tool_calls(transcript),
         scripts=_scripts(path),
         dependencies=_dependencies(path / "pyproject.toml"),
-        outputs=_outputs(outputs_root) if outputs_root else {},
+        outputs=_outputs(path) if path.is_dir() else {},
         tokens=_tokens(transcript),
         wall_time_s=_wall_time(transcript.spans),
     )
