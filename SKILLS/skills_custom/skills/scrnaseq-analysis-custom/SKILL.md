@@ -7,8 +7,9 @@ description: >-
   flag-then-filter, light-touch log normalisation with cell-cycle regression, PCA to 50-100
   components with technical-artefact diagnostics, ONE kNN graph shared by Leiden clustering
   and PHATE visualisation, clustree-guided cluster merging, batch assessment with
-  integration only when needed, marker + CellTypist annotation (optional scANVI mapping to a
-  pathology-aware reference such as SEA-AD), and pseudobulk differential expression with a
+  integration only when needed, cell typing with the Allen Institute MapMyCells resource
+  whenever a matching taxonomy exists (e.g. SEA-AD MTG, Whole Human/Mouse Brain), backed by
+  markers and CellTypist (optional scANVI mapping to a pathology-aware reference), and pseudobulk differential expression with a
   metadata-aware design. Use for any request to load, QC, normalise, embed, cluster, annotate
   or run DE on single-cell or single-nucleus RNA-seq data (e.g. Alzheimer's disease brain
   datasets). Stops after differential expression; cross-dataset integration and differential
@@ -182,17 +183,36 @@ the first time on a new dataset.
 
 ### Step 7. Annotation, structure in gene space I (`scripts/07_annotate.py`) → `07_annotated.h5ad`
 
-- Do: marker-set scores (assets/markers_human_brain.csv or a user list) summarised per
-  cluster; CellTypist with established brain models (`Adult_Human_MTG` = SEA-AD/Allen MTG
-  taxonomy, `Adult_Human_PrefrontalCortex`, `Human_AdultAged_Hippocampus`;
-  `Mouse_Whole_Brain` for mouse) using **our** high-resolution Leiden clusters for majority
-  voting; optional scANVI/scArches mapping to a pathology-aware reference (SEA-AD) when a
-  reference model or h5ad is provided; consensus table per cluster.
-- Inspect: `tables/07_annotate/cluster_consensus.csv`, marker dotplot/heatmap, CellTypist
-  confidence, crosstab cluster × label.
+- **Primary cell typing: MapMyCells, whenever possible.** Map cells to an Allen Institute
+  taxonomy with MapMyCells (Allen Brain Cell Atlas; web app at
+  https://knowledge.brain-map.org/mapmycells or the `cell_type_mapper` Python package for
+  local/HPC runs). Pick the taxonomy that matches species and tissue: SEA-AD / Human MTG
+  (10x) for human cortex and AD cohorts, Whole Human Brain (Siletti et al.) for other human
+  regions, Whole Mouse Brain (Yao et al., CCN20230722) for mouse. Prefer hierarchical
+  mapping (class → subclass → supertype/cluster). Input is `layers["counts"]` (raw integer
+  counts) written to an h5ad with cells × genes and Ensembl IDs (or the gene-symbol option
+  the taxonomy supports); keep only cells that passed QC. Store the per-level assignments,
+  bootstrapping probability and correlation in `obs` (e.g. `mmc_class`, `mmc_subclass`,
+  `mmc_supertype`, `mmc_<level>_bootstrap_prob`) and the full CSV/JSON output under
+  `tables/07_annotate/mapmycells/`. Record taxonomy, algorithm and version in
+  `adata.uns["pipeline"]["07_annotate"]`.
+- **Fall back / support** when no suitable MapMyCells taxonomy exists (other tissues or
+  species, organoids, strong disease states absent from the reference), or to corroborate
+  it: marker-set scores (assets/markers_human_brain.csv or a user list) summarised per
+  cluster; CellTypist with established brain models (`Adult_Human_MTG`,
+  `Adult_Human_PrefrontalCortex`, `Human_AdultAged_Hippocampus`; `Mouse_Whole_Brain` for
+  mouse) using **our** high-resolution Leiden clusters for majority voting; optional
+  scANVI/scArches mapping to a pathology-aware reference (SEA-AD) when a reference model or
+  h5ad is provided. Build a consensus table per cluster (MapMyCells majority label and
+  fraction, marker evidence, CellTypist label).
+- Inspect: `tables/07_annotate/cluster_consensus.csv`, MapMyCells bootstrap probabilities per
+  level and cluster (low values flag cells/clusters outside the reference), crosstab
+  cluster × MapMyCells label, marker dotplot/heatmap, CellTypist confidence.
 - Decide: curated `cluster_labels` (class → subclass/type → state) written back into
-  `config.yaml` and applied to `obs["cell_type"]`. Markers are the final arbiter; classifiers
-  are support.
+  `config.yaml` and applied to `obs["cell_type"]`. Default to the MapMyCells label at the
+  deepest level with confident, cluster-consistent assignment; markers remain the final
+  arbiter when they disagree, and any override must be documented. If MapMyCells was not
+  used, say why in the report.
 - Details: [references/07_annotation.md](references/07_annotation.md).
 
 ### Step 8. Differential expression, structure in gene space II (`scripts/08_de.py`) → tables
@@ -238,7 +258,8 @@ deviation. `sc` = whole-cell scRNA-seq, `sn` = single-nucleus.
 At the end (or when stopping early) write `outdir/REPORT.md` with: datasets and samples;
 thresholds used per sample and cells removed; normalisation and regression choices; PCA
 diagnostics verdict; graph parameters; resolution ladder and merge decisions; integration
-verdict (and why); annotation table with evidence; DE design, contrasts and DEG counts;
+verdict (and why); MapMyCells taxonomy/algorithm/version (or why it was not used);
+annotation table with evidence; DE design, contrasts and DEG counts;
 open questions. Keep it factual and short; link figures and tables.
 
 ## 7. Pitfalls specific to this workflow
@@ -259,7 +280,13 @@ open questions. Keep it factual and short; link figures and tables.
 - **Gene identifiers.** Harmonise to one symbol set (and keep Ensembl IDs) before
   concatenating datasets; mouse data need `mt-`/`Rp[sl]` prefixes and title-case gene sets.
 - **Cross-dataset consistency.** Use the same `target_sum`, gene filters and marker sets for
-  every dataset so the future comparison is not confounded by preprocessing.
+  every dataset so the future comparison is not confounded by preprocessing. Map every
+  dataset to the **same** MapMyCells taxonomy and version so labels are directly comparable.
+- **MapMyCells inputs.** Give it raw counts, not `lognorm` or scaled values, and check gene
+  identifier overlap with the taxonomy before trusting results (low overlap → poor mapping).
+  A reference label is a nearest match, not proof: disease-associated or novel states absent
+  from the taxonomy are forced onto the closest type, so check bootstrap probabilities and
+  markers.
 
 ## 8. Files in this skill
 
@@ -282,8 +309,12 @@ The scanpy-only paths (loading h5ad/csv, QC rules, sex check, normalisation, HVG
 scoring, regression/scaling, PCA diagnostics, kNN graph, UMAP, Leiden ladder, stability,
 markers, dendrogram, marker-set scoring, consensus table, Wilcoxon markers) were exercised on
 a synthetic three-sample dataset. Paths that need optional packages (PHATE from the graph,
-pyclustree, Scrublet's automatic threshold, CellTypist, scANVI mapping, Harmony/scVI,
+pyclustree, Scrublet's automatic threshold, MapMyCells/`cell_type_mapper`, CellTypist,
+scANVI mapping, Harmony/scVI,
 scib-metrics, decoupler + PyDESeq2) follow the current documentation of those packages but
 were not executed; they fail soft with a logged message (DE on conditions fails hard, by
-design, if decoupler/PyDESeq2 are missing). Run the first dataset step by step and read the
-logs.
+design, if decoupler/PyDESeq2 are missing). The MapMyCells wrapper in `07_annotate.py`
+(query export with Ensembl IDs, CLI call, CSV parsing into `obs["mmc_<level>"]`, consensus
+and auto labels) was tested against a stub CLI that writes the documented output format;
+the real `cell_type_mapper` and the Allen reference files have not been run. Run the first
+dataset step by step and read the logs.

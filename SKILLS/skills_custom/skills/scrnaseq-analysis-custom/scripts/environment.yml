@@ -26,7 +26,8 @@ dependencies:
       - phate>=1.0.11         # PHATE (graphtools, s_gd2)
       - pyclustree            # clustree for scanpy
       - harmonypy             # Harmony
-      - celltypist>=1.6       # classifier-based annotation
+      - "cell_type_mapper @ git+https://github.com/AllenInstitute/cell_type_mapper"  # MapMyCells, primary cell typing (python >=3.10,<3.14; not on PyPI — pin a release tag, e.g. @v1.7.5, for reproducibility)
+      - celltypist>=1.6       # classifier-based annotation (support / fallback)
       - decoupler>=2.0        # pseudobulk + filtering (2.x API: dc.pp.pseudobulk)
       - pydeseq2>=0.5         # DESeq2 in Python
       - scib-metrics          # integration benchmarking

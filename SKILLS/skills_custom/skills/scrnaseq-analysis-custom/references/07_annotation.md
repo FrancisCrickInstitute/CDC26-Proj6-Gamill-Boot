@@ -1,7 +1,84 @@
 # Step 7: cell-type annotation, structure in the gene space I
 
-Principle (thesis): annotations are **retrospective** and hierarchical. Markers decide;
-classifiers and reference mapping support; the clustree and condition behaviour corroborate.
+Principle (thesis): annotations are **retrospective** and hierarchical. Cell typing is done
+with **Allen MapMyCells whenever a matching taxonomy exists**; markers remain the final arbiter
+and are checked against every MapMyCells call; CellTypist and scANVI are support or fallback;
+the clustree and condition behaviour corroborate.
+
+## MapMyCells (primary cell typing, whenever possible)
+
+MapMyCells (Allen Institute, Allen Brain Cell Atlas) maps each cell to a curated taxonomy by
+correlating its marker-gene expression with the taxonomy's per-cluster averages, level by level
+(hierarchical: class → subclass → supertype → cluster), with bootstrapping over marker genes to
+give a per-level probability. No training is needed, and labels are directly comparable with
+SEA-AD, the Allen atlases and any other dataset mapped to the same taxonomy version.
+
+Ways to run it:
+
+- **Web app:** https://knowledge.brain-map.org/mapmycells (upload an h5ad; fine for a quick look
+  or small data). Not suitable for controlled-access or identifiable data.
+- **Locally / on HPC (default in this skill):** the `cell_type_mapper` package
+  (github.com/AllenInstitute/cell_type_mapper; install from git, see `scripts/environment.yml`).
+  `scripts/07_annotate.py` calls its CLI when `annotation.mapmycells.enabled: true`.
+
+Choosing the taxonomy (reference files live in `s3://allen-brain-cell-atlas/mapmycells/`,
+also retrievable with `abc_atlas_access`; keep them on shared storage and record the version):
+
+| Data | Taxonomy | Folder | Files | Mode |
+|---|---|---|---|---|
+| Human cortex, AD cohorts | SEA-AD MTG | `SEAAD/20240831/` | `precomputed_stats.20231120.sea_ad.MTG.h5` | `on_the_fly` |
+| Other human brain regions | Whole Human Brain (Siletti et al. 2023) | `WHB-10Xv3/20240831/` | `precomputed_stats.siletti.training.h5`, `query_markers.n10.20240221800.json` | `specified_markers` |
+| Mouse brain / AD models | Whole Mouse Brain (Yao et al. 2023, CCN20230722) | `WMB-10X/20240831/` | `precomputed_stats_ABC_revision_230821.h5`, `mouse_markers_230821.json` | `specified_markers` |
+
+Check the Allen documentation for newer releases before starting a project, then keep one
+version for every dataset in that project.
+
+Equivalent CLI call (what the script runs, for reference):
+
+```bash
+python -m cell_type_mapper.cli.from_specified_markers \
+  --query_path query.h5ad \
+  --extended_result_path mapping.json --csv_result_path mapping.csv \
+  --precomputed_stats.path precomputed_stats_ABC_revision_230821.h5 \
+  --query_markers.serialized_lookup mouse_markers_230821.json \
+  --drop_level CCN20230722_SUPT --cloud_safe False \
+  --type_assignment.normalization raw --type_assignment.n_processors 4
+# SEA-AD (no marker lookup shipped): cell_type_mapper.cli.map_to_on_the_fly_markers
+#   --precomputed_stats.path precomputed_stats.20231120.sea_ad.MTG.h5
+#   --query_markers.n_per_utility 15 --reference_markers.log2_fold_min_th 0.5
+```
+
+Input rules:
+
+- `X` = **raw integer counts** (from `layers["counts"]`) with `normalization raw`; never
+  `lognorm` or scaled values. QC-passed cells only.
+- `var` index = **Ensembl IDs** without version suffix (the script uses
+  `var["ensembl_id"]` from Step 1). Log how many genes survive. If many query genes lack
+  IDs, `python -m cell_type_mapper.cli.validate_h5ad` can convert symbols.
+- Mouse data → mouse taxonomy; human → human. Do not map across species.
+
+Outputs (script): `obs["mmc_<level>"]` and `obs["mmc_<level>_prob"]` per taxonomy level
+(e.g. `mmc_class`, `mmc_subclass`, `mmc_supertype`; the level names come from the CSV header),
+crosstabs cluster × level, and `tables/07_annotate/mapmycells/mapping.{csv,json,log}`. The JSON
+also holds runner-up assignments and the marker genes used per node, which are useful when a
+cluster sits between two types.
+
+Reading the results:
+
+- Summarise per cluster: majority label and agreement fraction, mean bootstrap probability
+  (in `cluster_consensus.csv`). A well-defined cluster has one dominant label at class and
+  subclass level with high probability.
+- Low probability (< 0.5) or a cluster split across labels at a level means: a state outside
+  the reference (e.g. disease-associated glia, organoid progenitors), doublets/ambient RNA, or
+  too few shared marker genes. Go to the markers before accepting a deeper label.
+- MapMyCells always returns the nearest type. Use the deepest level that is confident and
+  consistent within the cluster, and stop there (often subclass for snRNA-seq).
+- Cell states (DAM-like microglia, reactive astrocytes) are usually not taxonomy types; label
+  them in `cell_state` from markers.
+
+When MapMyCells is **not** possible (no matching taxonomy: non-brain tissue, other species,
+organoids without a fitting atlas), set `annotation.mapmycells.enabled: false`, rely on
+markers + CellTypist (+ scANVI) and record the reason in `REPORT.md`.
 
 ## Hierarchy to fill
 
@@ -50,17 +127,24 @@ q.train(max_epochs=100, plan_kwargs={"weight_decay": 0.0})       # keeps referen
 query.obs["seaad_pred"] = q.predict(); query.obsm["X_scANVI"] = q.get_latent_representation()
 ```
 
-GPU strongly recommended; the CELLxGENE h5ad keeps raw counts in `.raw.X`. Alternative
-without training: Allen MapMyCells (web, hierarchical mapping to the SEA-AD taxonomy).
-Mapping is support for the same hierarchy, not a replacement for marker review.
+GPU strongly recommended; the CELLxGENE h5ad keeps raw counts in `.raw.X`. For SEA-AD
+labels without training, MapMyCells (above) is the default; use scANVI when you also need a
+shared latent space or the SEA-AD pathology-aware context. Mapping is support for the same
+hierarchy, not a replacement for marker review.
 
 ## Consensus and curation
 
-`tables/07_annotate/cluster_consensus.csv` lists per cluster: size, top marker set and
+`tables/07_annotate/cluster_consensus.csv` lists per cluster: size, MapMyCells majority
+label, agreement fraction and mean bootstrap probability per taxonomy level, top marker set and
 margin, CellTypist majority label(s) and agreement fraction, mean confidence, mean
 `doublet_score`, mean `n_genes`, `pct_counts_mt`. Decide labels, write them to
 `annotation.cluster_labels` in `config.yaml`, re-run the script to apply them
 (`obs["cell_class"]`, `obs["cell_type"]`, `obs["cell_state"]`).
 
-Red flags: a cluster whose CellTypist labels split evenly across lineages; marker margin near
+Before curation, `obs["cell_type"]` falls back to `cell_type_auto`: the MapMyCells
+majority label per cluster at `annotation.mapmycells.auto_label_level` (default `subclass`),
+or the CellTypist majority label if MapMyCells did not run.
+
+Red flags: MapMyCells and markers disagree at class level; low MapMyCells probability across
+a whole cluster; a cluster whose MapMyCells or CellTypist labels split evenly across lineages; marker margin near
 zero; neuronal label with glial `n_genes`; labels unique to one sample.

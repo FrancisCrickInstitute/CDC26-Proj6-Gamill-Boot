@@ -88,6 +88,25 @@ integration:
 
 annotation:
   marker_table: assets/markers_human_brain.csv
+  mapmycells:                                # PRIMARY cell typing (Allen MapMyCells / cell_type_mapper); see references/07_annotation.md
+    enabled: true                            # set false only when no matching taxonomy exists, and say why in REPORT.md
+    mode: on_the_fly                         # specified_markers (WMB, WHB: needs marker_lookup) | on_the_fly (SEA-AD MTG: stats file only)
+    # Files: s3://allen-brain-cell-atlas/mapmycells/<taxonomy>/20240831/ (or abc_atlas_access); download once, keep on shared storage
+    #   SEA-AD MTG (human cortex, AD):  SEAAD/       precomputed_stats.20231120.sea_ad.MTG.h5                      mode on_the_fly
+    #   Whole Human Brain (Siletti):     WHB-10Xv3/   precomputed_stats.siletti.training.h5 + query_markers.n10.20240221800.json
+    #   Whole Mouse Brain (CCN20230722): WMB-10X/     precomputed_stats_ABC_revision_230821.h5 + mouse_markers_230821.json
+    precomputed_stats: null                  # path to the taxonomy's precomputed_stats .h5
+    marker_lookup: null                      # path to the marker lookup .json (mode specified_markers only)
+    drop_level: null                         # e.g. CCN20230722_SUPT for WMB, per the Allen examples
+    gene_id_column: ensembl_id               # var column holding Ensembl IDs (written by 01_load.py); null -> var_names
+    bootstrap_iteration: 100
+    bootstrap_factor: 0.9                    # Allen WHB example uses 0.5
+    n_processors: 4
+    min_prob: 0.5                            # report fraction of cells below this bootstrap probability per level
+    auto_label_level: subclass               # MapMyCells level used for obs['cell_type_auto'] before curation
+    python: null                             # interpreter with cell_type_mapper installed; null -> current env
+    extra_args: [--query_markers.n_per_utility, 15, --reference_markers.log2_fold_min_th, 0.5]  # on_the_fly defaults (Allen SEA-AD example)
+    # extra_args for specified_markers (Allen WMB example): [--cloud_safe, "False"]
   celltypist:
     models: [Adult_Human_MTG.pkl]            # see references/07_annotation.md for the model table
     over_clustering: leiden_r1.5             # our own high-resolution clusters for majority voting
