@@ -52,7 +52,6 @@ def parse_rubric(text: str) -> list[dict]:
                 "weight": float(cells[-2]),
                 "source": cells[-1],
                 "branch": "(branch)" in cells[1] + cells[2],
-                "upstream": "[upstream]" in cells[2],
             }
         )
     if not rows:
@@ -77,25 +76,32 @@ def paper_marking(rows: list[dict], pass_points: float = PASS_POINTS) -> Marking
     return Marking(tuple(rows), points)
 
 
+def _question(header: list[str], line: str, weight: float) -> dict:
+    cells = _cells(line)
+    if len(cells) != len(header):
+        raise ValueError(f"question row has {len(cells)} cells, expected {len(header)}: {line[:80]}")
+    named = dict(zip(header, cells, strict=True))
+    return {
+        "id": named["id"],
+        "question": named["question"],
+        "pass_when": named.get("pass when", ""),
+        "weight": float(named["weight"]) if named.get("weight") else weight,
+    }
+
+
 def parse_questions(body: str, weight: float) -> list[dict]:
-    """Rows of a `| id | Question | Pass when | Weight |` table, or the whole body as question Q1."""
+    """Rows of a `| id | Question | Pass when | Weight |` table, or the whole body as question Q1.
+
+    Only a table headed `id | Question` is read as questions; any other table is part of a single question.
+    """
     lines = [line for line in body.splitlines() if line.lstrip().startswith("|")]
-    if not lines:
-        return [{"id": "Q1", "question": body.strip(), "pass_when": "", "weight": weight}] if body.strip() else []
-    header = [c.lower() for c in _cells(lines[0])]
+    header = [c.lower() for c in _cells(lines[0])] if lines else []
     if header[:2] != ["id", "question"]:
-        raise ValueError("a question table starts with the columns id | Question")
-    rows = []
-    for line in lines[2:]:
-        cells = dict(zip(header, _cells(line), strict=False))
-        rows.append(
-            {
-                "id": cells["id"],
-                "question": cells["question"],
-                "pass_when": cells.get("pass when", ""),
-                "weight": float(cells["weight"]) if cells.get("weight") else weight,
-            }
-        )
+        return [{"id": "Q1", "question": body.strip(), "pass_when": "", "weight": weight}] if body.strip() else []
+    rows = [_question(header, line, weight) for line in lines[2:]]
+    ids = [r["id"] for r in rows]
+    if len(set(ids)) < len(ids):
+        raise ValueError("question ids must be unique")
     return rows
 
 
@@ -113,7 +119,7 @@ def read_answer(text: str) -> object:
 
 def _row_problems(answer_row: dict, marking: Marking) -> list[str]:
     row_id, verdict = answer_row.get("id"), answer_row.get("verdict")
-    if verdict not in marking.points:
+    if not isinstance(verdict, str) or verdict not in marking.points:
         return [f"{row_id}: verdict {verdict!r} is not one of {', '.join(marking.points)}"]
     problems = []
     if not str(answer_row.get("rationale") or "").strip():
@@ -123,20 +129,31 @@ def _row_problems(answer_row: dict, marking: Marking) -> list[str]:
     return problems
 
 
+def _answer_rows(answer: object) -> list[dict] | None:
+    """The answer's rows, or None unless it is an object whose rows are objects with a string id."""
+    if not isinstance(answer, dict) or not isinstance(answer.get("rows"), list):
+        return None
+    rows = answer["rows"]
+    if not all(isinstance(r, dict) and isinstance(r.get("id"), str) for r in rows):
+        return None
+    return rows
+
+
+def _coverage_problems(wanted: list[str], given: list[str]) -> list[str]:
+    problems = [f"{i}: not a row to mark" for i in given if i not in wanted]
+    problems += [f"{i}: marked more than once" for i in sorted({i for i in given if given.count(i) > 1})]
+    return problems + [f"{i}: no verdict" for i in wanted if i not in given]
+
+
 def validate(answer: object, marking: Marking) -> list[str]:
     """Problems that make a judge's answer unusable; an empty list means every row is marked once, with cause."""
-    if not isinstance(answer, dict) or not isinstance(answer.get("rows"), list):
-        return ['the answer must be an object with a "rows" list']
-    rows = [r for r in answer["rows"] if isinstance(r, dict)]
-    if len(rows) < len(answer["rows"]):
-        return ["each entry of rows must be an object"]
+    rows = _answer_rows(answer)
+    if rows is None:
+        return ['the answer must be an object with a "rows" list of objects, each with a string "id"']
     wanted = [r["id"] for r in marking.rows]
-    given = [r.get("id") for r in rows]
-    problems = [f"{i}: not a row to mark" for i in given if i not in wanted]
-    problems += [f"{i}: marked more than once" for i in sorted({i for i in given if given.count(i) > 1}, key=str)]
-    problems += [f"{i}: no verdict" for i in wanted if i not in given]
+    problems = _coverage_problems(wanted, [r["id"] for r in rows])
     for answer_row in rows:
-        if answer_row.get("id") in wanted:
+        if answer_row["id"] in wanted:
             problems += _row_problems(answer_row, marking)
     return problems
 

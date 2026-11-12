@@ -106,6 +106,9 @@ def load_case_graders(case_id: str, case_dir: Path, suite_dir: Path) -> None:
         for path in sorted(graders_dir.glob("*.py")):
             _import_module(f"cdc_eval_case_{case_id}_{path.stem}", path)
         for path in sorted(graders_dir.glob("*.md")):
+            # Notes beside the graders are allowed; a variant naming a file that is not a grader still fails lookup.
+            if not path.read_text().startswith("---\n"):
+                continue
             spec = _read_spec(path, case_id, case_dir, suite_dir)
             build = _types.get(case_id, spec.fields["type"])
             register(spec.name)(build(spec))
@@ -114,9 +117,9 @@ def load_case_graders(case_id: str, case_dir: Path, suite_dir: Path) -> None:
 def _read_spec(path: Path, case_id: str, case_dir: Path, suite_dir: Path) -> GraderSpec:
     text = path.read_text()
     where = f"{case_id}/graders/{path.name}"
-    head, sep, body = text.removeprefix("---\n").partition("\n---\n")
-    if not text.startswith("---\n") or not sep:
-        raise HarnessError(f"{where}: a grader file starts with front-matter between '---' lines")
+    head, sep, body = (text.removeprefix("---\n") + "\n").partition("\n---\n")
+    if not sep:
+        raise HarnessError(f"{where}: front-matter has no closing '---' line")
     try:
         fields = yaml.safe_load(head)
     except yaml.YAMLError as error:

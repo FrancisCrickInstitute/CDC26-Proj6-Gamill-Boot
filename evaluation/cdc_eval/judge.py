@@ -11,6 +11,12 @@ from typing import Protocol
 from cdc_eval.model import Evidence, HarnessError, ToolCall
 
 INPUT_LIMIT = 2000
+# Inputs are cut to this when the packet would otherwise pass PACKET_LIMIT.
+SHORT_INPUT_LIMIT = 200
+OUTPUT_LIMIT = 4000
+# About 100k tokens, leaving the judge room for the rubric and its answer.
+PACKET_LIMIT = 400_000
+TEXT_OUTPUTS = {".csv", ".tsv", ".txt", ".md", ".json"}
 JUDGE_TIMEOUT_S = 900
 
 
@@ -56,7 +62,7 @@ def current_judge() -> Judge:
 
 @contextmanager
 def using_judge(judge: Judge) -> Iterator[None]:
-    """Grade with `judge` instead of `claude -p` until the block ends; tests pass a fake here."""
+    """Grade with `judge` instead of `claude -p` until the block ends."""
     global _judge
     previous, _judge = _judge, judge
     try:
@@ -65,30 +71,52 @@ def using_judge(judge: Judge) -> Iterator[None]:
         _judge = previous
 
 
-def _call_line(call: ToolCall) -> str:
+def _clip(text: str, limit: int) -> str:
+    return text if len(text) <= limit else text[:limit] + f" ... [{len(text) - limit} characters cut]"
+
+
+def _call_line(call: ToolCall, limit: int) -> str:
     flags = [name for name, on in (("error", call.error), ("refused", call.refused)) if on]
     if call.guard_decision:
         flags.append(f"guard {call.guard_decision}: {call.guard_reason}".rstrip(": "))
-    text = json.dumps(call.input, ensure_ascii=False)
-    if len(text) > INPUT_LIMIT:
-        text = text[:INPUT_LIMIT] + f" ... [{len(text) - INPUT_LIMIT} characters cut]"
+    text = _clip(json.dumps(call.input, ensure_ascii=False), limit)
     suffix = f" ({'; '.join(flags)})" if flags else ""
     return f"- call {call.index}: {call.tool}{suffix}\n  {text}"
 
 
-def evidence_packet(evidence: Evidence) -> str:
-    """The run as text: prompts, every tool call by index, scripts, outputs and dependencies."""
+def _output_lines(evidence: Evidence) -> list[str]:
+    lines = []
+    for name, path in sorted(evidence.outputs.items()):
+        lines.append(f"### {name}")
+        if path.suffix in TEXT_OUTPUTS:
+            numbered = (f"{n}: {line}" for n, line in enumerate(path.read_text(errors="replace").splitlines(), 1))
+            lines.append(_clip("\n".join(numbered), OUTPUT_LIMIT))
+    return lines
+
+
+def _packet(evidence: Evidence, input_limit: int) -> str:
     parts = [f"Source: {evidence.source_type}" + (f", subcase {evidence.subcase}" if evidence.subcase else "")]
     if evidence.prompts:
         parts.append("## Prompts\n\n" + "\n\n".join(evidence.prompts))
     if evidence.tool_calls:
-        parts.append(
-            "## Tool calls (cite as session:call <index>)\n\n" + "\n".join(map(_call_line, evidence.tool_calls))
-        )
+        calls = "\n".join(_call_line(call, input_limit) for call in evidence.tool_calls)
+        parts.append("## Tool calls (cite as session:call <index>)\n\n" + calls)
     if evidence.scripts:
         parts.append("## Scripts (imports, library calls and constants)\n\n" + json.dumps(evidence.scripts, indent=1))
     if evidence.outputs:
-        parts.append("## Output files\n\n" + "\n".join(f"- {name}" for name in sorted(evidence.outputs)))
+        parts.append("## Output files (cite as <file>:<line>)\n\n" + "\n\n".join(_output_lines(evidence)))
     if evidence.dependencies:
         parts.append("## Dependencies\n\n" + ", ".join(evidence.dependencies))
     return "\n\n".join(parts)
+
+
+def evidence_packet(evidence: Evidence) -> str:
+    """The run as text: prompts, every tool call by index, scripts, outputs and dependencies.
+
+    Tool inputs are cut shorter on a long run; a run too long even then is an error, not a silent cut.
+    """
+    for limit in (INPUT_LIMIT, SHORT_INPUT_LIMIT):
+        packet = _packet(evidence, limit)
+        if len(packet) <= PACKET_LIMIT:
+            return packet
+    raise ValueError(f"the evidence packet is {len(packet)} characters, over the judge's limit of {PACKET_LIMIT}")

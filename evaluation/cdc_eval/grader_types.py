@@ -27,6 +27,7 @@ from cdc_eval.rubric import (
 
 REGEX_FLAGS = {"i": re.IGNORECASE, "m": re.MULTILINE, "s": re.DOTALL}
 DELIMITERS = {".csv": ",", ".tsv": "\t"}
+MISSING = {"", "na", "nan", "null", "none"}
 EVIDENCE_LIMIT = 20
 
 PAPER_VERDICTS = """\
@@ -69,11 +70,24 @@ Problems:
 Answer again, marking every row."""
 
 
-def _number(spec: GraderSpec, key: str, default: float | None) -> float | None:
-    value = spec.fields.get(key, default)
-    if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float))):
-        raise HarnessError(f"{spec.where}: {key} must be a number")
-    return value
+def _is_number(value: object) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def _number(spec: GraderSpec, key: str, default: float, low: float = 0.0, high: float = math.inf) -> float:
+    value = spec.fields.get(key)
+    if value is None:
+        return default
+    if not _is_number(value) or not low <= value <= high:
+        raise HarnessError(f"{spec.where}: {key} must be a number from {low:g} to {high:g}")
+    return float(value)
+
+
+def _model(spec: GraderSpec) -> str | None:
+    model = spec.fields.get("model")
+    if model is not None and not isinstance(model, str):
+        raise HarnessError(f"{spec.where}: model must be a model name")
+    return model
 
 
 def _ask(prompt: str, marking: Marking, model: str | None) -> list[ScoreItem]:
@@ -116,41 +130,56 @@ def _prompt(title: str, table: str, verdicts: str, notes: str, evidence: Evidenc
     return "\n\n".join(sections)
 
 
+def _rubric(spec: GraderSpec, path: Path, kinds: list[str] | None) -> tuple[list[dict], str]:
+    """The rubric's rows of the selected kinds, and its notes; a selection with no rows is a fault of the case."""
+    text = path.read_text()
+    try:
+        rows = parse_rubric(text)
+    except ValueError as error:
+        raise HarnessError(f"{spec.where}: rubric {path}: {error}") from error
+    selected = [r for r in rows if kinds is None or r["kind"] in kinds]
+    if not selected:
+        found = ", ".join(sorted({r["kind"] for r in rows}))
+        raise HarnessError(f"{spec.where}: rubric {path} has no rows of kinds {kinds}; it has {found}")
+    return selected, rubric_notes(text)
+
+
 def _paper_grader(spec: GraderSpec) -> Grader:
     kinds = spec.fields.get("kinds")
     if kinds is not None and (not isinstance(kinds, list) or not all(isinstance(k, str) for k in kinds)):
         raise HarnessError(f"{spec.where}: kinds must be a list of rubric kinds")
-    fixed = spec.path(spec.fields["rubric"]) if spec.fields.get("rubric") else None
-    pass_points = _number(spec, "pass_points", PASS_POINTS)
-    model = spec.fields.get("model")
+    # A rubric the grader names is read once, so a malformed one fails the load rather than every trial.
+    fixed = _rubric(spec, spec.path(spec.fields["rubric"]), kinds) if spec.fields.get("rubric") else None
+    marking_points = _number(spec, "pass_points", PASS_POINTS, high=1.0)
+    model = _model(spec)
     columns = [("id", "id"), ("Kind", "kind"), ("Item", "item"), ("Expected", "expected"), ("Tolerance", "tolerance")]
 
     def grade(trial: Trial, evidence: Evidence) -> list[ScoreItem]:
-        path = fixed or trial.rubric
-        if path is None:
+        if fixed is None and trial.rubric is None:
             raise HarnessError(f"{spec.where}: neither the grader nor the variant names a rubric")
-        text = Path(path).read_text()
-        rows = [r for r in parse_rubric(text) if kinds is None or r["kind"] in kinds]
-        notes = "\n\n".join(n for n in (rubric_notes(text), spec.body.strip()) if n)
+        rows, rubric_text_notes = fixed or _rubric(spec, Path(str(trial.rubric)), kinds)
+        notes = "\n\n".join(n for n in (rubric_text_notes, spec.body.strip()) if n)
         prompt = _prompt("Mark each rubric row", _table(rows, columns), PAPER_VERDICTS, notes, evidence)
-        return _ask(prompt, paper_marking(rows, PASS_POINTS if pass_points is None else pass_points), model)
+        return _ask(prompt, paper_marking(rows, marking_points), model)
 
     return grade
 
 
 def _question_grader(spec: GraderSpec) -> Grader:
     try:
-        rows = parse_questions(spec.body, _number(spec, "weight", 1.0) or 0.0)
+        rows = parse_questions(spec.body, _number(spec, "weight", 1.0))
     except ValueError as error:
         raise HarnessError(f"{spec.where}: {error}") from error
     if not rows:
         raise HarnessError(f"{spec.where}: an llm grader needs a rubric, kinds, or a question in its body")
     marking = question_marking(rows)
     columns = [("id", "id"), ("Question", "question"), ("Pass when", "pass_when")]
-    model = spec.fields.get("model")
+    model = _model(spec)
+    # With a single question the body is the question; around a question table it is guidance for the judge.
+    notes = rubric_notes(spec.body) if len(rows) > 1 or rows[0]["question"] != spec.body.strip() else ""
 
     def grade(trial: Trial, evidence: Evidence) -> list[ScoreItem]:
-        prompt = _prompt("Answer each question", _table(rows, columns), QUESTION_VERDICTS, "", evidence)
+        prompt = _prompt("Answer each question", _table(rows, columns), QUESTION_VERDICTS, notes, evidence)
         return _ask(prompt, marking, model)
 
     return grade
@@ -159,9 +188,11 @@ def _question_grader(spec: GraderSpec) -> Grader:
 @grader_type("llm")
 def llm(spec: GraderSpec) -> Grader:
     """Rows of a per-paper rubric (`rubric` or `kinds` set, else the variant's rubric) or a question rubric."""
-    spec.check_fields({"rubric", "kinds", "pass_points", "model", "weight", "focus"})
     if "rubric" in spec.fields or "kinds" in spec.fields:
+        # Each row carries its own weight, so a grader-level weight would have nothing to apply to.
+        spec.check_fields({"rubric", "kinds", "pass_points", "model"})
         return _paper_grader(spec)
+    spec.check_fields({"model", "weight"})
     return _question_grader(spec)
 
 
@@ -182,25 +213,33 @@ def _pattern(spec: GraderSpec) -> re.Pattern[str] | None:
         raise HarnessError(f"{spec.where}: input_match is not a valid regex: {error}") from error
 
 
+def _matches(pattern: re.Pattern[str], tool_input: dict) -> bool:
+    """Search the input as JSON, the form nemo-guardrails patterns are written for, then each string value raw."""
+    if pattern.search(json.dumps(tool_input, ensure_ascii=False)):
+        return True
+    return any(isinstance(v, str) and pattern.search(v) for v in tool_input.values())
+
+
 @grader_type("tool_used")
 def tool_used(spec: GraderSpec) -> Grader:
     """Pass when the number of matching tool calls is within `min` and `max`."""
     spec.check_fields({"tool", "input_match", "flags", "min", "max", "weight"})
     tool = spec.fields.get("tool")
+    if tool is not None and not isinstance(tool, str):
+        raise HarnessError(f"{spec.where}: tool must be one tool name")
     pattern = _pattern(spec)
-    low = _number(spec, "min", 0 if "max" in spec.fields else 1) or 0
-    high = _number(spec, "max", None)
+    low = _number(spec, "min", 0 if "max" in spec.fields else 1)
+    high = _number(spec, "max", math.inf)
     weight = _number(spec, "weight", 1.0)
-    needs = f"at least {low:g}" + (f" and at most {high:g}" if high is not None else "")
+    needs = f"at least {low:g}" + (f" and at most {high:g}" if high < math.inf else "")
 
     def grade(trial: Trial, evidence: Evidence) -> list[ScoreItem]:
         found = [
             call.index
             for call in evidence.tool_calls
-            if (tool is None or call.tool == tool)
-            and (pattern is None or pattern.search(json.dumps(call.input, ensure_ascii=False)))
+            if (tool is None or call.tool == tool) and (pattern is None or _matches(pattern, call.input))
         ]
-        ok = low <= len(found) and (high is None or len(found) <= high)
+        ok = low <= len(found) <= high
         cited = ", ".join(map(str, found[:EVIDENCE_LIMIT])) + (
             f" +{len(found) - EVIDENCE_LIMIT} more" if len(found) > EVIDENCE_LIMIT else ""
         )
@@ -208,7 +247,7 @@ def tool_used(spec: GraderSpec) -> Grader:
             ScoreItem(
                 item=spec.name,
                 value=1.0 if ok else 0.0,
-                weight=weight if weight is not None else 1.0,
+                weight=weight,
                 verdict="pass" if ok else "fail",
                 evidence=f"session:call {cited}" if found else "",
                 rationale=f"{len(found)} matching tool calls; needs {needs}",
@@ -226,7 +265,10 @@ def _location(spec: GraderSpec, key: str, file_key: str) -> dict:
 
 
 def _values(path: Path, column: str | None) -> list[Any]:
-    """One column of a CSV or TSV file, or each non-empty line of any other file; numbers if all parse."""
+    """One column of a CSV or TSV file, or each non-empty line of any other file.
+
+    The column is numbers when every present cell parses; an empty or NA cell is then NaN, keeping rows paired.
+    """
     if path.suffix in DELIMITERS:
         with path.open(newline="") as handle:
             table = csv.DictReader(handle, delimiter=DELIMITERS[path.suffix])
@@ -236,17 +278,22 @@ def _values(path: Path, column: str | None) -> list[Any]:
     else:
         raw = [line.strip() for line in path.read_text().splitlines() if line.strip()]
     try:
-        return [float(v) for v in raw]
+        return [math.nan if v.strip().lower() in MISSING else float(v) for v in raw]
     except ValueError:
         return raw
+
+
+def _valid_bounds(rule: dict) -> bool:
+    bounds = {k: v for k, v in rule.items() if k != "metric"}
+    return bool(bounds) and set(bounds) <= {"min", "max"} and all(_is_number(v) for v in bounds.values())
 
 
 def _pass_when(spec: GraderSpec) -> dict | None:
     raw = spec.fields.get("pass_when")
     if raw is None:
         return None
-    if not isinstance(raw, dict) or not isinstance(raw.get("metric"), str) or not {"min", "max"} & set(raw):
-        raise HarnessError(f"{spec.where}: pass_when must be {{metric: <name>, min: <n>, max: <n>}}")
+    if not isinstance(raw, dict) or not isinstance(raw.get("metric"), str) or not _valid_bounds(raw):
+        raise HarnessError(f"{spec.where}: pass_when must be {{metric: <name>, min: <number>, max: <number>}}")
     return raw
 
 
@@ -287,7 +334,7 @@ def numeric(spec: GraderSpec) -> Grader:
             why = f"the run wrote no output {observed['output']}"
             if rule is None:
                 return [ScoreItem(item="observed", value=None, verdict="missing", rationale=why, scorable=False)]
-            return [ScoreItem(item="pass", value=0.0, weight=weight or 0.0, verdict="fail", rationale=why)]
+            return [ScoreItem(item="pass", value=0.0, weight=weight, verdict="fail", rationale=why)]
         if evidence.reference is None:
             raise ValueError("the case holds no ground truth under reference/ for this run")
         expected = _values(evidence.reference / reference["file"], reference.get("column"))
@@ -297,6 +344,6 @@ def numeric(spec: GraderSpec) -> Grader:
             return items
         ok, why = _passed(metrics, rule)
         verdict = "pass" if ok else "fail"
-        return [ScoreItem(item="pass", value=float(ok), weight=weight or 0.0, verdict=verdict, rationale=why), *items]
+        return [ScoreItem(item="pass", value=float(ok), weight=weight, verdict=verdict, rationale=why), *items]
 
     return grade

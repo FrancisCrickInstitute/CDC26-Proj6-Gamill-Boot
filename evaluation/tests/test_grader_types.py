@@ -56,7 +56,7 @@ SINGLE_QUESTION = """\
 type: llm
 weight: 2
 ---
-PASS if the final message reports the cell count. FAIL otherwise.
+PASS if the run counts the cells. FAIL otherwise.
 """
 
 SESSION = [
@@ -193,7 +193,7 @@ def test_llm_body_without_a_table_is_one_question(tmp_path):
 
     [score] = read_scores(trial_dir(out, "c1", "baseline", 1))
     assert (score["item"], score["value"], score["weight"]) == ("Q1", 1.0, 2.0)
-    assert "reports the cell count" in judge.prompts[0]
+    assert "counts the cells" in judge.prompts[0]
 
 
 BAD_ANSWERS = {
@@ -204,6 +204,9 @@ BAD_ANSWERS = {
     "unknown verdict": {"rows": [row("T1", "great"), row("T2", "fail"), row("P1", "fail")]},
     "no rationale": {"rows": [row("T1", "full", rationale=""), row("T2", "fail"), row("P1", "fail")]},
     "not JSON": "I think it went well.",
+    "verdict not a string": {
+        "rows": [{**row("T1", "full"), "verdict": ["full"]}, row("T2", "fail"), row("P1", "fail")]
+    },
 }
 
 
@@ -264,7 +267,7 @@ def test_case_adds_tool_used_graders_as_files(tmp_path):
     assert read_json(trial / "reward.json") == {"used-scanpy": 1.0, "read-rubric": 0.0, "used-read": 0.0}
     items = {score["grader"]: score for score in read_scores(trial)}
     assert items["read-rubric"]["verdict"] == "fail"
-    assert "call" in items["read-rubric"]["evidence"]
+    assert items["read-rubric"]["evidence"] == "session:call 1"
 
 
 def numeric_case(tmp_path: Path, observed: str, grader: str = OVERLAP_GRADER) -> tuple[Path, Path]:
@@ -323,6 +326,13 @@ def test_case_adds_a_grader_type_without_harness_change(tmp_path):
 
 
 LOAD_ERRORS = {
+    "kinds select no row": {"g": "---\ntype: llm\nrubric: ../../rubric.md\nkinds: [Parameter]\n---\n"},
+    "pass_points above one": {"g": "---\ntype: llm\nrubric: ../../rubric.md\npass_points: 1.5\n---\n"},
+    "weight on a paper rubric": {"g": "---\ntype: llm\nrubric: ../../rubric.md\nweight: 2\n---\n"},
+    "focus is not read": {"g": "---\ntype: llm\nfocus: trace\n---\nPASS if it ran.\n"},
+    "short question row": {"g": "---\ntype: llm\n---\n| id | Question |\n|---|---|\n| Q1 |\n"},
+    "tool is a list": {"g": "---\ntype: tool_used\ntool: [Bash, Edit]\n---\n"},
+    "pass_when bound not a number": {"g": OVERLAP_GRADER.replace("min: 0.5", "min: '0.5'")},
     "unknown type": {"g": "---\ntype: telepathy\n---\n"},
     "no front-matter": {"g": "Just some notes.\n"},
     "unknown field": {"g": "---\ntype: tool_used\ntool: Bash\nmin: 1\ncolour: red\n---\n"},
@@ -337,6 +347,7 @@ LOAD_ERRORS = {
 def test_a_malformed_grader_file_is_a_harness_error(tmp_path, graders):
     suite, _ = case_with(tmp_path, graders, OVERLAP_METHOD)
     (tmp_path / "rubric.md").write_text(PAPER_RUBRIC)
+    (suite / "rubric.md").write_text(PAPER_RUBRIC)
 
     assert run(suite, tmp_path / "out") == 2
 
@@ -366,3 +377,64 @@ def test_claude_judge_runs_print_mode_with_every_tool_disabled(tmp_path):
     assert argv[argv.index("--model") + 1] == "opus"
     assert seen["stdin"] == "mark this"
     assert "--no-session-persistence" in argv
+
+
+def test_tool_used_matches_raw_command_text_as_well_as_json(tmp_path):
+    suite = session_case(tmp_path, {"starts-with-python": tool_used(tool="Bash", input_match="^python -c", min=2)})
+    out = tmp_path / "out"
+
+    assert run(suite, out) == 0
+    assert read_json(trial_dir(out, "c1", "baseline", 1) / "reward.json") == {"starts-with-python": 1.0}
+
+
+def test_judge_sees_output_contents_and_guidance_around_a_question_table(tmp_path):
+    guided = QUESTIONS.replace("---\n|", "---\nTreat normalize_total as normalisation.\n\n|", 1)
+    suite, case = case_with(tmp_path, {"questions": guided})
+    (case / "artifacts" / "composition.csv").write_text("cell_type,share\nMicroglia,3.2\n")
+    judge = FakeJudge({"rows": [row("Q1", "pass"), row("Q2", "pass")]})
+
+    with using_judge(judge):
+        assert run(suite, tmp_path / "out") == 0
+
+    assert "2: Microglia,3.2" in judge.prompts[0]
+    assert "Treat normalize_total as normalisation." in judge.prompts[0]
+
+
+def test_judge_is_not_called_with_a_packet_over_its_limit(tmp_path):
+    suite, case = case_with(tmp_path, {"questions": QUESTIONS})
+    for n in range(120):
+        (case / "artifacts" / f"table_{n:03d}.csv").write_text("x\n" * 4000)
+
+    with using_judge(NoJudge()):
+        assert run(suite, tmp_path / "out") == 1
+    trial = read_json(trial_dir(tmp_path / "out", "c1", "baseline", 1) / "trial.json")
+    assert "over the judge's limit" in trial["note"]
+
+
+def test_notes_beside_grader_files_are_not_graders(tmp_path):
+    suite, case = case_with(tmp_path, {"used-read": tool_used(tool="Read", max=0)})
+    (case / "graders" / "README.md").write_text("# Graders of this case\n")
+
+    assert run(suite, tmp_path / "out") == 0
+
+
+def test_numeric_missing_cells_reach_the_method_as_nan(tmp_path):
+    method = """
+import math
+from cdc_eval.graders import method
+
+
+@method("count_missing")
+def count_missing(observed, reference):
+    return {"missing": float(sum(math.isnan(v) for v in observed))}
+"""
+    grader = "---\ntype: numeric\nmethod: count_missing\nobserved: {output: p.csv, column: p}\n"
+    grader += "reference: {file: p.csv, column: p}\n---\n"
+    suite, case = case_with(tmp_path, {"nan-check": grader}, method)
+    (case / "artifacts" / "p.csv").write_text("p\n0.1\nNA\n\n0.3\n")
+    (case / "reference").mkdir()
+    (case / "reference" / "p.csv").write_text("p\n0.2\n0.2\n0.2\n")
+    out = tmp_path / "out"
+
+    assert run(suite, out) == 0
+    assert read_json(trial_dir(out, "c1", "baseline", 1) / "reward.json") == {"nan-check.missing": 1.0}
