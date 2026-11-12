@@ -37,3 +37,8 @@ pythonpath = ["."]
 
 [tool.ruff]
 line-length = 120
+
+[[tool.mypy.overrides]]
+# h5py ships no type stubs or py.typed marker.
+module = ["h5py", "h5py.*"]
+ignore_missing_imports = true
