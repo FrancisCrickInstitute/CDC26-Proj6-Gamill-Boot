@@ -7,7 +7,7 @@ Published cell-type annotations for the four Tier 1 datasets in [`datasets_ranki
 | Rank | GSE | Study | File |
 |---|---|---|---|
 | 1 | GSE263468 | Dharshini et al. 2026, *Nat Commun* 17:2223 | [GSE263468_dharshini-2026.md](GSE263468_dharshini-2026.md) |
-| 2 | GSE243292 | Nguyen et al. 2020, *Acta Neuropathol* 140:477–493 (+ 2023 correction) | [GSE243292_nguyen-2020.md](GSE243292_nguyen-2020.md) |
+| 2 | GSE243292 | Nguyen et al. 2020, *Acta Neuropathol* 140:477–493 (+ 2023 correction); astrocytes in Dai et al. 2023, *Acta Neuropathol Commun* 11:127 | [GSE243292_nguyen-2020.md](GSE243292_nguyen-2020.md) |
 | 3 | GSE303823 | Chia et al. 2025, *Genome Med* 17:92 | [GSE303823_chia-2025.md](GSE303823_chia-2025.md) |
 | 4 | GSE284141 | Farrell et al. 2025, *Acta Neuropathol* 149:49 | [GSE284141_farrell-2025.md](GSE284141_farrell-2025.md) |
 
@@ -22,23 +22,38 @@ Combined machine-readable version: [`cell_types_top4.tsv`](cell_types_top4.tsv).
 | Disease groups | Braak 0–VI, 3 pathology tiers | A−T− / A+T− / A+T+ | NCI / AD / DLB / PDD | HA / DSAD / EOAD |
 | Nuclei (post-QC) | 424,528 | 122,606 | 87,470 assigned (90,733 total) | 89,649 |
 | Major classes named | 7 | 7 | 8 | 11 |
-| Subtypes named | 18 Ex + 19 In + 10 glial states | 4 microglial states (+3 discarded) | 10 neuronal + 1 microglial state | 38 clusters |
-| Per-cell-type counts published? | **No** (one exception) | **Yes**, per sample | **Yes**, per donor and group | **Yes**, per donor and cluster |
+| Subtypes named | 18 Ex + 19 In + 10 glial states | 4 microglial + 4 astrocyte | 10 neuronal + 1 microglial state | 38 clusters |
+| Per-cell-type counts | Supp. Data 4, per donor × region (neurons only) | Tables S3/S4, per sample | Table S1, per donor and group | Suppl. Info 2, per donor |
 | Composition statistics published? | Yes (scCODA + GLMM) | Yes (Fisher's exact, ARM only) | No (plots only) | **No** |
+
+## Gap audit
+
+Every supplementary workbook and metadata file was opened to check whether a missing cell count could be recovered. **120 of 141 populations now carry a published count.** The `n_basis` column in the TSV records, for each one, whether the number was printed in the paper, recovered from a supplementary file, or is genuinely absent.
+
+| Gap | Outcome |
+|---|---|
+| GSE263468 — 37 neuronal clusters had no counts | **Closed.** Supplementary Data 4 (`MOESM6`, sheet `Absolute`) gives nuclei per cluster **per donor per region**. Summed here, with per-region breakdown. |
+| GSE243292 — astrocyte subtypes appeared undescribed | **Closed.** They belong to a companion paper GEO does not link: **Dai, Li & Lee 2023**, *Acta Neuropathol Commun* 11:127. Four subpopulations with counts, pseudotime and validation. |
+| GSE284141 — 38 clusters unlabelled in GEO | **Closed.** Supplementary Information 2 names all 38 with per-donor counts. |
+| GSE303823 — group subtotals vs total nuclei | **Closed.** Reconciled: 87,470 assigned + 3,263 unassigned = 90,733. |
+| **GSE263468 — 10 glial states** | **Genuinely missing.** Checked Supplementary Data 1–10 (`MOESM3`–`MOESM12`). Data 4 covers neurons only; `MOESM3` is donor metadata, `MOESM4` per-library QC. No glial-state counts exist in any file. |
+| **GSE303823 — 10 neuronal subclusters + the 'distinct microglia'** | **Genuinely missing.** Checked Additional file 1, Tables S1–S10. Table S1 gives major classes only; S3 is donor pathology, S4 is PCR primers; S5–S10 are DEG lists. No subcluster counts anywhere, and Fig. 4d plots a percentage with no denominator. |
 
 ## How to read these tables
 
 - **Label strings are verbatim**, including the authors' own typos and inconsistent capitalisation. Where a label is spelled differently between text, figure and supplement, all variants are given.
-- **`not reported`** means the paper gives no number for that cell type. It does not mean zero.
+- **`not reported`** means the number is absent from the paper *and* from every supplementary file, after checking each one. It does not mean zero. The TSV's `n_basis` column states where each count came from, or exactly which files were searched when it is missing.
 - **`no change reported`** means the authors describe no disease-related change for that cell type. It does not mean they tested and found nothing — in most cases no test was run.
 - **`[D]` marks a derived value**, summed from the authors' own published per-donor or per-sample counts. Derived totals are given only where the component numbers are published; they are never used to create a figure the authors did not support.
 - Findings from **other people's datasets** that these papers re-analysed or compared against are excluded from the cell-type tables and noted separately.
 
 ## Four things worth knowing before using these labels
 
-1. **GSE263468 publishes almost no per-cluster cell numbers.** It has the richest annotation of the four — 47 named populations — but the only per-cluster count anywhere in the paper is Ex5 in BA9 (7,943 nuclei, 4.36% of 182,140 excitatory). Per-cluster counts exist only inside Supplementary Data 4. Its disease analyses cover BA9 and BA17 only; BA7 contributes nuclei but no comparison.
+1. **GSE263468's per-cluster counts are in Supplementary Data 4, not the paper.** The text quotes only Ex5 in BA9. Supplementary Data 4 holds the rest, per donor and region — but it covers **76 of 81 donor-region combinations** (five with <500 nuclei were dropped), so it totals 361,209 neurons against the paper's 362,224, and its excitatory/inhibitory split disagrees with the main text by −1,203 and +188. Disease analyses cover BA9 and BA17 only; BA7 contributes nuclei but no comparison.
 
-2. **GSE243292's astrocyte subtypes are not in the paper.** `datasets_ranking.md` lists this dataset as having "microglia (7) & astrocyte subtypes". The microglial subclustering is published (7 subclusters, 4 retained). The astrocyte subset object ships in the GEO deposit, but **Nguyen et al. describe no astrocyte subclustering anywhere** — no subtype names, no counts, no DE analysis. Those labels have no published description to validate against.
+   Also note **In10 and In11 are swapped** between Fig. 1j's name list and both the figure's own marker axis and Supplementary Data 4. Counts here are keyed to the marker label, not the In-number.
+
+2. **GSE243292's astrocyte subtypes are published — in a paper GEO does not link.** `datasets_ranking.md` credits this dataset with "microglia (7) & astrocyte subtypes", and the astrocyte object does ship in the deposit. Nguyen et al. 2020 never mention astrocyte subclustering, which makes the labels look orphaned. They are described in full by **Dai DL, Li M, Lee EB (2023), *Acta Neuropathol Commun* 11:127** — same lab, same 122,606 nuclei: protoplasmic (7,153), fibrous (4,184) and two doublet clusters (2,161 and 2,031), with PAGA pseudotime, 196 reactivity genes and ERBB4/NFIA protein validation. GEO lists only the 2020 paper and its correction, so this link is invisible from the deposit.
 
 3. **GSE284141's 38 clusters are labelled after all.** `datasets_ranking.md` lists it as "**N** — 38 unlabelled clusters". The GEO objects are unlabelled, but all 38 clusters carry author-assigned names in Supplementary Information 2, with per-donor nuclei counts. The paper's own text names only 37 of them; `Smooth.musc` (830 nuclei) is never mentioned. Offsetting this, the paper runs **no statistical test of cell-type composition at all**, so there are no abundance changes to extract — only differential expression.
 
