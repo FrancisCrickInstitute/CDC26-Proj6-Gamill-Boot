@@ -1,4 +1,4 @@
-"""Create slide-sized paired forest plots from verified comparison estimates."""
+"""Show claims whose nominal support differs between meta and joint analysis."""
 from pathlib import Path
 import sys
 import pandas as pd
@@ -13,11 +13,17 @@ apply();OUT=ROOT/'results';z=pd.read_csv(OUT/'method_comparison.csv')
 scenarios=[('AD_EOAD_preclinical','AD + EOAD + preclinical'),('AD_DSAD_preclinical','AD + DSAD + preclinical')]
 with PdfPages(OUT/'ad_meta_vs_joint_slides.pdf') as pdf:
  for scenario,title in scenarios:
-  d=z[z.scenario.eq(scenario)];ids=d.claim_id.drop_duplicates().tolist()
+  d=z[z.scenario.eq(scenario)].copy()
+  support=d.assign(supported=d.status.eq('supported_nominal')).pivot(index='claim_id',columns='method',values='supported')
+  changed=set(support.index[support['meta'].ne(support['joint'])])
+  ids=[cid for cid in d.claim_id.drop_duplicates() if cid in changed]
+  d=d[d.claim_id.isin(ids)]
+  assert len(ids)>0
+  d.to_csv(OUT/('changed_comparison_'+scenario+'.csv'),index=False)
   fig,ax=plt.subplots(figsize=(16,9));fig.subplots_adjust(left=.27,right=.95,top=.79,bottom=.16)
   fig.patch.set_facecolor('white');ax.set_facecolor('white')
-  fig.text(.055,.93,'Meta-analysis vs joint analysis',fontsize=27,weight='bold',color=INK)
-  fig.text(.055,.865,title+' / control',fontsize=18,color='#526375')
+  fig.text(.055,.93,'Claims with different support',fontsize=27,weight='bold',color=INK)
+  fig.text(.055,.865,title+' / control · '+str(len(ids))+' claims',fontsize=18,color='#526375')
   ax.axvline(0,color='#9AA6B1',lw=1,ls='--',zorder=0)
   labels=[]
   for i,cid in enumerate(ids):
@@ -27,7 +33,7 @@ with PdfPages(OUT/'ad_meta_vs_joint_slides.pdf') as pdf:
    for method,offset,marker in [('meta',.16,'D'),('joint',-.16,'o')]:
     q=r[r.method.eq(method)].iloc[0];color=COLORS[q.status]
     ax.errorbar(q.logFC,y+offset,xerr=[[q.logFC-q.CI_low],[q.CI_high-q.logFC]],fmt=marker,color=color,ms=8,capsize=3,lw=2,markeredgecolor='white',markeredgewidth=.7,zorder=3)
-  ax.set_yticks(range(len(ids)),labels[::-1],fontsize=15);ax.tick_params(axis='y',length=0,pad=12)
+  ax.set_yticks(range(len(ids)),labels[::-1],fontsize=18);ax.tick_params(axis='y',length=0,pad=12)
   ax.set_xlim(-7.2,7.2);ax.set_ylim(-.6,len(ids)-.4);ax.set_xticks([-6,-3,0,3,6]);ax.tick_params(axis='x',labelsize=14)
   ax.set_xlabel('log₂ fold change · 95% confidence interval',fontsize=16,labelpad=12)
   for edge in ['top','right','left']:ax.spines[edge].set_visible(False)
