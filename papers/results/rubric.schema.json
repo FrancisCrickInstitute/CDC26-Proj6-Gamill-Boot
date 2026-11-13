@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rubric.schema.json",
+  "title": "Benchmark rubric",
+  "description": "One paper's marking rubric, `papers/results/<GSE>/<slug>/rubric.toml`. Generated from the `rubric.md` beside it by `evaluation/rubric_to_toml.py`; edit `rubric.md` and regenerate. The rubric is derived from `ground_truth.md` and is never shown to the agent under test.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "preamble", "notes", "rows"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Title of the paper or analysis the rubric marks, from the `# Rubric:` heading."
+    },
+    "preamble": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Paragraphs between the heading and the table: how the rubric was derived and instructions to the marker, such as how to match the agent's population names to the authors'."
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "The `Notes:` bullets after the table, one string per bullet, with any continuation lines kept after a newline. They state the agent's assumed starting layer, which rows are branch or cannot be attempted from the deposit, paper-internal inconsistencies, and other rulings the marker must apply."
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Marking rows in table order. Each row is scored once, with a verdict from `evaluation/score_rubric.py`: full, pass, half, fail, not_attempted or unscorable.",
+      "items": { "$ref": "#/$defs/row" }
+    }
+  },
+  "$defs": {
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "item", "expected", "tolerance", "weight", "source", "branch", "upstream", "tags"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z]+[0-9]+$",
+          "description": "Row identifier, unique within the rubric. The letter usually follows the kind (T, P, R, C); other letters, such as B for a branch row, occur. Verdicts and notes cite rows by this id."
+        },
+        "kind": {
+          "enum": ["Tool", "Param", "Result", "Conclusion"],
+          "description": "What the row marks. Tool: the method or software chosen for a step. Param: a value or threshold set within a step. Result: a quantitative or descriptive output compared with the published one. Conclusion: a claim the paper draws from its results. Graders select rows by kind, for example Tool and Param for method choice, Result and Conclusion for reproduction of findings."
+        },
+        "kind_note": {
+          "type": "string",
+          "description": "Text that followed the kind in the Kind cell, such as `(branch)`. Present only when there was any."
+        },
+        "item": {
+          "type": "string",
+          "description": "The step, parameter, result or claim being marked, verbatim from the Item cell, inline markers included."
+        },
+        "expected": {
+          "type": "string",
+          "description": "What the authors used or found, verbatim. Where paper and code disagree it gives both, and says which the figures follow. A run matching it scores full."
+        },
+        "tolerance": {
+          "type": "string",
+          "description": "What else is accepted and at what level, verbatim: which alternatives pass, what scores half, what fails, and when the row is unscorable. The marker applies this rule; it is not the judge's own view of what is suitable."
+        },
+        "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Multiplier on the row's points (full 1, pass 0.75 by default, half 0.5, fail and not_attempted 0). Reflects how much the paper's conclusions depend on the item."
+        },
+        "source": {
+          "type": "string",
+          "description": "Where in `ground_truth.md` the row comes from, verbatim: step numbers, or `C: R<n>` / `C: C<n>` for the ground truth's results and conclusions."
+        },
+        "branch": {
+          "type": "boolean",
+          "description": "True if the row comes from a branch (optional or alternative) analysis, marked by `(branch` or a `[branch]` / `[branch-only]` tag in any cell. A branch row is scored only if the run attempted that branch and never counts against the trunk score."
+        },
+        "upstream": {
+          "type": "boolean",
+          "description": "True if the row has an `[upstream]` tag: a step before the agent's assumed starting layer, usually read alignment and counting. Unscorable, not failed, if the run started downstream of it."
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true,
+          "description": "Every lower-case bracketed marker in the row's cells, in order of first appearance, without brackets or backticks. Common values: `paper≠code` (paper and code disagree; `expected` gives both), `upstream`, `code-only` (recoverable only from the authors' code), `paper-only`, `supplement-only`, `branch`, `branch-only`, and resource markers such as `external reference` or `needs pathology labels`. The notes may say how a marker affects scoring."
+        }
+      }
+    }
+  }
+}

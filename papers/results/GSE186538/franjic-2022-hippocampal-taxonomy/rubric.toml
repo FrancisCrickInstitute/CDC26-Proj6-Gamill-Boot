@@ -1,0 +1,835 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "Cell types and adult neurogenesis in the human hippocampal-entorhinal system"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: the GSE186538 deposit's count matrices with per-nucleus metadata, already QC'd and doublet-filtered by the authors (labels to be ignored). Rows for `[upstream]` steps (P1, P5) are unscorable, not failed, for such an agent.",
+  "Rows an agent holding only GSE186538 could attempt: T1–T6, T9, T10 (human-only), P2–P4, P6, P13–P15 (human part), P18, R1–R5, R7 (if candidate search is attempted without integration, mark the method rows, not R7), R8, R9, R13 (HIP vs EC only), R18, R20, R21, C2, C3 (HIP vs EC only). If the macaque and pig data are present in the deposit (or obtained from PsychENCODE/BICCN), also T7, T8, P7–P12, P19, R6, R10, R11, R15, R19, R23, C1, C4, C5, C6. Rows needing external data: mouse (T7 full form, R10 mouse, R19 mouse), neocortex MTG/dlPFC (T11, T12, P17, P20, P21, R5 neocortical part, R12, R14, R22, C7), bulk developmental data (T13, P22), Habib/Ayhan (R16, R17), AD snRNA-seq (R25, C8). Mark these unscorable if the agent lacked the data.",
+  "Items marked `[code-only]` (P8 detail, P17, P19, P20) were not recoverable from the paper text; P21 adds code detail to a paper rule.",
+  "Rows sourced from branch steps (R16, R17, R23, R24, R25, C8) are scored only if the agent attempted that branch and never count against the trunk score. Velocity, doublet-inclusive integration, fetal integration, cross-species marker similarity, cycling-OPC check and bulk METTL7B analyses carry no rows.",
+  "P11: the paper and code disagree on the Bonferroni cut-off (0.01 vs 0.05); accept either. P22: paper and code disagree on the adult group (13–14 vs ≥ 13); accept either.",
+  "Paper-versus-code rows: T6, P8, P11, P16, P19, P22, R17. Each states both sides; the user has still to decide which side the marker follows.",
+  "Paper-versus-code steps with no rubric row (none added): step 28 (network layout graphopt vs Fruchterman–Reingold; layout only, no row scores it) and step 39 (cross-species marker similarity, top 75 vs top 100 plus extra filters; branch carries no rows). Result rows downstream of tagged method rows (R10 and R11 from the step 17 markers, R13 from step 31) are not tagged: their expected values are the published numbers, which follow the code, and their tolerances are loose enough that either side's method should reach them.",
+  "Wet-lab results (immunostaining, ddPCR, western blots, proteomics, methyltransferase assay) carry no rows.",
+  "Weights reflect how much the conclusions depend on the item.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Count-based normalisation and variable-gene selection before embedding"
+expected = "Seurat LogNormalize + vst HVGs"
+tolerance = "Any standard library-size normalisation with log transform passes; exact scores full"
+weight = 1
+source = "step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Correction for sample/donor batch before clustering the human data"
+expected = "Seurat anchor integration across samples"
+tolerance = "Any integration or batch-correction method passes; Seurat anchors scores full"
+weight = 3
+source = "step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Graph-based clustering of nuclei"
+expected = "SNN + modularity optimisation (Seurat FindClusters)"
+tolerance = "Any community-detection clustering passes"
+weight = 3
+source = "step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Hierarchical, two-level annotation: major classes first, then re-embedding and re-clustering within each class"
+expected = "ExN / InN / NNC split, each re-clustered"
+tolerance = "Must re-cluster within classes; flat single-pass clustering scores 0.5"
+weight = 3
+source = "steps 6–7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Annotation by canonical marker genes (and reference datasets)"
+expected = "manual marker-based annotation"
+tolerance = "Marker-based or reference-mapping both pass"
+weight = 3
+source = "step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Taxonomy of subtypes as a tree [paper≠code]"
+expected = "hclust, Euclidean, ward.D2 on standardised subtype means. Paper: standardised within each subtype across the integration anchor genes. Code: each gene z-scored across subtypes, clipped at ±4, on the union of class-level HVGs. Figures follow: code."
+tolerance = "Any hierarchical clustering of subtype profiles passes. Either side scores full pending the user's decision."
+weight = 1
+source = "step 8"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Cross-species integration of DG data to align neurogenic lineage"
+expected = "Seurat anchor (CCA) integration of all four species"
+tolerance = "Any cross-species integration on shared orthologous genes passes"
+weight = 5
+source = "step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Robustness check with a second integration method / pairwise integrations"
+expected = "Seurat and Harmony, human vs each species"
+tolerance = "Any second method or pairwise design passes"
+weight = 3
+source = "step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Gene-set scoring of neuroblast programme per cell"
+expected = "AUCell"
+tolerance = "Any rank-based or module score passes; AUCell full"
+weight = 3
+source = "step 24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "Test of enrichment between DCX+ and DCX− cells"
+expected = "one-tailed Wilcoxon rank-sum"
+tolerance = "Any non-parametric two-group test passes; one-tailed Wilcoxon full"
+weight = 3
+source = "step 24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T11"
+kind = "Tool"
+item = "Marker detection for subtype similarity across regions"
+expected = "Seurat FindAllMarkers + Jaccard overlap network"
+tolerance = "Any marker-overlap or correlation-based cross-region comparison passes"
+weight = 3
+source = "step 28"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T12"
+kind = "Tool"
+item = "Integration of InNs across regions"
+expected = "Harmony"
+tolerance = "Any integration method passes"
+weight = 1
+source = "step 33"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T13"
+kind = "Tool"
+item = "Bulk developmental model for HIP-specific genes"
+expected = "limma, region + region:time"
+tolerance = "Any linear model with interaction passes"
+weight = 1
+source = "step 32"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Mitochondrial fraction filter"
+expected = "> 10 % removed, deliberately loose for vascular cells"
+tolerance = "Unscorable if agent starts from deposit (already applied); else 5–20 % with rationale"
+weight = 1
+source = "step 2 [upstream]"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Normalisation scale factor"
+expected = "10,000"
+tolerance = "Any library-size scaling passes"
+weight = 1
+source = "step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Number of HVGs for human embedding"
+expected = "2,000"
+tolerance = "1,000–5,000"
+weight = 1
+source = "step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Neighbours for SNN graph"
+expected = "k = 25"
+tolerance = "10–50"
+weight = 1
+source = "step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Doublet handling"
+expected = "manual removal of clusters co-expressing two major-class signatures"
+tolerance = "Unscorable if agent starts from deposit; else any doublet strategy"
+weight = 1
+source = "step 5 [upstream]"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Single-donor GC cluster treated as batch, merged"
+expected = "EGR1 GC cluster from one donor merged into SGCZ GC"
+tolerance = "Must recognise a donor-specific cluster as technical; merging or flagging passes"
+weight = 3
+source = "step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Pig samples used in cross-species reference"
+expected = "30-min PMI animals only"
+tolerance = "Using short-PMI animals or justifying PMI handling passes"
+weight = 1
+source = "step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Cross-species genes [paper≠code]"
+expected = "shared orthologous genes ∪ HVGs. Paper: per-sample FindVariableFeatures HVGs, union used as anchor features. Code: 2,500 HVGs per batch reduced to 1,500 SelectIntegrationFeatures per species (human from three donors only), union across species. Figures follow: code."
+tolerance = "Restriction to shared genes required; counts justified alternative. Either side scores full pending the user's decision."
+weight = 3
+source = "step 13 [code-only detail]"
+branch = false
+upstream = false
+tags = ["paper≠code", "code-only detail"]
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Integration dims"
+expected = "25 (all DG), 22 (GC lineage)"
+tolerance = "15–40"
+weight = 1
+source = "steps 13–14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Re-integration restricted to astrocytes + GC lineage"
+expected = "Astro, RGL, nIPC, NB, GC"
+tolerance = "Subsetting to lineage plus astrocytes required for full"
+weight = 3
+source = "step 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Neuroblast/nIPC markers derived from reference species, not from human [paper≠code]"
+expected = "per-species FindMarkers, ratio fold ≥ 1.2, top 20. Paper: Bonferroni ≤ 0.01. Code: Bonferroni ≤ 0.05. Figures follow: code (apparently; gene lists not re-derived)."
+tolerance = "Reference-derived markers required; thresholds justified alternative"
+weight = 3
+source = "step 17"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Depth normalisation before cross-species DCX comparison"
+expected = "down-sample each cell by scale factor from median GC UMIs vs shallowest dataset"
+tolerance = "Any explicit depth matching across species passes; none scores 0"
+weight = 5
+source = "step 22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "DCX+ definitions"
+expected = "≥ 1 UMI and ≥ 2 UMIs"
+tolerance = "Reporting at least two thresholds full; one threshold 0.5"
+weight = 3
+source = "step 23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P14"
+kind = "Param"
+item = "DCX removed from marker sets before scoring"
+expected = "yes"
+tolerance = "Must exclude DCX from sets used to test DCX+ cells"
+weight = 3
+source = "step 24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P15"
+kind = "Param"
+item = "Comparison groups for enrichment"
+expected = "DCX+ NB (or NB + GC) vs DCX− GC"
+tolerance = "DCX+ vs DCX− within GC lineage required"
+weight = 3
+source = "step 24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P16"
+kind = "Param"
+item = "HIP-ExN-specific gene criteria [paper≠code]"
+expected = "Paper: maximum expression ratio of 0.3, ≥ 2.2-fold over other regions, genes prominent elsewhere removed (no number given). Code: HIP max detection ratio ≥ 0.3, ≥ 2.2-fold over other regions, others ≤ 0.22. Figures follow: code."
+tolerance = "Any detection- or expression-ratio specificity rule passes. Either side scores full pending the user's decision."
+weight = 1
+source = "step 31 [code detail]"
+branch = false
+upstream = false
+tags = ["paper≠code", "code detail"]
+
+[[rows]]
+id = "P17"
+kind = "Param"
+item = "Network edge threshold"
+expected = "quantile 0.935 (ExN, NNC) / 0.95 (InN) of PFC–MTG similarities; top 100 markers"
+tolerance = "Justified alternative"
+weight = 1
+source = "step 28 [code-only]"
+branch = false
+upstream = false
+tags = ["code-only"]
+
+[[rows]]
+id = "P18"
+kind = "Param"
+item = "Relative contribution of regions and donors to each subtype"
+expected = "per-region (per-donor) fraction of the subtype, divided by the sum of those fractions, ×100"
+tolerance = "Any normalisation for unequal region/donor sampling passes"
+weight = 1
+source = "step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P19"
+kind = "Param"
+item = "Exclusivity filter on reference-species nIPC/NB markers [paper≠code]"
+expected = "Paper: no exclusivity filter beyond ratio fold ≥ 1.2 and Bonferroni ≤ 0.01. Code: detection ratio ≥ 1.2 × maximum of other types and maximum other ratio ≤ 0.125; ≥ 20-cell types only. Figures follow: code (apparently)."
+tolerance = "Justified alternative. Either side scores full pending the user's decision."
+weight = 1
+source = "step 17 [code-only]"
+branch = false
+upstream = false
+tags = ["paper≠code", "code-only"]
+
+[[rows]]
+id = "P20"
+kind = "Param"
+item = "Between-region ExN link threshold"
+expected = "Jaccard of top 100 markers between adjacent regions; keep links ≥ 0.85 quantile"
+tolerance = "Justified alternative"
+weight = 1
+source = "step 29 [code-only]"
+branch = false
+upstream = false
+tags = ["code-only"]
+
+[[rows]]
+id = "P21"
+kind = "Param"
+item = "Exclusive-marker rule for InN SST ADAMTS12"
+expected = "HIP markers ratio_fc ≥ 2.5, pct.2 ≤ 0.1, ≥ 1.1 × next HIP subtype, minus MTG/dlPFC SST markers"
+tolerance = "Any rule requiring HIP enrichment and absence from neocortical SST types passes"
+weight = 1
+source = "step 34 [code detail]"
+branch = false
+upstream = false
+tags = ["code detail"]
+
+[[rows]]
+id = "P22"
+kind = "Param"
+item = "Developmental time groups for bulk temporal specificity [paper≠code]"
+expected = "Paper: prenatal 3–7, postnatal 8–12, adult 13–14. Code: prenatal ≤ 7, postnatal 8–12, adult ≥ 13. Figures follow: code."
+tolerance = "Prenatal/postnatal/adult grouping passes"
+weight = 1
+source = "step 32"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Total nuclei and class split"
+expected = "219,058; ~35.7 % neurons; ExN 55,888, InN 13,542"
+tolerance = "Neuron fraction within ±5 points; ExN:InN ≈ 3:1"
+weight = 1
+source = "R1, R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Number of subtypes"
+expected = "69 (25 ExN, 23 InN, 1 CR, 20 NNC)"
+tolerance = "±20 % total; class breakdown within ±30 %"
+weight = 3
+source = "R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "GC subtypes"
+expected = "two PROX1+ GC subtypes (PDLIM5, SGCZ) plus mossy cells"
+tolerance = "Two GC populations found"
+weight = 1
+source = "R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "EC ExN upper vs deep layer subtypes"
+expected = "CUX2/RELN upper; TLE4/ADRA1A/THEMIS/RORB deep; ~15 EC ExN subtypes"
+tolerance = "Both groups identified"
+weight = 3
+source = "R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "ExN regionally specific, InN/NNC uniform"
+expected = "15 regionally specific ExN subtypes; InN and NNC shared"
+tolerance = "Direction must match"
+weight = 3
+source = "R6, R18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "Neurogenic homologues absent in human, present in pig/macaque"
+expected = "nIPC and NB clusters in pig and macaque, none in human"
+tolerance = "Present/absent pattern must match"
+weight = 5
+source = "R8, R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Candidate human neurogenic cells"
+expected = "20 candidates; 1 nIPC-like and 1 NB-like cell"
+tolerance = "Count of convincing cells ≤ 5 passes; > 50 fails"
+weight = 5
+source = "R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "DCX ≥ 1 UMI in human GCs"
+expected = "0.34 % (110/32,067)"
+tolerance = "Within 0.1–1 %; and lowest of the species"
+weight = 3
+source = "R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "DCX in human InNs"
+expected = "24.5 % ≥ 1 UMI; 7.28 % ≥ 2 UMI"
+tolerance = "InN fraction > GC fraction"
+weight = 3
+source = "R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "NB-marker enrichment"
+expected = "significant in mouse, pig, macaque; not significant in human"
+tolerance = "Pattern must match for species attempted"
+weight = 5
+source = "R16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Conserved nIPC/NB markers"
+expected = "TOP2A, CENPF, MKI67; DCX, CALB2"
+tolerance = "≥ 2 named in each"
+weight = 1
+source = "R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Deep-layer correspondence of HIP/EC ExN"
+expected = "deep-layer neocortical types represented in EC (and HIP); upper-layer not"
+tolerance = "Direction must match"
+weight = 3
+source = "R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "HIP-ExN-specific genes"
+expected = "CHRNA1, METTL7B, P2RX2"
+tolerance = "≥ 1 of the three named"
+weight = 3
+source = "R21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "HIP-specific InN"
+expected = "InN SST ADAMTS12 (EVC, EVC2) and MEIS2 white-matter InN"
+tolerance = "SST subtype with EVC/EVC2 identified"
+weight = 1
+source = "R22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "METTL7B cell types and species"
+expected = "human and macaque only; highest DG ExN > CA2–CA4 > Sub; moderate astrocytes"
+tolerance = "Species pattern and DG ExN top"
+weight = 3
+source = "R24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "Habib/Ayhan correspondence"
+expected = "broad one-to-one mapping"
+tolerance = "Present"
+weight = 1
+source = "R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "Ayhan Gra.Neu.5 is GC–oligodendrocyte doublets [paper≠code]"
+expected = "high oligodendrocyte score and doublet score. Paper: computed on the extracted neurons, astrocytes and oligodendrocytes. Code: computed on all cells except microglia and endothelial cells (OPCs kept). Figures follow: code."
+tolerance = "Same conclusion. Either side scores full pending the user's decision."
+weight = 1
+source = "R25"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "Expected versus observed neuroblasts"
+expected = "prior estimates imply 28–1,218 neuroblasts in this sample (0.09–3.8 % of GCs); 1 observed"
+tolerance = "Observed far below expected"
+weight = 3
+source = "R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "Neurogenic-cell proportions in reference species"
+expected = "NB as % of GCs: mouse young adult 6.62 %, juvenile 28.7 %; pig 55.6 %; macaque 2.02 %; human 0.003 %"
+tolerance = "Order of magnitude per species; human lowest"
+weight = 3
+source = "R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R20"
+kind = "Result"
+item = "Sampling depth and DCX in every human sample"
+expected = "139,187 human DG nuclei, ~25 × other species; DCX detected in all human DG samples"
+tolerance = "Both stated"
+weight = 1
+source = "R33"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R21"
+kind = "Result"
+item = "Rare and donor-skewed subtypes"
+expected = "CR RELN NDNF and InN SST NPY 0.01–0.02 % of nuclei; one T-cell subtype absent in one donor"
+tolerance = "≥ 1 rare subtype reported with fraction"
+weight = 1
+source = "R35"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R22"
+kind = "Result"
+item = "Astrocyte types shared across regions"
+expected = "interlaminar-like (AQP4 GFAP) and protoplasmic (AQP4 CHRDL1) astrocytes in HIP, EC, MTG, dlPFC"
+tolerance = "Both types in all regions attempted"
+weight = 1
+source = "R23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R23"
+kind = "Result"
+item = "Pig PMI control (branch)"
+expected = "NB 55.59 / 60.39 / 35.66 % of GCs and DCX ≥ 1 UMI in GCs 14.88 / 13.02 / 12.26 % at 30 min / 1 h / 7 h"
+tolerance = "No loss of DCX or NBs with PMI"
+weight = 1
+source = "R30"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R24"
+kind = "Result"
+item = "Unbiased PROX1–NB-marker co-expression (branch)"
+expected = "one further human GC co-expressing DCX, CALB2, DPYSL3; co-expression high in InNs, especially human"
+tolerance = "Few human GCs; InN co-expression noted"
+weight = 1
+source = "R27"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R25"
+kind = "Result"
+item = "METTL7B+ astrocytes in AD (branch)"
+expected = "enriched in AD vs control in PFC and MTG (two-sided Fisher's exact test)"
+tolerance = "Direction must match"
+weight = 1
+source = "R26"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "No detectable adult neurogenic trajectory in human DG"
+expected = "human neuroblasts ≤ 0.003 % of GCs vs robust lineage in other species"
+tolerance = "Direction must match"
+weight = 5
+source = "C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "DCX RNA is not specific to neuroblasts in human"
+expected = "expressed in InNs and mature GCs without NB programme"
+tolerance = "Direction must match"
+weight = 5
+source = "C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "ExNs drive subregional and allo-to-neocortical differences; allocortex resembles deep layers"
+expected = "ExN"
+tolerance = "Direction must match"
+weight = 3
+source = "C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "METTL7B marks subregion-specific ExNs and astrocytes in primates"
+expected = "DG/CA ExN, astrocytes; human, macaque"
+tolerance = "Gene and pattern must match"
+weight = 3
+source = "C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "Post-mortem interval does not explain the absence of human neurogenic cells"
+expected = "pig 30 min–7 h comparable; DCX detected in all human samples and in InNs"
+tolerance = "Direction must match"
+weight = 3
+source = "C5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C6"
+kind = "Conclusion"
+item = "Neurogenic transcriptomic signatures are not fully conserved across species"
+expected = "species-specific markers (NEUROD4, DUSP14); shared markers high in human mature GCs"
+tolerance = "Direction must match"
+weight = 1
+source = "C6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C7"
+kind = "Conclusion"
+item = "Astrocyte laminar types may predate six-layered neocortex"
+expected = "both astrocyte types in all four regions"
+tolerance = "Direction must match"
+weight = 1
+source = "C7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C8"
+kind = "Conclusion"
+item = "METTL7B may take part in the glial response in AD (branch)"
+expected = "METTL7B+ astrocytes enriched in AD"
+tolerance = "Direction must match"
+weight = 1
+source = "C8"
+branch = true
+upstream = false
+tags = []

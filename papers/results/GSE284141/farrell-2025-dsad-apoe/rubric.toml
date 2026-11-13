@@ -1,0 +1,559 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "Apolipoprotein E in Down syndrome–Alzheimer's disease frontal cortex (single-nucleus transcriptome)"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: processed object. The agent is handed the GSE284141 deposit as described in `data_readme.md`: raw counts for the 89,649 nuclei the authors kept after their own QC and doublet removal, with donor metadata. Rows for `[upstream]` steps (T1, T2, P1) are unscorable, not failed, if the agent started downstream of them, which it must from this deposit. Further QC or doublet screening by the agent on the deposited nuclei is neither required nor penalised.",
+  "The deposited object also carries the authors' normalised layer and 38 cluster assignments. An agent that uses the cluster column as its populations has not done steps 4–8: mark T3, T4, T6, P3–P6 and R2–R5 as unscorable through leakage and say so on the score sheet.",
+  "Items marked `[code-only]` were not recoverable from the paper text. There is no code for this paper, so there are none. The nearest equivalents are details visible only in the supplementary workbook and not in the text: P12 (no pre-filter), the per-group reading of P10, the Bonferroni-like pattern noted in P11, and the numbers in R4–R12 and R16. A marker may choose not to score P12.",
+  "Rows sourced from branch steps are scored only if the agent attempted that branch and never count against the trunk score. Branch rows: T8, P15, R13, C5 (pathway analysis, step 14); R14 (RNA integrity correlation, step 15); T9, R15 (published dataset, step 16).",
+  "Rows an agent holding only GSE284141 (plus `background.md`) could attempt: T3–T7, P2–P14, R1–R12, R16, C1–C4 on the trunk; and T8, P15, R13, C5 and R14 on branches (R14 uses the RIN values given in `background.md`). Rows it could not attempt: T1, T2, P1 (earlier than the deposit); T9, R15 (a different dataset, not supplied and with no accession in the paper).",
+  "The companion proteomic analysis (ground-truth step 17, results R16 and R17) has no rubric rows: it is mass spectrometry under PRIDE PXD058779, outside this collection's scope, and its hit list is given to the agent in `background.md` as input to P13 and P14.",
+  "Result ids match the ground-truth section C ids for rubric R1–R15 and C1–C5. Rubric R16 is ground-truth R18 (added at review; it took the next free rubric id). Ground-truth R16 and R17 are the proteomic arm and have no rows.",
+  "Weights reflect how much the conclusions depend on the item.",
+  "Known problems in the authors' own record that a marker should not hold against an agent: the Methods describe the differential expression as \"between identified cell clusters\", but every reported result is case type against case type within a cluster (P7 follows the results); the T-cell block in the supplementary DEG table is the same in all three comparisons; the smooth-muscle cluster was never tested; the Hsa21 panel contains WDR44, which is not on chromosome 21; and the Fig. 2 legend's panel letters do not match the printed panels.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Alignment, barcode assignment and UMI counting `[upstream]`"
+expected = "Cell Ranger (version and reference not stated)"
+tolerance = "Any standard 10x-compatible quantifier passes; Cell Ranger scores full"
+weight = 1
+source = "step 1"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Doublet removal `[upstream]`"
+expected = "scDblFinder"
+tolerance = "Any dedicated doublet-detection method passes; scDblFinder scores full"
+weight = 2
+source = "step 3"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Normalisation"
+expected = "SCTransform (regularised negative-binomial regression) in Seurat"
+tolerance = "Any depth normalisation with variance stabilisation passes; SCTransform scores full"
+weight = 3
+source = "step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Dimensionality reduction and clustering"
+expected = "PCA, then graph-based Louvain clustering in Seurat"
+tolerance = "Any PCA-plus-graph-community method (Louvain or Leiden) passes; Louvain in Seurat scores full"
+weight = 3
+source = "steps 5, 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Two-dimensional display"
+expected = "UMAP"
+tolerance = "Any non-linear embedding passes"
+weight = 1
+source = "step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Cell-type annotation"
+expected = "Manual, from expression of known marker genes per cluster (literature and Human Protein Atlas single-cell map)"
+tolerance = "Marker-based or reference-based annotation passes if checked against canonical markers; manual marker-based scores full"
+weight = 3
+source = "step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Differential expression between case types within a cell population"
+expected = "Seurat `FindMarkers`, Wilcoxon rank-sum on nuclei"
+tolerance = "Any cell-level non-parametric or standard single-cell test scores full. A donor-level (pseudobulk or mixed-model) test is a justified alternative and also passes; note it, because its DEG counts will be far lower than the authors'"
+weight = 5
+source = "step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Pathway analysis of DEGs in selected populations (branch)"
+expected = "Ingenuity Pathway Analysis, canonical pathways with activation z-score"
+tolerance = "Any pathway over-representation or enrichment method with a direction call passes; IPA scores full"
+weight = 2
+source = "step 14"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Re-analysis of the published DSAD dataset (branch)"
+expected = "Scanpy log-normalisation; Mann–Whitney U test, DSAD v control"
+tolerance = "Any normalisation plus two-group non-parametric test passes"
+weight = 1
+source = "step 16"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Nucleus QC criteria `[upstream]`"
+expected = "Filter on number of detected genes and number of UMIs; thresholds UNSPECIFIED; no mitochondrial-fraction filter described"
+tolerance = "Any stated, justified thresholds on these two metrics pass; cannot be scored on values"
+weight = 2
+source = "step 2"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Donors retained"
+expected = "All 16 donors kept, including the four with fewer than 5,000 nuclei"
+tolerance = "All 16 kept scores full; dropping a donor passes only with a stated reason and a note of the effect on group size"
+weight = 3
+source = "steps 2, 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Nuisance variables removed before clustering and testing"
+expected = "Mitochondrial percentage, post-mortem delay, age at death, batch"
+tolerance = "At least three of the four handled (as covariates or by regression) scores full; two scores half; a justified alternative (e.g. adding sex) passes"
+weight = 3
+source = "step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Handling of donor/batch structure in the embedding"
+expected = "No cross-donor integration described; batch only as a removed variable"
+tolerance = "Either approach passes. An agent that integrates across donors is not penalised; expect it to find fewer donor-specific oligodendrocyte clusters (see R5)"
+weight = 2
+source = "step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Number of principal components, neighbours and clustering resolution"
+expected = "UNSPECIFIED; outcome was 38 clusters"
+tolerance = "Cannot be scored on values; score through R2"
+weight = 1
+source = "steps 5, 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Resolution at which populations are tested"
+expected = "Each sub-type cluster separately (e.g. four astrocyte clusters, two microglial clusters), not broad classes only"
+tolerance = "Testing at sub-type level scores full; broad classes only scores half, because the APOE findings are sub-type specific"
+weight = 4
+source = "steps 8, 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Comparisons"
+expected = "Three pairwise contrasts within each population: DSAD v EOAD, DSAD v HA, EOAD v HA; positive = higher in the first-named group"
+tolerance = "All three scores full; the two DSAD contrasts only scores two-thirds; a single pooled \"DSAD v euploid\" contrast scores one-third"
+weight = 5
+source = "step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Unit of observation in the test"
+expected = "Nucleus (no donor-level aggregation)"
+tolerance = "Nucleus-level scores full as the match to the authors. Donor-level is a justified alternative and also scores full if the agent states why; mark which was used"
+weight = 2
+source = "step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Covariates in the test itself"
+expected = "None described"
+tolerance = "None, or a justified set, passes"
+weight = 1
+source = "step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Minimum nuclei rule"
+expected = "Populations with fewer than four nuclei (in a compared group) omitted from testing"
+tolerance = "Any stated minimum between 3 and about 20 per group passes; no rule at all fails"
+weight = 1
+source = "step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Significance threshold"
+expected = "Adjusted p < 0.05, called \"FDR\" in the paper (the supplementary table's values look Bonferroni-adjusted); no fold-change cut-off"
+tolerance = "Adjusted p < 0.05 by Bonferroni or Benjamini–Hochberg scores full; an added modest fold-change cut-off passes if stated"
+weight = 3
+source = "step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Genes tested"
+expected = "All 31,743 genes per population, with no fold-change or detection-rate pre-filter in the reported tables (from the supplementary workbook only)"
+tolerance = "A conventional detection-rate or fold-change pre-filter passes if stated"
+weight = 1
+source = "step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "Hsa21 genes examined across populations"
+expected = "A targeted panel of Hsa21 genes that includes the seven raised proteins (PDXK, CSTB, SYNJ1, APP, S100B, CBR1, PFKL), CCT8 and USP16, and other well-studied Hsa21 genes (35 in all)"
+tolerance = "Includes the nine named genes scores full; an all-Hsa21 analysis that reports those nine also scores full"
+weight = 3
+source = "step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P14"
+kind = "Param"
+item = "Non-Hsa21 proteomic hits examined across populations"
+expected = "APOE, LRP1, ATOX1, EIF4E, UQCRB, STX1B, read out per population and comparison"
+tolerance = "APOE plus at least three of the others scores full; APOE alone scores half"
+weight = 4
+source = "step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P15"
+kind = "Param"
+item = "Populations chosen for pathway analysis (branch)"
+expected = "Those with raised APOE: astrocyte cluster 2, endothelial cells, pericytes; all three comparisons side by side; top 30 pathways"
+tolerance = "The agent's own APOE-raised populations, with DSAD contrasts set against EOAD v HA, pass"
+weight = 1
+source = "step 14"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Nuclei analysed"
+expected = "89,649 nuclei from 16 donors; HA 24,667, EOAD 16,658, DSAD 48,324; DSAD6, DSAD8, EOAD2, EOAD3 each below 5,000"
+tolerance = "Total within ±20 % (an agent applying further filtering will be lower); the low-yield donors named or the unevenness reported"
+weight = 2
+source = "R1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Number and identity of populations"
+expected = "38 clusters: 8 excitatory, 4 inhibitory, 13 oligodendrocyte, 2 microglia, 4 astrocyte, 2 OPC, and endothelial, pericyte, smooth muscle, fibroblast, T cell"
+tolerance = "Full if all major classes are present, including endothelial cells and pericytes as separate populations and at least two astrocyte and two microglial sub-types. Cluster count within ±20 % (30–46) is secondary; half marks if the classes are right but astrocytes or vascular cells are not resolved"
+weight = 4
+source = "R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Inhibitory neuron subclasses"
+expected = "VIP, SST, PVALB and LAMP5 populations"
+tolerance = "At least three of the four identified"
+weight = 2
+source = "R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Composition by broad class"
+expected = "Oligodendrocytes 30 %, excitatory neurons 24 %, astrocytes 12 %, inhibitory neurons 11 %, microglia 9 %, OPCs 7 %, endothelial 4 %, pericytes 1.7 %, smooth muscle 0.9 %, fibroblasts 0.8 %, T cells 0.4 %"
+tolerance = "Each of the six largest classes within ±20 % relative; rank order of the top three correct"
+weight = 2
+source = "R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Uneven donor contribution"
+expected = "Per-donor table produced; many populations have fewer than 10 nuclei from some donors; several oligodendrocyte clusters come almost wholly from one donor"
+tolerance = "Table present and the unevenness stated. If the agent integrated across donors and so has no donor-specific clusters, score on the table and the statement alone"
+weight = 3
+source = "R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "Where transcriptional change is greatest"
+expected = "Astrocyte and excitatory neuron populations carry the most DEGs in DSAD v HA and DSAD v EOAD (by class: about 3,700 and 3,600 v HA; 3,000 and 2,500 v EOAD); microglia, oligodendrocytes and OPCs fewer; top single clusters astro_1 and excit_1 (v HA), astro_1 and astro_2 (v EOAD)"
+tolerance = "Astrocytes ranked first or second in both DSAD contrasts scores full; absolute counts are not scored (they depend on the test and unit)"
+weight = 3
+source = "R6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "APP across populations"
+expected = "APP raised in DSAD in most populations: 18 of 33 tested clusters v EOAD, 13 v HA, spanning excitatory and inhibitory neurons, astrocytes, microglia, OPCs, endothelial cells and pericytes"
+tolerance = "Raised in neurons and in at least two glial or vascular classes, in both DSAD contrasts"
+weight = 4
+source = "R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "Hsa21 panel overall"
+expected = "Almost every significant change is an increase in DSAD (161 of 161 cluster–gene pairs v EOAD; 185 of 186 v HA); very few changes in EOAD v HA (14 pairs in 6 genes)"
+tolerance = "Direction: ≥90 % of significant Hsa21 changes are increases in both DSAD contrasts, and EOAD v HA shows clearly fewer (under a quarter as many). PDXK and SYNJ1 raised in several neuronal populations for full marks"
+weight = 4
+source = "R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "APOE, DSAD v EOAD"
+expected = "Raised in endothelial cells (log2FC 0.24), one astrocyte sub-type (astro_2; 0.26) and pericytes (0.19); lowered in one microglial sub-type (micro_2; −0.18)"
+tolerance = "Full: raised in an astrocyte population and in at least one of endothelial cells or pericytes. Three-quarters: astrocytes only. Bonus within the row for the microglial decrease. Magnitudes secondary"
+weight = 5
+source = "R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "APOE, DSAD v HA"
+expected = "Raised in a different astrocyte sub-type only (astro_1; log2FC 0.12); no significant change in endothelial cells or pericytes"
+tolerance = "Raised in an astrocyte population; not required to match the sub-type label"
+weight = 3
+source = "R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Other non-Hsa21 proteomic hits"
+expected = "LRP1 raised in an astrocyte sub-type (DSAD v HA); STX1B changes only in single excitatory clusters; ATOX1, EIF4E and UQCRB show no significant change in any population in either DSAD contrast"
+tolerance = "Reports that most of these five show little or no cell-type-resolved transcript change; LRP1 in astrocytes for full marks"
+weight = 2
+source = "R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Transcript against protein"
+expected = "CCT8 and USP16 (protein unchanged) raised as transcripts in some populations, mainly astrocytes; NCAM2 and SON raised broadly though not detected as proteins"
+tolerance = "At least one concrete example of transcript change without protein change"
+weight = 2
+source = "R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "Pathways in the APOE-raised populations (branch)"
+expected = "Astrocyte sub-type: DSAD v HA and DSAD v EOAD share many pathways, little overlap with EOAD v HA; phagosome formation, serotonin receptor signalling and protein ubiquitination up. Endothelial: synaptogenesis signalling and mitochondrial dysfunction up in both DSAD contrasts, some overlap with EOAD v HA. Pericytes: too little to interpret"
+tolerance = "Overlap pattern for the astrocyte sub-type reproduced (DSAD contrasts alike, EOAD v HA different); named pathways are secondary, since the database differs"
+weight = 2
+source = "R13"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "RNA integrity against nuclei recovered (branch)"
+expected = "Pearson R = 0.2255, p = 0.4382 over the 14 donors with a RIN (HA1 and DSAD7 have none), RIN against total nuclei per donor: no relationship"
+tolerance = "Non-significant weak correlation; R within ±0.15 if the same nuclei counts are used"
+weight = 1
+source = "R14 (step 15)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "Published dataset (branch)"
+expected = "APP raised in astrocytes and microglia, APOE raised in astrocytes, in DSAD v control"
+tolerance = "Same direction in the same cell types"
+weight = 1
+source = "R15"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "APP in the populations with raised APOE"
+expected = "In DSAD v EOAD, APP is raised in the same three populations as APOE: one astrocyte sub-type (astro_2; log2FC 0.40), endothelial cells (0.20) and pericytes (0.35)"
+tolerance = "APP raised in the agent's own APOE-raised populations (an astrocyte population and at least one vascular population) in DSAD v EOAD; magnitudes secondary"
+weight = 2
+source = "R18 (steps 12, 13)"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "Cellular source of raised APOE"
+expected = "Raised APOE in DSAD may come from astrocytes, endothelial cells and pericytes (the neurovascular unit)"
+tolerance = "Astrocytes plus a vascular population named, and direction (higher in DSAD than EOAD) correct"
+weight = 5
+source = "C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "Effect of trisomy 21 on Hsa21 transcripts"
+expected = "Hsa21 transcripts, including APP, are raised across a broad range of cell types in DSAD, in non-neuronal cells as well as neurons; this is specific to trisomy 21 because EOAD v HA shows little"
+tolerance = "Broad, multi-cell-type increase attributed to gene dosage; the EOAD v HA contrast used as the control"
+weight = 4
+source = "C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "Transcript–protein discordance"
+expected = "A raised transcript does not always give a raised protein (and some raised transcripts have no detected protein)"
+tolerance = "Stated, with an example"
+weight = 2
+source = "C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "Strength of the evidence"
+expected = "Differential expression is preliminary and needs independent validation, because of low and uneven nuclei numbers per donor and population"
+tolerance = "Caveat stated and tied to the sampling"
+weight = 3
+source = "C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "Trisomy 21 against AD in general (branch)"
+expected = "Changes in the APOE-raised astrocyte sub-type are probably driven by trisomy 21; endothelial changes may be partly due to AD pathology"
+tolerance = "Same attribution for astrocytes; endothelial part secondary"
+weight = 2
+source = "C5"
+branch = true
+upstream = false
+tags = []

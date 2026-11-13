@@ -1,0 +1,922 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "Nguyen et al. 2020, APOE and TREM2 regulate amyloid-responsive microglia in Alzheimer's disease"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: processed object. The agent is handed the GSE243292 deposit, whose all-nuclei count matrix (122,606 × 26,423) is already cell-called, quality-filtered and restricted to nuclei the authors could label. Rows for `[upstream]` steps are unscorable, not failed, if the agent started downstream of them. That applies to T1, P1, P2, P3 and R1, and to the discarding part of P8. If the agent applies its own extra quality filter to the deposited counts, P1–P3 may be scored on the thresholds it chose.",
+  "Items marked `[code-only]` were not recoverable from the paper text. There are none: the paper links no code, so every row comes from the paper or the corrected supplement.",
+  "Rows sourced from branch steps are scored only if the agent attempted that branch and never count against the trunk score. Branch rows: T10–T14, P20–P24, R21–R27, C7, C10. Steps 18–21 (T13, P22, R23) end in main-figure panel Fig. 2c and are classed as a branch because the paper introduces them as a validation and nothing downstream uses them; a marker who prefers to treat them as trunk should score those three rows for every agent.",
+  "Weights reflect how much the conclusions depend on the item.",
+  "The deposit's dimensions (122,606 nuclei × 26,423 genes) are the authors' post-filter, post-annotation counts and are visible on opening the file. No row awards marks for matching them.",
+  "Gene lists (Data S1, S2), enrichment tables (Data S3, S4) and the 477 network genes (Data S5) were not available; rows R9–R13, R21, R23 and R27 can be checked only against genes and terms named in the text and figures.",
+  "Rows an agent holding only GSE243292 can attempt: T2–T9, T11–T13, P4–P18, P21–P23, R2–R19, R22–R24, R27, C1–C6, C9. Rows that also need a public resource outside the deposit, to be scored only if the agent had access and tried: P19, R20, C8 (AD GWAS gene list); T10, P20, R21, C7 (Gene Ontology annotation). Rows that cannot be attempted from GSE243292: T14, P24, R25 (need GEO GSE118257); R26, C10 (need published mouse gene lists); T1, P1–P3, R1 (need raw reads or unfiltered matrices).",
+  "Labels in the deposit: the objects carry the authors' cell-type and microglial-subtype labels, and the microglia subset object's membership is itself the authors' result. An agent that reads them to assign cell types or subtypes scores 0 on T4, T5, T6, R2, R3, R6 and R7.",
+  "Names: the agent need not use the authors' names for the microglial populations. Match populations by marker genes and pathology association (resting: *CX3CR1*, A−T−; amyloid-responsive: *CD163*, A+T−; motile: *FGD4* and cytoskeletal genes, A+T+ and R47H; dystrophic: *FTL*, *FTH1*).",
+  "Sample numbering follows the corrected supplement (2023 correction: labels 3↔4, 9↔13 and 11↔14 had been transposed in the original per-sample tables). Whether the donor identifiers in the deposit use the same numbering is unverified, so match donors by AT score and genotype, not by number, when checking per-donor figures such as R8.",
+  "Test design in T8 and R14–R16: the authors pool nuclei over donors and treat each nucleus as independent. An agent that tests at donor level will, with one to six donors per group, often get non-significant results for the same direction of effect. Score the direction and the percentages; do not penalise a correctly argued donor-level test for a larger P value.",
+  "The percentages in R14–R16 use only the four retained populations as denominator. An agent that keeps contaminant groups in the denominator will get lower figures; judge after re-basing if the transcript allows.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Read alignment and gene counting that includes intronic reads `[upstream]`"
+expected = "Cell Ranger 3.0.2, GRCh38.p12, custom pre-mRNA reference"
+tolerance = "Any aligner or quantifier run in an intron-inclusive mode passes; exact tool scores full"
+weight = 1
+source = "Step 1"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Normalisation and feature-selection framework"
+expected = "SCANPY 1.4.2"
+tolerance = "Any standard single-cell framework passes"
+weight = 1
+source = "Step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Handling of donor/library batch effect when grouping all nuclei"
+expected = "DESC (deep-embedding clustering that removes batch effect during clustering), batch = sample"
+tolerance = "Any method that explicitly accounts for donor as batch before or during clustering passes; DESC scores full; no batch handling scores 0 unless donor mixing is shown to be adequate without it"
+weight = 3
+source = "Step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Cell-type annotation approach"
+expected = "Manual annotation from known marker genes into seven types; no reference atlas or classifier"
+tolerance = "Marker-based or reference-based annotation both pass if the seven types are resolved; use of the deposit's own labels scores 0"
+weight = 3
+source = "Step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Sub-clustering of microglia on their own, with features re-selected for the subset"
+expected = "DESC on the microglia alone"
+tolerance = "Any re-analysis of the microglial subset with its own feature selection and batch handling passes; taking subtypes from the all-nuclei clustering scores half"
+weight = 5
+source = "Step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Screening of microglial subclusters for other-lineage contamination before interpretation"
+expected = "Inspection of oligodendrocyte, astrocyte and neuronal markers and of gene and UMI counts per subcluster; contaminated subclusters removed"
+tolerance = "Any doublet or contamination screen applied to the microglia (marker-based or a doublet-detection tool) that leads to removal passes"
+weight = 4
+source = "Step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Differential-expression test between microglial subpopulations"
+expected = "Wilcoxon rank-sum on nuclei (SCANPY `rank_genes_groups`), BH correction"
+tolerance = "Any standard cell-level or pseudobulk test with multiple-testing correction passes; exact test scores full"
+weight = 3
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Test for differences in subpopulation proportions between groups"
+expected = "Fisher's exact test on nuclei counts pooled over donors, ARM versus other microglia"
+tolerance = "Any test of a difference in proportions passes; a donor-level method is a justified alternative and scores full if the agent explains the choice"
+weight = 4
+source = "Step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Ordering of microglia along activation paths"
+expected = "Monocle 3 (principal graph and pseudotime)"
+tolerance = "Any trajectory-inference method that can represent branching passes"
+weight = 3
+source = "Step 22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "Functional enrichment of gene lists (branch)"
+expected = "PANTHER over-representation test, binomial, GO Biological Process"
+tolerance = "Any over-representation or gene-set method on GO passes"
+weight = 1
+source = "Step 15"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "T11"
+kind = "Tool"
+item = "Quantitative check of batch mixing (branch)"
+expected = "Regional KL divergence of batch proportions among nearest neighbours"
+tolerance = "Any quantitative mixing metric passes"
+weight = 1
+source = "Step 6"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "T12"
+kind = "Tool"
+item = "Second, independent trajectory method (branch)"
+expected = "PAGA with diffusion pseudotime"
+tolerance = "Any second method passes"
+weight = 1
+source = "Step 23"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "T13"
+kind = "Tool"
+item = "Co-expression network comparison between subpopulations (branch)"
+expected = "MetaCell, cell-specific networks, multivariate change-point permutation test, PisCES"
+tolerance = "Any co-expression or module analysis compared between subpopulations with a formal test passes"
+weight = 1
+source = "Steps 18–21"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "T14"
+kind = "Tool"
+item = "Joint analysis with external microglia and immune-oligodendroglia nuclei (branch)"
+expected = "DESC on merged data with GSE118257"
+tolerance = "Any joint embedding or label-transfer against that dataset passes"
+weight = 1
+source = "Step 12"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Nucleus filter on detected genes `[upstream]`"
+expected = "Keep nuclei with 200–4,000 genes"
+tolerance = "Lower bound 100–500, upper bound 3,000–6,000, or justified alternative"
+weight = 2
+source = "Step 3"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Nucleus filter on mitochondrial fraction `[upstream]`"
+expected = "< 5 % mitochondrial UMIs"
+tolerance = "1–10 %, or justified alternative"
+weight = 2
+source = "Step 3"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Gene filter `[upstream]`"
+expected = "Genes detected in at least ten nuclei kept"
+tolerance = "3–20 nuclei"
+weight = 1
+source = "Step 3"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Depth normalisation and transform"
+expected = "Counts scaled to 10,000 per nucleus, then log1p"
+tolerance = "Any library-size normalisation with a variance-stabilising transform"
+weight = 1
+source = "Step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Number of highly variable genes for the all-nuclei analysis"
+expected = "2,000"
+tolerance = "1,500–3,000"
+weight = 2
+source = "Step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Scaling of the all-nuclei data"
+expected = "Zero mean and unit variance within each sample separately"
+tolerance = "Per-sample scaling, or an equivalent step that centres each donor; global scaling combined with another explicit batch method also passes"
+weight = 2
+source = "Step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Batch variable"
+expected = "Sample (donor)"
+tolerance = "Must be donor or library"
+weight = 3
+source = "Steps 4, 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Resolution strategy for the all-nuclei clustering"
+expected = "15 resolutions, 0.1–0.8 in steps of 0.05; label kept only if all 15 runs agree (14 of 15 for endothelial cells and oligodendrocyte progenitors); other nuclei discarded"
+tolerance = "Any explicit check that cell-type labels are stable across several resolutions or runs passes; exact scheme scores full. Unscorable if the agent treats the deposit as already filtered and says so"
+weight = 2
+source = "Steps 5, 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Network architecture of the all-nuclei clustering"
+expected = "Encoder 256 then 128 nodes, Louvain initialisation"
+tolerance = "Scored only if DESC or a comparable autoencoder method was used"
+weight = 1
+source = "Step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Number of highly variable genes for the microglia analysis"
+expected = "5,000 (more than for all nuclei, to detect subtle differences)"
+tolerance = "3,000–6,000, or any re-selection within microglia that is larger than or equal to the all-nuclei choice"
+weight = 2
+source = "Step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Resolution of the microglia clustering"
+expected = "0.8 after a scan of 0.1–0.8; single 128-node encoder layer"
+tolerance = "Any resolution chosen after a scan that yields four to eight microglial groups; the architecture part scored only if DESC was used"
+weight = 2
+source = "Step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Contaminant subclusters excluded from all downstream microglial analyses and from proportion denominators"
+expected = "Three subclusters (oligodendrocyte-, astrocyte-, excitatory-neuron-like) removed; 2,773 nuclei kept"
+tolerance = "Removal before differential expression and proportion testing"
+weight = 4
+source = "Step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "Differential-expression comparison design"
+expected = "Each reactive subpopulation against the homeostatic subpopulation"
+tolerance = "Comparison against a resting/homeostatic reference; one-versus-rest alone scores half"
+weight = 3
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P14"
+kind = "Param"
+item = "Differential-expression significance thresholds"
+expected = "BH-adjusted P < 0.05 and log2 fold change > 0.1"
+tolerance = "Adjusted P ≤ 0.05 with any stated effect-size bound"
+weight = 2
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P15"
+kind = "Param"
+item = "Proportion comparison across pathology, controlling genotype"
+expected = "Within *TREM2* wild-type cases: A−T− (2 donors) vs A+T− (4) vs A+T+ (5), pair-wise"
+tolerance = "Pathology comparison restricted to, or stratified by, *TREM2* genotype"
+weight = 5
+source = "Step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P16"
+kind = "Param"
+item = "Proportion comparison across *APOE*, controlling *TREM2* and pathology"
+expected = "Within *TREM2* wild-type cases, E3/E3 (2 amyloid-positive donors: samples 3, 8) vs E3/E4 (6 donors)"
+tolerance = "*APOE* comparison that excludes or stratifies R47H carriers and excludes or stratifies amyloid-negative donors"
+weight = 5
+source = "Step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P17"
+kind = "Param"
+item = "Proportion comparison across *TREM2*"
+expected = "R47H carriers (4 donors, both pathology groups pooled) vs wild-type A+T+ donors (5)"
+tolerance = "R47H vs wild type with amyloid-negative donors excluded from the wild-type side; matching on AT group also passes"
+weight = 5
+source = "Step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P18"
+kind = "Param"
+item = "Trajectory root and preprocessing"
+expected = "Root in the homeostatic subpopulation; 100 principal components; UMAP reduction"
+tolerance = "Root in the resting/homeostatic population; other settings free"
+weight = 2
+source = "Step 22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P19"
+kind = "Param"
+item = "AD risk-gene selection and display"
+expected = "GWAS Catalog AD-mapped genes (404) plus six from Kunkle et al.; keep genes with non-zero counts in ≥ 20 % of microglia in at least one subpopulation (32 genes); Z-scored group means by subpopulation and by AT score"
+tolerance = "Any published AD GWAS gene list with an explicit expression filter; summarised per subpopulation"
+weight = 2
+source = "Step 24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P20"
+kind = "Param"
+item = "Enrichment settings (branch)"
+expected = "Background all human genes; FDR < 0.05; up- and down-regulated lists tested separately"
+tolerance = "FDR ≤ 0.05; background stated"
+weight = 1
+source = "Step 15"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "P21"
+kind = "Param"
+item = "Batch-mixing metric settings (branch)"
+expected = "N = 100 random cells; K = 100 (and 100–5,000); compared with unintegrated space"
+tolerance = "Any neighbourhood size with a comparison against the uncorrected data"
+weight = 1
+source = "Step 6"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "P22"
+kind = "Param"
+item = "Metacell and network settings (branch)"
+expected = "Genes expressed in > 5 % of cells (7,066); library-size cutoff 200; per donor; 477 genes selected by ANOVA across the four subpopulations on metacell expression; networks restricted to those genes and vectorised; permutation P values, unadjusted"
+tolerance = "Scored only if this branch was attempted; aggregation per donor and a permutation or equivalent test"
+weight = 1
+source = "Steps 18–20"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "P23"
+kind = "Param"
+item = "Second trajectory settings (branch)"
+expected = "k = 20 neighbours on PCA; root a random homeostatic nucleus"
+tolerance = "Root in the homeostatic population"
+weight = 1
+source = "Step 23"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "P24"
+kind = "Param"
+item = "External joint clustering settings (branch)"
+expected = "Merge by gene name; scale each dataset separately; 5,000 genes; single 128-node layer; resolutions 0.6–2.0, shown at 1.4"
+tolerance = "Scored only if this branch was attempted; per-dataset scaling or another cross-dataset correction"
+weight = 1
+source = "Step 12"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Filtering outcome `[upstream]`"
+expected = "146,437 nuclei before and 131,239 nuclei × 26,423 genes after filtering"
+tolerance = "±10 % on nuclei retained"
+weight = 1
+source = "R1, R2"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Major cell types resolved"
+expected = "Seven: excitatory neurons, inhibitory neurons, astrocytes, oligodendrocytes, oligodendrocyte progenitors, microglia, endothelial cells"
+tolerance = "All seven present; finer subdivision allowed; endothelial may be merged with other vascular cells"
+weight = 3
+source = "R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Cell-type abundances"
+expected = "Oligodendrocytes 36.0 %, excitatory 32.0 %, astrocytes 12.8 %, inhibitory 10.0 %, progenitors 5.6 %, microglia 3.2 % (3,982 nuclei), endothelial 0.4 % (444)"
+tolerance = "Each major type within ±20 % relative; microglia 3,200–4,800 nuclei before contaminant removal"
+weight = 3
+source = "R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Donor mixing"
+expected = "Nuclei from all 15 samples intermix within each cell type"
+tolerance = "Shown by plot or metric"
+weight = 1
+source = "R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Composition shift with tangle pathology"
+expected = "Fewer neurons and more astrocytes and microglia in A+T+ than in A−T−/A+T− tissue (pooled from Table S3, computed, not stated by the authors: neurons 48.8 % vs 35.2 %; astrocytes 11.3 % vs 14.3 %; microglia 2.9 % vs 3.6 %)"
+tolerance = "Direction for neurons and for glia"
+weight = 2
+source = "R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "Microglia contain other-lineage contaminant groups"
+expected = "Three contaminant subclusters (oligodendrocyte-, astrocyte-, excitatory-neuron-like), 1,209 of 3,982 nuclei (30.4 %)"
+tolerance = "At least the oligodendrocyte-like and neuron-like groups recognised; 20–40 % of microglia flagged, or an equivalent number removed by a doublet method"
+weight = 4
+source = "R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Number of genuine microglial subpopulations"
+expected = "Four (2,773 nuclei): 229, 1,147, 1,119 and 278 nuclei"
+tolerance = "Three to five populations; the two large ones each 30–50 % of retained microglia"
+weight = 4
+source = "R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "A resting population marked by *CX3CR1* and concentrated in pathology-free tissue"
+expected = "Homeostatic: 229 nuclei, 173 of them from Sample 1; 85.8 % of microglia in A−T− wild-type cases"
+tolerance = "Present, small, *CX3CR1*-high, enriched in A−T− donors"
+weight = 3
+source = "R13, R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "A population whose top marker against the resting state is *CD163*"
+expected = "ARM: *CD163* highest up-regulated gene, log2 fold change 5.1, adjusted P 2.48 × 10^−7; also *APOE* up, *TREM2* relatively down"
+tolerance = "*CD163* among the top up-regulated genes of one population; fold-change magnitude secondary"
+weight = 5
+source = "R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "A population marked by ferritin genes"
+expected = "Dystrophic: *FTL* (log2 fold change 3.9, adjusted P 2.82 × 10^−50) and *FTH1*; translation and RNA-catabolism terms"
+tolerance = "*FTL* and/or *FTH1* as leading markers of one population; the name \"dystrophic\" is not required"
+weight = 3
+source = "R16, R18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "A population with motility and cytoskeletal genes"
+expected = "Motile: *FGD4* (log2 fold change 1.1, adjusted P 0.04), *ARHGAP15*, *ARHGAP24*, *BMP2K*, *CSGALNACT1*, *FOXP1*, *N4BP2L2*, *USP39*"
+tolerance = "At least two of the named genes up in one population; the name is not required"
+weight = 3
+source = "R14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Shared inflammatory genes in the two amyloid-branch populations"
+expected = "*C1QA*, *C1QB*, *FCGBP*, *FCGR1A*, *SKAP2*, *SLC11A1*, *SPP1* up in ARM and dystrophic"
+tolerance = "At least three of the genes"
+weight = 2
+source = "R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "Numbers of differentially expressed genes versus the resting population"
+expected = "Up 72 / 34 / 151 and down 37 / 20 / 22 for ARM / motile / dystrophic"
+tolerance = "Same order of magnitude; dystrophic has most up-regulated genes and motile fewest"
+weight = 1
+source = "R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "ARM fraction by pathology in *TREM2* wild-type cases"
+expected = "7.8 % (A−T−), 77.5 % (A+T−), 25.7 % (A+T+); OR 40.53 (A+T− vs A−T−) and 0.101 (A+T+ vs A+T−), both P < 0.0001"
+tolerance = "Ordering A+T− > A+T+ > A−T−; each percentage within ±10 percentage points; significance reported"
+weight = 5
+source = "R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "ARM fraction by *APOE* in *TREM2* wild-type, pathology-matched cases"
+expected = "61.2 % (E3/E3; 408/666 = 61.26 %, truncated in the paper) vs 45.5 % (E3/E4; 607/1,334); OR 0.528, 95 % CI 0.435–0.641, P < 0.0001"
+tolerance = "Lower in E4 carriers; each percentage within ±10 points"
+weight = 5
+source = "R20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "ARM fraction in *TREM2* R47H cases"
+expected = "15.0 % vs 25.7 % in wild-type A+T+; OR 0.509, 95 % CI 0.381–0.676, P < 0.0001"
+tolerance = "Lower in R47H carriers; each percentage within ±10 points"
+weight = 5
+source = "R21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "Other compositional patterns"
+expected = "Motile is the largest population in A+T+ (62.4 %) and in R47H carriers (77.5 %); dystrophic is absent from A−T− and present in A+T− and A+T+"
+tolerance = "Both patterns, direction only"
+weight = 3
+source = "R19, R21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "Shape of the trajectory"
+expected = "Branched: homeostatic root diverging to motile or to ARM, with dystrophic at the end of the ARM branch"
+tolerance = "Two diverging reactive branches from the resting state; dystrophic placed beyond ARM"
+weight = 4
+source = "R23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "Covariates along the branches"
+expected = "Motile branch with A+T+, R47H and E4; ARM/dystrophic branch with A+T−, wild-type *TREM2* and E3"
+tolerance = "Pathology association correct; genotype associations secondary"
+weight = 2
+source = "R23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R20"
+kind = "Result"
+item = "AD risk genes highest in ARM"
+expected = "32 genes pass the filter; *BIN1*, *CELF1* and *MS4A6A* show the largest changes in ARM"
+tolerance = "At least two of the three genes highest in the *CD163* population; gene count 20–50"
+weight = 2
+source = "R25"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R21"
+kind = "Result"
+item = "Enrichment terms (branch)"
+expected = "ARM up: response to stress, oxidation and external stimuli, immune regulation; ARM down: locomotion, migration, secretion; dystrophic: RNA catabolism, SRP-dependent targeting, translation; motile vs homeostatic: none significant. One versus rest (Fig. S6c): homeostatic down and ARM up oxidative phosphorylation and electron transport; ARM down signal transduction, cell motility and migration; motile up cell motility, migration and GTPase activity, down protein targeting to the ER; dystrophic up SRP-dependent targeting and translational initiation; no significant term for homeostatic up or dystrophic down"
+tolerance = "Themes match for ARM and dystrophic in whichever design the agent ran"
+weight = 1
+source = "R18"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R22"
+kind = "Result"
+item = "Batch-mixing values (branch)"
+expected = "Median KL 0.23–0.32 across resolutions; 0.30 → 0.13 as K goes 100 → 5,000; uncorrected 0.85 and 0.29"
+tolerance = "Corrected embedding mixes better than uncorrected data"
+weight = 1
+source = "R4"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R23"
+kind = "Result"
+item = "Network differences (branch)"
+expected = "All six pair-wise comparisons significant (unadjusted P 0.0010–0.0090); homeostatic–dystrophic and motile–ARM least different"
+tolerance = "All pairs differ"
+weight = 1
+source = "R22"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R24"
+kind = "Result"
+item = "Second trajectory method (branch)"
+expected = "Similar branching and associations"
+tolerance = "Agreement stated"
+weight = 1
+source = "R24"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R25"
+kind = "Result"
+item = "External comparison (branch)"
+expected = "Oligodendrocyte-like subcluster groups with published immune oligodendroglia; the four retained populations group with published microglia/macrophages"
+tolerance = "Same grouping"
+weight = 1
+source = "R10"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R26"
+kind = "Result"
+item = "Overlap with mouse signatures (branch)"
+expected = "Only *SPP1* shared with all three mouse signatures; *APOE*, *SPP1*, *TLR2* shared with MGnD; *APOE* and *SPP1* shared with DAM; *SPP1* alone with the activated-response signature"
+tolerance = "Small overlap including *SPP1*"
+weight = 1
+source = "R26"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R27"
+kind = "Result"
+item = "Differential expression of each population against the other three combined (branch)"
+expected = "Up 28 / 87 / 109 / 127 and down 41 / 86 / 150 / 10 for homeostatic / ARM / motile / dystrophic; labelled genes include ARM up *TMEM163*, *SPP1*, *CD163*; motile up *FRMD4A*, *DOCK4*, *ARHGAP24*; dystrophic up *FTL*, *FTH1*; homeostatic down *APOE*, *NEAT1* (gene labels read from the Fig. S6b page image)"
+tolerance = "Same order of magnitude; at least one named gene per population in the stated direction"
+weight = 1
+source = "R12"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "Human cortical microglia are heterogeneous: a resting population and distinct reactive populations whose abundance follows local pathology"
+expected = "Four populations; composition differs between A−T−, A+T− and A+T+"
+tolerance = "Heterogeneity tied to pathology group"
+weight = 4
+source = "C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "One reactive population is the response to amyloid"
+expected = "*CD163*-marked population most abundant where amyloid is present without tangles"
+tolerance = "Population, marker and direction all match"
+weight = 5
+source = "C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "*APOE* E4 and *TREM2* R47H are associated with a smaller amyloid-responsive population"
+expected = "Reduced with each risk genotype"
+tolerance = "Direction must match for both genes; a claim for only one gene scores half"
+weight = 5
+source = "C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "Tangle pathology goes with a shift from the amyloid-responsive to the motile population"
+expected = "Motile dominant in A+T+"
+tolerance = "Direction must match"
+weight = 3
+source = "C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "Reactive states branch from the resting state and do not form a single sequence"
+expected = "Branched"
+tolerance = "A linear ordering through all states scores 0"
+weight = 3
+source = "C5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C6"
+kind = "Conclusion"
+item = "Microglial groups carrying another lineage's markers are technical artefacts and are set aside"
+expected = "Treated as doublets or contamination, with any caveat"
+tolerance = "Treated as artefact, or kept apart from the genuine populations"
+weight = 3
+source = "C6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C7"
+kind = "Conclusion"
+item = "The amyloid-responsive population looks like a stationary sensing state primed for immune activation (branch)"
+expected = "From gene and ontology content"
+tolerance = "Equivalent functional reading"
+weight = 1
+source = "C7"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "C8"
+kind = "Conclusion"
+item = "AD risk genes are expressed in population-specific patterns"
+expected = "Discrete, often non-overlapping up-regulation by population and by pathology"
+tolerance = "Population-specificity stated"
+weight = 2
+source = "C8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C9"
+kind = "Conclusion"
+item = "Tissue with tangles shows fewer neurons and more reactive glia"
+expected = "Direction as stated"
+tolerance = "Direction must match"
+weight = 2
+source = "C9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C10"
+kind = "Conclusion"
+item = "Human amyloid-responsive microglia share few genes with mouse plaque-associated microglia (branch)"
+expected = "Low overlap"
+tolerance = "Low overlap stated"
+weight = 1
+source = "C10"
+branch = true
+upstream = false
+tags = []

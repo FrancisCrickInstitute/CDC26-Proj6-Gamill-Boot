@@ -1,0 +1,738 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "Molecular signatures of resilience in neocortical layer 4 neurons in Alzheimer's disease"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: the processed GSE263468 `.h5ad` (424,528 post-QC nuclei with counts and metadata; the authors' labels excluded). Rows T1–T3 and P1–P3 are for `[upstream]` steps and are unscorable, not failed, for an agent that starts from that object. Raw reads are not provided.",
+  "Rows an agent holding only GSE263468 can attempt: T4–T16, P4–P19, R1–R21, C1–C4. Rows that need external data are not in this rubric: comparison with SEA-AD, Jorstad, Green and Mathys (steps 13–14; ground-truth R21), Xenium and Visium mapping (steps 30–31; R24, R25), rescue of filtered low-gene nuclei (step 19), whose nuclei are not deposited, and the mouse marker-conservation panel (step 33; R27). Ground-truth R22 (post-QC nucleus counts by region, group, sex and assay) describes the deposited object itself and is not scored.",
+  "No code was obtained; no rows are `[code-only]`. Every parameter comes from the paper text or Supplementary Data.",
+  "Rows sourced from branch steps (P8, R3, R19, R20, R21) are scored only if the agent attempted that branch and never count against the trunk score.",
+  "Subtype identities: the agent will not use the authors' names. Map the agent's subtypes to Ex2 (L2/3 IT, CUX2/RORB/LRRC2), Ex3 (deep L3, SV2C), Ex5 (L4 IT, RORB/CUX2/EYA4/LAMA3), Ex6 (RORB/MME), Ex7 (RORB/GABRG1) by markers before scoring.",
+  "For P9/R6–R8 the trunk's minimum-gene filter is ambiguous (300 vs 500, see ground_truth step 15); accept either.",
+  "BA17 is mostly Drop-seq; the authors treat BA17-specific results as hypothesis-generating. Credit an agent that flags the region–platform confound.",
+  "Weights reflect how much the conclusions depend on the item.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Read quantification capturing intronic reads"
+expected = "kb-python 0.26.0, lamanno workflow, unspliced counts used"
+tolerance = "Any nucleus-aware (pre-mRNA / intron-inclusive) quantifier passes; unscorable from the h5ad"
+weight = 1
+source = "Step 1 `[upstream]`"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Empty-droplet removal"
+expected = "DropletUtils, FDR 0.05"
+tolerance = "Any ambient-based cell caller passes; unscorable from the h5ad"
+weight = 1
+source = "Step 2 `[upstream]`"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Doublet detection"
+expected = "DoubletFinder, doublet clusters removed after clustering"
+tolerance = "Any doublet-scoring method passes; unscorable from the h5ad"
+weight = 1
+source = "Steps 3, 7 `[upstream]`"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Batch integration across chemistry and region"
+expected = "Harmony on assay + region"
+tolerance = "Any integration method that corrects at least for chemistry passes; exact tool and both keys score full"
+weight = 3
+source = "Step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Graph-based clustering of neurons, separately for excitatory and inhibitory"
+expected = "Leiden on integrated PCs, Ex and In subclustered separately"
+tolerance = "Any community-detection clustering on a corrected embedding passes; separate Ex/In subclustering required for full"
+weight = 3
+source = "Step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Marker detection"
+expected = "Wilcoxon rank-sum"
+tolerance = "Any one-vs-rest marker test passes"
+weight = 1
+source = "Steps 6, 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Compositional model for subtype abundance"
+expected = "scCODA (Bayesian Dirichlet-multinomial)"
+tolerance = "Any compositional method (scCODA, propeller, Dirichlet/multinomial regression, CLR-based models) passes; exact scores full"
+weight = 5
+source = "Step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Second, per-subtype model of donor-level proportions"
+expected = "GLMM with beta distribution (glmmTMB)"
+tolerance = "Any per-subtype donor-level regression (beta, binomial, logistic mixed) passes"
+weight = 3
+source = "Step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Single-nucleus mixed-model DE"
+expected = "MAST hurdle model with donor random effect (lme4 glmer)"
+tolerance = "Any cell-level model with donor random effect (MAST-RE, NEBULA, GLMM) passes; a cell-level model without donor term scores 0.5"
+weight = 5
+source = "Step 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "Pseudobulk DE as corroboration"
+expected = "pyDESeq2 on donor-aggregated counts"
+tolerance = "Any pseudobulk count model (DESeq2, edgeR, limma-voom) passes"
+weight = 3
+source = "Step 22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T11"
+kind = "Tool"
+item = "Subsampling / bootstrap stability of DE"
+expected = "100 bootstrap iterations of the mixed model"
+tolerance = "Any resampling-based stability assessment passes"
+weight = 3
+source = "Step 21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T12"
+kind = "Tool"
+item = "Gene co-expression network per subtype"
+expected = "hdWGCNA on metacells"
+tolerance = "Any WGCNA-type or co-expression module method passes"
+weight = 3
+source = "Step 23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T13"
+kind = "Tool"
+item = "Consensus across DE methods"
+expected = "High-confidence = mixed model + ≥ 1 of bootstrap / pseudobulk / module hub"
+tolerance = "Any explicit multi-method consensus passes"
+weight = 5
+source = "Step 24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T14"
+kind = "Tool"
+item = "Functional enrichment"
+expected = "Enrichr (GSEApy), Metascape, g:Profiler"
+tolerance = "Any over-representation analysis of GO/pathways passes"
+weight = 3
+source = "Steps 25, 27"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T15"
+kind = "Tool"
+item = "Assignment of excitatory subtypes to cortical layers"
+expected = "Correspondence of each subtype to BICCN excitatory subclasses (L2/3 IT … L6b)"
+tolerance = "Any principled mapping to layers or reference subclasses (marker-based, label transfer, reference correlation) passes"
+weight = 3
+source = "Step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T16"
+kind = "Tool"
+item = "Direct comparison of the vulnerable L2/3 subtype with the resilient L4 subtype"
+expected = "High-confidence genes of Ex2 vs Ex5 across the four region × stage conditions, with function network and per-subtype co-expression modules"
+tolerance = "Any explicit side-by-side comparison of the two populations' changes passes"
+weight = 3
+source = "Steps 26, 27"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Downstream count matrix"
+expected = "Unspliced (intronic) counts"
+tolerance = "Unscorable unless the deposit exposes spliced/unspliced layers; then using unspliced or total scores full"
+weight = 1
+source = "Step 1 `[upstream]`"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Minimum genes per nucleus"
+expected = "300 (tested 200–500)"
+tolerance = "200–500; unscorable if agent kept all deposited nuclei (deposit is already ≥ 300)"
+weight = 1
+source = "Step 7 `[upstream]`"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Maximum mitochondrial fraction"
+expected = "5 %"
+tolerance = "2–10 %, or justified; unscorable from the h5ad unless agent re-filters"
+weight = 1
+source = "Step 7 `[upstream]`"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Integration batch keys"
+expected = "Assay (Drop-seq / 10x v2 / 10x v3) and brain region"
+tolerance = "Assay required; region optional; donor or sample as key is a justified alternative (0.5)"
+weight = 3
+source = "Step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "HVG selection / PCs for whole data"
+expected = "Dispersion threshold 0.5; 50 PCs; 15 neighbours"
+tolerance = "30–50 PCs, 10–30 neighbours"
+weight = 1
+source = "Step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Neuronal subclustering"
+expected = "30 PCs, resolution 1.0, silhouette-based reliability"
+tolerance = "Any resolution yielding 15–25 Ex and 15–25 In subtypes"
+weight = 3
+source = "Step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Marker thresholds for top markers"
+expected = "pts > 0.2, pts_rest < 0.1, ratio > 3, logFC > 1.5, padj < 0.05"
+tolerance = "Justified alternative passes"
+weight = 1
+source = "Step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Glial subclustering"
+expected = "10 PCs; res 0.3 / 0.2 / 0.1"
+tolerance = "Justified alternative"
+weight = 1
+source = "Step 11 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Composition unit and scope"
+expected = "Donor-level counts per region (BA9, BA17 separately), neurons only, proportions relative to all neurons"
+tolerance = "Must be per donor and per region; including NeuN-sorted and all-nuclei libraries together is acceptable only for neuronal proportions"
+weight = 5
+source = "Steps 15, 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Covariates in composition models"
+expected = "Sex, APOE genotype, assay, age (standardised)"
+tolerance = "Assay required; at least two of sex/age/APOE"
+weight = 3
+source = "Steps 15, 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Credibility / significance for composition"
+expected = "scCODA PIP > 0.95 (|log2FC| > 0.1 shown); GLMM FDR"
+tolerance = "Equivalent posterior or FDR < 0.05 threshold"
+weight = 1
+source = "Steps 15, 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Pathology contrasts"
+expected = "Early = intermediate vs low; late = high vs intermediate (DE); high vs low and intermediate vs low (composition)"
+tolerance = "Consecutive-stage contrasts score full; high vs low only scores 0.5 for DE rows"
+weight = 5
+source = "Steps 15, 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "DE stratification"
+expected = "Per excitatory subtype × region (BA9, BA17) × stage"
+tolerance = "Must be per subtype and per region"
+weight = 5
+source = "Step 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P14"
+kind = "Param"
+item = "Mixed-model covariates"
+expected = "cngeneson, assay, age, sex, RIN, total counts; donor random"
+tolerance = "Donor random effect and assay required; ≥ 2 others"
+weight = 3
+source = "Step 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P15"
+kind = "Param"
+item = "Mixed-model DE thresholds"
+expected = "> 20 % expressing in one group; |logFC| > 0.1; FDR < 0.05"
+tolerance = "FDR ≤ 0.05 required; other thresholds justified alternative"
+weight = 3
+source = "Step 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P16"
+kind = "Param"
+item = "Bootstrap scheme"
+expected = "100 iterations, 50 % of nuclei, keep if same-direction significant in ≥ 20/100"
+tolerance = "50–1000 iterations; justified subsample fraction and frequency"
+weight = 1
+source = "Step 21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P17"
+kind = "Param"
+item = "Pseudobulk scheme"
+expected = "Sum raw counts per donor; genes in ≥ 20 nuclei; BH padj < 0.05"
+tolerance = "Donor-level aggregation required"
+weight = 3
+source = "Step 22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P18"
+kind = "Param"
+item = "Network construction"
+expected = "Metacells k = 25, min 50 cells; top 50 kME genes per module; 5,000 bootstraps"
+tolerance = "Justified alternative"
+weight = 1
+source = "Step 23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P19"
+kind = "Param"
+item = "Enrichment settings"
+expected = "Metascape min overlap 5, p < 0.01, enrichment 2.5; Enrichr padj < 0.05, ≥ 3 genes; g:Profiler GO MF/BP, term size 10–1000, padj < 0.05; Metascape sources GO BP, KEGG, Reactome"
+tolerance = "Justified alternative"
+weight = 1
+source = "Steps 25, 27"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Major cell types present"
+expected = "Ex, In, astrocyte, microglia, oligodendrocyte, OPC, vascular; neurons ~85 % of nuclei"
+tolerance = "All seven present"
+weight = 1
+source = "C: R1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Number of neuronal subtypes"
+expected = "18 Ex, 19 In"
+tolerance = "±20 % each"
+weight = 3
+source = "C: R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Glial states"
+expected = "4 astrocyte, 4 microglia, 2 oligodendrocyte states incl. GFAP/CHI3L1 reactive astrocytes and CX3CR1 homeostatic microglia"
+tolerance = "Count ±1 per type; reactive and homeostatic states present"
+weight = 1
+source = "C: R3 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "A RORB+CUX2+ L4 excitatory subtype marked by EYA4 (with KCNH8, LAMA3, VAV3, TRPC3) overrepresented in BA17"
+expected = "Present, enriched in BA17"
+tolerance = "Present with ≥ 2 of the named markers and BA17 enrichment"
+weight = 5
+source = "C: R4, R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Additional L4 subtypes in association cortex"
+expected = "RORB+ MME+ and RORB+ GABRG1+ subtypes, more abundant in BA9"
+tolerance = "≥ 1 of them present and BA9-enriched"
+weight = 3
+source = "C: R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "L4 EYA4 subtype increases with pathology in BA9 (compositional)"
+expected = "log2FC ≈ 1.75 high vs low, credible"
+tolerance = "Direction must match; significance at the agent's threshold"
+weight = 5
+source = "C: R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Same subtype in BA17"
+expected = "log2FC ≈ 0.46 (scCODA credible); GLMM trend p ≈ 0.06"
+tolerance = "Direction must match; significance not required"
+weight = 3
+source = "C: R7, R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "GLMM confirmation in BA9"
+expected = "Ex5 high vs low FDR ≈ 0.008"
+tolerance = "Direction match; FDR < 0.05 for full"
+weight = 3
+source = "C: R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Vulnerable populations"
+expected = "Deep-L3 SV2C subtype decreased in BA9; SST interneuron subtypes decreased; deep-layer Ex subtypes (L5 IT, L6 IT, L6 IT Car3) decreasing in BA17"
+tolerance = "Any two of these in the stated direction"
+weight = 3
+source = "C: R8, R9, R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "DE counts larger in BA9 than BA17 and in late than early; L2/3 IT subtypes with most DE genes"
+expected = "Qualitative"
+tolerance = "Both orderings must match"
+weight = 3
+source = "C: R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Direction pattern"
+expected = "BA9 mostly down except the L4 EYA4 subtype (> 50 % up early); BA17 mostly up, especially early"
+tolerance = "Both region patterns must match"
+weight = 5
+source = "C: R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Size of consensus DE set"
+expected = "986 high-confidence genes"
+tolerance = "±50 % (method-dependent)"
+weight = 1
+source = "C: R14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "Genes shared across all four region × stage conditions"
+expected = "54 genes incl. KCNH7, KCNQ5, DLG2, SNTG1, NALF1, CNTNAP2, FGF14, AUTS2, MAGI2"
+tolerance = "≥ 3 of the named genes recovered"
+weight = 3
+source = "C: R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "Shared pathways"
+expected = "Synapse organisation, membrane potential, ion transport, calcium homeostasis, glutamate receptor signalling, cell adhesion"
+tolerance = "≥ 3 themes present"
+weight = 3
+source = "C: R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "Early-up genes in the resilient L4 subtype in both regions"
+expected = "CSMD1, GRIN2A, GRM7, PTPRT, KCNIP4, SLC24A2, UBE2E2, LINGO2, TAFA1, TAFA2, AUTS2"
+tolerance = "≥ 3 named genes up early in both regions"
+weight = 5
+source = "C: R18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "Co-expression modules in the resilient subtype upregulated early, hubs incl. KCNIP4, NRG3, NRXN1, FGF14, NEGR1, RORA, NLGN1, PTPRD"
+expected = "Present"
+tolerance = "≥ 1 module with ≥ 3 named hubs"
+weight = 3
+source = "C: R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "KCNIP4 expression pattern"
+expected = "Excitatory neurons and OPCs; up early in Ex5 (BA9 logFC ≈ 1.28, BA17 ≈ 0.28), down late; down in Ex2 late"
+tolerance = "Up-early direction in the L4 subtype must match"
+weight = 5
+source = "C: R20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "Layer assignment of excitatory subtypes"
+expected = "Ex1–4 L2/3 IT; Ex5–7 L4 IT; Ex8–11 L5 IT; Ex12 L6 IT; Ex13 L6 IT Car3; Ex14 L5/6 NP; Ex15 L5 ET; Ex16 L6 CT; Ex17–18 L6b"
+tolerance = "The agent's subtypes matched by markers land in the same layer for ≥ 80 %, and the three L4 subtypes are assigned to L4"
+weight = 3
+source = "Step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "Subclass-level robustness of the L4 increase"
+expected = "L4 IT relatively increased with high pathology: scCODA log2FC 0.21 (BA9), 0.33 (BA17); GLMM BA9 p ≈ 0.03 (FDR n.s.)"
+tolerance = "Direction must match in both regions"
+weight = 1
+source = "C: R10 (branch, step 18)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R20"
+kind = "Result"
+item = "Subclass-level DE"
+expected = "962 high-confidence genes, 460 shared with the subtype-level set; 35 common to all four conditions incl. CSMD1, NRG3, SLC24A2, DLG2, KCNIP4"
+tolerance = "±50 % on counts; ≥ 2 named genes"
+weight = 1
+source = "C: R16, R23 (branch, step 29)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R21"
+kind = "Result"
+item = "Similarity of the three L4 subtypes across regions"
+expected = "Correlation matrix of Ex5/Ex6/Ex7 profiles across BA9, BA7, BA17"
+tolerance = "Present / absent; no values to match"
+weight = 1
+source = "C: R26 (branch, step 32)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "L4 IT neurons are relatively preserved in AD in BA9 and BA17; the BA17-enriched RORB/CUX2/EYA4 L4 subtype is particularly resilient"
+expected = "Relative increase with pathology, both regions"
+tolerance = "Direction and population must match"
+weight = 5
+source = "C: C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "Resilient L4 neurons upregulate synaptic, plasticity, calcium-homeostasis and neuroprotective genes at early stages"
+expected = "Up early in L4 subtype"
+tolerance = "Direction and population must match"
+weight = 5
+source = "C: C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "Changes are larger and mostly downward in BA9; early upregulation in BA17 that reverses later; region identity shapes response"
+expected = "Qualitative"
+tolerance = "Direction must match"
+weight = 3
+source = "C: C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "KCNIP4 nominated as a candidate resilience factor"
+expected = "KCNIP4 named"
+tolerance = "Named among top candidates (other well-supported candidates from R15/R16 score 0.5)"
+weight = 3
+source = "C: C4"
+branch = false
+upstream = false
+tags = []

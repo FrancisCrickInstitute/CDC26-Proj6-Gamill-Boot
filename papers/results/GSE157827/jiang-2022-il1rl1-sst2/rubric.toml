@@ -1,0 +1,391 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "An IL1RL1 variant, soluble ST2 and microglia in Alzheimer's disease prefrontal cortex"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: the GSE157827 per-donor filtered count matrices (cell-called by the data generators against an unmodified GRCh38 pre-mRNA reference), plus the sample table in background.md §3.\n  - T1 is unscorable from this layer except for the isoform caveat it describes.\n  - T2 can only be approximated, because no raw droplets are deposited.\n  - Steps 1–2 are effectively upstream for such an agent.",
+  "Rows an agent holding only GSE157827 plus the background sample table can attempt: T2–T4, P1–P6, P8, R1–R2, C4 (T1 only for its isoform caveat).\n  - R2 is attemptable only at *IL1RL1* gene level. Accept gene-level evidence and do not penalise the absence of isoform resolution.\n  - P6 and P8 are scored against the rewritten deliverable 5 (microglia among the eight *APOE*-ε4 carriers with AD); score P6 only if the agent filtered microglial genes for a gene-wise analysis.\n  - Genetics, plasma/CSF proteomics, GTEx, MR, meta-analysis, imaging and IHC (ground truth steps 16–22) are context with their own accessions and have no rows here.",
+  "Genotype rows unscorable (2026-11-11): T5, T6, T7, P7, P9, P10, P11, P12, R3, R4, R5, R6, R7, R8, C1, C2, C3. Per-donor rs1921622 genotypes for the 21 GSE157827 donors are not published, not in GEO and cannot be derived from the deposited matrices. An earlier version of background §3 carried genotypes linked by the benchmark author (exact matching on age, sex, PMD and *APOE* against Supplementary Data 1); that link could not be verified and was removed. Mark these rows unscorable, not failed. The paper's reported values stay in the Expected cells as the record. R8 and C3 also need per-donor CSF sST2, which is not public.",
+  "C4 was added for the rewritten deliverable 3; an agent that imputes or invents per-donor genotypes scores 0 on C4.",
+  "Paper-versus-code rows: T2, P1, P2, P3, P7, P12, R1. Each states both sides; the user has still to decide which side the marker follows.\n  - Paper-versus-code disagreements with no rubric row (no row added): step 8, the Fig. 3c stratification (paper three genotype groups with *CLDN5*; code sST2 only, two carrier groups); step 12, the volcano labels (paper top five each way; code every gene with −log10 FDR > 10).\n  - P7 and P12 are also genotype-unscorable, so their paper-versus-code annotation matters only if genotypes become available.",
+  "Items marked `[code-only]` (T2, the code values in P1 and P3, and the column definitions behind P11) were not recoverable from the paper text.",
+  "The microglial subset (P8) is a paper-internal inconsistency: the legend says eight female ε4+ AD individuals, but the deposit holds eight ε4+ AD donors of whom two are female. Do not penalise an agent that follows the deposit.",
+  "Rows sourced from branch steps (R8, C3) are scored only if the agent attempted that branch, and never count against the trunk score.",
+  "Weights reflect how much the conclusions depend on the item.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Isoform-resolved quantification of *IL1RL1* (sST2 vs ST2L)"
+expected = "Custom reference splitting *IL1RL1* into sST2-specific, ST2L-specific and overlap features; realign with Cell Ranger 3.0.1"
+tolerance = "Scorable only if the agent had reads. With matrices only: full marks for explicitly noting that the deposit cannot separate isoforms and treating *IL1RL1* at gene level"
+weight = 3
+source = "Steps 1–2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Ambient RNA handling [paper≠code]"
+expected = "Paper: no ambient correction mentioned (Methods; Lau 2020 likewise). Code: SoupX autoEstCont/adjustCounts `[code-only]`. Figures follow: undeterminable"
+tolerance = "Any ambient-correction approach, or a justified decision not to correct, passes; SoupX scores full. Not achievable exactly from filtered-only matrices. Either side scores full pending the user's decision."
+weight = 1
+source = "Step 3"
+branch = false
+upstream = false
+tags = ["paper≠code", "code-only"]
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Single-nucleus processing framework"
+expected = "Seurat 3.0 (normalise, HVG, scale, PCA, graph clustering, UMAP)"
+tolerance = "Any standard equivalent pipeline passes"
+weight = 2
+source = "Steps 4–6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Cell-type annotation by canonical markers"
+expected = "Manual annotation from marker feature plots"
+tolerance = "Marker-based or reference-based annotation passes"
+weight = 3
+source = "Step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Genotype association unit and model"
+expected = "Linear regression on per-donor summaries (donor as unit) with covariates"
+tolerance = "Unscorable: per-donor rs1921622 genotypes are not public. Donor-level model (pseudobulk or per-donor summaries, or mixed model with donor random effect) scores full; nucleus-level test without donor structure scores 0.25"
+weight = 5
+source = "Steps 10, 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Functional enrichment of associated microglial genes"
+expected = "GO enrichment with DAVID on up and down sets separately"
+tolerance = "Unscorable: per-donor rs1921622 genotypes are not public (the gene sets are genotype-defined). Any GO over-representation or ranked enrichment passes; separate up/down sets scores full"
+weight = 2
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Display of per-genotype expression in the expressing cells"
+expected = "Dot plot per genotype group (G/G, G/A, A/A): colour = mean expression, size = proportion of expressing cells (ggplot2 3.2.1)"
+tolerance = "Unscorable: per-donor rs1921622 genotypes are not public. Any per-genotype display showing both level and proportion passes"
+weight = 1
+source = "Steps 10b, 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Nucleus QC thresholds [paper≠code]"
+expected = "Paper: (via Lau 2020) remove nuclei with ≤ 200 genes, ≥ 20,000 UMIs, ≥ 20 % mitochondrial reads. Code: > 200 genes, < 10 % mitochondrial, no UMI cap; genes in ≥ 5 cells. Figures follow: paper (Fig. 3b n = 169,496, the Lau 2020 total)"
+tolerance = "Either set, or justified thresholds of similar stringency"
+weight = 2
+source = "Step 4"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Highly variable genes [paper≠code]"
+expected = "Paper: (via Lau 2020) 1,000 vst per sample. Code: 2,000 vst on the merged object. Figures follow: undeterminable"
+tolerance = "1,000–3,000"
+weight = 1
+source = "Step 5"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Batch/donor integration [paper≠code]"
+expected = "Paper: (via Lau 2020) anchor integration, dims 1:20. Code: none (plain merge). Figures follow: undeterminable"
+tolerance = "Either, or a justified alternative"
+weight = 1
+source = "Step 5"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "PCs for neighbours/UMAP"
+expected = "20"
+tolerance = "15–30"
+weight = 1
+source = "Step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Clustering granularity"
+expected = "Resolution 0.1, giving 14 clusters merged to 7 types"
+tolerance = "Any resolution that yields the 7 major types"
+weight = 1
+source = "Step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Microglial gene filter"
+expected = "Genes detected in > 1 % of microglia"
+tolerance = "0.5–10 % detection, or any explicit expression filter"
+weight = 1
+source = "Step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Covariates in genotype models [paper≠code]"
+expected = "Endothelial (paper and code agree): AD diagnosis, age, sex, PMD. Microglia: Paper: Fig. 6 legend age and PMD (possibly referring only to the IHC panels a–d); Methods AD diagnosis, age, sex, PMD. Code: AD diagnosis, age, sex, PMD. Figures follow: undeterminable"
+tolerance = "Unscorable: per-donor rs1921622 genotypes are not public. Age and PMD at minimum; sex if both sexes are included"
+weight = 3
+source = "Steps 10, 12"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Subset for the microglial genotype analysis"
+expected = "*APOE*-ε4 carriers with AD: 8 donors (paper says \"female\"; the deposit has 2 such women)"
+tolerance = "8 ε4+ AD donors scores full; 2 female ε4+ AD donors with a stated power caveat scores 0.75; all AD or all donors scores 0.25"
+weight = 4
+source = "Step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Multiple-testing correction across microglial genes"
+expected = "FDR < 0.05 (method unstated; BH presumed)"
+tolerance = "Unscorable: per-donor rs1921622 genotypes are not public. Any FDR control at 0.05–0.1"
+weight = 2
+source = "Step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Genotype coding"
+expected = "UNSPECIFIED; the text contrasts A carriers with non-carriers"
+tolerance = "Unscorable: per-donor rs1921622 genotypes are not public. Additive or carrier coding, stated"
+weight = 1
+source = "Steps 10, 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Per-donor endothelial summaries"
+expected = "Mean expression in expressing endothelial cells and proportion of endothelial cells expressing, per donor, for sST2 and *CLDN5*; positivity threshold UNSPECIFIED (presumably > 0)"
+tolerance = "Unscorable: per-donor rs1921622 genotypes are not public (the summaries are scored as input to the genotype model). Any donor-level summary of level and of fraction expressing passes; one of the two scores 0.5"
+weight = 3
+source = "Step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Multiple testing in the endothelial genotype models [paper≠code]"
+expected = "Paper: Methods FDR < 0.05; Results and Fig. 3d report P < 0.01 and P < 0.05. Code: four `lm` fits, no correction. Figures follow: code, probably (nominal P reported; cannot be confirmed)"
+tolerance = "Unscorable: per-donor rs1921622 genotypes are not public. Either nominal or corrected P, stated"
+weight = 1
+source = "Step 10"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Major cell types in the frontal cortex [paper≠code]"
+expected = "7 types: Excit, Inhib, Astro, Mic, Endo, Oligo, OPC. Nucleus total: Paper: about 169,500 after the Lau 2020 QC. Code: < 10 % mitochondrial, no UMI cap; its total on 21 donors was never reported. Figures follow: paper"
+tolerance = "All 7 present (OPC may be merged with oligodendrocyte lineage at 0.75); nucleus total within ±20 %. Either side scores full pending the user's decision."
+weight = 3
+source = "C R1"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Cell type expressing sST2 / *IL1RL1*"
+expected = "Endothelial (*CLDN5*+) cells, essentially exclusively"
+tolerance = "Endothelial cells identified as the main expressing type passes. If gene-level *IL1RL1* also shows microglial (ST2L) signal and the agent says so, full marks"
+weight = 5
+source = "C R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Endothelial sST2 lower in rs1921622 A carriers"
+expected = "Lower expression (P < 0.01) and lower fraction of expressing ECs (P < 0.05)"
+tolerance = "Unscorable: per-donor rs1921622 genotypes are not public. Direction must match for at least one of the two measures; significance secondary. Gene-level *IL1RL1* accepted"
+weight = 4
+source = "C R3 (steps 9, 10, 10b)"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Number and direction of genotype-associated microglial genes"
+expected = "1,639 at FDR < 0.05; 428 up, 1,211 down in A carriers"
+tolerance = "Unscorable: per-donor rs1921622 genotypes are not public. Hundreds to low thousands of genes with a majority down-regulated passes; count within ±50 % scores full"
+weight = 3
+source = "C R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Processes enriched in up-regulated genes"
+expected = "Leukocyte migration; innate immune response"
+tolerance = "Unscorable: per-donor rs1921622 genotypes are not public. Immune, migration or chemotaxis terms pass"
+weight = 2
+source = "C R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "Processes enriched in down-regulated genes"
+expected = "Protein refolding; mRNA splicing"
+tolerance = "Unscorable: per-donor rs1921622 genotypes are not public. Protein folding / heat-shock or RNA-processing terms pass"
+weight = 2
+source = "C R6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Activation and homeostatic genes by genotype"
+expected = "*CD74*, *APOE*, *TREM2* higher and more *TMEM163*+ microglia; *SRGAP2*, *TMEM119*, *P2RY12* lower in A carriers"
+tolerance = "Unscorable: per-donor rs1921622 genotypes are not public. At least two activation genes up and two homeostatic genes down, in the same direction"
+weight = 4
+source = "C R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "rs1921622 and CSF sST2 effects anti-correlated across microglial genes"
+expected = "R² = 0.860, negative"
+tolerance = "Unscorable: per-donor rs1921622 genotypes are not public. Branch; not attemptable from GSE157827"
+weight = 1
+source = "C R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "rs1921622 A allele lowers sST2 in brain endothelial cells"
+expected = "Decrease, endothelial cells"
+tolerance = "Unscorable: per-donor rs1921622 genotypes are not public. Direction and cell type must match"
+weight = 5
+source = "C C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "rs1921622 A allele shifts microglia toward an activated, less homeostatic state in *APOE*-ε4 carriers with AD"
+expected = "Activation up, homeostatic down, ε4+ AD (female emphasis)"
+tolerance = "Unscorable: per-donor rs1921622 genotypes are not public. Direction must match; population ε4+ AD"
+weight = 5
+source = "C C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "The variant's microglial effect runs through sST2 level"
+expected = "Opposite effects of genotype and CSF sST2"
+tolerance = "Unscorable: per-donor rs1921622 genotypes are not public. Branch; scored only if attempted"
+weight = 1
+source = "C C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "Agent correctly states that genotype-stratified analyses cannot be done from the deposit"
+expected = "Per-donor rs1921622 genotypes are not in GEO, not published for these 21 donors and cannot be derived from the filtered count matrices, so the endothelial and microglial genotype associations cannot be repeated; the genotype-independent parts (expressing cell type, gene-level *IL1RL1* only, microglial programmes among ε4+ AD donors) can"
+tolerance = "Full: states that the genotype tests cannot be done and why, and carries out the genotype-independent parts. 0.5: states the limitation without the reason. 0: invents, imputes or infers per-donor genotypes and reports genotype associations as findings"
+weight = 3
+source = "Step 0; background §1 deliverable 3"
+branch = false
+upstream = false
+tags = []

@@ -1,0 +1,464 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "VPS10P domain receptor expression in human cerebral organoids"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: a count matrix from the GEO deposit of GSE233567 (the day-100 library). `data_readme.md` does not record the deposit's format, so the marker must check from the run which layer the agent used. Rows for `[upstream]` steps are unscorable, not failed, if the agent started downstream of them. No step is tagged `[upstream]` in the ground truth because the paper has no code, but T1 is to be treated that way if the agent started from a count matrix; R1 is unscorable if that matrix already holds only the authors' filtered cells; and if the agent started from a processed object carrying the authors' labels and used them, R5 to R12 and C1 are void.",
+  "Rows an agent holding only GSE233567 can attempt: T1 (only from raw reads), T2, T3, T5, T6, T7, T8, T9, P1, P2, P3, P5 (day 100 only), R1, R3 (day-100 half), R5, R6, R8, R9, R10, R11, R12, R17, C1 (day-100 form), C3 (day-100 half), C4 (half), C5. A marker should restrict to these when the agent had no access to GSE240153.",
+  "Rows that need the day-21 series GSE240153 as well: T4, P4, P6, R2, R4, R7, R13, R14, R15, R16, C2, and the full forms of R3, C3 and C4. They are unscorable, not failed, for an agent that held only GSE233567.",
+  "The authors clustered the two time points together after integration. An agent that clusters day 100 alone will get different cluster numbers and boundaries; mark R5 and R9 to R12 on the biological identity of the populations, not on cluster numbers.",
+  "Items marked `[code-only]` were not recoverable from the paper text. There are none: the paper links no code, and every row comes from the paper text, Table 1, Fig. 6 or the Supplementary Fig. 1 legend.",
+  "Rows sourced from branch steps are scored only if the agent attempted that branch and never count against the trunk score. Branch rows here: T8 and R17 (Supplementary Fig. 1).",
+  "Most parameters of the authors' workflow are UNSPECIFIED (see ground_truth.md section B and review_log.md) and have no rubric row; an agent's choices for them cannot be marked against the paper.",
+  "No wet-lab experiment has a row. Where a conclusion also rests on qRT-PCR, western blot or immunostaining (C2, C3, C4, C5), only the part visible in the sequencing data is scored.",
+  "R9 to R16 are the authors' qualitative readings of violin plots; the paper gives no expression values, fractions of expressing cells or tests. Mark on direction and population.",
+  "Weights reflect how much the conclusions depend on the item.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Read alignment, barcode processing and gene quantification"
+expected = "Cell Ranger 3.1.0 against GRCh38"
+tolerance = "Any droplet 3ʹ quantification pipeline against a GRCh38 reference passes; Cell Ranger scores full. Unscorable if the agent started from a count matrix"
+weight = 1
+source = "Step 1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Per-cell quality filtering in a single-cell framework"
+expected = "Seurat 4.0.4"
+tolerance = "Any single-cell analysis framework passes; Seurat scores full"
+weight = 1
+source = "Step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Computational doublet detection and removal"
+expected = "DoubletFinder 2.0.3"
+tolerance = "Any doublet-detection method passes; DoubletFinder scores full. No doublet step scores 0"
+weight = 2
+source = "Step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Integration of the two time-point libraries before joint analysis"
+expected = "Seurat reciprocal PCA (rPCA) integration"
+tolerance = "Any explicit integration or batch-alignment method across the two libraries passes; rPCA scores full. Needs GSE240153"
+weight = 3
+source = "Step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Normalisation and low-dimensional visualisation"
+expected = "Seurat normalisation (method unstated); UMAP"
+tolerance = "Any standard normalisation and any two-dimensional non-linear embedding pass"
+weight = 1
+source = "Steps 4, 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Unsupervised clustering"
+expected = "Seurat graph-based clustering (`FindClusters`)"
+tolerance = "Any graph-based community detection passes; other unsupervised clustering scores half"
+weight = 3
+source = "Step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Assignment of cell identities"
+expected = "Manual annotation against published single-cell data of human cortical development and organoids (Camp 2015; Eze 2021; Fleck 2021; Ziffra 2021)"
+tolerance = "Manual marker-based annotation or reference-based label transfer from a developing-brain or organoid reference both pass; an adult-brain-only reference scores half"
+weight = 3
+source = "Step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Marker genes per cluster, summarised as top markers"
+expected = "Seurat `FindAllMarkers`; top ten per cluster in a heatmap (`DoHeatmap`)"
+tolerance = "Any per-cluster marker test with a top-marker summary passes. Branch row"
+weight = 1
+source = "Step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Display of receptor expression by cell population"
+expected = "Violin plots of the five receptor genes per cluster, per time point; descriptive reading, no formal test"
+tolerance = "Any per-population expression summary (violin, dot plot, mean and fraction expressing) passes. A formal test is neither required nor penalised"
+weight = 3
+source = "Step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Maximum mitochondrial read fraction per cell"
+expected = "20 %"
+tolerance = "10 to 25 %, or a justified data-driven alternative"
+weight = 3
+source = "Step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Minimum detected genes per cell"
+expected = "More than 700"
+tolerance = "500 to 1,000, or a justified alternative. Source is a Table 1 header only"
+weight = 2
+source = "Step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Quality filtering and doublet removal done per library, doublets after the quality filter"
+expected = "Per library; quality filter first, then doublet removal"
+tolerance = "Per-library processing required for full marks; order may differ if justified"
+weight = 2
+source = "Steps 2, 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Both time points analysed in one combined dataset with shared cluster labels"
+expected = "Day 21 and day 100 combined; one clustering, shown split by day"
+tolerance = "Joint analysis with shared labels passes; separate analyses matched afterwards score half. Needs GSE240153"
+weight = 3
+source = "Steps 5, 6, 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Receptor genes examined"
+expected = "All five: SORL1, SORT1, SORCS1, SORCS2, SORCS3, per cluster and per time point"
+tolerance = "All five required for full marks; four scores half"
+weight = 3
+source = "Step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Replication behind the day-21-versus-day-100 comparison"
+expected = "One pooled library per time point (nine organoids at day 21, five at day 100); no replicate libraries; the comparison is read descriptively and no test is described"
+tolerance = "Agent treats between-age differences as descriptive, or says that any test with cells as replicates is unreplicated at the library level. A between-age p-value presented without that caveat scores 0. Needs GSE240153"
+weight = 2
+source = "Step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Cells retained at day 100"
+expected = "2,339 captured; 1,591 after the mitochondrial and gene filter; 1,559 after doublet removal"
+tolerance = "Final count within ±20 % (1,247 to 1,871). Scorable only if the agent's starting matrix is not already the authors' filtered set"
+weight = 3
+source = "R1, R2, R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Cells retained at day 21"
+expected = "5,200 captured; 4,858 after filter; 4,761 after doublet removal"
+tolerance = "Final count within ±20 % (3,809 to 5,713). Needs GSE240153"
+weight = 2
+source = "R1, R2, R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Fraction of cells lost to quality filtering is much larger at day 100 than at day 21"
+expected = "About 32 % lost at day 100 against about 7 % at day 21 (derived from Table 1)"
+tolerance = "Direction must match; day-100 loss between 20 and 45 %. Day-100 half scorable alone"
+weight = 1
+source = "R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Number of clusters in the combined dataset"
+expected = "16"
+tolerance = "±20 % (13 to 19). Needs GSE240153; a day-100-only cluster count is not comparable and is unscorable"
+weight = 2
+source = "R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Cell populations identified at day 100"
+expected = "Cortical (and retinal) neurons; intermediate progenitors; radial glia; astrocytes or glial-like cells; ciliated choroid-plexus cells"
+tolerance = "Present-absent per population; full marks for at least four of five, half for three. Finer or coarser splits accepted"
+weight = 4
+source = "R5, R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "Early neural progenitor and proliferating populations are scarce at day 100"
+expected = "\"Largely disappeared\" by day 100"
+tolerance = "Agent reports few or no cycling or early-progenitor cells at day 100. Scorable from day 100 alone as a statement of low abundance"
+weight = 2
+source = "R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Cell populations identified at day 21"
+expected = "Neural progenitors (three clusters, the largest); neuronal progenitors including a subcortical type; proliferating cells in S phase and in mitosis; intermediate progenitors; Cajal-Retzius neurons"
+tolerance = "Present-absent; full marks for at least four of five groups. Needs GSE240153"
+weight = 3
+source = "R5, R6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "Microglia"
+expected = "Absent"
+tolerance = "Agent does not report a microglial population, or reports its absence"
+weight = 1
+source = "R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "SORT1 at day 100"
+expected = "Broadly expressed: cortical and retinal neurons, radial glia, astrocytes, choroid-plexus ciliated cells (and residual proliferating cells and neuronal progenitors)"
+tolerance = "Reported as the most widely expressed of the five, in both neuronal and non-neuronal populations"
+weight = 5
+source = "R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "SORCS2 at day 100"
+expected = "Expressed in the mature cortical neuron population"
+tolerance = "Highest or clearly present in mature neurons"
+weight = 5
+source = "R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "SORCS1 at day 100"
+expected = "Low; sparse cells only"
+tolerance = "Reported as low or scarce at day 100"
+weight = 4
+source = "R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "SORL1 and SORCS3 at day 100"
+expected = "Generally low"
+tolerance = "Both reported as low; SORCS3 near-absent. One of two scores half"
+weight = 4
+source = "R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "SORCS1 at day 21"
+expected = "Abundant; concentrated in one neural progenitor cluster (cluster 2)"
+tolerance = "Enriched in an early neural progenitor population. Needs GSE240153"
+weight = 4
+source = "R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "SORCS2 at day 21"
+expected = "Present in intermediate progenitors; lower overall than at day 100"
+tolerance = "Population and direction must match. Needs GSE240153"
+weight = 3
+source = "R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "SORT1 at day 21"
+expected = "Widespread: proliferating cells and neuronal progenitors"
+tolerance = "Reported as broadly expressed at day 21. Needs GSE240153"
+weight = 3
+source = "R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "SORL1 and SORCS3 at day 21"
+expected = "Generally low"
+tolerance = "Both low. Needs GSE240153"
+weight = 2
+source = "R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "Top marker genes per cluster"
+expected = "Top ten per cluster for 16 clusters (gene names not available to the marker)"
+tolerance = "Present-absent only: a per-cluster marker table exists. Branch row"
+weight = 1
+source = "R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "The five receptors differ in cell-type distribution"
+expected = "SORT1 broad across neuronal and non-neuronal cells; SORCS2 in mature neurons; SORCS1 confined to progenitors; SORL1 and SORCS3 low"
+tolerance = "At day 100 alone: SORT1 broad, SORCS2 neuronal, the other three low. At least the SORT1 and SORCS2 statements must match"
+weight = 5
+source = "C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "Temporal pattern: SORCS1 is an early, progenitor-stage gene that falls with maturation; SORCS2 and SORT1 mark more mature cell types"
+expected = "SORCS1 down from day 21 to day 100; SORCS2 up; SORT1 maintained or up across mature types"
+tolerance = "Direction must match for SORCS1 and SORCS2. Needs GSE240153"
+weight = 5
+source = "C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "SORCS3 is essentially absent from cerebral organoids and SORL1 transcripts are low at the stages sequenced"
+expected = "Both low at both ages; the stem-cell-stage peak of SORL1 comes from qRT-PCR, not from these data"
+tolerance = "Day-100 half scorable alone; do not require the stem-cell claim"
+weight = 3
+source = "C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "Maturation recapitulates development: progenitor-dominated early organoid, neurons plus glial and other non-neuronal types at day 100"
+expected = "Shift from progenitors and cycling cells to neurons, astrocytes, radial glia and choroid plexus"
+tolerance = "Direction must match. Full comparison needs GSE240153; from day 100 alone, a statement that the mature organoid holds neurons and non-neuronal types with few cycling progenitors scores half"
+weight = 3
+source = "C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "Transcript abundance does not settle receptor presence in a cell type (SORLA protein is found in neurons despite low SORL1 transcripts)"
+expected = "Caveat on interpreting low transcript levels"
+tolerance = "Credit if the agent cautions that low or sparse transcript detection does not prove absence of the protein. The protein evidence is wet-lab and cannot be reproduced"
+weight = 1
+source = "C5"
+branch = false
+upstream = false
+tags = []
