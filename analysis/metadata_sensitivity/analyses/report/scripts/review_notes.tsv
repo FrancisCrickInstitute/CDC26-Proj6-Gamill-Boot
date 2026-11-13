@@ -1,8 +1,8 @@
-analysis	pool	flag	source	note
-B3	excGSE263468	sort	analyses/review/B3_composition_review.md, addendum	review: GSE327289's microglia/astrocyte effect depends on whose labels are used
-B3	excGSE263468	study	analyses/review/B3_composition_review.md, addendum	review: the GSE138852 result rests on very few nuclei and one labelling
-B5	excGSE263468	*	analyses/review/B5_claims_review.md, addendum	review: the flag question cannot be answered with these claims
-B4	excGSE263468	age	analyses/metadata_sensitivity_clustering/report.md (interim)	interim, with Harmony only; without integration it holds; confounded with tauopathy subtype in GSE327289
-B2	excGSE263468	study	analyses/metadata_sensitivity_de/report.md (interim)	microglia without GSE327289: confounded with that study's sorted, vascular-selected material and batch restriction
-B2	ALL	study	analyses/metadata_sensitivity_de/report.md (interim)	microglia without GSE327289: confounded with that study's sorted, vascular-selected material and batch restriction
-B2	ALL	study	analyses/metadata_sensitivity_de/report.md (interim)	GABAergic neurons without GSE263468: cannot be calibrated
+analysis	pool	flag	source	note	category_override
+B3	excGSE263468	sort	analyses/review/B3_composition_review.md, addendum	review: GSE327289's microglia/astrocyte effect depends on whose labels are used	
+B3	excGSE263468	study	analyses/review/B3_composition_review.md, addendum	review: the GSE138852 result rests on very few nuclei and one labelling	
+B5	excGSE263468	*	analyses/review/B5_claims_review.md, addendum	review: the flag question cannot be answered with these claims	
+B2	excGSE263468	study	analyses/metadata_sensitivity_de/report.md (interim)	microglia without GSE327289: confounded with that study's sorted, vascular-selected material and batch restriction	
+B2	ALL	study	analyses/metadata_sensitivity_de/report.md (interim)	microglia without GSE327289: confounded with that study's sorted, vascular-selected material and batch restriction	
+B2	ALL	study	analyses/metadata_sensitivity_de/report.md (interim)	GABAergic neurons without GSE263468: cannot be calibrated	
+B4	excGSE263468	age	analyses/review/B4_clustering_review.md	review: the interim 'changes' was not stable on rerun (six reruns of the half place it at the 2nd to 46th percentile); a small AMI shortfall in arm H, cause unknown	no detectable effect

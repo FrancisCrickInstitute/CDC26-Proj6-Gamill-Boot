@@ -177,6 +177,15 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
     - **Suspected.** ALL library flags will "change" by construction.
     - **Actions.** B4 to fix in `methods.md` how ALL library flags are judged before reading them, then apply the corrections. RS4 and BR to carry the review now; age is shown as "no detectable effect †".
 
+46. **Review of B2 (BS2): sound with corrections, three of them major.** The core design is correct, and the microglia result reproduces exactly.
+    - **Microglia without GSE327289.** This compares perivascular macrophages (GSE327289) with microglia. Ten of the 11 genes have the opposite sign, not a weaker effect, and the result is fragile in excGSE263468.
+    - **Chemistry in ALL.** The 174 and 518 genes come from Drop-seq against 10x v2 in 8 donors. They correlate 0.90–0.92 with a pure technology contrast, so they are not AD biology.
+    - **GABAergic neurons without GSE263468.** "Not assessable": random pseudo-studies meet the study rule 17–45% of the time.
+    - **Replication r.** It mostly measures data share.
+    - **Nominal interaction FDR.** Optimistic.
+    - **Single-study support.** The endothelial, pericyte, fibroblast and T-cell AD genes rest mostly on one sorted study.
+    - **So no B2 "matters" verdict stands.** Sent to B2 to correct, and to RS6 and BR to carry. BR is to make "no flag robustly changes a finding; every 'matters' traces to study, technology or cell type" the synthesis lead, if the tables bear it out.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

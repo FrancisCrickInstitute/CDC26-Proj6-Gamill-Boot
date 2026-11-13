@@ -40,8 +40,13 @@ def cell(v, notes, key, pool, flag):
         if interim(key) and not len(v[(v["analysis"] == key) & (v["pool"] == pool)]):
             return "awaiting result", "interim: this pool still running", ""
         return "not assessable", "not tested", ""
-    r = x.iloc[0]
+    r = x.iloc[0].copy()
     n = notes[(notes["analysis"] == key) & (notes["pool"].isin([pool, "*"])) & (notes["flag"].isin([flag, "*"]))]
+    if "category_override" in n.columns:
+        ov = n[n["category_override"].fillna("") != ""]
+        if len(ov):
+            r["detail"] = f"{r['category']} in the analysis's interim table; {ov['category_override'].iloc[0]} per the review"
+            r["category"] = ov["category_override"].iloc[0]
     specific = n[(n["pool"] != "*") | (n["flag"] != "*")]
     note = "; ".join(specific["note"]) if len(specific) else ""
     if len(n) and r["category"] == "no detectable effect" and not note:
@@ -300,8 +305,14 @@ def main():
             parts.append(txt)
         status = "interim" if interim(key) else "final"
         sec = ANALYSES_META[key]["section"]
+        sn = SCRIPTS / "summary_notes.tsv"
+        extra = ""
+        if sn.exists():
+            snt = read_tsv(sn, dtype=str)
+            extra = " ".join(snt[snt["analysis"] == key]["note"].tolist())
+            extra = (" " + extra.rstrip(".") + ".") if extra else ""
         frag(f"summary_{key}", f"- **{name} ({key}, {status}).** " + "; ".join(parts) +
-             f". Flags that split along study lines are not separable (section {sec}).")
+             f". Flags that split along study lines are not separable (section {sec})." + extra)
     # values
     for key, _ in FINDINGS:
         V[f"included_{key}"] = "yes" if included(key) else "no"

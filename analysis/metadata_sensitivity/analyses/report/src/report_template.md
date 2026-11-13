@@ -231,6 +231,7 @@ With three of five analyses in, and two of them corrected after review, the flag
 - **Where the teams' pipelines disagree.** Integration strength decides how much donor and disease structure remains in an embedding (section 3); labels change composition effect sizes in the smaller pool and GSE327289's microglia/astrocyte effect, but not the direction of the finding (section 5).
 - **Candidates, not findings.** The Lamp5 share of inhibitory neurons (B1, post hoc): not supported as a gain, relative sparing at most, and label-dependent (B3's re-estimate); the GFAP-high astrocyte shift (B1, B3 addendum), weak and unreplicated; the PMI-by-condition interaction for microglia (B3); GSE327289's opposite microglia/astrocyte effect (one study).
 {{ifnot:B4}}- **Not yet in: the cell populations themselves (B4).** Running.{{endifnot:B4}}
+{{if:B4}}- **The cell populations (B4, interim, excGSE263468 only).** Every "holds" stands after review: no flag detectably changes the overall partition or the neighbourhoods, kNN preservation being the informative measure. The one interim "changes" (age < 72 y) was not stable on rerun and is not a result. In ALL, the library flags will change by construction, and B4 is fixing how they are judged before reading them.{{endif:B4}}
 {{ifnot:B2}}- **Not yet in: differential expression (B2).** Running.{{endifnot:B2}}
 
 # 9. Limitations
@@ -240,7 +241,7 @@ With three of five analyses in, and two of them corrected after review, the flag
 - **Confounding with study.** Chemistry, region and sort are not separable from study in excGSE263468, and are separable in ALL only through GSE263468, where region, chemistry and age are themselves entangled with condition. In GSE327289 condition is entangled with sequencing batch (section 1).
 - **The condition definition** mixes pathological and clinical criteria across studies, and "control" includes low-pathology donors without a control diagnosis.
 - **Decisions made after results.** B3's revised rule and core-class threshold, B5's sensitivity analyses and B3's astrocyte test were set after earlier results were known; each section says which.
-- **Independent review.** B3 and B5: sound after correction (reviews `analyses/review/B3_composition_review.md`, `B5_claims_review.md`, with addenda). B1: corrected in versions 2 and 3 after its review and the follow-up (`analyses/review/B1_structure_review.md`, with addendum). B2 and B4 not yet reviewed.
+- **Independent review.** B4: sound with corrections, every "holds" stands; B4 is applying the corrections (`analyses/review/B4_clustering_review.md`). B3 and B5: sound after correction (reviews `analyses/review/B3_composition_review.md`, `B5_claims_review.md`, with addenda). B1: corrected in versions 2 and 3 after its review and the follow-up (`analyses/review/B1_structure_review.md`, with addendum). B2 not yet reviewed.
 - **What the design cannot see.** Anything below the broad cell classes for composition; any effect the teams' quality control removed; anything in the ClawBio ALL object, which did not exist.
 
 # Appendix
