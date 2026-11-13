@@ -66,6 +66,8 @@ COV_TXT = {"donor": "donor", "study": "study", "chemistry": "chemistry", "region
 GROUP_COVS = ["AD_vs_Control", "condition", "sex", "apoe4", "age", "age_flag", "pmi", "pmi_flag"]
 SEX_COLOURS = {"female": "#AA3377", "male": "#4477AA"}
 DEFINED_COLOUR = "#EE7733"
+CLASS_TXT = {"Inh": "inhibitory", "Exc": "excitatory", "Astro": "astrocyte", "Oligo": "oligodendrocyte",
+             "QC_unresolved": "unresolved or low-quality", "Neuron_unresolved": "unresolved neuronal"}
 
 
 # ------------------------------------------------------------------------------------------------ helpers
@@ -152,7 +154,7 @@ def status_text(c, cv) -> tuple[str, str]:
         return "no null: top of the design", "left"
     ns = g[g["kind"] == "not separable"]["object"]
     if len(ns) and set(ns) == set(EXC):
-        return "excGSE263468: not separable from study", "right"
+        return "exc: not separable", "left"
     if len(ns):
         return "not separable from study in " + ", ".join(OBJ_LABEL[o] for o in ns), "right"
     return "", ""
@@ -169,7 +171,7 @@ def fig_ranking(c, covs, donors):
             obj_marker(ax, max(r.r2_within_class, 1e-4) * 100, ys[r.covariate] + OFFSET[r.object], r.object)
     ax.set_xscale("log")
     ax.set_xlim(0.05, 40)
-    ax.set_xlabel("% of within-class embedding variance (log scale)")
+    ax.set_xlabel("% of within-class variance (log scale)")
     ax.set_title("a  Variance explained within cell class", fontsize=7.2)
     ax.grid(axis="x", color="#EEEEEE", linewidth=0.5)
     ax.set_yticks(range(len(covs)), [COV_LABEL[v] for v in covs])
@@ -192,7 +194,7 @@ def fig_ranking(c, covs, donors):
         if txt:
             ax.text(hi * 0.9 if side == "right" else lo * 1.15, ys[cv], txt, ha=side, va="center", fontsize=5.5,
                     color="#555555", style="italic")
-    ax.set_xlabel("% of variance inside study (or donor): observed, and the null")
+    ax.set_xlabel("% inside study or donor (log scale)")
     ax.set_title("b  Against the restricted permutation null", fontsize=7.2)
     ax.grid(axis="x", color="#EEEEEE", linewidth=0.5)
     handles = object_handles()
@@ -211,7 +213,8 @@ def fig_ranking(c, covs, donors):
               "(chemistry, region and sort in ALL, which vary between a GSE263468 donor's libraries), against 999 "
               "restricted permutations (donors shuffled within study, libraries within donor). Grey bar: null mean "
               "to its 95th percentile; ringed: one-sided p < 0.05 (the smallest p 999 permutations give is 0.001). "
-              "Italic: covariates with no valid null. Open markers: excGSE263468 pool; filled: ALL. Donors per "
+              "Italic: covariates with no valid null ('exc: not separable': constant within every study of the "
+              "excGSE263468 pool, tested in ALL only). Open markers: excGSE263468 pool; filled: ALL. Donors per "
               f"object: {dtxt}. Point estimates, cell-weighted; no interval on them (B1 did not resample donors); "
               "the tests treat donors (libraries) as the units. Source: B1 `covariate_ranking.tsv`, "
               "`covariate_ranking_wide.tsv`.", [P["covariate_ranking"], P["covariate_ranking_wide"], P["donor_flags"]])
@@ -234,7 +237,7 @@ def fig_mixing(c, covs, donors):
     ax.set_xlim(0, 1.08)
     ax.set_yticks(range(len(covs)), [COV_LABEL[v] for v in covs])
     ax.set_ylim(len(covs) - 0.5, -0.5)
-    ax.set_xlabel("Neighbour mixing within class (1 = as by chance)")
+    ax.set_xlabel("Mixing within class (1 = as by chance)")
     ax.set_title("a  Whole pool, descriptive", fontsize=7.2)
     ax.grid(axis="x", color="#EEEEEE", linewidth=0.5)
     ax = axes[1]
@@ -252,13 +255,13 @@ def fig_mixing(c, covs, donors):
             txt, _ = status_text(c, cv)
             ax.text(0.03, ys[cv], txt or "no null", ha="left", va="center", fontsize=5.5, color="#555555",
                     style="italic")
-    ax.set_xlabel("Mixing inside study (or donor): observed, and null mean")
+    ax.set_xlabel("Mixing inside study or donor")
     ax.set_title("b  Inside study or donor, against the null", fontsize=7.2)
     ax.grid(axis="x", color="#EEEEEE", linewidth=0.5)
     handles = object_handles()
     handles += [Line2D([], [], marker="|", color="#777777", linestyle="", markersize=6, label="null mean"),
                 Line2D([], [], marker="o", linestyle="", markersize=7, markerfacecolor="none",
-                       markeredgecolor="black", markeredgewidth=0.6, label="ringed: p < 0.05 (fewer mixed)")]
+                       markeredgecolor="black", markeredgewidth=0.6, label="ringed: p < 0.05 (less mixed than null)")]
     fig.legend(handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.1), fontsize=6.2)
     stem = S.save(fig, figures_dir() / file_stem("fig", "structure-mixing"))
     dtxt = ", ".join(f"{OBJ_LABEL[o]} {donors[o]}" for o in OBJECTS)
@@ -330,7 +333,7 @@ def fig_dominance(d):
               "(number and the team's label), one column per covariate; shade: the share of the cluster's nuclei, "
               "among those with a recorded value, that carry the covariate's most common value (a donor column near "
               "1 means one donor makes the cluster; APOE, age and PMI are recorded for a few studies only, so their "
-              "shares rest on those studies). n90: donors needed to make up 90% of the cluster. Orange: the 48 "
+              "shares rest on those studies; white: no value recorded). n90: donors needed to make up 90% of the cluster. Orange: the 48 "
               "clusters B1's rule calls defined by one value, boxed on the covariate that defines them (at least 90% "
               "one value, a share expected from the cluster's own cell classes below 75%, the value recorded for at "
               "least half its nuclei; or one or two donors holding 90%). Counts of nuclei; no intervals. Source: B1 "
@@ -373,7 +376,7 @@ def fig_umaps(donors):
             for sp in ax.spines.values():
                 sp.set_visible(False)
             if i == 0:
-                ax.set_title(f"{OBJ_TEAM[o]} ({REP[o]}; {donors[o]} donors)", fontsize=6.8)
+                ax.set_title(f"{OBJ_TEAM[o]}\n{REP[o]}, {donors[o]} donors", fontsize=6.8, loc="center")
             if j == 0:
                 ax.set_ylabel(cv.capitalize(), fontsize=7.5)
     leg = {"study": [Patch(color=S.STUDY_COLOURS[s], label=s) for s in studies],
@@ -588,7 +591,7 @@ def build_text(c, w, d, covs, donors, V, vt) -> str:
     ns_covs = [cv for cv in covs if cv in set(ns["covariate"])]
     ns_pools = sorted({OBJ_POOL[o] for o in ns["object"]})
     tested = c[c["permutation"].notna()]
-    V["donor_range"] = pc_range(dn["r2_within_class"])
+    V["donor_range"] = f_range(dn["r2_within_class"] * 100, 1)  # no % sign: the template adds it
     V["study_range"] = pc_range(st["r2_within_class"])
     V["study_pre_range"] = pc_range(pre["r2_within_class"])
     V["depth_range"] = pc_range(depth)
@@ -697,7 +700,7 @@ def build_text(c, w, d, covs, donors, V, vt) -> str:
         f"analyses. Methods in brief are in section 2; B1's `methods.md` has the detail.")
     L.append("**In short.**")
     bl = [
-        f"The donor is the largest structure in every embedding ({V['donor_range']} of the within-class variance), "
+        f"The donor is the largest structure in every embedding ({V['donor_range']}% of the within-class variance), "
         f"then nuclear depth ({V['depth_range']}). Study remains at {V['study_range']} after integration, against "
         f"{V['study_pre_range']} before it. How much donor and study remain depends on how each team integrated.",
         f"Of the eight flags, those that structure the embedding beyond the restricted null after BH correction are "
@@ -811,8 +814,8 @@ def build_text(c, w, d, covs, donors, V, vt) -> str:
         f"**What the table shows (measured).** {n_def} clusters across the five objects "
         f"({', '.join(f'{OBJ_TXT[o]} {int(per.get(o, 0))}' for o in OBJECTS)}): "
         f"{int(by.get('donor', 0))} defined by one or two donors, {int(by.get('study', 0))} by one study, "
-        f"{int(by.get('design', 0))} by a design variable ({', '.join(f'{COV_TXT[k]} {int(n)}' for k, n in bycov.items() if k in ('chemistry', 'region', 'sort'))}) "
-        f"and {int(by.get('donor-level covariate', 0))} by a donor-level covariate. No cluster is defined by AD "
+        f"{nw(by.get('design', 0))} by a design variable ({', '.join(f'{COV_TXT[k]} {int(n)}' for k, n in bycov.items() if k in ('chemistry', 'region', 'sort'))}) "
+        f"and {nw(by.get('donor-level covariate', 0))} by a donor-level covariate. No cluster is defined by AD "
         f"against control, by the four-level condition, by sex, by APOE ε4 or by age. The one defined by a "
         f"donor-level covariate is "
         + words_list([f"{OBJ_TXT[r.object]} cluster {r.cluster} ({r.team_label}, {int(r.n_cells):,} nuclei): "
@@ -895,8 +898,7 @@ def build_text(c, w, d, covs, donors, V, vt) -> str:
         def astro_txt(o, r):
             return (f"{OBJ_TEAM[o]} cluster {r['cluster']}, +{r['diff_prop_a_minus_b'] * 100:.0f} percentage points "
                     f"({pv(r['p_perm'])}, {pv(r['q_bh'], 'q')}; {int(r['n_donors_a'])} AD and "
-                    f"{int(r['n_donors_b'])} control donors from {len(str(r['studies_used']).split(','))} studies)")
-        cl_ast = [o for o in EXC if o not in astro]
+                    f"{int(r['n_donors_b'])} control donors from {nw(len(str(r['studies_used']).split(',')))} studies)")
         claw_main = acl[(acl["object"] == "EXC_clawbio")].sort_values("n_cells", ascending=False)
         claw_hold = match[(match["object"] == "EXC_clawbio") & match["cluster"].isin(
             d[(d["object"] == "EXC_clawbio") & (d["majority_class"] == "Astro")]["cluster"]) &
@@ -926,7 +928,7 @@ def build_text(c, w, d, covs, donors, V, vt) -> str:
             f"B1's table holds {nw(len(other_assoc))} other donor-level AD associations at q < 0.05 that its report "
             f"does not discuss, both in ALL custom: "
             + words_list([f"cluster {r.cluster} ({r.team_label}, {int(r.n_cells):,} nuclei), "
-                          f"{r.diff_prop_a_minus_b * 100:+.1f} percentage points of the donor's {r.majority_class} "
+                          f"{r.diff_prop_a_minus_b * 100:+.1f} percentage points of the donor's {CLASS_TXT.get(r.majority_class, r.majority_class)} "
                           f"nuclei ({pv(r.p_perm)}, {pv(r.q_bh, 'q')}; {int(r.n_donors_a)} AD and "
                           f"{int(r.n_donors_b)} control donors)" for r in other_assoc.itertuples()])
             + ". They are listed here as found, not interpreted.")
@@ -976,9 +978,10 @@ def build_text(c, w, d, covs, donors, V, vt) -> str:
             f"its table's reading as candidate biology or a donor-level confound. Within this pool PMI is one "
             f"study's, so it cannot define a cluster across studies.")
     if len(disc):
-        chk.append("The report says the mixing and cluster statistics agree with the variance ranking; on order they "
-                   f"do, but {nw(len(disc))} mixing tests of donor-level covariates fall below the null where the "
-                   f"variance test does not (above).")
+        chk.append("The report says the mixing statistics agree with the variance ranking in order and direction; "
+                   "the descriptive mixing ratio orders the covariates differently (donor among the most mixed), and "
+                   f"{nw(len(disc))} mixing tests of donor-level covariates fall below their null where the variance "
+                   f"test does not (above).")
     if len(hi_j):
         chk.append(f"The report gives Jaccard ≤ 0.06 for every donor-defined cluster's best match in another team; "
                    f"{nw(len(hi_j))} reach {f_range(hi_j['jaccard'], 2)} (ClawBio's donor-defined astrocyte "
@@ -1011,7 +1014,7 @@ def build_text(c, w, d, covs, donors, V, vt) -> str:
 # ------------------------------------------------------------------------------------------------ verdicts
 def write_verdicts(c):
     """Per pool and flag: does the flag structure the embedding inside study beyond B1's restricted null?
-    'matters' needs BH q < 0.05 within object in at least one team's object (12 to 14 tests per object)."""
+    'matters' needs BH q < 0.05 within object (B1's correction) in at least one team's object."""
     m = {"sex": ["sex"], "chemistry": ["chemistry"], "region": ["region"], "sort": ["sort"], "apoe4": ["apoe4"],
          "age": ["age_flag", "age"], "pmi": ["pmi_flag", "pmi"], "study": ["study"]}
     rows = []

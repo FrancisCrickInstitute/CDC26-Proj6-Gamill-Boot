@@ -1,0 +1,26 @@
+analysis	pool	flag	flag_detail	category	detail	partial
+B3	excGSE263468	sex	sex	no detectable effect	10 classes tested; 1 crit. in 1	1
+B3	excGSE263468	chemistry	chemistry	not separable	split along study lines	0
+B3	excGSE263468	region	region	not separable	split along study lines	0
+B3	excGSE263468	sort	sort	not separable	split along study lines	0
+B3	excGSE263468	apoe4	apoe4	not assessable	< 3 units in a half	0
+B3	excGSE263468	age	age	not assessable	< 3 units in a half	0
+B3	excGSE263468	pmi	pmi	not assessable	< 3 units in a half	0
+B3	excGSE263468	study	study:GSE138852	no detectable effect	10 classes tested; 1 crit. in 2	2
+B3	excGSE263468	study	study:GSE243292	not assessable	< 3 units in a half	0
+B3	excGSE263468	study	study:GSE284141	no detectable effect	10 classes tested; 1 crit. in 1	1
+B3	excGSE263468	study	study:GSE287652	not assessable	< 3 units in a half	0
+B3	excGSE263468	study	study:GSE303823	no detectable effect	10 classes tested; 1 crit. in 3	3
+B3	ALL	sex	sex	no detectable effect	10 classes tested	0
+B3	ALL	chemistry	chemistry	no detectable effect	10 classes tested; 1 crit. in 2	2
+B3	ALL	region	region	no detectable effect	10 classes tested; 1 crit. in 6	6
+B3	ALL	sort	sort	no detectable effect	10 classes tested; 1 crit. in 9	9
+B3	ALL	apoe4	apoe4	no detectable effect	10 classes tested; 1 crit. in 1	1
+B3	ALL	age	age	not assessable	< 3 units in a half	0
+B3	ALL	pmi	pmi	no detectable effect	10 classes tested; 1 crit. in 3	3
+B3	ALL	study	study:GSE138852	no detectable effect	10 classes tested; 1 crit. in 1	1
+B3	ALL	study	study:GSE243292	not assessable	< 3 units in a half	0
+B3	ALL	study	study:GSE263468	no detectable effect	10 classes tested; 1 crit. in 1	1
+B3	ALL	study	study:GSE284141	no detectable effect	10 classes tested	0
+B3	ALL	study	study:GSE287652	not assessable	< 3 units in a half	0
+B3	ALL	study	study:GSE303823	no detectable effect	10 classes tested; 1 crit. in 2	2

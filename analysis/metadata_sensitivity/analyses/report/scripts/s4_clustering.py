@@ -244,7 +244,7 @@ def med_range(x, d=3) -> str:
     x = pd.to_numeric(pd.Series(x), errors="coerce").dropna()
     if not len(x):
         return "–"
-    if len(x) == 1:
+    if len(x) == 1 or f_num(x.min(), d) == f_num(x.max(), d):
         return f_num(x.iloc[0], d)
     return f"{f_num(x.median(), d)} ({f_num(x.min(), d)} to {f_num(x.max(), d)})"
 
@@ -341,7 +341,10 @@ def table_ceiling(C, RC, ref, paths, V):
                     V[f"{o}_{k}_n_{arm}"] = str(len(x))
                     for m in ("ami", "knn_pres", "mean_best_jaccard"):
                         V[f"{o}_{k}_{m}_{arm}"] = med_range(x[CEIL_COL[m]])
-                        V[f"{o}_{k}_{m}_median_{arm}"] = f_num(pd.to_numeric(x[CEIL_COL[m]]).median(), 2)
+                        xx = pd.to_numeric(x[CEIL_COL[m]], errors="coerce").dropna()
+                        V[f"{o}_{k}_{m}_median_{arm}"] = f_num(xx.median(), 2)
+                        V[f"{o}_{k}_{m}_mr_{arm}"] = f"{f_num(xx.median(), 3)}" + (
+                            f" (range {f_num(xx.min(), 3)} to {f_num(xx.max(), 3)})" if len(xx) > 1 else "")
         if ref is not None:
             for arm in ("H", "U"):
                 x = ref[(ref["tag"] == tag) & (ref["arm"] == arm)]
@@ -373,6 +376,7 @@ def fig_calibration(H, R, C, paths):
                                           "wspace": 0.07})
     rng = np.random.default_rng(0)
     lims = {m: [np.inf, -np.inf] for m, _ in MEAS}
+    drew = {"dots": False, "bars": False}
 
     def grow(m, vals):
         v = pd.to_numeric(pd.Series(vals), errors="coerce").dropna()
@@ -407,13 +411,14 @@ def fig_calibration(H, R, C, paths):
                         ax.scatter(nv, y + jit, s=1.6, linewidths=0.3, zorder=2,
                                    facecolor=S.NULL_COLOUR if nk == "match" else "none", edgecolor=S.NULL_COLOUR)
                         grow(m, nv)
-                        drawn = True
+                        drawn = drew["dots"] = True
                 if not drawn and has(r, f"{m}_H_null_p05"):
                     ax.hlines(y, r[f"{m}_H_null_p05"], r[f"{m}_H_null_p95"], color=S.NULL_COLOUR, linewidth=2.4,
                               zorder=2)
                     ax.plot([r[f"{m}_H_null_median"]] * 2, [y - 0.3, y + 0.3], color="#888888", linewidth=0.8,
                             zorder=2)
                     grow(m, [r[f"{m}_H_null_p05"], r[f"{m}_H_null_p95"]])
+                    drew["bars"] = True
                 if has(r, f"{m}_H"):
                     col = S.FLAG_COLOURS.get(r["flag"], S.GREY)
                     filled = r["cat_H"] in ("matters", "no detectable effect")
@@ -452,10 +457,12 @@ def fig_calibration(H, R, C, paths):
                       markersize=4, label="half not separable from study or not assessable"),
                Line2D([], [], marker="o", markerfacecolor="none", markeredgecolor=S.VERDICT_COLOURS["matters"],
                       linestyle="", markersize=7, label=f"p ≤ {P_CUT} (structure changes)"),
-               Line2D([], [], marker="o", color=S.NULL_COLOUR, linestyle="", markersize=2.5,
-                      label="matched random subsets"),
-               Line2D([], [], marker="o", markerfacecolor="none", markeredgecolor=S.NULL_COLOUR, linestyle="",
-                      markersize=2.5, label="size-only random subsets"),
+               *([Line2D([], [], marker="o", color=S.NULL_COLOUR, linestyle="", markersize=2.5,
+                         label="matched random subsets"),
+                  Line2D([], [], marker="o", markerfacecolor="none", markeredgecolor=S.NULL_COLOUR, linestyle="",
+                         markersize=2.5, label="size-only random subsets")] if drew["dots"] else []),
+               *([Line2D([], [], color=S.NULL_COLOUR, linewidth=2.4, marker="|", markeredgecolor="#888888",
+                         label="random subsets: 5th to 95th percentile, median")] if drew["bars"] else []),
                Patch(facecolor=BAND_COLOUR, label="all donors, 50,000 nuclei (range over seeds)"),
                Line2D([], [], color="black", linestyle="--", linewidth=0.6, label="full data, other seeds (median)")]
     bottom = axes[-1, 0].get_position().y0
@@ -468,14 +475,17 @@ def fig_calibration(H, R, C, paths):
               "Each flag half against random subsets, for the three measures (arm H: the team's protocol with "
               "Harmony). One row per half, with its units (donors; libraries for chemistry, region and sort); the "
               "colour strip and diamond colour give the flag. Diamond: the half's value against the full-data "
-              "reference restricted to its nuclei. Grey dots: the same measure for random subsets of the same size "
+              "reference restricted to its nuclei. "
+              + ("Grey dots" if drew["dots"] else "Grey bars (5th to 95th percentile, with the median)") +
+              ": the same measure for random subsets of the same size "
               f"({med_range(nnull, 0)} matched on units per study and condition for testable halves; "
-              f"{med_range(nsize, 0) if len(nsize) else 'no'} size-only subsets, open dots, for halves not separable "
-              "from study, which are shown but given no verdict). Ringed: the half falls at or below the cut-off "
+              f"{med_range(nsize, 0) if len(nsize) else 'no'} size-only subsets"
+              + (", open dots," if drew["dots"] else "") +
+              " for halves not separable from study, which are shown but given no verdict). Ringed: the half falls at or below the cut-off "
               f"(p ≤ {P_CUT}) on that measure. Blue band: the range of the same measure for 50,000 random nuclei from "
               "all donors (the ceiling at the size every half is run at); dashed line: the median over other seeds "
-              "of the full data. Every run has at most 50,000 nuclei. Points, not intervals: the spread of the random "
-              "subsets is the interval. Source: B4 `headline.tsv`, `all_runs.tsv`, `ceiling.tsv` (custom team's "
+              "of the full data. Every run has at most 50,000 nuclei. The spread of the random subsets is the "
+              "interval against which each half is read. Source: B4 `headline.tsv`, `all_runs.tsv`, `ceiling.tsv` (custom team's "
               "excGSE263468 and ALL objects; fable5.1 team's excGSE263468 object, sex only, with the fable5.1 "
               "protocol).", paths)
 
@@ -500,7 +510,7 @@ def fig_recovery(CR, RC, H, paths):
             c = int(rr["ref_cluster"])
             for j, hr in h.iterrows():
                 key = (c, hr["half_id"])
-                if key not in cr.index:
+                if key not in cr.index or hr["verdict_H"] == "not run":
                     ax.add_patch(Rectangle((j - 0.5, i - 0.5), 1, 1, facecolor="white", edgecolor="#EEEEEE",
                                            linewidth=0.2))
                     continue
@@ -570,10 +580,12 @@ def fig_recovery(CR, RC, H, paths):
     fig.legend(handles=handles, loc="upper center", ncol=2, fontsize=5.8,
                bbox_to_anchor=(0.5, cb.ax.get_position().y0 - 0.45 / fig.get_figheight()))
     stem = S.save(fig, figures_dir() / file_stem("fig", "clustering-recovery"))
+    donor_mark = " ●: at least 90% from one donor." if RC is not None and "top_donor_frac" in RC.columns else ""
     fig_block("clustering-recovery", stem,
               "Which full-data populations come back in which half. Rows: the reference clusters (Leiden, resolution "
               "1, on every nucleus of the custom team's object, arm H), named by the team's majority label, with "
-              "their size; ◆: at least 90% of the cluster's nuclei from one study. Columns: the halves, grouped by "
+              f"their size; ◆: at least 90% of the cluster's nuclei from one study.{donor_mark} Columns: the halves, "
+              "grouped by "
               "flag (colour strip; ▼ structure changes for the whole partition). Shade: the cluster's best Jaccard "
               "with any of the half's clusters, on the shared nuclei (Hennig 2007: 0.5 or less is dissolved, above "
               "0.75 recovered). Orange box: lost with the flag, by B4's rule (Jaccard 0.5 or less, below the 5th "
@@ -682,7 +694,7 @@ def fig_umap(H, paths_extra):
 def changes_clause(h, arm) -> str:
     ch = h[h[f"cat_{arm}"] == "matters"]
     if not len(ch):
-        return "in none"
+        return "in no half"
     items = [f"{half_label(r['flag'], r['group'])} (AMI {ordinal(r.get(f'ami_{arm}_pct'))} percentile, p "
              f"{f_p(r.get(f'ami_{arm}_p'))}; neighbourhood preservation {ordinal(r.get(f'knn_pres_{arm}_pct'))}, "
              f"p {f_p(r.get(f'knn_pres_{arm}_p'))})" for _, r in ch.iterrows()]
@@ -742,7 +754,7 @@ def values(H, CR, RC, V):
             tt = h[h[f"cat_{arm}"].isin(["matters", "no detectable effect"])]
             for mm in ("ami", "knn_pres", "mean_best_jaccard"):
                 if f"{mm}_{arm}_pct" in tt.columns and tt[f"{mm}_{arm}_pct"].notna().any():
-                    V[f"{o}_{mm}_pct_range_{arm}"] = f"{ordinal(tt[f'{mm}_{arm}_pct'].min())} to " \
+                    V[f"{o}_{mm}_pct_range_{arm}"] = f"{ordinal(tt[f'{mm}_{arm}_pct'].min())} and " \
                                                      f"{ordinal(tt[f'{mm}_{arm}_pct'].max())}"
                     V[f"{o}_{mm}_range_{arm}"] = f_range(tt[f"{mm}_{arm}"], 3)
                 else:
@@ -759,8 +771,13 @@ def values(H, CR, RC, V):
                                               f"{r.studies_whole.replace(',', ', ')})" for r in part.itertuples()]) \
             if len(part) else "none"
         one = te[[len([x for x in r["studies_split"].split(",") if x]) == 1 for _, r in te.iterrows()]]
-        V[f"{o}_one_study_split"] = words_list(sorted({f"{FLAG_WORD.get(r.flag, r.flag)} within {r.studies_split}"
-                                                       for r in one.itertuples()})) if len(one) else "none"
+        by_st = {}
+        for r in one.itertuples():
+            by_st.setdefault(r.studies_split, [])
+            if FLAG_WORD.get(r.flag, r.flag) not in by_st[r.studies_split]:
+                by_st[r.studies_split].append(FLAG_WORD.get(r.flag, r.flag))
+        V[f"{o}_one_study_split"] = "; ".join(f"{words_list(fl)}, within {st}" for st, fl in by_st.items()) \
+            if by_st else "none"
         V[f"{o}_units_range"] = f_range(te["n_units"], 0) if len(te) else "–"
         if CR is not None:
             c = CR[(CR["tag"] == tag) & (CR["arm"] == "H")]
@@ -769,9 +786,9 @@ def values(H, CR, RC, V):
             lf = c[fate == "lost with the flag"]
             V[f"{o}_n_lost_flag"] = str(len(lf))
             V[f"{o}_lost_flag_clause"] = (
-                f"{len(lf)}: " + words_list([f"{r.name} in {half_label(r.flag, r.group)} (best Jaccard "
+                f"{len(lf)} (" + words_list([f"{r.name} in {half_label(r.flag, r.group)} (best Jaccard "
                                              f"{f_num(r.best_J, 2)}; matched subsets' median {f_num(r.null_median_J, 2)})"
-                                             for r in lf.itertuples()])) if len(lf) else "none"
+                                             for r in lf.itertuples()]) + ")") if len(lf) else "none"
             ls_ = c[fate == "lost with size"]
             V[f"{o}_n_lost_size_clusters"] = str(ls_["ref_cluster"].nunique())
             V[f"{o}_lost_size_clause"] = (
@@ -810,9 +827,14 @@ def values(H, CR, RC, V):
         same = all(a == b for _, a, b in pairs)
         word = {"matters": "changes", "no detectable effect": "holds", "not separable": "not separable",
                 "not assessable": "not assessable", "awaiting result": "not run"}
+        groups = {}
+        for n, a, _ in pairs:
+            groups.setdefault(word[a], []).append(n)
         V["fable_clause"] = (
-            "On the fable5.1 team's own object, with that team's own protocol, the " +
-            words_list([f"{n} half {word[a]}" for n, a, _ in pairs]) +
+            "On the fable5.1 team's own object, with that team's own protocol, " +
+            words_list([f"the {words_list(ns)} half {w}" if len(ns) == 1 else f"the {words_list(ns)} halves "
+                        f"{'hold' if w == 'holds' else 'change' if w == 'changes' else 'are ' + w}"
+                        for w, ns in groups.items()]) +
             (": the same verdicts as on the custom team's object, so the answer does not depend on the team's "
              "processing." if same else
              ": not the same verdicts as on the custom team's object (" +
@@ -868,9 +890,9 @@ def body(V, made_umap: str) -> str:
         ans.append(v("fable_clause"))
     out += [" ".join(ans), "", "{{insert:tab:clustering-headline}}", "", "{{insert:fig:clustering-calibration}}", ""]
     if has_exc:
-        out += [f"**With and without integration.** Without Harmony the structure changes "
-                f"{v('exc_changes_clause_U')} in excGSE263468"
-                + (f", and {v('all_changes_clause_U')} in ALL" if has_all else "")
+        out += [f"**With and without integration.** Without Harmony, in excGSE263468 the structure changes "
+                f"{v('exc_changes_clause_U')}"
+                + (f"; in ALL it changes {v('all_changes_clause_U')}" if has_all else "")
                 + f". The two versions of the protocol disagree on {v('exc_arm_disagree')} in excGSE263468"
                 + (f" and on {v('all_arm_disagree')} in ALL" if has_all else "")
                 + ". Integration across batches is part of the team's protocol, so the version with Harmony carries "
@@ -897,10 +919,10 @@ def body(V, made_umap: str) -> str:
         txt = "**The ceiling.** The clustering is not exactly reproducible even on the same data."
         if "exc_seed_ami_H" in d:
             txt += (f" Rerun on every nucleus of the excGSE263468 object with {v('exc_seed_n_H')} other seeds, the "
-                    f"reference agrees with itself at an AMI of {v('exc_seed_ami_H')} (median and range).")
+                    f"reference agrees with itself at a median AMI of {v('exc_seed_ami_mr_H')}.")
         if "exc_cellsub_ami_H" in d:
-            txt += (f" On {v('n_target_max')} random nuclei from all donors, the size every half is run at, the AMI "
-                    f"is {v('exc_cellsub_ami_H')} over {v('exc_cellsub_n_H')} seeds: the most a half can be "
+            txt += (f" On {v('n_target_max')} random nuclei from all donors, the size every half is run at, the median AMI "
+                    f"is {v('exc_cellsub_ami_mr_H')} over {v('exc_cellsub_n_H')} seeds: the most a half can be "
                     f"expected to reach. The testable halves reach {v('exc_ami_range_H')}.")
         if "exc_ref_vs_team_H" in d:
             txt += (f" B4's reference agrees with the clustering the custom team deposited at an AMI of "
@@ -918,14 +940,14 @@ def body(V, made_umap: str) -> str:
               if has_all else "."),
            f"- Where a flag divides some studies and takes others whole, the test speaks for the divided studies only "
            f"(the whole ones are identical in the half and in every random subset): {v('exc_partial_split')}."
-           if has_exc else "",
+           if has_exc else None,
            f"- Every run uses at most {v('n_target_max')} nuclei, a compute limit fixed before any run; the ceiling "
            f"at that size is in the ceiling table.",
            "- Each half is run once, with its own seed; each random subset has its own seed too, so their spread "
            "includes the seed-to-seed variation.",
            f"- {v('hvg_fallback_clause')}",
            "- The UMAPs are pictures; every conclusion here rests on the three measures."]
-    out += [c for c in cav if c]
+    out += [c for c in cav if c is not None]
     return "\n".join(out) + "\n"
 
 

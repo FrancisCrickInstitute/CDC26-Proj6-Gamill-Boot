@@ -38,6 +38,8 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 
 19. **About 15:10. Second simultaneous stall.** Eight agents (B3, B4, B5, BR, RS3, RS4, RS6, BS1) had each been waiting 5–6 minutes on a model reply with no content; B2 was working. At Mrinal's request all eight were interrupted through the local server's interrupt endpoint and resumed with a message restating their queue. NEMO jobs were unaffected (B2: `b2_de_allA`, `b2_de_all_sex`, `b2_test_lib`; B4: `b4_tasks_EXC0`, `b4_tasks_EXC1`, `b4_tasks_FAB`).
 
+20. **First complete report render** (BR, 14:00 UTC): `analyses/report/report.html` (3.9 MB, self-contained; checked offline in headless Chromium, 16 figures, 20 tables) and `report.pdf` (56 A4 pages, contents and bookmarks, numbered pages). Summary provisional; sections 1, 3 (RS3), 5 (B3 first version, with the review's caveats) and 7 (B5 first version, "cannot be answered with these claims"); 4 and 6 are placeholders. The figure bug was a q-value join that ignored B3's `variant`, giving each class two rows; fixed, and `check_outputs.py` now compares 661 plotted values with the source tables (no mismatch). BR found in the tables: B1 has one PMI-defined cluster (custom excGSE263468 cluster 4, doublet/ambient, GSE284141 alone) although B1's text says none; `effects.tsv` of B3 is in natural log without saying so. Sent to RS3 (check its "PMI matters in ALL" verdict against B1's q-values) and BS1. The slide's "none by ... PMI" changed to "none by AD, sex, APOE4 or age" and rebuilt.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

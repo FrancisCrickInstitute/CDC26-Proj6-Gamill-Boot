@@ -1,0 +1,8 @@
+flag	studies_split	tested_claims_with_assessable_half	half_verdicts	reproduced_registry_assessable	reproduced_claimlevel_assessable	min_random_p_lower	interactions_estimated	interactions_assessable	interactions_nominal_p05	mde80_log2_range
+sex	GSE138852(9);GSE284141(5);GSE287652(11);GSE303823(6);GSE327289(14)	19	direction_only:32;not_reproduced:1	1	15	0.0895522388059701	45	14	0	1.3-4.2
+apoe4	GSE327289(14)	14	direction_only:14	0	13	0.129353233830846	0	0	0	
+age	GSE327289(14)	14	direction_only:14	0	13	0.208955223880597	14	0	0	
+pmi	GSE284141(5)	5	direction_only:4;not_reproduced:1	1	2	0.119402985074627	5	0	0	
+chemistry		0		0	0		0	0	0	
+region		0		0	0		0	0	0	
+sort		0		0	0		0	0	0	

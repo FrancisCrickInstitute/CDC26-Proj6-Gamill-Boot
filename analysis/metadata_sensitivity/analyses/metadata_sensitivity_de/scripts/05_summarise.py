@@ -24,20 +24,26 @@ SHORT = {"glutamatergic neuron": "Exc", "GABAergic interneuron": "Inh", "astrocy
 CLASS_ORDER = list(SHORT)
 
 
-RUNS = {"exc": (["exc2"], "exc_sex"), "all": (["all2_A", "all2_B"], "all_sex")}
+# main runs, then re-runs whose rows replace the main runs' rows for the same flags:
+#   sex: re-run on B1's 13:18 tables (GSE138852's pooled libraries now have a sex);
+#   chemistry/region/sort in ALL: re-run with the paired within-donor interaction test (the first run's
+#   duplicateCorrelation permutation null was invalid, see actions_reasons_log.txt).
+RUNS = {"exc": (["exc2"], [(["exc_sex"], {"sex"})]),
+        "all": (["all2_A", "all2_B"], [(["all_sex"], {"sex"}), (["all_lib_A", "all_lib_B"], {"chemistry", "region", "sort"})])}
 
 
 def load(res, pool):
-    """Main runs, with the sex rows replaced by the re-run on B1's 13:18 tables (GSE138852 libraries now have a sex)."""
-    parts, sexrun = RUNS[pool]
+    parts, overrides = RUNS[pool]
     out = {}
     for k in ["summary_full", "summary_subsets", "summary_interactions", "crosstabs"]:
         fs = [res / p / f"{k}.tsv" for p in parts if (res / p / f"{k}.tsv").exists()]
         d = pd.concat([pd.read_csv(f, sep="\t") for f in fs], ignore_index=True) if fs else pd.DataFrame()
-        fsx = res / sexrun / f"{k}.tsv"
-        if k != "summary_full" and fsx.exists() and len(d):
-            x = pd.read_csv(fsx, sep="\t")
-            d = pd.concat([d[d["flag"] != "sex"], x[x["flag"] == "sex"]], ignore_index=True)
+        for oparts, oflags in overrides:
+            fx = [res / p / f"{k}.tsv" for p in oparts if (res / p / f"{k}.tsv").exists()]
+            if k == "summary_full" or not fx or not len(d):
+                continue
+            x = pd.concat([pd.read_csv(f, sep="\t") for f in fx], ignore_index=True)
+            d = pd.concat([d[~d["flag"].isin(oflags)], x[x["flag"].isin(oflags)]], ignore_index=True)
         out[k] = d
     return out
 
@@ -104,6 +110,9 @@ def verdict_rows(pool, D):
                      int_pi1_ref=ir.get("pi1_int_ref"), int_p_pi1=ir.get("p_perm_pi1_ref"), r_AB=ir.get("r_AB"),
                      r_AB_perm_q05=ir.get("perm_r_AB_q05"), p_r_AB=ir.get("p_perm_r_AB"))
             assess = all(ir[c] >= 3 for c in ["n_AD_A", "n_C_A", "n_AD_B", "n_C_B"])
+            if ir.get("int_method", "") == "paired within-donor differences":
+                assess = assess and ir["n_pair_AD"] >= 3 and ir["n_pair_C"] >= 3
+                r["paired_donors"] = f"{int(ir['n_pair_AD'])}/{int(ir['n_pair_C'])}"
             if not assess:
                 r["verdict"] = "not assessable"
             elif not bool(ir["estimable"]):

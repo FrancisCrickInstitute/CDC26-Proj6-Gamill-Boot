@@ -109,7 +109,7 @@ const cards = [
 		caption: "% of embedding variance within cell class, excGSE263468",
 		bullets: [
 			"Donor explains 4–23% (by team); AD vs control 0.1–1.3%; sex at most 1.5%.",
-			"48 clusters are defined by one metadata value, mostly one donor or one study. None by AD, sex, APOE4, age or PMI.",
+			"48 clusters are defined by one metadata value, mostly one donor or one study. None by AD, sex, APOE4 or age.",
 		],
 		chart: (x, y, w, h) =>
 			s.addChart(pres.charts.BAR, b1Data, {

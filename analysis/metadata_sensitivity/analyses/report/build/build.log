@@ -1,2 +1,68 @@
 == s1_design
 == s3_structure
+== s4_clustering
+== s5_composition
+== s6_de
+== s7_claims
+wrote analyses/report/report.md (1072 lines)
+wrote report.html
+wrote report.pdf
+{
+ "plotted_values": {
+  "compared": 661,
+  "mismatches": [],
+  "ok": true
+ },
+ "html": {
+  "bytes": 3880634,
+  "external_refs": [],
+  "n_img": 16,
+  "n_figure": 16,
+  "n_table": 20,
+  "n_fig_md": 16,
+  "n_tab_md": 20,
+  "images_loaded": 16,
+  "images_total": 16,
+  "toc_entries": 18,
+  "requests_blocked": [],
+  "opened_from": "/private/var/folders/bz/mcd91b7943dgjb_pkmry9wtc0000gn/T/opencode/report_html_alone_bpeji82n/report.html",
+  "ok": true
+ },
+ "pdf": {
+  "pages": 56,
+  "bytes": 4122555,
+  "outline_entries": 18,
+  "captions_expected": 36,
+  "captions_missing": [],
+  "pages_without_number": [],
+  "toc_present": true,
+  "landscape_pages": [
+   4,
+   5,
+   7,
+   9,
+   17,
+   20,
+   21,
+   22,
+   29,
+   30,
+   32,
+   41,
+   44,
+   45,
+   46,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56
+  ],
+  "pages_with_ink_in_right_margin": [],
+  "figure_pages_blank": [],
+  "ok": true
+ }
+}
+checks passed

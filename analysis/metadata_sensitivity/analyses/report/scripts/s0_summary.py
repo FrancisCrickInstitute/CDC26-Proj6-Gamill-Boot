@@ -124,6 +124,8 @@ def main():
                       "tested; why a flag could not be tested), then any qualification by the independent review "
                       "(†, with its source in `scripts/review_notes.tsv`). 'Awaiting result (running)': the analysis "
                       "has not handed back.", widths=[12, 12, 30, 30, 34, 30, 34])
+    if included("B1"):
+        b1_values(V)
     # values
     for key, _ in FINDINGS:
         V[f"included_{key}"] = "yes" if included(key) else "no"

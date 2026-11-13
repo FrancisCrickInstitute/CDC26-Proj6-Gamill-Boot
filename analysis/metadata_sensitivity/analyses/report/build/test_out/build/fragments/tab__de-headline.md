@@ -12,7 +12,7 @@
 | excGSE263468 | PMI (≥ median; < median) | ≥ median 7/1; < median 5/3 | not assessable (all 4 classes) | – | – |
 | excGSE263468 | Study left out: GSE243292 | without it 22–34/11–17 | no detectable effect (all 3 classes) | – | – |
 | excGSE263468 | Study left out: GSE303823 | without it 22–34/11–17 | no detectable effect (all 3 classes) | – | – |
-| excGSE263468 | Study left out: GSE284141 | without it 16–34/8–17 | no detectable effect (all 4 classes) | – | Astrocyte (1 genes; no permutation null) |
+| excGSE263468 | Study left out: GSE284141 | without it 16–34/8–17 | no detectable effect (all 4 classes) | – | Astrocyte (1 gene; no permutation null) |
 | excGSE263468 | Study left out: GSE327289 | without it 16–34/8–17 | matters for Microglia (+PVM); no detectable effect (2 classes) | Microglia (+PVM) (r 0.84, random 5th pct 0.78, P 0.030) | Microglia (+PVM) (2 genes; no permutation null) |
 | excGSE263468 | Study left out: GSE138852 | without it 34/17 | no detectable effect (all 2 classes) | – | – |
 | ALL | Sex (female; male) | female 15/7; male 17/9 | no detectable effect (all 5 classes) | – | – |

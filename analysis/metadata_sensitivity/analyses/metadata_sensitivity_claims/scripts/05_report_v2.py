@@ -187,3 +187,85 @@ print("interactions: total", len(ia), "estimable", ia.interaction_PValue.notna()
       "nominal<0.05 among assessable", int((ia.loc[ok, "interaction_PValue"] < 0.05).sum()),
       "BH<0.05", int((ia.interaction_BH_assessable < 0.05).sum()))
 print("MDE80 among assessable: median %.2f range %.2f-%.2f" % (ia.loc[ok, "mde80_log2"].median(), ia.loc[ok, "mde80_log2"].min(), ia.loc[ok, "mde80_log2"].max()))
+
+# ---------- categories (methods.md section 6) under the registry rule; rule-free evidence columns for every claim
+rows = []
+for (cid, fl), g in h[(h.split == "split") & h.claim_id.notna()].groupby(["claim_id", "flag"]):
+    vf = g.verdict_registry.iloc[0]
+    ga = g[g.assessable == True]  # noqa: E712
+    r0 = g.iloc[0]
+    if len(ga) == 0:
+        catg = "no assessable half"
+    elif vf != "reproduced":
+        catg = f"not reproduced in full data ({vf})"
+    else:
+        lost = ga[ga.verdict != "reproduced"]
+        if len(lost) == 0:
+            catg = "holds in every assessable half"
+        elif (lost.random_p_lower < 0.05).sum() == 0:
+            catg = "lost in a half, explained by donor loss"
+        elif str(r0.get("interaction_assessable")).upper() == "TRUE" and r0.interaction_PValue < 0.05:
+            catg = "depends on the flag (evidence)"
+        else:
+            catg = "depends on the flag (suggestive)"
+    rows.append(dict(claim_id=cid, flag=fl, study=r0.study, verdict_registry=vf, verdict_claimlevel=r0.verdict_claimlevel,
+                     n_assessable_halves=len(ga),
+                     halves=";".join(f"{x.half}:{x.verdict}" for x in ga.itertuples()),
+                     random_share_reproduced=";".join(f"{x.half}:{x.random_share_reproduced:.2f}" for x in ga.itertuples()),
+                     random_p_lower=";".join(f"{x.half}:{x.random_p_lower:.3f}" for x in ga.itertuples()),
+                     min_random_p_lower=ga.random_p_lower.min() if len(ga) else np.nan,
+                     interaction_log2FC=r0.get("interaction_log2FC"), interaction_PValue=r0.get("interaction_PValue"),
+                     interaction_assessable=r0.get("interaction_assessable"), mde80_log2=r0.get("mde80_log2"),
+                     category_registry_rule=catg))
+cats = pd.DataFrame(rows)
+cats.to_csv(T / "claim_flag_categories_v2.tsv", sep="\t", index=False)
+
+# per study / per flag summaries
+srows = []
+for pp_, g in f.groupby("paper", sort=False):
+    st = g.study.iloc[0]
+    tested = g[g.verdict_registry != "untestable"]
+    hh = h[(h.study == st) & (h.split == "split") & (h.assessable == True)]  # noqa: E712
+    c = cats[cats.study == st]
+    srows.append(dict(study=st, paper=pp_, registered=len(g), untestable=int((g.verdict_registry == "untestable").sum()),
+                      tested=len(tested), adapted=int((tested.status == "adapted").sum()),
+                      reproduced_registry=int((tested.verdict_registry == "reproduced").sum()),
+                      nominal_tier=int(((tested.verdict_registry == "reproduced") & (tested.p_type == "nominal")).sum()),
+                      reproduced_claimlevel=int((tested.verdict_claimlevel == "reproduced").sum()),
+                      direction_only_registry=int((tested.verdict_registry == "direction_only").sum()),
+                      against_claim_registry=int(tested.verdict_registry.isin(["not_reproduced", "contradicted"]).sum()),
+                      tested_with_assessable_half=hh.claim_id.nunique(),
+                      reproduced_registry_with_assessable_half=hh[hh.verdict_registry == "reproduced"].claim_id.nunique(),
+                      reproduced_claimlevel_with_assessable_half=hh[hh.verdict_claimlevel == "reproduced"].claim_id.nunique(),
+                      holds_every_half=int((c.category_registry_rule == "holds in every assessable half").sum()),
+                      lost_donor_loss=int(c.category_registry_rule.str.startswith("lost").sum()),
+                      depends_on_flag=int(c.category_registry_rule.str.startswith("depends").sum())))
+pd.DataFrame(srows).to_csv(T / "summary_by_study_v2.tsv", sep="\t", index=False)
+frows = []
+for fl in ["sex", "apoe4", "age", "pmi", "chemistry", "region", "sort"]:
+    g = h[(h.flag == fl) & h.claim_id.isin(f[f.verdict_registry != "untestable"].claim_id)]
+    sp = g[g.split == "split"]
+    a = sp[sp.assessable == True]  # noqa: E712
+    ii = ia[ia.flag == fl]
+    oki = ii.interaction_assessable & ii.interaction_PValue.notna()
+    frows.append(dict(flag=fl, studies_split=";".join(f"{k}({v})" for k, v in sp.groupby("study").claim_id.nunique().items()),
+                      tested_claims_with_assessable_half=a.claim_id.nunique(),
+                      half_verdicts=";".join(f"{k}:{v}" for k, v in a.verdict.value_counts().items()),
+                      reproduced_registry_assessable=a[a.verdict_registry == "reproduced"].claim_id.nunique(),
+                      reproduced_claimlevel_assessable=a[a.verdict_claimlevel == "reproduced"].claim_id.nunique(),
+                      min_random_p_lower=a.random_p_lower.min() if len(a) else np.nan,
+                      interactions_estimated=int(ii.interaction_PValue.notna().sum()), interactions_assessable=int(oki.sum()),
+                      interactions_nominal_p05=int((ii.loc[oki, "interaction_PValue"] < 0.05).sum()),
+                      mde80_log2_range=(f"{ii.loc[oki, 'mde80_log2'].min():.1f}-{ii.loc[oki, 'mde80_log2'].max():.1f}" if oki.any() else "")))
+pd.DataFrame(frows).to_csv(T / "summary_by_flag_v2.tsv", sep="\t", index=False)
+
+# canonical (unversioned) names = the current version, so readers of tables/ always find a complete set
+import shutil  # noqa: E402
+for a_, b_ in [("claims_full_data_v2.tsv", "claims_full_data.tsv"), ("claims_by_half_v2.tsv", "claims_by_half.tsv"),
+               ("claims_interactions_v2.tsv", "claims_interactions.tsv"),
+               ("claim_flag_categories_v2.tsv", "claim_flag_categories.tsv"),
+               ("summary_by_study_v2.tsv", "summary_by_study.tsv"), ("summary_by_flag_v2.tsv", "summary_by_flag.tsv")]:
+    shutil.copyfile(T / a_, T / b_)
+print(cats.category_registry_rule.value_counts().to_string())
+print(pd.DataFrame(srows).to_string())
+print(pd.DataFrame(frows).to_string())

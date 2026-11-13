@@ -1,17 +1,17 @@
 analysis	pool	flag	flag_detail	category	detail	partial
-B4	excGSE263468	sex	sex	no detectable effect	2 halves hold against matched subsets; fable5.1 check: holds	0
+B4	excGSE263468	sex	sex	no detectable effect	2 of 2 halves hold against matched subsets; fable5.1 check: holds	0
 B4	excGSE263468	chemistry	chemistry	not separable	takes whole studies	0
 B4	excGSE263468	region	region	not separable	takes whole studies	0
 B4	excGSE263468	sort	sort	not separable	takes whole studies	0
 B4	excGSE263468	apoe4	apoe4	matters	structure changes in ε4 carrier	0
 B4	excGSE263468	age	age	matters	structure changes in ≥ median (within GSE327289 only); 1 cluster(s) lost with the flag	1
-B4	excGSE263468	pmi	pmi	no detectable effect	2 halves hold against matched subsets (within GSE284141 only)	0
+B4	excGSE263468	pmi	pmi	no detectable effect	2 of 2 halves hold against matched subsets (within GSE284141 only)	0
 B4	excGSE263468	study	study	not separable	each study left out	0
-B4	ALL	sex	sex	no detectable effect	2 halves hold against matched subsets	0
-B4	ALL	chemistry	chemistry	no detectable effect	2 halves hold against matched subsets (within GSE263468 only); changes without integration in other	0
-B4	ALL	region	region	no detectable effect	2 halves hold against matched subsets (within GSE263468 only); 1 cluster(s) lost with the flag	1
+B4	ALL	sex	sex	no detectable effect	2 of 2 halves hold against matched subsets	0
+B4	ALL	chemistry	chemistry	no detectable effect	2 of 2 halves hold against matched subsets (within GSE263468 only); changes without integration in other	0
+B4	ALL	region	region	no detectable effect	2 of 2 halves hold against matched subsets (within GSE263468 only); 1 cluster(s) lost with the flag	1
 B4	ALL	sort	sort	matters	structure changes in unsorted (within GSE263468 only)	0
-B4	ALL	apoe4	apoe4	no detectable effect	2 halves hold against matched subsets	0
-B4	ALL	age	age	no detectable effect	2 halves hold against matched subsets; changes without integration in ≥ median	0
-B4	ALL	pmi	pmi	no detectable effect	1 halves hold against matched subsets	0
+B4	ALL	apoe4	apoe4	no detectable effect	2 of 2 halves hold against matched subsets	0
+B4	ALL	age	age	no detectable effect	2 of 2 halves hold against matched subsets; changes without integration in ≥ median	0
+B4	ALL	pmi	pmi	no detectable effect	1 of 2 halves hold against matched subsets, 1 not run	0
 B4	ALL	study	study	not separable	each study left out	0

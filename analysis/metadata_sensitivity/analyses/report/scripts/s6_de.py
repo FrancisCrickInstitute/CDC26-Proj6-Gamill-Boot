@@ -30,7 +30,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
 import rstyle as S
-from rcommon import (MIN_DONORS, NUMBERS, TEST_DATA, Values, analysis_dir, build_root, f_int, f_num, f_p, f_range,
+from rcommon import (MIN_DONORS, NUMBER_WORDS, NUMBERS, TEST_DATA, Values, analysis_dir, build_root, f_int, f_num, f_p, f_range,
                      fig_block, figures_dir, file_stem, frag, included, num, pending_block, read_tsv, table_block,
                      test_mode, words_list)
 
@@ -113,6 +113,17 @@ def as_bool(x) -> bool:
 
 def as_int(x):
     return int(round(float(x))) if fin(x) else None
+
+
+def genes(n) -> str:
+    k = as_int(n)
+    return "NA genes" if k is None else f"{f_int(k)} gene{'' if k == 1 else 's'}"
+
+
+def count_words(n: int, noun: str) -> str:
+    """'no tests', 'one test', '12 tests' (number words up to ten, as the report's prose)."""
+    w = NUMBER_WORDS.get(n, f_int(n))
+    return f"{w} {noun}{'' if n == 1 else 's'}"
 
 
 def rng_int(values) -> str:
@@ -260,10 +271,10 @@ def crit_a_text(r):
 
 def crit_b_text(r):
     if r["flag"] == "study":
-        return f"{short(r['class'])} ({as_int(r['int_nsig'])} genes; no permutation null)"
+        return f"{short(r['class'])} ({genes(r['int_nsig'])}; no permutation null)"
     bits = []
     if fin(r["int_p_nsig"]) and r["int_p_nsig"] < ALPHA and fin(r["int_nsig"]) and r["int_nsig"] >= 1:
-        bits.append(f"{as_int(r['int_nsig'])} genes, permutation 95th pct {f_num(r['int_perm_q95'], 0)}, "
+        bits.append(f"{genes(r['int_nsig'])}, permutation 95th pct {f_num(r['int_perm_q95'], 0)}, "
                     f"P {f_p(r['int_p_nsig'])}")
     if fin(r["int_p_pi1"]) and r["int_p_pi1"] < ALPHA:
         q = f", permutation 95th pct {f_num(r['perm_pi1_ref_q95'])}" if fin(r.get("perm_pi1_ref_q95")) else ""
@@ -326,16 +337,16 @@ def full_table_appendix(v, pools):
     rows = []
     for _, r in v.iterrows():
         def half(s):
-            if not fin(r[f"r_{s}"]):
+            if not fin(r[f"r_{s}"]) or r["verdict_r"] not in DECIDED:  # untested flags: no number shown as an effect
                 return "–"
             return (f"{half_label(r[f'lev_{s}']) + ' ' if r['flag'] != 'study' else ''}"
                     f"{as_int(r[f'AD_{s}'])}/{as_int(r[f'C_{s}'])}: r {f_num(r[f'r_{s}'])} (random "
                     f"{f_num(r[f'null_med_{s}'])} [{f_num(r[f'null_q05_{s}'])}]), P {f_p(r[f'p_{s}'])}")
         decided = r["verdict_r"] in DECIDED
         if r["flag"] == "study":
-            inter = f"{as_int(r['int_nsig'])} genes (no permutation null)" if fin(r["int_nsig"]) else "–"
+            inter = f"{genes(r['int_nsig'])} (no permutation null)" if fin(r["int_nsig"]) else "–"
         elif decided:
-            inter = (f"{as_int(r['int_nsig'])} genes (perm. 95th {f_num(r['int_perm_q95'], 0)}, P "
+            inter = (f"{genes(r['int_nsig'])} (perm. 95th {f_num(r['int_perm_q95'], 0)}, P "
                      f"{f_p(r['int_p_nsig'])}); π1 {f_num(r['int_pi1_ref'])} (P {f_p(r['int_p_pi1'])})")
         else:
             inter = "–"
@@ -362,7 +373,7 @@ def fig_verdicts(v, pools):
     flags = {p: sorted(v[v["pool"] == p]["fid"].unique(), key=flag_key) for p in pools}
     classes = {p: sorted(v[v["pool"] == p]["class"].unique(), key=cls_key) for p in pools}
     heights = [len(flags[p]) for p in pools]
-    fig, axes = plt.subplots(len(pools), 1, figsize=(S.TEXT_WIDTH_IN, 0.21 * sum(heights) + 1.3 * len(pools)),
+    fig, axes = plt.subplots(len(pools), 1, figsize=(S.TEXT_WIDTH_IN, 0.19 * sum(heights) + 1.1 * len(pools)),
                              gridspec_kw={"height_ratios": heights, "hspace": 0.55}, squeeze=False)
     for ax, pool in zip(axes[:, 0], pools):
         fl, cl = flags[pool], classes[pool]
@@ -407,7 +418,9 @@ def fig_verdicts(v, pools):
               "verdict at 'no detectable effect'. Not separable: the interaction cannot be estimated within any "
               "study holding both conditions. Not assessable: a half has fewer than 3 AD or 3 control donors. "
               "Not applicable: the study holds no AD and control donors of that cell type, so there is nothing to "
-              "leave out. Donors per half are in the headline table of this section; no interval: verdicts. Units: "
+              "leave out. Cell types: the custom team's labels mapped to the common class names (microglia include "
+              "perivascular macrophages and T cells NK cells; in excGSE263468 smooth muscle cells are counted with "
+              "pericytes). Donors per half are in the headline table of this section; no interval: verdicts. Units: "
               "donors (GSE138852: pooled libraries) with at least 10 nuclei of the class. Source: B2 "
               "`verdicts_<pool>.tsv` (custom team's pooled objects and labels).",
               sources(pools, ["verdicts"]))
@@ -456,7 +469,7 @@ def fig_replication(v, pools, V):
     cls = sorted(h["class"].unique(), key=cls_key)
     ncol = min(4, len(cls))
     nrow = int(np.ceil(len(cls) / ncol))
-    fig, axes = plt.subplots(nrow, ncol, figsize=(S.TEXT_WIDTH_IN, (0.085 * len(rows) + 0.55) * nrow + 0.5),
+    fig, axes = plt.subplots(nrow, ncol, figsize=(S.TEXT_WIDTH_IN, (0.075 * len(rows) + 0.55) * nrow + 0.5),
                              sharey=True, squeeze=False, gridspec_kw={"wspace": 0.12, "hspace": 0.45})
     axes = axes.ravel()
     for ax, c in zip(axes, cls):
@@ -477,6 +490,7 @@ def fig_replication(v, pools, V):
         n_c = rng_int(g["nC"])
         ax.set_title(f"{short(c)}\n{n_ad} AD / {n_c} control", fontsize=6.3)
         ax.tick_params(axis="x", labelsize=5.5)
+        ax.tick_params(axis="y", labelsize=5.6)
         ax.grid(axis="x", color="#EEEEEE", linewidth=0.5)
         for i in range(len(rows)):
             ax.axhline(i, color="#F4F4F4", linewidth=0.4, zorder=0)
@@ -555,6 +569,10 @@ def fig_interaction(v, it, pools, V):
             ax.axhline(i, color="#F4F4F4", linewidth=0.4, zorder=0)
     axes[0].set_xscale("symlog", linthresh=1)
     axes[0].set_xlim(left=-0.3)
+    top = np.nanmax(np.r_[x["int_nsig"].to_numpy(float), x["int_perm_q95"].to_numpy(float), 1.0])
+    ticks = [t for t in [0, 1, 3, 10, 30, 100, 300, 1000, 3000, 10000] if t <= top * 1.5] or [0, 1]
+    axes[0].set_xticks(ticks, [str(t) for t in ticks])
+    axes[0].xaxis.set_minor_locator(plt.NullLocator())
     axes[1].set_xlim(-0.02, 1.0)
     axes[0].set_yticks(range(len(rows)), [labels[rw] for rw in rows], fontsize=5.8)
     axes[0].set_ylim(len(rows) - 0.5, -0.6)
@@ -594,19 +612,27 @@ def fig_full(full, pools, V):
                              gridspec_kw={"wspace": 0.08})
     for ax, pool in zip(axes[0], pools):
         g = f[f["pool"] == pool].set_index("class")
+        present = set(full[full["pool"] == pool]["class"])
         for i, c in enumerate(cls):
             if c not in g.index:
-                ax.text(0, i, "  not tested", va="center", fontsize=5.5, color="#777777")
+                ax.text(0, i, "  not tested" if c in present else "  not a class of this pool", va="center",
+                        fontsize=5.5, color="#777777")
                 continue
             r = g.loc[c]
             ax.barh(i, r["n_up"], color=S.CONDITION_COLOURS["AD"], height=0.6)
             ax.barh(i, -r["n_down"], color=S.CONDITION_COLOURS["Control"], height=0.6)
-            ax.text(max(r["n_up"], 1) * 1.05, i, f" {f_int(r['n_sig'])} ({int(r['n_AD'])}/{int(r['n_Control'])})",
+            ax.text(max(r["n_up"], 1) * 1.1, i, f" {f_int(r['n_sig'])} ({int(r['n_AD'])}/{int(r['n_Control'])})",
                     va="center", fontsize=5.3)
             PLOT.append({"figure": "de-full", "pool": pool, "class": c, "flag": "", "level": "",
                          "quantity": "n_sig", "value": r["n_sig"], "axis_label": short(c), "x_label": ""})
         ax.axvline(0, color="#999999", linewidth=0.6)
         ax.set_xscale("symlog", linthresh=10)
+        top = max(10.0, float(f[["n_up", "n_down"]].to_numpy(float).max()))
+        ax.set_xlim(-top * 1.3, top * 40)  # room on the right for the labels
+        ticks = [t for t in [10, 100, 1000, 10000] if t <= top * 1.3]
+        ticks = [-t for t in reversed(ticks)] + [0] + ticks
+        ax.set_xticks(ticks, [f_int(abs(t)) for t in ticks])
+        ax.xaxis.set_minor_locator(plt.NullLocator())
         ax.set_title(S.POOL_LABELS[pool], fontsize=7)
         ax.tick_params(axis="x", labelsize=6)
     axes[0, 0].set_yticks(range(len(cls)), [short(c) for c in cls])
@@ -729,13 +755,18 @@ def body(V, pools):
 
     def verdict_para(p):
         lp = POOL_LONG[p]
-        s = (f"In {lp}, {V[f'n_rows_{p}']} flag-and-cell-type tests were set up (each study left out counts as "
-             f"one flag). {V[f'n_matters_{p}']} met both criteria of the rule ({V[f'matters_{p}']}), "
-             f"{V[f'n_nde_{p}']} showed no detectable effect, {V[f'n_ns_{p}']} were not separable from study and "
-             f"{V[f'n_na_{p}']} not assessable. One criterion only: the replication criterion in "
-             f"{V[f'n_one_a_{p}']} ({V[f'one_a_{p}']}), the interaction criterion in {V[f'n_one_b_{p}']} "
-             f"({V[f'one_b_{p}']}). With no flag mattering, about {V[f'exp_a_{p}']} of the "
-             f"{V[f'n_decided_{p}']} tested rows would meet the replication criterion by chance at the 5% level.")
+        def n(k):
+            return int(V[f"{k}_{p}"])
+        matters = (f"both criteria of the rule are met in {count_words(n('n_matters'), 'case')} "
+                   f"({V[f'matters_{p}']})" if n("n_matters") else "no flag meets both criteria of the rule in any "
+                                                                  "cell type")
+        s = (f"In {lp}, B2 set up {n('n_rows')} tests of a flag in a cell type (each study left out counts as a "
+             f"flag): {matters}; {n('n_nde')} show no detectable effect, {n('n_ns')} are not separable from study "
+             f"and {n('n_na')} are not assessable. One criterion alone is met in "
+             f"{count_words(n('n_one_a'), 'case')} for replication ({V[f'one_a_{p}']}) and "
+             f"{count_words(n('n_one_b'), 'case')} for the interaction ({V[f'one_b_{p}']}). If no flag mattered, "
+             f"about {V[f'exp_a_{p}']} of the {n('n_decided')} tested rows would meet the replication criterion by "
+             f"chance at the 5% level.")
         if V[f"flags_ns_{p}"] != "none":
             s += f" Not separable from study in every cell type: {V[f'flags_ns_{p}']}."
         if V[f"flags_na_{p}"] != "none":
@@ -746,10 +777,11 @@ def body(V, pools):
                f"{V['pools']} only." if V["pools_missing"] != "none" else "")
     check = ("The verdicts were recomputed for this report from B2's numbers with B2's rule and agree in every row."
              if V["n_rule_mismatch"] == "0" and V["n_crit_mismatch"] == "0" and V["n_null_mismatch"] == "0" else
-             f"**Check:** recomputing the verdicts from B2's numbers with B2's rule disagrees with B2's table in "
-             f"{V['n_rule_mismatch']} rows ({V['rule_mismatches']}), in the criteria of {V['n_crit_mismatch']} and "
-             f"in the null used in {V['n_null_mismatch']}; B2's verdicts are shown and the disagreement is "
-             f"reported to B2.")
+             f"**Check:** recomputing the verdicts from B2's numbers with B2's rule disagrees with B2's table in the "
+             f"verdict of {count_words(int(V['n_rule_mismatch']), 'row')} ({V['rule_mismatches']}), in the criteria "
+             f"of {count_words(int(V['n_crit_mismatch']), 'row')} and in the null used in "
+             f"{count_words(int(V['n_null_mismatch']), 'row')}; B2's verdicts are shown, and the disagreement has "
+             f"been reported to B2.")
     figs = {"de-verdicts": "{{fig:de-verdicts}} shows every verdict; the rows behind it, with donors and the "
                            "criteria met, are in {{tab:de-headline}}.",
             "de-replication": "Criterion (a), replication of the full data by each half against random donor subsets "

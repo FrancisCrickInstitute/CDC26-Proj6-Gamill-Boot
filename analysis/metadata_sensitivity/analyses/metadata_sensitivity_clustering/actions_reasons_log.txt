@@ -79,3 +79,10 @@ Labels used here are the teams' (not blind in the sense of the full pipeline). T
 [13:42] JOBS 63973556 / 63973557 b4_tasks_EXC0/1 (16 CPU, 64G, 4 workers x 4 threads): scripts/04_tasks.py EXC_custom,
   chunks 0 and 1 of 2.
 [13:44] JOB b4_tasks_FAB (16 CPU, 64G): scripts/04_tasks.py EXC_fable (sex halves, 100 matched each, 10 cell-subsample).
+[13:47] RESULT ref ALL_custom (63973338, 30 min): arm H 43 clusters, arm U 62; AMI vs the team's `cluster` 0.91 (H),
+  0.74 (U).
+[13:48] DECISION (compute; before any ALL subset ran): ALL_custom runs the first 50 of its 100 matched random subsets per
+  half (04_tasks.py --max-rep 50). Measured: a 50,000-nucleus task takes ~50 s on 4 threads; 4 workers per job give
+  ~4.6 tasks/min per job. methods.md s.4.
+[~13:59] JOB 63973771 b4_tasks_ALL0 (16 CPU, 80G): scripts/04_tasks.py ALL_custom chunk 0 of 4, --max-rep 50.
+  Progress at that time: EXC_custom 157 of 1,080 tasks, EXC_fable 67 of 212; no task failed.

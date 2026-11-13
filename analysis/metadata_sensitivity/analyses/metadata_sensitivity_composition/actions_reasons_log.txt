@@ -162,3 +162,25 @@ Labels used here are the teams' labels, made by pipelines that could see the met
    limma on per-unit CLR differences (shared donors, core basis); meta-analysis with Hartung-Knapp-Sidik-Jonkman.
   (8) Sign convention stated per row (level 2 minus level 1, named); fact fixes (GSE303823 is recorded as prefrontal).
   Also: steps 3-7 rerun with B1's 13:18Z flags (GSE138852 sex). Superseded tables/figures move to superseded/.
+[13:48Z] SUPERSEDED: scripts/supersede_v1.sh run locally and on NEMO: the v1 tables (limma_results, limma_fits,
+  effects, calibration, flag_design, verdicts, verdicts_consensus, headline_*, labelling_*, sort_contrast,
+  meta_analysis, global_checks, units_per_analysis), figures fig1-5, work/units.tsv.gz (12:05Z flags) moved with
+  mv -n into superseded/ inside this folder (nothing deleted); report.md and methods.md copied to superseded/*_v1.md.
+  The original-rule steps 4-7 are NOT rerun with the 13:18Z flags: the corrected steps 12-14 replace them and use
+  the new flags; the v1 results stay in superseded/ as they were.
+[13:49Z] Jobs (chained): 63973640 03_build_units.py (broad, new flags) 6 s; 63973641 03 --set core 6 s;
+  63973642 13_library_level.py 11 s; 63973643 12_corrected_models.R 7 s. All COMPLETED.
+[13:51Z] Jobs: 63973675 05_calibrate.py --set core (descriptive calibration) 1 min 27 s; 63973676
+  14_corrected_assemble.py (env/py) 14 s: tables/corr_verdicts.tsv, md_*.md, figures fig1-4 (new set). COMPLETED.
+[13:52Z] Job 63973707 15_robustness.R (leave-one-donor-out for every interaction with q_within < 0.05), 7 s.
+  RESULT of the corrected analysis, first read:
+  - Full data, six-class basis: GABAergic lower in AD (exc -0.68 to -0.89 log2, ALL -0.58 to -0.62), microglia
+    higher (exc +0.75 to +1.09, ALL +0.50 to +0.60); BH q <= 0.034 in all six labelling x pool fits.
+  - Revised rule: "matters" twice, both custom labels in excGSE263468 only: continuous PMI x condition for microglia
+    (+4.5 log2 per doubling, within GSE284141 alone: 12 AD, 4 controls) and GSE138852's own glutamatergic effect
+    (+2.5). "candidate": the PMI result with fable5.1 and ClawBio labels; GSE303823's glutamatergic effect in ALL
+    (fable5.1). Robustness: the PMI result rests on one control donor (GSE284141_D13: highest control PMI, 29 h,
+    microglia 0.4%); leaving it out gives q_within 0.56-0.62. The GSE138852 result rests on 2-8 glutamatergic nuclei
+    per library with custom labels (ClawBio 7-157); fable5.1 and ClawBio labels do not show it (q 0.41, 0.26).
+  - GSE303823's striatal-marker neurons (custom "MSN-like", fable5.1 "Neuron (unresolved)") are all in DLB/PDD
+    donors; AD and control donors hold 0 MSN-like and 0-13 unresolved nuclei (tables/gse303823_neuron_check.tsv).
