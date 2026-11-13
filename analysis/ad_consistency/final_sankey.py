@@ -1,4 +1,4 @@
-"""Make an unlabelled four-stage Sankey from observed AD claim results."""
+"""Make a four-stage Sankey with basic labels and an optional unlabelled export."""
 from pathlib import Path
 from collections import Counter
 import json,hashlib
@@ -47,7 +47,18 @@ for stage in range(3):
 assert not ax.texts and all(sum(c.values())==26 for c in counts)
 for ext in ['png','pdf','svg']:fig.savefig(OUT/f'ad_claim_flow_unlabelled.{ext}',dpi=200,transparent=True)
 p=OUT/'ad_claim_flow_unlabelled.svg';p.write_text('\n'.join(s.rstrip() for s in p.read_text().splitlines())+'\n')
+# Basic plot labels only: stages, categories and claim counts.
+fig.set_size_inches(18,8)
+fig.subplots_adjust(left=.02,right=.98,top=.98,bottom=.025)
+ax.set_xlim(-1.05,11.15);ax.set_ylim(-.7,34)
+labels={'chia2025':'Chia','grubman2019':'Grubman','estrella2026':'Estrella','reproduced':'Reproduced','supported_FDR':'Supported (FDR)','direction_only':'Direction only','opposite_direction_uncertain':'Opposite direction\nNot significant','opposite_FDR':'Opposite (FDR)','contradicted':'Contradicted','not_reproduced':'Not reproduced','untestable':'Untestable','not_run':'Not run'}
+for (stage,node),(top,bottom) in nodes.items():
+ ax.text(xs[stage]-.12 if stage==0 else xs[stage]+.22,(top+bottom)/2,labels[node]+f' · {counts[stage][node]}',ha='right' if stage==0 else 'left',va='center',fontsize=12,color='#24364A',bbox=dict(facecolor='white',edgecolor='none',alpha=.88,pad=2),zorder=5)
+for x,label in zip(xs,['Original paper\nclaims','Within study\nOriginal data','Within study\nIntegrated data','All eligible integrated cells\nStudy-adjusted model']):
+ ax.text(x,32.2,label,ha='center',va='center',fontsize=12,weight='bold',color='#24364A')
+for ext in ['png','pdf','svg']:fig.savefig(OUT/f'ad_claim_flow.{ext}',dpi=200,transparent=True)
+p=OUT/'ad_claim_flow.svg';p.write_text('\n'.join(line.rstrip() for line in p.read_text().splitlines())+'\n')
 summary={col:dict(count) for col,count in zip(cols,counts)}
 (OUT/'stage_counts.json').write_text(json.dumps(summary,indent=2))
-receipt={'inputs':{k:{'path':str(p.relative_to(ROOT.parent.parent)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for k,p in paths.items()},'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'claim_count':26,'no_text':True}
+receipt={'inputs':{k:{'path':str(p.relative_to(ROOT.parent.parent)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for k,p in paths.items()},'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'claim_count':26,'basic_labels_only':True,'unlabelled_export_also_saved':True}
 (OUT/'PROVENANCE.json').write_text(json.dumps(receipt,indent=2));print(json.dumps(summary,indent=2))

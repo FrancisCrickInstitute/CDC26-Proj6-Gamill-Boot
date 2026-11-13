@@ -1,7 +1,9 @@
-# Final unlabelled AD claim flow
+# Final AD claim flow
 
-The PNG, PDF and SVG contain no title, labels, numbers or legend. The background
-is transparent for slide placement. Each stage contains the same 26 registered
+The main `ad_claim_flow` PNG, PDF and SVG contain only stage names, category
+labels and counts. They have no overall title, subtitle, footnotes or legend.
+The background is transparent for slide placement. Unlabelled exports are also
+retained as `ad_claim_flow_unlabelled`. Each stage contains the same 26 registered
 AD claims. Ribbon width counts claims, not cells.
 
 The stages, left to right, are:

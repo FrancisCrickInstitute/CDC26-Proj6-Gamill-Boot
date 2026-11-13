@@ -13,7 +13,8 @@
       "sha256": "64b41495c3db854c7cb6e164f246a54048ade39259d1da2315ea6fded541dfd0"
     }
   },
-  "script_sha256": "fe3e7899933f3773dd6ea13015a2d56f927755527daa4b951040cfa8c1f21176",
+  "script_sha256": "d4d73d7020d1f1c7a8df63692588f80597ed484795004c812ecfb960a57c9cd2",
   "claim_count": 26,
-  "no_text": true
+  "basic_labels_only": true,
+  "unlabelled_export_also_saved": true
 }
