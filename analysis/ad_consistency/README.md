@@ -119,3 +119,22 @@ selection provenance, `ad_results` holds full study-level differential-expressio
 tables and receipts, and `ad_summary` holds the verified combined results.
 Submission receipts are recorded in `../claims_production/run_state.json`.
 The local `results/COMPLETE.json` records source and result checksums.
+
+## Dataset coverage audit
+
+All six studies in the approved final object were screened. The strict AD/Control
+definition remains unchanged following user review. No additional eligible study
+is omitted from this scope. [Verified coverage counts](results/available_support.csv)
+include all final cells before claim-cell-type and donor-support filters.
+
+| Study | Contribution under strict AD/Control |
+|---|---|
+| GSE138852, Grubman | Microglia and oligodendrocytes |
+| GSE243292, Nguyen | Oligodendrocytes separately; microglia and endothelium also contribute to the joint model |
+| GSE303823, Chia | Microglia and oligodendrocytes separately; endothelium also contributes to the joint model |
+| GSE327289, Estrella | Endothelium and exact Capillary EC |
+| GSE284141, Farrell | Controls present; cases labelled EOAD/DSAD, excluded under the strict definition |
+| GSE287652, Rodriguez | Controls present; cases labelled preclinical AD neuropathology, excluded under the strict definition |
+
+No secondary EOAD or preclinical contrasts were launched. Control-only strata
+are not added to the joint disease contrast. GSE263468 remains excluded.
