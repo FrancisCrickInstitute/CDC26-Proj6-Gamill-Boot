@@ -20,4 +20,6 @@ The `nemo` skill and its agents write the path as `"${CLAUDE_PLUGIN_ROOT}"/scrip
 
 Do not store the path in a variable or prefix it with `cd`, an assignment or another command; the exclusion matches only a command that starts with the literal path. The first connection can take about two minutes.
 
+`nemo_mode.py register` keeps its state in `~/.nemo-guardrails/` from nemo-guardrails 0.1.2, so `sandbox.filesystem.allowWrite` must list `~/.nemo-guardrails`; without it, `register` fails with `PermissionError: [Errno 1] Operation not permitted` and every write to the cluster asks.
+
 Without the sandbox, either form works.
