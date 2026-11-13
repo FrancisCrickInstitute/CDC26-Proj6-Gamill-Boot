@@ -35,6 +35,7 @@ cp -p "$P/paired/pathology_subclass_10x.tsv" "$D/f5/pathology_subclass_10x_cus_g
 cp -p "$P/paired/presence_subclass_10x.tsv" "$D/f5/presence_subclass_10x_cus_g300.tsv"
 cp -p "$P/pool/known_answer_frontal_10x_subclass_vs_paired_10x.tsv" "$D/f5/"
 cp -p "$P/pool/pool_display_frontal_10x_subclass.tsv" "$D/f5/"
+cp -p "$P/pool/pool_deviation_frontal_10x_subclass.tsv" "$D/f5/"
 cp -p "$P/pool/pool_summary.json" "$D/f5/pool_summary_cus_g300.json"
 
 # F3 negative sort test, F6 profiles, F8 neighbourhood: tidy tables, as each lands

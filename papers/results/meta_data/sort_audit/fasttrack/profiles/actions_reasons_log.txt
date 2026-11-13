@@ -123,3 +123,27 @@ Tags         : [DECISION] [FIXED] threshold fixed before its result was seen; [F
 [2026-11-13T13:16Z] Third descriptive addition: shift of whole gene categories (glial markers, mito/ribo, ...)
   between sides, every expressed gene counted, flagged or not (gene_category_shift.tsv).
   Jobs 63973319 (analyses: main, dropseq, entorhinal), 63973320 (summarise, after 319).
+
+[2026-11-13T13:20Z] CORRECTION of earlier times in this log. The times above were my estimates. File birth
+  times (UTC) are: config/f6_config.json 11:57:45; scripts/02_profiles.py 11:59:54 (its RBFOX3 block was in
+  the first version); scripts/03_summarise.py 13:00:20 (the ranking rule: median over the four frontal 10x
+  unsorted studies of centred log2 CPM); first analyses job 63973083 started 13:04:15. F5's
+  headline_paired_subclass.tsv was written at 13:01:20 UTC. F6 first opened any F5 output at about 13:35 UTC,
+  after the orchestrator's message. So the ranking code and rule were fixed before F5's result existed, and
+  the ranking table was produced before F6 had seen F5's result.
+
+[2026-11-13T13:24Z] STEP 05 - per-nucleus RBFOX3 for all seven studies, classes through A13's tables
+  A13 tables copied to config/a13/ (team_labels sha256 e9b508fe..., seaad_mtg sha256 36c316e6...).
+  Reader as A13 STATUS.md: deepest label naming one of the twelve wins; custom via cell_state -> cell_type ->
+  cell_class (cell_state read from the custom object; cell_type checked equal to F1's for every cell); SEA-AD
+  via supertype -> subclass -> class (Micro-PVM_1 -> other_myeloid per A13 / Mrinal).
+  Command: bash scripts/submit.sh rbfox3cells 4 96G 01:30:00 -- scripts/05_rbfox3_cells.py --studies <7>
+           --per-cell-out rbfox3_per_cell.tsv.gz
+  Job    : 63973378 (1 min 43 s). Every label value mapped (no unmapped values). $OUT/rbfox3_per_cell.tsv.gz:
+           891,195 rows (cell_key, study, rbfox3_count, total_counts_U0, total_counts_all, n_genes); U0 = the
+           9,784 genes of the main analysis' floor universe (8,004 present in GSE138852, 9,515 in GSE327289).
+
+[2026-11-13T13:27Z] STEP 06 - RBFOX3 vs F5's capture (A), by class (B), sorted vs unsorted (C)
+  Command: bash scripts/submit.sh rbfox3tab 4 48G 01:00:00 -- scripts/06_rbfox3_tables.py
+  Job    : 63973401. Checks: F5's paired estimator re-implemented and reproduced to 1e-16; prespecified
+           score re-computed from cells to 4e-4 (the table is written to 4 significant figures).

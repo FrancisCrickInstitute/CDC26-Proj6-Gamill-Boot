@@ -1,0 +1,33 @@
+F8 label-free neighbourhood check (spec 7.7) for GSE263468, 10x, neurons. Agent F8 of the fast track, 2026-11-13.
+NEMO: results/sort_audit/fasttrack/neighbourhood/   Local: /Users/mj/Documents/Opencode/cdc26-sort-audit/fasttrack/neighbourhood/
+Scripts are copied to NEMO with rsync from the local folder; every job goes through the project launcher (env/R-4.6.0,
+BABS_CMD=bash, --partition=ncpu, account u_datachallenge) via scripts/submit.sh.
+
+[13:14 UTC] Read the fast-track plan (all), project-context, nemo-facts, spec 7.1, 7.5, 7.7, 7.11 (and 7.2 to 7.13 around
+  them), R3 4.3 and step 6, F5's REPORT.md, RULES.md and headline_paired_subclass.tsv, COORDINATION.md.
+  Read for the method: Milo paper (PMC7617075, author manuscript: results and methods); miloR devel R/makeNhoods.R,
+  R/graphSpatialFDR.R, R/buildGraph.R, R/testNhoods.R (signature), vignettes/milo_gastrulation.Rmd; MetricGate's page on
+  the Mantel-Haenszel pooled rate ratio (formula only).
+  Custom team's actions_reasons_log.txt read for how X_pca_harmony was made (Harmony on `batch`, 11 levels, 50 PCs).
+
+[13:15 UTC] STEP 0a - environment. CMD: bash scripts/submit.sh env 4 16G 01:00:00 -- scripts/setup_env.sh  JOB 63973321
+  WHY: scanpy (seurat_v3 HVGs need scikit-misc) and harmonypy are not in the Azimuth venv. Shared uv cache
+  (env/caches/uv), no private download cache. RESULT: COMPLETED. scanpy 1.12.5, anndata 0.13.4, harmonypy 2.1.0,
+  scikit-misc 0.5.3, scikit-learn 1.9.1, numpy 2.5.4, scipy 1.18.1, pandas 3.1.1, h5py 3.16.0 (env/requirements_installed.txt).
+
+[13:15 UTC] STEP 0b - structure of the inputs, no labels or results. JOB 63973322 cancelled by me (it would have used
+  my venv before it existed); resubmitted with the Azimuth venv:
+  CMD: bash scripts/submit.sh inspect 2 8G 00:30:00 -- scripts/run_az.sh scripts/00_inspect.py --prep ... --final ...
+       --cells harvest/cells.tsv.gz --f2 mmc_gse263468/labels.tsv.gz --out inspect/inspect.json   JOB 63973324
+  RESULT: COMPLETED. Prepared X is CSR (424,528 x 61,541; float32 data, int32 indices; var index = Ensembl ID, `symbol`
+  column). Final object obsm: X_pca_harmony 831,505 x 50 float32 (also X_pca, X_pca_unintegrated, X_hvg_scaled, X_phate).
+
+[13:25 UTC] RULES.md written (every parameter and threshold), before any embedding, count by fraction or label was computed.
+
+[13:27 UTC] Synthetic test on the Mac (test/make_synthetic.py; 8 donors, 10 units, 36,747 nuclei; planted: Chandelier
+  capture 0.33, a hidden third of L5 IT at 0.30 that carries no label of its own; glial stray RNA in unsorted neurons).
+  01_embed -> 02_milo -> 03_labels ran end to end. With stray RNA proportional to glial expression: D1 0.99 (mixes);
+  shuffles 3-5 of 5 with no DA, p<0.05 shares 0.04-0.07. Chandelier recovered at 0.42 (0.29-0.62) E1, 0.31 E2, per-cell
+  average 0.33; the hidden L5 IT state was found as one group of 13 depleted neighbourhoods (96% L5 IT, supertype L5 IT_2),
+  replicated in every other analysis. A first synthetic version with stray RNA spread evenly over glial genes left
+  the fractions completely separated (D1 0.03) and D1/D3 flagged it: the diagnostics catch that failure.

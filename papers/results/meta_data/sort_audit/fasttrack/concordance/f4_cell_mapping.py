@@ -403,6 +403,18 @@ def readme(m: pd.DataFrame, info: dict) -> str:
              "`pd.read_csv(path, sep='\\t', dtype=str, keep_default_na=False)`. Every other F4 table "
              "(trajectories, cell accounting, transitions, Jaccard, kappa, ARI, AMI) is computed from this file "
              "and nothing else.", "",
+             "**Broad classes**: " + (
+                 "A13's definitive tables (`decisions/label_to_class/{panhuman_azimuth,seaad_mtg,team_labels}/"
+                 "label_to_class.tsv`, `decisions/author_labels/author_labels.tsv`), read by contract C8: the deepest "
+                 "label that maps to one of the twelve classes wins, and a label mapped outside the vocabulary is not "
+                 "a veto (the reader moves up to its parent). Azimuth is read along its label path, MapMyCells "
+                 "(custom team and F2) through the supertype, custom curated through `cell_state`, then `cell_type`, "
+                 "then `cell_class`, fable5.1 through `cell_type_fine`, `cell_type`, `cell_type_coarse`. clawbio keeps "
+                 "F1's class (no A13 table). The authors keep F1's class (A13 found no class that differs; checked "
+                 "again here, see `a13.authors` under Provenance). `<source>_state_f1` gives each cell's state under "
+                 "F1's provisional classes (a class, or the reason in brackets)."
+                 if info.get("classes") == "a13" else "F1's provisional mappings (`harvest/vocab_to_class.tsv`)."),
+             "",
              "## Whose labels", "",
              "- **Authors**: the deposit's labels (`authors_label` fine, `authors_label_major` where the deposit "
              "has a second level), broad class from F1 (`harmonised_class` of the ontology mapping for Tier 1).",

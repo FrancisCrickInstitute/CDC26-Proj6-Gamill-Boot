@@ -1,0 +1,32 @@
+{
+  "mapping": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/concordance/runs/real_r2_a13/cell_mapping.tsv.gz",
+  "mapping_sha256": "d2f9908eb8b389341d53d4a9ee4520d17694cee177af6a90d22bb33cbb019536",
+  "az_unplaced": "keep",
+  "stats_module_sha256": "5f40f8c6c436675016321918d196edc0a791f5553b0846334c1ed025c07f2d9d",
+  "script_sha256": "b6f9398218cb3f27a34c2d6b73ca2bd10808805f8804e41169e5a4ebe86c8e52",
+  "threshold": 0.75,
+  "threshold2": 0.85,
+  "min_union": 30,
+  "alpha": 0.05,
+  "n_cells": 891195,
+  "sources": [
+    "authors",
+    "custom_curated",
+    "custom_mmc",
+    "fable",
+    "clawbio",
+    "azimuth",
+    "f2_mmc",
+    "mapped"
+  ],
+  "n_comparisons": 274,
+  "n_contrasts": 87,
+  "python": "3.12.3",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "scipy": "1.15.2",
+  "sklearn": "1.6.0",
+  "seconds": 32.9,
+  "finished_utc": "2026-11-13T13:30:09Z",
+  "n_patterns": 11184
+}

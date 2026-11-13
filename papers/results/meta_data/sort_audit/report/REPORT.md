@@ -1,0 +1,479 @@
+# The sort audit, fast track: integrated report
+
+For Mrinal Joshi (Crick Data Challenge 2026, Project 6). Written by the report agent from the result tables of the fast-track analyses, 2026-11-13. This is a living document: sections whose analysis is still running carry a visible **Pending** marker and are filled as each analysis lands.
+
+**State of this version**
+
+| Analysis | Folder (local copy; NEMO `results/sort_audit/fasttrack/<same>/`) | State in this version | Used in |
+|---|---|---|---|
+| F1 harvest of every existing label | `fasttrack/harvest/` | Done | 2 |
+| F2 per-cell MapMyCells for GSE263468 | `fasttrack/mmc_gse263468/` | Done | 2, 3, 5 |
+| F4 cell-by-cell mapping, Jaccard, kappa, ARI, AMI | `fasttrack/concordance/` | Done on F1's provisional class tables; **rerun on A13's definitive tables in progress** | 3 |
+| F3 negative sort test | `fasttrack/negative/` | **Running** (tables partly written, report not yet) | 4 (pending) |
+| F5 positive sort test | `fasttrack/positive/` | Done | 5 |
+| F6 expression profiles and the RBFOX3 ranking | `fasttrack/profiles/` | RBFOX3 ranking done; **formal comparison and profiles running** | 5 |
+| F7 per-cell marker evidence | `fasttrack/evidence/` | Done | 4, 6 |
+| F8 label-free neighbourhood check | `fasttrack/neighbourhood/` | **Running** | 5 (pending) |
+| A13 label-to-class tables | `decisions/label_to_class/`, `decisions/author_labels/`, `decisions/training_data/` | Done (status "proposed", three points decided by Mrinal) | 2.4 |
+
+Every number below names the file it comes from. "Interval" means a 95% interval unless stated otherwise.
+
+## 1. Summary
+
+**The cell-by-cell mapping** (F4; *provisional*: computed with F1's class tables, rerun with A13's tables in progress). On the nuclei both sides place in one of twelve broad classes, the teams' curated labels agree with the authors' broad classes at a pooled Jaccard of 0.981 to 0.996 on the two cortical studies GSE263468 (46 donors) and GSE243292 (15 donors), each with a donor-jackknife interval no wider than 0.977 to 0.997. Across all six studies whose authors name classes the range is 0.844 to 0.999; the lowest values are fable5.1 on GSE303823 (0.844 [0.706, 0.989], which contains striatum) and fable5.1 and clawbio on GSE284141 (0.875 and 0.887). Our blind Pan-human Azimuth agrees nearly as well on the nuclei it places (GSE263468: 0.994 [0.993, 0.996]) but leaves 82,044 of GSE263468's 424,528 nuclei (19%) unplaced or outside the twelve classes, so on all deposited nuclei it reaches 0.799 [0.776, 0.823]. Per-cell MapMyCells labels agree less (GSE263468: 0.941 [0.926, 0.957]); in GSE263468 they reach 0.989 on 10x nuclei and 0.849 on Drop-seq nuclei. Four places disagree for reasons that are mostly vocabulary or tissue, not labelling error: GSE303823's striatal medium spiny neurons, GSE327289's perivascular macrophages (most likely to change with A13's tables), GSE263468's very small vascular classes, and GSE284141's fibroblasts.
+
+**The negative sort test** (does the NeuN-sorted fraction contain non-neurons?). **Pending: F3.** Known before F3, and not its result: the authors' own labels put 2,220 of 259,454 NeuN-sorted nuclei (0.86%) outside neurons (R1, quoted in F3's `THRESHOLDS.md`).
+
+**The positive sort test** (did the sort capture every kind of neuron evenly?; F5, GSE263468, NeuN-sorted against unsorted nuclei of the same 21 donors, 26 donor-region units, 10x).
+
+- The test works: oligodendrocytes, their precursors, microglia and astrocytes come out 156-, 62-, 54- and 37-fold depleted relative to neurons, every upper interval limit beyond the tenfold pass line.
+- **Chandelier cells were captured at 0.34 of the rate of the median subclass** (t interval 0.26 to 0.44; jackknife 0.25 to 0.46; 599 sorted and 625 unsorted nuclei): verdict *depleted*, beyond the twofold margin. F2's independent run of the same classifier gives 0.35.
+- Sncg, Pax6, Vip and Sst interneurons were captured at 0.68 to 0.75: below even capture but within the twofold margin. All nine excitatory subclasses were captured at 0.98 to 1.13.
+- Comparing the sorted fraction with three unsorted studies instead of its own unsorted fraction finds chandelier cells too, but also flags four other subclasses whose deviation is a study effect, not a sort effect (1 true, 4 false calls).
+- Chandelier cells have by far the lowest RBFOX3 (the NeuN transcript) of 18 neuronal subclasses in unsorted nuclei (F6: −2.45 log2 against the neuronal mean). The formal comparison is pending.
+
+**Not yet settled.** (1) Whether the chandelier loss is a loss *caused by the sort*: the spec allows that wording only when the label-free neighbourhood check agrees (**pending: F8**). (2) The negative test (**pending: F3**). (3) The expression-profile comparison and the formal RBFOX3 test (**pending: F6**). (4) Section 3's numbers on A13's definitive class tables (**pending: F4 rerun**). (5) The capture shortfall in high-pathology donors is a direction (chandelier about 0.24 there), not a finding: no difference between pathology groups survives correction.
+
+## 2. Data and labels
+
+### 2.1 The seven studies
+
+| Study | What was sorted | Deposited nuclei | Donors | Region (as recorded) | Chemistry | Authors' labels in the deposit |
+|---|---|---:|---:|---|---|---|
+| GSE263468 | **NeuN-positive nuclei** (128 libraries) beside **unsorted** nuclei (115 libraries) from the same donors, through the same sorter | 259,454 sorted; 165,074 unsorted | 46 (41 with unsorted nuclei) | frontal (BA9), parietal (BA7), occipital (BA17) | 10x v2, 10x v3, Drop-seq | 51 subtypes (`author_annotation`) in 7 major types |
+| GSE327289 | **Depletion** (NeuN−, OLIG2−), then the authors kept only nuclei they had labelled vascular or immune | 37,265 | 71 | not used here | not used here | 12 types (`CellTypeFinalAll`) in 7 major types |
+| GSE243292 | unsorted | 122,606 | 15 | frontal | 10x (version not recorded) | 7 types |
+| GSE303823 | unsorted (the tissue includes striatum) | 87,470 | 20 | frontal | 10x v3 | 8 types |
+| GSE284141 | unsorted; the deposit is before the authors' QC | 178,406 (89,649 in the authors' object) | 16 | frontal | 10x v3 | 38 cluster numbers, named from the paper |
+| GSE138852 | unsorted (DNA-dye singlets) | 13,214 | 6 libraries of 2 pooled donors | entorhinal | 10x v2 | 8 types |
+| GSE287652 | unsorted (DNA dye for some samples) | 27,706 | 10 | entorhinal | 10x v3 | 34 cluster numbers, **no names** |
+
+Sources: F1 `harvest/README.md` (counts, fractions, label columns, GSE284141's cluster names); library-level region and chemistry from F1's table as listed in F6 `work/libraries.tsv`; donors from F4 `summary_metrics_*.tsv`; what was sorted from the spec (section 3) and R1. GSE287652's authors give cluster numbers only, so it cannot be compared with its authors at all.
+
+### 2.2 Which labellings exist for which nuclei
+
+| Labelling | Who | Level | Per cell or per cluster | Saw the sort column? | Nuclei covered |
+|---|---|---|---|---|---|
+| Authors | the papers | their own types | per cluster | yes (they designed the sort) | all, except GSE284141 (half not in their object) and GSE287652 (numbers only) |
+| Custom team, curated (`cell_type`) | teammates | 27 types, SEA-AD subclass names | per cluster | **yes** | 831,505 of 891,195 (after its QC) |
+| Custom team, MapMyCells | teammates | SEA-AD class, subclass, supertype | **per cell**, classifier used no metadata | pipeline could; classifier did not | same 831,505 |
+| fable5.1, curated | teammates | 17 coarse, 46 fine | per cluster | **yes** | 795,981 (after its QC and doublet removal) |
+| clawbio, curated | teammates | major and fine | per cluster | **yes** | 747,746 (AD and control donors only in GSE303823 and GSE327289) |
+| **Ours:** Pan-human Azimuth | us | 8-level hierarchy | **per cell, no metadata** | no | every nucleus of the four Tier 1 studies (813,010) |
+| **Ours:** MapMyCells (F2) | us | SEA-AD class, subclass, supertype | **per cell, no metadata** | no | every nucleus of GSE263468 (424,528) |
+
+The teams' labels are the primary comparison wherever they exist (Mrinal's decision). Ours are secondary, and they are the only ones made without access to metadata. Figure 1 shows the coverage.
+
+![Figure 1](figures/fig1_overview.png)
+
+*Figure 1. Which labellings exist for which nuclei. Rows: the seven studies, with GSE263468 split into its NeuN-sorted and unsorted fractions (coloured bar: the fraction). Columns: the authors, the four team labellings (made by pipelines that could see the sort column), and our two (made without metadata). Number and shade: the share of deposited nuclei the labelling places in one of the twelve broad classes. The rest were removed by that team's quality control, labelled outside the twelve classes (QC labels, doublets, generic "neuron"), or, for Azimuth, left unplaced. Hatched: not run. Source: F4 `source_coverage.tsv` (whole studies) and `cell_accounting_vs_authors.tsv` (GSE263468 by fraction), on F1's provisional class tables.*
+
+The two GSE263468 rows differ for Azimuth (86% placed in the sorted fraction, 72% in the unsorted): it leaves more glia than neurons unplaced (F4 section 3, item 5).
+
+### 2.3 Nuclei lost to each team's quality control
+
+Nuclei of the deposit that are absent from each team's final object (F1 `match_counts.tsv`; every team nucleus joined to a deposit nucleus, so each shortfall is exactly the nuclei the team removed):
+
+| Study | Deposit | Custom: removed (share) | fable5.1: removed (share) | clawbio: removed (share) |
+|---|---:|---:|---:|---:|
+| GSE263468 | 424,528 | 30,179 (7.1%) | 38,129 (9.0%) | 33,223 (7.8%) |
+| GSE243292 | 122,606 | 913 (0.7%) | 14,253 (11.6%) | 8,797 (7.2%) |
+| GSE303823 | 87,470 | 540 (0.6%) | 5,083 (5.8%) | 33,302 (38.1%)¹ |
+| GSE284141 | 178,406 | 26,125 (14.6%) | 31,163 (17.5%) | 38,581 (21.6%) |
+| GSE327289 | 37,265 | 307 (0.8%) | 2,020 (5.4%) | 20,110 (54.0%)¹ |
+| GSE138852 | 13,214 | 947 (7.2%) | 797 (6.0%) | 367 (2.8%) |
+| GSE287652 | 27,706 | 679 (2.5%) | 3,769 (13.6%) | 9,069 (32.7%) |
+
+¹ clawbio loaded only AD and control donors: all 21,664 DLB and 10,179 PDD nuclei of GSE303823 and all 14,333 PSP, 3,008 PiD and 2,312 CBD nuclei of GSE327289 are absent for that reason, not by QC.
+
+Who the removed nuclei are (F1 `dropped_cells_profile.tsv`): for the custom team, the team's stated rule applied to our own counts explains 100% of the removed nuclei and 0% of the kept ones in six studies; in GSE263468 it explains 68.5%, and the rest is consistent with the team counting all 37 mitochondrial genes rather than the 13 protein-coding ones (not checked nucleus by nucleus). In GSE263468, 58% of the custom team's removed nuclei are above 5% mitochondrial reads even on the 13 genes. fable5.1 removed per-sample outliers and doublets. In the NeuN-sorted fraction of GSE263468 the custom team kept 238,902 of 259,454 nuclei (F4 `cell_accounting_vs_authors.tsv`). Our F2 and Azimuth labels cover the removed nuclei, which is their main use in the mapping.
+
+### 2.4 How each vocabulary was mapped to the twelve broad classes
+
+Every comparison here is made on twelve broad classes: excitatory neuron, inhibitory neuron, astrocyte, oligodendrocyte, oligodendrocyte precursor, microglia, other myeloid, lymphoid, endothelial, mural, fibroblast (VLMC included), ependymal; plus "outside the vocabulary" for QC labels, doublets, generic labels and labels of other organs.
+
+- **What sections 3 and 5 used.** F1's provisional mappings (`fasttrack/harvest/vocab_to_class.tsv`, every value of every vocabulary, 4,969 rows). F5 used F1's classes only to define the neuronal target set and the glial classes of its positive control.
+- **The definitive tables (A13)**, status "proposed", in `decisions/`: Pan-human Azimuth (447 labels at eight levels), SEA-AD MTG taxonomy (166 rows), the authors' labels (222 rows; no class differs from F1), and the custom and fable5.1 teams' labels (160 rows). They are read deepest label first, and the first label that maps to a class wins (`decisions/label_to_class/STATUS.md`). Where they differ from F1 (`decisions/label_to_class/differences_summary.md`): microglia and perivascular macrophages (SEA-AD `Micro-PVM_1`, the custom team's perivascular-macrophage state, fable5.1's "PVM-like" microglia) and generic Azimuth myeloid labels (`Macrophage`, `Tissue resident macrophage`, `Myeloid cell`, now outside the vocabulary instead of other myeloid).
+- **Mrinal's three decisions:** (1) SEA-AD `Micro-PVM_1` maps to other myeloid; (2) a label from another tissue does not veto: the parent label decides the class; (3) neurons with no transmitter label (Azimuth "Miscellaneous neuron", paths stopping at "Neuron", the teams' "Neuron, unresolved") count as on-target for the NeuN gate in the negative test, but stay outside the twelve classes for Jaccard.
+- **Training data** (`decisions/training_data/decision.tsv`). No study tested here is in the SEA-AD reference (each paper names another brain bank). For Pan-human Azimuth, six studies were deposited after its training sources were assembled and none appears in its training repository; GSE138852 is a *possible* exception (public since 2019, its inclusion through DISCO's brain atlas was not established). Azimuth was not run on GSE138852, so this affects nothing reported here.
+- **The two classifiers are not independent.** Pan-human Azimuth's brain training pool (CELLxGENE Census) contains SEA-AD's middle temporal gyrus cells, and both teams' curated labels rest on Allen middle temporal gyrus references too. GSE263468's authors aligned their clusters with SEA-AD. Agreement between Azimuth and MapMyCells, or between our labels and the teams', is therefore weaker evidence than agreement between independent methods (A13 `training_data/DECISION.md`).
+
+## 3. The cell-by-cell mapping
+
+> **Provisional (F1 class tables).** Every number in this section was computed by F4 on F1's provisional class mappings (run `real_r1`, NEMO job 63973157). F4 is rerunning on A13's definitive tables and will write `fasttrack/concordance/diff_vs_f1_provisional.tsv`; the old results stay in `fasttrack/concordance/f1_provisional/`. The result most likely to change is GSE327289's perivascular macrophages (item 3.4.2).
+
+### 3.1 What the mapping is
+
+F4's core output is `cell_mapping.tsv.gz` on NEMO (891,195 rows, one per deposited nucleus of the seven studies; column guide `fasttrack/concordance/cell_mapping_README.md`). For each nucleus it gives the authors' label and class and, for each other labelling, its label, its class and its relation to the authors' label: *same*, *finer*, *coarser*, *different*, *not comparable* (both are subtypes from different taxonomies with no crosswalk, which is most GSE263468 neurons) or *missing* (with the reason: removed by QC, outside the vocabulary, unplaced, not loaded). It also gives a best available label (the first of custom curated, fable5.1, clawbio, custom MapMyCells, F2, Azimuth that gives a class; order fixed in advance) and whether the teams agree. Every other table in this section is computed from that file.
+
+### 3.2 Where each paper's populations went
+
+Figures 2a to 2d show, for each Tier 1 study, every authors' label against the custom team's curated label, as row shares. Figure 2e follows GSE263468's broad classes into each of the six labellings.
+
+![Figure 2a](figures/fig2a_mapping_heatmap_GSE263468.png)
+
+*Figure 2a. GSE263468: where each of the authors' 51 populations went in the custom team's curated labels. Each row is an authors' label (number of nuclei in brackets) and sums to 1 across the columns, including nuclei the team removed in QC and nuclei it labelled outside the twelve classes; numbers are shown for shares of at least 0.10. Colour strips: broad class of the row (right) and of the column (top). The authors' and the team's subtypes come from different taxonomies, so a row spread over two columns means the taxonomies cut differently, not necessarily disagreement. Source: F4 `transitions_author_label.tsv` (level `fine`), F1 `vocab_to_class.tsv` for the column classes.*
+
+![Figure 2b](figures/fig2b_mapping_heatmap_GSE243292.png)
+
+*Figure 2b. GSE243292: the authors' seven types against the custom team's curated labels, row shares. Read as Figure 2a. Source: as Figure 2a.*
+
+![Figure 2c](figures/fig2c_mapping_heatmap_GSE303823.png)
+
+*Figure 2c. GSE303823: the authors' eight types against the custom team's curated labels, row shares. 60% of the authors' inhibitory neurons fall outside the twelve classes: the team labelled them "Neuron, unresolved (study-specific)"; they are striatal medium spiny neurons (section 3.4.1). Source: as Figure 2a.*
+
+![Figure 2d](figures/fig2d_mapping_heatmap_GSE284141.png)
+
+*Figure 2d. GSE284141: the authors' 38 named clusters against the custom team's curated labels, row shares. The top row holds the 88,757 deposited nuclei that are not in the authors' own object (the deposit is from before the authors' QC). Source: as Figure 2a.*
+
+![Figure 2e](figures/fig2e_alluvial_GSE263468.png)
+
+*Figure 2e. GSE263468, all 424,528 nuclei: the authors' broad class (left bar of each panel) to each labelling's broad class (right bar). Pale ribbons join the same class; solid ribbons go to a different class or to no class (removed by the team's QC, outside the twelve classes, or unplaced by Azimuth). Bar heights are proportional to nuclei, so classes under about 1% (microglia and the vascular classes, 183 nuclei in all) are thin. Source: F4 `transitions_author_label.tsv` (level `class`), summed over the authors' labels of each class.*
+
+What the figures show:
+
+- **GSE263468.** Each of the authors' subtypes goes mainly to one curated subclass (most rows 0.77 to 0.99 in a single column). Exceptions: Ex5 splits between L2/3 IT (0.62), outside the twelve classes (0.11) and removed by QC (0.16); 74% of Ex15 (1,120 nuclei) is outside the twelve classes; In5 splits Sst 0.71 and Pvalb 0.21. The authors' 133 pericytes are the least consistently placed population (0.29 pericyte, 0.23 removed by QC). In Figure 2e, the curated labels lose nuclei mainly to QC (7.1 to 9.0%); Azimuth leaves 13.7% unplaced and puts 5.6% outside the twelve classes, mostly from the authors' oligodendrocytes and neurons; the per-cell MapMyCells labels move a few percent of excitatory neurons to the inhibitory class.
+- **GSE303823**: the authors' inhibitory neurons go 60% outside the twelve classes in the custom team's labels (section 3.4.1).
+- **GSE284141**: half the deposit is not in the authors' object (top row of Figure 2d), so every all-nuclei value there is low by construction.
+
+### 3.3 Agreement with the authors: summary measures
+
+Pooled Jaccard (the sum over classes of nuclei in both, divided by the sum of nuclei in either), Cohen's kappa, adjusted Rand index (ARI) and adjusted mutual information (AMI), on the nuclei both sides place in a class both use ("both labelled"), with delete-one-donor jackknife intervals. GSE287652 is absent (no author classes). Source: F4 `summary_metrics_vs_authors.tsv` (subset `all`).
+
+**Pooled Jaccard, both labelled**
+
+| Labelling | GSE263468 (46 donors) | GSE243292 (15) | GSE303823 (20) | GSE284141 (16) | GSE327289 (71) | GSE138852 (6 libraries) |
+|---|---|---|---|---|---|---|
+| Custom curated (team) | 0.996 [0.995, 0.997] | 0.981 [0.977, 0.986] | 0.982 [0.973, 0.993] | 0.930 [0.879, 0.981] | 0.957 [0.948, 0.967] | 0.985 [0.969, 1.000] |
+| Custom MapMyCells, per cell (team) | 0.941 [0.926, 0.957] | 0.881 [0.860, 0.902] | 0.821 [0.679, 0.967] | 0.847 [0.777, 0.916] | 0.993 [0.991, 0.995] | 0.955 [0.880, 1.000] |
+| fable5.1 curated (team) | 0.995 [0.994, 0.997] | 0.989 [0.984, 0.993] | 0.844 [0.706, 0.989] | 0.875 [0.812, 0.939] | 0.985 [0.981, 0.988] | 0.996 [0.985, 1.000] |
+| clawbio curated (team) | 0.995 [0.994, 0.996] | 0.987 [0.984, 0.991] | 0.990 [0.982, 0.997] (8 donors) | 0.887 [0.829, 0.945] | 0.999 [0.999, 1.000] (23 donors) | 0.987 [0.964, 1.000] |
+| Best available | 0.990 [0.988, 0.993] | 0.957 [0.951, 0.963] | 0.798 [0.632, 0.969] | 0.850 [0.787, 0.912] | 0.956 [0.946, 0.966] | 0.982 [0.966, 0.998] |
+| Ours: Azimuth | 0.994 [0.993, 0.996] | 0.950 [0.941, 0.959] | 0.976 [0.966, 0.986] | 0.915 [0.884, 0.946] | not run | not run |
+| Ours: MapMyCells (F2) | 0.938 [0.923, 0.954] | not run | not run | not run | not run | not run |
+
+**Pooled Jaccard, all deposited nuclei** (a nucleus either side does not place counts against the pair)
+
+| Labelling | GSE263468 | GSE243292 | GSE303823 | GSE284141 | GSE327289 | GSE138852 |
+|---|---|---|---|---|---|---|
+| Custom curated | 0.902 [0.867, 0.938] | 0.940 [0.933, 0.946] | 0.819 [0.673, 0.975] | 0.435 [0.381, 0.488] | 0.850 [0.830, 0.870] | 0.882 [0.724, 1.000] |
+| Custom MapMyCells | 0.876 [0.840, 0.913] | 0.869 [0.848, 0.889] | 0.802 [0.659, 0.949] | 0.402 [0.334, 0.468] | 0.753 [0.727, 0.779] | 0.836 [0.594, 1.000] |
+| fable5.1 | 0.883 [0.868, 0.898] | 0.855 [0.838, 0.871] | 0.746 [0.588, 0.911] | 0.458 [0.385, 0.528] | 0.763 [0.726, 0.800] | 0.853 [0.689, 1.000] |
+| clawbio | 0.917 [0.885, 0.950] | 0.914 [0.902, 0.924] | 0.619 [0.343, 0.918] | 0.469 [0.411, 0.526] | 0.434 [0.300, 0.574] | 0.883 [0.740, 1.000] |
+| Best available | 0.990 [0.988, 0.993] | 0.952 [0.946, 0.958] | 0.791 [0.624, 0.962] | 0.444 [0.375, 0.510] | 0.711 [0.684, 0.739] | 0.877 [0.714, 1.000] |
+| Ours: Azimuth | 0.799 [0.776, 0.823] | 0.765 [0.729, 0.800] | 0.822 [0.760, 0.888] | 0.355 [0.311, 0.397] | not run | not run |
+| Ours: MapMyCells (F2) | 0.938 [0.922, 0.954] | not run | not run | not run | not run | not run |
+
+**Kappa, ARI and AMI, both labelled** (ARI and AMI are not defined when unlabelled nuclei count as disagreement, so they are given on this denominator only)
+
+| Labelling | Measure | GSE263468 | GSE243292 | GSE303823 | GSE284141 | GSE327289 | GSE138852 |
+|---|---|---|---|---|---|---|---|
+| Custom curated | kappa | 0.996 [0.995, 0.997] | 0.987 [0.984, 0.990] | 0.988 [0.981, 0.996] | 0.956 [0.921, 0.991] | 0.969 [0.962, 0.976] | 0.986 [0.969, 1.000] |
+| | ARI | 0.994 [0.993, 0.996] | 0.979 [0.973, 0.985] | 0.983 [0.973, 0.996] | 0.921 [0.836, 1.000] | 0.956 [0.944, 0.968] | 0.979 [0.954, 1.000] |
+| | AMI | 0.985 [0.981, 0.989] | 0.958 [0.949, 0.967] | 0.971 [0.959, 0.985] | 0.921 [0.873, 0.963] | 0.934 [0.922, 0.946] | 0.958 [0.913, 1.000] |
+| Custom MapMyCells | kappa | 0.943 [0.927, 0.961] | 0.914 [0.895, 0.932] | 0.869 [0.761, 0.986] | 0.898 [0.847, 0.950] | 0.995 [0.994, 0.996] | 0.956 [0.877, 1.000] |
+| | ARI | 0.912 [0.888, 0.937] | 0.859 [0.829, 0.887] | 0.817 [0.658, 0.973] | 0.828 [0.736, 0.916] | 0.993 [0.992, 0.995] | 0.941 [0.834, 1.000] |
+| | AMI | 0.870 [0.840, 0.902] | 0.799 [0.766, 0.832] | 0.840 [0.761, 0.914] | 0.800 [0.728, 0.866] | 0.985 [0.981, 0.988] | 0.881 [0.702, 1.000] |
+| fable5.1 | kappa | 0.996 [0.994, 0.997] | 0.992 [0.989, 0.996] | 0.886 [0.782, 1.000] | 0.918 [0.872, 0.964] | 0.990 [0.987, 0.993] | 0.996 [0.986, 1.000] |
+| | ARI | 0.993 [0.991, 0.996] | 0.987 [0.981, 0.992] | 0.860 [0.721, 0.994] | 0.849 [0.758, 0.936] | 0.987 [0.983, 0.991] | 0.994 [0.978, 1.000] |
+| | AMI | 0.984 [0.980, 0.989] | 0.975 [0.965, 0.984] | 0.889 [0.831, 0.940] | 0.862 [0.806, 0.914] | 0.976 [0.970, 0.981] | 0.988 [0.951, 1.000] |
+| clawbio | kappa | 0.995 [0.994, 0.997] | 0.991 [0.989, 0.994] | 0.993 [0.988, 0.998] | 0.926 [0.885, 0.969] | 1.000 [0.999, 1.000] | 0.987 [0.963, 1.000] |
+| | ARI | 0.993 [0.991, 0.995] | 0.986 [0.982, 0.990] | 0.990 [0.980, 1.000] | 0.872 [0.783, 0.957] | 0.999 [0.998, 1.000] | 0.979 [0.942, 1.000] |
+| | AMI | 0.983 [0.978, 0.988] | 0.971 [0.963, 0.978] | 0.981 [0.970, 0.992] | 0.882 [0.834, 0.925] | 0.998 [0.997, 1.000] | 0.959 [0.890, 1.000] |
+| Ours: Azimuth | kappa | 0.994 [0.992, 0.996] | 0.965 [0.958, 0.972] | 0.984 [0.977, 0.991] | 0.945 [0.925, 0.967] | not run | not run |
+| | ARI | 0.992 [0.989, 0.995] | 0.948 [0.940, 0.957] | 0.974 [0.963, 0.986] | 0.904 [0.857, 0.949] | not run | not run |
+| | AMI | 0.978 [0.971, 0.984] | 0.907 [0.892, 0.921] | 0.956 [0.941, 0.973] | 0.880 [0.841, 0.914] | not run | not run |
+| Ours: MapMyCells (F2) | kappa | 0.939 [0.922, 0.957] | | | | | |
+| | ARI | 0.907 [0.882, 0.932] | | | | | |
+| | AMI | 0.861 [0.831, 0.893] | | | | | |
+
+What these say (F4 `REPORT.md` sections 1 and 2; pairwise contrasts in `contrasts_vs_authors.tsv`):
+
+- **The teams' curated labels agree with the authors almost perfectly on the cortical studies.** That is expected: they are smoothed over clusters, made with sight of the metadata, and broad-class agreement is the easy part. The three curated teams are indistinguishable on GSE263468 (custom − fable5.1 +0.0001 [−0.0001, 0.0002]).
+- **Per-cell labels agree less than curated ones** (custom curated − custom MapMyCells +0.045 [0.032, 0.058] on GSE263468). F2's blind MapMyCells equals the custom team's MapMyCells (difference +0.003 [0.002, 0.004]).
+- **Our blind Azimuth is slightly behind the curated teams on the nuclei it places** (custom − Azimuth +0.0023 [0.0015, 0.0031] on GSE263468, +0.030 [0.022, 0.038] on GSE243292) and ahead of the per-cell MapMyCells labels. On all nuclei it is behind, because of its unplaced nuclei (3.6).
+- **Cell-level agreement cannot see the sort.** None of these numbers depends on the fraction (3.5).
+
+### 3.4 Per-class Jaccard, and the four disagreements
+
+![Figure 3](figures/fig3_jaccard_forest.png)
+
+*Figure 3. Per-class Jaccard index between the authors' broad class and each labelling, per study, on the nuclei both place ("both labelled"), whole study. Marker: the estimate; thick bar: Wilson interval on the design-adjusted effective sample size (F4's primary interval); thin line: delete-one-donor jackknife interval. Filled circle: concordant (Wilson interval above 0.75); open circle: inconclusive (interval spans 0.75); cross: discordant (interval below 0.75). Dashed line: the 0.75 threshold fixed in advance (Hennig's cluster-stability guideline, not a threshold made for annotation agreement). Classes the authors do not use in a study are not compared; classes whose union is under 30 nuclei are suppressed and not drawn (GSE263468's fibroblast for custom curated and Azimuth; GSE138852's endothelial). The skill's simulation found the primary interval under-covers when J > 0.95 and the disagreement sits in a few donors; the donor-unit interval is in the table for those classes. Source: F4 `per_class_jaccard_vs_authors.tsv`.*
+
+Per-class verdicts (C concordant, I inconclusive, D discordant; F4 `REPORT.md` section 3):
+
+| Study | Custom curated | Custom MapMyCells | fable5.1 | clawbio | Azimuth | F2 MapMyCells |
+|---|---|---|---|---|---|---|
+| GSE263468 | C6 D2 (End, Mur) | C6 D3 (End, Mur, Fib) | C6 I1 D2 | C6 D3 | C6 D2 (End, Mur) | C5 I1 D3 |
+| GSE243292 | C7 | C4 I3 (OPC, Mic, End) | C7 | C7 | C4 I3 (OPC, Mic, End) | |
+| GSE303823 | C7 I1 | C3 I4 (Exc, Inh, Mic, End) | C4 I4 | C7 | C6 I1 | |
+| GSE284141 | C6 I3 D1 (Fib) | C4 I4 D2 | C5 I4 D1 | C6 I3 D1 (End) | C8 I1 D1 (Lym) | |
+| GSE327289 | C4 | C4 D1 (Mye) | C5 | C5 | | |
+| GSE138852 | C3 I1 | C2 I2 | C2 I2 | C2 I2 | | |
+
+The disagreements, and why (F4 `REPORT.md` section 3):
+
+1. **GSE303823: striatal medium spiny neurons.** About 11,000 of the authors' 19,215 inhibitory neurons are medium spiny neurons from striatal tissue in 8 of the 20 donors. Azimuth calls 92.5% of the authors' inhibitory neurons inhibitory (D2 MSN 5,600, D1 MSN 4,195, eccentric MSN 1,049, plus cortical interneurons). The custom team put 60.2% (11,575) outside the vocabulary as "Neuron, unresolved (study-specific)"; fable5.1 called 31.9% excitatory and put 24.1% outside; the custom team's MapMyCells, whose cortical reference has no medium spiny neuron, called 36.1% excitatory. Inhibitory-neuron J is 0.56 [0.27, 0.81] for fable5.1 and 0.62 [0.40, 0.80] for custom MapMyCells, against 0.973 [0.955, 0.984] for Azimuth (union 18,250). Here the teams-first rule makes the best available label worse than our Azimuth alone.
+2. **GSE327289: perivascular macrophages become microglia** in every SEA-AD-based labelling. Of the authors' 7,240 perivascular macrophages, custom MapMyCells calls 97.6% microglia (other-myeloid J 0.42 [0.20, 0.68], discordant) and custom curated 98.5%; fable5.1 splits them 48% other myeloid, 47% microglia. SEA-AD's "Microglia-PVM" subclass lumps the two, so this is a limit of the vocabulary, not a labelling error: 7,063 nuclei (custom MapMyCells) and 3,371 (fable5.1) count as disagreement and can be read either way. **This is the result most likely to change** with A13's tables (Micro-PVM_1 → other myeloid; the custom team's perivascular-macrophage state → other myeloid).
+3. **GSE263468: the vascular classes**, on very few author nuclei (28 endothelial, 133 pericytes, 22 VLMC). J is 0.06 to 0.46 for mural, 0.08 to 0.41 for endothelial and 0.08 to 0.57 for fibroblast across labellings. The per-cell MapMyCells labels call several hundred of the authors' excitatory neurons vascular (custom MapMyCells 304 mural, 171 endothelial, 166 fibroblast; F2 429, 213, 155). F4 judges these calls on neuronal nuclei more likely an artefact of the deposit's gene gaps and shallow Drop-seq libraries than vascular cells, and asks that the negative test not count them as contamination without marker support.
+4. **GSE284141: the authors' fibroblasts go to mural** under custom curated (59%, J 0.007) and fable5.1 (26%); and fable5.1 and clawbio call 10 to 12% of the authors' excitatory neurons oligodendrocytes.
+
+Also: Azimuth leaves many oligodendrocyte precursors, microglia and vascular nuclei unplaced (57.6% of the authors' precursors in GSE243292, 76.7% in GSE284141; 21% of GSE243292's microglia), which removes them from the both-labelled comparison and counts against Azimuth on all nuclei.
+
+### 3.5 GSE263468 by fraction and chemistry
+
+Pooled Jaccard, both labelled, jackknife interval (F4 `summary_metrics_vs_authors.tsv`; donors: 46 sorted, 41 unsorted, 27 with 10x, 37 with Drop-seq):
+
+| Labelling | NeuN-sorted | Unsorted | 10x | Drop-seq |
+|---|---|---|---|---|
+| Custom curated | 0.997 [0.996, 0.998] | 0.994 [0.993, 0.996] | 0.998 [0.998, 0.999] | 0.990 [0.988, 0.992] |
+| Custom MapMyCells | 0.940 [0.924, 0.957] | 0.943 [0.927, 0.961] | 0.989 [0.986, 0.993] | 0.849 [0.832, 0.867] |
+| fable5.1 | 0.996 [0.995, 0.997] | 0.994 [0.992, 0.996] | 0.999 [0.999, 0.999] | 0.987 [0.984, 0.990] |
+| clawbio | 0.996 [0.995, 0.997] | 0.993 [0.991, 0.996] | 0.999 [0.998, 0.999] | 0.988 [0.985, 0.990] |
+| Best available | 0.991 [0.989, 0.993] | 0.989 [0.986, 0.992] | 0.995 [0.994, 0.996] | 0.980 [0.974, 0.985] |
+| Ours: Azimuth | 0.996 [0.995, 0.997] | 0.991 [0.988, 0.994] | 0.998 [0.998, 0.999] | 0.984 [0.980, 0.988] |
+| Ours: MapMyCells (F2) | 0.937 [0.921, 0.954] | 0.940 [0.923, 0.957] | 0.986 [0.982, 0.990] | 0.840 [0.821, 0.860] |
+
+The two fractions agree equally well. **Chemistry is what matters**: per-cell MapMyCells drops from 0.99 on 10x to 0.84 to 0.85 on Drop-seq, and Azimuth's coverage drops (all-nuclei J 0.85 on 10x, 0.70 on Drop-seq, F4 `REPORT.md` section 5). The curated labels hardly move, as smoothing over clusters would predict.
+
+### 3.6 Do the teams agree with each other, and Azimuth's unplaced nuclei
+
+Share of nuclei on which every team that labels the nucleus gives the same broad class (F4 `REPORT.md` section 6; custom curated and custom MapMyCells counted as two): GSE263468 90.3%, GSE243292 92.4%, GSE303823 87.5%, GSE284141 80.5%, GSE327289 76.7%, GSE138852 88.3%, GSE287652 77.9%. Pairwise, the three curated teams agree at pooled J 0.98 to 0.999 on the Tier 1 cortical studies (`summary_metrics_between_labellings.tsv`).
+
+Sensitivity analysis fixed in advance (`sensitivity_azimuth_unplaced_kept_summary.tsv`): 125,974 Azimuth nuclei are unplaced but carry a class. Giving them their class lowers Azimuth's both-labelled J (GSE263468 0.994 → 0.975 [0.970, 0.981]; GSE284141 0.915 → 0.776) and raises its all-nuclei J (GSE263468 0.799 → 0.915 [0.902, 0.928]). The unplaced nuclei agree with the authors less often than the placed ones, so the rule trades coverage for accuracy, as intended.
+
+## 4. The negative sort test
+
+> **Pending: F3, the negative sort test.** F3 has written part of its tables (`fasttrack/negative/tidy/`) and is running its per-cell status job; its report is not yet written. This section will give: the composition of GSE263468's NeuN-sorted fraction by each labelling (teams first, then ours); the off-target share with its Korn-Graubard and Wilson intervals over donors; the within-donor sorted-to-unsorted ratio; the per-cell statuses from F7's marker evidence (confirmed, hybrid, unsupported, unresolved), cross-tabulated against RBFOX3 detection; and GSE327289 in its limited form (a check of the authors' own selection, with microglia counted both ways).
+
+What is known before F3, and is not its result:
+
+- The authors' labels put 2,220 of 259,454 NeuN-sorted nuclei (0.86%) outside neurons (R1, quoted in F3 `THRESHOLDS.md`).
+- In F5's 10x paired units (custom team's MapMyCells, nuclei with at least 300 genes), the sorted fraction holds 0.50% oligodendrocytes, 0.11% precursors, 0.13% microglia and 0.57% astrocytes, against 27.9%, 3.9%, 3.5% and 9.2% unsorted (F5 `positive_control.tsv`). These are descriptions within F5's denominator, without F3's intervals or marker checks.
+- F7's marker panels for GSE263468 lost AQP4, PLP1, PDGFRA, CLDN5, ACTA2 and five others to the pruning rule, so its precursor, endothelial and mural marker fractions rest on 3, 5 and 6 genes (F7 `README.md`).
+
+## 5. The positive sort test
+
+F5 (`fasttrack/positive/REPORT.md`; rules fixed in advance in `RULES.md`). Question: did the NeuN sort of GSE263468 capture every kind of neuron evenly? Design: within each donor × region × chemistry unit, the composition of neurons in the sorted fraction against the unsorted fraction of the same donor, by subclass. The estimate is a **relative capture**: how well a subclass was captured compared with the abundance-weighted median subclass. 1 means as well as the median; 0.5 means half as well. A loss shared by every subclass is invisible to this design. Labels: the custom team's per-cell MapMyCells subclasses (SEA-AD), nuclei with at least 300 genes; checked with F2's labels and the two curated labellings. Verdicts use a twofold margin, Benjamini-Hochberg at q = 0.05, and require the t and jackknife intervals to agree.
+
+![Figure 5](figures/fig5_positive_test.png)
+
+*Figure 5. The positive sort test, GSE263468. (a) Positive control: depletion of each glial class relative to neurons, sorted against unsorted, 10x (filled) and Drop-seq (open), 95% t interval over donors; orange tick: the same with F2's labels. Dashed line: the tenfold pass line, which applies to the four upper classes; the rare classes below the grey line have about one nucleus per unsorted library, so the half-count added before logs dominates them. (b) Relative capture of each neuronal subclass, 10x (21 donors, 26 units); sorted / unsorted nuclei in brackets; thick bar: 95% t interval; thin line: 95% jackknife; orange tick: F2's labels; dashed line: the twofold margin. L2/3 IT is the abundance-weighted median and is 1 by definition. Sst Chodl is not assessable (median 4 unsorted nuclei per donor; the rule needs 5). (c) The pool comparison (frontal × 10x): the NeuN-sorted fraction against three unsorted studies (red), GSE263468's own unsorted fraction against the same three (grey diamond), the placebo range (each unsorted study against the other two; grey band), and the paired estimate from (b) in log2 (blue triangle; all regions, 10x). Where the red and grey points sit together, the deviation belongs to the study, not the sort. Sst Chodl, not assessable in the paired design, is not drawn in (c); its pool numbers are in section 5.5. (d) Relative capture of six interneuron subclasses by pathology group (10x; 7 low, 6 intermediate, 8 high-pathology donors), 95% t interval; right: BH-adjusted q for high against low. Sources: F5 `positive_control.tsv` (custom and F2), `headline_paired_subclass.tsv`, `known_answer_frontal_10x_subclass_vs_paired_10x.tsv`, `pathology_subclass_10x.tsv`, all at ≥ 300 genes.*
+
+### 5.1 Positive control: passed
+
+In the 10x stratum (26 paired units, 21 donors), against neurons (F5 `tables/cus/g300/paired/positive_control.tsv`):
+
+| Class | Share of nuclei, sorted / unsorted | Depletion relative to neurons | 95% interval | Tenfold line |
+|---|---|---|---|---|
+| Oligodendrocyte | 0.50% / 27.9% | 156-fold | 109 to 221 | passed |
+| Oligodendrocyte precursor | 0.11% / 3.9% | 62-fold | 48 to 79 | passed |
+| Microglia | 0.13% / 3.5% | 54-fold | 28 to 105 | passed |
+| Astrocyte | 0.57% / 9.2% | 37-fold | 22 to 60 | passed |
+
+It also passes at 500 genes and with F2's, fable5.1's and clawbio's labels. **The Drop-seq stratum fails its own control for precursors** (7.5-fold [5.8, 9.6] with the custom team's labels, 5.7-fold with F2's): at about 300 genes per nucleus, the classifier calls some neurons precursors. Drop-seq results are therefore a description, not a test.
+
+### 5.2 Paired comparison: relative capture per subclass (primary)
+
+10x, 26 paired units, 21 donors (F5 `headline_paired_subclass.tsv`, source `cus`, QC `g300`, stratum `10x`):
+
+| Subclass | Unsorted share of neurons | Nuclei, sorted / unsorted | Relative capture | 95% t interval | 95% jackknife | Verdict | Absolute capture at most |
+|---|---|---|---|---|---|---|---|
+| **Chandelier** | 1.1% | 599 / 625 | **0.34** | 0.26 to 0.44 | 0.25 to 0.46 | **depleted** | 0.30 |
+| Sncg | 1.2% | 1,316 / 661 | 0.68 | 0.53 to 0.88 | 0.50 to 0.92 | captured | 0.60 |
+| Pax6 | 0.6% | 671 / 346 | 0.70 | 0.55 to 0.88 | 0.54 to 0.91 | captured | 0.62 |
+| Vip | 6.6% | 6,528 / 3,490 | 0.71 | 0.63 to 0.81 | 0.60 to 0.84 | captured | 0.63 |
+| Sst | 5.0% | 5,124 / 3,013 | 0.75 | 0.66 to 0.86 | 0.64 to 0.89 | captured | 0.67 |
+| Lamp5 | 3.0% | 3,525 / 1,650 | 0.91 | 0.82 to 1.00 | 0.82 to 1.01 | captured | 0.81 |
+| Pvalb | 7.2% | 9,158 / 4,259 | 0.95 | 0.88 to 1.02 | 0.87 to 1.03 | captured | 0.84 |
+| L6b | 3.1% | 3,979 / 1,684 | 0.98 | 0.91 to 1.06 | 0.90 to 1.07 | captured | 0.87 |
+| Lamp5 Lhx6 | 1.3% | 1,621 / 717 | 0.99 | 0.88 to 1.11 | 0.88 to 1.11 | captured | 0.88 |
+| L2/3 IT | 34.1% | 42,577 / 18,934 | 1.00 (reference) | 0.94 to 1.07 | (reference) | captured | 0.89 |
+| L5 IT | 10.1% | 13,497 / 5,833 | 1.01 | 0.95 to 1.08 | 0.96 to 1.07 | captured | 0.90 |
+| L5 ET | 0.3% | 499 / 195 | 1.04 | 0.74 to 1.48 | 0.73 to 1.48 | captured | 0.93 |
+| L4 IT | 14.2% | 17,570 / 7,701 | 1.05 | 0.97 to 1.14 | 1.00 to 1.11 | captured | 0.93 |
+| L6 CT | 3.1% | 4,124 / 1,695 | 1.07 | 0.97 to 1.18 | 0.98 to 1.16 | captured | 0.95 |
+| L6 IT | 5.6% | 7,998 / 3,153 | 1.09 | 1.01 to 1.18 | 1.01 to 1.18 | captured | 0.97 |
+| L6 IT Car3 | 1.7% | 2,336 / 960 | 1.12 | 0.97 to 1.29 | 0.97 to 1.29 | captured | 1.00 |
+| L5/6 NP | 1.6% | 2,354 / 931 | 1.13 | 0.97 to 1.31 | 0.99 to 1.28 | captured | 1.00 |
+| Sst Chodl | 0.2% | 173 / 84 | | | | not assessable | |
+
+How to read it. *Captured* means the interval lies above one half; *depleted* means it lies below one half. *Absolute capture at most* is the most of a subclass the sort can have kept if the best-captured subclass was kept entirely; it overstates loss, because the largest of many noisy estimates runs high.
+
+- **Chandelier cells were captured at about a third of the rate of the median subclass.** At supertype level the loss sits in Chandelier_1 (0.23 [0.17, 0.33], depleted); Chandelier_2 is 0.62, inconclusive.
+- **Sncg, Pax6, Vip and Sst were captured at 0.68 to 0.75**: each clearly below even capture (BH q ≤ 0.017) but within the twofold margin. Inhibitory neurons as a whole: 0.79 [0.75, 0.82].
+- **Every excitatory subclass was captured evenly**, 0.98 to 1.13.
+- **Robustness** (F5 section 2): no verdict changes under three other summary references, at 500 genes, or with a subclass-probability cut of 0.5 (one exception: Sncg's two intervals disagree at 500 genes). Frontal units alone (15 donors): chandelier 0.34 [0.26, 0.45]. With each subclass in turn as the single reference, chandelier stays depleted against 10 of 16 references and becomes inconclusive (0.30 to 0.50) against the five other under-captured interneurons and the noisy L5 ET.
+- **Classifier confidence** does not differ between fractions for any subclass (mean bootstrap probability within ±0.012); chandelier 0.997 sorted, 0.996 unsorted.
+
+### 5.3 The same with other labellings
+
+10x, 21 donors, 26 units, 95% t intervals (F5 `REPORT.md` section 2; `headline_paired_subclass.tsv`):
+
+| Subclass | Custom MapMyCells (primary) | F2 MapMyCells, every nucleus | fable5.1 fine | clawbio fine |
+|---|---|---|---|---|
+| Chandelier | **0.34 (0.26 to 0.44) depleted** | **0.35 (0.27 to 0.45) depleted** | no such label | no such label |
+| Pvalb | 0.95 (0.88 to 1.02) | 0.95 (0.89 to 1.01) | 0.85 (0.79 to 0.90) | 0.87 (0.82 to 0.92) |
+| Vip | 0.71 (0.63 to 0.81) | 0.72 (0.63 to 0.82) | 0.69 (0.58 to 0.82) | 0.70 (0.61 to 0.81) |
+| Sst | 0.75 (0.66 to 0.86) | 0.76 (0.67 to 0.87) | 0.76 (0.67 to 0.86) | 0.74 (0.65 to 0.85) |
+| Sncg | 0.68 (0.53 to 0.88) | 0.70 (0.55 to 0.89) | no such label | 0.65 (0.51 to 0.83), estimators disagree (InN ADARB2) |
+| Lamp5 | 0.91 (0.82 to 1.00) | 0.91 (0.82 to 1.00) | 0.89 (0.84 to 0.95) | 0.89 (0.81 to 0.99) |
+| Excitatory subclasses | 0.98 to 1.13 | 0.99 to 1.15 | 1.03 to 1.11 (L5/6 NP 1.53) | 1.00 to 1.15 |
+
+- **F2 repeats the primary result in every subclass**, on every nucleus including the 7% the custom team's QC removed. It is not an independent check: same tool, same reference, and 99.5% of the custom team's chandelier calls are chandelier in F2's labels too.
+- **The curated labellings have no chandelier label; they fold chandelier cells into Pvalb** (fable5.1 80% of sorted and 92% of unsorted custom-chandelier nuclei; clawbio 83% and 92%). Folding a subclass at 0.34 into one at 0.95 in the unsorted proportions 1.1 : 7.2 predicts 0.87 for the merged group; fable5.1 measures 0.85 and clawbio 0.87. Consistent with the chandelier loss, but they cannot confirm it by name.
+
+### 5.4 Drop-seq, the null, and which subclasses are present
+
+- **Drop-seq** (54 units, 32 donors; description only, its control failed): chandelier 0.60 [0.49, 0.74], inconclusive; Pax6 0.74, Vip 0.78, Sst 0.84; every other subclass 0.86 to 1.13. Same direction as 10x, weaker; the strata differ for chandelier (BH q = 0.014), so they are not combined. Label error at about 300 genes per nucleus would attenuate a real depletion (inferred, not shown).
+- **The null** (two unsorted libraries of one unit against each other): no 10x unit has two unsorted libraries, so the primary stratum has no null. In 18 Drop-seq units (15 donors) every subclass lies between 0.77 and 1.21 and no interval excludes 1; chandelier 0.90 [0.65, 1.25].
+- **Presence** (each donor thinned to 1,000 neurons, 100 draws; F5 `presence_subclass_10x.tsv`): coverage 0.93 (jackknife 0.89 to 0.97), Jaccard index of the two subclass lists 0.92 (0.88 to 0.95). The one subclass found on the unsorted side only is chandelier (present in 100% of unsorted draws, 20% of sorted). Read this as "below the presence threshold after thinning", not "missing": 599 sorted nuclei carry the label.
+
+### 5.5 Against the pool, and why the pool alone misleads
+
+Matched design: frontal × 10x; controls GSE243292 (15 donors), GSE284141 (16) and GSE303823 (16); treated: GSE263468's NeuN-sorted frontal 10x nuclei (20 donors); GSE263468's own unsorted fraction (17 donors) shown beside and withheld from the controls. With three controls the smallest attainable rank p-value is 0.25, so no significance is claimed (F5 section 4; `known_answer_frontal_10x_subclass_vs_paired_10x.tsv`).
+
+| Subclass | Sorted vs unsorted studies, log2 (95% donor interval) | GSE263468's own unsorted, same contrast | Placebo range | Paired estimate, log2 | Reading |
+|---|---|---|---|---|---|
+| Sst Chodl | −1.81 (−2.60 to −1.02) | −1.07 | −0.80 to 1.35 | not assessable | study effect (F5) |
+| **Chandelier** | **−1.59 (−2.05 to −1.13)** | **−0.05** | −0.51 to 0.25 | **−1.57** | **sort effect** |
+| L5 ET | −1.40 (−2.24 to −0.56) | −1.46 | −0.75 to 1.04 | +0.06 | study effect (F5) |
+| Pax6 | −1.35 (−1.76 to −0.94) | −0.95 | −0.33 to 0.29 | −0.52 | study effect (F5) |
+| Sncg | −1.19 (−1.74 to −0.63) | −0.72 | −1.01 to 0.95 | −0.56 | study effect (F5) |
+
+- **Chandelier's flag reflects the sort**: the sorted fraction sits 1.59 log2 below the unsorted studies while the study's own unsorted fraction sits at −0.05, so the gap is the gate's; it matches the paired estimate (−1.57).
+- **The other four flags reflect the study**: GSE263468's own unsorted fraction deviates the same way.
+- **Known-answer score**: the pool calls 5 subclasses lower beyond the margin; the paired design calls 1 depleted: 1 true positive, 4 false positives, no misses. Pool deviations correlate with the paired estimates at Pearson 0.64 (Spearman 0.47) over 17 subclasses.
+- **Why**: study effects are about three times the gate effects. The median absolute deviation of GSE263468's unsorted fraction from the pool (a pure study effect) is 0.42 log2, the median placebo deviation 0.42, and the median absolute gate effect in the paired comparison 0.13. Within GSE263468, the unpaired contrast correlates 0.99 with the paired one: what misleads is the difference between studies, not the lack of pairing.
+- **For other NeuN-sorted datasets**: against three unsorted studies, a pool comparison would have found this study's one real loss and reported four false ones, and nothing in that design alone separates them. The internal control is what tells them apart.
+
+### 5.6 By pathology group (an estimate, not a test)
+
+10x; 7 low, 6 intermediate, 8 high-pathology donors; log2 relative capture, 95% t interval (F5 `pathology_subclass_10x.tsv`):
+
+| Subclass | Low | Intermediate | High | High minus low (BH q) |
+|---|---|---|---|---|
+| Chandelier | −1.35 (−1.80 to −0.89) | −1.18 (−2.37 to 0.00) | −2.06 (−2.68 to −1.44) | −0.65 (−1.35 to 0.05), q 0.33 |
+| Vip | −0.37 (−0.66 to −0.07) | −0.17 (−0.38 to 0.04) | −0.83 (−1.22 to −0.44) | −0.40 (−0.85 to 0.04), q 0.33 |
+| Sncg | −0.29 (−0.58 to 0.00) | −0.17 (−0.53 to 0.20) | −1.08 (−2.05 to −0.12) | −0.73 (−1.71 to 0.24), q 0.41 |
+| Pax6 | −0.31 (−0.87 to 0.24) | 0.00 (−0.39 to 0.40) | −1.08 (−1.77 to −0.40) | −0.71 (−1.51 to 0.09), q 0.33 |
+| Sst | −0.52 (−0.91 to −0.13) | −0.19 (−0.64 to 0.27) | −0.47 (−0.85 to −0.09) | 0.11 (−0.38 to 0.60), q 0.77 |
+| Pvalb | −0.13 (−0.29 to 0.03) | 0.03 (−0.06 to 0.11) | −0.10 (−0.38 to 0.17) | 0.09 (−0.20 to 0.39), q 0.73 |
+
+Chandelier, Vip, Sncg and Pax6 are captured less in high-pathology donors (chandelier about 2^−2.06 = 0.24 there), in the same direction with all four labellings. No difference survives correction (the only one that does is L5 IT, +0.25, q 0.043, towards better capture). This matches the reported fall of NeuN staining with pathology (Gabitto 2024, via R3), which is an inference. If real, interneuron loss in high-pathology donors would be overstated in NeuN-sorted data.
+
+### 5.7 The label-free check
+
+> **Pending: F8, the label-free neighbourhood check** (spec 7.7). Every result above rests on labels, which inherit labelling error and cannot see a loss inside a subclass. By spec 7.11, "missed by the sort" may be said only when a check that uses no labels agrees. Until F8 reports, chandelier cells are **"depleted in the paired comparison, label-free check pending"**. F8 builds an embedding of both fractions' 10x neurons (corrected for donor, not for library), tests neighbourhoods for sorted against unsorted abundance within donor, runs a shuffled-fraction control, and only then looks at the labels of the neighbourhoods it finds.
+
+### 5.8 The gate's marker: RBFOX3 (NeuN) by subclass
+
+F6 ranked the 18 SEA-AD neuronal subclasses by RBFOX3, the gene that encodes NeuN, in **unsorted nuclei only** (four frontal 10x unsorted studies: GSE263468's unsorted fraction, GSE243292, GSE303823, GSE284141). The rule and code were fixed before F5's capture result was known (`fasttrack/profiles/rbfox3_by_subtype.README.md`). The score is the median over the four studies of log2(CPM + 1), centred on each study's mean over neuronal subclasses; −1 means half the RBFOX3 of the average neuronal subclass.
+
+| Rank (of 18) | Subclass | RBFOX3 score (range over 4 studies) | Share of nuclei with any RBFOX3 at 1,000 counts (range over the 4 studies) | Relative capture (F5, 10x) |
+|---|---|---|---|---|
+| 18 | **Chandelier** | **−2.45 (−3.29 to −1.76)** | 3.8% to 6.0% | **0.34**, depleted |
+| 17 | Pvalb | −0.77 (−1.04 to −0.43) | 11.6% to 20.8% | 0.95, captured |
+| 16 | Sst Chodl | −0.72 (−0.80 to −0.38) | | not assessable |
+| 15 | Vip | −0.30 (−0.38 to −0.17) | | 0.71, captured |
+| 13 | Sst | −0.22 (−0.31 to −0.05) | | 0.75, captured |
+| 11 | Pax6 | −0.11 (−0.40 to 0.04) | | 0.70, captured |
+| 9 | Sncg | +0.33 (−0.07 to 0.59) | | 0.68, captured |
+| 8 | L2/3 IT | +0.43 (0.39 to 0.53) | 25.2% to 46.6% | 1.00 (reference) |
+
+Source: F6 `rbfox3_by_subtype.tsv` (columns `score_median_centred_log2cpm`, `score_min`, `score_max`, `rank`, `detect_at_1000_U*` for the four frontal studies); F5 `headline_paired_subclass.tsv`. RBFOX3 passes both detection floors in every study, including GSE263468 (not one of its under-counted genes); the per-study subclass values correlate at Spearman 0.85 to 0.93 between every pair of studies (F6 `rbfox3_rank_consistency.tsv`).
+
+![Figure 6](figures/fig6_rbfox3_vs_capture.png)
+
+*Figure 6. The gate's marker beside the capture. Each point is a SEA-AD neuronal subclass. x: F6's RBFOX3 score in unsorted nuclei (log2 CPM centred on the mean neuronal subclass; median over four frontal 10x unsorted studies, horizontal bar the range over the four). y: F5's log2 relative capture by the NeuN sort (10x, paired, 21 donors), vertical bar the 95% t interval. Shaded band: within twofold of even capture; dashed line: F5's twofold margin. Filled: depleted by F5's rule. Sst Chodl has no capture estimate and is not drawn. No statistic is computed in this figure; F6's formal comparison is pending. Caveat: RBFOX3 transcript is not NeuN protein, and the one study that measured both in the same nuclei found them inversely related (Chung 2021, via spec 7.8 and R3 4.5). Sources: F6 `rbfox3_by_subtype.tsv`, F5 `headline_paired_subclass.tsv`.*
+
+What can be said now:
+
+- **Chandelier cells, the one depleted subclass, have by far the lowest RBFOX3 transcript** of the 18 subclasses, in every one of the four unsorted studies (range −3.29 to −1.76), and only about 5% of their nuclei show any RBFOX3 at a common depth of 1,000 counts.
+- **Pvalb has the second-lowest RBFOX3 but was captured at 0.95.** So transcript level does not simply predict capture across subclasses; within the interneurons, the subclasses captured at 0.68 to 0.75 (Sncg, Pax6, Vip, Sst) do not have lower RBFOX3 than Pvalb.
+- **Formal test pending (F6).** F6 is computing the comparison (`rbfox3_vs_capture.tsv`), RBFOX3 by all twelve broad classes (`rbfox3_by_class.tsv`) and sorted against unsorted by class in GSE263468 (`rbfox3_sorted_vs_unsorted.tsv`). No correlation coefficient is quoted here until then.
+- This is consistent with the published observation that PVALB-lineage interneurons fall in NeuN-low gates (Pressl 2024, via R3); F5 states that as its inference, not a test.
+
+### 5.9 Expression profiles of sorted against pooled neurons
+
+> **Pending: F6, the expression-profile comparison** (spec 7.9): subclass by subclass, are the sorted neurons' expression profiles the same as the unsorted ones', and which genes differ, by cause. F6's tables are being written (`fasttrack/profiles/tables/`); this section will be filled from its report.
+
+## 6. What these results do and do not show
+
+**The teams' labels are not blind.** The custom, fable5.1 and clawbio pipelines could see the sort column, and their curated labels are smoothed over clusters. Their near-perfect broad-class agreement with the authors (section 3) says nothing about the sort, and a curated label cannot reveal a few off-target nuclei inside a neuronal cluster. Only the per-cell MapMyCells labels (the custom team's and F2's) and our Azimuth labels were made without metadata. The positive test's primary labels are per cell and blind at the classifier; the curated labels serve as checks.
+
+**The blind labellings are not independent of each other.** F2 is the same tool and reference as the custom team's MapMyCells (99.5% of chandelier calls shared). Pan-human Azimuth's training pool contains SEA-AD middle temporal gyrus cells, and GSE263468's authors aligned their clusters with SEA-AD (A13 `training_data/DECISION.md`). SEA-AD itself was built mostly from NeuN-sorted nuclei, so a type a neuronal gate loses is thin in the reference too (spec 7.13). Agreement between these labellings is weaker evidence than agreement between independent methods.
+
+**Cells lost to quality control.** Teams removed 0.6% to 21.6% of a study's nuclei by QC (and up to 54% where clawbio did not load some diagnoses; Table 2.3). Every all-nuclei number counts them as disagreement; every both-labelled number leaves them out. F2 and Azimuth label them. In F5, the custom team's labels exist for 157,350 of 175,399 sorted and 108,618 of 116,824 unsorted 10x nuclei; F2's labels, which cover every nucleus, give the same result. fable5.1's object lacks 19% of the sorted nuclei MapMyCells calls chandelier, against 7% of the unsorted ones (F5).
+
+**The gene gaps in GSE263468.** The authors' count matrix is missing most of the signal of a subset of genes (SNAP25, PLP1, AQP4, CLDN5 and about 3% of the genes Azimuth commonly relies on), because the unspliced part of their spliced-plus-unspliced counts is empty for those genes (Azimuth run README; spec 4.4). F7's pruning rule removed AQP4, PLP1, PDGFRA, CLDN5, ACTA2 and five more from GSE263468's marker panels. Their effect on subclass calls was not measured. F4 attributes several hundred vascular calls on authors' excitatory neurons to these gaps and Drop-seq depth (section 3.4, item 3).
+
+**Drop-seq depth.** GSE263468's Drop-seq libraries hold about 300 genes per nucleus. Per-cell MapMyCells agreement with the authors falls from 0.99 (10x) to 0.84 to 0.85 (Drop-seq); Azimuth's median confidence is 0.77 against 0.97 to 0.99 on 10x; the positive control fails for precursors in Drop-seq. Drop-seq results are description only.
+
+**Region and tissue.** The SEA-AD reference is middle temporal gyrus; GSE263468 is BA9, BA7 and BA17, so area-specific neurons map to the nearest temporal type (F2). GSE303823 contains striatum. GSE284141's deposit is from before its authors' QC.
+
+**What the positive test measures.** Relative capture, not absolute: a loss shared by every subclass is invisible. The unsorted comparator also went through a sorter on a DNA dye and through nuclear isolation and QC, so capture is relative to that preparation, not to tissue. Whether each paired unit is one suspension and one sorting session was not checked against the sample sheet (the paper says each tissue sample went through one FANS run that collected both fractions; Track B note in `COORDINATION.md`).
+
+**What was left out.**
+
+- *The mixed model* (crumblr, variancePartition, lme4): not in the project container (job 63971452) and nothing was installed. F5 applied its "both estimators agree" rule to the t and jackknife intervals instead.
+- *The calibrations of spec 7.12* (detectable depletion, prediction-interval coverage for the pool, label stability when 10x is thinned to Drop-seq depth): not run, so the pool's margin is twofold by default and carries no significance.
+- *A pool comparison for Drop-seq*: impossible, no unsorted Drop-seq study besides GSE263468's own fraction.
+- *New cell typing outside GSE263468*: none (Mrinal's decision), so the pool comparison uses the custom team's labels only, and the Tier 2 studies are mapped against the teams' labels only.
+- *A subtype-level Jaccard across taxonomies*: not computed; the authors' and the teams' subtypes come from different taxonomies with no crosswalk, so only the transition tables are given at subtype level (F4).
+- *F4's bootstrap cross-check and permutation chance floor*: in the skill's design, not run here.
+
+**Caveats each analysis raised, not covered above.**
+
+- F4's jackknife uses Satterthwaite degrees of freedom (validated by the concordance skill's simulation), not D − 1 as the plan says; the D − 1 interval is in every table (`jk_dm1_*`). Section 7.1.
+- The 0.75 verdict line is Hennig's cluster-stability guideline, not a threshold for annotation agreement. The primary interval under-covers for classes above 0.95 when the disagreement sits in a few donors (concordance-skill simulation: 6 of 90 typical scenarios below range, all at J = 0.99 with ICC 0.1).
+- GSE138852's unit is the library (two donors each, six libraries): its intervals describe libraries, have at most 5 degrees of freedom, and several upper bounds are clipped at 1. Azimuth may have seen GSE138852 in training (not established); Azimuth was not run on it.
+- Pathology groups for GSE138852, GSE284141 and GSE303823 are assumed from clinical diagnosis (F1 `pathology_basis`).
+- F2's independence check: splitting GSE263468 into two files changes no more labels than changing the random seed (0.2% at class, 0.8% at subclass, 1.8% at supertype; 5,000 nuclei, cell-level Wilson intervals; F2 `REPORT.md`).
+- F7's Scrublet doublet score is weak exactly where it matters (in a NeuN-sorted library almost every simulated doublet is neuron with neuron) and must never be used as a filter; its share flagged ranges from 0.08% to 4.4% between studies, set by Scrublet's per-library threshold.
+- clawbio's labels come from its combined object (its seven-study final object did not exist when F1 harvested); F1 checked that the final step does not reassign them.
+- The definitive label-to-class tables (A13) have status "proposed"; they await Mrinal's acceptance beyond the three points he decided.
+
+## 7. Methods in brief and provenance
+
+### 7.1 Statistics (fast-track plan, section 4)
+
+The donor is the unit of replication in every interval; nuclei from one donor are not independent.
+
+- **A proportion** (an off-target share, a class's share): ratio estimator over donors, variance from donor-level residuals, effective sample size n_eff = p(1 − p)/variance, deflated for the design degrees of freedom (donors − 1) as Korn and Graubard define it and truncated at the nucleus count. Reported with the Korn-Graubard interval (Clopper-Pearson on n_eff) and the Wilson interval on the same n_eff. With zero observed, the donor-level bound 1 − 0.05^(1/D).
+- **Any other statistic** (per-class Jaccard, kappa, ARI, AMI, relative capture, a correlation): delete-one-donor jackknife, pseudo-values θ_i = Dθ − (D − 1)θ_(−i), standard error from their variance, 95% interval with the t quantile, and the leave-one-donor-out range beside it. **Departure (F4):** the jackknife degrees of freedom are Satterthwaite's, not D − 1, because the concordance skill's coverage simulation validated that version; the D − 1 interval is printed beside it. F5 uses D − 1.
+- **Per-class Jaccard** J = |A ∩ B| / |A ∪ B| on the same nuclei: Wilson interval on the design-adjusted n_eff (variance corrected for unequal donor sizes, Satterthwaite df) as primary, and the jackknife interval. A class empty on both sides has no value. Verdict at 0.75. The skill's simulation (2,000 replicates per scenario; merge job 63970278): the corrected Wilson interval was within Bradley's range (0.925 to 0.975) in 79 of 90 typical scenarios, under it in 6 and over in 5; the jackknife in 72 and under in 18; the donor bootstrap under-covered (11 of 90 within).
+- **Two denominators** for anything that depends on which nuclei are kept: every deposited nucleus, and nuclei in the relevant team's final object (or both labelled, for the mapping).
+- **By chemistry** for GSE263468: 10x and Drop-seq separately (F5 does not combine them; F4 gives both and together).
+- **F5's relative capture**: per donor, the mean over its units of the difference in centred log-ratio (sorted minus unsorted, 0.5 added to every count), mean over donors, minus the abundance-weighted median over subclasses; 95% t interval over donors (df D − 1) and delete-one-donor jackknife; BH at q = 0.05 on the test against a relative capture of 1/2; verdict only where both intervals agree.
+- **No tuning to the answer.** Each analysis fixed its rules before reading the data it affects: F3 `THRESHOLDS.md`, F4 `ANALYSIS_PLAN.md`, F5 `RULES.md`, F7 `PANELS_AND_RULES.md`, F6 `REPORT_thresholds.md`. None reports a change after seeing a result.
+
+### 7.2 Tools and versions
+
+| Tool | Version | Used by |
+|---|---|---|
+| Pan-human Azimuth (`panhumanpy`) | 1.0.0, model v1 | our Azimuth labels (`code/nemo/azimuth_panhuman/README.md`) |
+| Allen MapMyCells (`cell_type_mapper`) | 1.7.5, git `5c49988`; SEA-AD MTG `precomputed_stats.20231120.sea_ad.MTG.h5` (md5 `60ee2e7e…`) | F2 (the custom team ran the same reference file) |
+| `celltype-concordance` statistics module | `celltype_concordance_stats.py`, sha256 `5f40f8c6…`, commit `1480b17` (copied unchanged) | F4 |
+| Scrublet (scanpy implementation) | scanpy 1.12.5, anndata 0.13.4, h5py 3.16.0 | F7 |
+| Project container | R-4.6.0 launcher (`env/`), Python 3.12.3 | all NEMO jobs |
+| Figures | matplotlib 3.11.2, pandas 3.1.1, numpy 2.5.4, run with uv 0.12.0 | this report |
+
+### 7.3 NEMO jobs (Slurm IDs; each analysis's `actions_reasons_log.txt` has the command and outcome of each)
+
+| Analysis | Jobs |
+|---|---|
+| Pan-human Azimuth | 63930771; 63967094 (failed), 63967178, 63967179 (failed), 63967281 (pilot), 63967922–63967926, 63968465, 63968572, 63968625, 63968668 and 63968669 (cancelled), 63968680 |
+| `celltype-concordance` validation | 63970488 (tests: 129 + 54 passed), 63970278 (simulation merge), 63970489 (smoke test on GSE263468) |
+| F1 harvest | 63971381 (inspect), 63971500, 63971501 (counts), 63971584 (version 1), 63971750 (version 2, failed its check, not installed), 63972913 (version 2), 63972938 (comparison) |
+| F2 MapMyCells | 63971513 (precheck), 63971510 (NeuN-sorted), 63971511 (unsorted), 63971512 (independence), 63971586 (assembly, failed), 63971642 (assembly), 63971711 (cross-check) |
+| F4 mapping and concordance | 63971583, 63971657, 63973156 (tests), 63971658 (dry run, failed), 63973157 (run `real_r1`); rerun on A13's tables pending |
+| F5 positive test | 63971452, 63971680, 63971712, 63972993, 63972994, 63973093 |
+| F7 marker evidence | 63971690, 63971738–63971741, 63973101, 63973102, 63973148, 63973168 |
+| F3 negative test | 63971629, 63971630, 63971681 (simulation), 63971824 and 63973095 (superseded, not opened), 63973191 (run 3), 63973193 (statuses), later jobs pending |
+| F6 profiles | 63973082, 63973083 (RBFOX3 ranking); further jobs pending |
+| F8 neighbourhood | pending |
+
+### 7.4 Where the scripts are
+
+Every analysis keeps its scripts in its local folder `fasttrack/<folder>/` (copied to NEMO before running) and in `code/` or `scripts/` beside its NEMO results; the Azimuth run's scripts are in `code/nemo/azimuth_panhuman/`. This report's figure scripts are in `report/figures/scripts/` and read only `report/data/`; how to rebuild is in `report/README.md`.

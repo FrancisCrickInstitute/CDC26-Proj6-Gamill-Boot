@@ -154,7 +154,7 @@ def main():
                                                  rc=2 ** gs_s.get("est", np.nan), rc_lo=2 ** gs_s.get("lo", np.nan),
                                                  rc_hi=2 ** gs_s.get("hi", np.nan),
                                                  n_depleted=int((g & z[f"sh{sd}_dep"].astype(bool)).sum()),
-                                                 n_da_all=int((z[f"sh{sd}_dep"].astype(bool)).sum())))
+                                                 n_depleted_all=int((z[f"sh{sd}_dep"].astype(bool)).sum())))
         # supertype make-up of the neighbourhoods
         cats, sh = label_shares(M, sup_cus)
         top, s, _, second, s2 = dominant(cats, sh)

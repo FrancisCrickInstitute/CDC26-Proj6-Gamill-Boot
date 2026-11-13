@@ -1,0 +1,239 @@
+A	B	class	n_A	n_labelled_by_B	n_B_same	share	kg_lo	kg_hi	n_donors
+cus	cus_mmc	excitatory_neuron	2	2	0	0			2
+cus	cus_mmc	inhibitory_neuron	4	4	3	0.75	2.80436e-26	1	2
+cus	cus_mmc	astrocyte	555	555	63	0.113514	0.0693675	0.17224	67
+cus	cus_mmc	oligodendrocyte	45	45	15	0.333333	0.143915	0.572834	26
+cus	cus_mmc	oligodendrocyte_precursor	2	2	2	1			2
+cus	cus_mmc	ependymal	34	34	0	0			8
+cus	cus_mmc	any_off_target	642	642	128	0.199377	0.126872	0.290009	69
+cus	fab	excitatory_neuron	2	2	0	0			2
+cus	fab	inhibitory_neuron	4	4	3	0.75	2.80436e-26	1	2
+cus	fab	astrocyte	555	527	316	0.59962	0.523405	0.672438	66
+cus	fab	oligodendrocyte	45	33	8	0.242424	0.0744109	0.500856	22
+cus	fab	oligodendrocyte_precursor	2	1	0	0			1
+cus	fab	ependymal	34	34	0	0			8
+cus	fab	any_off_target	642	601	329	0.547421	0.465546	0.627447	68
+cus	cla	excitatory_neuron	2	1	0	0			1
+cus	cla	inhibitory_neuron	4	4	4	1			2
+cus	cla	astrocyte	555	164	45	0.27439	0.177102	0.390408	23
+cus	cla	oligodendrocyte	45	18	7	0.388889	0.121375	0.718463	11
+cus	cla	oligodendrocyte_precursor	2	1	0	0			1
+cus	cla	ependymal	34	1	0	0			1
+cus	cla	any_off_target	642	189	62	0.328042	0.225518	0.444182	23
+cus	fab_ct_pfc	excitatory_neuron	2	2	0	0			2
+cus	fab_ct_pfc	inhibitory_neuron	4	4	2	0.5	1.42912e-13	1	2
+cus	fab_ct_pfc	astrocyte	555	527	41	0.0777989	0.0445081	0.124458	66
+cus	fab_ct_pfc	oligodendrocyte	45	33	8	0.242424	0.103734	0.436477	22
+cus	fab_ct_pfc	oligodendrocyte_precursor	2	1	1	1			1
+cus	fab_ct_pfc	ependymal	34	34	0	0			8
+cus	fab_ct_pfc	any_off_target	642	601	111	0.184692	0.113098	0.276413	68
+cus	cla_ct_pfc	excitatory_neuron	2	1	0	0			1
+cus	cla_ct_pfc	inhibitory_neuron	4	4	2	0.5	1.42912e-13	1	2
+cus	cla_ct_pfc	astrocyte	555	164	33	0.20122	0.121842	0.302456	23
+cus	cla_ct_pfc	oligodendrocyte	45	18	5	0.277778	0.0632202	0.613097	11
+cus	cla_ct_pfc	oligodendrocyte_precursor	2	1	1	1			1
+cus	cla_ct_pfc	ependymal	34	1	0	0			1
+cus	cla_ct_pfc	any_off_target	642	189	54	0.285714	0.186011	0.403472	23
+cus_mmc	cus	excitatory_neuron	3	3	0	0			3
+cus_mmc	cus	inhibitory_neuron	21	21	3	0.142857	0.00309726	0.590543	12
+cus_mmc	cus	astrocyte	764	764	63	0.0824607	0.0436921	0.138856	59
+cus_mmc	cus	oligodendrocyte	69	69	15	0.217391	0.125734	0.3353	35
+cus_mmc	cus	oligodendrocyte_precursor	17	17	2	0.117647	0.0118401	0.385179	15
+cus_mmc	cus	ependymal	0	0	0				0
+cus_mmc	cus	any_off_target	874	874	128	0.146453	0.077656	0.24258	63
+cus_mmc	fab	excitatory_neuron	3	3	0	0			3
+cus_mmc	fab	inhibitory_neuron	21	16	4	0.25	0.0108821	0.764232	7
+cus_mmc	fab	astrocyte	764	610	216	0.354098	0.132662	0.634238	57
+cus_mmc	fab	oligodendrocyte	69	54	7	0.12963	0.0216321	0.362537	28
+cus_mmc	fab	oligodendrocyte_precursor	17	16	0	0			14
+cus_mmc	fab	ependymal	0	0	0				0
+cus_mmc	fab	any_off_target	874	699	240	0.343348	0.144978	0.592295	62
+cus_mmc	cla	excitatory_neuron	3	1	0	0			1
+cus_mmc	cla	inhibitory_neuron	21	9	7	0.777778	0.0616057	0.999944	3
+cus_mmc	cla	astrocyte	764	623	575	0.922953	0.899143	0.942648	23
+cus_mmc	cla	oligodendrocyte	69	35	32	0.914286	0.722179	0.989572	16
+cus_mmc	cla	oligodendrocyte_precursor	17	5	0	0			5
+cus_mmc	cla	ependymal	0	0	0				0
+cus_mmc	cla	any_off_target	874	673	619	0.919762	0.895114	0.940186	23
+cus_mmc	fab_ct_pfc	excitatory_neuron	3	3	0	0			3
+cus_mmc	fab_ct_pfc	inhibitory_neuron	21	16	5	0.3125	0.0885001	0.629555	7
+cus_mmc	fab_ct_pfc	astrocyte	764	610	429	0.703279	0.596685	0.795787	57
+cus_mmc	fab_ct_pfc	oligodendrocyte	69	54	11	0.203704	0.106319	0.335305	28
+cus_mmc	fab_ct_pfc	oligodendrocyte_precursor	17	16	1	0.0625	0.0010607	0.323543	14
+cus_mmc	fab_ct_pfc	ependymal	0	0	0				0
+cus_mmc	fab_ct_pfc	any_off_target	874	699	464	0.663805	0.554803	0.761358	62
+cus_mmc	cla_ct_pfc	excitatory_neuron	3	1	0	0			1
+cus_mmc	cla_ct_pfc	inhibitory_neuron	21	9	3	0.333333	0.0333198	0.806201	3
+cus_mmc	cla_ct_pfc	astrocyte	764	623	479	0.76886	0.671361	0.849031	23
+cus_mmc	cla_ct_pfc	oligodendrocyte	69	35	8	0.228571	0.10421	0.401363	16
+cus_mmc	cla_ct_pfc	oligodendrocyte_precursor	17	5	1	0.2	0.00222528	0.772428	5
+cus_mmc	cla_ct_pfc	ependymal	0	0	0				0
+cus_mmc	cla_ct_pfc	any_off_target	874	673	502	0.745914	0.644409	0.830995	23
+fab	cus	excitatory_neuron	0	0	0				0
+fab	cus	inhibitory_neuron	7	5	3	0.6	0.000248084	0.999996	3
+fab	cus	astrocyte	1251	1244	316	0.254019	0.181357	0.33837	68
+fab	cus	oligodendrocyte	222	222	8	0.036036	0.0102731	0.0881158	30
+fab	cus	oligodendrocyte_precursor	1	1	0	0			1
+fab	cus	ependymal	1	1	0	0			1
+fab	cus	any_off_target	1482	1473	329	0.223354	0.165402	0.290432	70
+fab	cus_mmc	excitatory_neuron	0	0	0				0
+fab	cus_mmc	inhibitory_neuron	7	5	4	0.8	0.0108775	1	3
+fab	cus_mmc	astrocyte	1251	1244	216	0.173633	0.0474304	0.393527	68
+fab	cus_mmc	oligodendrocyte	222	222	7	0.0315315	0.00568097	0.0947701	30
+fab	cus_mmc	oligodendrocyte_precursor	1	1	0	0			1
+fab	cus_mmc	ependymal	1	1	0	0			1
+fab	cus_mmc	any_off_target	1482	1473	240	0.162933	0.0522449	0.348406	70
+fab	cla	excitatory_neuron	0	0	0				0
+fab	cla	inhibitory_neuron	7	5	5	1			2
+fab	cla	astrocyte	1251	378	205	0.542328	0.209133	0.849133	23
+fab	cla	oligodendrocyte	222	38	3	0.0789474	0.0165865	0.213773	7
+fab	cla	oligodendrocyte_precursor	1	0	0				0
+fab	cla	ependymal	1	1	0	0			1
+fab	cla	any_off_target	1482	422	215	0.509479	0.195771	0.817663	23
+fab	cus_ct_pfc	excitatory_neuron	0	0	0				0
+fab	cus_ct_pfc	inhibitory_neuron	7	5	3	0.6	0.0678838	0.982843	3
+fab	cus_ct_pfc	astrocyte	1251	1244	213	0.171222	0.044455	0.396314	68
+fab	cus_ct_pfc	oligodendrocyte	222	222	3	0.0135135	0.00129763	0.0518483	30
+fab	cus_ct_pfc	oligodendrocyte_precursor	1	1	1	1			1
+fab	cus_ct_pfc	ependymal	1	1	0	0			1
+fab	cus_ct_pfc	any_off_target	1482	1473	251	0.170401	0.0570014	0.356096	70
+fab	cla_ct_pfc	excitatory_neuron	0	0	0				0
+fab	cla_ct_pfc	inhibitory_neuron	7	5	3	0.6	3.38117e-14	1	2
+fab	cla_ct_pfc	astrocyte	1251	378	190	0.502646	0.183887	0.819788	23
+fab	cla_ct_pfc	oligodendrocyte	222	38	0	0			7
+fab	cla_ct_pfc	oligodendrocyte_precursor	1	0	0				0
+fab	cla_ct_pfc	ependymal	1	1	0	0			1
+fab	cla_ct_pfc	any_off_target	1482	422	207	0.490521	0.191944	0.794258	23
+cla	cus	excitatory_neuron	0	0	0				0
+cla	cus	inhibitory_neuron	50	47	4	0.0851064	0.00533478	0.328097	15
+cla	cus	astrocyte	855	799	45	0.0563204	0.0260491	0.104281	23
+cla	cus	oligodendrocyte	121	115	7	0.0608696	0.0233989	0.125545	19
+cla	cus	oligodendrocyte_precursor	0	0	0				0
+cla	cus	ependymal	0	0	0				0
+cla	cus	any_off_target	1026	961	62	0.0645161	0.0331683	0.111327	23
+cla	cus_mmc	excitatory_neuron	0	0	0				0
+cla	cus_mmc	inhibitory_neuron	50	47	7	0.148936	0.0338834	0.368424	15
+cla	cus_mmc	astrocyte	855	799	575	0.71965	0.602602	0.81829	23
+cla	cus_mmc	oligodendrocyte	121	115	32	0.278261	0.191882	0.378689	19
+cla	cus_mmc	oligodendrocyte_precursor	0	0	0				0
+cla	cus_mmc	ependymal	0	0	0				0
+cla	cus_mmc	any_off_target	1026	961	619	0.644121	0.517621	0.75742	23
+cla	fab	excitatory_neuron	0	0	0				0
+cla	fab	inhibitory_neuron	50	48	5	0.104167	0.00773877	0.374432	14
+cla	fab	astrocyte	855	604	205	0.339404	0.0899533	0.681257	23
+cla	fab	oligodendrocyte	121	107	3	0.0280374	0.00581973	0.0797547	18
+cla	fab	oligodendrocyte_precursor	0	0	0				0
+cla	fab	ependymal	0	0	0				0
+cla	fab	any_off_target	1026	759	215	0.283267	0.0735081	0.599561	23
+cla	cus_ct_pfc	excitatory_neuron	0	0	0				0
+cla	cus_ct_pfc	inhibitory_neuron	50	47	6	0.12766	0.0403037	0.280875	15
+cla	cus_ct_pfc	astrocyte	855	799	542	0.678348	0.533156	0.80206	23
+cla	cus_ct_pfc	oligodendrocyte	121	115	12	0.104348	0.0550922	0.175181	19
+cla	cus_ct_pfc	oligodendrocyte_precursor	0	0	0				0
+cla	cus_ct_pfc	ependymal	0	0	0				0
+cla	cus_ct_pfc	any_off_target	1026	961	573	0.596254	0.447715	0.732914	23
+cla	fab_ct_pfc	excitatory_neuron	0	0	0				0
+cla	fab_ct_pfc	inhibitory_neuron	50	48	7	0.145833	0.0452262	0.319794	14
+cla	fab_ct_pfc	astrocyte	855	604	435	0.720199	0.589925	0.828016	23
+cla	fab_ct_pfc	oligodendrocyte	121	107	9	0.0841121	0.0391315	0.153799	18
+cla	fab_ct_pfc	oligodendrocyte_precursor	0	0	0				0
+cla	fab_ct_pfc	ependymal	0	0	0				0
+cla	fab_ct_pfc	any_off_target	1026	759	464	0.611331	0.467689	0.74209	23
+cus_ct_pfc	fab	excitatory_neuron	58	47	0	0			27
+cus_ct_pfc	fab	inhibitory_neuron	17	15	3	0.2	0.0121545	0.638909	10
+cus_ct_pfc	fab	astrocyte	696	545	213	0.390826	0.146664	0.683796	47
+cus_ct_pfc	fab	oligodendrocyte	47	40	3	0.075	0.00738095	0.262118	25
+cus_ct_pfc	fab	oligodendrocyte_precursor	7	6	1	0.166667	0.00219508	0.68884	6
+cus_ct_pfc	fab	ependymal	0	0	0				0
+cus_ct_pfc	fab	any_off_target	825	653	251	0.38438	0.173555	0.632925	58
+cus_ct_pfc	cla	excitatory_neuron	58	28	0	0			11
+cus_ct_pfc	cla	inhibitory_neuron	17	9	6	0.666667	0.234862	0.952244	5
+cus_ct_pfc	cla	astrocyte	696	570	542	0.950877	0.929784	0.967114	23
+cus_ct_pfc	cla	oligodendrocyte	47	21	12	0.571429	0.289153	0.822961	12
+cus_ct_pfc	cla	oligodendrocyte_precursor	7	2	0	0			2
+cus_ct_pfc	cla	ependymal	0	0	0				0
+cus_ct_pfc	cla	any_off_target	825	630	573	0.909524	0.86134	0.945186	23
+cus_ct_pfc	fab_ct_pfc	excitatory_neuron	58	47	45	0.957447	0.847414	0.995535	27
+cus_ct_pfc	fab_ct_pfc	inhibitory_neuron	17	15	15	1			10
+cus_ct_pfc	fab_ct_pfc	astrocyte	696	545	533	0.977982	0.961854	0.988572	47
+cus_ct_pfc	fab_ct_pfc	oligodendrocyte	47	40	33	0.825	0.67221	0.926617	25
+cus_ct_pfc	fab_ct_pfc	oligodendrocyte_precursor	7	6	5	0.833333	0.31116	0.997805	6
+cus_ct_pfc	fab_ct_pfc	ependymal	0	0	0				0
+cus_ct_pfc	fab_ct_pfc	any_off_target	825	653	635	0.972435	0.956076	0.98394	58
+cus_ct_pfc	cla_ct_pfc	excitatory_neuron	58	28	28	1			11
+cus_ct_pfc	cla_ct_pfc	inhibitory_neuron	17	9	9	1			5
+cus_ct_pfc	cla_ct_pfc	astrocyte	696	570	570	1			23
+cus_ct_pfc	cla_ct_pfc	oligodendrocyte	47	21	21	1			12
+cus_ct_pfc	cla_ct_pfc	oligodendrocyte_precursor	7	2	2	1			2
+cus_ct_pfc	cla_ct_pfc	ependymal	0	0	0				0
+cus_ct_pfc	cla_ct_pfc	any_off_target	825	630	630	1			23
+fab_ct_pfc	cus	excitatory_neuron	59	59	0	0			33
+fab_ct_pfc	cus	inhibitory_neuron	19	18	2	0.111111	0.00149418	0.526448	12
+fab_ct_pfc	cus	astrocyte	564	540	41	0.0759259	0.0353519	0.139127	49
+fab_ct_pfc	cus	oligodendrocyte	33	33	8	0.242424	0.102988	0.437954	23
+fab_ct_pfc	cus	oligodendrocyte_precursor	5	5	1	0.2	0.00222528	0.772428	5
+fab_ct_pfc	cus	ependymal	0	0	0				0
+fab_ct_pfc	cus	any_off_target	680	655	111	0.169466	0.0843321	0.289737	61
+fab_ct_pfc	cus_mmc	excitatory_neuron	59	59	0	0			33
+fab_ct_pfc	cus_mmc	inhibitory_neuron	19	18	5	0.277778	0.0715411	0.591955	12
+fab_ct_pfc	cus_mmc	astrocyte	564	540	429	0.794444	0.68996	0.876352	49
+fab_ct_pfc	cus_mmc	oligodendrocyte	33	33	11	0.333333	0.15247	0.559206	23
+fab_ct_pfc	cus_mmc	oligodendrocyte_precursor	5	5	1	0.2	0.00222528	0.772428	5
+fab_ct_pfc	cus_mmc	ependymal	0	0	0				0
+fab_ct_pfc	cus_mmc	any_off_target	680	655	464	0.708397	0.595718	0.804987	61
+fab_ct_pfc	cla	excitatory_neuron	59	29	0	0			14
+fab_ct_pfc	cla	inhibitory_neuron	19	10	7	0.7	0.240571	0.969583	5
+fab_ct_pfc	cla	astrocyte	564	457	435	0.95186	0.922867	0.972303	23
+fab_ct_pfc	cla	oligodendrocyte	33	16	9	0.5625	0.248018	0.843337	11
+fab_ct_pfc	cla	oligodendrocyte_precursor	5	1	0	0			1
+fab_ct_pfc	cla	ependymal	0	0	0				0
+fab_ct_pfc	cla	any_off_target	680	513	464	0.904483	0.841546	0.948478	23
+fab_ct_pfc	cus_ct_pfc	excitatory_neuron	59	59	45	0.762712	0.627976	0.867488	33
+fab_ct_pfc	cus_ct_pfc	inhibitory_neuron	19	18	15	0.833333	0.565778	0.969104	12
+fab_ct_pfc	cus_ct_pfc	astrocyte	564	540	533	0.987037	0.97133	0.995421	49
+fab_ct_pfc	cus_ct_pfc	oligodendrocyte	33	33	33	1			23
+fab_ct_pfc	cus_ct_pfc	oligodendrocyte_precursor	5	5	5	1			5
+fab_ct_pfc	cus_ct_pfc	ependymal	0	0	0				0
+fab_ct_pfc	cus_ct_pfc	any_off_target	680	655	635	0.969466	0.944361	0.985344	61
+fab_ct_pfc	cla_ct_pfc	excitatory_neuron	59	29	23	0.793103	0.57219	0.932665	14
+fab_ct_pfc	cla_ct_pfc	inhibitory_neuron	19	10	10	1			5
+fab_ct_pfc	cla_ct_pfc	astrocyte	564	457	454	0.993435	0.980682	0.998685	23
+fab_ct_pfc	cla_ct_pfc	oligodendrocyte	33	16	16	1			11
+fab_ct_pfc	cla_ct_pfc	oligodendrocyte_precursor	5	1	1	1			1
+fab_ct_pfc	cla_ct_pfc	ependymal	0	0	0				0
+fab_ct_pfc	cla_ct_pfc	any_off_target	680	513	507	0.988304	0.971409	0.996562	23
+cla_ct_pfc	cus	excitatory_neuron	28	28	0	0			11
+cla_ct_pfc	cus	inhibitory_neuron	11	9	2	0.222222	0.000227404	0.907387	5
+cla_ct_pfc	cus	astrocyte	606	570	33	0.0578947	0.0210459	0.12332	23
+cla_ct_pfc	cus	oligodendrocyte	22	21	5	0.238095	0.0649004	0.514456	12
+cla_ct_pfc	cus	oligodendrocyte_precursor	2	2	1	0.5	0.000385581	0.999614	2
+cla_ct_pfc	cus	ependymal	0	0	0				0
+cla_ct_pfc	cus	any_off_target	669	630	54	0.0857143	0.0354413	0.167899	23
+cla_ct_pfc	cus_mmc	excitatory_neuron	28	28	0	0			11
+cla_ct_pfc	cus_mmc	inhibitory_neuron	11	9	3	0.333333	0.0247796	0.834321	5
+cla_ct_pfc	cus_mmc	astrocyte	606	570	479	0.840351	0.778223	0.890802	23
+cla_ct_pfc	cus_mmc	oligodendrocyte	22	21	8	0.380952	0.116368	0.712175	12
+cla_ct_pfc	cus_mmc	oligodendrocyte_precursor	2	2	1	0.5	0.000385581	0.999614	2
+cla_ct_pfc	cus_mmc	ependymal	0	0	0				0
+cla_ct_pfc	cus_mmc	any_off_target	669	630	502	0.796825	0.715867	0.863307	23
+cla_ct_pfc	fab	excitatory_neuron	28	23	0	0			11
+cla_ct_pfc	fab	inhibitory_neuron	11	10	3	0.3	0.00045864	0.962582	5
+cla_ct_pfc	fab	astrocyte	606	462	190	0.411255	0.120549	0.758019	23
+cla_ct_pfc	fab	oligodendrocyte	22	19	0	0			12
+cla_ct_pfc	fab	oligodendrocyte_precursor	2	2	0	0			2
+cla_ct_pfc	fab	ependymal	0	0	0				0
+cla_ct_pfc	fab	any_off_target	669	516	207	0.401163	0.132747	0.722943	23
+cla_ct_pfc	cus_ct_pfc	excitatory_neuron	28	28	28	1			11
+cla_ct_pfc	cus_ct_pfc	inhibitory_neuron	11	9	9	1			5
+cla_ct_pfc	cus_ct_pfc	astrocyte	606	570	570	1			23
+cla_ct_pfc	cus_ct_pfc	oligodendrocyte	22	21	21	1			12
+cla_ct_pfc	cus_ct_pfc	oligodendrocyte_precursor	2	2	2	1			2
+cla_ct_pfc	cus_ct_pfc	ependymal	0	0	0				0
+cla_ct_pfc	cus_ct_pfc	any_off_target	669	630	630	1			23
+cla_ct_pfc	fab_ct_pfc	excitatory_neuron	28	23	23	1			11
+cla_ct_pfc	fab_ct_pfc	inhibitory_neuron	11	10	10	1			5
+cla_ct_pfc	fab_ct_pfc	astrocyte	606	462	454	0.982684	0.966167	0.992495	23
+cla_ct_pfc	fab_ct_pfc	oligodendrocyte	22	19	16	0.842105	0.591497	0.969247	12
+cla_ct_pfc	fab_ct_pfc	oligodendrocyte_precursor	2	2	1	0.5	0.000385581	0.999614	2
+cla_ct_pfc	fab_ct_pfc	ependymal	0	0	0				0
+cla_ct_pfc	fab_ct_pfc	any_off_target	669	516	507	0.982558	0.967149	0.991994	23

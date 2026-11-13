@@ -61,3 +61,17 @@ Times are UTC.
        per_class_jaccard_vs_authors.tsv, summary_metrics_vs_authors.tsv, summary_metrics_between_labellings.tsv,
        contrasts_vs_authors.tsv, cell_accounting_vs_authors.tsv, sensitivity_azimuth_unplaced_kept_summary.tsv.
 13:10  REPORT.md written (hand interpretation of the tables), copied here.
+13:15  A13's definitive label-to-class tables arrived (decisions/; read STATUS.md, differences_summary.md and all four
+       DECISION.md). Mrinal: Micro-PVM_1 -> other myeloid; other-tissue labels do not veto (C8); neurons with no
+       excitatory/inhibitory label stay outside_vocabulary for F4. F1's harvest is version 2 since 12:56 (65 columns,
+       cus_cell_state is column 47); run r1 (13:02) already read version 2, whose first 45 columns are unchanged.
+13:20  Code: f4_cell_mapping.py --classes a13 --decisions DIR reads A13's tables by C8 (Azimuth along az_path; SEA-AD
+       supertype > subclass > class for custom and F2; custom cell_state > cell_type > cell_class; fable fine > type >
+       coarse; clawbio keeps F1's class, no A13 table; authors keep F1's class and A13's is checked against it). Each
+       source's provisional state is kept in <source>_state_f1. New f4_diff.py (before/after tables). Tests: 18 passed
+       locally (new: C8 reader; A13 mode end to end).
+13:22  Provisional results preserved: on the Mac moved to f1_provisional/; here copied (cp -a; the team rule forbids
+       mv on the share) to f1_provisional/ with README.md; runs/real_r1/ left in place. A13 tables copied to
+       code/decisions/ (sha256 recorded in the run folder).
+13:23  Job 63973402: code/scripts/submit.sh real2 16 96G 01:00:00 -- code/scripts/10_concordance.sh r2_a13 16 a13 r1
+       (mapping with A13 -> trajectories -> statistics -> sensitivity -> tidy -> diff against r1 -> report tables).

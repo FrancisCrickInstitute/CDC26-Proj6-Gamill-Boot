@@ -1,0 +1,710 @@
+author_label	labelling	class	n_cells
+Arterial EC	cus	astrocyte	1
+Arterial EC	cus	endothelial	525
+Arterial EC	cus	mural	34
+Arterial EC	cus	not_in_object	4
+Arterial EC	cus	oligodendrocyte	1
+CD4 T	cus	lymphoid	1127
+CD4 T	cus	mural	3
+CD4 T	cus	outside_vocabulary	111
+CD8 T	cus	lymphoid	2505
+CD8 T	cus	microglia	7
+CD8 T	cus	mural	11
+CD8 T	cus	oligodendrocyte	3
+CD8 T	cus	outside_vocabulary	662
+Capillary EC	cus	endothelial	8581
+Capillary EC	cus	mural	52
+Capillary EC	cus	not_in_object	19
+Capillary EC	cus	oligodendrocyte	2
+Fibroblasts	cus	astrocyte	425
+Fibroblasts	cus	fibroblast	2861
+Fibroblasts	cus	microglia	2
+Fibroblasts	cus	mural	414
+Fibroblasts	cus	not_in_object	49
+NK	cus	lymphoid	817
+NK	cus	microglia	2
+NK	cus	mural	1
+NK	cus	oligodendrocyte	1
+NK	cus	outside_vocabulary	47
+PVM	cus	endothelial	2
+PVM	cus	lymphoid	1
+PVM	cus	microglia	6975
+PVM	cus	mural	42
+PVM	cus	not_in_object	66
+PVM	cus	other_myeloid	154
+Pericytes	cus	astrocyte	7
+Pericytes	cus	endothelial	6
+Pericytes	cus	mural	5123
+Pericytes	cus	not_in_object	24
+Pericytes	cus	outside_vocabulary	1
+SMC	cus	astrocyte	3
+SMC	cus	microglia	2
+SMC	cus	mural	941
+Unknown	cus	astrocyte	119
+Unknown	cus	endothelial	240
+Unknown	cus	ependymal	34
+Unknown	cus	excitatory_neuron	2
+Unknown	cus	fibroblast	32
+Unknown	cus	inhibitory_neuron	4
+Unknown	cus	lymphoid	139
+Unknown	cus	microglia	513
+Unknown	cus	mural	1270
+Unknown	cus	neuron_unspecified	2
+Unknown	cus	not_in_object	114
+Unknown	cus	oligodendrocyte	36
+Unknown	cus	oligodendrocyte_precursor	2
+Unknown	cus	outside_vocabulary	8
+Venous EC	cus	endothelial	1361
+Venous EC	cus	mural	40
+Venous EC	cus	not_in_object	31
+Venous EC	cus	oligodendrocyte	2
+other T	cus	lymphoid	1490
+other T	cus	mural	4
+other T	cus	outside_vocabulary	208
+Arterial EC	cus_mmc	astrocyte	1
+Arterial EC	cus_mmc	endothelial	559
+Arterial EC	cus_mmc	microglia	1
+Arterial EC	cus_mmc	not_in_object	4
+CD4 T	cus_mmc	lymphoid	1241
+CD8 T	cus_mmc	astrocyte	1
+CD8 T	cus_mmc	lymphoid	3187
+Capillary EC	cus_mmc	astrocyte	5
+Capillary EC	cus_mmc	endothelial	8606
+Capillary EC	cus_mmc	fibroblast	1
+Capillary EC	cus_mmc	lymphoid	1
+Capillary EC	cus_mmc	microglia	1
+Capillary EC	cus_mmc	mural	17
+Capillary EC	cus_mmc	not_in_object	19
+Capillary EC	cus_mmc	oligodendrocyte	1
+Capillary EC	cus_mmc	other_myeloid	3
+Fibroblasts	cus_mmc	astrocyte	13
+Fibroblasts	cus_mmc	endothelial	1
+Fibroblasts	cus_mmc	excitatory_neuron	2
+Fibroblasts	cus_mmc	fibroblast	3667
+Fibroblasts	cus_mmc	inhibitory_neuron	1
+Fibroblasts	cus_mmc	microglia	1
+Fibroblasts	cus_mmc	mural	9
+Fibroblasts	cus_mmc	not_in_object	49
+Fibroblasts	cus_mmc	oligodendrocyte	1
+Fibroblasts	cus_mmc	oligodendrocyte_precursor	6
+Fibroblasts	cus_mmc	other_myeloid	1
+NK	cus_mmc	lymphoid	868
+PVM	cus_mmc	astrocyte	11
+PVM	cus_mmc	endothelial	28
+PVM	cus_mmc	fibroblast	3
+PVM	cus_mmc	lymphoid	13
+PVM	cus_mmc	microglia	1367
+PVM	cus_mmc	mural	11
+PVM	cus_mmc	not_in_object	66
+PVM	cus_mmc	oligodendrocyte	2
+PVM	cus_mmc	oligodendrocyte_precursor	1
+PVM	cus_mmc	other_myeloid	5738
+Pericytes	cus_mmc	astrocyte	5
+Pericytes	cus_mmc	endothelial	1
+Pericytes	cus_mmc	fibroblast	2
+Pericytes	cus_mmc	inhibitory_neuron	1
+Pericytes	cus_mmc	mural	5128
+Pericytes	cus_mmc	not_in_object	24
+SMC	cus_mmc	astrocyte	2
+SMC	cus_mmc	endothelial	2
+SMC	cus_mmc	excitatory_neuron	1
+SMC	cus_mmc	fibroblast	1
+SMC	cus_mmc	inhibitory_neuron	1
+SMC	cus_mmc	microglia	2
+SMC	cus_mmc	mural	937
+Unknown	cus_mmc	astrocyte	726
+Unknown	cus_mmc	endothelial	459
+Unknown	cus_mmc	fibroblast	218
+Unknown	cus_mmc	inhibitory_neuron	18
+Unknown	cus_mmc	lymphoid	253
+Unknown	cus_mmc	microglia	48
+Unknown	cus_mmc	mural	140
+Unknown	cus_mmc	not_in_object	114
+Unknown	cus_mmc	oligodendrocyte	65
+Unknown	cus_mmc	oligodendrocyte_precursor	10
+Unknown	cus_mmc	other_myeloid	464
+Venous EC	cus_mmc	endothelial	1401
+Venous EC	cus_mmc	fibroblast	1
+Venous EC	cus_mmc	mural	1
+Venous EC	cus_mmc	not_in_object	31
+other T	cus_mmc	lymphoid	1702
+Arterial EC	fab	astrocyte	2
+Arterial EC	fab	endothelial	421
+Arterial EC	fab	not_in_object	42
+Arterial EC	fab	other_myeloid	2
+Arterial EC	fab	outside_vocabulary	98
+CD4 T	fab	lymphoid	1111
+CD4 T	fab	microglia	22
+CD4 T	fab	not_in_object	20
+CD4 T	fab	oligodendrocyte	41
+CD4 T	fab	outside_vocabulary	47
+CD8 T	fab	lymphoid	2843
+CD8 T	fab	microglia	79
+CD8 T	fab	not_in_object	27
+CD8 T	fab	oligodendrocyte	103
+CD8 T	fab	outside_vocabulary	136
+Capillary EC	fab	astrocyte	1
+Capillary EC	fab	endothelial	7897
+Capillary EC	fab	lymphoid	1
+Capillary EC	fab	mural	1
+Capillary EC	fab	not_in_object	159
+Capillary EC	fab	outside_vocabulary	595
+Fibroblasts	fab	astrocyte	876
+Fibroblasts	fab	ependymal	1
+Fibroblasts	fab	fibroblast	2714
+Fibroblasts	fab	mural	6
+Fibroblasts	fab	not_in_object	84
+Fibroblasts	fab	outside_vocabulary	70
+NK	fab	lymphoid	779
+NK	fab	microglia	26
+NK	fab	not_in_object	13
+NK	fab	oligodendrocyte	10
+NK	fab	outside_vocabulary	40
+PVM	fab	astrocyte	1
+PVM	fab	lymphoid	39
+PVM	fab	microglia	3371
+PVM	fab	not_in_object	316
+PVM	fab	oligodendrocyte	1
+PVM	fab	other_myeloid	3498
+PVM	fab	outside_vocabulary	14
+Pericytes	fab	astrocyte	10
+Pericytes	fab	fibroblast	154
+Pericytes	fab	microglia	3
+Pericytes	fab	mural	4509
+Pericytes	fab	not_in_object	461
+Pericytes	fab	outside_vocabulary	24
+SMC	fab	astrocyte	5
+SMC	fab	endothelial	2
+SMC	fab	fibroblast	4
+SMC	fab	mural	563
+SMC	fab	not_in_object	328
+SMC	fab	other_myeloid	1
+SMC	fab	outside_vocabulary	43
+Unknown	fab	astrocyte	354
+Unknown	fab	endothelial	147
+Unknown	fab	fibroblast	18
+Unknown	fab	inhibitory_neuron	7
+Unknown	fab	lymphoid	191
+Unknown	fab	microglia	202
+Unknown	fab	mural	96
+Unknown	fab	not_in_object	464
+Unknown	fab	oligodendrocyte	35
+Unknown	fab	oligodendrocyte_precursor	1
+Unknown	fab	other_myeloid	202
+Unknown	fab	outside_vocabulary	798
+Venous EC	fab	astrocyte	2
+Venous EC	fab	endothelial	1290
+Venous EC	fab	mural	1
+Venous EC	fab	not_in_object	70
+Venous EC	fab	outside_vocabulary	71
+other T	fab	lymphoid	1537
+other T	fab	microglia	37
+other T	fab	not_in_object	36
+other T	fab	oligodendrocyte	32
+other T	fab	outside_vocabulary	60
+Arterial EC	cla	endothelial	222
+Arterial EC	cla	not_in_object	343
+CD4 T	cla	lymphoid	469
+CD4 T	cla	microglia	2
+CD4 T	cla	not_in_object	770
+CD8 T	cla	lymphoid	1644
+CD8 T	cla	microglia	10
+CD8 T	cla	not_in_object	1534
+Capillary EC	cla	astrocyte	8
+Capillary EC	cla	endothelial	5688
+Capillary EC	cla	inhibitory_neuron	1
+Capillary EC	cla	microglia	2
+Capillary EC	cla	not_in_object	2953
+Capillary EC	cla	oligodendrocyte	2
+Fibroblasts	cla	astrocyte	3
+Fibroblasts	cla	fibroblast	1186
+Fibroblasts	cla	microglia	2
+Fibroblasts	cla	not_in_object	2560
+NK	cla	lymphoid	496
+NK	cla	microglia	1
+NK	cla	not_in_object	371
+PVM	cla	astrocyte	28
+PVM	cla	endothelial	1
+PVM	cla	inhibitory_neuron	1
+PVM	cla	microglia	311
+PVM	cla	not_in_object	4762
+PVM	cla	oligodendrocyte	2
+PVM	cla	other_myeloid	2135
+Pericytes	cla	astrocyte	3
+Pericytes	cla	endothelial	2
+Pericytes	cla	inhibitory_neuron	2
+Pericytes	cla	microglia	1
+Pericytes	cla	mural	1781
+Pericytes	cla	not_in_object	3371
+Pericytes	cla	oligodendrocyte	1
+SMC	cla	endothelial	1
+SMC	cla	mural	176
+SMC	cla	not_in_object	769
+Unknown	cla	astrocyte	810
+Unknown	cla	endothelial	139
+Unknown	cla	fibroblast	52
+Unknown	cla	inhibitory_neuron	46
+Unknown	cla	lymphoid	57
+Unknown	cla	microglia	3
+Unknown	cla	mural	23
+Unknown	cla	not_in_object	1051
+Unknown	cla	oligodendrocyte	116
+Unknown	cla	other_myeloid	218
+Venous EC	cla	astrocyte	3
+Venous EC	cla	endothelial	823
+Venous EC	cla	microglia	1
+Venous EC	cla	not_in_object	607
+other T	cla	lymphoid	683
+other T	cla	not_in_object	1019
+Arterial EC	cus_ct_pfc	astrocyte	3
+Arterial EC	cus_ct_pfc	endothelial	558
+Arterial EC	cus_ct_pfc	not_in_object	4
+CD4 T	cus_ct_pfc	lymphoid	1241
+CD8 T	cus_ct_pfc	lymphoid	3188
+Capillary EC	cus_ct_pfc	astrocyte	10
+Capillary EC	cus_ct_pfc	endothelial	8616
+Capillary EC	cus_ct_pfc	inhibitory_neuron	1
+Capillary EC	cus_ct_pfc	lymphoid	1
+Capillary EC	cus_ct_pfc	mural	5
+Capillary EC	cus_ct_pfc	not_in_object	19
+Capillary EC	cus_ct_pfc	oligodendrocyte	2
+Fibroblasts	cus_ct_pfc	astrocyte	10
+Fibroblasts	cus_ct_pfc	endothelial	12
+Fibroblasts	cus_ct_pfc	excitatory_neuron	17
+Fibroblasts	cus_ct_pfc	fibroblast	3614
+Fibroblasts	cus_ct_pfc	inhibitory_neuron	1
+Fibroblasts	cus_ct_pfc	microglia	2
+Fibroblasts	cus_ct_pfc	mural	28
+Fibroblasts	cus_ct_pfc	not_in_object	49
+Fibroblasts	cus_ct_pfc	oligodendrocyte	13
+Fibroblasts	cus_ct_pfc	oligodendrocyte_precursor	3
+Fibroblasts	cus_ct_pfc	other_myeloid	2
+NK	cus_ct_pfc	lymphoid	868
+PVM	cus_ct_pfc	astrocyte	10
+PVM	cus_ct_pfc	endothelial	37
+PVM	cus_ct_pfc	excitatory_neuron	21
+PVM	cus_ct_pfc	fibroblast	6
+PVM	cus_ct_pfc	inhibitory_neuron	4
+PVM	cus_ct_pfc	lymphoid	56
+PVM	cus_ct_pfc	microglia	307
+PVM	cus_ct_pfc	mural	41
+PVM	cus_ct_pfc	not_in_object	66
+PVM	cus_ct_pfc	other_myeloid	6692
+Pericytes	cus_ct_pfc	astrocyte	5
+Pericytes	cus_ct_pfc	endothelial	9
+Pericytes	cus_ct_pfc	fibroblast	1
+Pericytes	cus_ct_pfc	lymphoid	1
+Pericytes	cus_ct_pfc	mural	5118
+Pericytes	cus_ct_pfc	not_in_object	24
+Pericytes	cus_ct_pfc	oligodendrocyte	1
+Pericytes	cus_ct_pfc	other_myeloid	2
+SMC	cus_ct_pfc	astrocyte	1
+SMC	cus_ct_pfc	endothelial	3
+SMC	cus_ct_pfc	excitatory_neuron	1
+SMC	cus_ct_pfc	inhibitory_neuron	1
+SMC	cus_ct_pfc	lymphoid	2
+SMC	cus_ct_pfc	microglia	1
+SMC	cus_ct_pfc	mural	936
+SMC	cus_ct_pfc	other_myeloid	1
+Unknown	cus_ct_pfc	astrocyte	655
+Unknown	cus_ct_pfc	endothelial	481
+Unknown	cus_ct_pfc	excitatory_neuron	19
+Unknown	cus_ct_pfc	fibroblast	276
+Unknown	cus_ct_pfc	inhibitory_neuron	10
+Unknown	cus_ct_pfc	lymphoid	294
+Unknown	cus_ct_pfc	microglia	32
+Unknown	cus_ct_pfc	mural	137
+Unknown	cus_ct_pfc	not_in_object	114
+Unknown	cus_ct_pfc	oligodendrocyte	31
+Unknown	cus_ct_pfc	oligodendrocyte_precursor	4
+Unknown	cus_ct_pfc	other_myeloid	462
+Venous EC	cus_ct_pfc	astrocyte	2
+Venous EC	cus_ct_pfc	endothelial	1401
+Venous EC	cus_ct_pfc	not_in_object	31
+other T	cus_ct_pfc	lymphoid	1702
+Arterial EC	fab_ct_pfc	astrocyte	2
+Arterial EC	fab_ct_pfc	endothelial	521
+Arterial EC	fab_ct_pfc	not_in_object	42
+CD4 T	fab_ct_pfc	lymphoid	1221
+CD4 T	fab_ct_pfc	not_in_object	20
+CD8 T	fab_ct_pfc	lymphoid	3161
+CD8 T	fab_ct_pfc	not_in_object	27
+Capillary EC	fab_ct_pfc	astrocyte	7
+Capillary EC	fab_ct_pfc	endothelial	8479
+Capillary EC	fab_ct_pfc	inhibitory_neuron	1
+Capillary EC	fab_ct_pfc	lymphoid	1
+Capillary EC	fab_ct_pfc	mural	5
+Capillary EC	fab_ct_pfc	not_in_object	159
+Capillary EC	fab_ct_pfc	oligodendrocyte	2
+Fibroblasts	fab_ct_pfc	astrocyte	12
+Fibroblasts	fab_ct_pfc	endothelial	16
+Fibroblasts	fab_ct_pfc	excitatory_neuron	27
+Fibroblasts	fab_ct_pfc	fibroblast	3562
+Fibroblasts	fab_ct_pfc	inhibitory_neuron	1
+Fibroblasts	fab_ct_pfc	microglia	2
+Fibroblasts	fab_ct_pfc	mural	32
+Fibroblasts	fab_ct_pfc	not_in_object	84
+Fibroblasts	fab_ct_pfc	oligodendrocyte	11
+Fibroblasts	fab_ct_pfc	oligodendrocyte_precursor	3
+Fibroblasts	fab_ct_pfc	other_myeloid	1
+NK	fab_ct_pfc	lymphoid	855
+NK	fab_ct_pfc	not_in_object	13
+PVM	fab_ct_pfc	astrocyte	7
+PVM	fab_ct_pfc	endothelial	13
+PVM	fab_ct_pfc	excitatory_neuron	15
+PVM	fab_ct_pfc	fibroblast	3
+PVM	fab_ct_pfc	inhibitory_neuron	5
+PVM	fab_ct_pfc	lymphoid	40
+PVM	fab_ct_pfc	microglia	256
+PVM	fab_ct_pfc	mural	13
+PVM	fab_ct_pfc	not_in_object	316
+PVM	fab_ct_pfc	other_myeloid	6572
+Pericytes	fab_ct_pfc	astrocyte	5
+Pericytes	fab_ct_pfc	endothelial	5
+Pericytes	fab_ct_pfc	mural	4687
+Pericytes	fab_ct_pfc	not_in_object	461
+Pericytes	fab_ct_pfc	oligodendrocyte	1
+Pericytes	fab_ct_pfc	other_myeloid	2
+SMC	fab_ct_pfc	endothelial	3
+SMC	fab_ct_pfc	excitatory_neuron	2
+SMC	fab_ct_pfc	inhibitory_neuron	1
+SMC	fab_ct_pfc	lymphoid	1
+SMC	fab_ct_pfc	microglia	1
+SMC	fab_ct_pfc	mural	610
+SMC	fab_ct_pfc	not_in_object	328
+Unknown	fab_ct_pfc	astrocyte	529
+Unknown	fab_ct_pfc	endothelial	409
+Unknown	fab_ct_pfc	excitatory_neuron	15
+Unknown	fab_ct_pfc	fibroblast	231
+Unknown	fab_ct_pfc	inhibitory_neuron	11
+Unknown	fab_ct_pfc	lymphoid	275
+Unknown	fab_ct_pfc	microglia	25
+Unknown	fab_ct_pfc	mural	111
+Unknown	fab_ct_pfc	not_in_object	464
+Unknown	fab_ct_pfc	oligodendrocyte	19
+Unknown	fab_ct_pfc	oligodendrocyte_precursor	2
+Unknown	fab_ct_pfc	other_myeloid	424
+Venous EC	fab_ct_pfc	astrocyte	2
+Venous EC	fab_ct_pfc	endothelial	1362
+Venous EC	fab_ct_pfc	not_in_object	70
+other T	fab_ct_pfc	lymphoid	1666
+other T	fab_ct_pfc	not_in_object	36
+Arterial EC	cla_ct_pfc	astrocyte	1
+Arterial EC	cla_ct_pfc	endothelial	221
+Arterial EC	cla_ct_pfc	not_in_object	343
+CD4 T	cla_ct_pfc	lymphoid	471
+CD4 T	cla_ct_pfc	not_in_object	770
+CD8 T	cla_ct_pfc	lymphoid	1654
+CD8 T	cla_ct_pfc	not_in_object	1534
+Capillary EC	cla_ct_pfc	astrocyte	5
+Capillary EC	cla_ct_pfc	endothelial	5688
+Capillary EC	cla_ct_pfc	inhibitory_neuron	1
+Capillary EC	cla_ct_pfc	lymphoid	1
+Capillary EC	cla_ct_pfc	mural	5
+Capillary EC	cla_ct_pfc	not_in_object	2953
+Capillary EC	cla_ct_pfc	oligodendrocyte	1
+Fibroblasts	cla_ct_pfc	astrocyte	5
+Fibroblasts	cla_ct_pfc	endothelial	5
+Fibroblasts	cla_ct_pfc	excitatory_neuron	5
+Fibroblasts	cla_ct_pfc	fibroblast	1164
+Fibroblasts	cla_ct_pfc	mural	8
+Fibroblasts	cla_ct_pfc	not_in_object	2560
+Fibroblasts	cla_ct_pfc	oligodendrocyte	4
+NK	cla_ct_pfc	lymphoid	497
+NK	cla_ct_pfc	not_in_object	371
+PVM	cla_ct_pfc	astrocyte	5
+PVM	cla_ct_pfc	endothelial	34
+PVM	cla_ct_pfc	excitatory_neuron	11
+PVM	cla_ct_pfc	fibroblast	4
+PVM	cla_ct_pfc	inhibitory_neuron	2
+PVM	cla_ct_pfc	lymphoid	49
+PVM	cla_ct_pfc	microglia	128
+PVM	cla_ct_pfc	mural	19
+PVM	cla_ct_pfc	not_in_object	4762
+PVM	cla_ct_pfc	other_myeloid	2226
+Pericytes	cla_ct_pfc	astrocyte	1
+Pericytes	cla_ct_pfc	endothelial	1
+Pericytes	cla_ct_pfc	lymphoid	1
+Pericytes	cla_ct_pfc	mural	1785
+Pericytes	cla_ct_pfc	not_in_object	3371
+Pericytes	cla_ct_pfc	oligodendrocyte	1
+Pericytes	cla_ct_pfc	other_myeloid	1
+SMC	cla_ct_pfc	endothelial	2
+SMC	cla_ct_pfc	excitatory_neuron	1
+SMC	cla_ct_pfc	lymphoid	1
+SMC	cla_ct_pfc	mural	172
+SMC	cla_ct_pfc	not_in_object	769
+SMC	cla_ct_pfc	other_myeloid	1
+Unknown	cla_ct_pfc	astrocyte	588
+Unknown	cla_ct_pfc	endothelial	331
+Unknown	cla_ct_pfc	excitatory_neuron	11
+Unknown	cla_ct_pfc	fibroblast	73
+Unknown	cla_ct_pfc	inhibitory_neuron	8
+Unknown	cla_ct_pfc	lymphoid	94
+Unknown	cla_ct_pfc	microglia	9
+Unknown	cla_ct_pfc	mural	87
+Unknown	cla_ct_pfc	not_in_object	1051
+Unknown	cla_ct_pfc	oligodendrocyte	16
+Unknown	cla_ct_pfc	oligodendrocyte_precursor	2
+Unknown	cla_ct_pfc	other_myeloid	245
+Venous EC	cla_ct_pfc	astrocyte	1
+Venous EC	cla_ct_pfc	endothelial	826
+Venous EC	cla_ct_pfc	not_in_object	607
+other T	cla_ct_pfc	lymphoid	683
+other T	cla_ct_pfc	not_in_object	1019
+Arterial EC	cus_ct_mtg	astrocyte	25
+Arterial EC	cus_ct_mtg	endothelial	262
+Arterial EC	cus_ct_mtg	excitatory_neuron	179
+Arterial EC	cus_ct_mtg	inhibitory_neuron	29
+Arterial EC	cus_ct_mtg	microglia	54
+Arterial EC	cus_ct_mtg	not_in_object	4
+Arterial EC	cus_ct_mtg	oligodendrocyte	12
+CD4 T	cus_ct_mtg	excitatory_neuron	66
+CD4 T	cus_ct_mtg	inhibitory_neuron	4
+CD4 T	cus_ct_mtg	microglia	1147
+CD4 T	cus_ct_mtg	oligodendrocyte	9
+CD4 T	cus_ct_mtg	other_myeloid	15
+CD8 T	cus_ct_mtg	astrocyte	4
+CD8 T	cus_ct_mtg	excitatory_neuron	174
+CD8 T	cus_ct_mtg	inhibitory_neuron	17
+CD8 T	cus_ct_mtg	microglia	2921
+CD8 T	cus_ct_mtg	oligodendrocyte	33
+CD8 T	cus_ct_mtg	other_myeloid	39
+Capillary EC	cus_ct_mtg	astrocyte	17
+Capillary EC	cus_ct_mtg	endothelial	8311
+Capillary EC	cus_ct_mtg	excitatory_neuron	193
+Capillary EC	cus_ct_mtg	inhibitory_neuron	25
+Capillary EC	cus_ct_mtg	microglia	69
+Capillary EC	cus_ct_mtg	not_in_object	19
+Capillary EC	cus_ct_mtg	oligodendrocyte	19
+Capillary EC	cus_ct_mtg	oligodendrocyte_precursor	1
+Fibroblasts	cus_ct_mtg	astrocyte	28
+Fibroblasts	cus_ct_mtg	excitatory_neuron	55
+Fibroblasts	cus_ct_mtg	fibroblast	3585
+Fibroblasts	cus_ct_mtg	inhibitory_neuron	7
+Fibroblasts	cus_ct_mtg	microglia	18
+Fibroblasts	cus_ct_mtg	not_in_object	49
+Fibroblasts	cus_ct_mtg	oligodendrocyte	9
+NK	cus_ct_mtg	excitatory_neuron	36
+NK	cus_ct_mtg	inhibitory_neuron	4
+NK	cus_ct_mtg	microglia	801
+NK	cus_ct_mtg	oligodendrocyte	2
+NK	cus_ct_mtg	other_myeloid	25
+PVM	cus_ct_mtg	astrocyte	9
+PVM	cus_ct_mtg	excitatory_neuron	18
+PVM	cus_ct_mtg	microglia	2643
+PVM	cus_ct_mtg	not_in_object	66
+PVM	cus_ct_mtg	oligodendrocyte	1
+PVM	cus_ct_mtg	other_myeloid	4503
+Pericytes	cus_ct_mtg	astrocyte	3
+Pericytes	cus_ct_mtg	endothelial	1
+Pericytes	cus_ct_mtg	excitatory_neuron	23
+Pericytes	cus_ct_mtg	fibroblast	5086
+Pericytes	cus_ct_mtg	inhibitory_neuron	6
+Pericytes	cus_ct_mtg	microglia	15
+Pericytes	cus_ct_mtg	not_in_object	24
+Pericytes	cus_ct_mtg	oligodendrocyte	2
+Pericytes	cus_ct_mtg	oligodendrocyte_precursor	1
+SMC	cus_ct_mtg	astrocyte	6
+SMC	cus_ct_mtg	endothelial	1
+SMC	cus_ct_mtg	excitatory_neuron	123
+SMC	cus_ct_mtg	fibroblast	748
+SMC	cus_ct_mtg	inhibitory_neuron	16
+SMC	cus_ct_mtg	microglia	38
+SMC	cus_ct_mtg	oligodendrocyte	14
+Unknown	cus_ct_mtg	astrocyte	622
+Unknown	cus_ct_mtg	endothelial	411
+Unknown	cus_ct_mtg	excitatory_neuron	170
+Unknown	cus_ct_mtg	fibroblast	263
+Unknown	cus_ct_mtg	inhibitory_neuron	64
+Unknown	cus_ct_mtg	microglia	666
+Unknown	cus_ct_mtg	not_in_object	114
+Unknown	cus_ct_mtg	oligodendrocyte	50
+Unknown	cus_ct_mtg	oligodendrocyte_precursor	4
+Unknown	cus_ct_mtg	other_myeloid	151
+Venous EC	cus_ct_mtg	astrocyte	8
+Venous EC	cus_ct_mtg	endothelial	1138
+Venous EC	cus_ct_mtg	excitatory_neuron	170
+Venous EC	cus_ct_mtg	inhibitory_neuron	25
+Venous EC	cus_ct_mtg	microglia	48
+Venous EC	cus_ct_mtg	not_in_object	31
+Venous EC	cus_ct_mtg	oligodendrocyte	14
+other T	cus_ct_mtg	astrocyte	1
+other T	cus_ct_mtg	excitatory_neuron	110
+other T	cus_ct_mtg	inhibitory_neuron	11
+other T	cus_ct_mtg	microglia	1536
+other T	cus_ct_mtg	oligodendrocyte	15
+other T	cus_ct_mtg	other_myeloid	29
+Arterial EC	fab_ct_mtg	astrocyte	24
+Arterial EC	fab_ct_mtg	endothelial	238
+Arterial EC	fab_ct_mtg	excitatory_neuron	172
+Arterial EC	fab_ct_mtg	inhibitory_neuron	38
+Arterial EC	fab_ct_mtg	microglia	45
+Arterial EC	fab_ct_mtg	not_in_object	42
+Arterial EC	fab_ct_mtg	oligodendrocyte	6
+CD4 T	fab_ct_mtg	excitatory_neuron	104
+CD4 T	fab_ct_mtg	inhibitory_neuron	3
+CD4 T	fab_ct_mtg	microglia	1099
+CD4 T	fab_ct_mtg	not_in_object	20
+CD4 T	fab_ct_mtg	oligodendrocyte	5
+CD4 T	fab_ct_mtg	other_myeloid	10
+CD8 T	fab_ct_mtg	astrocyte	4
+CD8 T	fab_ct_mtg	excitatory_neuron	279
+CD8 T	fab_ct_mtg	inhibitory_neuron	16
+CD8 T	fab_ct_mtg	microglia	2799
+CD8 T	fab_ct_mtg	not_in_object	27
+CD8 T	fab_ct_mtg	oligodendrocyte	34
+CD8 T	fab_ct_mtg	other_myeloid	29
+Capillary EC	fab_ct_mtg	astrocyte	17
+Capillary EC	fab_ct_mtg	endothelial	8098
+Capillary EC	fab_ct_mtg	excitatory_neuron	247
+Capillary EC	fab_ct_mtg	inhibitory_neuron	42
+Capillary EC	fab_ct_mtg	microglia	69
+Capillary EC	fab_ct_mtg	not_in_object	159
+Capillary EC	fab_ct_mtg	oligodendrocyte	21
+Capillary EC	fab_ct_mtg	oligodendrocyte_precursor	1
+Fibroblasts	fab_ct_mtg	astrocyte	28
+Fibroblasts	fab_ct_mtg	excitatory_neuron	76
+Fibroblasts	fab_ct_mtg	fibroblast	3527
+Fibroblasts	fab_ct_mtg	inhibitory_neuron	12
+Fibroblasts	fab_ct_mtg	microglia	13
+Fibroblasts	fab_ct_mtg	not_in_object	84
+Fibroblasts	fab_ct_mtg	oligodendrocyte	11
+NK	fab_ct_mtg	excitatory_neuron	59
+NK	fab_ct_mtg	inhibitory_neuron	3
+NK	fab_ct_mtg	microglia	773
+NK	fab_ct_mtg	not_in_object	13
+NK	fab_ct_mtg	oligodendrocyte	1
+NK	fab_ct_mtg	other_myeloid	19
+PVM	fab_ct_mtg	astrocyte	6
+PVM	fab_ct_mtg	excitatory_neuron	22
+PVM	fab_ct_mtg	inhibitory_neuron	1
+PVM	fab_ct_mtg	microglia	2475
+PVM	fab_ct_mtg	not_in_object	316
+PVM	fab_ct_mtg	oligodendrocyte	1
+PVM	fab_ct_mtg	other_myeloid	4419
+Pericytes	fab_ct_mtg	astrocyte	3
+Pericytes	fab_ct_mtg	excitatory_neuron	36
+Pericytes	fab_ct_mtg	fibroblast	4639
+Pericytes	fab_ct_mtg	inhibitory_neuron	8
+Pericytes	fab_ct_mtg	microglia	10
+Pericytes	fab_ct_mtg	not_in_object	461
+Pericytes	fab_ct_mtg	oligodendrocyte	3
+Pericytes	fab_ct_mtg	oligodendrocyte_precursor	1
+SMC	fab_ct_mtg	astrocyte	4
+SMC	fab_ct_mtg	endothelial	1
+SMC	fab_ct_mtg	excitatory_neuron	114
+SMC	fab_ct_mtg	fibroblast	456
+SMC	fab_ct_mtg	inhibitory_neuron	16
+SMC	fab_ct_mtg	microglia	18
+SMC	fab_ct_mtg	not_in_object	328
+SMC	fab_ct_mtg	oligodendrocyte	9
+Unknown	fab_ct_mtg	astrocyte	529
+Unknown	fab_ct_mtg	endothelial	289
+Unknown	fab_ct_mtg	excitatory_neuron	167
+Unknown	fab_ct_mtg	fibroblast	211
+Unknown	fab_ct_mtg	inhibitory_neuron	70
+Unknown	fab_ct_mtg	microglia	606
+Unknown	fab_ct_mtg	not_in_object	464
+Unknown	fab_ct_mtg	oligodendrocyte	42
+Unknown	fab_ct_mtg	oligodendrocyte_precursor	3
+Unknown	fab_ct_mtg	other_myeloid	134
+Venous EC	fab_ct_mtg	astrocyte	6
+Venous EC	fab_ct_mtg	endothelial	1072
+Venous EC	fab_ct_mtg	excitatory_neuron	193
+Venous EC	fab_ct_mtg	inhibitory_neuron	34
+Venous EC	fab_ct_mtg	microglia	45
+Venous EC	fab_ct_mtg	not_in_object	70
+Venous EC	fab_ct_mtg	oligodendrocyte	14
+other T	fab_ct_mtg	astrocyte	1
+other T	fab_ct_mtg	excitatory_neuron	160
+other T	fab_ct_mtg	inhibitory_neuron	11
+other T	fab_ct_mtg	microglia	1454
+other T	fab_ct_mtg	not_in_object	36
+other T	fab_ct_mtg	oligodendrocyte	15
+other T	fab_ct_mtg	other_myeloid	25
+Arterial EC	cla_ct_mtg	astrocyte	7
+Arterial EC	cla_ct_mtg	endothelial	118
+Arterial EC	cla_ct_mtg	excitatory_neuron	58
+Arterial EC	cla_ct_mtg	inhibitory_neuron	11
+Arterial EC	cla_ct_mtg	microglia	23
+Arterial EC	cla_ct_mtg	not_in_object	343
+Arterial EC	cla_ct_mtg	oligodendrocyte	5
+CD4 T	cla_ct_mtg	excitatory_neuron	29
+CD4 T	cla_ct_mtg	inhibitory_neuron	2
+CD4 T	cla_ct_mtg	microglia	427
+CD4 T	cla_ct_mtg	not_in_object	770
+CD4 T	cla_ct_mtg	oligodendrocyte	4
+CD4 T	cla_ct_mtg	other_myeloid	9
+CD8 T	cla_ct_mtg	astrocyte	1
+CD8 T	cla_ct_mtg	excitatory_neuron	91
+CD8 T	cla_ct_mtg	inhibitory_neuron	10
+CD8 T	cla_ct_mtg	microglia	1525
+CD8 T	cla_ct_mtg	not_in_object	1534
+CD8 T	cla_ct_mtg	oligodendrocyte	13
+CD8 T	cla_ct_mtg	other_myeloid	14
+Capillary EC	cla_ct_mtg	astrocyte	7
+Capillary EC	cla_ct_mtg	endothelial	5496
+Capillary EC	cla_ct_mtg	excitatory_neuron	117
+Capillary EC	cla_ct_mtg	inhibitory_neuron	17
+Capillary EC	cla_ct_mtg	microglia	48
+Capillary EC	cla_ct_mtg	not_in_object	2953
+Capillary EC	cla_ct_mtg	oligodendrocyte	15
+Capillary EC	cla_ct_mtg	oligodendrocyte_precursor	1
+Fibroblasts	cla_ct_mtg	astrocyte	6
+Fibroblasts	cla_ct_mtg	excitatory_neuron	22
+Fibroblasts	cla_ct_mtg	fibroblast	1150
+Fibroblasts	cla_ct_mtg	inhibitory_neuron	2
+Fibroblasts	cla_ct_mtg	microglia	9
+Fibroblasts	cla_ct_mtg	not_in_object	2560
+Fibroblasts	cla_ct_mtg	oligodendrocyte	2
+NK	cla_ct_mtg	excitatory_neuron	21
+NK	cla_ct_mtg	inhibitory_neuron	1
+NK	cla_ct_mtg	microglia	455
+NK	cla_ct_mtg	not_in_object	371
+NK	cla_ct_mtg	oligodendrocyte	2
+NK	cla_ct_mtg	other_myeloid	18
+PVM	cla_ct_mtg	astrocyte	7
+PVM	cla_ct_mtg	excitatory_neuron	5
+PVM	cla_ct_mtg	microglia	597
+PVM	cla_ct_mtg	not_in_object	4762
+PVM	cla_ct_mtg	oligodendrocyte	1
+PVM	cla_ct_mtg	other_myeloid	1868
+Pericytes	cla_ct_mtg	astrocyte	2
+Pericytes	cla_ct_mtg	endothelial	1
+Pericytes	cla_ct_mtg	excitatory_neuron	6
+Pericytes	cla_ct_mtg	fibroblast	1773
+Pericytes	cla_ct_mtg	inhibitory_neuron	3
+Pericytes	cla_ct_mtg	microglia	4
+Pericytes	cla_ct_mtg	not_in_object	3371
+Pericytes	cla_ct_mtg	oligodendrocyte	1
+SMC	cla_ct_mtg	astrocyte	1
+SMC	cla_ct_mtg	excitatory_neuron	22
+SMC	cla_ct_mtg	fibroblast	145
+SMC	cla_ct_mtg	inhibitory_neuron	2
+SMC	cla_ct_mtg	microglia	5
+SMC	cla_ct_mtg	not_in_object	769
+SMC	cla_ct_mtg	oligodendrocyte	2
+Unknown	cla_ct_mtg	astrocyte	531
+Unknown	cla_ct_mtg	endothelial	329
+Unknown	cla_ct_mtg	excitatory_neuron	82
+Unknown	cla_ct_mtg	fibroblast	117
+Unknown	cla_ct_mtg	inhibitory_neuron	27
+Unknown	cla_ct_mtg	microglia	273
+Unknown	cla_ct_mtg	not_in_object	1051
+Unknown	cla_ct_mtg	oligodendrocyte	25
+Unknown	cla_ct_mtg	oligodendrocyte_precursor	2
+Unknown	cla_ct_mtg	other_myeloid	78
+Venous EC	cla_ct_mtg	astrocyte	4
+Venous EC	cla_ct_mtg	endothelial	714
+Venous EC	cla_ct_mtg	excitatory_neuron	72
+Venous EC	cla_ct_mtg	inhibitory_neuron	9
+Venous EC	cla_ct_mtg	microglia	19
+Venous EC	cla_ct_mtg	not_in_object	607
+Venous EC	cla_ct_mtg	oligodendrocyte	9
+other T	cla_ct_mtg	excitatory_neuron	43
+other T	cla_ct_mtg	inhibitory_neuron	6
+other T	cla_ct_mtg	microglia	619
+other T	cla_ct_mtg	not_in_object	1019
+other T	cla_ct_mtg	oligodendrocyte	5
+other T	cla_ct_mtg	other_myeloid	10

@@ -138,3 +138,11 @@ I also want an html and pdf version of the full report with all the figures, tab
 ## 2026-11-13T13:18Z (message 3046)
 
 what about neuN expression, how does that correlate with neurons or other cell types
+
+## 2026-11-13T13:26Z (message 3164)
+
+One knock-on effect for you to confirm explain more
+
+## 2026-11-13T13:31Z (message 3244)
+
+keep as is and make report asap, what is the percentage done?

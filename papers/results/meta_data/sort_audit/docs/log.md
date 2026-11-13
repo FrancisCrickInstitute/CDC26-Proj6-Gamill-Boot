@@ -113,6 +113,9 @@ Kept by the orchestrating agent. Times are given only where they were observed. 
     - **`decision.tsv`:** kept, because contract C16 requires one in every record; a test checks it stays byte-identical to `label_to_class.tsv`.
     - **A consequence to confirm with Mrinal:** because the parent decides, an Azimuth retinal-neuron path (for example `Neuron|Neuron of retina|Amacrine cell`) counts as on-target under a NeuN gate, through `Neuron`.
 
+40. **Mrinal's decision: keep the retinal-neuron consequence as is.** An Azimuth path such as `Neuron|Neuron of retina|Amacrine cell` counts as on-target under the NeuN gate. At most 522 of the 259,454 sorted nuclei carry such a label (0.20%; 661 of 165,074 unsorted, 0.40%; Drop-seq 0.69% against 0.08 to 0.16% on 10x), so no verdict can change. It touches only Azimuth.
+41. **First HTML and PDF of the report, 13:30 UTC**: `report/REPORT.html` (4.5 MB, self-contained, 9 embedded figures) and `report/REPORT.pdf` (46 pages), rebuilt by `report/build_report.py`. Sections 1 to 3, 5 and 7 are written; 4 (negative test), 5.7 (label-free check) and 5.9 (profile comparison) are pending. F3's report has landed: the three teams' curated labels put 0.70 to 0.82% of the 259,454 NeuN-sorted nuclei outside neurons, at a within-donor sorted-to-unsorted ratio of about 0.016 to 0.018. The report agent was asked to fold in F3, F4's rerun on A13's tables and F6's RBFOX3 class tables, rebuilding after each.
+
 ## What the Azimuth run changes in the spec
 
 Applied in the second draft, together with the independent reviewer's findings.

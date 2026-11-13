@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import f3_io as fio  # noqa: E402
 import f3_stats as st  # noqa: E402
 
+PER_CELL_LABS = ["cus", "cus_mmc", "fab", "cla", "cus+f2", "cus_mmc+f2", "fab+f2", "cla+f2", "az", "f2_mmc", "author"]
 STATUSES = ["on_target", "confirmed", "hybrid", "unsupported", "unresolved", "unlabelled"]
 QUANTILE_SETS = {"q05_95": (0.05, 0.95), "q01_99": (0.01, 0.99), "q10_90": (0.10, 0.90)}
 MIN_REF = 50
@@ -152,6 +153,9 @@ def main() -> None:
     ap.add_argument("--panel-map", default=None, help="JSON {broad_class: evidence column}; default: resolve")
     ap.add_argument("--doublet-col", default="doublet_score")
     ap.add_argument("--a13", default=None, help="decisions/label_to_class directory (THRESHOLDS.md section 14)")
+    ap.add_argument("--per-cell-out", default=None,
+                    help="write per-cell category and status for GSE263468, primary configuration (internal reference, "
+                         "quantiles 5/95), for the main labellings")
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--primary-only", action="store_true",
                     help="only the primary configuration: quantiles 5/95; GSE263468 internal reference; GSE327289 pool")
@@ -197,6 +201,7 @@ def main() -> None:
     donor = df["donor"].astype(str).to_numpy()
 
     ref_rows, comp_rows, floor_rows, det_rows, flag_rows, dbl_rows = [], [], [], [], [], []
+    per_cell: dict = {}
     present263 = fio.present_labellings(df, cats, "GSE263468") if (study == "GSE263468").any() else []
     mmc_ref = "f2_mmc" if "f2_mmc" in present263 else "cus_mmc"
     az = cats["az"].astype(str).to_numpy()
@@ -251,6 +256,11 @@ def main() -> None:
                     continue
                 cat = cats[A].astype(str).to_numpy()[sub]
                 status, flag = assign_status(cat, chem[sub], evs, target, thr)
+                if (a.per_cell_out and stdy == "GSE263468" and refname == "internal_GSE263468" and qname == "q05_95"
+                        and A in PER_CELL_LABS):
+                    per_cell.setdefault("_sub", sub)
+                    per_cell[f"class_{A}"] = cat
+                    per_cell[f"status_{A}"] = status
                 B = other_blind(A, present)
                 catB = cats[B].astype(str).to_numpy()[sub] if B else None
                 fr_sub = frac[sub]
@@ -377,6 +387,11 @@ def main() -> None:
     for fname, rows in (("reference", ref_rows), ("status_composition", comp_rows), ("status_floor", floor_rows),
                         ("status_detection", det_rows), ("status_flags", flag_rows), ("status_doublet", dbl_rows)):
         pd.DataFrame(rows).to_csv(os.path.join(a.outdir, f"{fname}.tsv"), sep="\t", index=False, float_format="%.6g")
+    if a.per_cell_out and "_sub" in per_cell:
+        sub = per_cell.pop("_sub")
+        pc = pd.DataFrame({"cell_key": df["cell_key"].to_numpy()[sub], "fraction": frac[sub], "donor": donor[sub],
+                           "chemistry": chem[sub], "chemistry_family": fam[sub], **per_cell})
+        pc.to_csv(a.per_cell_out, sep="\t", index=False)
     summary = {"script": os.path.abspath(__file__), "elapsed_s": round(time.time() - t0, 1),
                "inputs": {"cells": a.cells, "evidence": a.evidence, "f2": f2info, "vocab": a.vocab},
                "panels": panels, "evidence_matched": int(matched.sum()), "n_rows": int(len(df)),

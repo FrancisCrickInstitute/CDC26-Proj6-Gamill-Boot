@@ -68,7 +68,8 @@ def heatmap(study, labelling="custom_curated"):
                        fontsize=5.5 if len(rlab) > 30 else 6.5)
     for j, c in enumerate(clab):  # class colour strip above the columns
         colr = "#bbbbbb" if c in MISSING_ORDER else CLASS_COLOUR.get(cus_class.get(c, ""), "#bbbbbb")
-        ax.add_patch(Rectangle((j - 0.5, -1.6), 1, 0.8, color=colr, clip_on=False))
+        ax.add_patch(Rectangle((j - 0.5, 1.008), 1, 0.022, color=colr, clip_on=False,
+                               transform=ax.get_xaxis_transform()))
     for i, r in enumerate(rlab):  # class colour strip beside the rows
         colr = CLASS_COLOUR.get(rows.author_class.iloc[i], "#bbbbbb")
         ax.add_patch(Rectangle((len(clab) - 0.5 + 0.3, i - 0.5), 0.6, 1, color=colr, clip_on=False))
@@ -79,7 +80,7 @@ def heatmap(study, labelling="custom_curated"):
                         fontsize=4.5, color="white" if M[i, j] > 0.55 else "black")
     ax.set_xlabel("Custom team, curated label (cell_type)")
     ax.set_ylabel("Authors' label (cells)")
-    ax.set_title(f"{study}: where each authors' population went (row shares)", pad=14)
+    ax.set_title(f"{study}: where each authors' population went (row shares)", pad=16)
     ax.spines[:].set_visible(False)
     ax.tick_params(length=0)
     sm = plt.cm.ScalarMappable(cmap=cmap, norm=plt.Normalize(0, 1))

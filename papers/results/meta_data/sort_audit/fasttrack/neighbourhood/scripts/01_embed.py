@@ -36,19 +36,19 @@ def log(msg):
     print(f"[{time.strftime('%H:%M:%S', time.gmtime())}] {msg}", flush=True)
 
 
+def as_str(vals):
+    s = pd.Series(np.asarray(vals, dtype=object))
+    return s.where(s.notna(), "").map(lambda x: x.decode() if isinstance(x, bytes) else str(x)).values
+
+
 def read_index(group):
-    idx = group[group.attrs["_index"]][:]
-    return np.array([x.decode() if isinstance(x, bytes) else str(x) for x in idx])
+    from anndata.io import read_elem
+    return as_str(read_elem(group[group.attrs["_index"]]))
 
 
 def read_column(group, name):
-    obj = group[name]
-    if isinstance(obj, h5py.Group):  # categorical
-        cats = np.array([x.decode() if isinstance(x, bytes) else str(x) for x in obj["categories"][:]])
-        codes = obj["codes"][:]
-        return np.where(codes >= 0, cats[np.clip(codes, 0, None)], "")
-    vals = obj[:]
-    return np.array([x.decode() if isinstance(x, bytes) else x for x in vals])
+    from anndata.io import read_elem
+    return as_str(read_elem(group[name]))
 
 
 def read_rows_csr(path, rows):
@@ -190,14 +190,16 @@ def main():
     obs.index = obs["cell_key"].values
     A = ad.AnnData(X=Xa.astype(np.float32), obs=obs, var=pd.DataFrame({"symbol": symbols}, index=var_ids))
     keep_genes = ~A.var_names.isin(list(reasons.keys()))
-    H = A[:, keep_genes].copy()
-    sc.pp.highly_variable_genes(H, flavor="seurat_v3", n_top_genes=a.n_hvg, batch_key="donor")
-    hvg = H.var_names[H.var["highly_variable"]]
-    H.var.loc[hvg, ["symbol", "highly_variable_rank", "highly_variable_nbatches"]].to_csv(f"{a.out}/hvg.tsv", sep="\t")
-    del H
-    log(f"variable genes: {len(hvg)}")
     sc.pp.normalize_total(A, target_sum=1e4)
     sc.pp.log1p(A)
+    # Amendment 1 (RULES.md): flavour "seurat" on log-normalised values; seurat_v3's loess failed (job 63973406)
+    H = A[:, keep_genes].copy()
+    sc.pp.highly_variable_genes(H, flavor=a.hvg_flavor, n_top_genes=a.n_hvg, batch_key="donor")
+    hvg = H.var_names[H.var["highly_variable"]]
+    cols = [c for c in ["symbol", "highly_variable_nbatches", "dispersions_norm", "means"] if c in H.var.columns]
+    H.var.loc[hvg, cols].to_csv(f"{a.out}/hvg.tsv", sep="\t")
+    del H
+    log(f"variable genes: {len(hvg)} (flavour {a.hvg_flavor})")
     A = A[:, hvg].copy()
     sc.pp.scale(A, max_value=10)
     sc.tl.pca(A, n_comps=a.n_pcs, svd_solver="arpack", random_state=SEED)

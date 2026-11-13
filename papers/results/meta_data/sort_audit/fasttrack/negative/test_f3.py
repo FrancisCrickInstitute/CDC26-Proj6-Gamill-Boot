@@ -80,7 +80,7 @@ def test_pipeline(syn: str):
     truth = json.load(open(os.path.join(syn, "truth.json")))
     c = pd.read_csv(os.path.join(out, "composition.tsv"), sep="\t")
     cats = ["excitatory_neuron", "inhibitory_neuron", "astrocyte", "oligodendrocyte", "oligodendrocyte_precursor",
-            "microglia", "other_myeloid", "lymphoid", "endothelial", "mural", "fibroblast", "ependymal",
+            "microglia", "other_myeloid", "lymphoid", "endothelial", "mural", "fibroblast", "ependymal", "neuron_unspecified",
             "outside_vocabulary", "unplaced", "empty_label", "not_in_object"]
     tot = c[c.category.isin(cats)].groupby(["study", "labelling", "denominator", "stratum", "fraction"]).n_events.sum()
     cells = c[c.category == "off_target"].set_index(["study", "labelling", "denominator", "stratum", "fraction"]).n_cells

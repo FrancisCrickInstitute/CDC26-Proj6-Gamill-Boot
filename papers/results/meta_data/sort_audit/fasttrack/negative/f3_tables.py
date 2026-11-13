@@ -83,6 +83,8 @@ def main() -> None:
         rows.append({"Labelling": NAMES[lab], "Off-target n / N": f"{int(r.n_events):,} / {int(r.n_cells):,}",
                      "Off-target %, KG 95%": ci(r), "Wilson": f"{pct(r.wilson_lo)}–{pct(r.wilson_hi)}",
                      "Top donor share": pct(r.top_donor_share, 0), "LOO range %": f"{pct(r.loo_min)}–{pct(r.loo_max)}",
+                     "Neuron, type unknown (on-target by rule) n": int(nv.loc["neuron_unspecified", "n_events"])
+                     if "neuron_unspecified" in nv.index else 0,
                      "Not placed %": pct(nv.loc["not_placed", "estimate"]),
                      "Not in object %": pct(nv.loc["not_in_object", "estimate"]),
                      "Sorted/unsorted ratio (95% t)": f"{rr.ratio:.3f} ({rr.ratio_lo:.3f}–{rr.ratio_hi:.3f}), D={int(rr.n_donors)}",

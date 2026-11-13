@@ -1,0 +1,296 @@
+study	subset	labelling	labelling_kind	labelling_name	status	n_cells	share	n_subset_cells
+GSE138852	all	custom_curated	team	custom curated	absent_from_custom_curated	947	0.0716664	13214
+GSE138852	all	custom_curated	team	custom curated	class_not_shared	95	0.00718934	13214
+GSE138852	all	custom_curated	team	custom curated	compared	10555	0.798774	13214
+GSE138852	all	custom_curated	team	custom curated	outside_vocabulary_authors	1117	0.0845316	13214
+GSE138852	all	custom_curated	team	custom curated	outside_vocabulary_custom_curated	89	0.00673528	13214
+GSE138852	all	custom_curated	team	custom curated	unlabelled_by_both	411	0.0311034	13214
+GSE138852	all	custom_mmc	team	custom MapMyCells (per cell)	absent_from_custom_mmc	947	0.0716664	13214
+GSE138852	all	custom_mmc	team	custom MapMyCells (per cell)	class_not_shared	301	0.0227789	13214
+GSE138852	all	custom_mmc	team	custom MapMyCells (per cell)	compared	10438	0.78992	13214
+GSE138852	all	custom_mmc	team	custom MapMyCells (per cell)	outside_vocabulary_authors	1528	0.115635	13214
+GSE138852	all	fable	team	fable5.1 curated	absent_from_fable	797	0.0603148	13214
+GSE138852	all	fable	team	fable5.1 curated	class_not_shared	108	0.00817315	13214
+GSE138852	all	fable	team	fable5.1 curated	compared	10513	0.795596	13214
+GSE138852	all	fable	team	fable5.1 curated	outside_vocabulary_authors	1598	0.120932	13214
+GSE138852	all	fable	team	fable5.1 curated	outside_vocabulary_fable	5	0.000378387	13214
+GSE138852	all	fable	team	fable5.1 curated	unlabelled_by_both	193	0.0146057	13214
+GSE138852	all	clawbio	team	clawbio curated	absent_from_clawbio	367	0.0277736	13214
+GSE138852	all	clawbio	team	clawbio curated	class_not_shared	112	0.00847586	13214
+GSE138852	all	clawbio	team	clawbio curated	compared	10881	0.823445	13214
+GSE138852	all	clawbio	team	clawbio curated	outside_vocabulary_authors	1854	0.140306	13214
+GSE138852	all	mapped	best_available	best available (teams first, ours for the rest)	absent_from_mapped	134	0.0101408	13214
+GSE138852	all	mapped	best_available	best available (teams first, ours for the rest)	class_not_shared	100	0.00756773	13214
+GSE138852	all	mapped	best_available	best available (teams first, ours for the rest)	compared	11069	0.837672	13214
+GSE138852	all	mapped	best_available	best available (teams first, ours for the rest)	outside_vocabulary_authors	1911	0.144619	13214
+GSE243292	all	custom_curated	team	custom curated	absent_from_custom_curated	913	0.00744662	122606
+GSE243292	all	custom_curated	team	custom curated	class_not_shared	603	0.00491819	122606
+GSE243292	all	custom_curated	team	custom curated	compared	117365	0.957253	122606
+GSE243292	all	custom_curated	team	custom curated	outside_vocabulary_custom_curated	3725	0.0303819	122606
+GSE243292	all	custom_mmc	team	custom MapMyCells (per cell)	absent_from_custom_mmc	913	0.00744662	122606
+GSE243292	all	custom_mmc	team	custom MapMyCells (per cell)	class_not_shared	1051	0.00857217	122606
+GSE243292	all	custom_mmc	team	custom MapMyCells (per cell)	compared	120642	0.983981	122606
+GSE243292	all	fable	team	fable5.1 curated	absent_from_fable	14253	0.11625	122606
+GSE243292	all	fable	team	fable5.1 curated	class_not_shared	648	0.00528522	122606
+GSE243292	all	fable	team	fable5.1 curated	compared	105903	0.863767	122606
+GSE243292	all	fable	team	fable5.1 curated	outside_vocabulary_fable	1802	0.0146975	122606
+GSE243292	all	clawbio	team	clawbio curated	absent_from_clawbio	8797	0.0717502	122606
+GSE243292	all	clawbio	team	clawbio curated	class_not_shared	436	0.00355611	122606
+GSE243292	all	clawbio	team	clawbio curated	compared	113373	0.924694	122606
+GSE243292	all	mapped	best_available	best available (teams first, ours for the rest)	absent_from_mapped	58	0.00047306	122606
+GSE243292	all	mapped	best_available	best available (teams first, ours for the rest)	class_not_shared	609	0.00496713	122606
+GSE243292	all	mapped	best_available	best available (teams first, ours for the rest)	compared	121939	0.99456	122606
+GSE243292	all	azimuth	ours	Azimuth (ours, no metadata)	class_not_shared	361	0.00294439	122606
+GSE243292	all	azimuth	ours	Azimuth (ours, no metadata)	compared	98258	0.801413	122606
+GSE243292	all	azimuth	ours	Azimuth (ours, no metadata)	outside_vocabulary_azimuth	23987	0.195643	122606
+GSE263468	all	custom_curated	team	custom curated	absent_from_custom_curated	30179	0.0710884	424528
+GSE263468	all	custom_curated	team	custom curated	class_not_shared	14	3.29778e-05	424528
+GSE263468	all	custom_curated	team	custom curated	compared	384528	0.905778	424528
+GSE263468	all	custom_curated	team	custom curated	outside_vocabulary_custom_curated	9807	0.0231009	424528
+GSE263468	all	custom_mmc	team	custom MapMyCells (per cell)	absent_from_custom_mmc	30179	0.0710884	424528
+GSE263468	all	custom_mmc	team	custom MapMyCells (per cell)	class_not_shared	303	0.000713734	424528
+GSE263468	all	custom_mmc	team	custom MapMyCells (per cell)	compared	394046	0.928198	424528
+GSE263468	all	fable	team	fable5.1 curated	absent_from_fable	38129	0.089815	424528
+GSE263468	all	fable	team	fable5.1 curated	class_not_shared	290	0.000683112	424528
+GSE263468	all	fable	team	fable5.1 curated	compared	376581	0.887058	424528
+GSE263468	all	fable	team	fable5.1 curated	outside_vocabulary_fable	9528	0.0224437	424528
+GSE263468	all	clawbio	team	clawbio curated	absent_from_clawbio	33223	0.0782587	424528
+GSE263468	all	clawbio	team	clawbio curated	compared	391305	0.921741	424528
+GSE263468	all	mapped	best_available	best available (teams first, ours for the rest)	class_not_shared	43	0.000101289	424528
+GSE263468	all	mapped	best_available	best available (teams first, ours for the rest)	compared	424485	0.999899	424528
+GSE263468	all	azimuth	ours	Azimuth (ours, no metadata)	class_not_shared	339	0.000798534	424528
+GSE263468	all	azimuth	ours	Azimuth (ours, no metadata)	compared	341118	0.803523	424528
+GSE263468	all	azimuth	ours	Azimuth (ours, no metadata)	outside_vocabulary_azimuth	83071	0.195678	424528
+GSE263468	all	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	class_not_shared	341	0.000803245	424528
+GSE263468	all	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	compared	424187	0.999197	424528
+GSE263468	chemistry=10x	custom_curated	team	custom curated	absent_from_custom_curated	26255	0.0898458	292223
+GSE263468	chemistry=10x	custom_curated	team	custom curated	class_not_shared	11	3.76425e-05	292223
+GSE263468	chemistry=10x	custom_curated	team	custom curated	compared	264113	0.903806	292223
+GSE263468	chemistry=10x	custom_curated	team	custom curated	outside_vocabulary_custom_curated	1844	0.00631025	292223
+GSE263468	chemistry=10x	custom_mmc	team	custom MapMyCells (per cell)	absent_from_custom_mmc	26255	0.0898458	292223
+GSE263468	chemistry=10x	custom_mmc	team	custom MapMyCells (per cell)	class_not_shared	156	0.000533839	292223
+GSE263468	chemistry=10x	custom_mmc	team	custom MapMyCells (per cell)	compared	265812	0.90962	292223
+GSE263468	chemistry=10x	fable	team	fable5.1 curated	absent_from_fable	29139	0.0997149	292223
+GSE263468	chemistry=10x	fable	team	fable5.1 curated	class_not_shared	258	0.000882887	292223
+GSE263468	chemistry=10x	fable	team	fable5.1 curated	compared	260367	0.890987	292223
+GSE263468	chemistry=10x	fable	team	fable5.1 curated	outside_vocabulary_fable	2459	0.00841481	292223
+GSE263468	chemistry=10x	clawbio	team	clawbio curated	absent_from_clawbio	28851	0.0987294	292223
+GSE263468	chemistry=10x	clawbio	team	clawbio curated	compared	263372	0.901271	292223
+GSE263468	chemistry=10x	mapped	best_available	best available (teams first, ours for the rest)	class_not_shared	36	0.000123194	292223
+GSE263468	chemistry=10x	mapped	best_available	best available (teams first, ours for the rest)	compared	292187	0.999877	292223
+GSE263468	chemistry=10x	azimuth	ours	Azimuth (ours, no metadata)	class_not_shared	264	0.00090342	292223
+GSE263468	chemistry=10x	azimuth	ours	Azimuth (ours, no metadata)	compared	247884	0.84827	292223
+GSE263468	chemistry=10x	azimuth	ours	Azimuth (ours, no metadata)	outside_vocabulary_azimuth	44075	0.150827	292223
+GSE263468	chemistry=10x	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	class_not_shared	188	0.000643344	292223
+GSE263468	chemistry=10x	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	compared	292035	0.999357	292223
+GSE263468	chemistry=dropseq	custom_curated	team	custom curated	absent_from_custom_curated	3924	0.0296587	132305
+GSE263468	chemistry=dropseq	custom_curated	team	custom curated	class_not_shared	3	2.26749e-05	132305
+GSE263468	chemistry=dropseq	custom_curated	team	custom curated	compared	120415	0.910132	132305
+GSE263468	chemistry=dropseq	custom_curated	team	custom curated	outside_vocabulary_custom_curated	7963	0.0601867	132305
+GSE263468	chemistry=dropseq	custom_mmc	team	custom MapMyCells (per cell)	absent_from_custom_mmc	3924	0.0296587	132305
+GSE263468	chemistry=dropseq	custom_mmc	team	custom MapMyCells (per cell)	class_not_shared	147	0.00111107	132305
+GSE263468	chemistry=dropseq	custom_mmc	team	custom MapMyCells (per cell)	compared	128234	0.96923	132305
+GSE263468	chemistry=dropseq	fable	team	fable5.1 curated	absent_from_fable	8990	0.0679491	132305
+GSE263468	chemistry=dropseq	fable	team	fable5.1 curated	class_not_shared	32	0.000241865	132305
+GSE263468	chemistry=dropseq	fable	team	fable5.1 curated	compared	116214	0.87838	132305
+GSE263468	chemistry=dropseq	fable	team	fable5.1 curated	outside_vocabulary_fable	7069	0.0534296	132305
+GSE263468	chemistry=dropseq	clawbio	team	clawbio curated	absent_from_clawbio	4372	0.0330449	132305
+GSE263468	chemistry=dropseq	clawbio	team	clawbio curated	compared	127933	0.966955	132305
+GSE263468	chemistry=dropseq	mapped	best_available	best available (teams first, ours for the rest)	class_not_shared	7	5.29081e-05	132305
+GSE263468	chemistry=dropseq	mapped	best_available	best available (teams first, ours for the rest)	compared	132298	0.999947	132305
+GSE263468	chemistry=dropseq	azimuth	ours	Azimuth (ours, no metadata)	class_not_shared	75	0.000566872	132305
+GSE263468	chemistry=dropseq	azimuth	ours	Azimuth (ours, no metadata)	compared	93234	0.70469	132305
+GSE263468	chemistry=dropseq	azimuth	ours	Azimuth (ours, no metadata)	outside_vocabulary_azimuth	38996	0.294743	132305
+GSE263468	chemistry=dropseq	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	class_not_shared	153	0.00115642	132305
+GSE263468	chemistry=dropseq	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	compared	132152	0.998844	132305
+GSE263468	fraction=neun_sorted	custom_curated	team	custom curated	absent_from_custom_curated	20552	0.0792125	259454
+GSE263468	fraction=neun_sorted	custom_curated	team	custom curated	compared	232270	0.895226	259454
+GSE263468	fraction=neun_sorted	custom_curated	team	custom curated	outside_vocabulary_custom_curated	6632	0.0255614	259454
+GSE263468	fraction=neun_sorted	custom_mmc	team	custom MapMyCells (per cell)	absent_from_custom_mmc	20552	0.0792125	259454
+GSE263468	fraction=neun_sorted	custom_mmc	team	custom MapMyCells (per cell)	class_not_shared	79	0.000304486	259454
+GSE263468	fraction=neun_sorted	custom_mmc	team	custom MapMyCells (per cell)	compared	238823	0.920483	259454
+GSE263468	fraction=neun_sorted	fable	team	fable5.1 curated	absent_from_fable	25754	0.0992623	259454
+GSE263468	fraction=neun_sorted	fable	team	fable5.1 curated	class_not_shared	9	3.46882e-05	259454
+GSE263468	fraction=neun_sorted	fable	team	fable5.1 curated	compared	227441	0.876614	259454
+GSE263468	fraction=neun_sorted	fable	team	fable5.1 curated	outside_vocabulary_fable	6250	0.024089	259454
+GSE263468	fraction=neun_sorted	clawbio	team	clawbio curated	absent_from_clawbio	23298	0.0897963	259454
+GSE263468	fraction=neun_sorted	clawbio	team	clawbio curated	compared	236156	0.910204	259454
+GSE263468	fraction=neun_sorted	mapped	best_available	best available (teams first, ours for the rest)	class_not_shared	10	3.85425e-05	259454
+GSE263468	fraction=neun_sorted	mapped	best_available	best available (teams first, ours for the rest)	compared	259444	0.999961	259454
+GSE263468	fraction=neun_sorted	azimuth	ours	Azimuth (ours, no metadata)	class_not_shared	16	6.1668e-05	259454
+GSE263468	fraction=neun_sorted	azimuth	ours	Azimuth (ours, no metadata)	compared	223967	0.863224	259454
+GSE263468	fraction=neun_sorted	azimuth	ours	Azimuth (ours, no metadata)	outside_vocabulary_azimuth	35471	0.136714	259454
+GSE263468	fraction=neun_sorted	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	class_not_shared	92	0.000354591	259454
+GSE263468	fraction=neun_sorted	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	compared	259362	0.999645	259454
+GSE263468	fraction=neun_sorted&chemistry=10x	custom_curated	team	custom curated	absent_from_custom_curated	18049	0.102903	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	custom_curated	team	custom curated	compared	156133	0.890159	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	custom_curated	team	custom curated	outside_vocabulary_custom_curated	1217	0.00693847	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	custom_mmc	team	custom MapMyCells (per cell)	absent_from_custom_mmc	18049	0.102903	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	custom_mmc	team	custom MapMyCells (per cell)	class_not_shared	12	6.84154e-05	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	custom_mmc	team	custom MapMyCells (per cell)	compared	157338	0.897029	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	fable	team	fable5.1 curated	absent_from_fable	20180	0.115052	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	fable	team	fable5.1 curated	class_not_shared	8	4.56103e-05	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	fable	team	fable5.1 curated	compared	153582	0.875615	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	fable	team	fable5.1 curated	outside_vocabulary_fable	1629	0.0092874	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	clawbio	team	clawbio curated	absent_from_clawbio	20654	0.117754	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	clawbio	team	clawbio curated	compared	154745	0.882246	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	mapped	best_available	best available (teams first, ours for the rest)	class_not_shared	8	4.56103e-05	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	mapped	best_available	best available (teams first, ours for the rest)	compared	175391	0.999954	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	azimuth	ours	Azimuth (ours, no metadata)	class_not_shared	11	6.27142e-05	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	azimuth	ours	Azimuth (ours, no metadata)	compared	162790	0.928112	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	azimuth	ours	Azimuth (ours, no metadata)	outside_vocabulary_azimuth	12598	0.0718248	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	class_not_shared	22	0.000125428	175399
+GSE263468	fraction=neun_sorted&chemistry=10x	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	compared	175377	0.999875	175399
+GSE263468	fraction=neun_sorted&chemistry=dropseq	custom_curated	team	custom curated	absent_from_custom_curated	2503	0.0297781	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	custom_curated	team	custom curated	compared	76137	0.9058	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	custom_curated	team	custom curated	outside_vocabulary_custom_curated	5415	0.0644221	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	custom_mmc	team	custom MapMyCells (per cell)	absent_from_custom_mmc	2503	0.0297781	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	custom_mmc	team	custom MapMyCells (per cell)	class_not_shared	67	0.000797097	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	custom_mmc	team	custom MapMyCells (per cell)	compared	81485	0.969425	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	fable	team	fable5.1 curated	absent_from_fable	5574	0.0663137	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	fable	team	fable5.1 curated	class_not_shared	1	1.1897e-05	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	fable	team	fable5.1 curated	compared	73859	0.878698	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	fable	team	fable5.1 curated	outside_vocabulary_fable	4621	0.0549759	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	clawbio	team	clawbio curated	absent_from_clawbio	2644	0.0314556	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	clawbio	team	clawbio curated	compared	81411	0.968544	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	mapped	best_available	best available (teams first, ours for the rest)	class_not_shared	2	2.37939e-05	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	mapped	best_available	best available (teams first, ours for the rest)	compared	84053	0.999976	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	azimuth	ours	Azimuth (ours, no metadata)	class_not_shared	5	5.94849e-05	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	azimuth	ours	Azimuth (ours, no metadata)	compared	61177	0.727821	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	azimuth	ours	Azimuth (ours, no metadata)	outside_vocabulary_azimuth	22873	0.272119	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	class_not_shared	70	0.000832788	84055
+GSE263468	fraction=neun_sorted&chemistry=dropseq	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	compared	83985	0.999167	84055
+GSE263468	fraction=unsorted	custom_curated	team	custom curated	absent_from_custom_curated	9627	0.0583193	165074
+GSE263468	fraction=unsorted	custom_curated	team	custom curated	class_not_shared	14	8.48104e-05	165074
+GSE263468	fraction=unsorted	custom_curated	team	custom curated	compared	152258	0.922362	165074
+GSE263468	fraction=unsorted	custom_curated	team	custom curated	outside_vocabulary_custom_curated	3175	0.0192338	165074
+GSE263468	fraction=unsorted	custom_mmc	team	custom MapMyCells (per cell)	absent_from_custom_mmc	9627	0.0583193	165074
+GSE263468	fraction=unsorted	custom_mmc	team	custom MapMyCells (per cell)	class_not_shared	224	0.00135697	165074
+GSE263468	fraction=unsorted	custom_mmc	team	custom MapMyCells (per cell)	compared	155223	0.940324	165074
+GSE263468	fraction=unsorted	fable	team	fable5.1 curated	absent_from_fable	12375	0.0749664	165074
+GSE263468	fraction=unsorted	fable	team	fable5.1 curated	class_not_shared	281	0.00170227	165074
+GSE263468	fraction=unsorted	fable	team	fable5.1 curated	compared	149140	0.903474	165074
+GSE263468	fraction=unsorted	fable	team	fable5.1 curated	outside_vocabulary_fable	3278	0.0198578	165074
+GSE263468	fraction=unsorted	clawbio	team	clawbio curated	absent_from_clawbio	9925	0.0601246	165074
+GSE263468	fraction=unsorted	clawbio	team	clawbio curated	compared	155149	0.939875	165074
+GSE263468	fraction=unsorted	mapped	best_available	best available (teams first, ours for the rest)	class_not_shared	33	0.00019991	165074
+GSE263468	fraction=unsorted	mapped	best_available	best available (teams first, ours for the rest)	compared	165041	0.9998	165074
+GSE263468	fraction=unsorted	azimuth	ours	Azimuth (ours, no metadata)	class_not_shared	323	0.0019567	165074
+GSE263468	fraction=unsorted	azimuth	ours	Azimuth (ours, no metadata)	compared	117151	0.709688	165074
+GSE263468	fraction=unsorted	azimuth	ours	Azimuth (ours, no metadata)	outside_vocabulary_azimuth	47600	0.288356	165074
+GSE263468	fraction=unsorted	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	class_not_shared	249	0.00150841	165074
+GSE263468	fraction=unsorted	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	compared	164825	0.998492	165074
+GSE263468	fraction=unsorted&chemistry=10x	custom_curated	team	custom curated	absent_from_custom_curated	8206	0.0702424	116824
+GSE263468	fraction=unsorted&chemistry=10x	custom_curated	team	custom curated	class_not_shared	11	9.41587e-05	116824
+GSE263468	fraction=unsorted&chemistry=10x	custom_curated	team	custom curated	compared	107980	0.924296	116824
+GSE263468	fraction=unsorted&chemistry=10x	custom_curated	team	custom curated	outside_vocabulary_custom_curated	627	0.00536705	116824
+GSE263468	fraction=unsorted&chemistry=10x	custom_mmc	team	custom MapMyCells (per cell)	absent_from_custom_mmc	8206	0.0702424	116824
+GSE263468	fraction=unsorted&chemistry=10x	custom_mmc	team	custom MapMyCells (per cell)	class_not_shared	144	0.00123262	116824
+GSE263468	fraction=unsorted&chemistry=10x	custom_mmc	team	custom MapMyCells (per cell)	compared	108474	0.928525	116824
+GSE263468	fraction=unsorted&chemistry=10x	fable	team	fable5.1 curated	absent_from_fable	8959	0.076688	116824
+GSE263468	fraction=unsorted&chemistry=10x	fable	team	fable5.1 curated	class_not_shared	250	0.00213997	116824
+GSE263468	fraction=unsorted&chemistry=10x	fable	team	fable5.1 curated	compared	106785	0.914067	116824
+GSE263468	fraction=unsorted&chemistry=10x	fable	team	fable5.1 curated	outside_vocabulary_fable	830	0.0071047	116824
+GSE263468	fraction=unsorted&chemistry=10x	clawbio	team	clawbio curated	absent_from_clawbio	8197	0.0701654	116824
+GSE263468	fraction=unsorted&chemistry=10x	clawbio	team	clawbio curated	compared	108627	0.929835	116824
+GSE263468	fraction=unsorted&chemistry=10x	mapped	best_available	best available (teams first, ours for the rest)	class_not_shared	28	0.000239677	116824
+GSE263468	fraction=unsorted&chemistry=10x	mapped	best_available	best available (teams first, ours for the rest)	compared	116796	0.99976	116824
+GSE263468	fraction=unsorted&chemistry=10x	azimuth	ours	Azimuth (ours, no metadata)	class_not_shared	253	0.00216565	116824
+GSE263468	fraction=unsorted&chemistry=10x	azimuth	ours	Azimuth (ours, no metadata)	compared	85094	0.728395	116824
+GSE263468	fraction=unsorted&chemistry=10x	azimuth	ours	Azimuth (ours, no metadata)	outside_vocabulary_azimuth	31477	0.269439	116824
+GSE263468	fraction=unsorted&chemistry=10x	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	class_not_shared	166	0.00142094	116824
+GSE263468	fraction=unsorted&chemistry=10x	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	compared	116658	0.998579	116824
+GSE263468	fraction=unsorted&chemistry=dropseq	custom_curated	team	custom curated	absent_from_custom_curated	1421	0.0294508	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	custom_curated	team	custom curated	class_not_shared	3	6.21762e-05	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	custom_curated	team	custom curated	compared	44278	0.917679	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	custom_curated	team	custom curated	outside_vocabulary_custom_curated	2548	0.0528083	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	custom_mmc	team	custom MapMyCells (per cell)	absent_from_custom_mmc	1421	0.0294508	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	custom_mmc	team	custom MapMyCells (per cell)	class_not_shared	80	0.00165803	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	custom_mmc	team	custom MapMyCells (per cell)	compared	46749	0.968891	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	fable	team	fable5.1 curated	absent_from_fable	3416	0.0707979	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	fable	team	fable5.1 curated	class_not_shared	31	0.000642487	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	fable	team	fable5.1 curated	compared	42355	0.877824	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	fable	team	fable5.1 curated	outside_vocabulary_fable	2448	0.0507358	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	clawbio	team	clawbio curated	absent_from_clawbio	1728	0.0358135	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	clawbio	team	clawbio curated	compared	46522	0.964187	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	mapped	best_available	best available (teams first, ours for the rest)	class_not_shared	5	0.000103627	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	mapped	best_available	best available (teams first, ours for the rest)	compared	48245	0.999896	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	azimuth	ours	Azimuth (ours, no metadata)	class_not_shared	70	0.00145078	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	azimuth	ours	Azimuth (ours, no metadata)	compared	32057	0.664394	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	azimuth	ours	Azimuth (ours, no metadata)	outside_vocabulary_azimuth	16123	0.334155	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	class_not_shared	83	0.00172021	48250
+GSE263468	fraction=unsorted&chemistry=dropseq	f2_mmc	ours	F2 MapMyCells (ours, no metadata)	compared	48167	0.99828	48250
+GSE284141	all	custom_curated	team	custom curated	absent_from_authors	76599	0.429352	178406
+GSE284141	all	custom_curated	team	custom curated	absent_from_both	12158	0.0681479	178406
+GSE284141	all	custom_curated	team	custom curated	absent_from_custom_curated	13967	0.0782877	178406
+GSE284141	all	custom_curated	team	custom curated	class_not_shared	3	1.68156e-05	178406
+GSE284141	all	custom_curated	team	custom curated	compared	72956	0.408932	178406
+GSE284141	all	custom_curated	team	custom curated	outside_vocabulary_custom_curated	2723	0.0152629	178406
+GSE284141	all	custom_mmc	team	custom MapMyCells (per cell)	absent_from_authors	76599	0.429352	178406
+GSE284141	all	custom_mmc	team	custom MapMyCells (per cell)	absent_from_both	12158	0.0681479	178406
+GSE284141	all	custom_mmc	team	custom MapMyCells (per cell)	absent_from_custom_mmc	13967	0.0782877	178406
+GSE284141	all	custom_mmc	team	custom MapMyCells (per cell)	class_not_shared	331	0.00185532	178406
+GSE284141	all	custom_mmc	team	custom MapMyCells (per cell)	compared	75351	0.422357	178406
+GSE284141	all	fable	team	fable5.1 curated	absent_from_authors	64206	0.359887	178406
+GSE284141	all	fable	team	fable5.1 curated	absent_from_both	24551	0.137613	178406
+GSE284141	all	fable	team	fable5.1 curated	absent_from_fable	6612	0.0370615	178406
+GSE284141	all	fable	team	fable5.1 curated	class_not_shared	329	0.00184411	178406
+GSE284141	all	fable	team	fable5.1 curated	compared	76956	0.431353	178406
+GSE284141	all	fable	team	fable5.1 curated	outside_vocabulary_fable	5752	0.0322411	178406
+GSE284141	all	clawbio	team	clawbio curated	absent_from_authors	61893	0.346922	178406
+GSE284141	all	clawbio	team	clawbio curated	absent_from_both	26864	0.150578	178406
+GSE284141	all	clawbio	team	clawbio curated	absent_from_clawbio	11717	0.065676	178406
+GSE284141	all	clawbio	team	clawbio curated	compared	77932	0.436824	178406
+GSE284141	all	mapped	best_available	best available (teams first, ours for the rest)	absent_from_authors	83759	0.469485	178406
+GSE284141	all	mapped	best_available	best available (teams first, ours for the rest)	absent_from_both	4998	0.0280148	178406
+GSE284141	all	mapped	best_available	best available (teams first, ours for the rest)	absent_from_mapped	2479	0.0138953	178406
+GSE284141	all	mapped	best_available	best available (teams first, ours for the rest)	class_not_shared	34	0.000190577	178406
+GSE284141	all	mapped	best_available	best available (teams first, ours for the rest)	compared	87136	0.488414	178406
+GSE284141	all	azimuth	ours	Azimuth (ours, no metadata)	absent_from_authors	88757	0.4975	178406
+GSE284141	all	azimuth	ours	Azimuth (ours, no metadata)	class_not_shared	191	0.00107059	178406
+GSE284141	all	azimuth	ours	Azimuth (ours, no metadata)	compared	57747	0.323683	178406
+GSE284141	all	azimuth	ours	Azimuth (ours, no metadata)	outside_vocabulary_azimuth	31711	0.177746	178406
+GSE303823	all	custom_curated	team	custom curated	absent_from_custom_curated	540	0.00617355	87470
+GSE303823	all	custom_curated	team	custom curated	class_not_shared	821	0.00938608	87470
+GSE303823	all	custom_curated	team	custom curated	compared	72816	0.832468	87470
+GSE303823	all	custom_curated	team	custom curated	outside_vocabulary_custom_curated	13293	0.151972	87470
+GSE303823	all	custom_mmc	team	custom MapMyCells (per cell)	absent_from_custom_mmc	540	0.00617355	87470
+GSE303823	all	custom_mmc	team	custom MapMyCells (per cell)	class_not_shared	1817	0.0207728	87470
+GSE303823	all	custom_mmc	team	custom MapMyCells (per cell)	compared	85113	0.973054	87470
+GSE303823	all	fable	team	fable5.1 curated	absent_from_fable	5083	0.0581114	87470
+GSE303823	all	fable	team	fable5.1 curated	class_not_shared	618	0.00706528	87470
+GSE303823	all	fable	team	fable5.1 curated	compared	76623	0.875992	87470
+GSE303823	all	fable	team	fable5.1 curated	outside_vocabulary_fable	5146	0.0588316	87470
+GSE303823	all	clawbio	team	clawbio curated	absent_from_clawbio	33302	0.380725	87470
+GSE303823	all	clawbio	team	clawbio curated	class_not_shared	287	0.00328112	87470
+GSE303823	all	clawbio	team	clawbio curated	compared	53881	0.615994	87470
+GSE303823	all	mapped	best_available	best available (teams first, ours for the rest)	absent_from_mapped	33	0.000377272	87470
+GSE303823	all	mapped	best_available	best available (teams first, ours for the rest)	class_not_shared	839	0.00959186	87470
+GSE303823	all	mapped	best_available	best available (teams first, ours for the rest)	compared	86598	0.990031	87470
+GSE303823	all	azimuth	ours	Azimuth (ours, no metadata)	class_not_shared	542	0.00619641	87470
+GSE303823	all	azimuth	ours	Azimuth (ours, no metadata)	compared	72595	0.829942	87470
+GSE303823	all	azimuth	ours	Azimuth (ours, no metadata)	outside_vocabulary_azimuth	14333	0.163862	87470
+GSE327289	all	custom_curated	team	custom curated	absent_from_custom_curated	307	0.00823829	37265
+GSE327289	all	custom_curated	team	custom curated	class_not_shared	7433	0.199463	37265
+GSE327289	all	custom_curated	team	custom curated	compared	26095	0.700255	37265
+GSE327289	all	custom_curated	team	custom curated	outside_vocabulary_authors	2391	0.0641621	37265
+GSE327289	all	custom_curated	team	custom curated	outside_vocabulary_custom_curated	1029	0.027613	37265
+GSE327289	all	custom_curated	team	custom curated	unlabelled_by_both	10	0.000268348	37265
+GSE327289	all	custom_mmc	team	custom MapMyCells (per cell)	absent_from_custom_mmc	307	0.00823829	37265
+GSE327289	all	custom_mmc	team	custom MapMyCells (per cell)	class_not_shared	1427	0.0382933	37265
+GSE327289	all	custom_mmc	team	custom MapMyCells (per cell)	compared	33130	0.889038	37265
+GSE327289	all	custom_mmc	team	custom MapMyCells (per cell)	outside_vocabulary_authors	2401	0.0644304	37265
+GSE327289	all	fable	team	fable5.1 curated	absent_from_fable	2020	0.0542064	37265
+GSE327289	all	fable	team	fable5.1 curated	class_not_shared	4623	0.124057	37265
+GSE327289	all	fable	team	fable5.1 curated	compared	27373	0.73455	37265
+GSE327289	all	fable	team	fable5.1 curated	outside_vocabulary_authors	1253	0.033624	37265
+GSE327289	all	fable	team	fable5.1 curated	outside_vocabulary_fable	1198	0.0321481	37265
+GSE327289	all	fable	team	fable5.1 curated	unlabelled_by_both	798	0.0214142	37265
+GSE327289	all	clawbio	team	clawbio curated	absent_from_clawbio	20110	0.539648	37265
+GSE327289	all	clawbio	team	clawbio curated	class_not_shared	384	0.0103046	37265
+GSE327289	all	clawbio	team	clawbio curated	compared	15307	0.410761	37265
+GSE327289	all	clawbio	team	clawbio curated	outside_vocabulary_authors	1464	0.0392862	37265
+GSE327289	all	mapped	best_available	best available (teams first, ours for the rest)	absent_from_mapped	81	0.00217362	37265
+GSE327289	all	mapped	best_available	best available (teams first, ours for the rest)	class_not_shared	7595	0.203811	37265
+GSE327289	all	mapped	best_available	best available (teams first, ours for the rest)	compared	27117	0.72768	37265
+GSE327289	all	mapped	best_available	best available (teams first, ours for the rest)	outside_vocabulary_authors	2472	0.0663357	37265
