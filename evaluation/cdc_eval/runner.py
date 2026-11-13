@@ -81,6 +81,8 @@ def _source_from_record(record: dict) -> Source:
 def _launch_record(variant: Variant, launched: Launch | None) -> dict:
     return {
         "session_id": launched.session_id if launched else None,
+        # Kept apart from the outcome's note so that re-grading does not lose it.
+        "stopped": launched.note if launched else "",
         "cluster_dir": launched.cluster_dir if launched else None,
         "max_turns": variant.max_turns,
         "timeout": variant.timeout,
@@ -207,7 +209,7 @@ def run_suite(suite_dir: Path, out_dir: Path | None = None, job_id: str | None =
         else:
             outcome = _grade(case, list(variant.graders), source, trial)
         ok = ok and outcome.status != ERROR
-        # A finished trial carries a note only when it scored nothing, which exit status 0 would hide.
+        # A finished trial's note (it scored nothing, or the agent stopped early) would be hidden by exit status 0.
         if outcome.note and outcome.status != SKIPPED:
             print(f"{case.id}/{variant.id}/{repeat:02d}: {outcome.note}", file=sys.stderr)
         write_json(trial_dir / "trial.json", _trial_record(suite.dir, variant, trial, source, outcome, launched))
@@ -258,7 +260,13 @@ def score_trial(trial_dir: Path) -> bool:
         dir=trial_dir,
         rubric=Path(record["rubric"]) if record.get("rubric") else None,
     )
-    outcome = _grade(case, record["graders"], _source_from_record(record["source"]), trial)
+    source = _source_from_record(record["source"])
+    if source.type == "agent_run":
+        # The trial directory may have moved since the agent ran in it.
+        source = replace(source, path=trial_dir / "run")
+    outcome = _grade(case, record["graders"], source, trial)
+    note = "; ".join(n for n in (record.get("stopped", ""), outcome.note) if n)
+    outcome = replace(outcome, note=note)
     if outcome.status == ERROR:
         print(f"{trial_dir}: {outcome.note}", file=sys.stderr)
     write_json(trial_dir / "trial.json", {**record, **outcome.record()})

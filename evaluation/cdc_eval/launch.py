@@ -9,6 +9,7 @@ cluster is refused.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import shutil
@@ -29,6 +30,8 @@ REGISTER_TIMEOUT_S = 60
 # Time a stopped agent gets to write out its session log before it is killed.
 GRACE_S = 10
 HIDDEN = ("graders", "reference")
+# Without these the sandbox, and with it the hiding of answers from Bash, can be switched off or skipped.
+SANDBOX_REQUIRED = {"enabled": True, "failIfUnavailable": True, "allowUnsandboxedCommands": False}
 
 
 @dataclass(frozen=True)
@@ -72,7 +75,7 @@ def prepare(suite: Suite, job_id: str) -> None:
         raise HarnessError(f"{_claude()} not found; install Claude Code or set CDC_EVAL_CLAUDE")
     # A malformed settings file fails here rather than in the middle of the job.
     for variant in variants:
-        settings_rules(_own_settings(variant), suite, Path("/"))
+        settings_rules(_own_settings(variant), suite, Path("/"), None)
     if not any(v.analysis_dir for v in variants):
         return
     # The job id becomes part of each trial's cluster directory.
@@ -108,15 +111,35 @@ def _extend(settings: dict, keys: tuple[str, ...], items: list[str], where: Path
     values.extend(item for item in items if item not in values)
 
 
-def settings_rules(settings: dict, suite: Suite, run_dir: Path) -> dict:
+def _require_sandbox(settings: dict, helper: Path | None, where: Path) -> None:
+    sandbox = settings.setdefault("sandbox", {})
+    if not isinstance(sandbox, dict):
+        raise HarnessError(f"settings for {where}: sandbox must be an object")
+    contrary = sorted(key for key, value in SANDBOX_REQUIRED.items() if sandbox.get(key, value) != value)
+    if contrary:
+        raise HarnessError(
+            f"settings for {where}: agent trials need the sandbox to hide the answers; drop {', '.join(contrary)}"
+        )
+    sandbox.update(SANDBOX_REQUIRED)
+    if helper is not None:
+        # The helper needs ~/.ssh, so it alone runs outside the sandbox; the pattern matches only the bare path.
+        _extend(settings, ("sandbox", "excludedCommands"), [f"{helper} *"], where)
+
+
+def settings_rules(settings: dict, suite: Suite, run_dir: Path, helper: Path | None) -> dict:
     """The variant's settings with every case's graders and reference hidden and the run directory writable.
 
     Permission rules cover the Read and Edit tools; the sandbox entries cover what Bash commands reach.
     """
     hidden = [case.dir.resolve() / name for case in suite.cases for name in HIDDEN]
+    # Plugin versions that keep guard registrations beside the session would let the agent widen its own.
+    guard_state = run_dir / ".nemo"
+    _require_sandbox(settings, helper, run_dir)
     # An absolute path in a permission rule starts with '//'.
-    _extend(settings, ("permissions", "deny"), [f"Read(/{path}/**)" for path in hidden], run_dir)
+    deny = [f"Read(/{path}/**)" for path in hidden] + [f"Edit(/{guard_state}/**)"]
+    _extend(settings, ("permissions", "deny"), deny, run_dir)
     _extend(settings, ("sandbox", "filesystem", "denyRead"), [str(path) for path in hidden], run_dir)
+    _extend(settings, ("sandbox", "filesystem", "denyWrite"), [str(guard_state)], run_dir)
     _extend(settings, ("permissions", "allow"), [f"Edit(/{run_dir}/**)"], run_dir)
     _extend(settings, ("sandbox", "filesystem", "allowWrite"), [str(run_dir)], run_dir)
     return settings
@@ -161,13 +184,19 @@ def _command(variant: Variant, session_id: str, settings_file: Path) -> list[str
     return command
 
 
+def _signal_group(process: subprocess.Popen, signum: int) -> None:
+    # A group left with only the unreaped leader raises EPERM on macOS and ESRCH once it is gone.
+    with contextlib.suppress(ProcessLookupError, PermissionError):
+        os.killpg(process.pid, signum)
+
+
 def _stop(process: subprocess.Popen) -> None:
     # The agent's own tool processes share its session, so the whole group is stopped.
-    os.killpg(process.pid, signal.SIGTERM)
+    _signal_group(process, signal.SIGTERM)
     try:
         process.wait(GRACE_S)
     except subprocess.TimeoutExpired:
-        os.killpg(process.pid, signal.SIGKILL)
+        _signal_group(process, signal.SIGKILL)
         process.wait()
 
 
@@ -188,6 +217,12 @@ def _run_claude(variant: Variant, command: list[str], prompt: str, run_dir: Path
         except subprocess.TimeoutExpired:
             _stop(process)
             return f"agent timed out after {variant.timeout:g} s"
+        except BaseException:
+            # An interrupted harness must not leave an agent writing on the cluster unattended.
+            _stop(process)
+            raise
+    # Background commands the agent started outlive it unless its group is stopped.
+    _signal_group(process, signal.SIGKILL)
     return f"claude exited with status {process.returncode}" if process.returncode else ""
 
 
@@ -214,14 +249,19 @@ def launch(suite: Suite, case: Case, variant: Variant, trial: Trial, job_id: str
     started = Launch(session_id, cluster_dir, prompt, run_dir)
 
     settings_file = trial.dir / "settings.json"
-    settings = settings_rules(_own_settings(variant), suite, run_dir)
+    helper = nemo_helper(suite) if cluster_dir else None
+    settings = settings_rules(_own_settings(variant), suite, run_dir, helper)
     settings_file.write_text(json.dumps(settings, indent=2) + "\n")
     if cluster_dir:
         refused = _register(suite, cluster_dir, session_id, run_dir)
         if refused:
             return replace(started, error=refused)
     command = _command(variant, session_id, settings_file.resolve())
-    note = _run_claude(variant, command, prompt, run_dir, trial.dir / "claude-output.txt")
-    if not _copy_log(session_id, run_dir):
+    try:
+        note = _run_claude(variant, command, prompt, run_dir, trial.dir / "claude-output.txt")
+        copied = _copy_log(session_id, run_dir)
+    except OSError as error:
+        return replace(started, error=f"launching {command[0]} failed: {error}")
+    if not copied:
         return replace(started, note=note, error=f"claude left no session log {session_id}")
     return replace(started, note=note)

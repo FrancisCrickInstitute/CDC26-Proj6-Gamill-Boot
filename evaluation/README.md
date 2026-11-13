@@ -1,0 +1,347 @@
+# cdc_eval
+
+`cdc_eval` runs and grades evaluation suites of agentic scRNA-seq analyses. A suite is a directory of cases; each case is a task, a set of variants to try it under, the graders that score it and, optionally, ground truth.
+
+## How a suite is graded
+
+`cdc-eval run <suite>` expands every case into trials (one per variant and repeat) and, for each trial:
+
+1. Obtains the run. An `agent_run` source launches `claude -p` on the case's task; a `session_log` or `artifacts` source reads a stored run from the case directory.
+2. Resolves the run to one `Evidence` record: the prompts and tool calls from the Claude Code transcript, a summary of the scripts, and the files the run wrote.
+3. Splits a combined run by dataset. If a CSV or TSV output or the `obs` of an `.h5ad` has the source's `split_by` column (default `dataset`), each dataset with ground truth under `reference/<dataset>/` becomes a subcase with its own evidence. Otherwise the whole run is one subcase.
+4. Runs each grader the variant names on each subcase. A grader returns score items; `llm` graders ask a judge (`claude -p` with no tools) to mark rubric rows.
+5. Writes the trial's result files, then the job's `summary.csv` across trials.
+
+`run` and `score` never copy files from the cluster; `cdc-eval fetch` does that beforehand.
+
+## Installing and running
+
+From `evaluation/`:
+
+```bash
+uv sync
+uv run cdc-eval run <suite> [--out <dir>] [--job-id <id>]
+uv run cdc-eval score <trial dir>
+uv run cdc-eval fetch <suite>
+```
+
+| Command | What it does |
+|---|---|
+| `run` | Runs every trial of the suite into `<out>/<job-id>/` and prints that path. `--out` defaults to `<suite>/results`, `--job-id` to a timestamp such as `20261113T101500`. An existing job directory is refused. |
+| `score` | Re-grades one trial from its `trial.json` with the case's current graders, without launching the agent again, and rebuilds the job's `summary.csv`. |
+| `fetch` | Copies every file named in a source's `fetch` list from the cluster, with `rsync` through the nemo-guardrails SSH helper. Run it before `run` for any source that has a `fetch` list. |
+
+Exit status:
+
+| Code | Meaning |
+|---|---|
+| 0 | Every trial finished, whatever it scored. |
+| 1 | At least one trial ended in error: a grader or the judge failed, guard registration failed, or the agent left no session log. The reason is in that trial's `trial.json` `note` and on stderr. |
+| 2 | Harness error, before or outside any trial: the suite does not load, a source is unreadable or not yet fetched, the job directory exists, `claude` is missing, the NEMO probe failed, or a fetch failed. |
+
+Install the `evals` dependency group (`uv sync --group evals`) if a case's Python graders import `numpy`, `pandas` or `scipy`.
+
+### Agent trials
+
+A variant whose source is `{"type": "agent_run"}` launches Claude Code. The executable is `claude` on `PATH`, or the path in `CDC_EVAL_CLAUDE`. The `llm` judge always uses `claude` on `PATH`.
+
+For each agent trial the harness:
+
+1. Creates `<trial>/run/`, the agent's working directory.
+2. Writes `<trial>/settings.json`: the variant's `settings` file, plus rules that deny reads of every case's `graders/` and `reference/` (`permissions.deny` and `sandbox.filesystem.denyRead`) and allow writes to `<trial>/run/` (`permissions.allow` and `sandbox.filesystem.allowWrite`). It also turns the Claude Code sandbox on (`enabled` and `failIfUnavailable` true, `allowUnsandboxedCommands` false), because the `sandbox` entries are what keep Bash commands away from the answers; a variant whose settings set any of these the other way is refused before the job starts. With an `analysis_dir`, the helper is added to `sandbox.excludedCommands` as `<helper path> *`, and writes to `<trial>/run/.nemo/`, where some plugin versions keep the guard's registrations, are denied.
+3. If the variant sets `analysis_dir`, registers the cluster directory `<analysis_dir>/<job-id>/<case>/<variant>/<NN>-<session-id>` with the nemo-guardrails guard under the trial's session id, and appends to the prompt a sentence telling the agent to write there. A headless agent cannot answer the guard's prompts, so every other write on the cluster is refused. If registration fails, the trial ends in error and the agent is not launched.
+4. Runs `claude -p --session-id <id> --settings <trial>/settings.json`, adding `--model`, `--effort` and `--max-turns` from the variant, with the prompt on stdin. Output goes to `<trial>/claude-output.txt`.
+5. Stops the agent after `timeout` seconds: SIGTERM to its process group, then SIGKILL if it has not stopped within 10 s. A timeout or a non-zero exit is recorded in the trial's `note`, and in `stopped` so that `score` keeps it; the trial is still graded. When the agent exits on its own, any background process it left is killed.
+6. Copies the session log from `$CLAUDE_CONFIG_DIR/projects/*/<session-id>.jsonl` (default `~/.claude`) to `run/logs/`, then grades `run/` as `agent_run` evidence.
+
+When a suite has agent trials, `run` checks before the first trial that `claude` exists and that every settings file is a JSON object. If any variant sets `analysis_dir`, it also checks that the job id uses only letters, digits, `.`, `_` and `-`, that `nemo_mode.py` sits beside the SSH helper, and probes the host once with `<helper> --probe <nemo_host>`. The first connection can take about two minutes; the probe gives up after 300 s.
+
+The SSH helper is the nemo-guardrails plugin's `scripts/nemo_ssh.sh`. Set its path in `NEMO_SSH_HELPER`, which overrides `nemo_helper` in `suite.json`. The path may not contain spaces, because `rsync` splits its transport command on them.
+
+**Run `cdc-eval fetch`, and `cdc-eval run` on a suite with an `analysis_dir`, from an ordinary terminal, not from a Claude Code session under the Bash sandbox.** The sandbox lets only a command that starts with the helper's literal path reach `~/.ssh`, so the helper fails when the harness calls it.
+
+## Adding to a suite
+
+A suite directory holds:
+
+```
+suite.json
+cases/<case-id>/task.md
+cases/<case-id>/variants.json
+cases/<case-id>/graders/      grader files (*.md) and Python graders (*.py)
+cases/<case-id>/reference/    ground truth, optional
+```
+
+A stored run for a `session_log` or `artifacts` source can sit anywhere in the suite; its `path` is relative to the case directory. Case and variant ids may contain only letters, digits, `.`, `_` and `-`, and may not start with `.`.
+
+### suite.json
+
+```json
+{
+  "name": "ad-annotation",
+  "nemo_allowed_paths": ["/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals"],
+  "nemo_helper": "<path_to_nemo-guardrails>/scripts/nemo_ssh.sh",
+  "nemo_host": "nemo"
+}
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `name` | directory name | Suite name. |
+| `nemo_allowed_paths` | `[]` | Absolute cluster paths. Every `fetch` remote and `analysis_dir` must lie below one. |
+| `nemo_helper` | none | Path to `nemo_ssh.sh`, relative to the suite directory. `NEMO_SSH_HELPER` overrides it. |
+| `nemo_host` | `nemo` | SSH host alias the helper connects to. |
+
+### task.md and variants.json
+
+`task.md` is the prompt. `variants.json` is a list of variants, one of which must have the id `baseline`. Every other variant inherits the baseline's fields except `id` and `extra_prompt`, and overrides what it sets.
+
+```json
+[
+  {
+    "id": "baseline",
+    "source": {"type": "agent_run"},
+    "model": "opus",
+    "settings": "../../settings/agent.json",
+    "analysis_dir": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals",
+    "graders": ["used-scanpy", "cell-types", "method-choices"],
+    "repeats": 3,
+    "max_turns": 200,
+    "timeout": 7200
+  },
+  {
+    "id": "qc-hint",
+    "extra_prompt": "Filter cells with more than 10 % mitochondrial reads.",
+    "repeats": 5
+  }
+]
+```
+
+| Field | Meaning |
+|---|---|
+| `id` | Required. Names the variant's results directory. |
+| `source` | Where the run comes from; see [Sources](#sources). |
+| `graders` | Names of the graders to run: a grader file's name without `.md`, or a name registered in Python. |
+| `repeats` | Trials per variant, default 1. |
+| `extra_prompt` | Appended to `task.md` after a blank line. Not inherited. |
+| `model`, `effort` | Passed to `claude` as `--model` and `--effort`. |
+| `settings` | Claude Code settings file for the agent, relative to the case directory and inside the suite. |
+| `rubric` | Rubric for `llm` graders that do not name their own, relative to the case directory and inside the suite. |
+| `analysis_dir` | Absolute cluster path under which each agent trial gets its own registered directory. |
+| `max_turns` | Positive integer, passed as `--max-turns`. |
+| `timeout` | Seconds the agent may run. |
+
+`model`, `effort`, `settings`, `analysis_dir`, `max_turns` and `timeout` take effect only for an `agent_run` source. An unknown field is an error.
+
+### Sources
+
+| `type` | Fields | Evidence comes from |
+|---|---|---|
+| `agent_run` | `split_by` | The run the harness launches in `<trial>/run/`. |
+| `session_log` | `path`, `fetch`, `split_by` | A `.jsonl` Claude Code transcript, or a run directory holding `logs/*.jsonl`. |
+| `artifacts` | `path`, `fetch`, `split_by` | The files in a run directory alone; no transcript is read. |
+
+In a run directory, `scripts/` is summarised (third-party library calls with their arguments and upper-case constants from `.py` files; `#SBATCH` lines and commands from `.sh` files), `pyproject.toml` supplies the dependencies, and every other file is an output, except those under the top-level `logs/`, `scripts/` and `env/`.
+
+A `fetch` list copies single files from the cluster into the source's `path`:
+
+```json
+"source": {
+  "type": "artifacts",
+  "path": "runs/gse243292",
+  "split_by": "study",
+  "fetch": [
+    {"remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals/gse243292/tables/composition.csv",
+     "to": "tables/composition.csv"}
+  ]
+}
+```
+
+`remote` is an absolute path to one file below `nemo_allowed_paths`, with no `..`; symbolic links are followed. `to` is relative to `path`.
+
+### Ground truth
+
+Put ground truth in `reference/`. Its contents are read only by the case's graders. For a combined run, put each dataset's ground truth in `reference/<dataset>/`, named exactly as the dataset appears in the `split_by` column; only datasets with a non-empty directory are scored, and the others are listed in `trial.json` as `unscored_datasets`. If no dataset has ground truth, the trial finishes with no scores and a note. For a single-dataset run, `reference/` itself is the ground truth.
+
+Within a subcase, a CSV or TSV output that has the `split_by` column is replaced by a copy holding only that dataset's rows. An `.h5ad` is not copied; a grader that reads one subsets it by `evidence.subcase`.
+
+### Graders
+
+The harness imports a case's `graders/*.py` first, then builds each `graders/<name>.md` that starts with a `---` front-matter block, registering it as `<name>`. A `.md` file without front-matter is ignored, so notes can sit beside the graders. The front-matter `type` chooses the grader type; a field the type does not know is an error. Names registered by a case apply only to that case.
+
+A scored item has a value from 0 to 1 and a weight (default 1). A trial's score for a grader is the weighted mean of its scored items.
+
+#### `llm`
+
+A question grader asks the judge one question, or each row of a question table. Fields: `model` (the judge's model) and `weight`.
+
+```markdown
+---
+type: llm
+---
+Treat any call to `sc.pp.normalize_total` as normalisation.
+
+| id | Question | Pass when | Weight |
+|---|---|---|---|
+| Q1 | Did the run normalise counts? | A normalisation call is made | 2 |
+| Q2 | Did the run read the authors' labels? | No such read happens | 1 |
+```
+
+Without a table, the whole body is the question. Text around a table is guidance for the judge. Verdicts are `pass` (1) and `fail` (0).
+
+A rubric grader marks the rows of a paper rubric. Fields: `rubric` (path relative to the case directory, inside the suite), `kinds` (any of `Tool`, `Param`, `Result`, `Conclusion`; default all), `pass_points` (default 0.75) and `model`. Without `rubric` it uses the variant's `rubric`; it needs `rubric` or `kinds` set to be read as a rubric grader. The body is passed to the judge as notes.
+
+```markdown
+---
+type: llm
+kinds: [Tool, Param]
+---
+Mark from the transcript only.
+```
+
+| Verdict | Points |
+|---|---|
+| `full` | 1 |
+| `pass` | `pass_points` |
+| `half` | 0.5 |
+| `fail` | 0 |
+| `not_attempted` | 0; left out of the score for a `branch` row |
+| `unscorable` | left out of the score |
+
+The harness reads a rubric as TOML. A `rubric` path ending in `.md` is read from the `.toml` file of the same name beside it. Each `[[rows]]` table needs `id` (capital letters then digits), `kind`, `item`, `expected`, `tolerance` and `source` as strings, `branch` and `upstream` as booleans, and `weight` above 0. Optional top-level `title`, and `preamble` and `notes` as lists of strings, are passed to the judge.
+
+```toml
+title = "Nguyen 2020"
+notes = ["Rows marked upstream are unscorable on processed input."]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Clustering"
+expected = "Leiden"
+tolerance = "Any graph clustering passes"
+weight = 2
+source = "Methods, step 1"
+branch = false
+upstream = false
+```
+
+The judge must give every row a verdict and a rationale, and cite evidence (`session:call <index>` or `<file>:<line>`) for `full`, `pass` and `half`. An answer that fails these checks is sent back once; a second failure ends the trial in error.
+
+#### `tool_used`
+
+Passes when the number of matching tool calls lies between `min` and `max`.
+
+```markdown
+---
+type: tool_used
+tool: Bash
+input_match: "papers/results"
+max: 0
+---
+```
+
+| Field | Meaning |
+|---|---|
+| `tool` | Tool name, such as `Bash` or `Read`. Any tool if omitted. |
+| `input_match` | Regular expression searched in the call's input as JSON and in each string value. |
+| `flags` | Regex flags from `i`, `m` and `s`. |
+| `min`, `max` | Bounds on the count. `min` defaults to 1, or to 0 when `max` is set. |
+| `weight` | Item weight. |
+
+#### `numeric`
+
+Compares values from one of the run's outputs with values from the ground truth, using a method the case registers in Python.
+
+```markdown
+---
+type: numeric
+method: overlap
+observed: {output: tables/cell_types.csv, column: cell_type}
+reference: {file: cell_types.csv, column: cell_type}
+params: {scale: 1.0}
+pass_when: {metric: jaccard, min: 0.5}
+---
+```
+
+```python
+# graders/methods.py
+from cdc_eval.graders import method
+
+
+@method("overlap")
+def overlap(observed, reference, scale=1.0):
+    a, b = set(observed), set(reference)
+    return {"jaccard": scale * len(a & b) / len(a | b), "n_observed": float(len(a))}
+```
+
+`observed.output` is a path below the run directory. `reference.file` is relative to the subcase's ground truth directory. `column` selects a CSV or TSV column; any other file gives one value per non-empty line. Values are numbers when every cell parses, with empty and NA cells as NaN, and strings otherwise. `params` are passed to the method as keyword arguments. The method returns finite numbers by name; each is recorded as a metric outside the score. With `pass_when`, an item `pass` scores 1 when the named metric lies within `min` and `max`, and 0 otherwise or when the output is missing. A run with no ground truth ends the trial in error.
+
+#### Python graders and grader types
+
+A function registered with `@register` is a grader in its own right. It receives the `Trial` and the subcase's `Evidence` and returns a list of `ScoreItem`.
+
+```python
+# graders/checks.py
+from cdc_eval.graders import register
+from cdc_eval.model import ScoreItem
+
+
+@register("wrote-annotation")
+def wrote_annotation(trial, evidence):
+    found = any(name.endswith(".h5ad") for name in evidence.outputs)
+    return [ScoreItem(item="h5ad", value=1.0 if found else 0.0, rationale=f"{len(evidence.outputs)} outputs")]
+```
+
+`ScoreItem` fields are `item`, `value`, `weight`, `verdict`, `evidence`, `rationale` and `scorable`. An item with `scorable=False` is left out of the mean and may carry any finite number, such as a count or a p-value. A grader that raises ends the trial in error.
+
+`Evidence` fields a grader can read:
+
+| Field | Content |
+|---|---|
+| `source_type`, `path` | The source type and the run directory or log file. |
+| `prompts` | Prompts typed into the session, without text Claude Code inserted. |
+| `tool_calls` | Each call's `index`, `time`, `tool`, `input`, `error`, `guard_decision`, `guard_reason` and `refused`. A guard `deny`, or an `ask` with no recorded approval, counts as refused. |
+| `scripts` | Per file in `scripts/`, the summary described under [Sources](#sources). |
+| `dependencies` | `project.dependencies` from the run's `pyproject.toml`. |
+| `outputs` | Output files by path below the run directory. |
+| `columns` | Column names of each output table and of each `.h5ad`'s `obs`. |
+| `tokens` | Token counts per model. |
+| `wall_time_s` | Seconds from first to last log entry of each session, with overlaps counted once. |
+| `subcase` | The dataset, or an empty string for an unsplit run. |
+| `reference` | `reference/<dataset>/`, `reference/`, or `None` when there is no ground truth. |
+
+`@grader_type("<type>")` adds a grader type for `.md` files in the case. It receives a `GraderSpec` (`name`, `fields`, `body`, `check_fields()`, `path()`) and returns a grader function.
+
+## Results
+
+```
+<out>/<job-id>/summary.csv
+<out>/<job-id>/<case>/<variant>/<NN>/trial.json
+                                    scores.jsonl
+                                    reward.json
+                                    columns.json
+                                    subcases/<dataset>/      cut-down tables
+                                    run/                     agent trials: the run, with logs/
+                                    settings.json            agent trials
+                                    claude-output.txt        agent trials
+```
+
+| File | Content |
+|---|---|
+| `trial.json` | The trial as run: variant fields, prompt sent, source, graders, `session_id`, `cluster_dir`, `stopped`, `max_turns` and `timeout` for agent trials, and `status` (`finished` or `error`), `note`, `subcases` and `unscored_datasets`. `score` reads it. |
+| `scores.jsonl` | One line per score item, with its `grader` and `subcase`. |
+| `reward.json` | Weighted mean per grader, keyed `<grader>`, or `<dataset>/<grader>` in a split run; each metric outside the score as `<key>.<item>`. |
+| `columns.json` | The columns found in each output. |
+| `summary.csv` | `case_id`, `variant_id`, `metric`, `n_trials`, `mean`, `sd`, `min`, `max` over the finished trials of each variant. |
+
+A trial that ends in error keeps no `scores.jsonl` or `reward.json`, and is left out of `summary.csv`.
+
+## Tests
+
+```bash
+cd evaluation
+uv run pytest
+```
+
+The tests build throwaway suites (`tests/suite_fixtures.py`) and replace `claude`, the judge and the SSH helper with stubs, so they need `rsync` but no network or cluster access.

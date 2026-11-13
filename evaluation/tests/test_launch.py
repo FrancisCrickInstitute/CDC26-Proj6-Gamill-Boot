@@ -460,3 +460,55 @@ def test_score_regrades_an_agent_trial_from_its_run_dir_without_relaunching(tmp_
     assert seen["source_type"] == "agent_run"
     assert [c["input"]["command"] for c in seen["tool_calls"]] == ["ls /data"]
     assert (trial / "reward.json").is_file()
+
+
+def test_score_keeps_why_the_agent_stopped(tmp_path, stubs):
+    stubs.configure(stubs.claude, mode="fail")
+    out = tmp_path / "out"
+    assert run(agent_suite(tmp_path, agent()), out) == 0
+    trial = trial_dir(out, "c1", "baseline", 1)
+
+    assert main(["score", str(trial)]) == 0
+    assert "exited with status 3" in read_json(trial / "trial.json")["note"]
+
+
+def test_score_regrades_an_agent_trial_after_its_job_directory_moved(tmp_path, stubs):
+    out = tmp_path / "out"
+    assert run(agent_suite(tmp_path, agent()), out) == 0
+    moved = tmp_path / "moved"
+    shutil.move(out, moved)
+    trial = trial_dir(moved, "c1", "baseline", 1)
+
+    assert main(["score", str(trial)]) == 0
+    assert [c["input"]["command"] for c in seen_by_grader(trial)["tool_calls"]] == ["ls /data"]
+
+
+def test_settings_turn_the_sandbox_on_and_let_only_the_helper_out_of_it(tmp_path, stubs):
+    stubs.use_helper()
+    out = tmp_path / "out"
+
+    assert run(agent_suite(tmp_path, agent(analysis_dir=ANALYSIS_DIR)), out) == 0
+    trial = trial_dir(out, "c1", "baseline", 1)
+    sandbox = read_json(trial / "settings.json")["sandbox"]
+    run_dir = (trial / "run").resolve()
+    assert (sandbox["enabled"], sandbox["failIfUnavailable"], sandbox["allowUnsandboxedCommands"]) == (
+        True,
+        True,
+        False,
+    )
+    assert sandbox["excludedCommands"] == [f"{stubs.helper.resolve()} *"]
+    # The guard's registrations live in the run directory with plugin versions that keep them beside the session.
+    assert str(run_dir / ".nemo") in sandbox["filesystem"]["denyWrite"]
+    deny = read_json(trial / "settings.json")["permissions"]["deny"]
+    assert f"Edit(/{run_dir}/.nemo/**)" in deny
+
+
+@pytest.mark.parametrize("sandbox", [{"enabled": False}, {"allowUnsandboxedCommands": True}])
+def test_settings_that_would_let_the_agent_read_the_answers_are_refused(tmp_path, stubs, sandbox):
+    suite = agent_suite(tmp_path, agent(settings="agent_settings.json"))
+    (suite / "cases" / "c1" / "agent_settings.json").write_text(json.dumps({"sandbox": sandbox}))
+    out = tmp_path / "out"
+
+    assert run(suite, out) == 2
+    assert not (out / JOB).exists()
+    assert stubs.calls("claude") == []
