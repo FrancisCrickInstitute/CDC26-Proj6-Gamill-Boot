@@ -1,0 +1,26 @@
+B5 - metadata sensitivity of the 59 published claims (do the authors' findings hold in each half of each metadata flag?)
+Agent: B5 sub-agent (claude-opus-5-5), for Mrinal Joshi. Brief: dispatched by the Track B orchestrator, 2026-11-13.
+Context read first: docs/context/project-context.md, docs/context/fast-analyses-context.md, COORDINATION.md, docs/context/nemo-facts.md.
+NEMO folder: results/sort_audit/analyses/metadata_sensitivity_claims/   Local: analyses/metadata_sensitivity_claims/
+All times UTC, 2026-11-13. Jobs are named b5_* (the Slurm user ext-joshim is shared with the other agents).
+Not blind: the authors' own labels and the authors' published claims are used throughout, by design.
+
+~12:00  STEP 0 inputs located (read-only)
+  - claims package: gh api repos/FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot/contents/analysis/claims_validation_nobig/<f>?ref=jay/claims-reproducibility-20261113
+    -> ref/claims_pkg_{claims.csv,README.md,VALIDATION_CONTRACT.md,contract.py,h5ad_metadata.py,freeze.py,...}, ref/papers/*.{py,json}
+    -> 59 claims, 6 papers (Nguyen 11, Chia 6, Farrell 5, Estrella 14, Grubman 12, Rodriguez 11). sex_subset is blank for all 59.
+    README: paper scripts not approved to run -> read for mapping only, never run.
+  - teammate's production notes (same branch, analysis/claims_production/) -> ref/production/ (README, NGUYEN_REVIEW, prepare_*.py).
+    Used only to learn where labels live (Nguyen microglial states are in the deposited GSE243292_Microglia_GEO.h5ad.gz).
+  - skill ad-sc-claim-reproducer @ claims-test: SKILL.md, references/de-methods.md, scripts/score_claims.py -> ref/skill_ad-sc-claim-reproducer/.
+    Verdict rules taken from it (reproduced / direction_only / contradicted / not_reproduced / untestable).
+  - per-study objects: results/skills_custom/TIER1n2/data_prep/<GSE>/<GSE>_prepared.h5ad with author_labels_sidecar_NOT_USED.csv.gz
+    (all six studies present). Small tables copied: inputs_local/<GSE>/{sample_metadata_harmonised.csv,sample_metadata_orig.csv,prepare_summary.json}.
+  - B1's donor flags: analyses/metadata_structure/tables/donor_flags.tsv (+ flag_medians.json: age median 72, PMI median 26.5 for excGSE263468).
+  FOUND (sidecars): GSE243292 has only final_celltype (no microglial states); GSE284141 and GSE287652 have only seurat_clusters;
+    GSE303823 cell.type; GSE327289 MajorCellType/CellTypeFinalAll; GSE138852 oupSample.cellType/subclustID.
+  NOTE: ssh to NEMO was reset twice by bursts of connections from parallel agents; scripts/nemo.sh reuses one control connection.
+
+12:05-13:00  session stalled (model connection hung, all Track B agents). No job had been submitted. Files written before the stall
+  checked complete on resume (13:01): only downloads under ref/ and inputs_local/, and scripts/nemo.sh. squeue: no b5_* job.
+  B2's PSEUDOBULK_README.md not present at 13:01 -> building my own pseudobulk from the per-study objects, as the brief allows.

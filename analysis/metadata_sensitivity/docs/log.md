@@ -18,6 +18,8 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 
 7. **About 13:00. All five Track B agents had stalled at the same moment, around 12:05.** Each one's last tool call had completed about 55 minutes earlier, and its next request to the model had hung. No Track B job was running on NEMO and no local process of theirs was alive. Mrinal asked for stalled agents to be interrupted and restarted. Each was interrupted through the local OpenCode service (`POST /api/session/<id>/interrupt`, authenticated with the service's own credential, never printed) and then resumed with a message: check the last written files are whole, check the state of its NEMO jobs, carry on. B1's inventory and per-donor flags had been written at 12:04, in `analyses/metadata_structure/tables/`, and the others were pointed to them.
 
+8. **About 13:10. Mrinal: as results come in, build the analysis report with figures, graphs and tables.** Wrote `analyses/report/REPORT_PLAN.md` (audience, structure, expected figures, conventions). Dispatched the report agent BR: build the skeleton now, write the data-and-design section from B1's published tables, write and test the figure scripts for the other sections against tables of the expected shape, render to HTML and PDF, then stop; it is re-messaged each time an analysis finishes, and brings that analysis in.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |
@@ -27,6 +29,7 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 | B3 | `ses_e2b4218cbffeJYv2Gd7gMxGD2i` | Sensitivity of composition | `analyses/metadata_sensitivity_composition/` |
 | B4 | `ses_e2b377c25ffeiJaJBk3QSq3XDf` | Sensitivity of the embedding and clustering | `analyses/metadata_sensitivity_clustering/` |
 | B5 | `ses_e2b373f7cffecM5ZPvEq0IbbAi` | Sensitivity of the 59 published claims | `analyses/metadata_sensitivity_claims/` |
+| BR | `ses_e2af83c6effeUa4WnCvTOCILUX` | The analysis report: figures, graphs, tables | `analyses/report/` |
 | F1, F2 | `ses_e2b4313f3ffe4FFD0IP92OTS21`, `ses_e2b42d03dffebvFCHKtD00QZ7Q` | Track A; stopped at Mrinal's request | `analyses/concordance_existing_labels/`, `analyses/neun_sort_existing_labels/` |
 
 On NEMO every Track B agent writes under `results/sort_audit/analyses/<folder>/`.

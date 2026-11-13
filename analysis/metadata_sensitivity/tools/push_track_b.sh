@@ -25,7 +25,7 @@ rsync -a --delete "$PKG/docs/handbacks/track-b/" "$DEST/docs/handbacks/"
 cp "$PKG/tools/archive_track_b.py" "$PKG/tools/push_track_b.sh" "$DEST/tools/"
 
 # Each Track B agent's folder: code, small tables, figures and reports only.
-for d in "$PKG"/analyses/metadata_*; do
+for d in "$PKG"/analyses/metadata_* "$PKG"/analyses/report; do
   [ -d "$d" ] || continue
   rsync -a --delete --max-size=5m \
     --exclude '.venv/' --exclude 'env/' --exclude '__pycache__/' --exclude '*.pyc' \

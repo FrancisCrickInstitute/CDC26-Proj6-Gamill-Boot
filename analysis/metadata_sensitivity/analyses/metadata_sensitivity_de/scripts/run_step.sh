@@ -6,7 +6,7 @@ hostname; date -u +%FT%TZ; echo "threads=$OMP_NUM_THREADS job=${SLURM_JOB_ID:-no
 cd $OUT
 case "$1" in
   *.py) $PY -u "$@" ;;
-  *.R)  Rscript "$@" ;;
+  *.R)  export NCORES=$OMP_NUM_THREADS; OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 Rscript "$@" ;;
   *.sh) bash "$@" ;;
   *) echo "unknown step type: $1"; exit 2 ;;
 esac

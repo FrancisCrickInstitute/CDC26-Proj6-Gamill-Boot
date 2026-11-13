@@ -1,0 +1,61 @@
+B3 - sensitivity of cell-type composition findings to metadata flags. Actions and reasons log.
+Agent B3 (Track B), working for Mrinal Joshi. Local folder: cdc26-sort-audit/analyses/metadata_sensitivity_composition/
+NEMO folder: results/sort_audit/analyses/metadata_sensitivity_composition/  (scripts/, logs/, work/, tables/, figures/, env/)
+Jobs go through the project launcher (env/R-4.6.0) with BABS_CMD=bash and --partition=ncpu (scripts/submit.sh).
+Labels used here are the teams' labels, made by pipelines that could see the metadata: NOT BLIND in the sense of the sort-audit spec.
+
+[2026-11-13T11:50Z] READ the brief, docs/context/project-context.md, docs/context/fast-analyses-context.md, nemo-facts.md,
+  R5 sections 3-6, the fast-track plan. Took the team spelling table cell_type_names.json from GitHub branch
+  evals-technical (commit a1b92391, 2026-11-13T09:31Z); it is not on NEMO at the path the context file names.
+[2026-11-13T11:52Z] READ F1's inspection log (fasttrack/harvest/logs/f1_inspect-63971381.out) for the obs columns of
+  the custom and fable5.1 seven-study objects. Copied fasttrack/harvest/h5obs.py (h5py-only obs reader) to scripts/.
+[2026-11-13T11:56Z] STEP 1 extract obs. scripts/01_extract_obs.py, job 63971571 (4 CPU, 96G), COMPLETED in 2 min 27 s.
+  Reads obs only (never X) of: custom, fable5.1, ClawBio six-study objects; custom and fable5.1 seven-study objects;
+  the custom team's seven per-study prepared objects (every deposited nucleus, harmonised sample/donor/metadata).
+  ClawBio's seven-study object is not final (its ATLAS job 63966502 still running at 11:55Z), so its seven-study
+  labels are the per-study final labels tables/<GSE>/07_final/cell_annotations.csv.gz of clawbio_skill/TIER1_TIER2.
+  Out: work/obs/*.tsv.gz and *_columns.txt.
+[2026-11-13T11:57Z] STEP 0 R packages. The container's R has neither limma nor speckle. Job 63971581 (installing
+  speckle) began compiling Seurat and ~70 dependencies from source on 2 CPUs; CANCELLED by me after 6 min (my own
+  job). Job 63971737 installed only limma 3.68.5 and statmod 1.5.2 into env/Rlib (31 s). propeller's two functions
+  (getTransformedProps, logit; propeller.ttest) were read from speckle's GitHub source and re-implemented in
+  scripts/04_limma_models.R (logit of (counts+0.5)/(total+0.5K); lmFit; eBayes(robust=TRUE, trend=FALSE)).
+[2026-11-13T12:00Z] STEP 2 counts. scripts/02_build_counts.py, job 63971668, COMPLETED in 58 s.
+  Join key <accession>:<barcode as deposited>. RESULT: every cell of every source matched the reference
+  (tables/join_report.tsv: 0 unmatched in 39 source x study rows). Every team donor ID maps to one reference donor
+  with purity >= 0.99 (tables/donor_crosswalk.tsv). Every label value has a class or an exclusion with a basis
+  (tables/label_to_class.tsv): no value fell through. Classes: the thirteen common names, with pericyte, smooth
+  muscle cell and fibroblast reported together as "brain vascular cell (mural/fibroblast)" because not every team
+  separates them (endothelial kept separate); perivascular macrophages counted with microglia (two of three teams
+  lump them); T and NK together (no team separates them). Excluded: QC labels and unresolved neurons
+  (fable5.1 "Neuron (unresolved)": 12,130 nuclei in the six-study pool, 10,569 of them GSE303823).
+[2026-11-13T12:05Z] FLAGS. B1 published analyses/metadata_structure/tables/donor_flags.tsv, library_flags.tsv,
+  flag_medians.json at 11:59Z. Their condition rule (AD = ad_path_stage High; Control = Low; non-AD dementia and
+  Intermediate out) and flag definitions match the shared context. Same donor and library IDs as my reference
+  (386/386 libraries, 0 donor mismatches). ADOPTED as is; copied to work/b1/ (md5 donor_flags 3ef84444...,
+  library_flags 69f6755a..., flag_medians c0b450c3...). Sex = recorded, else the custom team's XIST/chrY call; never
+  for pooled GSE138852 libraries. Age and PMI medians are over all donors of the pool (B1's choice).
+[2026-11-13T12:05-13:00Z] STALL: the model connection hung (all Track B agents). No job was affected.
+[2026-11-13T13:01Z] STEP 3 units. scripts/03_build_units.py, job 63973149, COMPLETED 6 s. Out: work/units.tsv.gz
+  (9,937 units), tables/units_per_analysis.tsv. MIN_CELLS = 200 classed nuclei per unit (fixed before any fit).
+  primary variant = sorted libraries removed (GSE263468 NeuN+, all GSE327289); with_sorted = all libraries.
+[2026-11-13T13:01Z] STEP 4 limma. scripts/04_limma_models.R, job 63973150 (after 63973149), COMPLETED 8 s.
+  234 fits, 210 estimable; the 24 others are designs that cannot be estimated (control-only GSE287652; apoe4 and
+  pmi halves with < 2 units of a condition in the six-study pool; age constant within every study of that pool).
+  Out: tables/limma_results.tsv, tables/limma_fits.tsv.
+
+[2026-11-13T13:10Z] VERDICT RULES, written down BEFORE reading any interaction test or calibration result
+  (I had seen only the full-data effects at this point):
+  - Effect = study-adjusted change in centred log-ratio, AD minus control, reported in log2 units.
+  - not assessable: a half has < 3 AD or < 3 control units, or the interaction is not estimable.
+  - not separable: the flag does not vary inside studies that hold both conditions enough to give >= 3 AD and
+    >= 3 control units at each level (within those studies). Then flag and study cannot be told apart.
+  - matters: the interaction condition x flag (CLR model, limma, robust eBayes) has BH q < 0.05 across the ten
+    classes of that flag AND at least one half disagrees with the full data more than matched random subsets do
+    (calibration p < 0.05, matching on donors per study x condition).
+  - does not matter detectably: assessable and separable, but not both criteria met. Partial evidence (one
+    criterion only) is noted beside the verdict, not promoted.
+  - study flag (each study left out in turn): matters if the interaction condition x (in study S) has q < 0.05
+    AND leaving S out moves the effect more than random subsets with the same donors per condition do
+    (calibration p < 0.05). Not assessable if S has < 3 AD or < 3 control units.
+  - the sort flag is judged in the with_sorted data (its "full data" includes the sorted libraries).

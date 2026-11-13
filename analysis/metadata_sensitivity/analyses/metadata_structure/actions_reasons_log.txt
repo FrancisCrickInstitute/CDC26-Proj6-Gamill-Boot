@@ -1,0 +1,44 @@
+B1 metadata structure: actions and reasons log
+================================================
+Agent B1 (Track B), for Mrinal Joshi. NEMO: results/sort_audit/analyses/metadata_structure/. Local: analyses/metadata_structure/.
+Times UTC, 2026-11-13.
+
+[11:49] Read docs/context/project-context.md, fast-analyses-context.md, nemo-facts.md, R4 s.3, R5 s.3-6.
+  NEMO checked: ClawBio ALL object (clawbio_skill/TIER1_TIER2/data/final/) does not exist yet. /nemo/project 3.6T free.
+  mkdir results/sort_audit/analyses/metadata_structure/{scripts,logs,tables,figures,work}.
+
+[11:51] Step 00: extract obs, obsm, obsp and structure of each pooled object with h5py (no matrix read).
+  Why: every metric needs only obs, one embedding and the team's kNN graph; reading these once avoids re-opening 35 GB files.
+  Code: scripts/00_dump_objects.py (h5obs.py copied from the F1 harvest, read-only reuse), scripts/submit.sh, run_step.sh, common_env.sh.
+  Jobs: 63971497 b1_env (own venv: numpy scipy pandas scikit-learn matplotlib statsmodels h5py anndata pynndescent igraph leidenalg) COMPLETED.
+        63971498 b1_dumpEXC (3 excGSE263468 objects, Azimuth venv read-only) COMPLETED.
+        63971499 b1_dumpALL FAILED in 7 s: started after the env job had created venv/bin/python but before packages were in
+        (ModuleNotFoundError h5py). Fix: common_env.sh now uses B1's venv only once requirements_frozen.txt exists.
+        63971504 b1_dumpALL resubmitted, COMPLETED.
+  Out: work/<tag>/obs.parquet, obsm_<key>.npy, obsp_<key>.npz, structure.json for EXC_custom, EXC_fable, EXC_clawbio, ALL_custom, ALL_fable.
+  Note: the custom objects carry X_hvg_scaled (3000 dims), dumped too (10 GB + 4.8 GB in work/); not needed further.
+  Note: ALL_custom has no X_umap in obsm.
+
+[11:52] Team inventory read from GitHub (interface-branch): snRNAseq_AD_metadata_inventory.xlsx (4 Tier 1 studies),
+  datasets_studies.csv, uos_notes.md, uos_table_high_cell_type.csv. Harmonised sample tables copied (tar over one ssh) from
+  skills_custom/TIER1n2/data_prep/<GSE>/sample_metadata_harmonised.csv (386 libraries, 184 donors).
+  Note: many parallel ssh connections were refused (kex reset); use one connection per batch.
+
+[11:58] Step 01: inventory and flags (scripts/01_inventory.py, run locally on the extracted obs; tables copied to NEMO).
+  Decisions:
+  - One harmonised donor table for all objects, joined by library ID (common.py maps each object's library IDs; all 386 map).
+  - condition: ad_path_stage High=AD, Low=Control, Intermediate; disease_category "Other neurodegenerative" = Non-AD dementia
+    (21 GSE327289 tauopathy donors would otherwise be Low/Intermediate).
+  - Level of variation computed empirically: coarsest of study > donor > library within which the column is constant.
+
+[12:01] Step 01b: GSE243292 chemistry from barcodes (scripts/01b_chemistry_barcodes.py; whitelists from Teichlab scg_lib_structs).
+  Result: all 15 GSE243292 libraries 100% in 737K-august-2016 (v2), ~10% in 3M-february-2018 (same as known v2 libraries) -> 10x v2.
+  Every other 10x library matches its recorded chemistry. GSE263468 library C0072 has numeric barcodes: not checkable.
+
+[12:04] Tables written: metadata_inventory.tsv, object_keys.tsv, donor_flags.tsv, library_flags.tsv, flag_donor_counts.tsv,
+  flag_medians.json, chemistry_barcode_whitelist_check.tsv.
+
+[12:05-12:55] Agent stalled (model connection; not a job problem). No job of mine was running.
+
+[13:01] Checked tables complete (line counts 184 donors, 386 libraries, 525 inventory rows; last lines intact).
+  sacct: only the four jobs above. README.md written.

@@ -38,3 +38,28 @@ All times UTC, 2026-11-13. Jobs are named b2_* (the Slurm user ext-joshim is sha
     ependymal cell; QC labels, doublets and unresolved neurons left out).
   Cell filter: exc qc_recommended_keep == true; ALL predicted_doublet != true (no keep column). Authors' label groupings
     (exc only): every nucleus carrying the label.
+  RESULT (both COMPLETED; exc 2 min, all 3 min): exc 384,354 nuclei kept in 1,115 sample x class columns (11 classes,
+    143 samples); all 778,005 nuclei in 2,466 columns (12 classes, 386 samples). layers/counts integer (5e6 values checked).
+    GSE327289's five two-sample donors share no barcodes (0-1 of ~500) -> separate libraries, summed per donor.
+    exc qc_recommended_keep keeps 11,159 Scrublet-predicted doublets (team's choice; recorded, not changed).
+  rcheck (63971603): container R 4.6.0 has no limma/edgeR/DESeq2 -> STEP 1b.
+
+12:00  STEP 1b R packages into $OUT/env/Rlib (job 63971656, COMPLETED 47 s): limma 3.68.5, edgeR 4.10.7, statmod 1.5.2,
+    qvalue 2.44.0, data.table 1.18.6.1 (Bioconductor 3.23).
+
+12:04  STEP 2 sample tables keyed to B1 (scripts/02_sample_tables.py; jobs 63971826 exc, 63971827 all; COMPLETED)
+  B1's donor_flags.tsv / library_flags.tsv appeared at 11:59 (refreshed by B1 at 12:04: only a new chemistry_from_barcodes
+    column and sex_source wording; no flag value changed). Copied to ref/b1/ with SHA256SUMS.
+  Object sample IDs -> B1 harmonised sample IDs by B1's own rule (common.harmonised_sample_id); all 143 / 386 matched.
+  Condition = B1's (shared definition). It differs from the exc object's ad_stage only for GSE287652 (5 "Early AD
+    pathology" -> Control); that study has no AD donor, so it never enters the AD-control contrast.
+  Also wrote the authors'-label groupings as genes x groups tsv.gz for readers without scipy.
+
+12:05-13:00  session stalled (connection; not a job failure). On resume: all six jobs COMPLETED (sacct), every tsv.gz passes
+  gzip -t, local scripts compile.
+
+13:03  STEP 3 validation (scripts/03_validate_pb.py, job 63973161, COMPLETED 18 s): ALL_OK. Every class / author tsv.gz:
+  integer, non-negative, column sums = lib_size, all groups present; npz totals = tables. Duplicate gene symbols exist
+  (8-52 per class) -> summed in the DE step.
+13:04  PSEUDOBULK_README.md written on NEMO and beside report.md, for B5 (claims moved to B5 by the orchestrator at ~12:20;
+  B2 does not do the claims part).

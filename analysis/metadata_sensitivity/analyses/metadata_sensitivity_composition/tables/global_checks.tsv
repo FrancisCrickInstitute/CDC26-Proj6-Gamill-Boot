@@ -1,0 +1,13 @@
+pool	team	kind	n_tests_calibration	share_pcal_lt_005	n_tests_interaction	share_inter_p_lt_005	n_inter_q_lt_005
+all	ClawBio	flag	120	0.175	60	0.06666666666666667	0
+all	ClawBio	study	40	0.075	40	0.1	0
+all	custom	flag	120	0.08333333333333333	60	0.03333333333333333	0
+all	custom	study	40	0.05	40	0.025	0
+all	fable5.1	flag	120	0.125	60	0.06666666666666667	0
+all	fable5.1	study	40	0.075	40	0.025	0
+exc	ClawBio	flag	20	0.1	10	0.0	0
+exc	ClawBio	study	30	0.1	30	0.06666666666666667	0
+exc	custom	flag	20	0.05	10	0.0	0
+exc	custom	study	30	0.16666666666666666	30	0.16666666666666666	0
+exc	fable5.1	flag	20	0.05	10	0.0	0
+exc	fable5.1	study	30	0.1	30	0.06666666666666667	0

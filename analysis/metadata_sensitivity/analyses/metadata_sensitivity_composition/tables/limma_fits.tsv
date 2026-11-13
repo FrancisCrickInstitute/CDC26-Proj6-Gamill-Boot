@@ -1,0 +1,235 @@
+source	pool	variant	analysis	flag	level	status	n_units	n_ad	n_ctrl	n_studies	df_resid	aliased_dropped	blocked_by_donor	within_donor_corr
+cla_all	all	primary	full	none	all	ok	79	44	35	6	72		FALSE	NA
+cla_all	all	primary	half	sex	female	ok	31	21	10	4	26		FALSE	NA
+cla_all	all	primary	half	sex	male	ok	42	20	22	5	36		FALSE	NA
+cla_all	all	primary	inter	sex	(both)	ok	73	41	32	5	65		FALSE	NA
+cla_all	all	primary	half	apoe4	e4_carrier	ok	19	16	3	2	16		FALSE	NA
+cla_all	all	primary	half	apoe4	no_e4	ok	20	9	11	2	17		FALSE	NA
+cla_all	all	primary	inter	apoe4	(both)	ok	39	25	14	2	34		FALSE	NA
+cla_all	all	primary	half	age	ge_median	ok	17	15	2	1	15		FALSE	NA
+cla_all	all	primary	half	age	lt_median	ok	28	14	14	2	25		FALSE	NA
+cla_all	all	primary	inter	age	(both)	ok	45	29	16	2	40		FALSE	NA
+cla_all	all	primary	half	pmi	ge_median	ok	25	15	10	2	22		FALSE	NA
+cla_all	all	primary	half	pmi	lt_median	ok	20	14	6	2	17		FALSE	NA
+cla_all	all	primary	inter	pmi	(both)	ok	45	29	16	2	40		FALSE	NA
+cla_all	all	primary	half	chemistry	10x_v3	ok	46	23	23	4	41		FALSE	NA
+cla_all	all	primary	half	chemistry	other	ok	39	25	14	3	35		FALSE	NA
+cla_all	all	primary	inter	chemistry	(both)	ok	85	48	37	6	76		TRUE	-0.143859193611762
+cla_all	all	primary	half	region	frontal	ok	59	38	21	4	54		FALSE	NA
+cla_all	all	primary	half	region	other	ok	36	17	19	3	32		FALSE	NA
+cla_all	all	primary	inter	region	(both)	ok	95	55	40	6	86		TRUE	-0.0671489294241766
+cla_all	all	primary	half	study:GSE138852	without	ok	73	41	32	5	67		FALSE	NA
+cla_all	all	primary	half	study:GSE138852	only	ok	6	3	3	1	4		FALSE	NA
+cla_all	all	primary	inter	study:GSE138852	(both)	ok	79	44	35	6	71	lvlout	FALSE	NA
+cla_all	all	primary	half	study:GSE243292	without	ok	69	36	33	5	63		FALSE	NA
+cla_all	all	primary	half	study:GSE243292	only	ok	10	8	2	1	8		FALSE	NA
+cla_all	all	primary	inter	study:GSE243292	(both)	ok	79	44	35	6	71	lvlout	FALSE	NA
+cla_all	all	primary	half	study:GSE263468	without	ok	50	27	23	5	44		FALSE	NA
+cla_all	all	primary	half	study:GSE263468	only	ok	29	17	12	1	27		FALSE	NA
+cla_all	all	primary	inter	study:GSE263468	(both)	ok	79	44	35	6	71	lvlout	FALSE	NA
+cla_all	all	primary	half	study:GSE284141	without	ok	63	32	31	5	57		FALSE	NA
+cla_all	all	primary	half	study:GSE284141	only	ok	16	12	4	1	14		FALSE	NA
+cla_all	all	primary	inter	study:GSE284141	(both)	ok	79	44	35	6	71	lvlout	FALSE	NA
+cla_all	all	primary	half	study:GSE287652	without	ok	69	44	25	5	63		FALSE	NA
+cla_all	all	primary	half	study:GSE287652	only	fewer than 2 units of a condition	10	0	10	1	NA		NA	NA
+cla_all	all	primary	inter	study:GSE287652	(both)	tested coefficient not estimable; aliased: lvlout,lvlout.conditionAD	79	44	35	6	NA		NA	NA
+cla_all	all	primary	half	study:GSE303823	without	ok	71	40	31	5	65		FALSE	NA
+cla_all	all	primary	half	study:GSE303823	only	ok	8	4	4	1	6		FALSE	NA
+cla_all	all	primary	inter	study:GSE303823	(both)	ok	79	44	35	6	71	lvlout	FALSE	NA
+cla_all	all	with_sorted	full	none	all	ok	108	61	47	7	100		FALSE	NA
+cla_all	all	with_sorted	half	sort	unsorted	ok	79	44	35	6	72		FALSE	NA
+cla_all	all	with_sorted	half	sort	sorted	ok	58	34	24	2	55		FALSE	NA
+cla_all	all	with_sorted	inter	sort	(both)	ok	137	78	59	7	127		TRUE	0.564911926375625
+cla_exc	exc	primary	full	none	all	ok	50	27	23	5	44		FALSE	NA
+cla_exc	exc	primary	half	sex	female	ok	17	10	7	3	13		FALSE	NA
+cla_exc	exc	primary	half	sex	male	ok	27	14	13	4	22		FALSE	NA
+cla_exc	exc	primary	inter	sex	(both)	ok	44	24	20	4	37		FALSE	NA
+cla_exc	exc	primary	half	apoe4	e4_carrier	fewer than 2 units of a condition	6	6	0	1	NA		NA	NA
+cla_exc	exc	primary	half	apoe4	no_e4	ok	4	2	2	1	2		FALSE	NA
+cla_exc	exc	primary	inter	apoe4	(both)	tested coefficient not estimable; aliased: lvlno_e4.conditionAD	10	8	2	1	NA		NA	NA
+cla_exc	exc	primary	half	age	lt_median	ok	16	12	4	1	14		FALSE	NA
+cla_exc	exc	primary	inter	age	(both)	error: contrasts can be applied only to factors with 2 or more levels	16	12	4	1	NA		NA	NA
+cla_exc	exc	primary	half	pmi	ge_median	fewer than 2 units of a condition	8	7	1	1	NA		NA	NA
+cla_exc	exc	primary	half	pmi	lt_median	ok	8	5	3	1	6		FALSE	NA
+cla_exc	exc	primary	inter	pmi	(both)	ok	16	12	4	1	12		FALSE	NA
+cla_exc	exc	primary	half	chemistry	10x_v3	ok	34	16	18	3	30		FALSE	NA
+cla_exc	exc	primary	half	chemistry	other	ok	16	11	5	2	13		FALSE	NA
+cla_exc	exc	primary	inter	chemistry	(both)	ok	50	27	23	5	43	lvlother	FALSE	NA
+cla_exc	exc	primary	half	region	frontal	ok	34	24	10	3	30		FALSE	NA
+cla_exc	exc	primary	half	region	other	ok	16	3	13	2	13		FALSE	NA
+cla_exc	exc	primary	inter	region	(both)	ok	50	27	23	5	43	lvlother	FALSE	NA
+cla_exc	exc	primary	half	study:GSE138852	without	ok	44	24	20	4	39		FALSE	NA
+cla_exc	exc	primary	half	study:GSE138852	only	ok	6	3	3	1	4		FALSE	NA
+cla_exc	exc	primary	inter	study:GSE138852	(both)	ok	50	27	23	5	43	lvlout	FALSE	NA
+cla_exc	exc	primary	half	study:GSE243292	without	ok	40	19	21	4	35		FALSE	NA
+cla_exc	exc	primary	half	study:GSE243292	only	ok	10	8	2	1	8		FALSE	NA
+cla_exc	exc	primary	inter	study:GSE243292	(both)	ok	50	27	23	5	43	lvlout	FALSE	NA
+cla_exc	exc	primary	half	study:GSE284141	without	ok	34	15	19	4	29		FALSE	NA
+cla_exc	exc	primary	half	study:GSE284141	only	ok	16	12	4	1	14		FALSE	NA
+cla_exc	exc	primary	inter	study:GSE284141	(both)	ok	50	27	23	5	43	lvlout	FALSE	NA
+cla_exc	exc	primary	half	study:GSE287652	without	ok	40	27	13	4	35		FALSE	NA
+cla_exc	exc	primary	half	study:GSE287652	only	fewer than 2 units of a condition	10	0	10	1	NA		NA	NA
+cla_exc	exc	primary	inter	study:GSE287652	(both)	tested coefficient not estimable; aliased: lvlout,lvlout.conditionAD	50	27	23	5	NA		NA	NA
+cla_exc	exc	primary	half	study:GSE303823	without	ok	42	23	19	4	37		FALSE	NA
+cla_exc	exc	primary	half	study:GSE303823	only	ok	8	4	4	1	6		FALSE	NA
+cla_exc	exc	primary	inter	study:GSE303823	(both)	ok	50	27	23	5	43	lvlout	FALSE	NA
+cla_exc	exc	with_sorted	full	none	all	ok	73	43	30	6	66		FALSE	NA
+cla_exc	exc	with_sorted	half	sort	unsorted	ok	50	27	23	5	44		FALSE	NA
+cla_exc	exc	with_sorted	half	sort	sorted	ok	23	16	7	1	21		FALSE	NA
+cla_exc	exc	with_sorted	inter	sort	(both)	ok	73	43	30	6	65	lvlunsorted	FALSE	NA
+cus_all	all	primary	full	none	all	ok	79	44	35	6	72		FALSE	NA
+cus_all	all	primary	half	sex	female	ok	31	21	10	4	26		FALSE	NA
+cus_all	all	primary	half	sex	male	ok	42	20	22	5	36		FALSE	NA
+cus_all	all	primary	inter	sex	(both)	ok	73	41	32	5	65		FALSE	NA
+cus_all	all	primary	half	apoe4	e4_carrier	ok	19	16	3	2	16		FALSE	NA
+cus_all	all	primary	half	apoe4	no_e4	ok	20	9	11	2	17		FALSE	NA
+cus_all	all	primary	inter	apoe4	(both)	ok	39	25	14	2	34		FALSE	NA
+cus_all	all	primary	half	age	ge_median	ok	17	15	2	1	15		FALSE	NA
+cus_all	all	primary	half	age	lt_median	ok	28	14	14	2	25		FALSE	NA
+cus_all	all	primary	inter	age	(both)	ok	45	29	16	2	40		FALSE	NA
+cus_all	all	primary	half	pmi	ge_median	ok	25	15	10	2	22		FALSE	NA
+cus_all	all	primary	half	pmi	lt_median	ok	20	14	6	2	17		FALSE	NA
+cus_all	all	primary	inter	pmi	(both)	ok	45	29	16	2	40		FALSE	NA
+cus_all	all	primary	half	chemistry	10x_v3	ok	46	23	23	4	41		FALSE	NA
+cus_all	all	primary	half	chemistry	other	ok	39	25	14	3	35		FALSE	NA
+cus_all	all	primary	inter	chemistry	(both)	ok	85	48	37	6	76		TRUE	-0.383026674471615
+cus_all	all	primary	half	region	frontal	ok	59	38	21	4	54		FALSE	NA
+cus_all	all	primary	half	region	other	ok	36	17	19	3	32		FALSE	NA
+cus_all	all	primary	inter	region	(both)	ok	95	55	40	6	86		TRUE	-0.00136011601045971
+cus_all	all	primary	half	study:GSE138852	without	ok	73	41	32	5	67		FALSE	NA
+cus_all	all	primary	half	study:GSE138852	only	ok	6	3	3	1	4		FALSE	NA
+cus_all	all	primary	inter	study:GSE138852	(both)	ok	79	44	35	6	71	lvlout	FALSE	NA
+cus_all	all	primary	half	study:GSE243292	without	ok	69	36	33	5	63		FALSE	NA
+cus_all	all	primary	half	study:GSE243292	only	ok	10	8	2	1	8		FALSE	NA
+cus_all	all	primary	inter	study:GSE243292	(both)	ok	79	44	35	6	71	lvlout	FALSE	NA
+cus_all	all	primary	half	study:GSE263468	without	ok	50	27	23	5	44		FALSE	NA
+cus_all	all	primary	half	study:GSE263468	only	ok	29	17	12	1	27		FALSE	NA
+cus_all	all	primary	inter	study:GSE263468	(both)	ok	79	44	35	6	71	lvlout	FALSE	NA
+cus_all	all	primary	half	study:GSE284141	without	ok	63	32	31	5	57		FALSE	NA
+cus_all	all	primary	half	study:GSE284141	only	ok	16	12	4	1	14		FALSE	NA
+cus_all	all	primary	inter	study:GSE284141	(both)	ok	79	44	35	6	71	lvlout	FALSE	NA
+cus_all	all	primary	half	study:GSE287652	without	ok	69	44	25	5	63		FALSE	NA
+cus_all	all	primary	half	study:GSE287652	only	fewer than 2 units of a condition	10	0	10	1	NA		NA	NA
+cus_all	all	primary	inter	study:GSE287652	(both)	tested coefficient not estimable; aliased: lvlout,lvlout.conditionAD	79	44	35	6	NA		NA	NA
+cus_all	all	primary	half	study:GSE303823	without	ok	71	40	31	5	65		FALSE	NA
+cus_all	all	primary	half	study:GSE303823	only	ok	8	4	4	1	6		FALSE	NA
+cus_all	all	primary	inter	study:GSE303823	(both)	ok	79	44	35	6	71	lvlout	FALSE	NA
+cus_all	all	with_sorted	full	none	all	ok	107	61	46	7	99		FALSE	NA
+cus_all	all	with_sorted	half	sort	unsorted	ok	79	44	35	6	72		FALSE	NA
+cus_all	all	with_sorted	half	sort	sorted	ok	56	34	22	2	53		FALSE	NA
+cus_all	all	with_sorted	inter	sort	(both)	ok	135	78	57	7	125		TRUE	0.546579124966916
+cus_exc	exc	primary	full	none	all	ok	50	27	23	5	44		FALSE	NA
+cus_exc	exc	primary	half	sex	female	ok	17	10	7	3	13		FALSE	NA
+cus_exc	exc	primary	half	sex	male	ok	27	14	13	4	22		FALSE	NA
+cus_exc	exc	primary	inter	sex	(both)	ok	44	24	20	4	37		FALSE	NA
+cus_exc	exc	primary	half	apoe4	e4_carrier	fewer than 2 units of a condition	6	6	0	1	NA		NA	NA
+cus_exc	exc	primary	half	apoe4	no_e4	ok	4	2	2	1	2		FALSE	NA
+cus_exc	exc	primary	inter	apoe4	(both)	tested coefficient not estimable; aliased: lvlno_e4.conditionAD	10	8	2	1	NA		NA	NA
+cus_exc	exc	primary	half	age	lt_median	ok	16	12	4	1	14		FALSE	NA
+cus_exc	exc	primary	inter	age	(both)	error: contrasts can be applied only to factors with 2 or more levels	16	12	4	1	NA		NA	NA
+cus_exc	exc	primary	half	pmi	ge_median	fewer than 2 units of a condition	8	7	1	1	NA		NA	NA
+cus_exc	exc	primary	half	pmi	lt_median	ok	8	5	3	1	6		FALSE	NA
+cus_exc	exc	primary	inter	pmi	(both)	ok	16	12	4	1	12		FALSE	NA
+cus_exc	exc	primary	half	chemistry	10x_v3	ok	34	16	18	3	30		FALSE	NA
+cus_exc	exc	primary	half	chemistry	other	ok	16	11	5	2	13		FALSE	NA
+cus_exc	exc	primary	inter	chemistry	(both)	ok	50	27	23	5	43	lvlother	FALSE	NA
+cus_exc	exc	primary	half	region	frontal	ok	34	24	10	3	30		FALSE	NA
+cus_exc	exc	primary	half	region	other	ok	16	3	13	2	13		FALSE	NA
+cus_exc	exc	primary	inter	region	(both)	ok	50	27	23	5	43	lvlother	FALSE	NA
+cus_exc	exc	primary	half	study:GSE138852	without	ok	44	24	20	4	39		FALSE	NA
+cus_exc	exc	primary	half	study:GSE138852	only	ok	6	3	3	1	4		FALSE	NA
+cus_exc	exc	primary	inter	study:GSE138852	(both)	ok	50	27	23	5	43	lvlout	FALSE	NA
+cus_exc	exc	primary	half	study:GSE243292	without	ok	40	19	21	4	35		FALSE	NA
+cus_exc	exc	primary	half	study:GSE243292	only	ok	10	8	2	1	8		FALSE	NA
+cus_exc	exc	primary	inter	study:GSE243292	(both)	ok	50	27	23	5	43	lvlout	FALSE	NA
+cus_exc	exc	primary	half	study:GSE284141	without	ok	34	15	19	4	29		FALSE	NA
+cus_exc	exc	primary	half	study:GSE284141	only	ok	16	12	4	1	14		FALSE	NA
+cus_exc	exc	primary	inter	study:GSE284141	(both)	ok	50	27	23	5	43	lvlout	FALSE	NA
+cus_exc	exc	primary	half	study:GSE287652	without	ok	40	27	13	4	35		FALSE	NA
+cus_exc	exc	primary	half	study:GSE287652	only	fewer than 2 units of a condition	10	0	10	1	NA		NA	NA
+cus_exc	exc	primary	inter	study:GSE287652	(both)	tested coefficient not estimable; aliased: lvlout,lvlout.conditionAD	50	27	23	5	NA		NA	NA
+cus_exc	exc	primary	half	study:GSE303823	without	ok	42	23	19	4	37		FALSE	NA
+cus_exc	exc	primary	half	study:GSE303823	only	ok	8	4	4	1	6		FALSE	NA
+cus_exc	exc	primary	inter	study:GSE303823	(both)	ok	50	27	23	5	43	lvlout	FALSE	NA
+cus_exc	exc	with_sorted	full	none	all	ok	73	43	30	6	66		FALSE	NA
+cus_exc	exc	with_sorted	half	sort	unsorted	ok	50	27	23	5	44		FALSE	NA
+cus_exc	exc	with_sorted	half	sort	sorted	ok	23	16	7	1	21		FALSE	NA
+cus_exc	exc	with_sorted	inter	sort	(both)	ok	73	43	30	6	65	lvlunsorted	FALSE	NA
+fab_all	all	primary	full	none	all	ok	79	44	35	6	72		FALSE	NA
+fab_all	all	primary	half	sex	female	ok	31	21	10	4	26		FALSE	NA
+fab_all	all	primary	half	sex	male	ok	42	20	22	5	36		FALSE	NA
+fab_all	all	primary	inter	sex	(both)	ok	73	41	32	5	65		FALSE	NA
+fab_all	all	primary	half	apoe4	e4_carrier	ok	19	16	3	2	16		FALSE	NA
+fab_all	all	primary	half	apoe4	no_e4	ok	20	9	11	2	17		FALSE	NA
+fab_all	all	primary	inter	apoe4	(both)	ok	39	25	14	2	34		FALSE	NA
+fab_all	all	primary	half	age	ge_median	ok	17	15	2	1	15		FALSE	NA
+fab_all	all	primary	half	age	lt_median	ok	28	14	14	2	25		FALSE	NA
+fab_all	all	primary	inter	age	(both)	ok	45	29	16	2	40		FALSE	NA
+fab_all	all	primary	half	pmi	ge_median	ok	25	15	10	2	22		FALSE	NA
+fab_all	all	primary	half	pmi	lt_median	ok	20	14	6	2	17		FALSE	NA
+fab_all	all	primary	inter	pmi	(both)	ok	45	29	16	2	40		FALSE	NA
+fab_all	all	primary	half	chemistry	10x_v3	ok	46	23	23	4	41		FALSE	NA
+fab_all	all	primary	half	chemistry	other	ok	39	25	14	3	35		FALSE	NA
+fab_all	all	primary	inter	chemistry	(both)	ok	85	48	37	6	76		TRUE	-0.457930118280296
+fab_all	all	primary	half	region	frontal	ok	59	38	21	4	54		FALSE	NA
+fab_all	all	primary	half	region	other	ok	36	17	19	3	32		FALSE	NA
+fab_all	all	primary	inter	region	(both)	ok	95	55	40	6	86		TRUE	0.240449810742725
+fab_all	all	primary	half	study:GSE138852	without	ok	73	41	32	5	67		FALSE	NA
+fab_all	all	primary	half	study:GSE138852	only	ok	6	3	3	1	4		FALSE	NA
+fab_all	all	primary	inter	study:GSE138852	(both)	ok	79	44	35	6	71	lvlout	FALSE	NA
+fab_all	all	primary	half	study:GSE243292	without	ok	69	36	33	5	63		FALSE	NA
+fab_all	all	primary	half	study:GSE243292	only	ok	10	8	2	1	8		FALSE	NA
+fab_all	all	primary	inter	study:GSE243292	(both)	ok	79	44	35	6	71	lvlout	FALSE	NA
+fab_all	all	primary	half	study:GSE263468	without	ok	50	27	23	5	44		FALSE	NA
+fab_all	all	primary	half	study:GSE263468	only	ok	29	17	12	1	27		FALSE	NA
+fab_all	all	primary	inter	study:GSE263468	(both)	ok	79	44	35	6	71	lvlout	FALSE	NA
+fab_all	all	primary	half	study:GSE284141	without	ok	63	32	31	5	57		FALSE	NA
+fab_all	all	primary	half	study:GSE284141	only	ok	16	12	4	1	14		FALSE	NA
+fab_all	all	primary	inter	study:GSE284141	(both)	ok	79	44	35	6	71	lvlout	FALSE	NA
+fab_all	all	primary	half	study:GSE287652	without	ok	69	44	25	5	63		FALSE	NA
+fab_all	all	primary	half	study:GSE287652	only	fewer than 2 units of a condition	10	0	10	1	NA		NA	NA
+fab_all	all	primary	inter	study:GSE287652	(both)	tested coefficient not estimable; aliased: lvlout,lvlout.conditionAD	79	44	35	6	NA		NA	NA
+fab_all	all	primary	half	study:GSE303823	without	ok	71	40	31	5	65		FALSE	NA
+fab_all	all	primary	half	study:GSE303823	only	ok	8	4	4	1	6		FALSE	NA
+fab_all	all	primary	inter	study:GSE303823	(both)	ok	79	44	35	6	71	lvlout	FALSE	NA
+fab_all	all	with_sorted	full	none	all	ok	108	61	47	7	100		FALSE	NA
+fab_all	all	with_sorted	half	sort	unsorted	ok	79	44	35	6	72		FALSE	NA
+fab_all	all	with_sorted	half	sort	sorted	ok	58	34	24	2	55		FALSE	NA
+fab_all	all	with_sorted	inter	sort	(both)	ok	137	78	59	7	127		TRUE	0.501933437603973
+fab_exc	exc	primary	full	none	all	ok	50	27	23	5	44		FALSE	NA
+fab_exc	exc	primary	half	sex	female	ok	17	10	7	3	13		FALSE	NA
+fab_exc	exc	primary	half	sex	male	ok	27	14	13	4	22		FALSE	NA
+fab_exc	exc	primary	inter	sex	(both)	ok	44	24	20	4	37		FALSE	NA
+fab_exc	exc	primary	half	apoe4	e4_carrier	fewer than 2 units of a condition	6	6	0	1	NA		NA	NA
+fab_exc	exc	primary	half	apoe4	no_e4	ok	4	2	2	1	2		FALSE	NA
+fab_exc	exc	primary	inter	apoe4	(both)	tested coefficient not estimable; aliased: lvlno_e4.conditionAD	10	8	2	1	NA		NA	NA
+fab_exc	exc	primary	half	age	lt_median	ok	16	12	4	1	14		FALSE	NA
+fab_exc	exc	primary	inter	age	(both)	error: contrasts can be applied only to factors with 2 or more levels	16	12	4	1	NA		NA	NA
+fab_exc	exc	primary	half	pmi	ge_median	fewer than 2 units of a condition	8	7	1	1	NA		NA	NA
+fab_exc	exc	primary	half	pmi	lt_median	ok	8	5	3	1	6		FALSE	NA
+fab_exc	exc	primary	inter	pmi	(both)	ok	16	12	4	1	12		FALSE	NA
+fab_exc	exc	primary	half	chemistry	10x_v3	ok	34	16	18	3	30		FALSE	NA
+fab_exc	exc	primary	half	chemistry	other	ok	16	11	5	2	13		FALSE	NA
+fab_exc	exc	primary	inter	chemistry	(both)	ok	50	27	23	5	43	lvlother	FALSE	NA
+fab_exc	exc	primary	half	region	frontal	ok	34	24	10	3	30		FALSE	NA
+fab_exc	exc	primary	half	region	other	ok	16	3	13	2	13		FALSE	NA
+fab_exc	exc	primary	inter	region	(both)	ok	50	27	23	5	43	lvlother	FALSE	NA
+fab_exc	exc	primary	half	study:GSE138852	without	ok	44	24	20	4	39		FALSE	NA
+fab_exc	exc	primary	half	study:GSE138852	only	ok	6	3	3	1	4		FALSE	NA
+fab_exc	exc	primary	inter	study:GSE138852	(both)	ok	50	27	23	5	43	lvlout	FALSE	NA
+fab_exc	exc	primary	half	study:GSE243292	without	ok	40	19	21	4	35		FALSE	NA
+fab_exc	exc	primary	half	study:GSE243292	only	ok	10	8	2	1	8		FALSE	NA
+fab_exc	exc	primary	inter	study:GSE243292	(both)	ok	50	27	23	5	43	lvlout	FALSE	NA
+fab_exc	exc	primary	half	study:GSE284141	without	ok	34	15	19	4	29		FALSE	NA
+fab_exc	exc	primary	half	study:GSE284141	only	ok	16	12	4	1	14		FALSE	NA
+fab_exc	exc	primary	inter	study:GSE284141	(both)	ok	50	27	23	5	43	lvlout	FALSE	NA
+fab_exc	exc	primary	half	study:GSE287652	without	ok	40	27	13	4	35		FALSE	NA
+fab_exc	exc	primary	half	study:GSE287652	only	fewer than 2 units of a condition	10	0	10	1	NA		NA	NA
+fab_exc	exc	primary	inter	study:GSE287652	(both)	tested coefficient not estimable; aliased: lvlout,lvlout.conditionAD	50	27	23	5	NA		NA	NA
+fab_exc	exc	primary	half	study:GSE303823	without	ok	42	23	19	4	37		FALSE	NA
+fab_exc	exc	primary	half	study:GSE303823	only	ok	8	4	4	1	6		FALSE	NA
+fab_exc	exc	primary	inter	study:GSE303823	(both)	ok	50	27	23	5	43	lvlout	FALSE	NA
+fab_exc	exc	with_sorted	full	none	all	ok	73	43	30	6	66		FALSE	NA
+fab_exc	exc	with_sorted	half	sort	unsorted	ok	50	27	23	5	44		FALSE	NA
+fab_exc	exc	with_sorted	half	sort	sorted	ok	23	16	7	1	21		FALSE	NA
+fab_exc	exc	with_sorted	inter	sort	(both)	ok	73	43	30	6	65	lvlunsorted	FALSE	NA

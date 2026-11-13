@@ -1,0 +1,36 @@
+B4: metadata sensitivity of the embedding and clustering (Track B). actions_reasons_log.txt
+Agent B4, working for Mrinal Joshi (orchestrated by the Track B session). Times UTC, 2026-11-13.
+Local folder: cdc26-sort-audit/analyses/metadata_sensitivity_clustering/
+NEMO folder:  results/sort_audit/analyses/metadata_sensitivity_clustering/
+Labels used here are the teams' (not blind in the sense of the full pipeline). They are used only to name clusters.
+
+[~12:00] READ project-context.md, fast-analyses-context.md, COORDINATION.md, nemo-facts.md, R4 sections 2-3, R5 sections 3-5.
+  Why: binding rules (donor is the unit, flag definitions, NEMO limits: 16 CPU / 128 GB / 4 h per job, <= 4 jobs).
+[~12:05] READ B1 tables (analyses/metadata_structure/tables/: donor_flags.tsv, library_flags.tsv, flag_donor_counts.tsv,
+  metadata_inventory.tsv, object_keys.tsv) and B1's NEMO work folder (structure.json of each object; read only).
+  Found: EXC_custom has layers counts + lognorm (X = lognorm, 765,844,187 stored entries), obsm X_pca_harmony (50),
+  X_pca_unintegrated (50), X_umap; 'cluster' = leiden_r1 (39 clusters). In excGSE263468 the flags chemistry, region and
+  sort are wholly study-level (each study in one group); sex, apoe4, age and pmi vary within studies.
+[~12:05-13:00] INTERRUPTED: model connection hung (all Track B agents stalled ~12:05). Resumed 13:00.
+  Checked on resume: no B4 file had been written, no B4 job existed (squeue, sacct).
+[13:01] COPIED (read-only reference) the custom team's skill scripts 03_normalise.py, 04_dimred_graph.py, 05_cluster.py,
+  06_integrate.py and config.yaml (EXC run) into ref/custom_skill/; read scrna_lib.leiden_ladder; read the TIER1n2 (ALL)
+  and fable5.1 TIER1_TIER2_nobig logs and scripts (03_04, 05, 05b) for their parameters.
+  Why: the brief requires one fixed protocol taken from the teams' documented runs.
+[13:02-13:05] LITERATURE read for the design (sources in methods.md): Hennig 2007 (cluster-wise Jaccard, 0.5/0.6/0.75
+  cut-offs; clusterboot docs), Romano et al. 2016 JMLR (AMI vs ARI), Lange et al. 2004 (stability judged against a
+  baseline), Patterson-Cross et al. 2021 (chooseR, subsampling robustness), OSCA Advanced ch. 5 (Jaccard best match,
+  bootstrap stability), Heiser & Lau 2020 (kNN preservation), Chari & Pachter 2023 and Novak et al. 2024 reply (2D
+  embeddings distort; use for display only), Luecken et al. 2022 (integration trade-off), Fortunato & Barthelemy 2007
+  (modularity resolution limit depends on graph size: why size must be matched).
+[13:06] WROTE methods.md section "Protocol and design, fixed before any result" (before any subset was run).
+[13:06] JOB 63973217 b4_env (4 CPU, 16G): scripts/00_build_env.sh -> env/venv. COMPLETED 13:08.
+  scanpy 1.11.5, anndata 0.12.19, harmonypy 2.1.0 (C++ backend, ncores), igraph 1.0.0, leidenalg 0.12.0,
+  pynndescent 0.7.0, umap-learn 0.5.12, scikit-misc 0.5.3, scipy 1.16.3 (held < 1.17, see script), numpy 2.3.5,
+  faiss-cpu 1.16.0 (exact kNN for the neighbourhood measure). Frozen list: env/requirements_frozen.txt.
+[13:10] COPIED B1's tables (donor_flags.tsv md5 0f9002ef..., library_flags.tsv, flag_donor_counts.tsv, flag_medians.json,
+  object_keys.tsv) into ref/b1_tables/ locally and on NEMO, so the run uses a fixed copy.
+[13:12] JOBS 63973237 / 63973238 / 63973239 b4_prep_<tag> (4 CPU, 80G, 1.5 h): scripts/01_prepare.py for EXC_custom,
+  ALL_custom, EXC_fable. Extracts obs keys and covariates, var gene-universe columns and raw counts (layers/counts) in
+  100M-entry chunks to work/<tag>/ (compact npy), maps cells to B1's harmonised libraries and donors and their flags,
+  and checks that log1p(counts/total*target) reproduces the team's stored normalised values on 60 random cells.

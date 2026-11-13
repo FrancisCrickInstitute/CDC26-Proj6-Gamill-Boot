@@ -1,0 +1,149 @@
+# Config for scrnaseq-analysis-custom (copied from scripts/config_template.yaml and edited).
+# Every value is a decision; see actions_reasons_log.txt for the reason of each change.
+project: TIER1n2excGSE263468
+outdir: /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1n2excGSE263468
+sample_sheet: tables/01_load/cells_per_sample_loaded.csv   # not used by the project loader (metadata carried per cell)
+species: human
+assay: sn
+sample_key: sample_id          # capture/library unit (QC, Scrublet per sample)
+batch_key: batch               # technical batch = study (+ within-study sequencing batch where documented)
+condition_key: diagnosis       # harmonised diagnosis (for PCA R2 diagnostics and plots only)
+seed: 0
+n_jobs: 16
+load:
+  join: outer
+  min_cells_per_sample: 50
+  allow_non_integer: false
+qc:
+  min_genes: null
+  min_counts: null
+  max_pct_mt: null
+  quantile_high: 0.995
+  nmads: 5
+  nmads_mt: 3
+  min_cells_per_gene: 4
+  apply_rules: [floor, mt, quantile_high]
+  per_sample_overrides:   # low-depth studies (GSE243292 HiSeq2500, GSE138852 10x v2): floors 300 genes / 500 counts
+    "GSE243292:sample1": {min_genes: 300, min_counts: 500}
+    "GSE243292:sample2": {min_genes: 300, min_counts: 500}
+    "GSE243292:sample3": {min_genes: 300, min_counts: 500}
+    "GSE243292:sample4": {min_genes: 300, min_counts: 500}
+    "GSE243292:sample5": {min_genes: 300, min_counts: 500}
+    "GSE243292:sample6": {min_genes: 300, min_counts: 500}
+    "GSE243292:sample7": {min_genes: 300, min_counts: 500}
+    "GSE243292:sample8": {min_genes: 300, min_counts: 500}
+    "GSE243292:sample9": {min_genes: 300, min_counts: 500}
+    "GSE243292:sample10": {min_genes: 300, min_counts: 500}
+    "GSE243292:sample11": {min_genes: 300, min_counts: 500}
+    "GSE243292:sample12": {min_genes: 300, min_counts: 500}
+    "GSE243292:sample13": {min_genes: 300, min_counts: 500}
+    "GSE243292:sample14": {min_genes: 300, min_counts: 500}
+    "GSE243292:sample15": {min_genes: 300, min_counts: 500}
+    "GSE138852:AD1_AD2": {min_genes: 300, min_counts: 500}
+    "GSE138852:AD3_AD4": {min_genes: 300, min_counts: 500}
+    "GSE138852:AD5_AD6": {min_genes: 300, min_counts: 500}
+    "GSE138852:Ct1_Ct2": {min_genes: 300, min_counts: 500}
+    "GSE138852:Ct3_Ct4": {min_genes: 300, min_counts: 500}
+    "GSE138852:Ct5_Ct6": {min_genes: 300, min_counts: 500}
+  require_any_markers: []
+  sex_check: true
+  doublets:
+    run: true
+    expected_rate_per_1000: 0.008
+    max_expected_rate: 0.3
+    min_cells: 100
+    threshold: null
+    remove: false
+norm:
+  target_sum: 10000
+  n_top_genes: 3000
+  hvg_flavor: auto
+  exclude_from_hvg: [mt, ribo, hb, sex, partial_coverage]
+  cell_cycle:
+    gene_set: assets/cell_cycle_cardoso_thesis_mouse.tsv
+  regress_keys: [pct_counts_mt, cc_diff]
+  scale_max_value: 10
+pca:
+  n_comps: 100
+graph:
+  use_rep: X_pca_harmony        # chosen after the scib benchmark (step 06)
+  n_pcs: 50
+  n_neighbors: 20
+  metric: euclidean
+phate:
+  mode: graph
+  t: auto
+  knn: 5
+  decay: 40
+  n_landmark: 2000
+umap: true
+cluster:
+  resolutions: [0.1, 0.2, 0.4, 0.6, 0.8, 1.0, 1.5]
+  working_resolution: 1.0
+  outlier_fraction: 0.01
+  markers:
+    n_genes: 100
+    min_in_group_fraction: 0.25
+    max_out_group_fraction: 0.5
+    min_fold_change: 1.0
+  merge: {}
+integration:
+  methods: [harmony, scvi]      # both, compared with scib-metrics (skill: scVI for large/heterogeneous collections)
+  batch_key: batch
+  label_key: mmc_subclass        # provisional labels independent of integration (per-study MapMyCells)
+  benchmark: true
+  scvi:
+    n_latent: 30
+    n_layers: 2
+    max_epochs: null
+    continuous_covariates: [pct_counts_mt]
+annotation:
+  marker_table: assets/markers_human_brain.csv
+  mapmycells:
+    enabled: false               # MapMyCells is run per study by scripts/project/07a_mapmycells_per_study.py (see log)
+  celltypist:
+    models: [Adult_Human_MTG.pkl, Adult_Human_PrefrontalCortex.pkl]   # MTG (SEA-AD-like) + PFC (2 PFC studies)
+    over_clustering: leiden_r1.5
+  reference:
+    enabled: false
+  cluster_key: cluster
+  cluster_labels:   # curated 2026-11-12 from tables/07_annotate/{cluster_consensus, cluster_marker_panel_*, cluster_x_study_fraction, cluster_qc_curation}.csv
+    "0":  {cell_class: Neuron, cell_type: Excitatory neuron, cell_state: L4 IT}
+    "2":  {cell_class: Neuron, cell_type: Excitatory neuron, cell_state: L2/3 IT}
+    "3":  {cell_class: Neuron, cell_type: Excitatory neuron, cell_state: L2/3 IT}
+    "9":  {cell_class: Neuron, cell_type: Excitatory neuron, cell_state: L5 IT}
+    "10": {cell_class: Neuron, cell_type: Excitatory neuron, cell_state: L6 IT}
+    "11": {cell_class: Neuron, cell_type: Excitatory neuron, cell_state: L6b/L6 CT}
+    "20": {cell_class: Neuron, cell_type: Excitatory neuron, cell_state: L4 IT}
+    "21": {cell_class: Neuron, cell_type: Excitatory neuron, cell_state: L6 IT Car3}
+    "23": {cell_class: Neuron, cell_type: Excitatory neuron, cell_state: L5/6 NP}
+    "27": {cell_class: Neuron, cell_type: Excitatory neuron, cell_state: Exc heat-shock high (GSE287652-specific)}
+    "30": {cell_class: Neuron, cell_type: Excitatory neuron, cell_state: Exc heat-shock (GSE284141 single sample; low quality)}
+    "37": {cell_class: Neuron, cell_type: Excitatory neuron, cell_state: L2/3 IT (GSE284141 single sample)}
+    "5":  {cell_class: Neuron, cell_type: Inhibitory neuron, cell_state: Pvalb}
+    "6":  {cell_class: Neuron, cell_type: Inhibitory neuron, cell_state: Sst}
+    "18": {cell_class: Neuron, cell_type: Inhibitory neuron, cell_state: Vip}
+    "22": {cell_class: Neuron, cell_type: Inhibitory neuron, cell_state: Lamp5/Lamp5 Lhx6}
+    "34": {cell_class: Neuron, cell_type: Inhibitory neuron, cell_state: MSN-like striatal (PPP1R1B/DRD1/DRD2/PENK; GSE303823-specific)}
+    "24": {cell_class: Neuron, cell_type: Inhibitory neuron, cell_state: Striatal-like GABAergic (GSE303823-specific)}
+    "7":  {cell_class: Glia, cell_type: Astrocyte, cell_state: Astrocyte protoplasmic (SLC1A2/GPC5)}
+    "8":  {cell_class: Glia, cell_type: Astrocyte, cell_state: Astrocyte GFAP-high}
+    "35": {cell_class: Glia, cell_type: Astrocyte, cell_state: Reactive astrocyte CHI3L1+ (GSE303823 single sample)}
+    "13": {cell_class: Glia, cell_type: Oligodendrocyte, cell_state: Oligodendrocyte}
+    "14": {cell_class: Glia, cell_type: Oligodendrocyte, cell_state: Oligodendrocyte}
+    "16": {cell_class: Glia, cell_type: Oligodendrocyte, cell_state: Oligodendrocyte}
+    "17": {cell_class: Glia, cell_type: Oligodendrocyte, cell_state: Oligodendrocyte Oligo_1-like}
+    "28": {cell_class: Glia, cell_type: Oligodendrocyte, cell_state: Oligodendrocyte heat-shock (GSE287652-specific)}
+    "29": {cell_class: Glia, cell_type: Oligodendrocyte, cell_state: Oligodendrocyte interferon-responsive (GSE284141 single sample)}
+    "12": {cell_class: Glia, cell_type: OPC, cell_state: OPC}
+    "15": {cell_class: Immune, cell_type: Microglia/PVM, cell_state: Microglia-PVM}
+    "36": {cell_class: Immune, cell_type: Microglia/PVM, cell_state: SPP1+/APOC1+/MSR1+/CD163+ macrophage-like (GSE303823-specific)}
+    "32": {cell_class: Immune, cell_type: T/NK lymphocyte, cell_state: T/NK lymphocyte}
+    "26": {cell_class: Vascular, cell_type: Endothelial, cell_state: Endothelial}
+    "25": {cell_class: Vascular, cell_type: Pericyte/SMC, cell_state: Pericyte/SMC}
+    "19": {cell_class: Vascular, cell_type: VLMC/Fibroblast, cell_state: VLMC/Fibroblast}
+    "33": {cell_class: Ependymal, cell_type: Ependymal, cell_state: Ependymal ciliated (CFAP54/FOXJ1)}
+    "1":  {cell_class: Unresolved, cell_type: Low quality/stress, cell_state: Stress-response mixed lineage}
+    "4":  {cell_class: Unresolved, cell_type: Doublet/ambient, cell_state: Neuron+glia mixed}
+    "31": {cell_class: Unresolved, cell_type: Doublet/ambient, cell_state: Oligo+MSN+microglia mixed}
+    "38": {cell_class: Unresolved, cell_type: Doublet/ambient, cell_state: Microglia+endothelial mixed}

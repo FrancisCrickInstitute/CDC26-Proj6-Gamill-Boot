@@ -1,0 +1,251 @@
+pool	variant	flag	cls	verdict_consensus	verdict_custom	verdict_fable5.1	verdict_ClawBio
+all	primary	age	astro	not assessable	not assessable	not assessable	not assessable
+all	primary	age	endo	not assessable	not assessable	not assessable	not assessable
+all	primary	age	epend	not assessable	not assessable	not assessable	not assessable
+all	primary	age	gaba	not assessable	not assessable	not assessable	not assessable
+all	primary	age	glut	not assessable	not assessable	not assessable	not assessable
+all	primary	age	micro	not assessable	not assessable	not assessable	not assessable
+all	primary	age	oligo	not assessable	not assessable	not assessable	not assessable
+all	primary	age	opc	not assessable	not assessable	not assessable	not assessable
+all	primary	age	tcell	not assessable	not assessable	not assessable	not assessable
+all	primary	age	vasc	not assessable	not assessable	not assessable	not assessable
+all	primary	apoe4	astro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	apoe4	endo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	apoe4	epend	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	apoe4	gaba	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	apoe4	glut	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	apoe4	micro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	apoe4	oligo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	apoe4	opc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	apoe4	tcell	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	apoe4	vasc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	chemistry	astro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	chemistry	endo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	chemistry	epend	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	chemistry	gaba	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	chemistry	glut	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	chemistry	micro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	chemistry	oligo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	chemistry	opc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	chemistry	tcell	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	chemistry	vasc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	pmi	astro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	pmi	endo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	pmi	epend	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	pmi	gaba	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	pmi	glut	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	pmi	micro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	pmi	oligo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	pmi	opc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	pmi	tcell	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	pmi	vasc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	region	astro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	region	endo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	region	epend	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	region	gaba	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	region	glut	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	region	micro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	region	oligo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	region	opc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	region	tcell	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	region	vasc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	sex	astro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	sex	endo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	sex	epend	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	sex	gaba	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	sex	glut	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	sex	micro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	sex	oligo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	sex	opc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	sex	tcell	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	sex	vasc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE138852	astro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE138852	endo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE138852	epend	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE138852	gaba	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE138852	glut	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE138852	micro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE138852	oligo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE138852	opc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE138852	tcell	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE138852	vasc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE243292	astro	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE243292	endo	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE243292	epend	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE243292	gaba	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE243292	glut	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE243292	micro	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE243292	oligo	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE243292	opc	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE243292	tcell	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE243292	vasc	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE263468	astro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE263468	endo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE263468	epend	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE263468	gaba	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE263468	glut	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE263468	micro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE263468	oligo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE263468	opc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE263468	tcell	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE263468	vasc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE284141	astro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE284141	endo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE284141	epend	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE284141	gaba	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE284141	glut	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE284141	micro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE284141	oligo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE284141	opc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE284141	tcell	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE284141	vasc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE287652	astro	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE287652	endo	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE287652	epend	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE287652	gaba	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE287652	glut	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE287652	micro	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE287652	oligo	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE287652	opc	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE287652	tcell	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE287652	vasc	not assessable	not assessable	not assessable	not assessable
+all	primary	study:GSE303823	astro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE303823	endo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE303823	epend	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE303823	gaba	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE303823	glut	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE303823	micro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE303823	oligo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE303823	opc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE303823	tcell	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	primary	study:GSE303823	vasc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	with_sorted	sort	astro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	with_sorted	sort	endo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	with_sorted	sort	epend	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	with_sorted	sort	gaba	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	with_sorted	sort	glut	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	with_sorted	sort	micro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	with_sorted	sort	oligo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	with_sorted	sort	opc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	with_sorted	sort	tcell	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+all	with_sorted	sort	vasc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	age	astro	not assessable	not assessable	not assessable	not assessable
+exc	primary	age	endo	not assessable	not assessable	not assessable	not assessable
+exc	primary	age	epend	not assessable	not assessable	not assessable	not assessable
+exc	primary	age	gaba	not assessable	not assessable	not assessable	not assessable
+exc	primary	age	glut	not assessable	not assessable	not assessable	not assessable
+exc	primary	age	micro	not assessable	not assessable	not assessable	not assessable
+exc	primary	age	oligo	not assessable	not assessable	not assessable	not assessable
+exc	primary	age	opc	not assessable	not assessable	not assessable	not assessable
+exc	primary	age	tcell	not assessable	not assessable	not assessable	not assessable
+exc	primary	age	vasc	not assessable	not assessable	not assessable	not assessable
+exc	primary	apoe4	astro	not assessable	not assessable	not assessable	not assessable
+exc	primary	apoe4	endo	not assessable	not assessable	not assessable	not assessable
+exc	primary	apoe4	epend	not assessable	not assessable	not assessable	not assessable
+exc	primary	apoe4	gaba	not assessable	not assessable	not assessable	not assessable
+exc	primary	apoe4	glut	not assessable	not assessable	not assessable	not assessable
+exc	primary	apoe4	micro	not assessable	not assessable	not assessable	not assessable
+exc	primary	apoe4	oligo	not assessable	not assessable	not assessable	not assessable
+exc	primary	apoe4	opc	not assessable	not assessable	not assessable	not assessable
+exc	primary	apoe4	tcell	not assessable	not assessable	not assessable	not assessable
+exc	primary	apoe4	vasc	not assessable	not assessable	not assessable	not assessable
+exc	primary	chemistry	astro	not separable	not separable	not separable	not separable
+exc	primary	chemistry	endo	not separable	not separable	not separable	not separable
+exc	primary	chemistry	epend	not separable	not separable	not separable	not separable
+exc	primary	chemistry	gaba	not separable	not separable	not separable	not separable
+exc	primary	chemistry	glut	not separable	not separable	not separable	not separable
+exc	primary	chemistry	micro	not separable	not separable	not separable	not separable
+exc	primary	chemistry	oligo	not separable	not separable	not separable	not separable
+exc	primary	chemistry	opc	not separable	not separable	not separable	not separable
+exc	primary	chemistry	tcell	not separable	not separable	not separable	not separable
+exc	primary	chemistry	vasc	not separable	not separable	not separable	not separable
+exc	primary	pmi	astro	not assessable	not assessable	not assessable	not assessable
+exc	primary	pmi	endo	not assessable	not assessable	not assessable	not assessable
+exc	primary	pmi	epend	not assessable	not assessable	not assessable	not assessable
+exc	primary	pmi	gaba	not assessable	not assessable	not assessable	not assessable
+exc	primary	pmi	glut	not assessable	not assessable	not assessable	not assessable
+exc	primary	pmi	micro	not assessable	not assessable	not assessable	not assessable
+exc	primary	pmi	oligo	not assessable	not assessable	not assessable	not assessable
+exc	primary	pmi	opc	not assessable	not assessable	not assessable	not assessable
+exc	primary	pmi	tcell	not assessable	not assessable	not assessable	not assessable
+exc	primary	pmi	vasc	not assessable	not assessable	not assessable	not assessable
+exc	primary	region	astro	not separable	not separable	not separable	not separable
+exc	primary	region	endo	not separable	not separable	not separable	not separable
+exc	primary	region	epend	not separable	not separable	not separable	not separable
+exc	primary	region	gaba	not separable	not separable	not separable	not separable
+exc	primary	region	glut	not separable	not separable	not separable	not separable
+exc	primary	region	micro	not separable	not separable	not separable	not separable
+exc	primary	region	oligo	not separable	not separable	not separable	not separable
+exc	primary	region	opc	not separable	not separable	not separable	not separable
+exc	primary	region	tcell	not separable	not separable	not separable	not separable
+exc	primary	region	vasc	not separable	not separable	not separable	not separable
+exc	primary	sex	astro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	sex	endo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	sex	epend	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	sex	gaba	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	sex	glut	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	sex	micro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	sex	oligo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	sex	opc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	sex	tcell	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	sex	vasc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE138852	astro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE138852	endo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE138852	epend	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE138852	gaba	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE138852	glut	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE138852	micro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE138852	oligo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE138852	opc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE138852	tcell	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE138852	vasc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE243292	astro	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE243292	endo	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE243292	epend	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE243292	gaba	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE243292	glut	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE243292	micro	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE243292	oligo	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE243292	opc	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE243292	tcell	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE243292	vasc	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE284141	astro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE284141	endo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE284141	epend	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE284141	gaba	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE284141	glut	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE284141	micro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE284141	oligo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE284141	opc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE284141	tcell	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE284141	vasc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE287652	astro	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE287652	endo	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE287652	epend	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE287652	gaba	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE287652	glut	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE287652	micro	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE287652	oligo	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE287652	opc	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE287652	tcell	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE287652	vasc	not assessable	not assessable	not assessable	not assessable
+exc	primary	study:GSE303823	astro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE303823	endo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE303823	epend	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE303823	gaba	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE303823	glut	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE303823	micro	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE303823	oligo	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE303823	opc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE303823	tcell	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	primary	study:GSE303823	vasc	does not matter detectably	does not matter detectably	does not matter detectably	does not matter detectably
+exc	with_sorted	sort	astro	not separable	not separable	not separable	not separable
+exc	with_sorted	sort	endo	not separable	not separable	not separable	not separable
+exc	with_sorted	sort	epend	not separable	not separable	not separable	not separable
+exc	with_sorted	sort	gaba	not separable	not separable	not separable	not separable
+exc	with_sorted	sort	glut	not separable	not separable	not separable	not separable
+exc	with_sorted	sort	micro	not separable	not separable	not separable	not separable
+exc	with_sorted	sort	oligo	not separable	not separable	not separable	not separable
+exc	with_sorted	sort	opc	not separable	not separable	not separable	not separable
+exc	with_sorted	sort	tcell	not separable	not separable	not separable	not separable
+exc	with_sorted	sort	vasc	not separable	not separable	not separable	not separable
