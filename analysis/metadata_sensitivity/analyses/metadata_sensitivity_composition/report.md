@@ -36,11 +36,12 @@ Track B, agent B3, for Mrinal Joshi. **Version 2, 2026-11-13, about 14:05 UTC**,
   - **GSE263468's NeuN+ fraction, compared within donor and region,** does not change the AD effect of any class (q ≥ 0.76). It does not change log2(glutamatergic/GABAergic) either: difference +0.14 to +0.17, p 0.12 to 0.20.
   - **Version 1's OPC "sign flip"** came from 5–6 donors that have only NeuN+ libraries, mostly controls, and from GSE327289's zeros. It did not come from sorting.
 - **Whose labels.** In ALL the three labellings agree (r = 0.99 to 1.00; no class differs at q < 0.05). In excGSE263468, fable5.1 and ClawBio agree exactly (r = 1.00). The custom labels give a GABAergic effect about 0.2 log2 stronger and a microglia effect 0.3 log2 stronger than ClawBio's, with q ≈ 0.01. The verdicts do not depend on the labelling, apart from the custom-only results above.
-- **Astrocyte addendum (B1's signal).** This test was chosen after B1 saw the signal, so it is a confirmation in the same data, not an independent one. Donor-level, with study as covariate, the share of astrocytes in the GFAP-high state is higher in AD with both teams' clusters:
-  - custom: +29 percentage points, p = 0.003;
-  - fable5.1: +15 percentage points, p = 0.004.
-
-  No flag modifies it detectably.
+- **Astrocyte addendum (B1's signal): a candidate, not a finding.** This test was chosen after B1 saw the signal, so it is a confirmation in the same data, not an independent one.
+  - **The two teams' versions are not independent evidence:** they are the same donors measured with two clusterings (per-donor r = 0.55).
+  - **Donor-level, with study as covariate,** the share of astrocytes in the GFAP-high state is higher in AD: custom +29 percentage points, fable5.1 +15 (p ≈ 0.004).
+  - **custom's version is fragile.** With its three whole-donor AD donors removed and white-matter content (oligodendrocyte share) adjusted for, it falls to +11 points, p = 0.15. Under a count model it is not robust to leaving out one study.
+  - **fable5.1's version** survives every check (+11 to +20 points, p ≤ 0.044), but tracks the oligodendrocyte share.
+  - **Not seen** in GSE263468's independent donors (B1's review). No metadata flag modifies it detectably.
 
 ## Table 1. Flag by cell type (corrected)
 
@@ -591,16 +592,16 @@ Version 1's figures are in `superseded/figures/`.
   - The authors' own labels as a fourth labelling.
 - **speckle.** speckle could not be installed in the container; propeller was re-implemented from its source. The review confirmed the re-implementation is identical to speckle's own functions (max difference 2e-14).
 
-## Addendum A. Astrocytes: the GFAP-high share (B1's signal)
+## Addendum A. Astrocytes: the GFAP-high share (B1's signal): a candidate
 
-**This test was chosen after B1 had seen the signal, in the same data. It is a confirmation in the same data, not an independent replication.** Its design was fixed in the log at 13:40 UTC, before it was computed.
+**Status: a candidate, not a finding.** The two teams' versions are the same donors measured with two clusterings (per-donor shares correlate at r = 0.55, B1's review), so they are **not independent evidence**. **This test was chosen after B1 had seen the signal, in the same data. It is a confirmation in the same data, not an independent replication.** Its design was fixed in the log at 13:40 UTC, before it was computed.
 
 **What was tested.** The share of a donor's astrocytes in the GFAP-high state, AD against control, at donor level with study as a covariate. Clusters:
 
 - **custom:** cell state "Astrocyte GFAP-high" (cluster 8) against every other astrocyte state (cluster 7 "protoplasmic", and 303 "reactive CHI3L1+" nuclei of one GSE303823 sample);
 - **fable5.1:** "Astrocyte (GFAP-high)" (cluster 11) against all other astrocytes (clusters 10 and 14 "protoplasmic-like", and cluster 37 "GFAP-high; stress/IEG-high").
 
-These are exactly B1's clusters (`tables/astro_label_by_cluster.tsv`). The secondary definition, which counts fable5.1's cluster 37 as GFAP-high, gives identical results, because cluster 37 holds no nucleus of an AD or control donor. ClawBio keeps one astrocyte class.
+These are exactly B1's clusters (`tables/astro_label_by_cluster.tsv`). The secondary definition, which counts fable5.1's cluster 37 as GFAP-high, gives identical results, because cluster 37 holds no nucleus of an AD or control donor. ClawBio's labels have one astrocyte class. Its clustering has one large and three small astrocyte clusters; two of the small ones are donor-defined, and none shows an AD shift (B1's review).
 
 **Scope.** Pool: excGSE263468. No team's ALL labels split astrocytes this way: custom ALL has one astrocyte state, and fable5.1 ALL marks only 679 nuclei GFAP-high. Units: donors with at least 20 astrocytes.
 
@@ -642,10 +643,63 @@ Per study, the effect is positive in GSE138852, GSE284141 and GSE303823. It is n
 
 **Reading.** No flag modifies the GFAP-high shift detectably. Power on this log-ratio scale is low: detectable interactions of 2–8 log2.
 
-**Two alternative explanations, not tested.**
+**Two alternative explanations.**
 
-- **Dissection.** GFAP-high astrocytes are typical of white matter and the glia limitans, so a difference in how much white matter the AD and control samples contain would produce the same signal.
-- **Annotation.** The two teams' annotation steps could see the metadata. B1's clusters are data-driven, but their boundaries were drawn by those pipelines.
+- **Dissection.** GFAP-high astrocytes are typical of white matter and the glia limitans, so a difference in how much white matter the AD and control samples contain would produce the same signal. Checked in A.2 with the oligodendrocyte share as a proxy.
+- **Annotation.** The two teams' annotation steps could see the metadata. B1's clusters are data-driven, but their boundaries were drawn by those pipelines. Not checked.
+
+### A.2 Checks after B1's review
+
+Added at about 14:30 UTC, after the review of B1 (`analyses/review/B1_structure_review.md`). Run locally on the same unit tables (`scripts/16_astro_checks.R`; `tables/astro_checks.tsv`). These checks were chosen after both reviews, so they are post hoc. Three were asked for:
+
+1. leave one study out;
+2. the donor's oligodendrocyte share (of the six core classes, same team's labels) as a covariate, as a proxy for white matter in the dissection;
+3. the three AD donors whose astrocytes sit 98–100% in custom's GFAP-high cluster (GSE303823 ADD_5, GSE138852 AD1_AD2, GSE284141 D04) left out.
+
+Checks 2 and 3 are also run together.
+
+| Teams' clusters | Check | AD/control donors | GFAP-high share, AD − control, pp [95% CI], p | Log-ratio, log2, p | Quasi-binomial, log2, p | Oligodendrocyte share: slope per 10 points, p |
+|---|---|---|---|---|---|---|
+| custom | all donors (as in the addendum) | 27/23 | +29.3 [+10.3, +48.3], p=0.003 | +3.01, p=0.005 | +1.67, p=0.048 |  |
+| custom | leave out GSE138852 | 24/20 | +22.7 [+1.2, +44.1], p=0.039 | +2.56, p=0.031 | +1.34, p=0.130 |  |
+| custom | leave out GSE243292 | 19/21 | +39.8 [+17.4, +62.2], p=<0.001 | +4.01, p=0.002 | +2.75, p=0.016 |  |
+| custom | leave out GSE284141 | 15/19 | +29.1 [+5.5, +52.7], p=0.018 | +2.95, p=0.032 | +1.09, p=0.226 |  |
+| custom | leave out GSE303823 | 23/19 | +25.5 [+3.9, +47.0], p=0.022 | +2.49, p=0.013 | +1.52, p=0.086 |  |
+| custom | + oligodendrocyte share as covariate | 27/23 | +18.6 [+1.3, +35.9], p=0.035 | +2.03, p=0.041 | +1.13, p=0.101 | +8.8 pp, p=<0.001 |
+| custom | without the 3 whole-donor AD donors | 24/23 | +19.8 [+2.6, +37.0], p=0.025 | +1.61, p=0.030 | +0.66, p=0.305 |  |
+| custom | without them, + oligodendrocyte share | 24/23 | +10.9 [−3.9, +25.8], p=0.145 | +0.86, p=0.174 | +0.45, p=0.402 | +8.0 pp, p=<0.001 |
+| fable5.1 | all donors (as in the addendum) | 27/23 | +15.0 [+5.1, +25.0], p=0.004 | +1.04, p=0.005 | +0.65, p=0.017 |  |
+| fable5.1 | leave out GSE138852 | 24/20 | +14.6 [+3.0, +26.3], p=0.015 | +1.04, p=0.015 | +0.59, p=0.050 |  |
+| fable5.1 | leave out GSE243292 | 19/21 | +20.2 [+8.6, +31.9], p=0.001 | +1.38, p=0.002 | +0.86, p=0.008 |  |
+| fable5.1 | leave out GSE284141 | 15/19 | +13.4 [+0.4, +26.4], p=0.044 | +1.00, p=0.044 | +0.32, p=0.251 |  |
+| fable5.1 | leave out GSE303823 | 23/19 | +11.3 [+1.7, +20.9], p=0.022 | +0.72, p=0.018 | +0.73, p=0.017 |  |
+| fable5.1 | + oligodendrocyte share as covariate | 27/23 | +10.8 [+1.7, +19.8], p=0.021 | +0.73, p=0.024 | +0.55, p=0.031 | +4.6 pp, p=<0.001 |
+| fable5.1 | without the 3 whole-donor AD donors | 24/23 | +15.5 [+4.9, +26.2], p=0.005 | +1.09, p=0.006 | +0.62, p=0.032 |  |
+| fable5.1 | without them, + oligodendrocyte share | 24/23 | +11.7 [+2.3, +21.2], p=0.016 | +0.81, p=0.017 | +0.57, p=0.032 | +4.8 pp, p=<0.001 |
+
+**Reading.**
+
+- **custom's clusters: fragile.**
+  - The share effect survives each check on its own (p ≤ 0.039).
+  - With the whole-donor AD donors removed and the oligodendrocyte share adjusted for, it falls to +10.9 points [−3.9, +25.8], p = 0.15.
+  - The count-weighted quasi-binomial version is already non-significant without GSE138852, GSE284141 or GSE303823 (p 0.09–0.23), without the three whole-donor donors (p 0.31), or with the oligodendrocyte covariate (p 0.10).
+- **Why my leave-one-study-out p-values differ from the review's** (custom 0.10–0.12 there, 0.018–0.039 here on the share). The review's test included GSE327289 and permuted labels within study, while this one excludes GSE327289 and uses OLS with study as a covariate. Under the count model my results agree with the review's: custom is not robust to leaving out one study.
+- **fable5.1's clusters: smaller and steadier.**
+  - +11 to +20 percentage points, with p ≤ 0.044 on the share and log-ratio in every check, including both adjustments together (+11.7, p = 0.016).
+  - Its quasi-binomial version loses significance only without GSE284141 (p 0.25).
+  - The three whole-donor donors do not drive it: without them it is +15.5 points.
+- **Oligodendrocyte share** predicts the GFAP-high share strongly in both versions: +8.8 and +4.6 points per 10 points of oligodendrocyte share, p < 0.001. Adjusting for it removes about a third of custom's effect and a quarter of fable5.1's. The oligodendrocyte share may itself shift with AD (neuron loss raises glial shares), so this is a sensitivity analysis, not a correction.
+- **Not seen in independent donors.** In GSE263468's 28 donors, the only donors not in this pool, a finer split of the ALL custom clustering gives −5 points, p 0.53 (B1's review). That analysis is exploratory, at a different clustering resolution, and I did not rerun it.
+
+### A.3 Conclusion, restated
+
+**The higher GFAP-high astrocyte share in AD is a candidate, not a finding.**
+
+- **Where it comes from.** It is seen in one set of donors, the four excGSE263468 studies with both conditions, measured with two teams' clusterings. Those two versions are not independent evidence.
+- **custom's version** does not survive removing three donors whose astrocytes that cluster absorbs whole, together with adjusting for white-matter content. It is also not robust to leaving out a single study under a count model.
+- **fable5.1's version** is smaller, about +11 to +15 percentage points, and survives every check here. It still partly tracks the oligodendrocyte share.
+- **Replication.** It has not been seen in GSE263468's independent donors.
+- **Next.** An independent test needs other donors, and astrocyte states defined the same way in them.
 
 ## Reply to the review
 
@@ -680,4 +734,4 @@ I accept findings 1a, 1b, 1c, 1d, 2, 3, 4, 5, 6, 7 and 8, and the corrections ab
 4. **Label dependence is smaller.**
    - In ALL, the three labellings agree.
    - In excGSE263468, the custom labels make the two main effects 0.2–0.35 log2 stronger than the other two teams'.
-5. **New: the GFAP-high astrocyte share is higher in AD** with custom's and fable5.1's clusters (+29 and +15 percentage points, p ≈ 0.004). No flag modifies it detectably. It is a confirmation in the same data that B1 used, not an independent replication.
+5. **New, a candidate: the GFAP-high astrocyte share is higher in AD** with custom's and fable5.1's clusters (+29 and +15 percentage points, p ≈ 0.004). This is a confirmation in the same data B1 used, and the two teams' versions are the same donors, not independent evidence. custom's version does not survive removing three whole-donor AD donors together with adjusting for oligodendrocyte share (+11, p = 0.15). fable5.1's survives every check (+11 to +20) but tracks white-matter content. It was not seen in GSE263468's independent donors.

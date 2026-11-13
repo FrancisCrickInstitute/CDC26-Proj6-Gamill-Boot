@@ -163,27 +163,27 @@ def check_plotdata() -> dict:
     pd_dir = REPORT / "build" / "plotdata"
     p5 = pd_dir / "s5.tsv"
     if p5.exists():
-        from s5_composition import CLS_SHORT
+        from s5_composition import CLS_SHORT, LOG2, team_of
         from rcommon import tables_of
         t = tables_of("B3")
-        v = read_tsv(t / "verdicts.tsv")
-        sc = read_tsv(t / "sort_contrast.tsv")
+        cf = read_tsv(t / "corr_full.tsv")
+        cf = cf[cf["model"] == "clr"]
+        cm = read_tsv(t / "corr_meta.tsv")
+        cv = read_tsv(t / "corr_verdicts.tsv")
         d = read_tsv(p5)
         for r in d.itertuples():
             if r.figure == "comp-full":
-                src = v[(v["flag"] == "sex") & (v["pool"] == r.pool) & (v["team"] == r.team) & (v["cls"] == r.cls)]
-                want = src["full"].iloc[0]
-            elif r.figure.startswith("comp-halves"):
-                src = v[(v["flag"] == r.flag) & (v["pool"] == r.pool) & (v["team"] == r.team) & (v["cls"] == r.cls)]
-                want = src[r.quantity].iloc[0]
-            elif r.figure == "comp-sort":
-                src = sc[(sc["pool"] == r.pool) & (sc["team"] == r.team) & (sc["cls"] == r.cls)]
-                want = src["shift"].iloc[0]
+                src = (cf if r.flag == "fixed" else cm)
+                src = src[(src["pool"] == r.pool) & (src["source"].map(team_of) == r.team) & (src["cls"] == r.cls)]
+                want = (src["estimate"] if r.flag == "fixed" else src["re_estimate"]).iloc[0] * LOG2 if len(src) else None
+            elif r.figure.startswith("comp-int"):
+                src = cv[(cv["pool"] == r.pool) & (cv["team"] == r.team) & (cv["flag"] == r.flag) & (cv["cls"] == r.cls)]
+                want = src["estimate"].iloc[0] if len(src) else None
             else:
                 continue
             res["compared"] += 1
             if len(src) != 1 or abs(float(want) - float(r.value)) > 1e-9:
-                res["mismatches"].append(f"{r.figure} {r.pool} {r.team} {r.cls} {r.quantity}: plotted {r.value}, "
+                res["mismatches"].append(f"{r.figure} {r.pool} {r.team} {r.cls} {r.flag}: plotted {r.value}, "
                                          f"table {want} ({len(src)} source rows)")
             if r.axis_label != CLS_SHORT[r.cls]:
                 res["mismatches"].append(f"{r.figure} {r.pool} {r.team} {r.cls}: plotted on the row labelled "

@@ -36,6 +36,15 @@ P = {n: T / f"{n}.tsv" for n in ["covariate_ranking", "covariate_ranking_wide", 
                                  "cross_team_cluster_match", "pr542_cross_check", "donor_flags"]}
 LAYOUTS = (analysis_dir("report_inputs") if test_mode() else REPORT / "inputs") / "b1_layouts"
 REVIEW_DIR = ANALYSES / "review"
+REVIEW = REVIEW_DIR / "B1_structure_review.md"
+RCHK = REVIEW_DIR / "B1_checks"
+RP = {n: RCHK / f"{n}.tsv" for n in ["rv_perm_all_objects", "astro_checks", "astro_per_donor_both_teams",
+                                     "cluster_rule_null"]}
+# the review's design-fixed variants (rv_perm_all_objects.tsv, column `variant`)
+V_DONOR_DESIGN = "strata study x design cell; donors within study x batch"
+V_DONOR_STRATA = "strata study x design cell; donors within study"
+V_LIB_PREFIX = "strata and blocks donor"
+V_DEPTH_LIB = "slope within class x library"
 NEMO_B1 = "results/sort_audit/analyses/metadata_structure"
 
 ALPHA = 0.05

@@ -1,22 +1,15 @@
 [
  {
-  "local": "analyses/metadata_sensitivity_composition/superseded/tables/labelling_summary.tsv",
-  "sha256": "5aebd12716a9",
-  "modified_utc": "2026-11-13 13:07",
-  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_composition/superseded/tables/labelling_summary.tsv",
-  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_composition/superseded/tables/labelling_summary.tsv"
- },
- {
-  "local": "analyses/metadata_sensitivity_composition/superseded/tables/labelling_comparison.tsv",
-  "sha256": "a4a52579d0e0",
-  "modified_utc": "2026-11-13 13:07",
-  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_composition/superseded/tables/labelling_comparison.tsv",
-  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_composition/superseded/tables/labelling_comparison.tsv"
+  "local": "analyses/metadata_sensitivity_composition/tables/corr_labelling.tsv",
+  "sha256": "c29af8971643",
+  "modified_utc": "2026-11-13 13:49",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_composition/tables/corr_labelling.tsv",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_composition/tables/corr_labelling.tsv"
  },
  {
   "local": "analyses/report/tables/tab5-3_comp-labelling.tsv",
-  "sha256": "073a71f3ddd0",
-  "modified_utc": "2026-11-13 14:05",
+  "sha256": "c7a9f60a816e",
+  "modified_utc": "2026-11-13 14:10",
   "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/tables/tab5-3_comp-labelling.tsv",
   "nemo": ""
  }

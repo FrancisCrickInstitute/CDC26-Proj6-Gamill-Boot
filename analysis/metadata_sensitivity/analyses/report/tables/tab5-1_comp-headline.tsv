@@ -1,26 +1,24 @@
-pool	flag	variant	halves	verdicts	partial	min_inter_q	agree
-exc	sex	sorted excluded	female: 10 AD / 7 control;male: 14 AD / 13 control	no detectable effect	Endothelial (calibration, 3 of 3)	0.761449435544475	True
-exc	chemistry	sorted excluded	10x_v3: 16 AD / 18 control;other: 11 AD / 5 control	not separable			True
-exc	region	sorted excluded	frontal: 24 AD / 10 control;other: 3 AD / 13 control	not separable			True
-exc	sort	sorted included	sorted: 16 AD / 7 control;unsorted: 27 AD / 23 control	not separable			True
-exc	apoe4	sorted excluded	e4_carrier: 6 AD / 0 control;no_e4: 2 AD / 2 control	not assessable			True
-exc	age	sorted excluded	lt_median: 12 AD / 4 control	not assessable			True
-exc	pmi	sorted excluded	ge_median: 7 AD / 1 control;lt_median: 5 AD / 3 control	not assessable			True
-exc	study:GSE138852	sorted excluded	only: 3 AD / 3 control;without: 24 AD / 20 control	no detectable effect	Glutamatergic (calibration, 2 of 3); Mural/fibroblast (calibration, 1 of 3)	0.0960606352238626	True
-exc	study:GSE243292	sorted excluded	only: 8 AD / 2 control;without: 19 AD / 21 control	not assessable			True
-exc	study:GSE284141	sorted excluded	only: 12 AD / 4 control;without: 15 AD / 19 control	no detectable effect	OPC (calibration, 1 of 3)	0.481586298791068	True
-exc	study:GSE287652	sorted excluded	only: 0 AD / 10 control;without: 27 AD / 13 control	not assessable			True
-exc	study:GSE303823	sorted excluded	only: 4 AD / 4 control;without: 23 AD / 19 control	no detectable effect	Oligodendrocyte (calibration, 3 of 3); OPC (calibration, 3 of 3); T cell (+NK) (calibration, 1 of 3)	0.142187958884575	True
-all	sex	sorted excluded	female: 21 AD / 10 control;male: 20 AD / 22 control	no detectable effect		0.532555583519549	True
-all	chemistry	sorted excluded	10x_v3: 23 AD / 23 control;other: 25 AD / 14 control	no detectable effect	GABAergic (calibration, 2 of 3); Microglia (+PVM) (calibration, 3 of 3)	0.345634389063492	True
-all	region	sorted excluded	frontal: 38 AD / 21 control;other: 17 AD / 19 control	no detectable effect	Glutamatergic (calibration, 3 of 3); Astrocyte (calibration, 2 of 3); Oligodendrocyte (calibration, 1 of 3); OPC (calibration, 3 of 3); Mural/fibroblast (calibration, 1 of 3); Ependymal (calibration, 2 of 3)	0.192127384759034	True
-all	sort	sorted included	sorted: 34 AD / 22 control;unsorted: 44 AD / 35 control	no detectable effect	Glutamatergic (calibration, 3 of 3); GABAergic (calibration, 2 of 3); Astrocyte (calibration, 2 of 3); Oligodendrocyte (calibration, 3 of 3); OPC (calibration, 3 of 3); Microglia (+PVM) (calibration, 2 of 3); Mural/fibroblast (calibration, 1 of 3); T cell (+NK) (calibration, 2 of 3); Ependymal (calibration, 1 of 3)	0.219685846467236	True
-all	apoe4	sorted excluded	e4_carrier: 16 AD / 3 control;no_e4: 9 AD / 11 control	no detectable effect	GABAergic (calibration, 3 of 3)	0.504240471861125	True
-all	age	sorted excluded	ge_median: 15 AD / 2 control;lt_median: 14 AD / 14 control	not assessable			True
-all	pmi	sorted excluded	ge_median: 15 AD / 10 control;lt_median: 14 AD / 6 control	no detectable effect	Oligodendrocyte (calibration, 1 of 3); Microglia (+PVM) (calibration, 3 of 3); T cell (+NK) (calibration, 1 of 3)	0.0857684340418256	True
-all	study:GSE138852	sorted excluded	only: 3 AD / 3 control;without: 41 AD / 32 control	no detectable effect	Glutamatergic (calibration, 1 of 3)	0.436528694839919	True
-all	study:GSE243292	sorted excluded	only: 8 AD / 2 control;without: 36 AD / 33 control	not assessable			True
-all	study:GSE263468	sorted excluded	only: 17 AD / 12 control;without: 27 AD / 23 control	no detectable effect	Endothelial (calibration, 2 of 3)	0.200635161005833	True
-all	study:GSE284141	sorted excluded	only: 12 AD / 4 control;without: 32 AD / 31 control	no detectable effect		0.396814126151008	True
-all	study:GSE287652	sorted excluded	only: 0 AD / 10 control;without: 44 AD / 25 control	not assessable			True
-all	study:GSE303823	sorted excluded	only: 4 AD / 4 control;without: 40 AD / 31 control	no detectable effect	Glutamatergic (calibration, 2 of 3); OPC (calibration, 3 of 3)	0.0812403449315455	True
+Pool	Flag	Interaction tested	Studies holding every cell (units per cell)	Verdicts	Smallest q within flag, custom	Median detectable (log2), custom; fable5.1; ClawBio
+excGSE263468	Sex	AD effect at male minus at female	GSE138852,GSE284141,GSE303823 (AD female=11; AD male=8; Control female=4; Control male=7)	no detectable modification (all six classes, all three labellings)	0.61	1.9; 1.9; 2.0
+excGSE263468	Chemistry	AD effect at other minus at 10x_v3	none (AD 10x_v3=0; AD other=0; Control 10x_v3=0; Control other=0)	not separable (all three labellings)	–	–
+excGSE263468	Region	AD effect at other minus at frontal	none (AD frontal=0; AD other=0; Control frontal=0; Control other=0)	not separable (all three labellings)	–	–
+excGSE263468	APOE4	AD effect at e4_carrier minus at no_e4	none (AD no_e4=0; AD e4_carrier=0; Control no_e4=0; Control e4_carrier=0)	not separable (all three labellings)	–	–
+excGSE263468	Age (continuous)	change in AD effect per 10 years of age	GSE284141 (AD=12; Control=4)	no detectable modification (all six classes, all three labellings)	0.58	2.2; 1.8; 1.9
+excGSE263468	PMI (continuous)	change in AD effect per doubling of PMI	GSE284141 (AD=12; Control=4)	candidate: Microglia (+PVM) (ClawBio); matters: Microglia (+PVM) (custom); candidate: Microglia (+PVM) (fable5.1); no detectable modification otherwise	0.006	3.3; 3.0; 3.0
+excGSE263468	Study left out: GSE138852	AD effect in GSE138852 minus in the other studies	GSE138852 (in study: AD=3, Control=3)	matters: Glutamatergic (custom); no detectable modification otherwise	0.005	1.9; 1.8; 1.8
+excGSE263468	Study left out: GSE243292	AD effect in GSE243292 minus in the other studies	GSE243292 (in study: AD=8, Control=2)	not assessable (all three labellings)	0.27	1.9; 1.8; 1.8
+excGSE263468	Study left out: GSE284141	AD effect in GSE284141 minus in the other studies	GSE284141 (in study: AD=12, Control=4)	no detectable modification (all six classes, all three labellings)	0.35	1.6; 1.5; 1.5
+excGSE263468	Study left out: GSE287652	AD effect in GSE287652 minus in the other studies	GSE287652 (in study: AD=0, Control=10)	not assessable (all three labellings)	–	–
+excGSE263468	Study left out: GSE303823	AD effect in GSE303823 minus in the other studies	GSE303823 (in study: AD=4, Control=4)	no detectable modification (all six classes, all three labellings)	0.20	1.7; 1.6; 1.7
+ALL	Sex	AD effect at male minus at female	GSE138852,GSE263468,GSE284141,GSE303823 (AD female=22; AD male=14; Control female=7; Control male=16)	no detectable modification (all six classes, all three labellings)	0.40	1.3; 1.2; 1.3
+ALL	Chemistry	AD effect at other minus at 10x_v3	GSE263468 (AD 10x_v3=7; AD other=14; Control 10x_v3=5; Control other=9)	no detectable modification (all six classes, all three labellings)	0.073	1.4; 1.4; 1.5
+ALL	Region	AD effect at other minus at frontal	GSE263468 (AD frontal=14; AD other=14; Control frontal=11; Control other=6)	no detectable modification (all six classes, all three labellings)	0.60	1.2; 1.2; 1.3
+ALL	APOE4	AD effect at e4_carrier minus at no_e4	GSE263468 (AD no_e4=7; AD e4_carrier=10; Control no_e4=9; Control e4_carrier=3)	no detectable modification (all six classes, all three labellings)	0.90	1.6; 1.6; 1.6
+ALL	Age (continuous)	change in AD effect per 10 years of age	GSE263468,GSE284141 (AD=29; Control=16)	no detectable modification (all six classes, all three labellings)	0.89	0.7; 0.7; 0.7
+ALL	PMI (continuous)	change in AD effect per doubling of PMI	GSE263468,GSE284141 (AD=29; Control=16)	no detectable modification (all six classes, all three labellings)	0.057	0.5; 0.5; 0.6
+ALL	Study left out: GSE138852	AD effect in GSE138852 minus in the other studies	GSE138852 (in study: AD=3, Control=3)	no detectable modification (all six classes, all three labellings)	0.35	1.7; 1.7; 1.7
+ALL	Study left out: GSE243292	AD effect in GSE243292 minus in the other studies	GSE243292 (in study: AD=8, Control=2)	not assessable (all three labellings)	0.22	1.7; 1.6; 1.7
+ALL	Study left out: GSE263468	AD effect in GSE263468 minus in the other studies	GSE263468 (in study: AD=17, Control=12)	no detectable modification (all six classes, all three labellings)	0.71	1.0; 1.0; 1.0
+ALL	Study left out: GSE284141	AD effect in GSE284141 minus in the other studies	GSE284141 (in study: AD=12, Control=4)	no detectable modification (all six classes, all three labellings)	0.52	1.3; 1.3; 1.3
+ALL	Study left out: GSE287652	AD effect in GSE287652 minus in the other studies	GSE287652 (in study: AD=0, Control=10)	not assessable (all three labellings)	–	–
+ALL	Study left out: GSE303823	AD effect in GSE303823 minus in the other studies	GSE303823 (in study: AD=4, Control=4)	candidate: Glutamatergic (fable5.1); no detectable modification otherwise	0.14	1.5; 1.5; 1.5

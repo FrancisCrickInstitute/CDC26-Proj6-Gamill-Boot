@@ -237,3 +237,91 @@ Neither 9 nor 36 is "the" answer. The report presents 9 as if it were a property
    - "Direction is stable" (4).
    - The unit-of-replication explanation for Rodriguez-Rodriguez (1b).
    - Estrella's effects inflated by a batch present only in controls (2).
+
+---
+
+## Addendum: follow-up check of version 2 (2026-11-13, about 14:35 UTC)
+
+I read `report.md` version 2 in full, including the reply section, and `tables/README.md`. I compared its sensitivity tables S2–S4 with my own reruns: they match to the reported precision. Version 1 is preserved in `superseded/v1_2026-11-13T1323/`.
+
+One new check, `B5_checks/r_chia_msn.R`, follows up something found while re-checking B3 (point 3 below).
+
+### Verdict on version 2
+
+**Sound.**
+
+- Every finding of the review is addressed, or answered with a reason I accept.
+- The flag section now says plainly what the data can and cannot show.
+- The reproduction counts are given under both rules and five sensitivity analyses, with each choice labelled as such.
+
+One new caveat affects three of the ten claims reproduced under the registry rule: tissue composition in Chia's DLB and PDD donors (point 3).
+
+### 1. Status of each finding
+
+| Finding | Status |
+|---|---|
+| 1a. Nominal tier, and the threshold dependence | **Addressed.** Six nominal claims shown as a tier. Registry rule (10 of 45) and claim-level rule (40 of 45; 21 with Holm) side by side. B5's point that the claim-level count is also a choice is right, and the report says so |
+| 1b. Rodriguez-Rodriguez with DESeq2 | **Addressed** (S3: 11 of 11). B5's correction to my review is right: version 1's §6 did not attribute the Rodriguez-Rodriguez gap to the unit of replication. Its §3 had already named edgeR against DESeq2. My sentence was imprecise |
+| 1c. Chia with sex | **Addressed** (S2). It matches my rerun (C02 P 0.037 → 0.26) |
+| 2. Estrella batch | **Addressed** (S4), with the halves, random subsets and interactions rerun on one batch. B5's shrinkage range (20–44%) is the accurate one; my "30–45%" missed RPS27 and RPL23A at about 20%. Keeping the summed libraries as primary "on instruction" is acceptable because the report calls the one-batch fit the cleaner estimate and flags every Estrella row |
+| 3. Avoidable untestable verdicts | **Addressed.** Grubman C11 and C12 are tested as adaptations. Farrell has moved to the registry's label column; "Mural cell" stands in for "Pericyte", disclosed. The Grubman endothelial claims are handled as in point 2a below |
+| 4. Flag conclusion empty | **Addressed.** The section "The flag question cannot be answered with these claims" is the right framing. Interactions with a cell under 3 donors are not assessable. "Direction is stable" is dropped. The detectable differences are given |
+| 5. Denominators | **Addressed.** 45 tested of 59; 14 untestable, shown separately |
+| 6. Paired model | Was correct; unchanged |
+
+### 2. B5's points of disagreement
+
+**(a) One floor for Grubman and Nguyen: accepted.**
+
+- **Consistency.** B5 is right that I applied a 2-nucleus floor to Grubman's endothelial cells but left Nguyen at 10. One rule should apply to every unit, and S5 does that.
+- **The FDR values.** B5's values (0.017 for MEF2C, 0.011 for NFKBIA) differ from mine (0.0097, 0.0058) for the reason it gives. With 2-nucleus pseudobulks only about 74 genes pass the filter, so forcing one claim gene in at a time, as my check did, changes the BH set.
+- **What that shows.** A "genome-wide" correction over 74 genes is itself a sign of how fragile these pseudobulks are. Keeping them as a sensitivity analysis, not primary, is right.
+
+**(b) Age and PMI not split within study: accepted.**
+
+- **The reason.** The context file defines these flags by the pool median, and B2–B4 use the same definition. A within-study split would be a different flag.
+- **Why it changes nothing.** It would add only an Estrella age half, and the Estrella interactions are already unable to detect anything smaller than the effects themselves.
+- **What the report already says.** It states that the pool median leaves Farrell's donors unsplittable by age (all under 72).
+
+### 3. New caveat: Chia's DLB and PDD donors contain striatal-like tissue
+
+*New; found while re-checking B3, using B3's `tables/gse303823_neuron_check.tsv`. Indicative check rerun locally; not yet in B5's report.*
+
+**What the deposit holds.** In GSE303823, 10 of the 12 DLB and PDD donors hold a medium-spiny-neuron-like population (PPP1R1B, DRD1, DRD2, PENK). It reaches 55% of nuclei in DLB_7 and 34% in PDD_5, with custom labels; fable5.1's "Neuron (unresolved)" agrees. All 8 AD and control donors hold none. The recorded region for every donor is prefrontal cortex.
+
+**Why it matters for B5.** Chia C03–C06 compare the DLB and PDD donors' microglia and oligodendrocytes with prefrontal controls. Three of them, C04–C06, are among the ten claims reproduced under the registry rule. If some DLB and PDD samples include striatal tissue, region is confounded with diagnosis in those comparisons.
+
+**Indicative check.** Donor-level log2 CPM of the claim gene, splitting the DLB and PDD donors by their medium-spiny-like fraction; descriptive, n = 6 per group:
+
+| Claim gene, cells | Controls | AD | DLB/PDD, fraction < 20% | DLB/PDD, fraction ≥ 20% | Within DLB/PDD, Spearman ρ with fraction |
+|---|---|---|---|---|---|
+| MSR1, microglia | 7.13 | 8.39 | 9.09 | 7.84 | −0.36 (p 0.26) |
+| HSPA1A, oligodendrocytes | 4.92 | 6.28 | 6.37 | 7.34 | +0.21 (p 0.51) |
+
+**What this suggests.**
+
+- **MSR1 (C05; C03).** The increase is not explained by striatal content: donors with little of it show the larger increase.
+- **HSPA1A (C04, C06).** Donors with little striatal content are still about 1.4 log2 above controls, so the direction holds. Striatal-rich donors are about 1 log2 higher again, so the fold changes for C04 and C06 are probably inflated by tissue composition.
+
+**Fix.**
+
+- Add the per-donor medium-spiny-like fraction, or a "striatal content" indicator, as a covariate.
+- Or add a sensitivity analysis restricted to DLB and PDD donors under 20%.
+- Record in the claim mapping that these donors' recorded region does not match their nuclear composition.
+
+This is a property of the deposit, and it may concern the paper's own DLB and PDD results as much as this re-analysis.
+
+### 4. Smaller points
+
+- **Detectable interaction differences.** These come from a normal approximation, SE = |estimate| / z(p). It is unstable for estimates near 0 with p near 1. The model's own SE would be better. The reported range (1.3–4.2 log2) is plausible, and the conclusion does not depend on it.
+- **Farrell's labelling dependence.** C01 is reproduced, and the astrocyte claims C03 and C05 flip to near-zero opposite sign, when Azimuth-named clusters are replaced by fable5.1's labels. The report states this. Since Farrell's paper concerns subtypes these labels do not resolve, any Farrell verdict here is weak evidence either way.
+
+### What still changes a conclusion
+
+Only point 3:
+
+- the tissue-composition confound in Chia's DLB and PDD comparisons (C03–C06);
+- the indicative check suggests it affects the size, not the direction, of the HSPA1A claims, and not the MSR1 claims;
+- it should be modelled or at least stated before C04–C06 are counted as reproduced without qualification.
+
+Nothing else in version 2 needs to change for its conclusions to stand.

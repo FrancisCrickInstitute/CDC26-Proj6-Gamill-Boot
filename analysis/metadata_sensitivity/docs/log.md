@@ -64,6 +64,17 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
     - **Sent on.** B1 to correct; B2 and B4 to check the metadata facts; B3 to re-test the astrocyte addendum (leave-one-study-out, oligodendrocyte share, whole-donor donors); BR and RS3 to carry it in the report.
 25. **Slide version 2** (`analyses/slides/trackB_key_findings_2026-11-13_v2.pptx` and `.pdf`). Built from B3 and B5 version 2 and the B1 review. The astrocyte finding is downgraded to a candidate; the claims chart shows all six studies with a text legend. Version 1 is kept.
 
+26. **Reviewer's follow-ups on the corrected analyses: B3 version 2 and B5 version 2 are both sound.**
+    - **B3.** Every finding is addressed, and the reviewer accepts B3's three disagreements; it was wrong about the striatal neurons. Remaining wording:
+      - the astrocyte test is a donor-level re-estimate, not a confirmation;
+      - the GSE138852 glutamatergic result survives leave-one-donor-out but rests on 2–8 nuclei and one labelling.
+    - **B5.** Its corrections to the review are accepted.
+    - **New: Chia C03–C06 carry a tissue confound.** GSE303823's DLB/PDD donors contain striatal-like nuclei; its AD and control donors do not.
+      - MSR1 holds in donors with little striatal content.
+      - HSPA1A holds in direction, but C04 and C06's fold changes are probably inflated.
+      - B5 is adding a striatal-content sensitivity analysis (S6).
+    - **Passed on:** wording to B3; both points to BR.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

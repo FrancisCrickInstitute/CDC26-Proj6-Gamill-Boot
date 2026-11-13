@@ -202,3 +202,14 @@ Labels used here are the teams' labels, made by pipelines that could see the met
   effect, study-confounded), NeuN+ paired within donor x region changes nothing, v1's OPC flip came from NeuN+-only
   donors; (4) label dependence confined to custom in excGSE263468 (0.2-0.35 log2); (5) astrocyte GFAP-high share
   higher in AD with both teams' clusters, not modified by any flag (confirmation in the same data).
+[14:30Z] ASTRO CHECKS after the review of B1 (analyses/review/B1_structure_review.md), asked for by the orchestrator:
+  scripts/16_astro_checks.R, run LOCALLY with base R (no NEMO job; local copies of work/astro_units.tsv.gz and
+  work/core_units.tsv.gz from 13:41Z and 13:53Z). Post hoc. Out: tables/astro_checks.tsv, tables/md_astro_checks.md.
+  RESULT: custom: share effect +29.3 pp; leave-one-study-out +22.7 to +39.8 (p <= 0.039); + oligodendrocyte share
+  +18.6 (p 0.035); without the 3 whole-donor AD donors (GSE303823_ADD_5, GSE138852_AD1_AD2, GSE284141_D04) +19.8
+  (p 0.025); both +10.9 [-3.9, +25.8], p 0.145; quasi-binomial n.s. in 3 of 4 leave-outs and in every adjusted fit.
+  fable5.1: +15.0; leave-one-out +11.3 to +20.2 (p <= 0.044); + oligo +10.8 (p 0.021); without the 3 donors +15.5
+  (p 0.005); both +11.7 (p 0.016). Oligodendrocyte share predicts GFAP-high share: +8.8 / +4.6 pp per 10 points,
+  p < 0.001. report.md Addendum A: status changed to CANDIDATE; the two teams' versions stated as not independent
+  (same donors, r = 0.55); ClawBio statement corrected (one astrocyte label, four astrocyte clusters); A.2 checks and
+  A.3 restated conclusion added; "In short" and hand-back item 5 rewritten. Synced to NEMO.

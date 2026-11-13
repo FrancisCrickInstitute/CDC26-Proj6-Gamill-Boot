@@ -28,8 +28,14 @@ CLASS_ORDER = list(SHORT)
 #   sex: re-run on B1's 13:18 tables (GSE138852's pooled libraries now have a sex);
 #   chemistry/region/sort in ALL: re-run with the paired within-donor interaction test (the first run's
 #   duplicateCorrelation permutation null was invalid, see actions_reasons_log.txt).
-RUNS = {"exc": (["exc2"], [(["exc_sex"], {"sex"})]),
-        "all": (["all2_A", "all2_B"], [(["all_sex"], {"sex"}), (["all_lib_A", "all_lib_B"], {"chemistry", "region", "sort"})])}
+RUNS_SETS = {
+    # primary: GSE327289 restricted to its shared sequencing batch (--exclude), B1's 13:18 tables, paired library-flag test
+    "primary": {"exc": (["exc3"], []), "all": (["all3_A", "all3_B"], [])},
+    # unrestricted: the first runs (GSE327289 controls summed over both batches), with their re-runs merged in
+    "unrestricted": {"exc": (["exc2"], [(["exc_sex"], {"sex"})]),
+                     "all": (["all2_A", "all2_B"], [(["all_sex"], {"sex"}), (["all_lib_A", "all_lib_B"], {"chemistry", "region", "sort"})])},
+}
+RUNS = RUNS_SETS["primary"]
 
 
 def load(res, pool):
@@ -219,7 +225,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--res", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--set", choices=list(RUNS_SETS), default="primary")
     a = ap.parse_args()
+    global RUNS
+    RUNS = RUNS_SETS[a.set]
+    sfx = "" if a.set == "primary" else f"_{a.set}"
     res, out = Path(a.res), Path(a.out)
     (out / "tables").mkdir(parents=True, exist_ok=True); (out / "figures").mkdir(parents=True, exist_ok=True)
     for pool in ["exc", "all"]:
@@ -227,13 +237,14 @@ def main():
         if D["summary_full"].empty:
             continue
         V = verdict_rows(pool, D)
-        V.to_csv(out / "tables" / f"verdicts_{pool}.tsv", sep="\t", index=False)
-        D["summary_full"].to_csv(out / "tables" / f"full_de_{pool}.tsv", sep="\t", index=False)
-        D["summary_subsets"].to_csv(out / "tables" / f"subsets_{pool}.tsv", sep="\t", index=False)
-        D["summary_interactions"].to_csv(out / "tables" / f"interactions_{pool}.tsv", sep="\t", index=False)
-        D["crosstabs"].to_csv(out / "tables" / f"crosstabs_{pool}.tsv", sep="\t", index=False)
-        (out / "tables" / f"headline_{pool}.md").write_text(headline_md(V, pool) + "\n")
-        figures(V, D, pool, out / "figures")
+        V.to_csv(out / "tables" / f"verdicts_{pool}{sfx}.tsv", sep="\t", index=False)
+        D["summary_full"].to_csv(out / "tables" / f"full_de_{pool}{sfx}.tsv", sep="\t", index=False)
+        D["summary_subsets"].to_csv(out / "tables" / f"subsets_{pool}{sfx}.tsv", sep="\t", index=False)
+        D["summary_interactions"].to_csv(out / "tables" / f"interactions_{pool}{sfx}.tsv", sep="\t", index=False)
+        D["crosstabs"].to_csv(out / "tables" / f"crosstabs_{pool}{sfx}.tsv", sep="\t", index=False)
+        (out / "tables" / f"headline_{pool}{sfx}.md").write_text(headline_md(V, pool) + "\n")
+        if not sfx:
+            figures(V, D, pool, out / "figures")
         print(pool, V["verdict"].value_counts().to_dict())
 
 

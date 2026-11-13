@@ -103,3 +103,23 @@ All times UTC, 2026-11-13. Jobs are named b2_* (the Slurm user ext-joshim is sha
      63973541, COMPLETED 5 s); the sex flag re-run on its own for both pools with the new tables:
      de_exc_sex 63973546 (results/exc_sex), de_all_sex 63973547 (results/all_sex). The main runs' sex rows (old tables)
      are replaced by these in the summary. Full fits and the other flags do not use sex and are unaffected.
+
+14:00  ALL library flags re-run with a paired within-donor interaction test (scripts/04 paired_setup/paired_fit):
+  the first ALL run's interaction for chemistry/region/sort used duplicateCorrelation with the observed correlation reused
+  in the permutations; swapping labels within donors breaks that model, giving permutation 95th percentiles of 300-1,900
+  genes (invalid null). Test run 63973753 (4 draws) COMPLETED; full runs de_all_libA 63973807, de_all_libB 63973808
+  (COMPLETED 3.6 min). 05_summarise.py merges re-run rows over the main runs' rows (sex; ALL library flags).
+14:02  scripts/06_study_null.R: pseudo-study null for the study-against-rest interaction; studynull_exc 63973861.
+14:05  exc results complete (exc2 + exc_sex): 108 flag x class verdicts: 1 matters (microglia, leave out GSE327289),
+  50 does not matter detectably, 18 not separable, 39 not assessable. Tables and figures copied to tables/, figures/.
+14:10  Orchestrator (review of B1): (1) condition field differs by object -> B2 takes condition only from B1's
+  donor_flags.tsv: no change. (2) GSE327289: every AD donor is in the AD-progression batch; 5 of its 7 control donors
+  ALSO have a library in the tauopathy batch (all 7 have one in the AD-progression batch). B2 had summed both libraries
+  of those 5 controls, so GSE327289's AD contrast mixed batch into the controls.
+  CHOSEN: restrict GSE327289 to the shared batch. Drop the 5 tauopathy-batch control libraries
+  (ref/exclude_gse327289_tauopathy_batch_controls.txt: 15MG, 107MG, 59MG, 7MG, 33MG); no donor is lost (16 AD, 7 Control).
+  New option --exclude in 04 and 06. Restricted runs become the primary result; the unrestricted runs (exc2, all2_*,
+  exc_sex, all_sex, all_lib_*) are kept as the comparison that shows whether anything changed.
+  de_allA 63973355 cancelled (my job; it was in the invalid duplicateCorrelation permutations of the ALL library flags,
+  which the paired re-run supersedes; its last two classes had not been written).
+  Submitted: de_exc3 63973892 (results/exc3), de_all3A 63973893 (results/all3_A), both with --exclude.

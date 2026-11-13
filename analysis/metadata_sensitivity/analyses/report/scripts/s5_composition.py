@@ -519,14 +519,6 @@ def table_units(V):
         V[f"units_{pool}"] = f"{int(x['AD'].iloc[0])} AD and {int(x['Control'].iloc[0])} control"
 
 
-def table_astro(V):
-    a = read_tsv(P["astro_models"])
-    a = a[(a["analysis"] == "full") & a["source"].isin(["cus_exc", "fab_exc"])]
-    rows = []
-    from scipy_free import t_ci  # noqa: F401  (placeholder never imported)
-    return rows
-
-
 def astro(V):
     a = read_tsv(P["astro_models"])
     a = a[(a["analysis"] == "full") & a["source"].isin(["cus_exc", "fab_exc"])].copy()

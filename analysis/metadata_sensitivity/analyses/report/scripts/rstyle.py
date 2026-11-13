@@ -45,24 +45,26 @@ HALF_LABELS = {
 }
 
 # ------------------------------------------------------------------ sensitivity verdicts (B2, B3, B4)
-VERDICT_ORDER = ["matters", "one criterion only", "no detectable effect", "not separable", "not assessable",
-                 "awaiting result"]
+VERDICT_ORDER = ["matters", "candidate", "one criterion only", "no detectable effect", "not separable",
+                 "not assessable", "awaiting result"]
 VERDICT_COLOURS = {
     "matters": "#EE7733",               # Tol vibrant orange
-    "one criterion only": "#EECC66",    # Tol medium-contrast light yellow
+    "candidate": "#EECC66",             # Tol medium-contrast light yellow: one criterion, or not robust
+    "one criterion only": "#EECC66",    # same colour as candidate
     "no detectable effect": "#0077BB",  # Tol vibrant blue
     "not separable": "#888888",         # mid grey, drawn hatched
     "not assessable": "#DDDDDD",        # light grey
     "awaiting result": "#FFFFFF",       # white, dashed outline
 }
 VERDICT_HATCH = {"not separable": "///", "not assessable": "", "awaiting result": ""}
-VERDICT_TEXT_COLOUR = {"matters": "black", "one criterion only": "black", "no detectable effect": "white",
+VERDICT_TEXT_COLOUR = {"matters": "black", "candidate": "black", "one criterion only": "black", "no detectable effect": "white",
                        "not separable": "white", "not assessable": "black", "awaiting result": "black"}
 # Words the analyses use for the same verdicts, mapped onto the report's words
 VERDICT_SYNONYMS = {
     "matters": "matters", "structure changes": "matters",
     "no detectable effect": "no detectable effect", "does not matter detectably": "no detectable effect",
-    "structure holds": "no detectable effect",
+    "structure holds": "no detectable effect", "no detectable modification": "no detectable effect",
+    "candidate": "candidate",
     "not separable": "not separable", "not separable from study": "not separable",
     "not assessable": "not assessable",
 }
