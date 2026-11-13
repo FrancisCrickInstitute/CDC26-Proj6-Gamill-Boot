@@ -1,6 +1,6 @@
 # Sort audit: design spec
 
-**Status: draft in progress, not yet reviewed.** Every section is written except 7 (the positive sort test), which waits on research report R3, and 13 (open questions), which is collected last.
+**Status: complete draft, awaiting Mrinal's review.** Nothing in it is approved for implementation. Section 13 lists the decisions it needs from him.
 
 **This document is sealed from the blind stage.** It says what each dataset was sorted for. No agent or rule that assigns cell types may read it (section 10). Nothing in here is approved for implementation until Mrinal has reviewed the finished draft.
 
@@ -13,9 +13,11 @@ A pipeline and a set of skills that test whether a sorted single-cell brain data
 Two tests:
 
 - **Negative sort test (purity).** Does the dataset contain cell populations the sort was meant to exclude, how many, and how sure are we?
-- **Positive sort test (completeness).** Did the sort capture the whole of its target population, judged against the same population picked out computationally from a pool of unsorted studies?
+- **Positive sort test (completeness).** Did the sort capture its target population evenly, or did it leave some subtypes behind? Judged against unsorted material: first from the same donors where that exists, then against the same population picked out computationally from a pool of unsorted studies.
 
-The negative test is built and run first, on the sorted datasets already on NEMO. The positive test follows once the pooled unsorted dataset exists.
+The negative test is built and run first. The positive test follows.
+
+Neither test has a published method to follow. Both designs are assembled from neighbouring literatures and both are calibrated on our own data before any number is quoted (6.6, 7.12).
 
 ## 2. Terms
 
@@ -35,6 +37,10 @@ These words are used with one meaning throughout.
 | Internal control | Unsorted material from the same donors and preparation as a sorted dataset |
 | Pool | The merged dataset of unsorted studies |
 | Pseudo-enriched population | Cells of the target set picked out of the pool by their labels |
+| Subtype | A class below the broad classes, for example a neuronal subclass, at whichever label level is being tested |
+| Relative capture | For a subtype: its share of the target set in sorted material divided by its share in unsorted material, relative to the other subtypes. The quantity the positive test estimates (7.1) |
+| Margin | The relative capture, fixed in advance, below which a subtype counts as depleted. Default one half |
+| Unit | One combination of donor, region and chemistry. A paired unit has both a sorted and an unsorted library |
 
 ## 3. Datasets in scope
 
@@ -100,7 +106,7 @@ One object per study with raw counts and every deposited cell.
 
 No object on NEMO is a pool of unsorted studies. The three six-study objects finished overnight contain the depletion-sorted GSE327289, and were made by leaving out the largest dataset, not by selecting unsorted ones. So the pipeline defines the pool itself, as a manifest of studies and fractions (3.2), and builds it from the per-study objects.
 
-One existing object is still valuable for the positive test: `results/skills_custom/TIER1n2/final/TIER1n2_annotated.h5ad` holds the unsorted studies (about 400,000 nuclei) and the NeuN-sorted nuclei (about 239,000) under identical processing. Section 7 says how it is used.
+One existing object holds the unsorted studies (about 400,000 nuclei) and the NeuN-sorted nuclei (about 239,000) under identical processing: `results/skills_custom/TIER1n2/final/TIER1n2_annotated.h5ad`. The pipeline does not take it as input, because it is after that team's quality control and its labels were not made blind. The pipeline gets the same property its own way, by putting every per-study object through the same thresholds and the same blind stage (7.3). The object remains useful as a cross-check on counts.
 
 ### 4.4 Limits the data impose
 
@@ -150,7 +156,7 @@ For each sorted dataset, for each off-target class and for all off-target classe
 
 ### 6.2 Rules fixed before any sorted dataset is scored
 
-Every threshold below moves the headline number, and with a handful of datasets nothing else protects against choosing thresholds that give a preferred answer. So the following are written into a versioned rules file, and the pipeline refuses to score a dataset whose labels were frozen before that file's current version:
+Every threshold below moves the headline number, and with a handful of datasets nothing else protects against choosing thresholds that give a preferred answer. So the following are written into a rules file whose hash is recorded at the freeze (10.2), and the pipeline refuses to score a dataset against a rules file with a different hash:
 
 - the target set for each dataset (in the answer key);
 - the broad classes: the team's thirteen class names (4.5), with perivascular macrophages and other myeloid cells, and lymphoid cells, added. Each is anchored to a Cell Ontology term taken from the loaded release. For scoring against a gate, classes are grouped as the gate requires, for example the two neuronal classes together;
@@ -232,7 +238,128 @@ Classifier agreement is the weakest of the four. The classifiers share training 
 
 ## 7. The positive sort test
 
-Pending R3.
+No published method or benchmark exists for testing a sorted dataset against unsorted data for completeness. This design is assembled from the nearest established methods: differential abundance of cell types, comparison of one case with a few controls, and mapping onto a reference. The reasoning and every source are in `docs/research/R3-positive-sort-methods.md`, which also marks the steps that are the researcher's own reasoning.
+
+### 7.1 What can be answered
+
+Among cells of the target set, a subtype's share in the sorted material equals its share in unsorted material, times the probability that the gate passes it, divided by the average of that probability over the target set. Four things follow from that alone.
+
+- **A uniform loss is invisible.** A sort that loses half of every subtype leaves the composition unchanged.
+- **Only relative capture can be measured**: each subtype's capture relative to the others. "Depleted" always means relative to the rest of the target set.
+- **There is an upper bound on absolute capture.** A subtype with half the relative capture of the best-captured subtype was captured at 50% at most.
+- **Absolute capture would need the sorter's event counts**, which no deposit contains.
+
+So the test does not answer "did the sort capture all of the population". It answers "was capture uneven across subtypes, for which ones, and by how much". It reports relative capture per subtype on a log scale, against the abundance-weighted median over subtypes, and repeats the analysis with other references to show the result does not depend on that choice.
+
+Three more points that shape the design:
+
+- **Pooling cells does not buy power.** Hundreds of thousands of cells make the pool's composition precise, but the sorted study is one observation, and the uncertainty that decides the comparison is between studies. There are three to eight unsorted studies. The pool is therefore never treated as one bag of cells: study and donor stay on every count.
+- **The likely answer for a NeuN gate in cortex is "mostly captured".** Published checks found little difference, and by the authors' own labels in GSE263468 inhibitory neurons are 21.2% of neurons in the sorted fraction against 23.7% in the unsorted one. A design that can only detect failure would return a list of inconclusive results. So the test has a margin fixed in advance and a verdict of "captured", which make a null result informative.
+- **Capture may depend on disease.** NeuN staining is reported to fall in severely affected donors. For a project comparing Alzheimer's with control tissue, that matters more than average completeness, so capture is also reported by pathology group.
+
+### 7.2 Rules fixed in advance
+
+A rules file, hashed at the freeze like the one in 6.2, holds: the label levels tested and which is primary; the rule that places a cell in the target set; the quality thresholds; the smallest unit and the smallest subtype that can be assessed; the margin; the reference for relative capture; the gene lists of 7.9; and the marker's predictions (7.8). Anything that needs tuning is tuned on contrasts between unsorted studies only. The scoring code puts every study through the same contrast, sorted or not.
+
+The margin is Mrinal's parameter. The default is twofold: a subtype is "captured" if its relative capture is credibly above one half, "depleted" if credibly below, and "inconclusive" otherwise. No literature supports any particular value. Twofold is about the smallest effect the comparison between studies could ever detect, and above it a subtype still supplies at least half its cells.
+
+### 7.3 Making the two sides comparable
+
+Each item below is a route by which a difference between studies, or in processing, becomes an apparent effect of the sort.
+
+- The same classifier, version and reference on both sides, per cell, from the blind stage.
+- The same quality thresholds and the same doublet handling on both sides.
+- One rule for the target set, which must not rest on the gate's own marker. As a check that does not come from the classifier, the pipeline looks among cells *outside* the target set in the unsorted material for groups expressing pan-neuronal genes. If the classifier sends low-NeuN neurons outside "neuron" on both sides, the test would pass falsely.
+- Matching by restriction: the same cortical region, chemistry family and pathology group, nuclei with nuclei. With so few studies nothing can be adjusted for in a model.
+
+The output is one count table: study, donor, region, chemistry, library, fraction, and the label at each level. Compositions are formed within the target set, per donor.
+
+### 7.4 Positive control
+
+The same estimator is run on the full composition. For a NeuN gate the glial classes must come out strongly depleted relative to neurons, by about a hundredfold in GSE263468 judging by the authors' labels. If the method cannot show that, nothing else it reports is read.
+
+### 7.5 Paired comparison within a study (primary)
+
+GSE263468 is a paired experiment: for 82 combinations of donor, region and chemistry, both the sorted and the unsorted fraction were sequenced, and both passed the same sorter, so the gate is the only difference. This is the primary analysis.
+
+- **Strata.** The 26 units on 10x chemistry (21 donors) are primary. The 56 Drop-seq units are reported beside them and combined only if they agree: those libraries sit at about 300 genes per nucleus, and whether subtype labels are stable at that depth is measured first (7.12).
+- **Two estimators, both reported.** A simple one: per donor, the difference between fractions in each subtype's log-ratio share, then the mean over donors with a t interval. And a model: the same quantity in a mixed model with precision weights from the counts and random effects for donor and region (the crumblr method). A verdict is given only where the two agree.
+- **Per subtype, at each label level:** relative capture with its interval, the upper bound on absolute capture, and the verdict against the margin.
+- **The null.** The same estimators on pairs of unsorted libraries from one donor, region and chemistry (26 such units exist). This shows how much two libraries differ when no gate does.
+- **By pathology group.** With 7, 6 and 8 donors on 10x this is an estimate, not a test.
+
+Whether each unit is one suspension and one sorting session is not yet confirmed and is checked against the paper's sample sheet. The result describes this study's gate.
+
+### 7.6 Comparison between studies (secondary)
+
+For a sorted dataset without an internal control, the only comparison is with other studies. It is weaker, and the report says so in its wording.
+
+- **Display.** Per subtype, the sorted study and every unsorted study on one axis, each with a donor-level interval.
+- **Placebo contrasts.** Each unsorted study in turn is treated as if it were the sorted one. The sorted study's deviation is placed among those. With K unsorted studies the smallest p-value this can reach is 1/(K+1), so no significance is claimed.
+- **Wording.** "Outside the range of the unsorted studies and beyond the margin", or "within it". A prediction interval is given only with four or more unsorted studies.
+- **Calibrated by GSE263468** in three ways: how large a pure study effect is (its unsorted fraction against the other unsorted studies) beside a pure gate effect (7.5); a known-answer test (its sorted fraction against the other studies, with its own unsorted fraction withheld, scored against 7.5); and which subtypes to expect depleted in another NeuN-sorted dataset.
+
+What this means per dataset:
+
+| Dataset | What the positive test can say |
+|---|---|
+| GSE263468 | The paired comparison, in full |
+| GSE129308 | Comparison between studies, on the eight control donors' libraries only. In the Alzheimer's donors a second gate (the tau antibody) changes the composition by design |
+| GSE268599, GSE327289 | Comparison between studies only. Their target set is a complement, so there is a separate answer for each class in it |
+| GSE146639 | A description and no verdicts. It is whole cells against a pool of nuclei, and the Cell Ontology has no terms for microglial states |
+
+### 7.7 A check that does not use the labels
+
+If the classifier mislabels a subtype, every result above inherits the error, and a loss inside a subtype is invisible to all of them. So within a study the two fractions are embedded together and neighbourhoods of cells are tested for a difference in abundance between fractions (the Milo method, with donor as a blocking factor). Across studies, the sorted dataset is mapped onto an embedding built from the unsorted studies and the placebo logic of 7.6 is applied. Before any result is read, the report shows how well the unsorted studies mix with one another, how many cells map poorly on each side, and whether the result survives a second integration method.
+
+### 7.8 The gate's marker
+
+One line of evidence has a mechanism: subtypes that express little of the gate's marker should be the ones the sort loses. Before the sorted data are examined, the pipeline records each subtype's expression of the marker's transcript (*RBFOX3* for NeuN) in the unsorted material, as a ranking. That ranking is then tested against measured relative capture in GSE263468. Only if it predicts capture there is it used as supporting evidence for other NeuN-sorted datasets.
+
+It is a prediction about subtypes and not a way to gate individual nuclei: the one study that measured protein and transcript in the same nuclei found them inversely related. The transcript's detection in each dataset is checked first (4.4).
+
+### 7.9 Expression profiles: the correlation mapper
+
+This step answers two questions. Does a label mean the same thing on both sides? And is there a shift in a subtype's profile larger than unsorted studies show among themselves? It runs before the composition results are interpreted, because a subtype whose profile does not match across the two sides is not the same subtype and its relative capture means nothing.
+
+It is not a third test of completeness. A perfect sort does not produce identical profiles: the stray RNA in a sorted preparation differs from that in an unsorted one by design.
+
+What it computes:
+
+1. Sums of raw counts per study, donor and subtype.
+2. Depth made equal by thinning every sum to the same total.
+3. Genes measured in every study involved, minus mitochondrial, ribosomal and sex-linked genes, the gate's marker, and genes marking off-target classes (where stray RNA shows). Subtype-discriminating genes are chosen from the unsorted studies only.
+4. Each gene centred within its study, so that a bias shared by all subtypes of a study cancels. This step is the researcher's own reasoning and is kept only if it improves agreement between unsorted studies.
+5. Rank correlation between every subtype on one side and every subtype on the other.
+6. Baselines from the unsorted studies alone: the same subtype between two halves of one study (the ceiling), the same subtype between two studies (the normal range), and different subtypes (the floor).
+
+It reports, per subtype: the best match and whether it is mutual; where the similarity sits between floor and ceiling; a verdict (matches, matches with a shift, does not match); and the genes that differ, grouped by likely cause.
+
+### 7.10 Which subtypes are present, and where the Jaccard index belongs
+
+Every donor is thinned to the same number of target-set cells, repeatedly, and a subtype is called present by the detection rule of 6.7. The report gives coverage first (the share of subtypes present in the unsorted material that are present in the sorted material), then the subtypes found on one side only, then the Jaccard index of the two subtype lists. A subtype with no cells is "absent" only if the upper limit of its relative capture is below the margin; otherwise it is "not assessable".
+
+The per-class Jaccard index of the `celltype-concordance` skill does not carry over to this test. There it compares two labellings of the same cells. Here the two sets share no cells, so the only sets that can overlap are lists of subtypes.
+
+### 7.11 Putting it together
+
+One row per subtype: relative capture and verdict; the label-free result; whether the marker predicted it; whether the profile matches; whether the result holds at the parent label and at a stricter quality threshold.
+
+"Missed by the sort" is said only when a subtype is depleted in a paired comparison, or outside the range of the unsorted studies and beyond the margin, **and** the label-free check agrees. Whether the marker predicted it is stated beside the finding. Anything less is reported as a difference of unknown cause.
+
+### 7.12 What is measured before any result is relied on
+
+- **What the comparison between studies can detect.** Remove a chosen fraction of one subtype from one unsorted study and see whether 7.6 finds it. The expectation is that only a several-fold depletion is detectable.
+- **Whether labels are stable at low depth.** Thin 10x nuclei to Drop-seq depth, label them again, and compare. This decides whether the Drop-seq units and the finer label levels are used at all.
+- **How tight the null is** (the unsorted pairs of 7.5).
+- **Whether the marker predicts capture** (7.8).
+- **Whether centring within study helps** (7.9).
+
+### 7.13 What this test cannot do
+
+- It cannot see a loss that is the same in every subtype.
+- It measures capture against another preparation, not against tissue. Unsorted nuclei have their own selection: isolation and quality control favour nuclei rich in RNA.
+- The classifiers' references are not independent of the sort. The Allen references were built mostly from NeuN-sorted nuclei, so a type the gate loses is thin in the reference too. The low-confidence fraction is compared between sides, a second classifier is used, and the label-free check is the safeguard.
 
 ## 8. Skills
 
@@ -249,14 +376,17 @@ Each skill does one task, follows the ClawBio rules (`AGENTS.md` in the ClawBio 
 | `cell-evidence-profiler` | Label-free evidence for every cell | Raw counts, marker panels, library per cell | Counts, genes, mitochondrial fraction, doublet score, marker fraction per class | New |
 | `mixture-builder` | Build count matrices with a known composition | Counts, a cell selection, a recipe | Blanks, spike-ins, synthetic doublets, ambient-loaded cells, with a truth table | New |
 | `sort-purity-audit` | The negative sort test (section 6) | Frozen labels and evidence, target set, reference distributions, calibration results, rules file | Per-cell status, both purities with bounds and intervals, detection calls | New |
-| `expression-profile-correlator` | Compare expression profiles of matching cell groups (Mrinal's "correlation mapper") | Raw counts, group and donor per cell | Per-donor profiles, similarity between groups, the baseline for "the same" | New. Design in section 7 |
-| `sort-completeness-audit` | The positive sort test (section 7) | Labels for the sorted set and the pool, target set, profile comparison | Which subtypes are present, in what proportion, and what the sort appears to have missed | New. Design in section 7 |
+| `expression-profile-correlator` | Compare expression profiles of matching cell groups (Mrinal's "correlation mapper", 7.9) | Raw counts; study, donor and group per cell | Per-donor profiles, similarity between groups, baselines, a verdict per group, the genes that differ | New |
+| `neighbourhood-abundance` | Test for a difference in abundance between two sets of cells without using labels (7.7) | An embedding of both sets, donor and set per cell | Neighbourhoods that differ, the cells in them, mixing diagnostics | New. The embedding comes from the existing ClawBio skill `scrna-embedding` |
+| `sort-completeness-audit` | The positive sort test (section 7) | The count table of 7.3, target set, rules file, the outputs of the two skills above | Relative capture per subtype with intervals and verdicts, the positive control, the null, the marker test, subtype presence, the synthesis table | New |
 
 Two classifiers, and why these two. Pan-human Azimuth is the primary: no team has used it, it labels each cell independently, and it ships its own mapping to the Cell Ontology. MapMyCells against the SEA-AD taxonomy is the second: its reference is a different atlas, it resolves cortical neurons into subclasses and supertypes (which the positive test needs and the team's vocabulary lacks), and its reference files are already on NEMO. Neither reference is built from a dataset under test, as far as the research found; the pipeline records this check per classifier and per dataset. MapMyCells cannot decline to label a cell, so its correlation measure is recorded as its abstention signal.
 
 What is not a skill: loading each GEO deposit (specific to each deposit, so it lives in the workflow), the barcode comparison between series, and the freeze, approval and audit steps (which are about the order of events, so they belong to the workflow).
 
-Order of building: `dataset-blinder`, `celltype-azimuth`, `cell-evidence-profiler`, `mixture-builder` and `sort-purity-audit` first, because the negative test needs them. `celltype-mapmycells` next. The two positive-test skills last.
+Order of building: `dataset-blinder`, `celltype-azimuth`, `cell-evidence-profiler`, `mixture-builder` and `sort-purity-audit` first, because the negative test needs them. `celltype-mapmycells` next. The three positive-test skills last.
+
+`sort-completeness-audit` fits its model with an R package (crumblr), which the project's container can run. Where R is not available the skill reports the simple estimator alone and says so.
 
 ## 9. Workflow and execution on NEMO
 
@@ -386,9 +516,10 @@ After Mrinal approves this spec, an implementation plan is written (one task per
 | 2 | One | Connect the skills into the workflow; whole graph on synthetic data, on a laptop then on NEMO | Waves 0 and 1 |
 | 2 | One | The interval simulation for fractions near zero (6.6) | `sort-purity-audit`'s statistics module |
 | 3 | One | First real run: GSE263468, to the freeze. Stops for approval | Wave 2, and space on the share |
-| 3 | One per skill | `celltype-mapmycells`, then `expression-profile-correlator` and `sort-completeness-audit` | Section 7 |
-| 4 | One | Calibration and scoring for GSE263468; the report | Approval to unblind |
-| 5 | As needed | The other sorted datasets, in the order of 3.1; the positive test | Wave 4 |
+| 3 | One per skill | `celltype-mapmycells`, then `expression-profile-correlator`, `neighbourhood-abundance` and `sort-completeness-audit` | Nothing; built against synthetic data |
+| 4 | One | Calibration and the negative test for GSE263468; the report | Approval to unblind |
+| 5 | One | The positive test for GSE263468: the checks of 7.12, then the paired comparison | Wave 4 and the wave 3 skills |
+| 6 | As needed | The other sorted datasets, in the order of 3.1, and the comparison between studies | Wave 5, and space on the share |
 
 Rules for every agent:
 
@@ -398,6 +529,21 @@ Rules for every agent:
 - On NEMO it writes only inside the run folder, keeps to stated job sizes, checks free space, and never touches another team's files or jobs.
 - No agent that builds or runs a blind-stage rule is given the answer key. The agents that build the scoring skills work from synthetic data and do not need it either. Only the agent that assembles the key from R1's inventory, and the one that runs the scoring stage, see it.
 
-## 13. Open questions for Mrinal
+## 13. Decisions for Mrinal
 
-Collected as the sections are written.
+Each has a default, which is what the spec above assumes. The first is a blocker; the rest are choices.
+
+| # | Question | Default in this spec |
+|---|---|---|
+| 1 | **The project share is full.** Who can free space or have the limit raised? | None. Until it is resolved, only work on the scale of GSE263468 fits, and GSE268599 (1.2 million barcodes) cannot be processed |
+| 2 | **The positive test answers "was capture uneven across subtypes", not "did the sort capture every neuron"** (7.1). The second cannot be answered from sequencing data. Is the first what you need? | Yes |
+| 3 | **The margin** for calling a subtype captured or depleted (7.2) | Twofold |
+| 4 | **The primary positive analysis is GSE263468's own paired fractions.** The comparison with a pool of other studies is secondary and descriptive, because one sorted study against three to eight unsorted ones cannot support a significance claim (7.6). You described the pool as the main route | Paired first, pool second |
+| 5 | **The pool is built by this pipeline** from per-study objects, with "unsorted" meaning no selection for a cell type (3.2). No teammate's merged object is used as input | As stated |
+| 6 | **No normalised pool comes first** (section 5) | As stated |
+| 7 | **The second classifier is MapMyCells against the SEA-AD taxonomy** (section 8) | As stated |
+| 8 | **Order of datasets for the negative test** (3.1): GSE263468, GSE129308, GSE268599, GSE146639, GSE327289 | As stated |
+| 9 | **Where the controlling process runs on NEMO** (9.2): one small, long-running Slurm job. If compute nodes cannot submit jobs, one allocation. A controller on a login node is not used unless you agree to it | As stated |
+| 10 | **You approve each unblinding**, by a signed record that quotes the freeze hash (10.2) | As stated |
+| 11 | **Publishing the skills.** They are written for ClawBio, which is public. So far everything is on local branches, with copies in the project repository | Copies in the project repository now; pull requests to ClawBio when you say |
+| 12 | **The teammate's evaluation harness** (4.5) overlaps with `celltype-concordance`. Should the two be lined up with its author? | Adopt its class names, as done here, and raise it with the team |

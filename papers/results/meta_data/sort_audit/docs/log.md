@@ -31,6 +31,8 @@ Kept by the orchestrating agent. Times are given only where they were observed. 
 9. **09:39 UTC. The Azimuth run is progressing.** Six of its jobs completed this morning and two were running; all four studies have an output folder. Two earlier jobs failed (one of them a clean-up of its download cache when the share filled).
 10. **Build agent warned about the full share** and given the scheduling facts from R4: keep under about 2 GB on the share, name the partition, always set `BABS_CMD`, leave nothing queued over the weekend.
 
+11. **Research report R3 received** (methods for the positive test). Its main point: compositions cannot show whether a sort captured all of a population, only whether capture was uneven across subtypes. Spec section 7 written from it, then section 13 (decisions for Mrinal). The spec is a complete draft and is with Mrinal for review. An independent reviewer agent was asked to check it against the five research reports.
+
 ## Agents and their state at 09:12 UTC, 2026-11-13
 
 | Agent | Session | Task | State |
