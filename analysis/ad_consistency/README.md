@@ -1,5 +1,7 @@
 # AD-only cross-study consistency
 
+The combined analyses are now available: [meta-analysis and joint final-dataset results](combined/README.md).
+
 ## Completed result
 
 The corrected run used 88,806 unique AD/control cells in the requested cell

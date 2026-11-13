@@ -1,0 +1,11 @@
+{
+  "method": "REML; modified Hartung-Knapp scale >= 1; t intervals with k-1 df",
+  "source_sha256": "7bb8086051752c0d4162ac399a5bc9fab5e294d9737d4388f3f433d9e31bdd12",
+  "script_sha256": "79b67c7d8a914e31ad9457725e41aa1a9783ba8ad6fb424716b13d04045a30ed",
+  "assumption": "Study estimates independent; cohort overlap unresolved",
+  "outputs": {
+    "meta_leave_one_out.csv": "b32bfd6d39bdf52c1fb2c5ce59db70523ba6bbeaef1cc54e9d3a29d9c038ba24",
+    "meta_weights.csv": "00ec88136d89600433252d2602ec70904bc7b8f06c1f5bd61124cc44b378d80f",
+    "meta_effects.csv": "2663b6759dbf086c05cbd7bc6c8f45a26590a70238b03201b4640ca6d1f4fba0"
+  }
+}

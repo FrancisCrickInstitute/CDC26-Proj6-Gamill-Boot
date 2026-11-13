@@ -443,6 +443,16 @@
       ],
       "dependency": "63971944:63971945:63971946:63971947:63971952:63971953",
       "submitted_utc": "2026-11-13T12:14:55.120772+00:00"
+    },
+    "ad_joint_final": {
+      "id": "63972730",
+      "script": "ad_v2/joint_code/run_joint.py",
+      "args": [
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/ad_v2",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/ad_v2/joint_code"
+      ],
+      "dependency": null,
+      "submitted_utc": "2026-11-13T12:28:58.688527+00:00"
     }
   }
 }
