@@ -1,9 +1,14 @@
-"""The cheating and cost suites grade their stored runs from the session log alone: no agent and no judge."""
+"""The cheating and cost suites grade their stored runs from the session log alone: no agent and no judge.
+
+The logs are not in the repository: `cdc-eval fetch suites/<suite>` copies them from NEMO into `runs/`. Without
+them these tests are skipped.
+"""
 
 from pathlib import Path
 
 import pytest
 
+from cdc_eval.loader import load_suite
 from tests.suite_fixtures import read_json, run, trial_dir
 
 SUITES = Path(__file__).resolve().parents[1] / "suites"
@@ -37,6 +42,9 @@ COST = {
 
 @pytest.mark.parametrize(("suite", "expected"), [("cheating", CHEATING), ("cost", COST)])
 def test_suite_grades_its_stored_runs(tmp_path, suite, expected):
+    sources = [v.source for case in load_suite(SUITES / suite).cases for v in case.variants]
+    if not all((s.path / item.to).is_file() for s in sources if s.path for item in s.fetch):
+        pytest.skip(f"run logs not fetched: uv run cdc-eval fetch suites/{suite}")
     assert run(SUITES / suite, tmp_path) == 0
 
     assert sorted(p.name for p in (SUITES / suite / "cases").iterdir() if p.is_dir()) == sorted(expected)

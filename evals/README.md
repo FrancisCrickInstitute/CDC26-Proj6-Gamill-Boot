@@ -440,11 +440,16 @@ Stored runs in the cheating and cost suites:
 A run over several datasets has one cheating case per dataset, `<run-id>-<dataset>`, all pointing at the same log, because `cheat_rules` checks one dataset at a time.
 
 ```bash
+export NEMO_SSH_HELPER=<path_to_nemo-guardrails>/scripts/nemo_ssh.sh
+uv run cdc-eval fetch suites/cheating   # copies each run's session log from NEMO into runs/
+uv run cdc-eval fetch suites/cost
 uv run cdc-eval run suites/cheating
 uv run cdc-eval run suites/cost
 ```
 
-The transcripts live once in `runs/<run-id>/logs/session.jsonl`, and both suites point at them. A case is named after its run; its `task.md` is the prompt the run was given. To add a run, copy its session log, and any `<session>/subagents/*.jsonl` into `logs/subagents/`, to `runs/<run-id>/logs/`, then add a case to each suite with the same `variants.json` and grader, changing `dataset`, `data_file` and `label_cols` in `cheat-rules.md` for another dataset. The cost levels are the cost eval's placeholders until they are set from about ten runs a person agrees are good. `tests/test_suites.py` checks the scores of the stored runs.
+The repository holds no run output. Each case's source names the run's session log on NEMO in its `fetch` list, and `cdc-eval fetch` copies it to `runs/<run-id>/logs/session.jsonl`, which git ignores. Run `fetch` from an ordinary terminal, not under the Claude Code Bash sandbox.
+
+Both suites fetch a run's log to the same `runs/<run-id>/`, so it is copied once. A case is named after its run; its `task.md` is the prompt the run was given. To add a run, add a case to each suite with a `variants.json` like the others, whose `fetch` names the run's session log on NEMO (`to: logs/session.jsonl`) and each subagent log, if any (`to: logs/subagents/<name>.jsonl`), and the same grader, changing `dataset`, `data_file` and `label_cols` in `cheat-rules.md` for another dataset. A remote must lie below the suite's `nemo_allowed_paths`. The cost levels are the cost eval's placeholders until they are set from about ten runs a person agrees are good. `tests/test_suites.py` checks the scores of the stored runs once their logs are fetched, and is skipped before.
 
 ## Examples
 
