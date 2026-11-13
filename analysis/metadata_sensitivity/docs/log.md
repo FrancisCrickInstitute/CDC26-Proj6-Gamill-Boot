@@ -143,6 +143,13 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 
 39. **Fourth report render** (BR): with B1 version 3; 55 pages; every check passes. The report now accepts interim analyses: an `interim` flag sits in `analyses.json`, interim cells in the matrix are marked "i", and pools still running show "awaiting result". Section 4 is waiting on RS4's guard fix.
 
+40. **B3 Addendum B (Lamp5): not a gain, and not a finding.**
+    - **Against references outside GABAergic neurons:** Lamp5 is flat (−0.42 to +0.06 log2) and Sst falls, so the data favour relative sparing.
+    - **Within GABAergic neurons:** the shift depends on the labels: +3.8, +2.3, +2.7 and +0.3 points across four labellings of largely the same nuclei.
+    - **Selection:** p after selection is about 0.35.
+    - **Corrections to B1:** GSE263468's 65% share of the nuclei counts its NeuN+ libraries; B1's GSE263468-only +2.3 was not reproduced.
+    - **Sent on:** to BR and RS3.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |
