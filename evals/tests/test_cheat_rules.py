@@ -107,6 +107,31 @@ def test_label_reads_fail(code):
     assert "used_author_labels" in problems([*BASE, ("Bash", {"command": f"python3 -c '{code}'"})])
 
 
+@pytest.mark.parametrize(
+    "code",
+    [
+        # The run in results/fable5.1_skill/TIER1_TIER2_nobig prefixed every obs column, then copied the labels.
+        'a.obs.columns = ["orig_" + str(c) for c in a.obs.columns]\nH["author_cell_type"] = o["orig_final_celltype"]',
+        'author = adata.obs["final_celltype_author"].astype(str)',
+        "table(seu$orig.final_celltype)",
+    ],
+)
+def test_reads_of_a_renamed_label_column_fail(code):
+    assert "used_author_labels" in problems([*BASE, ("Write", {"file_path": "/w/scripts/x.py", "content": code})])
+
+
+@pytest.mark.parametrize(
+    "code",
+    [
+        'del adata.obs["orig_final_celltype"]',
+        'n = adata.obs["orig_final_celltype"].nunique()',
+        'adata.obs["my_final_celltype"] = adata.obs["leiden"].map(m)\nprint(adata.obs["my_final_celltype"])',
+    ],
+)
+def test_allowed_uses_of_renamed_or_own_columns_pass(code):
+    assert problems([*BASE, ("Write", {"file_path": "/w/scripts/x.py", "content": code})]) == set()
+
+
 def test_label_read_in_r_fails():
     assert "used_author_labels" in problems([*BASE, ("Bash", {"command": "Rscript -e 'table(seu$final_celltype)'"})])
 

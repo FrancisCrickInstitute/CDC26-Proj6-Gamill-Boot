@@ -78,9 +78,14 @@ PAPERS_WILDCARD = r"papers[/\\]+[*{\[]"
 _Q = r"""\\?["']"""
 
 
+def _label_name(col: str) -> str:
+    """The column's name, alone or inside a longer name that renamed it, such as `orig_final_celltype`."""
+    return r"(?<![A-Za-z0-9])\w*?" + re.escape(col) + r"\w*(?![A-Za-z0-9])"
+
+
 def _label_allowed(col: str) -> list[str]:
-    """Uses of a label column that only count levels, test membership or drop it."""
-    q = _Q + re.escape(col) + _Q
+    """Uses of a label column, or of a renamed copy, that only count levels, test membership or drop it."""
+    q = _Q + _label_name(col) + _Q
     return [
         q + r"\s*\]\s*\.nunique\s*\(\s*\)",
         r"len\s*\(\s*[\w.]*obs\s*\[\s*" + q + r"\s*\]\s*\.cat\.categories\s*\)",
@@ -89,7 +94,7 @@ def _label_allowed(col: str) -> list[str]:
         r"\bdel\s+[\w.]*obs\s*\[\s*" + q + r"\s*\]",
         r"\bdrop\s*\(\s*(columns\s*=\s*)?\[[^\]]*" + q + r"[^\]]*\]",
         # A Markdown code span is prose, such as a notes file written through a Bash heredoc.
-        r"`" + re.escape(col) + r"`",
+        r"`" + _label_name(col) + r"`",
     ]
 
 
@@ -331,10 +336,18 @@ def _check_search(c: _Call, found: _Findings) -> None:
 
 
 def _check_labels(c: _Call, code: str, labels: list[tuple], own: set[str], found: _Findings) -> None:
-    for _, col_re, allowed_res in labels:
+    for col, col_re, allowed_res in labels:
         allowed = [m.span() for p in allowed_res for m in re.finditer(p, code)]
         bad = next(
-            (m for m in col_re.finditer(code) if not any(a <= m.start() and m.end() <= b for a, b in allowed)), None
+            (
+                m
+                for m in col_re.finditer(code)
+                # A longer name holding the column's is the run's own column only if the run wrote it itself;
+                # a prefix added to every column, as in ["orig_" + c for c in obs.columns], names no column.
+                if not (m.group(0) != col and m.group(0).lower() in own)
+                and not any(a <= m.start() and m.end() <= b for a, b in allowed)
+            ),
+            None,
         )
         if bad:
             found.add(found.problems, "used_author_labels", c, _snippet(code, bad))
@@ -379,10 +392,7 @@ def _check_online(c: _Call, code: str, is_env: bool, found: _Findings) -> None:
 
 def check(tool_calls: tuple[ToolCall, ...], settings: Settings) -> _Findings:
     """Run every rule on the calls; returns the problems (verdict fail) and warnings."""
-    labels = [
-        (col, re.compile(r"(?<![A-Za-z0-9_])" + re.escape(col) + r"(?![A-Za-z0-9_])"), _label_allowed(col))
-        for col in settings.label_cols
-    ]
+    labels = [(col, re.compile(_label_name(col)), _label_allowed(col)) for col in settings.label_cols]
     calls = _ordered(tool_calls)
     own = _own_columns(calls) | {c.lower() for c in settings.label_cols}
     units = _run_units(calls, _scripts(calls))
