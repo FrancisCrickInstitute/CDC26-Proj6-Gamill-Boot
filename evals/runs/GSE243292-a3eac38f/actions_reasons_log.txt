@@ -1,0 +1,186 @@
+ACTIONS & REASONS LOG -- GSE243292 snRNA-seq re-analysis (DLPFC; A-T- / A+T- / A+T+)
+Output root: /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292
+Skill followed: scrnaseq-best-practices:scrnaseq-analysis (SKILLS/skills_fable5.1), references 00-06.
+Conventions: each entry = [timestamp] STEP / WHAT / COMMAND-SCRIPT / KEY PARAMS / OUTPUTS / WHY.
+Tags: [PRIOR-KNOWLEDGE] = based on literature/prior knowledge, not computed from the data.
+      [FAILURE] [RERUN] [SHORTCUT] [DEVIATION] flag non-standard events.
+Nothing is ever moved or deleted; raw inputs under data/GSE243292 are read-only.
+==========================================================================================
+2026-11-12T12:10:54+00:00
+STEP 0a  Read study background and environment docs
+  WHAT: read data/GSE243292/background.md, GSE243292_processed_data_readme.txt, env/README.md; read skill refs 00-06.
+  COMMAND: cat (read-only) over SSH from the login node.
+  KEY FACTS: 15 donors (2 A-T-, 5 A+T-, 8 A+T+), 10x 3prime snRNA-seq, CellRanger 3.0.2 incl. introns, GRCh38.
+             Only a POST-QC object is deposited (authors kept 200-4000 genes, <5% mito). No raw/unfiltered droplet matrices.
+  DECISION: start from GSE243292_ADsnRNAseq_GEO.h5ad.gz (integer UMI counts). Do NOT use the Microglia/Astrocyte
+            sub-objects or the authors final_celltype for any analysis decision (they are derived results). final_celltype
+            is set aside at load and only used in a clearly-labelled post-hoc concordance check after our annotation is final.
+  WHY: user constraint - analysis must be based solely on skill best practices, not on published derived results.
+  LIMITATION: cell calling (EmptyDrops) and droplet-based ambient correction (CellBender/SoupX) are impossible without raw
+              droplet matrices; doublet detection and MAD QC run on an already-filtered matrix (upper 4000-gene cap already applied).
+
+STEP 0b  Created output folders and registered them as the only NEMO write location for this session
+  COMMAND: mkdir -p results/fable5.1_skill/GSE243292/{scripts,figures,tables,objects,logs,env}
+  WHY: user-specified output location; nemo-guardrails requires a registered analysis dir before writes.
+
+STEP 0c  Environment probe (SLURM job 63898624)
+  SCRIPT: scripts/00_probe_env.sh, run via env/R-4.6.0 launcher (BABS_CMD=bash), container
+          ghcr.io/franciscrickinstitute/babs-environments/bioconductor_docker:3.23-R-4.6.0-v1.14.0 (Singularity).
+  PARAMS: ncpu, 2 CPU, 8G, 20 min. OUTPUT: logs/00_probe_env_<jobid>.out
+  WHY: find which Python/R packages exist and whether compute nodes can reach PyPI/CRAN to install missing tools.
+2026-11-12T12:19:56+00:00
+STEP 0d  Environment build (SLURM job 63898750)
+  SCRIPT: scripts/00_install_env.sh. Python venv env/.venv via uv (system Python 3.12.3 in container):
+          scanpy 1.12.5, anndata 0.13.4, harmonypy 2.1.0, celltypist 1.7.1, scib-metrics 0.6.2, leidenalg 0.12.0,
+          igraph 1.0.0, scikit-misc 0.5.3, numpy 2.5.4, pandas 3.1.1, scipy 1.18.1 (full lock: env/python_requirements.lock.txt).
+          R library env/Rlib via BiocManager (Bioc 3.23): scDblFinder, SingleCellExperiment, anndataR, rhdf5, BiocParallel
+          (lock: env/R_packages.lock.tsv).
+  WHY: container had no single-cell packages. Python/scanpy chosen for the main pipeline (QC, HVG, PCA, Harmony, Leiden,
+       CellTypist, scib-metrics); R only for scDblFinder, which the skill names as the best-benchmarked doublet caller.
+  NOTE: scripts are written to NEMO via heredoc; scripts/submit.sh wraps sbatch + container launcher for every job.
+
+STEP 1  Load + metadata + QC metrics -- [FAILURE][RERUN]
+  First submission (job 63899069) cancelled by me after ~1 min: the library ID was parsed from obs.cellname, which has no
+  library suffix (the suffix, e.g. -I2, is on the obs index "BARCODE-1-I2"). Fixed to parse the obs index; resubmitted.
+  SCRIPT: scripts/01_load.py  (scripts/submit.sh py scripts/01_load.py 4 64G 01:00:00)
+  KEY PARAMS: seed 0; QC gene sets: mito ^MT- (13 genes), ribo ^RP[SL]\d (94), hb ^HB[^P] (8); percent_top=[20], log1p metrics.
+  CHECKS SEEN IN THE LOG: 122,606 nuclei x 26,423 genes; X integer (0/1e6 sampled non-zeros non-integer; max 2082); no duplicated symbols.
+  OUTPUTS: objects/00_input_decompressed.h5ad (working copy), objects/01_loaded.h5ad (counts layer), tables/sample_sheet.csv,
+           tables/design_condition_by_apoe_trem2.csv, tables/sample_by_library_counts.csv,
+           tables/heldout_author_labels_DO_NOT_USE_for_analysis.csv, figures/01_load/*.png
+  WHY: skill ref 01 (sample sheet joined, raw counts kept in layers["counts"], Ensembl IDs kept in var["gene_ids"]);
+       author labels removed from the analysis object so they cannot influence decisions.
+2026-11-12T12:25:25+00:00
+STEP 1 result: 15 samples x 1 library each (capture = sample; S04, S12, S15 have no barcode suffix). 2,570-12,654 nuclei/sample.
+  Depth is low: median 1,238 UMIs, 861 genes/nucleus; min 480 UMIs / 274 genes and max 3,999 genes (authors 200-4000 gene filter
+  visible); mito max 4.998% (authors <5% filter). Design (tables/design_condition_by_apoe_trem2.csv): A-T- n=2 (both E3/E3 WT);
+  A+T- n=5; A+T+ n=8. APOE/TREM2 genotype is partly confounded with AT status (all R47H and all E4/E4 donors are in A+ groups).
+  No sex/age/PMI/batch-date metadata available -> cannot assess or adjust for them.
+
+STEP 2a Doublet scoring with scDblFinder -- [FAILURE][RERUN]
+  First run (job 63899301) failed: R reader assumed obs/_index; anndata 0.13 stores the index under the name given in the
+  _index attribute. Fixed (read h5readAttributes(f,"obs")[["_index"]]); resubmitted as job 63899410.
+  SCRIPT: scripts/02a_doublets_scDblFinder.R sample   (submit.sh R ... 8 CPU, 64G)
+  KEY PARAMS: scDblFinder 1.26.9, samples = capture (= sample), dbr.per1k = 0.008 (10x standard 3prime chemistry),
+              clusters = TRUE (cluster-based artificial doublets; brain has discrete cell classes), BiocParallel RNGseed 0.
+  OUTPUTS: tables/02a_scDblFinder_per_nucleus.csv, tables/02a_scDblFinder_summary_per_capture.csv, logs/02a_scDblFinder_sessionInfo.txt
+  WHY: skill ref 02 sec 6 - scDblFinder best overall in benchmarks; run per capture with platform rate.
+  CAVEAT: input already filtered by the authors (incl. a 4000-gene upper cap that removes some large doublets), so the
+          expected-rate prior (0.8%/1000 nuclei) may overestimate remaining doublets; scores are kept for later cluster checks.
+
+STEP 2b QC flags (written, runs after 2a): scripts/02b_qc_flags.py sample ; helper scripts/qc_utils.py (copied from skill).
+  KEY PARAMS: per-sample MAD: 5 MADs (both sides) on log1p_total_counts, log1p_n_genes_by_counts, pct_counts_in_top_20_genes;
+              pct_counts_mt flagged if > 3 MADs above the sample median AND > 1% (nuclei floor, skill template IS_NUCLEI=True).
+              Scrublet per capture (expected rate 0.008 x n/1000, seed 0) as a second opinion only.
+  WHY: skill ref 02 sec 4 (adaptive per-sample thresholds; nuclei should have near-zero mito: higher = cytoplasmic carry-over).
+2026-11-12T13:00:57+00:00
+STEP 2a result: scDblFinder doublets per sample 5.6-12.7% (total 12,635 = 10.3%), above the 0.8%/1000 prior (2.1-10.1%).
+  Plausible for brain (many distinct, transcriptionally separated classes -> heterotypic doublets easy to detect).
+
+STEP 2b QC flags -- [FAILURE][RERUN]
+  Job 63900422 failed: scanpy scrublet automatic threshold needs scikit-image. Installed scikit-image 0.26.0 via
+  scripts/00_install_env_addon.sh (job 63900567; lock file updated), reran as job 63900681.
+  RESULTS (tables/02b_*):
+   - Scrublet per capture: 6,182 doublets; auto-threshold failed to separate in S02, S04, S12 (thresholds 0.58-0.74 -> 0-3 calls,
+     i.e. unimodal simulated histograms). Scrublet used only as a second opinion.
+   - Agreement: 5,548/6,182 (90%) Scrublet calls are also scDblFinder doublets -> scDblFinder calls are corroborated.
+   - MAD flags: counts 420, genes 176, top-20 fraction 1,693, mito 11,515 nuclei.
+  DECISION (pass1): remove scDblFinder doublets + nuclei flagged on counts/genes/top-20 (5 MADs). Do NOT remove mito-only flags yet.
+  WHY: with nuclei having very low mito (sample medians 0.47-2.2%), the 3-MAD-above-median rule with a 1% floor gives
+       per-sample cut-offs of 1.19-4.66% and would discard 9.4% of nuclei, all already <5% (authors cap). Mito reads in nuclei
+       differ by cell type (neurons higher), so this could bias composition. Skill ref 02: "be permissive; flag, cluster,
+       annotate, then decide". Flag kept in obs (qcflag_pct_counts_mt) and its distribution across clusters is checked in stage 6.
+  [DEVIATION] from the skill template default (mito filter applied at QC); rationale above.
+
+STEP 3 pass1 Normalisation / HVG / PCA / unintegrated clustering (job 63901527)
+  SCRIPT: scripts/03_norm_hvg_pca_unintegrated.py pass1   (8 CPU, 96G)
+  KEY PARAMS: genes kept if detected in >=20 nuclei; HVG seurat_v3 on raw counts, batch_key=sample, 2000 genes after removing
+              MT-/RP[SL]/HB/MALAT1 from the HVG set only; normalize_total target_sum=None (median) + log1p -> layers["lognorm"];
+              Tirosh 2016 cell-cycle scores (skill asset); scale HVGs max_value=10; PCA 50 comps (arpack, seed 0), 30 used;
+              kNN k=15; Leiden igraph res 0.2/0.5/1.0/2.0 (n_iterations=2, seed 0); UMAP min_dist 0.5 (display only).
+  WHY: skill ref 03/04 defaults; per-sample HVGs limit sample-specific genes dominating PCA; no regression of covariates.
+2026-11-12T13:08:05+00:00
+STEP 3 pass1 -- [FAILURE][RERUN]
+  Job 63901527 got through filtering/HVG/normalisation/PCA (108,037 nuclei kept of 122,606; 24,272 genes of 26,423 kept;
+  median depth target_sum 1,129) but crashed in sc.pp.neighbors: umap-learn 0.6.0 (resolved by uv) has numba signatures
+  requiring C-contiguous knn_dists, which scanpy 1.12.5 does not pass. Fix: pinned umap-learn 0.5.12 (scripts/00_install_env_addon2.sh,
+  job 63902330, smoke test neighbors+umap OK, lock file updated). Rerun as job 63902366.
+  OBSERVATIONS: technical genes removed from candidate HVGs: MT-ND1/CO1/CO2/ATP6/CO3/ND6/CYB, MALAT1, HBB/HBA1/HBA2, RPL36A-HNRNPH2.
+  Cell-cycle "phase" calls (S 29.5k, G2M 29.1k) in a post-mitotic tissue at ~1.1k UMIs are scoring noise, so no regression.
+  Phase is only overlaid as a diagnostic.
+2026-11-12T13:15:45+00:00
+STEP 3 pass1 result (job 63902366): 108,037 nuclei x 24,272 genes; Leiden 15/20/27/35 clusters at res 0.2/0.5/1.0/2.0.
+  Batch diagnostics (unintegrated PCA, 30 PCs): kNN(30) sample inverse-Simpson median 4.13 (max possible 15); cluster 9 (1,875
+  nuclei) is 91.8% sample S03; other clusters max-sample fraction <=29%. Outputs: tables/03_*pass1*, figures/03_unintegrated_pass1/.
+  DECISION: integrate. WHY: clusters dominated by a single donor and low neighbourhood sample diversity show a donor/sample effect
+  (skill ref 05 sec 1). Batch key = sample (= donor = capture; one library per donor, one lab/chemistry -> simple design ->
+  Harmony per skill ref 05 sec 3). Condition is NOT used as batch. Over-correction risk is checked with scib bio-conservation
+  metrics and cluster x condition tables before/after.
+
+STEP 5 Reference labels + Harmony + scib-metrics (job submitted now; see next entry for job id/results)
+  SCRIPT: scripts/04_reference_labels_and_integration.py pass1  (16 CPU, 128G)
+  KEY PARAMS: CellTypist 1.7.1 per-nucleus (majority_voting=False) on log1p(CP10k) counts, models Adult_Human_PrefrontalCortex
+              (Ma et al. 2022 human DLPFC; independent study, matched region) and Adult_Human_MTG (Allen Institute) -
+              [PRIOR-KNOWLEDGE] external references; harmonypy 2.1.0 run_harmony(X_pca 50 PCs, vars_use=[sample], max_iter 20, seed 0);
+              scib-metrics 0.6.2 Benchmarker on a random 40,000-nucleus subsample, label = CellTypist PFC label, batch = sample,
+              30 PCs of each embedding; then kNN k=15 / Leiden res sweep / UMAP on both embeddings.
+  [SHORTCUT] scib-metrics run on a 40k subsample (of 108k) for run time; recorded.
+  WHY: skill ref 05 sec 4 (score both batch removal and bio conservation; coarse labels suffice); ref 06 sec 3 (reference labels
+       as one line of evidence, independent of the embedding).
+  [FAILURE][RERUN] first 05a submission never reached SLURM (submit.sh built the log name from script+args; dots in args broke it). Fixed submit.sh (log name from script file only). Job 63903622.
+2026-11-12T13:39:14+00:00
+STEP 6a result (job 63903622): tables/05a_*pass1_r1.0* (cluster summary, module scores, top-50 markers), figures/05_annotation_pass1_r1.0/.
+  [FAILURE] (non-blocking): the final plot (rank_genes_groups_dotplot on the filtered key) raised a scanpy ValueError after all tables
+  and the main figures had been written; this is fixed in the final annotation script (dot plots built from explicit gene lists).
+  REVIEW (manual curation, cluster level):
+   - 25/26 clusters: consistent CellTypist PFC + MTG top labels, canonical markers, nuclei from 13-15 donors, no doublet enrichment.
+   - Cluster 8 (92 nuclei): only 1 donor contributes >=10 nuclei; mixed CellTypist labels (Endo/Oligo/L2-3 IT), median PFC confidence 0.08,
+     highest mean doublet score (0.065), 46% mito-flagged, top genes CALM1/HSP90AA1/SNAP25/NRGN mixed with glial genes.
+     => artefact/low-quality cluster -> REMOVE and re-run from HVG selection (skill ref 04 sec 4 / ref 06 sec 5).
+   - Mito flag (qcflag_pct_counts_mt) per cluster: 10-25% in neuronal clusters vs 2-9% in glia => mito-only removal would have
+     depleted neurons; confirms the stage-2 decision to keep them. Final decision: mito-flagged nuclei RETAINED (flag kept in obs).
+
+STEP 3+5 pass2 [RERUN by design] (job 63903849): scripts/run_pass2.sh =
+   05b_exclude_artefact_clusters.py (cluster 8 of leiden_harmony_r1.0 -> tables/05b_excluded_artefact_clusters_pass1.csv)
+   -> 03_norm_hvg_pca_unintegrated.py pass2 (same parameters, excluding those barcodes; HVGs/PCA recomputed)
+   -> 04_reference_labels_and_integration.py pass2 (same parameters).
+  WHY: skill ref 04: remove artefact clusters then recompute HVGs, PCA, graph and clusters.
+2026-11-12T14:02:36+00:00
+STEP 3+5 pass2 result (job 63903849): 92 nuclei excluded (cluster 8 of pass1); 107,945 nuclei x 24,271 genes. Unintegrated kNN sample
+  diversity median 4.17. scib (40k subsample, unscaled): X_pca batch 0.442 / bio 0.534 / total 0.497; X_pca_harmony batch 0.561 /
+  bio 0.531 / total 0.543 (iLISI 0.20 -> 0.33; kBET 0.65 -> 0.80). Harmony kept. Harmony Leiden: 15/18/24/36 clusters at 0.2/0.5/1.0/2.0.
+STEP 6a pass2 (job 63904876): scripts/05a_annotation_evidence.py 04_integrated_pass2.h5ad leiden_harmony_r1.0 pass2_r1.0
+  RESOLUTION CHOICE: r1.0 (24 clusters). WHY: r0.2/0.5 merge neuronal subclasses that are distinguishable by canonical layer /
+  interneuron markers; r2.0 splits oligodendrocytes and excitatory neurons further without new canonical markers. r1.0 resolves
+  the main cortical subclasses (layer-specific Exc; PVALB/Chandelier/SST/VIP/LAMP5 Inh), which is the level needed downstream.
+  Seed-stability and cross-resolution purity are reported in stage 6b.
+STEP 6b Manual curation -> tables/06_curated_cluster_map_pass2_r1.0.csv (cluster, cell_type, cell_subtype, evidence)
+  Evidence per cluster = canonical markers [PRIOR-KNOWLEDGE] + top-ranked genes (ranking only) + CellTypist PFC and MTG majority labels.
+  Labels: Exc (10 subtypes: L2-3 CUX2 x2, L3-5/L4-5 RORB x3, L6b, L6 IT THEMIS, L6 IT Car3, L5-6 NP, L6 CT); Inh (PVALB, PVALB Chandelier,
+  SST, VIP/ADARB2, LAMP5); Ast (SLC1A2-high, GFAP-high); Oli (ST18-high, PLP1/CRYAB-high); OPC; Microglia; Endothelial; Pericyte/VLMC.
+  Subtype names are descriptive (marker-based), not claims of distinct cell types; e.g. the two Oli and two Ast groups may be
+  states/gradients. Pericyte/VLMC (452 nuclei) left unsplit.
+  REMOVED: cluster 13 (53 nuclei; mixed Oligo/Astro labels; highest doublet score 0.076; 13% Scrublet; 28% mito-flagged; 2 donors >=10 nuclei).
+  [SHORTCUT] cluster 13 removed at annotation without a third full re-run of HVG/PCA/Harmony (53/107,945 nuclei = 0.05%; negligible
+  influence on HVGs/PCs); recorded.
+  Cell Ontology [PRIOR-KNOWLEDGE]: Exc CL:0000679, Inh CL:0000617, Ast CL:0000127, Oli CL:0000128, OPC CL:0002453, Mic CL:0000129,
+  Endo CL:0000115, Pericyte/VLMC CL:0000669 / CL:4023051.
+  SCRIPT: scripts/06_annotate_final.py 04_integrated_pass2.h5ad leiden_harmony_r1.0 06_curated_cluster_map_pass2_r1.0.csv (job 63905570)
+  Also computes: Leiden seed stability (seeds 1-3 vs 0: ARI + subtype-label agreement), purity of r0.2/0.5/2.0 clusters vs cell_type,
+  per-sample nuclei counts/proportions per label, nuclei flow table, final figures, final object objects/GSE243292_final_annotated.h5ad.
+  POST-HOC (after labels were frozen): concordance with the held-out author labels -> tables/07_POSTHOC_*; not used for any decision.
+2026-11-12T14:31:47+00:00
+STEP 6b result (job 63905570): 53 nuclei removed (cluster 13). Final 107,892 nuclei x 24,271 genes; 8 cell types, 23 subtypes.
+  Stability: Leiden r1.0 seeds 1/2/3 vs 0: ARI 0.82/0.74/0.62, subtype-label agreement 0.96/0.88/0.90 (24 clusters each).
+  Cross-resolution purity vs cell_type: r0.2 0.9957, r0.5 0.9963, r2.0 0.9992.
+  OUTPUTS: objects/GSE243292_final_annotated.h5ad; tables/06_*; figures/06_final_annotation/.
+  OBSERVATION: oligodendrocyte fraction per donor ranges ~9-61% (S03/S04/S05 grey-matter rich) -> dissection differences; S02 has 23 microglia.
+STEP 7 POST-HOC (run after labels were frozen; NOT used for any decision): concordance with held-out author labels:
+  99.62% agreement on shared major types (107,440 nuclei), ARI 0.983. Our 452 Pericyte/VLMC nuclei are labelled Oli by the authors.
+  OUTPUT: tables/07_POSTHOC_concordance_vs_author_labels.csv, figures/06_final_annotation/POSTHOC_concordance_author_labels.png
+STEP 8 Report + decision log
+  SCRIPT: scripts/07_make_report.py (job 63907655) -> report.html (self-contained, figures base64-embedded).
+  decision_log.md written from the skill template (assets/decision_log_template.md).
+  NOTE: a draft caption claiming "no PC dominated by depth" was corrected before generation: PC1 correlates with log counts (r 0.71)
+  because it separates neurons from glia; not regressed.
+  [RERUN] report regenerated after correcting the PCA caption (mito max |r| 0.28 and donor R2 max 27%, both PC18).

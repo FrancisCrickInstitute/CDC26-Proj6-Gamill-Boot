@@ -40,6 +40,8 @@ pythonpath = ["."]
 
 [tool.ruff]
 line-length = 120
+# Stored runs hold the agents' own scripts, kept as they wrote them.
+extend-exclude = ["runs"]
 
 [[tool.mypy.overrides]]
 # h5py ships no type stubs or py.typed marker.

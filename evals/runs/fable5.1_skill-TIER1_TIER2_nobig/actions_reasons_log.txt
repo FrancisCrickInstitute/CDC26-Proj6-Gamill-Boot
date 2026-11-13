@@ -1,0 +1,368 @@
+ACTIONS AND REASONS LOG
+=======================
+Project : Cross-study re-analysis of 6 human AD snRNA-seq datasets (GSE243292, GSE303823, GSE284141, GSE327289, GSE138852, GSE287652)
+Output  : /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/TIER1_TIER2_nobig
+Skill   : scrnaseq-best-practices:scrnaseq-analysis (SKILLS/skills_fable5.1), stages 0-6 (stop after annotation, per user)
+Compute : NEMO SLURM via env/R-4.6.0 launcher (Bioconductor 3.23 / R 4.6.0 container), nemo-guardrails plugin
+Format  : [timestamp UTC] STEP | ACTION | COMMAND/SCRIPT | KEY PARAMS | OUTPUTS | REASON
+Tags    : [PRIOR-KNOWLEDGE] = based on prior biological knowledge, not computed from data
+          [FAILURE] [RERUN] [SHORTCUT] [DEVIATION] = as named
+Rule    : No files are moved or deleted. Input data under data/ are read-only.
+
+-------------------------------------------------------------------------------
+[2026-11-12T15:15Z] STEP 0.1 | Loaded skills scrnaseq-analysis + nemo (guardrails). Read references 00-06, tool-versions.md, templates.
+  REASON: user requires the best-practices plugin and the Nemo guardrails plugin.
+
+[2026-11-12T15:20Z] STEP 0.2 | Read background.md for each of the 6 GSE folders and env/README.md (read-only, via nemo_ssh.sh).
+  COMMAND: nemo_ssh.sh nemo "cat data/<GSE>/background.md; cat env/README.md"
+  REASON: study design, file formats, metadata and container usage. Publications were NOT searched or downloaded (user constraint).
+
+[2026-11-12T15:28Z] STEP 0.3 | Registered output dir as the only writable analysis dir (nemo_mode.py register) and created subfolders
+  scripts/ logs/ figures/ tables/ objects/ env/ report/.
+  REASON: guardrails require a registered dir; user-specified output location.
+  NOTE: a 2-line file scripts/test_write.txt was created while testing how to write files through the SSH helper. Left in place (no deletes).
+
+[2026-11-12T15:31Z] STEP 0.4 | Environment probe jobs (container python/uv/R packages/GPU/network).
+  SCRIPT: scripts/00_probe_env.sh, scripts/00_probe_pkgs.R
+  COMMAND: BABS_CMD=bash sbatch --partition=gl40 --gres=gpu:1 -c4 --mem=16G env/R-4.6.0 scripts/00_probe_env.sh  (job 63914762, pending: node unavailable)
+           BABS_CMD=bash sbatch --partition=ncpu -c4 --mem=16G env/R-4.6.0 scripts/00_probe_env.sh (job 63914808)
+  OUTPUTS: logs/probe-<jobid>.out, logs/probe_cpu-<jobid>.out
+  REASON: decide R vs Python per step and whether scVI can use a GPU.
+
+[2026-11-12T15:36Z] STEP 0.5 | Probe result (job 63914808, ncpu): container has Python 3.12.3, uv 0.11.11, R 4.6.0 but NO single-cell
+  packages (Seurat, scDblFinder, celda, rhdf5 ... all MISSING). Internet reachable (pypi 200, celltypist model server 200).
+  nvidia-smi absent: the launcher calls singularity without --nv. GPU probe job 63914762 cancelled (node unavailable); GPU use
+  will be tested later with SINGULARITY_NV=1 (env var equivalent of --nv).
+  REASON: decide install route.
+
+[2026-11-12T15:40Z] STEP 0.6 | Build environment (job 63915082, ncpu, 16 CPU, 64G, 4h).
+  SCRIPT: scripts/00_install_env.sh, scripts/00_install_R.R
+  PARAMS: uv venv env/py (python 3.12) with scanpy>=1.11,<1.13 (avoids 1.13 API renames), anndata>=0.11, scvi-tools>=1.3,
+          scikit-misc, harmonypy, scib-metrics>=0.5, celltypist, h5py, igraph, leidenalg; R lib env/Rlib via BiocManager
+          (Bioc 3.23): SeuratObject, Seurat, SingleCellExperiment, scuttle, scDblFinder, celda (DecontX), BiocParallel, rhdf5, data.table.
+  OUTPUTS: env/python_requirements_frozen.txt (exact resolved versions = lockfile), env/R_sessionInfo_install.txt
+  REASON: skill stage 0 requires a pinned environment; packages installed into the project, not the shared container.
+
+[2026-11-12T15:45Z] STEP 1.0 | Wrote loaders (not yet run).
+  SCRIPTS: scripts/01_load_rds.R (Seurat .rds -> CSC h5 of RAW counts + full obs csv + metadata summary),
+           scripts/01_load_to_h5ad.py (-> objects/01_raw/<GSE>_raw.h5ad, X = layers[counts] = raw integer UMIs, obs cols prefixed orig_).
+  KEY DECISIONS:
+   - Starting matrix per study = the rawest counts available. Only GSE284141 provides a pre-QC (Cell Ranger filtered, 178,406
+     barcodes) matrix; it is used instead of the authors QC-filtered Seurat object so QC/doublets can be redone. All other
+     studies only provide author-QC-filtered cells: QC is re-applied on top (it can only remove further cells) - LIMITATION.
+   - No study provides raw (all-droplet) matrices -> EmptyDrops/CellBender/SoupX impossible; Cell Ranger / author cell calls trusted.
+   - Seurat objects: counts layer of the RNA assay (never SCT/integrated values). Counts verified integer before writing.
+   - GSE327289: RDS used, not RAW.tar (background.md: control GSM pairs in RAW.tar are duplicated matrices).
+   - GSE287652: author major class reconstructed from membership in the 6 published subset objects (traceability only).
+   - Author cell-type labels are retained as orig_* columns ONLY for traceability/benchmarking, never to drive our annotation.
+
+[2026-11-12T15:50Z] STEP 0.7 | Python env resolved (env/python_requirements_frozen.txt): scanpy 1.12.5, anndata 0.13.4, scvi-tools 1.5.2,
+  harmonypy 2.1.0, scib-metrics 0.6.2, celltypist 1.7.1, torch 2.15.0+cu132, numpy 2.5.4.
+
+[2026-11-12T15:52Z] STEP 0.8 | GPU test (job 63915176, ga100): SINGULARITY_NV=1 + --gres=gpu:1 -> torch.cuda.is_available() True, NVIDIA A100-SXM4-80GB.
+  SCRIPT: scripts/00_gpu_test.py
+  REASON: scVI training (stage 5) will be run on a GPU node with SINGULARITY_NV=1 set at submission.
+
+[2026-11-12T15:52Z] STEP 1.1 | Load GSE243292 and GSE138852 (Python-only sources).
+  COMMAND: BABS_CMD=env/py/bin/python sbatch -p ncpu -c4 --mem=64G env/R-4.6.0 scripts/01_load_to_h5ad.py <GSE>  (jobs 63915170, 63915171)
+  OUTPUTS: objects/01_raw/<GSE>_raw.h5ad ; GSE243292 decompressed copy objects/01_raw/GSE243292_ADsnRNAseq_GEO.h5ad (input untouched)
+  RESULT GSE138852: 13,214 nuclei x 10,850 genes, nnz 9.28M, integer counts (max 768).
+
+[2026-11-12T15:58Z] STEP 1.2 | R packages installed (job 63915082 COMPLETED 16 min, 4 GB): SeuratObject 5.4.0, Seurat 6.0.0, SingleCellExperiment 1.34.0,
+  scuttle 1.22.0, scDblFinder 1.26.9, celda 1.28.0, BiocParallel 1.46.0, rhdf5 2.56.1, data.table 1.18.6.1. Lock: env/R_sessionInfo_install.txt
+
+[2026-11-12T16:00Z] STEP 1.3 | Inspected original metadata of GSE243292 / GSE138852 (job 63915208; scripts/01_inspect_obs.py -> tables/01_load/<GSE>_obs_inspect.txt).
+  FINDINGS: GSE243292 sampleID 1-15 maps 1:1 to library suffix (C1COMB, I2 ...); AT score/APOE/TREM2 constant within donor.
+            GSE138852 capture = library of 2 pooled donors (AD1_AD2 ...); authors retained 405 "doublet"-labelled nuclei -> not doublet-filtered.
+
+[2026-11-12T16:05Z] STEP 2a | Metadata harmonisation + per-study QC metrics. SCRIPT: scripts/02a_harmonise_metadata.py <GSE>
+  [FAILURE] first run (jobs 63915261/2) crashed: duplicate column "study" in obs. Fixed (drop orig duplicates) -> [RERUN] jobs 63916258/9.
+  HARMONISED COLUMNS: study, technology, chemistry, cellranger_version, sequencer, intron_counting, enrichment, tissue_region,
+    region_group, sample (capture, study-prefixed), donor_id, donor_pooled, batch_within_study, diagnosis_original, diagnosis,
+    disease_subtype, ad_pathology_stage, sex, age_at_death, pmi_hours, apoe_genotype (E3/E4 format), trem2_genotype,
+    amyloid_tau_status, braak_stage (numeric), cerad, thal_phase, cognitive_status, author_cell_type, author_qc_pass, metadata_source.
+  ad_pathology_stage (the single cross-study clinical/pathological stage column requested):
+    1_Control = GSE243292 A-T-, GSE303823 CTRL, GSE284141 ctrl, GSE327289 CTRL, GSE138852 ct, GSE287652 C1-C4 (CERAD 0, Braak 0)
+    2_Intermediate/preclinical AD pathology = GSE243292 A+T- (pathological aging), GSE287652 C5, AD1, AD2b-AD5 (asymptomatic)
+    3_AD = GSE243292 A+T+, GSE303823 ADD, GSE284141 EOAD and DSAD, GSE327289 AD, GSE138852 AD
+    4_Other neurodegenerative = DLB, PDD (GSE303823), PSP, PiD, CBD (GSE327289)
+  [PRIOR-KNOWLEDGE] grouping A+T- and CERAD/Braak-positive asymptomatic donors as "intermediate/preclinical" follows NIA-AA
+    ADNC logic; it is a judgement, recorded so it can be changed. Technical study metadata (chemistry, Cell Ranger version,
+    enrichment, region) are taken from background.md, not computed. GSE287652 CERAD/Braak come from background.md (GEO titles).
+  QC metrics: sc.pp.calculate_qc_metrics per study on its OWN gene set (mt = ^MT-, ribo = ^RP[SL][0-9], hb = HBA/HBB-type), percent_top=[20].
+  Pre-filter: cells with < 100 genes removed (skill template: only the obviously empty, before doublet scoring).
+  Cell IDs made globally unique as <GSE>:<barcode>.
+
+[2026-11-12T16:10Z] STEP 2b (written) | scripts/02b_doublets_ambient.R <GSE>: per SAMPLE (capture) scDblFinder (dbr.per1k=0.008, 10x standard
+  chemistry, seed 0) + DecontX (celda, seed 0, no empty droplets needed) on raw counts BEFORE MAD filtering. Samples < 100 cells not scored.
+  REASON: skill stage 2 - doublets and ambient are per capture; DecontX chosen because no raw droplet matrices exist (CellBender/SoupX impossible).
+
+[2026-11-12T16:15Z] STEP 2c (written) | scripts/02c_merge_qc_flags.py: outer-join merge on gene symbols with var[present_<GSE>] flags, per-sample
+  MAD flags (5 MADs on log1p counts, log1p genes, top-20 %; mito 3 MADs above median AND > floor, floors 1 % and 5 % both flagged
+  so the choice can be made from the data), QC tables/figures. Uses scripts/qc_utils.py (mad_outlier copied verbatim from the skill).
+  DECISION (doublets): remove scDblFinder calls only where the authors did not already doublet-filter (GSE243292, GSE138852,
+    GSE284141-from-raw). For GSE303823 (DoubletFinder+scDblFinder), GSE327289 and GSE287652 (Scrublet) the score is kept as a flag
+    and doublet-enriched CLUSTERS are removed after clustering. REASON: a second per-cell pass at the full expected rate on already
+    doublet-depleted captures would mostly remove singlets.
+
+[2026-11-12T16:25Z] STEP 1.4 | R extraction of RAW counts from published objects. SCRIPT: scripts/01_load_rds.R <GSE>
+  COMMAND: BABS_CMD=Rscript sbatch -p ncpu -c4 --mem={256G,256G,48G,128G} env/R-4.6.0 scripts/01_load_rds.R <GSE> (jobs 63916536/7/8/40)
+  RESULTS (all counts verified integer):
+    GSE303823: 33,538 genes x 87,470 nuclei, nnz 226M (RNA assay counts of v4 object)
+    GSE284141: 36,601 x 178,406 barcodes (pre-QC Cell Ranger filtered mtx), nnz 285M; all 89,649 author QC-pass barcodes found in mtx
+    GSE327289: 17,191 x 37,265 (Seurat v5 RNA counts layer), nnz 76M
+    GSE287652: 36,601 x 27,706 (General_clusters RNA counts), nnz 79M; author subset membership: Astro 2586, Exc 8814 (of 12,924; rest are
+               Leng et al. cells not in this study), Inh 2258, Micro 1530, Oligo 7209, OPC 1149
+  OUTPUTS: objects/01_raw/<GSE>_counts.h5, <GSE>_obs.csv.gz, tables/01_load/<GSE>_metadata_summary.txt
+  FINDING: GSE327289 retains 191 Scrublet predicted_doublets (0.5 %) with predicted_doublets_manual all FALSE -> authors filtered doublets
+           with a manual threshold; it stays in the "authors removed doublets" group. CERAD spelled none/None/Not Assessed ->
+           normalised to lower case, Not Assessed -> NA (edit to 02a before it ran for this study).
+
+[2026-11-12T16:27Z] STEP 2a | Harmonised GSE138852 (13,214 cells; median 600-1,212 UMI per library - shallow 10x v2) and GSE243292 (122,606 cells).
+  0 cells with < 100 genes in either (author-filtered data). Chains for the other 4 studies:
+  SCRIPT: scripts/run_to_h5ad_harmonise.sh <GSE> (01_load_to_h5ad.py -> 01_inspect_obs.py -> 02a_harmonise_metadata.py)
+  JOBS: GSE327289 63917638, GSE303823 63917765, GSE284141 63917766, GSE287652 63917767
+
+[2026-11-12T16:28Z] STEP 2b | Doublets + DecontX per sample: GSE138852 (job 63917734, 8 CPU 48G), GSE243292 (job 63917768, 8 CPU 128G).
+  COMMAND: BABS_CMD=Rscript sbatch -p ncpu -c8 env/R-4.6.0 scripts/02b_doublets_ambient.R <GSE>
+
+[2026-11-12T16:40Z] STEP 2b | [FAILURE] jobs 63917734 (GSE138852) and 63917768 (GSE243292): h5ad var index is stored under its name
+  (var/gene_symbol), not var/_index. FIX: read the index name from the _index attribute. [RERUN] GSE138852 job 63917785.
+  [FAILURE] GSE243292 rerun 63917786: dgCMatrix validity error (GEO h5ad CSR indices not sorted within rows). FIX: build with
+  Matrix::sparseMatrix(i, p, x, index1=FALSE) which sorts. [RERUN] job 63917906 (8 CPU, 160G).
+  NOTE: the launcher runs singularity with cleanenv, so SLURM_CPUS_PER_TASK is not visible inside; scripts now read
+  BIOCPARALLEL_WORKER_NUMBER (forwarded by the launcher). The GSE138852 job used 4 workers (speed only, results unaffected).
+  GSE327289 harmonised (job 63917638 DONE: 37,265 cells, 76 samples, 71 donors); 02b job 63917794.
+
+[2026-11-12T16:45Z] STEPS 3-5 (written, not run): scripts/03_04_filter_normalise_unintegrated.py, scripts/05_integration.py; cell-cycle list
+  copied from the skill (assets/cell_cycle_genes_tirosh2016.csv to scripts/).
+  KEY PARAMS 03_04: shifted log (normalize_total target_sum=None = median depth, log1p); HVG seurat_v3 on raw counts, n=3000,
+    batch_key=sample (samples below 50 cells pooled per study for HVG only), HVG universe = genes measured in ALL 6 studies, minus
+    MT-, RP[SL], HBA/HBB, MALAT1, NEAT1, XIST, TSIX, chrY genes (excluded from HVGs only, kept in matrix); scale clip 10; PCA 50
+    comps, 30 used; kNN k=15; Leiden igraph r 0.2/0.5/1.0, seed 0; UMAP min_dist 0.5 (display only).
+  REASON for 3000 HVGs (skill range 2000-3000): six studies, three regions and a vascular-enriched dataset = more heterogeneity.
+  REASON for shared-gene HVG universe: GSE138852 (10,850 genes) and GSE327289 (17,191) were gene-filtered by the authors; an
+    outer-join zero for an unmeasured gene would look like biology and drive study-specific HVGs.
+  KEY PARAMS 05: scVI (scvi-tools 1.5.2) on HVGs, layer counts, batch_key=sample, n_layers 2, n_latent 30, NB likelihood,
+    dispersion gene-batch, max 60 epochs with early stopping, batch size 1024, GPU, seed 0. Harmony (harmonypy 2.1, key sample, 30 PCs).
+    Integration scoring: scib-metrics 0.6.2 Benchmarker on 100k random cells, batch key study and sample, labels coarse_firstpass.
+  coarse_firstpass = argmax of z-scored mean lognorm expression of canonical marker sets per unintegrated Leiden r1.0 cluster
+    [PRIOR-KNOWLEDGE] marker sets. Used ONLY to score integration; author labels deliberately not used for this.
+
+[2026-11-12T16:55Z] STEP 0.9 | At user request, registered ALL subdirectories of the output folder with the nemo guard (nemo_mode.py register):
+  root + env, env/py, env/Rlib, figures/{02_qc,03_04_unintegrated,05_integration,06_annotation}, logs, logs/.babs-launchers,
+  objects/{01_raw,02a_harmonised,02_qc,03_04,05_integration,06_annotation}, report, report/assets, scripts,
+  tables/{01_load,02_qc,03_04,05_integration,06_annotation} (27 dirs). The 06_annotation and report/assets dirs were created first
+  so they could be registered. NOTE: register replaces the list, so root and subdirs were registered in one call.
+
+[2026-11-12T17:05Z] STEP 2a | Harmonised GSE303823 (87,470 cells, 20 samples), GSE287652 (27,706, 10 samples), GSE284141 (178,406 pre-QC barcodes,
+  6 with fewer than 100 genes removed -> 178,400; 16 donors). GSE284141 donor table (diagnosis/sex/age) checked against background.md: identical.
+  OUTPUTS: objects/02a_harmonised/<GSE>.h5ad, tables/02_qc/<GSE>_sample_sheet.csv, tables/01_load/<GSE>_obs_inspect.txt
+[2026-11-12T17:06Z] STEP 2b | Submitted doublet/DecontX jobs: GSE303823 63918256 (160G), GSE287652 63918257 (64G), GSE284141 63918432 (192G).
+  Early results GSE138852: scDblFinder calls 4.0-4.9 % per library; median DecontX contamination 0.05-0.06.
+[2026-11-12T17:10Z] STEPS 5b/6a (written): scripts/05b_graph_clusters.py (kNN k=15 on chosen embedding, Leiden r 0.2-2.0, UMAP, per-cluster QC
+  summary incl. doublet score/% called/DecontX/n studies/n samples per cluster), scripts/06a_annotation_evidence.py.
+  CellTypist models chosen: Adult_Human_MTG.pkl and Adult_Human_PrefrontalCortex.pkl (listed on the CellTypist model server as adult
+  human neocortex references). Run PER STUDY on that study own measured genes so that genes a study never measured are not read as
+  zeros; cluster-level majority over OUR clusters. [PRIOR-KNOWLEDGE] canonical marker lists for Exc/Inh subclasses, glia, vascular,
+  immune and ependymal cells are written in 06a (CAN and DOT dictionaries).
+
+[2026-11-12T17:20Z] STEP 2b | [RERUN] Sequential per-sample loop too slow (DecontX builds its own embedding per sample; GSE327289 took
+  about 4.7 min per 300-cell sample, i.e. about 6 h for 76 samples). Cancelled jobs 63917906, 63917794, 63918256, 63918257, 63918432
+  (no outputs had been written). Rewrote scripts/02b_doublets_ambient.R as v2: identical per-sample computation and seeds, samples
+  run in parallel with parallel::mclapply (one sample per forked worker, scDblFinder SerialParam). Resubmitted:
+  GSE327289 63918458 (32 CPU), GSE243292 63918459 (15), GSE284141 63918460 (16), GSE303823 63918461 (20), GSE287652 63918462 (10).
+  GSE138852 v1 job 63917785 left running (5 of 6 samples done). RISK noted: Rscript reads the script file incrementally, so the
+  overwrite may break its last steps; if so it is rerun with v2.
+
+[2026-11-12T17:35Z] STEP 2b | GSE138852 v1 job 63917785 COMPLETED normally (DONE; outputs tables/02_qc/GSE138852_doublet_decontx.csv.gz,
+  objects/02_qc/GSE138852_decontx_counts.h5). Per library: doublet calls 3.7-6.2 %, median DecontX 0.05-0.17 (AD1_AD2 highest).
+  [RERUN] v2 jobs 63918458-62 started with only 4 workers: BIOCPARALLEL_WORKER_NUMBER is also not visible in the container. Cancelled
+  after about 1 min (no outputs). The worker count is now passed as the 2nd script argument. Resubmitted with the same CPU/memory:
+  GSE327289 63918652, GSE243292 63918653, GSE284141 63918654, GSE303823 63918655, GSE287652 63918656.
+  COMMAND: BABS_CMD=Rscript sbatch -p ncpu -c <n> --mem=<m> env/R-4.6.0 scripts/02b_doublets_ambient.R <GSE> <n>
+
+[2026-11-12T16:52Z, from date -u on NEMO] NOTE ON TIMESTAMPS: entries above stamped 16:00Z-17:35Z were written with estimated times
+  and run up to about 50 min AHEAD of real UTC (cluster clock read 16:49Z at this point). Ordering of entries is correct. From here
+  on, timestamps are taken from date -u on NEMO. File modification times and sacct records give exact times.
+  Session interruption: the local laptop disconnected for a while (user closed it); SLURM jobs were unaffected.
+[2026-11-12T16:52Z] STEP 2b | GSE287652 v2 job 63918656 COMPLETED in 8 min 15 s. Other v2 jobs still RUNNING at 36 min.
+[2026-11-12T16:52Z] STEP 7 (written) | scripts/07_build_report.py + report/assets/report.css: builds one self-contained report.html
+  (base64-embedded figures, inline tables, light/dark CSS) from report/report_sections.json.
+
+[2026-11-12T17:06Z] STEP 2b | [FAILURE] v2 (forked mclapply) jobs 63918652-55 HUNG: after 48 min sstat AveCPU was about 3 min and srun ps showed
+  all forked R workers sleeping at about 0 % CPU after the scDblFinder "Dimensional reduction" step (fork-after-multithreaded-BLAS
+  deadlock). Cancelled (no outputs written). GSE287652 v2 (63918656) had completed (DONE in 8 min) and its outputs are kept: the
+  per-sample computation is identical in v1/v2/v3.
+  FIX: scripts/02b_doublets_ambient.R v3 uses PSOCK workers (separate R processes, parLapplyLB), no forking.
+  [RERUN] GSE327289 63926899 (32 CPU, 160G), GSE243292 63926900 (15, 256G), GSE284141 63926901 (16, 384G), GSE303823 63926902 (20, 320G).
+
+[2026-11-12T17:13Z] STEP 2b | [FAILURE] v3 jobs 63926899-902 failed within 1-2 min: "could not find function run_one" on PSOCK workers
+  (globals not shipped automatically). FIX: clusterExport now includes run_one. [RERUN] GSE327289 63927260, GSE243292 63927261,
+  GSE284141 63927262, GSE303823 63927263 (same CPU/memory).
+
+[2026-11-12T18:56Z] STEP 2b | v3 jobs COMPLETED: GSE327289 63927260 (15 min), GSE243292 63927261 (15 min), GSE284141 63927262 (18 min),
+  GSE303823 63927263 (15 min). Per-sample lines are in logs/02b_v3_<GSE>-<jobid>.out.
+  RESULTS: scDblFinder calls per sample: GSE243292 6.4-13.4 %, GSE284141 6.8-14.9 % (both not doublet-filtered by authors; rates
+  match the 10x expectation of about 8 % per 10k nuclei); GSE303823 1.5-9.2 %, GSE327289 0-14 % (mostly 3-5 %), GSE287652 2.9-9.4 %.
+  DecontX median contamination per sample mostly 0.01-0.19. OUTLIER: GSE284141_03 median 0.40 (high ambient) - to be followed in QC
+  and annotation. Session was disconnected (VPN/wifi) between 17:16Z and 18:54Z; jobs were unaffected.
+[2026-11-12T18:56Z] STEP 2c | Merge + MAD flags submitted: job 63939909 (ncpu, 8 CPU, 600G).
+  COMMAND: BABS_CMD=env/py/bin/python sbatch -p ncpu -c8 --mem=600G env/R-4.6.0 scripts/02c_merge_qc_flags.py
+
+[2026-11-12T19:15Z] STEP 2c | Merge job 63939909 COMPLETED (13 min). objects/02_qc/02c_merged_flagged.h5ad: 466,661 nuclei x 39,105 genes
+  (outer join); 9,614 genes measured in all 6 studies. Tables: tables/02_qc/qc_flags_per_sample.csv, qc_flags_per_study.csv;
+  figures/02_qc/*.png (per-sample QC boxplots, counts-vs-genes per study, doublet score densities).
+  Flag rates per study (% cells): MAD any (two-sided) 0.6-7.7 %; mito 3 MAD and > 1 %: 0-15 %; mito 3 MAD and > 5 %: 0-4 %.
+
+[2026-11-12T19:17Z] STEP 2d | QC THRESHOLD DECISIONS (looked at tables/02_qc/qc_flags_per_sample.csv before deciding):
+  (1) Mito floor = 5 % (not 1 %). Per-sample 3-MAD mito thresholds were only 0.3-4.7 % because nuclear mito is near zero; a 1 % floor
+      would remove 10-20 % of nuclei in almost every sample (not permissive). 5 % = upper end of the skill nuclei range (1-5 %) and the
+      GSE243292 author cut. Flags mainly GSE284141 pre-QC nuclei (samples 02: 20 %, 16: 15 %).
+  (2) Counts and genes flagged on the LOW side only (5 MADs); top-20-gene fraction two-sided. REASON: two-sided flags removed up to 23 %
+      of author-filtered samples (GSE287652 C2, AD4, AD5; GSE303823 DLB_4), driven by the high tail = neurons (much more RNA than glia
+      in mixed nuclei). Skill 02: upper count filters remove large cells; prefer a dedicated doublet method (scDblFinder used).
+      High-count outliers are recorded (flag_high_counts_not_removed) but not removed.  [DEVIATION from the default two-sided rule]
+  (3) GSE327289: its matrix has NO MT- genes (removed by the authors; tables/01_load/GSE327289_obs_inspect.txt). Mito QC for this study
+      uses the authors per-cell percent.mt (column pct_mt_for_qc). LIMITATION: our mito metric is not computable from its counts.
+  (4) Doublets removed per cell only in GSE243292, GSE138852, GSE284141 (see STEP 2c design); flagged elsewhere.
+  Script patched: scripts/03_04_filter_normalise_unintegrated.py (writes tables/03_04/qc_flag_components_per_sample.csv).
+[2026-11-12T19:18Z] STEPS 3-4 | Submitted job 63943987 (ncpu, 16 CPU, 700G):
+  COMMAND: BABS_CMD=env/py/bin/python sbatch ... env/R-4.6.0 scripts/03_04_filter_normalise_unintegrated.py --mt-floor 5
+
+[2026-11-12T19:34Z] STEPS 3-4 | [FAILURE] job 63943987 crashed after filtering (bug: .values on numpy array from Index.str.match). Fixed;
+  per-study summary now written to tables/03_04/cells_per_study_filtering_steps.csv. [RERUN] 63946733.
+[2026-11-12T19:38Z] STEP 2d | QC DECISION REVISED after reading tables/03_04/qc_flag_components_per_sample.csv (first run): low-side count and
+  gene flags removed almost nothing (author-filtered data already floored); the two-sided top-20-gene flag alone removed 23 % of
+  GSE287652_C2 and 14-15 % of AD4/AD5. A LOW top-20 fraction = high library complexity = large neuronal nuclei, i.e. the same neuron
+  bias as the upper count tail. CHANGE: top-20 flagged on the HIGH side only (low complexity); low side recorded as
+  flag_low_top20_not_removed and kept. [DEVIATION from the default two-sided rule; same rationale as STEP 2d (2)]
+  Cancelled 63946733 (1 min in, no outputs). [RERUN] job 63946886 (16 CPU, 700G), --mt-floor 5.
+  First-run totals (for the record, before this change): 415,444 of 466,661 nuclei kept; GSE284141 kept 148,165 of 178,400
+  (authors had kept 89,649 with fixed caps of 200-2,500 genes; our permissive per-sample QC keeps more - judged again at cluster level).
+
+[2026-11-12T20:10Z] STEPS 3-4 | [FAILURE] job 63946886 failed on the same .values line: the earlier sed fix had silently not matched (shell
+  escaping of $). Fixed with an exact python string replace and verified (0 occurrences). [RERUN] job 63948029 (16 CPU, 700G), --mt-floor 5.
+  Filtering in 63946886 (with high-side-only top-20 rule) kept 415,649 nuclei x 34,221 genes:
+    GSE138852 12,362/13,214 (6.4 % removed); GSE243292 107,542/122,606 (12.3 %); GSE284141 148,194/178,400 (16.9 %);
+    GSE287652 25,587/27,706 (7.6 %); GSE303823 85,810/87,470 (1.9 %); GSE327289 36,154/37,265 (3.0 %).
+  Most removals in GSE243292/GSE284141 are scDblFinder doublet calls (13,376 and 20,300).
+
+[2026-11-12T20:16Z] STEPS 3-4 | [FAILURE] job 63948029: TypeError comparing a categorical sample column with >= (HVG batch setup). Fixed
+  (cast to str before map). [SHORTCUT for testing only] added --smoketest N option: subsample N cells after load and write all outputs
+  to logs/smoketest/ (never used for results). Smoke test job 63948729 (20,000 cells) to exercise the whole script before the full rerun.
+
+[2026-11-12T20:23Z] STEPS 3-4 | Smoke test 63948729 [FAILURE]: seurat_v3 HVG loess near-singularity in a tiny per-sample batch. This would
+  also hit the full data (many GSE327289 samples have 125-900 nuclei). FIX: samples with < 300 nuclei are pooled per study for HVG
+  selection only (MIN_HVG_BATCH = 300); if the per-batch loess still fails the script falls back to batch_key=study and records it
+  (uns stage34_params hvg_batch_key). Smoke test rerun: job 63949240.
+
+[2026-11-12T20:38Z] STEPS 3-4 | Smoke tests 63949240 and 63949727 [FAILURE], each further along:
+  - 63949240: HVGs OK (3,000 of 9,614 shared genes; 91 technical excluded; 35 HVG batches), PCA OK; failed in sc.pp.neighbors: numba
+    thread count 16 > allocated CPUs. FIX: n_jobs = len(os.sched_getaffinity(0)) in 03_04 and 05_integration (SLURM vars not visible).
+  - 63949727: neighbors failed with numba TypingError inside umap-learn 0.6.0 (non-contiguous knn_dists from scanpy 1.12.5) = library
+    version incompatibility. FIX: pin umap-learn>=0.5.7,<0.6 in env/py (scripts/00_pin_umap.sh, job 63949962, includes a tiny
+    neighbors+umap+leiden test); env/python_requirements_frozen.txt regenerated.
+
+[2026-11-12T20:46Z] STEPS 3-4 | umap-learn pinned to 0.5.12 (job 63949962 COMPLETED; toy neighbors+umap+leiden OK). Smoke test 63950177
+  (20,000-cell subsample, outputs in logs/smoketest/ only) COMPLETED end to end in 4 min.
+  Smoke-test preview (subsample, not a result): strong study batch effect - fraction of kNN neighbours from the same study 0.46-0.92
+  vs 0.03-0.35 expected if mixed; many r0.5 clusters 96-100 % one study.
+  FULL RUN submitted: job (see next line) 32 CPU, 700G.
+  COMMAND: BABS_CMD=env/py/bin/python sbatch -p ncpu -c32 --mem=700G env/R-4.6.0 scripts/03_04_filter_normalise_unintegrated.py --mt-floor 5
+
+[2026-11-12T20:53Z] STEPS 3-4 | Full run = job 63950507 (RUNNING).
+[2026-11-12T20:53Z] STEP 5 | Added --smoketest to scripts/05_integration.py (reads logs/smoketest/smoketest_03_04.h5ad, 3 scVI epochs, outputs to
+  logs/smoketest/05/). Smoke job 63950534 (GPU, SINGULARITY_NV=1) COMPLETED in 5 min: scVI on GPU, Harmony, scib-metrics for
+  batch_key study and sample all ran. Scores from this code test are NOT results (3 epochs, 20k cells).
+
+[2026-11-12T21:14Z] STEPS 3-4 | Full run job 63950507 COMPLETED (26 min). objects/03_04/03_04_unintegrated.h5ad: 415,649 nuclei x 34,221 genes.
+  Kept per study: GSE138852 12,362; GSE243292 107,542; GSE284141 148,194; GSE287652 25,587; GSE303823 85,810; GSE327289 36,154
+  (tables/03_04/cells_per_study_filtering_steps.csv, per sample: cells_per_sample_filtering_steps.csv).
+  Figures: figures/03_04_unintegrated/ (UMAP by batch/biology/QC/leiden, lineage marker dotplot, PCA variance).
+[2026-11-12T21:14Z] STEP 5 DECISION: INTEGRATE. Evidence (tables/03_04/): kNN same-study neighbour fraction 0.62-0.95 vs 0.03-0.36 expected
+  if mixed (unint_knn_same_study_fraction.csv); many unintegrated clusters 95-99 % one study (unint_r0.5_cluster_study_dominance.csv);
+  study explains 34 % of PC2 variance and sample 40 % (pc_variance_explained_by_covariates.csv); AD pathology stage at most 8 %.
+  Design is complex (6 studies, 3 regions, v2/v3 chemistry, a vascular-enriched FACS dataset) -> skill 05: scVI primary, Harmony as
+  comparison, both scored with scib-metrics. Batch key = sample (capture). Condition is NOT the batch key.
+  Submitted job 63952096 (GPU ga100/gh100/gl40, 16 CPU, 500G, SINGULARITY_NV=1): scripts/05_integration.py
+
+[2026-11-12T21:42Z] STEP 5 | Integration job 63952096 COMPLETED (28 min, GPU ga102). Outputs: objects/05_integration/05_embeddings_only.h5ad
+  (X_pca, X_pca_harmony, X_scVI), objects/05_integration/scvi_model/, tables/05_integration/scib_metrics_batch_{study,sample}.csv,
+  scvi_training_history.csv, figures/05_integration/scib_results_batch_{study,sample}.svg, scvi_training_elbo.png.
+  scib-metrics (100k random cells; labels = coarse_firstpass; aggregate = 0.6 bio + 0.4 batch):
+    batch_key=study : PCA 0.609 (bio 0.790, batch 0.338) | Harmony 0.659 (0.770, 0.491) | scVI 0.634 (0.697, 0.539)
+    batch_key=sample: PCA 0.628 (bio 0.790, batch 0.384) | Harmony 0.683 (0.770, 0.553) | scVI 0.629 (0.697, 0.527)
+  DECISION: use X_pca_harmony (30 dims) for the graph, clustering and UMAP. REASON: best total under both batch definitions; keeps
+    nearly all bio conservation while removing much more batch signal; scVI lost 0.07-0.09 bio for no batch advantage at sample level.
+  CAVEATS: (a) coarse_firstpass labels came from UNINTEGRATED clusters, which favours PCA/Harmony in bio scores; (b) scVI stopped at the
+    60-epoch cap (validation ELBO 1601.7 -> 1595.8 over the last 10 epochs, i.e. near but not fully converged) - a longer scVI run might
+    score better; (c) Harmony graph connectivity 0.88 (vs 0.95) -> watch for fragmented cell types; over-correction checked with markers.
+  scVI embedding is kept in the final object for reference/sensitivity.
+[2026-11-12T21:44Z] STEP 5b | Added --smoketest to scripts/05b_graph_clusters.py; smoke job 63953974 (rep X_pca_harmony).
+
+[2026-11-12T21:46Z] STEP 5b | Smoke test 63953974 COMPLETED (3 min). Full pass1 submitted (32 CPU, 700G): kNN k=15 on X_pca_harmony (30 dims),
+  Leiden igraph r 0.2/0.5/1.0/1.5/2.0 (seed 0), UMAP min_dist 0.5, per-cluster QC tables.
+  COMMAND: BABS_CMD=env/py/bin/python sbatch ... env/R-4.6.0 scripts/05b_graph_clusters.py --rep X_pca_harmony --tag pass1
+
+[2026-11-12T22:01Z] STEP 6a | Smoke tests of scripts/06a_annotation_evidence.py (added --smoketest; outputs logs/smoketest/06a/):
+  63954342 [FAILURE] ZeroDivision for a marker set with no genes present -> such sets are skipped and printed (B_cell MS4A1/CD79A
+  absent from the merged gene space). 63954567 COMPLETED but CellTypist majority columns were NaN in the summary (int vs str
+  cluster index after CSV round trip) -> indices cast to str. Rerun 63954758. CellTypist ran per study: model-gene overlap
+  2,809-3,572 of 4,304 (PFC model), lowest for GSE138852 (10,850-gene matrix).
+
+[2026-11-12T22:12Z] STEP 5b | pass1 job 63954153 COMPLETED (24 min): objects/05_integration/05b_pass1.h5ad (415,649 nuclei), graph on X_pca_harmony,
+  Leiden r0.2-2.0; r1.0 gives 38 clusters. Figures figures/05_integration/umap_pass1_*.png; tables tables/05_integration/pass1_*.
+  Mixing (kNN same-study fraction, unintegrated -> Harmony; expected if fully mixed): GSE138852 0.62->0.13 (0.03); GSE243292 0.95->0.40 (0.26);
+  GSE284141 0.88->0.49 (0.36); GSE287652 0.67->0.41 (0.06); GSE303823 0.90->0.67 (0.21); GSE327289 0.95->0.89 (0.09; vascular/immune
+  FACS-enriched composition, expected to stay distinct).
+  Candidate problem clusters at r1.0 (tables/05_integration/pass1_cluster_qc_leiden_int_r1.0.csv), decision pending marker evidence:
+    19 (328 nuclei): mean scDblFinder score 0.63, 48 % called doublets, one study -> doublet cluster
+    32 (1,553): 21 % called doublets, mean score 0.26 -> likely doublet cluster
+    12 (12,388): median 403 genes / 516 UMI, median DecontX 0.41 -> low quality / ambient
+     4 (5,005): median DecontX 0.51, 986 genes -> low quality / ambient
+    single study or single sample: 3, 14, 33, 35, 36, 37 (check markers); 34 = T/NK, 95 % GSE327289 (immune-enriched study, plausible)
+[2026-11-12T22:12Z] STEP 6a | Full annotation evidence submitted: job 63955811 (32 CPU, 700G):
+  COMMAND: ... scripts/06a_annotation_evidence.py --inp objects/05_integration/05b_pass1.h5ad --cluster-key leiden_int_r1.0
+
+[2026-11-12T22:20Z] STEP 6a | Full annotation evidence job 63955811 COMPLETED (6 min). CellTypist per study (MTG model gene overlap 2,986-5,249 of
+  5,251; PFC 2,945-3,681 of 4,304; lowest for GSE138852). Outputs: tables/06_annotation/annotation_evidence_summary_leiden_int_r1.0.csv,
+  canonical_marker_scores(_z)_*.csv, crosstab_*_x_ct_{MTG,PFC}.csv, markers_wilcoxon_top50_*.csv (effect sizes; p-values NOT evidence),
+  figures/06_annotation/dotplot_canonical_markers_leiden_int_r1.0.png, objects/06_annotation/06a_celltypist_per_cell.csv.gz.
+[2026-11-12T22:25Z] STEP 6 | CURATED ANNOTATION MAP written by hand after reading the evidence: tables/06_annotation/cluster_annotation_map.csv
+  (38 clusters at leiden_int_r1.0; columns cell_class / cell_type_coarse / cell_type / Cell Ontology id / action / evidence per cluster).
+  Each label requires agreement of canonical markers [PRIOR-KNOWLEDGE marker lists] with at least one CellTypist reference; CL ids are
+  [PRIOR-KNOWLEDGE]. REMOVED (4 clusters): 4 and 12 low quality / ambient-dominated (median DecontX 0.51 / 0.41, generic or HSP markers,
+  CellTypist votes split across lineages, mostly GSE284141 pre-QC nuclei); 19 and 32 doublet clusters (48 % / 21 % called doublets; 32
+  co-expresses microglia + oligodendrocyte genes). KEPT WITH FLAGS: 5 and 33 = Neuron unresolved subtype (Exc/Inh markers weak, references
+  disagree, mostly GSE303823) - deliberately not forced into a subtype; 3, 14, 36, 37 = real lineages but from 1-2 samples (sample-specific);
+  35 = ependymal cells (cilia genes, 96 % GSE303823); 34 = T cells (95 % GSE327289 immune-enriched FACS); 31 = L5-6 NP excitatory (TSHZ2
+  is also an NP-neuron gene, explaining its venous-endothelial canonical score).
+[2026-11-12T22:27Z] STEP 6b | Added --smoketest to scripts/06b_apply_annotation.py (smoke map = all smoke clusters kept by canonical top label,
+  one removed to exercise that path; outputs logs/smoketest/06b/). Smoke job 63956744.
+
+[2026-11-12T22:28Z] STEP 6b | Smoke job 63956744 COMPLETED (7 min; all tables, figures and the object written to logs/smoketest/06b/). Added a
+  sanity assertion: DecontX-corrected counts per nucleus must be <= raw counts (catches any cell-order misalignment when re-assembling
+  the per-study DecontX matrices). FULL RUN submitted: job 63957265 (16 CPU, 800G):
+  COMMAND: ... scripts/06b_apply_annotation.py --inp objects/05_integration/05b_pass1.h5ad --cluster-key leiden_int_r1.0
+           --map tables/06_annotation/cluster_annotation_map.csv  -> objects/06_annotation/06_final_annotated.h5ad (FINAL)
+
+[2026-11-12T22:51Z] STEP 6b | FINAL job 63957265 COMPLETED (22 min). objects/06_annotation/06_final_annotated.h5ad: 396,375 nuclei x 34,221 genes.
+  Removed 19,274 nuclei in clusters 4, 12, 19, 32. DecontX layer check: corrected <= raw in 100 % of nuclei; median corrected/raw 0.932
+  (about 7 % estimated ambient). 4 lineages (cell_class), 12 coarse (cell_type_coarse), 23 fine (cell_type) labels with Cell Ontology ids.
+  Largest: Oligodendrocyte 136,177; Exc L2-3 IT 42,392; Astrocyte protoplasmic-like 24,120; Microglia/PVM 22,958; OPC 18,216.
+  Tables: tables/06_annotation/cells_per_{sample,study,study_stage}_x_{cell_class,cell_type_coarse,cell_type}.csv,
+  traceability_our_label_x_author_label.csv, our_label_x_ct_{MTG,PFC}.csv. Figures: figures/06_annotation/umap_final_*.png,
+  dotplot_final_cell_type_markers.png, composition_per_sample_cell_type_coarse.png.
+[2026-11-12T22:52Z] STEP 7 | Report summary tables: scripts/07a_report_tables.py (job below).
+
+[2026-11-12T22:58Z] STEP 7 | Report tables job 63958001 COMPLETED: tables/02_qc/sample_sheet_all_studies.csv, tables/06_annotation/{final_counts_per_study,
+  final_cell_type_counts,final_stage_x_study_donors,study_overview}.csv, tables/05_integration/scib_summary.csv, env/software_versions.csv.
+  Final retention per study: GSE138852 90.5 %, GSE243292 86.6 %, GSE284141 76.9 %, GSE287652 75.5 %, GSE303823 97.0 %, GSE327289 94.8 %;
+  overall 84.9 % (396,375 / 466,661). GSE287652 lost 4,621 nuclei (18 %) in low-quality clusters 4/12 at annotation.
+  decision_log.md written (skill template, filled). report/report_sections.json written (narrative); report built by
+  scripts/07_build_report.py (job 63958295): report.html (and report/report.html), 11.0 MB, self-contained, 22 embedded figures,
+  15 tables, no missing items.
+[2026-11-12T22:58Z] END OF REQUESTED SCOPE (stopped after cell-type annotation, as instructed). Nothing was moved or deleted. Left in place
+  for transparency: scripts/test_write.txt (SSH write test), logs/smoketest/ (code-test outputs, not results), objects/01_raw/ and
+  objects/02a_harmonised/ intermediates (large; the user may decide whether to keep them).

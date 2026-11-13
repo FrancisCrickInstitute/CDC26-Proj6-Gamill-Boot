@@ -1,0 +1,7 @@
+[
+  {
+    "id": "baseline",
+    "source": {"type": "session_log", "path": "../../../../runs/fable5.1_skill-TIER1_TIER2_nobig"},
+    "graders": ["review"]
+  }
+]

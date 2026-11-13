@@ -1,0 +1,61 @@
+dim(meta): 27706 9 
+
+'data.frame':	27706 obs. of  9 variables:
+ $ nCount_RNA               : num  6907 579 843 19854 7823 ...
+ $ nFeature_RNA             : int  3184 481 690 5487 3214 1201 1135 2218 774 3618 ...
+ $ percent.mt               : num  0.2027 0 0.3559 1.5463 0.0383 ...
+ $ scrubletScore            : num  0.1101 0.0786 0.1406 0.0706 0.0786 ...
+ $ sample                   : chr  "AD1" "AD1" "AD1" "AD1" ...
+ $ nCount_SCT               : num  6674 4401 4512 6286 6973 ...
+ $ nFeature_SCT             : int  3178 1717 1623 2997 3203 1482 1567 2216 1593 3321 ...
+ $ seurat_clusters          : Factor w/ 34 levels "0","1","2","3",..: 27 11 11 4 27 22 10 3 11 28 ...
+ $ author_major_from_subsets: chr  NA "Oligo" "Oligo" "Exc_neu_integrated_with_Leng" ...
+
+== nCount_RNA numeric
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    500    1351    4522   10559   11940  146363 
+
+== nFeature_RNA numeric
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    202     794    2194    2852    4068   12372 
+
+== percent.mt numeric
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+ 0.0000  0.1137  0.3030  0.5156  0.7366  2.4978 
+
+== scrubletScore numeric
+    Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+0.004651 0.058981 0.092105 0.102043 0.131833 0.605839 
+
+== sample ( 10 levels )
+v
+ AD1 AD2b AD3b  AD4  AD5   C1   C2   C3   C4   C5 
+2011 1140 2809 5124 2785 2054 1278 1700 2094 6711 
+
+== nCount_SCT numeric
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   1099    2474    4478    4631    6609   11980 
+
+== nFeature_SCT numeric
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    204    1053    1905    2009    2705    5900 
+
+== seurat_clusters ( 34 levels )
+v
+   0    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15 
+3484 2012 1763 1597 1576 1571 1165 1149 1052 1049 1012  846  680  638  618  611 
+  16   17   18   19   20   21   22   23   24   25   26   27   28   29   30   31 
+ 604  570  569  549  515  500  481  469  458  364  336  319  286  284  267  179 
+  32   33 
+  68   65 
+
+== author_major_from_subsets ( 7 levels )
+v
+                       Astro Exc_neu_integrated_with_Leng 
+                        2586                         8814 
+                     Inh_neu                        Micro 
+                        2258                         1530 
+                       Oligo                          OPC 
+                        7209                         1149 
+                        <NA> 
+                        4160 

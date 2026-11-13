@@ -1,0 +1,7 @@
+batch_key,embedding,bio_conservation,batch_correction,total
+study,X_pca30,0.79,0.338,0.609
+study,X_pca_harmony,0.77,0.491,0.659
+study,X_scVI,0.697,0.539,0.634
+sample,X_pca30,0.79,0.384,0.628
+sample,X_pca_harmony,0.77,0.553,0.683
+sample,X_scVI,0.697,0.527,0.629

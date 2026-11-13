@@ -1,0 +1,110 @@
+GSE243292 shape (122606, 26423)
+first obs_names: AAACCTGAGAGCTTCT-1-I2, AAACCTGAGGCAGGTT-1-I2, AAACCTGAGGTCGGAT-1-I2, AAACCTGCAATCACAC-1-I2, AAACCTGCACGGTAGA-1-I2
+first var_names: AL627309.1, AC114498.1, AL669831.5, FAM87B, LINC00115, FAM41C, AL645608.7, AL645608.1, SAMD11, NOC2L
+var columns: Ensembl, genename, ensembl_id
+MT genes: MT-ND1, MT-ND2, MT-CO1, MT-CO2, MT-ATP8, MT-ATP6, MT-CO3, MT-ND3, MT-ND4L, MT-ND4, MT-ND5, MT-ND6, MT-CYB
+barcode suffix counts:
+0
+I3        12654
+T3        10528
+T1COMB    10250
+A3        10233
+I4        10189
+I1        10181
+C2        10057
+C3         9835
+I2         8227
+A1COMB     7284
+C1COMB     6398
+T4         6167
+A4         4697
+T2         3336
+A2         2570
+
+== orig_cellname: 116617 unique; head AAACCTGAGAGCTTCT-1, AAACCTGAGGCAGGTT-1, AAACCTGAGGTCGGAT-1
+
+== orig_final_celltype (7)
+orig_final_celltype
+Oli    44182
+Ex     39176
+Ast    15683
+In     12286
+Opc     6853
+Mic     3982
+End      444
+
+== orig_trem2 (2)
+orig_trem2
+WT      92325
+R47H    30281
+
+== orig_atscore (3)
+orig_atscore
+A+T+    61552
+A+T-    41162
+A-T-    19892
+
+== orig_apoe (3)
+orig_apoe
+E3/E4    56523
+E3/E3    53263
+E4/E4    12820
+
+== orig_sampleID (15)
+orig_sampleID
+8     12654
+9     10528
+15    10250
+10    10233
+3     10189
+6     10181
+1     10057
+2      9835
+5      8227
+12     7284
+4      6398
+7      6167
+13     4697
+11     3336
+14     2570
+
+== study (1)
+study
+GSE243292    122606
+
+== per-orig_sampleID metadata (first value per sample)
+              orig_trem2 orig_atscore orig_apoe
+orig_sampleID                                  
+1                     WT         A-T-     E3/E3
+2                     WT         A-T-     E3/E3
+3                     WT         A+T-     E3/E3
+4                     WT         A+T-     E3/E4
+5                     WT         A+T-     E3/E4
+6                     WT         A+T-     E3/E4
+7                   R47H         A+T-     E3/E4
+8                     WT         A+T+     E3/E3
+9                   R47H         A+T+     E3/E3
+10                    WT         A+T+     E3/E4
+11                  R47H         A+T+     E3/E4
+12                    WT         A+T+     E3/E4
+13                    WT         A+T+     E3/E4
+14                    WT         A+T+     E4/E4
+15                  R47H         A+T+     E4/E4
+
+== cells per orig_sampleID
+orig_sampleID
+1     10057
+2      9835
+3     10189
+4      6398
+5      8227
+6     10181
+7      6167
+8     12654
+9     10528
+10    10233
+11     3336
+12     7284
+13     4697
+14     2570
+15    10250

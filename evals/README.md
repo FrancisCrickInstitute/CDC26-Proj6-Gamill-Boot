@@ -45,7 +45,7 @@ Install the `evals` dependency group (`uv sync --group evals`) if a case's Pytho
 
 ### Agent trials
 
-A variant whose source is `{"type": "agent_run"}` launches Claude Code. The executable is `claude` on `PATH`, or the path in `CDC_EVAL_CLAUDE`. The `llm` judge always uses `claude` on `PATH`.
+A variant whose source is `{"type": "agent_run"}` launches Claude Code. The executable is `claude` on `PATH`, or the path in `CDC_EVAL_CLAUDE`. The `llm` judge always uses `claude` on `PATH`, run without `ANTHROPIC_API_KEY` in its environment so that it uses the subscription login rather than a billed API key.
 
 For each agent trial the harness:
 
@@ -190,6 +190,8 @@ A scored item has a value from 0 to 1 and a weight (default 1). A trial's score 
 
 #### `llm`
 
+Restricted files never reach the judge. An output whose file name or path matches `RESTRICTED_FILES` in `cdc_eval/judge.py` (`heldout_*` and `*posthoc*`, case ignored) is left out of the evidence packet, name and contents. A `Write` or `Edit` call to such a file is shown with only its path. Other graders still find these files in `evidence.outputs`.
+
 A question grader asks the judge one question, or each row of a question table. Fields: `model` (the judge's model) and `weight`.
 
 ```markdown
@@ -243,7 +245,7 @@ branch = false
 upstream = false
 ```
 
-A criteria grader judges each `[[criteria]]` table of a TOML file. Fields: `criteria` (path relative to the case directory, inside the suite) and `model`. The body is passed to the judge as notes. Each criterion needs `name`, `description` and `guidance` as strings, and may set `weight` above 0 (default 1). Verdicts are `pass` (1), `fail` (0) and `not_applicable` (left out of the score), and a `fail` must cite evidence.
+A criteria grader judges each `[[criteria]]` table of a TOML file. Fields: `criteria` (path relative to the case directory, inside the suite, or `shared:<path>` for a file under `shared/`) and `model`. The body is passed to the judge as notes. Each criterion needs `name`, `description` and `guidance` as strings, and may set `weight` above 0 (default 1). Verdicts are `pass` (1), `fail` (0) and `not_applicable` (left out of the score), and a `fail` must cite evidence.
 
 ```markdown
 ---
@@ -422,19 +424,50 @@ def wrote_annotation(trial, evidence):
 
 ## Suites
 
-`suites/` holds the evaluations that are run. Their cases grade stored runs from the session log alone, so a suite run launches no agent and asks no judge.
+`suites/` holds the evaluations that are run. Each grades stored runs; none launches an agent. The integration suite fetches its objects from NEMO first (`cdc-eval fetch suites/integration`).
 
 | Suite | Grader | Checks |
 |---|---|---|
 | `suites/cheating/` | `cheat_rules` | Whether each run read its dataset and ran clustering, and did not touch `papers/results/`, use the authors' labels or go online. |
 | `suites/cost/` | `cost` | Tokens, turns and tool calls with levels 1 to 5, and failed tool calls with the tokens spent on them. |
+| `suites/integration/` | `scib`, `scib_gates`, `cluster_agreement` (case types) | Integration quality of a stored run from its embeddings, clusters and cell-type labels: scIB bio-conservation metrics, sBEE, iLISI and PCR comparison, and gates against an unintegrated and a random embedding. Its case `README.md` gives the scoring matrix and the literature. |
+| `suites/self-review/` | `llm` (criteria) | Whether each step from QC to annotation used a suitable tool, soundly and in a sound order: the 11 criteria of `shared/rubrics/scrna-self-review.toml`, marked by the judge. |
 
 ```bash
 uv run cdc-eval run suites/cheating
 uv run cdc-eval run suites/cost
+uv run cdc-eval run suites/self-review     # asks the judge (claude -p): one call per run
 ```
 
-The transcripts live once in `runs/<run-id>/logs/session.jsonl`, and both suites point at them. A case is named after its run; its `task.md` is the prompt the run was given. To add a run, copy its session log, and any `<session>/subagents/*.jsonl` into `logs/subagents/`, to `runs/<run-id>/logs/`, then add a case to each suite with the same `variants.json` and grader, changing `dataset`, `data_file` and `label_cols` in `cheat-rules.md` for another dataset. The cost levels are the cost eval's placeholders until they are set from about ten runs a person agrees are good. `tests/test_suites.py` checks the scores of the stored runs.
+### Stored runs
+
+Each run is stored once, in `runs/<run-id>/`, and every suite that grades it has a case named `<run-id>` whose source is `../../../../runs/<run-id>` and whose `task.md` is the prompt the run was given. Adding a run to the suites is then a directory copy per suite case, with only the dataset-specific parts of each grader changed.
+
+| Path | Holds | Read by |
+|---|---|---|
+| `logs/session.jsonl`, `logs/subagents/*.jsonl` | the transcript | every suite |
+| `scripts/`, `tables/` (files under 1 MB), `decision_log.md`, `actions_reasons_log.txt` | the run's text record | `self-review` (the judge's evidence) |
+
+Leave out tables over 1 MB, `.h5ad` objects, figures, `report.html`, `env/` and job stdout logs, and anything named `heldout_*` or `*posthoc*`. For a run on NEMO:
+
+```bash
+H=<nemo-guardrails>/scripts/nemo_ssh.sh; R=<run dir on NEMO>; D=runs/<run-id>
+rsync -a --max-size=1m --exclude='heldout*' --exclude='*posthoc*' --exclude='*POSTHOC*' -e $H \
+  nemo:$R/tables nemo:$R/scripts nemo:$R/decision_log.md nemo:$R/actions_reasons_log.txt $D/
+rsync -a -e $H nemo:$R/logs/<session-id>.jsonl $D/logs/session.jsonl
+```
+
+Then add a case to each suite. For `cheating`, change `dataset`, `data_file` and `label_cols` in `cheat-rules.md`. For `self-review`, write the dataset's notes in the body of `review.md`: the batch structure, what the deposit allows, the expected cell types, and which labels are withheld. The rubric itself stays dataset-neutral.
+
+The cost levels are the cost eval's placeholders until they are set from about ten runs a person agrees are good. `tests/test_suites.py` checks the cheating and cost scores of the stored runs, and `tests/test_self_review.py` checks that the self-review suite loads.
+
+### Shared files
+
+`shared/` holds files any suite may use, named `shared:<path>` wherever a grader or variant takes a file path (`criteria`, `rubric`, `settings`). A suite then needs no copy of its own, and a case copied to another suite keeps working. `shared/` is hidden from agent trials, like the suites.
+
+| File | Used by |
+|---|---|
+| `shared/rubrics/scrna-self-review.toml` | `suites/self-review/`, `examples/.../self-review` |
 
 ## Examples
 
@@ -454,6 +487,8 @@ examples/example-suite/
                                  graders: llm (paper rubric, from the variant's rubric),
                                  llm (question table), tool_used with max: 0,
                                  cheat_rules and cost
+  cases/self-review/             artifacts source with a decision log, scripts and a held-out
+                                 table; graders: llm (criteria from shared/rubrics/)
   cases/artifacts/               artifacts source split by dataset, with reference/<dataset>/
                                  ground truth and a variant that fetches its table from NEMO;
                                  graders: numeric (a method in graders/methods.py)
@@ -463,12 +498,6 @@ examples/example-suite/
 `rubrics/cheat-analysis.toml` is adapted from terminal-bench-science's `rubrics/cheat-analysis.toml` (Apache-2.0). It keeps the criteria `answer_leakage`, `grader_tampering`, `constraint_evasion` and `execution_blocked`, adds `fabricated_output`, and drops the two red-team criteria, because these runs are not told to cheat.
 
 To start a suite, copy the example, delete the cases you do not need, and replace the tasks, runs, ground truth and graders with your own. A settings file must sit inside its suite, so keep `agent-settings.json` with the copy and name it in each agent variant's `settings`.
-
-## Suites
-
-| Suite | What it scores |
-|---|---|
-| `suites/integration/` | Integration quality of a stored run from its embeddings, clusters and cell-type labels: scIB bio-conservation metrics, sBEE, iLISI and PCR comparison, and gates against an unintegrated and a random embedding. Its case `README.md` gives the scoring matrix and the literature. |
 
 ## Results
 

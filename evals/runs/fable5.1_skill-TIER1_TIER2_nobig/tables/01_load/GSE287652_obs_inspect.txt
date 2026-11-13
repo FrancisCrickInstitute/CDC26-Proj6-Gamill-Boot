@@ -1,0 +1,168 @@
+GSE287652 shape (27706, 36601)
+first obs_names: AAACCCAAGCATGGGT-1_AD1, AAACGAACAGCGTGCT-1_AD1, AAAGAACAGAATTGTG-1_AD1, AAAGAACCAGCTTTGA-1_AD1, AAAGAACGTCCGAAAG-1_AD1
+first var_names: MIR1302-2HG, FAM138A, OR4F5, AL627309.1, AL627309.3, AL627309.2, AL627309.5, AL627309.4, AP006222.2, AL732372.1
+var columns: 
+MT genes: MT-ND1, MT-ND2, MT-CO1, MT-CO2, MT-ATP8, MT-ATP6, MT-CO3, MT-ND3, MT-ND4L, MT-ND4, MT-ND5, MT-ND6, MT-CYB
+barcode suffix counts:
+0
+C5      6711
+AD4     5124
+AD3b    2809
+AD5     2785
+C4      2094
+C1      2054
+AD1     2011
+C3      1700
+C2      1278
+AD2b    1140
+
+== orig_nCount_RNA numeric
+count     27706.000000
+mean      10559.417346
+std       15583.281498
+min         500.000000
+25%        1351.250000
+50%        4522.000000
+75%       11940.500000
+max      146363.000000
+
+== orig_nFeature_RNA numeric
+count    27706.000000
+mean      2852.403559
+std       2432.582840
+min        202.000000
+25%        794.000000
+50%       2193.500000
+75%       4067.750000
+max      12372.000000
+
+== orig_percent.mt numeric
+count    27706.000000
+mean         0.515609
+std          0.551078
+min          0.000000
+25%          0.113674
+50%          0.303045
+75%          0.736580
+max          2.497770
+
+== orig_scrubletScore numeric
+count    27706.000000
+mean         0.102043
+std          0.063291
+min          0.004651
+25%          0.058981
+50%          0.092105
+75%          0.131833
+max          0.605839
+
+== orig_sample (10)
+orig_sample
+C5      6711
+AD4     5124
+AD3b    2809
+AD5     2785
+C4      2094
+C1      2054
+AD1     2011
+C3      1700
+C2      1278
+AD2b    1140
+
+== orig_nCount_SCT numeric
+count    27706.000000
+mean      4631.099256
+std       2533.175177
+min       1099.000000
+25%       2474.000000
+50%       4478.000000
+75%       6609.000000
+max      11980.000000
+
+== orig_nFeature_SCT numeric
+count    27706.000000
+mean      2008.664477
+std       1123.303941
+min        204.000000
+25%       1053.000000
+50%       1905.000000
+75%       2705.000000
+max       5900.000000
+
+== orig_seurat_clusters (34)
+orig_seurat_clusters
+0     3484
+1     2012
+2     1763
+3     1597
+4     1576
+5     1571
+6     1165
+7     1149
+8     1052
+9     1049
+10    1012
+11     846
+12     680
+13     638
+14     618
+15     611
+16     604
+17     570
+18     569
+19     549
+20     515
+21     500
+22     481
+23     469
+24     458
+25     364
+26     336
+27     319
+28     286
+29     284
+30     267
+31     179
+32      68
+33      65
+
+== orig_author_major_from_subsets (7)
+orig_author_major_from_subsets
+Exc_neu_integrated_with_Leng    8814
+Oligo                           7209
+NaN                             4160
+Astro                           2586
+Inh_neu                         2258
+Micro                           1530
+OPC                             1149
+
+== study (1)
+study
+GSE287652    27706
+
+== per-orig_sample metadata (first value per sample)
+            orig_author_major_from_subsets
+orig_sample                               
+AD1                                  Oligo
+AD2b                                 Oligo
+AD3b                                   OPC
+AD4           Exc_neu_integrated_with_Leng
+AD5           Exc_neu_integrated_with_Leng
+C1            Exc_neu_integrated_with_Leng
+C2                                     OPC
+C3                                   Oligo
+C4            Exc_neu_integrated_with_Leng
+C5                                   Micro
+
+== cells per orig_sample
+orig_sample
+AD1     2011
+AD2b    1140
+AD3b    2809
+AD4     5124
+AD5     2785
+C1      2054
+C2      1278
+C3      1700
+C4      2094
+C5      6711

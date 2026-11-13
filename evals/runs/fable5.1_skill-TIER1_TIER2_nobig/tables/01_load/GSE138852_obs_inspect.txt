@@ -1,0 +1,104 @@
+GSE138852 shape (13214, 10850)
+first obs_names: AAACCTGGTAGAAAGG_AD5_AD6, AAACCTGGTAGCGATG_AD5_AD6, AAACCTGTCAGTCAGT_AD5_AD6, AAACCTGTCCAAACAC_AD5_AD6, AAACCTGTCCAGTATG_AD5_AD6
+first var_names: FO538757.2, AP006222.2, RP5-857K21.4, RP11-206L10.9, NOC2L, HES4, ISG15, AGRN, C1orf159, SDF4
+var columns: 
+MT genes: MT-ND1, MT-ND2, MT-CO1, MT-CO2, MT-ATP6, MT-CO3, MT-ND3, MT-ND4L, MT-ND4, MT-ND5, MT-CYB
+barcode suffix counts:
+0
+Ct4    3043
+AD2    3028
+AD4    2605
+Ct6    2376
+Ct2    1122
+AD6    1040
+
+== orig_oupSample.batchCond (2)
+orig_oupSample.batchCond
+AD    6673
+ct    6541
+
+== orig_oupSample.cellType (8)
+orig_oupSample.cellType
+oligo      7432
+astro      2171
+OPC        1078
+unID        925
+neuron      656
+mg          449
+doublet     405
+endo         98
+
+== orig_oupSample.cellType_batchCond (16)
+orig_oupSample.cellType_batchCond
+oligo_AD      4655
+oligo_ct      2777
+astro_ct      1699
+OPC_ct         899
+unID_AD        614
+astro_AD       472
+neuron_ct      407
+unID_ct        311
+doublet_AD     295
+mg_ct          277
+neuron_AD      249
+OPC_AD         179
+mg_AD          172
+doublet_ct     110
+endo_ct         61
+endo_AD         37
+
+== orig_oupSample.subclustID (43)
+orig_oupSample.subclustID
+o2    2025
+o6    1902
+o1    1881
+o5     827
+o3     638
+a5     600
+a7     447
+O4     415
+a3     262
+u7     256
+O2     254
+O3     238
+a1     222
+a2     219
+a8     207
+n5     192
+u4     187
+O1     171
+m3     163
+o4     159
+u3     148
+a4     146
+n3     127
+u6     121
+d2     118
+m2     104
+n1     103
+d4      94
+d1      93
+n4      90
+n6      82
+u2      79
+m1      78
+u1      75
+a6      68
+m5      66
+d3      64
+n2      62
+u5      59
+e1      55
+e2      43
+m4      38
+d5      36
+
+== orig_oupSample.subclustCond (3)
+orig_oupSample.subclustCond
+AD              6440
+ct              6050
+undetermined     724
+
+== study (1)
+study
+GSE138852    13214

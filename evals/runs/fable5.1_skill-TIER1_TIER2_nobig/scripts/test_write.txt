@@ -1,0 +1,6 @@
+def fig_html(path, cap):
+    p = OUT / path
+    if not p.exists():
+        return "<p class=muted>[missing figure: " + html.escape(path) + "]</p>"
+    b = base64.b64encode(p.read_bytes()).decode()
+    mime = "image/svg+xml" if p.suffix == ".svg" else "image/png"
