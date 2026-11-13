@@ -1,5 +1,9 @@
 # Production claims validation, 13 November 2026
 
+**Current priority: [AD-only cross-study consistency](../ad_consistency/README.md).**
+The mixed-disease results below are retained as historical work; no new DLB or
+PDD evaluations are part of the priority analysis.
+
 Independent jobs run in parallel on NEMO. Each analysis waits for its own
 preparation and frozen-input checks. Progress is read from output files, never
 from scheduler polling. `run_state.json` records submitted jobs and dependencies;

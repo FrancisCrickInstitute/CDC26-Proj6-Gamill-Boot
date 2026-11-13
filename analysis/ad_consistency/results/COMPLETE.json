@@ -1,0 +1,45 @@
+{
+  "contrast": "AD vs Control only",
+  "source": {
+    "source": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/TIER1_TIER2_nobig/objects/06_annotation/06_final_annotated.h5ad",
+    "source_sha256": "ccd131e7dda6c25f2dc1a5fe4d7744937b2903b8669aea6ef10e501d2505e969",
+    "input_cells": 396375,
+    "selected_unique_cells": 88806,
+    "profiles": 140,
+    "genes": 34221,
+    "diagnoses": [
+      "AD",
+      "Control"
+    ],
+    "downsampling": false,
+    "counts": "raw layers/counts",
+    "annotation": "final Oligodendrocyte and Endothelial; Microglia/PVM intersected with exact author microglia labels; Capillary EC exact author label",
+    "script_sha256": "3788b671e08b2b9c0d94bff9e2bede8e04c510bc820aafdad252336500115c3f",
+    "panel_sha256": "f8fe8d164fde61a739af00a9f521640dcd615ea6a1f4515dd7c73cd60bcc4b22",
+    "outputs": {
+      "selected_cells.csv.gz": "68debbc1df509bc32dfcfd0f911fa9698af10fdae1fb3cc09282805b2ed6e9fe",
+      "metadata.csv": "cb1d92713388a6ceb9419769a22e4db500611779f70472557721c18a18ff795e",
+      "counts.mtx.gz": "d38a1be87e8d0230e3f1bde7f4eacf8c3fe12ce6c07a9bdd8cfbb861defd5748",
+      "genes.csv": "1b7734fdd78675671289c793d35f414e7c5d4ca9995248b71e2d2fa2c08a97e4",
+      "available_support.csv": "417b846b808cb3e025002479b223d65e181c18d5c161823af3569d3e1505adab"
+    }
+  },
+  "claims": 26,
+  "models": 48,
+  "complete_models": 9,
+  "effect_rows": 49,
+  "studies": [
+    "GSE243292",
+    "GSE138852",
+    "GSE303823",
+    "GSE327289",
+    "GSE284141",
+    "GSE287652"
+  ],
+  "outputs": {
+    "model_status.csv": "6e92d1d88cfa6f1c168398a197286cefa9934092566d9cd1bb9c283ccf628b54",
+    "claim_coverage.csv": "8c9f75618a59316f49f8a129598e19221a0261f51b01335d06cf726dd41d30c2",
+    "consistency.csv": "b390c3e464affff9a51815a57497d6c0f1a257e147f5f07240a5841e0e14526d",
+    "claim_effects.csv": "7bb8086051752c0d4162ac399a5bc9fab5e294d9737d4388f3f433d9e31bdd12"
+  }
+}

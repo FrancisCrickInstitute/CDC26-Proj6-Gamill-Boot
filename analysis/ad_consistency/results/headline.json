@@ -1,0 +1,11 @@
+{
+  "claims": 26,
+  "claims_with_two_or_more_studies": 6,
+  "same_direction_claims": 4,
+  "mixed_direction_claims": 2,
+  "all_estimates_match_published_direction": 4,
+  "all_estimates_oppose_published_direction": 0,
+  "single_or_no_study_claims": 20,
+  "source": "canonical Fable TIER1_TIER2_nobig; AD versus Control only",
+  "scope": "descriptive study-specific directions and sizes; no pooled replication verdict"
+}
