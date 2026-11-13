@@ -66,21 +66,7 @@ def _own_settings(variant: Variant) -> dict:
     return settings
 
 
-def prepare(suite: Suite, job_id: str) -> None:
-    """Check what agent trials need before the job directory exists; probes NEMO once if any trial writes there."""
-    variants = _agent_variants(suite)
-    if not variants:
-        return
-    if shutil.which(_claude()) is None:
-        raise HarnessError(f"{_claude()} not found; install Claude Code or set CDC_EVAL_CLAUDE")
-    # A malformed settings file fails here rather than in the middle of the job.
-    for variant in variants:
-        settings_rules(_own_settings(variant), suite, Path("/"), None)
-    if not any(v.analysis_dir for v in variants):
-        return
-    # The job id becomes part of each trial's cluster directory.
-    if not SLUG.fullmatch(job_id):
-        raise HarnessError(f"job id {job_id!r} must be letters, digits, '.', '_' or '-'")
+def _probe(suite: Suite) -> None:
     helper = nemo_helper(suite)
     if not (helper.parent / "nemo_mode.py").is_file():
         raise HarnessError(f"no nemo_mode.py beside the SSH helper {helper}")
@@ -97,6 +83,25 @@ def prepare(suite: Suite, job_id: str) -> None:
     if probe.returncode:
         reason = (probe.stdout + probe.stderr).strip().splitlines()
         raise HarnessError(f"NEMO host {suite.nemo_host} is unreachable: {reason[-1] if reason else probe.returncode}")
+
+
+def prepare(suite: Suite, job_id: str) -> None:
+    """Check what agent trials need before the job directory exists; probes NEMO once if any trial writes there."""
+    variants = _agent_variants(suite)
+    if not variants:
+        return
+    if shutil.which(_claude()) is None:
+        raise HarnessError(f"{_claude()} not found; install Claude Code or set CDC_EVAL_CLAUDE")
+    # A malformed settings file fails here rather than in the middle of the job.
+    for variant in variants:
+        helper = nemo_helper(suite) if variant.analysis_dir else None
+        settings_rules(_own_settings(variant), suite, Path("/"), helper)
+    if not any(v.analysis_dir for v in variants):
+        return
+    # The job id becomes part of each trial's cluster directory.
+    if not SLUG.fullmatch(job_id):
+        raise HarnessError(f"job id {job_id!r} must be letters, digits, '.', '_' or '-'")
+    _probe(suite)
 
 
 def _extend(settings: dict, keys: tuple[str, ...], items: list[str], where: Path) -> None:
@@ -133,13 +138,14 @@ def settings_rules(settings: dict, suite: Suite, run_dir: Path, helper: Path | N
     """
     hidden = [case.dir.resolve() / name for case in suite.cases for name in HIDDEN]
     # Plugin versions that keep guard registrations beside the session would let the agent widen its own.
-    guard_state = run_dir / ".nemo"
+    # Every logs/*.jsonl is read as transcript, so the agent may not add to the copy of its own.
+    protected = [run_dir / ".nemo", run_dir / "logs"]
     _require_sandbox(settings, helper, run_dir)
     # An absolute path in a permission rule starts with '//'.
-    deny = [f"Read(/{path}/**)" for path in hidden] + [f"Edit(/{guard_state}/**)"]
+    deny = [f"Read(/{path}/**)" for path in hidden] + [f"Edit(/{path}/**)" for path in protected]
     _extend(settings, ("permissions", "deny"), deny, run_dir)
     _extend(settings, ("sandbox", "filesystem", "denyRead"), [str(path) for path in hidden], run_dir)
-    _extend(settings, ("sandbox", "filesystem", "denyWrite"), [str(guard_state)], run_dir)
+    _extend(settings, ("sandbox", "filesystem", "denyWrite"), [str(path) for path in protected], run_dir)
     _extend(settings, ("permissions", "allow"), [f"Edit(/{run_dir}/**)"], run_dir)
     _extend(settings, ("sandbox", "filesystem", "allowWrite"), [str(run_dir)], run_dir)
     return settings
@@ -167,17 +173,22 @@ def _register(suite: Suite, cluster_dir: str, session_id: str, run_dir: Path) ->
     return ""
 
 
-def _prompt(prompt: str, cluster_dir: str | None) -> str:
+def _prompt(prompt: str, cluster_dir: str | None, suite: Suite) -> str:
     if cluster_dir is None:
         return prompt
+    # Only a command that starts with the helper's literal path is let out of the sandbox to reach ~/.ssh.
     return (
         f"{prompt.rstrip()}\n\nWrite every file you create on the cluster under {cluster_dir}. "
-        "It is registered with the NEMO guard for this run; writes elsewhere on the cluster are refused.\n"
+        "It is registered with the NEMO guard for this run; writes elsewhere on the cluster are refused. "
+        f"Reach the cluster only as `{nemo_helper(suite)} {suite.nemo_host} '<remote command>'`, "
+        "with that path unquoted and first in the command.\n"
     )
 
 
 def _command(variant: Variant, session_id: str, settings_file: Path) -> list[str]:
+    # Project and local settings of the checkout the suite sits in would widen what the trial's settings allow.
     command = [_claude(), "-p", "--session-id", session_id, "--settings", str(settings_file)]
+    command += ["--setting-sources", "user"]
     for flag, value in (("--model", variant.model), ("--effort", variant.effort), ("--max-turns", variant.max_turns)):
         if value is not None:
             command += [flag, str(value)]
@@ -245,7 +256,7 @@ def launch(suite: Suite, case: Case, variant: Variant, trial: Trial, job_id: str
     if variant.analysis_dir:
         name = f"{trial.repeat:02d}-{session_id}"
         cluster_dir = f"{variant.analysis_dir.rstrip('/')}/{job_id}/{case.id}/{variant.id}/{name}"
-    prompt = _prompt(trial.prompt, cluster_dir)
+    prompt = _prompt(trial.prompt, cluster_dir, suite)
     started = Launch(session_id, cluster_dir, prompt, run_dir)
 
     settings_file = trial.dir / "settings.json"

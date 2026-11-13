@@ -166,7 +166,7 @@ def _run_agent(
 ) -> tuple[Trial, Source, Outcome, Launch]:
     """Launch the agent, then grade its run directory; the trial's prompt becomes the one the agent was sent."""
     launched = launch(suite, case, variant, trial, job_id)
-    trial = replace(trial, prompt=launched.prompt)
+    trial = replace(trial, prompt=launched.prompt, settings=trial.dir / "settings.json")
     source = Source("agent_run", launched.run_dir, split_by=variant.source.split_by)
     if launched.error:
         note = "; ".join(n for n in (launched.note, launched.error) if n)
@@ -175,6 +175,32 @@ def _run_agent(
     # Why the agent stopped early is part of the result even when grading went well.
     note = "; ".join(n for n in (launched.note, outcome.note) if n)
     return trial, source, replace(outcome, note=note), launched
+
+
+def _run_trial(suite: Suite, case: Case, variant: Variant, repeat: int, job_dir: Path) -> Outcome:
+    trial_dir = job_dir / case.id / variant.id / f"{repeat:02d}"
+    trial_dir.mkdir(parents=True)
+    trial = Trial(
+        case.id,
+        variant.id,
+        repeat,
+        variant.model,
+        variant.effort,
+        case.prompt(variant),
+        variant.settings,
+        trial_dir,
+        variant.rubric,
+    )
+    source, launched = variant.source, None
+    if variant.source.type == "agent_run":
+        trial, source, outcome, launched = _run_agent(suite, case, variant, trial, job_dir.name)
+    else:
+        outcome = _grade(case, list(variant.graders), source, trial)
+    # A finished trial's note (it scored nothing, or the agent stopped early) would be hidden by exit status 0.
+    if outcome.note and outcome.status != SKIPPED:
+        print(f"{case.id}/{variant.id}/{repeat:02d}: {outcome.note}", file=sys.stderr)
+    write_json(trial_dir / "trial.json", _trial_record(suite.dir, variant, trial, source, outcome, launched))
+    return outcome
 
 
 def run_suite(suite_dir: Path, out_dir: Path | None = None, job_id: str | None = None) -> bool:
@@ -190,29 +216,8 @@ def run_suite(suite_dir: Path, out_dir: Path | None = None, job_id: str | None =
     prepare(suite, job_dir.name)
     ok = True
     for case, variant, repeat in _planned(suite.cases):
-        trial_dir = job_dir / case.id / variant.id / f"{repeat:02d}"
-        trial_dir.mkdir(parents=True)
-        trial = Trial(
-            case.id,
-            variant.id,
-            repeat,
-            variant.model,
-            variant.effort,
-            case.prompt(variant),
-            variant.settings,
-            trial_dir,
-            variant.rubric,
-        )
-        source, launched = variant.source, None
-        if variant.source.type == "agent_run":
-            trial, source, outcome, launched = _run_agent(suite, case, variant, trial, job_dir.name)
-        else:
-            outcome = _grade(case, list(variant.graders), source, trial)
+        outcome = _run_trial(suite, case, variant, repeat, job_dir)
         ok = ok and outcome.status != ERROR
-        # A finished trial's note (it scored nothing, or the agent stopped early) would be hidden by exit status 0.
-        if outcome.note and outcome.status != SKIPPED:
-            print(f"{case.id}/{variant.id}/{repeat:02d}: {outcome.note}", file=sys.stderr)
-        write_json(trial_dir / "trial.json", _trial_record(suite.dir, variant, trial, source, outcome, launched))
     write_summary(job_dir)
     print(job_dir)
     return ok

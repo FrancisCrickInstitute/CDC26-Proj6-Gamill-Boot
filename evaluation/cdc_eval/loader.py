@@ -105,7 +105,7 @@ def _is_number(value: Any) -> bool:
 
 def _limits(fields: dict, where: str) -> tuple[int | None, float | None]:
     max_turns, timeout = fields.get("max_turns"), fields.get("timeout")
-    if max_turns is not None and not (isinstance(max_turns, int) and _is_number(max_turns) and max_turns > 0):
+    if max_turns is not None and not (isinstance(max_turns, int) and not isinstance(max_turns, bool) and max_turns > 0):
         raise HarnessError(f"{where}: max_turns must be a positive integer")
     if timeout is not None and not (_is_number(timeout) and 0 < timeout < float("inf")):
         raise HarnessError(f"{where}: timeout must be a positive number of seconds")

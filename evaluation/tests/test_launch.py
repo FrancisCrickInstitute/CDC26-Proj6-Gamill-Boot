@@ -512,3 +512,49 @@ def test_settings_that_would_let_the_agent_read_the_answers_are_refused(tmp_path
     assert run(suite, out) == 2
     assert not (out / JOB).exists()
     assert stubs.calls("claude") == []
+
+
+def test_claude_loads_only_user_settings_beside_the_trials_own(tmp_path, stubs):
+    out = tmp_path / "out"
+
+    assert run(agent_suite(tmp_path, agent()), out) == 0
+    argv = launch_in(stubs, trial_dir(out, "c1", "baseline", 1))["argv"]
+    # Project and local settings of the checkout the suite sits in would otherwise widen the agent's permissions.
+    assert flag(argv, "--setting-sources") == "user"
+
+
+def test_agent_cannot_write_beside_its_session_log(tmp_path, stubs):
+    out = tmp_path / "out"
+
+    assert run(agent_suite(tmp_path, agent()), out) == 0
+    trial = trial_dir(out, "c1", "baseline", 1)
+    settings = read_json(trial / "settings.json")
+    logs = (trial / "run" / "logs").resolve()
+    assert f"Edit(/{logs}/**)" in settings["permissions"]["deny"]
+    assert str(logs) in settings["sandbox"]["filesystem"]["denyWrite"]
+
+
+def test_trial_records_the_settings_the_agent_ran_with(tmp_path, stubs):
+    out = tmp_path / "out"
+
+    assert run(agent_suite(tmp_path, agent()), out) == 0
+    trial = trial_dir(out, "c1", "baseline", 1)
+    assert Path(read_json(trial / "trial.json")["settings"]).resolve() == (trial / "settings.json").resolve()
+
+
+def test_prompt_tells_the_agent_how_to_call_the_helper(tmp_path, stubs):
+    stubs.use_helper()
+    out = tmp_path / "out"
+
+    assert run(agent_suite(tmp_path, agent(analysis_dir=ANALYSIS_DIR)), out) == 0
+    assert f"{stubs.helper.resolve()} nemo '" in launch_in(stubs, trial_dir(out, "c1", "baseline", 1))["stdin"]
+
+
+def test_malformed_excluded_commands_fail_before_the_job_starts(tmp_path, stubs):
+    stubs.use_helper()
+    suite = agent_suite(tmp_path, agent(settings="agent_settings.json", analysis_dir=ANALYSIS_DIR))
+    (suite / "cases" / "c1" / "agent_settings.json").write_text(json.dumps({"sandbox": {"excludedCommands": "x"}}))
+    out = tmp_path / "out"
+
+    assert run(suite, out) == 2
+    assert not (out / JOB).exists()
