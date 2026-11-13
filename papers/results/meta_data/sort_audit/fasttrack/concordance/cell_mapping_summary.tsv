@@ -1,0 +1,269 @@
+study	labelling	labelling_kind	relation	reason	n_cells	n_study_cells	share
+GSE138852	custom_curated	team	different		173	13214	0.0130922
+GSE138852	custom_curated	team	missing	dropped_by_qc	947	13214	0.0716664
+GSE138852	custom_curated	team	missing	outside_vocabulary	500	13214	0.0378387
+GSE138852	custom_curated	team	not_comparable	authors_outside_vocabulary	1117	13214	0.0845316
+GSE138852	custom_curated	team	same		10477	13214	0.792871
+GSE138852	custom_mmc	team	different		511	13214	0.0386711
+GSE138852	custom_mmc	team	finer		10228	13214	0.774028
+GSE138852	custom_mmc	team	missing	dropped_by_qc	947	13214	0.0716664
+GSE138852	custom_mmc	team	not_comparable	authors_outside_vocabulary	1528	13214	0.115635
+GSE138852	fable	team	different		127	13214	0.00961102
+GSE138852	fable	team	finer		77	13214	0.00582715
+GSE138852	fable	team	missing	dropped_by_qc	797	13214	0.0603148
+GSE138852	fable	team	missing	outside_vocabulary	198	13214	0.0149841
+GSE138852	fable	team	not_comparable	authors_outside_vocabulary	1598	13214	0.120932
+GSE138852	fable	team	same		10417	13214	0.788331
+GSE138852	clawbio	team	different		184	13214	0.0139246
+GSE138852	clawbio	team	finer		10466	13214	0.792039
+GSE138852	clawbio	team	missing	dropped_by_qc	367	13214	0.0277736
+GSE138852	clawbio	team	not_comparable	authors_outside_vocabulary	1854	13214	0.140306
+GSE138852	clawbio	team	same		343	13214	0.0259573
+GSE138852	mapped	best_available	different		198	13214	0.0149841
+GSE138852	mapped	best_available	finer		41	13214	0.00310277
+GSE138852	mapped	best_available	missing	no_source_gives_a_class	134	13214	0.0101408
+GSE138852	mapped	best_available	not_comparable	authors_outside_vocabulary	1911	13214	0.144619
+GSE138852	mapped	best_available	same		10930	13214	0.827153
+GSE138852	azimuth	ours	missing	not_in_object	13214	13214	1
+GSE138852	f2_mmc	ours	missing	not_in_object	13214	13214	1
+GSE243292	custom_curated	team	different		1717	122606	0.0140042
+GSE243292	custom_curated	team	finer		48383	122606	0.394622
+GSE243292	custom_curated	team	missing	dropped_by_qc	913	122606	0.00744662
+GSE243292	custom_curated	team	missing	outside_vocabulary	3725	122606	0.0303819
+GSE243292	custom_curated	team	same		67868	122606	0.553546
+GSE243292	custom_mmc	team	different		8502	122606	0.0693441
+GSE243292	custom_mmc	team	finer		113191	122606	0.923209
+GSE243292	custom_mmc	team	missing	dropped_by_qc	913	122606	0.00744662
+GSE243292	fable	team	different		1254	122606	0.0102279
+GSE243292	fable	team	finer		43537	122606	0.355097
+GSE243292	fable	team	missing	dropped_by_qc	14253	122606	0.11625
+GSE243292	fable	team	missing	outside_vocabulary	1802	122606	0.0146975
+GSE243292	fable	team	same		61760	122606	0.503727
+GSE243292	clawbio	team	different		1151	122606	0.0093878
+GSE243292	clawbio	team	finer		103630	122606	0.845228
+GSE243292	clawbio	team	missing	dropped_by_qc	8797	122606	0.0717502
+GSE243292	clawbio	team	same		9028	122606	0.0736342
+GSE243292	mapped	best_available	different		3281	122606	0.0267605
+GSE243292	mapped	best_available	finer		50766	122606	0.414058
+GSE243292	mapped	best_available	missing	no_source_gives_a_class	58	122606	0.00047306
+GSE243292	mapped	best_available	same		68501	122606	0.558708
+GSE243292	azimuth	ours	different		3045	122606	0.0248357
+GSE243292	azimuth	ours	finer		58398	122606	0.476306
+GSE243292	azimuth	ours	missing	outside_vocabulary	3690	122606	0.0300964
+GSE243292	azimuth	ours	missing	unplaced	20141	122606	0.164274
+GSE243292	azimuth	ours	same		37332	122606	0.304488
+GSE243292	f2_mmc	ours	missing	not_in_object	122606	122606	1
+GSE263468	custom_curated	team	coarser		55026	424528	0.129617
+GSE263468	custom_curated	team	different		845	424528	0.00199045
+GSE263468	custom_curated	team	missing	dropped_by_qc	30179	424528	0.0710884
+GSE263468	custom_curated	team	missing	outside_vocabulary	9807	424528	0.0231009
+GSE263468	custom_curated	team	not_comparable	both_subtypes_of_excitatory_neuron_no_crosswalk	250325	424528	0.589655
+GSE263468	custom_curated	team	not_comparable	both_subtypes_of_inhibitory_neuron_no_crosswalk	72580	424528	0.170966
+GSE263468	custom_curated	team	same		5766	424528	0.0135821
+GSE263468	custom_mmc	team	different		12023	424528	0.0283209
+GSE263468	custom_mmc	team	finer		5466	424528	0.0128755
+GSE263468	custom_mmc	team	missing	dropped_by_qc	30179	424528	0.0710884
+GSE263468	custom_mmc	team	not_comparable	both_subtypes_of_astrocyte_no_crosswalk	14176	424528	0.0333924
+GSE263468	custom_mmc	team	not_comparable	both_subtypes_of_excitatory_neuron_no_crosswalk	249742	424528	0.588282
+GSE263468	custom_mmc	team	not_comparable	both_subtypes_of_inhibitory_neuron_no_crosswalk	72588	424528	0.170985
+GSE263468	custom_mmc	team	not_comparable	both_subtypes_of_microglia_no_crosswalk	4701	424528	0.0110735
+GSE263468	custom_mmc	team	not_comparable	both_subtypes_of_oligodendrocyte_no_crosswalk	35634	424528	0.0839379
+GSE263468	custom_mmc	team	same		19	424528	4.47556e-05
+GSE263468	fable	team	coarser		52833	424528	0.124451
+GSE263468	fable	team	different		1166	424528	0.00274658
+GSE263468	fable	team	finer		7	424528	1.64889e-05
+GSE263468	fable	team	missing	dropped_by_qc	38129	424528	0.089815
+GSE263468	fable	team	missing	outside_vocabulary	9528	424528	0.0224437
+GSE263468	fable	team	not_comparable	both_subtypes_of_excitatory_neuron_no_crosswalk	245902	424528	0.579236
+GSE263468	fable	team	not_comparable	both_subtypes_of_inhibitory_neuron_no_crosswalk	70500	424528	0.166067
+GSE263468	fable	team	not_comparable	both_subtypes_of_microglia_no_crosswalk	795	424528	0.00187267
+GSE263468	fable	team	same		5668	424528	0.0133513
+GSE263468	clawbio	team	coarser		42204	424528	0.0994139
+GSE263468	clawbio	team	different		968	424528	0.00228018
+GSE263468	clawbio	team	finer		5734	424528	0.0135068
+GSE263468	clawbio	team	missing	dropped_by_qc	33223	424528	0.0782587
+GSE263468	clawbio	team	not_comparable	both_subtypes_of_astrocyte_no_crosswalk	13397	424528	0.0315574
+GSE263468	clawbio	team	not_comparable	both_subtypes_of_excitatory_neuron_no_crosswalk	224583	424528	0.529018
+GSE263468	clawbio	team	not_comparable	both_subtypes_of_inhibitory_neuron_no_crosswalk	64633	424528	0.152247
+GSE263468	clawbio	team	not_comparable	both_subtypes_of_microglia_no_crosswalk	4303	424528	0.010136
+GSE263468	clawbio	team	not_comparable	both_subtypes_of_oligodendrocyte_no_crosswalk	35468	424528	0.0835469
+GSE263468	clawbio	team	same		15	424528	3.53334e-05
+GSE263468	mapped	best_available	coarser		56463	424528	0.133002
+GSE263468	mapped	best_available	different		2132	424528	0.00502205
+GSE263468	mapped	best_available	finer		13	424528	3.06222e-05
+GSE263468	mapped	best_available	not_comparable	both_subtypes_of_astrocyte_no_crosswalk	46	424528	0.000108356
+GSE263468	mapped	best_available	not_comparable	both_subtypes_of_excitatory_neuron_no_crosswalk	280624	424528	0.661026
+GSE263468	mapped	best_available	not_comparable	both_subtypes_of_inhibitory_neuron_no_crosswalk	78993	424528	0.186073
+GSE263468	mapped	best_available	not_comparable	both_subtypes_of_microglia_no_crosswalk	60	424528	0.000141333
+GSE263468	mapped	best_available	not_comparable	both_subtypes_of_oligodendrocyte_no_crosswalk	381	424528	0.000897467
+GSE263468	mapped	best_available	same		5816	424528	0.0136999
+GSE263468	azimuth	ours	coarser		15697	424528	0.0369752
+GSE263468	azimuth	ours	different		2342	424528	0.00551672
+GSE263468	azimuth	ours	finer		22	424528	5.18223e-05
+GSE263468	azimuth	ours	missing	outside_vocabulary	23892	424528	0.056279
+GSE263468	azimuth	ours	missing	unplaced	58152	424528	0.13698
+GSE263468	azimuth	ours	not_comparable	both_subtypes_of_astrocyte_no_crosswalk	10337	424528	0.0243494
+GSE263468	azimuth	ours	not_comparable	both_subtypes_of_excitatory_neuron_no_crosswalk	242417	424528	0.571027
+GSE263468	azimuth	ours	not_comparable	both_subtypes_of_inhibitory_neuron_no_crosswalk	70827	424528	0.166837
+GSE263468	azimuth	ours	same		842	424528	0.00198338
+GSE263468	f2_mmc	ours	different		13700	424528	0.0322711
+GSE263468	f2_mmc	ours	finer		5550	424528	0.0130733
+GSE263468	f2_mmc	ours	not_comparable	both_subtypes_of_astrocyte_no_crosswalk	14317	424528	0.0337245
+GSE263468	f2_mmc	ours	not_comparable	both_subtypes_of_excitatory_neuron_no_crosswalk	271251	424528	0.638947
+GSE263468	f2_mmc	ours	not_comparable	both_subtypes_of_inhibitory_neuron_no_crosswalk	78546	424528	0.18502
+GSE263468	f2_mmc	ours	not_comparable	both_subtypes_of_microglia_no_crosswalk	4983	424528	0.0117377
+GSE263468	f2_mmc	ours	not_comparable	both_subtypes_of_oligodendrocyte_no_crosswalk	36161	424528	0.0851793
+GSE263468	f2_mmc	ours	same		20	424528	4.71111e-05
+GSE284141	custom_curated	team	coarser		45081	178406	0.252688
+GSE284141	custom_curated	team	different		2631	178406	0.0147473
+GSE284141	custom_curated	team	missing	dropped_by_qc	26125	178406	0.146436
+GSE284141	custom_curated	team	missing	outside_vocabulary	10024	178406	0.0561865
+GSE284141	custom_curated	team	not_comparable	authors_dropped_by_qc	69298	178406	0.388429
+GSE284141	custom_curated	team	not_comparable	both_subtypes_of_excitatory_neuron_no_crosswalk	12332	178406	0.0691232
+GSE284141	custom_curated	team	not_comparable	both_subtypes_of_inhibitory_neuron_no_crosswalk	9001	178406	0.0504523
+GSE284141	custom_curated	team	not_comparable	both_subtypes_of_mural_no_crosswalk	435	178406	0.00243826
+GSE284141	custom_curated	team	same		3479	178406	0.0195005
+GSE284141	custom_mmc	team	different		6314	178406	0.0353912
+GSE284141	custom_mmc	team	finer		1821	178406	0.0102071
+GSE284141	custom_mmc	team	missing	dropped_by_qc	26125	178406	0.146436
+GSE284141	custom_mmc	team	not_comparable	authors_dropped_by_qc	76599	178406	0.429352
+GSE284141	custom_mmc	team	not_comparable	both_subtypes_of_astrocyte_no_crosswalk	8950	178406	0.0501665
+GSE284141	custom_mmc	team	not_comparable	both_subtypes_of_excitatory_neuron_no_crosswalk	12487	178406	0.069992
+GSE284141	custom_mmc	team	not_comparable	both_subtypes_of_inhibitory_neuron_no_crosswalk	9068	178406	0.0508279
+GSE284141	custom_mmc	team	not_comparable	both_subtypes_of_microglia_no_crosswalk	6104	178406	0.0342141
+GSE284141	custom_mmc	team	not_comparable	both_subtypes_of_mural_no_crosswalk	1368	178406	0.0076679
+GSE284141	custom_mmc	team	not_comparable	both_subtypes_of_oligodendrocyte_no_crosswalk	22989	178406	0.128858
+GSE284141	custom_mmc	team	not_comparable	both_subtypes_of_oligodendrocyte_precursor_no_crosswalk	4647	178406	0.0260473
+GSE284141	custom_mmc	team	same		1934	178406	0.0108404
+GSE284141	fable	team	coarser		45701	178406	0.256163
+GSE284141	fable	team	different		5438	178406	0.030481
+GSE284141	fable	team	missing	dropped_by_qc	31163	178406	0.174675
+GSE284141	fable	team	missing	outside_vocabulary	7699	178406	0.0431544
+GSE284141	fable	team	not_comparable	authors_dropped_by_qc	62259	178406	0.348974
+GSE284141	fable	team	not_comparable	both_subtypes_of_excitatory_neuron_no_crosswalk	11333	178406	0.0635236
+GSE284141	fable	team	not_comparable	both_subtypes_of_inhibitory_neuron_no_crosswalk	8594	178406	0.048171
+GSE284141	fable	team	not_comparable	both_subtypes_of_microglia_no_crosswalk	1397	178406	0.00783045
+GSE284141	fable	team	not_comparable	both_subtypes_of_mural_no_crosswalk	719	178406	0.00403013
+GSE284141	fable	team	same		4103	178406	0.0229981
+GSE284141	clawbio	team	coarser		4201	178406	0.0235474
+GSE284141	clawbio	team	different		4652	178406	0.0260754
+GSE284141	clawbio	team	finer		3519	178406	0.0197247
+GSE284141	clawbio	team	missing	dropped_by_qc	38581	178406	0.216254
+GSE284141	clawbio	team	not_comparable	authors_dropped_by_qc	61893	178406	0.346922
+GSE284141	clawbio	team	not_comparable	both_subtypes_of_astrocyte_no_crosswalk	8905	178406	0.0499142
+GSE284141	clawbio	team	not_comparable	both_subtypes_of_excitatory_neuron_no_crosswalk	9595	178406	0.0537818
+GSE284141	clawbio	team	not_comparable	both_subtypes_of_inhibitory_neuron_no_crosswalk	8014	178406	0.04492
+GSE284141	clawbio	team	not_comparable	both_subtypes_of_microglia_no_crosswalk	5713	178406	0.0320225
+GSE284141	clawbio	team	not_comparable	both_subtypes_of_mural_no_crosswalk	1221	178406	0.00684394
+GSE284141	clawbio	team	not_comparable	both_subtypes_of_oligodendrocyte_no_crosswalk	25561	178406	0.143274
+GSE284141	clawbio	team	not_comparable	both_subtypes_of_oligodendrocyte_precursor_no_crosswalk	5857	178406	0.0328296
+GSE284141	clawbio	team	same		694	178406	0.00389
+GSE284141	mapped	best_available	coarser		50646	178406	0.283881
+GSE284141	mapped	best_available	different		7115	178406	0.0398809
+GSE284141	mapped	best_available	finer		183	178406	0.00102575
+GSE284141	mapped	best_available	missing	no_source_gives_a_class	7478	178406	0.0419156
+GSE284141	mapped	best_available	not_comparable	authors_dropped_by_qc	83758	178406	0.46948
+GSE284141	mapped	best_available	not_comparable	both_subtypes_of_astrocyte_no_crosswalk	69	178406	0.000386758
+GSE284141	mapped	best_available	not_comparable	both_subtypes_of_excitatory_neuron_no_crosswalk	14384	178406	0.0806251
+GSE284141	mapped	best_available	not_comparable	both_subtypes_of_inhibitory_neuron_no_crosswalk	9291	178406	0.0520778
+GSE284141	mapped	best_available	not_comparable	both_subtypes_of_microglia_no_crosswalk	11	178406	6.16571e-05
+GSE284141	mapped	best_available	not_comparable	both_subtypes_of_mural_no_crosswalk	806	178406	0.00451779
+GSE284141	mapped	best_available	not_comparable	both_subtypes_of_oligodendrocyte_no_crosswalk	21	178406	0.000117709
+GSE284141	mapped	best_available	not_comparable	both_subtypes_of_oligodendrocyte_precursor_no_crosswalk	4	178406	2.24208e-05
+GSE284141	mapped	best_available	same		4640	178406	0.0260081
+GSE284141	azimuth	ours	coarser		22201	178406	0.124441
+GSE284141	azimuth	ours	different		3195	178406	0.0179086
+GSE284141	azimuth	ours	finer		1245	178406	0.00697846
+GSE284141	azimuth	ours	missing	outside_vocabulary	17791	178406	0.099722
+GSE284141	azimuth	ours	missing	unplaced	38913	178406	0.218115
+GSE284141	azimuth	ours	not_comparable	authors_dropped_by_qc	63358	178406	0.355134
+GSE284141	azimuth	ours	not_comparable	both_subtypes_of_astrocyte_no_crosswalk	7863	178406	0.0440736
+GSE284141	azimuth	ours	not_comparable	both_subtypes_of_excitatory_neuron_no_crosswalk	12840	178406	0.0719707
+GSE284141	azimuth	ours	not_comparable	both_subtypes_of_inhibitory_neuron_no_crosswalk	8690	178406	0.0487091
+GSE284141	azimuth	ours	not_comparable	both_subtypes_of_mural_no_crosswalk	517	178406	0.00289788
+GSE284141	azimuth	ours	same		1793	178406	0.0100501
+GSE284141	f2_mmc	ours	missing	not_in_object	178406	178406	1
+GSE287652	custom_curated	team	missing	dropped_by_qc	679	27706	0.0245073
+GSE287652	custom_curated	team	missing	outside_vocabulary	4624	27706	0.166895
+GSE287652	custom_curated	team	not_comparable	authors_no_class	22403	27706	0.808597
+GSE287652	custom_mmc	team	missing	dropped_by_qc	679	27706	0.0245073
+GSE287652	custom_mmc	team	not_comparable	authors_no_class	27027	27706	0.975493
+GSE287652	fable	team	missing	dropped_by_qc	3769	27706	0.136036
+GSE287652	fable	team	missing	outside_vocabulary	2131	27706	0.0769147
+GSE287652	fable	team	not_comparable	authors_no_class	21806	27706	0.78705
+GSE287652	clawbio	team	missing	dropped_by_qc	9069	27706	0.32733
+GSE287652	clawbio	team	not_comparable	authors_no_class	18637	27706	0.67267
+GSE287652	mapped	best_available	missing	no_source_gives_a_class	394	27706	0.0142207
+GSE287652	mapped	best_available	not_comparable	authors_no_class	27312	27706	0.985779
+GSE287652	azimuth	ours	missing	not_in_object	27706	27706	1
+GSE287652	f2_mmc	ours	missing	not_in_object	27706	27706	1
+GSE303823	custom_curated	team	different		1467	87470	0.0167715
+GSE303823	custom_curated	team	finer		24406	87470	0.279021
+GSE303823	custom_curated	team	missing	dropped_by_qc	540	87470	0.00617355
+GSE303823	custom_curated	team	missing	outside_vocabulary	13293	87470	0.151972
+GSE303823	custom_curated	team	same		47764	87470	0.546062
+GSE303823	custom_mmc	team	different		10125	87470	0.115754
+GSE303823	custom_mmc	team	finer		76805	87470	0.878072
+GSE303823	custom_mmc	team	missing	dropped_by_qc	540	87470	0.00617355
+GSE303823	fable	team	different		7117	87470	0.081365
+GSE303823	fable	team	finer		25507	87470	0.291609
+GSE303823	fable	team	missing	dropped_by_qc	5083	87470	0.0581114
+GSE303823	fable	team	missing	outside_vocabulary	5146	87470	0.0588316
+GSE303823	fable	team	same		44617	87470	0.510083
+GSE303823	clawbio	team	different		562	87470	0.00642506
+GSE303823	clawbio	team	finer		52925	87470	0.605065
+GSE303823	clawbio	team	missing	dropped_by_qc	1459	87470	0.01668
+GSE303823	clawbio	team	missing	not_in_object	31843	87470	0.364045
+GSE303823	clawbio	team	same		681	87470	0.00778553
+GSE303823	mapped	best_available	different		10577	87470	0.120921
+GSE303823	mapped	best_available	finer		27704	87470	0.316726
+GSE303823	mapped	best_available	missing	no_source_gives_a_class	33	87470	0.000377272
+GSE303823	mapped	best_available	same		49156	87470	0.561976
+GSE303823	azimuth	ours	different		1723	87470	0.0196982
+GSE303823	azimuth	ours	finer		41941	87470	0.47949
+GSE303823	azimuth	ours	missing	outside_vocabulary	5264	87470	0.0601806
+GSE303823	azimuth	ours	missing	unplaced	8768	87470	0.10024
+GSE303823	azimuth	ours	same		29774	87470	0.340391
+GSE303823	f2_mmc	ours	missing	not_in_object	87470	87470	1
+GSE327289	custom_curated	team	coarser		16406	37265	0.440252
+GSE327289	custom_curated	team	different		8197	37265	0.219965
+GSE327289	custom_curated	team	missing	dropped_by_qc	307	37265	0.00823829
+GSE327289	custom_curated	team	missing	outside_vocabulary	1039	37265	0.0278814
+GSE327289	custom_curated	team	not_comparable	authors_outside_vocabulary	2391	37265	0.0641621
+GSE327289	custom_curated	team	not_comparable	both_subtypes_of_mural_no_crosswalk	786	37265	0.0210922
+GSE327289	custom_curated	team	same		8139	37265	0.218409
+GSE327289	custom_mmc	team	coarser		6998	37265	0.18779
+GSE327289	custom_mmc	team	different		7219	37265	0.193721
+GSE327289	custom_mmc	team	missing	dropped_by_qc	307	37265	0.00823829
+GSE327289	custom_mmc	team	not_comparable	authors_outside_vocabulary	2401	37265	0.0644304
+GSE327289	custom_mmc	team	not_comparable	both_subtypes_of_endothelial_no_crosswalk	10566	37265	0.283537
+GSE327289	custom_mmc	team	not_comparable	both_subtypes_of_mural_no_crosswalk	6065	37265	0.162753
+GSE327289	custom_mmc	team	same		3709	37265	0.0995304
+GSE327289	fable	team	coarser		15878	37265	0.426083
+GSE327289	fable	team	different		4834	37265	0.12972
+GSE327289	fable	team	missing	dropped_by_qc	2020	37265	0.0542064
+GSE327289	fable	team	missing	outside_vocabulary	1996	37265	0.0535623
+GSE327289	fable	team	not_comparable	authors_outside_vocabulary	1253	37265	0.033624
+GSE327289	fable	team	not_comparable	both_subtypes_of_mural_no_crosswalk	1453	37265	0.038991
+GSE327289	fable	team	same		9831	37265	0.263813
+GSE327289	clawbio	team	coarser		59	37265	0.00158326
+GSE327289	clawbio	team	different		388	37265	0.0104119
+GSE327289	clawbio	team	finer		3281	37265	0.0880451
+GSE327289	clawbio	team	missing	dropped_by_qc	457	37265	0.0122635
+GSE327289	clawbio	team	missing	not_in_object	19653	37265	0.527385
+GSE327289	clawbio	team	not_comparable	authors_outside_vocabulary	1464	37265	0.0392862
+GSE327289	clawbio	team	not_comparable	both_subtypes_of_endothelial_no_crosswalk	6719	37265	0.180303
+GSE327289	clawbio	team	not_comparable	both_subtypes_of_lymphoid_no_crosswalk	3292	37265	0.0883403
+GSE327289	clawbio	team	not_comparable	both_subtypes_of_mural_no_crosswalk	1912	37265	0.0513082
+GSE327289	clawbio	team	same		40	37265	0.00107339
+GSE327289	mapped	best_available	coarser		17314	37265	0.464618
+GSE327289	mapped	best_available	different		8359	37265	0.224312
+GSE327289	mapped	best_available	finer		2	37265	5.36697e-05
+GSE327289	mapped	best_available	missing	no_source_gives_a_class	81	37265	0.00217362
+GSE327289	mapped	best_available	not_comparable	authors_outside_vocabulary	2472	37265	0.0663357
+GSE327289	mapped	best_available	not_comparable	both_subtypes_of_endothelial_no_crosswalk	2	37265	5.36697e-05
+GSE327289	mapped	best_available	not_comparable	both_subtypes_of_lymphoid_no_crosswalk	28	37265	0.000751375
+GSE327289	mapped	best_available	not_comparable	both_subtypes_of_mural_no_crosswalk	787	37265	0.021119
+GSE327289	mapped	best_available	same		8220	37265	0.220582
+GSE327289	azimuth	ours	missing	not_in_object	37265	37265	1
+GSE327289	f2_mmc	ours	missing	not_in_object	37265	37265	1

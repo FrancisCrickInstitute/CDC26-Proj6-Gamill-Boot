@@ -130,3 +130,7 @@ make sure no subagents are stalled
 ## 2026-11-13T13:08Z (message 2855)
 
 Okay, integrated everything and start producing the report with figures as soon as possible
+
+## 2026-11-13T13:11Z (message 2899)
+
+I also want an html and pdf version of the full report with all the figures, tables and rleevant info embedded

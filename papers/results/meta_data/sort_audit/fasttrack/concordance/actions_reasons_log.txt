@@ -50,3 +50,14 @@ Times are UTC.
 13:12  Jobs: 63973156 tests3 (00_tests.sh t3 4; 4 CPUs, 16 GB, 30 min);
        63973157 real (10_concordance.sh r1 16; 16 CPUs, 96 GB, 2 h): mapping -> trajectories -> statistics ->
        sensitivity (Azimuth unplaced kept) -> report tables; mapping and README copied to the folder top.
+13:02  (corrects the 13:12 entry above: NEMO's clock) Job 63973156 tests3 COMPLETED 1 min 16 s: 16 passed, 0 failed.
+       Job 63973157 real r1 COMPLETED 2 min 34 s, peak 2.4 GB: cell_mapping.tsv.gz (891,195 rows), trajectories,
+       274 comparisons, 87 contrasts, sensitivity (Azimuth unplaced kept: 125,974 cells), report_auto.md.
+       Its code_sha256.txt lists the f4_report.py of 13:02; f4_report.py was updated (ordering, labels) and
+       rsync'd at 13:03, before its step 5 ran, so report_auto.md was made by the updated script.
+13:06  Copied small result tables to the Mac (results/real_r1/, mapping itself not copied).
+13:08  f4_tidy.py (reshape only, no new numbers; run on the Mac on the copied tables, then rsync'd here):
+       cell_mapping_summary.tsv, transitions_author_label.tsv, transitions_labelling_to_author.tsv,
+       per_class_jaccard_vs_authors.tsv, summary_metrics_vs_authors.tsv, summary_metrics_between_labellings.tsv,
+       contrasts_vs_authors.tsv, cell_accounting_vs_authors.tsv, sensitivity_azimuth_unplaced_kept_summary.tsv.
+13:10  REPORT.md written (hand interpretation of the tables), copied here.

@@ -1,0 +1,42 @@
+{
+  "status": "proposed",
+  "record": "decisions/label_to_class/team_labels",
+  "made_by": {
+    "agent": "A13 (label-to-class tables)",
+    "model": "Claude Opus 5.5 (anthropic/claude-opus-5-5)",
+    "harness": "OpenCode",
+    "orchestrating_session": "ses_e2fcd48cbffePcRb3ZwQo0Jd83"
+  },
+  "made_at": "2026-11-13T13:10Z",
+  "accepted_by": null,
+  "accepted_at": null,
+  "brief": {
+    "path": "docs/prompts/dispatched/1957-a13-label-to-class-tables.md",
+    "sha256": "18f973fedb34d22ac7d347ae0892462dd6b04c29ad33f178c152abb4921c7446"
+  },
+  "cell_ontology": {
+    "release": "cl/releases/2026-06-08",
+    "file": "cl-basic.obo",
+    "url": "http://purl.obolibrary.org/obo/cl/releases/2026-06-08/cl-basic.obo",
+    "sha256": "73996c6349283e7a8cbd8183367a1cb810d0077e9c291ae0c72bd31e869f8c1c",
+    "parser": "celltype-ontology-mapper 0.2.2 (worktree commit 09e2c611), load_ontology, imported read-only"
+  },
+  "files_sha256": {
+    "request/README.md": "5b3864a46a949c1cab0d406fe70fd0e01682d5f33dd7d3c236b27ebb575ce99b",
+    "request/build_table.py": "5f42902636882f1d85663a2ac3f4ea11a3852be3a36822f35b580599b51f580a",
+    "request/custom_actions_log_lines_330-362.txt": "663f010c7b294ed0415194619449a5104327eee5f3e79f18a5a727aa27da3900",
+    "request/fable_06c_annotate_final.py": "d83a144d9dd8f8a949afce43fbb50379459ad6955158e7fcbb342c5d0b59ef7b",
+    "request/fable_06c_cluster_label_map.csv": "d4432375b46d637072d9edbc182acd0570569b3cc78334a9d2b0425b0830f272",
+    "response/build_output.txt": "f150bbb71cc525884c0004415a6ff3af13e3aa9b3a57ddd82d05458c3c4d0ea5",
+    "response/test_output.txt": "63c2baad081bdf6e153f19a4be75063c712ed74b431c0e54c221e100cd29b921",
+    "decision.tsv": "1734a09eb7dc5faaf3f0a17249f246a0809fa174e9189b3d8e665e0b05b7007f",
+    "label_to_class.tsv": "1734a09eb7dc5faaf3f0a17249f246a0809fa174e9189b3d8e665e0b05b7007f",
+    "DECISION.md": "f6e213bbdd7530fa8447bb91d531f114626513f867477e520bd67260c3c985e1"
+  },
+  "teams": {
+    "team_custom": "results/skills_custom/TIER1n2/final/TIER1n2_annotated.h5ad (cell_class, cell_type, cell_state)",
+    "team_fable5.1": "results/fable5.1_skill/TIER1_TIER2/objects/06_annotated.h5ad (cell_type_coarse, cell_type, cell_type_fine)"
+  },
+  "f1_vocab_sha256": "380208bde0697ac2fac60f15964d2a191a160e26f4fe6c1be62d09366d30a975",
+  "data_used": "none (label vocabularies and the teams' stated definitions only; no counts)"
+}

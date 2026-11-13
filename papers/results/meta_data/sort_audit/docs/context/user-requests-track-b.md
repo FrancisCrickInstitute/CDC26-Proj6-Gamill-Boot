@@ -18,3 +18,7 @@ Flag it in a clear place to the other agents in the other session if important a
 ## 2026-11-13T12:58Z (message 2371)
 
 Go go, interrupt and restart any stalled subagents
+
+## 2026-11-13T13:09Z (message 2508)
+
+Okay, as soon as the results start coming in, get to work on the analysis report with the figures, graphs and tables.

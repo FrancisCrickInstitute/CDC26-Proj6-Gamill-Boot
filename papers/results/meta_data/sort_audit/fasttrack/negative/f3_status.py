@@ -152,6 +152,8 @@ def main() -> None:
     ap.add_argument("--panel-map", default=None, help="JSON {broad_class: evidence column}; default: resolve")
     ap.add_argument("--doublet-col", default="doublet_score")
     ap.add_argument("--outdir", required=True)
+    ap.add_argument("--primary-only", action="store_true",
+                    help="only the primary configuration: quantiles 5/95; GSE263468 internal reference; GSE327289 pool")
     a = ap.parse_args()
     t0 = time.time()
     os.makedirs(a.outdir, exist_ok=True)
@@ -210,7 +212,8 @@ def main() -> None:
     jobs = []  # (study, target, reference, labellings)
     if present263:
         jobs.append(("GSE263468", fio.TARGET["GSE263468"], "internal_GSE263468", present263))
-        jobs.append(("GSE263468", fio.TARGET["GSE263468"], "pool_unsorted_studies", present263))
+        if not a.primary_only:
+            jobs.append(("GSE263468", fio.TARGET["GSE263468"], "pool_unsorted_studies", present263))
     present327 = [x for x in fio.present_labellings(df, cats, "GSE327289") if not fio.is_composite(x)] \
         if (study == "GSE327289").any() else []
     if present327:
@@ -231,6 +234,8 @@ def main() -> None:
         dsub = pd.Categorical(donor[sub])
         dcode, nd = dsub.codes.astype(np.int64), len(dsub.categories)
         for qname, (qlo, qhi) in QUANTILE_SETS.items():
+            if a.primary_only and qname != "q05_95":
+                continue
             thr = ref_thresholds(ev, refs[refname], chem, fam, target, qlo, qhi,
                                  f"{refname}|{stdy}|{tname}", ref_rows)
             evs = {k: v[sub] for k, v in ev.items()}

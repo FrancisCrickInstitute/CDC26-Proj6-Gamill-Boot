@@ -32,7 +32,7 @@ Cohen's kappa on the same cells, jackknife interval:
 | Azimuth | 0.994 [0.992, 0.996] | 0.965 [0.958, 0.972] | 0.984 [0.977, 0.991] | 0.945 [0.925, 0.967] | none | none |
 | F2 MapMyCells | 0.939 [0.922, 0.957] | none | none | none | none | none |
 
-On **all deposited cells**, a cell either side did not place in a shared class counts against the pair. The pooled Jaccard then falls to 0.75–0.94 for the teams on the Tier 1 cortical studies, mostly through cells their QC removed. It falls to 0.40–0.47 on GSE284141, where half the deposit is not in the authors' own object, and to 0.80 for Azimuth on GSE263468, through its unplaced cells (section 4). The best available label has the widest coverage: 0.990 [0.988, 0.993] on all of GSE263468, 0.952 [0.946, 0.958] on GSE243292. Full tables, with Wilson intervals and AMI and ARI: `report_auto.md` sections 2 and 7, `summary_metrics.tsv`.
+On **all deposited cells**, a cell either side did not place in a shared class counts against the pair. The pooled Jaccard then falls to 0.86–0.94 for the teams on GSE263468 and GSE243292, mostly through cells their QC removed, and to 0.62–0.82 on GSE303823. It falls to 0.40–0.47 on GSE284141, where half the deposit is not in the authors' own object, and to 0.80 for Azimuth on GSE263468, through its unplaced cells (section 4). The best available label has the widest coverage: 0.990 [0.988, 0.993] on all of GSE263468, 0.952 [0.946, 0.958] on GSE243292. Full tables, with Wilson intervals and AMI and ARI: `report_auto.md` sections 2 and 7, `summary_metrics.tsv`.
 
 What the numbers mean:
 
@@ -48,7 +48,7 @@ The intervals in section 1 share cells and donors, so labellings are compared pa
 - **Curated beats per-cell MapMyCells everywhere it can be tested**: custom curated − custom MapMyCells +0.045 [0.032, 0.058] on GSE263468 and +0.072 [0.056, 0.088] on GSE243292.
 - **Our blind Azimuth is slightly behind the curated teams on cortex.** On GSE263468, custom − Azimuth is +0.0023 [0.0015, 0.0031] and fable5.1 − Azimuth +0.0027 [0.0018, 0.0035]. On GSE243292, custom − Azimuth is +0.030 [0.022, 0.038] and fable5.1 − Azimuth +0.022 [0.014, 0.031]. Azimuth beats the per-cell MapMyCells on both: custom MapMyCells − Azimuth is −0.029 [−0.037, −0.020] and −0.045 [−0.060, −0.030].
 - **F2's blind MapMyCells equals the custom team's MapMyCells** (+0.003 [0.002, 0.004] in the custom team's favour on GSE263468). It is behind the curated teams by about 0.05.
-- **Answer to the question**: on cortical tissue our blind labelling agrees with the authors slightly less well than the teams' curated labels, by 0.2 to 3 points of Jaccard on the cells both place, and as well as or better than the teams' own per-cell labels. On all cells it is behind, because of its unplaced cells. On GSE303823, which contains striatum, it is the labelling that agrees best with the authors on inhibitory neurons (section 3).
+- **Answer to the question**: on cortical tissue our blind labelling agrees with the authors slightly less well than the teams' curated labels, by 0.2 to 3 points of Jaccard on the cells both place, and as well as or better than the teams' own per-cell labels. On all cells it is behind, because of its unplaced cells. On GSE303823, which contains striatum, it is the labelling that agrees best with the authors on inhibitory neurons: J 0.973 [0.955, 0.984] over a union of 18,250 cells. Compare custom curated 0.951 [0.880, 0.981], which excludes the 11,575 cells it left outside its vocabulary (union 7,491), clawbio 0.968 on 8 donors, fable5.1 0.56 and custom MapMyCells 0.62 (section 3).
 
 ## 3. Where the labels and the authors' disagree most, and where those cells went
 
@@ -66,7 +66,7 @@ Per class, both-labelled denominator. Full list with verdicts and intervals: `re
    - fable5.1 splits them 48% other myeloid and 47% microglia.
    - SEA-AD's "Microglia-PVM" subclass lumps the two, so this is a limit of the vocabulary, not a labelling error. It is reported separately for that reason: 7,063 cells (custom MapMyCells) and 3,371 (fable5.1) are counted as disagreement and can be read either way.
 3. **GSE263468: the vascular classes are discordant for every labelling, on very few author cells.**
-   - The authors label 28 endothelial, 133 pericyte and 22 VLMC nuclei; J is 0.06–0.32 against every source.
+   - The authors label 28 endothelial, 133 pericyte and 22 VLMC nuclei. J is 0.06–0.46 for mural, 0.08–0.41 for endothelial and 0.08–0.57 for fibroblast across the sources: discordant for every labelling, except fable5.1's fibroblast (inconclusive) and the fibroblast values suppressed for custom curated and Azimuth.
    - The per-cell MapMyCells labels call several hundred of the authors' excitatory neurons vascular: custom MapMyCells 304 mural, 171 endothelial, 166 fibroblast; F2 429, 213, 155.
    - Read with care. These calls on neuronal nuclei are more likely an artefact of this deposit's gene gaps and shallow Drop-seq libraries than vascular cells. F3's negative test should not count them as contamination without marker support.
 4. **GSE284141**: the authors' fibroblasts go to mural under custom curated (59%, J 0.007) and fable5.1 (26%). 10–12% of the authors' excitatory neurons are oligodendrocytes for fable5.1 and clawbio.
@@ -85,7 +85,7 @@ Per class, both-labelled denominator. Full list with verdicts and intervals: `re
 | GSE327289 | C4 | C4 D1 (Mye) | C5 | C5 | | |
 | GSE138852 | C3 I1 | C2 I2 | C2 I2 | C2 I2 | | |
 
-A class one side never uses in that study is not compared. That is 2–8 classes per pair: for example, GSE243292's authors use seven classes, GSE138852's authors have no neuron classes (their "neuron" names neither type), and GSE327289's authors label only vascular and immune cells. Classes whose union is under 30 cells are suppressed: GSE263468's endothelial for custom curated and Azimuth, and GSE138852's ependymal.
+A class one side never uses in that study is not compared. That is 1–8 classes per pair: for example, GSE243292's authors use seven classes, GSE138852's authors have no neuron classes (their "neuron" names neither type), and GSE327289's authors label only vascular and immune cells. Classes whose union is under 30 cells are suppressed: GSE263468's fibroblast for custom curated and Azimuth (unions of 23 and 16 cells), and GSE138852's endothelial for every team (24–27).
 
 ## 4. Sensitivity analysis fixed in advance: Azimuth's unplaced cells
 
@@ -130,7 +130,7 @@ From the mapping (`teams_agree`; four team labellings, custom counted twice), th
 | GSE138852 | 88.3% | 10.0% | 0.7% | 1.0% |
 | GSE287652 | 77.9% | 12.6% | 8.0% | 1.4% |
 
-Pairwise, the three curated teams agree at pooled J 0.98–0.999 on the Tier 1 cortical studies. Agreement with the custom per-cell MapMyCells is lower (0.86–0.96), and agreement is lowest on GSE327289 (0.71–0.87), where the vascular and immune subclasses are split differently (`report_auto.md` section 8).
+Pairwise, the three curated teams agree at pooled J 0.98–0.999 on the Tier 1 cortical studies. Agreement with the custom per-cell MapMyCells is lower (0.79–0.98), and agreement is lowest on GSE327289 (0.71–0.87), where the vascular and immune subclasses are split differently (`report_auto.md` section 8).
 
 ## 7. Methods, and what departs from the brief
 
@@ -160,7 +160,23 @@ Pairwise, the three curated teams agree at pooled J 0.98–0.999 on the Tier 1 c
 - No bootstrap cross-check and no permutation chance floor (both in the skill's design, not asked here).
 - The dry run on F1's draft table (job 63971658) failed at once (`/usr/bin/time` absent in the container) and was superseded by the real run.
 
-## Files (NEMO `results/sort_audit/fasttrack/concordance/`)
+## Files (NEMO `results/sort_audit/fasttrack/concordance/`; the tidy tables also beside this file)
+
+**Tidy, plot-ready tables** (one row per study × subset × labelling × class or metric; `labelling_kind` is `team`, `ours` or `best_available`; written by `f4_tidy.py` from the run's tables, nothing recomputed):
+
+| File | One row per |
+|---|---|
+| `cell_mapping_summary.tsv` | study × labelling × relation × reason: cells and share of the study |
+| `transitions_author_label.tsv` | study × authors' label × labelling × level (`fine`, `coarse`, `class`, `relation`) × that labelling's value: cells, share of the authors' label |
+| `transitions_labelling_to_author.tsv` | the reverse: study × labelling × its label (or class) × authors' label (or class) |
+| `per_class_jaccard_vs_authors.tsv` | study × subset × labelling × denominator × class: counts, J, Wilson and jackknife intervals (also Clopper-Pearson, donor-unit, leave-one-out range), verdicts |
+| `summary_metrics_vs_authors.tsv` | study × subset × labelling × denominator × metric (agreement, pooled J, mean and cell-weighted J, kappa, ARI, AMI): estimate, jackknife and Wilson intervals |
+| `summary_metrics_between_labellings.tsv` | the same for the teams against each other and ours against the teams |
+| `contrasts_vs_authors.tsv` | paired differences between labellings in agreement with the authors |
+| `cell_accounting_vs_authors.tsv` | study × subset × labelling × status: cells (the statuses sum to the deposit) |
+| `sensitivity_azimuth_unplaced_kept_summary.tsv` | the Azimuth sensitivity analysis |
+
+**Everything else:**
 
 | File | What |
 |---|---|

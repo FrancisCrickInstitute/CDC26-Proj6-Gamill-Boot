@@ -92,6 +92,19 @@ def main():
             mine = au[key]
             add("F1", "authors", r["column"], r["value"], r["broad_class"], mine["broad_class"], mine, r["n_cells"], mine["basis"])
 
+    tl_path = HERE / "team_labels" / "label_to_class.tsv"
+    if tl_path.exists():
+        tl = {(r["classifier"], r["level"], r["label"]): r for r in read_tsv(tl_path)}
+        cols = {("custom", "cell_class"): ("team_custom", "level_1"), ("custom", "cell_type"): ("team_custom", "level_2"),
+                ("custom", "cell_state"): ("team_custom", "level_3"), ("fable", "cell_type_coarse"): ("team_fable5.1", "level_1"),
+                ("fable", "cell_type"): ("team_fable5.1", "level_2"), ("fable", "cell_type_fine"): ("team_fable5.1", "level_3")}
+        for r in read_tsv(F1):
+            k = cols.get((r["source"], r["column"]))
+            if not k:
+                continue
+            mine = tl[(k[0], k[1], r["value"])]
+            add("F1", k[0], r["column"], r["value"], r["broad_class"], mine["broad_class"], mine, r["n_cells"], mine["basis"])
+
     for r in read_tsv(F2):
         val = r["value"]
         mine = class_of(sup_path[val], se_lookup)

@@ -110,6 +110,7 @@ def main():
             an[k] = cfg["analyses"][an[k]][k]
     os.makedirs(args.outdir, exist_ok=True)
     rng = np.random.default_rng(cfg["seed"])
+    rng_null = np.random.default_rng(cfg["seed"] + 1)  # own stream: leaves the main results' draws unchanged
     T = cfg["T"]
     out = args.outdir
 
@@ -410,7 +411,7 @@ def main():
     cdict = {(r.source, r.group): r.ceiling for r in ceil_s.itertuples()}
 
     # ---------------- the comparisons -----------------
-    match_rows, donor_rows, differ_rows, jk_rows = [], [], [], []
+    match_rows, donor_rows, differ_rows, jk_rows, flagnull_rows = [], [], [], [], []
     for comp in an["comparisons"]:
         A, B = sources[comp["A"]], sources[comp["B"]]
         excl = [A.study, B.study]
@@ -599,6 +600,32 @@ def main():
                 continue
             rmax = np.max(np.array(rng_vals), axis=0)
             flag = (np.abs(lfc) >= cfg["differ_min_abs_lfc"]) & (np.abs(lfc) > rmax)
+            # [added after the first real run] the same flag rule between two random halves of one side's
+            # donors: how many genes the rule flags when no sort and no study separates the two profiles
+            nf = {"comparison": comp["name"], "group": g, "n_flagged_A_vs_B": int(flag.sum())}
+            for side, S in (("A", A), ("B", B)):
+                k = S.groups.index(g)
+                D = len(S.donors)
+                vals = []
+                for _ in range(5):
+                    perm = rng_null.permutation(D)
+                    h1 = np.zeros(D, dtype=bool)
+                    h1[perm[: D // 2]] = True
+                    x1 = fc.logx(fc.scale(S.cU0[h1].sum(axis=0)[[k]], T))[0]
+                    x2 = fc.logx(fc.scale(S.cU0[~h1].sum(axis=0)[[k]], T))[0]
+                    lh = x1 - x2
+                    vals.append(int(((np.abs(lh) >= cfg["differ_min_abs_lfc"]) & (np.abs(lh) > rmax)).sum()))
+                nf[f"n_flagged_halves_{side}_median"] = float(np.median(vals))
+                nf[f"n_cells_{side}"] = int(S.ncells[:, k].sum())
+            flagnull_rows.append(nf)
+            # [added after the first real run] for a sorted side compared with another study: the same
+            # difference between the sorted study's own unsorted fraction and that study
+            sib = next((r for r in refs if r.study == A.study and r.name != B.name), None) \
+                if (A.role == "sorted" and B.study != A.study) else None
+            lfc_sib = None
+            if sib is not None and sib.ok.get(g):
+                s0 = fc.logx(fc.scale(sib.cU0.sum(axis=0)[[sib.groups.index(g)]], T))[0]
+                lfc_sib = s0 - b
             # neuronal ambient: genes far higher in pooled neurons than in this subtype (unsorted refs)
             amb = []
             for P in refs:
@@ -627,6 +654,10 @@ def main():
                 cats = []
                 if is_gate[gj]:
                     cats.append("gate_marker")
+                shared = bool(lfc_sib is not None and np.sign(lfc_sib[j]) == np.sign(lfc[j])
+                              and abs(lfc_sib[j]) >= cfg["differ_min_abs_lfc"])
+                if shared:
+                    cats.append(f"study_difference(also {sib.name} vs B)")
                 if is_sex[gj]:
                     cats.append("sex_linked")
                 if is_mito[gj] or is_ribo[gj]:
@@ -647,13 +678,17 @@ def main():
                                     "categories": ";".join(cats), "primary_category": cats[0],
                                     "in_similarity_universe": bool(gj in set(U)),
                                     "donor_sign_agreement": float(cons[0][j]) if cons else np.nan,
-                                    "n_paired_donors": cons[1] if cons else np.nan})
+                                    "n_paired_donors": cons[1] if cons else np.nan,
+                                    "log2fc_unsorted_sibling_vs_B": float(lfc_sib[j]) if lfc_sib is not None else np.nan,
+                                    "raw_counts_A": int(A.cU0[:, A.groups.index(g), j].sum()),
+                                    "raw_counts_B": int(B.cU0[:, B.groups.index(g), j].sum())})
 
     pd.DataFrame(long_rows).to_csv(f"{out}/similarity_long.tsv.gz", sep="\t", index=False, compression="gzip")
     pd.DataFrame(match_rows).to_csv(f"{out}/matches.tsv", sep="\t", index=False)
     pd.DataFrame(donor_rows).to_csv(f"{out}/donor_level.tsv", sep="\t", index=False)
     dif = pd.DataFrame(differ_rows)
     dif.to_csv(f"{out}/genes_differ.tsv", sep="\t", index=False)
+    pd.DataFrame(flagnull_rows).to_csv(f"{out}/genes_differ_flag_null.tsv", sep="\t", index=False)
     if len(dif):
         summ = dif.groupby(["comparison", "group", "primary_category", "direction"]).size().rename("n_genes").reset_index()
         summ.to_csv(f"{out}/genes_differ_by_cause.tsv", sep="\t", index=False)
