@@ -363,6 +363,11 @@ def _move(workspace: Path, session_id: str, run_dir: Path) -> bool:
     if log is not None:
         (workspace / "logs").mkdir(exist_ok=True)
         shutil.copyfile(log, workspace / "logs" / f"{session_id}.jsonl")
+        subagents = sorted((log.parent / session_id / "subagents").glob("*.jsonl"))
+        if subagents:
+            (workspace / "logs" / "subagents").mkdir(exist_ok=True)
+        for transcript in subagents:
+            shutil.copyfile(transcript, workspace / "logs" / "subagents" / transcript.name)
     shutil.move(workspace, run_dir)
     # The job, case and variant directories above it are left empty once the last trial has moved out.
     for parent in workspace.parents:

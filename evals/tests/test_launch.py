@@ -826,3 +826,12 @@ def test_a_job_directory_outside_the_suite_is_hidden_from_the_agent(tmp_path, st
     job = (out / JOB).resolve()
     assert f"Read(/{job}/**)" in settings["permissions"]["deny"]
     assert str(job) in settings["sandbox"]["filesystem"]["denyRead"]
+
+
+def test_subagent_transcripts_are_kept_with_the_trial(tmp_path, stubs):
+    stubs.configure(stubs.claude, mode="subagent", seconds=0.5)
+    out = tmp_path / "out"
+
+    assert run(agent_suite(tmp_path, agent()), out) == 0
+    logs = trial_dir(out, "c1", "baseline", 1) / "run" / "logs"
+    assert (logs / "subagents" / "agent-1.jsonl").is_file()

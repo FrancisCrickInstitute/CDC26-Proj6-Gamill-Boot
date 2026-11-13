@@ -3,6 +3,8 @@ from pathlib import Path
 
 import pytest
 
+from cdc_eval.judge import evidence_packet
+from cdc_eval.model import Evidence, ToolCall
 from tests.suite_fixtures import (
     INSPECT,
     add_case,
@@ -217,3 +219,57 @@ def test_unreadable_run_file_marks_the_trial_error_and_leaves_the_job_complete(t
     assert status == 1
     assert read_json(trial / "trial.json")["status"] == "error"
     assert (trial.parents[2] / "summary.csv").is_file()
+
+
+def subagent(entry: dict, agent_id: str = "abc") -> dict:
+    return {**entry, "isSidechain": True, "agentId": agent_id}
+
+
+SUBAGENT_SESSION = [
+    subagent(prompt_entry("2026-11-12T10:00:30.000Z", "Find the data files.")),
+    subagent(tool_use_entry("2026-11-12T10:00:31.000Z", "s1", "find /data -maxdepth 1", "sm1")),
+    subagent(tool_result_entry("2026-11-12T10:00:32.000Z", "s1")),
+]
+
+
+def test_subagent_transcripts_beside_a_run_are_read_and_their_calls_tagged(tmp_path, no_subprocess):
+    run_dir = finished_run(tmp_path)
+    write_log(run_dir / "logs" / "subagents" / "agent-abc.jsonl", SUBAGENT_SESSION)
+
+    status, trial = grade(tmp_path, {"type": "session_log", "path": str(run_dir)})
+
+    assert status == 0
+    seen = seen_by_grader(trial)
+    # The subagent's prompt was written by the main agent, not typed by the user.
+    assert seen["prompts"] == ["Count the cells."]
+    assert [(c["input"]["command"], c["agent"]) for c in seen["tool_calls"]] == [
+        ("ls /data", ""),
+        ("wc -l /data/obs.csv", ""),
+        ("cat out.csv", ""),
+        ("find /data -maxdepth 1", "abc"),
+    ]
+    assert [c["index"] for c in seen["tool_calls"]] == [0, 1, 2, 3]
+    assert seen["tokens"] == {"claude-x": {"input_tokens": 27, "output_tokens": 13}}
+
+
+def test_subagent_transcripts_beside_one_transcript_file_are_read(tmp_path, no_subprocess):
+    log = write_log(tmp_path / "stored" / "session.jsonl", SESSION)
+    write_log(tmp_path / "stored" / "session" / "subagents" / "agent-abc.jsonl", SUBAGENT_SESSION)
+
+    status, trial = grade(tmp_path, {"type": "session_log", "path": str(log)})
+
+    assert status == 0
+    assert [c["agent"] for c in seen_by_grader(trial)["tool_calls"]] == ["", "", "", "abc"]
+
+
+def test_judge_sees_which_calls_a_subagent_made():
+    calls = (
+        ToolCall(index=0, time=None, tool="Bash", input={"command": "ls"}),
+        ToolCall(index=1, time=None, tool="Bash", input={"command": "find /data"}, agent="abc"),
+    )
+    packet = evidence_packet(Evidence(source_type="session_log", path=None, tool_calls=calls))
+
+    [main_line] = [line for line in packet.splitlines() if line.startswith("- call 0")]
+    [sub_line] = [line for line in packet.splitlines() if line.startswith("- call 1")]
+    assert "subagent" not in main_line
+    assert "subagent abc" in sub_line

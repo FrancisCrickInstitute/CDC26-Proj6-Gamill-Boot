@@ -119,6 +119,8 @@ class ToolCall:
     guard_decision: str | None = None
     guard_reason: str = ""
     refused: bool = False
+    # The subagent that made the call; empty for the main session.
+    agent: str = ""
 
 
 @dataclass(frozen=True)

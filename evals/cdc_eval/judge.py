@@ -76,7 +76,8 @@ def _clip(text: str, limit: int) -> str:
 
 
 def _call_line(call: ToolCall, limit: int) -> str:
-    flags = [name for name, on in (("error", call.error), ("refused", call.refused)) if on]
+    flags = [f"subagent {call.agent}"] if call.agent else []
+    flags += [name for name, on in (("error", call.error), ("refused", call.refused)) if on]
     if call.guard_decision:
         flags.append(f"guard {call.guard_decision}: {call.guard_reason}".rstrip(": "))
     text = _clip(json.dumps(call.input, ensure_ascii=False), limit)

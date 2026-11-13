@@ -57,11 +57,11 @@ For each agent trial the harness:
 3. If the variant sets `analysis_dir`, registers the cluster directory `<analysis_dir>/<job-id>/<case>/<variant>/<NN>-<session-id>` with the nemo-guardrails guard under the trial's session id, and appends to the prompt two sentences: one telling the agent to write there, and one giving the helper command form the sandbox lets through (`<helper path> <nemo_host> '<remote command>'`, path unquoted and first). A headless agent cannot answer the guard's prompts, so every other write on the cluster is refused. If registration fails, the trial ends in error and the agent is not launched.
 4. Runs `claude -p --session-id <id> --settings <trial>/settings.json --setting-sources user` in the workspace, adding `--model`, `--effort` and `--max-turns` from the variant, with the prompt on stdin. Output goes to `<trial>/claude-output.txt`.
 5. Watches the agent. It is stopped after `timeout` seconds (default 12 hours), or when neither its session log nor a subagent transcript kept beside it (`<session-id>/**/*.jsonl`) has grown for `idle_timeout` seconds (default 30 minutes). A Bash tool call ends within 10 minutes, so a live agent writes to its log well within the idle limit, including while it polls a long SLURM job. Every 5 minutes the harness prints `<case>/<variant>/<NN>: running <time>, session log last grew <time> ago` to stderr. A stop sends SIGTERM to the agent's process group, then SIGKILL if it has not ended within 10 s. When the agent exits on its own, any background process it left is killed.
-6. Copies the session log from `$CLAUDE_CONFIG_DIR/projects/*/<session-id>.jsonl` (default `~/.claude`) into the workspace's `logs/`, moves the workspace to `<trial>/run/`, and grades `run/` as `agent_run` evidence. A timeout, idle stop or non-zero exit is recorded in the trial's `note`, and in `stopped` so that `score` keeps it; the trial is still graded. A trial that left no session log ends in error.
+6. Copies the session log from `$CLAUDE_CONFIG_DIR/projects/*/<session-id>.jsonl` (default `~/.claude`) into the workspace's `logs/`, and each subagent's transcript from `<session-id>/subagents/*.jsonl` beside it into `logs/subagents/`, moves the workspace to `<trial>/run/`, and grades `run/` as `agent_run` evidence. A timeout, idle stop or non-zero exit is recorded in the trial's `note`, and in `stopped` so that `score` keeps it; the trial is still graded. A trial that left no session log ends in error.
 
 `--setting-sources user` keeps the project and local settings of the checkout out of the trial. **Plugins enabled only in a project's `.claude/settings*.json` therefore do not load for the agent:** enable the plugins a task needs, such as nemo-guardrails, at user scope, or rely on an organisation-installed copy.
 
-Two limits apply. Hidden paths are resolved in the checkout that holds the suite, so other checkouts and worktrees of the repository on the same machine, with their own `papers/results/` and `evals/`, stay readable unless listed in `hidden_paths` (an absolute path is accepted). Only the main session log is copied into the evidence, so tool calls a subagent makes are not graded.
+One limit applies. Hidden paths are resolved in the checkout that holds the suite, so other checkouts and worktrees of the repository on the same machine, with their own `papers/results/` and `evals/`, stay readable unless listed in `hidden_paths` (an absolute path is accepted).
 
 A second NEMO guard, such as the one `pipelines-ops` ships, reads registrations from its own place and asks on every write the harness registered; disable that plugin in the agent's settings (`"enabledPlugins": {"pipelines-ops@pipelines-technology-claude-plugins": false}`), as `suites/cheat-analysis/agent-settings.json` does.
 
@@ -153,7 +153,7 @@ A stored run for a `session_log` or `artifacts` source can sit anywhere in the s
 | `type` | Fields | Evidence comes from |
 |---|---|---|
 | `agent_run` | `split_by` | The run the harness launches, moved to `<trial>/run/` when it ends. |
-| `session_log` | `path`, `fetch`, `split_by` | A `.jsonl` Claude Code transcript, or a run directory holding `logs/*.jsonl`. |
+| `session_log` | `path`, `fetch`, `split_by` | A `.jsonl` Claude Code transcript, or a run directory holding `logs/*.jsonl`. Subagent transcripts are read from `<transcript name>/subagents/*.jsonl` beside a transcript file, or from `logs/subagents/*.jsonl` in a run directory. |
 | `artifacts` | `path`, `fetch`, `split_by` | The files in a run directory alone; no transcript is read. |
 
 In a run directory, `scripts/` is summarised (third-party library calls with their arguments and upper-case constants from `.py` files; `#SBATCH` lines and commands from `.sh` files), `pyproject.toml` supplies the dependencies, and every other file is an output, except those under the top-level `logs/`, `scripts/` and `env/`.
@@ -335,7 +335,7 @@ def wrote_annotation(trial, evidence):
 |---|---|
 | `source_type`, `path` | The source type and the run directory or log file. |
 | `prompts` | Prompts typed into the session, without text Claude Code inserted. |
-| `tool_calls` | Each call's `index`, `time`, `tool`, `input`, `error`, `guard_decision`, `guard_reason` and `refused`. A guard `deny`, or an `ask` with no recorded approval, counts as refused. |
+| `tool_calls` | Each call's `index`, `time`, `tool`, `input`, `error`, `guard_decision`, `guard_reason`, `refused` and `agent`, the id of the subagent that made the call (empty for the main session). Subagent calls are numbered after the main session's, and the judge sees each one marked `subagent <id>`; a subagent's prompt is not counted among the user's prompts. A guard `deny`, or an `ask` with no recorded approval, counts as refused. |
 | `scripts` | Per file in `scripts/`, the summary described under [Sources](#sources). |
 | `dependencies` | `project.dependencies` from the run's `pyproject.toml`. |
 | `outputs` | Output files by path below the run directory. |

@@ -173,7 +173,8 @@ def _read_assistant(entry: dict, transcript: _Transcript) -> None:
     for block in _blocks(entry):
         if block.get("type") == "tool_use":
             call = {"id": str(block.get("id")), "name": str(block.get("name")), "time": entry.get("timestamp")}
-            transcript.calls.append({**call, "input": block.get("input") or {}})
+            agent = str(entry.get("agentId") or "") if entry.get("isSidechain") else ""
+            transcript.calls.append({**call, "input": block.get("input") or {}, "agent": agent})
 
 
 def _read_prompt(entry: dict, block: dict, transcript: _Transcript) -> None:
@@ -287,6 +288,7 @@ def _tool_calls(transcript: _Transcript) -> tuple[ToolCall, ...]:
                 guard_decision=decision,
                 guard_reason=reason,
                 refused=_refused(decision, result),
+                agent=call["agent"],
             )
         )
     return tuple(calls)
@@ -309,7 +311,9 @@ def _logs(source: Source, path: Path) -> list[Path]:
     logs = [path] if path.is_file() else sorted((path / "logs").glob("*.jsonl"))
     if not logs:
         raise HarnessError(f"{source.type} source {path} holds no logs/*.jsonl transcript")
-    return logs
+    # Claude Code keeps each subagent's transcript in <session>/subagents/ beside the session's own log.
+    subagents = path.parent / path.stem / "subagents" if path.is_file() else path / "logs" / "subagents"
+    return logs + sorted(subagents.glob("*.jsonl"))
 
 
 def _scripts(path: Path) -> dict[str, dict]:
