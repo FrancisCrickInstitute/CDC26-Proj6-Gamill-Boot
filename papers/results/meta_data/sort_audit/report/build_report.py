@@ -317,13 +317,64 @@ def appendix() -> str:
                           "donors_with_events": "donors with any"}, ints=("n_events", "n_cells", "n_donors")),
                 "Source: F3 `tidy/gse327289_composition.tsv`. `off_target_secondary` counts microglia as on-target "
                 "(the meaningful set); `off_target` counts them off-target.")
-    # F8 (when it lands)
-    p = DATA / "f8/REPORT.md"
+    # F8: the label-free neighbourhood check (E1 to E3 in labels/, E4 = depth-capped embedding in labels_cap/)
+    p = DATA / "f8/chandelier_verdict.tsv"
     if p.exists():
-        for t in sorted((DATA / "f8").glob("*.tsv")):
-            d = read(t)
-            if len(d) <= 300:
-                section(f"F8: {t.stem}", md_table(d, list(d.columns)[:14]), f"Source: `{SOURCE_OF['f8']}{t.name}`.")
+        d = read(p)
+        d = d[d.labels == "cus"]
+        pc = DATA / "f8/chandelier_verdict_cap.tsv"
+        if pc.exists():
+            c = read(pc)
+            c = c[c.labels == "cus"].copy()
+            c["analysis"] = "E4_" + c.analysis.str.split("_").str[-1]
+            d = pd.concat([d, c])
+        section("F8: chandelier cells, every embedding and neighbourhood size (rule 35)",
+                md_table(d, ["analysis", "n_dominated", "n_depleted", "rc", "rc_lo", "rc_hi", "verdict",
+                             "cellavg_median_rc"],
+                         {"n_dominated": "Chandelier-dominated nhoods", "n_depleted": "depleted (spatial FDR < 0.1)",
+                          "rc": "relative capture", "rc_lo": "jackknife lo", "rc_hi": "jackknife hi",
+                          "cellavg_median_rc": "per-cell average"},
+                         ints=("n_dominated", "n_depleted"), nd=2),
+                "Source: F8 `labels/chandelier_verdict.tsv` (E1 own embedding, Harmony on donor; E2 the custom team's "
+                "embedding; E3 Harmony on unit) and `labels_cap/chandelier_verdict.tsv` (E4, counts capped at 1,000 per "
+                "nucleus, shown as E4_k100 and E4_k50). Relative capture against the median neighbourhood; neighbourhoods "
+                "named by the custom team's labels (identical with F2's). The jackknife intervals run too narrow "
+                "(F8 `labels/chandelier_summary_calibration.tsv`).")
+    for fname, tag in (("subclass_summary.tsv", "E1, own embedding"), ("subclass_summary_cap.tsv", "E4, counts capped")):
+        p = DATA / "f8" / fname
+        if p.exists():
+            d = read(p)
+            d = d[(d.analysis == "E1_k100") & (d.labels == "cus")]
+            section(f"F8: relative capture per subclass, {tag}, k = 100",
+                    md_table(d, ["subclass", "n_cells", "n_dominated", "n_depleted", "n_depleted_beyond", "rc", "rc_lo",
+                                 "rc_hi", "f5_rc", "f5_verdict"],
+                             {"n_cells": "nuclei", "n_dominated": "dominated nhoods", "n_depleted": "depleted",
+                              "n_depleted_beyond": "depleted beyond margin", "rc": "relative capture",
+                              "rc_lo": "jackknife lo", "rc_hi": "jackknife hi", "f5_rc": "F5 (labels)",
+                              "f5_verdict": "F5 verdict"},
+                             ints=("n_cells", "n_dominated", "n_depleted", "n_depleted_beyond"), nd=2),
+                    f"Source: F8 `{'labels_cap' if 'cap' in fname else 'labels'}/subclass_summary.tsv`, rows "
+                    "`E1_k100`, labels `cus`. Median neighbourhood among those the subclass dominates (at least 70% of "
+                    "cells), against the median neighbourhood overall.")
+    p = DATA / "f8/loss_groups_by_unit_depth.tsv"
+    if p.exists():
+        d = read(p)
+        ch = DATA / "f8/chandelier_by_unit_depth.tsv"
+        if ch.exists():
+            d = d.merge(read(ch)[["unit", "ch_lab_sorted", "ch_lab_unsorted", "log2_capture_ch_lab"]], on="unit",
+                        how="left")
+        d = d.assign(_k=pd.to_numeric(d.log2_depth_ratio)).sort_values("_k")
+        section("F8: library depth against capture, per paired unit",
+                md_table(d, ["unit", "log2_depth_ratio", "n_sorted", "n_unsorted", "log2_group_capture", "ch_lab_sorted",
+                             "ch_lab_unsorted", "log2_capture_ch_lab"],
+                         {"log2_depth_ratio": "log2 depth, unsorted / sorted", "n_sorted": "sorted neurons",
+                          "n_unsorted": "unsorted neurons", "log2_group_capture": "loss groups, log2 capture",
+                          "ch_lab_sorted": "chandelier sorted", "ch_lab_unsorted": "chandelier unsorted",
+                          "log2_capture_ch_lab": "chandelier, log2 capture"},
+                         ints=("n_sorted", "n_unsorted", "ch_lab_sorted", "ch_lab_unsorted"), nd=2),
+                "Source: F8 `labels/loss_groups_by_unit_depth.tsv` and `labels/chandelier_by_unit_depth.tsv` (post hoc, "
+                "RULES.md addendum 3). Spearman over the 26 units, from F8's log: loss groups −0.91 (p = 9e−11); "
+                "chandelier 0.13 (p = 0.54).")
 
     # provenance
     rows = []

@@ -1348,11 +1348,109 @@ Source: F3 `tidy/gse327289_composition.tsv`. `off_target_secondary` counts micro
 | cla_ct_pfc | off_target | 806 | 37,265 | 71 | 0.022 | 0.013 | 0.034 | 23 |
 | cla_ct_pfc | off_target_secondary | 669 | 37,265 | 71 | 0.018 | 0.010 | 0.030 | 23 |
 
-## A14. Provenance of this build
+## A14. F8: chandelier cells, every embedding and neighbourhood size (rule 35)
 
-- Built: 2026-11-13 13:51 UTC by `report/build_report.py`.
-- `REPORT.md` SHA-256: `0c144866e7193a81`.
-- Package commit: `e02b250 2026-11-13 13:49:17 +0000 sort-audit slide: excitatory range 0.98-1.13; caption names both bar types` on branch `sort-audit-package` of FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot (the clone that carries this package). The report folder may be newer than that commit.
+Source: F8 `labels/chandelier_verdict.tsv` (E1 own embedding, Harmony on donor; E2 the custom team's embedding; E3 Harmony on unit) and `labels_cap/chandelier_verdict.tsv` (E4, counts capped at 1,000 per nucleus, shown as E4_k100 and E4_k50). Relative capture against the median neighbourhood; neighbourhoods named by the custom team's labels (identical with F2's). The jackknife intervals run too narrow (F8 `labels/chandelier_summary_calibration.tsv`).
+
+| analysis | Chandelier-dominated nhoods | depleted (spatial FDR < 0.1) | relative capture | jackknife lo | jackknife hi | verdict | per-cell average |
+|---|---|---|---|---|---|---|---|
+| E1_k100 | 19 | 18 | 0.29 | 0.23 | 0.38 | agrees, beyond the margin | 0.38 |
+| E1_k50 | 34 | 30 | 0.39 | 0.29 | 0.52 | agrees in direction | 0.39 |
+| E2_k100 | 32 | 28 | 0.31 | 0.23 | 0.43 | agrees, beyond the margin | 0.39 |
+| E2_k50 | 37 | 17 | 0.27 | 0.18 | 0.42 | does not agree | 0.41 |
+| E3_k100 | 20 | 20 | 0.35 | 0.28 | 0.45 | agrees, beyond the margin | 0.38 |
+| E3_k50 | 30 | 27 | 0.29 | 0.21 | 0.41 | agrees, beyond the margin | 0.38 |
+| E4_k100 | 29 | 29 | 0.34 | 0.26 | 0.45 | agrees, beyond the margin | 0.38 |
+| E4_k50 | 37 | 31 | 0.47 | 0.35 | 0.64 | agrees in direction | 0.38 |
+
+## A15. F8: relative capture per subclass, E1, own embedding, k = 100
+
+Source: F8 `labels/subclass_summary.tsv`, rows `E1_k100`, labels `cus`. Median neighbourhood among those the subclass dominates (at least 70% of cells), against the median neighbourhood overall.
+
+| subclass | nuclei | dominated nhoods | depleted | depleted beyond margin | relative capture | jackknife lo | jackknife hi | F5 (labels) | F5 verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Chandelier | 1,224 | 19 | 18 | 18 | 0.29 | 0.23 | 0.38 | 0.34 | depleted |
+| L2/3 IT | 61,511 | 2,032 | 200 | 49 | 0.98 | 0.93 | 1.03 | 1 | captured |
+| L4 IT | 25,271 | 498 | 76 | 20 | 1.07 | 1.00 | 1.15 | 1.05 | captured |
+| L5 ET | 694 | 11 | 0 | 0 | 1.19 | 0.85 | 1.67 | 1.04 | captured |
+| L5 IT | 19,330 | 555 | 80 | 20 | 1.00 | 0.93 | 1.07 | 1.01 | captured |
+| L5/6 NP | 3,285 | 69 | 16 | 7 | 1.82 | 1.50 | 2.21 | 1.13 | captured |
+| L6 CT | 5,819 | 154 | 25 | 1 | 1.22 | 1.10 | 1.35 | 1.07 | captured |
+| L6 IT | 11,151 | 305 | 31 | 5 | 1.30 | 1.12 | 1.49 | 1.09 | captured |
+| L6 IT Car3 | 3,296 | 78 | 0 | 0 | 1.30 | 1.15 | 1.47 | 1.12 | captured |
+| L6b | 5,663 | 128 | 26 | 9 | 1.02 | 0.90 | 1.14 | 0.98 | captured |
+| Lamp5 | 5,175 | 148 | 47 | 18 | 1.08 | 0.94 | 1.23 | 0.91 | captured |
+| Lamp5 Lhx6 | 2,338 | 58 | 11 | 1 | 1.09 | 0.91 | 1.31 | 0.99 | captured |
+| Pax6 | 1,017 | 19 | 6 | 0 | 0.82 | 0.60 | 1.11 | 0.70 | captured |
+| Pvalb | 13,417 | 429 | 74 | 34 | 1.22 | 1.11 | 1.34 | 0.95 | captured |
+| Sncg | 1,977 | 50 | 15 | 8 | 0.99 | 0.80 | 1.22 | 0.68 | captured |
+| Sst | 8,137 | 271 | 94 | 46 | 0.79 | 0.64 | 0.99 | 0.75 | captured |
+| Sst Chodl | 257 | 5 | 2 | 1 | 0.78 | 0.57 | 1.06 |  | not assessable |
+| Vip | 10,018 | 338 | 98 | 39 | 1.00 | 0.86 | 1.17 | 0.71 | captured |
+
+## A16. F8: relative capture per subclass, E4, counts capped, k = 100
+
+Source: F8 `labels_cap/subclass_summary.tsv`, rows `E1_k100`, labels `cus`. Median neighbourhood among those the subclass dominates (at least 70% of cells), against the median neighbourhood overall.
+
+| subclass | nuclei | dominated nhoods | depleted | depleted beyond margin | relative capture | jackknife lo | jackknife hi | F5 (labels) | F5 verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| Chandelier | 1,224 | 29 | 29 | 27 | 0.34 | 0.26 | 0.45 | 0.34 | depleted |
+| L2/3 IT | 61,511 | 2,008 | 9 | 0 | 1.06 | 1.02 | 1.09 | 1 | captured |
+| L4 IT | 25,271 | 510 | 0 | 0 | 0.99 | 0.95 | 1.04 | 1.05 | captured |
+| L5 ET | 694 | 12 | 0 | 0 | 1.02 | 0.76 | 1.37 | 1.04 | captured |
+| L5 IT | 19,330 | 556 | 0 | 0 | 1.01 | 0.96 | 1.06 | 1.01 | captured |
+| L5/6 NP | 3,285 | 59 | 0 | 0 | 1.06 | 0.98 | 1.15 | 1.13 | captured |
+| L6 CT | 5,819 | 102 | 0 | 0 | 0.98 | 0.89 | 1.08 | 1.07 | captured |
+| L6 IT | 11,151 | 300 | 0 | 0 | 1.22 | 1.13 | 1.31 | 1.09 | captured |
+| L6 IT Car3 | 3,296 | 83 | 0 | 0 | 1.03 | 0.88 | 1.20 | 1.12 | captured |
+| L6b | 5,663 | 129 | 2 | 0 | 1.01 | 0.95 | 1.07 | 0.98 | captured |
+| Lamp5 | 5,175 | 117 | 8 | 0 | 0.96 | 0.87 | 1.06 | 0.91 | captured |
+| Lamp5 Lhx6 | 2,338 | 63 | 0 | 0 | 0.80 | 0.69 | 0.93 | 0.99 | captured |
+| Pax6 | 1,017 | 13 | 3 | 0 | 0.82 | 0.65 | 1.02 | 0.70 | captured |
+| Pvalb | 13,417 | 386 | 4 | 0 | 0.99 | 0.93 | 1.05 | 0.95 | captured |
+| Sncg | 1,977 | 49 | 4 | 0 | 0.78 | 0.61 | 0.99 | 0.68 | captured |
+| Sst | 8,137 | 246 | 71 | 0 | 0.75 | 0.64 | 0.87 | 0.75 | captured |
+| Sst Chodl | 257 | 1 | 0 | 0 | 1.13 | 0.79 | 1.61 |  | not assessable |
+| Vip | 10,018 | 296 | 35 | 0 | 0.85 | 0.75 | 0.96 | 0.71 | captured |
+
+## A17. F8: library depth against capture, per paired unit
+
+Source: F8 `labels/loss_groups_by_unit_depth.tsv` and `labels/chandelier_by_unit_depth.tsv` (post hoc, RULES.md addendum 3). Spearman over the 26 units, from F8's log: loss groups −0.91 (p = 9e−11); chandelier 0.13 (p = 0.54).
+
+| unit | log2 depth, unsorted / sorted | sorted neurons | unsorted neurons | loss groups, log2 capture | chandelier sorted | chandelier unsorted | chandelier, log2 capture |
+|---|---|---|---|---|---|---|---|
+| GSE263468_D145\|Primary visual cortex (BA17)\|10x_3p_v3 | -0.77 | 1,485 | 1,449 | 0.04 | 5 | 8 | -0.66 |
+| GSE263468_D44\|Precuneus (BA7)\|10x_3p_v3 | -0.60 | 4,972 | 3,972 | 0.52 | 32 | 19 | 0.41 |
+| GSE263468_D75\|Prefrontal cortex (BA9)\|10x_3p_v3 | -0.54 | 1,757 | 575 | 0.45 | 14 | 6 | -0.45 |
+| GSE263468_D140\|Precuneus (BA7)\|10x_3p_v3 | -0.28 | 4,962 | 1,806 | 0.11 | 5 | 12 | -2.64 |
+| GSE263468_D30\|Prefrontal cortex (BA9)\|10x_3p_v2 | -0.18 | 4,260 | 2,921 | 0.57 | 4 | 14 | -2.23 |
+| GSE263468_D146\|Precuneus (BA7)\|10x_3p_v3 | 0.07 | 4,295 | 1,736 | -0.23 | 8 | 12 | -1.86 |
+| GSE263468_D32\|Precuneus (BA7)\|10x_3p_v3 | 0.09 | 3,869 | 1,048 | -0.41 | 4 | 10 | -3.11 |
+| GSE263468_D145\|Precuneus (BA7)\|10x_3p_v3 | 0.14 | 4,799 | 1,411 | -0.52 | 26 | 22 | -1.53 |
+| GSE263468_D146\|Primary visual cortex (BA17)\|10x_3p_v3 | 0.14 | 3,167 | 1,906 | -0.33 | 3 | 12 | -2.57 |
+| GSE263468_D103\|Precuneus (BA7)\|10x_3p_v3 | 0.16 | 1,772 | 2,658 | 0.01 | 6 | 9 | 0.04 |
+| GSE263468_D60\|Prefrontal cortex (BA9)\|10x_3p_v2 | 0.19 | 862 | 499 | -0.33 | 3 | 9 | -2.23 |
+| GSE263468_D45\|Prefrontal cortex (BA9)\|10x_3p_v2 | 0.20 | 4,654 | 1,806 | -0.35 | 18 | 26 | -1.88 |
+| GSE263468_D76\|Primary visual cortex (BA17)\|10x_3p_v3 | 0.25 | 1,754 | 1,026 | -1.01 | 1 | 7 | -3.10 |
+| GSE263468_D35\|Prefrontal cortex (BA9)\|10x_3p_v3 | 0.31 | 6,555 | 3,622 | -1.15 | 15 | 43 | -2.34 |
+| GSE263468_D103\|Prefrontal cortex (BA9)\|10x_3p_v2 | 0.31 | 4,123 | 1,532 | -0.63 | 9 | 17 | -2.31 |
+| GSE263468_D49\|Prefrontal cortex (BA9)\|10x_3p_v2 | 0.37 | 8,022 | 2,618 | -1.27 | 37 | 40 | -1.73 |
+| GSE263468_D50\|Prefrontal cortex (BA9)\|10x_3p_v2 | 0.40 | 6,032 | 1,426 | -0.96 | 44 | 34 | -1.71 |
+| GSE263468_D50\|Primary visual cortex (BA17)\|10x_3p_v3 | 0.47 | 2,916 | 855 | -0.70 | 12 | 5 | -0.58 |
+| GSE263468_D19\|Prefrontal cortex (BA9)\|10x_3p_v3 | 0.59 | 6,133 | 2,824 | -0.81 | 60 | 34 | -0.31 |
+| GSE263468_D18\|Prefrontal cortex (BA9)\|10x_3p_v3 | 0.71 | 7,098 | 2,870 | -1.55 | 28 | 36 | -1.66 |
+| GSE263468_D114\|Prefrontal cortex (BA9)\|10x_3p_v3 | 0.72 | 8,532 | 5,453 | -1.34 | 48 | 101 | -1.71 |
+| GSE263468_D91\|Prefrontal cortex (BA9)\|10x_3p_v3 | 0.82 | 3,323 | 891 | -0.98 | 26 | 10 | -0.56 |
+| GSE263468_D124\|Prefrontal cortex (BA9)\|10x_3p_v3 | 0.85 | 11,286 | 5,101 | -1.96 | 87 | 57 | -0.54 |
+| GSE263468_D137\|Precuneus (BA7)\|10x_3p_v3 | 1.10 | 5,381 | 2,079 | -1.37 | 37 | 25 | -0.82 |
+| GSE263468_D137\|Prefrontal cortex (BA9)\|10x_3p_v3 | 1.48 | 5,021 | 1,859 | -1.34 | 17 | 30 | -2.23 |
+| GSE263468_D112\|Prefrontal cortex (BA9)\|10x_3p_v3 | 1.95 | 6,619 | 1,988 | -1.73 | 50 | 27 | -0.86 |
+
+## A18. Provenance of this build
+
+- Built: 2026-11-13 14:12 UTC by `report/build_report.py`.
+- `REPORT.md` SHA-256: `fb3a6c9295a8d3ef`.
+- Package commit: `9f2e4e3 2026-11-13 14:03:54 +0000 sort-audit: F8 label-free check agrees on chandelier loss; slide updated` on branch `sort-audit-package` of FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot (the clone that carries this package). The report folder may be newer than that commit.
 - NEMO job IDs: section 7.3 of the report. Analysis folders on NEMO: `/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/<folder>/`.
 
 **Data files read by the figures and this appendix**
@@ -1411,6 +1509,24 @@ Source: F3 `tidy/gse327289_composition.tsv`. `off_target_secondary` counts micro
 | `data/f6/rbfox3_vs_capture_by_subclass.tsv` | 1,821 | `8c7bf5a3d0e6b91e` | fasttrack/profiles/ (F6) |
 | `data/f6/similarity_matrix.tsv` | 2,785,259 | `d9b8e72b7b696f56` | fasttrack/profiles/ (F6) |
 | `data/f6/verdicts_by_subtype.tsv` | 103,504 | `78ba3972868d777e` | fasttrack/profiles/ (F6) |
+| `data/f8/REPORT.md` | 14,124 | `385bf9a1ad8b11bc` | fasttrack/neighbourhood/ (F8) |
+| `data/f8/RULES.md` | 20,936 | `2afb814c8da2b2f2` | fasttrack/neighbourhood/ (F8) |
+| `data/f8/agreement.tsv` | 430 | `17d8d35adc472173` | fasttrack/neighbourhood/ (F8) |
+| `data/f8/agreement_cap.tsv` | 171 | `c4401e85bfd5bd56` | fasttrack/neighbourhood/ (F8) |
+| `data/f8/chandelier_by_unit_depth.tsv` | 3,163 | `be20d491928bfe0a` | fasttrack/neighbourhood/ (F8) |
+| `data/f8/chandelier_summary_calibration.tsv` | 1,664 | `5460a5b1cab49195` | fasttrack/neighbourhood/ (F8) |
+| `data/f8/chandelier_verdict.tsv` | 2,271 | `8c8343868e7ec8ba` | fasttrack/neighbourhood/ (F8) |
+| `data/f8/chandelier_verdict_cap.tsv` | 842 | `fb275ad6d8a8f1d5` | fasttrack/neighbourhood/ (F8) |
+| `data/f8/describe_groups.tsv` | 9,471 | `c82ba84a01e8ceb2` | fasttrack/neighbourhood/ (F8) |
+| `data/f8/diagnostics.json` | 15,982 | `a32cd0d49717b5c0` | fasttrack/neighbourhood/ (F8) |
+| `data/f8/diagnostics_cap.json` | 6,060 | `3c8a5f1c7078cae6` | fasttrack/neighbourhood/ (F8) |
+| `data/f8/loss_groups.tsv` | 2,252 | `332128c76c0fd125` | fasttrack/neighbourhood/ (F8) |
+| `data/f8/loss_groups_by_unit_depth.tsv` | 2,812 | `ae6310cfab79ce64` | fasttrack/neighbourhood/ (F8) |
+| `data/f8/report_tables.md` | 34,237 | `8ddf392df26233a6` | fasttrack/neighbourhood/ (F8) |
+| `data/f8/shuffle_labels.tsv` | 2,455 | `9d07d96881819c57` | fasttrack/neighbourhood/ (F8) |
+| `data/f8/shuffle_labels_cap.tsv` | 868 | `0280d5bf6dd36acd` | fasttrack/neighbourhood/ (F8) |
+| `data/f8/subclass_summary.tsv` | 68,457 | `0e75f9dbdd6e13c4` | fasttrack/neighbourhood/ (F8) |
+| `data/f8/subclass_summary_cap.tsv` | 22,933 | `5254fc74eae57539` | fasttrack/neighbourhood/ (F8) |
 
 **Figures**
 
@@ -1429,4 +1545,5 @@ Source: F3 `tidy/gse327289_composition.tsv`. `off_target_secondary` counts micro
 | `figures/fig6b_rbfox3_vs_capture.png` | 145,598 | `b6f1df2eda82fba2` | `figures/scripts/fig6_marker.py` |
 | `figures/fig6c_rbfox3_sorted_vs_unsorted.png` | 124,457 | `47ed1a0191aab55a` | `figures/scripts/fig6_marker.py` |
 | `figures/fig7_profiles.png` | 152,804 | `bdf8e55c0e44ce69` | `figures/scripts/fig7_profiles.py` |
+| `figures/fig8_neighbourhood.png` | 314,728 | `4e84a9713b1ae4f6` | `figures/scripts/fig8_neighbourhood.py` |
 

@@ -150,6 +150,13 @@ Kept by the orchestrating agent. Times are given only where they were observed. 
 51. **F8 finished: the label-free check agrees.** Chandelier cells form their own region of a donor-corrected embedding of GSE263468's paired 10x neurons. That region is depleted in the sorted fraction under every embedding and both neighbourhood sizes: primary relative capture 0.29 (0.23 to 0.38), four other analyses 0.31 to 0.39, against F5's label-based 0.34. The shuffled-label control gives 0.90 to 1.12, though its intervals run narrow (8 of 30 shuffles excluded 1). The 257 apparent losses inside "captured" subclasses were a library-depth artefact: they track the depth ratio between the fractions (Spearman −0.91) and vanish when counts are capped at 1,000. With depth removed, Sst, Sncg, Pax6 and Vip sit at 0.75 to 0.85. Spec 7.11's condition is met, so chandelier cells may be called "missed by the sort". The neuron set and the naming of neighbourhoods still use labels.
 52. **Slide updated:** the title now reads "misses chandelier interneurons", card 3 cites the label-free 0.29, and the footer gives the label-free result instead of "pending". A fresh report agent (`ses_e2ac7b322ffeeWYY1as2VvxnRr`) was dispatched to write section 5.7 from F8 and then fold in F3's sensitivities. It is under rules that keep its conversation small: no opening the PDF or HTML, at most four images, `REPORT.md` read in parts.
 
+53. **The report now includes F8**: 75 pages, 14 figures, all embedded in both the HTML and the PDF.
+    - **Section 5.7** states that chandelier cells were missed by the sort: 0.29 (0.23 to 0.38) primary, 0.31 to 0.39 in four other analyses. The effect is given as "about 0.3 to 0.4 against a null of about 0.9 to 1.1", since F8's intervals run narrow.
+    - **The marker prediction** is credited to F6.
+    - **Figure 8** shows the chandelier forest plot, depth against capture, and capture per subclass with and without depth.
+    - **Two of F8's own results** are disclosed there: the custom team's embedding at k = 50 "does not agree" by F8's rule although its estimate is 0.27; and the depth-capped embedding puts Lamp5 Lhx6 at 0.80 against F5's 0.99.
+    - **Still pending:** F3's two sensitivity analyses. Job 63973544 was still running at 14:13 (33 minutes), and F3 is waiting on it.
+
 ## What the Azimuth run changes in the spec
 
 Applied in the second draft, together with the independent reviewer's findings.

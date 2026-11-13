@@ -67,6 +67,18 @@ if want f6; then  # F6 profiles and RBFOX3
 fi
 
 if want f8 && [ -d "$FT/neighbourhood" ]; then  # F8 label-free neighbourhood check
-  for f in "$FT/neighbourhood/"*.tsv "$FT/neighbourhood/REPORT.md"; do [ -e "$f" ] && cp -p "$f" "$D/f8/"; done
+  N="$FT/neighbourhood"
+  # E1 to E3 (labels/) keep their names; E4, the depth-capped embedding (labels_cap/, milo_cap/), gets _cap
+  for f in chandelier_verdict.tsv subclass_summary.tsv shuffle_labels.tsv agreement.tsv loss_groups.tsv \
+           chandelier_summary_calibration.tsv chandelier_by_unit_depth.tsv loss_groups_by_unit_depth.tsv \
+           describe_groups.tsv; do
+    copy "$N/labels/$f" "$D/f8"
+  done
+  for f in chandelier_verdict subclass_summary shuffle_labels agreement; do
+    [ -e "$N/labels_cap/$f.tsv" ] && cp -p "$N/labels_cap/$f.tsv" "$D/f8/${f}_cap.tsv"
+  done
+  copy "$N/milo/diagnostics.json" "$D/f8"
+  [ -e "$N/milo_cap/diagnostics.json" ] && cp -p "$N/milo_cap/diagnostics.json" "$D/f8/diagnostics_cap.json"
+  for f in REPORT.md RULES.md report_tables.md; do copy "$N/$f" "$D/f8"; done
 fi
 echo "collected ($WANT) into $D"

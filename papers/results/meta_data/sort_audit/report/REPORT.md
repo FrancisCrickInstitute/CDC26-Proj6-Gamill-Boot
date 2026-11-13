@@ -13,14 +13,14 @@ For Mrinal Joshi (Crick Data Challenge 2026, Project 6). Written by the report a
 | F5 positive sort test | `fasttrack/positive/` | Done; positive control rechecked on A13's class tables | 5 |
 | F6 expression profiles and RBFOX3 | `fasttrack/profiles/` | Done | 5 |
 | F7 per-cell marker evidence | `fasttrack/evidence/` | Done | 4, 6 |
-| F8 label-free neighbourhood check | `fasttrack/neighbourhood/` | **Running** | 5.7 (pending) |
+| F8 label-free neighbourhood check | `fasttrack/neighbourhood/` | Done (four embeddings, one added post hoc to remove library depth) | 1, 5.7, 6 |
 | A13 label-to-class tables | `decisions/label_to_class/`, `decisions/author_labels/`, `decisions/training_data/` | Done (status "proposed", three points decided by Mrinal); used by F3, F4, F5 (control) and F6 | 2.4, 3, 4, 5 |
 
 Every number below names the file it comes from. "Interval" means a 95% interval unless stated otherwise.
 
 ## 1. Summary
 
-GSE263468 is the study with both NeuN-sorted and unsorted nuclei from the same donors, so it carries both sort tests. Four headline numbers: **0.995**, **0.7% to 0.8%**, **0.34**, **5.5-fold**.
+GSE263468 is the study with both NeuN-sorted and unsorted nuclei from the same donors, so it carries both sort tests. Four headline numbers: **0.995**, **0.7% to 0.8%**, **0.34** (confirmed without labels at 0.29), **5.5-fold**.
 
 **The cell-by-cell mapping** (F4, on A13's class tables). **The teams' labels match the papers.** On the nuclei both sides place in one of twelve broad classes, all three teams' curated labels agree with GSE263468's authors at a pooled Jaccard of **0.995 to 0.996** (custom 0.996 [0.995, 0.997], fable5.1 0.995 [0.994, 0.997], clawbio 0.995 [0.994, 0.996]; 46 donors), and at 0.981 to 0.989 on GSE243292. Across all six studies whose authors name classes the range is 0.844 to 0.999; the lowest values are fable5.1 on GSE303823 (0.844 [0.706, 0.989], which contains striatum) and fable5.1 and clawbio on GSE284141 (0.875 and 0.887). Our blind Pan-human Azimuth agrees nearly as well on the nuclei it places (GSE263468: 0.994 [0.993, 0.996]) but leaves 82,044 of GSE263468's 424,528 nuclei (19%) unplaced or outside the twelve classes, so on all deposited nuclei it reaches 0.799 [0.776, 0.823]. Per-cell MapMyCells labels agree less (GSE263468: 0.941 [0.926, 0.957]; 0.989 on 10x nuclei and 0.849 on Drop-seq). Four places disagree for reasons that are mostly vocabulary or tissue, not labelling error: GSE303823's striatal medium spiny neurons, GSE327289's perivascular macrophages, GSE263468's very small vascular classes, and GSE284141's fibroblasts. A13's class tables changed one of them: read through the SEA-AD supertype, the custom team's per-cell MapMyCells now agrees with the authors on GSE327289's perivascular macrophages (other-myeloid Jaccard 0.42 → 0.990 [0.984, 0.994]).
 
@@ -30,12 +30,15 @@ GSE263468 is the study with both NeuN-sorted and unsorted nuclei from the same d
 
 - The test works: oligodendrocytes, their precursors, microglia and astrocytes come out 156-, 62-, 55- and 37-fold depleted relative to neurons (A13 class tables), every upper interval limit beyond the tenfold pass line.
 - **Chandelier cells were captured at 0.34 of the rate of the median subclass** (t interval 0.26 to 0.44; jackknife 0.25 to 0.46; 599 sorted and 625 unsorted nuclei): verdict *depleted*, beyond the twofold margin. F2's run of the same classifier gives 0.35.
+- **The label-free check confirms it (F8): chandelier cells were missed by the sort.** In an embedding of both fractions built without labels, the neighbourhoods chandelier cells dominate were captured at **0.29** of the median neighbourhood in the primary analysis, and at 0.31 to 0.39 in four other analyses, against about 0.9 to 1.1 when the fraction labels are shuffled; the effect is about 0.3 to 0.4, and F8's intervals run too narrow to quote as exact 95% intervals. It does not follow library depth. F8 finds no loss inside any other subclass once library depth is removed: the 257 apparently depleted neighbourhoods in its first embedding were a sequencing-depth artefact. Section 5.7.
 - Sncg, Pax6, Vip and Sst interneurons were captured at 0.68 to 0.75: below even capture but within the twofold margin. All nine excitatory subclasses were captured at 0.98 to 1.13.
 - Comparing the sorted fraction with three unsorted studies instead of its own unsorted fraction finds chandelier cells too, but also flags four other subclasses whose deviation is a study effect, not a sort effect (1 true, 4 false calls).
 - **NeuN transcript (RBFOX3, F6).** It is neuronal: glia sit a median 17- to 20-fold below neurons. **Chandelier cells have by far the lowest RBFOX3 of the 18 neuronal subclasses, about 5.5-fold below the average subclass** (−2.45 log2), the one neuronal subclass in the non-neuronal range, and the sorted chandelier nuclei carry about twice the transcript of unsorted ones (donor-paired log2 +0.89 [0.43, 1.36], higher in 14 of 15 donors), consistent with a gate that keeps the NeuN-higher part of a NeuN-low population. But across all 17 subclasses, RBFOX3 does not significantly predict capture (prespecified Spearman 0.35, one-sided permutation p = 0.083; 0.22 without chandelier cells); Pvalb is low in RBFOX3 but captured at 0.95.
 - **Expression profiles (F6)**: every subclass's sorted profile matches its unsorted counterpart at the ceiling; the sort leaves no gene-level mark within the study, and the across-study failures are study differences.
 
-**Not yet settled.** (1) Whether the chandelier loss is a loss *caused by the sort*: the spec allows that wording only when the label-free neighbourhood check agrees (**pending: F8**); until then chandelier cells are "under-captured", not "missed by the sort". (2) F3's status sensitivities (second reference set, other marker quantiles). (3) The capture shortfall in high-pathology donors is a direction (chandelier about 0.24 there), not a finding: no difference between pathology groups survives correction. (4) RBFOX3 is transcript, not the NeuN protein the gate saw.
+**Now settled.** Whether the chandelier loss is a loss *caused by the sort*: spec 7.11 allows "missed by the sort" only when a check that uses no labels agrees, and F8's does (section 5.7). Two caveats remain: F8's neuron set and the naming of its neighbourhoods still use labels, and its intervals run narrow. Whether the gate excluded these nuclei or they broke during sorting is not shown.
+
+**Not yet settled.** (1) F3's status sensitivities (second reference set, other marker quantiles). (2) The capture shortfall in high-pathology donors is a direction (chandelier about 0.24 there), not a finding: no difference between pathology groups survives correction. (3) RBFOX3 is transcript, not the NeuN protein the gate saw, so the 5.5-fold figure predicts what the gate saw rather than measuring it. (4) A loss of nuclei that differ from the rest of their subclass only in total RNA content cannot be told apart from library depth in this design (section 6).
 
 ## 2. Data and labels
 
@@ -506,7 +509,59 @@ Chandelier, Vip, Sncg and Pax6 are captured less in high-pathology donors (chand
 
 ### 5.7 The label-free check
 
-> **Pending: F8, the label-free neighbourhood check** (spec 7.7). Every result above rests on labels, which inherit labelling error and cannot see a loss inside a subclass. By spec 7.11, "missed by the sort" may be said only when a check that uses no labels agrees. Until F8 reports, chandelier cells are **"depleted in the paired comparison, label-free check pending"**. F8 builds an embedding of both fractions' 10x neurons (corrected for donor, not for library), tests neighbourhoods for sorted against unsorted abundance within donor, runs a shuffled-fraction control, and only then looks at the labels of the neighbourhoods it finds.
+F8 (`fasttrack/neighbourhood/REPORT.md`; every parameter fixed in its `RULES.md` before any embedding existed, with one amendment and two post hoc addenda, each written before what it governs was computed). Every result above rests on labels, which inherit labelling error and cannot see a loss inside a subclass. By spec 7.11, "missed by the sort" may be said only when a check that uses no labels agrees.
+
+**What F8 did.** It took the same 179,580 10x neurons as F5 (123,649 sorted, 55,931 unsorted; 26 paired units, 21 donors; counts equal to F5's in every unit and fraction) and embedded both fractions together without labels: 3,000 variable genes, with the 3,286 marker genes of the off-target classes and RBFOX3 left out; 30 principal components; Harmony on donor, not on library. It then built Milo-style neighbourhoods (k = 100 primary, k = 50 second), tested each for sorted against unsorted abundance within unit (a Mantel–Haenszel ratio over units, delete-one-donor jackknife, spatial FDR below 0.1), ran five shuffles of the fraction labels within unit, and only then named neighbourhoods by their cells' labels: a subclass "dominates" a neighbourhood if it holds at least 70% of its cells. Relative capture is that of the median neighbourhood a subclass dominates, against the median neighbourhood overall: the label-free counterpart of F5's median subclass. Four embeddings: E1 its own (primary); E2 the custom team's Harmony embedding; E3 Harmony on unit instead of donor; E4, added post hoc, E1's pipeline after thinning every nucleus to at most 1,000 counts. Read before any label: the two fractions of a unit mix in every embedding (median mixing score 0.949 in E1, where 1 is random; F8 `milo/diagnostics.json`).
+
+![Figure 8](figures/fig8_neighbourhood.png)
+
+*Figure 8. The label-free neighbourhood check (F8), GSE263468, 10x, 26 paired units, 21 donors. (a) Chandelier cells. Black: F5's label-based relative capture (diamond; bar the 95% t interval, line the jackknife). Red: F8's relative capture of the median chandelier-dominated neighbourhood in each embedding and neighbourhood size, with its delete-one-donor jackknife interval, which runs too narrow (see text); filled where F8's rule 35 says "agrees, beyond the margin", open where it says "agrees in direction" or "does not agree". The asterisk marks E2 at k = 50: its estimate is 0.27, but only 17 of its 37 chandelier-dominated neighbourhoods pass the spatial FDR, short of the rule's half. Grey ticks: the same summary in each of five shuffles of the fraction labels within unit. Dashed: the twofold margin; dotted: even capture. (b) Per unit, how much deeper the unsorted library is than the sorted one (log2 ratio of counts per nucleus; shaded: the five units whose sorted library is deeper) against the log2 capture of the nuclei in E1's 16 "loss groups" pooled (blue) and of chandelier nuclei by label (red, area by nuclei). Dashed: the twofold margin. (c) Relative capture per subclass: F5 (labels; black, 95% t interval), F8's E1 (orange) and E4, counts capped at 1,000 (blue), median dominated neighbourhood with jackknife interval, k = 100. Neighbourhoods named by the custom team's per-cell MapMyCells labels. Sources: F8 labels/chandelier_verdict.tsv, labels_cap/chandelier_verdict.tsv, labels/shuffle_labels.tsv, labels_cap/shuffle_labels.tsv, labels/loss_groups_by_unit_depth.tsv, labels/chandelier_by_unit_depth.tsv, labels/subclass_summary.tsv, labels_cap/subclass_summary.tsv; F5 headline_paired_subclass.tsv.*
+
+**Chandelier cells: the label-free check agrees, so they were missed by the sort.** (F8 `labels/chandelier_verdict.tsv`, `labels_cap/chandelier_verdict.tsv`; F5 `headline_paired_subclass.tsv`.)
+
+| Analysis | Chandelier-dominated neighbourhoods | Depleted (spatial FDR < 0.1) | Relative capture, median neighbourhood (jackknife) | F8 rule 35 |
+|---|---|---|---|---|
+| **E1, own embedding, Harmony on donor, k = 100 (primary)** | 19 | 18 | **0.29 (0.23 to 0.38)** | **agrees, beyond the margin** |
+| E1, k = 50 (second size) | 34 | 30 | 0.39 (0.29 to 0.52) | agrees in direction |
+| E2, custom team's embedding, k = 100 | 32 | 28 | 0.31 (0.23 to 0.43) | agrees, beyond the margin |
+| E3, Harmony on unit, k = 100 | 20 | 20 | 0.35 (0.28 to 0.45) | agrees, beyond the margin |
+| E4, counts capped at 1,000, k = 100 (post hoc) | 29 | 29 | 0.34 (0.26 to 0.45) | agrees, beyond the margin |
+| F5, labels, paired (for comparison) | | | 0.34 (t interval 0.26 to 0.44) | depleted |
+
+- **Spec 7.11's condition is met.** F8's rule 35, fixed in advance, asks that E1 at k = 100 agree and that E1 at k = 50 and E2 at k = 100 each agree at least in direction; all three do, the primary beyond the twofold margin. The four other analyses give 0.31 to 0.39. Of the eight in Figure 8a, two agree only in direction (E1 and E4 at k = 50: 0.39 and 0.47), and one, E2 at k = 50, "does not agree" by the rule's count of significant neighbourhoods although its estimate is 0.27 (0.18 to 0.42); E2's test is anti-conservative (F8 section 3).
+- **Chandelier cells are a population of their own, not a scatter of mislabelled cells**: 1,153 of the 1,159 nuclei in E1's depleted chandelier-dominated neighbourhoods carry the chandelier label (F8 `REPORT.md` section 1).
+- **The depletion does not follow library depth.** Per unit, chandelier capture is unrelated to how much deeper one library was than the other (Spearman 0.13, p = 0.54, 26 units), and chandelier cells are depleted in 4 of the 5 units whose sorted library is the deeper one (F8 `labels/chandelier_by_unit_depth.tsv`; Spearman from F8's `actions_reasons_log.txt`; Figure 8b, red).
+- **Under the shuffle control the same summary sits near 1**: 0.90 to 1.12 for the plain estimate (E1 and E4, 10 shuffles; F8 `labels/chandelier_summary_calibration.tsv`), 0.73 to 1.61 for the jackknife estimate (30 shuffles of E1 to E3; `labels/shuffle_labels.tsv`), and no chandelier neighbourhood depleted in any shuffle.
+- **The intervals run too narrow.** In the shuffles, 8 of 30 jackknife intervals for this summary exclude 1, against about 1.5 expected: a delete-one-donor jackknife of a median over neighbourhoods jumps when a deletion changes which neighbourhood is the median (F8 `labels/chandelier_summary_calibration.tsv`, `labels/shuffle_labels.tsv`). So read the result as **chandelier capture of about 0.3 to 0.4, against a null of about 0.9 to 1.1**, not as an exact 95% interval.
+
+**No loss inside any other subclass once library depth is removed.**
+
+- In E1 at k = 100, 257 neighbourhoods inside subclasses F5 called "captured" were depleted beyond the margin. They form 16 groups spanning Vip, Pvalb/Sst, L2/3 IT, L4 IT, L5 IT, Lamp5/Sncg, L6b, L5/6 NP, L6 IT, L6 CT and Lamp5 Lhx6, and 10 of the 16 "replicate" by F8's rule 36 (F8 `labels/loss_groups.tsv`).
+- **They are an axis of counts per nucleus, not missing cells.** Their nuclei carry 1.3 to 4 times the counts and genes of nuclei of the same subclass elsewhere, in both fractions, with the same glial-marker share and similar RBFOX3 (F8 `labels/describe_groups.tsv`). Within units, unsorted nuclei typically carry more counts at every quantile (median log2 ratio over units 0.29 at the 10th percentile, 0.43 at the 90th; F8 `labels/quantile_shift_unit_subclass.tsv`). Per unit, the groups' capture falls as the unsorted library gets deeper relative to the sorted one (Spearman −0.91, 26 units, p = 9e−11), and **reverses in the five units whose sorted library is deeper, where the groups are enriched in the sorted fraction** (+0.04 to +0.57 log2; F8 `labels/loss_groups_by_unit_depth.tsv`; Figure 8b, blue). A real loss of the RNA-richest nuclei at the gate would not reverse with library depth.
+- **E4 removes the depth axis**: after thinning 97% of nuclei to at most 1,000 counts, F8 finds **no candidate neighbourhood at k = 100** (4 at k = 50), and only 23% of the former group nuclei lie in any depleted neighbourhood, against 13% of all nuclei. Chandelier cells stay depleted (29 of 29 neighbourhoods, 0.34). E4 is also the one embedding that passes F8's shuffle rule: no falsely depleted or enriched neighbourhood in any of five shuffles (F8 `milo_cap/diagnostics.json`; `REPORT.md` section 2).
+- What E4 cannot see is a sub-state that differs from the rest of its subclass only in total RNA content: in this design such a loss is confounded with library depth (section 6).
+
+**Sncg, Pax6, Vip and Sst reappear, with depth removed, as a modest shortfall** (median dominated neighbourhood, jackknife interval, k = 100; F8 `labels/subclass_summary.tsv`, `labels_cap/subclass_summary.tsv`; F5 `headline_paired_subclass.tsv`; Figure 8c):
+
+| Subclass | F5, labels (t interval) | F8 E1, own embedding | F8 E4, counts capped | E4 neighbourhoods depleted / dominated |
+|---|---|---|---|---|
+| Sst | 0.75 (0.66 to 0.86) | 0.79 (0.64 to 0.99) | 0.75 (0.64 to 0.87) | 71 / 246 |
+| Vip | 0.71 (0.63 to 0.81) | 1.00 (0.86 to 1.17) | 0.85 (0.75 to 0.96) | 35 / 296 |
+| Sncg | 0.68 (0.53 to 0.88) | 0.99 (0.80 to 1.22) | 0.78 (0.61 to 0.99) | 4 / 49 |
+| Pax6 | 0.70 (0.55 to 0.88) | 0.82 (0.60 to 1.11) | 0.82 (0.65 to 1.02) | 3 / 13 |
+| Pvalb | 0.95 (0.88 to 1.02) | 1.22 (1.11 to 1.34) | 0.99 (0.93 to 1.05) | 4 / 386 |
+
+- In E4 all four fall at 0.75 to 0.85: below 1, inside the twofold margin, as in F5. Sst matches F5; Sncg's and Pax6's intervals contain F5's value; Vip's (0.75 to 0.96) lies just above F5's 0.71. In E1 the depth axis splits Vip and Sncg into depleted and enriched parts, so their median neighbourhood sits near 1.
+- The other subclasses in E4: every excitatory subclass 0.98 to 1.22, Pvalb 0.99, Lamp5 0.96. Lamp5 Lhx6 comes out at 0.80 (0.69 to 0.93), against 0.99 in F5 and 1.09 in E1: within the margin, and not flagged by F8.
+
+**Does NeuN predict the loss? (spec 7.8).** F8's report lists the marker prediction as not done; F6 did it (section 5.8). Across the 17 assessable subclasses, RBFOX3 does not significantly predict capture (Spearman 0.35, one-sided permutation p = 0.083; F6 `rbfox3_vs_capture.tsv`), but chandelier cells, the one subclass the sort missed, have the lowest RBFOX3 of the 18 neuronal subclasses, about 5.5-fold below the average subclass (F6 `rbfox3_by_subtype.tsv`). RBFOX3 is transcript, not the NeuN protein the gate saw.
+
+**Limits** (F8 `REPORT.md` sections 5 and 6).
+
+- **Not fully label-free.** The neuron set is the custom team's MapMyCells broad class, and neighbourhoods are named by labels at the 70% threshold; only the embedding and the tests use no labels.
+- **The intervals are narrow**, as above; F8's shuffle rule (at least 4 of 5 shuffles with no significant neighbourhood) fails for E1 to E3, so their counts of significant neighbourhoods are flagged and the verdicts rest on effect sizes.
+- **Mechanism.** Whether the gate excluded chandelier nuclei or they were lost to fragility during sorting is not shown; either way the sort missed them. The comparator is GSE263468's own unsorted preparation, not tissue.
+- **Not done**: the across-study half of spec 7.7 (mapping onto an embedding of unsorted studies), the 500-gene QC variant, Drop-seq, a doublet filter, and a second integration method (E2 is also Harmony).
 
 ### 5.8 NeuN and the cell types: RBFOX3 (the gene that encodes NeuN) across classes and subclasses
 
@@ -611,6 +666,10 @@ Method in brief: pseudobulk profiles per subclass, thinned to a common depth of 
 
 **What the positive test measures.** Relative capture, not absolute: a loss shared by every subclass is invisible. The unsorted comparator also went through a sorter on a DNA dye and through nuclear isolation and QC, so capture is relative to that preparation, not to tissue. Whether each paired unit is one suspension and one sorting session was not checked against the sample sheet (the paper says each tissue sample went through one FANS run that collected both fractions; Track B note in `COORDINATION.md`).
 
+**Library depth is confounded with the sort in this design.** Each paired unit has one sorted and one unsorted library, so any difference in sequencing depth between the two is also a difference between fractions, and it cannot be corrected without removing the contrast itself (spec 7.7). Within units, unsorted nuclei typically carry more counts at every quantile (median log2 ratio over units 0.29 at the 10th percentile, 0.43 at the 90th), but the ratio runs from −0.77 to +1.95 log2 across units, and in five units the sorted library is the deeper one (F8 `labels/quantile_shift_unit_subclass.tsv`). In F8's first embedding this produced 257 apparently depleted neighbourhoods inside captured subclasses, which tracked the depth ratio per unit (Spearman −0.91) and disappeared once every nucleus was capped at 1,000 counts (section 5.7). Chandelier capture, by contrast, is unrelated to the depth ratio (Spearman 0.13, p = 0.54; F8 `labels/chandelier_by_unit_depth.tsv`). But a real loss of nuclei that differ from the rest of their subclass only in total RNA content would look exactly like a depth artefact, and no analysis here can separate the two. No library-level sequencing metrics were available to confirm the depth reading directly (F8 `REPORT.md` section 5).
+
+**The label-free check is not wholly label-free, and its intervals are narrow.** F8's neuron set is the custom team's MapMyCells broad class, and its neighbourhoods are named by the labels of at least 70% of their cells; only the embedding and the abundance tests use no labels. Its delete-one-donor jackknife of a median over neighbourhoods under-covers: in shuffled data 8 of 30 intervals excluded 1, against about 1.5 expected. Chandelier capture is therefore stated as about 0.3 to 0.4 against a shuffle null of about 0.9 to 1.1, not as an exact interval. F8's shuffle rule failed for three of its four embeddings (at k = 100, up to 4 falsely significant neighbourhoods per shuffle out of about 5,500 in E1 and E3, up to 13 in E2; F8 `milo/diagnostics.json`), so its verdicts rest on effect sizes, not on counts of significant neighbourhoods. Its second embedding (E2) also uses Harmony, so no second integration method was tried (F8 `REPORT.md` sections 1, 3 and 6).
+
 **What was left out.**
 
 - *The mixed model* (crumblr, variancePartition, lme4): not in the project container (job 63971452) and nothing was installed. F5 applied its "both estimators agree" rule to the t and jackknife intervals instead.
@@ -619,6 +678,7 @@ Method in brief: pseudobulk profiles per subclass, thinned to a common depth of 
 - *New cell typing outside GSE263468*: none (Mrinal's decision), so the pool comparison uses the custom team's labels only, and the Tier 2 studies are mapped against the teams' labels only.
 - *A subtype-level Jaccard across taxonomies*: not computed; the authors' and the teams' subtypes come from different taxonomies with no crosswalk, so only the transition tables are given at subtype level (F4).
 - *F4's bootstrap cross-check and permutation chance floor*: in the skill's design, not run here.
+- *F8's across-study half of spec 7.7* (mapping the sorted fraction onto an embedding of unsorted studies), and F8 on Drop-seq, at 500 genes and with a doublet filter: not run.
 
 **Caveats each analysis raised, not covered above.**
 
@@ -643,7 +703,8 @@ The donor is the unit of replication in every interval; nuclei from one donor ar
 - **Two denominators** for anything that depends on which nuclei are kept: every deposited nucleus, and nuclei in the relevant team's final object (or both labelled, for the mapping).
 - **By chemistry** for GSE263468: 10x and Drop-seq separately (F5 does not combine them; F4 gives both and together).
 - **F5's relative capture**: per donor, the mean over its units of the difference in centred log-ratio (sorted minus unsorted, 0.5 added to every count), mean over donors, minus the abundance-weighted median over subclasses; 95% t interval over donors (df D − 1) and delete-one-donor jackknife; BH at q = 0.05 on the test against a relative capture of 1/2; verdict only where both intervals agree.
-- **No tuning to the answer.** Each analysis fixed its rules before reading the data it affects: F3 `THRESHOLDS.md`, F4 `ANALYSIS_PLAN.md`, F5 `RULES.md`, F7 `PANELS_AND_RULES.md`, F6 `REPORT_thresholds.md`. None reports a change after seeing a result.
+- **No tuning to the answer.** Each analysis fixed its rules before reading the data it affects: F3 `THRESHOLDS.md`, F4 `ANALYSIS_PLAN.md`, F5 `RULES.md`, F7 `PANELS_AND_RULES.md`, F6 `REPORT_thresholds.md`, F8 `RULES.md`. None reports a change after seeing a result, except F8: one amendment (the variable-gene method, after a numerical failure and before any embedding existed) and two post hoc addenda (the description of the loss groups, the depth checks and E4), each written into its `RULES.md` before what it governs was computed and reported beside the prespecified result.
+- **F8's neighbourhood test**: per neighbourhood, a Mantel–Haenszel pooled ratio over units of the sorted to the unsorted share of neurons; a delete-one-donor jackknife t test over the donors with cells in it; Milo's spatial FDR (weighted Benjamini–Hochberg), threshold 0.1. Used instead of Milo's edgeR model, which is not in the project container (F8 `REPORT.md` section 4).
 
 ### 7.2 Tools and versions
 
@@ -654,6 +715,7 @@ The donor is the unit of replication in every interval; nuclei from one donor ar
 | `celltype-concordance` statistics module | `celltype_concordance_stats.py`, sha256 `5f40f8c6…`, commit `1480b17` (copied unchanged) | F4 |
 | Scrublet (scanpy implementation) | scanpy 1.12.5, anndata 0.13.4, h5py 3.16.0 | F7 |
 | Project container | R-4.6.0 launcher (`env/`), Python 3.12.3 | all NEMO jobs |
+| scanpy, harmonypy, scikit-learn | 1.12.5, 2.1.0, 1.9.1 (in F8's own environment, job 63973321) | F8 |
 | Figures | matplotlib 3.11.2, pandas 3.1.1, numpy 2.5.4, run with uv 0.12.0 | this report |
 
 ### 7.3 NEMO jobs (Slurm IDs; each analysis's `actions_reasons_log.txt` has the command and outcome of each)
@@ -669,7 +731,7 @@ The donor is the unit of replication in every interval; nuclei from one donor ar
 | F7 marker evidence | 63971690, 63971738–63971741, 63973101, 63973102, 63973148, 63973168 |
 | F3 negative test | 63971629, 63971630 (smoke tests), 63971681 (interval simulation), 63973191 and 63973286 (labels and statuses, F1 classes, kept as provisional), 63973395 (labels, A13), 63973433 (statuses with per-cell output, A13), 63973235 and 63973397 (GSE327289), 63973438 (RBFOX3 by status), 63973442 (what moved), tidy and tables 63973204, 63973255, 63973332–63973333, 63973398, 63973434, 63973439–63973440; superseded 63971824, 63973095, 63973193, 63973253, 63973396; **63973544 (status sensitivities) still running** |
 | F6 profiles and RBFOX3 | 63971431 (inspection), 63971722–63971727 (first pseudobulk pass), 63973082 (pass with F1's labels), 63973083, 63973263, 63973319 (analyses), 63973277, 63973320 (summaries), 63973378 (per-nucleus RBFOX3), 63973401 (RBFOX3 tables and the F5 comparison); 63973256 cancelled before output |
-| F8 neighbourhood | pending |
+| F8 neighbourhood | 63973321 (environment), 63973324 (input structure; 63973322 cancelled before it ran), 63973406 (embeddings, failed: singular loess, fixed by amendment 1; its chained 63973407 never ran and was cancelled), 63973450 (embeddings E0 to E3), 63973451 (neighbourhoods, tests, shuffles), 63973553 (labels and verdicts), 63973554 (tables), 63973600 (post hoc description of the loss groups), 63973662 to 63973664 (E4: capped embedding, neighbourhoods, labels), 63973666, 63973800 and 63973801 (tables; 63973801 wrote its tables, then failed at a figure that needs E2, harmless) |
 
 ### 7.4 Where the scripts are
 
