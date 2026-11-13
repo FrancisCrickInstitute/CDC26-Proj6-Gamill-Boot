@@ -83,3 +83,37 @@ Labels used here are the teams' labels, made by pipelines that could see the met
   in excGSE263468 most flags are not separable or not assessable; the sort contrast moves the finding most
   (GSE327289: microglia shift -0.72 to -0.80 log2, all three labellings) but is not separable from study there;
   the verdicts are identical across the three labellings, effect sizes differ by up to 0.47 log2.
+
+==== FOLLOW-UP (requested 2026-11-13 ~13:35Z): B1's astrocyte GFAP-high signal, and three checks ====
+[13:40Z] CHECKS against what B3 did. B3 used B1's donor_flags.tsv and library_flags.tsv throughout, so:
+  (1) condition comes from the custom team's ad_path_stage (High = AD, Low = control), via B1's condition_of: right.
+  (2) GSE243292 chemistry_flag is "other" in both B1 versions (recorded chemistry 10x_3p_unknown; B1 now shows the
+      barcodes are v2): right, nothing changes.
+  (3) GSE327289: B1's condition is "Non-AD dementia" for every disease_category "Other neurodegenerative" donor,
+      including the 19 Low and 2 Intermediate tauopathy donors; only 16 AD and 7 Control are used: right.
+  B1 REWROTE its flag tables at 13:18Z (after B3's 12:05Z copy). Compared column by column: condition, apoe4, age,
+  pmi, chemistry, region, sort and every donor/library ID are unchanged; sex_flag changed for the 6 pooled GSE138852
+  libraries only (were unassigned; now single-sex by XIST/chrY detection: AD1_AD2, AD5_AD6, Ct3_Ct4, Ct5_Ct6 male;
+  AD3_AD4, Ct1_Ct2 female). B3 adopts the new tables (work/b1/, md5 donor_flags 91aa229e..., library_flags
+  c8e8d776...; the 12:05Z copies kept in work/b1_1205/) and re-runs steps 3-7 so the sex rows use them.
+[13:40Z] ASTROCYTE TEST, fixed BEFORE computing anything for it. This test was chosen AFTER B1 saw the signal in the
+  same data: it is a confirmation in the same data, not an independent one.
+  - Labels: the teams' own astrocyte states, which coincide with B1's clusters (checked from obs value counts):
+    custom excGSE263468: cell_state "Astrocyte GFAP-high" (11,877 = cluster 8) vs every other astrocyte state
+    ("Astrocyte protoplasmic (SLC1A2/GPC5)" 28,758 = cluster 7; "Reactive astrocyte CHI3L1+ (GSE303823 single
+    sample)" 303). fable5.1 excGSE263468: cell_type "Astrocyte (GFAP-high)" (13,799 = cluster 11) vs every other
+    astrocyte ("Astrocyte (protoplasmic-like)" 24,120 = clusters 10+14; "Astrocyte (GFAP-high; stress/IEG-high)"
+    702 = cluster 37). This is B1's quantity: the share of a donor's astrocytes in the GFAP-high cluster.
+    Secondary (fable5.1 only): the 702 stress/IEG GFAP-high nuclei counted as GFAP-high.
+  - Pool: excGSE263468 only. In ALL no team splits astrocytes this way (custom ALL has one astrocyte state; fable5.1
+    ALL marks only 679 nuclei GFAP-high), so ALL is not testable with these clusters. ClawBio has one astrocyte class.
+  - Primary data: sorted excluded (as for the broad classes; GSE327289 out). Contrast: GSE327289 included, which
+    is B1's setting.
+  - Unit: donor (GSE138852: pooled library) with >= 20 astrocytes of that team.
+  - Response: log((GFAP-high + 0.5) / (other astrocytes + 0.5)), reported in log2 (log2 odds of an astrocyte being
+    GFAP-high). Model: OLS ~ study + condition; two-sided t test, alpha 0.05. One response, so no empirical Bayes.
+    Cross-checks: quasi-binomial GLM on the counts (same design), and OLS on the share itself (percentage points,
+    comparable with B1's +23 and +13).
+  - Flags, halves, interaction (OLS ~ study + level + condition + condition:level; donor random intercept with nlme
+    if a donor contributed to both levels), calibration (R = 1000, matched on donors per study x condition), donor
+    bootstrap (B = 1000) and verdict rules: as for the broad classes, with q = p for the single response.

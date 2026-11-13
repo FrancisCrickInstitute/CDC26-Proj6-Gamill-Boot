@@ -30,3 +30,7 @@ I also want an html and pdf version of the full report with all the figures, tab
 ## 2026-11-13T13:29Z (message 2629)
 
 They don't reproduce in the full data either explain??
+
+## 2026-11-13T13:36Z (message 2699)
+
+make report asap, what is the percentage done?

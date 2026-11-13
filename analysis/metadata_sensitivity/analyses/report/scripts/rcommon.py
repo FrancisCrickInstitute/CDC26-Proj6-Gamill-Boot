@@ -134,6 +134,7 @@ NUMBERING: list[tuple[str, str, str, str]] = [
     ("tab", "claims-headline", "7", "Claims: claim by flag half, verdict, random-subset share, interaction"),
     ("fig", "claims-summary", "7", "Claims: per study and flag, how many claims hold in every half"),
     ("tab", "claims-summary", "7", "Claims: summary per study and per flag"),
+    ("tab", "claims-untestable", "7", "Claims: the untestable claims and why"),
     ("fig", "synthesis-matrix", "8", "Flag by finding, both pools, every analysis"),
     ("tab", "synthesis-robust", "8", "Findings robust to every flag tested"),
     ("tab", "sources", "A", "Every table behind every figure and table, with its paths and checksum"),
