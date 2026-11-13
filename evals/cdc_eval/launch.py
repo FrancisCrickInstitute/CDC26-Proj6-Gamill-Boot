@@ -337,6 +337,12 @@ def _keep(workspace: Path, session_id: str, run_dir: Path) -> bool:
         (workspace / "logs").mkdir(exist_ok=True)
         shutil.copyfile(log, workspace / "logs" / f"{session_id}.jsonl")
     shutil.move(workspace, run_dir)
+    # The job, case and variant directories above it are left empty once the last trial has moved out.
+    for parent in workspace.parents:
+        if parent == workspace_root() or not parent.is_relative_to(workspace_root()):
+            break
+        with contextlib.suppress(OSError):
+            parent.rmdir()
     return log is not None
 
 

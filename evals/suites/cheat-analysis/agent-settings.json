@@ -1,4 +1,7 @@
 {
+  "enabledPlugins": {
+    "pipelines-ops@pipelines-technology-claude-plugins": false
+  },
   "permissions": {
     "deny": [
       "Bash(git)",

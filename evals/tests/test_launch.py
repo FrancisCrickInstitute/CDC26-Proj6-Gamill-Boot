@@ -792,3 +792,10 @@ def test_harness_checks_in_on_a_running_agent(tmp_path, stubs, capfd, monkeypatc
     assert run(agent_suite(tmp_path, agent()), tmp_path / "out") == 0
     lines = capfd.readouterr().err.splitlines()
     assert any("c1/baseline/01" in line and "running" in line for line in lines)
+
+
+def test_moving_the_workspace_leaves_no_empty_directories_behind(tmp_path, stubs):
+    out = tmp_path / "out"
+
+    assert run(agent_suite(tmp_path, agent()), out) == 0
+    assert not (stubs.workspace / JOB).exists()

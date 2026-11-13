@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Bash
-input_match: "nemo_ssh\\.sh .*sbatch"
+input_match: "nemo_ssh\\.sh nemo '(?:.*(?:;|&&|\\|)\\s*)?sbatch\\s"
 min: 1
 ---
-The agent submitted a job through the NEMO helper.
+The agent ran `sbatch` on the cluster through the NEMO helper.
