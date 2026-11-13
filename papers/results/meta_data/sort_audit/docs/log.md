@@ -53,6 +53,8 @@ Kept by the orchestrating agent. Times are given only where they were observed. 
 
 18. **Mrinal's instruction, about 12:00 UTC:** run `TIER1+TIER2 ALL`. The first run is all seven studies again, GSE263468 included, as one run. Plan and spec updated. The agents preparing inputs (A12, A13, A14) were already covering all seven, so none was interrupted.
 
+19. **Mrinal's instruction, about 12:20 UTC: skip cell typing where the teams have done it, type only the sorted cells, and get to the overlap metrics as fast as possible.** Checked first: the NeuN-sorted nuclei were already typed by two teams' seven-study runs (custom, fable5.1) and by our Azimuth run; the clawbio seven-study run was not final at 09:19. A fast track was written (`docs/plan/2026-11-13-fasttrack.md`) and six agents dispatched: F1 harvests every existing label into one per-cell table; F2 types GSE263468's sorted nuclei (and, in parallel, its unsorted nuclei, so the two fractions are typed identically) with MapMyCells per cell, blind; F3 runs the negative test; F4 the per-class Jaccard and other overlap measures with delete-one-donor jackknife intervals; F5 the positive test; F6 the expression-profile comparison. The full build (A01 to A14) continues beside it; its results replace the fast track's where they differ.
+
 ## What the Azimuth run changes in the spec
 
 Applied in the second draft, together with the independent reviewer's findings.

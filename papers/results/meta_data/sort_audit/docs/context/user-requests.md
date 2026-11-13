@@ -82,3 +82,23 @@ TIER1+TIER2_excGSE263468:white_check_mark:
 ## 2026-11-13T11:31Z (message 2000)
 
 okay then run the TIER1+TIER2 ALL
+
+## 2026-11-13T11:36Z (message 2026)
+
+Okay so the teams have already done the cell typing analysis on the datasets to some extent, not sure exactly what
+
+## 2026-11-13T11:38Z (message 2034)
+
+Okay, so basically the cell typing analysis has already sort of been done on the big data set as well as the so the all tier 1 plus tier 2 as well as the tier 1 plus tier 2 minus the the one data set that we actually need. So so, what I want you to do is do two things in parallel. So, the cell typing analysis, since it's already been done, the only thing that we really need to do is on the big data set, we need to run the cell typing analysis on only the sorted cells from the big data set. Everything else should already have been done because there's a big pool data set for the tier one plus tier two, as well as the tier one plus tier two -1 And basically, I want you to run the analysis that was described above instead of trying to do the cell typing from scratch, just try to run the analysis and do the jackhunt test and all those comparisons to actually try and figure out exactly what the level of overlap there is and yeah, produce those metrics. Basically, like inside skip the cell typing step for most of it, apart from the one data set that contains sorted neurons or the new end sorted ones because the cell typing has been done only on the new and new end ones and get to it as quickly as possible please.
+
+## 2026-11-13T11:38Z (message 2041)
+
+go
+
+## 2026-11-13T11:38Z (message 2048)
+
+go
+
+## 2026-11-13T11:39Z (message 2055)
+
+go
