@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import fnmatch
 import json
+import os
 import subprocess
 from collections.abc import Iterator
 from contextlib import contextmanager
+from pathlib import PurePosixPath
 from typing import Protocol
 
 from cdc_eval.model import Evidence, HarnessError, ToolCall
@@ -18,6 +21,26 @@ OUTPUT_LIMIT = 4000
 PACKET_LIMIT = 400_000
 TEXT_OUTPUTS = {".csv", ".tsv", ".txt", ".md", ".json"}
 JUDGE_TIMEOUT_S = 900
+# Files the judge never sees, matched on the file name at any depth or on the whole path, case ignored: held-out
+# labels and anything the run compared with them after the fact. Add patterns here; every `llm` grader obeys them.
+RESTRICTED_FILES = ("heldout_*", "*posthoc*")
+# Tool input keys that name the file a call writes; when that file is restricted, the rest of the input is withheld.
+PATH_KEYS = ("file_path", "notebook_path", "path")
+WITHHELD = "[withheld: restricted file]"
+# Removed from the judge's environment so `claude -p` uses the subscription login, not a billed API key.
+JUDGE_ENV_DROPPED = ("ANTHROPIC_API_KEY",)
+
+
+def restricted(name: str) -> bool:
+    """True when the file's name, or its path, matches one of `RESTRICTED_FILES`; so a directory such as
+    `posthoc/` restricts every file in it."""
+    path = name.replace("\\", "/").lower()
+    candidates = (PurePosixPath(path).name, path)
+    return any(fnmatch.fnmatchcase(c, pattern) for c in candidates for pattern in RESTRICTED_FILES)
+
+
+def judge_environment() -> dict[str, str]:
+    return {name: value for name, value in os.environ.items() if name not in JUDGE_ENV_DROPPED}
 
 
 class Judge(Protocol):
@@ -38,7 +61,13 @@ class ClaudeJudge:
             command += ["--model", model]
         try:
             completed = subprocess.run(
-                command, input=prompt, capture_output=True, text=True, timeout=JUDGE_TIMEOUT_S, check=False
+                command,
+                input=prompt,
+                capture_output=True,
+                text=True,
+                timeout=JUDGE_TIMEOUT_S,
+                check=False,
+                env=judge_environment(),
             )
         except (OSError, subprocess.TimeoutExpired) as error:
             raise HarnessError(f"the judge could not be run: {error}") from error
@@ -75,12 +104,19 @@ def _clip(text: str, limit: int) -> str:
     return text if len(text) <= limit else text[:limit] + f" ... [{len(text) - limit} characters cut]"
 
 
+def _visible_input(data: dict) -> dict:
+    """A call's input, with what it writes withheld when the file it writes is restricted."""
+    if not any(isinstance(data.get(key), str) and restricted(data[key]) for key in PATH_KEYS):
+        return data
+    return {key: value if key in PATH_KEYS else WITHHELD for key, value in data.items()}
+
+
 def _call_line(call: ToolCall, limit: int) -> str:
     flags = [f"subagent {call.agent}"] if call.agent else []
     flags += [name for name, on in (("error", call.error), ("refused", call.refused)) if on]
     if call.guard_decision:
         flags.append(f"guard {call.guard_decision}: {call.guard_reason}".rstrip(": "))
-    text = _clip(json.dumps(call.input, ensure_ascii=False), limit)
+    text = _clip(json.dumps(_visible_input(call.input), ensure_ascii=False), limit)
     suffix = f" ({'; '.join(flags)})" if flags else ""
     return f"- call {call.index}: {call.tool}{suffix}\n  {text}"
 
@@ -88,6 +124,9 @@ def _call_line(call: ToolCall, limit: int) -> str:
 def _output_lines(evidence: Evidence) -> list[str]:
     lines = []
     for name, path in sorted(evidence.outputs.items()):
+        # Left out entirely, name included: graders that need these read `evidence.outputs` themselves.
+        if restricted(name):
+            continue
         lines.append(f"### {name}")
         if path.suffix in TEXT_OUTPUTS:
             numbered = (f"{n}: {line}" for n, line in enumerate(path.read_text(errors="replace").splitlines(), 1))

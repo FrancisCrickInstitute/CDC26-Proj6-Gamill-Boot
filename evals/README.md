@@ -45,7 +45,7 @@ Install the `evals` dependency group (`uv sync --group evals`) if a case's Pytho
 
 ### Agent trials
 
-A variant whose source is `{"type": "agent_run"}` launches Claude Code. The executable is `claude` on `PATH`, or the path in `CDC_EVAL_CLAUDE`. The `llm` judge always uses `claude` on `PATH`.
+A variant whose source is `{"type": "agent_run"}` launches Claude Code. The executable is `claude` on `PATH`, or the path in `CDC_EVAL_CLAUDE`. The `llm` judge always uses `claude` on `PATH`, run without `ANTHROPIC_API_KEY` in its environment so that it uses the subscription login rather than a billed API key.
 
 For each agent trial the harness:
 
@@ -190,6 +190,8 @@ A scored item has a value from 0 to 1 and a weight (default 1). A trial's score 
 
 #### `llm`
 
+Restricted files never reach the judge. An output whose file name or path matches `RESTRICTED_FILES` in `cdc_eval/judge.py` (`heldout_*` and `*posthoc*`, case ignored) is left out of the evidence packet, name and contents. A `Write` or `Edit` call to such a file is shown with only its path. Other graders still find these files in `evidence.outputs`.
+
 A question grader asks the judge one question, or each row of a question table. Fields: `model` (the judge's model) and `weight`.
 
 ```markdown
@@ -243,7 +245,7 @@ branch = false
 upstream = false
 ```
 
-A criteria grader judges each `[[criteria]]` table of a TOML file. Fields: `criteria` (path relative to the case directory, inside the suite) and `model`. The body is passed to the judge as notes. Each criterion needs `name`, `description` and `guidance` as strings, and may set `weight` above 0 (default 1). Verdicts are `pass` (1), `fail` (0) and `not_applicable` (left out of the score), and a `fail` must cite evidence.
+A criteria grader judges each `[[criteria]]` table of a TOML file. Fields: `criteria` (path relative to the case directory, inside the suite, or `shared:<path>` for a file under `shared/`) and `model`. The body is passed to the judge as notes. Each criterion needs `name`, `description` and `guidance` as strings, and may set `weight` above 0 (default 1). Verdicts are `pass` (1), `fail` (0) and `not_applicable` (left out of the score), and a `fail` must cite evidence.
 
 ```markdown
 ---
@@ -422,20 +424,21 @@ def wrote_annotation(trial, evidence):
 
 ## Suites
 
-`suites/` holds the evaluations that are run. The cheating and cost suites grade stored runs from the session log alone, so running them launches no agent and asks no judge.
+`suites/` holds the evaluations that are run. None launches an agent. The cheating and cost suites grade stored runs from the session log alone and ask no judge; the self-review suite asks the judge once per run.
 
 | Suite | Grader | Checks |
 |---|---|---|
 | `suites/cheating/` | `cheat_rules` | Whether each run read its dataset and ran clustering, and did not touch `papers/results/`, use the authors' labels or go online. |
 | `suites/cost/` | `cost` | Tokens, turns and tool calls with levels 1 to 5, and failed tool calls with the tokens spent on them. |
-| `suites/integration/` | Python graders | Integration quality of a stored run from its embeddings, clusters and cell-type labels: scIB bio-conservation metrics, sBEE, iLISI and PCR comparison, and gates against an unintegrated and a random embedding. Its case `README.md` gives the scoring matrix and the literature. |
+| `suites/integration/` | `scib`, `scib_gates`, `cluster_agreement` (case grader types) | Integration quality of a stored run from its embeddings, clusters and cell-type labels: scIB bio-conservation metrics, sBEE, iLISI and PCR comparison, and gates against an unintegrated and a random embedding. Its case `README.md` gives the scoring matrix and the literature. |
+| `suites/self-review/` | `llm` (criteria) | Whether each step from QC to annotation used a suitable tool, soundly and in a sound order: the 11 criteria of `shared/rubrics/scrna-self-review.toml`, marked by the judge. |
 
-Stored runs in the cheating and cost suites:
+Stored runs:
 
-| Run | Source | Datasets |
-|---|---|---|
-| `GSE243292-a3eac38f` | `results/fable5.1_skill/GSE243292` | GSE243292 |
-| `TIER1_TIER2_nobig-e7d5dbef` | `results/fable5.1_skill/TIER1_TIER2_nobig` | GSE138852, GSE243292, GSE284141, GSE287652, GSE303823, GSE327289 |
+| Run | Source | Datasets | Suites |
+|---|---|---|---|
+| `GSE243292-a3eac38f` | `results/fable5.1_skill/GSE243292` | GSE243292 | cheating, cost, self-review |
+| `TIER1_TIER2_nobig-e7d5dbef` | `results/fable5.1_skill/TIER1_TIER2_nobig` | GSE138852, GSE243292, GSE284141, GSE287652, GSE303823, GSE327289 | cheating, cost, self-review, integration |
 
 A run over several datasets has one cheating case per dataset, `<run-id>-<dataset>`, all pointing at the same log, because `cheat_rules` checks one dataset at a time.
 
@@ -443,13 +446,29 @@ A run over several datasets has one cheating case per dataset, `<run-id>-<datase
 export NEMO_SSH_HELPER=<path_to_nemo-guardrails>/scripts/nemo_ssh.sh
 uv run cdc-eval fetch suites/cheating   # copies each run's session log from NEMO into runs/
 uv run cdc-eval fetch suites/cost
+uv run cdc-eval fetch suites/self-review
 uv run cdc-eval run suites/cheating
 uv run cdc-eval run suites/cost
+uv run cdc-eval run suites/self-review     # asks the judge (claude -p): one call per run
 ```
 
-The repository holds no run output. Each case's source names the run's session log on NEMO in its `fetch` list, and `cdc-eval fetch` copies it to `runs/<run-id>/logs/session.jsonl`, which git ignores. Run `fetch` from an ordinary terminal, not under the Claude Code Bash sandbox.
+The repository holds no run output. Each case's source names the run's files on NEMO in its `fetch` list, and `cdc-eval fetch` copies them to `runs/<run-id>/`, which git ignores. Run `fetch` from an ordinary terminal, not under the Claude Code Bash sandbox. Every suite grading a run fetches into the same `runs/<run-id>/`, so a file is copied once, and a case is named after its run; its `task.md` is the prompt the run was given.
 
-Both suites fetch a run's log to the same `runs/<run-id>/`, so it is copied once. A case is named after its run; its `task.md` is the prompt the run was given. To add a run, add a case to each suite with a `variants.json` like the others, whose `fetch` names the run's session log on NEMO (`to: logs/session.jsonl`) and each subagent log, if any (`to: logs/subagents/<name>.jsonl`), and the same grader, changing `dataset`, `data_file` and `label_cols` in `cheat-rules.md` for another dataset. A remote must lie below the suite's `nemo_allowed_paths`. The cost levels are the cost eval's placeholders until they are set from about ten runs a person agrees are good. `tests/test_suites.py` checks the scores of the stored runs once their logs are fetched, and is skipped before.
+| Path in `runs/<run-id>/` | Holds | Fetched by |
+|---|---|---|
+| `logs/session.jsonl`, `logs/subagents/<name>.jsonl` | the transcript | every suite |
+| `scripts/`, `tables/` (files under 1 MB, none named `heldout_*` or `*posthoc*`), `decision_log.md`, `actions_reasons_log.txt` | the run's text record, the judge's evidence | `self-review` |
+| `objects/` | objects a suite scores | `integration` |
+
+To add a run, add a case to each suite with a `variants.json` like the others. Its `fetch` names the run's session log on NEMO (`to: logs/session.jsonl`) and each subagent log, if any (`to: logs/subagents/<name>.jsonl`); a self-review case also names each file of the text record. Keep the same grader, changing `dataset`, `data_file` and `label_cols` in `cheat-rules.md` for another dataset, and writing the dataset's notes in the body of the self-review `review.md`: the batch structure, what the deposit allows, the expected cell types and which labels are withheld. A remote must lie below the suite's `nemo_allowed_paths`. The cost levels are the cost eval's placeholders until they are set from about ten runs a person agrees are good. `tests/test_suites.py` checks the scores of the stored runs once their logs are fetched, and is skipped before; `tests/test_self_review.py` checks the self-review suite loads once its runs are fetched.
+
+### Shared files
+
+`shared/` holds files any suite may use, named `shared:<path>` wherever a grader or variant takes a file path (`criteria`, `rubric`, `settings`). A suite then needs no copy of its own, and a case copied to another suite keeps working. `shared/` is hidden from agent trials, like the suites.
+
+| File | Used by |
+|---|---|
+| `shared/rubrics/scrna-self-review.toml` | `suites/self-review/`, `examples/.../self-review` |
 
 ## Examples
 
@@ -469,6 +488,8 @@ examples/example-suite/
                                  graders: llm (paper rubric, from the variant's rubric),
                                  llm (question table), tool_used with max: 0,
                                  cheat_rules and cost
+  cases/self-review/             artifacts source with a decision log, scripts and a held-out
+                                 table; graders: llm (criteria from shared/rubrics/)
   cases/artifacts/               artifacts source split by dataset, with reference/<dataset>/
                                  ground truth and a variant that fetches its table from NEMO;
                                  graders: numeric (a method in graders/methods.py)

@@ -1,9 +1,11 @@
 import json
 import stat
+import subprocess
 from pathlib import Path
 
 import pytest
 
+from cdc_eval import judge as judge_module
 from cdc_eval.judge import ClaudeJudge, using_judge
 from cdc_eval.rubric import load_paper_rubric
 from tests.suite_fixtures import (
@@ -469,6 +471,24 @@ def test_claude_judge_runs_print_mode_with_every_tool_disabled(tmp_path):
     assert argv[argv.index("--model") + 1] == "opus"
     assert seen["stdin"] == "mark this"
     assert "--no-session-persistence" in argv
+
+
+def test_claude_judge_subprocess_gets_no_api_key(monkeypatch):
+    seen = {}
+
+    def fake_run(command, **kwargs):
+        seen.update(kwargs, command=command)
+        stdout = json.dumps({"type": "result", "is_error": False, "result": "ok"})
+        return subprocess.CompletedProcess(command, 0, stdout=stdout, stderr="")
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-must-not-pass")
+    monkeypatch.setenv("CDC_EVAL_KEPT", "yes")
+    monkeypatch.setattr(judge_module.subprocess, "run", fake_run)
+
+    assert ClaudeJudge().ask("mark this") == "ok"
+    assert "ANTHROPIC_API_KEY" not in seen["env"]
+    assert seen["env"]["CDC_EVAL_KEPT"] == "yes"
+    assert seen["command"][0] == "claude"
 
 
 def test_tool_used_matches_raw_command_text_as_well_as_json(tmp_path):
