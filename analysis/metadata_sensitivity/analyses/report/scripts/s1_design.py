@@ -622,6 +622,10 @@ def metadata_facts(d, lib, V):
     V["g243_xist_median"] = f"{x['frac_XIST'].median() * 100:.2f}%"
     V["g243_chry_range"] = f"{x['frac_any_chrY'].min() * 100:.0f}% to {x['frac_any_chrY'].max() * 100:.0f}%"
     V["g243_n_libs"] = str(len(x))
+    lw = lib[lib["study"] == "GSE243292"]
+    if "barcode_whitelist" in lw.columns:
+        wl = sorted(set(lw["barcode_whitelist"].fillna("")))
+        V["g243_kit"] = wl[0].split("(", 1)[1].rstrip(")") if len(wl) == 1 and "(" in wl[0] else "; ".join(wl)
     inv = read_tsv(P_INV, dtype=str)
     fields = ["ad_path_stage", "ad_stage", "ad_pathology_stage", "disease_group"]
     parts = []

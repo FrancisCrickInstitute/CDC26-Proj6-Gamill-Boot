@@ -2,6 +2,13 @@
 
 One entry per build that brought something in. Times UTC, 2026-11-13.
 
+## 14:45: B1 version 2 (summary, section 1, synthesis); section 3 by RS3
+
+- **Built:** `report.html` (3.5 MB), `report.pdf` (54 pages); all checks passed.
+- **Summary B1 bullet** now computed from B1 version 2's own tables (`covariate_tests_design_fixed.tsv`, `cluster_ad_design_check_ALL_custom.tsv`, `cluster_donor_level_tests_all.tsv`): AD beyond the design-fixed null in ALL custom only, not separable from age there; sex unresolved (one of two neighbour statistics); no metadata-defined cluster by condition, sex, APOE or age, which is what chance gives; new post hoc Lamp5 candidate with the number of tests it was singled out from; astrocyte shift weak and unreplicated.
+- **Section 1:** GSE243292's kit from B1's new `barcode_whitelist` column; male by XIST and chrY; GSE327289's contrast within the AD batch or with batch in the model; note that B1 version 2 added columns and changed no existing value.
+- **Synthesis, limitations, status box** updated for B1 version 2 and the follow-up review now under way.
+
 ## 14:35: B3's astrocyte re-test and minimum-count rule; section 3 with the B1 review (RS3)
 
 - **Built** after one clean full build (RS3's latest fragments): `report.html` (3.5 MB), `report.pdf` (54 pages); all checks passed.

@@ -97,6 +97,37 @@ def b1_values(V):
             parts.append(f"{team}'s {pool} cluster {r.cluster} ({r.team_label}, {int(r.n_cells):,} nuclei), "
                          f"{GROUP_COVS[r.covariate]} = {r.value}, top study {r.top_study} "
                          f"({r.top_study_share * 100:.0f}%){rec}")
+    # B1 version 2: tests with the library design held fixed, and the Lamp5 candidate
+    dft = t / "covariate_tests_design_fixed.tsv"
+    if dft.exists():
+        x = read_tsv(dft)
+        ad = x[(x["covariate"] == "AD_vs_Control") & (x["p_r2"] < 0.05)]
+        V["v2_ad_objects"] = words_list([f"{B1_OBJ[o][1]} {B1_OBJ[o][0]} (p {f_p(p)}, q {f_p(q)})"
+                                         for o, p, q in zip(ad["object"], ad["p_r2"], ad["q_r2"])]) or "no object"
+        ag = x[x["object"].isin(ad["object"]) & (x["covariate"] == "age") & (x["p_r2"] < 0.05)]
+        V["v2_ad_age"] = words_list([f"age is beyond its null too (p {f_p(p)})" for p in ag["p_r2"]]) or \
+            "age is within its null there"
+        sx = x[x["covariate"] == "sex"]
+        V["v2_sex_r2"] = str(int((sx["p_r2"] < 0.05).sum()))
+        both = sx[(sx["p_mixing"] < 0.05) & (sx["p_enrichment"] < 0.05)]
+        one = sx[((sx["p_mixing"] < 0.05) ^ (sx["p_enrichment"] < 0.05))]
+        V["v2_sex_neigh_both"] = str(len(both))
+        V["v2_sex_neigh_one"] = words_list([f"{B1_OBJ[r.object][1]} {B1_OBJ[r.object][0]} (mixing p "
+                                            f"{f_p(r.p_mixing)}, enrichment p {f_p(r.p_enrichment)})"
+                                            for r in one.itertuples()]) or "no object"
+    lamp = t / "cluster_ad_design_check_ALL_custom.tsv"
+    if lamp.exists():
+        L = read_tsv(lamp)
+        d25 = L[(L["cluster"].astype(str) == "25") & L["scheme"].str.startswith("design: unit")].iloc[0]
+        V["lamp5"] = f"{d25['diff_AD_minus_Control'] * 100:+.1f} percentage points of AD donors' inhibitory neurons " \
+                     f"(p {f_p(d25['p'])})".replace("-", "−")
+        per = [float(z.split()[1]) for z in str(d25["per_study"]).split(";")]
+        V["lamp5_studies"] = f"{sum(1 for v in per if v > 0)} of {len(per)}"
+        lo = L[(L["cluster"].astype(str) == "25") & L["scheme"].str.startswith("design, leave out")]
+        V["lamp5_loso_pmax"] = f_p(lo["p"].max())
+    ntests = t / "cluster_donor_level_tests_all.tsv"
+    if ntests.exists():
+        V["b1_n_cluster_tests"] = str(len(read_tsv(ntests)))
     # the review of B1 (analyses/review/B1_checks/): the design held fixed, and the cluster rule under chance
     rv = ANALYSES_REVIEW / "B1_checks"
     if (rv / "rv_perm_all_objects.tsv").exists():

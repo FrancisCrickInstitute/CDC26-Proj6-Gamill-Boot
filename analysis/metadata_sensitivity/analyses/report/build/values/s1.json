@@ -7,6 +7,7 @@
  "g243_xist_median": "0.03%",
  "g243_chry_range": "36% to 55%",
  "g243_n_libs": "15",
+ "g243_kit": "10x v2 generation: 3' v2, or 5' v1/v2, which use the same list",
  "condition_fields": "EXC custom: `ad_stage`; EXC fable: `ad_pathology_stage`; EXC clawbio: none of these; ALL custom: `ad_path_stage`; ALL fable: `disease_group`",
  "nuclei_EXC_custom": "401,767",
  "donors_EXC_custom": "138",

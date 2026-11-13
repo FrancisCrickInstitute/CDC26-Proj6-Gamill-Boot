@@ -164,10 +164,15 @@ def b1_corrected():
     """B1's corrected, design-fixed tests, once B1 publishes them: a table in B1's tables/ whose name contains
     'design' (columns object, covariate and a p column), or design columns added to covariate_ranking.tsv.
     Returns (table, source path) or (None, None)."""
-    for f in sorted(T.glob("*design*.tsv")):
+    cands = [T / "design_null_r2.tsv"] + [f for f in sorted(T.glob("*design*.tsv"))
+                                           if f.name not in ("design_null_r2.tsv", "design_null_neighbours.tsv",
+                                                             "covariate_tests_design_fixed.tsv")]
+    for f in cands:
+        if not f.exists():
+            continue
         x = read_tsv(f)
-        pcol = next((k for k in ["p_design", "p_r2_design", "p_r2", "p"] if k in x.columns), None)
-        if {"object", "covariate"} <= set(x.columns) and pcol:
+        pcol = next((k for k in ["p_design", "p_r2_design", "p"] if k in x.columns), None)
+        if {"object", "covariate"} <= set(x.columns) and pcol and x.groupby(["object", "covariate"]).size().max() == 1:
             out = x.rename(columns={pcol: "p"})
             qcol = next((k for k in ["q_design", "q_r2_design", "q_r2", "q"] if k in x.columns), None)
             out["q_b1"] = x[qcol] if qcol else np.nan
@@ -199,7 +204,8 @@ def design_tests():
         x = b[["object", "covariate", "r2", "null_mean", "p", "q_b1"]].copy()
         x["p_strata"] = np.nan
         x["source"] = "B1"
-        label = f"B1's corrected table `{Path(src).name}`"
+        label = (f"B1's `{Path(src).name}`" + (" (the independent review's rerun, adopted by B1 in its version 2)"
+                                                 if Path(src).name == "design_null_r2.tsv" else ""))
     elif RP["rv_perm_all_objects"].exists():
         r = read_tsv(RP["rv_perm_all_objects"])
         don = r[r["variant"] == V_DONOR_DESIGN]
@@ -215,6 +221,24 @@ def design_tests():
         return None, "", None
     x["q"] = x["q_b1"] if x["q_b1"].notna().any() else x.groupby("object")["p"].transform(bh)
     return x.reset_index(drop=True), label, src
+
+
+def design_neighbours():
+    """B1's own rerun of the neighbour statistics with the design held fixed (version 2, step 08): one row per
+    object, covariate and statistic (mixing, enrichment, cnmi). Wide: one row per object and covariate."""
+    f = T / "design_null_neighbours.tsv"
+    if not f.exists():
+        return None, None
+    n = read_tsv(f)
+    w = n.pivot_table(index=["object", "covariate"], columns="statistic",
+                      values=["value", "null_mean", "p_design", "q"], aggfunc="first")
+    w.columns = [f"{a}_{b}" for a, b in w.columns]
+    w = w.reset_index()
+    both = n.groupby(["object", "covariate"])["beyond_null_both_neighbour_statistics"].first().reset_index()
+    w = w.merge(both, on=["object", "covariate"], how="left")
+    w["both"] = w["beyond_null_both_neighbour_statistics"].astype(str).str.lower() == "true"
+    w["mix_only"] = (w["p_design_mixing"] <= ALPHA) & ~(w["p_design_enrichment"] <= ALPHA)
+    return w, f
 
 
 def review_text() -> str:
@@ -333,8 +357,16 @@ def fig_ranking(c, covs, donors, dt=None, dlabel=""):
               + ([RP["rv_perm_all_objects"]] if dt is not None and RP["rv_perm_all_objects"].exists() else []))
 
 
-def fig_mixing(c, covs, donors):
-    covs = [cv for cv in covs if c[(c["covariate"] == cv)]["mixing"].notna().any()]
+def fig_mixing(c, covs, donors, nb=None, nb_src=None):
+    """(a) Same-value neighbour enrichment over all edges (B1 version 2: comparable across covariates), or B1's
+    version-1 mixing ratio if the enrichment table is absent. (b) Neighbour mixing inside study or donor against
+    the design-fixed null (B1's step 08), or B1's version-1 null if that table is absent."""
+    enr_f = T / "neighbour_enrichment_all_edges.tsv"
+    enr = read_tsv(enr_f) if enr_f.exists() else None
+    if enr is not None:
+        covs = [cv for cv in covs if cv in set(enr["covariate"])]
+    else:
+        covs = [cv for cv in covs if c[(c["covariate"] == cv)]["mixing"].notna().any()]
     x = c[c["covariate"].isin(covs)]
     fig, axes = plt.subplots(1, 2, figsize=(S.TEXT_WIDTH_IN, 3.6), sharey=True, gridspec_kw={"wspace": 0.06})
     ys = {cv: i for i, cv in enumerate(covs)}
@@ -343,52 +375,83 @@ def fig_mixing(c, covs, donors):
             for a in axes:
                 a.axhspan(i - 0.5, i + 0.5, color="#F6F6F6", zorder=0, linewidth=0)
     ax = axes[0]
-    for r in x.itertuples():
-        if np.isfinite(r.mixing):
-            obj_marker(ax, r.mixing, ys[r.covariate] + OFFSET[r.object], r.object)
-    ax.axvline(1, color="#999999", linestyle="--", linewidth=0.6)
-    ax.set_xlim(0, 1.08)
+    if enr is not None:
+        for r in enr[enr["covariate"].isin(covs)].itertuples():
+            obj_marker(ax, r.enrichment, ys[r.covariate] + OFFSET[r.object], r.object)
+        ax.set_xscale("log")
+        ax.axvline(1, color="#999999", linestyle="--", linewidth=0.6)
+        ax.set_xlabel("Same-value neighbours vs chance (log scale)")
+        ax.set_title("a  Enrichment over all edges, descriptive", fontsize=7.2)
+    else:
+        for r in x.itertuples():
+            if np.isfinite(r.mixing):
+                obj_marker(ax, r.mixing, ys[r.covariate] + OFFSET[r.object], r.object)
+        ax.axvline(1, color="#999999", linestyle="--", linewidth=0.6)
+        ax.set_xlim(0, 1.08)
+        ax.set_xlabel("Mixing within class (1 = as by chance)")
+        ax.set_title("a  Whole pool, descriptive", fontsize=7.2)
     ax.set_yticks(range(len(covs)), [COV_LABEL[v] for v in covs])
     ax.set_ylim(len(covs) - 0.5, -0.5)
-    ax.set_xlabel("Mixing within class (1 = as by chance)")
-    ax.set_title("a  Whole pool, descriptive", fontsize=7.2)
     ax.grid(axis="x", color="#EEEEEE", linewidth=0.5)
     ax = axes[1]
-    p = x[x["permutation"].notna() & x["mixing_within_unit"].notna()]
-    for r in p.itertuples():
-        y = ys[r.covariate] + OFFSET[r.object]
-        ax.hlines(y, min(r.mixing_null_mean, r.mixing_within_unit), max(r.mixing_null_mean, r.mixing_within_unit),
-                  color="#999999", linewidth=0.6, zorder=1)
-        ax.scatter(r.mixing_null_mean, y, marker="|", s=22, color="#777777", linewidth=1.0, zorder=2)
-        obj_marker(ax, r.mixing_within_unit, y, r.object, ring=r.p_mixing < ALPHA)
+    if nb is not None:
+        rows = [(r.object, r.covariate, r.value_mixing, r.null_mean_mixing, bool(r.both), bool(r.mix_only))
+                for r in nb[nb["covariate"].isin(covs)].itertuples()]
+    else:
+        p = x[x["permutation"].notna() & x["mixing_within_unit"].notna()]
+        rows = [(r.object, r.covariate, r.mixing_within_unit, r.mixing_null_mean, r.p_mixing < ALPHA, False)
+                for r in p.itertuples()]
+    done = set()
+    for o, cv, val, nm, ring, ring2 in rows:
+        if not (np.isfinite(val) and np.isfinite(nm)):
+            continue
+        y = ys[cv] + OFFSET[o]
+        ax.hlines(y, min(nm, val), max(nm, val), color="#999999", linewidth=0.6, zorder=1)
+        ax.scatter(nm, y, marker="|", s=22, color="#777777", linewidth=1.0, zorder=2)
+        obj_marker(ax, val, y, o, ring=ring, ring2=ring2)
+        done.add(cv)
     ax.axvline(1, color="#999999", linestyle="--", linewidth=0.6)
     ax.set_xlim(0, 1.08)
     for cv in covs:
-        if not len(p[p["covariate"] == cv]):
+        if cv not in done:
             txt, _ = status_text(c, cv)
-            ax.text(0.03, ys[cv], txt or "no null", ha="left", va="center", fontsize=5.5, color="#555555",
-                    style="italic")
-    ax.set_xlabel("Mixing inside study or donor")
-    ax.set_title("b  Inside study or donor, against the null", fontsize=7.2)
+            if not txt:
+                txt = "not retested with the design fixed" if nb is not None else "no null"
+            ax.text(0.03, ys[cv], txt, ha="left", va="center", fontsize=5.5, color="#555555", style="italic")
+    ax.set_xlabel("Mixing inside study or donor (1 = as by chance)")
+    ax.set_title("b  Against the design-fixed null" if nb is not None else "b  Inside study or donor, against the null",
+                 fontsize=7.2)
     ax.grid(axis="x", color="#EEEEEE", linewidth=0.5)
     handles = object_handles()
-    handles += [Line2D([], [], marker="|", color="#777777", linestyle="", markersize=6, label="null mean"),
-                Line2D([], [], marker="o", linestyle="", markersize=7, markerfacecolor="none",
-                       markeredgecolor="black", markeredgewidth=0.6, label="ringed: p < 0.05 (less mixed than null)")]
-    fig.legend(handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.1), fontsize=6.2)
+    handles += [Line2D([], [], marker="|", color="#777777", linestyle="", markersize=6, label="null mean")]
+    if nb is not None:
+        handles += [Line2D([], [], marker="o", linestyle="", markersize=7, markerfacecolor="none",
+                           markeredgecolor="black", markeredgewidth=0.6, label="ringed: both neighbour statistics p ≤ 0.05"),
+                    Line2D([], [], marker="o", linestyle="", markersize=7, markerfacecolor="none",
+                           markeredgecolor="#999999", markeredgewidth=0.7, label="grey: mixing ratio only")]
+    else:
+        handles += [Line2D([], [], marker="o", linestyle="", markersize=7, markerfacecolor="none",
+                           markeredgecolor="black", markeredgewidth=0.6, label="ringed: p < 0.05")]
+    fig.legend(handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.12), fontsize=6.2)
     stem = S.save(fig, figures_dir() / file_stem("fig", "structure-mixing"))
     dtxt = ", ".join(f"{OBJ_LABEL[o]} {donors[o]}" for o in OBJECTS)
+    a_txt = ("(a) Over all edges of the pool: the share of a nucleus's same-class neighbours that carry the same "
+             "value, divided by the share expected by chance (B1 version 2; unlike the mixing ratio, comparable "
+             "across covariates with different numbers of values). " if enr is not None else
+             "(a) Over the whole pool, the mixing ratio, descriptive. ")
+    b_txt = ("(b) On edges inside one study (or one donor, for chemistry, region and sort in ALL): the mixing ratio "
+             "(share of same-class neighbours with a different value over the share expected by chance; 1: as by "
+             "chance) against the mean of B1's design-fixed null (999 permutations; tick: null mean). Ringed: both "
+             "of B1's neighbour statistics (mixing and same-value enrichment) beyond their null at p ≤ 0.05, B1's "
+             "version-2 rule; dashed grey: the mixing ratio only. " if nb is not None else
+             "(b) On edges inside one study (or donor) against B1's version-1 null; ringed: p < 0.05. ")
     fig_block("structure-mixing", stem,
-              "Neighbourhood mixing by covariate, the second statistic B1 computed. On each team's own "
-              "nearest-neighbour graph, keeping only neighbours of the same broad class: the share of a nucleus's "
-              "neighbours carrying a different value of the covariate, divided by the share expected if values were "
-              "spread at random within the class (1: mixed as by chance; 0: never mixed). (a) Over the whole pool, "
-              "descriptive. (b) On edges inside one study (or one donor, for chemistry, region and sort in ALL), "
-              "with the mean of the same restricted permutation null as the ranking (999 permutations; tick: null "
-              "mean); ringed: fewer mixed than the null, one-sided p < 0.05. Open markers: excGSE263468; filled: "
-              f"ALL. Donors per object: {dtxt}. Point estimates; no interval (B1 gives the null mean and p only). "
-              "Source: B1 `covariate_ranking.tsv` (columns `mixing`, `mixing_within_unit`, `mixing_null_mean`, "
-              "`p_mixing`).", [P["covariate_ranking"], P["donor_flags"]])
+              "Neighbourhoods on each team's own nearest-neighbour graph, keeping only neighbours of the same broad "
+              f"class. {a_txt}{b_txt}Open markers: excGSE263468; filled: ALL. Donors per object: {dtxt}. Point "
+              "estimates; no interval (B1 gives the null mean, p and q). Source: B1 "
+              + ("`neighbour_enrichment_all_edges.tsv`" if enr is not None else "`covariate_ranking.tsv`")
+              + (", `design_null_neighbours.tsv`." if nb is not None else "."),
+              [x for x in [enr_f if enr is not None else P["covariate_ranking"], nb_src, P["donor_flags"]] if x])
 
 
 def fig_dominance(d):
@@ -688,7 +751,7 @@ def table_teams():
 
 
 # ------------------------------------------------------------------------------------------------ text
-def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="") -> str:
+def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="", nb=None) -> str:
     g = lambda cv: c[c["covariate"] == cv].set_index("object")  # noqa: E731
     ie = read_tsv(P["integration_effect"])
     dn, lib, st = g("donor"), g("library"), g("study")
@@ -1425,7 +1488,7 @@ def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="") -> str:
 
 
 # ------------------------------------------------------------------------------------------------ verdicts
-def write_verdicts(c, dt=None, dlabel=""):
+def write_verdicts(c, dt=None, dlabel="", nb=None):
     """Per pool and flag: does the flag structure the embedding inside study beyond the restricted null?
     One criterion for every covariate: 'matters' needs p < 0.05 and BH q < 0.05 within object in at least one
     team's object. The test is the design-fixed one (B1's corrected table, or the independent review's rerun until
@@ -1433,7 +1496,7 @@ def write_verdicts(c, dt=None, dlabel=""):
     m = {"sex": ["sex"], "chemistry": ["chemistry"], "region": ["region"], "sort": ["sort"], "apoe4": ["apoe4"],
          "age": ["age_flag", "age"], "pmi": ["pmi_flag", "pmi"], "study": ["study"]}
     which = ("design held fixed" + (", review's rerun; provisional until B1's corrected tables" if dt is not None
-                                    and (dt["source"] == "review").all() else ", B1's corrected table")
+                                    and (dt["source"] == "review").all() else ", B1 v2")
              if dt is not None else "B1's null")
     rows = []
 
@@ -1479,7 +1542,17 @@ def write_verdicts(c, dt=None, dlabel=""):
                     cat = "no detectable effect"
                     det = (f"within the null ({which}) in "
                            + ("both objects" if len(perm) == 2 else f"all {nw(len(perm))} objects"))
-                if len(mix) and cat != "matters":
+                if nb is not None:
+                    nn = nb[nb["object"].isin(objs) & (nb["covariate"] == covs[0])]
+                    nboth, nmix = nn[nn["both"]], nn[nn["mix_only"]]
+                    if len(nboth):
+                        det += ("; neighbourhoods beyond the design-fixed null on both statistics in "
+                                + "; ".join(f"{OBJ_TEAM[r.object]} (mixing q {f_p(r.q_mixing)}, enrichment q "
+                                            f"{f_p(r.q_enrichment)})" for r in nboth.itertuples()))
+                        partial += len(nboth) if cat != "matters" else 0
+                    if len(nmix):
+                        det += "; mixing ratio only (unresolved) in " + teams_of(nmix)
+                elif len(mix) and cat != "matters":
                     det += "; B1's neighbour-mixing test below its null (p < 0.05) in " + teams_of(mix)
                     q2 = mix[mix["q_mixing"] < ALPHA]
                     if len(q2):
@@ -1522,15 +1595,16 @@ def main():
         V[f"donors_{o}"] = str(donors[o])
     dt, dlabel, dsrc = design_tests()
     fig_ranking(c, covs, donors, dt, dlabel)
-    fig_mixing(c, covs, donors)
+    nb, nb_src = design_neighbours()
+    fig_mixing(c, covs, donors, nb, nb_src)
     fig_dominance(d)
     V["umap_made"] = "yes" if fig_umaps(donors) else "no"
     table_ranking(c, covs, V, dt, dlabel)
     table_defined(d)
     if ("tab", "structure-teams") in NUMBERS:
         table_teams()
-    vt = write_verdicts(c, dt, dlabel)
-    text = build_text(c, w, d, covs, donors, V, vt, dt, dlabel)
+    vt = write_verdicts(c, dt, dlabel, nb)
+    text = build_text(c, w, d, covs, donors, V, vt, dt, dlabel, nb)
     if V["umap_made"] == "no":
         text = text.replace("{{insert:fig:structure-umap}}", "::: {.pending}\nThe layout subsamples were not found "
                             "in `analyses/report/inputs/b1_layouts/`; the UMAP figure is not drawn.\n:::")

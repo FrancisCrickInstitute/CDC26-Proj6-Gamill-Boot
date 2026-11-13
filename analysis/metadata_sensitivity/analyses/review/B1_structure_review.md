@@ -52,7 +52,7 @@ Reviewer: an agent that wrote none of Track B's analyses, for Mrinal Joshi. 2026
 
 **The problem.** B1 permutes a donor-level covariate across all donors of a study. That is valid only if, under the null, every donor of the study is exchangeable. Three studies break this:
 
-- **GSE327289.** Every AD donor is in the "AD Progression" sequencing batch. Five of its 12 controls and all 48 non-AD-dementia donors are in "Tauopathy".
+- **GSE327289.** Every AD donor is in the "AD Progression" sequencing batch, and all 48 non-AD-dementia donors are in "Tauopathy". *(Corrected in the addendum: there are 7 controls, not 12. All 7 are in AD Progression, and 5 of them also have Tauopathy libraries.)*
 - **GSE284141.** It has two batches (balanced, 6 AD / 2 controls each). Batch adds variance that a donor permutation spreads across groups.
 - **GSE263468 (ALL).** Donors' libraries differ in chemistry, region and sort mix, and the mix differs by condition. B3's review found controls 70% BA9 against 52% for AD, and 10x v2 at 18% of control nuclei against 2% of AD. A donor permutation keeps each donor's design mix, so any condition-correlated mix leaks into the statistic.
 
@@ -332,7 +332,7 @@ The report's readings are the better ones, but a reader of the table gets differ
 **GSE327289 condition and batch.**
 
 - Partly verified: every non-AD-dementia donor is in the Tauopathy batch (0 AD, 5 controls, 48 non-AD dementia). The AD Progression batch holds 16 AD and 7 controls.
-- **"AD vs Control is clean there" is wrong.** Every AD donor is in one batch, and 5 of 12 controls in the other.
+- **"AD vs Control is clean there" is wrong.** Every AD donor has libraries only in AD Progression, while 5 of the 7 controls also have Tauopathy libraries. *(Corrected in the addendum; the original said "5 of 12 controls in the other".)*
 - In the embedding test this matters little: GSE327289 gives about 0.1–0.2% of the AD sum of squares.
 - For B2 and B3, the contrast should be made within the AD Progression batch, or with batch in the model.
 
@@ -420,5 +420,5 @@ The report's readings are the better ones, but a reader of the table gets differ
 | "No cluster is defined by AD, sex…" | Add: chance gives the same; the rule detects only near-exclusive states |
 | No cluster is defined by PMI (while the table lists EXC custom 4 as PMI-defined) | EXC custom 4 is a doublet/ambient cluster, 60% GSE284141, 82% of that from two short-PMI donors. It passes only through the parent-group exception (class expectation 0.94 against 0.945 observed). Report it as a two-donor QC artefact, and make the table agree |
 | GSE243292 has no XIST counts; male call on chrY alone | XIST is measured (41 nuclei) and male-like; chrY agrees |
-| GSE327289: AD vs Control is clean | AD donors all in one batch, 5 of 12 controls in the other; contrast within the AD Progression batch |
+| GSE327289: AD vs Control is clean | AD donors only in AD Progression; 5 of the 7 controls also in Tauopathy (corrected in the addendum); contrast within the AD Progression batch |
 | The condition field is `ad_path_stage` | Only in ALL custom (and the sample tables). EXC custom: `ad_stage`; ALL fable5.1: `disease_group`; use `donor_flags.tsv` |

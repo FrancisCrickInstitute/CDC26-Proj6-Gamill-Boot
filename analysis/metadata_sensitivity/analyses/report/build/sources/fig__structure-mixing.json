@@ -1,10 +1,17 @@
 [
  {
-  "local": "analyses/metadata_structure/tables/covariate_ranking.tsv",
-  "sha256": "15a68b47ba36",
-  "modified_utc": "2026-11-13 13:31",
-  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/covariate_ranking.tsv",
-  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_structure/tables/covariate_ranking.tsv"
+  "local": "analyses/metadata_structure/tables/neighbour_enrichment_all_edges.tsv",
+  "sha256": "6ce55af18237",
+  "modified_utc": "2026-11-13 14:19",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/neighbour_enrichment_all_edges.tsv",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_structure/tables/neighbour_enrichment_all_edges.tsv"
+ },
+ {
+  "local": "analyses/metadata_structure/tables/design_null_neighbours.tsv",
+  "sha256": "ea1e10c3b802",
+  "modified_utc": "2026-11-13 14:19",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/design_null_neighbours.tsv",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_structure/tables/design_null_neighbours.tsv"
  },
  {
   "local": "analyses/metadata_structure/tables/donor_flags.tsv",

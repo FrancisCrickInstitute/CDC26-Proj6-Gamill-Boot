@@ -109,6 +109,10 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
     - **New post hoc AD candidate:** Lamp5 interneurons in ALL custom, +3.9 points of inhibitory neurons, p 0.0006, positive in all five studies, found among about 340 tests. Cluster 4's association is a library-quality effect.
     - **Sent to:** RS3 (section 3), BS1 (follow-up review), BR, and B3 (Lamp5 as a donor-level re-estimate, Addendum B, labelled post hoc).
 
+34. **Third report render** (BR): built with B1 version 2 and RS3's section 3. All checks pass.
+    - **Summary.** Its B1 bullet reads B1 version 2's tables directly. Lamp5 is labelled post hoc: 349 donor-level cluster tests.
+    - **Open items.** B1's `clusters_defined_by_metadata.tsv` still lists cluster 4 as PMI-defined, and B1's figures are still version 1's. Both are noted for RS3 and the B1 follow-up review.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

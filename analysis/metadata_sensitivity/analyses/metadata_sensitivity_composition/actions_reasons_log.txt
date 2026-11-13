@@ -230,3 +230,20 @@ Labels used here are the teams' labels, made by pipelines that could see the met
       full-data effect in excGSE263468 strengthens (custom -0.79, q 0.018; fable5.1 -0.65, q 0.044): post hoc, not
       adopted. report.md section 1e added; methods.md updated. Also folded in from the follow-up: GSE327289's
       microglia/astrocyte effect described as label-dependent in size; the continuous age/PMI power claim qualified.
+
+==== ADDENDUM B: Lamp5 share of GABAergic neurons (B1 v2's post hoc candidate, custom ALL cluster 25) ====
+[14:30Z] Fixed BEFORE computing anything for it (local only; copies of NEMO's work/obs/{cus,fab,cla}_all.tsv.gz and
+  custom's tables/02_qc per-library QC copied to work/obs and work/qc). Post hoc: selected by B1 among ~340 cluster tests;
+  a donor-level re-estimate of a signal selected in these data, p-values not confirmatory.
+  - Pool ALL, primary (sorted libraries excluded), AD vs control per B1's flags; unit = donor with >= 50 GABAergic nuclei.
+  - Subtypes within GABAergic neurons: Lamp5 (custom clusters: cell_type "Lamp5" = cluster 25; custom MapMyCells per cell:
+    mmc_subclass Lamp5 + Lamp5 Lhx6; fable5.1: cell_type_fine "Lamp5"; ClawBio: fine_celltype containing "LAMP5"),
+    Pvalb, Sst, Vip, other (Chandelier, Sncg, Pax6, ADARB2, unresolved inhibitory).
+  - Primary quantity: Lamp5 share of GABAergic nuclei (pp), OLS ~ study + condition; also log-ratio Lamp5 : other
+    GABAergic and quasi-binomial. Compositional reading: each subtype's share, CLR within GABAergic (5 parts), and each
+    subtype against glutamatergic neurons (log ratio), to tell a Lamp5 gain from a loss of the other types.
+  - Leave one study out; flags with the corrected within-study interaction (categorical; age and PMI continuous,
+    centred within study), with minimum detectable interaction.
+  - Artefact checks: log GABAergic count as covariate; units with >= 200 GABAergic nuclei only; donor median genes
+    per nucleus (custom's pre-QC per-library table, nuclei-weighted) as covariate; GSE263468 as donor x region x
+    chemistry units with region and chemistry terms (donor random intercept), and BA9-only.
