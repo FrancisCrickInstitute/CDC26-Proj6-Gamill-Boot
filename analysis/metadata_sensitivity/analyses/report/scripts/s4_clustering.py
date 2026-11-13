@@ -56,7 +56,8 @@ OBJ_POOL = {"EXC_custom": "excGSE263468", "ALL_custom": "ALL", "EXC_fable": "exc
 OBJ_TEAM = {"EXC_custom": "custom", "ALL_custom": "custom", "EXC_fable": "fable5.1"}
 OBJ_LABEL = {"EXC_custom": "custom, excGSE263468", "ALL_custom": "custom, ALL", "EXC_fable": "fable5.1, excGSE263468"}
 OBJ_SHORT = {"EXC_custom": "exc", "ALL_custom": "all", "EXC_fable": "fable"}
-TABLES = ["headline", "all_runs", "cluster_recovery", "ceiling", "ceiling_per_cluster", "reference_clusters"]
+TABLES = ["headline", "all_runs", "cluster_recovery", "ceiling", "ceiling_per_cluster", "reference_clusters",
+          "adjusted_percentiles", "run_covariates", "null_covariates"]
 OWN_IDS = [("tab", "clustering-headline"), ("fig", "clustering-calibration"), ("fig", "clustering-recovery"),
            ("tab", "clustering-ceiling"), ("fig", "clustering-umap")]
 ARM_LABEL = {"H": "Harmony (team's protocol)", "U": "no integration"}
@@ -361,7 +362,7 @@ def measure_cell(r, m, arm, with_p=True) -> str:
         if with_p and has(r, f"{m}_{arm}_p"):
             inner += f"; p {f_p(r[f'{m}_{arm}_p'])}"
             ci = s(r.get(f"{m}_{arm}_tail_ci"))
-            if ci and r[f"{m}_{arm}_p"] <= 0.1:
+            if ci and r[f"{m}_{arm}_p"] <= 0.1 and r["status"] == "testable":
                 inner += f" {ci}"
         out += f" ({inner})"
     return out
@@ -824,7 +825,9 @@ def fig_calibration(H, R, C, paths, interim):
               + ("Grey dots" if drew["dots"] else "Grey bars (5th to 95th percentile, with the median)") +
               f": the same measure for random subsets matched on units per study and condition ({counts} per half"
               + (" so far" if interim else "") + "). Ringed: the half falls at or below the cut-off (p ≤ "
-              f"{P_CUT}) on that measure. §: verdict from the independent review (see text). kNN preservation is "
+              f"{P_CUT}) on that measure. "
+              + ("§: verdict from the independent review (see text). " if Hv["rv_override"].any() else "") +
+              "kNN preservation is "
               "the more informative measure: AMI's spread among random subsets is mostly seed noise (review). "
               "Random subsets match donors, not nuclei: where a half runs on more nuclei than its subsets (halves "
               "under the 50,000 cap), its kNN preservation is lower for that reason alone. " + " ".join(ceil_txt) + " Every run has at most 50,000 "
@@ -919,7 +922,7 @@ def fig_recovery(CR, RC, H, paths, interim):
                Line2D([], [], marker="o", color="#00204D", markerfacecolor="white", markeredgecolor="#00204D",
                       linestyle="", markersize=3, label="lost with size (matched subsets lose it too)"),
                Line2D([], [], marker="x", color="#00204D", linestyle="", markersize=3,
-                      label="dissolved, within the random range"),
+                      label="dissolved, within the random range or with no matched null"),
                Patch(facecolor="#EFEFEF", hatch="....", edgecolor="#BBBBBB",
                      label=f"absent: < {MIN_CELLS} nuclei, or its donor or study not in the half")]
     if any((~cols[t]["cat_H"].isin(["matters", "no detectable effect"])).any() for t in tags):
@@ -934,7 +937,8 @@ def fig_recovery(CR, RC, H, paths, interim):
               "nucleus of the custom team's object, with Harmony), named by the team's majority label, with their "
               "size; ●: one or two donors hold at least 90% of the cluster's nuclei (B1's rule); ◆: at least 90% come "
               "from one study. Columns: the halves that have been run, grouped by flag (colour strip; ▼: structure "
-              "changes for the whole partition; § as in the headline table). Shade: the cluster's best Jaccard with any "
+              "changes for the whole partition" + ("; § as in the headline table" if H["rv_override"].any() else "")
+              + "). Shade: the cluster's best Jaccard with any "
               "of the half's clusters, on the shared nuclei (Hennig 2007: 0.5 or less is dissolved). Orange box: lost "
               "with the flag, by B4's rule fixed in advance: best Jaccard 0.5 or less, below the 5th percentile of the "
               "same cluster across the matched random subsets, whose median is above 0.5. A screen, not a finding: "
@@ -1202,6 +1206,12 @@ def changes_paragraph(H, V, rv):
     V["changes_paragraphs"] = "\n\n".join(out)
 
 
+def straddles(r, m, a) -> bool:
+    """Whether the Clopper-Pearson interval for the tail probability straddles the cut-off."""
+    c = re.findall(r"[\d.]+", s(r.get(f"{m}_{a}_tail_ci")))
+    return len(c) == 2 and float(c[0]) <= P_CUT <= float(c[1])
+
+
 def ci(r, m, a) -> str:
     c = s(r.get(f"{m}_{a}_tail_ci"))
     return f", 95% interval for the tail {c}" if c else ""
@@ -1298,15 +1308,23 @@ def override_paragraph(r, rv) -> str:
 
 def borderline_paragraph(H, V, rv, RCOV=None, A=None):
     """Halves that show no detectable change but are unresolved (or borderline) with Harmony, with their readings."""
-    out = []
+    out, sex_notes = [], []
     for _, r in tested(H[(H["cat_H"] == "no detectable effect") & ~H["rv_override"]]).iterrows():
         if any(r[f"cat_{a}"] == "matters" for a in ("H", "U")):
             continue  # handled as 'not a result'
-        hits = [(m, a) for a in ("H", "U") for m in low_p(r, a, P_BORDER) if m not in low_p(r, a, P_CUT)]
-        if not hits and r["cp_H"] != "unresolved":
+        hits = [(m, a) for a in ("H", "U") for m in ("ami", "knn_pres")
+                if straddles(r, m, a) or (m in low_p(r, a, P_BORDER) and m not in low_p(r, a, P_CUT))]
+        if not hits:
             continue
-        ms = sorted({m for m, _ in hits}) or ["knn_pres"]
-        word = "unresolved" if r["cp_H"] == "unresolved" else "borderline"
+        ms = sorted({m for m, _ in hits})
+        if r["flag"] == "sex" and V.d.get("sex_paragraph"):
+            sex_notes.append(f" The {half_name('sex', r['group'])} half is unresolved on "
+                             f"{words_list([MEAS_WORD[m] for m in ms])} "
+                             + " and ".join("with Harmony" if a == "H" else "without integration"
+                                            for a in sorted({a for _, a in hits})) +
+                             f" ({'; '.join(f'{pct_p(r, m, a)}{ci(r, m, a)}' for m, a in hits)}).")
+            continue
+        word = "unresolved" if any(straddles(r, m, a) for m, a in hits) else "borderline"
         txt = (f"{hl(r)} ({OBJ_LABEL[r['tag']]}) is {word} on {words_list([MEAS_WORD[m] for m in ms])} ("
                + "; ".join(f"{pct_p(r, m, a)}{ci(r, m, a)} {'with Harmony' if a == 'H' else 'without'}"
                            for m, a in hits) + ").")
@@ -1321,11 +1339,12 @@ def borderline_paragraph(H, V, rv, RCOV=None, A=None):
                     txt += (f", and among the {rv['cmp_n']} subsets with at least {rv['cmp_cells']} nuclei the half "
                             f"sits at the {ordinal(rv['cmp_pct'])} percentile (review)")
                 txt += "."
-        adj = adjusted_cell(r, A) if A is not None else ""
-        if adj and adj != "–":
-            txt += f" Adjusted post hoc, its kNN percentile with Harmony is the {adj.replace(' / ', ' to ')}."
+        adj = adj_range(r, A)
+        if adj:
+            txt += f" Adjusted post hoc, its kNN percentile with Harmony is the {adj}."
         out.append(txt)
     V["borderline_paragraph"] = " ".join(out)
+    V["sex_unresolved"] = "".join(sex_notes)
     un = tested(H[H["cp_H"] == "unresolved"])
     V["unresolved_H"] = words_list([hl(r) for _, r in un.iterrows()]) if len(un) else "none"
     V["n_unresolved_H"] = str(len(un))
@@ -1334,10 +1353,21 @@ def borderline_paragraph(H, V, rv, RCOV=None, A=None):
         for _, r in tested(H[(H["cp_H"] != "unresolved") & (H["cat_H"] == "no detectable effect")]).iterrows():
             x = A[(A["tag"] == r["tag"]) & (A["half_id"] == r["half_id"]) & (A["measure"] == "knn_pres_H")]
             if len(x) and x["adj_pct"].min() < 10 and r.get("knn_pres_H_pct", 100) >= 10:
-                adj_low.append(f"the {half_name(r['flag'], r['group'], r['tag'])} half's falls to the "
-                               f"{adjusted_cell(r, A).replace(' / ', ' to ')} percentile ({OBJ_LABEL[r['tag']]})")
-    V["adjusted_low"] = (" After B4's post-hoc adjustment for nuclei, effective donors, study shares and cell-class "
+                adj_low.append(f"the {half_name(r['flag'], r['group'], r['tag'])} half's kNN percentile with Harmony "
+                               f"falls from the {ordinal(r['knn_pres_H_pct'])} to the {adj_range(r, A)} "
+                               f"({OBJ_LABEL[r['tag']]})")
+    V["adjusted_low"] = ("After B4's post-hoc adjustment for nuclei, effective donors, study shares and cell-class "
                          "mix, " + words_list(adj_low) + ", still above the cut-off.") if adj_low else ""
+
+
+def adj_range(r, A) -> str:
+    if A is None:
+        return ""
+    x = A[(A["tag"] == r["tag"]) & (A["half_id"] == r["half_id"]) & (A["measure"] == "knn_pres_H")]["adj_pct"]
+    if not len(x):
+        return ""
+    lo, hi = x.min(), x.max()
+    return ordinal(lo) if ordinal(lo) == ordinal(hi) else f"{ordinal(lo)} to {ordinal(hi)}"
 
 
 def chance_values(H, V):
@@ -1382,9 +1412,9 @@ def gene_universe(H, R, V, ref_genes):
     zhj = pd.concat([x["zhj"] for x in big])
     lost = [x for x in rest if x["knn"] < x["zknn"].min()]
     V["gene_paragraph"] = (
-        f"**Halves not separable from study (descriptive).** Against random subsets with the same donors per condition "
-        f"from any study, several of these halves keep neighbourhoods far worse. B4 found that much of this is the "
-        f"protocol's gene universe, not biology: the candidate genes are those measured in every study present"
+        "**Halves not separable from study (descriptive).** Against random subsets with the same donors per condition "
+        "from any study, several of these halves keep neighbourhoods far worse. B4 found that much of this is the "
+        "protocol's gene universe, not biology: the candidate genes are those measured in every study present"
         + (f", and {words_list(sorted(lim))} measures the fewest" if len(lim) == 1 else "") +
         f". The {len(big)} halves without it ({words_list([x['label'] for x in big])}) run on "
         f"{f_int(min(x['genes'] for x in big))} to {f_int(max(x['genes'] for x in big))} candidate genes instead of the "
@@ -1550,11 +1580,11 @@ def cluster_values(CR, RC, V, rv):
 
 # ------------------------------------------------------------------------------------------------ text
 ALL_EXPECTATION = (
-    "the chemistry, region and sort halves split GSE263468's libraries, which differ in cell content (NeuN+ libraries "
-    "hold neurons only, regions differ in neuron subtypes, chemistries in depth), while random draws of libraries within "
-    "study and condition mix those types, so these halves are expected to change by construction; the sorted half also "
-    "holds all of GSE327289. They are shown as pending until B4 compares them with draws stratified by library type "
-    "(independent review, S1)")
+    "the chemistry, region and sort halves split GSE263468's libraries, which hold different cells by design (NeuN+ "
+    "libraries hold neurons only, regions differ in neuron subtypes, chemistries in depth), so random draws of libraries "
+    "within study and condition would make them change by construction. B4 therefore judges them against draws "
+    "stratified by library type, with sort judged within neurons, as fixed in its methods (section 1.8) before any ALL "
+    "result was read, and labels the sorted half for what it is: GSE263468's NeuN+ libraries plus all of GSE327289")
 
 
 def body(V, made: dict) -> str:
@@ -1565,21 +1595,33 @@ def body(V, made: dict) -> str:
 
     out = []
     if d.get("is_interim") == "yes":
+        interim_part = d.get("has_interim") == "yes"
         out += ["::: {.callout}",
-                f"**Interim.** This section is built from B4's interim report ({v('b4_date')}) and the tables behind "
-                f"it. **Final:** {v('status_final')}. **Interim:** {v('status_interim')}. **Pending:** "
-                f"{v('status_pending')}. A verdict marked interim rests on fewer random subsets than planned and can "
-                f"still move.", ":::", ""]
+                f"**{'Interim' if interim_part else 'Partly pending'}.** This section is built from B4's report "
+                f"({v('b4_date')}) and the tables behind it. **Final:** {v('status_final')}."
+                + (f" **Interim:** {v('status_interim')}." if interim_part else "")
+                + f" **Pending:** {v('status_pending')}."
+                + (" A verdict marked interim rests on fewer random subsets than planned and can still move."
+                   if interim_part else ""), ":::", ""]
     if "rv_verdict" in d:
         out += ["::: {.caveat}",
                 f"**Independent review of B4 ({v('rv_date')}): {v('rv_verdict')}.** The design, the code and every "
-                f"verdict of no detectable change stand. Carried into this section until B4's corrected tables "
-                f"arrive: the one interim \"changes\" (age < 72 y) is not a result, and is shown as the review reads "
-                f"it (§); \"no detectable change\" covers the overall partition and neighbourhoods, not single "
-                f"populations; the random subsets match donors, not nuclei; the version with Harmony stays the "
-                f"primary; the per-cluster screen is at chance with Harmony but not without integration; and in ALL "
-                f"the library-level flags will change by construction. The review and its checks: "
-                f"`analyses/review/B4_clustering_review.md` and `B4_checks/`.", ":::", ""]
+                f"verdict of no detectable change stand."
+                + (" Carried into this section until B4's corrected tables arrive (§ where it overrides B4): the one "
+                   "interim \"changes\" (age < 72 y) is not a result; \"no detectable change\" covers the overall "
+                   "partition and neighbourhoods, not single populations; the random subsets match donors, not "
+                   "nuclei; the version with Harmony stays the primary; the per-cluster screen is at chance with "
+                   "Harmony but not without integration; and in ALL the library-level flags would change by "
+                   "construction." if d.get("any_override") == "yes" else
+                   " B4 has applied it in its version 2, and this section follows B4's revised verdicts: the interim "
+                   "\"changes\" for age < 72 y is not a result; \"no detectable change\" covers the overall partition "
+                   "and neighbourhoods, not single populations; each p carries a Clopper–Pearson interval, and a half "
+                   "whose interval straddles the cut-off is unresolved; the random subsets match donors, not nuclei "
+                   "(the nuclei-matched subsets the review recommends have not been run); the version with Harmony "
+                   "is the only primary; the per-cluster screen is at chance with Harmony but not without "
+                   "integration; and in ALL the library-level flags are judged against draws stratified by library "
+                   "type.") +
+                " The review and its checks: `analyses/review/B4_clustering_review.md` and `B4_checks/`.", ":::", ""]
     out += [f"The most basic finding of the pooled data is its cell populations: the clusters that an embedding and "
             f"clustering find. B4 asked whether they come back when the data are cut by a flag. It ran one fixed "
             f"protocol, the team's own (variable genes, normalisation, PCA, Harmony, a nearest-neighbour graph, Leiden "
@@ -1597,9 +1639,14 @@ def body(V, made: dict) -> str:
         ans = (f"**The answer so far.** In the custom team's excGSE263468 object, {v('exc_n_hold_H')} of "
                f"{v('exc_n_tested')} testable halves ({v('exc_tested_flags')}) show no detectable change in the "
                f"overall partition or neighbourhoods{v('exc_override_note')}, and the structure changes "
-               f"{v('exc_changes_clause_H')}. Across {v('exc_n_tested')} halves, about {v('exc_expected_chance')} "
-               f"\"changes\" are expected by chance (the rule allows up to 5% per half, with no correction across "
-               f"halves).")
+               f"{v('exc_changes_clause_H')}. By chance alone about {v('exc_expected_chance')} \"changes\" are "
+               f"expected across the {v('exc_n_tested')} halves (each is tested at a size of at most "
+               f"{v('exc_size_per_half')} over its two measures; the chance of at least one is "
+               f"{v('exc_p_any_chance')}).")
+        if d.get("n_unresolved_H", "0") != "0":
+            ans += (f" {v('n_unresolved_H')} of them are unresolved with Harmony ({v('unresolved_H')}): the "
+                    f"Clopper–Pearson interval for the tail probability straddles 0.025, so 100 subsets cannot place "
+                    f"them on either side of the cut-off.")
         if d.get("exc_ns_flags_cap"):
             ans += (f" {v('exc_ns_flags_cap')} take whole studies in this pool, so they cannot be separated from "
                     f"study, nor can leaving out a study; their verdict is fixed by design"
@@ -1612,13 +1659,12 @@ def body(V, made: dict) -> str:
                 f"change with Harmony and the structure changes {v('all_changes_clause_H')}; about "
                 f"{v('all_expected_chance')} would be expected by chance. In this pool {ALL_EXPECTATION}.", ""]
     else:
-        out += [f"The ALL pool is pending (B4 runs it with {R_TARGET['ALL_custom']} matched random subsets per half, "
-                f"decided before any ALL subset ran; expected {SCHEDULE['ALL']}). When it arrives, "
-                f"{ALL_EXPECTATION}.", ""]
+        out += [f"**ALL: pending** (B4 runs it with {R_TARGET['ALL_custom']} matched random subsets per half, decided "
+                f"before any ALL subset ran; expected {SCHEDULE['ALL']}). In ALL {ALL_EXPECTATION}.", ""]
     out += ["{{insert:tab:clustering-headline}}", ""]
     for k in ("sex_paragraph",):
         if d.get(k):
-            out += [v(k) + v("female_knn_clause"), ""]
+            out += [v(k) + v("female_knn_clause") + v("sex_unresolved"), ""]
     if d.get("changes_paragraphs"):
         out += [v("changes_paragraphs"), ""]
     if "rv_sst_ami_sd" in d:
@@ -1634,7 +1680,7 @@ def body(V, made: dict) -> str:
             "number of nuclei each donor brings, nor the cell-type mix that follows, and halves often sit at the "
             "extremes of their subsets on these (independent review, finding 3). A verdict at the margin can turn on "
             "them.")
-    rest += " " + " ".join(v(k) for k in ("borderline_paragraph", "small_flags") if d.get(k))
+    rest += " " + " ".join(v(k) for k in ("borderline_paragraph", "adjusted_low", "small_flags") if d.get(k))
     if "exc_ami_range_H" in d:
         rest += (f" Size moves the measures far more than any flag does: AMI ranges over {v('exc_ami_range_H')} "
                  f"across the halves, because they differ in which studies and how many donors they hold, while the "
@@ -1642,6 +1688,8 @@ def body(V, made: dict) -> str:
                  f"their 5th to 95th percentile, median over halves). That is why every half is read against its own "
                  f"subsets.")
     out += [rest.strip(), "", "{{insert:fig:clustering-calibration}}", ""]
+    if d.get("gene_paragraph"):
+        out += [v("gene_paragraph"), ""]
     integ = "**With and without integration.**"
     if "share_U_higher_ami" in d:
         integ += (f" Without integration, kNN preservation is higher than with Harmony in "
@@ -1692,7 +1740,14 @@ def body(V, made: dict) -> str:
         txt = "**The ceiling.** The clustering is not exactly reproducible even on the same data."
         if "exc_seed_ami_mr_H" in d:
             txt += (f" Rerun on every nucleus of the excGSE263468 object with {v('exc_seed_n_H')} other seeds, the "
-                    f"reference agrees with itself at a median AMI of {v('exc_seed_ami_mr_H')}.")
+                    f"reference agrees with itself at a median AMI of {v('exc_seed_ami_mr_H')} with Harmony"
+                    + (f", and {v('exc_seed_dissolved')} of its {v('exc_n_ref_clusters_H')} clusters dissolve between "
+                       f"seeds" if "exc_seed_dissolved" in d else "")
+                    + (f" (those that do in at least one seed: {v('exc_seed_unstable')})" if "exc_seed_unstable" in d
+                       else "") + ".")
+        if "exc_seed_ami_mr_U" in d:
+            txt += (f" Without integration the embedding is the same for every seed and only the neighbour search and "
+                    f"Leiden vary: median AMI {v('exc_seed_ami_mr_U')}.")
         if "exc_cellsub_ami_mr_H" in d:
             txt += (f" On {v('n_target_max')} random nuclei from all donors the median AMI is "
                     f"{v('exc_cellsub_ami_mr_H')} over {v('exc_cellsub_n_H')} seeds. That baseline keeps every donor, "
@@ -1723,7 +1778,9 @@ def body(V, made: dict) -> str:
            "recommends several runs per half.",
            "- No detectable change in the overall partition or neighbourhoods does not show that every single "
            "population is preserved: AMI cannot see one population merging, and the per-cluster screen is a screen.",
-           "- The random subsets match donors per study and condition, not nuclei per donor or the cell-type mix.",
+           "- The random subsets match donors per study and condition, not nuclei per donor or the cell-type mix; "
+           "the nuclei-matched subsets the independent review recommends have not been run, and the adjusted "
+           "percentiles in the headline table are post hoc and rough.",
            "- Chemistry, region and sort take whole studies in excGSE263468 and cannot be separated from study there"
            + (f"; in ALL they divide GSE263468's libraries and are expected to change by construction "
               f"({v('all_one_study_split')})." if "all_one_study_split" in d else
@@ -1739,7 +1796,7 @@ def body(V, made: dict) -> str:
            "informative only against the random subsets.",
            f"- {v('hvg_fallback_clause')}",
            "- The UMAPs are pictures; every conclusion here rests on the measures."]
-    if d.get("is_interim") == "yes":
+    if d.get("has_interim") == "yes":
         cav.insert(2, "- Interim: the verdicts rest on fewer random subsets than planned (see the box at the top of "
                       "this section).")
     out += [c for c in cav if c is not None]
@@ -1796,6 +1853,10 @@ def write_verdicts(H, CR):
                                                                          for _, r in ov.iterrows()) + \
                     " flipped with the number of subsets (small AMI shortfall, cause unknown)"
             ones = sorted({x for _, r in te.iterrows() for x in r["studies_split"].split(",") if x})
+            un = te[te["cp_H"] == "unresolved"]
+            if len(un):
+                det += "; unresolved with Harmony: " + ", ".join(half_name(r["flag"], r["group"], tag)
+                                                                 for _, r in un.iterrows())
             if len(te) and len(ones) == 1:
                 det += f"; within {ones[0]} only"
             partial = 0
@@ -1807,8 +1868,9 @@ def write_verdicts(H, CR):
                     det += f"; {partial} cluster(s) flagged by the per-cluster screen (chance level with Harmony)"
             u = g[(g["cat_U"] == "matters") & (g["cat_H"] != "matters")]
             if len(u):
-                det += "; changes without integration in " + ", ".join(half_name(r["flag"], r["group"], tag)
-                                                                      for _, r in u.iterrows())
+                det += "; changes without integration by the rule in " + ", ".join(
+                    half_name(r["flag"], r["group"], tag) + (" (unresolved, not a result)" if r["cp_U"] == "unresolved"
+                                                             else "") for _, r in u.iterrows())
             if pool == "excGSE263468" and flag == "sex":
                 fb = H[(H["tag"] == "EXC_fable") & (H["flag"] == "sex")]
                 if len(fb):
@@ -1890,14 +1952,16 @@ def main():
     R, rp = tabs["all_runs"]
     CR, crp = tabs["cluster_recovery"]
     C, cp = tabs["ceiling"]
-    _, cpcp = tabs["ceiling_per_cluster"]
+    CPC, cpcp = tabs["ceiling_per_cluster"]
     RC, rcp = tabs["reference_clusters"]
     ref, refp = tabs["refcheck"]
     final, interim, pending = status_parts(H, C)
     is_interim = bool(interim or pending)
     made = {}
     rv = tabs["review"]
-    table_headline(H, hp, is_interim, rv)
+    A, ap = tabs["adjusted_percentiles"]
+    RCOV, _ = tabs["run_covariates"]
+    table_headline(H, hp, is_interim, rv, A, ap)
     if H["has_values"].any():
         fig_calibration(H, R, C, hp + rp + cp, is_interim)
     if CR is not None:
@@ -1907,7 +1971,10 @@ def main():
         made["ceiling"] = True
     made["umap"] = fig_umap(H, hp)
     ceiling_values(C, ref, RC, V)
-    values(H, R, CR, RC, C, V, final, interim, pending, rv)
+    info = LAYOUTS / "EXC_custom_reference_info.json"
+    ref_genes = json.loads(info.read_text()).get("n_candidate_genes") if info.exists() else None
+    V["any_override"] = "yes" if H["rv_override"].any() else "no"
+    values(H, R, CR, RC, C, V, final, interim, pending, rv, A, RCOV, CPC, ref_genes)
     V["umap_source"] = made["umap"] or "none"
     write_verdicts(H, CR)
     frag("s4_body", body(V, made))

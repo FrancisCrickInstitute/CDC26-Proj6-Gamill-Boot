@@ -67,11 +67,13 @@ In this pool `chemistry` (10x v3 / other: GSE243292, which is 10x v2 by its barc
 `sort` (sorted = GSE327289 only) each put whole studies on one side, so they are the same thing as leaving studies
 out. Against random subsets with the same donors per condition from any study (R = 20), most of these halves keep
 neighbourhoods far worse (kNN preservation 0.17–0.68 against 0.41–0.70). **Much of that is the protocol's gene
-universe, not biology:** the HVG candidates are the genes measured in every study present, so leaving out GSE138852
-(10,849 genes) or GSE327289 (17,174) enlarges the universe from 9,617 to 16,000–26,000 genes, and the half's HVGs
-overlap the reference's by only 0.38–0.49, against 0.83–0.90 for the random subsets. Halves that keep both studies
-differ from the size null much less (leave out GSE284141 or GSE303823: 0.08–0.10 lower; GSE287652: not lower). Per-half numbers:
-`tables/EXC_custom/headline.tsv` (rows with `null_kind` = `size`).
+universe, not biology:** the HVG candidates are the genes measured in every study present, and GSE138852 measures
+only 10,849 genes. The four halves without GSE138852 (chemistry 10x v3, region frontal, sort sorted, and leaving out
+GSE138852) move to a universe of 16,026–25,685 genes instead of 9,617, and their HVGs overlap the reference's by only
+0.38–0.49, against 0.83–0.90 for the random subsets. Every half that keeps GSE138852 stays at 9,617–9,828 genes
+(leaving out GSE327289: 9,808). Those halves differ from the size null much less (leave out GSE284141 or GSE303823:
+0.08–0.10 lower; GSE287652: not lower). Per-half numbers: `tables/EXC_custom/headline.tsv` (rows with
+`null_kind` = `size`) and `all_runs.tsv` (`n_candidate_genes`, `hvg_jaccard_vs_ref`).
 
 ### ALL pool: running
 

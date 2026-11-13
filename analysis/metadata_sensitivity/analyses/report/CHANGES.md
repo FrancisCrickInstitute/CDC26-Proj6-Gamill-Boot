@@ -4,6 +4,11 @@ One entry per build that brought something in. Times UTC, 2026-11-13.
 
 Times from 15:17 on are file times of the build. Earlier headers were estimated when written and some are out of order; the order of the entries (newest first) is right.
 
+## 16:14: B4 excGSE263468 final (version 2)
+
+- **Built:** `report.html` (2.3 MB), `report.pdf` (86 pages, 4.3 MB); all checks passed (HTML alone and offline, 22 of 22 figures loaded, no external reference; PDF every caption, numbering, contents, no margin overflow, no blank figure page; 680 plotted values against their sources).
+- **B4:** note "excGSE263468 final (version 2, 16:10 UTC); ALL pending"; still interim. Section 4 is RS4's, updated to B4's version 2. Verdicts unchanged from 16:09: excGSE263468 no detectable effect of sex, APOE4, age and PMI; chemistry, region, sort and study not separable; ALL awaiting. Synthesis lead unchanged.
+
 ## 16:09: B2 final (version 2.1)
 
 - **Built:** `report.html` (2.3 MB), `report.pdf` (86 pages, 4.3 MB); all checks passed (HTML alone and offline, 22 of 22 figures loaded, no external reference; PDF every caption, numbering, contents, no margin overflow, no blank figure page; 680 plotted values against their sources, every plotted row).

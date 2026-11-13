@@ -173,3 +173,6 @@ Labels used here are the teams' (not blind in the sense of the full pipeline). T
   cell-number effect; corrected GSE327289 batch facts; per-cluster screen against ~3.9 expected flags per arm; the
   seed ceiling; the gene-universe effect on study-level halves; (c) time estimate for nuclei-matched draws
   (~30 min code + ~45 min with four jobs for EXC, +25 min for ALL donor halves; not started); a reply to the review.
+[~16:16] CORRECTION (RS4 wording check) to the ~15:59 entry: only halves WITHOUT GSE138852 move to the larger gene
+  universe (16,026-25,685 genes: chemistry 10x v3, region frontal, sort sorted, leave out GSE138852). Leaving out
+  GSE327289 stays at 9,808 genes. report.md section 1.2 corrected.

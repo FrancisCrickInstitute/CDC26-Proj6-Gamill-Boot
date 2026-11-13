@@ -4,14 +4,14 @@ B4	excGSE263468	chemistry	chemistry	not separable	takes whole studies	0
 B4	excGSE263468	region	region	not separable	takes whole studies	0
 B4	excGSE263468	sort	sort	not separable	takes whole studies	0
 B4	excGSE263468	apoe4	apoe4	no detectable effect	no detectable change in the overall partition or neighbourhoods in 2 of 2 halves; 1 cluster(s) flagged by the per-cluster screen (chance level with Harmony)	1
-B4	excGSE263468	age	age	no detectable effect	no detectable change in the overall partition or neighbourhoods in 2 of 2 halves; within GSE327289 only; changes without integration in < 72 y	0
-B4	excGSE263468	pmi	pmi	no detectable effect	no detectable change in the overall partition or neighbourhoods in 2 of 2 halves; within GSE284141 only	0
+B4	excGSE263468	age	age	no detectable effect	no detectable change in the overall partition or neighbourhoods in 2 of 2 halves; unresolved with Harmony: ≥ 72 y, < 72 y; within GSE327289 only; changes without integration by the rule in < 72 y (unresolved, not a result)	0
+B4	excGSE263468	pmi	pmi	no detectable effect	no detectable change in the overall partition or neighbourhoods in 2 of 2 halves; unresolved with Harmony: ≥ 26.5 h; within GSE284141 only	0
 B4	excGSE263468	study	study	not separable	each study left out	0
-B4	ALL	sex	sex	awaiting result	running (expected about 17:30 UTC)	0
-B4	ALL	chemistry	chemistry	awaiting result	running (expected about 17:30 UTC); expected to change by construction (library type not matched; review)	0
-B4	ALL	region	region	awaiting result	running (expected about 17:30 UTC); expected to change by construction (library type not matched; review)	0
-B4	ALL	sort	sort	awaiting result	running (expected about 17:30 UTC); expected to change by construction (library type not matched; review)	0
-B4	ALL	apoe4	apoe4	awaiting result	running (expected about 17:30 UTC)	0
-B4	ALL	age	age	awaiting result	running (expected about 17:30 UTC)	0
-B4	ALL	pmi	pmi	awaiting result	running (expected about 17:30 UTC)	0
-B4	ALL	study	study	awaiting result	running (expected about 17:30 UTC)	0
+B4	ALL	sex	sex	awaiting result	running (expected about 16:40–17:00 UTC)	0
+B4	ALL	chemistry	chemistry	awaiting result	running (expected about 16:40–17:00 UTC); expected to change by construction (library type not matched; review)	0
+B4	ALL	region	region	awaiting result	running (expected about 16:40–17:00 UTC); expected to change by construction (library type not matched; review)	0
+B4	ALL	sort	sort	awaiting result	running (expected about 16:40–17:00 UTC); expected to change by construction (library type not matched; review)	0
+B4	ALL	apoe4	apoe4	awaiting result	running (expected about 16:40–17:00 UTC)	0
+B4	ALL	age	age	awaiting result	running (expected about 16:40–17:00 UTC)	0
+B4	ALL	pmi	pmi	awaiting result	running (expected about 16:40–17:00 UTC)	0
+B4	ALL	study	study	awaiting result	running (expected about 16:40–17:00 UTC)	0
