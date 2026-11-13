@@ -92,3 +92,20 @@ d["reading_v2"] = [V2.get((o, c), (None, ""))[1] for o, c in zip(d["object"], d[
 d.to_csv(os.path.join(TAB, "clusters_defined_by_metadata.tsv"), sep="\t", index=False)
 print(t[["object", "covariate", "r2_within_unit", "r2_null_mean", "p_r2", "q_r2", "p_mixing", "p_enrichment", "p_cnmi", "verdict_raw_p"]].round(4).to_string())
 print(d[d["passed_via_parent_group_exception"] | d["below_100_nuclei"]][["object", "cluster", "n_cells", "covariate", "defined_by_v2"]])
+
+# ---------------------------------------------------------------- simple-format files for downstream readers
+# design_null_r2.tsv: object, covariate, r2, null_mean, p_design, q   (q = BH within object)
+s1 = t[t["r2_within_unit"].notna()][["object", "covariate", "variant", "r2_within_unit", "r2_null_mean", "p_r2", "q_r2"]]
+s1 = s1.rename(columns={"r2_within_unit": "r2", "r2_null_mean": "null_mean", "p_r2": "p_design", "q_r2": "q",
+                        "variant": "design_scheme"})
+s1.to_csv(os.path.join(TAB, "design_null_r2.tsv"), sep="\t", index=False)
+# design_null_neighbours.tsv: object, covariate, statistic, value, null_mean, p_design, q
+rows = []
+for _, r in t[t["p_mixing"].notna()].iterrows():
+    for stat, v, nm, p, q in [("mixing", "mixing", "mixing_null_mean", "p_mixing", "q_mixing"),
+                              ("enrichment", "enrichment", "enrichment_null_mean", "p_enrichment", "q_enrichment"),
+                              ("cnmi", "cnmi", "cnmi_null_mean", "p_cnmi", "q_cnmi")]:
+        rows.append(dict(object=r["object"], covariate=r["covariate"], statistic=stat, value=r[v], null_mean=r[nm],
+                         p_design=r[p], q=r[q], design_scheme=r["scheme"],
+                         beyond_null_both_neighbour_statistics=bool(r["p_mixing"] <= 0.05 and r["p_enrichment"] <= 0.05)))
+pd.DataFrame(rows).to_csv(os.path.join(TAB, "design_null_neighbours.tsv"), sep="\t", index=False)

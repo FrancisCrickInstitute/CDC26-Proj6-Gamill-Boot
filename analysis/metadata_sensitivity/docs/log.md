@@ -87,6 +87,15 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
     - **PMI in ALL.** Under the agreed rule (p and q < 0.05), PMI in ALL is now "no detectable effect": q = 0.055 in both objects. I confirmed the rule stays.
     - **For B1.** Told the file-naming convention for its corrected design-fixed tables, so the section takes them without changes.
 
+31. **Second full report render** (BR). `report.html` is 3.5 MB and `report.pdf` 54 pages, with every check passed. It includes B3 version 2 with the astrocyte re-test, B5 version 3 with S6, and section 3 with the B1 review.
+    - **Summary matrix.** B3's custom-only "matters" verdicts are shown as "candidate". B5 is "not assessable" wherever a flag splits a study. B1 uses the design-fixed verdicts.
+    - **Corrections from the tables.**
+      - GSE327289 has 7 control donors, 5 of them with a library in the tauopathy batch. My "5 of 12" counted donor-batch pairs.
+      - The design-fixed condition test exceeds its null in 2 of 5 objects.
+      - Astrocyte leave-one-study-out gives p ≤ 0.044 across both teams.
+      - XIST is measured in GSE243292.
+    - **Units.** Most of B3's version 2 tables are in natural-log units without a label. The report converts them and checks the convention at every build.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

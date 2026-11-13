@@ -1,0 +1,47 @@
+object	covariate	design_scheme	r2	null_mean	p_design	q
+ALL_custom	AD_vs_Control	strata study x design cell; donors within study x batch	0.03190422089090286	0.02165871305105275	0.007	0.01925
+ALL_custom	age	strata study x design cell; donors within study x batch	0.022322727175553125	0.01638276961009292	0.035	0.06416666666666666
+ALL_custom	age_flag	strata study x design cell; donors within study x batch	0.013163469310018976	0.00968302274714092	0.087	0.1367142857142857
+ALL_custom	apoe4	strata study x design cell; donors within study x batch	0.013598522708969428	0.0136881205994139	0.482	0.5302
+ALL_custom	chemistry	strata and blocks donor x region x sort	0.00820937488638036	0.005643496552076605	0.001	0.0055
+ALL_custom	condition	strata study x design cell; donors within study x batch	0.035246846647205524	0.026572971870653266	0.006	0.01925
+ALL_custom	pmi	strata study x design cell; donors within study x batch	0.021569079874201584	0.017772718638561752	0.143	0.17477777777777778
+ALL_custom	pmi_flag	strata study x design cell; donors within study x batch	0.025337282826748877	0.017680654906622628	0.025	0.05500000000000001
+ALL_custom	region	strata and blocks donor x chemistry x sort	0.009897564746918608	0.007424721302082589	0.001	0.0055
+ALL_custom	sex	strata study x design cell; donors within study x batch	0.01939774400576073	0.016619178806442717	0.111	0.152625
+ALL_custom	sort	strata and blocks donor x chemistry x region	0.0036900967093867177	0.005486933624451805	1.0	1.0
+ALL_fable	AD_vs_Control	strata study x design cell; donors within study x batch	0.0022966924713985963	0.0026284135505399687	0.678	0.8286666666666667
+ALL_fable	age	strata study x design cell; donors within study x batch	0.0019925678301378	0.0019504070296496756	0.388	0.5335
+ALL_fable	age_flag	strata study x design cell; donors within study x batch	0.0016241851071490973	0.001389956822291556	0.247	0.45283333333333337
+ALL_fable	apoe4	strata study x design cell; donors within study x batch	0.0014154007558888218	0.00193069329587839	0.825	0.845
+ALL_fable	chemistry	strata and blocks donor x region x sort	0.0012450614827969645	0.0008927250137524164	0.001	0.0055
+ALL_fable	condition	strata study x design cell; donors within study x batch	0.004520623687287811	0.004414744043608945	0.381	0.5335
+ALL_fable	pmi	strata study x design cell; donors within study x batch	0.0016875103606672473	0.0013592675859745264	0.109	0.29975
+ALL_fable	pmi_flag	strata study x design cell; donors within study x batch	0.0019343442837376267	0.0013443154122429633	0.015	0.05499999999999999
+ALL_fable	region	strata and blocks donor x chemistry x sort	0.0009624152830309952	0.0007286024287439313	0.001	0.0055
+ALL_fable	sex	strata study x design cell; donors within study x batch	0.0021929760609137286	0.0026888034257787456	0.845	0.845
+ALL_fable	sort	strata and blocks donor x chemistry x region	0.0013914173583922222	0.0013191377251061608	0.164	0.3608
+EXC_clawbio	AD_vs_Control	strata study x design cell; donors within study x batch	0.01957163404025497	0.015857025411396074	0.105	0.21600000000000003
+EXC_clawbio	age	strata study x design cell; donors within study x batch	0.022444470821234484	0.016083274228372583	0.09	0.21600000000000003
+EXC_clawbio	age_flag	strata study x design cell; donors within study x batch	0.0020781122893184837	0.0016004224277812958	0.2	0.26666666666666666
+EXC_clawbio	apoe4	strata study x design cell; donors within study x batch	0.012324388543276922	0.010664252263814547	0.245	0.27999999999999997
+EXC_clawbio	condition	strata study x design cell; donors within study x batch	0.020633295004238657	0.01703225179949211	0.135	0.21600000000000003
+EXC_clawbio	pmi	strata study x design cell; donors within study x batch	0.02244064283305931	0.016075030149551403	0.13	0.21600000000000003
+EXC_clawbio	pmi_flag	strata study x design cell; donors within study x batch	0.02163189238788151	0.017357280315183722	0.1	0.21600000000000003
+EXC_clawbio	sex	strata study x design cell; donors within study x batch	0.015722672449220886	0.014640439171237155	0.33	0.33
+EXC_custom	AD_vs_Control	strata study x design cell; donors within study x batch	0.032969685493649446	0.0245034859362888	0.058	0.16685714285714284
+EXC_custom	age	strata study x design cell; donors within study x batch	0.02888089768126581	0.022550393168157382	0.144	0.16685714285714284
+EXC_custom	age_flag	strata study x design cell; donors within study x batch	0.004142325906415515	0.0031103357439534875	0.146	0.16685714285714284
+EXC_custom	apoe4	strata study x design cell; donors within study x batch	0.018089167009721907	0.01355318958301523	0.132	0.16685714285714284
+EXC_custom	condition	strata study x design cell; donors within study x batch	0.05744089134372186	0.03240880932300969	0.001	0.008
+EXC_custom	pmi	strata study x design cell; donors within study x batch	0.03651984016151949	0.0266398150973877	0.124	0.16685714285714284
+EXC_custom	pmi_flag	strata study x design cell; donors within study x batch	0.033867010839023985	0.027636509145173835	0.141	0.16685714285714284
+EXC_custom	sex	strata study x design cell; donors within study x batch	0.021029709449252858	0.02116773496770067	0.425	0.425
+EXC_fable	AD_vs_Control	strata study x design cell; donors within study x batch	0.0018830681412811147	0.0016469510334547798	0.21	0.33714285714285713
+EXC_fable	age	strata study x design cell; donors within study x batch	0.0018283193267089892	0.0015335756541674946	0.204	0.33714285714285713
+EXC_fable	age_flag	strata study x design cell; donors within study x batch	0.000214804226219934	0.00019017589719766406	0.267	0.33714285714285713
+EXC_fable	apoe4	strata study x design cell; donors within study x batch	0.0009850585214410156	0.0008668409424868743	0.295	0.33714285714285713
+EXC_fable	condition	strata study x design cell; donors within study x batch	0.004803889637381165	0.004235823399951986	0.274	0.33714285714285713
+EXC_fable	pmi	strata study x design cell; donors within study x batch	0.002213469328282925	0.0016411538358522904	0.131	0.33714285714285713
+EXC_fable	pmi_flag	strata study x design cell; donors within study x batch	0.002188431640503423	0.001669123553512507	0.123	0.33714285714285713
+EXC_fable	sex	strata study x design cell; donors within study x batch	0.0021390415754723733	0.0026899689883362284	0.809	0.809

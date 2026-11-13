@@ -2,6 +2,13 @@
 
 One entry per build that brought something in. Times UTC, 2026-11-13.
 
+## 14:35: B3's astrocyte re-test and minimum-count rule; section 3 with the B1 review (RS3)
+
+- **Built** after one clean full build (RS3's latest fragments): `report.html` (3.5 MB), `report.pdf` (54 pages); all checks passed.
+- **Section 5:** astrocyte addendum rewritten as a candidate, from B3's `astro_checks.tsv` (adjusted estimates, leave-one-study-out, count model) and the review's per-donor table (cross-team r); GSE138852 glutamatergic set aside for one labelling and very few nuclei, and excluded by B3's post hoc minimum-count rule (`mincount_comparison_studymin20.tsv`), which changes no other verdict; the excGSE263468 glutamatergic decrease under that rule reported, not adopted.
+- **Summary:** composition bullet corrected (the GSE138852 result does not fail leave-one-donor-out; it rests on one labelling and few nuclei); astrocyte shift stated as a candidate. B1 column now from RS3's design-fixed verdicts (PMI in ALL "no detectable effect" under the p and q < 0.05 rule).
+- **Disagreements, tables win:** leave-one-study-out for the astrocyte share gives p ≤ 0.044 over both teams (custom alone ≤ 0.039, as B3 states); the review's design-fixed condition test exceeds its null in 2 of 5 objects in its table (2 of 4 in the message).
+
 ## 14:17: B3 version 2, B5 version 3, B1 review folded in
 
 - **Built:** `report.html` (3.5 MB) and `report.pdf` (55 pages). Checks passed: HTML opened alone and offline, every figure loaded, no external reference; PDF has every caption, page numbers, contents and no margin overflow; every plotted value matches its source table (composition against B3's version-2 tables, claims against B5's version-3 tables).

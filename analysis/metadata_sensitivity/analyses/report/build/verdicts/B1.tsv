@@ -1,17 +1,17 @@
 analysis	pool	flag	flag_detail	category	detail	partial
-B1	excGSE263468	sex	sex	no detectable effect	within the null (design held fixed, review's rerun; provisional until B1's corrected tables) in all three objects	0
+B1	excGSE263468	sex	sex	no detectable effect	within the null (design held fixed, B1's corrected table) in all three objects	0
 B1	excGSE263468	chemistry	chemistry	not separable	constant within every study	0
 B1	excGSE263468	region	region	not separable	constant within every study	0
 B1	excGSE263468	sort	sort	not separable	constant within every study	0
-B1	excGSE263468	apoe4	apoe4	no detectable effect	within the null (design held fixed, review's rerun; provisional until B1's corrected tables) in all three objects; B1's neighbour-mixing test below its null (p < 0.05) in custom, fable5.1, ClawBio (q < 0.05 in custom); recorded for 38 donors of two studies (GSE243292, GSE327289)	3
-B1	excGSE263468	age	age_flag	no detectable effect	within the null (design held fixed, review's rerun; provisional until B1's corrected tables) in all three objects; B1's neighbour-mixing test below its null (p < 0.05) in custom, ClawBio (q < 0.05 in custom); numeric age within its null (q 0.17 to 0.34); recorded for 87 donors of two studies (GSE284141, GSE327289)	2
-B1	excGSE263468	pmi	pmi_flag	no detectable effect	within the null (design held fixed, review's rerun; provisional until B1's corrected tables) in all three objects; B1's neighbour-mixing test below its null (p < 0.05) in custom, fable5.1, ClawBio (q < 0.05 in custom); numeric pmi within its null (q 0.17 to 0.34); recorded for 16 donors of one study (GSE284141)	3
+B1	excGSE263468	apoe4	apoe4	no detectable effect	within the null (design held fixed, B1's corrected table) in all three objects; B1's neighbour-mixing test below its null (p < 0.05) in custom, fable5.1, ClawBio (q < 0.05 in custom); recorded for 38 donors of two studies (GSE243292, GSE327289)	3
+B1	excGSE263468	age	age_flag	no detectable effect	within the null (design held fixed, B1's corrected table) in all three objects; B1's neighbour-mixing test below its null (p < 0.05) in custom, ClawBio (q < 0.05 in custom); numeric age within its null (q 0.17 to 0.34); recorded for 87 donors of two studies (GSE284141, GSE327289)	2
+B1	excGSE263468	pmi	pmi_flag	no detectable effect	within the null (design held fixed, B1's corrected table) in all three objects; B1's neighbour-mixing test below its null (p < 0.05) in custom, fable5.1, ClawBio (q < 0.05 in custom); numeric pmi within its null (q 0.17 to 0.34); recorded for 16 donors of one study (GSE284141)	3
 B1	excGSE263468	study	study	not separable	study itself: no null; 1.3 to 8.3% of within-class variance	0
-B1	ALL	sex	sex	no detectable effect	within the null (design held fixed, review's rerun; provisional until B1's corrected tables) in both objects; B1's neighbour-mixing test below its null (p < 0.05) in custom (q < 0.05 in custom)	1
-B1	ALL	chemistry	chemistry	matters	beyond the null (design held fixed, review's rerun; provisional until B1's corrected tables; q < 0.05) in custom (p 0.001, q 0.005); fable5.1 (p 0.001, q 0.005)	0
-B1	ALL	region	region	matters	beyond the null (design held fixed, review's rerun; provisional until B1's corrected tables; q < 0.05) in custom (p 0.001, q 0.005); fable5.1 (p 0.001, q 0.005)	0
-B1	ALL	sort	sort	no detectable effect	within the null (design held fixed, review's rerun; provisional until B1's corrected tables) in both objects	0
-B1	ALL	apoe4	apoe4	no detectable effect	within the null (design held fixed, review's rerun; provisional until B1's corrected tables) in both objects; recorded for 83 donors of three studies (GSE243292, GSE263468, GSE327289)	0
-B1	ALL	age	age_flag	no detectable effect	within the null (design held fixed, review's rerun; provisional until B1's corrected tables) in both objects; numeric age p < 0.05 but q ≥ 0.05 in custom (p 0.035, q 0.064); recorded for 133 donors of three studies (GSE263468, GSE284141, GSE327289)	0
-B1	ALL	pmi	pmi_flag	no detectable effect	p < 0.05 but q ≥ 0.05 (design held fixed, review's rerun; provisional until B1's corrected tables) in custom (p 0.025, q 0.055); fable5.1 (p 0.015, q 0.055); numeric pmi within its null (q 0.17 to 0.30); recorded for 61 donors of two studies (GSE263468, GSE284141)	2
+B1	ALL	sex	sex	no detectable effect	within the null (design held fixed, B1's corrected table) in both objects; B1's neighbour-mixing test below its null (p < 0.05) in custom (q < 0.05 in custom)	1
+B1	ALL	chemistry	chemistry	matters	beyond the null (design held fixed, B1's corrected table; q < 0.05) in custom (p 0.001, q 0.005); fable5.1 (p 0.001, q 0.005)	0
+B1	ALL	region	region	matters	beyond the null (design held fixed, B1's corrected table; q < 0.05) in custom (p 0.001, q 0.005); fable5.1 (p 0.001, q 0.005)	0
+B1	ALL	sort	sort	no detectable effect	within the null (design held fixed, B1's corrected table) in both objects	0
+B1	ALL	apoe4	apoe4	no detectable effect	within the null (design held fixed, B1's corrected table) in both objects; recorded for 83 donors of three studies (GSE243292, GSE263468, GSE327289)	0
+B1	ALL	age	age_flag	no detectable effect	within the null (design held fixed, B1's corrected table) in both objects; numeric age p < 0.05 but q ≥ 0.05 in custom (p 0.035, q 0.064); recorded for 133 donors of three studies (GSE263468, GSE284141, GSE327289)	0
+B1	ALL	pmi	pmi_flag	no detectable effect	p < 0.05 but q ≥ 0.05 (design held fixed, B1's corrected table) in custom (p 0.025, q 0.055); fable5.1 (p 0.015, q 0.055); numeric pmi within its null (q 0.17 to 0.30); recorded for 61 donors of two studies (GSE263468, GSE284141)	2
 B1	ALL	study	study	not separable	study itself: no null; 2.4 to 3.1% of within-class variance	0
