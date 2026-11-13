@@ -1,0 +1,31 @@
+side,label,major_class
+paper,Endothelial,Endothelial
+paper,Fibroblasts,Fibroblast
+paper,Immune,Other immune
+paper,Pericytes,Mural
+paper,PVM,Other immune
+paper,SMC,Mural
+paper,Unknown,Unassigned
+agent,Astrocyte (GFAP-high),Astrocyte
+agent,Astrocyte (GFAP-high; stress/IEG-high),Astrocyte
+agent,Astrocyte (protoplasmic-like),Astrocyte
+agent,Endothelial,Endothelial
+agent,Ependymal cell,Ependymal
+agent,Exc L2-3 IT (CUX2),Excitatory
+agent,Exc L4-5 IT (RORB),Excitatory
+agent,Exc L5 IT (RORB),Excitatory
+agent,Exc L5-6 NP,Excitatory
+agent,Exc L6 CT/L6b (FEZF2),Excitatory
+agent,Exc L6 IT (THEMIS),Excitatory
+agent,Exc L6 IT Car3,Excitatory
+agent,Fibroblast/VLMC,Fibroblast
+agent,Inh LAMP5,Inhibitory
+agent,Inh PVALB,Inhibitory
+agent,Inh SST,Inhibitory
+agent,Inh VIP/ADARB2,Inhibitory
+agent,Microglia/perivascular macrophage,Other immune
+agent,Mural cell (pericyte/SMC),Mural
+agent,Neuron unresolved subtype,Unassigned
+agent,OPC,OPC
+agent,Oligodendrocyte,Oligodendrocyte
+agent,T cell,Other immune
