@@ -41,6 +41,19 @@ Written 2026-11-13 12:04 UTC; checked complete at 13:01 UTC. B2, B3, B4 and B5 c
 - **`age_flag_<pool>`, `pmi_flag_<pool>`**: at or above / below the donor median of that pool (ALL: age 73 y over 133 donors, PMI 15.5 h over 61 donors; excGSE263468: age 72 y over 87 donors, PMI 26.5 h over **16 donors, all GSE284141**). The excGSE263468 PMI split is GSE284141 against nothing: it cannot test anything across studies.
 - **`study`**: leave-one-study-out rows are in `flag_donor_counts.tsv`.
 
+## Version 2 (14:25 UTC), after the independent review
+
+`report.md` and `methods.md` are rewritten; version 1 of both (and of this README, the flags and the ranking tables) is in `superseded/v1_2026-11-13T1340/`. **The conclusions that changed are listed in §0 of `report.md`.** New and changed files:
+
+- `tables/design_null_r2.tsv`: R² tests with the design held fixed (the review's rerun, taken as the corrected result). Columns `object`, `covariate`, `r2`, `null_mean`, `p_design`, `q`.
+- `tables/design_null_neighbours.tsv`: neighbour mixing, same-value enrichment and cluster cNMI with the design held fixed (step 08). Columns `object`, `covariate`, `statistic`, `value`, `null_mean`, `p_design`, `q`.
+- `tables/covariate_tests_design_fixed.tsv`: both together, wide, with a verdict per statistic.
+- `tables/neighbour_enrichment_all_edges.tsv`: same-value neighbour enrichment, comparable across covariates.
+- `tables/cluster_ad_design_check_ALL_custom.tsv`: ALL custom clusters 4 and 25 with the design held fixed (step 09).
+- `tables/clusters_defined_by_metadata.tsv`: v1 columns unchanged; appended `below_100_nuclei`, `passed_via_parent_group_exception`, `defined_by_v2`, `reading_v2`.
+- `tables/covariate_ranking.tsv` is the v1 table (v1 null) and is kept unchanged for its effect sizes; its `p_*` / `verdict` columns are superseded by the design files.
+- `results_v2/<object>/`: per-object outputs of step 08.
+
 ## Steps 2–5: done (13:40 UTC)
 
 - `report.md`: the ranking of covariates, the clusters defined by one metadata value with a reading of each, where the teams disagree, and what it means for B2–B5.

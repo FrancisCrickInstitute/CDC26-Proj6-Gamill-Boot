@@ -96,6 +96,19 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
       - XIST is measured in GSE243292.
     - **Units.** Most of B3's version 2 tables are in natural-log units without a label. The report converts them and checks the convention at every build.
 
+32. **B4 stuck on its own shell.** A log-append heredoc whose `EOF` never matched left `cat` waiting for input for 10 minutes. Interrupted and resumed; told to avoid long heredocs and to write `report.md` as soon as first verdicts exist. B2 was only sleeping while its NEMO jobs ran.
+33. **B1 version 2, after review.**
+    - **Shared files:** `donor_flags.tsv` and `library_flags.tsv` gained columns; nothing existing changed. `README.md` was corrected: GSE243292 is male by XIST and chrY; it used a v2-generation kit; GSE327289's AD donors are in one batch; read condition from `donor_flags.tsv`.
+    - **New tables:** design-fixed results in `design_null_r2.tsv` (the review's) and `design_null_neighbours.tsv` (B1's rerun).
+    - **Condition:** beyond the null in 2 objects.
+    - **AD vs control:** beyond the null in ALL custom only, not separable from age.
+    - **PMI split:** beyond the null on p in both ALL objects.
+    - **Sex and APOE:** no variance effect anywhere. APOE ε4 segregates neighbourhoods but cannot be told apart from disease. Sex in ALL custom is unresolved.
+    - **Neighbour rule:** B1 now counts a neighbour result only when both statistics exceed the null.
+    - **Astrocytes:** a weak, unreplicated candidate.
+    - **New post hoc AD candidate:** Lamp5 interneurons in ALL custom, +3.9 points of inhibitory neurons, p 0.0006, positive in all five studies, found among about 340 tests. Cluster 4's association is a library-quality effect.
+    - **Sent to:** RS3 (section 3), BS1 (follow-up review), BR, and B3 (Lamp5 as a donor-level re-estimate, Addendum B, labelled post hoc).
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

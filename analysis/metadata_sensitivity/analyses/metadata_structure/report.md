@@ -1,112 +1,209 @@
 # B1 report: which metadata shape the pooled single-cell data
 
-Agent B1 (Track B), 2026-11-13. Five pooled objects: the excGSE263468 pool from all three teams (custom, fable5.1, ClawBio) and the ALL pool from custom and fable5.1. The ClawBio ALL object did not exist when this ran (13:20 UTC) and is not covered. **Not blind:** everything here uses the teams' own embeddings, clusters and labels, made with knowledge of the design. Methods and sources: `methods.md`. Every number below is in `tables/`.
+**Version 2, 2026-11-13 14:25 UTC**, corrected after the independent statistical review (`analyses/review/B1_structure_review.md`; checks in `review/B1_checks/`). Version 1 (13:40) is in `superseded/v1_2026-11-13T1340/`; the changes are listed in §0 and logged in `actions_reasons_log.txt`.
 
-## 1. Ranking: how strongly each covariate structures the embedding
+Agent B1 (Track B). Five pooled objects: the excGSE263468 pool from all three teams (custom, fable5.1, ClawBio) and the ALL pool from custom and fable5.1. The ClawBio ALL object did not exist when this ran. **Not blind:** everything uses the teams' own embeddings, clusters and labels. Methods and sources: `methods.md`. Numbers: `tables/`.
 
-**Statistic.** Share of the embedding's variance explained by the covariate *within cell class* (cell-type-adjusted principal component regression, scIB definition, computed on the representation the team's neighbour graph and clusters were built on). Adjusting for class removes "the covariate changes the cell-type mix" (a NeuN sort moves nuclei in the embedding simply by selecting neurons) and keeps "the covariate moves nuclei of the same type".
+## 0. What changed from version 1
 
-**Null.** Restricted permutation (Winkler et al. 2015), 999 draws: donor-level covariates shuffled across donors *within study*; library-level covariates (chemistry, region, sort, which vary inside GSE263468 donors) across libraries *within donor*. The tested statistic is the variance the covariate explains inside study (or inside donor). A covariate that is constant within every study of a pool has no permutation: it is **not separable from study**, whatever its size.
+| v1 said | v2 says | Why |
+|---|---|---|
+| Condition (4 levels) exceeds the donor null in 4 of 5 objects | In 2 (EXC custom, ALL custom), on variance. The EXC custom result is the GSE303823 DLB/PDD neuron cluster | The null now holds batch and library design fixed |
+| AD vs Control exceeds the null in custom, both pools | On variance: ALL custom only (p 0.007, q 0.019). There it cannot be separated from age, because GSE263468's AD donors are older | Same |
+| PMI "within null" | The PMI median split exceeds the design-fixed null in both ALL objects (p 0.025 and 0.015, q 0.055 each); in ALL fable5.1 its neighbour and cluster statistics do too | Same; one criterion applied to every covariate |
+| Sex "structures no embedding" | Sex explains no variance beyond the null anywhere. One of two neighbour statistics flags it in ALL custom (mixing p 0.002); the other does not (p 0.14). Unresolved, not established | The neighbour statistics were rerun with the design fixed, and both are now required |
+| Neighbour mixing "agrees with the ranking" | It does not. The mixing ratio compresses many-level covariates (donor looked well mixed); same-value enrichment is now used to compare covariates. With the design fixed, APOE ε4 segregates neighbourhoods in all three excGSE263468 objects, but ε4 is confounded with disease there | Review finding 3; step 08 rerun |
+| Chemistry 1.6% and region 1.8% inside GSE263468 donors | 0.8% and 1.0% (custom), 0.12% and 0.10% (fable5.1), each with the other held fixed; both still beyond the null | They overlap inside donors |
+| NeuN+ and All-nuclei nuclei "mix more than chance" | They mix at 0.84 (custom) and 0.95 (fable5.1) of chance: slightly less than chance, and no less than the null. The sort explains no variance beyond the null | Wording was wrong |
+| Astrocyte GFAP-high shift "consistent across two teams" | A candidate seen in one set of donors with two clusterings. The custom version depends on single studies, and both versions partly track oligodendrocyte share. Not seen in GSE263468's independent donors | Review finding 2 |
+| Only the astrocyte AD shift reported | Added: ALL custom cluster 4 (low-quality/mixed) loses its AD association with the design fixed. **Cluster 25 (Lamp5) keeps it** (+3.9 pp, p 0.0006), positive in all five studies | Review finding 8; step 09 |
+| Nuclear depth "nearly as large as donor in fable5.1" | Within library, depth exceeds donor in fable5.1 (14.1% and 11.2%); in ClawBio it is 3.8% | Review finding 5 |
+| "No cluster is defined by AD, sex, PMI…" | True, and it is what chance gives (0–0.4 such clusters per object). EXC custom cluster 4, listed in the v1 table as PMI-defined, is a two-donor QC artefact | Review finding 6 |
+| GSE243292 has no XIST counts; AD vs Control is clean in GSE327289; condition field is `ad_path_stage` | XIST is in 41 nuclei (male range); AD vs Control in GSE327289 is confounded with batch; field names differ per object | Review finding 7; fixed first in `README.md` and `donor_flags.tsv` (14:20) |
 
-Numbers are % of within-class variance (columns: excGSE263468 custom / fable5.1 / ClawBio; ALL custom / fable5.1). "Inside unit" gives observed vs mean of the null, and p.
+## 1. What structures the embeddings, by level
 
-| Rank | Covariate | Varies at | excGSE263468: cu / fa / cb | ALL: cu / fa | Inside its unit vs the restricted null | Reading |
-|---|---|---|---|---|---|---|
-| 1 | **Library / donor** | library / donor | 23.4 / 4.0 / 18.6 | 15.8 / 6.8 | (unit of replication) | The largest structure in every embedding. It is an upper bound for anything that varies between donors. Strength depends on integration: fable5.1's Harmony by sample leaves 4–7%, custom's Harmony by study-chemistry batch leaves 16–23%, ClawBio's scVI by library leaves 19% |
-| 2 | Nuclear depth (log genes, log counts) | cell | 7.7–13.0 across objects | | effect size only | Per-nucleus quality, nearly as large as donor in fable5.1 |
-| 3 | Within-study batch | library | 4.3 / 1.4 / 8.7 | 3.2 / 3.8 | exceeds null in EXC fable5.1 (p = 0.001) and both ALL objects (p ≤ 0.002, where "batch" includes GSE263468's chemistries); not in EXC custom (p = 1.0) or ClawBio (p = 0.32) | Real but small inside studies |
-| 4 | **Study** (and region in detail, which follows it) | study | 4.1 / 1.3 / 8.3 | 2.4 / 3.1 | no null exists | Study remains after integration: 1.3% (fable5.1) to 8.3% (ClawBio). It was 16–24% before integration (`fig2`) |
-| 5 | Mitochondrial fraction | cell | 4.9 / 1.5 / — | 3.0 / 1.3 | effect size only | ClawBio's object has no mitochondrial genes |
-| 6 | **Condition, 4 levels** (AD, Control, Intermediate, non-AD dementia) | donor | 6.9 / 0.8 / 2.0 | 1.6 / 1.1 | exceeds null in EXC custom (5.3 vs 2.7%, p = 0.001), ClawBio (p = 0.037), ALL custom (p = 0.001), ALL fable5.1 (p = 0.003); not EXC fable5.1 (p = 0.20) | Mostly the non-AD dementias: GSE303823's DLB/PDD neurons form their own cluster (section 2), and GSE327289's tauopathy donors were all sequenced in one batch, so condition and batch cannot be separated there |
-| 7 | Chemistry | study (exc); library (ALL) | 1.1 / 0.6 / 3.7 | 1.2 / 1.1 | excGSE263468: not separable from study. ALL, inside GSE263468 donors: 1.6 vs 0.6% (custom), 0.2 vs 0.1% (fable5.1), both p = 0.001 | Chemistry moves same-class nuclei of the same donor. Ten times more in custom than fable5.1 |
-| 8 | Age (numeric) | donor | 1.2 / 0.2 / 4.3 | 0.8 / 0.5 | within null everywhere (p ≥ 0.21) | The 4.3% in ClawBio is study (age is recorded for two studies only) |
-| 9 | Region (frontal / other) | study (exc); library (ALL) | 0.3 / 0.2 / 2.7 | 1.5 / 0.8 | excGSE263468: not separable from study. ALL, inside GSE263468 donors: 1.8 vs 0.7% (custom), 0.2 vs 0.1% (fable5.1), p = 0.001; neighbour mixing between a donor's BA9 and BA7/BA17 nuclei is 0.15 of chance in custom, 0.44 in fable5.1 | Region structures the embedding inside donors: biology (areal identity) or the region-chemistry design of GSE263468 |
-| 10 | PMI (numeric) | donor | 2.1 / 0.1 / 1.3 | 0.5 / 0.3 | within null (p ≥ 0.08); the median split crosses p = 0.05 in four objects | In excGSE263468, PMI is recorded for the 16 GSE284141 donors only |
-| 11 | **Sort** (NeuN+ / unsorted) | study (exc); library (ALL) | 0.3 / 0.2 / 2.3 | 1.1 / 1.1 | ALL, inside GSE263468 donors: 0.3 vs 1.0% (custom, p = 1.0), 0.1 vs 0.1% (fable5.1, p = 0.95); same-class nuclei of a donor's NeuN+ and All-nuclei libraries mix *more* than chance | **The sort changes which cells are captured, not how a captured cell of a given class sits in the embedding** |
-| 12 | APOE ε4 | donor | 1.8 / 0.1 / 1.7 | 0.5 / 0.2 | within null (p ≥ 0.11) | |
-| 13 | **AD vs Control** | donor | 1.3 / 0.1 / 1.1 | 1.0 / 0.1 | exceeds null in custom (EXC 2.7 vs 1.8%, p = 0.03, BH q = 0.09; ALL 2.0 vs 1.2%, p = 0.004, q = 0.009); not fable5.1 (p = 0.10, 0.40); ClawBio p = 0.058 | A small disease signal survives custom's lighter integration; fable5.1's integration leaves none at this scale |
-| 14 | **Sex** | donor | 0.7 / 0.2 / 1.5 | 0.4 / 0.1 | within null in all five (p ≥ 0.18) | Sex does not structure any embedding, although all five HVG sets contain chrY genes (fable5.1 ALL's also XIST and five chrY protein-coding genes; `hvg_sex_genes.tsv`) |
+The v1 ranking ordered covariates by within-class variance explained. That statistic includes every coarser level (batch contains study; study-level design covariates are slices of study), so v2 presents the covariates by level. Within a level they are compared by the excess over their null.
 
-Biology for scale: broad cell class explains 36% (ClawBio), 61–64% (custom), 72–80% (fable5.1) of total variance (`covariate_ranking.tsv`, row `cell_class (reference)`).
+**Statistics** (`methods.md`):
+- **R²**: share of the embedding's within-cell-class variance explained (scIB principal component regression).
+- **Mixing and enrichment**: on the team's kNN graph, the fraction of neighbours with a different value relative to chance, and the fraction with the same value relative to chance.
+- **cNMI**: how much of the covariate the clusters carry, within class.
 
-The neighbour-mixing and cluster statistics (`covariate_ranking.tsv`: `mixing_within_unit`, `cnmi_within_unit`, with their own nulls) agree with the ranking in order and direction. The cross-check with ClawBio PR #542's scIB re-implementation (cell-type-adjusted iLISI and BRAS on 30,000 nuclei; `pr542_cross_check.tsv`) orders the covariates the same way: donor least mixed (scaled CiLISI 0.06–0.10), then study (0.16–0.29), chemistry, region and sort, then condition (0.33–0.50), then sex and APOE (0.43–0.89). BRAS is compressed (0.67–0.96), as Rautenstrauch & Ohler describe.
+**Null.** The design is held fixed (strata study × batch × chemistry × region × sort). Donors are permuted within study × batch where each donor sits in one batch. Library-level covariates are tested with the other two held fixed.
 
-![ranking](figures/fig1_covariate_ranking.png)
+**Criterion.** "Beyond null" means raw p ≤ 0.05; BH q (within object) is shown. A neighbour result counts only when both mixing and enrichment exceed their nulls.
+
+Tables:
+- `design_null_r2.tsv`: the review's rerun, taken as the corrected result.
+- `design_null_neighbours.tsv`: step 08.
+- `covariate_tests_design_fixed.tsv`: all of these together.
+- `neighbour_enrichment_all_edges.tsv`.
+
+### Level 1: the units (no null; upper bounds)
+
+| | excGSE263468 cu / fa / cb | ALL cu / fa |
+|---|---|---|
+| Donor, within-class R² | 23.4 / 4.0 / 18.6% | 15.8 / 6.8% |
+| Donor, same-donor neighbours vs chance | 10.6× / 3.8× / 10.5× | 13.4× / 4.4× |
+| Study, within-class R² | 4.1 / 1.3 / 8.3% | 2.4 / 3.1% |
+| Study, same-study neighbours vs chance | 1.9× / 1.5× / 2.2× | 1.7× / 1.4× |
+
+**Donor is the largest structure in every embedding.** How large depends on integration: fable5.1 integrated by sample, custom by eight study-chemistry batches, ClawBio by library with scVI. Study was 16–24% before integration (`fig2`). Within-study batch adds 0.1–0.9% beyond study.
+
+### Level 2: library design inside GSE263468 donors (ALL only; elsewhere these are study-level and not separable from study)
+
+| Covariate (other two held fixed) | ALL custom: R² vs null | ALL fable5.1: R² vs null | Neighbours, clusters |
+|---|---|---|---|
+| Chemistry | 0.82 vs 0.56%, p 0.001 | 0.12 vs 0.09%, p 0.001 | beyond null in both (p ≤ 0.01) |
+| Region | 0.99 vs 0.74%, p 0.001 | 0.10 vs 0.07%, p 0.001 | beyond null in both (p ≤ 0.005) |
+| Sort (NeuN+ vs All nuclei) | 0.37 vs 0.55%, p 1.0 | 0.14 vs 0.13%, p 0.16 | within null; same-class nuclei of the two fractions mix at 0.84 / 0.95 of chance |
+
+**The sort changes which cells are captured, not where a captured cell of a given class sits.** This concerns GSE263468's NeuN+ fraction; GSE327289's selection is study-level and cannot be tested here.
+
+### Level 3: donor-level covariates inside study, design held fixed
+
+The excess is the R² minus the mean of its null, in percentage points.
+
+| Covariate | R²: excess, p (q) | Neighbours (both stats) | Clusters (cNMI) | Reading |
+|---|---|---|---|---|
+| Condition, 4 levels | **EXC custom +2.5 pp, p 0.001 (q 0.008); ALL custom +0.9 pp, p 0.006 (q 0.019)**; within null in fable5.1 and ClawBio | ALL fable5.1 (p 0.003, 0.015) | EXC custom (p 0.025), ALL fable5.1 (p 0.010) | Mostly the non-AD dementias: GSE303823's DLB/PDD neurons form their own cluster (§2) |
+| AD vs Control | **ALL custom +1.0 pp, p 0.007 (q 0.019)**; EXC custom p 0.058; ClawBio 0.11; fable5.1 0.21 / 0.68 | ClawBio only (p 0.036, 0.041); one statistic only in EXC custom, ALL custom and ALL fable5.1 | none | A small disease signal in custom's lighter integration, ALL pool only. In ALL custom, 45% of it comes from GSE263468, where AD donors are older (median 86.5 against 68 years); **not separable from age** |
+| PMI, median split | **ALL custom +0.8 pp, p 0.025; ALL fable5.1 +0.06 pp, p 0.015 (q 0.055 each)**; within null in excGSE263468 | ALL fable5.1 (p 0.003, 0.006) | ALL fable5.1 (p 0.045) | A post-mortem axis in the ALL pool (PMI recorded for GSE263468 and GSE284141 only). In GSE263468 PMI is not aligned with condition (7 of 18 AD and 8 of 17 controls above the median) |
+| Age | ALL custom numeric +0.6 pp, p 0.035 (q 0.064); otherwise within null | none | EXC custom split (p 0.005) | Collinear with AD in GSE263468 |
+| APOE ε4 | within null everywhere | **all three excGSE263468 objects** (custom p 0.010 / 0.007; fable5.1 0.041 / 0.028; ClawBio 0.015 / 0.006) | none | Local, not variance. **Confounded with disease:** no control in GSE243292 or GSE327289 carries ε4 |
+| Sex | within null everywhere (p ≥ 0.11) | none with both; ALL custom mixing p 0.002, enrichment p 0.14 | none | Not established. chrY genes are among all five teams' highly variable genes (fable5.1 ALL's also XIST), so a weak local sex axis is plausible |
+
+**Per-cell depth** (log genes; effect size only) explains, within class × library: 6.7 / 14.1 / 3.8% (excGSE263468 custom / fable5.1 / ClawBio) and 12.3 / 11.2% (ALL custom / fable5.1). In fable5.1 that exceeds donor. Within a broad class, gene count also tracks subtype, so not all of it is technical.
+
+The PR #542 cross-check (CiLISI, BRAS; `pr542_cross_check.tsv`) used the v1 scheme and is descriptive.
+
+![v1 ranking figure: its panel b and c use the v1 null; the corrected tests are in the tables above](figures/fig1_covariate_ranking.png)
 
 ## 2. Clusters defined by one metadata value
 
-**Rule.** A cluster (the team's resolution-1 Leiden clusters, 34–39 per object) is defined by a value when that value makes up **≥ 90%** of its nuclei (at most one nucleus in ten has another value), the share expected from the cluster's own cell classes is below 75% (otherwise the value is just what nuclei of that class carry in this pool), and the value is recorded for at least half its nuclei; or when one donor holds ≥ 90%, or two donors hold 90%. Each cluster gets one explanation, following the nesting of the design: donor first (everything about that donor follows), then study (everything constant within it follows), then design variables that vary between libraries, then donor-level covariates. Full table: `clusters_defined_by_metadata.tsv` (48 rows); clusters dominated by a value only because of their class make-up (T/NK nuclei come 92–97% from the vascular-sorted GSE327289, for example) are in `clusters_dominated_by_composition.tsv`.
+**Rule.** A cluster qualifies when:
+- one value makes up ≥ 90% of its nuclei;
+- the share expected from its cell classes is below 75%;
+- the value is recorded for ≥ 50% of its nuclei;
+- or one donor holds ≥ 90% of it, or two donors hold 90%.
 
-**No cluster in any object is defined by AD, Control, sex, APOE, age or PMI across studies.** Every metadata-defined cluster is a donor, a study, or a design variable.
+Each cluster gets one explanation, following the nesting donor → study → design → donor-level covariate. **The thresholds were tuned on these data** (history in `methods.md`). Under donor permutation within study, the rule gives 0–0.4 "defined" clusters per object for sex, condition or APOE (review, `cluster_rule_null.tsv`). So "no cluster is defined by AD, Control, sex, APOE, age or PMI" is what chance gives: the rule detects only near-exclusive states. Weaker associations are tested at donor level below.
 
-| What defines it | Clusters (object: cluster, nuclei, team label) | Other teams | Reading |
+Table: `clusters_defined_by_metadata.tsv`. v1 columns are unchanged. v2 adds `defined_by_v2`, `reading_v2`, `below_100_nuclei` and `passed_via_parent_group_exception`.
+
+| What defines it | Clusters | Other teams | Reading |
 |---|---|---|---|
-| **One donor** (or two) | EXC custom 28, 29, 30, 35, 36, 37 (oligodendrocytes, excitatory neurons, astrocytes, microglia of GSE284141 D04/D09/D12, GSE287652 AD4, GSE303823 DLB_8; 167–2,215 each); EXC fable5.1 3, 14, 36, 37 (96–702); ClawBio 27, 28 (astrocytes of GSE284141 D04 and GSE243292 D3, ~1,800 each); ALL custom 7 (GSE303823 DLB_2, 130), 34 and 35 (GSE263468 donor D137's L2/3 IT and Pvalb neurons, 3,659 together); ALL fable5.1 14, 23, 35 | None has a counterpart in another team (Jaccard ≤ 0.06 with the best match, where the donor makes up 1–21%) | **Artefact or one donor's own state; not a property of any group.** Team-specific: a residual donor effect of each embedding, most in custom (8 in excGSE263468, counting the ependymal one) and fewest in ClawBio (2). Several have a median gene count 2–3 times their class median |
-| **One donor, a whole class**: ependymal nuclei, 81–82% from GSE303823 DLB_6 | EXC custom 33 (1,164), EXC fable5.1 35 (1,175), ALL custom 12, ALL fable5.1 20 | The same nuclei in all four (Jaccard 0.89–0.97). ClawBio dropped the DLB/PDD donors | **Dissection:** that tissue block included ventricle lining. Real cells, no group meaning. (The team's notes name DLB_4 as the source; DLB_4 has 281 nuclei in the deposit, so the label there is probably a sample-ID mismatch) |
-| **One study, and inside it only the non-AD dementia donors**: GSE303823 DLB/PDD neurons | EXC custom 34 (8,803, labelled inhibitory neurons) and 24 (2,582); ALL custom 37 (8,803; 8,779 of them are the same nuclei as EXC custom 34, relabelled "Neuron, unresolved (study-specific)") and 30 (2,877); ALL fable5.1 22 (4,837, 95% GSE303823); EXC fable5.1 5 (11,569, 87% GSE303823, 86% non-AD dementia, just under the threshold) | custom 34 ↔ fable5.1 5, Jaccard 0.73. Not in ClawBio (donors excluded) | **Not separable from study × condition, most likely artefact.** Five or six DLB/PDD donors; median genes ~1.8 times the inhibitory class. The team's own notes already flag that GSE303823's DLB samples have almost no excitatory neurons and an implausible inhibitory share. Not AD-related; a filter on non-AD dementia removes it |
-| **One study: entorhinal excitatory neurons of GSE287652** | EXC custom 27 (437), ClawBio 31 (1,052) and 34 (198), ALL custom 36 (421) | custom 27 ↔ ClawBio 31, Jaccard 0.40. fable5.1 merges them into a cortical excitatory cluster (7% GSE287652) | **Not separable from study.** Plausibly regional biology (entorhinal neurons differ from neocortical ones; the only other entorhinal study, GSE138852, has 656 neurons), but region, lab and cohort are all fixed within the study |
-| **One study: GSE327289's sorted vascular/immune nuclei** | ALL custom 3 (SMC, 1,865) and 18 (PVM, 154); ALL fable5.1 31 (PVM, 2,671) and 21 ("Unresolved", 1,470); EXC custom 38 (149, doublet/ambient); ClawBio 33 (PVM, 229, 96% non-frontal) | custom 3 ↔ fable5.1 21, Jaccard 0.44; the PVM clusters overlap little (0.03–0.10) | **Not separable from study:** GSE327289 is the only sorted, temporal-cortex, vascular-enriched study. Its PVM and SMC are enriched by the sort, so a one-study cluster is expected |
-| **Region inside GSE263468: primary visual cortex L2/3 IT neurons** | ALL custom 22 (24,533; 96% GSE263468; 21,600 from BA17; 20 donors make 90%) | fable5.1's best match (cluster 8) holds 29% of it (Jaccard 0.09): fable5.1 does not separate it | **Biology most likely (areal identity of upper-layer neurons), separable from study** because the same GSE263468 donors contributed BA9 too. Region and chemistry are partly crossed in that design, so a chemistry contribution cannot be excluded |
-| **Region across studies: frontal L4 IT neurons** | ALL custom 28 (10,267; 92% frontal against 73% expected; 55 donors, 4 studies) | fable5.1 4 holds 92% of it (Jaccard 0.26; 74% frontal) | **Biology plausible** (subtype abundance by area). Region is not separable from study outside GSE263468 |
-| **Chemistry (10x v3 vs v2) across studies: ClawBio's oligodendrocytes** | ClawBio 0 (35,720; 93% v3) and 2 (30,865; 99% v3); their v2 counterparts 1 and 4 (64,669 together; 72–77% v2, GSE243292-heavy) | custom and fable5.1 do not split oligodendrocytes this way (best matches Jaccard 0.18–0.25, 57–77% v3) | **Technical most likely:** the split follows the v2/v3 line across three v3 studies and two v2 studies. Formally chemistry is study-level in this pool. ClawBio alone embeds on the 9,614 genes all six studies share |
-| **Chemistry: small 10x-v3-only neuronal or oligodendrocyte clusters** | EXC fable5.1 8 (1,301), ALL fable5.1 32 (1,113); both GSE287652-led, 4–6 donors | Weak matches | Technical or GSE287652-specific; not separable from study |
-| **QC classes** | ALL custom 5 (doublet astro-oligo, 3,450; doublet score high); EXC custom 4 (doublet/ambient, 13,861; 94% of nuclei with a recorded PMI are below the median, which in this pool means GSE284141's short-PMI donors) | | **Artefact** (the team already labelled them doublet / ambient) |
+| **One donor** (or two) | EXC custom 28, 29, 30, 35, 36, 37; EXC fable5.1 3, 14, 36, 37; ClawBio 27, 28; ALL custom 7, 34, 35; ALL fable5.1 14, 23, 35 (two of fable5.1's hold 24 and 26 nuclei) | Mostly none (Jaccard ≤ 0.06). **Exception:** ClawBio 27 and 28 (astrocytes of GSE284141 D04 and GSE243292 D3) lie 99% and 96% inside custom's GFAP-high astrocyte cluster 8 | **Artefact or one donor's own state.** Not a group property. Each embedding keeps its own residual donor structure |
+| **One donor, a whole class**: ependymal, 81% GSE303823 DLB_6 | EXC custom 33, EXC fable5.1 35, ALL custom 12, ALL fable5.1 20 | Same nuclei in all four (Jaccard 0.89–0.97) | **Dissection** (ventricle lining in one tissue block). The donor rule has no expectation check: the class itself is 81% this donor |
+| **GSE303823 DLB/PDD neurons** (study × non-AD dementia) | EXC custom 34 and 24; ALL custom 37 (8,779 of its 8,803 nuclei are EXC custom 34's) and 30; ALL fable5.1 22; EXC fable5.1 5 (87% GSE303823; the table lists it under chemistry) | custom 34 ↔ fable5.1 5, Jaccard 0.73; ClawBio excluded these donors | **Not separable from study × condition; likely artefact.** Drives the "condition" results of §1 |
+| **GSE287652 entorhinal excitatory neurons** | EXC custom 27, ClawBio 31 and 34, ALL custom 36 | custom 27 ↔ ClawBio 31, Jaccard 0.40; fable5.1 merges them | **Not separable from study**; plausibly regional |
+| **GSE327289 sorted vascular/immune** | ALL custom 3 and 18; ALL fable5.1 21 and 31; EXC custom 38; ClawBio 33 (89% GSE327289; the table lists it under region) | Partial overlaps | **Not separable from study** (the only sorted, temporal-cortex study) |
+| **BA17 L2/3 IT neurons inside GSE263468** | ALL custom 22 (24,533; 21,600 from BA17; 20 donors) | fable5.1 does not separate it (Jaccard 0.09) | **Region inside donors: biology likely, separable from study.** The expectation is set at broad-class level, so the excess over what subtype abundance by area predicts is modest |
+| **Frontal L4 IT** | ALL custom 28 (92% frontal vs 73% expected) | fable5.1 4 holds 92% of it | **Region; biology plausible;** modest excess |
+| **Chemistry v3 vs v2: ClawBio oligodendrocytes** | ClawBio 0, 2 (and v2-heavy 1, 4) | Not in custom or fable5.1 | **Technical most likely**; formally study-level |
+| **QC classes** | ALL custom 5; EXC custom 4 | | **Artefact.** EXC custom 4 is a doublet/ambient cluster, 60% GSE284141, and 82% of that from two short-PMI donors (D03, D06). v1's table listed it as "PMI-defined" only through the parent-group exception (its class make-up predicts 0.94 against 0.945 observed); v1's text said no PMI cluster exists. Both were wrong: it is a two-donor QC artefact |
 
-**Donor-level association, which is not the same as definition.** No cluster is defined by AD, but one AD shift is consistent across two teams. In excGSE263468, custom and fable5.1 both split astrocytes into a protoplasmic (SLC1A2/GPC5) cluster and a GFAP-high cluster (custom 7/8 ↔ fable5.1 10/11, Jaccard 0.73 and 0.42). AD donors have a larger share of their astrocytes in the GFAP-high cluster: +23 percentage points in custom (p = 0.02, q = 0.19) and +13 in fable5.1 (p = 0.003, q = 0.047). These are per-donor proportions, compared within study across 46–54 donors from five studies, with labels permuted within study (`cluster_donor_level_tests_all.tsv`). ClawBio keeps one astrocyte cluster. This is candidate biology (reactive astrocytes in AD) and a composition question for B3. No cluster shows a sex association at q < 0.15.
+### Donor-level associations with AD (not definition)
+
+These are per-donor shares of class-matched nuclei, compared within study (`cluster_donor_level_tests_all.tsv`). There are about 340 such tests across objects, so anything singled out here is post hoc.
+
+| Cluster | v1 scheme | Design held fixed | Robustness | Reading |
+|---|---|---|---|---|
+| **ALL custom 25, Lamp5 interneurons** (16,566) | +4.5 pp of AD donors' inhibitory neurons, p 0.003, q 0.035 | **+3.9 pp, p 0.0006** (4,999 permutations; `cluster_ad_design_check_ALL_custom.tsv`) | Positive in each of the five studies with both groups (+2.3 to +29.5 pp). Leave-one-study-out p ≤ 0.006 for every study. GSE263468 alone: +2.3 pp, p 0.073. The same population exists in every object (EXC custom 22 ↔ fable5.1 26 ↔ ClawBio 16, Jaccard 0.80–0.97; ALL fable5.1 13, 0.83) with the same sign (+7.8, +5.2, +5.1, +2.8 pp; p 0.003–0.038), but those are the same donors | **The best-supported AD association in these data, still a candidate.** A higher Lamp5 share of inhibitory neurons can equally mean fewer of the other inhibitory types. For B3, as a within-inhibitory composition contrast |
+| ALL custom 4, "Low-quality / mixed" (22,917) | +12.6 pp, p 0.001, q 0.035 | **−0.6 pp, p 0.85** | Opposite signs by study: GSE263468 −7.7 pp (p 0.016), GSE284141 +21.8 pp (p 0.013), GSE243292 +26 pp (p 0.09) | **Library quality, not AD** |
+| Astrocyte GFAP-high vs protoplasmic (EXC custom 7/8, fable5.1 10/11) | custom +23 pp (p 0.02, q 0.19); fable5.1 +13 pp (p 0.003, q 0.047) | unchanged with GSE327289 batch blocks (review) | Same donors twice (per-donor shares r = 0.55). Custom's version fails without GSE138852, GSE284141 or GSE303823 (p 0.10–0.12), and its cluster absorbs three AD donors whole. Adjusted for oligodendrocyte share, a dissection proxy: custom +15.6 pp (p 0.08), fable5.1 +10.7 pp (p 0.006). GSE263468's donors: −5.4 pp, p 0.53 (review's exploratory test at resolution 1.5). ClawBio has one large and three small astrocyte clusters, not one | **A weak candidate; not replicated** |
 
 ![composition](figures/fig4_cluster_composition_EXC_custom.png)
 
 ## 3. Where the three teams agree and disagree
 
 **They agree on:**
-- **Cell types.** On shared nuclei, broad class agreement is 96.5–99.3% (`cross_team_agreement.tsv`).
-- **The order of the ranking.** Donor > nuclear depth > batch and study > condition > the remaining donor covariates.
-- **What does not structure the data.** Sex, age and APOE structure no embedding beyond the donor null. The NeuN sort does not move same-class nuclei within donors (both ALL objects).
-- **Two artefact clusters.** The one-donor ependymal cluster and, where the donors are kept, the GSE303823 DLB/PDD neuron cluster.
+- **Cell types.** Broad class agreement is 96.5–99.3% on shared nuclei.
+- **Donor is the largest structure.** The NeuN sort does not move same-class nuclei. Sex and APOE explain no variance beyond the null.
+- **The artefact clusters.** The ependymal one-donor cluster and the GSE303823 DLB/PDD neuron cluster appear in every object that kept those donors.
+- **The Lamp5 shift.** The same Lamp5 population, with AD donors holding a larger share in every object. These are the same donors, so this shows agreement between clusterings, not replication.
 
 **They disagree on:**
-- **How much donor and study remain.** Within-class donor variance is 4.0% in fable5.1 against 18.6% (ClawBio) and 23.4% (custom) in excGSE263468; study is 1.3% against 4.1% and 8.3%. fable5.1 integrated by sample, custom by eight study-chemistry batches, ClawBio by library with scVI on a 9,614-gene intersection. Every other difference below follows from this.
-- **Whether disease structures the embedding.** AD vs Control exceeds the donor null in custom (both pools) and not in fable5.1. ClawBio is borderline (p = 0.058). The lighter the integration, the more disease (and donor) signal remains. Which of the two is right cannot be decided from the embedding alone.
-- **Which clusters exist.** Resolution-1 clusterings agree only moderately (ARI 0.49–0.56, NMI 0.77–0.78). The clusters that carry metadata are the ones that differ:
-  - donor-specific clusters are each team's own;
-  - ClawBio alone splits oligodendrocytes by chemistry;
-  - custom and fable5.1 alone split astrocytes into GFAP-high and protoplasmic;
-  - fable5.1 alone absorbs GSE287652's entorhinal neurons and GSE263468's BA17 L2/3 neurons into shared clusters.
-- **Region and chemistry inside GSE263468 donors.** Significant in both ALL objects, but about ten times larger in custom (1.6–2.4% of within-class variance; BA9 and BA7/BA17 nuclei of the same donor mix at 15% of chance) than in fable5.1 (0.2%).
+- **How much donor and study remain** (donor 4% in fable5.1 against 19–23% in custom and ClawBio). Every difference below follows from it.
+- **Whether disease structures the embedding.**
+  - Variance: AD vs Control only in ALL custom.
+  - Neighbourhoods: only in ClawBio.
+  - fable5.1 shows neither for AD vs Control. Its ALL object shows the 4-level condition and the PMI split in neighbourhoods and clusters.
+  - The embeddings cannot say which is right.
+- **Which clusters carry metadata.**
+  - Donor clusters are each team's own.
+  - ClawBio alone splits oligodendrocytes by chemistry.
+  - Custom and fable5.1 alone split astrocytes into GFAP-high and protoplasmic.
+  - fable5.1 absorbs GSE287652's entorhinal and GSE263468's BA17 neurons.
+- **Cluster agreement overall** is moderate: ARI 0.49–0.56, NMI 0.77–0.78.
+- **Size of the design effects inside GSE263468 donors.** Region and chemistry are about 8 times larger in custom than in fable5.1. These are trace shares on embeddings of different size, so the comparison is descriptive.
 
-## 4. Inventory facts the other agents need (from step 1)
+## 4. Metadata facts for the other agents (corrected)
 
-- `metadata_inventory.tsv`, `donor_flags.tsv`, `library_flags.tsv`, `flag_donor_counts.tsv`, `object_keys.tsv` are in `tables/` here and on NEMO; `README.md` describes them.
-- **GSE243292 is 10x v2.** It is stated nowhere, but all its barcodes are in the v2 whitelist.
-- **GSE243292 is male-only** by chrY detection (36–55% of nuclei in every library). Its deposit has no XIST counts at all.
-- **GSE138852's six pooled libraries are each single-sex** (4 male, 2 female), matching the paper's table. They now carry a sex flag.
-- **Condition is confounded with sequencing batch inside GSE327289.** All tauopathy donors were sequenced in the "Tauopathy" batch and all AD donors in "AD Progression"; controls are in both. AD vs Control is clean there; the non-AD dementia contrast is not.
-- **The condition field is `ad_path_stage`.** That is its name in the custom team's tables; the context file's `ad_pathology_stage` is fable5.1's field, with different values. Twenty-one GSE327289 tauopathy donors have `ad_path_stage` Low or Intermediate; they are counted as non-AD dementia, not as controls.
-- **Thin covariates in excGSE263468.** PMI is recorded only for GSE284141 (16 donors), so the excGSE263468 PMI split cannot test anything across studies. APOE is recorded for GSE243292 and part of GSE327289 only. Two other splits leave fewer than three donors of a condition in a group: APOE ε4 carriers have no controls, and PMI ≥ median has one control (`flag_donor_counts.tsv`).
+- **Sex and chemistry of GSE243292.**
+  - Male-only. XIST is detected in 41 of 122,606 nuclei (male range) and chrY in 36–55% per library, so both markers say male. `donor_flags.tsv` has the counts in `sex_gene_counts`.
+  - Its barcodes prove a v2-generation 10x kit, most likely 3′ v2. The `737K-august-2016` list is also 5′ v1/v2's (`barcode_whitelist`).
+- **GSE138852's six pooled libraries are each single-sex** (4 male, 2 female).
+- **GSE327289: condition and batch are confounded.** Every non-AD dementia donor and every AD donor sits in a different batch. The 7 controls are in "AD Progression", and 5 of them also in "Tauopathy". **Make AD vs Control within AD Progression or with batch in the model** (`batch` column in `donor_flags.tsv`).
+- **Condition: read it from `donor_flags.tsv`.** The objects use different fields:
+  - `ad_path_stage` only in custom ALL;
+  - `ad_stage` in custom excGSE263468;
+  - `ad_pathology_stage` in fable5.1 excGSE263468;
+  - `disease_group` in fable5.1 ALL;
+  - `diagnosis_harmonised` in ClawBio.
+
+  Their groupings differ from the shared definition.
+- **Collinear donor covariates.**
+  - In GSE263468, AD donors are older than controls (16 of 18 AD at or above the pool's age median, against 5 of 17 controls).
+  - APOE ε4 has no control carrier in GSE243292 or GSE327289.
+  - PMI in excGSE263468 exists for the 16 GSE284141 donors only.
 
 ## 5. What this means for B2–B5
 
-- **The unit is the donor, and it is the biggest structure.** Any cluster-level or cell-level comparison that does not aggregate by donor will see donor effects first.
-- **Sex and APOE splits will not change the embedding.** Whether they change the findings is B2's and B3's question, not a cluster artefact.
-- **Pooling NeuN+ and All-nuclei material.** Within a class, the two fractions sit together in the embedding (both teams). For expression, pooling them within class is not contradicted here; for composition it is (the sort changes the mix).
-- **Remove or flag before claims testing.** The GSE303823 DLB/PDD neuron cluster, the ependymal cluster and the one-donor clusters listed above. For the ALL pool, region inside GSE263468 (BA17 neurons) is a real axis of variation.
+- **Use the donor as the unit, and put batch and library design in the model.** v1's own error was ignoring design, and it inflated disease results.
+- **Sex and APOE splits will not reshape the embedding.** APOE ε4 cannot be separated from disease in excGSE263468.
+- **Pooling NeuN+ and All-nuclei material within a class** is not contradicted for expression. For composition it is.
+- **Remove or flag before claims testing.** The GSE303823 DLB/PDD neuron cluster, the ependymal cluster, the one-donor clusters, and QC clusters whose AD association flips sign by study (ALL custom 4).
+- **For B3.**
+  - The Lamp5 share of inhibitory neurons is the strongest AD candidate here.
+  - The astrocyte GFAP-high shift is weaker and should be adjusted for tissue (oligodendrocyte share).
+  - In the ALL pool, the PMI split is a real axis of the embedding.
 
 ## 6. Figures
 
-- `fig1_covariate_ranking.png`: the ranking (three statistics × five objects).
-- `fig2_integration_effect.png`: within-class variance explained by study, donor, chemistry, region, sort, condition, sex and age, before integration (unintegrated PCA) and after (each integrated embedding).
-- `fig3_layout_<object>.png`: the teams' UMAP (ALL custom has none; its PHATE is shown) coloured by class, cluster, study, chemistry, region, sort, condition, sex, age split and mitochondrial %. 60,000 random nuclei per object. These are pictures; the measurements are in fig1 and the tables.
-- `fig4_cluster_composition_<object>.png`: each cluster's study, condition, sex, chemistry and region make-up, with the number of donors making up 90% of it.
+- `fig1`: the v1 ranking, kept for the effect sizes. Its significance stars use the v1 null.
+- `fig2`: before and after integration.
+- `fig3_layout_<object>`: pictures only.
+- `fig4_cluster_composition_<object>`.
+
+No figure was redrawn for v2: the corrected tests are tables.
 
 ## 7. What was run, what was not, what is provisional
 
-- **Run.** All analysis code ran as Slurm jobs through the project launcher (jobs 63971497–63971504, 63973259–63973262, 63973291, 63973313, 63973348–63973351; `actions_reasons_log.txt`). The inventory, the summary tables and the figures were computed on the Mac from the extracted `obs` and step-02 results. Everything is copied to the NEMO folder.
+- **Run, v1.** Jobs as logged.
+- **Run, v2.**
+  - Step 08 (neighbour and cluster nulls with the design fixed): NEMO jobs 63973905–08; ClawBio locally, 999 permutations (199 for cNMI).
+  - Step 09 (clusters 4 and 25, locally, 4,999 permutations).
+  - Step 10 (tables).
+  - Additive flag columns (01).
+  - The corrected R² results are the reviewer's rerun (jobs 63973615–17), not rerun by me.
 - **Not run.**
-  - The ClawBio ALL object (absent).
-  - kBET, silhouette by covariate and gene-level variance partitioning (reasons in `methods.md`).
-  - Any re-embedding or re-clustering (B4's job).
+  - A donor-weighted R².
+  - The ClawBio ALL object.
+  - kBET, silhouette, gene-level variance partitioning.
 - **Provisional.**
-  - The 90% / 75% thresholds (`clusters_defined_by_metadata.tsv` lists the share and the expectation, so other thresholds can be read off).
-  - The QC flag on clusters: it compares with the pool median of the class, and depth differs between studies.
-  - Twelve to fourteen covariates were tested per object; q-values (BH within object) are in `covariate_ranking.tsv`.
-  - The broad classes are the teams' own labels, made from the same clusters.
+  - The cluster thresholds (tuned on these data).
+  - The Lamp5 result, which is post hoc.
+  - The agreement between neighbour statistics: in 12 of 30 donor-level tests only the mixing ratio exceeded its null.
+
+## 8. Reply to the review
+
+I accept the review's findings. The corrections above follow them. Where I differ, or add:
+
+1. **PMI is not part of a single inseparable "GSE263468 axis" with AD and age.** Age and AD are collinear in GSE263468 (16/18 AD against 5/17 controls at or above the age median). PMI is not: 7/18 AD and 8/17 controls are above the PMI median. The PMI split's excess in the ALL objects is therefore at least partly separate from disease. PMI is recorded for GSE263468 and GSE284141 only, so it remains a two-study result.
+2. **Sex in ALL custom.** The review reads the mixing q of 0.002 as sex segregating neighbourhoods. With the design held fixed the mixing ratio still exceeds its null (p 0.002), but the same-value enrichment the review recommends does not (p 0.14), and neither does R² (p 0.11). I report it as unresolved rather than established. I agree that v1's "structures no embedding" was too strong.
+3. **The two neighbour statistics disagree in 12 of 30 donor-level tests**, always with the mixing ratio the one beyond its null (6 tests pass both, none passes enrichment alone). Within one covariate both are valid permutation statistics. I therefore require both, and treat R² as the primary test, as v1 pre-specified. The review's suggestion to use enrichment for comparing covariates is adopted.
+4. **GSE243292 chemistry.** I accept the 5′ caveat. The GEO record and the team's notes describe 3′ libraries, so 3′ v2 remains the most likely reading, and the flag is unaffected either way.
+5. **The cluster rule.** I agree that the null result for AD, sex and APOE is the chance result. The rule was built to answer the brief's question, "can a metadata value define a cluster", which concerns near-exclusive states. The donor-level tests in §2 answer the weaker question.
+6. **The two omitted AD associations.** I accept the omission and checked both with the design fixed. One (cluster 4) disappears and changes sign between studies. The other (cluster 25, Lamp5) holds in every study and under leave-one-study-out. It is now the main AD candidate of this report.

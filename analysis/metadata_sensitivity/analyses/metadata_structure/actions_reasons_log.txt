@@ -80,3 +80,30 @@ Times UTC, 2026-11-13.
   Checked: EXC custom cluster 34 and ALL custom cluster 37 share 8,779 of 8,803 nuclei.
 
 [13:40] report.md, methods.md, README.md written. Everything synced to NEMO.
+
+==== Version 2, after the independent review (analyses/review/B1_structure_review.md) ====
+[14:07] Review read (verdict: sound with corrections, two major). Plan: fix shared tables first, rerun neighbour nulls with
+  the design fixed on NEMO, check ALL custom clusters 4 and 25, rewrite report/methods with v1 kept under superseded/.
+[14:08] v1 report.md, methods.md, README.md, donor_flags (13:19 version), library_flags, clusters_defined_by_metadata,
+  covariate_ranking copied to superseded/v1_2026-11-13T1340/.
+[14:09-14:12] 01_inventory.py: appended columns only (donor_flags: batch, barcode_whitelist, sex_gene_counts;
+  library_flags: barcode_whitelist), re-run locally; verified every existing column identical to the 13:19 version.
+  library_flags' new column first landed before `condition`; moved to the end so the column order of v1 is kept.
+  GSE243292 XIST nuclei = 41 (sum of sex_gene_counts), as the review found.
+  Slip, recorded: an rsync line also copied scripts/01_inventory.py into NEMO tables/ (harmless duplicate, left in place),
+  and a stray `rm -f /dev/null` was refused by the system; nothing was removed.
+[14:11] Step 08 (scripts/08_mixing_design_null.py) tested locally on EXC_clawbio (reproduces step 02's mixing and cNMI
+  under the v1 scheme), then NEMO jobs 63973905 (EXC_custom), 63973906 (EXC_fable), 63973907 (ALL_custom),
+  63973908 (ALL_fable), 4 CPUs, 64 GB, 999 permutations (199 for cNMI). All COMPLETED (EXC ~1 min, ALL ~7 min).
+  EXC_clawbio run locally with 999 permutations.
+[14:13] README facts corrected first (B2-B5 read it): GSE243292 XIST, v2-generation kit, GSE327289 AD vs Control not
+  clean, condition field names per object. Synced to NEMO.
+[14:12-14:16] Step 09 (scripts/09_cluster_ad_design.py), local, 4,999 permutations: ALL custom cluster 4 -0.6 pp,
+  p 0.85 with design fixed (sign differs by study); cluster 25 (Lamp5) +3.9 pp, p 0.0006, positive in all five studies,
+  leave-one-study-out p <= 0.006, GSE263468 alone +2.3 pp p 0.073.
+[14:18] Step 10 (scripts/10_v2_tables.py): covariate_tests_design_fixed.tsv, design_null_r2.tsv (the review's R2 rerun,
+  B1_checks/rv_perm_all_objects.tsv, taken as the corrected result), design_null_neighbours.tsv,
+  neighbour_enrichment_all_edges.tsv; v2 columns appended to clusters_defined_by_metadata.tsv (v1 columns verified identical).
+  Decision: a neighbour result counts only if both mixing ratio and enrichment exceed the design-fixed null, because the
+  two disagree in 12 of 30 donor-level tests (always mixing-only).
+[14:25] report.md v2 (changes in section 0; reply to the review in section 8), methods.md v2, README v2 section. Synced.
