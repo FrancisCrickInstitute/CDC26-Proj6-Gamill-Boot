@@ -169,6 +169,19 @@ Kept by the orchestrating agent. Times are given only where they were observed. 
     - **Section 5.9:** one stale sentence fixed.
     - **Fast track complete:** every analysis (F1 to F8, the label-to-class tables, all sensitivity checks) is finished and in the report. The one-slide summary is `slides/sort_audit_key_findings.pptx`.
 
+56. **Mrinal's request: remake the slide with the latest results and as many graphs as possible.** `slides/sort_audit_key_findings.pptx` is now one slide of eight panels, each with a heading and its key numbers. The earlier one-figure slide is kept as `sort_audit_key_findings_v1.pptx`, built by `build_key_findings_v1.js`.
+    - **The panels:**
+      - A: Jaccard against the authors by study;
+      - B: the cell-by-cell mapping heatmap for GSE263468;
+      - C: off-target share by labelling;
+      - D: glial depletion;
+      - E: relative capture per subclass, with the label-free values;
+      - F: chandelier capture across the label-free analyses against the shuffled null;
+      - G: RBFOX3 by class;
+      - H: RBFOX3 against capture.
+    - **How they are drawn:** `slides/make_panels.py` draws them, in one style, straight from the result tables; the numbers it printed are in `slides/panels/numbers.txt`, and each panel's source is in the speaker notes.
+    - **Panel G's medians:** they follow F6's rule (custom labelling, six 10x sources, classes with at least 30 nuclei), giving glia 17 to 20-fold and chandelier 7.3-fold (4.2 to 12.5) below neurons.
+
 ## What the Azimuth run changes in the spec
 
 Applied in the second draft, together with the independent reviewer's findings.

@@ -54,3 +54,7 @@ kick stalled subagents back off
 ## 2026-11-13T14:10Z (message 3691)
 
 quickly explain the slide and how I should present it
+
+## 2026-11-13T15:54Z (message 4436)
+
+restart the stalled subagents, go

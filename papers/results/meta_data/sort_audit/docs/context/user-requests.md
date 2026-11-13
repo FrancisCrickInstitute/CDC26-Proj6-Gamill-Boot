@@ -174,3 +174,11 @@ ggo go
 ## 2026-11-13T13:57Z (message 3782)
 
 kick stalled subagents back off
+
+## 2026-11-13T15:53Z (message 4019)
+
+remake the slide with the latest results, as many graphs as possible
+
+## 2026-11-13T15:54Z (message 4026)
+
+go
