@@ -103,3 +103,9 @@ run inside the project container through env/R-4.6.0 with BABS_CMD=bash, partiti
 [2026-11-13T13:50Z] REPORT.md rewritten on A13's tables (teams first; statuses; RBFOX3; what moved), numbers checked
   against the tables; copied to NEMO. tidy/ (A13, with status_counts, status_detection, rbfox3_by_status,
   what_moved_f1_to_a13) copied to NEMO as out/a13/tidy_final/ and to the Mac as tidy/.
+[2026-11-13T14:25Z] Job 63973544 (f3statFull) COMPLETED 00:40:58, exit 0:0, MaxRSS 2.5 GB, no warnings.
+  Outputs out/a13/status_full/ copied to the Mac (results/a13/status_full/). Summarised on the Mac with
+  f3_sensitivity.py (selection and comparison only; nothing new submitted, as instructed) -> tidy/status_sensitivity.tsv,
+  tidy/status_sensitivity_detection.tsv, tidy/status_full_vs_primary_check.tsv (primary rows: 0 of 24,780 differ).
+  REPORT.md section 3.2 added. No headline or tenfold verdict changes; 14 detection calls change in some setting
+  (listed in section 3.2).

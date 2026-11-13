@@ -157,6 +157,12 @@ Kept by the orchestrating agent. Times are given only where they were observed. 
     - **Two of F8's own results** are disclosed there: the custom team's embedding at k = 50 "does not agree" by F8's rule although its estimate is 0.27; and the depth-capped embedding puts Lamp5 Lhx6 at 0.80 against F5's 0.99.
     - **Still pending:** F3's two sensitivity analyses. Job 63973544 was still running at 14:13 (33 minutes), and F3 is waiting on it.
 
+54. **F3's sensitivity analyses finished** (job 63973544, 41 minutes, exit 0). The normal 5/95 setting reproduces the earlier result exactly. No headline moved: the off-target shares, ratios and tenfold check do not use the marker statuses.
+    - **Quantile settings:** the confirmed non-neuronal share under the teams' labels is 0.67 to 0.78% at 1/99, 0.58 to 0.66% at 5/95 and 0.50 to 0.57% at 10/90.
+    - **Unsorted studies as reference:** about 15% fewer are confirmed, because their glia carry less neuronal ambient RNA.
+    - **Detection calls:** 14 change in at least one setting. Astrocytes keep the protocol-level claim everywhere except Drop-seq at the strictest setting; microglia lose it only with the unsorted-studies reference at 1/99.
+    - **Report:** the report agent was asked for the final rebuild.
+
 ## What the Azimuth run changes in the spec
 
 Applied in the second draft, together with the independent reviewer's findings.
