@@ -1,4 +1,4 @@
-# Validation contract, version 1
+# Validation contract, version 2
 
 ## Scope and responsibility
 
@@ -11,8 +11,10 @@ review claims, methods, input mappings and code before the freeze. After the
 freeze, the validator must execute the registered code without scientific
 judgment, agent calls, language-model calls or interactive decisions.
 
-The approved scope is exactly the six studies in `contract.STUDIES`, using the
-canonical `TIER1_TIER2_nobig` object. Seven-study outputs cannot be made valid by
+The approved papers are exactly the six studies in `contract.STUDIES`.
+Integrated mode uses only the canonical `TIER1_TIER2_nobig` object. Paper mode
+uses a prepared raw-count H5AD containing only the selected paper's study,
+with deposited-file checksums and conversion provenance recorded in the lock. Seven-study outputs cannot be made valid by
 dropping GSE263468 rows. No alternative object or automatic fallback is allowed.
 
 ## Preparation gate
@@ -37,6 +39,15 @@ for that review. The current example schema and candidate claims are not evidenc
 that this gate has passed.
 
 ## Frozen execution
+
+The lock fixes `mode` (paper or integrated), `population` (study or pooled),
+the paper identifier where applicable, and source provenance. Paper mode cannot
+use pooled scope. Integrated study scope selects the target paper's retained
+cells. Integrated pooled scope permits all six studies but retains exact
+label and region restrictions; donor IDs are namespaced by study. These runs
+must use separate output directories and must never be combined into a single
+reproduction verdict. Pooled paper-method tests do not establish study-adjusted
+replication.
 
 The lock contains SHA-256 hashes of the source object, metadata schema, label
 sidecar, executable code, claim table, paper parameters and contract documents.
@@ -85,8 +96,8 @@ model logs, selected metadata and claim-level estimates. Do not hand-score paper
 A successful paper run writes `COMPLETE.json` only after checking frozen inputs
 again. Its receipt includes the paper, input and lock hashes, verdict counts and
 output hashes. A consumer must verify these hashes before accepting results.
-Six-study completion requires six verified receipts covering all 59 unique claim
-IDs. Report the untestable denominator separately in any reproducibility chart.
+Integrated-mode completion requires six verified receipts covering all 59 unique
+claim IDs. A paper-mode run requires only that paper's receipt and claim panel. Report the untestable denominator separately in any reproducibility chart.
 
 ## Changes and failures
 

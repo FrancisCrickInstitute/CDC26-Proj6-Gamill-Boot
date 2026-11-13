@@ -3,7 +3,7 @@
   "study": "GSE284141",
   "primary_method": null,
   "primary_unavailable_reason": "Exact published subtype mapping is unavailable; broad-cell tests cannot verify this claim.",
-  "interpretation": "Paper-method reconstruction on six-study retained nuclei; not an independent replication.",
+  "interpretation": "Paper-method reconstruction on the frozen input; input mode and population are recorded separately.",
   "claim_count": 5,
   "seed": 20261113
 }

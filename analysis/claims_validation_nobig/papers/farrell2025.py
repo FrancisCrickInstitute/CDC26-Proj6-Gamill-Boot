@@ -19,16 +19,19 @@ CONFIG = {'paper': 'farrell2025',
  'primary_method': None,
  'primary_unavailable_reason': 'Exact published subtype mapping is unavailable; '
                                'broad-cell tests cannot verify this claim.',
- 'interpretation': 'Paper-method reconstruction on six-study retained nuclei; not an '
-                   'independent replication.',
+ 'interpretation': 'Paper-method reconstruction on the frozen input; input mode and '
+                   'population are recorded separately.',
  'claim_count': 5,
  'seed': 20261113}
 
-def finish(claims, rows, out):
+def finish(claims, rows, out, lock):
     import pandas as pd
     result = pd.DataFrame(rows)
     if set(result.claim_id) != set(claims.claim_id) or result.claim_id.duplicated().any():
         raise ValueError('Incomplete or duplicated verdict set')
+    result['input_mode'] = lock['mode']
+    result['population'] = lock['population']
+    result['source_sha256'] = lock['source']['sha256']
     result.to_csv(out / 'verdicts.csv', index=False)
     return result.verdict.value_counts().to_dict()
 
@@ -42,7 +45,7 @@ def run_panel(lock, out):
     rows = []
     for _, c in claims.iterrows():
         rows.append({**c.to_dict(), 'verdict': 'untestable', 'reason': cfg['primary_unavailable_reason'], 'method': 'not identifiable or subtype unavailable'})
-    return finish(claims, rows, out)
+    return finish(claims, rows, out, lock)
 
 def main():
     p = argparse.ArgumentParser()
@@ -54,6 +57,8 @@ def main():
     lock_hash = sha(a.lock)
     lock = json.loads(a.lock.read_text())
     validate_lock(lock)
+    if lock['mode']=='paper' and lock['paper']!=PAPER:
+        raise ValueError('Paper input lock belongs to another paper')
     a.out.mkdir(parents=True, exist_ok=False)
     (a.out / 'frozen_lock.json').write_text(json.dumps(lock, indent=2))
     try:
@@ -61,7 +66,7 @@ def main():
         if sha(a.lock) != lock_hash:
             raise ValueError('Lock changed during execution')
         validate_lock(lock)
-        receipt = {'paper': PAPER, 'source': lock['source'], 'lock_sha256': sha(a.lock), 'completed_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'verdict_counts': counts, 'outputs': {str(f.relative_to(a.out)): sha(f) for f in sorted(a.out.rglob('*')) if f.is_file()}}
+        receipt = {'paper': PAPER, 'input_mode': lock['mode'], 'population': lock['population'], 'source': lock['source'], 'lock_sha256': sha(a.lock), 'completed_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'verdict_counts': counts, 'outputs': {str(f.relative_to(a.out)): sha(f) for f in sorted(a.out.rglob('*')) if f.is_file()}}
         (a.out / 'COMPLETE.json').write_text(json.dumps(receipt, indent=2))
     except Exception:
         (a.out / 'FAILED.txt').write_text(traceback.format_exc())

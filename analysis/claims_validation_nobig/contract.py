@@ -17,14 +17,25 @@ def code_hashes():
 def environment():
  return {'python':platform.python_version(),'packages':{p:importlib.metadata.version(p) for p in ['numpy','scipy','pandas','h5py','anndata','scanpy']},'R':json.loads(subprocess.check_output(['Rscript',str(ROOT/'runtime.R')],text=True))}
 
+def source_studies(mode, paper=None, population='study'):
+ if mode not in {'paper','integrated'}:raise ValueError('Input mode must be paper or integrated')
+ if population not in {'study','pooled'}:raise ValueError('Population must be study or pooled')
+ if mode=='integrated':return STUDIES
+ if population!='study':raise ValueError('Paper data cannot use pooled population')
+ config=ROOT/'papers'/f'{paper}.json'
+ if not config.is_file():raise ValueError('Paper mode requires an approved paper')
+ return {json.loads(config.read_text())['study']}
+
 def validate_lock(lock,check_source=True,check_environment=True):
- if lock.get('contract_version')!=1:raise ValueError('Unsupported or missing contract version')
- if Path(lock['source']['path'])!=SOURCE:raise ValueError('Only the canonical six-study no-big object is allowed')
- if len(lock['studies'])!=6 or set(lock['studies'])!=STUDIES:raise ValueError('The approved study set must contain exactly the six allowed studies')
+ if lock.get('contract_version')!=2:raise ValueError('Unsupported or missing contract version; freeze a new version 2 lock')
+ expected=source_studies(lock['mode'],lock.get('paper'),lock['population'])
+ if lock['mode']=='integrated' and Path(lock['source']['path'])!=SOURCE:raise ValueError('Only the canonical six-study no-big object is allowed for integrated mode')
+ if len(lock['studies'])!=len(expected) or set(lock['studies'])!=expected:raise ValueError('Input must contain exactly the allowed studies for this mode')
+ if not lock.get('source_provenance'):raise ValueError('Source provenance is required')
  if lock['code_sha256']!=code_hashes():raise ValueError('Code, claims, parameters or contract changed after freeze')
  for kind in ['schema','labels']:
   if sha(lock[kind]['path'])!=lock[kind]['sha256']:raise ValueError(kind+' changed after freeze')
- if check_source and sha(SOURCE)!=lock['source']['sha256']:raise ValueError('Source object changed after freeze')
+ if check_source and sha(lock['source']['path'])!=lock['source']['sha256']:raise ValueError('Source object changed after freeze')
  if check_environment and environment()!=lock['environment']:raise ValueError('Software environment changed after freeze')
  if not lock.get('prepared_by') or not lock.get('label_provenance'):raise ValueError('Preparation identity and label provenance are required')
  return True

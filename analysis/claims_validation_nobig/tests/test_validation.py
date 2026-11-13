@@ -60,7 +60,7 @@ class FreezeGuards(unittest.TestCase):
         self.schema.write_text('{}')
         self.labels = root/'labels.csv'
         self.labels.write_text('cell_id\nc1\n')
-        self.lock = dict(contract_version=1, source=dict(path=str(self.source), sha256=contract.sha(self.source)),
+        self.lock = dict(contract_version=2, mode="integrated", population="study", source_provenance="fixture", source=dict(path=str(self.source), sha256=contract.sha(self.source)),
                          studies=sorted(contract.STUDIES), code_sha256=contract.code_hashes(),
                          schema=dict(path=str(self.schema), sha256=contract.sha(self.schema)),
                          labels=dict(path=str(self.labels), sha256=contract.sha(self.labels)),
@@ -77,7 +77,7 @@ class FreezeGuards(unittest.TestCase):
 
     def test_excluded_study_is_rejected(self):
         self.lock['studies'].append('GSE263468')
-        with self.assertRaisesRegex(ValueError, 'six allowed'):
+        with self.assertRaisesRegex(ValueError, 'allowed studies'):
             contract.validate_lock(self.lock)
 
     def test_other_source_is_rejected(self):
@@ -137,7 +137,7 @@ class CountExtraction(unittest.TestCase):
             source = root/'fixture.h5ad'
             with h5py.File(source, 'w') as h:
                 for name, columns in {
-                    'obs': {'_index': [f'c{i}' for i in range(6)], 'study': studies},
+                    'obs': {'_index': [f'c{i}' for i in range(6)], 'study': studies, 'donor_id': ['d1']*6},
                     'var': {'_index': ['id1', 'id2', 'id3'], 'symbol': ['A', 'A', 'B']}
                 }.items():
                     g = h.create_group(name)
@@ -150,16 +150,21 @@ class CountExtraction(unittest.TestCase):
                 for name in ['data', 'indices', 'indptr']:
                     g.create_dataset(name, data=getattr(x, name))
             schema = root/'schema.json'
-            schema.write_text(json.dumps({'columns': {'study': 'study'}, 'gene_col': 'symbol'}))
+            schema.write_text(json.dumps({'columns': {'study': 'study', 'donor_id':'donor_id'}, 'gene_col': 'symbol'}))
             labels = root/'labels.csv'
             labels.write_text('cell_id,author_cell_type\nc5,Other\nc1,Exact\n')
-            lock = dict(schema={'path': str(schema)}, labels={'path': str(labels)})
+            lock = dict(source={'path':str(source)}, studies=studies, population='study', schema={'path': str(schema)}, labels={'path': str(labels)})
             with patch.object(validate, 'SOURCE', source):
                 counts, meta, genes = validate.extract(lock, studies[1])
             self.assertEqual(list(meta.index), ['c1'])
             self.assertEqual(meta.loc['c1', 'author_cell_type'], 'Exact')
             self.assertEqual(list(genes), ['A', 'B'])
             np.testing.assert_array_equal(counts.toarray(), [[7, 5]])
+            lock['population'] = 'pooled'
+            pooled, pooled_meta, _ = validate.extract(lock, studies[1])
+            self.assertEqual(pooled.shape, (6, 2))
+            self.assertEqual(pooled_meta.donor_id.nunique(), 6)
+            self.assertEqual(pooled_meta.loc['c1','donor_id'], studies[1]+':d1')
 
 
 if __name__ == '__main__':

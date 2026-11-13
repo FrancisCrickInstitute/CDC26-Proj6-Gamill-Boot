@@ -12,13 +12,16 @@ def verify(lock_path, run_root):
     with (ROOT/'claims.csv').open() as handle:
         expected = list(csv.DictReader(handle))
     all_rows = []
-    for paper in sorted({row['paper'] for row in expected}):
+    papers = {lock['paper']} if lock['mode']=='paper' else {row['paper'] for row in expected}
+    for paper in sorted(papers):
         output = run_root/paper
         receipt = json.loads((output/'COMPLETE.json').read_text())
         if (output/'FAILED.txt').exists():
             raise ValueError(f'{paper}: failure marker present')
         if receipt['paper'] != paper or receipt['lock_sha256'] != sha(lock_path):
             raise ValueError(f'{paper}: receipt identity or lock mismatch')
+        if receipt.get('input_mode') != lock['mode'] or receipt.get('population') != lock['population']:
+            raise ValueError(f'{paper}: input mode or population mismatch')
         if receipt['source'] != lock['source']:
             raise ValueError(f'{paper}: source mismatch')
         if json.loads((output/'frozen_lock.json').read_text()) != lock:
@@ -52,4 +55,4 @@ if __name__ == '__main__':
     parser.add_argument('--lock', type=Path, required=True)
     parser.add_argument('--run-root', type=Path, required=True)
     args = parser.parse_args()
-    print(f'Verified {verify(args.lock, args.run_root)} claims across six papers.')
+    print(f'Verified {verify(args.lock, args.run_root)} claims for this input lock.')

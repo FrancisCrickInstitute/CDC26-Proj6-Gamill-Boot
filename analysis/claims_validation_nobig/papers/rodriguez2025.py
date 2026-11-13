@@ -20,8 +20,8 @@ CONFIG = {'paper': 'rodriguez2025',
  'study': 'GSE287652',
  'primary_method': 'deseq2',
  'primary_unavailable_reason': None,
- 'interpretation': 'Paper-method reconstruction on six-study retained nuclei; not an '
-                   'independent replication.',
+ 'interpretation': 'Paper-method reconstruction on the frozen input; input mode and '
+                   'population are recorded separately.',
  'claim_count': 11,
  'seed': 20261113}
 R_MODEL = r"""
@@ -77,16 +77,18 @@ def extract(lock, study):
     from scipy import sparse
     from h5ad_metadata import read_frame
     schema = json.loads(Path(lock['schema']['path']).read_text())
-    with h5py.File(SOURCE) as h:
+    with h5py.File(lock['source']['path']) as h:
         obs = read_frame(h['obs'])
         var = read_frame(h['var'])
-        if set(obs[schema['columns']['study']].unique()) != STUDIES:
+        if set(obs[schema['columns']['study']].unique()) != set(lock['studies']):
             raise ValueError('Unexpected studies in input')
         m = pd.DataFrame({k: obs[v] for k, v in schema['columns'].items()}, index=obs.index)
         for col, values in schema.get('value_maps', {}).items():
             m[col] = m[col].replace(values)
-        use = m.study.eq(study).to_numpy()
+        use = (m.study.notna() if lock['population']=='pooled' else m.study.eq(study)).to_numpy()
         m = m.loc[use].copy()
+        if lock['population']=='pooled':
+            m['donor_id'] = m['study'].astype(str) + ':' + m['donor_id'].astype('string')
         labels = pd.read_csv(lock['labels']['path'], dtype=str).set_index('cell_id')
         for col in labels:
             m[col] = labels[col].reindex(m.index)
@@ -113,11 +115,14 @@ def extract(lock, study):
             raise ValueError('No cells for the declared study')
         return (sparse.vstack(parts).tocsr(), m, genes)
 
-def finish(claims, rows, out):
+def finish(claims, rows, out, lock):
     import pandas as pd
     result = pd.DataFrame(rows)
     if set(result.claim_id) != set(claims.claim_id) or result.claim_id.duplicated().any():
         raise ValueError('Incomplete or duplicated verdict set')
+    result['input_mode'] = lock['mode']
+    result['population'] = lock['population']
+    result['source_sha256'] = lock['source']['sha256']
     result.to_csv(out / 'verdicts.csv', index=False)
     return result.verdict.value_counts().to_dict()
 
@@ -170,8 +175,8 @@ def run_panel(lock, out):
             found = None if de is None else de[de.gene.eq(claim.gene)]
             estimate = None if found is None or found.empty else found.iloc[0].to_dict()
             v, why = ('untestable', reason) if reason else verdict(claim, estimate)
-            rows.append({**claim.to_dict(), **({} if estimate is None else estimate), 'verdict': v, 'reason': why, 'method': 'deseq2', 'scope': 'six-study retained nuclei'})
-    return finish(claims, rows, out)
+            rows.append({**claim.to_dict(), **({} if estimate is None else estimate), 'verdict': v, 'reason': why, 'method': 'deseq2', 'scope': lock['mode'] + ':' + lock['population']})
+    return finish(claims, rows, out, lock)
 
 def main():
     p = argparse.ArgumentParser()
@@ -183,6 +188,8 @@ def main():
     lock_hash = sha(a.lock)
     lock = json.loads(a.lock.read_text())
     validate_lock(lock)
+    if lock['mode']=='paper' and lock['paper']!=PAPER:
+        raise ValueError('Paper input lock belongs to another paper')
     a.out.mkdir(parents=True, exist_ok=False)
     (a.out / 'frozen_lock.json').write_text(json.dumps(lock, indent=2))
     try:
@@ -190,7 +197,7 @@ def main():
         if sha(a.lock) != lock_hash:
             raise ValueError('Lock changed during execution')
         validate_lock(lock)
-        receipt = {'paper': PAPER, 'source': lock['source'], 'lock_sha256': sha(a.lock), 'completed_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'verdict_counts': counts, 'outputs': {str(f.relative_to(a.out)): sha(f) for f in sorted(a.out.rglob('*')) if f.is_file()}}
+        receipt = {'paper': PAPER, 'input_mode': lock['mode'], 'population': lock['population'], 'source': lock['source'], 'lock_sha256': sha(a.lock), 'completed_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'verdict_counts': counts, 'outputs': {str(f.relative_to(a.out)): sha(f) for f in sorted(a.out.rglob('*')) if f.is_file()}}
         (a.out / 'COMPLETE.json').write_text(json.dumps(receipt, indent=2))
     except Exception:
         (a.out / 'FAILED.txt').write_text(traceback.format_exc())

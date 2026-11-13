@@ -45,7 +45,7 @@ class SeparateScripts(unittest.TestCase):
         for paper, count in [('farrell2025', 5), ('estrella2026', 14)]:
             module = importlib.import_module('papers.' + paper)
             with tempfile.TemporaryDirectory() as directory:
-                counts = module.run_panel({}, Path(directory))
+                counts = module.run_panel({'mode':'paper','population':'study','source':{'sha256':'fixture'}}, Path(directory))
                 self.assertEqual(counts, {'untestable': count})
                 rows = pd.read_csv(Path(directory)/'verdicts.csv')
                 self.assertEqual(len(rows), count)
@@ -57,7 +57,7 @@ class SeparateScripts(unittest.TestCase):
             root = Path(directory)
             labels = root/'labels.csv'
             labels.write_text('cell_id,author_cell_type\nc1,Microglia\n')
-            result = nguyen2020.run_panel({'labels': {'path': str(labels)}}, root)
+            result = nguyen2020.run_panel({'mode':'paper','population':'study','source':{'sha256':'fixture'},'labels': {'path': str(labels)}}, root)
             self.assertEqual(result, {'untestable': 11})
 
     @unittest.skipUnless(shutil.which('Rscript'), 'R is unavailable')

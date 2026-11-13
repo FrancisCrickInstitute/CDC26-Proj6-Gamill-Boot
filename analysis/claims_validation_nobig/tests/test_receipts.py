@@ -16,7 +16,7 @@ class Receipts(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.lock = self.root/'lock.json'
-        lock = {'source': {'sha256': 'fixture'}}
+        lock = {'mode':'integrated', 'population':'study', 'source': {'sha256': 'fixture'}}
         self.lock.write_text(json.dumps(lock))
         with (contract.ROOT/'claims.csv').open() as handle:
             rows = list(csv.DictReader(handle))
@@ -29,7 +29,7 @@ class Receipts(unittest.TestCase):
                 writer = csv.DictWriter(handle, fieldnames=['claim_id', 'verdict'])
                 writer.writeheader()
                 writer.writerows({'claim_id': r['claim_id'], 'verdict': 'untestable'} for r in selected)
-            receipt = dict(paper=paper, lock_sha256=contract.sha(self.lock),
+            receipt = dict(paper=paper, input_mode='integrated', population='study', lock_sha256=contract.sha(self.lock),
                            source=lock['source'], verdict_counts={'untestable': len(selected)},
                            outputs={p.name: contract.sha(p) for p in out.iterdir()})
             (out/'COMPLETE.json').write_text(json.dumps(receipt))

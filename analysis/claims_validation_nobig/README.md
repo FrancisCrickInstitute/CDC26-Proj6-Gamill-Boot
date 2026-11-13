@@ -4,9 +4,10 @@
 No six-study result or completion time is claimed. Historical reproduction runs used
 other inputs and are not results for this package.
 
-This package is restricted to `TIER1+TIER2_excGSE263468`, whose verified NEMO
-folder is `TIER1_TIER2_nobig`. The final object contains 396,375 retained nuclei
-and 34,221 genes. The only permitted count source is:
+Integrated analyses are restricted to `TIER1+TIER2_excGSE263468`, whose verified
+NEMO folder is `TIER1_TIER2_nobig`. Paper mode accepts each of these six papers'
+own deposited data, prepared as a raw-count H5AD with source provenance. The final object contains 396,375 retained nuclei
+and 34,221 genes. The integrated-mode count source is:
 
 ```
 /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/TIER1_TIER2_nobig/objects/06_annotation/06_final_annotated.h5ad
@@ -36,8 +37,10 @@ limitations; those entry points do not invent substitute tests.
 `claims.csv` contains 59 candidate claims, not an exhaustive set of every result
 in each paper. Some source locators and quoted passages need final review before
 freezing. Marker recovery is not independent validation of marker-based labels.
-This package tests within-study reconstruction on retained nuclei. Cross-study
-replication and metadata sensitivity analyses require separate registered panels.
+Paper mode tests the deposited study data. Integrated mode can test that study's
+retained cells or pool the six approved studies. Pooled results are labelled
+separately: a pooled paper-method test is not a study-adjusted meta-analysis or
+independent replication. Metadata sensitivity analyses require separate panels.
 
 ## Preparation and execution
 
@@ -57,7 +60,9 @@ count extraction and model fitting. Store all data and results outside this repo
 Example commands after preparation, with real audited files substituted:
 
 ```sh
-python freeze.py --schema /path/to/audited_schema.json \
+python freeze.py --mode integrated --population study \
+  --source-provenance 'approved no-big integration and preparation record' \
+  --schema /path/to/audited_schema.json \
   --labels /path/to/author_labels.csv --prepared-by 'reviewer identity' \
   --label-provenance 'versioned mapping report and source checksums' \
   --out /path/to/run/lock.json
@@ -98,3 +103,42 @@ python verify_receipts.py --lock /path/to/run/lock.json --run-root /path/to/run
 
 The verifier rejects missing papers, changed files, invalid claim coverage and
 mismatched verdict counts. It also checks the current frozen source and runtime.
+
+## Run the same paper against original and integrated data
+
+Create separate locks and output roots. No downloading or conversion happens
+inside a validation run. Prepare each paper's deposited files as a CSR H5AD with
+raw integer `layers/counts`, gene symbols and the audited clinical fields. Record
+the accession, source URLs, original file checksums and conversion code/version
+in `--source-provenance`. Preserve the paper's original cells and donor units;
+do not substitute the integrated subset and call it original data. Supply a
+separate exact-cell label CSV and schema for each input where needed.
+
+```sh
+python freeze.py --mode paper --paper nguyen2020 \
+  --source /path/to/nguyen_original_counts.h5ad \
+  --source-provenance 'GSE243292; deposited-file checksums; conversion record' \
+  --schema /path/to/original_schema.json --labels /path/to/original_labels.csv \
+  --prepared-by 'reviewer' --label-provenance 'deposited label join record' \
+  --out /path/to/original_run/lock.json
+python papers/nguyen2020.py --lock /path/to/original_run/lock.json \
+  --out /path/to/original_run/nguyen2020
+
+# Use the integrated lock prepared above with exactly the same paper script.
+python papers/nguyen2020.py --lock /path/to/run/lock.json \
+  --out /path/to/run/nguyen2020
+```
+
+For a pooled integrated comparison, freeze a third lock with `--mode integrated
+--population pooled`, then run the same script into a third output root. Donor
+IDs are prefixed with study accession to prevent cross-study collisions. All
+six studies are available, but only cells matching the frozen author labels,
+region and comparison enter a given test. Missing labels are not inferred.
+The original statistical model is retained, including its limitations; pooled
+significance must not be interpreted as evidence that all studies agree.
+
+Every verdict table and receipt records `input_mode`, `population` and source
+identity. `verify_receipts.py` verifies one paper for a paper-mode lock, or all
+six scripts for an integrated-mode lock. Version 1 locks are rejected; these
+input options require a new version 2 freeze. The two unavailable primary
+methods remain unavailable in both modes until reviewed code and labels change.
