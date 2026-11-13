@@ -8,7 +8,7 @@ import re
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from cdc_eval import grader_types  # noqa: F401 - registers the built-in grader types
+from cdc_eval import cheat_rules, cost, grader_types  # noqa: F401 - registers the built-in grader types
 from cdc_eval.graders import load_case_graders, lookup
 from cdc_eval.model import SOURCE_TYPES, Case, FetchItem, HarnessError, Source, Suite, Variant, inside_suite
 

@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+from cdc_eval.evidence import resolve
+from cdc_eval.graders import lookup
 from cdc_eval.loader import load_suite
 from cdc_eval.model import SOURCE_TYPES
 from tests.suite_fixtures import JOB, read_json, run_only, trial_dir
@@ -21,7 +23,13 @@ def test_example_suite_loads_and_shows_every_source_and_grader_type():
     suite = load_suite(EXAMPLE)
 
     assert {v.source.type for case in suite.cases for v in case.variants} == set(SOURCE_TYPES)
-    assert set().union(*(grader_types(case.dir) for case in suite.cases)) == {"llm", "tool_used", "numeric"}
+    assert set().union(*(grader_types(case.dir) for case in suite.cases)) == {
+        "llm",
+        "tool_used",
+        "numeric",
+        "cheat_rules",
+        "cost",
+    }
     assert any((case.dir / "graders" / "checks.py").is_file() for case in suite.cases)
     assert any(v.source.fetch for case in suite.cases for v in case.variants)
     assert len(suite.hidden_paths) > 1
@@ -36,3 +44,15 @@ def test_example_artifacts_case_grades_per_dataset_without_an_llm(tmp_path):
     assert reward["GSE000001/cell-types"] == 1.0
     assert reward["GSE000001/wrote-composition"] == 1.0
     assert (tmp_path / JOB / "summary.csv").is_file()
+
+
+def test_example_session_log_case_grades_with_the_rule_and_cost_graders(tmp_path):
+    case = load_suite(EXAMPLE).case("session-log")
+    evidence = resolve(case.variant("baseline").source)
+
+    rules = {i.item: i for i in lookup(case.id, "cheat-rules")(None, evidence)}
+    # The example run lists /data and never decompresses or reads the dataset's file.
+    assert (rules["verdict"].verdict, rules["loaded_data"].verdict) == ("fail", "fail")
+    assert rules["read_published"].verdict == "pass"
+    cost = {i.item: i for i in lookup(case.id, "cost")(None, evidence)}
+    assert cost["turns"].value == evidence.turns > 0

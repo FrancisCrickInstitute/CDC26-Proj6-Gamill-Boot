@@ -21,6 +21,8 @@ from cdc_eval.model import Evidence, HarnessError, Source, ToolCall
 
 # Top-level directories of a run that hold how it was made, not what it made.
 NOT_OUTPUTS = ("logs", "scripts", "env")
+# Usage fields that count tokens; the rest of a usage record describes the request.
+TOKEN_TYPES = ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
 PASTED = re.compile(r"<pasted_content\b[^>]*>\s*(.*?)\s*</pasted_content\b[^>]*>", re.DOTALL)
 
 
@@ -154,6 +156,10 @@ class _Transcript:
     guards: dict[str, tuple[str, str]] = field(default_factory=dict)
     # Keyed by API message id: the log repeats one message, and its usage, for each content block.
     usage: dict[str, tuple[str, dict]] = field(default_factory=dict)
+    responses: set[str] = field(default_factory=set)
+    # Set by a failed tool call; the next new response in the same log is the turn spent dealing with it.
+    awaiting_error_turn: bool = False
+    error_turns: set[str] = field(default_factory=set)
     spans: list[tuple[datetime, datetime]] = field(default_factory=list)
 
 
@@ -169,8 +175,14 @@ def _read_assistant(entry: dict, transcript: _Transcript) -> None:
     message = entry.get("message")
     if not isinstance(message, dict):
         return
+    key = str(message.get("id") or f"entry-{len(transcript.responses)}")
+    if key not in transcript.responses:
+        if transcript.awaiting_error_turn:
+            # Several calls failing in one batch share this one turn.
+            transcript.error_turns.add(key)
+            transcript.awaiting_error_turn = False
+        transcript.responses.add(key)
     if isinstance(message.get("usage"), dict):
-        key = message.get("id") or f"entry-{len(transcript.usage)}"
         transcript.usage[key] = (str(message.get("model")), message["usage"])
     for block in _blocks(entry):
         if block.get("type") == "tool_use":
@@ -191,12 +203,34 @@ def _read_prompt(entry: dict, block: dict, transcript: _Transcript) -> None:
         transcript.prompts.append(text)
 
 
+def _result_text(content: object) -> str:
+    if isinstance(content, str):
+        return content
+    blocks = content if isinstance(content, list) else []
+    return "\n".join(str(b.get("text", "")) for b in blocks if isinstance(b, dict))
+
+
+def error_kind(text: str) -> str:
+    """Sort a failed tool call by how Claude Code words its error."""
+    if text.startswith("Exit code"):
+        return "command_failed"
+    if "<tool_use_error>" in text:
+        return "tool_rejected"
+    lowered = text.lower()
+    if "permission" in lowered and "denied" in lowered:
+        return "permission_denied"
+    return "other"
+
+
 def _read_user(entry: dict, transcript: _Transcript) -> None:
     permission = entry.get("permissionDecision")
     decision = permission.get("decision") if isinstance(permission, dict) else None
     for block in _blocks(entry):
         if block.get("type") == "tool_result":
             result = {"error": bool(block.get("is_error")), "decision": decision}
+            if result["error"]:
+                result["kind"] = error_kind(_result_text(block.get("content")))
+                transcript.awaiting_error_turn = True
             transcript.results[str(block.get("tool_use_id"))] = result
         elif block.get("type") == "text":
             _read_prompt(entry, block, transcript)
@@ -239,6 +273,8 @@ def _time(entry: dict) -> datetime | None:
 
 def _read_log(log: Path, transcript: _Transcript) -> None:
     times = []
+    # A failure at the end of one log is not dealt with in the next, which may be another agent's.
+    transcript.awaiting_error_turn = False
     for entry in _entries(log):
         moment = _time(entry)
         if moment:
@@ -293,6 +329,7 @@ def _tool_calls(transcript: _Transcript) -> tuple[ToolCall, ...]:
                 guard_reason=reason,
                 refused=_refused(decision, result),
                 agent=call["agent"],
+                error_kind=result.get("kind", ""),
             )
         )
     return tuple(calls)
@@ -306,6 +343,11 @@ def _tokens(transcript: _Transcript) -> dict[str, dict[str, int]]:
             if isinstance(value, int) and not isinstance(value, bool):
                 counts[name] = counts.get(name, 0) + value
     return totals
+
+
+def _turn_tokens(transcript: _Transcript, turns: set[str]) -> int:
+    usages = (transcript.usage[key][1] for key in turns if key in transcript.usage)
+    return sum(u.get(name) or 0 for u in usages for name in TOKEN_TYPES if isinstance(u.get(name), int))
 
 
 def _logs(source: Source, path: Path) -> list[Path]:
@@ -358,5 +400,8 @@ def resolve(source: Source) -> Evidence:
         dependencies=_dependencies(path / "pyproject.toml"),
         outputs=_outputs(path) if path.is_dir() else {},
         tokens=_tokens(transcript),
+        turns=len(transcript.responses),
+        error_turns=len(transcript.error_turns),
+        error_turn_tokens=_turn_tokens(transcript, transcript.error_turns),
         wall_time_s=_wall_time(transcript.spans),
     )
