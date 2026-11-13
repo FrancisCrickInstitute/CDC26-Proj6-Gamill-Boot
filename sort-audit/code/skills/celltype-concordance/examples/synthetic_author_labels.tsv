@@ -1,0 +1,965 @@
+# SYNTHETIC demo data for celltype-concordance: invented donors, barcodes and labels
+cell_id	sample	donor	author_major	author_subtype
+SYN:AAAAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:CAAAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:GAAAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:TAAAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:ACAAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:CCAAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:GCAAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:TCAAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:AGAAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:CGAAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:GGAAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:TGAAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:ATAAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:CTAAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:GTAAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:TTAAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:AACAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:CACAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:GACAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:TACAAAAAAAAA-S1	S1	D1	Astrocytes	Astrocytes
+SYN:ACCAAAAAAAAA-S1	S1	D1	Microglia	Microglia
+SYN:CCCAAAAAAAAA-S1	S1	D1	Microglia	Microglia
+SYN:GCCAAAAAAAAA-S1	S1	D1	Microglia	Microglia
+SYN:TCCAAAAAAAAA-S1	S1	D1	Microglia	Microglia
+SYN:AGCAAAAAAAAA-S1	S1	D1	Microglia	Microglia
+SYN:CGCAAAAAAAAA-S1	S1	D1	Microglia	Microglia
+SYN:GGCAAAAAAAAA-S1	S1	D1	Microglia	Microglia
+SYN:TGCAAAAAAAAA-S1	S1	D1	Microglia	Microglia
+SYN:ATCAAAAAAAAA-S1	S1	D1	Microglia	Microglia
+SYN:CTCAAAAAAAAA-S1	S1	D1	Microglia	Microglia
+SYN:GTCAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:TTCAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:AAGAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:CAGAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:GAGAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:TAGAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:ACGAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:CCGAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:GCGAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:TCGAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:AGGAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:CGGAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:GGGAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:TGGAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:ATGAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:CTGAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:GTGAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:TTGAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:AATAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:CATAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:GATAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:TATAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:ACTAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:CCTAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:GCTAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:TCTAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:AGTAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:CGTAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:GGTAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:TGTAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:ATTAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:CTTAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:GTTAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:TTTAAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:AAACAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:CAACAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:GAACAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:TAACAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:ACACAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:CCACAAAAAAAA-S1	S1	D1	Oligodendrocytes	Oligodendrocytes
+SYN:GCACAAAAAAAA-S1	S1	D1	OPCs	OPCs
+SYN:TCACAAAAAAAA-S1	S1	D1	OPCs	OPCs
+SYN:AGACAAAAAAAA-S1	S1	D1	OPCs	OPCs
+SYN:CGACAAAAAAAA-S1	S1	D1	OPCs	OPCs
+SYN:GGACAAAAAAAA-S1	S1	D1	OPCs	OPCs
+SYN:TGACAAAAAAAA-S1	S1	D1	OPCs	OPCs
+SYN:ATACAAAAAAAA-S1	S1	D1	OPCs	OPCs
+SYN:CTACAAAAAAAA-S1	S1	D1	OPCs	OPCs
+SYN:GTACAAAAAAAA-S1	S1	D1	OPCs	OPCs
+SYN:TTACAAAAAAAA-S1	S1	D1	OPCs	OPCs
+SYN:AACCAAAAAAAA-S1	S1	D1	Inhibitory neurons	In_SST : LHX6-SST
+SYN:CACCAAAAAAAA-S1	S1	D1	Inhibitory neurons	In_SST : LHX6-SST
+SYN:GACCAAAAAAAA-S1	S1	D1	Inhibitory neurons	In_SST : LHX6-SST
+SYN:TACCAAAAAAAA-S1	S1	D1	Inhibitory neurons	In_SST : LHX6-SST
+SYN:ACCCAAAAAAAA-S1	S1	D1	Inhibitory neurons	In_SST : LHX6-SST
+SYN:CCCCAAAAAAAA-S1	S1	D1	Inhibitory neurons	In_SST : LHX6-SST
+SYN:GCCCAAAAAAAA-S1	S1	D1	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:TCCCAAAAAAAA-S1	S1	D1	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:AGCCAAAAAAAA-S1	S1	D1	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:CGCCAAAAAAAA-S1	S1	D1	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:GGCCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:TGCCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:ATCCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:CTCCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:GTCCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:TTCCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:AAGCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:CAGCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:GAGCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:TAGCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:ACGCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:CCGCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:GCGCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:TCGCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:AGGCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:CGGCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:GGGCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:TGGCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:ATGCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:CTGCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:GTGCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:TTGCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:AATCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:CATCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:GATCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:TATCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:ACTCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:CCTCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:GCTCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:TCTCAAAAAAAA-S1	S1	D1	Excitatory neurons	Excitatory neurons
+SYN:AGTCAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:CGTCAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:GGTCAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:TGTCAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:ATTCAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:CTTCAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:GTTCAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:TTTCAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:AAAGAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:CAAGAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:GAAGAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:TAAGAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:ACAGAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:CCAGAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:GCAGAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:TCAGAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:AGAGAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:CGAGAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:GGAGAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:TGAGAAAAAAAA-S2	S2	D2	Astrocytes	Astrocytes
+SYN:ATAGAAAAAAAA-S2	S2	D2	Microglia	Microglia
+SYN:CTAGAAAAAAAA-S2	S2	D2	Microglia	Microglia
+SYN:GTAGAAAAAAAA-S2	S2	D2	Microglia	Microglia
+SYN:TTAGAAAAAAAA-S2	S2	D2	Microglia	Microglia
+SYN:AACGAAAAAAAA-S2	S2	D2	Microglia	Microglia
+SYN:CACGAAAAAAAA-S2	S2	D2	Microglia	Microglia
+SYN:GACGAAAAAAAA-S2	S2	D2	Microglia	Microglia
+SYN:TACGAAAAAAAA-S2	S2	D2	Microglia	Microglia
+SYN:ACCGAAAAAAAA-S2	S2	D2	Microglia	Microglia
+SYN:CCCGAAAAAAAA-S2	S2	D2	Microglia	Microglia
+SYN:GCCGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:TCCGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:AGCGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:CGCGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:GGCGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:TGCGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:ATCGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:CTCGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:GTCGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:TTCGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:AAGGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:CAGGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:GAGGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:TAGGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:ACGGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:CCGGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:GCGGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:TCGGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:AGGGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:CGGGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:GGGGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:TGGGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:ATGGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:CTGGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:GTGGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:TTGGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:AATGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:CATGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:GATGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:TATGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:ACTGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:CCTGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:GCTGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:TCTGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:AGTGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:CGTGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:GGTGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:TGTGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:ATTGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:CTTGAAAAAAAA-S2	S2	D2	Oligodendrocytes	Oligodendrocytes
+SYN:GTTGAAAAAAAA-S2	S2	D2	OPCs	OPCs
+SYN:TTTGAAAAAAAA-S2	S2	D2	OPCs	OPCs
+SYN:AAATAAAAAAAA-S2	S2	D2	OPCs	OPCs
+SYN:CAATAAAAAAAA-S2	S2	D2	OPCs	OPCs
+SYN:GAATAAAAAAAA-S2	S2	D2	OPCs	OPCs
+SYN:TAATAAAAAAAA-S2	S2	D2	OPCs	OPCs
+SYN:ACATAAAAAAAA-S2	S2	D2	OPCs	OPCs
+SYN:CCATAAAAAAAA-S2	S2	D2	OPCs	OPCs
+SYN:GCATAAAAAAAA-S2	S2	D2	OPCs	OPCs
+SYN:TCATAAAAAAAA-S2	S2	D2	OPCs	OPCs
+SYN:AGATAAAAAAAA-S2	S2	D2	Inhibitory neurons	In_SST : LHX6-SST
+SYN:CGATAAAAAAAA-S2	S2	D2	Inhibitory neurons	In_SST : LHX6-SST
+SYN:GGATAAAAAAAA-S2	S2	D2	Inhibitory neurons	In_SST : LHX6-SST
+SYN:TGATAAAAAAAA-S2	S2	D2	Inhibitory neurons	In_SST : LHX6-SST
+SYN:ATATAAAAAAAA-S2	S2	D2	Inhibitory neurons	In_SST : LHX6-SST
+SYN:CTATAAAAAAAA-S2	S2	D2	Inhibitory neurons	In_SST : LHX6-SST
+SYN:GTATAAAAAAAA-S2	S2	D2	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:TTATAAAAAAAA-S2	S2	D2	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:AACTAAAAAAAA-S2	S2	D2	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:CACTAAAAAAAA-S2	S2	D2	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:GACTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:TACTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:ACCTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:CCCTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:GCCTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:TCCTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:AGCTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:CGCTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:GGCTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:TGCTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:ATCTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:CTCTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:GTCTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:TTCTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:AAGTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:CAGTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:GAGTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:TAGTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:ACGTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:CCGTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:GCGTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:TCGTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:AGGTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:CGGTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:GGGTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:TGGTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:ATGTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:CTGTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:GTGTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:TTGTAAAAAAAA-S2	S2	D2	Excitatory neurons	Excitatory neurons
+SYN:AATTAAAAAAAA-S2	S2	D2		
+SYN:CATTAAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:GATTAAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:TATTAAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:ACTTAAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:CCTTAAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:GCTTAAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:TCTTAAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:AGTTAAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:CGTTAAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:GGTTAAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:TGTTAAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:ATTTAAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:CTTTAAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:GTTTAAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:TTTTAAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:AAAACAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:CAAACAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:GAAACAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:TAAACAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:ACAACAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:CCAACAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:GCAACAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:TCAACAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:AGAACAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:CGAACAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:GGAACAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:TGAACAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:ATAACAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:CTAACAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:GTAACAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:TTAACAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:AACACAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:CACACAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:GACACAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:TACACAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:ACCACAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:CCCACAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:GCCACAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:TCCACAAAAAAA-S3b	S3b	D3	Astrocytes	Astrocytes
+SYN:AGCACAAAAAAA-S3a	S3a	D3	Astrocytes	Astrocytes
+SYN:CGCACAAAAAAA-S3b	S3b	D3	Microglia	Microglia
+SYN:GGCACAAAAAAA-S3a	S3a	D3	Microglia	Microglia
+SYN:TGCACAAAAAAA-S3b	S3b	D3	Microglia	Microglia
+SYN:ATCACAAAAAAA-S3a	S3a	D3	Microglia	Microglia
+SYN:CTCACAAAAAAA-S3b	S3b	D3	Microglia	Microglia
+SYN:GTCACAAAAAAA-S3a	S3a	D3	Microglia	Microglia
+SYN:TTCACAAAAAAA-S3b	S3b	D3	Microglia	Microglia
+SYN:AAGACAAAAAAA-S3a	S3a	D3	Microglia	Microglia
+SYN:CAGACAAAAAAA-S3b	S3b	D3	Microglia	Microglia
+SYN:GAGACAAAAAAA-S3a	S3a	D3	Microglia	Microglia
+SYN:TAGACAAAAAAA-S3b	S3b	D3	Microglia	Microglia
+SYN:ACGACAAAAAAA-S3a	S3a	D3	Microglia	Microglia
+SYN:CCGACAAAAAAA-S3b	S3b	D3	Microglia	Microglia
+SYN:GCGACAAAAAAA-S3a	S3a	D3	Microglia	Microglia
+SYN:TCGACAAAAAAA-S3b	S3b	D3	Microglia	Microglia
+SYN:AGGACAAAAAAA-S3a	S3a	D3	Microglia	Microglia
+SYN:CGGACAAAAAAA-S3b	S3b	D3	Microglia	Microglia
+SYN:GGGACAAAAAAA-S3a	S3a	D3	Microglia	Microglia
+SYN:TGGACAAAAAAA-S3b	S3b	D3	Microglia	Microglia
+SYN:ATGACAAAAAAA-S3a	S3a	D3	Microglia	Microglia
+SYN:CTGACAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GTGACAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TTGACAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:AATACAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CATACAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GATACAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TATACAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:ACTACAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CCTACAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GCTACAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TCTACAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:AGTACAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CGTACAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GGTACAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TGTACAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:ATTACAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CTTACAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GTTACAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TTTACAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:AAACCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CAACCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GAACCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TAACCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:ACACCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CCACCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GCACCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TCACCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:AGACCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CGACCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GGACCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TGACCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:ATACCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CTACCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GTACCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TTACCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:AACCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CACCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GACCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TACCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:ACCCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CCCCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GCCCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TCCCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:AGCCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CGCCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GGCCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TGCCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:ATCCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CTCCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GTCCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TTCCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:AAGCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CAGCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GAGCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TAGCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:ACGCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CCGCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GCGCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TCGCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:AGGCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CGGCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GGGCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TGGCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:ATGCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CTGCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GTGCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TTGCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:AATCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CATCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GATCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TATCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:ACTCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CCTCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GCTCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TCTCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:AGTCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CGTCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:GGTCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:TGTCCAAAAAAA-S3b	S3b	D3	Oligodendrocytes	Oligodendrocytes
+SYN:ATTCCAAAAAAA-S3a	S3a	D3	Oligodendrocytes	Oligodendrocytes
+SYN:CTTCCAAAAAAA-S3b	S3b	D3	OPCs	OPCs
+SYN:GTTCCAAAAAAA-S3a	S3a	D3	OPCs	OPCs
+SYN:TTTCCAAAAAAA-S3b	S3b	D3	OPCs	OPCs
+SYN:AAAGCAAAAAAA-S3a	S3a	D3	OPCs	OPCs
+SYN:CAAGCAAAAAAA-S3b	S3b	D3	OPCs	OPCs
+SYN:GAAGCAAAAAAA-S3a	S3a	D3	OPCs	OPCs
+SYN:TAAGCAAAAAAA-S3b	S3b	D3	OPCs	OPCs
+SYN:ACAGCAAAAAAA-S3a	S3a	D3	OPCs	OPCs
+SYN:CCAGCAAAAAAA-S3b	S3b	D3	OPCs	OPCs
+SYN:GCAGCAAAAAAA-S3a	S3a	D3	OPCs	OPCs
+SYN:TCAGCAAAAAAA-S3b	S3b	D3	OPCs	OPCs
+SYN:AGAGCAAAAAAA-S3a	S3a	D3	OPCs	OPCs
+SYN:CGAGCAAAAAAA-S3b	S3b	D3	OPCs	OPCs
+SYN:GGAGCAAAAAAA-S3a	S3a	D3	OPCs	OPCs
+SYN:TGAGCAAAAAAA-S3b	S3b	D3	OPCs	OPCs
+SYN:ATAGCAAAAAAA-S3a	S3a	D3	OPCs	OPCs
+SYN:CTAGCAAAAAAA-S3b	S3b	D3	OPCs	OPCs
+SYN:GTAGCAAAAAAA-S3a	S3a	D3	OPCs	OPCs
+SYN:TTAGCAAAAAAA-S3b	S3b	D3	OPCs	OPCs
+SYN:AACGCAAAAAAA-S3a	S3a	D3	OPCs	OPCs
+SYN:CACGCAAAAAAA-S3b	S3b	D3	Inhibitory neurons	In_SST : LHX6-SST
+SYN:GACGCAAAAAAA-S3a	S3a	D3	Inhibitory neurons	In_SST : LHX6-SST
+SYN:TACGCAAAAAAA-S3b	S3b	D3	Inhibitory neurons	In_SST : LHX6-SST
+SYN:ACCGCAAAAAAA-S3a	S3a	D3	Inhibitory neurons	In_SST : LHX6-SST
+SYN:CCCGCAAAAAAA-S3b	S3b	D3	Inhibitory neurons	In_SST : LHX6-SST
+SYN:GCCGCAAAAAAA-S3a	S3a	D3	Inhibitory neurons	In_SST : LHX6-SST
+SYN:TCCGCAAAAAAA-S3b	S3b	D3	Inhibitory neurons	In_SST : LHX6-SST
+SYN:AGCGCAAAAAAA-S3a	S3a	D3	Inhibitory neurons	In_SST : LHX6-SST
+SYN:CGCGCAAAAAAA-S3b	S3b	D3	Inhibitory neurons	In_SST : LHX6-SST
+SYN:GGCGCAAAAAAA-S3a	S3a	D3	Inhibitory neurons	In_SST : LHX6-SST
+SYN:TGCGCAAAAAAA-S3b	S3b	D3	Inhibitory neurons	In_SST : LHX6-SST
+SYN:ATCGCAAAAAAA-S3a	S3a	D3	Inhibitory neurons	In_SST : LHX6-SST
+SYN:CTCGCAAAAAAA-S3b	S3b	D3	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:GTCGCAAAAAAA-S3a	S3a	D3	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:TTCGCAAAAAAA-S3b	S3b	D3	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:AAGGCAAAAAAA-S3a	S3a	D3	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:CAGGCAAAAAAA-S3b	S3b	D3	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:GAGGCAAAAAAA-S3a	S3a	D3	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:TAGGCAAAAAAA-S3b	S3b	D3	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:ACGGCAAAAAAA-S3a	S3a	D3	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:CCGGCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:GCGGCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:TCGGCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:AGGGCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:CGGGCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:GGGGCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:TGGGCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:ATGGCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:CTGGCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:GTGGCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:TTGGCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:AATGCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:CATGCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:GATGCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:TATGCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:ACTGCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:CCTGCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:GCTGCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:TCTGCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:AGTGCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:CGTGCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:GGTGCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:TGTGCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:ATTGCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:CTTGCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:GTTGCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:TTTGCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:AAATCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:CAATCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:GAATCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:TAATCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:ACATCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:CCATCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:GCATCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:TCATCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:AGATCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:CGATCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:GGATCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:TGATCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:ATATCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:CTATCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:GTATCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:TTATCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:AACTCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:CACTCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:GACTCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:TACTCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:ACCTCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:CCCTCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:GCCTCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:TCCTCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:AGCTCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:CGCTCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:GGCTCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:TGCTCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:ATCTCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:CTCTCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:GTCTCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:TTCTCAAAAAAA-S3b	S3b	D3	Excitatory neurons	Excitatory neurons
+SYN:AAGTCAAAAAAA-S3a	S3a	D3	Excitatory neurons	Excitatory neurons
+SYN:CAGTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:GAGTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:TAGTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:ACGTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:CCGTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:GCGTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:TCGTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:AGGTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:CGGTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:GGGTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:TGGTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:ATGTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:CTGTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:GTGTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:TTGTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:AATTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:CATTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:GATTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:TATTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:ACTTCAAAAAAA-S4	S4	D4	Astrocytes	Astrocytes
+SYN:CCTTCAAAAAAA-S4	S4	D4	Microglia	Microglia
+SYN:GCTTCAAAAAAA-S4	S4	D4	Microglia	Microglia
+SYN:TCTTCAAAAAAA-S4	S4	D4	Microglia	Microglia
+SYN:AGTTCAAAAAAA-S4	S4	D4	Microglia	Microglia
+SYN:CGTTCAAAAAAA-S4	S4	D4	Microglia	Microglia
+SYN:GGTTCAAAAAAA-S4	S4	D4	Microglia	Microglia
+SYN:TGTTCAAAAAAA-S4	S4	D4	Microglia	Microglia
+SYN:ATTTCAAAAAAA-S4	S4	D4	Microglia	Microglia
+SYN:CTTTCAAAAAAA-S4	S4	D4	Microglia	Microglia
+SYN:GTTTCAAAAAAA-S4	S4	D4	Microglia	Microglia
+SYN:TTTTCAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:AAAAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:CAAAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:GAAAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:TAAAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:ACAAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:CCAAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:GCAAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:TCAAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:AGAAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:CGAAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:GGAAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:TGAAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:ATAAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:CTAAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:GTAAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:TTAAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:AACAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:CACAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:GACAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:TACAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:ACCAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:CCCAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:GCCAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:TCCAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:AGCAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:CGCAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:GGCAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:TGCAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:ATCAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:CTCAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:GTCAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:TTCAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:AAGAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:CAGAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:GAGAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:TAGAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:ACGAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:CCGAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:GCGAGAAAAAAA-S4	S4	D4	Oligodendrocytes	Oligodendrocytes
+SYN:TCGAGAAAAAAA-S4	S4	D4	OPCs	OPCs
+SYN:AGGAGAAAAAAA-S4	S4	D4	OPCs	OPCs
+SYN:CGGAGAAAAAAA-S4	S4	D4	OPCs	OPCs
+SYN:GGGAGAAAAAAA-S4	S4	D4	OPCs	OPCs
+SYN:TGGAGAAAAAAA-S4	S4	D4	OPCs	OPCs
+SYN:ATGAGAAAAAAA-S4	S4	D4	OPCs	OPCs
+SYN:CTGAGAAAAAAA-S4	S4	D4	OPCs	OPCs
+SYN:GTGAGAAAAAAA-S4	S4	D4	OPCs	OPCs
+SYN:TTGAGAAAAAAA-S4	S4	D4	OPCs	OPCs
+SYN:AATAGAAAAAAA-S4	S4	D4	OPCs	OPCs
+SYN:CATAGAAAAAAA-S4	S4	D4	Inhibitory neurons	In_SST : LHX6-SST
+SYN:GATAGAAAAAAA-S4	S4	D4	Inhibitory neurons	In_SST : LHX6-SST
+SYN:TATAGAAAAAAA-S4	S4	D4	Inhibitory neurons	In_SST : LHX6-SST
+SYN:ACTAGAAAAAAA-S4	S4	D4	Inhibitory neurons	In_SST : LHX6-SST
+SYN:CCTAGAAAAAAA-S4	S4	D4	Inhibitory neurons	In_SST : LHX6-SST
+SYN:GCTAGAAAAAAA-S4	S4	D4	Inhibitory neurons	In_SST : LHX6-SST
+SYN:TCTAGAAAAAAA-S4	S4	D4	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:AGTAGAAAAAAA-S4	S4	D4	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:CGTAGAAAAAAA-S4	S4	D4	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:GGTAGAAAAAAA-S4	S4	D4	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:TGTAGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:ATTAGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:CTTAGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:GTTAGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:TTTAGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:AAACGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:CAACGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:GAACGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:TAACGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:ACACGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:CCACGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:GCACGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:TCACGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:AGACGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:CGACGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:GGACGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:TGACGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:ATACGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:CTACGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:GTACGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:TTACGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:AACCGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:CACCGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:GACCGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:TACCGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:ACCCGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:CCCCGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:GCCCGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:TCCCGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:AGCCGAAAAAAA-S4	S4	D4	Excitatory neurons	Excitatory neurons
+SYN:CGCCGAAAAAAA-S4	S4	D4	Unassigned	Unassigned
+SYN:GGCCGAAAAAAA-S4	S4	D4	Unassigned	Unassigned
+SYN:TGCCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:ATCCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:CTCCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:GTCCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:TTCCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:AAGCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:CAGCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:GAGCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:TAGCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:ACGCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:CCGCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:GCGCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:TCGCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:AGGCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:CGGCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:GGGCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:TGGCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:ATGCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:CTGCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:GTGCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:TTGCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:AATCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:CATCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:GATCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:TATCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:ACTCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:CCTCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:GCTCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:TCTCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:AGTCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:CGTCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:GGTCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:TGTCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:ATTCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:CTTCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:GTTCGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:TTTCGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:AAAGGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:CAAGGAAAAAAA-S5b	S5b	D5	Astrocytes	Astrocytes
+SYN:GAAGGAAAAAAA-S5a	S5a	D5	Astrocytes	Astrocytes
+SYN:TAAGGAAAAAAA-S5b	S5b	D5	Microglia	Microglia
+SYN:ACAGGAAAAAAA-S5a	S5a	D5	Microglia	Microglia
+SYN:CCAGGAAAAAAA-S5b	S5b	D5	Microglia	Microglia
+SYN:GCAGGAAAAAAA-S5a	S5a	D5	Microglia	Microglia
+SYN:TCAGGAAAAAAA-S5b	S5b	D5	Microglia	Microglia
+SYN:AGAGGAAAAAAA-S5a	S5a	D5	Microglia	Microglia
+SYN:CGAGGAAAAAAA-S5b	S5b	D5	Microglia	Microglia
+SYN:GGAGGAAAAAAA-S5a	S5a	D5	Microglia	Microglia
+SYN:TGAGGAAAAAAA-S5b	S5b	D5	Microglia	Microglia
+SYN:ATAGGAAAAAAA-S5a	S5a	D5	Microglia	Microglia
+SYN:CTAGGAAAAAAA-S5b	S5b	D5	Microglia	Microglia
+SYN:GTAGGAAAAAAA-S5a	S5a	D5	Microglia	Microglia
+SYN:TTAGGAAAAAAA-S5b	S5b	D5	Microglia	Microglia
+SYN:AACGGAAAAAAA-S5a	S5a	D5	Microglia	Microglia
+SYN:CACGGAAAAAAA-S5b	S5b	D5	Microglia	Microglia
+SYN:GACGGAAAAAAA-S5a	S5a	D5	Microglia	Microglia
+SYN:TACGGAAAAAAA-S5b	S5b	D5	Microglia	Microglia
+SYN:ACCGGAAAAAAA-S5a	S5a	D5	Microglia	Microglia
+SYN:CCCGGAAAAAAA-S5b	S5b	D5	Microglia	Microglia
+SYN:GCCGGAAAAAAA-S5a	S5a	D5	Microglia	Microglia
+SYN:TCCGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:AGCGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CGCGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GGCGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TGCGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:ATCGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CTCGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GTCGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TTCGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:AAGGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CAGGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GAGGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TAGGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:ACGGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CCGGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GCGGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TCGGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:AGGGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CGGGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GGGGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TGGGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:ATGGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CTGGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GTGGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TTGGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:AATGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CATGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GATGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TATGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:ACTGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CCTGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GCTGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TCTGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:AGTGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CGTGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GGTGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TGTGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:ATTGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CTTGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GTTGGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TTTGGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:AAATGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CAATGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GAATGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TAATGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:ACATGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CCATGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GCATGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TCATGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:AGATGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CGATGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GGATGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TGATGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:ATATGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CTATGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GTATGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TTATGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:AACTGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CACTGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GACTGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TACTGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:ACCTGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CCCTGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GCCTGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TCCTGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:AGCTGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CGCTGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GGCTGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TGCTGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:ATCTGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CTCTGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GTCTGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TTCTGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:AAGTGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CAGTGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GAGTGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TAGTGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:ACGTGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:CCGTGAAAAAAA-S5b	S5b	D5	Oligodendrocytes	Oligodendrocytes
+SYN:GCGTGAAAAAAA-S5a	S5a	D5	Oligodendrocytes	Oligodendrocytes
+SYN:TCGTGAAAAAAA-S5b	S5b	D5	OPCs	OPCs
+SYN:AGGTGAAAAAAA-S5a	S5a	D5	OPCs	OPCs
+SYN:CGGTGAAAAAAA-S5b	S5b	D5	OPCs	OPCs
+SYN:GGGTGAAAAAAA-S5a	S5a	D5	OPCs	OPCs
+SYN:TGGTGAAAAAAA-S5b	S5b	D5	OPCs	OPCs
+SYN:ATGTGAAAAAAA-S5a	S5a	D5	OPCs	OPCs
+SYN:CTGTGAAAAAAA-S5b	S5b	D5	OPCs	OPCs
+SYN:GTGTGAAAAAAA-S5a	S5a	D5	OPCs	OPCs
+SYN:TTGTGAAAAAAA-S5b	S5b	D5	OPCs	OPCs
+SYN:AATTGAAAAAAA-S5a	S5a	D5	OPCs	OPCs
+SYN:CATTGAAAAAAA-S5b	S5b	D5	OPCs	OPCs
+SYN:GATTGAAAAAAA-S5a	S5a	D5	OPCs	OPCs
+SYN:TATTGAAAAAAA-S5b	S5b	D5	OPCs	OPCs
+SYN:ACTTGAAAAAAA-S5a	S5a	D5	OPCs	OPCs
+SYN:CCTTGAAAAAAA-S5b	S5b	D5	OPCs	OPCs
+SYN:GCTTGAAAAAAA-S5a	S5a	D5	OPCs	OPCs
+SYN:TCTTGAAAAAAA-S5b	S5b	D5	OPCs	OPCs
+SYN:AGTTGAAAAAAA-S5a	S5a	D5	OPCs	OPCs
+SYN:CGTTGAAAAAAA-S5b	S5b	D5	OPCs	OPCs
+SYN:GGTTGAAAAAAA-S5a	S5a	D5	OPCs	OPCs
+SYN:TGTTGAAAAAAA-S5b	S5b	D5	Inhibitory neurons	In_SST : LHX6-SST
+SYN:ATTTGAAAAAAA-S5a	S5a	D5	Inhibitory neurons	In_SST : LHX6-SST
+SYN:CTTTGAAAAAAA-S5b	S5b	D5	Inhibitory neurons	In_SST : LHX6-SST
+SYN:GTTTGAAAAAAA-S5a	S5a	D5	Inhibitory neurons	In_SST : LHX6-SST
+SYN:TTTTGAAAAAAA-S5b	S5b	D5	Inhibitory neurons	In_SST : LHX6-SST
+SYN:AAAATAAAAAAA-S5a	S5a	D5	Inhibitory neurons	In_SST : LHX6-SST
+SYN:CAAATAAAAAAA-S5b	S5b	D5	Inhibitory neurons	In_SST : LHX6-SST
+SYN:GAAATAAAAAAA-S5a	S5a	D5	Inhibitory neurons	In_SST : LHX6-SST
+SYN:TAAATAAAAAAA-S5b	S5b	D5	Inhibitory neurons	In_SST : LHX6-SST
+SYN:ACAATAAAAAAA-S5a	S5a	D5	Inhibitory neurons	In_SST : LHX6-SST
+SYN:CCAATAAAAAAA-S5b	S5b	D5	Inhibitory neurons	In_SST : LHX6-SST
+SYN:GCAATAAAAAAA-S5a	S5a	D5	Inhibitory neurons	In_SST : LHX6-SST
+SYN:TCAATAAAAAAA-S5b	S5b	D5	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:AGAATAAAAAAA-S5a	S5a	D5	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:CGAATAAAAAAA-S5b	S5b	D5	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:GGAATAAAAAAA-S5a	S5a	D5	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:TGAATAAAAAAA-S5b	S5b	D5	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:ATAATAAAAAAA-S5a	S5a	D5	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:CTAATAAAAAAA-S5b	S5b	D5	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:GTAATAAAAAAA-S5a	S5a	D5	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:TTAATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:AACATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:CACATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:GACATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:TACATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:ACCATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:CCCATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:GCCATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:TCCATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:AGCATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:CGCATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:GGCATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:TGCATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:ATCATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:CTCATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:GTCATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:TTCATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:AAGATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:CAGATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:GAGATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:TAGATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:ACGATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:CCGATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:GCGATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:TCGATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:AGGATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:CGGATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:GGGATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:TGGATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:ATGATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:CTGATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:GTGATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:TTGATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:AATATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:CATATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:GATATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:TATATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:ACTATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:CCTATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:GCTATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:TCTATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:AGTATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:CGTATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:GGTATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:TGTATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:ATTATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:CTTATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:GTTATAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:TTTATAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:AAACTAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:CAACTAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:GAACTAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:TAACTAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:ACACTAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:CCACTAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:GCACTAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:TCACTAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:AGACTAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:CGACTAAAAAAA-S5b	S5b	D5	Excitatory neurons	Excitatory neurons
+SYN:GGACTAAAAAAA-S5a	S5a	D5	Excitatory neurons	Excitatory neurons
+SYN:TGACTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:ATACTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:CTACTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:GTACTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:TTACTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:AACCTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:CACCTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:GACCTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:TACCTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:ACCCTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:CCCCTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:GCCCTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:TCCCTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:AGCCTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:CGCCTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:GGCCTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:TGCCTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:ATCCTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:CTCCTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:GTCCTAAAAAAA-S6	S6	D6	Astrocytes	Astrocytes
+SYN:TTCCTAAAAAAA-S6	S6	D6	Microglia	Microglia
+SYN:AAGCTAAAAAAA-S6	S6	D6	Microglia	Microglia
+SYN:CAGCTAAAAAAA-S6	S6	D6	Microglia	Microglia
+SYN:GAGCTAAAAAAA-S6	S6	D6	Microglia	Microglia
+SYN:TAGCTAAAAAAA-S6	S6	D6	Microglia	Microglia
+SYN:ACGCTAAAAAAA-S6	S6	D6	Microglia	Microglia
+SYN:CCGCTAAAAAAA-S6	S6	D6	Microglia	Microglia
+SYN:GCGCTAAAAAAA-S6	S6	D6	Microglia	Microglia
+SYN:TCGCTAAAAAAA-S6	S6	D6	Microglia	Microglia
+SYN:AGGCTAAAAAAA-S6	S6	D6	Microglia	Microglia
+SYN:CGGCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:GGGCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:TGGCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:ATGCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:CTGCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:GTGCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:TTGCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:AATCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:CATCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:GATCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:TATCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:ACTCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:CCTCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:GCTCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:TCTCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:AGTCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:CGTCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:GGTCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:TGTCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:ATTCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:CTTCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:GTTCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:TTTCTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:AAAGTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:CAAGTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:GAAGTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:TAAGTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:ACAGTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:CCAGTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:GCAGTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:TCAGTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:AGAGTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:CGAGTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:GGAGTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:TGAGTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:ATAGTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:CTAGTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:GTAGTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:TTAGTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:AACGTAAAAAAA-S6	S6	D6	Oligodendrocytes	Oligodendrocytes
+SYN:CACGTAAAAAAA-S6	S6	D6	OPCs	OPCs
+SYN:GACGTAAAAAAA-S6	S6	D6	OPCs	OPCs
+SYN:TACGTAAAAAAA-S6	S6	D6	OPCs	OPCs
+SYN:ACCGTAAAAAAA-S6	S6	D6	OPCs	OPCs
+SYN:CCCGTAAAAAAA-S6	S6	D6	OPCs	OPCs
+SYN:GCCGTAAAAAAA-S6	S6	D6	OPCs	OPCs
+SYN:TCCGTAAAAAAA-S6	S6	D6	OPCs	OPCs
+SYN:AGCGTAAAAAAA-S6	S6	D6	OPCs	OPCs
+SYN:CGCGTAAAAAAA-S6	S6	D6	OPCs	OPCs
+SYN:GGCGTAAAAAAA-S6	S6	D6	OPCs	OPCs
+SYN:TGCGTAAAAAAA-S6	S6	D6	Inhibitory neurons	In_SST : LHX6-SST
+SYN:ATCGTAAAAAAA-S6	S6	D6	Inhibitory neurons	In_SST : LHX6-SST
+SYN:CTCGTAAAAAAA-S6	S6	D6	Inhibitory neurons	In_SST : LHX6-SST
+SYN:GTCGTAAAAAAA-S6	S6	D6	Inhibitory neurons	In_SST : LHX6-SST
+SYN:TTCGTAAAAAAA-S6	S6	D6	Inhibitory neurons	In_SST : LHX6-SST
+SYN:AAGGTAAAAAAA-S6	S6	D6	Inhibitory neurons	In_SST : LHX6-SST
+SYN:CAGGTAAAAAAA-S6	S6	D6	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:GAGGTAAAAAAA-S6	S6	D6	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:TAGGTAAAAAAA-S6	S6	D6	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:ACGGTAAAAAAA-S6	S6	D6	Inhibitory neurons	In_PVALB : LHX6-PVALB
+SYN:CCGGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:GCGGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:TCGGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:AGGGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:CGGGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:GGGGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:TGGGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:ATGGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:CTGGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:GTGGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:TTGGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:AATGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:CATGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:GATGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:TATGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:ACTGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:CCTGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:GCTGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:TCTGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:AGTGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:CGTGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:GGTGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:TGTGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:ATTGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:CTTGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:GTTGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:TTTGTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:AAATTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:CAATTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons
+SYN:GAATTAAAAAAA-S6	S6	D6	Excitatory neurons	Excitatory neurons

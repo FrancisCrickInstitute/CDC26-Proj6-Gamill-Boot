@@ -1,0 +1,670 @@
+{
+  "GSE303823": {
+    "path": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1/data_prep/GSE303823/GSE303823_prepared.h5ad",
+    "bytes": 1169746206,
+    "mtime_utc": "2026-11-12T13:56:22Z",
+    "prepare_summary_counts_source": "Seurat RNA@counts (raw integer UMIs)",
+    "matrices": {
+      "X": {
+        "encoding": "csr_matrix",
+        "shape": [
+          87470,
+          33089
+        ],
+        "nnz": 226067942,
+        "data_dtype": "float32",
+        "indices_dtype": "int32",
+        "indptr_dtype": "int32",
+        "probe": {
+          "first": {
+            "rows": 2000,
+            "nnz": 4633961,
+            "all_integer": true,
+            "min": 1.0,
+            "max": 1291.0,
+            "mean_nnz_per_row": 2316.9805,
+            "mean_row_sum": 5922.65
+          },
+          "last": {
+            "rows": 2000,
+            "nnz": 7227495,
+            "all_integer": true,
+            "min": 1.0,
+            "max": 4493.0,
+            "mean_nnz_per_row": 3613.7475,
+            "mean_row_sum": 14051.122
+          }
+        }
+      }
+    },
+    "obs": {
+      "index_name": "_index",
+      "n": 87470,
+      "n_unique": 87470,
+      "expected_n": 87470,
+      "n_with_study_prefix": 87470,
+      "first_ids": [
+        "GSE303823:AAACCCAAGGATTTAG-1--ADD_4",
+        "GSE303823:AAACCCAAGTTACTCG-1--ADD_4",
+        "GSE303823:AAACCCACACTGGCGT-1--ADD_4"
+      ],
+      "last_ids": [
+        "GSE303823:TTTGTTGAGTGGTTCT-1--PDD_9",
+        "GSE303823:TTTGTTGTCAAATGAG-1--PDD_9"
+      ],
+      "column_names": [
+        "study",
+        "technology",
+        "chemistry",
+        "batch",
+        "seq_batch",
+        "sample_id",
+        "donor_id",
+        "region",
+        "region_detail",
+        "sort_fraction",
+        "sex",
+        "age",
+        "age_orig",
+        "pmi_h",
+        "apoe",
+        "trem2",
+        "braak_stage",
+        "amyloid",
+        "diagnosis_orig",
+        "diagnosis",
+        "ad_pathology_stage",
+        "ad_status",
+        "rin",
+        "race",
+        "orig_barcode"
+      ],
+      "column_encodings": {
+        "study": "categorical",
+        "technology": "categorical",
+        "chemistry": "categorical",
+        "batch": "categorical",
+        "seq_batch": "categorical",
+        "sample_id": "categorical",
+        "donor_id": "categorical",
+        "region": "categorical",
+        "region_detail": "categorical",
+        "sort_fraction": "categorical",
+        "sex": "categorical",
+        "age": "array:float64",
+        "age_orig": "categorical",
+        "pmi_h": "array:float64",
+        "apoe": "categorical",
+        "trem2": "categorical",
+        "braak_stage": "categorical",
+        "amyloid": "categorical",
+        "diagnosis_orig": "categorical",
+        "diagnosis": "categorical",
+        "ad_pathology_stage": "categorical",
+        "ad_status": "categorical",
+        "rin": "array:float64",
+        "race": "categorical",
+        "orig_barcode": "categorical"
+      },
+      "safe_columns": {
+        "technology": {
+          "10x Chromium 3p v3": 87470
+        },
+        "batch": {
+          "GSE303823_10xv3": 87470
+        },
+        "sort_fraction": {
+          "Unsorted": 87470
+        },
+        "region": {
+          "Frontal/prefrontal cortex": 87470
+        }
+      }
+    },
+    "var": {
+      "n": 33089,
+      "index_name": "_index",
+      "columns": {
+        "<index>": {
+          "encoding": "index",
+          "head": [
+            "ENSG00000243485",
+            "ENSG00000237613",
+            "ENSG00000186092",
+            "ENSG00000238009",
+            "ENSG00000239945"
+          ],
+          "n_unique": 33089,
+          "n_missing": 0,
+          "n_names_duplicated": 0,
+          "n_rows_with_duplicated_name": 0,
+          "n_ensg_like": 33089,
+          "panel_genes_found": 0,
+          "panel_genes_found_case_insensitive": 0,
+          "panel_genes_with_duplicated_name": []
+        },
+        "symbol": {
+          "encoding": "string-array:object",
+          "head": [
+            "MIR1302-2HG",
+            "FAM138A",
+            "OR4F5",
+            "AL627309.1",
+            "AL627309.3"
+          ],
+          "n_unique": 33089,
+          "n_missing": 0,
+          "n_names_duplicated": 0,
+          "n_rows_with_duplicated_name": 0,
+          "n_ensg_like": 0,
+          "panel_genes_found": 4991,
+          "panel_genes_found_case_insensitive": 4991,
+          "panel_genes_with_duplicated_name": []
+        }
+      }
+    }
+  },
+  "GSE243292": {
+    "path": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1/data_prep/GSE243292/GSE243292_prepared.h5ad",
+    "bytes": 628296569,
+    "mtime_utc": "2026-11-12T13:55:53Z",
+    "prepare_summary_counts_source": "X (raw integer UMIs)",
+    "matrices": {
+      "X": {
+        "encoding": "csr_matrix",
+        "shape": [
+          122606,
+          26423
+        ],
+        "nnz": 138925244,
+        "data_dtype": "float32",
+        "indices_dtype": "int32",
+        "indptr_dtype": "int32",
+        "probe": {
+          "first": {
+            "rows": 2000,
+            "nnz": 3104316,
+            "all_integer": true,
+            "min": 1.0,
+            "max": 1841.0,
+            "mean_nnz_per_row": 1552.158,
+            "mean_row_sum": 2810.7535
+          },
+          "last": {
+            "rows": 2000,
+            "nnz": 2395230,
+            "all_integer": true,
+            "min": 1.0,
+            "max": 946.0,
+            "mean_nnz_per_row": 1197.615,
+            "mean_row_sum": 1939.256
+          }
+        }
+      }
+    },
+    "obs": {
+      "index_name": "_index",
+      "n": 122606,
+      "n_unique": 122606,
+      "expected_n": 122606,
+      "n_with_study_prefix": 122606,
+      "first_ids": [
+        "GSE243292:AAACCTGAGAGCTTCT-1-I2",
+        "GSE243292:AAACCTGAGGCAGGTT-1-I2",
+        "GSE243292:AAACCTGAGGTCGGAT-1-I2"
+      ],
+      "last_ids": [
+        "GSE243292:TTTGTCATCGGAAACG-1-C3",
+        "GSE243292:TTTGTCATCGTCTGAA-1-C3"
+      ],
+      "column_names": [
+        "study",
+        "technology",
+        "chemistry",
+        "batch",
+        "seq_batch",
+        "sample_id",
+        "donor_id",
+        "region",
+        "region_detail",
+        "sort_fraction",
+        "sex",
+        "age",
+        "age_orig",
+        "pmi_h",
+        "apoe",
+        "trem2",
+        "braak_stage",
+        "amyloid",
+        "diagnosis_orig",
+        "diagnosis",
+        "ad_pathology_stage",
+        "ad_status",
+        "rin",
+        "race",
+        "orig_barcode"
+      ],
+      "column_encodings": {
+        "study": "categorical",
+        "technology": "categorical",
+        "chemistry": "categorical",
+        "batch": "categorical",
+        "seq_batch": "categorical",
+        "sample_id": "categorical",
+        "donor_id": "categorical",
+        "region": "categorical",
+        "region_detail": "categorical",
+        "sort_fraction": "categorical",
+        "sex": "categorical",
+        "age": "array:float64",
+        "age_orig": "categorical",
+        "pmi_h": "array:float64",
+        "apoe": "categorical",
+        "trem2": "categorical",
+        "braak_stage": "categorical",
+        "amyloid": "categorical",
+        "diagnosis_orig": "categorical",
+        "diagnosis": "categorical",
+        "ad_pathology_stage": "categorical",
+        "ad_status": "categorical",
+        "rin": "array:float64",
+        "race": "categorical",
+        "orig_barcode": "categorical"
+      },
+      "safe_columns": {
+        "technology": {
+          "10x Chromium 3p (version not stated; Cell Ranger 3.0.2, HiSeq 2500)": 122606
+        },
+        "batch": {
+          "GSE243292_10x": 122606
+        },
+        "sort_fraction": {
+          "Unsorted": 122606
+        },
+        "region": {
+          "Frontal/prefrontal cortex": 122606
+        }
+      }
+    },
+    "var": {
+      "n": 26423,
+      "index_name": "_index",
+      "columns": {
+        "<index>": {
+          "encoding": "index",
+          "head": [
+            "ENSG00000238009",
+            "ENSG00000235146",
+            "ENSG00000237491",
+            "ENSG00000177757",
+            "ENSG00000225880"
+          ],
+          "n_unique": 26423,
+          "n_missing": 0,
+          "n_names_duplicated": 0,
+          "n_rows_with_duplicated_name": 0,
+          "n_ensg_like": 26423,
+          "panel_genes_found": 0,
+          "panel_genes_found_case_insensitive": 0,
+          "panel_genes_with_duplicated_name": []
+        },
+        "symbol": {
+          "encoding": "string-array:object",
+          "head": [
+            "AL627309.1",
+            "AC114498.1",
+            "AL669831.5",
+            "FAM87B",
+            "LINC00115"
+          ],
+          "n_unique": 26423,
+          "n_missing": 0,
+          "n_names_duplicated": 0,
+          "n_rows_with_duplicated_name": 0,
+          "n_ensg_like": 0,
+          "panel_genes_found": 4698,
+          "panel_genes_found_case_insensitive": 4698,
+          "panel_genes_with_duplicated_name": []
+        }
+      }
+    }
+  },
+  "GSE284141": {
+    "path": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1/data_prep/GSE284141/GSE284141_prepared.h5ad",
+    "bytes": 1381523390,
+    "mtime_utc": "2026-11-12T13:56:41Z",
+    "prepare_summary_counts_source": "Cell Ranger filtered matrix (pre-QC)",
+    "matrices": {
+      "X": {
+        "encoding": "csr_matrix",
+        "shape": [
+          178406,
+          36601
+        ],
+        "nnz": 285496298,
+        "data_dtype": "float32",
+        "indices_dtype": "int32",
+        "indptr_dtype": "int32",
+        "probe": {
+          "first": {
+            "rows": 2000,
+            "nnz": 2937746,
+            "all_integer": true,
+            "min": 1.0,
+            "max": 1248.0,
+            "mean_nnz_per_row": 1468.873,
+            "mean_row_sum": 3283.161
+          },
+          "last": {
+            "rows": 2000,
+            "nnz": 2081276,
+            "all_integer": true,
+            "min": 1.0,
+            "max": 1465.0,
+            "mean_nnz_per_row": 1040.638,
+            "mean_row_sum": 2438.438
+          }
+        }
+      }
+    },
+    "obs": {
+      "index_name": "_index",
+      "n": 178406,
+      "n_unique": 178406,
+      "expected_n": 178406,
+      "n_with_study_prefix": 178406,
+      "first_ids": [
+        "GSE284141:AAACCCAAGCATTTCG-1",
+        "GSE284141:AAACCCAAGTATGGCG-1",
+        "GSE284141:AAACCCACAACGATTC-1"
+      ],
+      "last_ids": [
+        "GSE284141:TTTGTTGCAATCCTAG-16",
+        "GSE284141:TTTGTTGGTATCGTTG-16"
+      ],
+      "column_names": [
+        "study",
+        "technology",
+        "chemistry",
+        "batch",
+        "seq_batch",
+        "sample_id",
+        "donor_id",
+        "region",
+        "region_detail",
+        "sort_fraction",
+        "sex",
+        "age",
+        "age_orig",
+        "pmi_h",
+        "apoe",
+        "trem2",
+        "braak_stage",
+        "amyloid",
+        "diagnosis_orig",
+        "diagnosis",
+        "ad_pathology_stage",
+        "ad_status",
+        "rin",
+        "race",
+        "orig_barcode"
+      ],
+      "column_encodings": {
+        "study": "categorical",
+        "technology": "categorical",
+        "chemistry": "categorical",
+        "batch": "categorical",
+        "seq_batch": "categorical",
+        "sample_id": "categorical",
+        "donor_id": "categorical",
+        "region": "categorical",
+        "region_detail": "categorical",
+        "sort_fraction": "categorical",
+        "sex": "categorical",
+        "age": "array:float64",
+        "age_orig": "categorical",
+        "pmi_h": "array:float64",
+        "apoe": "categorical",
+        "trem2": "categorical",
+        "braak_stage": "categorical",
+        "amyloid": "categorical",
+        "diagnosis_orig": "categorical",
+        "diagnosis": "categorical",
+        "ad_pathology_stage": "categorical",
+        "ad_status": "categorical",
+        "rin": "array:float64",
+        "race": "categorical",
+        "orig_barcode": "categorical"
+      },
+      "safe_columns": {
+        "technology": {
+          "10x Chromium 3p v3": 178406
+        },
+        "batch": {
+          "GSE284141_Batch2": 89821,
+          "GSE284141_Batch1": 88585
+        },
+        "sort_fraction": {
+          "Unsorted": 178406
+        },
+        "region": {
+          "Frontal/prefrontal cortex": 178406
+        }
+      }
+    },
+    "var": {
+      "n": 36601,
+      "index_name": "_index",
+      "columns": {
+        "<index>": {
+          "encoding": "index",
+          "head": [
+            "ENSG00000243485",
+            "ENSG00000237613",
+            "ENSG00000186092",
+            "ENSG00000238009",
+            "ENSG00000239945"
+          ],
+          "n_unique": 36601,
+          "n_missing": 0,
+          "n_names_duplicated": 0,
+          "n_rows_with_duplicated_name": 0,
+          "n_ensg_like": 36601,
+          "panel_genes_found": 0,
+          "panel_genes_found_case_insensitive": 0,
+          "panel_genes_with_duplicated_name": []
+        },
+        "symbol": {
+          "encoding": "categorical",
+          "head": [
+            "MIR1302-2HG",
+            "FAM138A",
+            "OR4F5",
+            "AL627309.1",
+            "AL627309.3"
+          ],
+          "n_unique": 36591,
+          "n_missing": 0,
+          "n_names_duplicated": 10,
+          "n_rows_with_duplicated_name": 20,
+          "n_ensg_like": 0,
+          "panel_genes_found": 4976,
+          "panel_genes_found_case_insensitive": 4976,
+          "panel_genes_with_duplicated_name": []
+        }
+      }
+    }
+  },
+  "GSE263468": {
+    "path": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1/data_prep/GSE263468/GSE263468_prepared.h5ad",
+    "bytes": 4333493425,
+    "mtime_utc": "2026-11-12T13:56:50Z",
+    "prepare_summary_counts_source": "layers[counts]",
+    "matrices": {
+      "X": {
+        "encoding": "csr_matrix",
+        "shape": [
+          424528,
+          61541
+        ],
+        "nnz": 866586242,
+        "data_dtype": "float32",
+        "indices_dtype": "int32",
+        "indptr_dtype": "int32",
+        "probe": {
+          "first": {
+            "rows": 2000,
+            "nnz": 4831412,
+            "all_integer": true,
+            "min": 1.0,
+            "max": 769.0,
+            "mean_nnz_per_row": 2415.706,
+            "mean_row_sum": 6107.524
+          },
+          "last": {
+            "rows": 2000,
+            "nnz": 2168280,
+            "all_integer": true,
+            "min": 1.0,
+            "max": 470.0,
+            "mean_nnz_per_row": 1084.14,
+            "mean_row_sum": 1844.363
+          }
+        }
+      }
+    },
+    "obs": {
+      "index_name": "_index",
+      "n": 424528,
+      "n_unique": 424528,
+      "expected_n": 424528,
+      "n_with_study_prefix": 424528,
+      "first_ids": [
+        "GSE263468:AGTACCATCCATCTGC-C0060",
+        "GSE263468:ACATCAGTCTTTAGTC-C0018",
+        "GSE263468:CCAATCCAGAATAGGG-C0018"
+      ],
+      "last_ids": [
+        "GSE263468:CATCGTCCATCTCCCA-C0105",
+        "GSE263468:CCATGCGGAATT-D0082"
+      ],
+      "column_names": [
+        "study",
+        "technology",
+        "chemistry",
+        "batch",
+        "seq_batch",
+        "sample_id",
+        "donor_id",
+        "region",
+        "region_detail",
+        "sort_fraction",
+        "sex",
+        "age",
+        "age_orig",
+        "pmi_h",
+        "apoe",
+        "trem2",
+        "braak_stage",
+        "amyloid",
+        "diagnosis_orig",
+        "diagnosis",
+        "ad_pathology_stage",
+        "ad_status",
+        "rin",
+        "race",
+        "orig_barcode"
+      ],
+      "column_encodings": {
+        "study": "categorical",
+        "technology": "categorical",
+        "chemistry": "categorical",
+        "batch": "categorical",
+        "seq_batch": "categorical",
+        "sample_id": "categorical",
+        "donor_id": "categorical",
+        "region": "categorical",
+        "region_detail": "categorical",
+        "sort_fraction": "categorical",
+        "sex": "categorical",
+        "age": "array:float64",
+        "age_orig": "categorical",
+        "pmi_h": "array:float64",
+        "apoe": "categorical",
+        "trem2": "categorical",
+        "braak_stage": "categorical",
+        "amyloid": "categorical",
+        "diagnosis_orig": "categorical",
+        "diagnosis": "categorical",
+        "ad_pathology_stage": "categorical",
+        "ad_status": "categorical",
+        "rin": "array:float64",
+        "race": "categorical",
+        "orig_barcode": "categorical"
+      },
+      "safe_columns": {
+        "technology": {
+          "10x Chromium 3p v3": 230350,
+          "Drop-seq (modified)": 132305,
+          "10x Chromium 3p v2": 61873
+        },
+        "batch": {
+          "GSE263468_10xv3": 230350,
+          "GSE263468_dropseq": 132305,
+          "GSE263468_10xv2": 61873
+        },
+        "sort_fraction": {
+          "NeuN+": 259454,
+          "All nuclei": 165074
+        },
+        "region": {
+          "Frontal/prefrontal cortex": 288030,
+          "Precuneus": 72088,
+          "Primary visual cortex": 64410
+        }
+      }
+    },
+    "var": {
+      "n": 61541,
+      "index_name": "_index",
+      "columns": {
+        "<index>": {
+          "encoding": "index",
+          "head": [
+            "ENSG00000186827",
+            "ENSG00000186891",
+            "ENSG00000160072",
+            "ENSG00000260179",
+            "ENSG00000234396"
+          ],
+          "n_unique": 61541,
+          "n_missing": 0,
+          "n_names_duplicated": 0,
+          "n_rows_with_duplicated_name": 0,
+          "n_ensg_like": 61541,
+          "panel_genes_found": 0,
+          "panel_genes_found_case_insensitive": 0,
+          "panel_genes_with_duplicated_name": []
+        },
+        "symbol": {
+          "encoding": "categorical",
+          "head": [
+            "TNFRSF4",
+            "TNFRSF18",
+            "ATAD3B",
+            "nan",
+            "nan"
+          ],
+          "n_unique": 40840,
+          "n_missing": 0,
+          "n_names_duplicated": 1,
+          "n_rows_with_duplicated_name": 20702,
+          "n_ensg_like": 0,
+          "panel_genes_found": 4911,
+          "panel_genes_found_case_insensitive": 4911,
+          "panel_genes_with_duplicated_name": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# SYNTHETIC curations for label strings that had no reviewed mapping (celltype-ontology-mapper curation format)
+subject_id	subject_label	object_id	predicate_id	confidence	justification
+SYN:author-author-subtype-in-sst-lhx6-sst	In_SST : LHX6-SST	CL:4023017	skos:broadMatch	0.90	synthetic demo curation: SST marker names the sst subclass; the cluster is finer
+SYN:ours-our-class-exc	Exc	CL:0000679	skos:closeMatch	0.90	synthetic demo curation: excitatory class of the annotator is glutamatergic
+SYN:ours-our-class-inh	Inh	CL:0011005	skos:closeMatch	0.90	synthetic demo curation: inhibitory class of the annotator is GABAergic
