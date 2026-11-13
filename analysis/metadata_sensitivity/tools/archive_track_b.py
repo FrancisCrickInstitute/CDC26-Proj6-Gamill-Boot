@@ -78,8 +78,9 @@ def main() -> int:
         for part in data.get("content", []):
             if part.get("type") != "tool" or part.get("name") != "subagent":
                 continue
-            args = part.get("state", {}).get("input", {})
-            if not args.get("prompt"):
+            # While a call is still streaming, its input can be a partial JSON string; skip it until complete.
+            args = (part.get("state") or {}).get("input") or {}
+            if not isinstance(args, dict) or not args.get("prompt"):
                 continue
             n_briefs += 1
             head = [

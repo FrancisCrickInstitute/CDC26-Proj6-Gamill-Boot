@@ -275,7 +275,7 @@ def status_text(c, cv) -> tuple[str, str]:
     return "", ""
 
 
-def fig_ranking(c, covs, donors, dt=None, dlabel=""):
+def fig_ranking(c, covs, donors, dt=None, dlabel="", dsrc_fig=None):
     x = c[c["covariate"].isin(covs)]
     fig, axes = plt.subplots(1, 2, figsize=(S.TEXT_WIDTH_IN, 4.6), sharey=True,
                              gridspec_kw={"width_ratios": [1, 1.15], "wspace": 0.06})
@@ -296,39 +296,52 @@ def fig_ranking(c, covs, donors, dt=None, dlabel=""):
             for a in axes:
                 a.axhspan(i - 0.5, i + 0.5, color="#F6F6F6", zorder=0, linewidth=0)
     ax = axes[1]
-    p = x[x["permutation"].notna()]
-    for r in p.itertuples():
-        y = ys[r.covariate] + OFFSET[r.object]
-        ax.hlines(y, r.r2_null_mean * 100, r.r2_null_q95 * 100, color=S.NULL_COLOUR, linewidth=2.4, zorder=1)
-        if dt is not None:
-            m = dt[(dt["object"] == r.object) & (dt["covariate"] == r.covariate)]
-            pd_ = m["p"].iloc[0] if len(m) else np.nan
-            if np.isfinite(pd_):
-                ring = pd_ < ALPHA
-                obj_marker(ax, r.r2_within_unit * 100, y, r.object, ring=ring, ring2=(not ring) and r.p_r2 < ALPHA)
-            else:
-                obj_marker(ax, r.r2_within_unit * 100, y, r.object, ring=r.p_r2 < ALPHA)
-        else:
+    done = set()
+    if dt is not None:
+        # corrected test: B1 v2's design-fixed table (observed R² inside the design cells, null mean, p, q)
+        for r in dt[dt["covariate"].isin(covs)].itertuples():
+            if not (np.isfinite(r.r2) and np.isfinite(r.null_mean)):
+                continue
+            y = ys[r.covariate] + OFFSET[r.object]
+            ax.hlines(y, min(r.null_mean, r.r2) * 100, max(r.null_mean, r.r2) * 100, color="#999999",
+                      linewidth=0.6, zorder=1)
+            ax.scatter(r.null_mean * 100, y, marker="|", s=22, color="#777777", linewidth=1.0, zorder=2)
+            sig_p = np.isfinite(r.p) and r.p <= ALPHA
+            sig_q = sig_p and np.isfinite(r.q) and r.q < ALPHA
+            obj_marker(ax, r.r2 * 100, y, r.object, ring=sig_q, ring2=sig_p and not sig_q)
+            done.add(r.covariate)
+    else:
+        p = x[x["permutation"].notna()]
+        for r in p.itertuples():
+            y = ys[r.covariate] + OFFSET[r.object]
+            ax.hlines(y, r.r2_null_mean * 100, r.r2_null_q95 * 100, color=S.NULL_COLOUR, linewidth=2.4, zorder=1)
             obj_marker(ax, r.r2_within_unit * 100, y, r.object, ring=r.p_r2 < ALPHA)
+            done.add(r.covariate)
     ax.set_xscale("log")
     lo, hi = 0.005, 30
     ax.set_xlim(lo, hi)
     for cv in covs:
         txt, side = status_text(c, cv)
+        if not txt and cv not in done:
+            txt, side = "not retested with the design fixed", "left"
         if txt:
             ax.text(hi * 0.9 if side == "right" else lo * 1.15, ys[cv], txt, ha=side, va="center", fontsize=5.5,
                     color="#555555", style="italic")
-    ax.set_xlabel("% inside study or donor (log scale)")
-    ax.set_title("b  Against the restricted permutation null", fontsize=7.2)
+    ax.set_xlabel("% inside the design cells (log scale)" if dt is not None else "% inside study or donor (log scale)")
+    ax.set_title("b  Against the design-fixed null" if dt is not None else "b  Against the restricted permutation null",
+                 fontsize=7.2)
     ax.grid(axis="x", color="#EEEEEE", linewidth=0.5)
     handles = object_handles()
-    handles += [Line2D([], [], color=S.NULL_COLOUR, linewidth=2.4, label="null: mean to 95th percentile"),
-                Line2D([], [], marker="o", linestyle="", markersize=7, markerfacecolor="none",
-                       markeredgecolor="black", markeredgewidth=0.6,
-                       label="ringed: p < 0.05, design held fixed" if dt is not None else "ringed: p < 0.05")]
     if dt is not None:
-        handles.append(Line2D([], [], marker="o", linestyle="", markersize=7, markerfacecolor="none",
-                              markeredgecolor="#999999", markeredgewidth=0.7, label="grey: p < 0.05 under B1's null only"))
+        handles += [Line2D([], [], marker="|", color="#777777", linestyle="", markersize=6, label="null mean"),
+                    Line2D([], [], marker="o", linestyle="", markersize=7, markerfacecolor="none",
+                           markeredgecolor="black", markeredgewidth=0.6, label="ringed: p ≤ 0.05 and q < 0.05"),
+                    Line2D([], [], marker="o", linestyle="", markersize=7, markerfacecolor="none",
+                           markeredgecolor="#999999", markeredgewidth=0.7, label="grey: p ≤ 0.05, q ≥ 0.05")]
+    else:
+        handles += [Line2D([], [], color=S.NULL_COLOUR, linewidth=2.4, label="null: mean to 95th percentile"),
+                    Line2D([], [], marker="o", linestyle="", markersize=7, markerfacecolor="none",
+                           markeredgecolor="black", markeredgewidth=0.6, label="ringed: p < 0.05")]
     fig.legend(handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.075), fontsize=6.2)
     stem = S.save(fig, figures_dir() / file_stem("fig", "structure-ranking"))
     dtxt = ", ".join(f"{OBJ_LABEL[o]} {donors[o]}" for o in OBJECTS)
@@ -339,22 +352,23 @@ def fig_ranking(c, covs, donors, dt=None, dlabel=""):
               "ClawBio). Rows in B1's order (mean over the five objects). (b) The test: the variance the covariate "
               "explains inside study (donor-level covariates; batch: libraries within study) or inside donor "
               "(chemistry, region and sort in ALL, which vary between a GSE263468 donor's libraries), against 999 "
-              "restricted permutations (donors shuffled within study, libraries within donor). Grey bar: B1's null, "
-              "mean to 95th percentile. "
-              + ("Black ring: one-sided p < 0.05 with the design held fixed (strata study × batch × chemistry × "
-                 "region × sort, donors permuted within study × batch; chemistry, region and sort each with the other "
-                 f"two held fixed), from {dlabel}; dashed grey ring: p < 0.05 under B1's original null only. "
-                 "Within-study batch and detailed region were not retested with the design held fixed; their rings "
-                 "use B1's null. "
-                 if dt is not None else "Ringed: one-sided p < 0.05. ")
-              + "The smallest p 999 permutations give is 0.001. Italic: covariates with no valid null ('exc: not "
-              "separable': constant within every study of the excGSE263468 pool, tested in ALL only). Open markers: "
-              f"excGSE263468 pool; filled: ALL. Donors per object: {dtxt}. Point estimates, cell-weighted; no "
-              "interval on them (B1 did not resample donors); the tests treat donors (libraries) as the units. "
-              "Source: B1 `covariate_ranking.tsv`, `covariate_ranking_wide.tsv`"
-              + (f"; design-fixed p from {dlabel}." if dt is not None else "."),
+              "restricted permutations"
+              + (": B1 version 2's design-fixed test, from " + dlabel + ". The covariate's variance is computed "
+                 "inside study × batch × chemistry × region × sort cells; donors are permuted within study × batch; "
+                 "chemistry, region and sort are each tested with the other two held fixed. Tick: null mean. Black "
+                 "ring: p ≤ 0.05 and BH q < 0.05 within object (the summary's criterion); dashed grey ring: p ≤ 0.05 "
+                 "but q ≥ 0.05. Within-study batch and detailed region were not retested. B1's version-1 null, which "
+                 "ignored the design, is not shown; its p-values are in Table 3.1. The review ran ClawBio with 199 "
+                 "permutations (smallest p 0.005), the others with 999 (smallest p 0.001). "
+                 if dt is not None else " (donors shuffled within study, libraries within donor). Grey bar: null "
+                 "mean to 95th percentile; ringed: p < 0.05. ")
+              + "Italic: covariates with no valid null ('exc: not separable': constant within every study of the "
+              "excGSE263468 pool, tested in ALL only). Open markers: excGSE263468 pool; filled: ALL. Donors per "
+              f"object: {dtxt}. Point estimates, cell-weighted; no interval (no donor resampling). Drawn here from "
+              "the tables; B1's own figure still shows the version-1 null. Source: B1 `covariate_ranking.tsv` "
+              "(panel a)" + (f" and `{Path(dsrc_fig).name}` (panel b)." if dt is not None else "."),
               [P["covariate_ranking"], P["covariate_ranking_wide"], P["donor_flags"]]
-              + ([RP["rv_perm_all_objects"]] if dt is not None and RP["rv_perm_all_objects"].exists() else []))
+              + ([dsrc_fig] if dt is not None and dsrc_fig else []))
 
 
 def fig_mixing(c, covs, donors, nb=None, nb_src=None):
@@ -1594,7 +1608,7 @@ def main():
     for o in OBJECTS:
         V[f"donors_{o}"] = str(donors[o])
     dt, dlabel, dsrc = design_tests()
-    fig_ranking(c, covs, donors, dt, dlabel)
+    fig_ranking(c, covs, donors, dt, dlabel, dsrc)
     nb, nb_src = design_neighbours()
     fig_mixing(c, covs, donors, nb, nb_src)
     fig_dominance(d)
