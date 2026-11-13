@@ -11,7 +11,7 @@ All compute happens on NEMO. Use the **nemo** skill (nemo-guardrails plugin) for
 
 ## Hard rules
 
-- **Never read or write `/nemo/project/proj-datachallenge/2026/proj3-hare/META_DATA.xlsx` without first asking the user and getting a yes.** This is an organisation rule. It applies to listing its contents, opening it in pandas, copying it, everything. If you think you need it, say why and ask.
+- **Never read or write `/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/META_DATA.xlsx` without first asking the user and getting a yes.** This is an organisation rule. It applies to listing its contents, opening it in pandas, copying it, everything. If you think you need it, say why and ask.
 - Never invent a cluster path. Ask the user where the paper's data lives on NEMO, or find it with a bounded `ls`/`find -maxdepth`.
 - No heavy compute on the login node. DE runs go through `sbatch`.
 - Write only into an analysis dir agreed with the user and registered via the nemo skill.
