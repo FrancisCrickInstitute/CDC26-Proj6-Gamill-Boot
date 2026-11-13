@@ -221,7 +221,7 @@ def check_plotdata() -> dict:
 
 
 def check_s6(p6: Path, tdir: Path, res: dict):
-    """Section 6 (B2): plotted values against B2's verdicts_<pool>.tsv (r_A, r_B, int_nsig, int_pi1_ref) and
+    """Section 6 (B2): plotted values against B2's verdicts_<pool>.tsv (r_AB, int_nsig, int_pi1_ref) and
     full_de_<pool>.tsv (n_sig); row and column labels against the class and flag they belong to."""
     import math
     from rcommon import read_tsv
@@ -271,15 +271,9 @@ def check_s6(p6: Path, tdir: Path, res: dict):
             if r.figure == "de-replication":
                 if r.x_label and r.x_label != short(cls):
                     res["mismatches"].append(f"{tag}: panel labelled '{r.x_label}'")
-                lev = str(r.level)
-                contrast = str(s["contrast"])
-                levels = [x.strip() for x in contrast.split(" vs ")] if " vs " in contrast else []
-                if levels and lev == levels[0]:
-                    want = s["r_A"]
-                elif len(levels) > 1 and lev == levels[1]:
-                    want = s["r_B"]
-                else:  # a study left out: the one half that is fitted
-                    want = s["r_A"] if same(r.value, s["r_A"]) else s["r_B"]
+                if r.axis_label != flag_label(r.flag):
+                    res["mismatches"].append(f"{tag}: row labelled '{r.axis_label}'")
+                want = s[r.quantity]
             elif r.figure == "de-interaction":
                 want = s[r.quantity]
             else:

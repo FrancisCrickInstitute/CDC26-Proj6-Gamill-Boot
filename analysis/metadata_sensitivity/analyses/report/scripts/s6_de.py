@@ -117,7 +117,8 @@ POOL_OFFSET = {"exc": -0.18, "all": 0.18}
 VCOLS = ["pool", "class", "flag", "contrast", "AD_A", "C_A", "AD_B", "C_B", "int_method", "r_full_A", "null_med_A",
          "p_size_A", "p_study_A", "r_full_B", "null_med_B", "p_size_B", "p_study_B", "r_AB", "r_AB_null_q05", "p_r_AB",
          "int_nsig", "int_null_q95", "int_p", "int_pi1_ref", "int_p_pi1", "n_perm", "int_null_mean",
-         "int_null_p_ge1", "sam_fdr", "null_false_matters", "crit_a", "crit_b", "verdict", "paired_donors", "reason",
+         "int_null_p_ge1", "sam_fdr", "int_null_median", "sam_fdr_median", "null_false_matters", "crit_a", "crit_b",
+         "verdict", "paired_donors", "reason",
          "study_share_of_counts", "null_q05_A", "other_studies_nsig", "int_null", "note"]
 
 PLOT: list[dict] = []
@@ -218,10 +219,26 @@ def rng_int(values) -> str:
     return str(lo) if lo == hi else f"{lo}–{hi}"
 
 
+def at_chance(r) -> bool:
+    """B2 marks a 'matters' call as chance level in its note (review follow-up)."""
+    return str(r["note"]).lower().startswith("chance level")
+
+
+def poisson_sf(n: int, mu: float) -> float:
+    """P(N >= n) for N ~ Poisson(mu)."""
+    if n <= 0:
+        return 1.0
+    term, cdf = np.exp(-mu), 0.0
+    for k in range(n):
+        cdf += term
+        term *= mu / (k + 1)
+    return max(0.0, 1.0 - cdf)
+
+
 def pct_range(values) -> str:
     v = [abs(float(x)) * 100 for x in values if fin(x)]
     lo, hi = int(round(min(v))), int(round(max(v)))
-    return f"{lo}%" if lo == hi else f"{lo}–{hi}%"
+    return f"{lo}" if lo == hi else f"{lo}–{hi}"
 
 
 def paired(x):
@@ -310,8 +327,7 @@ def b2_prose():
     out["agree"] = find(rep, r"I agree with all (\w+) findings")
     out["not_done"] = find(rep, r"\*\*Not done\*\*[^:]*:\s*(.+?)\.\s")
     out["power"] = find(rep, r"no large modification detectable with ([^*]+?) donors per cell")
-    out["pvm_genes"] = find(rep, r"\*\*Perivascular macrophages of GSE327289:\*\*\s*\d+ genes\.\s*(.+?) are down in AD; "
-                                 r"(\w+) is up")
+
     out["has_6b"] = "## 6b" in met
     return out
 
@@ -326,6 +342,14 @@ def review_state():
     R["addendum"] = add.group(0).lstrip("# ").strip() if add else ""
     R["follow_up"] = bool(list(FOLLOW_UP.glob("*check-b2-version-2*"))) if FOLLOW_UP.exists() else False
     R["opp"] = find(text, r"For (\d+) of the (\d+) exc interaction genes, the AD effect in GSE327289 has the opposite")
+    fu = text[text.find("## Addendum"):] if "## Addendum" in text else ""
+    R["fu_verdict"] = find(fu, r"### Verdict on version 2\s*\n\s*\*\*(\w+)\.\*\*") if fu else None
+    R["fu_no_change"] = bool(re.search(r"No verdict changes", fu))
+    R["pvm_fdr"] = find(fu, r"All 6 genes have FDR (0\.\d+)–(0\.\d+)") if fu else None
+    R["pvm_adjusted"] = bool(re.search(r"Adjusted for the score, none of the 6 stays at FDR < 0\.05", fu))
+    R["pvm_lyve1"] = bool(re.search(r"keep LYVE1 alone", fu))
+    R["opc_all"] = find(fu, r"In ALL, (\d+) of the (\d+) single-library drops give 0 genes") if fu else None
+    R["shared_donors"] = bool(re.search(r"The two pools are not independent", fu))
     chem = REVIEW_CHECKS / "out_r3b_chem_indep.txt"
     if chem.exists():
         rs = [float(x) for x in re.findall(r"FDR<0\.05 genes ([\d.]+)", chem.read_text())]
@@ -440,13 +464,17 @@ def check(v, V):
 
 def chance(v, pool):
     """Expected false 'matters' verdicts if no flag mattered (B2 methods 6b): two-level rows, the sum of each row's
-    own chance (null_false_matters); study rows, 0.05 per decided row."""
+    own chance (null_false_matters); study rows, the same where B2 gives it (review follow-up), else 0.05 per decided
+    row, an upper bound."""
     x = v[(v["pool"] == pool) & v["verdict_r"].isin(DECIDED)]
     two = x[x["flag"] != "study"]
     st = x[x["flag"] == "study"]
+    own = len(st) and st["null_false_matters"].notna().all()  # B2's own per-row chance (review follow-up)
     return {"exp_two": float(two["null_false_matters"].fillna(0).sum()), "n_two": len(two),
             "obs_two": int((two["verdict_r"] == "matters").sum()),
-            "exp_study": ALPHA * len(st), "n_study": len(st), "obs_study": int((st["verdict_r"] == "matters").sum())}
+            "exp_study": float(st["null_false_matters"].sum()) if own else ALPHA * len(st),
+            "exp_study_bound": ALPHA * len(st), "study_own": bool(own),
+            "n_study": len(st), "obs_study": int((st["verdict_r"] == "matters").sum())}
 
 
 # ------------------------------------------------------------------------------------------------ table 6.1
@@ -484,7 +512,12 @@ def verdict_cell(g, n_pending=0):
         if not len(x):
             continue
         if cat == "matters":
-            parts.append(f"matters for {words_list([short(c) for c in x['class']])}")
+            ch_ = x.apply(at_chance, axis=1)
+            if ch_.any():
+                parts.append(f"matters‡ for {words_list([short(c) for c in x[ch_]['class']])} (chance level, carried by "
+                             f"one control library)")
+            if (~ch_).any():
+                parts.append(f"matters for {words_list([short(c) for c in x[~ch_]['class']])}")
             continue
         why = ""
         if cat in ("not separable", "not assessable"):
@@ -511,12 +544,19 @@ def null_text(r):
     if r["flag"] == "study" and not r["pseudo"]:
         return f"{genes(r['int_nsig'])}; no pseudo-study null"
     kind = "post hoc pseudo-study null" if r["flag"] == "study" else "relabelling null"
-    s = (f"{genes(r['int_nsig'])}; {kind} mean {qfmt(r['int_null_mean'])}, 95th pct {qfmt(r['int_null_q95'])}"
+    med = f", median {qfmt(r['int_null_median'])}" if fin(r["int_null_median"]) else ""
+    s = (f"{genes(r['int_nsig'])}; {kind} mean {qfmt(r['int_null_mean'])}{med}, 95th pct {qfmt(r['int_null_q95'])}"
          + (f", ≥ 1 gene in {int(round(r['int_null_p_ge1'] * 100))}% of draws" if fin(r['int_null_p_ge1']) else "")
          + f", P {f_p(r['int_p'])}")
     if fin(r["sam_fdr"]):
-        s += f"; SAM FDR {f_num(r['sam_fdr'])}"
+        s += f"; {sam_text(r)}"
     return s
+
+
+def sam_text(r):
+    """The SAM-style FDR, a warning used in no verdict: capped at 1, with the median-based value beside it."""
+    v = f"1 (capped)" if r["sam_fdr"] >= 1 else f_num(r["sam_fdr"])
+    return f"SAM FDR {v}" + (f", by the null median {qfmt(r['sam_fdr_median'])}" if fin(r["sam_fdr_median"]) else "")
 
 
 def crit_b_text(r, name=True):
@@ -559,8 +599,10 @@ def rule_note():
             f"it) the row is not assessable. Not assessable: fewer than {MIN_DONORS} AD or {MIN_DONORS} control "
             f"donors in a half (ALL's library flags: also among donors with both levels). Not separable: the "
             f"interaction cannot be estimated within studies, or (ALL chemistry and region) a technical confound "
-            f"inside GSE263468 donors. Interaction counts carry their null's mean and 95th percentile and a SAM-style "
-            f"FDR (null mean ÷ observed), because limma's nominal interaction FDR is optimistic here. How well each "
+            f"inside GSE263468 donors. Interaction counts carry their null's mean, median and 95th percentile, "
+            f"because limma's nominal interaction FDR is optimistic here, and a SAM-style FDR (null mean ÷ observed, "
+            f"capped at 1, with the null median's version beside it): a warning, used in no verdict, biased low and "
+            f"swayed by single draws (review follow-up). How well each "
             f"half reproduces the full data is description only (appendix), as it mostly measures how much of the "
             f"data the half holds. P values from 100 draws (smallest 0.0099); no correction across verdicts. Units: "
             f"donors (GSE138852: pooled libraries) with at least 10 nuclei of the class; GSE327289 restricted to its "
@@ -599,9 +641,12 @@ def headline_table(v, pools, states):
     ch = {p: chance(v, p) for p in pools}
     notes = (rule_note()
              + "Expected false 'matters' verdicts if no flag mattered: "
-             + "; ".join(f"{POOL_LONG[p]} {f_num(ch[p]['exp_two'], 2)} two-level and {f_num(ch[p]['exp_study'], 2)} "
+             + "; ".join(f"{POOL_LONG[p]} {f_num(ch[p]['exp_two'], 1)} two-level and {f_num(ch[p]['exp_study'], 1)} "
                          f"study (observed {ch[p]['obs_two']} and {ch[p]['obs_study']})" for p in pools)
-             + ". Each entry under (a) and (b) is a cell type meeting that criterion, whatever the verdict. "
+             + " (the pools share donors). "
+             + "".join(f"‡: B2's note: {n}. " for n in dict.fromkeys(
+                 str(x) for x in v.loc[v["verdict_r"] == "matters", "note"] if at_chance({"note": x})))
+             + "Each entry under (a) and (b) is a cell type meeting that criterion, whatever the verdict. "
              + pending_note(pools, states) + " The table file holds every class and flag.")
     table_block("de-headline", t, "Differential expression: verdict for each flag and pool, over the cell types, with "
                 "the cell types meeting either criterion of B2's version 2 rule.",
@@ -636,6 +681,8 @@ def full_table_appendix(v, pools, states):
               if decided and r["flag"] != "study" and fin(r["r_AB"]) else "–")
         vt = r["verdict_r"] + (" (halves disagree only)" if r["one"] == "a" else
                                " (interaction only)" if r["one"] == "b" else "")
+        if r["verdict_r"] == "matters" and at_chance(r):
+            vt += "‡: chance level, carried by one control library; not a finding"
         if r["verdict_r"] in ("not separable", "not assessable") and r["reason"]:
             vt += f": {reason_short(r)}"
         rows.append({"Pool": POOL_LONG[r["pool"]], "Flag": flag_label(r["fid"]), "Class": short(r["class"]),
@@ -756,6 +803,8 @@ def fig_verdicts(v, pools, states):
                                            edgecolor="white", linewidth=0.8, hatch=S.VERDICT_HATCH.get(cat, "")))
                 if r["one"]:
                     ax.text(j, i, r["one"], ha="center", va="center", fontsize=6.5, fontweight="bold")
+                if r["verdict_r"] == "matters" and at_chance(r):
+                    ax.text(j, i, "‡", ha="center", va="center", fontsize=7.5, fontweight="bold")
                 if r["verdict_r"] == "not separable" and str(r["reason"]).startswith("not separable ("):
                     ax.text(j, i, "T", ha="center", va="center", fontsize=6, color="white", fontweight="bold")
                 if r["verdict_r"] == "not assessable" and str(r["reason"]).startswith("no pseudo-study null"):
@@ -781,9 +830,15 @@ def fig_verdicts(v, pools, states):
     if any_pending:
         handles.append(S.verdict_patch("awaiting result"))
     handles.append(Patch(facecolor="white", edgecolor="#BBBBBB", linewidth=0.5, label="not applicable"))
-    fig.legend(handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.55, -0.07), fontsize=6.3)
+    chance_rows = v[(v["verdict_r"] == "matters") & v["note"].map(lambda n: at_chance({"note": n}))]
+    if len(chance_rows):
+        handles.append(Line2D([], [], marker="$‡$", color="black", linestyle="", markersize=6,
+                              label="matters‡: chance level, carried by one control library"))
+    fig.legend(handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.55, -0.08), fontsize=6.3)
     stem = S.save(fig, figures_dir() / file_stem("fig", "de-verdicts"))
     ch = {p: chance(v, p) for p in pools}
+    dag = (f" ‡: B2's note on {words_list(sorted({short(c) + ' without ' + st for c, st in zip(chance_rows['class'], chance_rows['study'])}))}: "
+           f"{chance_rows['note'].iloc[0]}." if len(chance_rows) else "")
     fig_block("de-verdicts", stem,
               "Differential expression verdicts under B2's version 2 rule. One row per flag (and per study left out), "
               "one column per cell type, one panel per pool. Two-level flags: 'matters' needs (a) the two halves "
@@ -797,7 +852,7 @@ def fig_verdicts(v, pools, states):
               "chance if no flag mattered: "
               + "; ".join(f"{POOL_LONG[p]} {ch[p]['obs_two']} two-level against {f_num(ch[p]['exp_two'], 1)}, "
                           f"{ch[p]['obs_study']} study against {f_num(ch[p]['exp_study'], 1)}" for p in pools)
-              + ". Microglia exclude GSE327289; its perivascular macrophages are their own column (excGSE263468 only). "
+              + " (the pools share donors)." + dag + " Microglia exclude GSE327289; its perivascular macrophages are their own column (excGSE263468 only). "
               + pending_note(pools, states).strip() + " Donors per half are in the headline table of this section; "
               "no interval: verdicts. Units: donors (GSE138852: pooled libraries) with at least 10 nuclei of the "
               "class. Source: B2 `verdicts_<pool>.tsv` (custom team's pooled objects and labels).",
@@ -910,8 +965,8 @@ def fig_interaction(v, pools, states, V):
             if has_null:
                 ax.hlines(y, 0, r[q95], color=S.NULL_COLOUR, linewidth=2.0, zorder=1)
                 ax.scatter(r[q95], y, marker="|", s=14, color="#777777", linewidth=0.8, zorder=2)
-                if val == "int_nsig" and fin(r["int_null_mean"]):
-                    ax.scatter(r["int_null_mean"], y, marker="D", s=7, color="#777777", zorder=2)
+                if val == "int_nsig" and fin(r["int_null_median"]):
+                    ax.scatter(r["int_null_median"], y, marker="D", s=7, color="#777777", zorder=2)
             if not fin(r[val]):
                 continue
             hit_ = has_null and fin(r[pcol]) and r[pcol] < ALPHA and (val != "int_nsig" or r[val] >= 1)
@@ -926,8 +981,7 @@ def fig_interaction(v, pools, states, V):
         for i in range(len(rows)):
             ax.axhline(i, color="#F4F4F4", linewidth=0.4, zorder=0)
     axes[0].set_xscale("symlog", linthresh=1)
-    top = np.nanmax(np.r_[x["int_nsig"].to_numpy(float), x["int_null_q95"].to_numpy(float),
-                          x["int_null_mean"].to_numpy(float), 1.0])
+    top = np.nanmax(np.r_[x["int_nsig"].to_numpy(float), x["int_null_q95"].to_numpy(float), 1.0])
     axes[0].set_xlim(-0.3, top * 1.8)
     ticks = [t for t in [0, 1, 3, 10, 30, 100, 300, 1000, 3000, 10000] if t <= top * 1.8] or [0, 1]
     axes[0].set_xticks(ticks, [str(t) for t in ticks])
@@ -940,7 +994,7 @@ def fig_interaction(v, pools, states, V):
     handles += [Line2D([], [], marker="o", color="#555555", linestyle="", markersize=4,
                        label="filled: beyond its null (P < 0.05)"),
                 Line2D([], [], color=S.NULL_COLOUR, linewidth=2.0, label="null: 0 to 95th percentile"),
-                Line2D([], [], marker="D", color="#777777", linestyle="", markersize=3, label="null mean")]
+                Line2D([], [], marker="D", color="#777777", linestyle="", markersize=3, label="null median")]
     fig.legend(handles=handles, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.07 if len(rows) > 20 else -0.16),
                fontsize=6.2)
     stem = S.save(fig, figures_dir() / file_stem("fig", "de-interaction"))
@@ -957,9 +1011,9 @@ def fig_interaction(v, pools, states, V):
               f"both); the null permutes the AD labels. Study against the rest: ~ study + AD + (study = s):AD, against "
               f"100 random pseudo-studies of the study's size drawn from the other studies, a null added after B2's "
               f"first results (post hoc). Left: genes with the interaction at FDR < 0.05 (symmetric log axis), with "
-              f"the null's mean (diamond) and 0 to its 95th percentile (bar); limma's nominal interaction FDR is "
-              f"optimistic here, so a count means something only against its null, and the headline table gives the "
-              f"SAM-style FDR. Right: π1 = 1 − π0 (Storey, λ = 0.5) of the interaction P values over the full data's "
+              f"the null's median (diamond) and 0 to its 95th percentile (bar); the null's mean, swayed by single "
+              f"draws, is in the tables. Limma's nominal interaction FDR is optimistic here, so a count means "
+              f"something only against its null. Right: π1 = 1 − π0 (Storey, λ = 0.5) of the interaction P values over the full data's "
               f"reference genes (no null for study rows). Filled: beyond the null, one-sided P < 0.05 (left: with at "
               f"least one gene). Chemistry and region in ALL are not separable and not shown.{pending_note(pools, states)} "
               f"Source: B2 `verdicts_<pool>.tsv`, `interactions_<pool>.tsv` (custom team's pooled objects and "
@@ -1057,22 +1111,34 @@ def paired_values(V):
 
 
 # ------------------------------------------------------------------------------------------------ text
-def review_box(RV, BP):
+def review_box(RV, BP, v):
     if not RV.get("present"):
         return ""
     ver = BP.get("version")
-    head = (f"**Independent review of B2: {(RV.get('verdict') or 'see the review').lower()}** (`{REVIEW_REL}`). ")
+    head = f"**Independent review of B2** (`{REVIEW_REL}`). First review: {(RV.get('verdict') or 'see the review').lower()}. "
+    if RV.get("fu_verdict"):
+        head += (f"**B2 version {ver[0] if ver else 2}: {RV['fu_verdict'].lower()} (follow-up)**"
+                 + (", with no verdict changes" if RV.get("fu_no_change") else "") + ". ")
     if ver:
-        head += (f"**B2's version {ver[0]} ({ver[2]}, {ver[1]}) addresses it**: B2 agrees with "
-                 f"{('all ' + BP['agree']) if BP.get('agree') else 'the'} findings and applies them (B2 `report.md` "
-                 f"§6, `methods.md` §6b), as this section shows: a new criterion (a), study rows decided against a "
-                 f"post hoc pseudo-study null, interaction counts with their nulls and SAM-style FDRs, chance levels "
-                 f"per pool, GSE327289 out of the microglia class, and chemistry and region in ALL not separable. "
-                 f"Where B2 went further: region in ALL. ")
+        head += (f"B2 agrees with {('all ' + BP['agree']) if BP.get('agree') else 'the'} findings of the first review "
+                 f"and applies them (B2 `report.md` §6, `methods.md` §6b): a new criterion (a), study rows decided "
+                 f"against a post hoc pseudo-study null, interaction counts with their nulls, chance levels per pool, "
+                 f"GSE327289 out of the microglia class, and chemistry and region in ALL not separable (region going "
+                 f"further than the review). ")
         if BP.get("not_done"):
             head += f"Not done: {BP['not_done']}. "
-    if RV.get("addendum"):
-        head += f"The review's addendum ({RV['addendum']}) is in the review file."
+    if RV.get("fu_verdict"):
+        fixes = []
+        if v["sam_fdr_median"].notna().any():
+            fixes.append("the SAM-style FDR is capped at 1 and given with its null median beside the mean")
+        if v[(v["flag"] == "study")]["null_false_matters"].notna().any():
+            fixes.append("chance calls for study rows come from each row's own null")
+        if v["note"].map(lambda x: str(x).lower().startswith("chance level")).any():
+            fixes.append("the 'matters' call on OPC without GSE138852 is marked as chance level")
+        if RV.get("pvm_fdr"):
+            fixes.append("the perivascular macrophages' genes are a borderline signal, not findings")
+        if fixes:
+            head += "The follow-up's corrections, carried here: " + "; ".join(fixes) + "."
     elif RV.get("follow_up"):
         head += "A follow-up check of version 2 by the reviewer is under way."
     return "::: {.caveat}\n" + head.strip() + "\n:::"
@@ -1083,7 +1149,7 @@ def study_sentence(r):
            if fin(r["int_null_p_ge1"]) else "")
     return (f"leaving out {r['study']} gives {genes(r['int_nsig'])} for {plural(r['class'])}, against a post hoc "
             f"pseudo-study null with mean {qfmt(r['int_null_mean'])}, 95th percentile {qfmt(r['int_null_q95'])}{ge1} "
-            f"(P {f_p(r['int_p'])}; SAM FDR {f_num(r['sam_fdr'])}; other studies left out "
+            f"(P {f_p(r['int_p'])}; {sam_text(r)}; other studies left out "
             f"{', '.join(x.split(':')[1] for x in r['other_studies_nsig'].split('; ') if ':' in x)})")
 
 
@@ -1158,8 +1224,9 @@ def pool_paragraph(v, xt, pool, states, V, RV):
                 conf = chs[chs["reason"].str.startswith("not separable (")]
                 s = (f"Chemistry is not separable: a technical confound. Inside GSE263468 donors, the 'other' units "
                      f"are Drop-seq in every AD donor and mostly 10x v2 in the controls"
-                     + (f" (Drop-seq share difference {V['pc_chemistry_ad']} in AD, {V['pc_chemistry_c']} in "
-                        f"controls)" if "pc_chemistry_ad" in V.d else "")
+                     + (f" (the 'other' unit holds {V['pc_chemistry_ad']} percentage points more Drop-seq material "
+                        f"than the 10x v3 unit in AD donors, {V['pc_chemistry_c']} in controls)"
+                        if "pc_chemistry_ad" in V.d else "")
                      + (f"; only {pr[0][0]} AD and {pr[0][1]} control donors enter" if pr else "")
                      + (f", and the depth ratio of the paired units runs {V['pc_chem_depth']}" if "pc_chem_depth" in V.d
                         else "") + ".")
@@ -1177,8 +1244,9 @@ def pool_paragraph(v, xt, pool, states, V, RV):
             if len(rg):
                 s = "Region is not separable either"
                 if "pc_region_c" in V.d:
-                    s += (f": in the paired controls the frontal units hold {V['pc_region_c']} less Drop-seq material "
-                          f"than the other-region units, against {V['pc_region_ad']} in AD donors, so region × AD is "
+                    s += (f": in the paired controls the frontal units hold {V['pc_region_c']} percentage points less "
+                          f"Drop-seq material than the other-region units, against {V['pc_region_ad']} in AD donors, so "
+                          f"region × AD is "
                           f"confounded with chemistry")
                 out.append(s + f" ({count_words(len(rg), 'class', 'classes')}; B2's check after the review).")
         else:
@@ -1197,9 +1265,12 @@ def pool_paragraph(v, xt, pool, states, V, RV):
         if len(m):
             ch = chance(v, pool)
             s += ("; ".join(study_sentence(r) for _, r in m.iterrows())
-                  + f": 'matters' by the rule, but {count_words(len(m), 'such call')} against about "
-                    f"{f_num(ch['exp_study'], 2)} expected by chance over the {ch['n_study']} decided study rows, so "
+                  + f": 'matters' by the rule (‡), but {count_words(len(m), 'such call')} against about "
+                    f"{f_num(ch['exp_study'], 1)} expected by chance over the {ch['n_study']} decided study rows, so "
                     f"chance level, as B2 reports it. ")
+            if pool == "all" and RV.get("opc_all") and (m["class"] == "oligodendrocyte precursor cell").any():
+                s += (f"Here too it rests on single libraries: {RV['opc_all'][0]} of the {RV['opc_all'][1]} "
+                      f"single-library drops give no gene (review follow-up). ")
         else:
             s += "none matters. "
         others = dec[(dec["verdict_r"] == "no detectable effect") & (dec["int_nsig"].fillna(0) >= 1)]
@@ -1227,7 +1298,7 @@ def body(v, xt, full, pools, states, RV, BP, V):
                      + "; ".join(st_txt) + "."
                      + (f" B2's `tables/` are not in a format this section reads, so it shows `{FROZEN}/`."
                         if FROZEN else "") + " Classes still running are shown as awaiting result.\n:::")
-    box = review_box(RV, BP)
+    box = review_box(RV, BP, v)
     if box:
         parts.append(box)
     # how B2 decides
@@ -1240,9 +1311,10 @@ def body(v, xt, full, pools, states, RV, BP, V):
         "left out is decided on its study-by-AD interaction alone, against random pseudo-studies of its size drawn "
         "from the other studies; that null was added after B2's first results, so its P values are post hoc, and "
         "where it cannot be drawn the row is not assessable. Because limma's nominal interaction FDR is optimistic "
-        "here, every interaction count carries its null's mean and 95th percentile and a SAM-style false-discovery "
-        "estimate (null mean ÷ observed), and the number of 'matters' calls expected by chance is given for each "
-        "pool.")
+        "here, every interaction count carries its null's mean, median and 95th percentile, and the number of "
+        "'matters' calls expected by chance is given for each pool. A SAM-style false-discovery estimate (null mean "
+        "÷ observed, capped at 1, with the null median's version beside it) is shown as a warning only; it enters no "
+        "verdict.")
     # the finding
     fl = []
     for p in pools:
@@ -1261,10 +1333,18 @@ def body(v, xt, full, pools, states, RV, BP, V):
               f"{words_list([f'{nword(int(r.n_studies))} studies in {POOL_LONG[r.pool]} ({f_int(r.n_sig)} genes)' for r in mic.itertuples()])}, and "
               f"GSE327289's perivascular macrophages, analysed apart ({int(pv['n_AD'])} AD and {int(pv['n_Control'])} "
               f"control donors), have {genes(pv['n_sig'])} ({f_int(pv['n_up'])} higher and {f_int(pv['n_down'])} "
-              f"lower in AD")
-        if BP.get("pvm_genes"):
-            s += f"; B2: {BP['pvm_genes'][0]} down, {BP['pvm_genes'][1]} up"
-        s += ")."
+              f"lower in AD). That is a small, borderline signal found by limma only")
+        bits = []
+        if RV.get("pvm_fdr"):
+            bits.append(f"all {as_int(pv['n_sig'])} sit at FDR {RV['pvm_fdr'][0]}–{RV['pvm_fdr'][1]}")
+        if fin(pv.get("n_sig_edgeR")):
+            bits.append(f"edgeR finds {'none' if as_int(pv['n_sig_edgeR']) == 0 else f_int(pv['n_sig_edgeR'])}")
+        if RV.get("pvm_adjusted"):
+            bits.append("none survives adjusting for the residual microglia in the class")
+        s += (": " + ", ".join(bits) if bits else "") + " (review follow-up)"
+        if RV.get("pvm_lyve1"):
+            s += "; only LYVE1, higher in AD, holds under the authors' own label and after that adjustment"
+        s += ". It is not read as a finding."
     bigs = [f"in {POOL_LONG[p]}, {V[f'big_{p}']}" for p in pools if V.d.get(f"big_{p}")]
     if bigs:
         s += (" Several findings rest mostly on one study (largest study's share of the class's counts): "
@@ -1281,20 +1361,30 @@ def body(v, xt, full, pools, states, RV, BP, V):
                f"{count_words(len(two_m), 'two-level row')} {'matters' if len(two_m) == 1 else 'matter'}: "
                f"{words_list([f'{flag_label(f)} for {short(c)}' for f, c in zip(two_m['fid'], two_m['class'])])}. ")
             + "Sex, APOE ε4, age, PMI and sort do not detectably change the AD findings where they can be tested. ")
+    chs = {p: chance(v, p) for p in pools}
     if len(st_m):
         grp = {}
         for p, f, c in zip(st_m["pool"], st_m["fid"], st_m["class"]):
             grp.setdefault((f, c), []).append(POOL_LONG[p])
         lead += ("Among studies left out, B2's rule gives one 'matters' call per pool"
-                 if all(int(V[f"obs_study_{p}"]) == 1 for p in pools) else "Among studies left out, B2's rule gives "
-                 + words_list([f"{V[f'obs_study_{p}']} 'matters' in {POOL_LONG[p]}" for p in pools]))
-        lead += (" (" + words_list([f"{short(c)} without {f.split(':', 1)[1]}" + (" in both pools" if len(ps) == len(pools)
-                                                                                  > 1 else f" in {words_list(ps)}")
-                                    for (f, c), ps in grp.items()]) + "), at the rate chance alone gives. ")
-    lead += ("If no flag mattered, each pool's own permutations predict about "
-             + "; ".join(f"{V[f'exp_two_{p}']} two-level and {V[f'exp_study_{p}']} study 'matters' calls in "
-                         f"{POOL_LONG[p]} (observed {V[f'obs_two_{p}']} and {V[f'obs_study_{p}']})" for p in pools)
+                 if all(chs[p]["obs_study"] == 1 for p in pools) else "Among studies left out, B2's rule gives "
+                 + words_list([f"{chs[p]['obs_study']} 'matters' in {POOL_LONG[p]}" for p in pools]))
+        lead += (" (" + words_list([f"{short(c)} without {f.split(':', 1)[1]}‡" + (" in both pools" if len(ps) == len(pools)
+                                                                                   > 1 else f" in {words_list(ps)}")
+                                    for (f, c), ps in grp.items()]) + "), at chance level. ")
+    own = all(chs[p]["study_own"] for p in pools)
+    lead += ("If no flag mattered, each row's own null predicts about "
+             + "; ".join(f"{f_num(chs[p]['exp_two'], 1)} two-level and {f_num(chs[p]['exp_study'], 1)} study 'matters' "
+                         f"calls in {POOL_LONG[p]} (observed {chs[p]['obs_two']} and {chs[p]['obs_study']})" for p in pools)
+             + (" (for study rows, 0.05 per decided row would give at most "
+                + " and ".join(f_num(chs[p]["exp_study_bound"], 2) for p in pools) + ")" if own else "")
              + ". ")
+    if len(pools) > 1 and len(st_m):
+        lead += ("The two pools share donors (ALL holds every excGSE263468 donor), so one call per pool is one "
+                 "observation made twice" + (" (review follow-up)" if RV.get("shared_donors") else "") + ". ")
+    notes_ = list(dict.fromkeys(str(n) for n in st_m["note"] if at_chance({"note": n})))
+    if notes_:
+        lead += f"‡ B2's note on this call: {notes_[0]}. "
     lead += " ".join(
         f"Overall in {POOL_LONG[p]}: {V[f'n_nde_{p}']} tests show no detectable effect, {V[f'n_ns_{p}']} are not "
         f"separable and {V[f'n_na_{p}']} not assessable, of {V[f'n_rows_{p}']}." for p in pools)
@@ -1376,7 +1466,8 @@ def body(v, xt, full, pools, states, RV, BP, V):
         "- The vascular and T-cell findings are mostly GSE327289's, a single sorted study, and the neuronal findings "
         "in ALL mostly GSE263468's; leaving out those studies cannot be assessed by this method.\n"
         "- A flag that is not separable or not assessable is untested, not robust"
-        + (f"; in excGSE263468 only {V['flags_tested_exc']} can be tested anywhere" if V.d.get("flags_tested_exc")
+        + (f"; in excGSE263468, besides leaving out studies, only {V['flags_tested_exc']} can be tested"
+           if V.d.get("flags_tested_exc")
            else "") + ".\n"
         + ("- Interim: classes still running are absent from every count above.\n" if any_partial else ""))
     return "\n\n".join(parts) + "\n"
@@ -1397,12 +1488,14 @@ def write_verdicts(v, pools, states):
             cats = Counter(g["verdict_r"])
             npart = int((g["one"] != "").sum())
             dec = g[g["verdict_r"].isin(DECIDED)]
-            exp = (ALPHA * len(dec)) if flag == "study" else float(dec["null_false_matters"].fillna(0).sum())
+            exp = chance(v, pool)["exp_study"] if flag == "study" else float(dec["null_false_matters"].fillna(0).sum())
             n_m = cats.get("matters", 0)
             n_nde = cats.get("no detectable effect", 0)
             unit = ("leave-out" if len(dec) == 1 else "leave-outs") if flag == "study" else \
                 ("class" if len(dec) == 1 else "classes")
-            if n_m and n_m > exp:
+            m_rows = g[g["verdict_r"] == "matters"]
+            chance_level = bool(n_m) and (poisson_sf(n_m, exp) >= ALPHA or m_rows.apply(at_chance, axis=1).all())
+            if n_m and not chance_level:
                 cat = "matters"
                 m = g[g["verdict_r"] == "matters"]
                 detail = "for " + words_list(sorted({short(c) + (f" without {s}" if s else "")
@@ -1413,10 +1506,11 @@ def write_verdicts(v, pools, states):
                 if n_m:
                     m = g[g["verdict_r"] == "matters"]
                     detail += (f"; {n_m} 'matters' call ({words_list([short(c) + (f' without {s}' if s else '') for c, s in zip(m['class'], m['study'])])}) "
-                               f"at chance level, ~{f_num(exp, 1)} expected")
+                               f"at chance level, ~{f_num(exp, 1)} expected"
+                               + ("; carried by single libraries" if m["note"].str.contains("library").any() else ""))
             else:
-                ns, na = cats.get("not separable", 0), cats.get("not assessable", 0)
-                cat = "not separable" if ns >= na else "not assessable"
+                # not separable wherever it can be assessed: the flag is confounded (with study, or technically)
+                cat = "not separable" if cats.get("not separable", 0) else "not assessable"
                 conf = g[g["reason"].str.startswith("not separable (")]
                 detail = ("technical confound in GSE263468 donors" if len(conf) else "split along study lines") \
                     if cat == "not separable" else f"< {MIN_DONORS} donors of a condition in a half"

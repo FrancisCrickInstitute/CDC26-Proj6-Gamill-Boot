@@ -1,0 +1,9 @@
+analysis	pool	flag	flag_detail	category	detail	partial
+B5	excGSE263468	sex	sex	not assessable	cannot be answered: 1 of 10 reproduced claims splittable (reproduced in 0 of 1 halves; random subsets of that size reproduce it in 12% or fewer)	0
+B5	excGSE263468	apoe4	apoe4	not assessable	cannot be answered: 0 of 10 reproduced claims splittable	0
+B5	excGSE263468	age	age	not assessable	cannot be answered: 0 of 10 reproduced claims splittable	0
+B5	excGSE263468	pmi	pmi	not assessable	cannot be answered: 1 of 10 reproduced claims splittable (reproduced in 0 of 1 halves; random subsets of that size reproduce it in 12% or fewer)	0
+B5	excGSE263468	chemistry	chemistry	not separable	constant within every study	0
+B5	excGSE263468	region	region	not separable	constant within every study	0
+B5	excGSE263468	sort	sort	not separable	constant within every study	0
+B5	excGSE263468	study	study	not assessable	n/a: each claim is tested in its own study	0

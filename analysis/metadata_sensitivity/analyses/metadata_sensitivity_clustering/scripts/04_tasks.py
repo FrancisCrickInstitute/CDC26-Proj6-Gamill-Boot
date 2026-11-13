@@ -53,6 +53,10 @@ def run_task(t):
     out = f"{W}/results/{t['task_id']}"
     if os.path.exists(out + ".json"):
         return t["task_id"], "skipped", 0.0
+    try:  # a forward and a --reverse job may meet: the first to claim a task runs it
+        os.close(os.open(out + ".claim", os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+    except FileExistsError:
+        return t["task_id"], "claimed by another job", 0.0
     t0 = time.time()
     tag = W.rstrip("/").split("/")[-1]
     P = PROTOCOLS[OBJECTS[tag][6]]

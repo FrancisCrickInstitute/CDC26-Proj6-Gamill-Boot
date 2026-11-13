@@ -11,6 +11,10 @@ Changes from version 1 (kept in superseded/v1_interim_1450/scripts/05_summarise.
   - microglia: GSE327289 is taken out of the class (its microglia-class nuclei are perivascular macrophages, review
     finding 1); GSE327289's class is reported separately as "perivascular macrophage (GSE327289)";
   - per row, the chance of a false "matters" is estimated from the permutations themselves.
+Version 2.1 (16:00 UTC, after the reviewer's follow-up): SAM-style FDR capped at 1 with a median-based version beside it
+(both warnings, used by no verdict); the null median of the interaction count; expected false "matters" for study rows
+from the pseudo-study draws themselves (leave-one-draw-out), not 0.05 per row; null_false_matters only on decided rows;
+OPC x leave out GSE138852 annotated (carried by one control library; review follow-up, r5_opc.R).
 Usage: 05_summarise.py --res <folder with the run folders> --pb <folder with pb/<pool>/pb_groups_class13.tsv> --out <analysis folder>
 """
 import argparse
@@ -38,6 +42,8 @@ RUNS = {"exc": {"main": ["exc3"], "replace": [(["exc3_mic_no327289"], "microglia
                 "studynull": ["exc3_studynull"], "studynull_replace": [(["exc3_mic_no327289_studynull"], "microglial cell")]},
         "all": {"main": ["all3_A", "all3_B"], "replace": [(["all3_mic_no327289"], "microglial cell", "microglial cell")],
                 "studynull": ["all3_studynull"], "studynull_replace": [(["all3_mic_no327289_studynull"], "microglial cell")]}}
+OPC_NOTE = ("chance level; carried by one control library: leaving out AD1_AD2 or Ct1_Ct2 removes every gene, and CNDP2 "
+            "and ZMIZ2 have almost no counts in Ct1_Ct2 (review follow-up, r5_opc.R); not a finding")
 CONFOUND_REGION = ("not separable (in the paired GSE263468 controls the frontal units hold 28-44% less Drop-seq material than "
                    "the other-region units, in AD donors 0-2%: region x AD is confounded with chemistry; B2 check after the review)")
 CONFOUND_CHEM = ("not separable (chemistry within GSE263468 donors is Drop-seq in every AD donor and mostly 10x v2 in the "
@@ -136,6 +142,24 @@ def null_false_matters(P):
     return hits / used if used else np.nan
 
 
+def sam(null_stat, obs):
+    """SAM-style false-discovery estimate, null count / observed count, capped at 1. A warning; no verdict uses it.
+    Biased low: null fits are counted at their own BH cut-offs (review follow-up 2c)."""
+    if obs is None or pd.isna(obs) or obs <= 0 or pd.isna(null_stat):
+        return np.nan
+    return float(min(1.0, null_stat / obs))
+
+
+def study_false_matters(x):
+    """Chance that a pseudo-study draw would itself be called 'matters' against the other draws."""
+    x = np.asarray(x, float); m = len(x); hits = 0
+    for j in range(m):
+        o = np.delete(x, j)
+        p = (1 + np.sum(o >= x[j])) / (1 + len(o))
+        hits += (p < 0.05) and x[j] >= 1
+    return hits / m if m else np.nan
+
+
 def fmt(x, d=2):
     return "" if x is None or (isinstance(x, float) and np.isnan(x)) or pd.isna(x) else f"{x:.{d}f}"
 
@@ -172,9 +196,12 @@ def verdict_rows(pool, D, shares):
                     r.update(int_null="pseudo-study (added after the first results)", int_null_mean=float(np.mean(x)),
                              int_null_q95=float(np.quantile(x, 0.95)), int_null_p_ge1=float(np.mean(x >= 1)),
                              int_p=(1 + (x >= nsig).sum()) / (1 + len(x)),
-                             sam_fdr=float(np.mean(x)) / nsig if nsig > 0 else np.nan, null_false_matters=0.05)
+                             sam_fdr=sam(np.mean(x), nsig), int_null_median=float(np.median(x)),
+                             sam_fdr_median=sam(np.median(x), nsig), null_false_matters=study_false_matters(x))
                     r["crit_b"] = (r["int_p"] < 0.05) and nsig >= 1
                     r["verdict"] = "matters" if r["crit_b"] else "does not matter detectably"
+                    if (cl, st) == ("oligodendrocyte precursor cell", "GSE138852") and r["verdict"] == "matters":
+                        r["note"] = OPC_NOTE
                     rows.append(r)
                 continue
             ir = it[(it["class"] == cl) & (it["flag"] == fl)]
@@ -202,7 +229,9 @@ def verdict_rows(pool, D, shares):
                 x = P["n_sig_int"].to_numpy(float); x = x[np.isfinite(x)]
                 r["int_null_mean"] = float(np.mean(x)) if len(x) else np.nan
                 r["int_null_p_ge1"] = float(np.mean(x >= 1)) if len(x) else np.nan
-                r["sam_fdr"] = r["int_null_mean"] / r["int_nsig"] if pd.notna(r["int_nsig"]) and r["int_nsig"] > 0 else np.nan
+                r["sam_fdr"] = sam(r["int_null_mean"], r["int_nsig"])
+                r["int_null_median"] = float(np.median(x)) if len(x) else np.nan
+                r["sam_fdr_median"] = sam(r["int_null_median"], r["int_nsig"])
                 r["null_false_matters"] = null_false_matters(P)
             assess = all(ir[c] >= 3 for c in ["n_AD_A", "n_C_A", "n_AD_B", "n_C_B"])
             if r.get("paired_donors"):
@@ -231,7 +260,7 @@ def verdict_rows(pool, D, shares):
 
 def headline_md(V):
     two = V[V["flag"] != "study"]
-    lines = ["| Flag | Class | Donors AD/Ctrl (A; B) | Halves agree: r_AB [relabelled 5th pct] (P) | Interaction genes FDR<0.05 (null mean; 95th) | SAM FDR | π1 (P) | Subset vs full r (A; B) [random median] | Verdict |",
+    lines = ["| Flag | Class | Donors AD/Ctrl (A; B) | Halves agree: r_AB [relabelled 5th pct] (P) | Interaction genes FDR<0.05 (null mean; median; 95th) | SAM FDR, mean / median (capped at 1; warning only) | π1 (P) | Subset vs full r (A; B) [random median] | Verdict |",
              "|---|---|---|---|---|---|---|---|---|"]
     for _, r in two.iterrows():
         don = f"{int(r['AD_A'])}/{int(r['C_A'])}; {int(r['AD_B'])}/{int(r['C_B'])}" + (f" [paired {r['paired_donors']}]" if isinstance(r.get("paired_donors"), str) else "")
@@ -240,8 +269,8 @@ def headline_md(V):
             ab = it = sam = pi = rf = "–"
         else:
             ab = f"{fmt(r.get('r_AB'))} [{fmt(r.get('r_AB_null_q05'))}] ({fmt(r.get('p_r_AB'), 2)})" if pd.notna(r.get("r_AB")) else "–"
-            it = f"{int(r['int_nsig'])} ({fmt(r.get('int_null_mean'), 1)}; {fmt(r.get('int_null_q95'), 0)})" if pd.notna(r.get("int_nsig")) else "–"
-            sam = fmt(r.get("sam_fdr")) or "–"
+            it = f"{int(r['int_nsig'])} ({fmt(r.get('int_null_mean'), 1)}; {fmt(r.get('int_null_median'), 0)}; {fmt(r.get('int_null_q95'), 0)})" if pd.notna(r.get("int_nsig")) else "–"
+            sam = (f"{fmt(r.get('sam_fdr'))} / {fmt(r.get('sam_fdr_median'))}" if pd.notna(r.get("sam_fdr")) else "–")
             pi = f"{fmt(r.get('int_pi1_ref'))} ({fmt(r.get('int_p_pi1'), 2)})" if pd.notna(r.get("int_pi1_ref")) else "–"
             rf = "; ".join(fmt(r.get(f"r_full_{s}")) or "–" for s in "AB") + " [" + "; ".join(fmt(r.get(f"null_med_{s}")) or "–" for s in "AB") + "]"
         v = r["verdict"] + (f" ({r['note']})" if isinstance(r.get("note"), str) else "")
@@ -249,15 +278,15 @@ def headline_md(V):
             v = "not separable (technical confound)"
         lines.append(f"| {r['flag']}: {r['contrast']} | {SHORT.get(r['class'], r['class'])} | {don} | {ab} | {it} | {sam} | {pi} | {rf} | {v} |")
     st = V[V["flag"] == "study"]
-    lines += ["", "| Left-out study | Class | Donors AD/Ctrl without it | Its share of the class's counts | Interaction genes FDR<0.05 | Pseudo-study null: mean; 95th; P(≥1 gene) | P (post hoc null) | SAM FDR | Other studies' counts | Subset vs full r [random median] | Verdict |",
+    lines += ["", "| Left-out study | Class | Donors AD/Ctrl without it | Its share of the class's counts | Interaction genes FDR<0.05 | Pseudo-study null: mean (median); 95th; P(≥1 gene) | P (post hoc null) | SAM FDR, mean / median (capped; warning only) | Other studies' counts | Subset vs full r [random median] | Verdict |",
               "|---|---|---|---|---|---|---|---|---|---|---|"]
     for _, r in st.iterrows():
-        nul = (f"{fmt(r.get('int_null_mean'), 1)}; {fmt(r.get('int_null_q95'), 0)}; {fmt(r.get('int_null_p_ge1'), 2)}"
+        nul = (f"{fmt(r.get('int_null_mean'), 1)} (median {fmt(r.get('int_null_median'), 0)}); {fmt(r.get('int_null_q95'), 0)}; {fmt(r.get('int_null_p_ge1'), 2)}"
                if pd.notna(r.get("int_null_mean")) else "none")
         v = r["verdict"] + (f" ({r['reason']})" if isinstance(r.get("reason"), str) else "")
         lines.append(f"| {r['contrast'].replace('leave out ', '')} | {SHORT.get(r['class'], r['class'])} | {int(r['AD_A'])}/{int(r['C_A'])} | "
                      f"{fmt(r.get('study_share_of_counts'))} | {'' if pd.isna(r.get('int_nsig')) else int(r['int_nsig'])} | {nul} | "
-                     f"{fmt(r.get('int_p'), 3)} | {fmt(r.get('sam_fdr'))} | {r.get('other_studies_nsig', '') if isinstance(r.get('other_studies_nsig'), str) else ''} | "
+                     f"{fmt(r.get('int_p'), 3)} | {(fmt(r.get('sam_fdr')) + ' / ' + fmt(r.get('sam_fdr_median'))) if pd.notna(r.get('sam_fdr')) else ''} | {r.get('other_studies_nsig', '') if isinstance(r.get('other_studies_nsig'), str) else ''} | "
                      f"{fmt(r.get('r_full_A'))} [{fmt(r.get('null_med_A'))}] | {v} |")
     return "\n".join(lines)
 
@@ -267,6 +296,7 @@ def grid_md(V):
     M = V.copy()
     M["cell"] = M["verdict"].map(code) + M["note"].fillna("").map(lambda x: "*" if x else "") if "note" in M else M["verdict"].map(code)
     M.loc[M["reason"].astype(str).str.contains("chemistry within|confounded with chemistry"), "cell"] = "n.s.†"
+    M.loc[M["note"].astype(str).str.contains("not a finding"), "cell"] = "matters‡"
     M["c"] = M["class"].map(SHORT)
     M["row"] = M.apply(lambda r: r["flag"] if r["flag"] != "study" else r["contrast"].replace("leave out ", "study −"), axis=1)
     cols = [SHORT[c] for c in CLASS_ORDER if c in set(M["class"])]
@@ -334,8 +364,11 @@ def main():
         D["crosstabs"].to_csv(out / "tables" / f"crosstabs_{pool}.tsv", sep="\t", index=False)
         (out / "tables" / f"headline_{pool}.md").write_text(headline_md(V) + "\n\n" + grid_md(V) + "\n")
         figures(V, D, pool, out / "figures")
-        exp_two = V.loc[V["verdict"].isin(["matters", "does not matter detectably"]) & (V["flag"] != "study"), "null_false_matters"].sum()
-        exp_st = 0.05 * (V["flag"].eq("study") & V["verdict"].isin(["matters", "does not matter detectably"])).sum()
+        dec = V["verdict"].isin(["matters", "does not matter detectably"])
+        V.loc[~dec, "null_false_matters"] = np.nan  # only decided rows can be called "matters"
+        V.to_csv(out / "tables" / f"verdicts_{pool}.tsv", sep="\t", index=False)
+        exp_two = V.loc[dec & (V["flag"] != "study"), "null_false_matters"].sum()
+        exp_st = V.loc[dec & (V["flag"] == "study"), "null_false_matters"].sum()
         print(pool, V["verdict"].value_counts().to_dict(), f"expected false 'matters': two-level {exp_two:.2f}, study {exp_st:.2f}")
 
 

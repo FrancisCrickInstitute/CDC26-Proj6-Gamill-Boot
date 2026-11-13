@@ -145,10 +145,10 @@ NUMBERING: list[tuple[str, str, str, str]] = [
                               "references outside them"),
     ("fig", "de-full", "6", "Differential expression: the full-data AD-against-control genes per cell type, both pools"),
     ("fig", "de-verdicts", "6", "Differential expression: verdict for each flag and cell type"),
-    ("tab", "de-headline", "6", "Differential expression: flag by cell type, replication against matched random "
-                                "subsets, interaction, verdict"),
-    ("fig", "de-replication", "6", "Differential expression: agreement of each half with the full data against "
-                                   "matched random subsets"),
+    ("tab", "de-headline", "6", "Differential expression: flag by cell type: halves' agreement, interaction "
+                                "against its null, verdict"),
+    ("fig", "de-replication", "6", "Differential expression: agreement of each flag's two halves with each other, "
+                                   "against relabelled halves"),
     ("fig", "de-interaction", "6", "Differential expression: genes with a flag-by-condition interaction against "
                                    "the permutation null"),
     ("fig", "claims-grid", "7", "Claims: verdict of each claim in each flag half, with the share of matched "

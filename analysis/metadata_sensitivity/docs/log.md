@@ -211,6 +211,20 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
     - **Synthesis lead:** no metadata flag robustly changes a finding. The 3 "matters" cells were withdrawn on review.
     - **Problem:** RS6 ran its unfinished script in the shared build folder, so it was told to use test mode until hand-back.
 
+51. **B2 version 2.1, final**: the follow-up's four small fixes applied; no verdict changes.
+    - **Section 6.** RS6 rebuilt it from the final tables. Chemistry and region in ALL are not separable (technical confound); OPC without GSE138852 is at chance level. BR was told to remove the pin, run the full build, render, and write B2's summary line by hand.
+52. **Mrinal: finish quickly, then remake the one slide with the new results, as graphical as possible and with maximal coverage.**
+    - **Build.** New script `analyses/slides/build_findings_final.js`, run on snapshots made by `snapshot_final.sh` into `inputs_final/` (with md5s).
+    - **Layout.** Five panels, one chart per analysis:
+      - B1: variance by covariate.
+      - B4: kNN-preservation percentile per half.
+      - B3: GABA and microglia effects.
+      - B2: AD genes per cell type, log scale.
+      - B5: claims by study.
+    - **Matrix.** Flag × analysis × pool, read from the report's summary verdicts, with reviewer marks.
+    - **Notes box.** Candidates and caveats.
+    - **Status.** Draft rendered and checked; the final waits for BR's B2-final verdicts and B4's corrected and ALL results (about 17:30 UTC).
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

@@ -1,0 +1,168 @@
+arm	ref_cluster	kind	median	min	count	name
+H	0	all donors, 50k cells	0.904	0.821	20	H0 L4 IT
+H	0	full data, other seed	0.947	0.937	5	H0 L4 IT
+H	1	all donors, 50k cells	0.807	0.416	20	H1 Exc heat-shock (GSE284141 single sample; low quality)
+H	1	full data, other seed	0.92	0.861	5	H1 Exc heat-shock (GSE284141 single sample; low quality)
+H	2	all donors, 50k cells	0.874	0.206	20	H2 L4 IT
+H	2	full data, other seed	0.903	0.882	5	H2 L4 IT
+H	3	all donors, 50k cells	0.009	0.003	19	H3 OPC
+H	3	full data, other seed	0.014	0.006	5	H3 OPC
+H	4	all donors, 50k cells	0.659	0.56	20	H4 Neuron+glia mixed
+H	4	full data, other seed	0.72	0.669	5	H4 Neuron+glia mixed
+H	5	all donors, 50k cells	0.775	0.44	20	H5 L2/3 IT
+H	5	full data, other seed	0.704	0.48	5	H5 L2/3 IT
+H	6	all donors, 50k cells	0.812	0.483	20	H6 L2/3 IT
+H	6	full data, other seed	0.651	0.49	5	H6 L2/3 IT
+H	7	all donors, 50k cells	0.915	0.883	20	H7 Pvalb
+H	7	full data, other seed	0.918	0.912	5	H7 Pvalb
+H	8	all donors, 50k cells	0.061	0.049	20	H8 Astrocyte protoplasmic (SLC1A2/GPC5)
+H	8	full data, other seed	0.857	0.071	5	H8 Astrocyte protoplasmic (SLC1A2/GPC5)
+H	9	all donors, 50k cells	0.935	0.851	20	H9 L5 IT
+H	9	full data, other seed	0.941	0.934	5	H9 L5 IT
+H	10	all donors, 50k cells	0.419	0.024	20	H10 L2/3 IT (GSE284141 single sample)
+H	10	full data, other seed	0.977	0.815	5	H10 L2/3 IT (GSE284141 single sample)
+H	11	all donors, 50k cells	0.959	0.848	20	H11 Vip
+H	11	full data, other seed	0.974	0.968	5	H11 Vip
+H	12	all donors, 50k cells	0.954	0.795	20	H12 Lamp5/Lamp5 Lhx6
+H	12	full data, other seed	0.965	0.956	5	H12 Lamp5/Lamp5 Lhx6
+H	13	all donors, 50k cells	0.44	0.165	20	H13 Stress-response mixed lineage
+H	13	full data, other seed	0.621	0.245	5	H13 Stress-response mixed lineage
+H	14	all donors, 50k cells	0.854	0.7	20	H14 Astrocyte protoplasmic (SLC1A2/GPC5)
+H	14	full data, other seed	0.956	0.899	5	H14 Astrocyte protoplasmic (SLC1A2/GPC5)
+H	15	all donors, 50k cells	0.797	0.396	20	H15 Astrocyte GFAP-high
+H	15	full data, other seed	0.917	0.824	5	H15 Astrocyte GFAP-high
+H	16	all donors, 50k cells	0.968	0.811	20	H16 Pericyte/SMC
+H	16	full data, other seed	0.977	0.975	5	H16 Pericyte/SMC
+H	17	all donors, 50k cells	0.909	0.882	20	H17 L6 IT
+H	17	full data, other seed	0.979	0.953	5	H17 L6 IT
+H	18	all donors, 50k cells	0.963	0.941	20	H18 L6b/L6 CT
+H	18	full data, other seed	0.972	0.966	5	H18 L6b/L6 CT
+H	19	all donors, 50k cells	0.976	0.963	20	H19 OPC
+H	19	full data, other seed	0.984	0.975	5	H19 OPC
+H	20	all donors, 50k cells	0.913	0.828	20	H20 Sst
+H	20	full data, other seed	0.951	0.944	5	H20 Sst
+H	21	all donors, 50k cells	0.828	0.178	20	H21 Striatal-like GABAergic (GSE303823-specific)
+H	21	full data, other seed	0.875	0.87	5	H21 Striatal-like GABAergic (GSE303823-specific)
+H	22	all donors, 50k cells	0.961	0.944	20	H22 Microglia-PVM
+H	22	full data, other seed	0.986	0.972	5	H22 Microglia-PVM
+H	23	all donors, 50k cells	0.657	0.393	20	H23 Oligodendrocyte
+H	23	full data, other seed	0.69	0.509	5	H23 Oligodendrocyte
+H	24	all donors, 50k cells	0.458	0.263	20	H24 Oligodendrocyte Oligo_1-like
+H	24	full data, other seed	0.467	0.341	5	H24 Oligodendrocyte Oligo_1-like
+H	25	all donors, 50k cells	0.565	0.382	20	H25 Oligodendrocyte
+H	25	full data, other seed	0.594	0.554	5	H25 Oligodendrocyte
+H	26	all donors, 50k cells	0.038	0.027	20	H26 Oligodendrocyte
+H	26	full data, other seed	0.77	0.026	5	H26 Oligodendrocyte
+H	27	all donors, 50k cells	0.972	0.609	20	H27 T/NK lymphocyte
+H	27	full data, other seed	0.963	0.635	5	H27 T/NK lymphocyte
+H	28	all donors, 50k cells	0.05	0.024	20	H28 Oligodendrocyte heat-shock (GSE287652-specific)
+H	28	full data, other seed	0.907	0.472	5	H28 Oligodendrocyte heat-shock (GSE287652-specific)
+H	29	all donors, 50k cells	0.97	0.913	20	H29 VLMC/Fibroblast
+H	29	full data, other seed	0.99	0.987	5	H29 VLMC/Fibroblast
+H	30	all donors, 50k cells	0.961	0.934	20	H30 L6 IT Car3
+H	30	full data, other seed	0.978	0.966	5	H30 L6 IT Car3
+H	31	all donors, 50k cells	0.014	0.005	6	H31 Oligo+MSN+microglia mixed
+H	31	full data, other seed	0.683	0.01	5	H31 Oligo+MSN+microglia mixed
+H	32	all donors, 50k cells	0.953	0.938	20	H32 L5/6 NP
+H	32	full data, other seed	0.972	0.963	5	H32 L5/6 NP
+H	33	all donors, 50k cells	0.031	0.019	20	H33 Exc heat-shock high (GSE287652-specific)
+H	33	full data, other seed	0.899	0.683	5	H33 Exc heat-shock high (GSE287652-specific)
+H	34	all donors, 50k cells	0.957	0.914	20	H34 Endothelial
+H	34	full data, other seed	0.981	0.98	5	H34 Endothelial
+H	35	all donors, 50k cells	0.993	0.205	20	H35 Ependymal ciliated (CFAP54/FOXJ1)
+H	35	full data, other seed	0.991	0.084	5	H35 Ependymal ciliated (CFAP54/FOXJ1)
+H	36	all donors, 50k cells	0.98	0.793	20	H36 MSN-like striatal (PPP1R1B/DRD1/DRD2/PENK; GSE303823-specific)
+H	36	full data, other seed	0.989	0.974	5	H36 MSN-like striatal (PPP1R1B/DRD1/DRD2/PENK; GSE303823-specific)
+H	37	all donors, 50k cells	0.949	0.022	16	H37 Reactive astrocyte CHI3L1+ (GSE303823 single sample)
+H	37	full data, other seed	0.997	0.99	5	H37 Reactive astrocyte CHI3L1+ (GSE303823 single sample)
+H	38	full data, other seed	0.988	0.988	5	H38 SPP1+/APOC1+/MSR1+/CD163+ macrophage-like (GSE303823-specific)
+H	39	full data, other seed	0.974	0.623	5	H39 Microglia+endothelial mixed
+U	0	all donors, 50k cells	0.446	0.375	20	U0 L4 IT
+U	0	full data, other seed	0.982	0.975	5	U0 L4 IT
+U	1	all donors, 50k cells	0.939	0.913	20	U1 L2/3 IT
+U	1	full data, other seed	0.989	0.976	5	U1 L2/3 IT
+U	2	all donors, 50k cells	0.414	0.362	20	U2 L5 IT
+U	2	full data, other seed	0.98	0.976	5	U2 L5 IT
+U	3	all donors, 50k cells	0.797	0.75	20	U3 Neuron+glia mixed
+U	3	full data, other seed	0.899	0.659	5	U3 Neuron+glia mixed
+U	4	all donors, 50k cells	0.925	0.375	20	U4 Sst
+U	4	full data, other seed	0.967	0.949	5	U4 Sst
+U	5	all donors, 50k cells	0.312	0.023	20	U5 L2/3 IT
+U	5	full data, other seed	0.885	0.241	5	U5 L2/3 IT
+U	6	all donors, 50k cells	0.967	0.947	20	U6 Lamp5/Lamp5 Lhx6
+U	6	full data, other seed	0.991	0.986	5	U6 Lamp5/Lamp5 Lhx6
+U	7	all donors, 50k cells	0.975	0.967	20	U7 Vip
+U	7	full data, other seed	0.992	0.99	5	U7 Vip
+U	8	all donors, 50k cells	0.986	0.967	20	U8 T/NK lymphocyte
+U	8	full data, other seed	0.996	0.996	5	U8 T/NK lymphocyte
+U	9	all donors, 50k cells	0.677	0.455	20	U9 Astrocyte GFAP-high
+U	9	full data, other seed	0.761	0.755	5	U9 Astrocyte GFAP-high
+U	10	all donors, 50k cells	0.133	0.123	20	U10 L2/3 IT
+U	10	full data, other seed	0.93	0.886	5	U10 L2/3 IT
+U	11	all donors, 50k cells	0.942	0.928	20	U11 L6b/L6 CT
+U	11	full data, other seed	0.994	0.968	5	U11 L6b/L6 CT
+U	12	all donors, 50k cells	0.034	0.03	3	U12 L6b/L6 CT
+U	12	full data, other seed	0.995	0.024	5	U12 L6b/L6 CT
+U	13	all donors, 50k cells	0.786	0.764	20	U13 L2/3 IT
+U	13	full data, other seed	0.971	0.966	5	U13 L2/3 IT
+U	14	all donors, 50k cells	0.32	0.042	20	U14 L2/3 IT (GSE284141 single sample)
+U	14	full data, other seed	0.806	0.805	5	U14 L2/3 IT (GSE284141 single sample)
+U	15	all donors, 50k cells	0.583	0.164	20	U15 L4 IT
+U	15	full data, other seed	0.973	0.954	5	U15 L4 IT
+U	16	all donors, 50k cells	0.971	0.965	20	U16 OPC
+U	16	full data, other seed	0.991	0.977	5	U16 OPC
+U	17	full data, other seed	0.988	0.008	5	U17 OPC
+U	18	all donors, 50k cells	0.916	0.544	20	U18 L5 IT
+U	18	full data, other seed	0.989	0.975	5	U18 L5 IT
+U	19	all donors, 50k cells	0.95	0.511	20	U19 Pvalb
+U	19	full data, other seed	0.971	0.958	5	U19 Pvalb
+U	20	all donors, 50k cells	0.818	0.677	20	U20 Astrocyte protoplasmic (SLC1A2/GPC5)
+U	20	full data, other seed	0.96	0.861	5	U20 Astrocyte protoplasmic (SLC1A2/GPC5)
+U	21	all donors, 50k cells	0.785	0.755	20	U21 Astrocyte protoplasmic (SLC1A2/GPC5)
+U	21	full data, other seed	0.911	0.801	5	U21 Astrocyte protoplasmic (SLC1A2/GPC5)
+U	22	all donors, 50k cells	0.895	0.382	20	U22 L4 IT
+U	22	full data, other seed	0.991	0.966	5	U22 L4 IT
+U	23	all donors, 50k cells	0.961	0.932	20	U23 Endothelial
+U	23	full data, other seed	0.989	0.984	5	U23 Endothelial
+U	24	all donors, 50k cells	0.949	0.915	20	U24 Oligodendrocyte
+U	24	full data, other seed	0.994	0.992	5	U24 Oligodendrocyte
+U	25	all donors, 50k cells	0.976	0.801	20	U25 L5/6 NP
+U	25	full data, other seed	0.996	0.996	5	U25 L5/6 NP
+U	26	all donors, 50k cells	0.606	0.585	20	U26 Microglia-PVM
+U	26	full data, other seed	0.961	0.955	5	U26 Microglia-PVM
+U	27	all donors, 50k cells	0.017	0.013	20	U27 SPP1+/APOC1+/MSR1+/CD163+ macrophage-like (GSE303823-specific)
+U	27	full data, other seed	0.991	0.501	5	U27 SPP1+/APOC1+/MSR1+/CD163+ macrophage-like (GSE303823-specific)
+U	28	all donors, 50k cells	0.362	0.341	20	U28 Microglia-PVM
+U	28	full data, other seed	0.949	0.942	5	U28 Microglia-PVM
+U	29	all donors, 50k cells	0.312	0.252	20	U29 Oligodendrocyte
+U	29	full data, other seed	0.824	0.39	5	U29 Oligodendrocyte
+U	30	all donors, 50k cells	0.395	0.226	20	U30 Oligodendrocyte
+U	30	full data, other seed	0.832	0.736	5	U30 Oligodendrocyte
+U	31	all donors, 50k cells	0.991	0.984	20	U31 MSN-like striatal (PPP1R1B/DRD1/DRD2/PENK; GSE303823-specific)
+U	31	full data, other seed	0.998	0.994	5	U31 MSN-like striatal (PPP1R1B/DRD1/DRD2/PENK; GSE303823-specific)
+U	32	all donors, 50k cells	0.435	0.403	20	U32 L6 IT
+U	32	full data, other seed	0.981	0.976	5	U32 L6 IT
+U	33	all donors, 50k cells	0.686	0.5	20	U33 Oligodendrocyte
+U	33	full data, other seed	0.865	0.637	5	U33 Oligodendrocyte
+U	34	all donors, 50k cells	0.751	0.028	20	U34 Oligodendrocyte
+U	34	full data, other seed	0.986	0.984	5	U34 Oligodendrocyte
+U	35	all donors, 50k cells	0.992	0.983	20	U35 VLMC/Fibroblast
+U	35	full data, other seed	0.998	0.994	5	U35 VLMC/Fibroblast
+U	36	all donors, 50k cells	0.964	0.714	20	U36 L6 IT Car3
+U	36	full data, other seed	0.995	0.989	5	U36 L6 IT Car3
+U	37	all donors, 50k cells	0.515	0.471	20	U37 L6 IT
+U	37	full data, other seed	0.994	0.993	5	U37 L6 IT
+U	38	all donors, 50k cells	0.967	0.914	20	U38 Pericyte/SMC
+U	38	full data, other seed	0.989	0.982	5	U38 Pericyte/SMC
+U	39	all donors, 50k cells	0.982	0.964	20	U39 Stress-response mixed lineage
+U	39	full data, other seed	0.999	0.995	5	U39 Stress-response mixed lineage
+U	40	all donors, 50k cells	0.928	0.846	20	U40 Oligodendrocyte heat-shock (GSE287652-specific)
+U	40	full data, other seed	0.983	0.979	5	U40 Oligodendrocyte heat-shock (GSE287652-specific)
+U	41	all donors, 50k cells	0.938	0.673	20	U41 Striatal-like GABAergic (GSE303823-specific)
+U	41	full data, other seed	0.728	0.726	5	U41 Striatal-like GABAergic (GSE303823-specific)
+U	42	all donors, 50k cells	0.994	0.982	20	U42 Ependymal ciliated (CFAP54/FOXJ1)
+U	42	full data, other seed	0.999	0.999	5	U42 Ependymal ciliated (CFAP54/FOXJ1)
+U	43	all donors, 50k cells	1.0	0.082	16	U43 Reactive astrocyte CHI3L1+ (GSE303823 single sample)
+U	43	full data, other seed	1.0	0.997	5	U43 Reactive astrocyte CHI3L1+ (GSE303823 single sample)
+U	44	all donors, 50k cells	0.619	0.246	20	U44 Exc heat-shock (GSE284141 single sample; low quality)
+U	44	full data, other seed	0.991	0.687	5	U44 Exc heat-shock (GSE284141 single sample; low quality)

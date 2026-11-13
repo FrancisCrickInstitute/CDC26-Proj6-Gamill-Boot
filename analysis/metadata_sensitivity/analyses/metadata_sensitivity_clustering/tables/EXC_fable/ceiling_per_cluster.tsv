@@ -1,79 +1,163 @@
 arm	ref_cluster	kind	median	min	count	name
 H	0	all donors, 50k cells	0.805	0.656	10	H0 Exc L4-5 IT (RORB)
+H	0	full data, other seed	0.844	0.744	2	H0 Exc L4-5 IT (RORB)
 H	1	all donors, 50k cells	0.235	0.199	10	H1 Exc L4-5 IT (RORB)
+H	1	full data, other seed	0.372	0.233	2	H1 Exc L4-5 IT (RORB)
 H	2	all donors, 50k cells	0.73	0.583	10	H2 Exc L2-3 IT (CUX2)
+H	2	full data, other seed	0.537	0.29	2	H2 Exc L2-3 IT (CUX2)
 H	3	all donors, 50k cells	0.945	0.854	10	H3 Exc L5 IT (RORB)
+H	3	full data, other seed	0.987	0.986	2	H3 Exc L5 IT (RORB)
 H	4	all donors, 50k cells	0.872	0.829	10	H4 Exc L2-3 IT (CUX2)
+H	4	full data, other seed	0.763	0.664	2	H4 Exc L2-3 IT (CUX2)
 H	5	all donors, 50k cells	0.894	0.83	10	H5 Neuron unresolved subtype
+H	5	full data, other seed	0.958	0.955	2	H5 Neuron unresolved subtype
+H	6	full data, other seed	0.474	0.474	2	H6 Neuron unresolved subtype
 H	7	all donors, 50k cells	0.769	0.739	10	H7 Exc L6 IT (THEMIS)
+H	7	full data, other seed	0.981	0.98	2	H7 Exc L6 IT (THEMIS)
 H	8	all donors, 50k cells	0.957	0.946	10	H8 Inh PVALB
+H	8	full data, other seed	0.967	0.961	2	H8 Inh PVALB
 H	9	all donors, 50k cells	0.951	0.913	10	H9 Inh SST
+H	9	full data, other seed	0.96	0.949	2	H9 Inh SST
+H	10	full data, other seed	0.01	0.002	2	H10 Neuron unresolved subtype
 H	11	all donors, 50k cells	0.867	0.74	10	H11 Astrocyte (protoplasmic-like)
+H	11	full data, other seed	0.922	0.887	2	H11 Astrocyte (protoplasmic-like)
+H	12	full data, other seed	0.473	0.001	2	H12 Astrocyte (GFAP-high)
 H	13	all donors, 50k cells	0.545	0.23	10	H13 Astrocyte (GFAP-high)
+H	13	full data, other seed	0.716	0.604	2	H13 Astrocyte (GFAP-high)
 H	14	all donors, 50k cells	0.319	0.006	6	H14 Astrocyte (GFAP-high; stress/IEG-high)
+H	14	full data, other seed	0.372	0.345	2	H14 Astrocyte (GFAP-high; stress/IEG-high)
 H	15	all donors, 50k cells	0.008	0.006	4	H15 Astrocyte (protoplasmic-like)
+H	15	full data, other seed	0.979	0.976	2	H15 Astrocyte (protoplasmic-like)
 H	16	all donors, 50k cells	0.94	0.755	10	H16 Exc L6 CT/L6b (FEZF2)
+H	16	full data, other seed	0.887	0.781	2	H16 Exc L6 CT/L6b (FEZF2)
 H	17	all donors, 50k cells	0.993	0.991	10	H17 OPC
+H	17	full data, other seed	0.995	0.994	2	H17 OPC
 H	18	all donors, 50k cells	0.988	0.981	10	H18 Microglia/perivascular macrophage
+H	18	full data, other seed	0.996	0.996	2	H18 Microglia/perivascular macrophage
 H	19	all donors, 50k cells	0.525	0.302	10	H19 Oligodendrocyte
+H	19	full data, other seed	0.597	0.571	2	H19 Oligodendrocyte
 H	20	all donors, 50k cells	0.438	0.204	10	H20 Oligodendrocyte
+H	20	full data, other seed	0.49	0.48	2	H20 Oligodendrocyte
 H	21	all donors, 50k cells	0.414	0.314	10	H21 Oligodendrocyte
+H	21	full data, other seed	0.382	0.3	2	H21 Oligodendrocyte
 H	22	all donors, 50k cells	0.393	0.36	10	H22 Oligodendrocyte
+H	22	full data, other seed	0.412	0.41	2	H22 Oligodendrocyte
 H	23	all donors, 50k cells	0.297	0.264	10	H23 Oligodendrocyte
+H	23	full data, other seed	0.429	0.316	2	H23 Oligodendrocyte
 H	24	all donors, 50k cells	0.949	0.879	10	H24 Inh VIP/ADARB2
+H	24	full data, other seed	0.947	0.918	2	H24 Inh VIP/ADARB2
 H	25	all donors, 50k cells	0.944	0.812	10	H25 Inh LAMP5
+H	25	full data, other seed	0.923	0.87	2	H25 Inh LAMP5
 H	26	all donors, 50k cells	0.871	0.759	10	H26 Fibroblast/VLMC
+H	26	full data, other seed	0.895	0.886	2	H26 Fibroblast/VLMC
 H	27	all donors, 50k cells	0.099	0.008	10	H27 Oligodendrocyte
+H	27	full data, other seed	0.022	0.019	2	H27 Oligodendrocyte
 H	28	all donors, 50k cells	0.343	0.048	10	H28 Neuron unresolved subtype
+H	28	full data, other seed	0.922	0.904	2	H28 Neuron unresolved subtype
 H	29	all donors, 50k cells	0.921	0.201	10	H29 Exc L5-6 NP
+H	29	full data, other seed	0.601	0.212	2	H29 Exc L5-6 NP
 H	30	all donors, 50k cells	0.205	0.186	10	H30 Exc L6 IT Car3
+H	30	full data, other seed	0.994	0.993	2	H30 Exc L6 IT Car3
 H	31	all donors, 50k cells	0.914	0.7	10	H31 Mural cell (pericyte/SMC)
+H	31	full data, other seed	0.959	0.939	2	H31 Mural cell (pericyte/SMC)
 H	32	all donors, 50k cells	0.95	0.929	10	H32 Endothelial
+H	32	full data, other seed	0.978	0.974	2	H32 Endothelial
 H	33	all donors, 50k cells	0.984	0.98	10	H33 T cell
+H	33	full data, other seed	0.996	0.995	2	H33 T cell
 H	34	all donors, 50k cells	0.952	0.158	10	H34 Ependymal cell
+H	34	full data, other seed	0.966	0.961	2	H34 Ependymal cell
+H	35	full data, other seed	1.0	1.0	2	H35 Exc L6 CT/L6b (FEZF2)
 H	36	all donors, 50k cells	0.092	0.015	5	H36 Exc L6 IT (THEMIS)
+H	36	full data, other seed	0.998	0.995	2	H36 Exc L6 IT (THEMIS)
 U	0	all donors, 50k cells	0.796	0.537	10	U0 Exc L4-5 IT (RORB)
+U	0	full data, other seed	0.92	0.91	2	U0 Exc L4-5 IT (RORB)
 U	1	all donors, 50k cells	0.942	0.863	10	U1 Exc L2-3 IT (CUX2)
+U	1	full data, other seed	0.96	0.956	2	U1 Exc L2-3 IT (CUX2)
 U	2	all donors, 50k cells	0.539	0.373	10	U2 Exc L5 IT (RORB)
+U	2	full data, other seed	0.916	0.841	2	U2 Exc L5 IT (RORB)
 U	3	all donors, 50k cells	0.613	0.37	10	U3 Exc L2-3 IT (CUX2)
+U	3	full data, other seed	0.447	0.432	2	U3 Exc L2-3 IT (CUX2)
 U	4	all donors, 50k cells	0.961	0.907	10	U4 Exc L6 IT (THEMIS)
+U	4	full data, other seed	0.995	0.993	2	U4 Exc L6 IT (THEMIS)
 U	5	all donors, 50k cells	0.933	0.901	10	U5 Inh SST
+U	5	full data, other seed	0.939	0.935	2	U5 Inh SST
 U	6	all donors, 50k cells	0.301	0.265	10	U6 Exc L2-3 IT (CUX2)
+U	6	full data, other seed	0.989	0.989	2	U6 Exc L2-3 IT (CUX2)
 U	7	all donors, 50k cells	0.343	0.32	10	U7 Inh PVALB
+U	7	full data, other seed	0.523	0.34	2	U7 Inh PVALB
 U	8	all donors, 50k cells	0.817	0.666	10	U8 Astrocyte (protoplasmic-like)
+U	8	full data, other seed	0.901	0.851	2	U8 Astrocyte (protoplasmic-like)
 U	9	all donors, 50k cells	0.869	0.855	10	U9 Oligodendrocyte
+U	9	full data, other seed	0.901	0.9	2	U9 Oligodendrocyte
 U	10	all donors, 50k cells	0.43	0.229	10	U10 Astrocyte (protoplasmic-like)
+U	10	full data, other seed	0.698	0.416	2	U10 Astrocyte (protoplasmic-like)
 U	11	all donors, 50k cells	0.795	0.764	10	U11 Astrocyte (protoplasmic-like)
+U	11	full data, other seed	0.88	0.812	2	U11 Astrocyte (protoplasmic-like)
 U	12	all donors, 50k cells	0.863	0.508	10	U12 Mural cell (pericyte/SMC)
+U	12	full data, other seed	0.962	0.957	2	U12 Mural cell (pericyte/SMC)
 U	13	all donors, 50k cells	0.449	0.366	10	U13 Exc L6 CT/L6b (FEZF2)
+U	13	full data, other seed	0.999	0.998	2	U13 Exc L6 CT/L6b (FEZF2)
 U	14	all donors, 50k cells	0.528	0.397	10	U14 Exc L6 CT/L6b (FEZF2)
+U	14	full data, other seed	0.986	0.98	2	U14 Exc L6 CT/L6b (FEZF2)
 U	15	all donors, 50k cells	0.38	0.37	10	U15 OPC
+U	15	full data, other seed	0.994	0.992	2	U15 OPC
 U	16	all donors, 50k cells	0.609	0.592	10	U16 OPC
+U	16	full data, other seed	0.993	0.993	2	U16 OPC
 U	17	all donors, 50k cells	0.873	0.848	10	U17 Microglia/perivascular macrophage
+U	17	full data, other seed	0.879	0.865	2	U17 Microglia/perivascular macrophage
+U	18	full data, other seed	0.502	0.005	2	U18 Microglia/perivascular macrophage
 U	19	all donors, 50k cells	0.748	0.708	10	U19 Microglia/perivascular macrophage
+U	19	full data, other seed	0.752	0.724	2	U19 Microglia/perivascular macrophage
 U	20	all donors, 50k cells	0.28	0.258	10	U20 Oligodendrocyte
+U	20	full data, other seed	0.286	0.286	2	U20 Oligodendrocyte
 U	21	all donors, 50k cells	0.452	0.372	10	U21 Oligodendrocyte
+U	21	full data, other seed	0.435	0.343	2	U21 Oligodendrocyte
 U	22	all donors, 50k cells	0.371	0.28	10	U22 Oligodendrocyte
+U	22	full data, other seed	0.535	0.5	2	U22 Oligodendrocyte
 U	23	all donors, 50k cells	0.432	0.34	10	U23 Oligodendrocyte
+U	23	full data, other seed	0.438	0.283	2	U23 Oligodendrocyte
 U	24	all donors, 50k cells	0.719	0.403	10	U24 Oligodendrocyte
+U	24	full data, other seed	0.734	0.513	2	U24 Oligodendrocyte
 U	25	all donors, 50k cells	0.91	0.694	10	U25 Inh VIP/ADARB2
+U	25	full data, other seed	0.934	0.908	2	U25 Inh VIP/ADARB2
 U	26	all donors, 50k cells	0.158	0.027	10	U26 Oligodendrocyte
+U	26	full data, other seed	0.449	0.449	2	U26 Oligodendrocyte
 U	27	all donors, 50k cells	0.896	0.809	10	U27 Inh LAMP5
+U	27	full data, other seed	0.926	0.867	2	U27 Inh LAMP5
 U	28	all donors, 50k cells	0.979	0.886	10	U28 Fibroblast/VLMC
+U	28	full data, other seed	0.997	0.996	2	U28 Fibroblast/VLMC
 U	29	all donors, 50k cells	0.517	0.5	10	U29 Inh PVALB
+U	29	full data, other seed	0.735	0.517	2	U29 Inh PVALB
 U	30	all donors, 50k cells	0.72	0.685	10	U30 Exc L6 IT (THEMIS)
+U	30	full data, other seed	0.996	0.993	2	U30 Exc L6 IT (THEMIS)
 U	31	all donors, 50k cells	0.694	0.197	10	U31 Endothelial
+U	31	full data, other seed	0.886	0.878	2	U31 Endothelial
 U	32	all donors, 50k cells	0.293	0.218	10	U32 Exc L5-6 NP
+U	32	full data, other seed	0.777	0.559	2	U32 Exc L5-6 NP
 U	33	all donors, 50k cells	0.943	0.574	10	U33 Neuron unresolved subtype
+U	33	full data, other seed	0.999	0.999	2	U33 Neuron unresolved subtype
+U	34	full data, other seed	0.01	0.01	2	U34 Exc L2-3 IT (CUX2)
 U	35	all donors, 50k cells	0.92	0.74	10	U35 Endothelial
+U	35	full data, other seed	0.934	0.914	2	U35 Endothelial
 U	36	all donors, 50k cells	0.241	0.226	10	U36 Exc L6 IT Car3
+U	36	full data, other seed	0.993	0.99	2	U36 Exc L6 IT Car3
 U	37	all donors, 50k cells	0.404	0.374	10	U37 Exc L2-3 IT (CUX2)
+U	37	full data, other seed	0.973	0.968	2	U37 Exc L2-3 IT (CUX2)
 U	38	all donors, 50k cells	0.815	0.667	10	U38 Exc L4-5 IT (RORB)
+U	38	full data, other seed	0.974	0.968	2	U38 Exc L4-5 IT (RORB)
 U	39	all donors, 50k cells	0.965	0.926	10	U39 Oligodendrocyte
+U	39	full data, other seed	0.996	0.994	2	U39 Oligodendrocyte
 U	40	all donors, 50k cells	0.106	0.079	10	U40 Inh PVALB
+U	40	full data, other seed	0.232	0.23	2	U40 Inh PVALB
 U	41	all donors, 50k cells	0.96	0.593	10	U41 Exc L5 IT (RORB)
+U	41	full data, other seed	0.997	0.996	2	U41 Exc L5 IT (RORB)
 U	42	all donors, 50k cells	0.991	0.981	10	U42 T cell
+U	42	full data, other seed	1.0	0.999	2	U42 T cell
 U	43	all donors, 50k cells	1.0	0.993	10	U43 Ependymal cell
+U	43	full data, other seed	1.0	1.0	2	U43 Ependymal cell
 U	44	all donors, 50k cells	0.993	0.906	10	U44 Neuron unresolved subtype
+U	44	full data, other seed	1.0	1.0	2	U44 Neuron unresolved subtype
 U	45	all donors, 50k cells	0.032	0.032	1	U45 Microglia/perivascular macrophage
+U	45	full data, other seed	0.488	0.011	2	U45 Microglia/perivascular macrophage
 U	46	all donors, 50k cells	0.05	0.035	10	U46 Exc L4-5 IT (RORB)
+U	46	full data, other seed	0.078	0.076	2	U46 Exc L4-5 IT (RORB)

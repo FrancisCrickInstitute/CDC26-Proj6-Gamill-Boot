@@ -1,0 +1,8 @@
+analysis	pool	flag	source	note	category_override
+B3	excGSE263468	sort	analyses/review/B3_composition_review.md, addendum	review: GSE327289's microglia/astrocyte effect depends on whose labels are used	
+B3	excGSE263468	study	analyses/review/B3_composition_review.md, addendum	review: the GSE138852 result rests on very few nuclei and one labelling	
+B5	excGSE263468	*	analyses/review/B5_claims_review.md, addendum	review: the flag question cannot be answered with these claims	
+B4	excGSE263468	age	analyses/review/B4_clustering_review.md	"review of B4: the interim ""changes"" was not a result (detail)"	
+B2	excGSE263468	study	analyses/review/B2_de_review.md	review: microglia without GSE327289 is a cell-type mismatch (perivascular macrophages), not a flag effect	
+B2	ALL	study	analyses/review/B2_de_review.md	review: microglia without GSE327289 is a cell-type mismatch; GABAergic neurons without GSE263468 have no calibrated test	
+B2	ALL	chemistry	analyses/review/B2_de_review.md	review: Drop-seq against 10x v2 in 5 AD and 3 control donors; technology, not AD biology	

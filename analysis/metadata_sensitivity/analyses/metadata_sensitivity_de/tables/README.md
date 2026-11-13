@@ -1,4 +1,4 @@
-# B2 tables, version 2 (15:45 UTC, 2026-11-13): final
+# B2 tables, version 2.1 (16:05 UTC, 2026-11-13): final
 
 These tables were written by `scripts/05_summarise.py` (version 2, after the independent review), `scripts/07_compare_batch.py` and `scripts/08_paired_composition_check.py`. Their source is the NEMO runs in `results/sort_audit/analyses/metadata_sensitivity_de/results/`. All are **final**; nothing is pending. Version 1 (the 14:50 interim tables, including the `*_unrestricted` ones) is in `../superseded/v1_interim_1450/`.
 
@@ -38,6 +38,13 @@ Version 2 changes the columns relative to the 14:05 and 14:50 versions.
 - `int_method`, `paired_donors`.
 - `reason`: why a row is not assessable or not separable.
 - Study rows: `study_share_of_counts`, `other_studies_nsig`, `int_null` (says that the null was added after the first results).
+
+**Version 2.1 (16:05) additions**, appended; no column was renamed or removed, and no verdict changed:
+
+- `int_null_median` and `sam_fdr_median` are new.
+- `sam_fdr` is now capped at 1, and is a warning only.
+- `null_false_matters` is now blank for rows that are not decided (not assessable or not separable). On study rows it is estimated from the pseudo-study draws, no longer fixed at 0.05. The column sums give the expected chance "matters": 0.23 + 0.9 (exc) and 0.51 + 1.2 (ALL).
+- `note` on OPC × leave out GSE138852 says that it is chance level and carried by one control library. The grids in `headline_<pool>.md` mark it "matters‡".
 
 **Unchanged**
 

@@ -158,3 +158,18 @@ All times UTC, 2026-11-13. Jobs are named b2_* (the Slurm user ext-joshim is sha
   P 0.03): at chance level. No two-level flag matters in either pool.
 15:45  report.md version 2 (final), methods.md 6b, tables/README.md v2, PSEUDOBULK_README note on PVM; tables and
   figures copied locally from the v2 summariser.
+
+16:00  Reviewer's follow-up on version 2 (end of analyses/review/B2_de_review.md): sound; four small corrections, local only.
+  Version 2 report/methods/tables/figures/05 script copied to superseded/v2_1545/. 05_summarise.py -> version 2.1, rerun
+  locally on the same run outputs (no NEMO job):
+  1. PVM 6 genes: reported as borderline (FDR 0.047-0.049), limma only (edgeR 0), tracking residual microglia, label-
+     dependent; only LYVE1 named. methods.md sentence on leave-one-donor-out stability corrected (the review checked the
+     macrophage-against-microglia genes, not these 6).
+  2. SAM-style FDR capped at 1, median beside the mean (new columns int_null_median, sam_fdr_median; median is 0 in
+     every row); labelled a warning used by no verdict.
+  3. Expected chance "matters" for study rows from the pseudo-study draws (leave-one-draw-out): 0.90 (exc), 1.20 (ALL);
+     two-level 0.23 and 0.51 over decided rows (null_false_matters blanked for undecided rows; the 0.54 had included the
+     not-separable ALL chemistry/region rows). Pools share donors: stated.
+  4. OPC x leave out GSE138852: note added (leaving out AD1_AD2 or Ct1_Ct2 removes all 5 genes; CNDP2, ZMIZ2 near zero in
+     Ct1_Ct2); grids show "matters‡" with a footnote.
+  Verdicts identical to version 2 (checked: all rows). Column names unchanged; two columns appended.

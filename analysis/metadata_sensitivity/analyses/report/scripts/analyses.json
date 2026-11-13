@@ -42,9 +42,8 @@
   "question": "Does cell-type differential expression, AD against control, hold in each half of each flag?",
   "included": true,
   "included_utc": "2026-11-13",
-  "note": "interim, 14:50 UTC; ALL glutamatergic, oligodendrocyte and OPC pending",
-  "interim": true,
-  "tables": "superseded/v1_interim_1450/tables"
+  "note": "final, version 2.1",
+  "interim": false
  },
  "B5": {
   "folder": "metadata_sensitivity_claims",

@@ -1,0 +1,17 @@
+half_id	null	measure	covariates	n_cov	R2_null	raw_pct	adj_pct	adj_p
+sex=female	match	ami_H	technical	7	0.09	18.0	19.0	0.198
+sex=female	match	ami_U	technical	7	0.16	51.0	40.0	0.406
+sex=female	match	knn_pres_H	technical	7	0.16	70.0	65.0	0.653
+sex=female	match	knn_pres_U	technical	7	0.19	28.0	33.0	0.337
+sex=female	match	ami_H	technical + class mix	9	0.28	18.0	24.0	0.248
+sex=female	match	ami_U	technical + class mix	9	0.18	51.0	38.0	0.386
+sex=female	match	knn_pres_H	technical + class mix	9	0.39	70.0	81.0	0.812
+sex=female	match	knn_pres_U	technical + class mix	9	0.31	28.0	45.0	0.455
+sex=male	match	ami_H	technical	8	0.09	89.0	90.0	0.901
+sex=male	match	ami_U	technical	8	0.11	81.0	71.0	0.713
+sex=male	match	knn_pres_H	technical	8	0.28	62.0	30.0	0.307
+sex=male	match	knn_pres_U	technical	8	0.29	84.0	58.0	0.584
+sex=male	match	ami_H	technical + class mix	10	0.21	89.0	85.0	0.851
+sex=male	match	ami_U	technical + class mix	10	0.12	81.0	65.0	0.653
+sex=male	match	knn_pres_H	technical + class mix	10	0.32	62.0	23.0	0.238
+sex=male	match	knn_pres_U	technical + class mix	10	0.37	84.0	49.0	0.495

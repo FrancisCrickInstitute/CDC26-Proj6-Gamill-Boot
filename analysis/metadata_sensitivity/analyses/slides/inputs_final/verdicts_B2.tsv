@@ -1,0 +1,17 @@
+analysis	pool	flag	flag_detail	category	detail	partial
+B2	excGSE263468	sex	sex	no detectable effect	11 classes tested; 1 crit. in 2	2
+B2	excGSE263468	chemistry	chemistry	not separable	split along study lines	0
+B2	excGSE263468	region	region	not separable	split along study lines	0
+B2	excGSE263468	sort	sort	not assessable	< 3 donors of a condition in a half	0
+B2	excGSE263468	apoe4	apoe4	not assessable	< 3 donors of a condition in a half	0
+B2	excGSE263468	age	age	no detectable effect	3 classes tested; 1 crit. in 1	1
+B2	excGSE263468	pmi	pmi	not assessable	< 3 donors of a condition in a half	0
+B2	excGSE263468	study	study	no detectable effect	30 leave-outs tested; 1 'matters' call (OPC without GSE138852) at chance level, ~1.5 expected	0
+B2	ALL	sex	sex	no detectable effect	9 classes tested	0
+B2	ALL	chemistry	chemistry	not assessable	< 3 donors of a condition in a half	0
+B2	ALL	region	region	not separable	technical confound in GSE263468 donors	0
+B2	ALL	sort	sort	no detectable effect	4 classes tested; 1 crit. in 1	1
+B2	ALL	apoe4	apoe4	no detectable effect	3 classes tested	0
+B2	ALL	age	age	no detectable effect	7 classes tested	0
+B2	ALL	pmi	pmi	no detectable effect	6 classes tested	0
+B2	ALL	study	study	no detectable effect	35 leave-outs tested; 1 'matters' call (OPC without GSE138852) at chance level, ~1.8 expected	0
