@@ -39,6 +39,8 @@ Exit status:
 | 1 | At least one trial ended in error: a grader or the judge failed, guard registration failed, or the agent left no session log. The reason is in that trial's `trial.json` `note` and on stderr. |
 | 2 | Harness error, before or outside any trial: the suite does not load, a source is unreadable or not yet fetched, the job directory exists, `claude` is missing, the NEMO probe failed, or a fetch failed. |
 
+**Agent trials hide answers only in the checkout that runs the suite.** Other checkouts and worktrees of this repository on the same machine (for example under `.claude/worktrees/`) have their own `papers/results/` and `evals/`, which an agent can still read. Run agent suites from the main checkout, and list any other copy in the suite's `hidden_paths` as an absolute path, or remove it, before launching agents.
+
 Install the `evals` dependency group (`uv sync --group evals`) if a case's Python graders import `numpy`, `pandas` or `scipy`.
 
 ### Agent trials
@@ -61,7 +63,7 @@ For each agent trial the harness:
 
 `--setting-sources user` keeps the project and local settings of the checkout out of the trial. **Plugins enabled only in a project's `.claude/settings*.json` therefore do not load for the agent:** enable the plugins a task needs, such as nemo-guardrails, at user scope, or rely on an organisation-installed copy.
 
-One limit applies. Hidden paths are resolved in the checkout that holds the suite, so other checkouts and worktrees of the repository on the same machine, with their own `papers/results/` and `evals/`, stay readable unless listed in `hidden_paths` (an absolute path is accepted).
+Hidden paths are resolved in the checkout that holds the suite; see the warning under [Installing and running](#installing-and-running).
 
 A second NEMO guard, such as the one `pipelines-ops` ships, reads registrations from its own place and asks on every write the harness registered; disable that plugin in the agent's settings (`"enabledPlugins": {"pipelines-ops@pipelines-technology-claude-plugins": false}`), as `suites/cheat-analysis/agent-settings.json` does.
 
