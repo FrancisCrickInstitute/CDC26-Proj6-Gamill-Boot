@@ -1,0 +1,43 @@
+{
+  "scope": "Secondary AD-related contrasts; distinct from primary AD/control",
+  "source": {
+    "source": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/TIER1_TIER2_nobig/objects/06_annotation/06_final_annotated.h5ad",
+    "source_sha256": "ccd131e7dda6c25f2dc1a5fe4d7744937b2903b8669aea6ef10e501d2505e969",
+    "input_cells": 396375,
+    "selected_unique_cells": 63048,
+    "profiles": 61,
+    "genes": 34221,
+    "diagnoses": [
+      "EOAD",
+      "DSAD",
+      "Preclinical AD neuropathology",
+      "Control"
+    ],
+    "downsampling": false,
+    "counts": "raw layers/counts",
+    "annotation": "final Oligodendrocyte and Endothelial; Microglia/PVM intersected with exact author microglia labels; Capillary EC exact author label",
+    "script_sha256": "d6d0e95ad347e7056e0876261501b516d46d49ec321d8e1b7cb6123a6c91e1ef",
+    "panel_sha256": "f8fe8d164fde61a739af00a9f521640dcd615ea6a1f4515dd7c73cd60bcc4b22",
+    "outputs": {
+      "selected_cells.csv.gz": "91f8d87478c94a1875b7c16d667c9855cad4d0096c0900ae5cedecfea6825517",
+      "metadata.csv": "4b77986b1419d9ec2ffd49f8f58cc4ce2660b1e15a07a81d3bb20ffcff04b6cc",
+      "counts.mtx.gz": "19f2b35b460d12bf3af98b75b7b73e544a0a8f09ad836ef9645a93742e510969",
+      "genes.csv": "ded8005b34f3b136a144585ec918a1767168c51b13c4bb4172a3c555114c252f",
+      "available_support.csv": "417b846b808cb3e025002479b223d65e181c18d5c161823af3569d3e1505adab"
+    }
+  },
+  "claims": 26,
+  "contrasts": [
+    "farrell_eoad",
+    "farrell_dsad",
+    "rodriguez_preclinical"
+  ],
+  "models": 24,
+  "complete_models": 11,
+  "effect_rows": 28,
+  "outputs": {
+    "model_status.csv": "71e44bae70104240ac29494954197c3458b7ecc8c2c7ed456788cb87666a59b3",
+    "claim_coverage.csv": "ad345209b7a9fc914dfbb9e3385952809055d62106dc0979680da3ba89617d64",
+    "claim_effects.csv": "8f236330df1b143530907965caf8349681b74370356efa7d2b15577f05fd83eb"
+  }
+}

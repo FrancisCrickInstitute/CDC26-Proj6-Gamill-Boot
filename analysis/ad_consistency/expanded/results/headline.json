@@ -1,0 +1,18 @@
+{
+  "primary_AD": {
+    "claims_estimable": 6,
+    "claims_FDR_lt_005": 0
+  },
+  "AD_plus_EOAD": {
+    "claims_estimable": 9,
+    "claims_FDR_lt_005": 0
+  },
+  "AD_plus_EOAD_preclinical": {
+    "claims_estimable": 11,
+    "claims_FDR_lt_005": 0
+  },
+  "AD_plus_DSAD_preclinical": {
+    "claims_estimable": 11,
+    "claims_FDR_lt_005": 0
+  }
+}

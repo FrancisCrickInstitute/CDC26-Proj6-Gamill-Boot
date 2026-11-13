@@ -1,4 +1,6 @@
-# AD-only cross-study consistency
+# AD-focused cross-study consistency
+
+[Additional AD-related studies and contrasts](expanded/README.md) add Farrell and Rodriguez while preserving the original primary results.
 
 The combined analyses are now available: [meta-analysis and joint final-dataset results](combined/README.md).
 
@@ -120,11 +122,12 @@ tables and receipts, and `ad_summary` holds the verified combined results.
 Submission receipts are recorded in `../claims_production/run_state.json`.
 The local `results/COMPLETE.json` records source and result checksums.
 
-## Dataset coverage audit
+## Original strict-label coverage audit
 
-All six studies in the approved final object were screened. The strict AD/Control
-definition remains unchanged following user review. No additional eligible study
-is omitted from this scope. [Verified coverage counts](results/available_support.csv)
+All six studies in the approved final object were screened. The primary AD/Control
+definition remains unchanged. Broader AD-related contrasts are now evaluated
+separately, following the clarified scope. No dataset outside the six-study scope
+is added. [Verified coverage counts](results/available_support.csv)
 include all final cells before claim-cell-type and donor-support filters.
 
 | Study | Contribution under strict AD/Control |
@@ -136,5 +139,6 @@ include all final cells before claim-cell-type and donor-support filters.
 | GSE284141, Farrell | Controls present; cases labelled EOAD/DSAD, excluded under the strict definition |
 | GSE287652, Rodriguez | Controls present; cases labelled preclinical AD neuropathology, excluded under the strict definition |
 
-No secondary EOAD or preclinical contrasts were launched. Control-only strata
-are not added to the joint disease contrast. GSE263468 remains excluded.
+This describes the original primary analysis. The subsequent AD-related expansion
+adds separate EOAD, DSAD and preclinical contrasts as documented below. Control-only
+strata are not added to the original joint disease contrast. GSE263468 remains excluded.

@@ -453,6 +453,72 @@
       ],
       "dependency": null,
       "submitted_utc": "2026-11-13T12:28:58.688527+00:00"
+    },
+    "ad_no_study": {
+      "id": "63972760",
+      "script": "ad_v2/no_study_code/run_no_study.py",
+      "args": [
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/ad_v2",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/ad_v2/no_study_code"
+      ],
+      "dependency": null,
+      "submitted_utc": "2026-11-13T12:34:00.188106+00:00"
+    },
+    "ad_related_prepare": {
+      "id": "63972901",
+      "script": "ad_related_v1/ad_code/prepare.py",
+      "args": [
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/ad_related_v1/ad_inputs",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/ad_related_v1/ad_code/claims.csv",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/code"
+      ],
+      "dependency": null,
+      "submitted_utc": "2026-11-13T12:50:10.746914+00:00"
+    },
+    "ad_related_farrell_eoad": {
+      "id": "63972903",
+      "script": "ad_related_v1/ad_code/run_study.py",
+      "args": [
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/ad_related_v1",
+        "GSE284141",
+        "EOAD",
+        "farrell_eoad"
+      ],
+      "dependency": "63972901",
+      "submitted_utc": "2026-11-13T12:50:22.028429+00:00"
+    },
+    "ad_related_farrell_dsad": {
+      "id": "63972905",
+      "script": "ad_related_v1/ad_code/run_study.py",
+      "args": [
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/ad_related_v1",
+        "GSE284141",
+        "DSAD",
+        "farrell_dsad"
+      ],
+      "dependency": "63972901",
+      "submitted_utc": "2026-11-13T12:50:33.289937+00:00"
+    },
+    "ad_related_rodriguez_preclinical": {
+      "id": "63972907",
+      "script": "ad_related_v1/ad_code/run_study.py",
+      "args": [
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/ad_related_v1",
+        "GSE287652",
+        "Preclinical AD neuropathology",
+        "rodriguez_preclinical"
+      ],
+      "dependency": "63972901",
+      "submitted_utc": "2026-11-13T12:50:44.698544+00:00"
+    },
+    "ad_related_summary": {
+      "id": "63972910",
+      "script": "scripts/ad_related_summarize.py",
+      "args": [
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/ad_related_v1"
+      ],
+      "dependency": "63972903:63972905:63972907",
+      "submitted_utc": "2026-11-13T12:51:10.710088+00:00"
     }
   }
 }

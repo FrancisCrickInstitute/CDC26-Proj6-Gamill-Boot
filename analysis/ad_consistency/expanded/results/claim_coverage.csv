@@ -1,0 +1,157 @@
+claim_id,gene,cell_type,expected_direction,origin_study,study,contrast,contrast_id,region,model,n_case,n_control,n_cells,unit,originating_study,state,reason
+chia2025_C01,MSR1,Microglia,up,GSE303823,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+grubman2019_C04,CX3CR1,Microglia,down,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+grubman2019_C05,P2RY12,Microglia,down,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+grubman2019_C06,P2RY13,Microglia,down,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+grubman2019_C07,CD86,Microglia,down,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+grubman2019_C08,CD83,Microglia,down,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+grubman2019_C09,LPAR6,Microglia,down,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+grubman2019_C10,GPR183,Microglia,down,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+chia2025_C01,MSR1,Microglia,up,GSE303823,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C04,CX3CR1,Microglia,down,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C05,P2RY12,Microglia,down,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C06,P2RY13,Microglia,down,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C07,CD86,Microglia,down,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C08,CD83,Microglia,down,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C09,LPAR6,Microglia,down,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C10,GPR183,Microglia,down,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+chia2025_C02,HSPA1A,Oligodendrocyte,up,GSE303823,GSE284141,EOAD vs Control,farrell_eoad,frontal cortex grey matter,unadjusted,4,4,17850,donor,False,estimated,
+chia2025_C02,HSPA1A,Oligodendrocyte,up,GSE303823,GSE284141,EOAD vs Control,farrell_eoad,frontal cortex grey matter,age_sex,4,4,17850,donor,False,estimated,
+grubman2019_C01,HLA-E,Endothelial cell,up,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,frontal cortex grey matter,unadjusted,4,4,1946,donor,False,estimated,
+grubman2019_C02,MEF2C,Endothelial cell,up,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,frontal cortex grey matter,unadjusted,4,4,1946,donor,False,estimated,
+grubman2019_C03,NFKBIA,Endothelial cell,up,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,frontal cortex grey matter,unadjusted,4,4,1946,donor,False,estimated,
+grubman2019_C01,HLA-E,Endothelial cell,up,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,frontal cortex grey matter,age_sex,4,4,1946,donor,False,estimated,
+grubman2019_C02,MEF2C,Endothelial cell,up,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,frontal cortex grey matter,age_sex,4,4,1946,donor,False,estimated,
+grubman2019_C03,NFKBIA,Endothelial cell,up,GSE138852,GSE284141,EOAD vs Control,farrell_eoad,frontal cortex grey matter,age_sex,4,4,1946,donor,False,estimated,
+estrella2026_C01,HSPA1A,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C02,HSPA1B,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C03,HSPH1,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C04,HSP90AA1,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C05,RPS11,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C06,RPS13,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C07,RPS27,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C08,RPS27A,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C09,RPL3,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C10,RPL9,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C11,RPL23A,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C12,RPL41,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C13,HLA-B,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C14,CLDN5,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C01,HSPA1A,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C02,HSPA1B,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C03,HSPH1,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C04,HSP90AA1,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C05,RPS11,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C06,RPS13,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C07,RPS27,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C08,RPS27A,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C09,RPL3,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C10,RPL9,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C11,RPL23A,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C12,RPL41,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C13,HLA-B,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C14,CLDN5,Capillary EC,up,GSE327289,GSE284141,EOAD vs Control,farrell_eoad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+chia2025_C01,MSR1,Microglia,up,GSE303823,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+grubman2019_C04,CX3CR1,Microglia,down,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+grubman2019_C05,P2RY12,Microglia,down,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+grubman2019_C06,P2RY13,Microglia,down,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+grubman2019_C07,CD86,Microglia,down,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+grubman2019_C08,CD83,Microglia,down,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+grubman2019_C09,LPAR6,Microglia,down,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+grubman2019_C10,GPR183,Microglia,down,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+chia2025_C01,MSR1,Microglia,up,GSE303823,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C04,CX3CR1,Microglia,down,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C05,P2RY12,Microglia,down,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C06,P2RY13,Microglia,down,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C07,CD86,Microglia,down,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C08,CD83,Microglia,down,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C09,LPAR6,Microglia,down,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C10,GPR183,Microglia,down,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+chia2025_C02,HSPA1A,Oligodendrocyte,up,GSE303823,GSE284141,DSAD vs Control,farrell_dsad,frontal cortex grey matter,unadjusted,8,4,43264,donor,False,estimated,
+chia2025_C02,HSPA1A,Oligodendrocyte,up,GSE303823,GSE284141,DSAD vs Control,farrell_dsad,frontal cortex grey matter,age_sex,8,4,43264,donor,False,estimated,
+grubman2019_C01,HLA-E,Endothelial cell,up,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,frontal cortex grey matter,unadjusted,8,4,3113,donor,False,estimated,
+grubman2019_C02,MEF2C,Endothelial cell,up,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,frontal cortex grey matter,unadjusted,8,4,3113,donor,False,estimated,
+grubman2019_C03,NFKBIA,Endothelial cell,up,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,frontal cortex grey matter,unadjusted,8,4,3113,donor,False,estimated,
+grubman2019_C01,HLA-E,Endothelial cell,up,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,frontal cortex grey matter,age_sex,8,4,3113,donor,False,estimated,
+grubman2019_C02,MEF2C,Endothelial cell,up,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,frontal cortex grey matter,age_sex,8,4,3113,donor,False,estimated,
+grubman2019_C03,NFKBIA,Endothelial cell,up,GSE138852,GSE284141,DSAD vs Control,farrell_dsad,frontal cortex grey matter,age_sex,8,4,3113,donor,False,estimated,
+estrella2026_C01,HSPA1A,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C02,HSPA1B,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C03,HSPH1,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C04,HSP90AA1,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C05,RPS11,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C06,RPS13,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C07,RPS27,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C08,RPS27A,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C09,RPL3,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C10,RPL9,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C11,RPL23A,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C12,RPL41,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C13,HLA-B,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C14,CLDN5,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C01,HSPA1A,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C02,HSPA1B,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C03,HSPH1,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C04,HSP90AA1,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C05,RPS11,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C06,RPS13,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C07,RPS27,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C08,RPS27A,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C09,RPL3,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C10,RPL9,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C11,RPL23A,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C12,RPL41,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C13,HLA-B,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C14,CLDN5,Capillary EC,up,GSE327289,GSE284141,DSAD vs Control,farrell_dsad,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+chia2025_C01,MSR1,Microglia,up,GSE303823,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,unadjusted,6,4,1406,donor,False,estimated,
+grubman2019_C04,CX3CR1,Microglia,down,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,unadjusted,6,4,1406,donor,False,estimated,
+grubman2019_C05,P2RY12,Microglia,down,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,unadjusted,6,4,1406,donor,False,estimated,
+grubman2019_C06,P2RY13,Microglia,down,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,unadjusted,6,4,1406,donor,False,estimated,
+grubman2019_C07,CD86,Microglia,down,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,unadjusted,6,4,1406,donor,False,estimated,
+grubman2019_C08,CD83,Microglia,down,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,unadjusted,6,4,1406,donor,False,estimated,
+grubman2019_C09,LPAR6,Microglia,down,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,unadjusted,6,4,1406,donor,False,estimated,
+grubman2019_C10,GPR183,Microglia,down,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,unadjusted,6,4,1406,donor,False,estimated,
+chia2025_C01,MSR1,Microglia,up,GSE303823,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C04,CX3CR1,Microglia,down,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C05,P2RY12,Microglia,down,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C06,P2RY13,Microglia,down,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C07,CD86,Microglia,down,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C08,CD83,Microglia,down,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C09,LPAR6,Microglia,down,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C10,GPR183,Microglia,down,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+chia2025_C02,HSPA1A,Oligodendrocyte,up,GSE303823,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,unadjusted,6,4,7533,donor,False,estimated,
+chia2025_C02,HSPA1A,Oligodendrocyte,up,GSE303823,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C01,HLA-E,Endothelial cell,up,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,unadjusted,3,3,326,donor,False,estimated,
+grubman2019_C02,MEF2C,Endothelial cell,up,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,unadjusted,3,3,326,donor,False,estimated,
+grubman2019_C03,NFKBIA,Endothelial cell,up,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,unadjusted,3,3,326,donor,False,estimated,
+grubman2019_C01,HLA-E,Endothelial cell,up,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C02,MEF2C,Endothelial cell,up,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+grubman2019_C03,NFKBIA,Endothelial cell,up,GSE138852,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,entorhinal cortex,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C01,HSPA1A,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C02,HSPA1B,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C03,HSPH1,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C04,HSP90AA1,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C05,RPS11,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C06,RPS13,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C07,RPS27,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C08,RPS27A,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C09,RPL3,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C10,RPL9,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C11,RPL23A,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C12,RPL41,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C13,HLA-B,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C14,CLDN5,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,unadjusted,0,0,0,donor,False,untested,Need six replicate units total and two per group
+estrella2026_C01,HSPA1A,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C02,HSPA1B,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C03,HSPH1,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C04,HSP90AA1,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C05,RPS11,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C06,RPS13,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C07,RPS27,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C08,RPS27A,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C09,RPL3,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C10,RPL9,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C11,RPL23A,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C12,RPL41,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C13,HLA-B,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
+estrella2026_C14,CLDN5,Capillary EC,up,GSE327289,GSE287652,Preclinical AD neuropathology vs Control,rodriguez_preclinical,unavailable,age_sex,0,0,0,donor,False,untested,Age or sex missing or constant; no automatic covariate removal
