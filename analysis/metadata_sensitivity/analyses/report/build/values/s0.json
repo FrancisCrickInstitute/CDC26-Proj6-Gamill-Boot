@@ -1,9 +1,18 @@
 {
+ "b1_donor_range": "4.0% to 23.4%",
+ "b1_ad_sig_teams": "custom",
+ "b1_n_ad_sig_teams": "1",
+ "b1_n_sex_sig": "0",
+ "b1_n_sex_objects": "5",
+ "b1_n_defined": "48",
+ "b1_group_covs_absent": "condition, AD against control, sex, APOE and age",
+ "b1_n_group_cov_clusters": "1",
+ "b1_group_cov_clusters": "custom's excGSE263468 cluster 4 (Doublet/ambient, 13,861 nuclei), 94% of whose nuclei with a value are PMI below the median, top study GSE284141 (60%); in that pool PMI is recorded only for GSE284141",
  "included_B1": "yes",
  "included_B4": "no",
  "included_B3": "yes",
  "included_B2": "no",
  "included_B5": "yes",
  "n_matters_cells": "3",
- "matters_cells": "Chemistry in ALL for embedding structure (beyond the null (q < 0.05) in custom, fable5.1); Region in ALL for embedding structure (beyond the null (q < 0.05) in custom, fable5.1); PMI in ALL for embedding structure (beyond the null (q < 0.05) in custom)"
+ "matters_cells": "Chemistry in ALL for embedding structure (beyond the null (q < 0.05) in custom (p 0.001, q 0.003); fable5.1 (p 0.001, q 0.003)); Region in ALL for embedding structure (beyond the null (q < 0.05) in custom (p 0.001, q 0.003); fable5.1 (p 0.001, q 0.003)); PMI in ALL for embedding structure (beyond the null (q < 0.05) in custom (p 0.009, q 0.017); not in fable5.1 (p 0.031, q 0.067); numeric pmi within its null (q 0.12 to 0.37); recorded for 61 donors of two studies (GSE263468, GSE284141))"
 }

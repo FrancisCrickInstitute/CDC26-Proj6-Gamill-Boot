@@ -49,6 +49,54 @@ def cell(v, notes, key, pool, flag):
     return r["category"], r["detail"], note
 
 
+B1_OBJ = {"EXC_custom": ("custom", "excGSE263468"), "EXC_fable": ("fable5.1", "excGSE263468"),
+          "EXC_clawbio": ("ClawBio", "excGSE263468"), "ALL_custom": ("custom", "ALL"), "ALL_fable": ("fable5.1", "ALL")}
+GROUP_COVS = {"condition": "condition", "AD_vs_Control": "AD against control", "sex": "sex", "apoe4": "APOE",
+              "age": "age", "age_flag": "age", "pmi": "PMI", "pmi_flag": "PMI"}
+
+
+def b1_values(V):
+    """The summary's statements about B1, computed here from B1's tables (independent of section 3's script)."""
+    from rcommon import analysis_dir, f_p, words_list
+    t = analysis_dir("metadata_structure") / "tables"
+    c = read_tsv(t / "covariate_ranking.tsv")
+    d = read_tsv(t / "clusters_defined_by_metadata.tsv")
+    df = read_tsv(t / "donor_flags.tsv", dtype=str)
+    dn = c[c["covariate"] == "donor"]["r2_within_class"] * 100
+    V["b1_donor_range"] = f"{dn.min():.1f}% to {dn.max():.1f}%"
+    ad = c[(c["covariate"] == "AD_vs_Control") & (c["p_r2"] < 0.05)]
+    V["b1_ad_sig_teams"] = words_list(sorted({B1_OBJ[o][0] for o in ad["object"]}))
+    V["b1_n_ad_sig_teams"] = str(len({B1_OBJ[o][0] for o in ad["object"]}))
+    sx = c[c["covariate"] == "sex"]
+    V["b1_n_sex_sig"] = str(int((sx["p_r2"] < 0.05).sum()))
+    V["b1_n_sex_objects"] = str(len(sx))
+    V["b1_n_defined"] = str(len(d))
+    g = d[d["covariate"].isin(GROUP_COVS)]
+    absent = sorted({v for k, v in GROUP_COVS.items()} - {GROUP_COVS[k] for k in g["covariate"]},
+                    key=list(dict.fromkeys(GROUP_COVS.values())).index)
+    V["b1_group_covs_absent"] = (", ".join(absent[:-1]) + " or " + absent[-1]) if len(absent) > 1 else \
+        "".join(absent)
+    parts = []
+    for r in g.itertuples():
+        team, pool = B1_OBJ[r.object]
+        col = {"pmi_flag": f"pmi_flag_{pool}", "age_flag": f"age_flag_{pool}"}.get(r.covariate, None)
+        rec = ""
+        if col and col in df.columns:
+            inpool = df[df[f"in_{pool}"].str.lower() == "true"] if f"in_{pool}" in df.columns else df
+            st = sorted(inpool[inpool[col].fillna("") != ""]["study"].unique())
+            rec = f"; in that pool {GROUP_COVS[r.covariate]} is recorded only for {words_list(st)}" \
+                if len(st) == 1 else f"; in that pool {GROUP_COVS[r.covariate]} is recorded for {len(st)} studies"
+        parts.append(f"{team}'s {pool} cluster {r.cluster} ({r.team_label}, {int(r.n_cells):,} nuclei), "
+                     f"{r.share * 100:.0f}% of whose nuclei with a value are {GROUP_COVS[r.covariate]} "
+                     f"{'below' if str(r.value).startswith('lt') else 'at or above'} the median"
+                     if r.covariate in ("pmi_flag", "age_flag") else
+                     f"{team}'s {pool} cluster {r.cluster} ({r.team_label}, {int(r.n_cells):,} nuclei), "
+                     f"{GROUP_COVS[r.covariate]} = {r.value}")
+        parts[-1] += f", top study {r.top_study} ({r.top_study_share * 100:.0f}%){rec}"
+    V["b1_n_group_cov_clusters"] = str(len(g))
+    V["b1_group_cov_clusters"] = "; ".join(parts) if parts else "none"
+
+
 def main():
     V = Values("s0")
     v, notes = load()

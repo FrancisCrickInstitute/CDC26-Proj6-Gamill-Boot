@@ -184,3 +184,21 @@ Labels used here are the teams' labels, made by pipelines that could see the met
     per library with custom labels (ClawBio 7-157); fable5.1 and ClawBio labels do not show it (q 0.41, 0.26).
   - GSE303823's striatal-marker neurons (custom "MSN-like", fable5.1 "Neuron (unresolved)") are all in DLB/PDD
     donors; AD and control donors hold 0 MSN-like and 0-13 unresolved nuclei (tables/gse303823_neuron_check.tsv).
+[14:00Z] CHECKS before writing (local, on copies of the NEMO tables; formatting and verification only): which donor
+  drives the PMI result (GSE284141_D13 in all three labellings, unmoderated OLS |t| 3.3-3.8 -> 1.0-1.1 without it);
+  GSE138852 glutamatergic q with fable5.1 (0.41) and ClawBio (0.26); every number quoted in report.md checked against
+  the tables (five statements corrected before splicing: GSE327289 interaction range -1.3 to -1.9 with p up to 0.051;
+  NeuN+ q >= 0.76; custom vs ClawBio differ in 3 of 6 classes; NeuN+-only donors are 1 AD + controls; the PMI reply
+  compares continuous PMI, not the review's median split).
+[14:05Z] REPORT v2 written (report.md; v1 kept as superseded/report_v1.md): corrected main body spliced from
+  tables/md_*.md (step 14) and tables/astro_full.md; Addendum A (astrocytes, marked as a confirmation in the same
+  data); Reply to the review; Hand-back. methods.md v2 (v1 kept as superseded/methods_v1.md). Version 1's report
+  fragments work/md_*.md moved to superseded/work/.
+  WHAT CHANGED IN THE CONCLUSIONS: (1) the GABAergic-down / microglia-up finding is significant with every labelling
+  in both pools on the six-class basis, but not established when study is treated as random (HKSJ intervals include
+  0) and the ALL microglia effect shrinks when GSE263468's region/chemistry mix is modelled; (2) under the within-study
+  interaction no flag robustly modifies it; two custom-only "matters" fail robustness (one control donor; single-digit
+  counts); detectable interactions are ~1.2-3 log2; (3) sort: GSE327289 only for microglia/astrocyte (opposite AD
+  effect, study-confounded), NeuN+ paired within donor x region changes nothing, v1's OPC flip came from NeuN+-only
+  donors; (4) label dependence confined to custom in excGSE263468 (0.2-0.35 log2); (5) astrocyte GFAP-high share
+  higher in AD with both teams' clusters, not modified by any flag (confirmation in the same data).

@@ -19,17 +19,17 @@ excGSE263468	sort	B4	Cell populations (clustering)	awaiting result	running
 excGSE263468	sort	B3	Composition	not separable	split along study lines	review: shifts mostly a log-ratio artefact of classes absent from GSE327289
 excGSE263468	sort	B2	Differential expression	awaiting result	running	
 excGSE263468	sort	B5	Published claims	not separable	constant within every study	review: cannot be answered with these claims (no reproduced claim has an assessable half; interaction tests detect only very large differences)
-excGSE263468	apoe4	B1	Embedding structure	no detectable effect	within the null in all three objects; mixing test below its null (p < 0.05) in custom, fable5.1, ClawBio	
+excGSE263468	apoe4	B1	Embedding structure	no detectable effect	within the null in all three objects; mixing test below its null (p < 0.05) in custom, fable5.1, ClawBio; recorded for 38 donors of two studies (GSE243292, GSE327289)	
 excGSE263468	apoe4	B4	Cell populations (clustering)	awaiting result	running	
 excGSE263468	apoe4	B3	Composition	not assessable	< 3 units in a half	
 excGSE263468	apoe4	B2	Differential expression	awaiting result	running	
 excGSE263468	apoe4	B5	Published claims	not assessable	0 of 9 reproduced claims assessable; 14 others tested	review: cannot be answered with these claims (no reproduced claim has an assessable half; interaction tests detect only very large differences)
-excGSE263468	age	B1	Embedding structure	no detectable effect	within the null in all three objects; mixing test below its null (p < 0.05) in custom, ClawBio	
+excGSE263468	age	B1	Embedding structure	no detectable effect	within the null in all three objects; mixing test below its null (p < 0.05) in custom, ClawBio; numeric age within its null (q 0.32 to 0.43); recorded for 87 donors of two studies (GSE284141, GSE327289)	
 excGSE263468	age	B4	Cell populations (clustering)	awaiting result	running	
 excGSE263468	age	B3	Composition	not assessable	< 3 units in a half	
 excGSE263468	age	B2	Differential expression	awaiting result	running	
 excGSE263468	age	B5	Published claims	not assessable	0 of 9 reproduced claims assessable; 14 others tested	review: cannot be answered with these claims (no reproduced claim has an assessable half; interaction tests detect only very large differences)
-excGSE263468	pmi	B1	Embedding structure	no detectable effect	p < 0.05 but q ≥ 0.05 in custom, ClawBio; mixing test below its null (p < 0.05) in fable5.1; PMI recorded for one study	
+excGSE263468	pmi	B1	Embedding structure	no detectable effect	p < 0.05 but q ≥ 0.05 in custom, ClawBio; mixing test below its null (p < 0.05) in fable5.1; numeric pmi within its null (q 0.19 to 0.44); recorded for 16 donors of one study (GSE284141)	
 excGSE263468	pmi	B4	Cell populations (clustering)	awaiting result	running	
 excGSE263468	pmi	B3	Composition	not assessable	< 3 units in a half	
 excGSE263468	pmi	B2	Differential expression	awaiting result	running	
@@ -44,12 +44,12 @@ ALL	sex	B4	Cell populations (clustering)	awaiting result	running
 ALL	sex	B3	Composition	no detectable effect	10 classes tested	review: only an interaction large enough to reverse the effect could be detected
 ALL	sex	B2	Differential expression	awaiting result	running	
 ALL	sex	B5	Published claims	not assessable	claims are from the six excGSE263468 studies	
-ALL	chemistry	B1	Embedding structure	matters	beyond the null (q < 0.05) in custom, fable5.1	
+ALL	chemistry	B1	Embedding structure	matters	beyond the null (q < 0.05) in custom (p 0.001, q 0.003); fable5.1 (p 0.001, q 0.003)	
 ALL	chemistry	B4	Cell populations (clustering)	awaiting result	running	
 ALL	chemistry	B3	Composition	no detectable effect	10 classes tested; 1 crit. in 2	review: only an interaction large enough to reverse the effect could be detected
 ALL	chemistry	B2	Differential expression	awaiting result	running	
 ALL	chemistry	B5	Published claims	not assessable	claims are from the six excGSE263468 studies	
-ALL	region	B1	Embedding structure	matters	beyond the null (q < 0.05) in custom, fable5.1	
+ALL	region	B1	Embedding structure	matters	beyond the null (q < 0.05) in custom (p 0.001, q 0.003); fable5.1 (p 0.001, q 0.003)	
 ALL	region	B4	Cell populations (clustering)	awaiting result	running	
 ALL	region	B3	Composition	no detectable effect	10 classes tested; 1 crit. in 6	review: only an interaction large enough to reverse the effect could be detected
 ALL	region	B2	Differential expression	awaiting result	running	
@@ -59,17 +59,17 @@ ALL	sort	B4	Cell populations (clustering)	awaiting result	running
 ALL	sort	B3	Composition	no detectable effect	10 classes tested; 1 crit. in 9	review: not a within-donor test; the paired NeuN+ analysis is null; review: only an interaction large enough to reverse the effect could be detected
 ALL	sort	B2	Differential expression	awaiting result	running	
 ALL	sort	B5	Published claims	not assessable	claims are from the six excGSE263468 studies	
-ALL	apoe4	B1	Embedding structure	no detectable effect	within the null in both objects	
+ALL	apoe4	B1	Embedding structure	no detectable effect	within the null in both objects; recorded for 83 donors of three studies (GSE243292, GSE263468, GSE327289)	
 ALL	apoe4	B4	Cell populations (clustering)	awaiting result	running	
 ALL	apoe4	B3	Composition	no detectable effect	10 classes tested; 1 crit. in 1	review: only an interaction large enough to reverse the effect could be detected
 ALL	apoe4	B2	Differential expression	awaiting result	running	
 ALL	apoe4	B5	Published claims	not assessable	claims are from the six excGSE263468 studies	
-ALL	age	B1	Embedding structure	no detectable effect	within the null in both objects	
+ALL	age	B1	Embedding structure	no detectable effect	within the null in both objects; numeric age within its null (q 0.25 to 0.52); recorded for 133 donors of three studies (GSE263468, GSE284141, GSE327289)	
 ALL	age	B4	Cell populations (clustering)	awaiting result	running	
 ALL	age	B3	Composition	not assessable	< 3 units in a half	
 ALL	age	B2	Differential expression	awaiting result	running	
 ALL	age	B5	Published claims	not assessable	claims are from the six excGSE263468 studies	
-ALL	pmi	B1	Embedding structure	matters	beyond the null (q < 0.05) in custom	
+ALL	pmi	B1	Embedding structure	matters	beyond the null (q < 0.05) in custom (p 0.009, q 0.017); not in fable5.1 (p 0.031, q 0.067); numeric pmi within its null (q 0.12 to 0.37); recorded for 61 donors of two studies (GSE263468, GSE284141)	
 ALL	pmi	B4	Cell populations (clustering)	awaiting result	running	
 ALL	pmi	B3	Composition	no detectable effect	10 classes tested; 1 crit. in 3	review: under a within-study interaction PMI meets the rule for microglia; one study, fragile, confounded with chemistry; review: only an interaction large enough to reverse the effect could be detected
 ALL	pmi	B2	Differential expression	awaiting result	running	

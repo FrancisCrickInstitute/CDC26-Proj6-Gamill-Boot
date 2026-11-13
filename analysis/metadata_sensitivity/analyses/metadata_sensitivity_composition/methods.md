@@ -1,15 +1,13 @@
-# B3 methods: sensitivity of cell-type composition findings to metadata
+# B3 methods (version 2): sensitivity of cell-type composition findings to metadata
 
-What was done, why, and from which sources. Results are in `report.md`; every command and job is in `actions_reasons_log.txt`.
+What was done, why, and from which sources. Version 2, 2026-11-13, after an independent statistical review. Version 1's methods are in `superseded/methods_v1.md`. Results are in `report.md`; every command and job is in `actions_reasons_log.txt`.
 
 ## 1. The question, as defined here
 
-- **Finding.** The change in each broad cell class's share between AD and control donors, in the pooled data. It is estimated as the study-adjusted difference in the class's centred log-ratio: its log share relative to the geometric mean of all classes. Pools: TIER1+TIER2 excGSE263468 first, then ALL.
-- **Does a flag matter?** It matters if the AD-versus-control change differs between the flag's two groups beyond what chance and loss of power explain. Three things are measured for each flag:
-  - the effect in each half against the full data, with donor-bootstrap intervals and sign agreement;
-  - whether each half departs from the full data more than random subsets of the same size do;
-  - the flag × condition interaction in one model of all donors.
-- **Whose labels.** The same analysis was run on each of three teams' labels (custom, fable5.1, ClawBio), and the effects were compared on shared donors.
+- **Finding.** The change in each broad class's share between AD and control donors, in the pooled data. It is estimated as the study-adjusted difference in the class's log-ratio to the geometric mean of the classes in the log-ratio basis. Pools: TIER1+TIER2 excGSE263468, then ALL.
+- **Does a flag matter?** It matters if the AD effect differs between the flag's levels within studies, beyond chance. Each test is reported with its minimum detectable size.
+- **Whose labels.** The same analysis was run on each of three teams' labels, and the effects were compared on shared donors.
+- **Follow-up.** B1's signal: the share of astrocytes in a GFAP-high state, AD against control.
 
 ## 2. Sources read, and what was taken from each
 
@@ -22,115 +20,109 @@ What was done, why, and from which sources. Results are in `report.md`; every co
 | Büttner M. et al. (2021) scCODA. *Nat. Commun.* 12:6876 | Abstract, Introduction, Results, Discussion, Methods "Model description" | A Dirichlet-multinomial with a reference cell type, fitted by HMC (20,000 iterations by default). Strongest with few replicates; univariate tests on proportions inflate false positives under compositional change. Results are relative to the chosen reference. Not chosen: see section 3 |
 | Gelman A., Stern H. (2006) *Am. Stat.* 60:328 | Abstract and introduction | A difference in significance is not a significant difference. The direct test of a flag is the flag × condition interaction, and the report never infers "the flag matters" from one half being significant and the other not |
 | Team spelling table `technical_evals/cell_type_names.json` (GitHub branch `evals-technical`, commit a1b92391) | Whole file | The thirteen class names, their spellings, the parent `brain vascular cell` and the exclude list |
+| Independent statistical review of version 1, `analyses/review/B3_composition_review.md`, with its checks in `B3_checks/` | Whole review; scripts `r1_reproduce.R`, `r2_pmi.R`, `p3_checks.py` read | Every correction of version 2 (section 3); the reply to it is at the end of `report.md` |
 
 Cited second-hand, not read here: LinDA (Zhou et al. 2022, via Assefa et al.); Simmons (2022), a method comparison cited by Phipson et al.; DerSimonian and Laird (1986), the standard random-effects estimator.
 
-## 3. Choices
+## 3. Choices in version 2, and what changed from version 1
 
-**Primary model: log-ratio regression with limma.**
+**Units.** A unit is a donor (GSE138852: a pooled library), or for chemistry, region and sort, a donor's libraries at one level. Every unit needs at least 200 nuclei of the classes in the basis; for the astrocyte test, at least 20 astrocytes. Cells are never units.
 
-- **Response.** Per unit, the centred log-ratio (CLR) of class counts + 0.5: log of each class over the geometric mean of the ten classes.
-- **Design.** `~ study + condition`, control as reference. The tested coefficient is AD minus control.
-- **Fit.** `limma::lmFit`, then `eBayes(robust = TRUE)`, which moderates the ten residual variances. BH across the ten classes.
+**Condition and flags.** B1's `donor_flags.tsv` and `library_flags.tsv`, version of 13:18 UTC, adopted unchanged:
 
-Why this model:
+- condition from the custom team's `ad_path_stage` (High = AD, Low = control; Intermediate and every "Other neurodegenerative" donor out, which includes GSE327289's tauopathy donors);
+- GSE243292 in the "other" chemistry level;
+- sex as recorded, else the XIST/chrY call, including the single-sex pooled GSE138852 libraries.
 
-- It is compositional: each class is measured against all the others.
-- Its coefficient is the "log-ratio change per cell type" the brief asks for.
-- One model serves the full data, each half and the interaction.
-- It takes covariates and within-donor blocks.
-- It is fast enough for the 1,000 random subsets and 1,000 bootstrap resamples per half, which a Bayesian sampler is not.
+**Log-ratio basis (review findings 1a and 5).** A class enters the centred log-ratio (CLR) basis only if it is non-zero in at least 80% of units in every study of the analysis set, with every labelling.
 
-Its known weaknesses come from the sources above, and the analysis answers each:
+- In the unsorted data that gives six classes: glutamatergic, GABAergic, astrocyte, oligodendrocyte, OPC, microglia.
+- Endothelial, mural/fibroblast, T cells and ependymal are reported descriptively only. A log-ratio of mostly-zero counts measures sequencing depth.
+- With GSE327289 the rule leaves astrocyte and microglia, so GSE327289 is analysed as log2(microglia/astrocyte) only.
+- The 80% threshold was set after reading the zero fractions per class × study × labelling, before any corrected effect.
 
-- **Variance.** CLR is not variance-stabilising. Here the residual variances are moderated, and the verdict needs a second, non-parametric criterion (calibration), not a p-value alone.
-- **Relative, not absolute.** Effects are relative. They are reported as such ("share relative to the geometric mean"), and absolute-abundance claims are not made.
-- **Rare classes.** Rare classes rest on small counts and are flagged in the report.
+**Full-data model.** CLR of (counts + 0.5) over the basis; design `~ study + condition`; `limma::lmFit`, `eBayes(robust = TRUE)`, BH over the basis classes.
 
-**Cross-check 1: propeller (logit).** Same design. It is run on the full data and every half, and reported beside the log-ratio results. Logit was chosen over arcsine for power (Phipson et al.). Its outlier sensitivity is the reason it is a cross-check and not the primary test.
+- **Intervals (review finding 7).** 95% moderated-t intervals, estimate ± t(0.975, df.total) × SE. Version 1's within-stratum bootstrap was 13–40% too narrow.
+- **Cross-check.** propeller: the logit of (count + 0.5)/(total + 0.5K) over the same classes, the same design and limma. It is re-implemented from speckle's source, and the review verified it identical to speckle's functions.
 
-**Cross-check 2: random-effects meta-analysis.** DerSimonian–Laird, over the per-study estimates (each study fitted alone with the same limma model; studies with at least two units of each condition). It answers the brief's "study as a covariate, or per-study estimates combined by meta-analysis". The primary analysis uses **study as a fixed covariate**:
+**Study: fixed, and random as a check.** Study is a fixed covariate in the primary model. The cross-check is a DerSimonian–Laird random-effects meta-analysis of per-study limma estimates. Each study is fitted alone, and only studies with at least two units of each condition are included. Intervals are Hartung–Knapp–Sidik–Jonkman on k − 1 df (review finding 7).
 
-- there are five to seven studies, too few to estimate a between-study variance well;
-- a study with one condition only (GSE287652) is then simply absorbed by its own intercept.
+**Interaction, the test of a flag (review finding 2).**
 
-**Not used: sccomp and scCODA.** Both are better count models, but:
+- **Categorical flags** (sex, APOE4, chemistry, region). Design `~ study + study:condition + study:level + condition:level`, on the studies that hold all four level × condition cells. Each such study has its own AD effect and its own flag effect, so between-study heterogeneity cannot enter the interaction.
+  - Separable only if those studies give at least 3 AD and at least 3 control units at each level.
+  - Where a donor contributes a unit to both levels, the units are blocked (`duplicateCorrelation`).
+- **Age and PMI.** Continuous, centred within study: age per 10 years, log2 PMI per doubling. Design `~ study + study:condition + study:x + condition:x`, on the studies with at least 3 AD and 3 control units with x recorded and varying. B1's median splits are kept only to describe the halves.
+- **Study left out.** The condition × (unit in study S) coefficient; assessable if S has at least 3 units of each condition.
+- **Sign.** The level named second minus the level named first, stated in every row.
+- **Multiplicity (review finding 3).** BH within the flag over the basis classes, and pool-wide over every testable flag × class of a labelling and pool.
+- **Power (review finding 4).** The minimum detectable interaction is (t(0.975, df) + t(0.8, df)) × SE, also at α = 0.05/6.
 
-- each fit is a Hamiltonian Monte Carlo run of seconds to minutes, and this design needs about 300,000 fits (random subsets and bootstrap);
-- neither is installed in the container (sccomp needs Stan; scCODA needs TensorFlow or JAX through pertpy).
-
-They would be a sensible cross-check of the full-data finding alone. That was not done.
-
-**Never tested.** Pooled cell counts (chi-square or Fisher on cells).
-
-**Interaction (the direct test of a flag).**
-
-- **Model.** All units, design `~ study + level + condition + condition:level`. The `condition:level` coefficient is tested with limma (robust eBayes), BH across the ten classes.
-- **Repeated donors.** For chemistry, region and sort, a donor can contribute a unit to each level. Its units are then a block (`duplicateCorrelation`, then `lmFit` with block and correlation).
-- **Aliasing.** Design columns aliased with study are dropped, and the drop is recorded in `tables/limma_fits.tsv`.
-- **Study flag.** The interaction is condition × (unit in study S).
-
-**Calibration against matched random subsets.**
-
-- **Draws.** For each half, 1,000 random subsets are drawn without replacement from the full data's units.
-- **Matching.** On the half's number of donors per study × condition. This is stricter than the brief's "per condition", so that a difference in study mix is not mistaken for the flag. Matching on condition only is also computed and is in `tables/calibration.tsv`. For the study flag, condition-only matching is the primary one, since its halves remove or keep a whole study.
-- **Statistic.** Per class, |effect(subset) − effect(full)|. Calibration p = (1 + number of random subsets at least as far) / 1,001. The overall version uses the root-mean-square over the ten classes. Sign agreement is recorded for the half and for the random subsets.
-
-**Intervals.** 1,000 bootstrap resamples of units within study × condition (cells are never resampled); 95% percentile intervals. The comparison between labellings and the sort contrast use paired bootstrap resamples: the same donors are drawn for both sides.
-
-**Units and thresholds**, fixed before any model was fitted:
-
-| Setting | Value |
-|---|---|
-| Classed nuclei per unit | at least 200 |
-| Pseudocount | 0.5 |
-| Bootstrap resamples B | 1,000 |
-| Random subsets R | 1,000 |
-| Seeds | 20261113 (step 5), 20261114 and 20261115 (step 6) |
-| Minimum per condition in a half | 3 AD and 3 control units |
-
-**Verdict rules.** Written into `actions_reasons_log.txt` at 13:10 UTC, after the full-data effects were seen and before any interaction or calibration result was read.
+**Verdict rule, revised after the review.** Written into the log at 13:50 UTC, after version 1's results and the review were known, and before any corrected result was computed:
 
 | Verdict | Rule |
 |---|---|
-| not assessable | A half has fewer than 3 AD or fewer than 3 control units, or the interaction cannot be estimated |
-| not separable | Counting only studies that hold both levels and both conditions, a level has fewer than 3 AD or fewer than 3 control units |
-| matters | Interaction BH q < 0.05, and calibration p < 0.05 in at least one half |
-| does not matter detectably | Assessable and separable, but not both criteria. A single criterion is noted, not promoted |
-| study flag | Not assessable if the study has fewer than 3 units of a condition. Otherwise, matters if the interaction q < 0.05 and leaving the study out gives calibration p < 0.05 |
+| matters | interaction q < 0.05 within the flag AND pool-wide |
+| candidate | within the flag only |
+| no detectable modification | otherwise, with the minimum detectable size |
+| not separable / not assessable | as defined above |
 
-The sort flag is judged in the data that include sorted libraries.
+The matched-random-subset calibration is no longer part of the verdict.
 
-**Sorted material.** The primary analysis of **both** pools excludes sorted libraries: GSE263468's NeuN+ fraction and all of GSE327289. The brief asked this for ALL; it was applied to excGSE263468 too, so that the two pools are comparable. The contrast includes them, summing a donor's sorted and unsorted libraries, as a naive pool would. The shift between the two is quantified with a paired bootstrap (`tables/sort_contrast.tsv`).
+- **Why.** For donor-level flags it is nearly the same null as the interaction (review finding 3). For library-level flags it compares whole-donor random subsets with part-donor halves, which is invalid (finding 1d).
+- **Kept as description** for sex, APOE4 and the study leave-outs: R = 1,000, matched on donors per study × condition, or per condition for a study left out.
+- **Removed** for chemistry, region and sort, a departure from the brief made on the review's advice.
 
-**Classes.** The thirteen common names of `cell_type_names.json`, reached through its spelling table, plus the B3 table in `scripts/02_build_counts.py` for team spellings the table lacks: SEA-AD subclass names, `Microglia/PVM`, `T/NK`, `Mural cell` and others. Every value and its basis is in `tables/label_to_class.tsv`. For cross-team comparability four names are merged:
+**Robustness.** For every interaction with q < 0.05 within its flag, the model is refitted leaving out one donor at a time, and the data it rests on are tabulated (`tables/corr_robustness*.tsv`).
 
-- pericyte, smooth muscle cell and fibroblast are reported under their parent, as "brain vascular cell (mural/fibroblast)", with endothelial kept separate;
-- perivascular macrophages are counted with microglia (two of three teams lump them);
-- NK cells are counted with T cells (no team separates them).
+**Sorted material (review findings 1a to 1d).**
 
-QC labels and unresolved neurons are excluded from the denominators.
+- **GSE327289.** Analysed only as log2(microglia/astrocyte): alone; against the unsorted studies; pooled; and as the condition × GSE327289 interaction (OLS, t tests). The other classes are described.
+- **NeuN+ (GSE263468).** Paired within donor × region, and donor × region × chemistry. The NeuN+ value minus the All-nuclei value, averaged per donor, is compared AD against control (Welch t, 95% interval).
+  - The primary quantity is log2(glutamatergic/GABAergic). The secondary is CLR over the six classes, with BH over six.
+  - The pooled "sorted" level of version 1, which mixed NeuN+ with GSE327289, is dropped.
+- **Decomposition.** Version 1's ALL "with sorted material" shift is taken apart step by step.
 
-**Condition and flags.** B1's tables, adopted unchanged after checking that their definitions match the shared context and that their donor and library IDs match the reference (386 of 386 libraries).
+**GSE263468's library mix (review finding 6).** GSE263468 is refitted as donor × region × chemistry units, with region and chemistry terms and donor as a block: alone, and inside the ALL pool with GSE263468-specific region and chemistry terms.
 
-**Joins.** Each cell's key is `<accession>:<barcode as deposited>`. Each team's cells were joined to the custom team's per-study prepared objects, which carry the harmonised sample and donor for every deposited nucleus. Result: 0 unmatched in 39 source × study combinations, and every team donor ID mapped to one reference donor with purity ≥ 0.99 (`tables/join_report.tsv`, `tables/donor_crosswalk.tsv`).
+**Labelling comparison (review finding 7).** On donors shared by all three labellings: limma on each unit's CLR difference between two labellings, `~ study + condition`, with moderated-t intervals. Also the correlation and sign agreement of the effect vectors.
+
+**Astrocyte follow-up (fixed in the log at 13:40 UTC, before computing).** It was chosen after B1 saw the signal: a confirmation in the same data.
+
+- **Classes.** The two teams' own astrocyte states, which coincide exactly with B1's clusters: GFAP-high against all other astrocytes.
+- **Scope.** excGSE263468 only.
+- **Unit.** A donor with at least 20 astrocytes.
+- **Response.** log((GFAP-high + 0.5)/(other + 0.5)), OLS `~ study + condition`, t test. Cross-checks: quasi-binomial GLM, and OLS on the share in percentage points.
+- **Flags.** Version 1's rule as pre-specified, and the corrected within-study interaction.
+
+**Not used.**
+
+- sccomp and scCODA: Hamiltonian Monte Carlo fits are too slow for this many fits, and neither is installed in the container.
+- An equivalence test: no margin was declared.
+- A random library-split calibration.
 
 ## 4. Software
 
-- **Container.** `env/R-4.6.0` (Bioconductor 3.23 image), run through the project launcher on `ncpu`.
-- **R.** R 4.6.0 with limma 3.68.5 and statmod 1.5.2, installed into this folder's `env/Rlib`.
-- **Python, steps 1 to 6.** The Azimuth run's environment, used read-only: pandas 2.2.3, numpy 1.26.4, scipy 1.15.2, h5py 3.13.0.
-- **Python, figures (step 7).** This folder's `env/py`: pandas 2.2.3, numpy 2.1.3, scipy 1.14.1, matplotlib 3.9.2.
+- **Container.** `env/R-4.6.0` (Bioconductor 3.23 image) through the project launcher on `ncpu`.
+- **R.** R 4.6.0 with limma 3.68.5 and statmod 1.5.2 in `env/Rlib`; nlme from the R installation.
+- **Python, steps 1–13 and 15's inputs.** The Azimuth run's environment, read-only: pandas 2.2.3, numpy 1.26.4, scipy 1.15.2, h5py 3.13.0.
+- **Python, steps 7 and 14 (figures).** This folder's `env/py`: pandas 2.2.3, numpy 2.1.3, scipy 1.14.1, matplotlib 3.9.2.
 
-## 5. Scripts, in order (`scripts/`, run on NEMO through `scripts/submit.sh`)
+## 5. Scripts (`scripts/`, run on NEMO through `scripts/submit.sh`)
 
-| Step | Script | In | Out |
+| Step | Script | What | Current or superseded |
 |---|---|---|---|
-| 0 | `00_setup_R.R`, `00_setup_py.sh` | | `env/Rlib`, `env/py` |
-| 1 | `01_extract_obs.py` (with `h5obs.py`, copied from `fasttrack/harvest/`) | the five pooled objects, ClawBio per-study tables, seven prepared objects | `work/obs/` |
-| 2 | `02_build_counts.py` | `work/obs/`, `cell_type_names.json` | `work/counts_sample.tsv.gz`, `tables/label_to_class.tsv`, `join_report.tsv`, `donor_crosswalk.tsv` |
-| 3 | `03_build_units.py` | counts; B1's `donor_flags.tsv`, `library_flags.tsv` | `work/units.tsv.gz`, `tables/units_per_analysis.tsv` |
-| 4 | `04_limma_models.R` | units | `tables/limma_results.tsv`, `limma_fits.tsv` |
-| 5 | `05_calibrate.py` | units | `tables/effects.tsv`, `calibration.tsv`, `flag_design.tsv` |
-| 6 | `06_assemble.py` | steps 4 and 5 | `tables/verdicts.tsv`, `verdicts_consensus.tsv`, `headline_*.md`, `labelling_comparison.tsv`, `labelling_summary.tsv`, `sort_contrast.tsv`, `meta_analysis.tsv`, `global_checks.tsv` |
-| 7 | `07_figures.py` | the tables | `figures/fig1`–`fig5` |
+| 0 | `00_setup_R.R`, `00_setup_py.sh` | limma and statmod; Python env for the figures | current |
+| 1 | `01_extract_obs.py` (+ `h5obs.py`) | `obs` of the pooled objects, ClawBio per-study labels, prepared objects | current |
+| 2 | `02_build_counts.py` | barcode join, label → class, per-library counts | current |
+| 3 | `03_build_units.py` [`--set core` / `--set astro`] | units for every analysis | current (`--set broad` units feed the descriptive and GSE327289 tables) |
+| 4 | `04_limma_models.R` | version 1 models | superseded (outputs in `superseded/`) |
+| 5 | `05_calibrate.py` [`--set core` / `--set astro`] | bootstrap and matched-random-subset calibration | `--set core`: descriptive calibration only; version 1 outputs superseded |
+| 6, 7, 8 | `06_assemble.py`, `07_figures.py`, `08_report_tables.py` | version 1 verdicts, figures, report tables | superseded |
+| 9–11 | `09_astro_counts.py`, `10_astro_models.R`, `11_astro_assemble.py` | astrocyte follow-up | current |
+| 12 | `12_corrected_models.R` | the corrected models (full, halves, within-study interactions, labelling, meta-analysis, GSE327289, GSE263468 library groups, astrocyte within-study) | current |
+| 13 | `13_library_level.py` | NeuN+ paired test, decomposition, descriptive tables, GSE263468 library groups, GSE303823 check | current |
+| 14 | `14_corrected_assemble.py` | revised verdicts, report tables, figures 1–4 | current |
+| 15 | `15_robustness.R` | leave-one-donor-out for every q < 0.05 interaction | current |
+| – | `supersede_v1.sh` | moved version 1's outputs to `superseded/` | run once |

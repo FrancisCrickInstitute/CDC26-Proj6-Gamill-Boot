@@ -24,14 +24,18 @@ key_of() {
 }
 
 if [ "${1:-}" = "--test" ]; then
+  # Each section's test writes only under build/test_out/<script>/ and clears only that folder.
+  # Optional second argument: one section script name (e.g. s6_de) to test alone.
   export REPORT_TEST_MODE=1
-  rm -rf "$REPORT/build/test_out"
-  "$PY" test_data/make_test_data.py
+  ONLY=${2:-}
   for s in $SECTIONS; do
+    [ -n "$ONLY" ] && [ "$s" != "$ONLY" ] && continue
     [ -f "$s.py" ] || { echo "skip $s (no script)"; continue; }
-    echo "== test $s"; "$PY" "$s.py"
+    rm -rf "$REPORT/build/test_out/$s"
+    echo "== test $s"
+    REPORT_TEST_SECTION="$s" "$PY" "$s.py"
   done
-  echo "test outputs: build/test_out/"
+  echo "test outputs: build/test_out/<script>/"
   exit 0
 fi
 

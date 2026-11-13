@@ -1,0 +1,46 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn078
+2026-11-13T13:42:37Z
+threads=2 job=none
+                                team      variant             flag                     verdict note
+0                             custom      primary              age              not assessable     
+1                             custom      primary            apoe4              not assessable     
+2                             custom      primary        chemistry               not separable     
+3                             custom      primary              pmi              not assessable     
+4                             custom      primary           region               not separable     
+5                             custom      primary              sex  does not matter detectably     
+6                             custom      primary  study:GSE138852  does not matter detectably     
+7                             custom      primary  study:GSE243292              not assessable     
+8                             custom      primary  study:GSE284141  does not matter detectably     
+9                             custom      primary  study:GSE287652              not assessable     
+10                            custom      primary  study:GSE303823  does not matter detectably     
+11                            custom  with_sorted             sort               not separable     
+12                          fable5.1      primary              age              not assessable     
+13                          fable5.1      primary            apoe4              not assessable     
+14                          fable5.1      primary        chemistry               not separable     
+15                          fable5.1      primary              pmi              not assessable     
+16                          fable5.1      primary           region               not separable     
+17                          fable5.1      primary              sex  does not matter detectably     
+18                          fable5.1      primary  study:GSE138852  does not matter detectably     
+19                          fable5.1      primary  study:GSE243292              not assessable     
+20                          fable5.1      primary  study:GSE284141  does not matter detectably     
+21                          fable5.1      primary  study:GSE287652              not assessable     
+22                          fable5.1      primary  study:GSE303823  does not matter detectably     
+23                          fable5.1  with_sorted             sort               not separable     
+24  fable5.1 (IEG GFAP-high counted)      primary              age              not assessable     
+25  fable5.1 (IEG GFAP-high counted)      primary            apoe4              not assessable     
+26  fable5.1 (IEG GFAP-high counted)      primary        chemistry               not separable     
+27  fable5.1 (IEG GFAP-high counted)      primary              pmi              not assessable     
+28  fable5.1 (IEG GFAP-high counted)      primary           region               not separable     
+29  fable5.1 (IEG GFAP-high counted)      primary              sex  does not matter detectably     
+30  fable5.1 (IEG GFAP-high counted)      primary  study:GSE138852  does not matter detectably     
+31  fable5.1 (IEG GFAP-high counted)      primary  study:GSE243292              not assessable     
+32  fable5.1 (IEG GFAP-high counted)      primary  study:GSE284141  does not matter detectably     
+33  fable5.1 (IEG GFAP-high counted)      primary  study:GSE287652              not assessable     
+34  fable5.1 (IEG GFAP-high counted)      primary  study:GSE303823  does not matter detectably     
+35  fable5.1 (IEG GFAP-high counted)  with_sorted             sort               not separable     
+2026-11-13T13:42:40Z
+STEP_DONE

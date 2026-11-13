@@ -210,8 +210,81 @@ def check_plotdata() -> dict:
             if want != r.plotted_verdict:
                 res["mismatches"].append(f"claims-grid {r.claim_id} {r.flag} {r.half}: plotted {r.plotted_verdict}, "
                                          f"table {want}")
+    p6 = pd_dir / "s6.tsv"
+    if p6.exists():
+        from rcommon import tables_of
+        check_s6(p6, tables_of("B2"), res)
     res["ok"] = not res["mismatches"] and res["compared"] > 0
     return res
+
+
+def check_s6(p6: Path, tdir: Path, res: dict):
+    """Section 6 (B2): plotted values against B2's verdicts_<pool>.tsv (r_A, r_B, int_nsig, int_pi1_ref) and
+    full_de_<pool>.tsv (n_sig); row and column labels against the class and flag they belong to."""
+    import math
+    from rcommon import read_tsv
+    from s6_de import flag_label, short
+    d = read_tsv(p6, dtype={"level": str, "flag": str})
+    v, f = {}, {}
+    for pool in ("exc", "all"):
+        if (tdir / f"verdicts_{pool}.tsv").exists():
+            x = read_tsv(tdir / f"verdicts_{pool}.tsv")
+            x["fid"] = [f"study:{str(c).replace('leave out ', '').strip()}" if fl == "study" else fl
+                        for fl, c in zip(x["flag"], x["contrast"])]
+            v[pool] = x
+        if (tdir / f"full_de_{pool}.tsv").exists():
+            f[pool] = read_tsv(tdir / f"full_de_{pool}.tsv")
+
+    def same(a, b):
+        try:
+            a, b = float(a), float(b)
+        except (TypeError, ValueError):
+            return str(a) == str(b)
+        return (math.isnan(a) and math.isnan(b)) or abs(a - b) <= 1e-9 * max(1, abs(b))
+
+    for r in d.itertuples():
+        cls = d.loc[r.Index, "class"]
+        tag = f"{r.figure} {r.pool} {cls} {r.flag}"
+        if r.figure == "de-full":
+            src = f[r.pool][f[r.pool]["class"] == cls]
+            want = src["n_sig"].iloc[0] if len(src) == 1 else f"{len(src)} rows"
+            if r.axis_label != short(cls):
+                res["mismatches"].append(f"{tag}: plotted on the row labelled '{r.axis_label}'")
+        else:
+            src = v[r.pool][(v[r.pool]["class"] == cls) & (v[r.pool]["fid"] == r.flag)]
+            if len(src) != 1:
+                res["mismatches"].append(f"{tag}: {len(src)} source rows")
+                continue
+            s = src.iloc[0]
+            if r.figure == "de-verdicts":
+                want = str(s["verdict"])
+                ok_label = r.axis_label == flag_label(r.flag) and r.x_label == short(cls)
+                if not ok_label:
+                    res["mismatches"].append(f"{tag}: labels '{r.axis_label}' / '{r.x_label}'")
+                res["compared"] += 1
+                from rstyle import VERDICT_SYNONYMS
+                if not str(r.value).startswith(VERDICT_SYNONYMS.get(want, want)):
+                    res["mismatches"].append(f"{tag}: plotted {r.value}, table {want}")
+                continue
+            if r.figure == "de-replication":
+                if r.x_label and r.x_label != short(cls):
+                    res["mismatches"].append(f"{tag}: panel labelled '{r.x_label}'")
+                lev = str(r.level)
+                contrast = str(s["contrast"])
+                levels = [x.strip() for x in contrast.split(" vs ")] if " vs " in contrast else []
+                if levels and lev == levels[0]:
+                    want = s["r_A"]
+                elif len(levels) > 1 and lev == levels[1]:
+                    want = s["r_B"]
+                else:  # a study left out: the one half that is fitted
+                    want = s["r_A"] if same(r.value, s["r_A"]) else s["r_B"]
+            elif r.figure == "de-interaction":
+                want = s[r.quantity]
+            else:
+                continue
+        res["compared"] += 1
+        if not same(r.value, want):
+            res["mismatches"].append(f"{tag} {r.quantity}: plotted {r.value}, table {want}")
 
 
 def _flatten(o):

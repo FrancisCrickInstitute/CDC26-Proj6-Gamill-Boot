@@ -613,6 +613,7 @@ def build_text(c, w, d, covs, donors, V, vt) -> str:
     pmi_p = p_range("pmi")
     pmif_sig = sig_objs("pmi_flag")
     pmif_q = sig_objs("pmi_flag", "q_r2")
+    pmif_q_txt = words_list([f"{OBJ_TXT[o]} ({pv(r2('pmi_flag', o, 'q_r2'), 'q')})" for o in pmif_q])
     batch_sig = sig_objs("batch_within_study")
     batch_ns = [o for o in OBJECTS if o not in batch_sig]
     V["sex_p_min"] = f_p(sex_p.min())
@@ -633,6 +634,39 @@ def build_text(c, w, d, covs, donors, V, vt) -> str:
     bycov = d["covariate"].value_counts()
     per = d.groupby("object").size()
     grp = d[d["covariate"].isin(GROUP_COVS)]
+    df_pmi = read_tsv(P["donor_flags"])
+
+    def pmi_cluster_txt(r):
+        """The one cluster defined by a donor-level covariate: what the definition rests on."""
+        comp = cc[(cc["object"] == r.object) & (cc["cluster"] == r.cluster)].iloc[0]
+        pool_col = "pmi_flag_excGSE263468" if r.object in EXC else "pmi_flag_ALL"
+        x = df_pmi[(df_pmi[f"cells_{r.object}"] > 0) & df_pmi[pool_col].notna()]
+        studies = sorted(x["study"].unique())
+        halves = x[pool_col].value_counts()
+        cov_name = COV_TXT.get(r.covariate, r.covariate)
+        exp_comp = comp.get(f"{r.covariate}_expected_share", np.nan)
+        txt = (f"The one cluster defined by a donor-level covariate is {OBJ_TXT[r.object]} cluster {r.cluster} "
+               f"({r.team_label}, {int(r.n_cells):,} nuclei), defined by {cov_name}: {r.share * 100:.0f}% of its "
+               f"nuclei with a recorded value come from donors {'below' if 'lt' in str(r.value) else 'at or above'} "
+               f"the median.")
+        half_txt = " and ".join(f"{n} {S.HALF_LABELS.get(k, k)}" for k, n in halves.items())
+        if r.covariate.startswith("pmi") and len(studies) == 1:
+            txt += (f" **This is a {studies[0]} effect, not a PMI one.** In this pool PMI is recorded only for "
+                    f"{studies[0]}'s {len(x)} donors ({half_txt}), "
+                    f"so the split is a split of that study's donors. Only the cluster's {studies[0]} nuclei carry a "
+                    f"value ({r.coverage * 100:.0f}% of the cluster; {nw(int(comp['study_n_ge5pct']))} studies "
+                    f"contribute at least 5% each), and the {r.share * 100:.0f}% is computed on them: the rule detects "
+                    f"that this cluster's {studies[0]} nuclei come mostly from that study's shorter-PMI donors, which "
+                    f"cannot be told apart from anything else that distinguishes those donors within {studies[0]}. "
+                    f"B1's summary that no cluster is defined by PMI should be read with this: under its rule one "
+                    f"cluster is, and that rests on one study.")
+        if np.isfinite(exp_comp) and abs(exp_comp - r.expected_share_from_class) > 0.05:
+            txt += (f" B1's two tables also disagree on the share expected from the cluster's class make-up: "
+                    f"{r.expected_share_from_class * 100:.0f}% in `clusters_defined_by_metadata.tsv`, "
+                    f"{exp_comp * 100:.0f}% in `cluster_composition_all.tsv`; with the second, the cluster would "
+                    f"{'fail' if exp_comp >= 0.75 else 'still meet'} the rule's 75% limit.")
+        return txt
+
     V["n_defined"] = str(n_def)
     for k, n in by.items():
         V[f"n_defined_{re.sub(r'[^a-z]+', '_', k)}"] = str(int(n))
@@ -710,8 +744,10 @@ def build_text(c, w, d, covs, donors, V, vt) -> str:
            if flags_q["excGSE263468"] else ", none in excGSE263468")
         + f". Chemistry and region are tested between the libraries of the same GSE263468 donors; in excGSE263468 "
           f"they, and the sort, are constant within every study and so not separable from study. The PMI split "
-          f"reaches p < 0.05 in {nw(len(pmif_sig))} of five objects but BH q < 0.05 in {nw(len(pmif_q))}, and "
-          f"numeric PMI stays within its null everywhere. Sex, APOE ε4 and age stay within their null in every "
+          f"reaches p < 0.05 in {nw(len(pmif_sig))} of five objects but BH q < 0.05 only in "
+          f"{pmif_q_txt}; "
+          f"numeric PMI stays within its null everywhere (q {f_range(c[(c.covariate == 'pmi') & c.permutation.notna()].q_r2, 2)}), "
+          f"and in ALL PMI is recorded for two studies only. Sex, APOE ε4 and age stay within their null in every "
           f"object. The NeuN sort does not move nuclei of the same class within a donor.",
         f"AD against control exceeds the null in the custom objects only ({V['ad_sig_objects']}; BH q < 0.05 in "
         f"{V['ad_q_sig_objects']}); not in "
@@ -720,7 +756,8 @@ def build_text(c, w, d, covs, donors, V, vt) -> str:
         f"{n_def} clusters are defined by one metadata value under B1's rule: {int(by.get('donor', 0))} by one or two "
         f"donors, {int(by.get('study', 0))} by a study, {nw(by.get('design', 0))} by a design variable (chemistry, "
         f"region or sort) and {nw(by.get('donor-level covariate', 0))} by a donor-level covariate (the PMI split, in "
-        f"a cluster the custom team labelled doublet/ambient). None is defined by AD against control, sex, APOE or "
+        f"a cluster the custom team labelled doublet/ambient; the definition rests on GSE284141 alone, the only study "
+        f"of that pool with PMI, so it is a study effect, not a PMI one). None is defined by AD against control, sex, APOE or "
         f"age.",
         f"Two teams' clusterings give AD donors a larger share of astrocytes in a GFAP-high cluster. B1 reads this "
         f"as candidate biology; the composition analysis (B3, section 5) is testing it.",
@@ -816,14 +853,9 @@ def build_text(c, w, d, covs, donors, V, vt) -> str:
         f"{int(by.get('donor', 0))} defined by one or two donors, {int(by.get('study', 0))} by one study, "
         f"{nw(by.get('design', 0))} by a design variable ({', '.join(f'{COV_TXT[k]} {int(n)}' for k, n in bycov.items() if k in ('chemistry', 'region', 'sort'))}) "
         f"and {nw(by.get('donor-level covariate', 0))} by a donor-level covariate. No cluster is defined by AD "
-        f"against control, by the four-level condition, by sex, by APOE ε4 or by age. The one defined by a "
-        f"donor-level covariate is "
-        + words_list([f"{OBJ_TXT[r.object]} cluster {r.cluster} ({r.team_label}, {int(r.n_cells):,} nuclei): "
-                      f"{r.share * 100:.0f}% of its nuclei with a recorded PMI come from donors below the pool's PMI "
-                      f"median (expected {r.expected_share_from_class * 100:.0f}%), but PMI is recorded for only "
-                      f"{r.coverage * 100:.0f}% of its nuclei, those of {r.top_study}, the one study of this pool "
-                      f"with PMI" for r in grp.itertuples()])
-        + f". Within study, {nw(len(nonad))} of the study-defined clusters "
+        f"against control, by the four-level condition, by sex, by APOE ε4 or by age. "
+        + " ".join(pmi_cluster_txt(r) for r in grp.itertuples())
+        + f" Within study, {nw(len(nonad))} of the study-defined clusters "
         f"({words_list([f'{OBJ_TXT[r.object]} {r.cluster}' for r in nonad.itertuples()])}) hold only GSE303823's "
         f"non-AD dementia donors.")
     L.append(
@@ -976,7 +1008,8 @@ def build_text(c, w, d, covs, donors, V, vt) -> str:
             f"design variable; its table defines {words_list([f'{OBJ_TXT[r.object]} cluster {r.cluster}' for r in grp.itertuples()])} "
             f"by the PMI median split (a donor-level covariate). The report lists it as a QC class (doublet/ambient), "
             f"its table's reading as candidate biology or a donor-level confound. Within this pool PMI is one "
-            f"study's, so it cannot define a cluster across studies.")
+            f"study's, so the definition is a GSE284141 effect (above), and B1's two tables give different expected "
+            f"shares for it.")
     if len(disc):
         chk.append("The report says the mixing statistics agree with the variance ranking in order and direction; "
                    "the descriptive mixing ratio orders the covariates differently (donor among the most mixed), and "
@@ -1038,7 +1071,12 @@ def write_verdicts(c):
                 mix = perm[(perm["p_mixing"] < ALPHA) & ~(perm["p_r2"] < ALPHA)]
                 if len(sig):
                     cat = "matters"
-                    det = "beyond the null (q < 0.05) in " + teams_of(sig)
+                    det = "beyond the null (q < 0.05) in " + "; ".join(
+                        f"{OBJ_TEAM[r.object]} (p {f_p(r.p_r2)}, q {f_p(r.q_r2)})" for r in sig.itertuples())
+                    rest = perm[~perm.index.isin(sig.index)]
+                    if len(rest):
+                        det += "; not in " + "; ".join(f"{OBJ_TEAM[r.object]} (p {f_p(r.p_r2)}, q {f_p(r.q_r2)})"
+                                                       for r in rest.itertuples())
                 elif len(nom):
                     cat = "no detectable effect"
                     det = "p < 0.05 but q ≥ 0.05 in " + teams_of(nom)
@@ -1049,8 +1087,16 @@ def write_verdicts(c):
                 if len(mix) and cat != "matters":
                     det += "; mixing test below its null (p < 0.05) in " + teams_of(mix)
                     partial += len(mix)
-                if flag == "pmi" and pool == "excGSE263468":
-                    det += "; PMI recorded for one study"
+                if len(covs) > 1:
+                    num = c[c["object"].isin(objs) & (c["covariate"] == covs[1]) & c["permutation"].notna()]
+                    if len(num) and not ((num["p_r2"] < ALPHA) & (num["q_r2"] < ALPHA)).any():
+                        det += f"; numeric {flag} within its null (q {f_range(num['q_r2'], 2)})"
+                if flag in ("pmi", "age", "apoe4"):
+                    col = {"pmi": "pmi_h", "age": "age", "apoe4": "apoe4_flag"}[flag]
+                    df_ = read_tsv(P["donor_flags"])
+                    x = df_[(df_[f"cells_{objs[0]}"] > 0) & df_[col].notna()].groupby("study").size()
+                    det += f"; recorded for {int(x.sum())} donors of {nw(len(x))} " \
+                           f"{'study' if len(x) == 1 else 'studies'} ({', '.join(x.index)})"
             rows.append({"analysis": KEY, "pool": pool, "flag": flag, "flag_detail": covs[0],
                          "category": cat, "detail": det, "partial": partial})
     out = build_root() / "verdicts"

@@ -1,0 +1,86 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn087
+2026-11-13T13:40:13Z
+threads=2 job=none
+condition       source pool      variant analysis             flag       level  AD  Control
+0              cus_exc  exc      primary     full             none         all  27       23
+1              cus_exc  exc      primary     half              age   lt_median  12        4
+2              cus_exc  exc      primary     half            apoe4  e4_carrier   6        0
+3              cus_exc  exc      primary     half            apoe4       no_e4   2        2
+4              cus_exc  exc      primary     half        chemistry      10x_v3  16       18
+5              cus_exc  exc      primary     half        chemistry       other  11        5
+6              cus_exc  exc      primary     half              pmi   ge_median   7        1
+7              cus_exc  exc      primary     half              pmi   lt_median   5        3
+8              cus_exc  exc      primary     half           region     frontal  24       10
+9              cus_exc  exc      primary     half           region       other   3       13
+10             cus_exc  exc      primary     half              sex      female  11        8
+11             cus_exc  exc      primary     half              sex        male  16       15
+12             cus_exc  exc      primary     half  study:GSE138852        only   3        3
+13             cus_exc  exc      primary     half  study:GSE138852     without  24       20
+14             cus_exc  exc      primary     half  study:GSE243292        only   8        2
+15             cus_exc  exc      primary     half  study:GSE243292     without  19       21
+16             cus_exc  exc      primary     half  study:GSE284141        only  12        4
+17             cus_exc  exc      primary     half  study:GSE284141     without  15       19
+18             cus_exc  exc      primary     half  study:GSE287652        only   0       10
+19             cus_exc  exc      primary     half  study:GSE287652     without  27       13
+20             cus_exc  exc      primary     half  study:GSE303823        only   4        4
+21             cus_exc  exc      primary     half  study:GSE303823     without  23       19
+43             cus_exc  exc  with_sorted     full             none         all  30       26
+44             cus_exc  exc  with_sorted     half             sort      sorted   3        3
+45             cus_exc  exc  with_sorted     half             sort    unsorted  27       23
+48             fab_exc  exc      primary     full             none         all  27       23
+49             fab_exc  exc      primary     half              age   lt_median  12        4
+50             fab_exc  exc      primary     half            apoe4  e4_carrier   6        0
+51             fab_exc  exc      primary     half            apoe4       no_e4   2        2
+52             fab_exc  exc      primary     half        chemistry      10x_v3  16       18
+53             fab_exc  exc      primary     half        chemistry       other  11        5
+54             fab_exc  exc      primary     half              pmi   ge_median   7        1
+55             fab_exc  exc      primary     half              pmi   lt_median   5        3
+56             fab_exc  exc      primary     half           region     frontal  24       10
+57             fab_exc  exc      primary     half           region       other   3       13
+58             fab_exc  exc      primary     half              sex      female  11        8
+59             fab_exc  exc      primary     half              sex        male  16       15
+60             fab_exc  exc      primary     half  study:GSE138852        only   3        3
+61             fab_exc  exc      primary     half  study:GSE138852     without  24       20
+62             fab_exc  exc      primary     half  study:GSE243292        only   8        2
+63             fab_exc  exc      primary     half  study:GSE243292     without  19       21
+64             fab_exc  exc      primary     half  study:GSE284141        only  12        4
+65             fab_exc  exc      primary     half  study:GSE284141     without  15       19
+66             fab_exc  exc      primary     half  study:GSE287652        only   0       10
+67             fab_exc  exc      primary     half  study:GSE287652     without  27       13
+68             fab_exc  exc      primary     half  study:GSE303823        only   4        4
+69             fab_exc  exc      primary     half  study:GSE303823     without  23       19
+91             fab_exc  exc  with_sorted     full             none         all  35       29
+92             fab_exc  exc  with_sorted     half             sort      sorted   8        6
+93             fab_exc  exc  with_sorted     half             sort    unsorted  27       23
+96         fab_exc_ieg  exc      primary     full             none         all  27       23
+97         fab_exc_ieg  exc      primary     half              age   lt_median  12        4
+98         fab_exc_ieg  exc      primary     half            apoe4  e4_carrier   6        0
+99         fab_exc_ieg  exc      primary     half            apoe4       no_e4   2        2
+100        fab_exc_ieg  exc      primary     half        chemistry      10x_v3  16       18
+101        fab_exc_ieg  exc      primary     half        chemistry       other  11        5
+102        fab_exc_ieg  exc      primary     half              pmi   ge_median   7        1
+103        fab_exc_ieg  exc      primary     half              pmi   lt_median   5        3
+104        fab_exc_ieg  exc      primary     half           region     frontal  24       10
+105        fab_exc_ieg  exc      primary     half           region       other   3       13
+106        fab_exc_ieg  exc      primary     half              sex      female  11        8
+107        fab_exc_ieg  exc      primary     half              sex        male  16       15
+108        fab_exc_ieg  exc      primary     half  study:GSE138852        only   3        3
+109        fab_exc_ieg  exc      primary     half  study:GSE138852     without  24       20
+110        fab_exc_ieg  exc      primary     half  study:GSE243292        only   8        2
+111        fab_exc_ieg  exc      primary     half  study:GSE243292     without  19       21
+112        fab_exc_ieg  exc      primary     half  study:GSE284141        only  12        4
+113        fab_exc_ieg  exc      primary     half  study:GSE284141     without  15       19
+114        fab_exc_ieg  exc      primary     half  study:GSE287652        only   0       10
+115        fab_exc_ieg  exc      primary     half  study:GSE287652     without  27       13
+116        fab_exc_ieg  exc      primary     half  study:GSE303823        only   4        4
+117        fab_exc_ieg  exc      primary     half  study:GSE303823     without  23       19
+139        fab_exc_ieg  exc  with_sorted     full             none         all  35       29
+140        fab_exc_ieg  exc  with_sorted     half             sort      sorted   8        6
+141        fab_exc_ieg  exc  with_sorted     half             sort    unsorted  27       23
+units: (3354, 13)
+2026-11-13T13:40:15Z
+STEP_DONE

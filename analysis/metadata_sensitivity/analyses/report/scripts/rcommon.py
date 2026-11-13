@@ -44,12 +44,19 @@ def test_mode() -> bool:
     return os.environ.get("REPORT_TEST_MODE", "") == "1"
 
 
+def test_section() -> str:
+    """In test mode each section script writes under build/test_out/<script name>/, so that test runs of
+    different sections (by different agents) never delete or overwrite each other's outputs."""
+    import sys
+    return os.environ.get("REPORT_TEST_SECTION") or Path(sys.argv[0]).stem or "interactive"
+
+
 def out_root() -> Path:
-    return REPORT / "build" / "test_out" if test_mode() else REPORT
+    return REPORT / "build" / "test_out" / test_section() if test_mode() else REPORT
 
 
 def build_root() -> Path:
-    return REPORT / "build" / "test_out" / "build" if test_mode() else REPORT / "build"
+    return REPORT / "build" / "test_out" / test_section() / "build" if test_mode() else REPORT / "build"
 
 
 def figures_dir() -> Path:
@@ -130,13 +137,14 @@ NUMBERING: list[tuple[str, str, str, str]] = [
     ("tab", "comp-one-criterion", "5", "Composition: flag halves meeting one criterion of the verdict rule only"),
     ("tab", "comp-labelling", "5", "Composition: agreement between the three teams' labels"),
     ("tab", "comp-units", "5", "Composition: AD and control units per study in the analysis"),
+    ("fig", "de-full", "6", "Differential expression: the full-data AD-against-control genes per cell type, both pools"),
+    ("fig", "de-verdicts", "6", "Differential expression: verdict for each flag and cell type"),
     ("tab", "de-headline", "6", "Differential expression: flag by cell type, replication against matched random "
                                 "subsets, interaction, verdict"),
     ("fig", "de-replication", "6", "Differential expression: agreement of each half with the full data against "
                                    "matched random subsets"),
     ("fig", "de-interaction", "6", "Differential expression: genes with a flag-by-condition interaction against "
                                    "the permutation null"),
-    ("fig", "de-verdicts", "6", "Differential expression: verdict for each flag and cell type"),
     ("fig", "claims-grid", "7", "Claims: verdict of each claim in each flag half, with the share of matched "
                                 "random subsets that reproduce it"),
     ("tab", "claims-summary", "7", "Claims: summary per study and per flag"),
@@ -148,6 +156,7 @@ NUMBERING: list[tuple[str, str, str, str]] = [
     ("tab", "software", "A", "Software versions"),
     ("tab", "sources", "A", "Every table behind every figure and table, with its paths and checksum"),
     ("tab", "comp-full-table", "A", "Composition: every flag and class, effects, calibration, interaction, verdict"),
+    ("tab", "de-full-table", "A", "Differential expression: every flag, cell type and pool"),
 ]
 
 
