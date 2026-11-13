@@ -1,0 +1,36 @@
+{
+ "k_primary": 100,
+ "k_second": 50,
+ "captured_in_f5": [
+  "L2/3 IT",
+  "L4 IT",
+  "L5 ET",
+  "L5 IT",
+  "L5/6 NP",
+  "L6 CT",
+  "L6 IT",
+  "L6 IT Car3",
+  "L6b",
+  "Lamp5",
+  "Lamp5 Lhx6",
+  "Pax6",
+  "Pvalb",
+  "Sncg",
+  "Sst",
+  "Vip"
+ ],
+ "chandelier": {
+  "E1_primary": "agrees, beyond the margin",
+  "E1_second": "agrees in direction",
+  "E2_primary": "not run",
+  "E3_primary": "not run",
+  "label_free_check_agrees": false,
+  "beyond_margin_in_E1_primary": true
+ },
+ "loss_candidates_per_analysis": {
+  "E1_k100": 0,
+  "E1_k50": 4
+ },
+ "n_loss_groups_E1_primary": 0,
+ "n_loss_groups_replicated": 0
+}

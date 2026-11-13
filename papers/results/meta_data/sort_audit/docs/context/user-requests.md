@@ -162,3 +162,15 @@ one slide only
 ## 2026-11-13T13:47Z (message 3627)
 
 now explain the slide to me and what it shows and the stats and why they are correct
+
+## 2026-11-13T13:56Z (message 3766)
+
+explain in simple terms how I should walk people through this
+
+## 2026-11-13T13:57Z (message 3773)
+
+ggo go
+
+## 2026-11-13T13:57Z (message 3782)
+
+kick stalled subagents back off

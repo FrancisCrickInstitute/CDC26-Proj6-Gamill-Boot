@@ -99,3 +99,19 @@ BABS_CMD=bash, --partition=ncpu, account u_datachallenge) via scripts/submit.sh.
       (labels/loss_groups_by_unit_depth.tsv).
   (d) Chandelier per unit against the depth ratio: Spearman 0.13 (p 0.54) by label, 0.10 label-free; depleted in 4 of the
       5 sorted-deeper units (labels/chandelier_by_unit_depth.tsv).
+
+[13:51 UTC] STEP 6 - E4, depth-capped embedding (addendum 3b), three chained jobs:
+  01_embed.py ... --out emb_cap --cap 1000          JOB 63973662  COMPLETED 3 min (96.8% of nuclei thinned)
+  02_milo.py --emb emb_cap --out milo_cap --embeddings E1 --k-fixed 100,50   JOB 63973663  COMPLETED 3 min
+  03_labels.py ... --emb emb_cap --milo milo_cap --out labels_cap            JOB 63973664  COMPLETED 18 s
+  Also 04_report_tables.py rerun (figure panels given one subclass order)   JOB 63973666  COMPLETED
+  Checked with sacct at about 14:02 UTC: all COMPLETED. RESULT: D1 0.981; shuffles 0,0,0,0,0 (k100) and 0,0,0,0,2 (k50):
+  rule 32 passes; Chandelier 29/29 depleted, 0.34 (0.26-0.45); 0 rule-36 candidates at k100 (4 at k50); 23% of the
+  former loss-group cells in any depleted E4 neighbourhood (13% of all cells).
+
+[14:04 UTC] Calibration of the Chandelier summary (on the Mac, from the state files): plain estimate under shuffles
+  0.90-1.12, jackknife estimate 0.73-1.61; 8 of 30 shuffle intervals (rule 39) exclude 1 -> the jackknife interval of
+  the median summary is too narrow; reported as such (labels/chandelier_summary_calibration.tsv).
+  REPORT.md written. 04_report_tables.py fixed (F5's interval limits are log2 in its headline file) and rerun.
+  JOB 63973800 (tables, E1 to E3) COMPLETED. JOB 63973801 (tables for E4 into milo_cap/) wrote milo_cap/report_tables.md,
+  then FAILED at the figure, which needs E2 (not run for E4). Harmless; no figure for E4.

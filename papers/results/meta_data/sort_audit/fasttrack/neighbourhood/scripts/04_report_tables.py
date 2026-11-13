@@ -78,7 +78,8 @@ def main():
                 r[f"{n} rc (95%)"] = "" if pd.isna(x.get("rc")) else f"{x['rc']:.2f} ({x['rc_lo']:.2f}-{x['rc_hi']:.2f})"
                 if n == f"E1_k{kp}":
                     r["cell avg rc"] = f"{2 ** x['cellavg_median_log2']:.2f}"
-                    r["F5 rc (95%)"] = "" if pd.isna(x.get("f5_rc")) else f"{x['f5_rc']:.2f} ({x['f5_t_lo']:.2f}-{x['f5_t_hi']:.2f})"
+                    r["F5 rc (95%)"] = "" if pd.isna(x.get("f5_rc")) else \
+                        f"{x['f5_rc']:.2f} ({2 ** x['f5_t_lo']:.2f}-{2 ** x['f5_t_hi']:.2f})"  # F5 limits are log2
                     r["F5 verdict"] = x.get("f5_verdict", "")
                     r["in my 95%"] = x.get("consistent_with_f5", "")
             wide.append(r)
