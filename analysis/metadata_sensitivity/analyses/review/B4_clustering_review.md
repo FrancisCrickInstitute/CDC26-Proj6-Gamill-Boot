@@ -1,6 +1,6 @@
 # Statistical review of B4: does the cluster structure hold when the data are filtered by a metadata flag?
 
-Reviewer: an agent that wrote none of Track B's analyses, for Mrinal Joshi. 2026-11-13, 14:40–15:25 UTC. Material reviewed: `analyses/metadata_sensitivity_clustering/` (interim `report.md` of about 14:40, `methods.md`, the log, scripts `b4lib.py`, `02_design.py`, `04_tasks.py`, `05_aggregate.py`, the tables for `EXC_custom` and `EXC_fable`) and the brief `2266`. B4's per-run records were copied read-only from NEMO at **14:58 UTC**: 743 `EXC_custom` runs, that is the 8 halves with 85 to 99 matched draws each, against 51 to 61 in the report. The reviewer's checks are in `B4_checks/` (README there). One NEMO job of the reviewer's own (63974315, `ncpu`, 6 min) reran three halves with six new seeds each, with B4's own code. B4's folders and jobs were not touched. The ALL pool and the custom seed ceiling were still running and are not reviewed.
+Reviewer: an agent that wrote none of Track B's analyses, for Mrinal Joshi. 2026-11-13, 14:40–15:05 UTC. Material reviewed: `analyses/metadata_sensitivity_clustering/` (interim `report.md` of about 14:40, `methods.md`, the log, scripts `b4lib.py`, `02_design.py`, `04_tasks.py`, `05_aggregate.py`, the tables for `EXC_custom` and `EXC_fable`) and the brief `2266`. B4's per-run records were copied read-only from NEMO at **14:58 UTC**: 743 `EXC_custom` runs, that is the 8 halves with 85 to 99 matched draws each, against 51 to 61 in the report. The reviewer's checks are in `B4_checks/` (README there). One NEMO job of the reviewer's own (63974315, `ncpu`, 6 min) reran three halves with six new seeds each, with B4's own code. B4's folders and jobs were not touched. The ALL pool and the custom seed ceiling were still running and are not reviewed.
 
 ## Verdict
 
@@ -12,7 +12,7 @@ Reviewer: an agent that wrote none of Track B's analyses, for Mrinal Joshi. 2026
 | Check | Method | Result |
 |---|---|---|
 | Code against `methods.md` | Read `b4lib.py`, `02_design.py`, `04_tasks.py`, `05_aggregate.py` | Each does what the methods say: stratified donor draws per study × condition, the same cell cap for half and draws, the protocol rerun per subset (own HVGs, PCA, Harmony, Leiden), AMI and ARI against the reference restricted to the subset, exact kNN in both embeddings on the same cells, best-match Jaccard, p = (1 + b)/(R + 1) |
-| Headline numbers | Recomputed every percentile and p from the per-run JSONs (`c1`) | Identical to B4's `headline.tsv` at B4's R. At the 14:58 snapshot no half "changes" in arm H. Arm U now "changes" for age < 72 y (finding 1) |
+| Headline numbers | Recomputed every percentile and p from the per-run JSONs (`c1`) | Identical to B4's `headline.tsv` when restricted to B4's interim runs (64 values, largest difference 0). At the 14:58 snapshot no half "changes" in arm H. Arm U now "changes" for age < 72 y (finding 1) |
 | Matching of the null | Per run: nuclei, effective donors, study shares, class mix (`c2`, `c2b`) | Halves often sit at the extremes of the null on these (finding 3) |
 | Per-cluster screen | B4's rule applied to each matched draw against the others (`c3`) | About 3.9 flags expected per arm. Arm H 4, arm U 10 (finding 6) |
 | age < 72 y | CBD/PiD and GSE327289 nuclei as predictors within the null (`c4`) | Neither explains the half's position (finding 1) |
@@ -51,8 +51,8 @@ The half does sit a little low in arm H: all 7 runs are below the null median, w
 
 - **B4's counts are right.** 10 of the 24 younger tauopathy donors are CBD or PiD, against 5 of the 24 older ones.
 - **The enrichment is weak.** Against random draws of 24 from 48 (15 CBD/PiD), P(≥ 10) = 0.11; the expected count is 7.5. Fisher's test of 10/24 against 5/24 gives p = 0.21.
-- **Within the null, the CBD/PiD count does not predict the measure.** The matched draws hold 3 to 12 CBD/PiD donors, a wider range than the half's difference. Their CBD/PiD count does not predict AMI (Spearman ρ −0.08 in H, −0.09 in U). Adjusting for it leaves the half at the 2.4th (H) and 3.5th (U) percentile.
-- **Nor does GSE327289's nuclei count explain it.** The half has fewer GSE327289 nuclei than 98% of its draws (10,657 against a median of 12,076). Adjusting for that moves it only to about the 6th percentile.
+- **Within the null, the CBD/PiD count does not predict the measure.** The matched draws hold 3 to 11 CBD/PiD donors, a wider range than the half's difference. Their CBD/PiD count does not predict AMI (Spearman ρ −0.08 in H, −0.09 in U). Adjusting for it leaves the half at the 2.4th (H) and 3.5th (U) percentile.
+- **Nor does GSE327289's nuclei count explain it.** The half has fewer GSE327289 nuclei than about 98% of its draws (10,657 against a median of 12,076). Adjusting for that moves it only to about the 6th percentile.
 
 So "confounded with tauopathy subtype" and "probably not about age" are not shown. What the flag tests here should also be said plainly:
 
@@ -75,7 +75,7 @@ So "confounded with tauopathy subtype" and "probably not about age" are not show
 | AMI | 0.96–0.99 (age halves, arm H); 0.61–1.07 elsewhere | The null spread of AMI is almost entirely Leiden and subsample noise; donor choice adds little |
 | kNN preservation | 0.00–0.45 | kNN is stable within a half; its null spread is mostly about which donors are drawn |
 
-So a single run of a half can depart from its null on AMI by about 2 SDs from the seed alone. And a real shift in AMI must exceed about 2.3 seed SDs to be called from one run. kNN preservation is the informative measure of the two. The seed ceiling job (pending) will give the same figure for the full data.
+So the AMI test is valid but weak: its null is mostly the seed noise of a single run, and a real shift in AMI must exceed about 2.3 seed SDs to be called from one run. kNN preservation is the informative measure of the two. The seed ceiling job (pending) will give the same figure for the full data.
 
 **AMI is blind to the loss of any one population.** In a 50,000-nucleus sample of the female half, merging each reference cluster (arm H) into its nearest same-class cluster gives these AMI drops (`c5`):
 
@@ -87,11 +87,11 @@ So a single run of a half can depart from its null on AMI by about 2 SDs from th
 | Largest oligodendrocyte subcluster (11%) | 0.024 | 1.72 |
 | Any single cluster | — | none reaches 2 SDs |
 
-**What "holds" can mean.** "Structure holds" on AMI means only that no change spanning several large populations occurred. It says nothing about any one population. That rests on the per-cluster screen alone, which can only flag at about the chance rate (finding 6).
+**What "holds" can mean.** "Structure holds" on AMI means only that no change spanning several large populations occurred. It says nothing about any one population. That rests on the per-cluster screen alone, and in arm H the screen flags no more pairs than chance would (finding 6).
 
 **Fix.**
 
-- Run each half with K ≥ 5 seeds and report the spread of its runs. Better, run every draw with the same K and compare means; the null then shrinks to its donor component. The cost is K× the run time; it can be limited to AMI by reusing one embedding per draw and rerunning only Leiden.
+- Run each half with K ≥ 5 seeds and report the spread of its runs. Better, run every draw with the same K and compare means; the null then shrinks to its donor component. The cost is K× the run time. Rerunning only the clustering step may capture most of it: in the age ≥ 72 y half, arm U uses the same cells and PCA in every rerun (its kNN value is identical across seeds), yet AMI still varied at 0.6 of the null SD.
 - Say in the headline that "holds" means "no detectable change in the overall partition or in neighbourhoods".
 - Give the detectable size, for example from the merge table above.
 
@@ -109,7 +109,7 @@ So a single run of a half can depart from its null on AMI by about 2 SDs from th
 | male | effective donors 97.6; GSE287652 nuclei 97.6 |
 | pmi ≥ 26.5 h | glial share 98.0; immune share 3.1; unresolved 0.0 |
 
-For APOE the reason is visible in GSE243292: its two no-ε4 AD donors are its two largest AD libraries (12,580 and 10,464 nuclei). The ε4 half takes the other six of the eight AD donors, while most random draws of six include one of the two.
+For APOE the reason is visible in GSE243292: its two no-ε4 AD donors are its two largest AD libraries (12,580 and 10,464 nuclei). The ε4 half takes the other six of the eight AD donors, while 27 of every 28 random draws of six include at least one of the two.
 
 **The measures depend on these.** Within the null, nuclei and class mix explain R² = 0.02–0.74 of a measure's variance. The largest values are for the PMI halves (0.56–0.74) and APOE's kNN (0.53–0.57).
 
@@ -146,7 +146,7 @@ The report's explanation ("the cell types it holds are a small, fine-grained par
 **Resolution.**
 
 - The smallest attainable p is 1/(R + 1), that is 0.010 to 0.019 for R = 51 to 100.
-- p ≤ 0.025 means b = 0 for R ≤ 78 and b ≤ 1 for R ≥ 79. The rule's actual size per measure therefore steps between 0.016 and 0.020 as draws finish, and a borderline verdict flips with R (finding 1).
+- p ≤ 0.025 means b = 0 for R ≤ 78 and b ≤ 1 for R ≥ 79. The rule's actual size per measure therefore moves with R, from 1/79 = 0.013 at R = 78 to 2/80 = 0.025 at R = 79 (0.020 at R = 100), and a borderline verdict flips with R (finding 1).
 - **Where the uncertainty sits.** Every borderline case has a 95% interval for its tail probability spanning about [0.00, 0.06–0.09]. These are age < 72 y AMI in both arms, and age ≥ 72 y kNN in both arms.
 - **Monte Carlo and Gaussian tails disagree.** A Gaussian tail from the null's mean and SD gives p = 0.011 for age < 72 y AMI H (empirical 0.035), and 0.020 for pmi ≥ 26.5 h kNN U (empirical 0.061).
 
@@ -154,7 +154,7 @@ The report's explanation ("the cell types it holds are a small, fine-grained par
 
 **Multiplicity across halves is not stated**, although methods 1.7 promises it.
 
-- With 8 testable halves in arm H, each at size ≤ about 0.04, about 0.3 chance "changes" are expected; P(at least one) ≈ 0.27.
+- With 8 testable halves in arm H, each at size ≤ about 0.04, about 0.3 chance "changes" are expected; P(at least one) ≈ 0.28.
 - ALL adds 14 halves, and arm U doubles the count again.
 
 **Fix.**
@@ -180,11 +180,11 @@ The report's explanation ("the cell types it holds are a small, fine-grained par
 - The matched draws fix condition, so every flag contrast inside GSE327289 is a contrast within condition:
   - age among tauopathy donors (one batch);
   - age or APOE among AD donors (one batch);
-  - APOE among controls.
+  - age among controls (all 7 GSE327289 controls are non-carriers, so for APOE they are the same in every draw).
 - Batch correction does not remove within-batch variation. So arm H is not blind to age or APOE structure, and "arm U is the one to read for those" has no basis.
 - Arm U keeps the between-batch, between-condition structure. That structure is held fixed by the matching in both arms anyway.
 
-**Arm H is the pre-specified primary arm** (methods 1.7). Moving to arm U after arm H gave "changes" is a forking path. As it turned out, the two arms behave alike for age < 72 y: both are near the 1st to 2nd percentile at one run, both nearer the 12th to 36th percentile over seven runs.
+**Arm H is the pre-specified primary arm** (methods 1.7). Moving to arm U after arm H gave "changes" is a forking path. As it turned out, the two arms behave alike for age < 72 y: both are near the 1st to 2nd percentile in the original run, and their rerun medians are at the 12th (H) and 36th (U) percentile.
 
 **Integrating within each half is right.** It is the analogue of re-analysing filtered data, and the draws integrate the same way, so it does not bias the half-against-null comparison. Two small batch imbalances remain:
 
@@ -202,7 +202,7 @@ The report's explanation ("the cell types it holds are a small, fine-grained par
 
 **What the arms show.**
 
-- **Arm H.** 4 flagged against 3.9 expected (P(≥ 4) ≈ 0.6). Chance, as B4 says.
+- **Arm H.** 4 flagged against 3.9 expected (P(≥ 4) ≈ 0.54). Chance, as B4 says.
 - **Arm U.** 10 flagged against 3.9 expected (P(≥ 10) ≈ 0.006 if pairs were independent). The flags are concentrated in `sex=female` (4) and the PMI halves (5), so "also at chance level" is wrong. Several of them are artefacts of comparing unlike counts: the half holds few of the cluster's cells while the draws hold many.
   - U10 L2/3 IT in the female half: 36 cells against a draw median of 602.
   - U3 neuron+glia in pmi ≥ 26.5 h: 583 against 4,962.
@@ -216,7 +216,7 @@ The report's explanation ("the cell types it holds are a small, fine-grained par
 | U4 Sst | 0.39 | 0.86–0.93 |
 | H7 Pvalb | 0.49 | 0.48, 0.73–0.86 |
 
-**Not tested at all.** Clusters with fewer than 30 cells in a half but present in most of its draws are not tested. One example is U42 ependymal in the male half: 28 cells, while 33 of its draws hold 30 or more. These are flag-linked absences (composition), and they should be counted.
+**Not tested at all.** Clusters with fewer than 30 cells in a half but present in most of its draws are not tested. One example is U42 ependymal in the male half: 28 cells, while 57 of its 85 draws hold 30 or more. These are flag-linked absences (composition), and they should be counted.
 
 **Fix.**
 

@@ -168,6 +168,15 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 
 44. **Seventh report render, the first with all five analyses** (BR): `report.html` 2.3 MB and `report.pdf` 77 pages / 4.1 MB. Every check passed (732 plotted values match their source tables). B2 and B4 are in as interim; both of B2's "matters" verdicts carry a †. The B2 and B4 summary lines are generated from their verdicts and will be rewritten by hand when the final results land.
 
+45. **Review of B4 (BS4): sound with corrections. Every "holds" stands.**
+    - **Age < 72 y.** The "changes" verdict is not a result: at these subset counts its label flips with the number of subsets, and six reruns put the half at the 2nd–46th percentile.
+    - **What AMI can show.** AMI is dominated by seed noise and cannot see one population merging; kNN is the informative measure. "Holds" means no detectable change in the overall partition or neighbourhoods.
+    - **Random subsets.** They match donors, not nuclei; the age ≥ 72 y kNN borderline is a cell-number effect.
+    - **Arm U.** Reading arm U for age and APOE has no basis. B4's GSE327289 batch facts are wrong: the "12 controls" are 12 libraries from 7 donors, and AD and control share a batch.
+    - **Arm U per-cluster losses.** Above chance (10 against about 3.9).
+    - **Suspected.** ALL library flags will "change" by construction.
+    - **Actions.** B4 to fix in `methods.md` how ALL library flags are judged before reading them, then apply the corrections. RS4 and BR to carry the review now; age is shown as "no detectable effect †".
+
 ## Agents
 
 | Agent | Session | Task | Local folder |
