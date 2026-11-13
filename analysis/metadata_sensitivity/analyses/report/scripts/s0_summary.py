@@ -230,7 +230,7 @@ def main():
     cats = ["matters", "candidate", "no detectable effect", "not separable", "not assessable", "awaiting result"]
     handles = [S.verdict_patch(c) for c in cats]
     handles.append(plt.Line2D([], [], marker="$†$", color="black", linestyle="", markersize=6,
-                              label="independent review qualifies this cell"))
+                              label="a caveat qualifies this cell (review or analysis)"))
     if any(interim(k) for k, _ in FINDINGS):
         handles.append(plt.Line2D([], [], marker="$i$", color="black", linestyle="", markersize=6,
                                   label="interim result: may change when the analysis finishes"))
@@ -245,8 +245,8 @@ def main():
               "finding by the analysis's own rule. 'Candidate': the rule is met only in part, in one labelling, or "
               "not robustly (B3: a 'matters' in one labelling or lost when one donor is left out). 'Not separable': the flag "
               "splits along study lines. 'Not assessable': too few donors of a condition in a half, or not testable. "
-              "Dashed: analysis (or, for an interim analysis, that pool) still running; i: interim result. †: the "
-              "independent statistical review qualifies the cell (table "
+              "Dashed: analysis (or, for an interim analysis, that pool) still running; i: interim result. †: a caveat "
+              "from the independent statistical review or from the analysis itself qualifies the cell (table "
               "below and section 9). Verdicts, no intervals; donors and intervals are in each section. Source: each "
               "section's verdict table (`build/verdicts/`), from the analyses' own tables.",
               [build_root() / "verdicts" / f"{k}.tsv" for k, _ in FINDINGS if (build_root() / "verdicts" /
@@ -269,11 +269,37 @@ def main():
                                                                                  f"{k}.tsv").exists()] + [NOTES],
                 landscape=True, small=True, tsv=m,
                 notes="Each cell: the verdict, then in brackets what it rests on (classes, clusters or claims "
-                      "tested; why a flag could not be tested), then any qualification by the independent review "
-                      "(†, with its source in `scripts/review_notes.tsv`). 'Awaiting result (running)': the analysis "
+                      "tested; why a flag could not be tested), then any qualification by the independent review or "
+                      "by the analysis itself (†, with its source in `scripts/review_notes.tsv`). 'Awaiting result (running)': the analysis "
                       "has not handed back.", widths=[12, 12, 30, 30, 34, 30, 34])
     if included("B1"):
         b1_values(V)
+    # generated summary bullets for the analyses whose prose is written by section agents (B4, B2)
+    from rcommon import frag, words_list
+    names = {"B4": "Cell populations (embedding and clustering)", "B2": "Differential expression"}
+    for key, name in names.items():
+        if not included(key):
+            frag(f"summary_{key}", "")
+            continue
+        g = m[m["analysis"] == key]
+        parts = []
+        for pool in POOLS:
+            x = g[g["pool"] == pool]
+            if (x["category"] == "awaiting result").all():
+                parts.append(f"{pool}: still running")
+                continue
+            mt = x[x["category"] == "matters"]
+            nd = x[x["category"] == "no detectable effect"]
+            txt = f"{pool}: " + (f"no detectable effect of {words_list([S.FLAG_LABELS[f] for f in nd['flag']])}"
+                                 if len(nd) else "no flag testable")
+            if len(mt):
+                txt += "; " + "; ".join(f"{S.FLAG_LABELS[r.flag]} matters under the pre-registered rule "
+                                        f"({r.review_note or r.detail})" for r in mt.itertuples())
+            parts.append(txt)
+        status = "interim" if interim(key) else "final"
+        sec = ANALYSES_META[key]["section"]
+        frag(f"summary_{key}", f"- **{name} ({key}, {status}).** " + "; ".join(parts) +
+             f". Flags that split along study lines are not separable (section {sec}).")
     # values
     for key, _ in FINDINGS:
         V[f"included_{key}"] = "yes" if included(key) else "no"

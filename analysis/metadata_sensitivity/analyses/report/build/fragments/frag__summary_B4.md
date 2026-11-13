@@ -1,0 +1,1 @@
+- **Cell populations (embedding and clustering) (B4, interim).** excGSE263468: no detectable effect of Sex, APOE4 and PMI; Age matters under the pre-registered rule (interim, with Harmony only; without integration it holds; confounded with tauopathy subtype in GSE327289); ALL: still running. Flags that split along study lines are not separable (section 4).

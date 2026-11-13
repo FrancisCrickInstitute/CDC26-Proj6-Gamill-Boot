@@ -2,6 +2,12 @@
 
 One entry per build that brought something in. Times UTC, 2026-11-13.
 
+## 14:50: B4 in, interim
+
+- **Built:** `report.html` (1.9 MB), `report.pdf` (64 pages); all checks passed.
+- **B4** set to included and interim ("interim, 14:40 UTC hand-back"); section 4 is RS4's. Summary matrix: B4 column labelled interim with an "i" in each cell, ALL cells "awaiting result"; age in excGSE263468 "matters" under the pre-registered rule, marked † with B4's own caveat (interim, Harmony only; holds without integration; confounded with tauopathy subtype in GSE327289). The † legend now covers caveats from the analysis itself as well as from the review. A generated summary bullet for B4 (and for B2 when it is in).
+- **Size:** PNGs are now palette-quantised (HTML from 4.7 MB to 1.9 MB) and figures whose SVG exceeds 600 kB use the PNG in the PDF (PDF from 5.0 MB to 3.5 MB), keeping both under the 5 MB limit of the GitHub push.
+
 ## 15:10: B3's Lamp5 addendum
 
 - **Built:** `report.html`, `report.pdf` (57 pages); all checks passed.

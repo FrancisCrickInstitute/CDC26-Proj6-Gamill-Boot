@@ -1,0 +1,225 @@
+class	flag	study	condition	level	units	donors
+astrocyte	sex	GSE138852	AD	female	2	2
+astrocyte	sex	GSE138852	Control	female	2	2
+astrocyte	sex	GSE243292	AD	female	2	2
+astrocyte	sex	GSE243292	Control	female	2	2
+astrocyte	sex	GSE263468	AD	female	2	2
+astrocyte	sex	GSE263468	AD	male	2	2
+astrocyte	sex	GSE263468	Control	female	2	2
+astrocyte	sex	GSE263468	Control	male	2	2
+astrocyte	sex	GSE284141	AD	female	2	2
+astrocyte	sex	GSE284141	Control	female	2	2
+astrocyte	sex	GSE303823	AD	female	2	2
+astrocyte	sex	GSE303823	Control	female	2	2
+astrocyte	sex	GSE327289	AD	female	2	2
+astrocyte	sex	GSE327289	AD	male	2	2
+astrocyte	sex	GSE327289	Control	female	2	2
+astrocyte	sex	GSE327289	Control	male	2	2
+astrocyte	apoe4	GSE138852	AD	e4_carrier	2	2
+astrocyte	apoe4	GSE138852	Control	e4_carrier	2	2
+astrocyte	apoe4	GSE243292	AD	e4_carrier	2	2
+astrocyte	apoe4	GSE243292	Control	e4_carrier	2	2
+astrocyte	apoe4	GSE263468	AD	e4_carrier	2	2
+astrocyte	apoe4	GSE263468	AD	no_e4	2	2
+astrocyte	apoe4	GSE263468	Control	e4_carrier	2	2
+astrocyte	apoe4	GSE263468	Control	no_e4	2	2
+astrocyte	apoe4	GSE284141	AD	e4_carrier	2	2
+astrocyte	apoe4	GSE284141	Control	e4_carrier	2	2
+astrocyte	apoe4	GSE303823	AD	e4_carrier	2	2
+astrocyte	apoe4	GSE303823	Control	e4_carrier	2	2
+astrocyte	apoe4	GSE327289	AD	e4_carrier	2	2
+astrocyte	apoe4	GSE327289	AD	no_e4	2	2
+astrocyte	apoe4	GSE327289	Control	e4_carrier	2	2
+astrocyte	apoe4	GSE327289	Control	no_e4	2	2
+astrocyte	age	GSE138852	AD	ge_median	2	2
+astrocyte	age	GSE138852	Control	ge_median	2	2
+astrocyte	age	GSE243292	AD	ge_median	2	2
+astrocyte	age	GSE243292	Control	ge_median	2	2
+astrocyte	age	GSE263468	AD	ge_median	2	2
+astrocyte	age	GSE263468	AD	lt_median	2	2
+astrocyte	age	GSE263468	Control	ge_median	2	2
+astrocyte	age	GSE263468	Control	lt_median	2	2
+astrocyte	age	GSE284141	AD	ge_median	2	2
+astrocyte	age	GSE284141	Control	ge_median	2	2
+astrocyte	age	GSE303823	AD	ge_median	2	2
+astrocyte	age	GSE303823	Control	ge_median	2	2
+astrocyte	age	GSE327289	AD	ge_median	2	2
+astrocyte	age	GSE327289	AD	lt_median	2	2
+astrocyte	age	GSE327289	Control	ge_median	2	2
+astrocyte	age	GSE327289	Control	lt_median	2	2
+astrocyte	pmi	GSE138852	AD	ge_median	2	2
+astrocyte	pmi	GSE138852	Control	ge_median	2	2
+astrocyte	pmi	GSE243292	AD	ge_median	2	2
+astrocyte	pmi	GSE243292	Control	ge_median	2	2
+astrocyte	pmi	GSE263468	AD	ge_median	2	2
+astrocyte	pmi	GSE263468	AD	lt_median	2	2
+astrocyte	pmi	GSE263468	Control	ge_median	2	2
+astrocyte	pmi	GSE263468	Control	lt_median	2	2
+astrocyte	pmi	GSE284141	AD	ge_median	2	2
+astrocyte	pmi	GSE284141	Control	ge_median	2	2
+astrocyte	pmi	GSE303823	AD	ge_median	2	2
+astrocyte	pmi	GSE303823	Control	ge_median	2	2
+astrocyte	pmi	GSE327289	AD	ge_median	2	2
+astrocyte	pmi	GSE327289	AD	lt_median	2	2
+astrocyte	pmi	GSE327289	Control	ge_median	2	2
+astrocyte	pmi	GSE327289	Control	lt_median	2	2
+astrocyte	chemistry	GSE138852	AD	10x_v3	2	2
+astrocyte	chemistry	GSE138852	Control	10x_v3	2	2
+astrocyte	chemistry	GSE243292	AD	10x_v3	2	2
+astrocyte	chemistry	GSE243292	Control	10x_v3	2	2
+astrocyte	chemistry	GSE263468	AD	10x_v3	2	2
+astrocyte	chemistry	GSE263468	AD	other	2	2
+astrocyte	chemistry	GSE263468	Control	10x_v3	2	2
+astrocyte	chemistry	GSE263468	Control	other	2	2
+astrocyte	chemistry	GSE284141	AD	10x_v3	2	2
+astrocyte	chemistry	GSE284141	Control	10x_v3	2	2
+astrocyte	chemistry	GSE303823	AD	10x_v3	2	2
+astrocyte	chemistry	GSE303823	Control	10x_v3	2	2
+astrocyte	chemistry	GSE327289	AD	10x_v3	2	2
+astrocyte	chemistry	GSE327289	AD	other	2	2
+astrocyte	chemistry	GSE327289	Control	10x_v3	2	2
+astrocyte	chemistry	GSE327289	Control	other	2	2
+astrocyte	region	GSE138852	AD	frontal	2	2
+astrocyte	region	GSE138852	Control	frontal	2	2
+astrocyte	region	GSE243292	AD	frontal	2	2
+astrocyte	region	GSE243292	Control	frontal	2	2
+astrocyte	region	GSE263468	AD	frontal	2	2
+astrocyte	region	GSE263468	AD	other	2	2
+astrocyte	region	GSE263468	Control	frontal	2	2
+astrocyte	region	GSE263468	Control	other	2	2
+astrocyte	region	GSE284141	AD	frontal	2	2
+astrocyte	region	GSE284141	Control	frontal	2	2
+astrocyte	region	GSE303823	AD	frontal	2	2
+astrocyte	region	GSE303823	Control	frontal	2	2
+astrocyte	region	GSE327289	AD	frontal	2	2
+astrocyte	region	GSE327289	AD	other	2	2
+astrocyte	region	GSE327289	Control	frontal	2	2
+astrocyte	region	GSE327289	Control	other	2	2
+astrocyte	sort	GSE138852	AD	sorted	2	2
+astrocyte	sort	GSE138852	Control	sorted	2	2
+astrocyte	sort	GSE243292	AD	sorted	2	2
+astrocyte	sort	GSE243292	Control	sorted	2	2
+astrocyte	sort	GSE263468	AD	sorted	2	2
+astrocyte	sort	GSE263468	AD	unsorted	2	2
+astrocyte	sort	GSE263468	Control	sorted	2	2
+astrocyte	sort	GSE263468	Control	unsorted	2	2
+astrocyte	sort	GSE284141	AD	sorted	2	2
+astrocyte	sort	GSE284141	Control	sorted	2	2
+astrocyte	sort	GSE303823	AD	sorted	2	2
+astrocyte	sort	GSE303823	Control	sorted	2	2
+astrocyte	sort	GSE327289	AD	sorted	2	2
+astrocyte	sort	GSE327289	AD	unsorted	2	2
+astrocyte	sort	GSE327289	Control	sorted	2	2
+astrocyte	sort	GSE327289	Control	unsorted	2	2
+microglial cell	sex	GSE138852	AD	female	2	2
+microglial cell	sex	GSE138852	Control	female	2	2
+microglial cell	sex	GSE243292	AD	female	2	2
+microglial cell	sex	GSE243292	Control	female	2	2
+microglial cell	sex	GSE263468	AD	female	2	2
+microglial cell	sex	GSE263468	AD	male	2	2
+microglial cell	sex	GSE263468	Control	female	2	2
+microglial cell	sex	GSE263468	Control	male	2	2
+microglial cell	sex	GSE284141	AD	female	2	2
+microglial cell	sex	GSE284141	Control	female	2	2
+microglial cell	sex	GSE303823	AD	female	2	2
+microglial cell	sex	GSE303823	Control	female	2	2
+microglial cell	sex	GSE327289	AD	female	2	2
+microglial cell	sex	GSE327289	AD	male	2	2
+microglial cell	sex	GSE327289	Control	female	2	2
+microglial cell	sex	GSE327289	Control	male	2	2
+microglial cell	apoe4	GSE138852	AD	e4_carrier	2	2
+microglial cell	apoe4	GSE138852	Control	e4_carrier	2	2
+microglial cell	apoe4	GSE243292	AD	e4_carrier	2	2
+microglial cell	apoe4	GSE243292	Control	e4_carrier	2	2
+microglial cell	apoe4	GSE263468	AD	e4_carrier	2	2
+microglial cell	apoe4	GSE263468	AD	no_e4	2	2
+microglial cell	apoe4	GSE263468	Control	e4_carrier	2	2
+microglial cell	apoe4	GSE263468	Control	no_e4	2	2
+microglial cell	apoe4	GSE284141	AD	e4_carrier	2	2
+microglial cell	apoe4	GSE284141	Control	e4_carrier	2	2
+microglial cell	apoe4	GSE303823	AD	e4_carrier	2	2
+microglial cell	apoe4	GSE303823	Control	e4_carrier	2	2
+microglial cell	apoe4	GSE327289	AD	e4_carrier	2	2
+microglial cell	apoe4	GSE327289	AD	no_e4	2	2
+microglial cell	apoe4	GSE327289	Control	e4_carrier	2	2
+microglial cell	apoe4	GSE327289	Control	no_e4	2	2
+microglial cell	age	GSE138852	AD	ge_median	2	2
+microglial cell	age	GSE138852	Control	ge_median	2	2
+microglial cell	age	GSE243292	AD	ge_median	2	2
+microglial cell	age	GSE243292	Control	ge_median	2	2
+microglial cell	age	GSE263468	AD	ge_median	2	2
+microglial cell	age	GSE263468	AD	lt_median	2	2
+microglial cell	age	GSE263468	Control	ge_median	2	2
+microglial cell	age	GSE263468	Control	lt_median	2	2
+microglial cell	age	GSE284141	AD	ge_median	2	2
+microglial cell	age	GSE284141	Control	ge_median	2	2
+microglial cell	age	GSE303823	AD	ge_median	2	2
+microglial cell	age	GSE303823	Control	ge_median	2	2
+microglial cell	age	GSE327289	AD	ge_median	2	2
+microglial cell	age	GSE327289	AD	lt_median	2	2
+microglial cell	age	GSE327289	Control	ge_median	2	2
+microglial cell	age	GSE327289	Control	lt_median	2	2
+microglial cell	pmi	GSE138852	AD	ge_median	2	2
+microglial cell	pmi	GSE138852	Control	ge_median	2	2
+microglial cell	pmi	GSE243292	AD	ge_median	2	2
+microglial cell	pmi	GSE243292	Control	ge_median	2	2
+microglial cell	pmi	GSE263468	AD	ge_median	2	2
+microglial cell	pmi	GSE263468	AD	lt_median	2	2
+microglial cell	pmi	GSE263468	Control	ge_median	2	2
+microglial cell	pmi	GSE263468	Control	lt_median	2	2
+microglial cell	pmi	GSE284141	AD	ge_median	2	2
+microglial cell	pmi	GSE284141	Control	ge_median	2	2
+microglial cell	pmi	GSE303823	AD	ge_median	2	2
+microglial cell	pmi	GSE303823	Control	ge_median	2	2
+microglial cell	pmi	GSE327289	AD	ge_median	2	2
+microglial cell	pmi	GSE327289	AD	lt_median	2	2
+microglial cell	pmi	GSE327289	Control	ge_median	2	2
+microglial cell	pmi	GSE327289	Control	lt_median	2	2
+microglial cell	chemistry	GSE138852	AD	10x_v3	2	2
+microglial cell	chemistry	GSE138852	Control	10x_v3	2	2
+microglial cell	chemistry	GSE243292	AD	10x_v3	2	2
+microglial cell	chemistry	GSE243292	Control	10x_v3	2	2
+microglial cell	chemistry	GSE263468	AD	10x_v3	2	2
+microglial cell	chemistry	GSE263468	AD	other	2	2
+microglial cell	chemistry	GSE263468	Control	10x_v3	2	2
+microglial cell	chemistry	GSE263468	Control	other	2	2
+microglial cell	chemistry	GSE284141	AD	10x_v3	2	2
+microglial cell	chemistry	GSE284141	Control	10x_v3	2	2
+microglial cell	chemistry	GSE303823	AD	10x_v3	2	2
+microglial cell	chemistry	GSE303823	Control	10x_v3	2	2
+microglial cell	chemistry	GSE327289	AD	10x_v3	2	2
+microglial cell	chemistry	GSE327289	AD	other	2	2
+microglial cell	chemistry	GSE327289	Control	10x_v3	2	2
+microglial cell	chemistry	GSE327289	Control	other	2	2
+microglial cell	region	GSE138852	AD	frontal	2	2
+microglial cell	region	GSE138852	Control	frontal	2	2
+microglial cell	region	GSE243292	AD	frontal	2	2
+microglial cell	region	GSE243292	Control	frontal	2	2
+microglial cell	region	GSE263468	AD	frontal	2	2
+microglial cell	region	GSE263468	AD	other	2	2
+microglial cell	region	GSE263468	Control	frontal	2	2
+microglial cell	region	GSE263468	Control	other	2	2
+microglial cell	region	GSE284141	AD	frontal	2	2
+microglial cell	region	GSE284141	Control	frontal	2	2
+microglial cell	region	GSE303823	AD	frontal	2	2
+microglial cell	region	GSE303823	Control	frontal	2	2
+microglial cell	region	GSE327289	AD	frontal	2	2
+microglial cell	region	GSE327289	AD	other	2	2
+microglial cell	region	GSE327289	Control	frontal	2	2
+microglial cell	region	GSE327289	Control	other	2	2
+microglial cell	sort	GSE138852	AD	sorted	2	2
+microglial cell	sort	GSE138852	Control	sorted	2	2
+microglial cell	sort	GSE243292	AD	sorted	2	2
+microglial cell	sort	GSE243292	Control	sorted	2	2
+microglial cell	sort	GSE263468	AD	sorted	2	2
+microglial cell	sort	GSE263468	AD	unsorted	2	2
+microglial cell	sort	GSE263468	Control	sorted	2	2
+microglial cell	sort	GSE263468	Control	unsorted	2	2
+microglial cell	sort	GSE284141	AD	sorted	2	2
+microglial cell	sort	GSE284141	Control	sorted	2	2
+microglial cell	sort	GSE303823	AD	sorted	2	2
+microglial cell	sort	GSE303823	Control	sorted	2	2
+microglial cell	sort	GSE327289	AD	sorted	2	2
+microglial cell	sort	GSE327289	AD	unsorted	2	2
+microglial cell	sort	GSE327289	Control	sorted	2	2
+microglial cell	sort	GSE327289	Control	unsorted	2	2

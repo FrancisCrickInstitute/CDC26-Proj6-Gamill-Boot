@@ -164,6 +164,8 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
     - **Post hoc:** the pseudo-study null was added after the first results.
     - **Next steps:** RS6 is to build section 6 as interim. Independent reviewer BS2 (`ses_e2aa0278bffeb8PKnBvi77K502`) started.
 
+43. **Sixth report render** (BR): B4 included as interim, 64 pages. The summary matrix has a "B4, interim" column, and age in excGSE263468 is "matters †" (Harmony only; holds without integration; confounded with tauopathy subtype). To stay under the push size limit, PNGs now use a 256-colour palette (HTML 4.7 → 1.9 MB), and the PDF uses PNGs for large SVGs (3.5 MB). B2 goes in when RS6 is ready.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

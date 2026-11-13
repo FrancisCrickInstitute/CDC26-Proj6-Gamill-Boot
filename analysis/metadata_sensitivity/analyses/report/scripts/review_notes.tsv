@@ -2,3 +2,4 @@ analysis	pool	flag	source	note
 B3	excGSE263468	sort	analyses/review/B3_composition_review.md, addendum	review: GSE327289's microglia/astrocyte effect depends on whose labels are used
 B3	excGSE263468	study	analyses/review/B3_composition_review.md, addendum	review: the GSE138852 result rests on very few nuclei and one labelling
 B5	excGSE263468	*	analyses/review/B5_claims_review.md, addendum	review: the flag question cannot be answered with these claims
+B4	excGSE263468	age	analyses/metadata_sensitivity_clustering/report.md (interim)	interim, with Harmony only; without integration it holds; confounded with tauopathy subtype in GSE327289

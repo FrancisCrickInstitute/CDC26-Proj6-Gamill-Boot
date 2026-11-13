@@ -177,4 +177,8 @@ def save(fig, path_stem: Path) -> dict:
     fig.savefig(png, dpi=160)
     fig.savefig(svg)
     plt.close(fig)
+    # palette PNG (256 colours, optimised): charts lose nothing visible and the self-contained HTML stays small
+    from PIL import Image
+    im = Image.open(png).convert("RGB")
+    im.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(png, optimize=True)
     return {"png": png, "svg": svg}

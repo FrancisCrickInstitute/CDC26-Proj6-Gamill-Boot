@@ -10,10 +10,22 @@ local function file_exists(p)
   return false
 end
 
+local function file_size(p)
+  local f = io.open(p, "rb")
+  if not f then return nil end
+  local n = f:seek("end")
+  f:close()
+  return n
+end
+
+-- Vector SVG in the PDF, except for figures whose SVG is large (dense scatter plots, hatched grids): those use the
+-- PNG, so that the PDF stays small enough to share (and under the 5 MB limit of the GitHub push).
+local SVG_MAX = 600000
+
 function Image(img)
   local src = img.src
   local svg = src:gsub("%.png$", ".svg")
-  if svg ~= src and file_exists(svg) then src = svg end
+  if svg ~= src and file_exists(svg) and (file_size(svg) or 0) <= SVG_MAX then src = svg end
   img.src = "../" .. src
   img.attributes["width"] = img.attributes["width"] or "100%"
   return img

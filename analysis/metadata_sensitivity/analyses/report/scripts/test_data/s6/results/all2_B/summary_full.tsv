@@ -1,4 +1,4 @@
 class	n_AD	n_Control	n_studies	studies	n_genes	n_sig	n_up	n_down	n_sig_edgeR	r_logFC_limma_edgeR	jaccard_limma_edgeR	ref_set	n_ref	status
-T cell	22	11	2	GSE284141,GSE327289	16313.0	894.0	447.0	447.0	983.0	0.9294867789922341	0.4492201785643737	FDR<0.05	894.0	tested
-smooth muscle cell	16	8	1	GSE327289	14738.0	866.0	433.0	433.0	952.0	0.9338176723069156	0.4724357826418772	FDR<0.05	866.0	tested
+T cell	22	11	2	GSE284141,GSE327289	14672.0	683.0	341.0	342.0	751.0	0.9392826943714494	0.30022025708257144	FDR<0.05	683.0	tested
+smooth muscle cell	16	8	1	GSE327289	17004.0	641.0	320.0	321.0	705.0	0.9579829156818988	0.32483001657924154	FDR<0.05	641.0	tested
 ependymal cell	0	0	0											not assessable (fewer than 3 donors of a condition)

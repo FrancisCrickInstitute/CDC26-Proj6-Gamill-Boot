@@ -334,8 +334,10 @@ def int_range(x) -> str:
 
 
 def short_name(n) -> str:
-    n = s(n)
-    return n.split(" (")[0][:30]
+    n = s(n).split(" (")[0].strip()
+    if len(n) <= 30:
+        return n
+    return n[:30].rsplit(" ", 1)[0].rstrip("/+-;,") + "…"
 
 
 def tested(h):
@@ -620,8 +622,8 @@ def fig_calibration(H, R, C, paths, interim):
                 ax.set_yticks(range(len(h)), [""] * len(h))
                 ax.tick_params(axis="y", length=0)
             if i == 0:
-                ax.text(0.5, 1.0 + 0.5 / max(1, nrows[0]), lab, transform=ax.transAxes, ha="center",
-                        va="bottom", fontsize=7, fontweight="bold")
+                ax.annotate(lab, xy=(0.5, 1.0), xycoords="axes fraction", xytext=(0, 17), textcoords="offset points",
+                            ha="center", va="bottom", fontsize=7, fontweight="bold")
             if i == len(tags) - 1:
                 ax.tick_params(axis="x", labelsize=6)
     for j, (m, _) in enumerate(MEAS):
@@ -1078,7 +1080,8 @@ def small_flags(H, V):
         g = te[te["flag"] == flag]
         st = sorted({x for v in g["studies"] for x in v.split(",") if x})
         if len(st) <= 2:
-            out.append(f"{FLAG_WORD[flag]} in {words_list(st)} only ({' and '.join(units_text(r, True) for _, r in g.iterrows())})")
+            ns = [str(int(r["n_units"])) for _, r in g.iterrows()]
+            out.append(f"{FLAG_WORD[flag]} in {words_list(st)} only ({' and '.join(ns)} {unit_word(g.iloc[0], 2)})")
     V["small_flags"] = (f"Some flags are recorded in one or two studies only, so their halves are small subsets of "
                         f"those studies: {'; '.join(out)}.") if out else ""
 
@@ -1139,8 +1142,13 @@ def cluster_values(CR, RC, V):
                 for _, r in lf.iterrows()]) if len(lf) else "none"
             ls_ = x[x["fate"].str.startswith("lost with size")]
             V[f"{o}_n_lost_size_{arm}"] = str(len(ls_))
-            V[f"{o}_lost_size_clusters_{arm}"] = words_list(
-                [short_name(n) for n in ls_.drop_duplicates("ref_cluster").sort_values("ref_cluster")["name"]])
+            per = ls_.groupby("ref_cluster").agg(name=("name", "first"), n=("half_id", "nunique")) \
+                .sort_values(["n", "name"], ascending=[False, True])
+            top = per.head(8)
+            V[f"{o}_lost_size_clusters_{arm}"] = (
+                "most often " + words_list([f"{short_name(r['name'])} ({r['n']} halves)" for _, r in top.iterrows()])
+                + (f", and {len(per) - len(top)} other clusters in fewer halves" if len(per) > len(top) else "")) \
+                if len(per) else "none"
             V[f"{o}_n_lost_size_clusters_{arm}"] = str(ls_["ref_cluster"].nunique())
             V[f"{o}_n_absent_donor_{arm}"] = str(int(x["fate"].str.startswith("absent: its defining").sum()))
             V[f"{o}_n_absent_study_{arm}"] = str(int(x["fate"].str.startswith("absent: its study").sum()))
@@ -1221,7 +1229,8 @@ def body(V, made: dict) -> str:
     if "exc_ami_range_H" in d:
         rest += (f" Size moves the measures far more than any flag does: AMI ranges over {v('exc_ami_range_H')} "
                  f"across the halves, because they differ in which studies and how many donors they hold, while the "
-                 f"matched random subsets of one half spread by about ±{v('exc_ami_null_halfwidth_H')}. That is why "
+                 f"matched random subsets of one half spread by about ±{v('exc_ami_null_halfwidth_H')} (half the range "
+                 f"from their 5th to 95th percentile, median over halves). That is why "
                  f"every half is read against its own matched subsets.")
     if rest.strip():
         out += [rest.strip(), ""]
@@ -1263,8 +1272,9 @@ def body(V, made: dict) -> str:
         else:
             txt += " No loss recurs across the two versions; B4 reads the screen as showing no population that " \
                    "depends on a flag."
-        txt += (f" Another {v('exc_n_lost_size_H')} pairs are lost with size, not with the flag: the same clusters "
-                f"dissolve in random subsets of the same size ({v('exc_lost_size_clusters_H')}). These are fragile "
+        txt += (f" Another {v('exc_n_lost_size_H')} pairs, over {v('exc_n_lost_size_clusters_H')} clusters, are lost "
+                f"with size, not with the flag: the same clusters dissolve in random subsets of the same size "
+                f"({v('exc_lost_size_clusters_H')}). These are fragile "
                 f"partitions of the full data at the team's resolution, such as an oligodendrocyte continuum split "
                 f"several ways, not populations a flag removes.")
         if "exc_donor_clusters" in d:

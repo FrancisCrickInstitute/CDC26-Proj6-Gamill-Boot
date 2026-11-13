@@ -21,10 +21,10 @@
   "folder": "metadata_sensitivity_clustering",
   "section": "4",
   "question": "Do the cell populations (embedding and clustering) hold in each half of each flag?",
-  "included": false,
-  "included_utc": "",
-  "note": "",
-  "interim": false
+  "included": true,
+  "included_utc": "2026-11-13",
+  "note": "interim, 14:40 UTC hand-back",
+  "interim": true
  },
  "B3": {
   "folder": "metadata_sensitivity_composition",
