@@ -31,3 +31,15 @@ BABS_CMD=bash, --partition=ncpu, account u_datachallenge) via scripts/submit.sh.
   average 0.33; the hidden L5 IT state was found as one group of 13 depleted neighbourhoods (96% L5 IT, supertype L5 IT_2),
   replicated in every other analysis. A first synthetic version with stray RNA spread evenly over glial genes left
   the fractions completely separated (D1 0.03) and D1/D3 flagged it: the diagnostics catch that failure.
+
+[13:28 UTC] STEP 1 - embeddings. CMD: bash scripts/submit.sh embed 16 110G 03:00:00 -- scripts/run_step.sh scripts/01_embed.py
+       --cells harvest/cells.tsv.gz --units positive/tables/cus/g300/paired/units_subclass_10x.tsv
+       --prep skills_custom/TIER1n2/data_prep/GSE263468/GSE263468_prepared.h5ad
+       --final skills_custom/TIER1n2/final/TIER1n2_annotated.h5ad --out emb        JOB 63973406
+  STEP 2 chained: scripts/02_milo.py --emb emb --out milo (16 CPU, 64G)          JOB 63973407 (afterok)
+  RESULT: FAILED after 1 min. Before failing: 179,580 analysis neurons; counts per unit and fraction equal F5's in all
+  26 units (21 donors); 101,114 unsorted nuclei for the off-target gene rule; genes left out: off-target class marker
+  3,286, ribosomal 1,110 (pattern also matches RP pseudogenes), sex-linked 48, mitochondrial 37, haemoglobin 10, RBFOX3.
+  Then scanpy seurat_v3 loess: "ValueError: reciprocal condition number 1.8613e-14". 63973407 never ran (dependency).
+  FIX: RULES.md amendment 1 - variable genes by scanpy flavour "seurat" (dispersion, per donor, on log-normalised
+  values), same 3,000 genes and batch key. No embedding or result existed. Synthetic test rerun with it: OK.

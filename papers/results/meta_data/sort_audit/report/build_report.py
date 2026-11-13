@@ -237,13 +237,46 @@ def appendix() -> str:
                 "Source: F6 `rbfox3_by_subtype.tsv` (README beside it). Unsorted nuclei only; fixed before F5's "
                 "result was known.")
 
-    # F3, F8 (tidy tables, when they land): include their headline tables as written
-    for tag, fname, title in [("f3", "offtarget_share.tsv", "F3: off-target share of the NeuN-sorted fraction"),
-                              ("f8", "neighbourhoods.tsv", "F8: label-free neighbourhood test")]:
-        p = DATA / tag / fname
-        if p.exists() and (DATA / tag / "REPORT.md").exists():
-            d = read(p)
-            section(title, md_table(d, list(d.columns)[:16]), f"Source: `{SOURCE_OF[tag]}{fname}`.")
+    # F3
+    p = DATA / "f3/offtarget_share.tsv"
+    if p.exists():
+        d = read(p)
+        d = d[(d.denominator == "all") & d.stratum.isin(["all", "10x", "dropseq"])]
+        section("F3: off-target share of the NeuN-sorted fraction, every labelling",
+                md_table(d, ["labelling", "stratum", "n_events", "n_cells", "n_donors", "estimate", "kg_lo", "kg_hi",
+                             "wilson_lo", "wilson_hi", "kg_bm_lo", "kg_bm_hi", "top_donor_share", "ratio", "ratio_lo",
+                             "ratio_hi", "positive_control"],
+                         {"n_events": "off-target", "n_cells": "nuclei", "n_donors": "donors", "estimate": "share",
+                          "kg_lo": "KG lo", "kg_hi": "KG hi", "wilson_lo": "Wilson lo", "wilson_hi": "Wilson hi",
+                          "kg_bm_lo": "KG-bm lo", "kg_bm_hi": "KG-bm hi", "top_donor_share": "top donor",
+                          "ratio": "ratio", "ratio_lo": "ratio lo", "ratio_hi": "ratio hi",
+                          "positive_control": "tenfold control"},
+                         ints=("n_events", "n_cells", "n_donors")),
+                "Source: F3 `tidy/offtarget_share.tsv`, denominator all deposited nuclei; shares are proportions "
+                "(0.0082 = 0.82%). KG = Korn-Graubard (primary); KG-bm = its bias-reduced version. Labellings: "
+                "cus/fab/cla curated teams; cus_mmc custom MapMyCells; *_ct_* the teams' CellTypist labels (fail the "
+                "control, not used); az Azimuth (variants by confidence cut); f2_mmc our MapMyCells; X+f2 / X+az a "
+                "team's labels with its QC-removed nuclei filled by ours; author the authors'.")
+    p = DATA / "f3/gse327289_composition.tsv"
+    if p.exists():
+        d = read(p)
+        d = d[(d.denominator == "all") & d.class_or_category.isin(
+            ["off_target_secondary", "off_target", "astrocyte", "oligodendrocyte", "microglia", "not_in_object"])]
+        section("F3: GSE327289, nuclei outside the authors' vascular and immune selection",
+                md_table(d, ["labelling", "class_or_category", "n_events", "n_cells", "n_donors", "estimate", "kg_lo",
+                             "kg_hi", "donors_with_events"],
+                         {"class_or_category": "category", "n_events": "nuclei", "n_cells": "of", "n_donors": "donors",
+                          "estimate": "share", "kg_lo": "KG lo", "kg_hi": "KG hi",
+                          "donors_with_events": "donors with any"}, ints=("n_events", "n_cells", "n_donors")),
+                "Source: F3 `tidy/gse327289_composition.tsv`. `off_target_secondary` counts microglia as on-target "
+                "(the meaningful set); `off_target` counts them off-target.")
+    # F8 (when it lands)
+    p = DATA / "f8/REPORT.md"
+    if p.exists():
+        for t in sorted((DATA / "f8").glob("*.tsv")):
+            d = read(t)
+            if len(d) <= 300:
+                section(f"F8: {t.stem}", md_table(d, list(d.columns)[:14]), f"Source: `{SOURCE_OF['f8']}{t.name}`.")
 
     # provenance
     rows = []

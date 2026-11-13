@@ -26,3 +26,11 @@ Okay, as soon as the results start coming in, get to work on the analysis report
 ## 2026-11-13T13:11Z (message 2551)
 
 I also want an html and pdf version of the full report with all the figures, tables and rleevant info embedded
+
+## 2026-11-13T13:29Z (message 2629)
+
+They don't reproduce in the full data either explain??
+
+## 2026-11-13T13:36Z (message 2699)
+
+make report asap, what is the percentage done?

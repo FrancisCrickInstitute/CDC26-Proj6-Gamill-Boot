@@ -147,3 +147,10 @@ Tags         : [DECISION] [FIXED] threshold fixed before its result was seen; [F
   Command: bash scripts/submit.sh rbfox3tab 4 48G 01:00:00 -- scripts/06_rbfox3_tables.py
   Job    : 63973401. Checks: F5's paired estimator re-implemented and reproduced to 1e-16; prespecified
            score re-computed from cells to 4e-4 (the table is written to 4 significant figures).
+  Result : COMPLETED 3 min 46 s. rbfox3_by_class.tsv, rbfox3_sorted_vs_unsorted.tsv, rbfox3_vs_capture.tsv,
+           rbfox3_vs_capture_by_subclass.tsv written to $OUT. Prespecified Spearman 0.35 over 17 subclasses,
+           one-sided permutation p = 0.083; without Chandelier 0.22 (p 0.20). Sorted chandelier nuclei carry
+           2x the RBFOX3 transcript of unsorted ones (paired log2 +0.89, 95% 0.43 to 1.36, 14 of 15 donors).
+
+[2026-11-13T13:36Z] STEP 07 - REPORT.md written (local and $OUT), with rbfox3_per_cell.README.md and
+  rbfox3_by_subtype.README.md. All small tables copied to the local folder.

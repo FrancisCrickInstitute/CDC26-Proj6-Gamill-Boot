@@ -74,3 +74,24 @@ run inside the project container through env/R-4.6.0 with BABS_CMD=bash, partiti
   --primary-only flag (quantiles 5/95; internal reference for GSE263468, pool for GSE327289); identical counts to
   the full run on the synthetic data (24,780 rows, 0 differences). Full job 63973193 keeps running.
 [2026-11-13T13:16Z] REPORT.md drafted (labels part); status section pending.
+  Job 63973286 (f3statusP, F1 mapping) COMPLETED 00:09:18 -> out/status_primary; tidy 63973332 -> out/tidy_status,
+  tables 63973333 -> out/tables_status.md. These are now the F1-provisional status results.
+[2026-11-13T13:20Z] Mrinal: use A13's label-to-class tables (C8 readers; Micro-PVM_1 -> other_myeloid); unspecified
+  neurons are on-target for the NeuN gate; RBFOX3 per cell from F6 to be cross-tabulated with statuses.
+  Full F1-mapping status job 63973193 CANCELLED by me (superseded; no output).
+  THRESHOLDS.md section 14 written. Code: f3_io.py (load_a13, C8 readers for Azimuth paths, SEA-AD supertype,
+  custom cell_state>cell_type>cell_class, fable fine>type>coarse, CellTypist MTG via SEA-AD supertypes; category
+  neuron_unspecified), f3_negative.py / f3_status.py / f3_gse327289_extra.py (--a13), f3_status.py (--per-cell-out),
+  f3_rbfox3.py, f3_what_moved.py. Tested on synthetic data built from A13's own labels (make_synthetic.py --a13).
+  F1-provisional outputs kept: on NEMO indexed by symlinks in out/f1_provisional/ (no mv, team rule); scripts copied
+  to scripts/f1_provisional/. On the Mac in f1_provisional/.
+  A13 tables copied to a13/{panhuman_azimuth,seaad_mtg,team_labels}/label_to_class.tsv; md5 d4334d2b..., 571fc234...,
+  fa80be5c... (equal on both sides).
+[2026-11-13T13:27Z] A13 runs: 63973395 (f3labA) f3_negative.py --a13 a13 -> out/a13/labels: COMPLETED 00:01:28,
+  0 warnings (every label found in A13's tables); 63973397 (f3g327A) -> out/a13/gse327289_extra COMPLETED;
+  63973398 (f3tidyA) -> out/a13/tidy COMPLETED; 63973396 (status) CANCELLED by me to add --per-cell-out;
+  63973433 (f3statA) f3_status.py --primary-only --a13 a13 --per-cell-out out/a13/status_primary/per_cell_status.tsv.gz
+  -> out/a13/status_primary; dependents 63973438 (f3rbfox: f3_rbfox3.py with F6's profiles/rbfox3_per_cell.tsv.gz ->
+  out/a13/rbfox3_by_status.tsv), 63973439 (tidy with status -> out/a13/tidy_status), 63973440 (tables).
+  63973434 (tables, labels) -> out/a13/tables_labels.md; 63973442 (f3moved) -> out/a13/what_moved.tsv: 194 of 882
+  (study x fraction x labelling x category) rows changed.

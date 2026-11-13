@@ -36,12 +36,14 @@ def main():
     ap.add_argument("--f2-labels")
     ap.add_argument("--out", required=True)
     ap.add_argument("--qc-out", required=True)
+    ap.add_argument("--a13-table", help="A13's SEA-AD label_to_class.tsv: read the broad class through the "
+                                        "supertype (cus and f2 only)")
     a = ap.parse_args()
 
     if a.source == "cus":
         lab = {"broad": "cus_mmc_broad", "subclass": "cus_mmc_subclass", "supertype": "cus_mmc_supertype",
                "sub_prob": "cus_mmc_subclass_prob", "sup_prob": "cus_mmc_supertype_prob"}
-        cols = ["cell_key"] + META + ["n_genes", "pct_mito", "cus_in_final"] + [v for v in lab.values()]
+        cols = ["cell_key"] + META + ["n_genes", "pct_mito", "cus_in_final", "cus_mmc_class"] + [v for v in lab.values()]
         df = pd.read_csv(a.cells, sep="\t", usecols=cols, keep_default_na=False, dtype=str)
         print(f"read {len(df):,} cells", flush=True)
         df["has_label"] = (df["cus_in_final"] == "true") & (df[lab["subclass"]] != "")
@@ -71,7 +73,7 @@ def main():
         df = pd.read_csv(a.cells, sep="\t", usecols=cols, keep_default_na=False, dtype=str)
         df = df[df["study"] == "GSE263468"].copy()
         f2 = pd.read_csv(a.f2_labels, sep="\t", keep_default_na=False, dtype=str,
-                         usecols=["cell_key"] + list(lab.values()))
+                         usecols=["cell_key", "mmc_class"] + list(lab.values()))
         print(f"read {len(df):,} GSE263468 cells and {len(f2):,} F2 labels", flush=True)
         dup = f2["cell_key"].duplicated().sum()
         if dup:
@@ -79,11 +81,34 @@ def main():
         n0 = len(df)
         df = df.merge(f2, on="cell_key", how="left")
         assert len(df) == n0
-        for v in lab.values():
+        for v in list(lab.values()) + ["mmc_class"]:
             df[v] = df[v].fillna("")
         missing = (df[lab["subclass"]] == "").sum()
         print(f"GSE263468 cells without an F2 label: {missing:,}", flush=True)
         df["has_label"] = df[lab["subclass"]] != ""
+
+    if a.a13_table:
+        # A13 reader (decisions/label_to_class/STATUS.md): the deepest SEA-AD label that maps to one of the twelve
+        # classes wins, i.e. the supertype, then the subclass, then the class.
+        t = pd.read_csv(a.a13_table, sep="\t", keep_default_na=False, dtype=str)
+        ok = t[~t["broad_class"].isin(["", "outside_vocabulary"])]
+        maps = {lv: dict(zip(g["label"], g["broad_class"])) for lv, g in ok.groupby("level")}
+        cls = "cus_mmc_class" if a.source == "cus" else "mmc_class"
+        new = df[lab["supertype"]].map(maps["level_3"])
+        new = new.fillna(df[lab["subclass"]].map(maps["level_2"]))
+        new = new.fillna(df[cls].map(maps["level_1"]))
+        new = new.where(df["has_label"], "")
+        new = new.fillna("outside_vocabulary")
+        old = df[lab["broad"]]
+        tr = pd.DataFrame({"study": df["study"], "fraction": df["fraction"], "chemistry_family": df["chemistry_family"],
+                           "old": old, "new": new})[df["has_label"]]
+        tr = tr.groupby(["study", "fraction", "chemistry_family", "old", "new"]).size().rename("n").reset_index()
+        tr.to_csv(a.qc_out.replace(".tsv", "_a13_transitions.tsv"), sep="\t", index=False)
+        neur = ("excitatory_neuron", "inhibitory_neuron")
+        moved = tr[tr["old"].isin(neur) != tr["new"].isin(neur)]["n"].sum()
+        same_class = tr[(tr["old"] != tr["new"])]["n"].sum()
+        print(f"A13 reading: {same_class:,} labelled cells change broad class; {moved:,} cross the neuron boundary")
+        df[lab["broad"]] = new
 
     ng = pd.to_numeric(df["n_genes"], errors="coerce")
     mito = pd.to_numeric(df["pct_mito"], errors="coerce")

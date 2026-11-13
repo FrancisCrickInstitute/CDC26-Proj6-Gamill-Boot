@@ -880,11 +880,308 @@ Source: F6 `rbfox3_by_subtype.tsv` (README beside it). Unsorted nuclei only; fix
 | 17 | Pvalb | inhibitory_neuron | -0.773 | -1.035 | -0.433 | 17 | 0.208 | 0.116 | 0.147 | 0.195 |
 | 18 | Chandelier | inhibitory_neuron | -2.450 | -3.294 | -1.758 | 18 | 0.051 | 0.045 | 0.038 | 0.060 |
 
-## A8. Provenance of this build
+## A8. F3: off-target share of the NeuN-sorted fraction
 
-- Built: 2026-11-13 13:30 UTC by `report/build_report.py`.
-- `REPORT.md` SHA-256: `7105737dd721d22b`.
-- Package commit: `23a69cf 2026-11-13 13:24:36 +0000 sort-audit: label-to-class decisions recorded` on branch `sort-audit-package` of FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot (the clone that carries this package). The report folder may be newer than that commit.
+Source: `fasttrack/negative/tidy/ (F3)offtarget_share.tsv`.
+
+| study | labelling | labelling_kind | denominator | stratum | n_events | n_cells | n_donors | estimate | kg_lo | kg_hi | wilson_lo | wilson_hi | kg_bm_lo | kg_bm_hi | n_eff_kg |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| GSE263468 | az | ours blind (Azimuth) | all | all | 1,071 | 259,454 | 46 | 0.004 | 0.003 | 0.006 | 0.003 | 0.006 | 0.003 | 0.006 | 5997.180 |
+| GSE263468 | az | ours blind (Azimuth) | all | 10x | 910 | 175,399 | 25 | 0.005 | 0.003 | 0.008 | 0.003 | 0.008 | 0.003 | 0.008 | 3215.700 |
+| GSE263468 | az | ours blind (Azimuth) | all | dropseq | 161 | 84,055 | 37 | 0.002 | 0.001 | 0.003 | 0.001 | 0.003 | 0.001 | 0.003 | 20493.800 |
+| GSE263468 | az | ours blind (Azimuth) | all | chem:10x_3p_v2 | 226 | 32,575 | 6 | 0.007 | 0.002 | 0.016 | 0.003 | 0.016 | 0.002 | 0.017 | 724.375 |
+| GSE263468 | az | ours blind (Azimuth) | all | chem:10x_3p_v3 | 684 | 142,824 | 21 | 0.005 | 0.002 | 0.009 | 0.003 | 0.009 | 0.002 | 0.009 | 2271.340 |
+| GSE263468 | az | ours blind (Azimuth) | qc | all | 1,059 | 247,635 | 46 | 0.004 | 0.003 | 0.006 | 0.003 | 0.006 | 0.003 | 0.006 | 5823.200 |
+| GSE263468 | az | ours blind (Azimuth) | qc | 10x | 898 | 164,233 | 25 | 0.005 | 0.003 | 0.009 | 0.003 | 0.009 | 0.003 | 0.009 | 3046.890 |
+| GSE263468 | az | ours blind (Azimuth) | qc | dropseq | 161 | 83,402 | 37 | 0.002 | 0.001 | 0.003 | 0.001 | 0.003 | 0.001 | 0.003 | 20154.500 |
+| GSE263468 | az | ours blind (Azimuth) | qc | chem:10x_3p_v2 | 222 | 28,782 | 6 | 0.008 | 0.003 | 0.016 | 0.004 | 0.016 | 0.002 | 0.019 | 850.365 |
+| GSE263468 | az | ours blind (Azimuth) | qc | chem:10x_3p_v3 | 676 | 135,451 | 21 | 0.005 | 0.002 | 0.009 | 0.003 | 0.009 | 0.002 | 0.009 | 2155.110 |
+| GSE263468 | az_raw | ours blind (Azimuth) | all | all | 1,139 | 259,454 | 46 | 0.004 | 0.003 | 0.006 | 0.003 | 0.006 | 0.003 | 0.007 | 5676.360 |
+| GSE263468 | az_raw | ours blind (Azimuth) | all | 10x | 959 | 175,399 | 25 | 0.005 | 0.003 | 0.009 | 0.003 | 0.009 | 0.003 | 0.009 | 3019.620 |
+| GSE263468 | az_raw | ours blind (Azimuth) | all | dropseq | 180 | 84,055 | 37 | 0.002 | 0.002 | 0.003 | 0.002 | 0.003 | 0.001 | 0.003 | 17876.800 |
+| GSE263468 | az_raw | ours blind (Azimuth) | all | chem:10x_3p_v2 | 243 | 32,575 | 6 | 0.007 | 0.002 | 0.018 | 0.003 | 0.018 | 0.002 | 0.019 | 616.863 |
+| GSE263468 | az_raw | ours blind (Azimuth) | all | chem:10x_3p_v3 | 716 | 142,824 | 21 | 0.005 | 0.002 | 0.009 | 0.003 | 0.009 | 0.002 | 0.009 | 2174.650 |
+| GSE263468 | az_raw | ours blind (Azimuth) | qc | all | 1,126 | 247,635 | 46 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5515.850 |
+| GSE263468 | az_raw | ours blind (Azimuth) | qc | 10x | 946 | 164,233 | 25 | 0.006 | 0.003 | 0.009 | 0.004 | 0.009 | 0.003 | 0.009 | 2862.250 |
+| GSE263468 | az_raw | ours blind (Azimuth) | qc | dropseq | 180 | 83,402 | 37 | 0.002 | 0.002 | 0.003 | 0.002 | 0.003 | 0.001 | 0.003 | 17611.600 |
+| GSE263468 | az_raw | ours blind (Azimuth) | qc | chem:10x_3p_v2 | 239 | 28,782 | 6 | 0.008 | 0.003 | 0.018 | 0.004 | 0.018 | 0.002 | 0.021 | 710.825 |
+| GSE263468 | az_raw | ours blind (Azimuth) | qc | chem:10x_3p_v3 | 707 | 135,451 | 21 | 0.005 | 0.003 | 0.009 | 0.003 | 0.009 | 0.002 | 0.010 | 2061.990 |
+| GSE263468 | az_c0.3 | ours blind (Azimuth) | all | all | 1,131 | 259,454 | 46 | 0.004 | 0.003 | 0.006 | 0.003 | 0.006 | 0.003 | 0.007 | 5676.290 |
+| GSE263468 | az_c0.3 | ours blind (Azimuth) | all | 10x | 954 | 175,399 | 25 | 0.005 | 0.003 | 0.009 | 0.003 | 0.009 | 0.003 | 0.009 | 3024.790 |
+| GSE263468 | az_c0.3 | ours blind (Azimuth) | all | dropseq | 177 | 84,055 | 37 | 0.002 | 0.002 | 0.003 | 0.002 | 0.003 | 0.001 | 0.003 | 19085.400 |
+| GSE263468 | az_c0.3 | ours blind (Azimuth) | all | chem:10x_3p_v2 | 242 | 32,575 | 6 | 0.007 | 0.002 | 0.018 | 0.003 | 0.018 | 0.002 | 0.019 | 626.144 |
+| GSE263468 | az_c0.3 | ours blind (Azimuth) | all | chem:10x_3p_v3 | 712 | 142,824 | 21 | 0.005 | 0.002 | 0.009 | 0.003 | 0.009 | 0.002 | 0.009 | 2172.860 |
+| GSE263468 | az_c0.3 | ours blind (Azimuth) | qc | all | 1,118 | 247,635 | 46 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5515.160 |
+| GSE263468 | az_c0.3 | ours blind (Azimuth) | qc | 10x | 941 | 164,233 | 25 | 0.006 | 0.003 | 0.009 | 0.004 | 0.009 | 0.003 | 0.009 | 2867.370 |
+| GSE263468 | az_c0.3 | ours blind (Azimuth) | qc | dropseq | 177 | 83,402 | 37 | 0.002 | 0.002 | 0.003 | 0.002 | 0.003 | 0.001 | 0.003 | 18781.900 |
+| GSE263468 | az_c0.3 | ours blind (Azimuth) | qc | chem:10x_3p_v2 | 238 | 28,782 | 6 | 0.008 | 0.003 | 0.018 | 0.004 | 0.018 | 0.002 | 0.021 | 723.517 |
+| GSE263468 | az_c0.3 | ours blind (Azimuth) | qc | chem:10x_3p_v3 | 703 | 135,451 | 21 | 0.005 | 0.003 | 0.009 | 0.003 | 0.009 | 0.002 | 0.010 | 2060.590 |
+| GSE263468 | az_c0.7 | ours blind (Azimuth) | all | all | 897 | 259,454 | 46 | 0.003 | 0.002 | 0.005 | 0.002 | 0.005 | 0.002 | 0.005 | 6964.330 |
+| GSE263468 | az_c0.7 | ours blind (Azimuth) | all | 10x | 768 | 175,399 | 25 | 0.004 | 0.003 | 0.007 | 0.003 | 0.007 | 0.002 | 0.007 | 3735.420 |
+| GSE263468 | az_c0.7 | ours blind (Azimuth) | all | dropseq | 129 | 84,055 | 37 | 0.002 | 0.001 | 0.002 | 0.001 | 0.002 | 0.001 | 0.002 | 23475.200 |
+| GSE263468 | az_c0.7 | ours blind (Azimuth) | all | chem:10x_3p_v2 | 190 | 32,575 | 6 | 0.006 | 0.002 | 0.012 | 0.003 | 0.012 | 0.002 | 0.013 | 1091.790 |
+| GSE263468 | az_c0.7 | ours blind (Azimuth) | all | chem:10x_3p_v3 | 578 | 142,824 | 21 | 0.004 | 0.002 | 0.007 | 0.002 | 0.007 | 0.002 | 0.008 | 2541.040 |
+| GSE263468 | az_c0.7 | ours blind (Azimuth) | qc | all | 887 | 247,635 | 46 | 0.004 | 0.002 | 0.005 | 0.002 | 0.005 | 0.002 | 0.005 | 6732.650 |
+| GSE263468 | az_c0.7 | ours blind (Azimuth) | qc | 10x | 758 | 164,233 | 25 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.008 | 3517.970 |
+| GSE263468 | az_c0.7 | ours blind (Azimuth) | qc | dropseq | 129 | 83,402 | 37 | 0.002 | 0.001 | 0.002 | 0.001 | 0.002 | 0.001 | 0.002 | 23081.900 |
+| GSE263468 | az_c0.7 | ours blind (Azimuth) | qc | chem:10x_3p_v2 | 187 | 28,782 | 6 | 0.006 | 0.003 | 0.012 | 0.003 | 0.012 | 0.002 | 0.014 | 1400.810 |
+| GSE263468 | az_c0.7 | ours blind (Azimuth) | qc | chem:10x_3p_v3 | 571 | 135,451 | 21 | 0.004 | 0.002 | 0.008 | 0.002 | 0.008 | 0.002 | 0.008 | 2398.640 |
+| GSE263468 | cus_mmc | team per-cell MapMyCells | all | all | 3,788 | 259,454 | 46 | 0.015 | 0.011 | 0.018 | 0.012 | 0.018 | 0.011 | 0.019 | 4601.300 |
+| GSE263468 | cus_mmc | team per-cell MapMyCells | all | 10x | 1,915 | 175,399 | 25 | 0.011 | 0.007 | 0.016 | 0.007 | 0.016 | 0.007 | 0.016 | 2150.570 |
+| GSE263468 | cus_mmc | team per-cell MapMyCells | all | dropseq | 1,873 | 84,055 | 37 | 0.022 | 0.020 | 0.025 | 0.020 | 0.025 | 0.020 | 0.025 | 11333.100 |
+| GSE263468 | cus_mmc | team per-cell MapMyCells | all | chem:10x_3p_v2 | 404 | 32,575 | 6 | 0.012 | 0.005 | 0.024 | 0.006 | 0.024 | 0.005 | 0.026 | 673.631 |
+| GSE263468 | cus_mmc | team per-cell MapMyCells | all | chem:10x_3p_v3 | 1,511 | 142,824 | 21 | 0.011 | 0.006 | 0.017 | 0.006 | 0.017 | 0.006 | 0.018 | 1471.520 |
+| GSE263468 | cus_mmc | team per-cell MapMyCells | final | all | 3,788 | 238,902 | 46 | 0.016 | 0.012 | 0.020 | 0.013 | 0.020 | 0.012 | 0.020 | 4474.870 |
+| GSE263468 | cus_mmc | team per-cell MapMyCells | final | 10x | 1,915 | 157,350 | 25 | 0.012 | 0.008 | 0.018 | 0.008 | 0.018 | 0.008 | 0.018 | 2016.700 |
+| GSE263468 | cus_mmc | team per-cell MapMyCells | final | dropseq | 1,873 | 81,552 | 37 | 0.023 | 0.020 | 0.026 | 0.020 | 0.026 | 0.020 | 0.026 | 10819.400 |
+| GSE263468 | cus_mmc | team per-cell MapMyCells | final | chem:10x_3p_v2 | 404 | 28,357 | 6 | 0.014 | 0.008 | 0.024 | 0.009 | 0.024 | 0.007 | 0.026 | 1024.640 |
+| GSE263468 | cus_mmc | team per-cell MapMyCells | final | chem:10x_3p_v3 | 1,511 | 128,993 | 21 | 0.012 | 0.007 | 0.019 | 0.007 | 0.019 | 0.007 | 0.019 | 1360.250 |
+| GSE263468 | cus_mmc | team per-cell MapMyCells | qc | all | 3,788 | 247,635 | 46 | 0.015 | 0.012 | 0.019 | 0.012 | 0.019 | 0.012 | 0.020 | 4514.600 |
+| GSE263468 | cus_mmc | team per-cell MapMyCells | qc | 10x | 1,915 | 164,233 | 25 | 0.012 | 0.007 | 0.017 | 0.008 | 0.017 | 0.007 | 0.018 | 2062.360 |
+| GSE263468 | cus_mmc | team per-cell MapMyCells | qc | dropseq | 1,873 | 83,402 | 37 | 0.022 | 0.020 | 0.025 | 0.020 | 0.025 | 0.020 | 0.026 | 11209.400 |
+| GSE263468 | cus_mmc | team per-cell MapMyCells | qc | chem:10x_3p_v2 | 404 | 28,782 | 6 | 0.014 | 0.008 | 0.023 | 0.008 | 0.023 | 0.007 | 0.026 | 1006.110 |
+| GSE263468 | cus_mmc | team per-cell MapMyCells | qc | chem:10x_3p_v3 | 1,511 | 135,451 | 21 | 0.011 | 0.006 | 0.018 | 0.007 | 0.018 | 0.006 | 0.019 | 1405.820 |
+| GSE263468 | f2_mmc | ours blind (MapMyCells) | all | all | 4,369 | 259,454 | 46 | 0.017 | 0.013 | 0.021 | 0.013 | 0.021 | 0.013 | 0.021 | 4559.130 |
+| GSE263468 | f2_mmc | ours blind (MapMyCells) | all | 10x | 2,099 | 175,399 | 25 | 0.012 | 0.008 | 0.017 | 0.008 | 0.017 | 0.008 | 0.018 | 2273.980 |
+| GSE263468 | f2_mmc | ours blind (MapMyCells) | all | dropseq | 2,270 | 84,055 | 37 | 0.027 | 0.024 | 0.031 | 0.024 | 0.031 | 0.024 | 0.031 | 8881.460 |
+| GSE263468 | f2_mmc | ours blind (MapMyCells) | all | chem:10x_3p_v2 | 432 | 32,575 | 6 | 0.013 | 0.006 | 0.024 | 0.007 | 0.024 | 0.006 | 0.026 | 775.179 |
+| GSE263468 | f2_mmc | ours blind (MapMyCells) | all | chem:10x_3p_v3 | 1,667 | 142,824 | 21 | 0.012 | 0.007 | 0.018 | 0.007 | 0.018 | 0.007 | 0.019 | 1555.570 |
+| GSE263468 | f2_mmc | ours blind (MapMyCells) | qc | all | 4,272 | 247,635 | 46 | 0.017 | 0.014 | 0.022 | 0.014 | 0.022 | 0.013 | 0.022 | 4371.790 |
+| GSE263468 | f2_mmc | ours blind (MapMyCells) | qc | 10x | 2,020 | 164,233 | 25 | 0.012 | 0.008 | 0.018 | 0.008 | 0.018 | 0.008 | 0.018 | 2104.480 |
+| GSE263468 | f2_mmc | ours blind (MapMyCells) | qc | dropseq | 2,252 | 83,402 | 37 | 0.027 | 0.024 | 0.031 | 0.024 | 0.031 | 0.024 | 0.031 | 8897.120 |
+| GSE263468 | f2_mmc | ours blind (MapMyCells) | qc | chem:10x_3p_v2 | 418 | 28,782 | 6 | 0.015 | 0.008 | 0.023 | 0.009 | 0.023 | 0.007 | 0.026 | 1121.530 |
+| GSE263468 | f2_mmc | ours blind (MapMyCells) | qc | chem:10x_3p_v3 | 1,602 | 135,451 | 21 | 0.012 | 0.007 | 0.019 | 0.007 | 0.019 | 0.007 | 0.019 | 1432.440 |
+| GSE263468 | cus | team curated | all | all | 2,140 | 259,454 | 46 | 0.008 | 0.006 | 0.012 | 0.006 | 0.012 | 0.006 | 0.012 | 3892.680 |
+| GSE263468 | cus | team curated | all | 10x | 1,713 | 175,399 | 25 | 0.010 | 0.006 | 0.015 | 0.006 | 0.015 | 0.006 | 0.015 | 1965.420 |
+| GSE263468 | cus | team curated | all | dropseq | 427 | 84,055 | 37 | 0.005 | 0.004 | 0.007 | 0.004 | 0.007 | 0.003 | 0.007 | 6528.770 |
+| GSE263468 | cus | team curated | all | chem:10x_3p_v2 | 340 | 32,575 | 6 | 0.010 | 0.004 | 0.023 | 0.005 | 0.023 | 0.003 | 0.024 | 571.031 |
+| GSE263468 | cus | team curated | all | chem:10x_3p_v3 | 1,373 | 142,824 | 21 | 0.010 | 0.005 | 0.016 | 0.006 | 0.016 | 0.005 | 0.017 | 1354.120 |
+| GSE263468 | cus | team curated | final | all | 2,140 | 238,902 | 46 | 0.009 | 0.006 | 0.013 | 0.006 | 0.013 | 0.006 | 0.013 | 3740.080 |
+| GSE263468 | cus | team curated | final | 10x | 1,713 | 157,350 | 25 | 0.011 | 0.007 | 0.017 | 0.007 | 0.017 | 0.007 | 0.017 | 1837.240 |
+| GSE263468 | cus | team curated | final | dropseq | 427 | 81,552 | 37 | 0.005 | 0.004 | 0.007 | 0.004 | 0.007 | 0.004 | 0.007 | 6320.270 |
+| GSE263468 | cus | team curated | final | chem:10x_3p_v2 | 340 | 28,357 | 6 | 0.012 | 0.006 | 0.023 | 0.006 | 0.023 | 0.004 | 0.026 | 756.728 |
+| GSE263468 | cus | team curated | final | chem:10x_3p_v3 | 1,373 | 128,993 | 21 | 0.011 | 0.006 | 0.018 | 0.006 | 0.018 | 0.006 | 0.018 | 1,252 |
+| GSE263468 | cus | team curated | qc | all | 2,140 | 247,635 | 46 | 0.009 | 0.006 | 0.012 | 0.006 | 0.012 | 0.006 | 0.012 | 3814.140 |
+| GSE263468 | cus | team curated | qc | 10x | 1,713 | 164,233 | 25 | 0.010 | 0.006 | 0.016 | 0.007 | 0.016 | 0.006 | 0.016 | 1882.020 |
+| GSE263468 | cus | team curated | qc | dropseq | 427 | 83,402 | 37 | 0.005 | 0.004 | 0.007 | 0.004 | 0.007 | 0.003 | 0.007 | 6472.280 |
+| GSE263468 | cus | team curated | qc | chem:10x_3p_v2 | 340 | 28,782 | 6 | 0.012 | 0.005 | 0.022 | 0.006 | 0.022 | 0.004 | 0.026 | 751.170 |
+| GSE263468 | cus | team curated | qc | chem:10x_3p_v3 | 1,373 | 135,451 | 21 | 0.010 | 0.005 | 0.017 | 0.006 | 0.017 | 0.005 | 0.018 | 1294.360 |
+| GSE263468 | fab | team curated | all | all | 1,822 | 259,454 | 46 | 0.007 | 0.005 | 0.010 | 0.005 | 0.010 | 0.005 | 0.010 | 4021.350 |
+| GSE263468 | fab | team curated | all | 10x | 1,445 | 175,399 | 25 | 0.008 | 0.005 | 0.013 | 0.005 | 0.013 | 0.005 | 0.013 | 2096.890 |
+| GSE263468 | fab | team curated | all | dropseq | 377 | 84,055 | 37 | 0.004 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5667.660 |
+| GSE263468 | fab | team curated | all | chem:10x_3p_v2 | 310 | 32,575 | 6 | 0.010 | 0.003 | 0.022 | 0.004 | 0.022 | 0.003 | 0.024 | 532.978 |
+| GSE263468 | fab | team curated | all | chem:10x_3p_v3 | 1,135 | 142,824 | 21 | 0.008 | 0.004 | 0.014 | 0.005 | 0.014 | 0.004 | 0.014 | 1450.870 |
+| GSE263468 | fab | team curated | final | all | 1,822 | 233,700 | 46 | 0.008 | 0.005 | 0.011 | 0.005 | 0.011 | 0.005 | 0.011 | 3695.560 |
+| GSE263468 | fab | team curated | final | 10x | 1,445 | 155,219 | 25 | 0.009 | 0.006 | 0.015 | 0.006 | 0.015 | 0.005 | 0.015 | 1904.300 |
+| GSE263468 | fab | team curated | final | dropseq | 377 | 78,481 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5292.680 |
+| GSE263468 | fab | team curated | final | chem:10x_3p_v2 | 310 | 29,998 | 6 | 0.010 | 0.004 | 0.023 | 0.005 | 0.023 | 0.003 | 0.025 | 519.473 |
+| GSE263468 | fab | team curated | final | chem:10x_3p_v3 | 1,135 | 125,221 | 21 | 0.009 | 0.005 | 0.016 | 0.005 | 0.016 | 0.004 | 0.016 | 1294.330 |
+| GSE263468 | fab | team curated | qc | all | 1,819 | 247,635 | 46 | 0.007 | 0.005 | 0.011 | 0.005 | 0.011 | 0.005 | 0.011 | 3895.210 |
+| GSE263468 | fab | team curated | qc | 10x | 1,442 | 164,233 | 25 | 0.009 | 0.005 | 0.014 | 0.006 | 0.014 | 0.005 | 0.014 | 1985.010 |
+| GSE263468 | fab | team curated | qc | dropseq | 377 | 83,402 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5617.460 |
+| GSE263468 | fab | team curated | qc | chem:10x_3p_v2 | 309 | 28,782 | 6 | 0.011 | 0.004 | 0.022 | 0.005 | 0.022 | 0.003 | 0.026 | 641.858 |
+| GSE263468 | fab | team curated | qc | chem:10x_3p_v3 | 1,133 | 135,451 | 21 | 0.008 | 0.004 | 0.015 | 0.005 | 0.015 | 0.004 | 0.015 | 1375.460 |
+| GSE263468 | cla | team curated | all | all | 1,844 | 259,454 | 46 | 0.007 | 0.005 | 0.010 | 0.005 | 0.010 | 0.005 | 0.010 | 3928.950 |
+| GSE263468 | cla | team curated | all | 10x | 1,461 | 175,399 | 25 | 0.008 | 0.005 | 0.013 | 0.005 | 0.013 | 0.005 | 0.013 | 2049.600 |
+| GSE263468 | cla | team curated | all | dropseq | 383 | 84,055 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5351.180 |
+| GSE263468 | cla | team curated | all | chem:10x_3p_v2 | 311 | 32,575 | 6 | 0.010 | 0.003 | 0.022 | 0.004 | 0.022 | 0.003 | 0.024 | 516.399 |
+| GSE263468 | cla | team curated | all | chem:10x_3p_v3 | 1,150 | 142,824 | 21 | 0.008 | 0.004 | 0.014 | 0.005 | 0.014 | 0.004 | 0.014 | 1419.900 |
+| GSE263468 | cla | team curated | final | all | 1,844 | 236,156 | 46 | 0.008 | 0.005 | 0.011 | 0.005 | 0.011 | 0.005 | 0.011 | 3686.230 |
+| GSE263468 | cla | team curated | final | 10x | 1,461 | 154,745 | 25 | 0.009 | 0.006 | 0.015 | 0.006 | 0.015 | 0.005 | 0.015 | 1864.630 |
+| GSE263468 | cla | team curated | final | dropseq | 383 | 81,411 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5179.030 |
+| GSE263468 | cla | team curated | final | chem:10x_3p_v2 | 311 | 28,062 | 6 | 0.011 | 0.004 | 0.023 | 0.005 | 0.023 | 0.003 | 0.027 | 634.567 |
+| GSE263468 | cla | team curated | final | chem:10x_3p_v3 | 1,150 | 126,683 | 21 | 0.009 | 0.005 | 0.016 | 0.005 | 0.016 | 0.004 | 0.016 | 1275.070 |
+| GSE263468 | cla | team curated | qc | all | 1,844 | 247,635 | 46 | 0.007 | 0.005 | 0.011 | 0.005 | 0.011 | 0.005 | 0.011 | 3811.740 |
+| GSE263468 | cla | team curated | qc | 10x | 1,461 | 164,233 | 25 | 0.009 | 0.005 | 0.014 | 0.006 | 0.014 | 0.005 | 0.014 | 1945.190 |
+| GSE263468 | cla | team curated | qc | dropseq | 383 | 83,402 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5304.590 |
+| GSE263468 | cla | team curated | qc | chem:10x_3p_v2 | 311 | 28,782 | 6 | 0.011 | 0.004 | 0.022 | 0.005 | 0.022 | 0.003 | 0.026 | 628.251 |
+| GSE263468 | cla | team curated | qc | chem:10x_3p_v3 | 1,150 | 135,451 | 21 | 0.008 | 0.004 | 0.015 | 0.005 | 0.015 | 0.004 | 0.015 | 1348.320 |
+| GSE263468 | author | authors (comparator) | all | all | 2,220 | 259,454 | 46 | 0.009 | 0.006 | 0.012 | 0.006 | 0.012 | 0.006 | 0.012 | 3813.730 |
+| GSE263468 | author | authors (comparator) | all | 10x | 1,798 | 175,399 | 25 | 0.010 | 0.006 | 0.016 | 0.007 | 0.016 | 0.006 | 0.016 | 1945.630 |
+| GSE263468 | author | authors (comparator) | all | dropseq | 422 | 84,055 | 37 | 0.005 | 0.003 | 0.007 | 0.004 | 0.007 | 0.003 | 0.007 | 6348.850 |
+| GSE263468 | author | authors (comparator) | all | chem:10x_3p_v2 | 359 | 32,575 | 6 | 0.011 | 0.004 | 0.023 | 0.005 | 0.023 | 0.004 | 0.024 | 626.773 |
+| GSE263468 | author | authors (comparator) | all | chem:10x_3p_v3 | 1,439 | 142,824 | 21 | 0.010 | 0.005 | 0.017 | 0.006 | 0.017 | 0.005 | 0.017 | 1329.470 |
+| GSE263468 | author | authors (comparator) | qc | all | 2,190 | 247,635 | 46 | 0.009 | 0.006 | 0.012 | 0.006 | 0.012 | 0.006 | 0.013 | 3682.160 |
+| GSE263468 | author | authors (comparator) | qc | 10x | 1,769 | 164,233 | 25 | 0.011 | 0.007 | 0.017 | 0.007 | 0.017 | 0.006 | 0.017 | 1836.110 |
+| GSE263468 | author | authors (comparator) | qc | dropseq | 421 | 83,402 | 37 | 0.005 | 0.003 | 0.007 | 0.004 | 0.007 | 0.003 | 0.007 | 6268.730 |
+| GSE263468 | author | authors (comparator) | qc | chem:10x_3p_v2 | 348 | 28,782 | 6 | 0.012 | 0.006 | 0.023 | 0.006 | 0.023 | 0.005 | 0.026 | 776.512 |
+| GSE263468 | author | authors (comparator) | qc | chem:10x_3p_v3 | 1,421 | 135,451 | 21 | 0.010 | 0.006 | 0.018 | 0.006 | 0.018 | 0.005 | 0.018 | 1258.980 |
+| GSE263468 | cus_ct_mtg | team per-cell CellTypist | all | all | 8,672 | 259,454 | 46 | 0.033 | 0.026 | 0.042 | 0.027 | 0.042 | 0.026 | 0.042 | 2107.150 |
+| GSE263468 | cus_ct_mtg | team per-cell CellTypist | all | 10x | 2,518 | 175,399 | 25 | 0.014 | 0.010 | 0.020 | 0.010 | 0.020 | 0.010 | 0.020 | 2634.970 |
+| GSE263468 | cus_ct_mtg | team per-cell CellTypist | all | dropseq | 6,154 | 84,055 | 37 | 0.073 | 0.067 | 0.080 | 0.067 | 0.080 | 0.066 | 0.081 | 5712.030 |
+| GSE263468 | cus_ct_mtg | team per-cell CellTypist | all | chem:10x_3p_v2 | 649 | 32,575 | 6 | 0.020 | 0.011 | 0.032 | 0.012 | 0.032 | 0.011 | 0.034 | 772.302 |
+| GSE263468 | cus_ct_mtg | team per-cell CellTypist | all | chem:10x_3p_v3 | 1,869 | 142,824 | 21 | 0.013 | 0.008 | 0.019 | 0.009 | 0.019 | 0.008 | 0.020 | 1849.990 |
+| GSE263468 | cus_ct_mtg | team per-cell CellTypist | final | all | 8,672 | 238,902 | 46 | 0.036 | 0.029 | 0.045 | 0.029 | 0.045 | 0.028 | 0.046 | 2000.110 |
+| GSE263468 | cus_ct_mtg | team per-cell CellTypist | final | 10x | 2,518 | 157,350 | 25 | 0.016 | 0.011 | 0.022 | 0.012 | 0.022 | 0.011 | 0.022 | 2412.740 |
+| GSE263468 | cus_ct_mtg | team per-cell CellTypist | final | dropseq | 6,154 | 81,552 | 37 | 0.075 | 0.069 | 0.083 | 0.069 | 0.083 | 0.068 | 0.083 | 5530.120 |
+| GSE263468 | cus_ct_mtg | team per-cell CellTypist | final | chem:10x_3p_v2 | 649 | 28,357 | 6 | 0.023 | 0.015 | 0.034 | 0.015 | 0.034 | 0.013 | 0.037 | 1071.900 |
+| GSE263468 | cus_ct_mtg | team per-cell CellTypist | final | chem:10x_3p_v3 | 1,869 | 128,993 | 21 | 0.014 | 0.009 | 0.021 | 0.010 | 0.021 | 0.009 | 0.022 | 1688.310 |
+| GSE263468 | cus_ct_mtg | team per-cell CellTypist | qc | all | 8,672 | 247,635 | 46 | 0.035 | 0.027 | 0.044 | 0.028 | 0.044 | 0.027 | 0.044 | 2,026 |
+| GSE263468 | cus_ct_mtg | team per-cell CellTypist | qc | 10x | 2,518 | 164,233 | 25 | 0.015 | 0.011 | 0.021 | 0.011 | 0.021 | 0.011 | 0.021 | 2462.770 |
+| GSE263468 | cus_ct_mtg | team per-cell CellTypist | qc | dropseq | 6,154 | 83,402 | 37 | 0.074 | 0.067 | 0.081 | 0.067 | 0.081 | 0.067 | 0.081 | 5656.180 |
+| GSE263468 | cus_ct_mtg | team per-cell CellTypist | qc | chem:10x_3p_v2 | 649 | 28,782 | 6 | 0.023 | 0.015 | 0.033 | 0.015 | 0.033 | 0.013 | 0.036 | 1073.750 |
+| GSE263468 | cus_ct_mtg | team per-cell CellTypist | qc | chem:10x_3p_v3 | 1,869 | 135,451 | 21 | 0.014 | 0.009 | 0.020 | 0.009 | 0.020 | 0.009 | 0.021 | 1747.860 |
+| GSE263468 | cus_ct_pfc | team per-cell CellTypist | all | all | 22,929 | 259,454 | 46 | 0.088 | 0.069 | 0.111 | 0.070 | 0.111 | 0.068 | 0.112 | 735.217 |
+| GSE263468 | cus_ct_pfc | team per-cell CellTypist | all | 10x | 5,399 | 175,399 | 25 | 0.031 | 0.024 | 0.038 | 0.025 | 0.038 | 0.024 | 0.039 | 2429.120 |
+| GSE263468 | cus_ct_pfc | team per-cell CellTypist | all | dropseq | 17,530 | 84,055 | 37 | 0.209 | 0.191 | 0.227 | 0.191 | 0.227 | 0.190 | 0.228 | 1976.600 |
+| GSE263468 | cus_ct_pfc | team per-cell CellTypist | all | chem:10x_3p_v2 | 1,605 | 32,575 | 6 | 0.049 | 0.029 | 0.077 | 0.031 | 0.077 | 0.028 | 0.081 | 358.250 |
+| GSE263468 | cus_ct_pfc | team per-cell CellTypist | all | chem:10x_3p_v3 | 3,794 | 142,824 | 21 | 0.027 | 0.021 | 0.033 | 0.021 | 0.033 | 0.021 | 0.034 | 2702.760 |
+| GSE263468 | cus_ct_pfc | team per-cell CellTypist | final | all | 22,929 | 238,902 | 46 | 0.096 | 0.075 | 0.120 | 0.076 | 0.120 | 0.074 | 0.122 | 687.877 |
+| GSE263468 | cus_ct_pfc | team per-cell CellTypist | final | 10x | 5,399 | 157,350 | 25 | 0.034 | 0.027 | 0.043 | 0.027 | 0.043 | 0.027 | 0.043 | 2059.390 |
+| GSE263468 | cus_ct_pfc | team per-cell CellTypist | final | dropseq | 17,530 | 81,552 | 37 | 0.215 | 0.197 | 0.234 | 0.197 | 0.234 | 0.196 | 0.235 | 1888.830 |
+| GSE263468 | cus_ct_pfc | team per-cell CellTypist | final | chem:10x_3p_v2 | 1,605 | 28,357 | 6 | 0.057 | 0.036 | 0.085 | 0.038 | 0.084 | 0.032 | 0.092 | 387.149 |
+| GSE263468 | cus_ct_pfc | team per-cell CellTypist | final | chem:10x_3p_v3 | 3,794 | 128,993 | 21 | 0.029 | 0.023 | 0.037 | 0.023 | 0.037 | 0.023 | 0.038 | 2331.440 |
+| GSE263468 | cus_ct_pfc | team per-cell CellTypist | qc | all | 22,929 | 247,635 | 46 | 0.093 | 0.072 | 0.116 | 0.073 | 0.116 | 0.071 | 0.118 | 703.642 |
+| GSE263468 | cus_ct_pfc | team per-cell CellTypist | qc | 10x | 5,399 | 164,233 | 25 | 0.033 | 0.026 | 0.041 | 0.026 | 0.041 | 0.026 | 0.042 | 2170.070 |
+| GSE263468 | cus_ct_pfc | team per-cell CellTypist | qc | dropseq | 17,530 | 83,402 | 37 | 0.210 | 0.192 | 0.229 | 0.193 | 0.229 | 0.191 | 0.230 | 1941.030 |
+| GSE263468 | cus_ct_pfc | team per-cell CellTypist | qc | chem:10x_3p_v2 | 1,605 | 28,782 | 6 | 0.056 | 0.036 | 0.083 | 0.037 | 0.083 | 0.032 | 0.090 | 405.183 |
+| GSE263468 | cus_ct_pfc | team per-cell CellTypist | qc | chem:10x_3p_v3 | 3,794 | 135,451 | 21 | 0.028 | 0.022 | 0.035 | 0.022 | 0.035 | 0.022 | 0.036 | 2533.850 |
+| GSE263468 | fab_ct_mtg | team per-cell CellTypist | all | all | 8,175 | 259,454 | 46 | 0.032 | 0.024 | 0.040 | 0.025 | 0.040 | 0.024 | 0.040 | 2084.140 |
+| GSE263468 | fab_ct_mtg | team per-cell CellTypist | all | 10x | 2,266 | 175,399 | 25 | 0.013 | 0.009 | 0.018 | 0.009 | 0.018 | 0.009 | 0.018 | 2434.330 |
+| GSE263468 | fab_ct_mtg | team per-cell CellTypist | all | dropseq | 5,909 | 84,055 | 37 | 0.070 | 0.064 | 0.077 | 0.064 | 0.077 | 0.064 | 0.078 | 5870.320 |
+| GSE263468 | fab_ct_mtg | team per-cell CellTypist | all | chem:10x_3p_v2 | 725 | 32,575 | 6 | 0.022 | 0.013 | 0.035 | 0.014 | 0.035 | 0.012 | 0.037 | 811.876 |
+| GSE263468 | fab_ct_mtg | team per-cell CellTypist | all | chem:10x_3p_v3 | 1,541 | 142,824 | 21 | 0.011 | 0.007 | 0.017 | 0.007 | 0.017 | 0.007 | 0.017 | 1902.060 |
+| GSE263468 | fab_ct_mtg | team per-cell CellTypist | final | all | 8,175 | 233,700 | 46 | 0.035 | 0.027 | 0.044 | 0.028 | 0.044 | 0.027 | 0.045 | 1971.800 |
+| GSE263468 | fab_ct_mtg | team per-cell CellTypist | final | 10x | 2,266 | 155,219 | 25 | 0.015 | 0.010 | 0.021 | 0.010 | 0.021 | 0.010 | 0.021 | 2209.230 |
+| GSE263468 | fab_ct_mtg | team per-cell CellTypist | final | dropseq | 5,909 | 78,481 | 37 | 0.075 | 0.068 | 0.083 | 0.069 | 0.083 | 0.068 | 0.083 | 5437.890 |
+| GSE263468 | fab_ct_mtg | team per-cell CellTypist | final | chem:10x_3p_v2 | 725 | 29,998 | 6 | 0.024 | 0.014 | 0.038 | 0.015 | 0.038 | 0.014 | 0.040 | 764.568 |
+| GSE263468 | fab_ct_mtg | team per-cell CellTypist | final | chem:10x_3p_v3 | 1,541 | 125,221 | 21 | 0.012 | 0.008 | 0.019 | 0.008 | 0.019 | 0.007 | 0.019 | 1682.950 |
+| GSE263468 | fab_ct_mtg | team per-cell CellTypist | qc | all | 7,990 | 247,635 | 46 | 0.032 | 0.025 | 0.041 | 0.025 | 0.041 | 0.025 | 0.041 | 1981.130 |
+| GSE263468 | fab_ct_mtg | team per-cell CellTypist | qc | 10x | 2,082 | 164,233 | 25 | 0.013 | 0.009 | 0.018 | 0.009 | 0.018 | 0.008 | 0.018 | 2352.820 |
+| GSE263468 | fab_ct_mtg | team per-cell CellTypist | qc | dropseq | 5,908 | 83,402 | 37 | 0.071 | 0.064 | 0.078 | 0.065 | 0.078 | 0.064 | 0.078 | 5773.870 |
+| GSE263468 | fab_ct_mtg | team per-cell CellTypist | qc | chem:10x_3p_v2 | 601 | 28,782 | 6 | 0.021 | 0.012 | 0.033 | 0.013 | 0.033 | 0.011 | 0.036 | 865.364 |
+| GSE263468 | fab_ct_mtg | team per-cell CellTypist | qc | chem:10x_3p_v3 | 1,481 | 135,451 | 21 | 0.011 | 0.007 | 0.017 | 0.007 | 0.017 | 0.006 | 0.017 | 1780.520 |
+| GSE263468 | fab_ct_pfc | team per-cell CellTypist | all | all | 22,423 | 259,454 | 46 | 0.086 | 0.066 | 0.110 | 0.068 | 0.110 | 0.066 | 0.111 | 682.912 |
+| GSE263468 | fab_ct_pfc | team per-cell CellTypist | all | 10x | 5,226 | 175,399 | 25 | 0.030 | 0.020 | 0.042 | 0.021 | 0.042 | 0.020 | 0.043 | 1006.130 |
+| GSE263468 | fab_ct_pfc | team per-cell CellTypist | all | dropseq | 17,197 | 84,055 | 37 | 0.205 | 0.187 | 0.223 | 0.187 | 0.223 | 0.186 | 0.224 | 1956.840 |
+| GSE263468 | fab_ct_pfc | team per-cell CellTypist | all | chem:10x_3p_v2 | 2,123 | 32,575 | 6 | 0.065 | 0.027 | 0.129 | 0.032 | 0.128 | 0.024 | 0.138 | 108.442 |
+| GSE263468 | fab_ct_pfc | team per-cell CellTypist | all | chem:10x_3p_v3 | 3,103 | 142,824 | 21 | 0.022 | 0.016 | 0.029 | 0.016 | 0.029 | 0.016 | 0.029 | 2246.570 |
+| GSE263468 | fab_ct_pfc | team per-cell CellTypist | final | all | 22,423 | 233,700 | 46 | 0.096 | 0.074 | 0.122 | 0.075 | 0.121 | 0.073 | 0.123 | 634.628 |
+| GSE263468 | fab_ct_pfc | team per-cell CellTypist | final | 10x | 5,226 | 155,219 | 25 | 0.034 | 0.023 | 0.048 | 0.024 | 0.048 | 0.022 | 0.048 | 882.812 |
+| GSE263468 | fab_ct_pfc | team per-cell CellTypist | final | dropseq | 17,197 | 78,481 | 37 | 0.219 | 0.200 | 0.239 | 0.201 | 0.239 | 0.199 | 0.240 | 1783.260 |
+| GSE263468 | fab_ct_pfc | team per-cell CellTypist | final | chem:10x_3p_v2 | 2,123 | 29,998 | 6 | 0.071 | 0.028 | 0.142 | 0.034 | 0.140 | 0.025 | 0.153 | 95.757 |
+| GSE263468 | fab_ct_pfc | team per-cell CellTypist | final | chem:10x_3p_v3 | 3,103 | 125,221 | 21 | 0.025 | 0.018 | 0.033 | 0.019 | 0.033 | 0.018 | 0.033 | 1854.330 |
+| GSE263468 | fab_ct_pfc | team per-cell CellTypist | qc | all | 21,684 | 247,635 | 46 | 0.088 | 0.067 | 0.112 | 0.068 | 0.112 | 0.066 | 0.113 | 663.505 |
+| GSE263468 | fab_ct_pfc | team per-cell CellTypist | qc | 10x | 4,489 | 164,233 | 25 | 0.027 | 0.020 | 0.037 | 0.020 | 0.037 | 0.020 | 0.037 | 1583.890 |
+| GSE263468 | fab_ct_pfc | team per-cell CellTypist | qc | dropseq | 17,195 | 83,402 | 37 | 0.206 | 0.188 | 0.225 | 0.189 | 0.225 | 0.187 | 0.226 | 1917.450 |
+| GSE263468 | fab_ct_pfc | team per-cell CellTypist | qc | chem:10x_3p_v2 | 1,512 | 28,782 | 6 | 0.053 | 0.030 | 0.084 | 0.033 | 0.083 | 0.026 | 0.092 | 309.760 |
+| GSE263468 | fab_ct_pfc | team per-cell CellTypist | qc | chem:10x_3p_v3 | 2,977 | 135,451 | 21 | 0.022 | 0.016 | 0.029 | 0.017 | 0.029 | 0.016 | 0.030 | 2097.540 |
+| GSE263468 | cla_ct_mtg | team per-cell CellTypist | all | all | 10,004 | 259,454 | 46 | 0.039 | 0.030 | 0.049 | 0.030 | 0.049 | 0.029 | 0.050 | 1634.330 |
+| GSE263468 | cla_ct_mtg | team per-cell CellTypist | all | 10x | 2,500 | 175,399 | 25 | 0.014 | 0.010 | 0.020 | 0.010 | 0.020 | 0.010 | 0.020 | 2384.970 |
+| GSE263468 | cla_ct_mtg | team per-cell CellTypist | all | dropseq | 7,504 | 84,055 | 37 | 0.089 | 0.081 | 0.098 | 0.081 | 0.098 | 0.081 | 0.098 | 4632.400 |
+| GSE263468 | cla_ct_mtg | team per-cell CellTypist | all | chem:10x_3p_v2 | 774 | 32,575 | 6 | 0.024 | 0.012 | 0.042 | 0.014 | 0.041 | 0.011 | 0.044 | 486.983 |
+| GSE263468 | cla_ct_mtg | team per-cell CellTypist | all | chem:10x_3p_v3 | 1,726 | 142,824 | 21 | 0.012 | 0.008 | 0.018 | 0.008 | 0.018 | 0.008 | 0.018 | 2068.320 |
+| GSE263468 | cla_ct_mtg | team per-cell CellTypist | final | all | 10,004 | 236,156 | 46 | 0.042 | 0.033 | 0.054 | 0.033 | 0.054 | 0.032 | 0.054 | 1535.360 |
+| GSE263468 | cla_ct_mtg | team per-cell CellTypist | final | 10x | 2,500 | 154,745 | 25 | 0.016 | 0.011 | 0.022 | 0.012 | 0.022 | 0.011 | 0.023 | 2109.420 |
+| GSE263468 | cla_ct_mtg | team per-cell CellTypist | final | dropseq | 7,504 | 81,411 | 37 | 0.092 | 0.084 | 0.101 | 0.084 | 0.101 | 0.083 | 0.102 | 4411.280 |
+| GSE263468 | cla_ct_mtg | team per-cell CellTypist | final | chem:10x_3p_v2 | 774 | 28,062 | 6 | 0.028 | 0.016 | 0.044 | 0.017 | 0.044 | 0.014 | 0.049 | 616.877 |
+| GSE263468 | cla_ct_mtg | team per-cell CellTypist | final | chem:10x_3p_v3 | 1,726 | 126,683 | 21 | 0.014 | 0.009 | 0.020 | 0.009 | 0.020 | 0.009 | 0.020 | 1796.680 |
+| GSE263468 | cla_ct_mtg | team per-cell CellTypist | qc | all | 10,004 | 247,635 | 46 | 0.040 | 0.031 | 0.051 | 0.032 | 0.051 | 0.031 | 0.052 | 1560.840 |
+| GSE263468 | cla_ct_mtg | team per-cell CellTypist | qc | 10x | 2,500 | 164,233 | 25 | 0.015 | 0.011 | 0.021 | 0.011 | 0.021 | 0.010 | 0.022 | 2184.890 |
+| GSE263468 | cla_ct_mtg | team per-cell CellTypist | qc | dropseq | 7,504 | 83,402 | 37 | 0.090 | 0.082 | 0.099 | 0.082 | 0.099 | 0.081 | 0.099 | 4565.700 |
+| GSE263468 | cla_ct_mtg | team per-cell CellTypist | qc | chem:10x_3p_v2 | 774 | 28,782 | 6 | 0.027 | 0.015 | 0.043 | 0.017 | 0.043 | 0.013 | 0.048 | 598.497 |
+| GSE263468 | cla_ct_mtg | team per-cell CellTypist | qc | chem:10x_3p_v3 | 1,726 | 135,451 | 21 | 0.013 | 0.008 | 0.019 | 0.009 | 0.019 | 0.008 | 0.019 | 1911.170 |
+| GSE263468 | cla_ct_pfc | team per-cell CellTypist | all | all | 21,930 | 259,454 | 46 | 0.085 | 0.065 | 0.108 | 0.066 | 0.108 | 0.064 | 0.109 | 687.041 |
+| GSE263468 | cla_ct_pfc | team per-cell CellTypist | all | 10x | 4,499 | 175,399 | 25 | 0.026 | 0.019 | 0.034 | 0.019 | 0.034 | 0.019 | 0.034 | 1812.690 |
+| GSE263468 | cla_ct_pfc | team per-cell CellTypist | all | dropseq | 17,431 | 84,055 | 37 | 0.207 | 0.189 | 0.226 | 0.190 | 0.226 | 0.188 | 0.227 | 1924.490 |
+| GSE263468 | cla_ct_pfc | team per-cell CellTypist | all | chem:10x_3p_v2 | 1,517 | 32,575 | 6 | 0.047 | 0.026 | 0.077 | 0.028 | 0.077 | 0.024 | 0.081 | 298.645 |
+| GSE263468 | cla_ct_pfc | team per-cell CellTypist | all | chem:10x_3p_v3 | 2,982 | 142,824 | 21 | 0.021 | 0.016 | 0.027 | 0.016 | 0.027 | 0.015 | 0.028 | 2361.410 |
+| GSE263468 | cla_ct_pfc | team per-cell CellTypist | final | all | 21,930 | 236,156 | 46 | 0.093 | 0.071 | 0.118 | 0.073 | 0.118 | 0.071 | 0.119 | 638.219 |
+| GSE263468 | cla_ct_pfc | team per-cell CellTypist | final | 10x | 4,499 | 154,745 | 25 | 0.029 | 0.021 | 0.039 | 0.022 | 0.039 | 0.021 | 0.039 | 1516.920 |
+| GSE263468 | cla_ct_pfc | team per-cell CellTypist | final | dropseq | 17,431 | 81,411 | 37 | 0.214 | 0.196 | 0.234 | 0.196 | 0.233 | 0.195 | 0.235 | 1835.960 |
+| GSE263468 | cla_ct_pfc | team per-cell CellTypist | final | chem:10x_3p_v2 | 1,517 | 28,062 | 6 | 0.054 | 0.032 | 0.085 | 0.034 | 0.085 | 0.028 | 0.094 | 320.334 |
+| GSE263468 | cla_ct_pfc | team per-cell CellTypist | final | chem:10x_3p_v3 | 2,982 | 126,683 | 21 | 0.024 | 0.017 | 0.031 | 0.018 | 0.031 | 0.017 | 0.032 | 1944.250 |
+| GSE263468 | cla_ct_pfc | team per-cell CellTypist | qc | all | 21,930 | 247,635 | 46 | 0.089 | 0.068 | 0.113 | 0.069 | 0.113 | 0.067 | 0.114 | 654.264 |
+| GSE263468 | cla_ct_pfc | team per-cell CellTypist | qc | 10x | 4,499 | 164,233 | 25 | 0.027 | 0.020 | 0.037 | 0.020 | 0.037 | 0.020 | 0.037 | 1600.770 |
+| GSE263468 | cla_ct_pfc | team per-cell CellTypist | qc | dropseq | 17,431 | 83,402 | 37 | 0.209 | 0.191 | 0.228 | 0.191 | 0.228 | 0.190 | 0.229 | 1894.420 |
+| GSE263468 | cla_ct_pfc | team per-cell CellTypist | qc | chem:10x_3p_v2 | 1,517 | 28,782 | 6 | 0.053 | 0.031 | 0.083 | 0.033 | 0.083 | 0.027 | 0.092 | 317.330 |
+| GSE263468 | cla_ct_pfc | team per-cell CellTypist | qc | chem:10x_3p_v3 | 2,982 | 135,451 | 21 | 0.022 | 0.016 | 0.029 | 0.017 | 0.029 | 0.016 | 0.029 | 2149.370 |
+| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | all | 2,360 | 259,454 | 46 | 0.009 | 0.006 | 0.012 | 0.007 | 0.012 | 0.006 | 0.013 | 4194.770 |
+| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | 10x | 1,865 | 175,399 | 25 | 0.011 | 0.007 | 0.016 | 0.007 | 0.016 | 0.007 | 0.016 | 2074.090 |
+| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | dropseq | 495 | 84,055 | 37 | 0.006 | 0.004 | 0.008 | 0.004 | 0.008 | 0.004 | 0.008 | 6909.660 |
+| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | chem:10x_3p_v2 | 358 | 32,575 | 6 | 0.011 | 0.005 | 0.022 | 0.005 | 0.022 | 0.004 | 0.024 | 658.301 |
+| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | chem:10x_3p_v3 | 1,507 | 142,824 | 21 | 0.011 | 0.006 | 0.017 | 0.006 | 0.017 | 0.006 | 0.018 | 1427.740 |
+| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | all | 2,263 | 247,635 | 46 | 0.009 | 0.006 | 0.013 | 0.007 | 0.013 | 0.006 | 0.013 | 3924.710 |
+| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | 10x | 1,786 | 164,233 | 25 | 0.011 | 0.007 | 0.017 | 0.007 | 0.017 | 0.007 | 0.017 | 1896.760 |
+| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | dropseq | 477 | 83,402 | 37 | 0.006 | 0.004 | 0.008 | 0.004 | 0.008 | 0.004 | 0.008 | 6814.520 |
+| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | chem:10x_3p_v2 | 344 | 28,782 | 6 | 0.012 | 0.006 | 0.022 | 0.006 | 0.022 | 0.004 | 0.026 | 778.619 |
+| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | chem:10x_3p_v3 | 1,442 | 135,451 | 21 | 0.011 | 0.006 | 0.018 | 0.006 | 0.018 | 0.006 | 0.018 | 1306.290 |
+| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | all | all | 2,171 | 259,454 | 46 | 0.008 | 0.006 | 0.012 | 0.006 | 0.012 | 0.006 | 0.012 | 3868.950 |
+| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | all | 10x | 1,742 | 175,399 | 25 | 0.010 | 0.006 | 0.015 | 0.006 | 0.015 | 0.006 | 0.016 | 1954.740 |
+| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | all | dropseq | 429 | 84,055 | 37 | 0.005 | 0.004 | 0.007 | 0.004 | 0.007 | 0.003 | 0.007 | 6548.470 |
+| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | all | chem:10x_3p_v2 | 344 | 32,575 | 6 | 0.011 | 0.004 | 0.023 | 0.005 | 0.023 | 0.003 | 0.024 | 591.647 |
+| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | all | chem:10x_3p_v3 | 1,398 | 142,824 | 21 | 0.010 | 0.005 | 0.017 | 0.006 | 0.017 | 0.005 | 0.017 | 1344.130 |
+| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | qc | all | 2,159 | 247,635 | 46 | 0.009 | 0.006 | 0.012 | 0.006 | 0.012 | 0.006 | 0.012 | 3771.560 |
+| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | qc | 10x | 1,730 | 164,233 | 25 | 0.011 | 0.006 | 0.016 | 0.007 | 0.016 | 0.006 | 0.017 | 1860.870 |
+| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | qc | dropseq | 429 | 83,402 | 37 | 0.005 | 0.004 | 0.007 | 0.004 | 0.007 | 0.003 | 0.007 | 6489.730 |
+| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | qc | chem:10x_3p_v2 | 340 | 28,782 | 6 | 0.012 | 0.005 | 0.022 | 0.006 | 0.022 | 0.004 | 0.026 | 751.170 |
+| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | qc | chem:10x_3p_v3 | 1,390 | 135,451 | 21 | 0.010 | 0.005 | 0.017 | 0.006 | 0.017 | 0.005 | 0.018 | 1280.050 |
+| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | all | 4,008 | 259,454 | 46 | 0.015 | 0.012 | 0.019 | 0.012 | 0.019 | 0.012 | 0.020 | 4685.540 |
+| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | 10x | 2,067 | 175,399 | 25 | 0.012 | 0.008 | 0.017 | 0.008 | 0.017 | 0.008 | 0.017 | 2245.470 |
+| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | dropseq | 1,941 | 84,055 | 37 | 0.023 | 0.020 | 0.026 | 0.020 | 0.026 | 0.020 | 0.026 | 10670.300 |
+| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | chem:10x_3p_v2 | 422 | 32,575 | 6 | 0.013 | 0.006 | 0.024 | 0.007 | 0.024 | 0.006 | 0.025 | 757.304 |
+| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | chem:10x_3p_v3 | 1,645 | 142,824 | 21 | 0.012 | 0.007 | 0.018 | 0.007 | 0.018 | 0.007 | 0.019 | 1536.080 |
+| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | all | 3,911 | 247,635 | 46 | 0.016 | 0.012 | 0.020 | 0.013 | 0.020 | 0.012 | 0.020 | 4496.210 |
+| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | 10x | 1,988 | 164,233 | 25 | 0.012 | 0.008 | 0.018 | 0.008 | 0.018 | 0.008 | 0.018 | 2072.590 |
+| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | dropseq | 1,923 | 83,402 | 37 | 0.023 | 0.020 | 0.026 | 0.020 | 0.026 | 0.020 | 0.026 | 10,727 |
+| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | chem:10x_3p_v2 | 408 | 28,782 | 6 | 0.014 | 0.008 | 0.023 | 0.009 | 0.023 | 0.007 | 0.026 | 1050.060 |
+| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | chem:10x_3p_v3 | 1,580 | 135,451 | 21 | 0.012 | 0.007 | 0.019 | 0.007 | 0.019 | 0.007 | 0.019 | 1413.080 |
+| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | all | all | 3,819 | 259,454 | 46 | 0.015 | 0.011 | 0.019 | 0.012 | 0.019 | 0.011 | 0.019 | 4556.270 |
+| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | all | 10x | 1,944 | 175,399 | 25 | 0.011 | 0.007 | 0.016 | 0.007 | 0.016 | 0.007 | 0.017 | 2133.300 |
+| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | all | dropseq | 1,875 | 84,055 | 37 | 0.022 | 0.020 | 0.025 | 0.020 | 0.025 | 0.020 | 0.025 | 11332.600 |
+| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | all | chem:10x_3p_v2 | 408 | 32,575 | 6 | 0.013 | 0.006 | 0.024 | 0.006 | 0.024 | 0.005 | 0.026 | 680.317 |
+| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | all | chem:10x_3p_v3 | 1,536 | 142,824 | 21 | 0.011 | 0.006 | 0.017 | 0.007 | 0.017 | 0.006 | 0.018 | 1459.120 |
+| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | qc | all | 3,807 | 247,635 | 46 | 0.015 | 0.012 | 0.019 | 0.012 | 0.019 | 0.012 | 0.020 | 4470.620 |
+| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | qc | 10x | 1,932 | 164,233 | 25 | 0.012 | 0.008 | 0.017 | 0.008 | 0.017 | 0.007 | 0.018 | 2038.630 |
+| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | qc | dropseq | 1,875 | 83,402 | 37 | 0.022 | 0.020 | 0.025 | 0.020 | 0.025 | 0.020 | 0.026 | 11202.700 |
+| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | qc | chem:10x_3p_v2 | 404 | 28,782 | 6 | 0.014 | 0.008 | 0.023 | 0.008 | 0.023 | 0.007 | 0.026 | 1006.110 |
+| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | qc | chem:10x_3p_v3 | 1,528 | 135,451 | 21 | 0.011 | 0.006 | 0.018 | 0.007 | 0.018 | 0.006 | 0.019 | 1389.410 |
+| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | all | 2,420 | 259,454 | 46 | 0.009 | 0.007 | 0.013 | 0.007 | 0.013 | 0.007 | 0.013 | 4174.460 |
+| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | 10x | 1,913 | 175,399 | 25 | 0.011 | 0.007 | 0.016 | 0.007 | 0.016 | 0.007 | 0.017 | 2075.560 |
+| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | dropseq | 507 | 84,055 | 37 | 0.006 | 0.004 | 0.008 | 0.005 | 0.008 | 0.004 | 0.008 | 7594.860 |
+| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | chem:10x_3p_v2 | 370 | 32,575 | 6 | 0.011 | 0.005 | 0.022 | 0.006 | 0.022 | 0.004 | 0.024 | 682.352 |
+| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | chem:10x_3p_v3 | 1,543 | 142,824 | 21 | 0.011 | 0.006 | 0.018 | 0.007 | 0.018 | 0.006 | 0.018 | 1421.760 |
+| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | all | 2,337 | 247,635 | 46 | 0.009 | 0.007 | 0.013 | 0.007 | 0.013 | 0.007 | 0.013 | 3952.130 |
+| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | 10x | 1,848 | 164,233 | 25 | 0.011 | 0.007 | 0.017 | 0.007 | 0.017 | 0.007 | 0.017 | 1919.800 |
+| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | dropseq | 489 | 83,402 | 37 | 0.006 | 0.004 | 0.008 | 0.004 | 0.008 | 0.004 | 0.008 | 7445.880 |
+| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | chem:10x_3p_v2 | 357 | 28,782 | 6 | 0.012 | 0.006 | 0.022 | 0.007 | 0.022 | 0.005 | 0.025 | 855.381 |
+| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | chem:10x_3p_v3 | 1,491 | 135,451 | 21 | 0.011 | 0.006 | 0.018 | 0.007 | 0.018 | 0.006 | 0.019 | 1314.890 |
+| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | all | all | 1,952 | 259,454 | 46 | 0.008 | 0.005 | 0.011 | 0.005 | 0.011 | 0.005 | 0.011 | 4083.040 |
+| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | all | 10x | 1,556 | 175,399 | 25 | 0.009 | 0.005 | 0.014 | 0.006 | 0.014 | 0.005 | 0.014 | 2107.720 |
+| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | all | dropseq | 396 | 84,055 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 6044.900 |
+| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | all | chem:10x_3p_v2 | 331 | 32,575 | 6 | 0.010 | 0.004 | 0.022 | 0.005 | 0.022 | 0.003 | 0.024 | 587.277 |
+| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | all | chem:10x_3p_v3 | 1,225 | 142,824 | 21 | 0.009 | 0.004 | 0.015 | 0.005 | 0.015 | 0.004 | 0.015 | 1449.480 |
+| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | qc | all | 1,938 | 247,635 | 46 | 0.008 | 0.005 | 0.011 | 0.006 | 0.011 | 0.005 | 0.011 | 3950.920 |
+| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | qc | 10x | 1,542 | 164,233 | 25 | 0.009 | 0.006 | 0.015 | 0.006 | 0.015 | 0.006 | 0.015 | 1,991 |
+| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | qc | dropseq | 396 | 83,402 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5989.940 |
+| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | qc | chem:10x_3p_v2 | 326 | 28,782 | 6 | 0.011 | 0.005 | 0.022 | 0.006 | 0.022 | 0.004 | 0.026 | 710.651 |
+| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | qc | chem:10x_3p_v3 | 1,216 | 135,451 | 21 | 0.009 | 0.005 | 0.016 | 0.005 | 0.016 | 0.005 | 0.016 | 1372.970 |
+| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | all | 2,444 | 259,454 | 46 | 0.009 | 0.007 | 0.013 | 0.007 | 0.013 | 0.007 | 0.013 | 4228.980 |
+| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | 10x | 1,935 | 175,399 | 25 | 0.011 | 0.007 | 0.016 | 0.007 | 0.016 | 0.007 | 0.017 | 2103.960 |
+| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | dropseq | 509 | 84,055 | 37 | 0.006 | 0.004 | 0.008 | 0.004 | 0.008 | 0.004 | 0.008 | 6904.870 |
+| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | chem:10x_3p_v2 | 372 | 32,575 | 6 | 0.011 | 0.005 | 0.023 | 0.006 | 0.023 | 0.004 | 0.024 | 683.106 |
+| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | chem:10x_3p_v3 | 1,563 | 142,824 | 21 | 0.011 | 0.006 | 0.018 | 0.007 | 0.018 | 0.006 | 0.018 | 1445.240 |
+| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | all | 2,347 | 247,635 | 46 | 0.009 | 0.007 | 0.013 | 0.007 | 0.013 | 0.007 | 0.013 | 3969.230 |
+| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | 10x | 1,856 | 164,233 | 25 | 0.011 | 0.007 | 0.017 | 0.007 | 0.017 | 0.007 | 0.017 | 1930.060 |
+| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | dropseq | 491 | 83,402 | 37 | 0.006 | 0.004 | 0.008 | 0.004 | 0.008 | 0.004 | 0.008 | 6783.490 |
+| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | chem:10x_3p_v2 | 358 | 28,782 | 6 | 0.012 | 0.006 | 0.023 | 0.007 | 0.023 | 0.005 | 0.026 | 828.460 |
+| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | chem:10x_3p_v3 | 1,498 | 135,451 | 21 | 0.011 | 0.006 | 0.018 | 0.007 | 0.018 | 0.006 | 0.019 | 1325.410 |
+| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | all | all | 1,977 | 259,454 | 46 | 0.008 | 0.005 | 0.011 | 0.005 | 0.011 | 0.005 | 0.011 | 3998.490 |
+| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | all | 10x | 1,574 | 175,399 | 25 | 0.009 | 0.005 | 0.014 | 0.006 | 0.014 | 0.005 | 0.014 | 2064.160 |
+| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | all | dropseq | 403 | 84,055 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5743.580 |
+| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | all | chem:10x_3p_v2 | 332 | 32,575 | 6 | 0.010 | 0.004 | 0.022 | 0.005 | 0.022 | 0.003 | 0.024 | 568.702 |
+| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | all | chem:10x_3p_v3 | 1,242 | 142,824 | 21 | 0.009 | 0.005 | 0.015 | 0.005 | 0.015 | 0.004 | 0.015 | 1421.770 |
+| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | qc | all | 1,965 | 247,635 | 46 | 0.008 | 0.005 | 0.011 | 0.006 | 0.011 | 0.005 | 0.011 | 3870.990 |
+| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | qc | 10x | 1,562 | 164,233 | 25 | 0.010 | 0.006 | 0.015 | 0.006 | 0.015 | 0.006 | 0.015 | 1952.080 |
+| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | qc | dropseq | 403 | 83,402 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5691.910 |
+| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | qc | chem:10x_3p_v2 | 328 | 28,782 | 6 | 0.011 | 0.005 | 0.022 | 0.006 | 0.022 | 0.004 | 0.026 | 695.602 |
+| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | qc | chem:10x_3p_v3 | 1,234 | 135,451 | 21 | 0.009 | 0.005 | 0.016 | 0.005 | 0.016 | 0.005 | 0.016 | 1346.850 |
+
+## A9. Provenance of this build
+
+- Built: 2026-11-13 13:38 UTC by `report/build_report.py`.
+- `REPORT.md` SHA-256: `be453ccccc02a096`.
+- Package commit: `50bb4d8 2026-11-13 13:32:21 +0000 sort-audit: first HTML and PDF report; F3 negative test landed` on branch `sort-audit-package` of FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot (the clone that carries this package). The report folder may be newer than that commit.
 - NEMO job IDs: section 7.3 of the report. Analysis folders on NEMO: `/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/<folder>/`.
 
 **Data files read by the figures and this appendix**
@@ -894,13 +1191,17 @@ Source: F6 `rbfox3_by_subtype.tsv` (README beside it). Unsorted nuclei only; fix
 | `data/f1/dropped_cells_profile.tsv` | 5,601 | `720d849cbd67dde4` | fasttrack/harvest/ (F1; NEMO results/sort_audit/fasttrack/harvest/) |
 | `data/f1/match_counts.tsv` | 1,776 | `406c20564fc58051` | fasttrack/harvest/ (F1; NEMO results/sort_audit/fasttrack/harvest/) |
 | `data/f1/vocab_to_class.tsv` | 897,466 | `380208bde0697ac2` | fasttrack/harvest/ (F1; NEMO results/sort_audit/fasttrack/harvest/) |
-| `data/f3/detection_labels.tsv` | 835,401 | `4a037c17a3f5027f` | fasttrack/negative/tidy/ (F3) |
-| `data/f3/floor.tsv` | 923,089 | `cc72d34c3a1707c5` | fasttrack/negative/tidy/ (F3) |
-| `data/f3/gse327289_composition.tsv` | 163,659 | `95bd386c2f9123ca` | fasttrack/negative/tidy/ (F3) |
-| `data/f3/neun_sorted_composition.tsv` | 1,467,780 | `9331db86a39ab252` | fasttrack/negative/tidy/ (F3) |
-| `data/f3/offtarget_share.tsv` | 123,563 | `57766d7e55f24dfd` | fasttrack/negative/tidy/ (F3) |
-| `data/f3/ratio_by_class.tsv` | 539,186 | `97db4736bd060ee6` | fasttrack/negative/tidy/ (F3) |
-| `data/f3/ratio_by_donor.tsv` | 131,636 | `a7fa7bf678bea8ce` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/README.md` | 3,402 | `ac66b15f82bbf525` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/REPORT.md` | 23,971 | `386a0149b5fd181e` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/consensus_a13.tsv` | 75,521 | `6e73b6bfed40885d` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/detection_labels.tsv` | 845,509 | `750371a0ba4a652b` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/floor.tsv` | 921,086 | `59f5b0e2d9af9f7f` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/gse327289_composition.tsv` | 171,496 | `e25cb9b603962a4d` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/neun_sorted_composition.tsv` | 1,542,384 | `aaf3930f798980fb` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/offtarget_share.tsv` | 123,530 | `9d8da07ae1ac8aeb` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/ratio_by_class.tsv` | 538,360 | `4e4d2d2eabc4490a` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/ratio_by_donor.tsv` | 131,630 | `2d539641d2f09331` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/what_moved_f1_to_a13.tsv` | 69,404 | `eae4d945fa428dff` | fasttrack/negative/tidy/ (F3) |
 | `data/f4/cell_accounting_vs_authors.tsv` | 31,180 | `92f538568ae8d49c` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
 | `data/f4/cell_mapping_summary.tsv` | 20,065 | `4495ab5aa98fdefe` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
 | `data/f4/contrasts_vs_authors.tsv` | 160,323 | `16137c60a47bfd94` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
@@ -936,6 +1237,7 @@ Source: F6 `rbfox3_by_subtype.tsv` (README beside it). Unsorted nuclei only; fix
 | `figures/fig2d_mapping_heatmap_GSE284141.png` | 345,255 | `af8b8d0fd471edc3` | `figures/scripts/fig2_mapping.py` |
 | `figures/fig2e_alluvial_GSE263468.png` | 744,749 | `3cc05b42a93ce58e` | `figures/scripts/fig2_mapping.py` |
 | `figures/fig3_jaccard_forest.png` | 447,458 | `c2a8694cb9264d32` | `figures/scripts/fig3_jaccard.py` |
+| `figures/fig4_negative_test.png` | 394,349 | `ca1701ea07267126` | `figures/scripts/fig4_negative.py` |
 | `figures/fig5_positive_test.png` | 402,564 | `709d6ca449140d36` | `figures/scripts/fig5_positive.py` |
 | `figures/fig6_rbfox3_vs_capture.png` | 125,006 | `ed377e8fd2eeba37` | `figures/scripts/fig6_marker.py` |
 

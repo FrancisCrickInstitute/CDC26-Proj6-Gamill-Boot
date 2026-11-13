@@ -146,3 +146,15 @@ One knock-on effect for you to confirm explain more
 ## 2026-11-13T13:31Z (message 3244)
 
 keep as is and make report asap, what is the percentage done?
+
+## 2026-11-13T13:36Z (message 3300)
+
+Start work on a slide of key findings/figures that I can send to the team now
+
+## 2026-11-13T13:38Z (message 3389)
+
+give me the pptx or pdf slide
+
+## 2026-11-13T13:39Z (message 3411)
+
+one slide only

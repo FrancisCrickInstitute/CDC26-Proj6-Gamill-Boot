@@ -1,6 +1,6 @@
 ## 1. Thresholds, fixed before the result they affect
 
-All values are in `config/f6_config.json`, written at about 12:20 UTC on 2026-11-13, before any pseudobulk or similarity had been computed on real data. Two rules were changed after the synthetic tests and before any real data were analysed; they are marked. None was changed after seeing a real result.
+All values are in `config/f6_config.json`, written at 11:57 UTC on 2026-11-13 (file birth time), before any pseudobulk or similarity had been computed on real data. Two rules were changed after the synthetic tests and before any real data were analysed; they are marked. None was changed after seeing a real result.
 
 | What | Value | Where it comes from |
 |---|---|---|

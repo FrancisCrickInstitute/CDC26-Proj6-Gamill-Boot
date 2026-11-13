@@ -76,13 +76,14 @@ def main():
     ap.add_argument("--threads", type=int, default=int(os.environ.get("NT", "4")))
     ap.add_argument("--n-hvg", type=int, default=3000)
     ap.add_argument("--n-pcs", type=int, default=30)
+    ap.add_argument("--hvg-flavor", default="seurat")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     import scanpy as sc
     import anndata as ad
     import harmonypy
 
-    params = dict(seed=SEED, n_hvg=a.n_hvg, n_pcs=a.n_pcs, hvg_flavor="seurat_v3", hvg_batch_key="donor",
+    params = dict(seed=SEED, n_hvg=a.n_hvg, n_pcs=a.n_pcs, hvg_flavor=a.hvg_flavor, hvg_batch_key="donor",
                   target_sum=1e4, scale_max_value=10, pca_solver="arpack", harmony_E1="donor", harmony_E3="unit",
                   harmony_args="defaults of harmonypy 2.1.0 run_harmony, random_state=20261113",
                   offtarget_rule="(max non-neuronal class mean CP10k + 0.01) >= 4 x (max neuronal class mean + 0.01); "

@@ -83,3 +83,9 @@ Why this test and not Milo's own. Milo fits an edgeR negative binomial GLM with 
 Seeds: 20261113 for sampling, PCA and Harmony; 20261114 to 20261118 for the shuffles.
 
 What F5 found (Chandelier 0.34, 95% 0.26 to 0.44; Sncg 0.68, Pax6 0.70, Vip 0.71, Sst 0.75; all others 0.91 to 1.13) is known in advance. Nothing here is chosen to reproduce it.
+
+## Amendment 1, 2026-11-13 about 13:33 UTC: variable-gene flavour (before any embedding existed)
+
+Rule 8 as written failed: in job 63973406 scanpy's `seurat_v3` loess fit stopped with "reciprocal condition number 1.86e-14" in one of the 21 per-donor fits, before any embedding or count by fraction had been made. The likely cause is many genes with a single count in a small donor, which gives identical mean-variance points. **Rule 8 is now** `scanpy.pp.highly_variable_genes(flavor="seurat", n_top_genes=3000, batch_key="donor")` on the log-normalised values of the analysis neurons, after rule 7, with no other change (the order of rule 9 becomes: normalise, log, select genes, scale, PCA). The `seurat` flavour is scanpy's dispersion-based method, with per-donor selection and ranking by the number of donors in which a gene is variable; it has no loess fit. Nothing was seen that could favour one result.
+
+Also recorded, not changed: the ribosomal pattern of rule 7(b) matches the ribosomal-protein pseudogenes as well (`RPL7P1` and the like), 1,110 symbols in all; the sex-linked rule matched 48 symbols (mostly `TTTY*`); the off-target rule 7(f) matched 3,286 genes (counts from the failed job's log, which stopped before any embedding).

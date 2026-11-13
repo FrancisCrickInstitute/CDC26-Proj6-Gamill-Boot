@@ -9,7 +9,7 @@ For Mrinal Joshi (Crick Data Challenge 2026, Project 6). Written by the report a
 | F1 harvest of every existing label | `fasttrack/harvest/` | Done | 2 |
 | F2 per-cell MapMyCells for GSE263468 | `fasttrack/mmc_gse263468/` | Done | 2, 3, 5 |
 | F4 cell-by-cell mapping, Jaccard, kappa, ARI, AMI | `fasttrack/concordance/` | Done on F1's provisional class tables; **rerun on A13's definitive tables in progress** | 3 |
-| F3 negative sort test | `fasttrack/negative/` | **Running** (tables partly written, report not yet) | 4 (pending) |
+| F3 negative sort test | `fasttrack/negative/` | Label results in (tidy tables on A13's class tables); **marker statuses and RBFOX3 cross-table still to come** | 4 (provisional) |
 | F5 positive sort test | `fasttrack/positive/` | Done | 5 |
 | F6 expression profiles and the RBFOX3 ranking | `fasttrack/profiles/` | RBFOX3 ranking done; **formal comparison and profiles running** | 5 |
 | F7 per-cell marker evidence | `fasttrack/evidence/` | Done | 4, 6 |
@@ -22,7 +22,7 @@ Every number below names the file it comes from. "Interval" means a 95% interval
 
 **The cell-by-cell mapping** (F4; *provisional*: computed with F1's class tables, rerun with A13's tables in progress). On the nuclei both sides place in one of twelve broad classes, the teams' curated labels agree with the authors' broad classes at a pooled Jaccard of 0.981 to 0.996 on the two cortical studies GSE263468 (46 donors) and GSE243292 (15 donors), each with a donor-jackknife interval no wider than 0.977 to 0.997. Across all six studies whose authors name classes the range is 0.844 to 0.999; the lowest values are fable5.1 on GSE303823 (0.844 [0.706, 0.989], which contains striatum) and fable5.1 and clawbio on GSE284141 (0.875 and 0.887). Our blind Pan-human Azimuth agrees nearly as well on the nuclei it places (GSE263468: 0.994 [0.993, 0.996]) but leaves 82,044 of GSE263468's 424,528 nuclei (19%) unplaced or outside the twelve classes, so on all deposited nuclei it reaches 0.799 [0.776, 0.823]. Per-cell MapMyCells labels agree less (GSE263468: 0.941 [0.926, 0.957]); in GSE263468 they reach 0.989 on 10x nuclei and 0.849 on Drop-seq nuclei. Four places disagree for reasons that are mostly vocabulary or tissue, not labelling error: GSE303823's striatal medium spiny neurons, GSE327289's perivascular macrophages (most likely to change with A13's tables), GSE263468's very small vascular classes, and GSE284141's fibroblasts.
 
-**The negative sort test** (does the NeuN-sorted fraction contain non-neurons?). **Pending: F3.** Known before F3, and not its result: the authors' own labels put 2,220 of 259,454 NeuN-sorted nuclei (0.86%) outside neurons (R1, quoted in F3's `THRESHOLDS.md`).
+**The negative sort test** (does GSE263468's NeuN-sorted fraction contain non-neurons?; F3, *provisional*: marker statuses still to come). Yes, a little. By each of the three teams' curated labellings, **0.70% to 0.82% of the 259,454 deposited NeuN-sorted nuclei are not neurons** (1,822 to 2,140 nuclei; Korn-Graubard 95% intervals over 46 donors from 0.47% to 1.16%), mostly astrocytes (0.33% to 0.37%) and oligodendrocytes (0.25% to 0.31%). All three teams agree on the class of 1,784 nuclei (0.69%, 0.46% to 1.00%, in 42 of 46 donors). Counting the sorted nuclei the teams' QC removed, labelled by our F2 MapMyCells, the share is 0.91% to 0.94%. The authors' own labels say 0.86%. Within donor, the sort cut the non-neuronal share to 0.016 to 0.018 of the unsorted share (about 60-fold depletion; upper 95% limit at most 0.024; 41 donors), passing the tenfold control. One donor (D91) is the weak sort: about 8% to 9% of its sorted nuclei are not neurons by every team labelling. The per-cell labels find more (1.46% to 1.68%), most of it in Drop-seq libraries at or below their own false-positive floor.
 
 **The positive sort test** (did the sort capture every kind of neuron evenly?; F5, GSE263468, NeuN-sorted against unsorted nuclei of the same 21 donors, 26 donor-region units, 10x).
 
@@ -32,7 +32,7 @@ Every number below names the file it comes from. "Interval" means a 95% interval
 - Comparing the sorted fraction with three unsorted studies instead of its own unsorted fraction finds chandelier cells too, but also flags four other subclasses whose deviation is a study effect, not a sort effect (1 true, 4 false calls).
 - Chandelier cells have by far the lowest RBFOX3 (the NeuN transcript) of 18 neuronal subclasses in unsorted nuclei (F6: −2.45 log2 against the neuronal mean). The formal comparison is pending.
 
-**Not yet settled.** (1) Whether the chandelier loss is a loss *caused by the sort*: the spec allows that wording only when the label-free neighbourhood check agrees (**pending: F8**). (2) The negative test (**pending: F3**). (3) The expression-profile comparison and the formal RBFOX3 test (**pending: F6**). (4) Section 3's numbers on A13's definitive class tables (**pending: F4 rerun**). (5) The capture shortfall in high-pathology donors is a direction (chandelier about 0.24 there), not a finding: no difference between pathology groups survives correction.
+**Not yet settled.** (1) Whether the chandelier loss is a loss *caused by the sort*: the spec allows that wording only when the label-free neighbourhood check agrees (**pending: F8**). (2) Whether the negative test's off-target nuclei carry their class's marker genes, and how they relate to RBFOX3 (**pending: F3's per-cell statuses and RBFOX3 cross-table**). (3) The expression-profile comparison and the formal RBFOX3 test (**pending: F6**). (4) Section 3's numbers on A13's definitive class tables (**pending: F4 rerun**). (5) The capture shortfall in high-pathology donors is a direction (chandelier about 0.24 there), not a finding: no difference between pathology groups survives correction.
 
 ## 2. Data and labels
 
@@ -244,13 +244,114 @@ Sensitivity analysis fixed in advance (`sensitivity_azimuth_unplaced_kept_summar
 
 ## 4. The negative sort test
 
-> **Pending: F3, the negative sort test.** F3 has written part of its tables (`fasttrack/negative/tidy/`) and is running its per-cell status job; its report is not yet written. This section will give: the composition of GSE263468's NeuN-sorted fraction by each labelling (teams first, then ours); the off-target share with its Korn-Graubard and Wilson intervals over donors; the within-donor sorted-to-unsorted ratio; the per-cell statuses from F7's marker evidence (confirmed, hybrid, unsupported, unresolved), cross-tabulated against RBFOX3 detection; and GSE327289 in its limited form (a check of the authors' own selection, with microglia counted both ways).
+> **Provisional, F3 finishing.** F3 (`fasttrack/negative/REPORT.md`; rules fixed in advance in `THRESHOLDS.md`) has delivered its label results. Its tidy tables (`fasttrack/negative/tidy/`, written 13:28 UTC) already use A13's class tables with Mrinal's three decisions; its `REPORT.md` text was written on F1's provisional classes, and where the two differ this section quotes the tables. Still to come from F3: the per-cell marker statuses (spec 6.4: does each off-target nucleus carry its class's marker genes, or a neuron's too?) and a cross-table of those statuses against RBFOX3 detection. Numbers below are from `tidy/offtarget_share.tsv`, `tidy/neun_sorted_composition.tsv`, `tidy/ratio_by_donor.tsv` and `tidy/gse327289_composition.tsv` unless stated.
 
-What is known before F3, and is not its result:
+**Question.** Does GSE263468's NeuN-sorted fraction contain nuclei that are not neurons, how many, and how sure can we be? Off-target means any of the ten non-neuronal broad classes. Nuclei a labelling leaves outside the twelve classes, Azimuth's unplaced nuclei, and nuclei absent from a team's object are counted separately and are neither on- nor off-target; under Mrinal's decision, neurons with no transmitter label count as on-target for the NeuN gate. Denominator: every deposited nucleus (259,454, 46 donors). Intervals: Korn-Graubard on the design-adjusted effective sample size over donors (primary), Wilson on the same; the ratio's interval is a t interval over the 41 donors with both fractions.
 
-- The authors' labels put 2,220 of 259,454 NeuN-sorted nuclei (0.86%) outside neurons (R1, quoted in F3 `THRESHOLDS.md`).
-- In F5's 10x paired units (custom team's MapMyCells, nuclei with at least 300 genes), the sorted fraction holds 0.50% oligodendrocytes, 0.11% precursors, 0.13% microglia and 0.57% astrocytes, against 27.9%, 3.9%, 3.5% and 9.2% unsorted (F5 `positive_control.tsv`). These are descriptions within F5's denominator, without F3's intervals or marker checks.
-- F7's marker panels for GSE263468 lost AQP4, PLP1, PDGFRA, CLDN5, ACTA2 and five others to the pruning rule, so its precursor, endothelial and mural marker fractions rest on 3, 5 and 6 genes (F7 `README.md`).
+![Figure 4](figures/fig4_negative_test.png)
+
+*Figure 4. The negative sort test, GSE263468's NeuN-sorted fraction. (a) The share of the 259,454 sorted nuclei each labelling places in each non-neuronal class, stacked; beside each bar, the total and the nuclei the labelling does not place (removed by that team's QC, outside the twelve classes, or unplaced by Azimuth). (b) The off-target share (all ten non-neuronal classes together) with its 95% Korn-Graubard interval over donors (thick) and the Wilson interval on the same effective sample size (thin), for all chemistries (black), 10x (blue) and Drop-seq (orange); the "+ F2" rows fill the nuclei each team's QC removed with our F2 MapMyCells labels; dotted line: the authors' own share. (c) Within-donor ratio of the sorted to the unsorted off-target share, one grey point per donor (41 donors with both fractions; donor D91 circled red), with the geometric mean and its 95% t interval (black, value at right); dashed line: the tenfold positive-control line. Labellings: teams first (they could see the sort column), then ours (no metadata), then the authors as comparator. Sources: F3 tidy/offtarget_share.tsv, tidy/neun_sorted_composition.tsv, tidy/ratio_by_donor.tsv (A13 class tables).*
+
+### 4.1 Headline: how much of the sorted fraction is not neurons
+
+| Labelling | Off-target nuclei | Off-target % (Korn-Graubard 95%) [Wilson] | Donors above 1% / above 5% | Sorted-to-unsorted ratio within donor (95% t; 41 donors) | Tenfold control |
+|---|---:|---|---|---|---|
+| **Custom team, curated** | 2,140 | **0.82** (0.57 to 1.16) [0.59 to 1.16] | 8 / 1 of 46 | **0.018** (0.014 to 0.024) | passes |
+| **fable5.1, curated** | 1,822 | **0.70** (0.47 to 1.01) [0.49 to 1.01] | 5 / 1 of 46 | **0.016** (0.012 to 0.020) | passes |
+| **clawbio, curated** | 1,844 | **0.71** (0.47 to 1.03) [0.49 to 1.03] | 5 / 1 of 46 | **0.016** (0.013 to 0.021) | passes |
+| All three curated teams agree on the class | 1,784 | 0.69 (0.46 to 1.00) [0.47 to 1.00]; 42 of 46 donors | | | |
+| Custom curated + F2 for its QC-removed nuclei | 2,360 | 0.91 (0.64 to 1.25) [0.66 to 1.25] | 10 / 1 of 46 | 0.021 (0.016 to 0.027) | passes |
+| fable5.1 + F2 for its QC-removed nuclei | 2,420 | 0.93 (0.66 to 1.27) [0.68 to 1.27] | 9 / 1 of 46 | 0.022 (0.017 to 0.027) | passes |
+| clawbio + F2 for its QC-removed nuclei | 2,444 | 0.94 (0.67 to 1.28) [0.69 to 1.28] | 9 / 1 of 46 | 0.023 (0.018 to 0.028) | passes |
+| Custom team, MapMyCells per cell | 3,788 | 1.46 (1.13 to 1.85) [1.15 to 1.85] | 32 / 1 of 46 | 0.055 (0.042 to 0.071) | passes |
+| Ours: Azimuth (confidence ≥ 0.5) | 1,071 | 0.41 (0.27 to 0.61) [0.28 to 0.61] | 2 / 0 of 46 | 0.021 (0.016 to 0.027) | passes |
+| Ours: MapMyCells (F2) | 4,369 | 1.68 (1.33 to 2.10) [1.35 to 2.10] | 34 / 1 of 46 | 0.062 (0.048 to 0.081) | passes |
+| Both of our blind labellings agree on the class | 1,058 | 0.41 (0.26 to 0.61) [0.27 to 0.61]; 39 of 46 donors | | | |
+| Authors (comparator) | 2,220 | 0.86 (0.59 to 1.20) [0.61 to 1.20] | 8 / 1 of 46 | 0.019 (0.014 to 0.024) | passes |
+
+Agreement rows: F3 `results/a13/labels/consensus.tsv` (sets `curated_all3` and `blind_az_and_f2_mmc`; copied to `report/data/f3/consensus_a13.tsv`). The teams' QC removed 20,552 (custom, 7.9%), 25,754 (fable5.1, 9.9%) and 23,298 (clawbio, 9.0%) of the sorted nuclei; Azimuth left 46,192 (17.8%) unplaced.
+
+What the numbers mean:
+
+- **The off-target share** is the fraction of every nucleus deposited as NeuN-sorted that a labelling puts in a non-neuronal class. Its interval is about the protocol: what another donor's sort would show.
+- **The ratio** is the sort's depletion within each donor (sorted share divided by the same donor's unsorted share, geometric mean over donors). A labelling's own sensitivity cancels in it, so it is the most robust number here: 0.016 to 0.018 by the curated labels means the sort kept about 1 in 60 non-neuronal nuclei, relative to neurons.
+- **The teams' curated labels and the authors agree closely** (0.70% to 0.86%), and on about 98% of each other's off-target nuclei (F3 `REPORT.md` section 2). They are cluster-smoothed and made with the sort column visible, so this is consistency, not independent confirmation.
+- **The per-cell labels find about twice as much** (1.46% custom MapMyCells, 1.68% F2), but their excess sits within their own false-positive floor: they call 1.3% of the authors' unsorted *neurons* astrocytes and 0.8% to 1.1% oligodendrocytes in the worst 5% of donors, mostly in Drop-seq (F3 `REPORT.md` section 4; `tidy/floor.tsv`). Their vascular and lymphoid calls in the sorted fraction have a within-donor ratio of 0.6 to 0.8, which is what a classifier's false-positive rate looks like, not contamination (F3 section 1.2). Of the curated off-target nuclei, 95% to 96% are called the same class by the per-cell MapMyCells labels (F3 section 2).
+- **Our Azimuth undercounts glia in this dataset**: it calls only 15.3% of the unsorted nuclei non-neuronal where the other labellings say 35% to 37% (`unsorted_estimate`), because of GSE263468's gene gaps (F3 section 4). Its 0.41% is a lower bound; its ratio (0.021) is unaffected. The 1,058 nuclei on which both blind labellings agree (649 astrocytes, 248 oligodendrocytes, 107 microglia, 14 precursors, 15 vascular; `consensus_a13.tsv`) are the strongest candidates for real contamination that no sort-aware step touched; Azimuth limits them, so this is a floor.
+
+### 4.2 Which classes
+
+NeuN-sorted fraction, all chemistries; nuclei: % of 259,454, with the Korn-Graubard 95% interval for the curated labellings (`tidy/neun_sorted_composition.tsv`).
+
+| Class | Custom curated | fable5.1 | clawbio | Custom MapMyCells | Azimuth | F2 MapMyCells | Authors |
+|---|---|---|---|---|---|---|---|
+| Astrocyte | 960: 0.370 (0.249 to 0.529) | 865: 0.333 (0.216 to 0.491) | 870: 0.335 (0.217 to 0.495) | 1,392: 0.537 | 659: 0.254 | 1,521: 0.586 | 971: 0.374 |
+| Oligodendrocyte | 813: 0.313 (0.172 to 0.525) | 658: 0.254 (0.130 to 0.446)‡ | 664: 0.256 (0.131 to 0.450)‡ | 1,055: 0.407 | 249: 0.096‡ | 1,077: 0.415 | 853: 0.329 |
+| Oligodendrocyte precursor | 150: 0.058 (0.046 to 0.071) | 123: 0.047 (0.037 to 0.060) | 138: 0.053 (0.042 to 0.066) | 603: 0.232 | 16: 0.006‡ | 845: 0.326 | 150: 0.058 |
+| Microglia | 193: 0.074 (0.041 to 0.124) | 148: 0.057 (0.032 to 0.095) | 156: 0.060 (0.034 to 0.098) | 187: 0.072 | 118: 0.045 | 232: 0.089 | 222: 0.086 |
+| Other myeloid | 0 | 7: 0.003‡ | 0 | 33: 0.013 | 7: 0.003‡ | 69: 0.027 | 0 |
+| Lymphoid | 0 | 0 | 0 | 46: 0.018 | 4: 0.002 | 23: 0.009 | 0 |
+| Endothelial | 12: 0.005 | 12: 0.005 | 10: 0.004 | 139: 0.054 | 10: 0.004‡ | 171: 0.066 | 7: 0.003‡ |
+| Mural | 12: 0.005 | 7: 0.003 | 2: 0.001‡ | 210: 0.081 | 6: 0.002‡ | 311: 0.120 | 17: 0.007 |
+| Fibroblast | 0 | 0 | 4: 0.002 | 123: 0.047 | 2: 0.001‡ | 120: 0.046 | 0 |
+| Ependymal | 0 | 2: 0.001‡ | 0 | 0 | 0 (no such label) | 0 | 0 |
+| *Not counted:* neuron, no transmitter (on-target) | 30: 0.012 | 101: 0.039 | 0 | 0 | 2,843: 1.096 | 0 | 0 |
+| *Not counted:* outside the twelve classes | 6,602: 2.545 | 6,149: 2.370 | 0 | 0 | 120: 0.046 | 0 | 0 |
+| *Not counted:* Azimuth unplaced | | | | | 46,192: 17.803 | | |
+
+‡ The top donor holds more than a quarter of these nuclei, so the interval may under-cover (F3's flag, fixed before results). A class with zero nuclei has a donor-level upper bound of 6.3% of sorts (1 − 0.05^(1/46)). The custom team's and fable5.1's "outside the twelve classes" nuclei are their generic or unresolved neuron and QC labels.
+
+By detection rules 1, 2 and 4 of spec 6.7 (above the labelling's own false-positive floor, at least 30 nuclei, another labelling agrees), astrocytes are detected at protocol level by every curated labelling, and in both chemistries; oligodendrocytes, precursors and microglia clear the rules in the 10x libraries (F3 `REPORT.md` section 1, `tidy/detection_labels.tsv`). Rule 3 (marker evidence) waits for the status run.
+
+### 4.3 By chemistry
+
+| Labelling | Off-target %, 10x (25 donors, 175,399 nuclei) | Off-target %, Drop-seq (37 donors, 84,055 nuclei) | Ratio, 10x | Ratio, Drop-seq | Unsorted non-neuronal share, 10x / Drop-seq (%) |
+|---|---|---|---|---|---|
+| Custom curated | 0.98 (0.59 to 1.52) | 0.51 (0.35 to 0.71) | 0.020 (0.014 to 0.028), passes | 0.017 (0.013 to 0.023), passes | 40.8 / 23.4 |
+| fable5.1 curated | 0.82 (0.48 to 1.31) | 0.45 (0.29 to 0.66) | 0.018 (0.013 to 0.024), passes | 0.015 (0.011 to 0.021), passes | 40.2 / 22.9 |
+| clawbio curated | 0.83 (0.49 to 1.33) | 0.46 (0.29 to 0.68) | 0.017 (0.013 to 0.024), passes | 0.016 (0.012 to 0.022), passes | 40.9 / 22.8 |
+| Custom MapMyCells | 1.09 (0.70 to 1.63) | 2.23 (1.96 to 2.52) | 0.025 (0.018 to 0.033), passes | 0.099 (0.080 to 0.124), passes on the point estimate only | 40.9 / 24.0 |
+| Ours: Azimuth | 0.52 (0.30 to 0.83) | 0.19 (0.14 to 0.26) | 0.024 (0.016 to 0.035), passes | 0.022 (0.015 to 0.031), passes | 18.1 / 8.6 |
+| Ours: F2 MapMyCells | 1.20 (0.79 to 1.73) | 2.70 (2.37 to 3.06) | 0.028 (0.021 to 0.037), passes | 0.116 (0.095 to 0.143), **fails** | 41.8 / 24.7 |
+| Authors | 1.03 (0.63 to 1.58) | 0.50 (0.34 to 0.71) | 0.021 (0.015 to 0.030), passes | 0.017 (0.012 to 0.023), passes | 41.6 / 23.7 |
+
+The curated labels find about twice the off-target share in 10x as in Drop-seq libraries, but the unsorted Drop-seq libraries are also less glial (about 23% against 41%), so the depletion ratio is the same in both chemistries. The per-cell MapMyCells labels go the other way: at about 300 genes per nucleus their Drop-seq off-target calls are mostly their own false positives, and F2's Drop-seq ratio fails the tenfold line. **The 10x stratum is the one to quote for per-cell labels.**
+
+### 4.4 Donors, and the nuclei the teams' QC removed
+
+- **The contamination is spread over donors.** The top donor holds 15% to 17% of each curated labelling's off-target nuclei, so no pooled interval is suppressed. Per-donor shares by the curated labels: median 0.41% to 0.51%; 5 to 8 of 46 donors above 1%; 1 above 5% (F3 section 1.3).
+- **Donor D91 is the weak sort.** Of its 3,681 sorted nuclei, 299 to 317 (8.1% to 8.6%) are non-neuronal by the curated labels and 326 (8.9%) by the authors', against 59% to 64% of its 2,511 unsorted nuclei: a ratio of 0.13 to 0.14, about sevenfold depletion against about sixtyfold overall (`tidy/ratio_by_donor.tsv`). One donor; every labelling agrees.
+- **QC removal** (F3 section 1.4, F1-class run): the custom team's QC (mostly a mitochondrial cap) did not remove non-neuronal nuclei preferentially (off-target among its removed sorted nuclei by F2: 1.07%, against 1.74% among those kept); fable5.1's and clawbio's QC (outliers and doublets) removed them about 1.5 times as often as neurons (2.32% and 2.58% against 1.61% and 1.60%). That is why filling the removed nuclei with F2's labels raises fable5.1 and clawbio more (0.70% → 0.93%, 0.71% → 0.94%) than custom (0.82% → 0.91%). The deposit itself is after the authors' QC (three doublet clusters, low-gene and high-mitochondrial nuclei removed), so every number here is a lower bound on what the sort let through.
+- **Doublets?** The off-target nuclei of the sorted fraction look like ordinary nuclei of their class: relative to the neurons of the same library they carry 2- to 5-fold fewer counts, like the same class in the unsorted fraction, whereas a neuron-glia doublet would carry more (F3 section 4). The marker statuses will test this.
+
+### 4.5 Per-cell marker statuses
+
+> **Pending: F3's status run** (spec 6.4, F7's marker evidence): each off-target nucleus classed as confirmed (its class's markers in range, neuronal markers not above range), hybrid (both), unsupported, or unresolved, with lower and upper bounds on purity, and a cross-table of these statuses against RBFOX3 detection. In GSE263468 the precursor marker panel rests on three genes (VCAN, PCDH15, LHFPL3; PDGFRA pruned), two of them detected in 14% to 22% of all nuclei, so marker confirmation of precursor calls will be weak (F3 section 4).
+
+### 4.6 GSE327289: the authors' selection, not the sort
+
+GSE327289's deposit is the authors' computational selection of vascular and immune nuclei from a NeuN−/OLIG2− sort, so the test asks whether the teams find nuclei outside that selection; it says nothing about the sort. There is no unsorted fraction, so no false-positive floor and no ratio. Teams' labels only (no new cell typing, by decision); 37,265 nuclei, 71 donors (clawbio: 23 donors, AD and control only). The authors' perivascular macrophages are on-target and microglia are not, but SEA-AD-based labels cannot fully separate the two, so microglia are reported both ways, fixed in advance (F3 `THRESHOLDS.md` section 1).
+
+| Labelling | Outside the selection, microglia counted on-target, % of 37,265 (Korn-Graubard 95%) | Astrocytes (donors) | Oligodendrocytes | Microglia counted off-target, % |
+|---|---|---|---|---|
+| Custom curated | **1.72** (1.41 to 2.08) | 555 (67 of 71) | 45 | 21.9 |
+| Custom MapMyCells | **2.35** (1.53 to 3.44) | 764 (59 of 71) | 69 | 6.2 |
+| fable5.1 curated | **3.98** (2.97 to 5.21) | 1,251 (69 of 71) | 222 | 14.0 |
+| clawbio curated | **2.75** (1.74 to 4.13) | 855 (23 of 23) | 121 | 3.6 |
+
+Source: `tidy/gse327289_composition.tsv` (categories `off_target_secondary`, `astrocyte`, `oligodendrocyte`, `off_target`; A13 class tables). Under A13's tables, SEA-AD's `Micro-PVM_1` counts as other myeloid, which lowers the custom MapMyCells "microglia off-target" share from F3's F1-class 21.7% to 6.2%; the microglia-on-target column does not depend on that choice.
+
+- All four team labellings find **astrocytes** that the authors kept in their vascular selection: 1.5% to 3.4% of the deposit, in most donors. Neurons and oligodendrocytes, which the sort itself was meant to remove, are 0.02% to 0.13% and 0.1% to 0.6% (F3 section 5).
+- **The teams disagree on which nuclei these are**: the custom and fable5.1 curated labels find them among the authors' "Fibroblasts", clawbio and the custom MapMyCells mostly among the authors' 2,515 "Unknown" nuclei; pairwise overlap of one team's astrocytes with another's is 6% to 60% (F3 section 5). So the selection holds a few percent of nuclei outside its stated target, astrocytes above all, but the number (1.7% to 4.0%) and the nuclei behind it depend on the team.
+
+### 4.7 Caveats specific to the negative test
+
+- **Teams' labels are not blind and are smoothed**; scattered off-target nuclei inside neuronal clusters vanish under cluster-majority labels, and small mixed clusters are relabelled wholesale.
+- **Per-cell labels have a false-positive floor** that curated labels hide (4.1); quote them from 10x.
+- **Retinal-neuron labels count as on-target.** By Mrinal's decision the parent label decides, so an Azimuth path such as `Neuron|Neuron of retina|Amacrine cell` counts as a neuron under the NeuN gate. This touches only Azimuth: at most 522 of the 259,454 sorted nuclei (0.20%) and 661 of the 165,074 unsorted nuclei carry such a label, 907 of the 1,183 in Drop-seq libraries (`code/nemo/azimuth_panhuman/combined/label_mix_by_design_group_all_studies.csv`, final-level retinal neuron labels).
+- **Interval coverage** (F3's simulation, job 63971681): the Korn-Graubard interval as the brief defines it covers 0.91 to 0.94 with evenly spread contamination over 30 to 46 unequal donors, 0.86 to 0.93 when dispersed, and 0.83 to 0.86 when one donor carries half; the bias-reduced version printed in F3's tables (`kg_bm_*`) covers 0.97, 0.93 to 0.98 and 0.88 to 0.90, about a quarter wider. Neither protects against one donor carrying most of the contamination.
+- **The teams' per-cell CellTypist labels fail the positive control** (ratio 0.12 to 0.25) and are reported in F3's tables but not used as a measure.
+- **Left out by F3**: rule 3's clustering and differential expression, the detection limit by spike-in resampling and the synthetic-doublet and ambient artefacts of spec 6.6, and any description of the unresolved nuclei.
 
 ## 5. The positive sort test
 

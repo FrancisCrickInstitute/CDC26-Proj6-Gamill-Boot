@@ -75,3 +75,12 @@ Times are UTC.
        code/decisions/ (sha256 recorded in the run folder).
 13:23  Job 63973402: code/scripts/submit.sh real2 16 96G 01:00:00 -- code/scripts/10_concordance.sh r2_a13 16 a13 r1
        (mapping with A13 -> trajectories -> statistics -> sensitivity -> tidy -> diff against r1 -> report tables).
+13:30  Job 63973402 COMPLETED 3 min 19 s (2.9 GB). Every label value found in A13's tables; authors' classes equal F1's
+       (0 cells). Cells whose analysis class changed: custom MapMyCells 6,702; Azimuth 2,011 (plus 1,909 that only
+       switched outside <-> unplaced); F2 212; custom curated 154; fable5.1 0; clawbio 0 (no A13 table).
+       diff: 14 verdicts changed (3 at whole-study both-labelled level, all GSE327289 other myeloid).
+13:31  Tables copied to the Mac top level as they landed: tidy tables, diff_vs_f1_provisional.tsv,
+       diff_summary_vs_f1_provisional.tsv, class_changes.tsv, cell_mapping_README.md; run tables to results/real_r2_a13/.
+13:33  Job 63973452 (20_microglia_readings.sh r2_a13; 2 CPUs, 16 GB): microglia per GSE263468 fraction under the
+       subclass-only, F1 and A13 readings, for F5's positive control -> microglia_readings.tsv. 12 s.
+13:36  REPORT.md rewritten for the A13 run, with section 0 "What moved"; copied here.
