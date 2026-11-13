@@ -28,7 +28,12 @@ VARIANT_FIELDS = {
     "graders",
     "max_turns",
     "timeout",
+    "idle_timeout",
 }
+# Long enough for a full analysis; a hung agent is caught sooner by the idle limit.
+DEFAULT_TIMEOUT_S = 12 * 60 * 60
+# A live agent writes to its log at least once per Bash call, and Bash calls stop at 10 minutes.
+DEFAULT_IDLE_TIMEOUT_S = 30 * 60
 # Ids become directory names under the job directory.
 SLUG = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9._-]*")
 # A leading '-' would reach rsync as an option.
@@ -103,13 +108,19 @@ def _is_number(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
-def _limits(fields: dict, where: str) -> tuple[int | None, float | None]:
-    max_turns, timeout = fields.get("max_turns"), fields.get("timeout")
+def _seconds(fields: dict, key: str, default: float, where: str) -> float:
+    value = fields.get(key, default)
+    if not (_is_number(value) and 0 < value < float("inf")):
+        raise HarnessError(f"{where}: {key} must be a positive number of seconds")
+    return value
+
+
+def _limits(fields: dict, where: str) -> tuple[int | None, float, float]:
+    max_turns = fields.get("max_turns")
     if max_turns is not None and not (isinstance(max_turns, int) and not isinstance(max_turns, bool) and max_turns > 0):
         raise HarnessError(f"{where}: max_turns must be a positive integer")
-    if timeout is not None and not (_is_number(timeout) and 0 < timeout < float("inf")):
-        raise HarnessError(f"{where}: timeout must be a positive number of seconds")
-    return max_turns, timeout
+    timeout = _seconds(fields, "timeout", DEFAULT_TIMEOUT_S, where)
+    return max_turns, timeout, _seconds(fields, "idle_timeout", DEFAULT_IDLE_TIMEOUT_S, where)
 
 
 def _variant(raw: dict, baseline: dict, case_dir: Path, suite_dir: Path) -> Variant:
@@ -119,7 +130,7 @@ def _variant(raw: dict, baseline: dict, case_dir: Path, suite_dir: Path) -> Vari
     repeats = fields.get("repeats", 1)
     if not isinstance(repeats, int) or repeats < 1:
         raise HarnessError(f"{case_dir.name}/{raw['id']}: repeats must be a positive integer")
-    max_turns, timeout = _limits(fields, f"{case_dir.name}/{raw['id']}")
+    max_turns, timeout, idle_timeout = _limits(fields, f"{case_dir.name}/{raw['id']}")
     return Variant(
         id=raw["id"],
         source=_source(fields.get("source"), case_dir, raw["id"]),
@@ -133,6 +144,7 @@ def _variant(raw: dict, baseline: dict, case_dir: Path, suite_dir: Path) -> Vari
         analysis_dir=fields.get("analysis_dir"),
         max_turns=max_turns,
         timeout=timeout,
+        idle_timeout=idle_timeout,
     )
 
 
@@ -221,6 +233,17 @@ def _check_remotes(cases: tuple[Case, ...], allowed: tuple[str, ...], suite_file
             _check_analysis_dir(variant, where, allowed, suite_file)
 
 
+def _hidden_paths(config: dict, suite_dir: Path) -> tuple[Path, ...]:
+    raw = config.get("hidden_paths", [])
+    if not isinstance(raw, list) or not all(isinstance(p, str) and p for p in raw):
+        raise HarnessError(f"{suite_dir / 'suite.json'}: hidden_paths must be a list of paths relative to the suite")
+    paths = [(suite_dir / p).resolve() for p in raw]
+    missing = [str(p) for p in paths if not p.exists()]
+    if missing:
+        raise HarnessError(f"{suite_dir / 'suite.json'}: hidden path {missing[0]} does not exist")
+    return tuple(dict.fromkeys([suite_dir, *paths]))
+
+
 def load_suite(suite_dir: Path) -> Suite:
     suite_dir = suite_dir.resolve()
     config = _read_json(suite_dir / "suite.json")
@@ -243,4 +266,5 @@ def load_suite(suite_dir: Path) -> Suite:
         cases=cases,
         nemo_helper=_nemo_helper(config, suite_dir),
         nemo_host=nemo_host,
+        hidden_paths=_hidden_paths(config, suite_dir),
     )

@@ -67,6 +67,13 @@ def run(suite: Path, out: Path) -> int:
     return main(["run", str(suite), "--out", str(out), "--job-id", JOB])
 
 
+def run_only(suite: Path, out: Path, *selected: str) -> int:
+    argv = ["run", str(suite), "--out", str(out), "--job-id", JOB]
+    for selection in selected:
+        argv += ["--only", selection]
+    return main(argv)
+
+
 def trial_dir(out: Path, case_id: str, variant_id: str, repeat: int) -> Path:
     return out / JOB / case_id / variant_id / f"{repeat:02d}"
 

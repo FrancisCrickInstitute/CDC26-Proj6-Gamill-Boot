@@ -24,6 +24,12 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("suite", type=Path)
     run.add_argument("--out", type=Path, help="results directory (default: <suite>/results)")
     run.add_argument("--job-id", help="name of the job directory (default: a timestamp)")
+    run.add_argument(
+        "--only",
+        action="append",
+        metavar="CASE[/VARIANT]",
+        help="run only this case, or one variant of it; repeatable (default: every trial)",
+    )
     score = commands.add_parser("score", help="re-grade a finished trial")
     score.add_argument("trial", type=Path)
     fetch = commands.add_parser(
@@ -34,7 +40,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         if args.command == "run":
-            ok = run_suite(args.suite, args.out, args.job_id)
+            ok = run_suite(args.suite, args.out, args.job_id, args.only)
         elif args.command == "score":
             ok = score_trial(args.trial)
         else:

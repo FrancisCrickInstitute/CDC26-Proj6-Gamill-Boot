@@ -19,6 +19,7 @@ from tests.suite_fixtures import (
     prompt_entry,
     read_json,
     run,
+    run_only,
     seen_by_grader,
     tool_result_entry,
     tool_use_entry,
@@ -51,19 +52,29 @@ call = {
     "stdin": stdin,
     "cwd": os.getcwd(),
     "settings_existed": bool(settings) and Path(settings).is_file(),
+    "watched": {path: Path(path).exists() for path in config.get("watch", [])},
 }
 with open(config["events"], "a") as handle:
     handle.write(json.dumps(call) + "\\n")
 Path("answer.txt").write_text("42\\n")
-if config["mode"] != "no_log":
+mode = config["mode"]
+if mode not in ("no_log", "silent"):
     session = argv[argv.index("--session-id") + 1]
     # No fallback to ~/.claude: a harness that drops CLAUDE_CONFIG_DIR must not write into the real one.
     log = Path(os.environ["CLAUDE_CONFIG_DIR"]) / "projects" / "-stub-project" / f"{session}.jsonl"
     log.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(config["session"], log)
-if config["mode"] == "sleep":
-    time.sleep(30)
-sys.exit(3 if config["mode"] == "fail" else 0)
+if mode in ("sleep", "silent"):
+    time.sleep(config.get("seconds", 30))
+if mode == "append":
+    # A repeated entry keeps its uuid, so the transcript read from the log is unchanged.
+    line = Path(config["session"]).read_text().splitlines()[0]
+    end = time.monotonic() + config.get("seconds", 2.5)
+    while time.monotonic() < end:
+        time.sleep(0.2)
+        with log.open("a") as handle:
+            handle.write(line + "\\n")
+sys.exit(3 if mode == "fail" else 0)
 """
 
 HELPER_STUB = """\
@@ -99,6 +110,7 @@ class Stubs:
     register: Path
     config_dir: Path
     session: Path
+    workspace: Path
     monkeypatch: pytest.MonkeyPatch
 
     def events(self) -> list[dict]:
@@ -141,11 +153,13 @@ def stubs(tmp_path, monkeypatch) -> Stubs:
     )
     config_dir = tmp_path / "claude_config"
     config_dir.mkdir()
+    workspace = tmp_path.resolve() / "workspace"
+    monkeypatch.setenv("CDC_EVAL_WORKSPACE", str(workspace))
     monkeypatch.setenv("CDC_EVAL_CLAUDE", str(claude))
     monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(config_dir))
     monkeypatch.delenv("NEMO_SSH_HELPER", raising=False)
     monkeypatch.delenv("CLAUDE_CODE_SESSION_ID", raising=False)
-    return Stubs(events, claude, helper, register, config_dir, session, monkeypatch)
+    return Stubs(events, claude, helper, register, config_dir, session, workspace, monkeypatch)
 
 
 def agent(**fields) -> dict:
@@ -165,12 +179,17 @@ def flag(argv: list[str], name: str) -> str:
     return argv[argv.index(name) + 1]
 
 
+def workspace_of(stubs: Stubs, trial: Path) -> Path:
+    """`<workspace>/<job>/<case>/<variant>/<NN>` for the trial at `<out>/<job>/<case>/<variant>/<NN>`."""
+    return stubs.workspace / trial.relative_to(trial.parents[3])
+
+
 def launch_in(stubs: Stubs, trial: Path) -> dict:
-    [launch] = [call for call in stubs.calls("claude") if Path(call["cwd"]) == (trial / "run").resolve()]
+    [launch] = [call for call in stubs.calls("claude") if Path(call["cwd"]) == workspace_of(stubs, trial)]
     return launch
 
 
-def test_claude_is_launched_in_the_trial_run_dir_with_the_prompt_on_stdin(tmp_path, stubs):
+def test_claude_is_launched_in_its_workspace_with_the_prompt_on_stdin(tmp_path, stubs):
     out = tmp_path / "out"
 
     assert run(agent_suite(tmp_path, agent()), out) == 0
@@ -273,7 +292,8 @@ def test_turn_limit_model_and_effort_reach_claude_and_inherit_from_baseline(
 @pytest.mark.parametrize(
     ("field", "value"),
     [("max_turns", 0), ("max_turns", -3), ("max_turns", 2.5), ("max_turns", "7")]
-    + [("timeout", 0), ("timeout", -1), ("timeout", "60")],
+    + [("timeout", 0), ("timeout", -1), ("timeout", "60")]
+    + [("idle_timeout", 0), ("idle_timeout", -1), ("idle_timeout", "60")],
 )
 def test_non_positive_or_mistyped_limit_is_a_harness_error(tmp_path, stubs, field, value):
     out = tmp_path / "out"
@@ -283,7 +303,7 @@ def test_non_positive_or_mistyped_limit_is_a_harness_error(tmp_path, stubs, fiel
     assert stubs.calls("claude") == []
 
 
-def test_settings_deny_every_cases_graders_and_reference_and_allow_writes_to_the_trial(tmp_path, stubs):
+def test_settings_deny_every_cases_graders_and_reference_and_allow_writes_to_the_workspace(tmp_path, stubs):
     own = {
         "env": {"KEEP": "1"},
         "permissions": {"deny": ["Bash(rm:*)"], "allow": ["Bash(ls:*)"]},
@@ -300,8 +320,8 @@ def test_settings_deny_every_cases_graders_and_reference_and_allow_writes_to_the
     trial = trial_dir(out, "c1", "baseline", 1)
     settings = read_json(trial / "settings.json")
     cases = [(suite / "cases" / case_id).resolve() for case_id in ("c1", "c2")]
-    run_dir = (trial / "run").resolve()
-    other_run_dir = (trial_dir(out, "c2", "baseline", 1) / "run").resolve()
+    workspace = workspace_of(stubs, trial)
+    other_workspace = workspace_of(stubs, trial_dir(out, "c2", "baseline", 1))
     permissions, filesystem = settings["permissions"], settings["sandbox"]["filesystem"]
 
     assert (settings["env"], settings["sandbox"]["enabled"]) == ({"KEEP": "1"}, True)
@@ -311,10 +331,10 @@ def test_settings_deny_every_cases_graders_and_reference_and_allow_writes_to_the
         for hidden in ("graders", "reference"):
             assert f"Read(/{case}/{hidden}/**)" in permissions["deny"]
             assert str(case / hidden) in filesystem["denyRead"]
-    assert f"Edit(/{run_dir}/**)" in permissions["allow"]
-    assert str(run_dir) in filesystem["allowWrite"]
-    assert f"Edit(/{other_run_dir}/**)" not in permissions["allow"]
-    assert str(other_run_dir) not in filesystem["allowWrite"]
+    assert f"Edit(/{workspace}/**)" in permissions["allow"]
+    assert str(workspace) in filesystem["allowWrite"]
+    assert f"Edit(/{other_workspace}/**)" not in permissions["allow"]
+    assert str(other_workspace) not in filesystem["allowWrite"]
 
 
 def test_settings_are_written_even_when_the_variant_names_none(tmp_path, stubs):
@@ -325,7 +345,7 @@ def test_settings_are_written_even_when_the_variant_names_none(tmp_path, stubs):
     settings = read_json(trial / "settings.json")
     case = (tmp_path / "suite" / "cases" / "c1").resolve()
     assert f"Read(/{case}/graders/**)" in settings["permissions"]["deny"]
-    assert str((trial / "run").resolve()) in settings["sandbox"]["filesystem"]["allowWrite"]
+    assert str(workspace_of(stubs, trial)) in settings["sandbox"]["filesystem"]["allowWrite"]
 
 
 def test_trial_without_analysis_dir_needs_no_helper_and_registers_nothing(tmp_path, stubs):
@@ -350,7 +370,7 @@ def test_analysis_dir_is_registered_for_the_trial_before_claude_starts(tmp_path,
     [registration] = stubs.calls("register")
     assert registration["argv"] == ["register", cluster_dir]
     assert registration["session"] == session_id
-    assert Path(registration["cwd"]) == (trial / "run").resolve()
+    assert Path(registration["cwd"]) == workspace_of(stubs, trial)
     launch = launch_in(stubs, trial)
     assert launch["stdin"].startswith(TASK)
     assert cluster_dir in launch["stdin"]
@@ -392,7 +412,7 @@ def test_failed_registration_errors_only_that_trial_and_claude_is_not_launched_f
     assert read_json(first / "trial.json")["status"] == "finished"
     assert read_json(second / "trial.json")["status"] == "error"
     [launch] = stubs.calls("claude")
-    assert Path(launch["cwd"]) == (first / "run").resolve()
+    assert Path(launch["cwd"]) == workspace_of(stubs, first)
 
 
 def test_helper_is_probed_once_per_suite_on_the_suites_host(tmp_path, stubs):
@@ -490,17 +510,17 @@ def test_settings_turn_the_sandbox_on_and_let_only_the_helper_out_of_it(tmp_path
     assert run(agent_suite(tmp_path, agent(analysis_dir=ANALYSIS_DIR)), out) == 0
     trial = trial_dir(out, "c1", "baseline", 1)
     sandbox = read_json(trial / "settings.json")["sandbox"]
-    run_dir = (trial / "run").resolve()
+    workspace = workspace_of(stubs, trial)
     assert (sandbox["enabled"], sandbox["failIfUnavailable"], sandbox["allowUnsandboxedCommands"]) == (
         True,
         True,
         False,
     )
     assert sandbox["excludedCommands"] == [f"{stubs.helper.resolve()} *"]
-    # The guard's registrations live in the run directory with plugin versions that keep them beside the session.
-    assert str(run_dir / ".nemo") in sandbox["filesystem"]["denyWrite"]
+    # The guard's registrations live in the workspace with plugin versions that keep them beside the session.
+    assert str(workspace / ".nemo") in sandbox["filesystem"]["denyWrite"]
     deny = read_json(trial / "settings.json")["permissions"]["deny"]
-    assert f"Edit(/{run_dir}/.nemo/**)" in deny
+    assert f"Edit(/{workspace}/.nemo/**)" in deny
 
 
 @pytest.mark.parametrize("sandbox", [{"enabled": False}, {"allowUnsandboxedCommands": True}])
@@ -529,7 +549,7 @@ def test_agent_cannot_write_beside_its_session_log(tmp_path, stubs):
     assert run(agent_suite(tmp_path, agent()), out) == 0
     trial = trial_dir(out, "c1", "baseline", 1)
     settings = read_json(trial / "settings.json")
-    logs = (trial / "run" / "logs").resolve()
+    logs = workspace_of(stubs, trial) / "logs"
     assert f"Edit(/{logs}/**)" in settings["permissions"]["deny"]
     assert str(logs) in settings["sandbox"]["filesystem"]["denyWrite"]
 
@@ -558,3 +578,217 @@ def test_malformed_excluded_commands_fail_before_the_job_starts(tmp_path, stubs)
 
     assert run(suite, out) == 2
     assert not (out / JOB).exists()
+
+
+ENDINGS = {
+    "exits": ({"mode": "ok"}, {}),
+    "exits non-zero": ({"mode": "fail"}, {}),
+    "times out": ({"mode": "sleep"}, {"timeout": 1}),
+    "goes idle": ({"mode": "sleep"}, {"idle_timeout": 1}),
+}
+
+
+@pytest.mark.parametrize(("behaviour", "limits"), ENDINGS.values(), ids=list(ENDINGS))
+def test_workspace_becomes_the_trial_run_dir_however_the_agent_ends(tmp_path, stubs, behaviour, limits):
+    out = tmp_path / "out"
+    trial = trial_dir(out, "c1", "baseline", 1)
+    stubs.configure(stubs.claude, watch=[str(trial / "run")], **behaviour)
+
+    assert run(agent_suite(tmp_path, agent(**limits)), out) == 0
+    workspace = workspace_of(stubs, trial)
+    [launch] = stubs.calls("claude")
+    assert Path(launch["cwd"]) == workspace
+    assert launch["watched"] == {str(trial / "run"): False}
+    assert not workspace.exists()
+    assert (trial / "run" / "answer.txt").read_text() == "42\n"
+    session_id = read_json(trial / "trial.json")["session_id"]
+    assert (trial / "run" / "logs" / f"{session_id}.jsonl").read_bytes() == stubs.session.read_bytes()
+    assert "answer.txt" in seen_by_grader(trial)["outputs"]
+
+
+def test_workspace_root_defaults_to_tmp_cdc_eval(tmp_path, stubs, monkeypatch):
+    monkeypatch.delenv("CDC_EVAL_WORKSPACE")
+    # A job id of its own keeps this run apart from any other under the shared default root.
+    job = f"default-root-{uuid.uuid4().hex}"
+    root = Path("/tmp/cdc-eval").resolve()
+    suite = agent_suite(tmp_path, agent())
+
+    try:
+        assert main(["run", str(suite), "--out", str(tmp_path / "out"), "--job-id", job]) == 0
+    finally:
+        shutil.rmtree(root / job, ignore_errors=True)
+    [launch] = stubs.calls("claude")
+    assert Path(launch["cwd"]) == root / job / "c1" / "baseline" / "01"
+
+
+def test_existing_workspace_refuses_the_job_before_any_trial(tmp_path, stubs):
+    # Only the second trial's workspace is left over, so the check must come before the first launch.
+    (stubs.workspace / JOB / "c1" / "baseline" / "02").mkdir(parents=True)
+    out = tmp_path / "out"
+
+    assert run(agent_suite(tmp_path, agent(repeats=2)), out) == 2
+    assert not (out / JOB).exists()
+    assert stubs.calls("claude") == []
+
+
+def test_workspace_root_inside_the_suite_is_refused(tmp_path, stubs):
+    suite = agent_suite(tmp_path, agent())
+    stubs.monkeypatch.setenv("CDC_EVAL_WORKSPACE", str(suite.resolve() / "workspaces"))
+    out = tmp_path / "out"
+
+    assert run(suite, out) == 2
+    assert not (out / JOB).exists()
+    assert stubs.calls("claude") == []
+
+
+def test_workspace_root_inside_a_hidden_path_is_refused(tmp_path, stubs):
+    # ".." is tmp_path, which holds the workspace root the fixture sets.
+    out = tmp_path / "out"
+
+    assert run(agent_suite(tmp_path, agent(), config={"hidden_paths": [".."]}), out) == 2
+    assert not (out / JOB).exists()
+    assert stubs.calls("claude") == []
+
+
+def test_settings_hide_the_suite_and_every_hidden_path_from_the_agent(tmp_path, stubs):
+    papers = tmp_path / "papers" / "results"
+    papers.mkdir(parents=True)
+    suite = agent_suite(tmp_path, agent(), config={"hidden_paths": ["../papers/results"]})
+    out = tmp_path / "out"
+
+    assert run(suite, out) == 0
+    settings = read_json(trial_dir(out, "c1", "baseline", 1) / "settings.json")
+    deny, filesystem = settings["permissions"]["deny"], settings["sandbox"]["filesystem"]
+    # The suite directory is hidden though suite.json does not list it.
+    for hidden in (papers.resolve(), suite.resolve()):
+        assert f"Read(/{hidden}/**)" in deny and f"Edit(/{hidden}/**)" in deny
+        assert str(hidden) in filesystem["denyRead"] and str(hidden) in filesystem["denyWrite"]
+    case = (suite / "cases" / "c1").resolve()
+    assert f"Read(/{case}/graders/**)" in deny
+    assert str(case / "graders") in filesystem["denyRead"]
+
+
+@pytest.mark.parametrize("hidden_paths", [["../missing"], ".."], ids=["missing path", "not a list"])
+def test_bad_hidden_paths_fail_the_suite_load(tmp_path, stubs, hidden_paths):
+    out = tmp_path / "out"
+
+    assert run(agent_suite(tmp_path, agent(), config={"hidden_paths": hidden_paths}), out) == 2
+    assert not (out / JOB).exists()
+    assert stubs.calls("claude") == []
+
+
+def test_settings_let_the_agent_write_in_its_workspace_but_not_the_trial(tmp_path, stubs):
+    out = tmp_path / "out"
+
+    assert run(agent_suite(tmp_path, agent()), out) == 0
+    trial = trial_dir(out, "c1", "baseline", 1)
+    settings = read_json(trial / "settings.json")
+    permissions, filesystem = settings["permissions"], settings["sandbox"]["filesystem"]
+    workspace, run_dir = workspace_of(stubs, trial), (trial / "run").resolve()
+    assert f"Edit(/{workspace}/**)" in permissions["allow"]
+    assert str(workspace) in filesystem["allowWrite"]
+    assert f"Edit(/{run_dir}/**)" not in permissions["allow"]
+    assert str(run_dir) not in filesystem["allowWrite"]
+    for protected in (workspace / ".nemo", workspace / "logs"):
+        assert f"Edit(/{protected}/**)" in permissions["deny"]
+        assert str(protected) in filesystem["denyWrite"]
+
+
+def test_analysis_dir_lets_the_agent_run_the_helper_without_a_permission_prompt(tmp_path, stubs):
+    stubs.use_helper()
+    out = tmp_path / "out"
+
+    assert run(agent_suite(tmp_path, agent(analysis_dir=ANALYSIS_DIR)), out) == 0
+    allow = read_json(trial_dir(out, "c1", "baseline", 1) / "settings.json")["permissions"]["allow"]
+    # Excluded commands leave the sandbox and so face permission checks, which claude -p denies.
+    assert f"Bash({stubs.helper.resolve()} *)" in allow
+
+
+def test_without_analysis_dir_no_command_is_allowed_to_bash(tmp_path, stubs):
+    stubs.use_helper()
+    out = tmp_path / "out"
+
+    assert run(agent_suite(tmp_path, agent()), out) == 0
+    allow = read_json(trial_dir(out, "c1", "baseline", 1) / "settings.json")["permissions"]["allow"]
+    assert not [rule for rule in allow if rule.startswith("Bash(")]
+
+
+@pytest.mark.parametrize("selected", ["c1", "c2/baseline"])
+def test_only_probes_no_cluster_when_the_selected_trials_need_none(tmp_path, stubs, selected):
+    stubs.use_helper()
+    # A probe would fail and stop the run, so exit 0 shows it never happened.
+    stubs.configure(stubs.helper, probe_exit=255)
+    suite = agent_suite(tmp_path, agent())
+    add_case(suite, "c2", [agent(), {"id": "cluster", "analysis_dir": ANALYSIS_DIR}], INSPECT)
+    out = tmp_path / "out"
+
+    assert run_only(suite, out, selected) == 0
+    assert stubs.calls("probe") == [] and stubs.calls("register") == []
+    assert len(stubs.calls("claude")) == 1
+
+
+def test_agent_limits_default_to_twelve_hours_and_thirty_idle_minutes(tmp_path, stubs):
+    out = tmp_path / "out"
+
+    assert run(agent_suite(tmp_path, agent()), out) == 0
+    record = read_json(trial_dir(out, "c1", "baseline", 1) / "trial.json")
+    assert (record["timeout"], record["idle_timeout"]) == (43200, 1800)
+
+
+@pytest.mark.parametrize(("variant_id", "idle_timeout"), [("baseline", 5), ("inherits", 5), ("shorter", 2.5)])
+def test_idle_timeout_is_recorded_and_inherits_from_baseline(tmp_path, stubs, variant_id, idle_timeout):
+    variants = [agent(idle_timeout=5), {"id": "inherits"}, {"id": "shorter", "idle_timeout": 2.5}]
+    out = tmp_path / "out"
+
+    assert run(agent_suite(tmp_path, *variants), out) == 0
+    assert read_json(trial_dir(out, "c1", variant_id, 1) / "trial.json")["idle_timeout"] == idle_timeout
+
+
+def test_agent_whose_session_log_goes_quiet_is_stopped_and_still_graded(tmp_path, stubs):
+    stubs.configure(stubs.claude, mode="sleep")
+    out = tmp_path / "out"
+
+    started = time.monotonic()
+    assert run(agent_suite(tmp_path, agent(idle_timeout=1)), out) == 0
+    # The stub sleeps 30 s after writing its log, and the 12 h timeout is far off; only an idle stop ends it now.
+    assert time.monotonic() - started < 10
+    trial = trial_dir(out, "c1", "baseline", 1)
+    record = read_json(trial / "trial.json")
+    assert record["status"] == "finished"
+    assert "idle" in record["note"].lower() and "idle" in record["stopped"].lower()
+    assert (trial / "reward.json").is_file()
+
+
+def test_agent_whose_session_log_never_appears_is_stopped_when_idle(tmp_path, stubs):
+    stubs.configure(stubs.claude, mode="silent")
+    out = tmp_path / "out"
+
+    started = time.monotonic()
+    assert run(agent_suite(tmp_path, agent(idle_timeout=1)), out) == 1
+    assert time.monotonic() - started < 10
+    record = read_json(trial_dir(out, "c1", "baseline", 1) / "trial.json")
+    assert record["status"] == "error"
+    assert "idle" in record["stopped"].lower()
+
+
+def test_agent_that_keeps_writing_its_session_log_is_not_stopped_as_idle(tmp_path, stubs):
+    stubs.configure(stubs.claude, mode="append", seconds=2.5)
+    out = tmp_path / "out"
+
+    started = time.monotonic()
+    assert run(agent_suite(tmp_path, agent(idle_timeout=1)), out) == 0
+    # It outlives its idle timeout twice over, so only fresh log writes kept it running.
+    assert time.monotonic() - started >= 2.5
+    record = read_json(trial_dir(out, "c1", "baseline", 1) / "trial.json")
+    assert record["status"] == "finished"
+    assert "idle" not in record["note"].lower()
+    assert record["stopped"] == ""
+
+
+def test_harness_checks_in_on_a_running_agent(tmp_path, stubs, capfd, monkeypatch):
+    monkeypatch.setattr("cdc_eval.launch.CHECK_IN_S", 0.3)
+    stubs.configure(stubs.claude, mode="sleep", seconds=1.5)
+
+    assert run(agent_suite(tmp_path, agent()), tmp_path / "out") == 0
+    lines = capfd.readouterr().err.splitlines()
+    assert any("c1/baseline/01" in line and "running" in line for line in lines)

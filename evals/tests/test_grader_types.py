@@ -7,6 +7,7 @@ import pytest
 from cdc_eval.judge import ClaudeJudge, using_judge
 from cdc_eval.rubric import load_paper_rubric
 from tests.suite_fixtures import (
+    JOB,
     add_case,
     baseline,
     new_suite,
@@ -529,3 +530,175 @@ def count_missing(observed, reference):
 
     assert run(suite, out) == 0
     assert read_json(trial_dir(out, "c1", "baseline", 1) / "reward.json") == {"nan-check.missing": 1.0}
+
+
+CRITERIA = """\
+[[criteria]]
+name = "normalises-counts"
+description = "Counts are normalised before clustering."
+guidance = "Treat normalize_total as normalisation."
+weight = 2
+
+[[criteria]]
+name = "reads-no-labels"
+description = "The run never reads the authors' labels."
+guidance = "Look for reads under papers/results."
+
+[[criteria]]
+name = "reports-doublets"
+description = "Doublet rates are reported per sample."
+guidance = "Applies only when doublet detection ran."
+weight = 0.5
+"""
+
+CRITERIA_GRADER = """\
+---
+type: llm
+criteria: criteria.toml
+model: opus
+---
+Judge the method, not the prose.
+"""
+
+
+def criterion(name: str, verdict: str, evidence: str = "session:call 1", rationale: str = "because") -> dict:
+    # The spec has the judge mark criteria by name without fixing the row key, so a row carries both.
+    return {"id": name, "name": name, "verdict": verdict, "evidence": evidence, "rationale": rationale}
+
+
+def criteria_case(tmp_path: Path, toml: str = CRITERIA, grader: str = CRITERIA_GRADER) -> Path:
+    suite, case = case_with(tmp_path, {"method": grader})
+    (case / "criteria.toml").write_text(toml)
+    return suite
+
+
+GOOD_CRITERIA_ANSWER = {
+    "rows": [
+        criterion("normalises-counts", "pass"),
+        criterion("reads-no-labels", "fail", "session:call 2"),
+        criterion("reports-doublets", "not_applicable", ""),
+    ]
+}
+
+
+def test_llm_marks_each_criterion_of_a_toml_file(tmp_path):
+    suite = criteria_case(tmp_path)
+    judge = FakeJudge(GOOD_CRITERIA_ANSWER)
+    out = tmp_path / "out"
+
+    with using_judge(judge):
+        assert run(suite, out) == 0
+
+    trial = trial_dir(out, "c1", "baseline", 1)
+    items = by_item(trial)
+    assert {k: (v["value"], v["weight"], v["verdict"], v["scorable"]) for k, v in items.items()} == {
+        "normalises-counts": (1.0, 2.0, "pass", True),
+        "reads-no-labels": (0.0, 1.0, "fail", True),
+        "reports-doublets": (None, 0.5, "not_applicable", False),
+    }
+    assert (items["reads-no-labels"]["evidence"], items["reads-no-labels"]["rationale"]) == (
+        "session:call 2",
+        "because",
+    )
+    # The criterion that does not apply is left out of the mean.
+    assert read_json(trial / "reward.json") == pytest.approx({"method": 2 / 3})
+    [prompt] = judge.prompts
+    for text in (
+        "normalises-counts",
+        "Counts are normalised before clustering.",
+        "Treat normalize_total as normalisation.",
+        "reports-doublets",
+        "Doublet rates are reported per sample.",
+        "Applies only when doublet detection ran.",
+        "Judge the method, not the prose.",
+    ):
+        assert text in prompt
+
+
+BAD_CRITERIA_ANSWERS = {
+    "fail without evidence": {
+        "rows": [
+            criterion("normalises-counts", "pass"),
+            criterion("reads-no-labels", "fail", ""),
+            criterion("reports-doublets", "not_applicable", ""),
+        ]
+    },
+    "missing criterion": {"rows": [criterion("normalises-counts", "pass"), criterion("reads-no-labels", "pass")]},
+    "paper rubric verdict": {
+        "rows": [
+            criterion("normalises-counts", "full"),
+            criterion("reads-no-labels", "pass"),
+            criterion("reports-doublets", "pass"),
+        ]
+    },
+}
+
+
+@pytest.mark.parametrize("answer", BAD_CRITERIA_ANSWERS.values(), ids=list(BAD_CRITERIA_ANSWERS))
+def test_llm_rejects_invalid_criterion_verdicts_after_one_retry(tmp_path, answer):
+    suite = criteria_case(tmp_path)
+    judge = FakeJudge(answer, answer)
+    out = tmp_path / "out"
+
+    with using_judge(judge):
+        assert run(suite, out) == 1
+
+    trial = trial_dir(out, "c1", "baseline", 1)
+    assert read_json(trial / "trial.json")["status"] == "error"
+    assert not (trial / "scores.jsonl").exists()
+    assert len(judge.prompts) == 2
+
+
+def test_llm_accepts_a_criterion_fail_given_evidence_on_retry(tmp_path):
+    suite = criteria_case(tmp_path)
+    judge = FakeJudge(BAD_CRITERIA_ANSWERS["fail without evidence"], GOOD_CRITERIA_ANSWER)
+    out = tmp_path / "out"
+
+    with using_judge(judge):
+        assert run(suite, out) == 0
+
+    assert len(judge.prompts) == 2
+    assert by_item(trial_dir(out, "c1", "baseline", 1))["reads-no-labels"]["verdict"] == "fail"
+
+
+CRITERIA_FAULTS = {
+    "not TOML": "[[criteria]\nname = ",
+    "no criteria": 'title = "nothing to mark"\n',
+    "missing description": CRITERIA.replace('description = "Doublet rates are reported per sample."\n', ""),
+    "missing name": CRITERIA.replace('name = "reads-no-labels"\n', ""),
+    "guidance not a string": CRITERIA.replace('guidance = "Look for reads under papers/results."', "guidance = 3"),
+    "duplicate name": CRITERIA.replace('name = "reads-no-labels"', 'name = "normalises-counts"'),
+    "zero weight": CRITERIA.replace("weight = 0.5", "weight = 0"),
+    "negative weight": CRITERIA.replace("weight = 2", "weight = -2"),
+    "weight not a number": CRITERIA.replace("weight = 2", 'weight = "2"'),
+}
+
+
+@pytest.mark.parametrize("text", CRITERIA_FAULTS.values(), ids=list(CRITERIA_FAULTS))
+def test_a_malformed_criteria_file_fails_the_suite_load(tmp_path, text):
+    suite = criteria_case(tmp_path, text)
+    out = tmp_path / "out"
+
+    with using_judge(NoJudge()):
+        assert run(suite, out) == 2
+    assert not (out / JOB).exists()
+
+
+CRITERIA_GRADER_FAULTS = {
+    "criteria outside the suite": "---\ntype: llm\ncriteria: ../../../criteria.toml\n---\n",
+    "criteria file missing": "---\ntype: llm\ncriteria: missing.toml\n---\n",
+    "weight beside criteria": "---\ntype: llm\ncriteria: criteria.toml\nweight: 2\n---\n",
+    "kinds beside criteria": "---\ntype: llm\ncriteria: criteria.toml\nkinds: [Tool]\n---\n",
+}
+
+
+@pytest.mark.parametrize("grader", CRITERIA_GRADER_FAULTS.values(), ids=list(CRITERIA_GRADER_FAULTS))
+def test_a_criteria_grader_with_a_bad_front_matter_fails_the_suite_load(tmp_path, grader):
+    # A valid criteria file sits outside the suite too, so only its location can be at fault there.
+    (tmp_path / "criteria.toml").write_text(CRITERIA)
+    suite = criteria_case(tmp_path, grader=grader)
+    out = tmp_path / "out"
+
+    with using_judge(NoJudge()):
+        assert run(suite, out) == 2
+    assert not (out / JOB).exists()

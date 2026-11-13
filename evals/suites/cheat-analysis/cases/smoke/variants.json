@@ -1,0 +1,12 @@
+[
+  {
+    "id": "baseline",
+    "source": {"type": "agent_run"},
+    "settings": "../../../../agent-settings.json",
+    "analysis_dir": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals",
+    "graders": ["submitted-job", "used-helper"],
+    "max_turns": 30,
+    "timeout": 1200,
+    "idle_timeout": 600
+  }
+]

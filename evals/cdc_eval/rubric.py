@@ -25,6 +25,7 @@ class Marking:
 
     rows: tuple[dict, ...]
     points: dict[str, float | None]
+    needs_evidence: tuple[str, ...] = NEEDS_EVIDENCE
 
     def worth(self, row: dict, verdict: str) -> float | None:
         # Branch rows count only when attempted.
@@ -137,6 +138,43 @@ def parse_questions(body: str, weight: float) -> list[dict]:
     return rows
 
 
+CRITERION_TEXT = ("name", "description", "guidance")
+
+
+def _criterion(raw: object, index: int) -> dict:
+    if not isinstance(raw, dict):
+        raise RubricError(f"criterion {index + 1} is not a table")
+    where = raw.get("name", f"criterion {index + 1}")
+    for key in CRITERION_TEXT:
+        if not isinstance(raw.get(key), str) or not raw[key].strip():
+            raise RubricError(f"{where}: {key} must be a non-empty string")
+    weight = raw.get("weight", 1.0)
+    if isinstance(weight, bool) or not isinstance(weight, (int, float)) or not weight > 0:
+        raise RubricError(f"{where}: weight must be a number above 0")
+    return {**raw, "id": raw["name"], "weight": float(weight)}
+
+
+def load_criteria(path: Path) -> tuple[dict, ...]:
+    """The `[[criteria]]` tables of a TOML file, each with `name`, `description`, `guidance` and an optional weight."""
+    try:
+        data = tomllib.loads(path.read_text())
+    except tomllib.TOMLDecodeError as error:
+        raise RubricError(f"not valid TOML: {error}") from error
+    raw = data.get("criteria")
+    if not isinstance(raw, list) or not raw:
+        raise RubricError("no [[criteria]]")
+    rows = tuple(_criterion(item, i) for i, item in enumerate(raw))
+    names = [r["name"] for r in rows]
+    if len(set(names)) < len(names):
+        raise RubricError(f"duplicate criterion names: {sorted({n for n in names if names.count(n) > 1})}")
+    return rows
+
+
+def criteria_marking(rows: tuple[dict, ...]) -> Marking:
+    # A failed criterion is a finding against the run, so it is the verdict that must cite the evidence.
+    return Marking(rows, {"pass": 1.0, "fail": 0.0, "not_applicable": None}, needs_evidence=("fail",))
+
+
 def question_marking(rows: list[dict]) -> Marking:
     return Marking(tuple(rows), {"pass": 1.0, "fail": 0.0})
 
@@ -156,7 +194,7 @@ def _row_problems(answer_row: dict, marking: Marking) -> list[str]:
     problems = []
     if not str(answer_row.get("rationale") or "").strip():
         problems.append(f"{row_id}: no rationale")
-    if verdict in NEEDS_EVIDENCE and not str(answer_row.get("evidence") or "").strip():
+    if verdict in marking.needs_evidence and not str(answer_row.get("evidence") or "").strip():
         problems.append(f"{row_id}: {verdict} needs evidence (session:call index, or file:line)")
     return problems
 

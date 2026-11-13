@@ -86,6 +86,7 @@ def _launch_record(variant: Variant, launched: Launch | None) -> dict:
         "cluster_dir": launched.cluster_dir if launched else None,
         "max_turns": variant.max_turns,
         "timeout": variant.timeout,
+        "idle_timeout": variant.idle_timeout,
     }
 
 
@@ -203,19 +204,35 @@ def _run_trial(suite: Suite, case: Case, variant: Variant, repeat: int, job_dir:
     return outcome
 
 
-def run_suite(suite_dir: Path, out_dir: Path | None = None, job_id: str | None = None) -> bool:
+def _selected(suite: Suite, only: list[str] | None) -> list[tuple[Case, Variant, int]]:
+    """The planned trials, cut to the cases and variants `only` names; a name that matches nothing is an error."""
+    planned = list(_planned(suite.cases))
+    if not only:
+        return planned
+    wanted = set()
+    for name in only:
+        case_id, _, variant_id = name.partition("/")
+        case = suite.case(case_id)
+        wanted |= {(case.id, case.variant(variant_id).id)} if variant_id else {(case.id, v.id) for v in case.variants}
+    return [(c, v, r) for c, v, r in planned if (c.id, v.id) in wanted]
+
+
+def run_suite(
+    suite_dir: Path, out_dir: Path | None = None, job_id: str | None = None, only: list[str] | None = None
+) -> bool:
     """Run every trial of the suite; returns False if any trial ended in error."""
     suite = load_suite(suite_dir)
     job_dir = (out_dir or suite.dir / "results") / (job_id or datetime.now().strftime("%Y%m%dT%H%M%S"))
     if job_dir.exists():
         raise HarnessError(f"job directory {job_dir} already exists")
     # Checked before the job directory exists, so a source that cannot be read leaves no half-written job.
-    for _, variant, _ in _planned(suite.cases):
+    planned = _selected(suite, only)
+    for _, variant, _ in planned:
         if variant.source.type != "agent_run":
             check_source(variant.source)
-    prepare(suite, job_dir.name)
+    prepare(suite, planned, job_dir.name)
     ok = True
-    for case, variant, repeat in _planned(suite.cases):
+    for case, variant, repeat in planned:
         outcome = _run_trial(suite, case, variant, repeat, job_dir)
         ok = ok and outcome.status != ERROR
     write_summary(job_dir)

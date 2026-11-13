@@ -55,6 +55,8 @@ class Variant:
     max_turns: int | None = None
     # Seconds the agent may run before it is stopped.
     timeout: float | None = None
+    # Seconds the agent's session log may go without growing before the agent is stopped.
+    idle_timeout: float | None = None
 
 
 @dataclass(frozen=True)
@@ -84,6 +86,8 @@ class Suite:
     cases: tuple[Case, ...]
     nemo_helper: Path | None = None
     nemo_host: str = "nemo"
+    # Directories an agent may neither read nor write; the suite directory is always one.
+    hidden_paths: tuple[Path, ...] = ()
 
     def case(self, case_id: str) -> Case:
         for case in self.cases:

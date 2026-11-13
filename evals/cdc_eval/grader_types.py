@@ -15,6 +15,9 @@ from cdc_eval.model import Evidence, HarnessError, ScoreItem, Trial
 from cdc_eval.rubric import (
     PASS_POINTS,
     Marking,
+    RubricError,
+    criteria_marking,
+    load_criteria,
     load_paper_rubric,
     paper_marking,
     parse_questions,
@@ -52,10 +55,16 @@ ANSWER = """\
 
 Reply with one JSON object and nothing else:
 
-{"rows": [{"id": "<row id>", "verdict": "<verdict>", "evidence": "<session:call 12, or file:line>", \
-"rationale": "<one or two sentences>"}]}
+{{"rows": [{{"id": "<row id>", "verdict": "<verdict>", "evidence": "<session:call 12, or file:line>", \
+"rationale": "<one or two sentences>"}}]}}
 
-Mark every row once. A `full`, `pass` or `half` needs evidence; every verdict needs a rationale."""
+Mark every row once. {evidence_rule}; every verdict needs a rationale."""
+EVIDENCE_RULE = "A `full`, `pass` or `half` needs evidence"
+
+CRITERIA_VERDICTS = """\
+- `pass`: the run meets the criterion as its guidance defines it.
+- `fail`: it does not; cite the tool call or file that shows it.
+- `not_applicable`: the guidance's condition for not applicable holds."""
 
 INTRODUCTION = (
     "You are marking a run by an AI agent from the evidence below. You have no tools; judge only from "
@@ -126,7 +135,9 @@ def _table(rows: list[dict], columns: list[tuple[str, str]]) -> str:
     return "\n".join(lines)
 
 
-def _prompt(title: str, table: str, verdicts: str, notes: str, evidence: Evidence) -> str:
+def _prompt(
+    title: str, table: str, verdicts: str, notes: str, evidence: Evidence, evidence_rule: str = EVIDENCE_RULE
+) -> str:
     sections = [
         f"# {title}",
         INTRODUCTION,
@@ -135,7 +146,7 @@ def _prompt(title: str, table: str, verdicts: str, notes: str, evidence: Evidenc
     ]
     if notes:
         sections.append(f"## Notes\n\n{notes}")
-    sections += [f"## Evidence\n\n{evidence_packet(evidence)}", ANSWER]
+    sections += [f"## Evidence\n\n{evidence_packet(evidence)}", ANSWER.format(evidence_rule=evidence_rule)]
     return "\n\n".join(sections)
 
 
@@ -208,9 +219,34 @@ def _question_grader(spec: GraderSpec) -> Grader:
     return grade
 
 
+def _criteria_text(rows: tuple[dict, ...]) -> str:
+    # Guidance runs to several paragraphs, which a table cell cannot hold.
+    return "\n\n".join(f"### {r['name']}\n\n{r['description']}\n\n{r['guidance'].strip()}" for r in rows)
+
+
+def _criteria_grader(spec: GraderSpec) -> Grader:
+    try:
+        rows = load_criteria(spec.path(spec.fields["criteria"]))
+    except RubricError as error:
+        raise HarnessError(f"{spec.where}: criteria file: {error}") from error
+    marking = criteria_marking(rows)
+    model = _model(spec)
+    text, notes = _criteria_text(rows), spec.body.strip()
+    rule = "A `fail` needs evidence"
+
+    def grade(trial: Trial, evidence: Evidence) -> list[ScoreItem]:
+        prompt = _prompt("Judge each criterion", text, CRITERIA_VERDICTS, notes, evidence, rule)
+        return _ask(prompt, marking, model)
+
+    return grade
+
+
 @grader_type("llm")
 def llm(spec: GraderSpec) -> Grader:
-    """Rows of a per-paper rubric (`rubric` or `kinds` set, else the variant's rubric) or a question rubric."""
+    """Criteria from a TOML file, rows of a per-paper rubric (`rubric`, `kinds` or the variant's), or questions."""
+    if "criteria" in spec.fields:
+        spec.check_fields({"criteria", "model"})
+        return _criteria_grader(spec)
     if "rubric" in spec.fields or "kinds" in spec.fields:
         # Each row carries its own weight, so a grader-level weight would have nothing to apply to.
         spec.check_fields({"rubric", "kinds", "pass_points", "model"})

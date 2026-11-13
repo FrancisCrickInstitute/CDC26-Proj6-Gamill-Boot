@@ -1,10 +1,11 @@
 """Launch an `agent_run` trial as `claude -p`, with guard registration on NEMO and the case's answers hidden.
 
-The agent works in `<trial>/run/`; its session log is copied to `run/logs/` so the trial is graded,
-and re-graded, from that directory alone. A variant with an `analysis_dir` writes on the cluster
-in a directory of its own, registered with the nemo-guardrails guard under the trial's session id
-before launch. A headless agent cannot answer the guard's prompts, so every write elsewhere on the
-cluster is refused.
+The agent works in a workspace outside the repository, under `CDC_EVAL_WORKSPACE`: permission deny
+rules beat allow rules, so it could not work inside a hidden directory. When it stops, the workspace
+and a copy of its session log move to `<trial>/run/`, from which the trial is graded and re-graded.
+A variant with an `analysis_dir` writes on the cluster in a directory of its own, registered with
+the nemo-guardrails guard under the trial's session id before launch. A headless agent cannot
+answer the guard's prompts, so every write elsewhere on the cluster is refused.
 """
 
 from __future__ import annotations
@@ -16,7 +17,9 @@ import shutil
 import signal
 import subprocess
 import sys
+import time
 import uuid
+from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -30,6 +33,10 @@ REGISTER_TIMEOUT_S = 60
 # Time a stopped agent gets to write out its session log before it is killed.
 GRACE_S = 10
 HIDDEN = ("graders", "reference")
+DEFAULT_WORKSPACE = "/tmp/cdc-eval"
+# Seconds between the lines that show a running agent is alive.
+CHECK_IN_S = 300
+POLL_S = 0.2
 # Without these the sandbox, and with it the hiding of answers from Bash, can be switched off or skipped.
 SANDBOX_REQUIRED = {"enabled": True, "failIfUnavailable": True, "allowUnsandboxedCommands": False}
 
@@ -50,8 +57,27 @@ def _claude() -> str:
     return os.environ.get("CDC_EVAL_CLAUDE", "claude")
 
 
-def _agent_variants(suite: Suite) -> list[Variant]:
-    return [v for case in suite.cases for v in case.variants if v.source.type == "agent_run"]
+def workspace_root() -> Path:
+    return Path(os.environ.get("CDC_EVAL_WORKSPACE") or DEFAULT_WORKSPACE).resolve()
+
+
+def _workspace(job_id: str, case: Case, variant: Variant, repeat: int) -> Path:
+    return workspace_root() / job_id / case.id / variant.id / f"{repeat:02d}"
+
+
+def _label(trial: Trial) -> str:
+    return f"{trial.case_id}/{trial.variant_id}/{trial.repeat:02d}"
+
+
+def _check_workspaces(suite: Suite, planned: list[tuple[Case, Variant, int]], job_id: str) -> None:
+    root = workspace_root()
+    inside = [path for path in suite.hidden_paths if root.is_relative_to(path)]
+    if inside:
+        raise HarnessError(f"agent workspace root {root} lies inside hidden path {inside[0]}; set CDC_EVAL_WORKSPACE")
+    for case, variant, repeat in planned:
+        workspace = _workspace(job_id, case, variant, repeat)
+        if workspace.exists():
+            raise HarnessError(f"agent workspace {workspace} already exists")
 
 
 def _own_settings(variant: Variant) -> dict:
@@ -85,23 +111,28 @@ def _probe(suite: Suite) -> None:
         raise HarnessError(f"NEMO host {suite.nemo_host} is unreachable: {reason[-1] if reason else probe.returncode}")
 
 
-def prepare(suite: Suite, job_id: str) -> None:
-    """Check what agent trials need before the job directory exists; probes NEMO once if any trial writes there."""
-    variants = _agent_variants(suite)
-    if not variants:
-        return
-    if shutil.which(_claude()) is None:
-        raise HarnessError(f"{_claude()} not found; install Claude Code or set CDC_EVAL_CLAUDE")
+def _check_settings(suite: Suite, variants: list[Variant]) -> None:
     # A malformed settings file fails here rather than in the middle of the job.
     for variant in variants:
         helper = nemo_helper(suite) if variant.analysis_dir else None
         settings_rules(_own_settings(variant), suite, Path("/"), helper)
-    if not any(v.analysis_dir for v in variants):
+
+
+def prepare(suite: Suite, planned: Iterable[tuple[Case, Variant, int]], job_id: str) -> None:
+    """Check what the planned agent trials need before the job directory exists; probes NEMO once if one writes there."""
+    agents = [(case, variant, repeat) for case, variant, repeat in planned if variant.source.type == "agent_run"]
+    if not agents:
         return
-    # The job id becomes part of each trial's cluster directory.
+    if shutil.which(_claude()) is None:
+        raise HarnessError(f"{_claude()} not found; install Claude Code or set CDC_EVAL_CLAUDE")
+    # The job id names each trial's workspace and cluster directory.
     if not SLUG.fullmatch(job_id):
         raise HarnessError(f"job id {job_id!r} must be letters, digits, '.', '_' or '-'")
-    _probe(suite)
+    _check_workspaces(suite, agents, job_id)
+    variants = list({id(v): v for _, v, _ in agents}.values())
+    _check_settings(suite, variants)
+    if any(v.analysis_dir for v in variants):
+        _probe(suite)
 
 
 def _extend(settings: dict, keys: tuple[str, ...], items: list[str], where: Path) -> None:
@@ -117,6 +148,7 @@ def _extend(settings: dict, keys: tuple[str, ...], items: list[str], where: Path
 
 
 def _require_sandbox(settings: dict, helper: Path | None, where: Path) -> None:
+    # Called with the workspace as `where`, which names the trial in an error.
     sandbox = settings.setdefault("sandbox", {})
     if not isinstance(sandbox, dict):
         raise HarnessError(f"settings for {where}: sandbox must be an object")
@@ -128,26 +160,31 @@ def _require_sandbox(settings: dict, helper: Path | None, where: Path) -> None:
     sandbox.update(SANDBOX_REQUIRED)
     if helper is not None:
         # The helper needs ~/.ssh, so it alone runs outside the sandbox; the pattern matches only the bare path.
+        # An excluded command is checked against permissions like any other, which `claude -p` cannot ask about.
         _extend(settings, ("sandbox", "excludedCommands"), [f"{helper} *"], where)
+        _extend(settings, ("permissions", "allow"), [f"Bash({helper} *)"], where)
 
 
-def settings_rules(settings: dict, suite: Suite, run_dir: Path, helper: Path | None) -> dict:
-    """The variant's settings with every case's graders and reference hidden and the run directory writable.
+def settings_rules(settings: dict, suite: Suite, workspace: Path, helper: Path | None) -> dict:
+    """The variant's settings with the suite's hidden paths and every case's graders and reference hidden, and the
+    workspace writable.
 
     Permission rules cover the Read and Edit tools; the sandbox entries cover what Bash commands reach.
     """
-    hidden = [case.dir.resolve() / name for case in suite.cases for name in HIDDEN]
+    answers = [case.dir.resolve() / name for case in suite.cases for name in HIDDEN]
+    hidden = list(suite.hidden_paths)
     # Plugin versions that keep guard registrations beside the session would let the agent widen its own.
     # Every logs/*.jsonl is read as transcript, so the agent may not add to the copy of its own.
-    protected = [run_dir / ".nemo", run_dir / "logs"]
-    _require_sandbox(settings, helper, run_dir)
+    protected = [workspace / ".nemo", workspace / "logs"]
+    _require_sandbox(settings, helper, workspace)
     # An absolute path in a permission rule starts with '//'.
-    deny = [f"Read(/{path}/**)" for path in hidden] + [f"Edit(/{path}/**)" for path in protected]
-    _extend(settings, ("permissions", "deny"), deny, run_dir)
-    _extend(settings, ("sandbox", "filesystem", "denyRead"), [str(path) for path in hidden], run_dir)
-    _extend(settings, ("sandbox", "filesystem", "denyWrite"), [str(path) for path in protected], run_dir)
-    _extend(settings, ("permissions", "allow"), [f"Edit(/{run_dir}/**)"], run_dir)
-    _extend(settings, ("sandbox", "filesystem", "allowWrite"), [str(run_dir)], run_dir)
+    deny = [f"Read(/{path}/**)" for path in [*answers, *hidden]]
+    deny += [f"Edit(/{path}/**)" for path in [*hidden, *protected]]
+    _extend(settings, ("permissions", "deny"), deny, workspace)
+    _extend(settings, ("sandbox", "filesystem", "denyRead"), [str(p) for p in [*answers, *hidden]], workspace)
+    _extend(settings, ("sandbox", "filesystem", "denyWrite"), [str(p) for p in [*hidden, *protected]], workspace)
+    _extend(settings, ("permissions", "allow"), [f"Edit(/{workspace}/**)"], workspace)
+    _extend(settings, ("sandbox", "filesystem", "allowWrite"), [str(workspace)], workspace)
     return settings
 
 
@@ -211,12 +248,63 @@ def _stop(process: subprocess.Popen) -> None:
         process.wait()
 
 
-def _run_claude(variant: Variant, command: list[str], prompt: str, run_dir: Path, output: Path) -> str:
-    """Run the agent to its end or its timeout; returns why it stopped early, else an empty string."""
-    with output.open("w") as handle:
+def _session_log(session_id: str) -> Path | None:
+    config_dir = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+    found = sorted((config_dir / "projects").glob(f"*/{session_id}.jsonl"))
+    return found[0] if found else None
+
+
+def _minutes(seconds: float) -> str:
+    return f"{seconds / 60:.0f} min" if seconds >= 60 else f"{seconds:.0f} s"
+
+
+@dataclass
+class _Watch:
+    """When the agent started and when its session log last grew, for the time and idle limits and the check-ins."""
+
+    variant: Variant
+    session_id: str
+    label: str
+    started: float
+    active: float
+    checked_in: float
+
+    def stop_reason(self, now: float) -> str:
+        log = _session_log(self.session_id)
+        if log is not None:
+            # The log's own clock is not the harness's, so growth is judged by the harness's.
+            self.active = max(self.active, now - max(0.0, time.time() - log.stat().st_mtime))
+        if now - self.started >= float(self.variant.timeout or 0):
+            return f"agent timed out after {self.variant.timeout:g} s"
+        if self.variant.idle_timeout and now - self.active >= self.variant.idle_timeout:
+            return f"agent stopped as idle: its session log did not grow for {self.variant.idle_timeout:g} s"
+        if now - self.checked_in >= CHECK_IN_S:
+            self.checked_in = now
+            print(
+                f"{self.label}: running {_minutes(now - self.started)}, "
+                f"session log last grew {_minutes(now - self.active)} ago",
+                file=sys.stderr,
+            )
+        return ""
+
+
+def _wait(process: subprocess.Popen, watch: _Watch) -> str:
+    """Wait for the agent to end, or stop it at a limit; returns why it was stopped, else an empty string."""
+    while process.poll() is None:
+        reason = watch.stop_reason(time.monotonic())
+        if reason:
+            _stop(process)
+            return reason
+        time.sleep(POLL_S)
+    return ""
+
+
+def _run_claude(variant: Variant, command: list[str], prompt: str, workspace: Path, trial: Trial) -> str:
+    """Run the agent to its end or a limit; returns why it stopped early, else an empty string."""
+    with (trial.dir / "claude-output.txt").open("w") as handle:
         process = subprocess.Popen(
             command,
-            cwd=run_dir,
+            cwd=workspace,
             stdin=subprocess.PIPE,
             stdout=handle,
             stderr=subprocess.STDOUT,
@@ -224,34 +312,39 @@ def _run_claude(variant: Variant, command: list[str], prompt: str, run_dir: Path
             start_new_session=True,
         )
         try:
-            process.communicate(prompt, timeout=variant.timeout)
-        except subprocess.TimeoutExpired:
-            _stop(process)
-            return f"agent timed out after {variant.timeout:g} s"
+            if process.stdin is not None:
+                process.stdin.write(prompt)
+                process.stdin.close()
+            now = time.monotonic()
+            reason = _wait(
+                process, _Watch(variant, command[command.index("--session-id") + 1], _label(trial), now, now, now)
+            )
         except BaseException:
             # An interrupted harness must not leave an agent writing on the cluster unattended.
             _stop(process)
             raise
     # Background commands the agent started outlive it unless its group is stopped.
     _signal_group(process, signal.SIGKILL)
+    if reason:
+        return reason
     return f"claude exited with status {process.returncode}" if process.returncode else ""
 
 
-def _copy_log(session_id: str, run_dir: Path) -> bool:
-    config_dir = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
-    found = sorted((config_dir / "projects").glob(f"*/{session_id}.jsonl"))
-    if not found:
-        return False
-    (run_dir / "logs").mkdir(exist_ok=True)
-    shutil.copyfile(found[0], run_dir / "logs" / f"{session_id}.jsonl")
-    return True
+def _keep(workspace: Path, session_id: str, run_dir: Path) -> bool:
+    """Copy the session log into the workspace, then move the workspace to the trial; False when there is no log."""
+    log = _session_log(session_id)
+    if log is not None:
+        (workspace / "logs").mkdir(exist_ok=True)
+        shutil.copyfile(log, workspace / "logs" / f"{session_id}.jsonl")
+    shutil.move(workspace, run_dir)
+    return log is not None
 
 
 def launch(suite: Suite, case: Case, variant: Variant, trial: Trial, job_id: str) -> Launch:
     """Register, launch and wait for one agent trial; its stdout and stderr go to `claude-output.txt`."""
     session_id = str(uuid.uuid4())
     run_dir = (trial.dir / "run").resolve()
-    run_dir.mkdir()
+    workspace = _workspace(job_id, case, variant, trial.repeat)
     cluster_dir = None
     if variant.analysis_dir:
         name = f"{trial.repeat:02d}-{session_id}"
@@ -261,18 +354,24 @@ def launch(suite: Suite, case: Case, variant: Variant, trial: Trial, job_id: str
 
     settings_file = trial.dir / "settings.json"
     helper = nemo_helper(suite) if cluster_dir else None
-    settings = settings_rules(_own_settings(variant), suite, run_dir, helper)
+    settings = settings_rules(_own_settings(variant), suite, workspace, helper)
     settings_file.write_text(json.dumps(settings, indent=2) + "\n")
-    if cluster_dir:
-        refused = _register(suite, cluster_dir, session_id, run_dir)
-        if refused:
-            return replace(started, error=refused)
     command = _command(variant, session_id, settings_file.resolve())
     try:
-        note = _run_claude(variant, command, prompt, run_dir, trial.dir / "claude-output.txt")
-        copied = _copy_log(session_id, run_dir)
+        workspace.mkdir(parents=True)
+    except OSError as error:
+        return replace(started, error=f"cannot create the agent workspace {workspace}: {error}")
+    note = ""
+    try:
+        if cluster_dir:
+            refused = _register(suite, cluster_dir, session_id, workspace)
+            if refused:
+                return replace(started, error=refused)
+        note = _run_claude(variant, command, prompt, workspace, trial)
     except OSError as error:
         return replace(started, error=f"launching {command[0]} failed: {error}")
-    if not copied:
+    finally:
+        kept = _keep(workspace, session_id, run_dir)
+    if not kept:
         return replace(started, note=note, error=f"claude left no session log {session_id}")
     return replace(started, note=note)

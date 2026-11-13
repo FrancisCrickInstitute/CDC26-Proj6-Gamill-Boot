@@ -16,6 +16,7 @@ from tests.suite_fixtures import (
     read_scores,
     read_summary,
     run,
+    run_only,
     set_variants,
     trial_dir,
 )
@@ -240,3 +241,39 @@ def test_grader_receives_the_trial_and_evidence_from_a_source_outside_the_suite(
         "effort": "high",
         "source_type": "artifacts",
     }
+
+
+def two_case_suite(tmp_path: Path) -> Path:
+    suite = new_suite(tmp_path)
+    for case_id in ("c1", "c2"):
+        add_case(suite, case_id, [baseline(), {"id": "other"}])
+    return suite
+
+
+@pytest.mark.parametrize(
+    ("selected", "expected"),
+    [
+        (["c1"], {("c1", "baseline"), ("c1", "other")}),
+        (["c2/other"], {("c2", "other")}),
+        (["c1/baseline", "c2"], {("c1", "baseline"), ("c2", "baseline"), ("c2", "other")}),
+    ],
+    ids=["case", "case/variant", "repeated"],
+)
+def test_only_runs_and_summarises_just_the_selected_trials(tmp_path, selected, expected):
+    out = tmp_path / "out"
+
+    assert run_only(two_case_suite(tmp_path), out, *selected) == 0
+    trials = {(p.parent.name, p.name) for p in (out / JOB).glob("*/*") if p.is_dir()}
+    assert trials == expected
+    assert {p.name for p in (out / JOB).iterdir() if p.is_dir()} == {case_id for case_id, _ in expected}
+    for case_id, variant_id in expected:
+        assert read_json(trial_dir(out, case_id, variant_id, 1) / "trial.json")["status"] == "finished"
+    assert {(case_id, variant_id) for case_id, variant_id, _ in read_summary(out)} == expected
+
+
+@pytest.mark.parametrize("selected", ["c3", "c1/nope", "c3/baseline"])
+def test_only_naming_a_case_or_variant_that_does_not_exist_is_a_harness_error(tmp_path, selected):
+    out = tmp_path / "out"
+
+    assert run_only(two_case_suite(tmp_path), out, "c1", selected) == 2
+    assert not (out / JOB).exists()
