@@ -99,3 +99,21 @@ Labels used here are the teams' (not blind in the sense of the full pipeline). T
   The orchestrator asked for tables/<object>/ copied to the local tables/ folder and a top_donor_frac column in
   reference_clusters.tsv: 05_aggregate.py already writes top_donor, top_donor_frac, donors_for_90pct,
   one_or_two_donor_cluster, defining_donors, team_cluster_best, team_cluster_jaccard, b1_defined_by.
+[14:29] JOB b4_tasks_FAB COMPLETED: all 212 EXC_fable tasks, none failed.
+[14:29] JOB 63974198 b4_agg (8 CPU): scripts/05_aggregate_all.sh EXC_fable EXC_custom -> tables/<tag>/, figures/<tag>/.
+  EXC_fable final (R = 100); EXC_custom interim (456 runs: 8 halves, 51-61 matched subsets each). COMPLETED 14:30.
+[14:31] JOB 63974221 b4_seeds_EXC (16 CPU, 120G): scripts/03_seeds_exc.sh = 03_reference.py EXC_custom seeds 1-5, then
+  EXC_fable seeds 1-2 (the ceiling).
+[14:33] CHANGE to 04_tasks.py: --reverse (helper jobs take tasks from the end), --then-aggregate (run 05_aggregate.py for
+  given tags when the task loop ends), local scratch dir named by pid (two jobs on one node no longer share it).
+  Running EXC jobs are unaffected (their main loop is already loaded; workers' run_task is unchanged).
+[14:33] CANCELLED my job 63973771 (b4_tasks_ALL0, chunk 0 of 4; 144 ALL tasks done, kept) and SUBMITTED 63974237
+  b4_finish_ALL (16 CPU, 96G, 4 h): all remaining ALL_custom tasks in one job (--max-rep 50, budget 205 min), then
+  05_aggregate.py for EXC_custom, EXC_fable and ALL_custom. Why: with four jobs at most, the remaining ALL chunks could
+  not be queued; one job that finishes ALL and then aggregates everything needs no further submission.
+[14:35] READ interim tables. Checked the one interim "changes" (age < 72 y, arm H): the varying part of that half is the
+  27 younger GSE327289 donors; they hold 10 of 24 CBD/PiD tauopathy donors vs 5 of 24 among the older (donor_flags
+  diagnosis), so the flag is confounded with tauopathy subtype inside "Non-AD dementia". Per-cluster "lost with the
+  flag": 4 of 156 eligible pairs in arm H, 10 of 170 in U (chance level for a 5 % screen).
+[14:40] WROTE report.md (interim: EXC_custom 8 testable halves with 51-61 of 100 null draws; EXC_fable sex final; the
+  rest pending). Copied tables/EXC_custom and tables/EXC_fable and figures/ to the local folder.

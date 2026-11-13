@@ -130,6 +130,17 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
     - **Cluster 4:** marked a two-donor QC artefact in a new column.
     - Sent to RS3 for section 3.
 
+37. **Report: build interim results now.** BR made the summary changes for B1 version 3 and was told to render. RS4's script failed on an empty B4 table; it was told to guard on `included("B4")` and to build section 4 from B4's interim results. B2 was asked for an interim `report.md` with its finished tables copied locally.
+38. **B4 interim (about 14:40 UTC, excGSE263468 pool).** The custom object has 51–61 of 100 matched subsets per half; the fable5.1 sex check is final.
+    - **Sex** holds in both teams' objects and both arms; this is the firmest result.
+    - **Age < 72 y** "changes" on AMI in arm H only (interim, p 0.019). It is confounded with tauopathy subtype in GSE327289; arm U holds.
+    - **Per-cluster flag losses** are at about chance level. The exception is Sst interneurons merging in the female half, custom only.
+    - **Not separable from study:** chemistry, region, sort and the study leave-outs, in this pool.
+    - **Harmony:** it partly removes AD structure in GSE327289, so for age and APOE arm U is the one to read.
+    - **Still running:** the ALL pool (50 subsets per half, decided in advance) and the ceiling; about 17:30 UTC.
+    - **B1's `work/`:** B4 no longer needs it.
+    - **Review:** independent reviewer BS4 (`ses_e2aa80c12ffeX4uWykMjgqPVKT`) started on B4.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |
@@ -140,6 +151,7 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 | B4 | `ses_e2b377c25ffeiJaJBk3QSq3XDf` | Sensitivity of the embedding and clustering | `analyses/metadata_sensitivity_clustering/` |
 | B5 | `ses_e2b373f7cffecM5ZPvEq0IbbAi` | Sensitivity of the 59 published claims | `analyses/metadata_sensitivity_claims/` |
 | BR | `ses_e2af83c6effeUa4WnCvTOCILUX` | The analysis report: figures, graphs, tables | `analyses/report/` |
+| BS4 | `ses_e2aa80c12ffeX4uWykMjgqPVKT` | Independent statistical review of B4 | `analyses/review/` |
 | BS | `ses_e2af287dfffe06ABumOZGAlfWL` | Independent statistical review of each analysis | `analyses/review/` |
 | F1, F2 | `ses_e2b4313f3ffe4FFD0IP92OTS21`, `ses_e2b42d03dffebvFCHKtD00QZ7Q` | Track A; stopped at Mrinal's request | `analyses/concordance_existing_labels/`, `analyses/neun_sort_existing_labels/` |
 

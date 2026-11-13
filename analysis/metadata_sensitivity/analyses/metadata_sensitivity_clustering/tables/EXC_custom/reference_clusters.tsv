@@ -1,0 +1,86 @@
+arm	ref_cluster	n_cells	n_donors	team_cell_type_majority	team_cell_type_frac	team_cell_state_majority	team_cell_state_frac	top_study	top_study_frac	n_studies_ge5pct	top_donor	top_donor_frac	donors_for_90pct	one_or_two_donor_cluster	defining_donors	team_cluster_best	team_cluster_jaccard	name	b1_defined_by
+H	0	12667	54	Excitatory neuron	0.997	L4 IT	0.993	GSE284141	0.442	3	GSE284141_D13	0.061	28	False		0	0.963	H0 L4 IT	
+H	1	753	6	Excitatory neuron	0.997	Exc heat-shock (GSE284141 single sample; low quality)	0.963	GSE284141	0.987	1	GSE284141_D04	0.984	1	True	GSE284141_D04	30	0.96	H1 Exc heat-shock (GSE284141 single sample; low quality)	donor: donor=GSE284141_D04
+H	2	5499	50	Excitatory neuron	0.984	L4 IT	0.942	GSE284141	0.454	3	GSE284141_D09	0.06	31	False		20	0.885	H2 L4 IT	
+H	3	309	32	OPC	0.735	OPC	0.735	GSE284141	0.657	2	GSE284141_D13	0.133	20	False		12	0.012	H3 OPC	
+H	4	14489	74	Doublet/ambient	0.906	Neuron+glia mixed	0.906	GSE284141	0.6	3	GSE284141_D03	0.295	22	False		4	0.862	H4 Neuron+glia mixed	donor-level covariate: pmi_flag=lt_median
+H	5	20507	58	Excitatory neuron	0.996	L2/3 IT	0.992	GSE284141	0.365	3	GSE303823_ADD_4	0.081	26	False		3	0.856	H5 L2/3 IT	
+H	6	22066	57	Excitatory neuron	0.992	L2/3 IT	0.991	GSE243292	0.393	3	GSE303823_ADD_4	0.067	30	False		2	0.879	H6 L2/3 IT	
+H	7	11446	77	Inhibitory neuron	0.99	Pvalb	0.978	GSE284141	0.437	3	GSE284141_D09	0.053	33	False		5	0.957	H7 Pvalb	
+H	8	2742	59	Astrocyte	0.836	Astrocyte protoplasmic (SLC1A2/GPC5)	0.607	GSE243292	0.518	2	GSE243292_D9	0.097	25	False		7	0.056	H8 Astrocyte protoplasmic (SLC1A2/GPC5)	
+H	9	12180	54	Excitatory neuron	0.998	L5 IT	0.993	GSE284141	0.441	3	GSE284141_D08	0.062	30	False		9	0.978	H9 L5 IT	
+H	10	1350	3	Excitatory neuron	0.999	L2/3 IT (GSE284141 single sample)	0.801	GSE284141	0.999	1	GSE284141_D12	0.998	1	True	GSE284141_D12	37	0.794	H10 L2/3 IT (GSE284141 single sample)	donor: donor=GSE284141_D12
+H	11	14528	66	Inhibitory neuron	0.994	Vip	0.991	GSE284141	0.418	4	GSE303823_CTRL_6	0.06	35	False		18	0.984	H11 Vip	
+H	12	5366	65	Inhibitory neuron	0.998	Lamp5/Lamp5 Lhx6	0.994	GSE284141	0.411	4	GSE284141_D09	0.054	34	False		22	0.985	H12 Lamp5/Lamp5 Lhx6	
+H	13	3175	83	Low quality/stress	0.977	Stress-response mixed lineage	0.977	GSE303823	0.431	4	GSE303823_DLB_8	0.421	21	False		1	0.945	H13 Stress-response mixed lineage	
+H	14	25830	95	Astrocyte	0.993	Astrocyte protoplasmic (SLC1A2/GPC5)	0.992	GSE243292	0.362	5	GSE303823_ADD_4	0.071	34	False		7	0.884	H14 Astrocyte protoplasmic (SLC1A2/GPC5)	
+H	15	12471	105	Astrocyte	0.995	Astrocyte GFAP-high	0.892	GSE243292	0.385	5	GSE243292_D3	0.153	38	False		8	0.842	H15 Astrocyte GFAP-high	
+H	16	8143	135	Pericyte/SMC	0.991	Pericyte/SMC	0.991	GSE327289	0.759	2	GSE327289_D2018	0.033	82	False		25	0.976	H16 Pericyte/SMC	
+H	17	7717	53	Excitatory neuron	0.995	L6 IT	0.99	GSE243292	0.435	3	GSE243292_D8	0.065	29	False		10	0.935	H17 L6 IT	
+H	18	7593	59	Excitatory neuron	0.996	L6b/L6 CT	0.994	GSE243292	0.444	4	GSE243292_D8	0.067	33	False		11	0.975	H18 L6b/L6 CT	
+H	19	18954	69	OPC	0.996	OPC	0.996	GSE243292	0.347	5	GSE284141_D13	0.04	43	False		12	0.982	H19 OPC	
+H	20	7283	67	Inhibitory neuron	0.992	Sst	0.973	GSE284141	0.514	3	GSE284141_D09	0.098	31	False		6	0.95	H20 Sst	
+H	21	2611	37	Inhibitory neuron	0.988	Striatal-like GABAergic (GSE303823-specific)	0.982	GSE303823	0.971	1	GSE303823_DLB_6	0.518	5	False		24	0.976	H21 Striatal-like GABAergic (GSE303823-specific)	study: study=GSE303823
+H	22	20349	138	Microglia/PVM	0.997	Microglia-PVM	0.997	GSE327289	0.366	5	GSE284141_D09	0.045	87	False		15	0.989	H22 Microglia-PVM	
+H	23	51173	68	Oligodendrocyte	0.998	Oligodendrocyte	0.945	GSE243292	0.383	3	GSE243292_D1	0.064	36	False		13	0.703	H23 Oligodendrocyte	
+H	24	21858	69	Oligodendrocyte	1.0	Oligodendrocyte Oligo_1-like	0.506	GSE303823	0.371	4	GSE303823_ADD_7	0.182	33	False		17	0.488	H24 Oligodendrocyte Oligo_1-like	
+H	25	42580	68	Oligodendrocyte	0.999	Oligodendrocyte	0.993	GSE243292	0.478	3	GSE243292_D9	0.063	39	False		16	0.484	H25 Oligodendrocyte	
+H	26	2862	27	Oligodendrocyte	1.0	Oligodendrocyte	0.998	GSE303823	0.863	2	GSE303823_ADD_5	0.84	4	False		14	0.103	H26 Oligodendrocyte	
+H	27	7540	110	T/NK lymphocyte	0.998	T/NK lymphocyte	0.998	GSE327289	0.974	1	GSE327289_D1821	0.109	51	False		32	0.998	H27 T/NK lymphocyte	
+H	28	2422	27	Oligodendrocyte	0.999	Oligodendrocyte heat-shock (GSE287652-specific)	0.499	GSE287652	0.533	2	GSE287652_AD4	0.533	2	True	GSE287652_AD4,GSE138852_AD1_AD2	28	0.495	H28 Oligodendrocyte heat-shock (GSE287652-specific)	
+H	29	4844	134	VLMC/Fibroblast	0.982	VLMC/Fibroblast	0.982	GSE327289	0.814	3	GSE327289_D2350	0.048	76	False		19	0.979	H29 VLMC/Fibroblast	
+H	30	2454	49	Excitatory neuron	0.996	L6 IT Car3	0.994	GSE284141	0.456	3	GSE284141_D09	0.053	32	False		21	0.984	H30 L6 IT Car3	
+H	31	216	4	Doublet/ambient	0.894	Oligo+MSN+microglia mixed	0.894	GSE303823	0.995	1	GSE303823_DLB_2	0.519	2	True	GSE303823_DLB_2,GSE303823_DLB_7	31	0.885	H31 Oligo+MSN+microglia mixed	donor: donor=GSE303823_DLB_7
+H	32	2277	50	Excitatory neuron	0.994	L5/6 NP	0.99	GSE243292	0.441	3	GSE243292_D6	0.064	29	False		23	0.972	H32 L5/6 NP	
+H	33	626	10	Excitatory neuron	0.997	Exc heat-shock high (GSE287652-specific)	0.681	GSE287652	0.984	1	GSE287652_AD4	0.542	3	False		27	0.669	H33 Exc heat-shock high (GSE287652-specific)	study: study=GSE287652
+H	34	14303	135	Endothelial	0.985	Endothelial	0.985	GSE327289	0.78	2	GSE327289_D2223	0.052	72	False		26	0.982	H34 Endothelial	
+H	35	1165	27	Ependymal	0.999	Ependymal ciliated (CFAP54/FOXJ1)	0.999	GSE303823	0.951	1	GSE303823_DLB_6	0.818	2	True	GSE303823_DLB_6,GSE303823_DLB_2	33	0.999	H35 Ependymal ciliated (CFAP54/FOXJ1)	donor: donor=GSE303823_DLB_6
+H	36	8796	14	Inhibitory neuron	1.0	MSN-like striatal (PPP1R1B/DRD1/DRD2/PENK; GSE303823-specific)	0.999	GSE303823	1.0	1	GSE303823_DLB_7	0.301	5	False		34	0.998	H36 MSN-like striatal (PPP1R1B/DRD1/DRD2/PENK; GSE303823-specific)	study: study=GSE303823
+H	37	303	3	Astrocyte	1.0	Reactive astrocyte CHI3L1+ (GSE303823 single sample)	0.997	GSE303823	0.99	1	GSE303823_DLB_8	0.987	1	True	GSE303823_DLB_8	35	0.993	H37 Reactive astrocyte CHI3L1+ (GSE303823 single sample)	donor: donor=GSE303823_DLB_8
+H	38	168	2	Microglia/PVM	1.0	SPP1+/APOC1+/MSR1+/CD163+ macrophage-like (GSE303823-specific)	0.994	GSE303823	0.994	1	GSE303823_DLB_8	0.994	1	True	GSE303823_DLB_8	36	0.994	H38 SPP1+/APOC1+/MSR1+/CD163+ macrophage-like (GSE303823-specific)	donor: donor=GSE303823_DLB_8
+H	39	152	25	Doublet/ambient	0.974	Microglia+endothelial mixed	0.974	GSE327289	1.0	1	GSE327289_D2018	0.204	13	False		38	0.967	H39 Microglia+endothelial mixed	study: study=GSE327289
+U	0	7794	39	Excitatory neuron	0.91	L4 IT	0.899	GSE243292	0.981	1	GSE243292_D5	0.11	12	False		0	0.34	U0 L4 IT	
+U	1	17002	50	Excitatory neuron	0.932	L2/3 IT	0.929	GSE243292	0.984	1	GSE243292_D3	0.16	11	False		2	0.286	U1 L2/3 IT	
+U	2	5394	40	Excitatory neuron	0.847	L5 IT	0.837	GSE243292	0.983	1	GSE243292_D5	0.126	11	False		9	0.343	U2 L5 IT	
+U	3	15096	69	Doublet/ambient	0.755	Neuron+glia mixed	0.755	GSE284141	0.689	2	GSE284141_D03	0.346	11	False		4	0.649	U3 Neuron+glia mixed	donor-level covariate: pmi_flag=lt_median
+U	4	7151	66	Inhibitory neuron	0.992	Sst	0.98	GSE284141	0.509	3	GSE284141_D09	0.1	31	False		6	0.948	U4 Sst	
+U	5	892	12	Excitatory neuron	0.992	L2/3 IT	0.561	GSE287652	0.998	1	GSE287652_AD4	0.408	4	False		27	0.355	U5 L2/3 IT	
+U	6	5345	65	Inhibitory neuron	0.988	Lamp5/Lamp5 Lhx6	0.984	GSE284141	0.406	4	GSE284141_D09	0.055	34	False		22	0.96	U6 Lamp5/Lamp5 Lhx6	
+U	7	14638	67	Inhibitory neuron	0.98	Vip	0.975	GSE284141	0.411	4	GSE284141_D09	0.06	35	False		18	0.959	U7 Vip	
+U	8	7536	109	T/NK lymphocyte	0.998	T/NK lymphocyte	0.998	GSE327289	0.975	1	GSE327289_D1821	0.109	51	False		32	0.996	U8 T/NK lymphocyte	
+U	9	3947	48	Astrocyte	0.969	Astrocyte GFAP-high	0.757	GSE284141	0.682	2	GSE284141_D04	0.314	11	False		8	0.233	U9 Astrocyte GFAP-high	
+U	10	3892	26	Excitatory neuron	0.953	L2/3 IT	0.947	GSE284141	0.995	1	GSE284141_D09	0.513	3	False		3	0.11	U10 L2/3 IT	
+U	11	7393	59	Excitatory neuron	0.976	L6b/L6 CT	0.975	GSE243292	0.477	4	GSE243292_D8	0.07	33	False		11	0.914	U11 L6b/L6 CT	
+U	12	183	1	Excitatory neuron	1.0	L6b/L6 CT	1.0	GSE284141	1.0	1	GSE284141_D04	1.0	1	True	GSE284141_D04	11	0.024	U12 L6b/L6 CT	
+U	13	21833	51	Excitatory neuron	0.998	L2/3 IT	0.993	GSE303823	0.478	3	GSE303823_ADD_4	0.144	16	False		2	0.35	U13 L2/3 IT	
+U	14	1458	18	Excitatory neuron	0.874	L2/3 IT (GSE284141 single sample)	0.748	GSE284141	0.991	1	GSE284141_D12	0.828	3	False		37	0.746	U14 L2/3 IT (GSE284141 single sample)	donor: donor=GSE284141_D12
+U	15	3230	36	Excitatory neuron	0.993	L4 IT	0.97	GSE284141	0.705	2	GSE303823_CTRL_4	0.097	19	False		20	0.603	U15 L4 IT	
+U	16	18826	68	OPC	0.994	OPC	0.994	GSE243292	0.355	5	GSE284141_D13	0.04	42	False		12	0.972	U16 OPC	
+U	17	161	5	OPC	1.0	OPC	1.0	GSE303823	0.994	1	GSE303823_DLB_8	0.963	1	True	GSE303823_DLB_8	12	0.008	U17 OPC	
+U	18	7425	43	Excitatory neuron	0.994	L5 IT	0.99	GSE284141	0.696	2	GSE284141_D08	0.101	19	False		9	0.594	U18 L5 IT	
+U	19	11026	64	Inhibitory neuron	0.986	Pvalb	0.974	GSE284141	0.441	3	GSE284141_D09	0.055	31	False		5	0.914	U19 Pvalb	
+U	20	18420	76	Astrocyte	0.976	Astrocyte protoplasmic (SLC1A2/GPC5)	0.676	GSE243292	0.842	2	GSE243292_D3	0.109	16	False		7	0.358	U20 Astrocyte protoplasmic (SLC1A2/GPC5)	
+U	21	17872	86	Astrocyte	0.999	Astrocyte protoplasmic (SLC1A2/GPC5)	0.832	GSE284141	0.472	3	GSE303823_ADD_4	0.104	24	False		7	0.468	U21 Astrocyte protoplasmic (SLC1A2/GPC5)	
+U	22	7391	43	Excitatory neuron	0.994	L4 IT	0.989	GSE284141	0.744	2	GSE284141_D13	0.108	17	False		0	0.557	U22 L4 IT	
+U	23	14579	135	Endothelial	0.962	Endothelial	0.962	GSE327289	0.783	2	GSE327289_D2223	0.052	71	False		26	0.955	U23 Endothelial	
+U	24	49213	64	Oligodendrocyte	0.998	Oligodendrocyte	0.943	GSE243292	0.883	2	GSE243292_D2	0.112	14	False		16	0.248	U24 Oligodendrocyte	
+U	25	2256	48	Excitatory neuron	0.984	L5/6 NP	0.982	GSE243292	0.459	3	GSE243292_D6	0.066	28	False		23	0.948	U25 L5/6 NP	
+U	26	13101	131	Microglia/PVM	0.985	Microglia-PVM	0.985	GSE284141	0.369	4	GSE284141_D09	0.069	46	False		15	0.625	U26 Microglia-PVM	
+U	27	339	41	Microglia/PVM	0.537	SPP1+/APOC1+/MSR1+/CD163+ macrophage-like (GSE303823-specific)	0.49	GSE303823	0.513	2	GSE303823_DLB_8	0.496	14	False		36	0.488	U27 SPP1+/APOC1+/MSR1+/CD163+ macrophage-like (GSE303823-specific)	
+U	28	7326	123	Microglia/PVM	0.998	Microglia-PVM	0.998	GSE327289	0.946	1	GSE327289_D1669	0.055	57	False		15	0.357	U28 Microglia-PVM	
+U	29	12360	58	Oligodendrocyte	1.0	Oligodendrocyte	0.568	GSE303823	0.85	3	GSE303823_ADD_7	0.425	14	False		17	0.283	U29 Oligodendrocyte	
+U	30	16460	53	Oligodendrocyte	0.994	Oligodendrocyte	0.904	GSE303823	0.836	2	GSE303823_ADD_6	0.329	13	False		16	0.136	U30 Oligodendrocyte	
+U	31	8903	11	Inhibitory neuron	0.99	MSN-like striatal (PPP1R1B/DRD1/DRD2/PENK; GSE303823-specific)	0.987	GSE303823	1.0	1	GSE303823_DLB_7	0.307	5	False		34	0.986	U31 MSN-like striatal (PPP1R1B/DRD1/DRD2/PENK; GSE303823-specific)	study: study=GSE303823
+U	32	3664	33	Excitatory neuron	0.947	L6 IT	0.937	GSE243292	0.986	1	GSE243292_D8	0.142	11	False		10	0.412	U32 L6 IT	
+U	33	39952	63	Oligodendrocyte	0.998	Oligodendrocyte	0.885	GSE284141	0.763	3	GSE284141_D14	0.141	22	False		16	0.263	U33 Oligodendrocyte	
+U	34	1770	12	Oligodendrocyte	0.74	Oligodendrocyte	0.737	GSE138852	0.98	1	GSE138852_AD1_AD2	0.932	1	True	GSE138852_AD1_AD2	14	0.064	U34 Oligodendrocyte	
+U	35	4855	133	VLMC/Fibroblast	0.974	VLMC/Fibroblast	0.974	GSE327289	0.82	3	GSE327289_D2350	0.048	75	False		19	0.966	U35 VLMC/Fibroblast	
+U	36	2434	48	Excitatory neuron	0.994	L6 IT Car3	0.991	GSE284141	0.454	3	GSE284141_D09	0.053	32	False		21	0.971	U36 L6 IT Car3	
+U	37	4292	40	Excitatory neuron	0.998	L6 IT	0.994	GSE284141	0.736	2	GSE284141_D09	0.094	19	False		10	0.525	U37 L6 IT	
+U	38	8193	135	Pericyte/SMC	0.982	Pericyte/SMC	0.982	GSE327289	0.763	2	GSE327289_D2018	0.033	82	False		25	0.963	U38 Pericyte/SMC	
+U	39	1375	15	Low quality/stress	0.994	Stress-response mixed lineage	0.994	GSE303823	0.987	1	GSE303823_DLB_8	0.974	1	True	GSE303823_DLB_8	1	0.425	U39 Stress-response mixed lineage	
+U	40	1377	4	Oligodendrocyte	1.0	Oligodendrocyte heat-shock (GSE287652-specific)	0.867	GSE287652	0.994	1	GSE287652_AD4	0.994	1	True	GSE287652_AD4	28	0.845	U40 Oligodendrocyte heat-shock (GSE287652-specific)	donor: donor=GSE287652_AD4
+U	41	2857	27	Inhibitory neuron	0.97	Striatal-like GABAergic (GSE303823-specific)	0.875	GSE303823	0.992	1	GSE303823_DLB_6	0.479	5	False		24	0.85	U41 Striatal-like GABAergic (GSE303823-specific)	study: study=GSE303823
+U	42	1160	22	Ependymal	0.998	Ependymal ciliated (CFAP54/FOXJ1)	0.998	GSE303823	0.956	1	GSE303823_DLB_6	0.822	2	True	GSE303823_DLB_6,GSE303823_DLB_2	33	0.993	U42 Ependymal ciliated (CFAP54/FOXJ1)	donor: donor=GSE303823_DLB_6
+U	43	302	2	Astrocyte	1.0	Reactive astrocyte CHI3L1+ (GSE303823 single sample)	0.993	GSE303823	1.0	1	GSE303823_DLB_8	0.997	1	True	GSE303823_DLB_8	35	0.984	U43 Reactive astrocyte CHI3L1+ (GSE303823 single sample)	donor: donor=GSE303823_DLB_8
+U	44	1094	2	Excitatory neuron	0.998	Exc heat-shock (GSE284141 single sample; low quality)	0.658	GSE284141	1.0	1	GSE284141_D04	0.998	1	True	GSE284141_D04	30	0.654	U44 Exc heat-shock (GSE284141 single sample; low quality)	donor: donor=GSE284141_D04

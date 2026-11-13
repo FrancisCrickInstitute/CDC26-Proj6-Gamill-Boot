@@ -107,6 +107,19 @@ def b1_values(V):
         ag = x[x["object"].isin(ad["object"]) & (x["covariate"] == "age") & (x["p_r2"] < 0.05)]
         V["v2_ad_age"] = words_list([f"age is beyond its null too (p {f_p(p)})" for p in ag["p_r2"]]) or \
             "age is within its null there"
+        # version 3: neighbourhoods judged on the combined neighbour p (mixing and enrichment)
+        if "p_combined" in x.columns:
+            nb = x[(x["covariate"] == "AD_vs_Control") & (x["p_combined"] < 0.05)]
+            V["v3_ad_neigh"] = words_list([f"{B1_OBJ[o][1]} {B1_OBJ[o][0]} (combined p {f_p(p)})"
+                                           for o, p in zip(nb["object"], nb["p_combined"])]) or "no object"
+            V["v3_ad_neigh_teams"] = words_list(sorted({B1_OBJ[o][0] for o in nb["object"]}))
+            nn = x[(x["covariate"] == "AD_vs_Control") & ~(x["p_combined"] < 0.05)]
+            V["v3_ad_neigh_not"] = words_list(sorted({B1_OBJ[o][0] for o in nn["object"]} -
+                                                     {B1_OBJ[o][0] for o in nb["object"]}))
+            sn = x[(x["covariate"] == "sex") & (x["p_combined"] < 0.05)]
+            V["v3_sex_neigh"] = words_list([f"{B1_OBJ[o][1]} {B1_OBJ[o][0]} (combined p {f_p(p)}, q {f_p(q)})"
+                                            for o, p, q in zip(sn["object"], sn["p_combined"], sn["q_combined"])]) \
+                or "no object"
         sx = x[x["covariate"] == "sex"]
         V["v2_sex_r2"] = str(int((sx["p_r2"] < 0.05).sum()))
         both = sx[(sx["p_mixing"] < 0.05) & (sx["p_enrichment"] < 0.05)]
@@ -127,7 +140,15 @@ def b1_values(V):
         V["lamp5_loso_pmax"] = f_p(lo["p"].max())
     ntests = t / "cluster_donor_level_tests_all.tsv"
     if ntests.exists():
-        V["b1_n_cluster_tests"] = str(len(read_tsv(ntests)))
+        tt = read_tsv(ntests)
+        V["b1_n_cluster_tests"] = str(len(tt))
+        if lamp.exists():
+            ad_t = tt[tt["covariate"] == "AD_vs_Control"]
+            n_all = int((ad_t["object"] == "ALL_custom").sum())
+            n_any = len(ad_t)
+            p0 = float(d25["p"])
+            V["lamp5_bonf_obj"] = f"{min(1, p0 * n_all):.2f} (Bonferroni over its object's {n_all} AD tests)"
+            V["lamp5_bonf_all"] = f"{min(1, p0 * n_any):.2f} (over all {n_any} AD tests of the five objects)"
     # the review of B1 (analyses/review/B1_checks/): the design held fixed, and the cluster rule under chance
     rv = ANALYSES_REVIEW / "B1_checks"
     if (rv / "rv_perm_all_objects.tsv").exists():

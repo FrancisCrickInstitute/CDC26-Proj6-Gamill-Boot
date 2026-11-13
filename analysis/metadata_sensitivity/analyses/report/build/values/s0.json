@@ -8,6 +8,10 @@
  "b1_group_covs_absent": "condition, AD against control, sex, APOE or age",
  "v2_ad_objects": "ALL custom (p 0.007, q 0.019)",
  "v2_ad_age": "age is beyond its null too (p 0.035)",
+ "v3_ad_neigh": "ALL custom (combined p 0.002) and excGSE263468 custom (combined p 0.006)",
+ "v3_ad_neigh_teams": "custom",
+ "v3_ad_neigh_not": "ClawBio and fable5.1",
+ "v3_sex_neigh": "ALL custom (combined p 0.004, q 0.007)",
  "v2_sex_r2": "0",
  "v2_sex_neigh_both": "0",
  "v2_sex_neigh_one": "ALL custom (mixing p 0.002, enrichment p 0.14)",
@@ -15,6 +19,8 @@
  "lamp5_studies": "5 of 5",
  "lamp5_loso_pmax": "0.006",
  "b1_n_cluster_tests": "349",
+ "lamp5_bonf_obj": "0.02 (Bonferroni over its object's 35 AD tests)",
+ "lamp5_bonf_all": "0.10 (over all 171 AD tests of the five objects)",
  "rv_ad_objects": "custom's ALL object",
  "rv_ad_also": "the PMI split and age",
  "rv_cond": "2 of 5",
@@ -33,5 +39,5 @@
  "included_B2": "no",
  "included_B5": "yes",
  "n_matters_cells": "2",
- "matters_cells": "Chemistry in ALL for embedding structure (beyond the null (design held fixed, B1's corrected table; q < 0.05) in custom (p 0.001, q 0.005); fable5.1 (p 0.001, q 0.005)); Region in ALL for embedding structure (beyond the null (design held fixed, B1's corrected table; q < 0.05) in custom (p 0.001, q 0.005); fable5.1 (p 0.001, q 0.005))"
+ "matters_cells": "Chemistry in ALL for embedding structure (beyond the null (design held fixed, B1; q < 0.05) in custom (p 0.001, q 0.005); fable5.1 (p 0.001, q 0.005); neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.002, q 0.005; both statistics); fable5.1 (p 0.002, q 0.009; both statistics)); Region in ALL for embedding structure (beyond the null (design held fixed, B1; q < 0.05) in custom (p 0.001, q 0.005); fable5.1 (p 0.001, q 0.005); neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.002, q 0.005; both statistics); fable5.1 (p 0.002, q 0.009; both statistics))"
 }

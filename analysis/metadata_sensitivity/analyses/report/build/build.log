@@ -1,10 +1,43 @@
 == s1_design
 == s3_structure
 == s4_clustering
+Traceback (most recent call last):
+  File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/scripts/s4_clustering.py", line 1095, in <module>
+    main()
+  File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/scripts/s4_clustering.py", line 1072, in main
+    tabs = load()
+           ^^^^^^
+  File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/scripts/s4_clustering.py", line 144, in load
+    tabs[n] = load_table(n)
+              ^^^^^^^^^^^^^
+  File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/scripts/s4_clustering.py", line 82, in load_table
+    frames.append(read_tsv(p).assign(tag=tag))
+                  ^^^^^^^^^^^
+  File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/scripts/rcommon.py", line 380, in read_tsv
+    return pd.read_csv(path, sep="\t", keep_default_na=False, na_values=["", "NA", "nan", "NaN"], **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/.venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1866, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/.venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 423, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/.venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 2721, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/.venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 3006, in _make_engine
+    return mapping[engine](f, **self.options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/.venv/lib/python3.12/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 107, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/parsers.pyx", line 735, in pandas._libs.parsers.TextReader.__cinit__
+pandas.errors.EmptyDataError: No columns to parse from file
+WARNING: s4_clustering.py failed; B4 is not included yet, so its section stays a placeholder
 == s5_composition
 == s6_de
 == s7_claims
-wrote analyses/report/report.md (1117 lines)
+wrote analyses/report/report.md (1107 lines)
 wrote report.html
 wrote report.pdf
 {
@@ -14,7 +47,7 @@ wrote report.pdf
   "ok": true
  },
  "html": {
-  "bytes": 3540586,
+  "bytes": 3539008,
   "external_refs": [],
   "n_img": 15,
   "n_figure": 15,
@@ -25,12 +58,12 @@ wrote report.pdf
   "images_total": 15,
   "toc_entries": 18,
   "requests_blocked": [],
-  "opened_from": "/private/var/folders/bz/mcd91b7943dgjb_pkmry9wtc0000gn/T/opencode/report_html_alone_7icviamv/report.html",
+  "opened_from": "/private/var/folders/bz/mcd91b7943dgjb_pkmry9wtc0000gn/T/opencode/report_html_alone_rs4zjjof/report.html",
   "ok": true
  },
  "pdf": {
-  "pages": 54,
-  "bytes": 3887407,
+  "pages": 55,
+  "bytes": 3894135,
   "outline_entries": 18,
   "captions_expected": 38,
   "captions_missing": [],
@@ -45,18 +78,19 @@ wrote report.pdf
    21,
    22,
    23,
-   31,
+   24,
    32,
-   40,
-   43,
+   33,
+   41,
    44,
    45,
    46,
-   50,
+   47,
    51,
    52,
    53,
-   54
+   54,
+   55
   ],
   "pages_with_ink_in_right_margin": [],
   "figure_pages_blank": [],

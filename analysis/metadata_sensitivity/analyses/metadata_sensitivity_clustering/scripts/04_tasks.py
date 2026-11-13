@@ -103,7 +103,21 @@ def main():
     ap.add_argument("--kinds", default="half,match,size,cellsub")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--max-rep", type=int, default=0, help="run matched/size replicates 1..max_rep only")
+    ap.add_argument("--reverse", action="store_true", help="take tasks from the end (a helper job beside a forward one)")
+    ap.add_argument("--then-aggregate", default="", help="comma-separated tags to aggregate (05_aggregate.py) at the end")
     a = ap.parse_args()
+    try:
+        _run(a)
+    finally:
+        if a.then_aggregate:
+            import subprocess
+            for tg in a.then_aggregate.split(","):
+                print("aggregating", tg, flush=True)
+                subprocess.run([sys.executable, "-u", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                                   "05_aggregate.py"), "--tag", tg], check=False)
+
+
+def _run(a):
     from b4lib import OUT, log
     W = f"{OUT}/work/{a.tag}"
     os.makedirs(f"{W}/results", exist_ok=True)
@@ -113,6 +127,8 @@ def main():
         tasks = [t for t in tasks if t["kind"] not in ("match", "size") or t["rep"] <= a.max_rep]
     tasks = [t for i, t in enumerate(tasks) if i % a.nchunks == a.chunk and t["kind"] in kinds]
     tasks = [t for t in tasks if not os.path.exists(f"{W}/results/{t['task_id']}.json")]
+    if a.reverse:
+        tasks = tasks[::-1]
     if a.limit:
         tasks = tasks[:a.limit]
     log("tasks to run in this chunk:", len(tasks))
@@ -120,7 +136,7 @@ def main():
         return
     total_threads = int(os.environ.get("B4_THREADS", "16"))
     threads = max(1, total_threads // a.workers)
-    local = f"/tmp/b4_{a.tag}_{os.environ.get('SLURM_JOB_ID', 'x')}_{a.chunk}"
+    local = f"/tmp/b4_{a.tag}_{os.getpid()}_{int(time.time())}_{a.chunk}{'r' if a.reverse else ''}"
     os.makedirs(local, exist_ok=True)
     for f in ("counts_data.npy", "counts_indices.npy", "counts_indptr.npy", "counts_shape.json"):
         shutil.copy(f"{W}/{f}", f"{local}/{f}")
