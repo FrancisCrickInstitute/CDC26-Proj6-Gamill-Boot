@@ -1,0 +1,342 @@
+{
+ "analysis": "main",
+ "config": {
+  "_fixed": "2026-11-13 ~12:20 UTC by agent F6, before any pseudobulk or similarity was computed. Changing any value after seeing a result must be logged with both results.",
+  "seed": 20261113,
+  "min_gene_bin": 1,
+  "_min_gene_bin": "gene bins from 01_pseudobulk: 0 = <300 genes, 1 = 300-499, 2 = >=500. Primary keeps bins >= 1 (>= 300 genes, spec 7.2); sensitivity run keeps bin 2 (>= 500)",
+  "exclude_qc_label": true,
+  "_exclude_qc_label": "cells the custom team curated as 'Exclude (QC)' (doublet or low-quality clusters) are left out on both sides (spec 7.3: same doublet handling on both sides)",
+  "T": 100000,
+  "_T": "common total, in counts summed over the analysis gene universe, to which every subtype profile is thinned",
+  "reps": 20,
+  "min_cells_profile": 30,
+  "min_donors_profile": 3,
+  "ceiling_splits": 10,
+  "ceiling_reps": 5,
+  "T_donor": 20000,
+  "min_cells_donor": 10,
+  "donor_reps": 10,
+  "d1_cpm": 5,
+  "d2_fold": 10,
+  "d2_ref_min_cpm": 5,
+  "nonneuronal_fold": 4,
+  "nonneuronal_min_cpm": 20,
+  "nonneuronal_min_cells": 30,
+  "nonneuronal_min_frac_studies": 0.5,
+  "markers_per_group": 50,
+  "marker_min_lfc": 1.0,
+  "differ_min_abs_lfc": 1.0,
+  "neuronal_ambient_fold": 4,
+  "rbfox3_detect_depth": 1000,
+  "published_rbfox3_expectation": {
+   "_source": "R3 4.5: Pressl 2024 (NeuN-low gates: VIP, PVALB, layer 4 RORB excitatory; NeuN-high: CUX2 layer 2/3 excitatory, LAMP5, RELN); Ruf 2026 (RBFOX3 transcript high in all excitatory neurons and LAMP5 interneurons, lower in other interneurons)",
+   "Vip": "NeuN-low (Pressl 2024); lower transcript (Ruf 2026)",
+   "Pvalb": "NeuN-low (Pressl 2024); lower transcript (Ruf 2026)",
+   "L4 IT": "NeuN-low (layer 4 RORB, Pressl 2024)",
+   "L2/3 IT": "NeuN-high (CUX2 layer 2/3, Pressl 2024); high transcript (Ruf 2026)",
+   "Lamp5": "NeuN-high (Pressl 2024); high transcript (Ruf 2026)",
+   "Lamp5 Lhx6": "high transcript (LAMP5, Ruf 2026)",
+   "Sst": "lower transcript (Ruf 2026)",
+   "Sncg": "lower transcript (Ruf 2026)",
+   "Chandelier": "lower transcript (Ruf 2026)",
+   "Pax6": "lower transcript (Ruf 2026)",
+   "Sst Chodl": "lower transcript (Ruf 2026)"
+  },
+  "analyses": {
+   "main": {
+    "_what": "Primary. 10x nuclei, frontal-cortex unsorted studies as references; the within-study paired comparison and the cross-study comparisons",
+    "min_gene_bin": 1,
+    "sources": {
+     "S263_paired10x": {
+      "study": "GSE263468",
+      "fraction": "neun_sorted",
+      "chem": "10x",
+      "paired": true,
+      "role": "sorted"
+     },
+     "U263_paired10x": {
+      "study": "GSE263468",
+      "fraction": "unsorted",
+      "chem": "10x",
+      "paired": true,
+      "role": "unsorted"
+     },
+     "S263_frontal10x": {
+      "study": "GSE263468",
+      "fraction": "neun_sorted",
+      "chem": "10x",
+      "regions": [
+       "frontal"
+      ],
+      "role": "sorted"
+     },
+     "S263_all10x": {
+      "study": "GSE263468",
+      "fraction": "neun_sorted",
+      "chem": "10x",
+      "role": "sorted"
+     },
+     "U263_frontal10x": {
+      "study": "GSE263468",
+      "fraction": "unsorted",
+      "chem": "10x",
+      "regions": [
+       "frontal"
+      ],
+      "role": "unsorted"
+     },
+     "U243292": {
+      "study": "GSE243292",
+      "fraction": "unsorted",
+      "chem": "10x",
+      "role": "unsorted"
+     },
+     "U303823": {
+      "study": "GSE303823",
+      "fraction": "unsorted",
+      "chem": "10x",
+      "role": "unsorted"
+     },
+     "U284141": {
+      "study": "GSE284141",
+      "fraction": "unsorted",
+      "chem": "10x",
+      "role": "unsorted"
+     }
+    },
+    "references": [
+     "U263_frontal10x",
+     "U243292",
+     "U303823",
+     "U284141"
+    ],
+    "comparisons": [
+     {
+      "name": "within_paired_10x",
+      "A": "S263_paired10x",
+      "B": "U263_paired10x",
+      "paired": true,
+      "tier": "primary"
+     },
+     {
+      "name": "cross_frontal_vs_U263",
+      "A": "S263_frontal10x",
+      "B": "U263_frontal10x",
+      "paired": false,
+      "tier": "primary"
+     },
+     {
+      "name": "cross_frontal_vs_U243292",
+      "A": "S263_frontal10x",
+      "B": "U243292",
+      "paired": false,
+      "tier": "primary"
+     },
+     {
+      "name": "cross_frontal_vs_U303823",
+      "A": "S263_frontal10x",
+      "B": "U303823",
+      "paired": false,
+      "tier": "primary"
+     },
+     {
+      "name": "cross_frontal_vs_U284141",
+      "A": "S263_frontal10x",
+      "B": "U284141",
+      "paired": false,
+      "tier": "primary"
+     },
+     {
+      "name": "cross_allregions_vs_U243292",
+      "A": "S263_all10x",
+      "B": "U243292",
+      "paired": false,
+      "tier": "sensitivity"
+     },
+     {
+      "name": "cross_allregions_vs_U303823",
+      "A": "S263_all10x",
+      "B": "U303823",
+      "paired": false,
+      "tier": "sensitivity"
+     },
+     {
+      "name": "cross_allregions_vs_U284141",
+      "A": "S263_all10x",
+      "B": "U284141",
+      "paired": false,
+      "tier": "sensitivity"
+     }
+    ],
+    "rbfox3_sources": [
+     "U263_frontal10x",
+     "U243292",
+     "U303823",
+     "U284141",
+     "U263_paired10x"
+    ]
+   },
+   "dropseq": {
+    "_what": "Secondary. GSE263468 Drop-seq paired units; selection genes and normal range from the 10x frontal references (not chemistry-matched: stated)",
+    "min_gene_bin": 1,
+    "sources": {
+     "S263_pairedDS": {
+      "study": "GSE263468",
+      "fraction": "neun_sorted",
+      "chem": "dropseq",
+      "paired": true,
+      "role": "sorted"
+     },
+     "U263_pairedDS": {
+      "study": "GSE263468",
+      "fraction": "unsorted",
+      "chem": "dropseq",
+      "paired": true,
+      "role": "unsorted"
+     },
+     "U263_frontal10x": {
+      "study": "GSE263468",
+      "fraction": "unsorted",
+      "chem": "10x",
+      "regions": [
+       "frontal"
+      ],
+      "role": "unsorted"
+     },
+     "U243292": {
+      "study": "GSE243292",
+      "fraction": "unsorted",
+      "chem": "10x",
+      "role": "unsorted"
+     },
+     "U303823": {
+      "study": "GSE303823",
+      "fraction": "unsorted",
+      "chem": "10x",
+      "role": "unsorted"
+     },
+     "U284141": {
+      "study": "GSE284141",
+      "fraction": "unsorted",
+      "chem": "10x",
+      "role": "unsorted"
+     }
+    },
+    "references": [
+     "U263_frontal10x",
+     "U243292",
+     "U303823",
+     "U284141"
+    ],
+    "comparisons": [
+     {
+      "name": "within_paired_dropseq",
+      "A": "S263_pairedDS",
+      "B": "U263_pairedDS",
+      "paired": true,
+      "tier": "secondary"
+     }
+    ],
+    "rbfox3_sources": [
+     "U263_pairedDS"
+    ]
+   },
+   "entorhinal": {
+    "_what": "Secondary. Adds the two entorhinal-cortex unsorted studies (flagged: another region; GSE138852 pools two donors per library and ships 10,850 genes) to the references",
+    "min_gene_bin": 1,
+    "sources": {
+     "S263_frontal10x": {
+      "study": "GSE263468",
+      "fraction": "neun_sorted",
+      "chem": "10x",
+      "regions": [
+       "frontal"
+      ],
+      "role": "sorted"
+     },
+     "U263_frontal10x": {
+      "study": "GSE263468",
+      "fraction": "unsorted",
+      "chem": "10x",
+      "regions": [
+       "frontal"
+      ],
+      "role": "unsorted"
+     },
+     "U243292": {
+      "study": "GSE243292",
+      "fraction": "unsorted",
+      "chem": "10x",
+      "role": "unsorted"
+     },
+     "U303823": {
+      "study": "GSE303823",
+      "fraction": "unsorted",
+      "chem": "10x",
+      "role": "unsorted"
+     },
+     "U284141": {
+      "study": "GSE284141",
+      "fraction": "unsorted",
+      "chem": "10x",
+      "role": "unsorted"
+     },
+     "U138852": {
+      "study": "GSE138852",
+      "fraction": "unsorted",
+      "chem": "10x",
+      "role": "unsorted"
+     },
+     "U287652": {
+      "study": "GSE287652",
+      "fraction": "unsorted",
+      "chem": "10x",
+      "role": "unsorted"
+     }
+    },
+    "references": [
+     "U263_frontal10x",
+     "U243292",
+     "U303823",
+     "U284141",
+     "U138852",
+     "U287652"
+    ],
+    "comparisons": [
+     {
+      "name": "cross_frontal_vs_U138852",
+      "A": "S263_frontal10x",
+      "B": "U138852",
+      "paired": false,
+      "tier": "secondary"
+     },
+     {
+      "name": "cross_frontal_vs_U287652",
+      "A": "S263_frontal10x",
+      "B": "U287652",
+      "paired": false,
+      "tier": "secondary"
+     }
+    ],
+    "rbfox3_sources": [
+     "U138852",
+     "U287652"
+    ]
+   },
+   "main_500genes": {
+    "_what": "Sensitivity: the primary analysis at >= 500 genes per nucleus",
+    "min_gene_bin": 2,
+    "sources": "main",
+    "references": "main",
+    "comparisons": "main",
+    "rbfox3_sources": []
+   }
+  }
+ },
+ "n_measured": 25757,
+ "n_U": 7467,
+ "n_U0": 9784,
+ "keep_centring": true,
+ "seconds": 94.9
+}

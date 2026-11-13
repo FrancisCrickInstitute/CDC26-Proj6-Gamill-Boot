@@ -59,3 +59,18 @@ run inside the project container through env/R-4.6.0 with BABS_CMD=bash, partiti
   STATUS RUN (spec 6.4). Job 63973193 (f3status):
   scripts/run_step.sh scripts/f3_status.py --cells $FT/harvest/cells.tsv.gz --evidence $FT/evidence/evidence.tsv.gz
   --vocab $FT/harvest/vocab_to_class.tsv --f2 $FT/mmc_gse263468/labels.tsv.gz --outdir out/status (4 CPU, 64G, 3h)
+  Job 63973191 COMPLETED 00:01:10, MaxRSS 1.2 GB, 0 warnings. 24 labellings for GSE263468, 11 for GSE327289.
+[2026-11-13T13:06Z] THRESHOLDS.md section 13 (what the interval simulation changes): headline stays the brief's
+  Korn-Graubard; bias-reduced KG printed beside it; second concentration flag at 0.25 for description. Written
+  before any real output was opened.
+[2026-11-13T13:06Z] Tables: job 63973204 (f3tables) scripts/make_tables.sh out/labels_v3 - out/tables_labels.md. COMPLETED.
+  First look at real outputs after this point.
+[2026-11-13T13:09Z] GSE327289 extras: job 63973235 (f3g327) scripts/f3_gse327289_extra.py -> out/gse327289_extra/.
+  COMPLETED 00:00:14. Authors' labels x team classes; team agreement on nuclei outside the secondary target set.
+[2026-11-13T13:10Z] Tidy extracts for the report agent: job 63973253 FAILED (bug: duplicate 'study' column); fixed;
+  job 63973255 (f3tidy) scripts/run_tidy.sh out/labels_v3 - out/tidy COMPLETED. Copied to the Mac (tidy/).
+[2026-11-13T13:12Z] Status, primary configuration only, to deliver sooner: job 63973286 (f3statusP)
+  scripts/f3_status_v2.py --primary-only ... --outdir out/status_primary. f3_status_v2.py = f3_status.py plus the
+  --primary-only flag (quantiles 5/95; internal reference for GSE263468, pool for GSE327289); identical counts to
+  the full run on the synthetic data (24,780 rows, 0 differences). Full job 63973193 keeps running.
+[2026-11-13T13:16Z] REPORT.md drafted (labels part); status section pending.

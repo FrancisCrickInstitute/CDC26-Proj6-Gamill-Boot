@@ -1,0 +1,214 @@
+source	study	role	group	broad	n_cells	n_donors_any	n_donors_ge10	counts_in_U	assessable	why_not
+S263_paired10x	GSE263468	sorted	Chandelier	inhibitory_neuron	595	21	16	2200169	True	
+S263_paired10x	GSE263468	sorted	L2/3 IT	excitatory_neuron	42437	21	21	246547718	True	
+S263_paired10x	GSE263468	sorted	L4 IT	excitatory_neuron	17467	21	21	92380627	True	
+S263_paired10x	GSE263468	sorted	L5 ET	excitatory_neuron	98	18	2	204421	True	
+S263_paired10x	GSE263468	sorted	L5 IT	excitatory_neuron	13437	21	21	84416927	True	
+S263_paired10x	GSE263468	sorted	L5/6 NP	excitatory_neuron	2343	21	21	11049111	True	
+S263_paired10x	GSE263468	sorted	L6 CT	excitatory_neuron	4092	21	21	25950992	True	
+S263_paired10x	GSE263468	sorted	L6 IT	excitatory_neuron	7984	21	21	64039736	True	
+S263_paired10x	GSE263468	sorted	L6 IT Car3	excitatory_neuron	2313	21	21	17094374	True	
+S263_paired10x	GSE263468	sorted	L6b	excitatory_neuron	3955	21	21	26503067	True	
+S263_paired10x	GSE263468	sorted	Lamp5	inhibitory_neuron	3522	21	21	9995986	True	
+S263_paired10x	GSE263468	sorted	Lamp5 Lhx6	inhibitory_neuron	1621	21	21	5718131	True	
+S263_paired10x	GSE263468	sorted	Pax6	inhibitory_neuron	660	20	17	2199359	True	
+S263_paired10x	GSE263468	sorted	Pvalb	inhibitory_neuron	9139	21	21	40667230	True	
+S263_paired10x	GSE263468	sorted	Sncg	inhibitory_neuron	1302	21	18	2727852	True	
+S263_paired10x	GSE263468	sorted	Sst	inhibitory_neuron	5113	21	21	13674112	True	
+S263_paired10x	GSE263468	sorted	Sst Chodl	inhibitory_neuron	166	19	7	483867	True	
+S263_paired10x	GSE263468	sorted	Vip	inhibitory_neuron	6512	21	21	18801610	True	
+S263_paired10x	GSE263468	sorted	astrocyte	astrocyte	711	20	19	1031102	True	
+S263_paired10x	GSE263468	sorted	endothelial	endothelial	21	12	0	23659	False	cells<30;counts<100000
+S263_paired10x	GSE263468	sorted	fibroblast	fibroblast	14	7	0	16755	False	cells<30;counts<100000
+S263_paired10x	GSE263468	sorted	lymphoid	lymphoid	2	2	0	1653	False	cells<30;donors<3;counts<100000
+S263_paired10x	GSE263468	sorted	microglia	microglia	159	18	5	124819	True	
+S263_paired10x	GSE263468	sorted	mural	mural	15	10	0	11166	False	cells<30;counts<100000
+S263_paired10x	GSE263468	sorted	oligodendrocyte	oligodendrocyte	617	20	12	691437	True	
+S263_paired10x	GSE263468	sorted	oligodendrocyte_precursor	oligodendrocyte_precursor	140	20	5	217320	True	
+U263_paired10x	GSE263468	unsorted	Chandelier	inhibitory_neuron	621	21	18	2907263	True	
+U263_paired10x	GSE263468	unsorted	L2/3 IT	excitatory_neuron	18853	21	21	159955198	True	
+U263_paired10x	GSE263468	unsorted	L4 IT	excitatory_neuron	7643	21	21	57520073	True	
+U263_paired10x	GSE263468	unsorted	L5 ET	excitatory_neuron	45	15	1	108234	True	
+U263_paired10x	GSE263468	unsorted	L5 IT	excitatory_neuron	5792	21	21	55074319	True	
+U263_paired10x	GSE263468	unsorted	L5/6 NP	excitatory_neuron	931	21	19	7020049	True	
+U263_paired10x	GSE263468	unsorted	L6 CT	excitatory_neuron	1680	21	21	15034376	True	
+U263_paired10x	GSE263468	unsorted	L6 IT	excitatory_neuron	3135	21	21	35788369	True	
+U263_paired10x	GSE263468	unsorted	L6 IT Car3	excitatory_neuron	945	21	19	9405785	True	
+U263_paired10x	GSE263468	unsorted	L6b	excitatory_neuron	1677	21	21	16460847	True	
+U263_paired10x	GSE263468	unsorted	Lamp5	inhibitory_neuron	1646	21	21	7519864	True	
+U263_paired10x	GSE263468	unsorted	Lamp5 Lhx6	inhibitory_neuron	716	21	17	3992236	True	
+U263_paired10x	GSE263468	unsorted	Pax6	inhibitory_neuron	346	21	14	1771227	True	
+U263_paired10x	GSE263468	unsorted	Pvalb	inhibitory_neuron	4247	21	20	28949140	True	
+U263_paired10x	GSE263468	unsorted	Sncg	inhibitory_neuron	654	21	18	2221505	True	
+U263_paired10x	GSE263468	unsorted	Sst	inhibitory_neuron	2997	21	21	11467699	True	
+U263_paired10x	GSE263468	unsorted	Sst Chodl	inhibitory_neuron	82	18	0	456902	True	
+U263_paired10x	GSE263468	unsorted	Vip	inhibitory_neuron	3481	21	21	15741854	True	
+U263_paired10x	GSE263468	unsorted	astrocyte	astrocyte	9277	21	21	17056600	True	
+U263_paired10x	GSE263468	unsorted	endothelial	endothelial	45	12	1	67660	False	counts<100000
+U263_paired10x	GSE263468	unsorted	fibroblast	fibroblast	33	12	0	31112	False	counts<100000
+U263_paired10x	GSE263468	unsorted	lymphoid	lymphoid	8	3	0	13043	False	cells<30;counts<100000
+U263_paired10x	GSE263468	unsorted	microglia	microglia	3577	20	20	3184092	True	
+U263_paired10x	GSE263468	unsorted	mural	mural	42	15	0	44919	False	counts<100000
+U263_paired10x	GSE263468	unsorted	oligodendrocyte	oligodendrocyte	28137	21	21	33526900	True	
+U263_paired10x	GSE263468	unsorted	oligodendrocyte_precursor	oligodendrocyte_precursor	3949	21	21	9376643	True	
+U263_paired10x	GSE263468	unsorted	other_myeloid	other_myeloid	6	6	0	5717	False	cells<30;counts<100000
+S263_frontal10x	GSE263468	sorted	Chandelier	inhibitory_neuron	634	20	17	2119203	True	
+S263_frontal10x	GSE263468	sorted	L2/3 IT	excitatory_neuron	36166	20	20	191930033	True	
+S263_frontal10x	GSE263468	sorted	L4 IT	excitatory_neuron	15341	20	20	66927297	True	
+S263_frontal10x	GSE263468	sorted	L5 ET	excitatory_neuron	88	18	2	196711	True	
+S263_frontal10x	GSE263468	sorted	L5 IT	excitatory_neuron	13310	20	20	72149105	True	
+S263_frontal10x	GSE263468	sorted	L5/6 NP	excitatory_neuron	2459	20	20	9999377	True	
+S263_frontal10x	GSE263468	sorted	L6 CT	excitatory_neuron	3939	20	20	17137555	True	
+S263_frontal10x	GSE263468	sorted	L6 IT	excitatory_neuron	8741	20	20	58204114	True	
+S263_frontal10x	GSE263468	sorted	L6 IT Car3	excitatory_neuron	2322	20	20	13746459	True	
+S263_frontal10x	GSE263468	sorted	L6b	excitatory_neuron	4523	20	20	25715949	True	
+S263_frontal10x	GSE263468	sorted	Lamp5	inhibitory_neuron	3559	20	20	9655399	True	
+S263_frontal10x	GSE263468	sorted	Lamp5 Lhx6	inhibitory_neuron	1598	20	20	5299267	True	
+S263_frontal10x	GSE263468	sorted	Pax6	inhibitory_neuron	691	20	19	2233355	True	
+S263_frontal10x	GSE263468	sorted	Pvalb	inhibitory_neuron	8755	20	20	32554223	True	
+S263_frontal10x	GSE263468	sorted	Sncg	inhibitory_neuron	1380	20	19	3133147	True	
+S263_frontal10x	GSE263468	sorted	Sst	inhibitory_neuron	5007	20	20	11922374	True	
+S263_frontal10x	GSE263468	sorted	Sst Chodl	inhibitory_neuron	162	18	8	464635	True	
+S263_frontal10x	GSE263468	sorted	Vip	inhibitory_neuron	6485	20	20	17116513	True	
+S263_frontal10x	GSE263468	sorted	astrocyte	astrocyte	651	19	16	830047	True	
+S263_frontal10x	GSE263468	sorted	endothelial	endothelial	16	9	0	10965	False	cells<30;counts<100000
+S263_frontal10x	GSE263468	sorted	fibroblast	fibroblast	8	4	0	7160	False	cells<30;counts<100000
+S263_frontal10x	GSE263468	sorted	lymphoid	lymphoid	1	1	0	453	False	cells<30;donors<3;counts<100000
+S263_frontal10x	GSE263468	sorted	microglia	microglia	121	16	3	77939	False	counts<100000
+S263_frontal10x	GSE263468	sorted	mural	mural	14	9	0	12320	False	cells<30;counts<100000
+S263_frontal10x	GSE263468	sorted	oligodendrocyte	oligodendrocyte	560	19	11	556352	True	
+S263_frontal10x	GSE263468	sorted	oligodendrocyte_precursor	oligodendrocyte_precursor	125	20	4	162696	True	
+S263_all10x	GSE263468	sorted	Chandelier	inhibitory_neuron	772	25	21	2887745	True	
+S263_all10x	GSE263468	sorted	L2/3 IT	excitatory_neuron	51742	25	25	302400232	True	
+S263_all10x	GSE263468	sorted	L4 IT	excitatory_neuron	22109	25	25	115091676	True	
+S263_all10x	GSE263468	sorted	L5 ET	excitatory_neuron	109	22	2	237415	True	
+S263_all10x	GSE263468	sorted	L5 IT	excitatory_neuron	17272	25	25	108564392	True	
+S263_all10x	GSE263468	sorted	L5/6 NP	excitatory_neuron	3050	25	25	14267909	True	
+S263_all10x	GSE263468	sorted	L6 CT	excitatory_neuron	5133	25	25	31127781	True	
+S263_all10x	GSE263468	sorted	L6 IT	excitatory_neuron	10587	25	25	82881510	True	
+S263_all10x	GSE263468	sorted	L6 IT Car3	excitatory_neuron	3063	25	25	21980799	True	
+S263_all10x	GSE263468	sorted	L6b	excitatory_neuron	5194	25	25	34227521	True	
+S263_all10x	GSE263468	sorted	Lamp5	inhibitory_neuron	4429	25	25	13154085	True	
+S263_all10x	GSE263468	sorted	Lamp5 Lhx6	inhibitory_neuron	2013	25	25	7566229	True	
+S263_all10x	GSE263468	sorted	Pax6	inhibitory_neuron	813	24	21	2843231	True	
+S263_all10x	GSE263468	sorted	Pvalb	inhibitory_neuron	11407	25	25	51296415	True	
+S263_all10x	GSE263468	sorted	Sncg	inhibitory_neuron	1650	25	22	3923617	True	
+S263_all10x	GSE263468	sorted	Sst	inhibitory_neuron	6540	25	25	17873756	True	
+S263_all10x	GSE263468	sorted	Sst Chodl	inhibitory_neuron	196	23	8	605594	True	
+S263_all10x	GSE263468	sorted	Vip	inhibitory_neuron	8206	25	25	24686132	True	
+S263_all10x	GSE263468	sorted	astrocyte	astrocyte	799	24	21	1161652	True	
+S263_all10x	GSE263468	sorted	endothelial	endothelial	23	13	0	25470	False	cells<30;counts<100000
+S263_all10x	GSE263468	sorted	fibroblast	fibroblast	15	8	0	17914	False	cells<30;counts<100000
+S263_all10x	GSE263468	sorted	lymphoid	lymphoid	2	2	0	1653	False	cells<30;donors<3;counts<100000
+S263_all10x	GSE263468	sorted	microglia	microglia	167	21	5	128756	True	
+S263_all10x	GSE263468	sorted	mural	mural	18	12	0	14742	False	cells<30;counts<100000
+S263_all10x	GSE263468	sorted	oligodendrocyte	oligodendrocyte	694	24	15	753491	True	
+S263_all10x	GSE263468	sorted	oligodendrocyte_precursor	oligodendrocyte_precursor	157	24	5	242688	True	
+U263_frontal10x	GSE263468	unsorted	Chandelier	inhibitory_neuron	548	17	15	2285618	True	
+U263_frontal10x	GSE263468	unsorted	L2/3 IT	excitatory_neuron	12765	17	17	104997561	True	
+U263_frontal10x	GSE263468	unsorted	L4 IT	excitatory_neuron	4833	17	17	32991826	True	
+U263_frontal10x	GSE263468	unsorted	L5 ET	excitatory_neuron	38	13	1	95119	False	counts<100000
+U263_frontal10x	GSE263468	unsorted	L5 IT	excitatory_neuron	4440	17	17	37458303	True	
+U263_frontal10x	GSE263468	unsorted	L5/6 NP	excitatory_neuron	773	17	16	4881509	True	
+U263_frontal10x	GSE263468	unsorted	L6 CT	excitatory_neuron	1216	17	17	8353184	True	
+U263_frontal10x	GSE263468	unsorted	L6 IT	excitatory_neuron	2587	17	17	25749931	True	
+U263_frontal10x	GSE263468	unsorted	L6 IT Car3	excitatory_neuron	661	17	16	5493372	True	
+U263_frontal10x	GSE263468	unsorted	L6b	excitatory_neuron	1481	17	17	12451620	True	
+U263_frontal10x	GSE263468	unsorted	Lamp5	inhibitory_neuron	1422	17	17	5705360	True	
+U263_frontal10x	GSE263468	unsorted	Lamp5 Lhx6	inhibitory_neuron	573	17	15	2827427	True	
+U263_frontal10x	GSE263468	unsorted	Pax6	inhibitory_neuron	301	17	12	1393132	True	
+U263_frontal10x	GSE263468	unsorted	Pvalb	inhibitory_neuron	3188	17	16	19152347	True	
+U263_frontal10x	GSE263468	unsorted	Sncg	inhibitory_neuron	574	17	15	1835148	True	
+U263_frontal10x	GSE263468	unsorted	Sst	inhibitory_neuron	2290	17	17	7604788	True	
+U263_frontal10x	GSE263468	unsorted	Sst Chodl	inhibitory_neuron	68	15	0	394178	True	
+U263_frontal10x	GSE263468	unsorted	Vip	inhibitory_neuron	2772	17	17	10757928	True	
+U263_frontal10x	GSE263468	unsorted	astrocyte	astrocyte	7822	17	17	13589375	True	
+U263_frontal10x	GSE263468	unsorted	endothelial	endothelial	42	10	1	51024	False	counts<100000
+U263_frontal10x	GSE263468	unsorted	fibroblast	fibroblast	29	10	0	27925	False	cells<30;counts<100000
+U263_frontal10x	GSE263468	unsorted	lymphoid	lymphoid	8	3	0	13043	False	cells<30;counts<100000
+U263_frontal10x	GSE263468	unsorted	microglia	microglia	3171	16	16	2415623	True	
+U263_frontal10x	GSE263468	unsorted	mural	mural	42	13	0	38548	False	counts<100000
+U263_frontal10x	GSE263468	unsorted	oligodendrocyte	oligodendrocyte	23514	17	17	24629975	True	
+U263_frontal10x	GSE263468	unsorted	oligodendrocyte_precursor	oligodendrocyte_precursor	3267	17	17	6620644	True	
+U263_frontal10x	GSE263468	unsorted	other_myeloid	other_myeloid	4	4	0	3945	False	cells<30;counts<100000
+U243292	GSE243292	unsorted	Chandelier	inhibitory_neuron	658	15	14	977229	True	
+U243292	GSE243292	unsorted	L2/3 IT	excitatory_neuron	14442	15	15	36009278	True	
+U243292	GSE243292	unsorted	L4 IT	excitatory_neuron	8092	15	15	18396960	True	
+U243292	GSE243292	unsorted	L5 ET	excitatory_neuron	249	15	12	222782	True	
+U243292	GSE243292	unsorted	L5 IT	excitatory_neuron	5041	15	15	12732098	True	
+U243292	GSE243292	unsorted	L5/6 NP	excitatory_neuron	1094	15	14	2153150	True	
+U243292	GSE243292	unsorted	L6 CT	excitatory_neuron	1761	15	15	3583628	True	
+U243292	GSE243292	unsorted	L6 IT	excitatory_neuron	3170	15	15	10552546	True	
+U243292	GSE243292	unsorted	L6 IT Car3	excitatory_neuron	1121	15	14	3182735	True	
+U243292	GSE243292	unsorted	L6b	excitatory_neuron	1709	15	15	4463219	True	
+U243292	GSE243292	unsorted	Lamp5	inhibitory_neuron	1434	15	14	1951547	True	
+U243292	GSE243292	unsorted	Lamp5 Lhx6	inhibitory_neuron	657	15	13	1053160	True	
+U243292	GSE243292	unsorted	Pax6	inhibitory_neuron	435	15	14	568886	True	
+U243292	GSE243292	unsorted	Pvalb	inhibitory_neuron	3172	15	15	5955524	True	
+U243292	GSE243292	unsorted	Sncg	inhibitory_neuron	581	15	14	578167	True	
+U243292	GSE243292	unsorted	Sst	inhibitory_neuron	1956	15	15	2338011	True	
+U243292	GSE243292	unsorted	Sst Chodl	inhibitory_neuron	113	14	6	137948	True	
+U243292	GSE243292	unsorted	Vip	inhibitory_neuron	3195	15	15	3818293	True	
+U243292	GSE243292	unsorted	astrocyte	astrocyte	13412	15	15	10988765	True	
+U243292	GSE243292	unsorted	endothelial	endothelial	389	15	14	210919	True	
+U243292	GSE243292	unsorted	fibroblast	fibroblast	272	15	9	147928	True	
+U243292	GSE243292	unsorted	lymphoid	lymphoid	13	8	0	9083	False	cells<30;counts<100000
+U243292	GSE243292	unsorted	microglia	microglia	3105	15	15	1568717	True	
+U243292	GSE243292	unsorted	mural	mural	538	15	15	338674	True	
+U243292	GSE243292	unsorted	oligodendrocyte	oligodendrocyte	45424	15	15	27345360	True	
+U243292	GSE243292	unsorted	oligodendrocyte_precursor	oligodendrocyte_precursor	5916	15	15	4995401	True	
+U243292	GSE243292	unsorted	other_myeloid	other_myeloid	27	10	0	23544	False	cells<30;counts<100000
+U303823	GSE303823	unsorted	Chandelier	inhibitory_neuron	332	18	8	1912378	True	
+U303823	GSE303823	unsorted	L2/3 IT	excitatory_neuron	11406	20	18	122231127	True	
+U303823	GSE303823	unsorted	L4 IT	excitatory_neuron	2895	17	10	28022397	True	
+U303823	GSE303823	unsorted	L5 ET	excitatory_neuron	1323	14	7	19551003	True	
+U303823	GSE303823	unsorted	L5 IT	excitatory_neuron	1938	15	11	27228417	True	
+U303823	GSE303823	unsorted	L5/6 NP	excitatory_neuron	3464	19	14	38607340	True	
+U303823	GSE303823	unsorted	L6 CT	excitatory_neuron	1030	20	15	13170398	True	
+U303823	GSE303823	unsorted	L6 IT	excitatory_neuron	969	15	11	21048899	True	
+U303823	GSE303823	unsorted	L6 IT Car3	excitatory_neuron	670	19	18	10650597	True	
+U303823	GSE303823	unsorted	L6b	excitatory_neuron	568	17	12	9936531	True	
+U303823	GSE303823	unsorted	Lamp5	inhibitory_neuron	941	20	12	5339519	True	
+U303823	GSE303823	unsorted	Lamp5 Lhx6	inhibitory_neuron	359	17	7	2992859	True	
+U303823	GSE303823	unsorted	Pax6	inhibitory_neuron	538	18	9	4857266	True	
+U303823	GSE303823	unsorted	Pvalb	inhibitory_neuron	2020	19	16	22010370	True	
+U303823	GSE303823	unsorted	Sncg	inhibitory_neuron	1338	19	14	10860644	True	
+U303823	GSE303823	unsorted	Sst	inhibitory_neuron	3289	20	17	38432553	True	
+U303823	GSE303823	unsorted	Sst Chodl	inhibitory_neuron	372	16	6	5078256	True	
+U303823	GSE303823	unsorted	Vip	inhibitory_neuron	2763	20	15	15011555	True	
+U303823	GSE303823	unsorted	astrocyte	astrocyte	9925	20	19	26352158	True	
+U303823	GSE303823	unsorted	endothelial	endothelial	441	20	12	1137534	True	
+U303823	GSE303823	unsorted	fibroblast	fibroblast	214	19	6	313644	True	
+U303823	GSE303823	unsorted	lymphoid	lymphoid	33	11	1	34879	False	counts<100000
+U303823	GSE303823	unsorted	microglia	microglia	2975	20	19	3735572	True	
+U303823	GSE303823	unsorted	mural	mural	353	18	11	704903	True	
+U303823	GSE303823	unsorted	oligodendrocyte	oligodendrocyte	31312	20	20	55742859	True	
+U303823	GSE303823	unsorted	oligodendrocyte_precursor	oligodendrocyte_precursor	3746	20	18	10879162	True	
+U303823	GSE303823	unsorted	other_myeloid	other_myeloid	3	3	0	6223	False	cells<30;counts<100000
+U284141	GSE284141	unsorted	Chandelier	inhibitory_neuron	759	16	15	2393673	True	
+U284141	GSE284141	unsorted	L2/3 IT	excitatory_neuron	16006	16	16	83591304	True	
+U284141	GSE284141	unsorted	L4 IT	excitatory_neuron	9157	16	16	40296757	True	
+U284141	GSE284141	unsorted	L5 ET	excitatory_neuron	232	16	8	252997	True	
+U284141	GSE284141	unsorted	L5 IT	excitatory_neuron	6101	16	16	31629365	True	
+U284141	GSE284141	unsorted	L5/6 NP	excitatory_neuron	1099	16	15	4075959	True	
+U284141	GSE284141	unsorted	L6 CT	excitatory_neuron	1406	16	16	6298950	True	
+U284141	GSE284141	unsorted	L6 IT	excitatory_neuron	3443	16	16	25319431	True	
+U284141	GSE284141	unsorted	L6 IT Car3	excitatory_neuron	1364	16	15	7198036	True	
+U284141	GSE284141	unsorted	L6b	excitatory_neuron	1665	16	16	8636012	True	
+U284141	GSE284141	unsorted	Lamp5	inhibitory_neuron	2475	16	16	6811208	True	
+U284141	GSE284141	unsorted	Lamp5 Lhx6	inhibitory_neuron	770	16	15	2724870	True	
+U284141	GSE284141	unsorted	Pax6	inhibitory_neuron	742	16	15	2093004	True	
+U284141	GSE284141	unsorted	Pvalb	inhibitory_neuron	4690	16	16	19206443	True	
+U284141	GSE284141	unsorted	Sncg	inhibitory_neuron	1169	16	16	2690329	True	
+U284141	GSE284141	unsorted	Sst	inhibitory_neuron	4359	16	16	11467859	True	
+U284141	GSE284141	unsorted	Sst Chodl	inhibitory_neuron	173	14	5	410626	True	
+U284141	GSE284141	unsorted	Vip	inhibitory_neuron	4803	16	16	12772722	True	
+U284141	GSE284141	unsorted	astrocyte	astrocyte	12913	16	16	19020523	True	
+U284141	GSE284141	unsorted	endothelial	endothelial	2321	16	16	2468385	True	
+U284141	GSE284141	unsorted	fibroblast	fibroblast	592	16	15	548058	True	
+U284141	GSE284141	unsorted	lymphoid	lymphoid	222	16	9	144625	True	
+U284141	GSE284141	unsorted	microglia	microglia	6837	16	16	5163436	True	
+U284141	GSE284141	unsorted	mural	mural	2318	16	16	2603564	True	
+U284141	GSE284141	unsorted	oligodendrocyte	oligodendrocyte	49760	16	16	50968880	True	
+U284141	GSE284141	unsorted	oligodendrocyte_precursor	oligodendrocyte_precursor	6873	16	16	11245162	True	
+U284141	GSE284141	unsorted	other_myeloid	other_myeloid	43	15	0	32479	False	counts<100000

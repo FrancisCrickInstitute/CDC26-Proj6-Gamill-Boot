@@ -22,3 +22,7 @@ Go go, interrupt and restart any stalled subagents
 ## 2026-11-13T13:09Z (message 2508)
 
 Okay, as soon as the results start coming in, get to work on the analysis report with the figures, graphs and tables.
+
+## 2026-11-13T13:11Z (message 2551)
+
+I also want an html and pdf version of the full report with all the figures, tables and rleevant info embedded

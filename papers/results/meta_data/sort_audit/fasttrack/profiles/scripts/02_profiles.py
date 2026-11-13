@@ -411,7 +411,7 @@ def main():
     cdict = {(r.source, r.group): r.ceiling for r in ceil_s.itertuples()}
 
     # ---------------- the comparisons -----------------
-    match_rows, donor_rows, differ_rows, jk_rows, flagnull_rows = [], [], [], [], []
+    match_rows, donor_rows, differ_rows, jk_rows, flagnull_rows, catshift_rows = [], [], [], [], [], []
     for comp in an["comparisons"]:
         A, B = sources[comp["A"]], sources[comp["B"]]
         excl = [A.study, B.study]
@@ -637,6 +637,21 @@ def main():
                 sub = fc.cpm(cP[P.groups.index(g)])
                 amb.append(pooled >= cfg["neuronal_ambient_fold"] * np.maximum(sub, 1))
             amb = np.median(np.array(amb), axis=0) >= 0.5 if amb else np.zeros(len(U0), dtype=bool)
+            # [added after the first real run] shift of whole gene categories, every gene of U0 counted
+            # (expressed at >= 10 CPM on either side), flagged or not
+            expressed = np.maximum(a, b) >= np.log2(10 * T / 1e6 + 1)
+            catmask = {"glial_marker(non_neuronal)": nonneu[U0], "neuronal_ambient(other-neuron marker)": amb,
+                       "mito_or_ribo": (is_mito | is_ribo)[U0], "sex_linked": is_sex[U0],
+                       "stress_or_immediate_early": is_ieg[U0], "gate_marker(RBFOX3)": is_gate[U0],
+                       "all_other_genes": ~(nonneu | is_mito | is_ribo | is_sex | is_ieg | is_gate)[U0] & ~amb}
+            for cname, cm_ in catmask.items():
+                sel = cm_ & expressed
+                if sel.sum() == 0:
+                    continue
+                catshift_rows.append({"comparison": comp["name"], "group": g, "category": cname, "n_genes": int(sel.sum()),
+                                      "median_log2fc_A_vs_B": float(np.median(lfc[sel])),
+                                      "mean_log2fc_A_vs_B": float(np.mean(lfc[sel])),
+                                      "median_log2fc_unsorted_sibling_vs_B": float(np.median(lfc_sib[sel])) if lfc_sib is not None else np.nan})
             # donor sign consistency for paired comparisons
             cons = None
             if comp["paired"]:
@@ -689,6 +704,7 @@ def main():
     dif = pd.DataFrame(differ_rows)
     dif.to_csv(f"{out}/genes_differ.tsv", sep="\t", index=False)
     pd.DataFrame(flagnull_rows).to_csv(f"{out}/genes_differ_flag_null.tsv", sep="\t", index=False)
+    pd.DataFrame(catshift_rows).to_csv(f"{out}/gene_category_shift.tsv", sep="\t", index=False)
     if len(dif):
         summ = dif.groupby(["comparison", "group", "primary_category", "direction"]).size().rename("n_genes").reset_index()
         summ.to_csv(f"{out}/genes_differ_by_cause.tsv", sep="\t", index=False)

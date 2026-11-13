@@ -1,0 +1,32 @@
+481 differences
+F1 seaad_mtg mmc_subclass | Microglia-PVM | microglia -> outside_vocabulary
+F1 seaad_mtg mmc_subclass | VLMC | fibroblast -> outside_vocabulary
+F1 seaad_mtg mmc_supertype | Micro-PVM_1 | microglia -> other_myeloid
+F1 panhuman_azimuth level_2_labels | Myeloid cell | other_myeloid -> outside_vocabulary
+F1 panhuman_azimuth level_2_labels | Lymphatic EC | endothelial -> outside_vocabulary
+F1 panhuman_azimuth level_2_labels | Myofibroblast | fibroblast -> outside_vocabulary
+F1 panhuman_azimuth level_3_labels | Macrophage | other_myeloid -> outside_vocabulary
+F1 panhuman_azimuth level_3_labels | Fetal MHC- capillary EC | endothelial -> outside_vocabulary
+F1 panhuman_azimuth level_3_labels | Fetal MHC- venous EC | endothelial -> outside_vocabulary
+F1 panhuman_azimuth level_4_labels | Tissue resident macrophage | other_myeloid -> outside_vocabulary
+F1 panhuman_azimuth level_4_labels | DIAPH3+ macrophage | other_myeloid -> outside_vocabulary
+F1 panhuman_azimuth level_4_labels | Cycling macrophage | other_myeloid -> outside_vocabulary
+F1 panhuman_azimuth level_4_labels | Fetal MHC- Collagen+ arterial EC | endothelial -> outside_vocabulary
+F1 panhuman_azimuth level_4_labels | Fetal MHC- Collagen+ venous EC | endothelial -> outside_vocabulary
+F1 panhuman_azimuth level_5_labels | Agonist T cell | lymphoid -> outside_vocabulary
+F1 team_custom cell_type | Microglia-PVM | microglia -> outside_vocabulary
+F1 team_custom cell_state | Perivascular macrophage (F13A1/COLEC12; 100% GSE327289) | microglia -> other_myeloid
+F1 team_fable5.1 cell_type | Microglia (PVM-like, CD163+/F13A1+) | microglia -> outside_vocabulary
+F1 team_fable5.1 cell_type_fine | Microglia (PVM-like, CD163+/F13A1+) | microglia -> outside_vocabulary
+F2 seaad_mtg mmc_supertype | Micro-PVM_1 | microglia -> other_myeloid
+azimuth path differences, not one chain (unplaced anyway): 451
+  one-chain path: Immune cell|Myeloid cell|Macrophage | other_myeloid -> outside_vocabulary
+  one-chain path: Immune cell|Myeloid cell|Macrophage|Tissue resident macrophage | other_myeloid -> outside_vocabulary
+  one-chain path: Immune cell|Myeloid cell|Macrophage|DIAPH3+ macrophage | other_myeloid -> outside_vocabulary
+  one-chain path: Immune cell|Lymphoid cell|B cell|B cell precursor|ProB cell | outside_vocabulary -> lymphoid
+  one-chain path: Immune cell|Myeloid cell | other_myeloid -> outside_vocabulary
+  one-chain path: Endothelial cell|Endocardial cell | outside_vocabulary -> endothelial
+  one-chain path: Immune cell|Lymphoid cell|T/NK cell|T cell|abT (entry) cell | outside_vocabulary -> lymphoid
+  one-chain path: Immune cell|Myeloid cell|Macrophage|Cycling macrophage | other_myeloid -> outside_vocabulary
+  one-chain path: Fibroblast|Adipose ITLN1 fibroblast | outside_vocabulary -> fibroblast
+  one-chain path: Immune cell|Lymphoid cell|T/NK cell|T cell|Double positive T cell | outside_vocabulary -> lymphoid

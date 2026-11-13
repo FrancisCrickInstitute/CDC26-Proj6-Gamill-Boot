@@ -1,0 +1,36 @@
+{
+  "status": "proposed",
+  "record": "decisions/training_data",
+  "made_by": {
+    "agent": "A13 (label-to-class tables)",
+    "model": "Claude Opus 5.5 (anthropic/claude-opus-5-5)",
+    "harness": "OpenCode",
+    "orchestrating_session": "ses_e2fcd48cbffePcRb3ZwQo0Jd83"
+  },
+  "made_at": "2026-11-13T13:14Z",
+  "accepted_by": null,
+  "accepted_at": null,
+  "brief": {
+    "path": "docs/prompts/dispatched/1957-a13-label-to-class-tables.md",
+    "sha256": "18f973fedb34d22ac7d347ae0892462dd6b04c29ad33f178c152abb4921c7446"
+  },
+  "cell_ontology": {
+    "release": "cl/releases/2026-06-08",
+    "file": "cl-basic.obo",
+    "url": "http://purl.obolibrary.org/obo/cl/releases/2026-06-08/cl-basic.obo",
+    "sha256": "73996c6349283e7a8cbd8183367a1cb810d0077e9c291ae0c72bd31e869f8c1c",
+    "parser": "celltype-ontology-mapper 0.2.2 (worktree commit 09e2c611), load_ontology, imported read-only"
+  },
+  "files_sha256": {
+    "request/README.md": "037e979c0a810cb27535fb75568399df689040dbff892d9b9bf0729a74df8db7",
+    "request/build_table.py": "d4af75f4b8517cbdf8cacde34fc8253ab1a9a7e87db9c5d9d5c4255c3bfdd0b3",
+    "request/cellxgene_collections_doi_check.txt": "fd7854a6462ecc560d13a2a253522b6fb5735a4c4d7c66b1200a99a738fb8482",
+    "request/donor_source_excerpts.txt": "72b344b2345db7b2f989dfba92f528ee14690711aedaaa6a771067e5cdcbcb1c",
+    "request/geo_dates.txt": "9b93f04fc4bc4ee0a62e80ad7e03147375ad46cacc817c5d8b8ade93770d49a9",
+    "response/build_output.txt": "c4a5f815670defde9a3b19bd0df0521efd445c74cf1587620d01906e4056851d",
+    "decision.tsv": "edea30e3fdabb74a4c95e9ad0f3403c82673b6bf81205fbc0271573acb00c128",
+    "DECISION.md": "1211bc457c1aa333226f5a22ca7f8bc4e680988879a9b401bd081f646161a45a"
+  },
+  "data_used": "none (public records, papers, repository search; no cell-level data)",
+  "earlier_work_reused": "docs/handbacks/1357-resume-pan-human-azimuth-run.md (Pan-human Azimuth x four Tier 1 studies)"
+}

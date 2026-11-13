@@ -16,6 +16,7 @@ copy() {  # copy <source> <dest dir>; skip quietly (with a note) if the analysis
 # F1 harvest
 copy "$FT/harvest/match_counts.tsv" "$D/f1"
 copy "$FT/harvest/dropped_cells_profile.tsv" "$D/f1"
+copy "$FT/harvest/vocab_to_class.tsv" "$D/f1"
 
 # F4 mapping and concordance (tidy exports, run real_r1)
 for f in cell_mapping_summary.tsv per_class_jaccard_vs_authors.tsv summary_metrics_vs_authors.tsv \

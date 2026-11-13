@@ -1,0 +1,127 @@
+comparison	group	category	n_genes	median_log2fc_A_vs_B	mean_log2fc_A_vs_B	median_log2fc_unsorted_sibling_vs_B
+within_paired_dropseq	Chandelier	glial_marker(non_neuronal)	1780	-0.11425835560466768	-0.12734817192572265	
+within_paired_dropseq	Chandelier	neuronal_ambient(other-neuron marker)	478	0.06020523250462917	0.051818229413186784	
+within_paired_dropseq	Chandelier	mito_or_ribo	131	-0.1067243823993369	-0.09390449224704435	
+within_paired_dropseq	Chandelier	sex_linked	336	-0.04281733382248154	-0.036463755476185154	
+within_paired_dropseq	Chandelier	stress_or_immediate_early	13	-0.2538012966111056	-0.22523713922636135	
+within_paired_dropseq	Chandelier	gate_marker(RBFOX3)	1	0.2724179468818617	0.2724179468818617	
+within_paired_dropseq	Chandelier	all_other_genes	6650	0.004460623864588786	0.003746592441126457	
+within_paired_dropseq	L2/3 IT	glial_marker(non_neuronal)	1705	-0.035325685644296945	-0.04512280683704482	
+within_paired_dropseq	L2/3 IT	neuronal_ambient(other-neuron marker)	62	-0.051750895458419155	-0.04908647401477464	
+within_paired_dropseq	L2/3 IT	mito_or_ribo	131	-0.0952818479217008	-0.09978946732661241	
+within_paired_dropseq	L2/3 IT	sex_linked	341	-0.023193260051936004	-0.027227485050588078	
+within_paired_dropseq	L2/3 IT	stress_or_immediate_early	13	-0.18874366189693248	-0.2232148809859154	
+within_paired_dropseq	L2/3 IT	gate_marker(RBFOX3)	1	0.02468509846793321	0.02468509846793321	
+within_paired_dropseq	L2/3 IT	all_other_genes	6956	-0.005927233470750748	-0.009399068362854672	
+within_paired_dropseq	L4 IT	glial_marker(non_neuronal)	1728	-0.03241674705470832	-0.040860742269668196	
+within_paired_dropseq	L4 IT	neuronal_ambient(other-neuron marker)	100	-0.007553241503440722	-0.013334038301193818	
+within_paired_dropseq	L4 IT	mito_or_ribo	133	-0.1349796458986563	-0.12893668485668966	
+within_paired_dropseq	L4 IT	sex_linked	337	-0.023646866292845736	-0.022519483214142516	
+within_paired_dropseq	L4 IT	stress_or_immediate_early	14	-0.20411990993339169	-0.20844143755918815	
+within_paired_dropseq	L4 IT	gate_marker(RBFOX3)	1	0.05696309530756771	0.05696309530756771	
+within_paired_dropseq	L4 IT	all_other_genes	6962	-0.0021660126496313437	-0.0022445161912921763	
+within_paired_dropseq	L5 ET	glial_marker(non_neuronal)	1814	-0.10356145884616175	-0.10207239857044127	
+within_paired_dropseq	L5 ET	neuronal_ambient(other-neuron marker)	79	-0.07408744736973849	-0.07036478354923968	
+within_paired_dropseq	L5 ET	mito_or_ribo	133	-0.12794355316342987	-0.11790580946448088	
+within_paired_dropseq	L5 ET	sex_linked	340	-0.01544249993727087	-0.010454411171490928	
+within_paired_dropseq	L5 ET	stress_or_immediate_early	14	-0.21678467740822427	-0.25356657154375484	
+within_paired_dropseq	L5 ET	gate_marker(RBFOX3)	1	0.029677369596145198	0.029677369596145198	
+within_paired_dropseq	L5 ET	all_other_genes	7028	0.005850531912864443	0.00842994202870977	
+within_paired_dropseq	L5 IT	glial_marker(non_neuronal)	1700	-0.027214987594046725	-0.038949392756958585	
+within_paired_dropseq	L5 IT	neuronal_ambient(other-neuron marker)	86	-0.03864752198119692	-0.01665956459841989	
+within_paired_dropseq	L5 IT	mito_or_ribo	133	-0.12132667806097786	-0.11325636068555887	
+within_paired_dropseq	L5 IT	sex_linked	338	-0.022637386013943717	-0.01936133217649184	
+within_paired_dropseq	L5 IT	stress_or_immediate_early	14	-0.11604571156362486	-0.11749631263118705	
+within_paired_dropseq	L5 IT	gate_marker(RBFOX3)	1	0.0558727163775421	0.0558727163775421	
+within_paired_dropseq	L5 IT	all_other_genes	6970	-0.0015786882462394125	-0.005528017256667326	
+within_paired_dropseq	L5/6 NP	glial_marker(non_neuronal)	1763	-0.05638643799045706	-0.06534462483348076	
+within_paired_dropseq	L5/6 NP	neuronal_ambient(other-neuron marker)	279	0.028909669476766986	0.015233237327857089	
+within_paired_dropseq	L5/6 NP	mito_or_ribo	131	-0.15085137823178618	-0.14904390463475123	
+within_paired_dropseq	L5/6 NP	sex_linked	339	-0.030225410089410154	-0.03629056525979355	
+within_paired_dropseq	L5/6 NP	stress_or_immediate_early	13	-0.20388838858044966	-0.18840268121257564	
+within_paired_dropseq	L5/6 NP	gate_marker(RBFOX3)	1	0.21044387309163248	0.21044387309163248	
+within_paired_dropseq	L5/6 NP	all_other_genes	6874	-0.007403332195951906	-0.00767591481346412	
+within_paired_dropseq	L6 CT	glial_marker(non_neuronal)	1699	-0.050716363814414134	-0.05181758957052571	
+within_paired_dropseq	L6 CT	neuronal_ambient(other-neuron marker)	164	0.032173310702555025	0.014027518399953396	
+within_paired_dropseq	L6 CT	mito_or_ribo	133	-0.1132118458918756	-0.12844451123056033	
+within_paired_dropseq	L6 CT	sex_linked	335	-0.012318662695232963	-0.016558184801026266	
+within_paired_dropseq	L6 CT	stress_or_immediate_early	14	-0.08994785903364555	-0.09834467733700712	
+within_paired_dropseq	L6 CT	gate_marker(RBFOX3)	1	-0.0695408770948962	-0.0695408770948962	
+within_paired_dropseq	L6 CT	all_other_genes	6858	-0.004864482124279146	-0.008705549529387444	
+within_paired_dropseq	L6 IT	glial_marker(non_neuronal)	1640	-0.04154151638381631	-0.05361988238985131	
+within_paired_dropseq	L6 IT	neuronal_ambient(other-neuron marker)	118	-0.04597931380891568	-0.04052980226223963	
+within_paired_dropseq	L6 IT	mito_or_ribo	134	-0.1609309724462885	-0.15477008691469768	
+within_paired_dropseq	L6 IT	sex_linked	326	-0.05645338080369866	-0.04122951903722525	
+within_paired_dropseq	L6 IT	stress_or_immediate_early	14	-0.20065171607687604	-0.22604988414102906	
+within_paired_dropseq	L6 IT	gate_marker(RBFOX3)	1	0.15339738193521946	0.15339738193521946	
+within_paired_dropseq	L6 IT	all_other_genes	6900	-0.00962179247063788	-0.013915535549829692	
+within_paired_dropseq	L6 IT Car3	glial_marker(non_neuronal)	1700	-0.04880430897936028	-0.053936489032603493	
+within_paired_dropseq	L6 IT Car3	neuronal_ambient(other-neuron marker)	204	0.05589682999102874	0.06349137004828997	
+within_paired_dropseq	L6 IT Car3	mito_or_ribo	134	-0.23892998198000792	-0.2300057561818669	
+within_paired_dropseq	L6 IT Car3	sex_linked	335	-0.052732452403808194	-0.056005900330913835	
+within_paired_dropseq	L6 IT Car3	stress_or_immediate_early	14	0.03154450312917234	0.002246490906509619	
+within_paired_dropseq	L6 IT Car3	gate_marker(RBFOX3)	1	-0.004288419497084028	-0.004288419497084028	
+within_paired_dropseq	L6 IT Car3	all_other_genes	6922	-0.011537123354895984	-0.01473034111744524	
+within_paired_dropseq	L6b	glial_marker(non_neuronal)	1724	-0.04493590814039461	-0.04314932173118062	
+within_paired_dropseq	L6b	neuronal_ambient(other-neuron marker)	171	-0.06017857244534408	-0.05911191784255575	
+within_paired_dropseq	L6b	mito_or_ribo	133	-0.07851710696507519	-0.06882941536524692	
+within_paired_dropseq	L6b	sex_linked	337	-0.034909198452138135	-0.018597310231077538	
+within_paired_dropseq	L6b	stress_or_immediate_early	14	-0.07129893979477542	-0.041818586721268244	
+within_paired_dropseq	L6b	gate_marker(RBFOX3)	1	-0.004846330416623523	-0.004846330416623523	
+within_paired_dropseq	L6b	all_other_genes	6880	-0.001091719160264848	-0.0035068193513820792	
+within_paired_dropseq	Lamp5	glial_marker(non_neuronal)	1737	-0.05609570511697104	-0.062062270964894375	
+within_paired_dropseq	Lamp5	neuronal_ambient(other-neuron marker)	310	0.11841190481818797	0.10101959171819165	
+within_paired_dropseq	Lamp5	mito_or_ribo	131	-0.0628896462131543	-0.07747898209311861	
+within_paired_dropseq	Lamp5	sex_linked	338	-0.01794626164048574	-0.02852290143903994	
+within_paired_dropseq	Lamp5	stress_or_immediate_early	11	-0.2750193484089398	-0.2970317577793625	
+within_paired_dropseq	Lamp5	gate_marker(RBFOX3)	1	0.061192921457434934	0.061192921457434934	
+within_paired_dropseq	Lamp5	all_other_genes	6774	-0.008624216168563903	-0.013253196651713503	
+within_paired_dropseq	Lamp5 Lhx6	glial_marker(non_neuronal)	1737	-0.07195854847180438	-0.065473370047841	
+within_paired_dropseq	Lamp5 Lhx6	neuronal_ambient(other-neuron marker)	333	0.056417857984604414	0.03738032764512742	
+within_paired_dropseq	Lamp5 Lhx6	mito_or_ribo	133	-0.16830857440318292	-0.15911414230085433	
+within_paired_dropseq	Lamp5 Lhx6	sex_linked	339	-0.03280125130384759	-0.012158757771876793	
+within_paired_dropseq	Lamp5 Lhx6	stress_or_immediate_early	10	-0.1690220376724466	-0.12643305342888994	
+within_paired_dropseq	Lamp5 Lhx6	gate_marker(RBFOX3)	1	0.08746954678502483	0.08746954678502483	
+within_paired_dropseq	Lamp5 Lhx6	all_other_genes	6759	9.661219592738135e-05	-0.0038273159267267513	
+within_paired_dropseq	Pax6	glial_marker(non_neuronal)	1804	-0.1733682172232296	-0.16903716395265178	
+within_paired_dropseq	Pax6	neuronal_ambient(other-neuron marker)	232	0.21004840502436983	0.20118781878642308	
+within_paired_dropseq	Pax6	mito_or_ribo	130	-0.051857855419578325	-0.0352738764852108	
+within_paired_dropseq	Pax6	sex_linked	338	-0.02242292144962499	-0.025284978467968115	
+within_paired_dropseq	Pax6	stress_or_immediate_early	13	-0.6988098083941887	-0.5826950321371044	
+within_paired_dropseq	Pax6	gate_marker(RBFOX3)	1	0.5022676726497393	0.5022676726497393	
+within_paired_dropseq	Pax6	all_other_genes	6820	0.01970651223770803	0.02039450332542225	
+within_paired_dropseq	Pvalb	glial_marker(non_neuronal)	1698	-0.036388494357789014	-0.04589191795455604	
+within_paired_dropseq	Pvalb	neuronal_ambient(other-neuron marker)	231	0.1592618645852899	0.13431902305727106	
+within_paired_dropseq	Pvalb	mito_or_ribo	131	-0.15732697515392813	-0.14462731503123682	
+within_paired_dropseq	Pvalb	sex_linked	332	-0.03341088957987792	-0.0474032731537979	
+within_paired_dropseq	Pvalb	stress_or_immediate_early	11	-0.10070384808303512	-0.08395940604977979	
+within_paired_dropseq	Pvalb	gate_marker(RBFOX3)	1	0.10535388813087021	0.10535388813087021	
+within_paired_dropseq	Pvalb	all_other_genes	6725	-0.009421125042796685	-0.01691873809629437	
+within_paired_dropseq	Sncg	glial_marker(non_neuronal)	1793	-0.08380460669234102	-0.09055286991543922	
+within_paired_dropseq	Sncg	neuronal_ambient(other-neuron marker)	214	0.10032010377095446	0.09208391333464515	
+within_paired_dropseq	Sncg	mito_or_ribo	129	-0.11725092470203657	-0.09060679574305576	
+within_paired_dropseq	Sncg	sex_linked	339	-0.025761289284291777	-0.019038759302265548	
+within_paired_dropseq	Sncg	stress_or_immediate_early	14	-0.15677445249115673	-0.21722019241004853	
+within_paired_dropseq	Sncg	gate_marker(RBFOX3)	1	0.237864526622511	0.237864526622511	
+within_paired_dropseq	Sncg	all_other_genes	6872	-0.011437888012758357	-0.01657566984891858	
+within_paired_dropseq	Sst	glial_marker(non_neuronal)	1759	-0.0691657056356787	-0.08257153885136138	
+within_paired_dropseq	Sst	neuronal_ambient(other-neuron marker)	220	0.14614753495624555	0.14554597173404663	
+within_paired_dropseq	Sst	mito_or_ribo	133	-0.0815176069476018	-0.07129967644573702	
+within_paired_dropseq	Sst	sex_linked	341	-0.01713943729832801	-0.03670413153070955	
+within_paired_dropseq	Sst	stress_or_immediate_early	13	-0.3112630229015947	-0.3256894272299622	
+within_paired_dropseq	Sst	gate_marker(RBFOX3)	1	-0.006361762991157427	-0.006361762991157427	
+within_paired_dropseq	Sst	all_other_genes	6844	-0.013016786798291768	-0.011518258699566642	
+within_paired_dropseq	Sst Chodl	glial_marker(non_neuronal)	1807	-0.16927660580239667	-0.15917818921807372	
+within_paired_dropseq	Sst Chodl	neuronal_ambient(other-neuron marker)	297	0.3431580388215085	0.3119537537775529	
+within_paired_dropseq	Sst Chodl	mito_or_ribo	128	-0.1930426026378611	-0.20236895959386433	
+within_paired_dropseq	Sst Chodl	sex_linked	341	-0.04870105055422602	-0.00039517548071666667	
+within_paired_dropseq	Sst Chodl	stress_or_immediate_early	12	-0.027143649683449178	-0.1648454887874631	
+within_paired_dropseq	Sst Chodl	gate_marker(RBFOX3)	1	0.2762136243474478	0.2762136243474478	
+within_paired_dropseq	Sst Chodl	all_other_genes	6874	0.010025819504039246	0.004541271771480517	
+within_paired_dropseq	Vip	glial_marker(non_neuronal)	1803	-0.0754624876536214	-0.08609330131790138	
+within_paired_dropseq	Vip	neuronal_ambient(other-neuron marker)	163	0.19791921975047566	0.1636247127827395	
+within_paired_dropseq	Vip	mito_or_ribo	133	-0.08436544517977884	-0.08106561172707244	
+within_paired_dropseq	Vip	sex_linked	338	-0.028492587876080666	-0.03229580267371349	
+within_paired_dropseq	Vip	stress_or_immediate_early	12	-0.2817150764269837	-0.28878261051336523	
+within_paired_dropseq	Vip	gate_marker(RBFOX3)	1	0.21422857730245415	0.21422857730245415	
+within_paired_dropseq	Vip	all_other_genes	6905	-0.004510671079427819	-0.005571301935424114	

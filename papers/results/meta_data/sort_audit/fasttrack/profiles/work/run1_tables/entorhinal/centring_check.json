@@ -1,0 +1,43 @@
+{
+ "centred": {
+  "n": 357,
+  "median_margin": 0.2738948147267403,
+  "mean_margin": 0.26232901569659417,
+  "frac_best_is_same": 0.9327731092436975,
+  "median_rho_same": 0.7980580560482977,
+  "median_rho_nearest_other": 0.4875284300994706,
+  "median_rho_other": -0.12215434151015583
+ },
+ "uncentred": {
+  "n": 357,
+  "median_margin": 0.11140425972402834,
+  "mean_margin": 0.09867913387983225,
+  "frac_best_is_same": 0.9355742296918768,
+  "median_rho_same": 0.9021463781549958,
+  "median_rho_nearest_other": 0.7832742450552365,
+  "median_rho_other": 0.5470237316324045
+ },
+ "centred_pearson": {
+  "n": 357,
+  "median_margin": 0.27018703179241843,
+  "mean_margin": 0.2640788637963154,
+  "frac_best_is_same": 0.9411764705882353,
+  "median_rho_same": 0.8147176060925132,
+  "median_rho_nearest_other": 0.5020780176963016,
+  "median_rho_other": -0.13594174917234408
+ },
+ "centred_allgenes": {
+  "n": 357,
+  "median_margin": 0.09303983835490515,
+  "mean_margin": 0.09010120480744073,
+  "frac_best_is_same": 0.9103641456582633,
+  "median_rho_same": 0.2572102310227434,
+  "median_rho_nearest_other": 0.1591545520646452,
+  "median_rho_other": -0.031290224388247745
+ },
+ "decision": {
+  "rule": "keep centring if the median margin (same subtype minus nearest different neuronal subtype, between unsorted studies) is larger with centring",
+  "keep_centring": true,
+  "taken_from_main": true
+ }
+}
