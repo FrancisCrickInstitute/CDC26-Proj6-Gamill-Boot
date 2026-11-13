@@ -7,7 +7,8 @@
 #     cross-tab     flag level x study x condition (units)
 #     interaction   ~ study + study:condition + flag + flag:condition  (within-study; flag:condition is the test);
 #                   not estimable -> the flag is not separable from study. Library flags that vary inside a donor
-#                   (GSE263468 in the ALL pool) use donor x level units and limma duplicateCorrelation(block = donor).
+#                   (GSE263468 in the ALL pool) use donor x level units; their interaction is tested on within-donor
+#                   differences (level A - level B) of donors with both levels, regressed on AD (paired_setup/fit).
 #     subsets       ~ study + condition in each flag level; replication of the full fit (logFC correlation, sign
 #                   agreement, pi1, Jaccard of FDR<0.05 sets) over the full fit's reference genes; half A vs half B.
 #     nulls         (1) size-matched: random donor sets with the subset's AD and control counts, from all units;
@@ -159,6 +160,45 @@ pair_metrics <- function(A, B, ref) {
   c(r_AB = if (length(g) > 2) cor(A[g, "logFC"], B[g, "logFC"]) else NA, sign_AB = mean(sign(A[g, "logFC"]) == sign(B[g, "logFC"])))
 }
 
+# Library flags that vary inside donors (GSE263468 in ALL): the flag x AD interaction is tested on the within-donor
+# differences d = logCPM(level A) - logCPM(level B) of donors that have both levels, regressed on AD (and study).
+# Under no interaction, d has the same mean in AD and control donors, so AD labels are exchangeable between these
+# donors within study: the permutation null permutes them. Donors with one level only do not enter this test.
+paired_setup <- function(M2, m2, fl, A, B) {
+  dd <- unique(m2$donor_id[fl == A]); dd <- dd[dd %in% m2$donor_id[fl == B]]
+  ia <- match(paste(dd, A, sep = "||"), m2$key); ib <- match(paste(dd, B, sep = "||"), m2$key)
+  okd <- !is.na(ia) & !is.na(ib); dd <- dd[okd]; ia <- ia[okd]; ib <- ib[okd]
+  dm <- m2[ia]
+  nc <- ncond(dm)
+  res <- list(ok = all(nc >= opt$min_per_cond), n = nc, donors = dd, meta = dm)
+  if (!res$ok) return(res)
+  Ms <- M2[, c(ia, ib), drop = FALSE]; Ms <- Ms[rowSums(Ms) > 0, , drop = FALSE]
+  n <- length(dd)
+  donorf <- factor(rep(dd, 2)); levA <- rep(c(1, 0), each = n)
+  v <- voom(normLibSizes(DGEList(Ms)), model.matrix(~ donorf + levA))
+  res$D <- v$E[, 1:n, drop = FALSE] - v$E[, n + (1:n), drop = FALSE]
+  res$W <- 1 / (1 / v$weights[, 1:n, drop = FALSE] + 1 / v$weights[, n + (1:n), drop = FALSE])
+  res$genes <- rownames(M2)
+  res
+}
+paired_fit <- function(P, cond) {
+  st <- factor(P$meta$study); ad <- as.numeric(cond == "AD")
+  X <- if (nlevels(st) > 1) cbind(model.matrix(~ st), AD = ad) else cbind("(Intercept)" = 1, AD = ad)
+  fit <- suppressWarnings(eBayes(lmFit(P$D, X, weights = P$W), robust = TRUE))
+  tt <- data.frame(gene = P$genes, logFC = NA_real_, AveExpr = NA_real_, t = NA_real_, P.Value = NA_real_, df = NA_real_)
+  rownames(tt) <- tt$gene
+  g <- rownames(fit$coefficients)
+  tt[g, "logFC"] <- fit$coefficients[, "AD"]; tt[g, "t"] <- fit$t[, "AD"]; tt[g, "P.Value"] <- fit$p.value[, "AD"]
+  tt[g, "df"] <- fit$df.total
+  tt$adj.P.Val <- p.adjust(tt$P.Value, "BH")
+  tt
+}
+permute_within_study <- function(cond, study) {
+  out <- cond
+  for (s in unique(study)) { ix <- which(study == s); if (length(ix) > 1) out[ix] <- sample(cond[ix]) }
+  out
+}
+
 ncond <- function(meta) c(AD = sum(meta$condition == "AD"), Control = sum(meta$condition == "Control"))
 
 # permute flag labels within study x condition (donor flags) or swap within donor (library flags)
@@ -294,7 +334,11 @@ for (cl in classes) {
     fA <- as.numeric(fl == fd$A)
     Xi <- design_int(m2, fA)
     block <- if (fd$unit == "library" && any(duplicated(m2$donor_id))) m2$donor_id else NULL
-    int_row <- data.table(class = cl, flag = fn, contrast = paste(fd$A, "vs", fd$B, "x AD"), estimable = !is.null(Xi),
+    PR <- if (!is.null(block)) paired_setup(M2, m2, fl, fd$A, fd$B) else NULL
+    int_row <- data.table(class = cl, flag = fn, contrast = paste(fd$A, "vs", fd$B, "x AD"),
+                          estimable = if (is.null(PR)) !is.null(Xi) else PR$ok,
+                          int_method = if (is.null(PR)) "within-study model, all donors" else "paired within-donor differences",
+                          n_pair_AD = if (is.null(PR)) NA_integer_ else PR$n[[1]], n_pair_C = if (is.null(PR)) NA_integer_ else PR$n[[2]],
                           n_units = nrow(m2), n_donors = uniqueN(m2$donor_id), repeated_donors = !is.null(block),
                           n_AD_A = cnt["AD", 1], n_C_A = cnt["Control", 1], n_AD_B = cnt["AD", 2], n_C_B = cnt["Control", 2],
                           assessable = assess)
@@ -318,26 +362,31 @@ for (cl in classes) {
     }
     ab <- if (length(subfits) == 2) pair_metrics(subfits[[1]], subfits[[2]], ref) else c(r_AB = NA, sign_AB = NA)
     int_row[, `:=`(r_AB = ab["r_AB"], sign_AB = ab["sign_AB"])]
-    if (is.null(Xi)) {
+    if (is.null(PR) && is.null(Xi)) {
       int_row[, status := "not separable (flag does not vary within any study holding both conditions)"]
       summ_int[[length(summ_int) + 1]] <- int_row; next
     }
-    fi <- fit_lv(M2, Xi, "flagAxAD", m2$study, block = block)
-    I <- fi$tt
+    if (!is.null(PR) && !PR$ok) {
+      int_row[, status := "not assessable (fewer than 3 AD or 3 control donors with both levels)"]
+      summ_int[[length(summ_int) + 1]] <- int_row; next
+    }
+    I <- if (is.null(PR)) fit_lv(M2, Xi, "flagAxAD", m2$study)$tt else paired_fit(PR, PR$meta$condition)
     fwrite(I, file.path(opt$out, "flags", sprintf("%s__%s_interaction.tsv.gz", safe(cl), fn)), sep = "\t")
-    int_row[, `:=`(dup_cor = if (is.null(fi$cor)) NA_real_ else fi$cor, n_sig_int = sum(I$adj.P.Val < opt$fdr, na.rm = TRUE),
+    int_row[, `:=`(n_sig_int = sum(I$adj.P.Val < opt$fdr, na.rm = TRUE),
                    n_sig_int_fdr10 = sum(I$adj.P.Val < 0.1, na.rm = TRUE), pi1_int_all = pi1(I$P.Value), pi1_int_ref = pi1(I[ref, "P.Value"]))]
     # study-matched permutation null: interaction + both halves
     perm <- mclapply(seq_len(opt$nperm), function(p) {
       set.seed(opt$seed + 7919 * p + nchar(fn))
       flp <- permute_flag(m2, fl, fd$unit)
-      fAp <- as.numeric(flp == fd$A)
-      Xp <- design_int(m2, fAp)
       out <- c(n_sig_int = NA, pi1_int_all = NA, pi1_int_ref = NA)
-      if (!is.null(Xp)) {
-        Ip <- fit_lv(M2, Xp, "flagAxAD", m2$study, block = block, cor = fi$cor)$tt
-        out <- c(n_sig_int = sum(Ip$adj.P.Val < opt$fdr, na.rm = TRUE), pi1_int_all = pi1(Ip$P.Value), pi1_int_ref = pi1(Ip[ref, "P.Value"]))
+      if (is.null(PR)) {
+        Xp <- design_int(m2, as.numeric(flp == fd$A))
+        Ip <- if (!is.null(Xp)) fit_lv(M2, Xp, "flagAxAD", m2$study)$tt else NULL
+      } else {
+        Ip <- paired_fit(PR, permute_within_study(PR$meta$condition, PR$meta$study))
       }
+      if (!is.null(Ip))
+        out <- c(n_sig_int = sum(Ip$adj.P.Val < opt$fdr, na.rm = TRUE), pi1_int_all = pi1(Ip$P.Value), pi1_int_ref = pi1(Ip[ref, "P.Value"]))
       hs <- list()
       for (L in lev) {
         ix <- which(flp == L); sm <- m2[ix]; n2 <- ncond(sm)

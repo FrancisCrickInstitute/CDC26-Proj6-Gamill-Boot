@@ -13,12 +13,12 @@ import pandas as pd
 from matplotlib.patches import Patch
 
 import rstyle as S
-from rcommon import (MIN_DONORS, Values, analysis_dir, build_root, f_num, f_p, f_range, fig_block, figures_dir,
+from rcommon import (MIN_DONORS, Values, analysis_dir, build_root, tables_of, f_num, f_p, f_range, fig_block, figures_dir,
                      file_stem, frag, included, pending_block, read_tsv, table_block, words_list)
 
 KEY = "B5"
 D = analysis_dir("metadata_sensitivity_claims")
-T = D / "tables"
+T = tables_of("B5")
 P = {n: T / f"{n}.tsv" for n in ["claims_full_data", "claims_by_half", "claims_interactions", "claim_mapping",
                                  "summary_by_study", "claim_mapping_exploratory"]}
 P_EXPL = T / "nemo" / "full_results_explore_min3_nguyen.tsv"
@@ -31,6 +31,15 @@ V_NORM = {"reproduced": "reproduced", "direction_only": "direction only", "not_r
           "contradicted": "contradicted", "untestable": "untestable"}
 PAPER_LABEL = {"nguyen2020": "Nguyen 2020", "chia2025": "Chia 2025", "farrell2025": "Farrell 2025",
                "estrella2026": "Estrella 2026", "grubman2019": "Grubman 2019", "rodriguez2025": "Rodriguez-Rodriguez 2025"}
+
+
+PLOT: list[dict] = []
+
+
+def write_plotdata():
+    out = build_root() / "plotdata"
+    out.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(PLOT).to_csv(out / "s7.tsv", sep="\t", index=False)
 
 
 def load():
@@ -73,8 +82,8 @@ def fig_grid(f, h):
             rows.append(("claim", short_claim(r) + (" (adapted)" if r["adapted"] else ""), r))
     n = len(rows)
     ncol = 1 + len(FLAG_COLS)
-    fig = plt.figure(figsize=(S.TEXT_WIDTH_IN, 0.118 * n + 1.5))
-    ax = fig.add_axes([0.42, 0.08, 0.56, 0.84])
+    fig = plt.figure(figsize=(S.TEXT_WIDTH_IN, 0.1 * n + 1.3))
+    ax = fig.add_axes([0.42, 0.09, 0.56, 0.84])
     cell_h = 1.0
     for yi, (kind, label, r) in enumerate(rows):
         if kind == "header":
@@ -84,6 +93,9 @@ def fig_grid(f, h):
         ax.text(-0.55, yi, label, ha="right", va="center", fontsize=5.4, clip_on=False)
         # full data
         v = r["v"]
+        assert (f["claim_id"] == r["claim_id"]).sum() == 1
+        PLOT.append({"figure": "claims-grid", "claim_id": r["claim_id"], "flag": "full", "half": "", "y": yi,
+                     "row_label": label, "plotted_verdict": v, "plotted_share": float("nan")})
         fc = S.CLAIM_COLOURS.get(v, "#FFFFFF")
         hatch = "////" if r["nominal_only"] else ""
         ax.add_patch(plt.Rectangle((-0.5, yi - 0.5), 1, cell_h, facecolor=fc, edgecolor="white", linewidth=0.5,
@@ -108,6 +120,7 @@ def fig_grid(f, h):
                                            linewidth=0.3, hatch="\\\\\\\\"))
                 continue
             hh = hf[hf["half"] == half]
+            assert len(hh) <= 1, f"{r['claim_id']} {flag} {half}: more than one row"
             if not len(hh):
                 ax.add_patch(plt.Rectangle((x - 0.5, yi - 0.5), 1, cell_h, facecolor="white", edgecolor="#E0E0E0",
                                            linewidth=0.3))
@@ -120,6 +133,9 @@ def fig_grid(f, h):
                         f"{int(q['n_case'])}", ha="center", va="center", fontsize=4.4, color="#777777")
                 continue
             hv = V_NORM.get(q["verdict"], q["verdict"])
+            PLOT.append({"figure": "claims-grid", "claim_id": r["claim_id"], "flag": flag, "half": half, "y": yi,
+                         "row_label": label, "plotted_verdict": hv,
+                         "plotted_share": q["random_share_reproduced"]})
             ax.add_patch(plt.Rectangle((x - 0.5, yi - 0.5), 1, cell_h, facecolor=S.CLAIM_COLOURS[hv],
                                        edgecolor="white", linewidth=0.5))
             ax.text(x, yi, f"{q['random_share_reproduced']:.2f}".lstrip("0"), ha="center", va="center", fontsize=4.6,
@@ -127,9 +143,12 @@ def fig_grid(f, h):
     ax.set_xlim(-0.5, ncol - 0.5)
     ax.set_ylim(n - 0.5, -0.5)
     ax.set_yticks([])
-    heads = ["Full\ndata"] + [f"{S.FLAG_LABELS[fl]}\n{S.HALF_LABELS[hf]}" if hf else f"{S.FLAG_LABELS[fl]}"
+    short = {"female": "F", "male": "M", "e4_carrier": "ε4+", "no_e4": "ε4−", "ge_median": "≥ med.",
+             "lt_median": "< med."}
+    heads = ["Full\ndata"] + [f"{S.FLAG_LABELS[fl]}\n{short[hf]}" if hf else
+                              {"chemistry": "Chem-\nistry", "region": "Region", "sort": "Sort"}[fl]
                               for fl, hf in FLAG_COLS]
-    ax.set_xticks(range(ncol), heads, fontsize=5.6)
+    ax.set_xticks(range(ncol), heads, fontsize=5.4)
     ax.xaxis.tick_top()
     ax.tick_params(length=0)
     ax.spines[:].set_visible(False)
@@ -430,7 +449,8 @@ def exploratory_values(V):
 
 
 def sex_source_values(V):
-    d = read_tsv(T / "donors.tsv", dtype=str)
+    p = T / "donors.tsv" if (T / "donors.tsv").exists() else D / "tables" / "donors.tsv"
+    d = read_tsv(p, dtype=str)
     inf = d[d["sex_source"].fillna("").str.contains("inferred", case=False)]
     V["sex_inferred_studies"] = words_list(sorted(inf["study"].unique()))
     V["n_sex_inferred_studies"] = str(inf["study"].nunique())
@@ -475,6 +495,7 @@ def main():
     exploratory_values(V)
     sex_source_values(V)
     write_verdicts(f, h, i)
+    write_plotdata()
     frag("s7_body", "")
     V.write()
 

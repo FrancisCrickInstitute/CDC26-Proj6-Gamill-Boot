@@ -34,6 +34,14 @@ def tool_version(cmd):
         return "not found"
 
 
+def ver(pkg):
+    from importlib.metadata import version
+    try:
+        return version(pkg)
+    except Exception:  # noqa: BLE001
+        return "unknown"
+
+
 def main():
     V = Values("build")
     now = datetime.now(timezone.utc)
@@ -78,10 +86,10 @@ def main():
         ("NumPy", np.__version__, "tables"),
         ("matplotlib", matplotlib.__version__, "figures"),
         ("pandoc", pypandoc.get_pandoc_version(), "Markdown to HTML and to Typst (pypandoc_binary)"),
-        ("Typst", typst.__version__ if hasattr(typst, "__version__") else "unknown", "Typst to PDF (typst-py)"),
-        ("pypdf", __import__("pypdf").__version__, "PDF checks"),
-        ("pypdfium2", __import__("pypdfium2").V_PYPDFIUM2, "PDF page rendering for checks"),
-        ("Playwright", __import__("importlib.metadata").metadata.version("playwright"),
+        ("typst-py", ver("typst"), "Typst to PDF"),
+        ("pypdf", ver("pypdf"), "PDF checks"),
+        ("pypdfium2", ver("pypdfium2"), "PDF page rendering for checks"),
+        ("Playwright", ver("playwright"),
          "HTML check in a headless browser with the network blocked"),
         ("Platform", platform.platform(), "where the report was built"),
     ]

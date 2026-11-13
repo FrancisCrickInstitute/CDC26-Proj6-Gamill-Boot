@@ -50,3 +50,32 @@ Labels used here are the teams' (not blind in the sense of the full pipeline). T
   7 study leave-outs. EXC_fable: sex only (2 testable).
 [13:21] JOBS 63973337 (EXC_custom), 63973338 (ALL_custom), 63973339 (EXC_fable) b4_ref_<tag> (16 CPU, 120-128G):
   scripts/03_reference.py --seeds 0: the protocol on every cell, arms H and U, UMAPs; the reference for all comparisons.
+[13:30] RESULT ref EXC_custom (63973337, 12.5 min) and EXC_fable (63973339, 14.5 min): arm H 40 / 37 clusters, arm U 45 / 47.
+  Reproduction check against the team's own resolution-1 clustering: AMI 0.89 (custom `cluster`, 39 clusters) and 0.86
+  (fable5.1 `leiden_int_r1.0`, 38) for arm H; 0.78 / 0.72 for arm U. The protocol reproduces the teams' clusterings.
+[13:28] JOB 63973346 b4_tasks_EXC0: every task FAILED (two bugs): (1) a duplicated key `n_cells` in the result record;
+  (2) LinAlgError 'Singular matrix' in the regression for subsets made only of GSE327289, where pct_counts_mt is 0 for
+  every nucleus (MT genes absent from that deposit). Cancelled by me at 13:41. No result had been written.
+  FIX: (1) drop the duplicate; (2) solve the least-squares fit with a pseudo-inverse (the fit with the constant column
+  dropped, which is what a gene-by-gene OLS gives).
+[13:40] B1 FINISHED; orchestrator passed on four points. Checked each:
+  (1) GSE243292 is 10x v2: my copy of library_flags.tsv already had it as chemistry 'other' (md5 identical to B1's
+      current file). No change. In excGSE263468 chemistry stays wholly study-level.
+  (2) condition = ad_path_stage (custom): I use B1's donor_flags `condition`, built from ad_path_stage. No change.
+  (3) clusters defined by one metadata value: 05_aggregate.py now records, per reference cluster, its top donor and
+      study shares, whether one or two donors hold 90 % of it (B1's rule), the best-matching team cluster and B1's
+      reading of that cluster (clusters_defined_by_metadata.tsv), and reports a one-donor cluster that is absent from
+      a half because its donor is not there as "absent: its defining donor(s) not in this half", separately from
+      losses a flag explains.
+  (4) donor share of within-class variance (fable 4 %, custom 23 %): noted for the H/U comparison in the report.
+  Found on checking: donor_flags.tsv had been REWRITTEN by B1 at 13:19 (md5 0f9002ef -> 91aa229e): GSE138852's six
+  pooled libraries now carry sex (4 male, 2 female, XIST/chrY). My copy (13:10) had them unrecorded. Only flag_sex
+  changes (11,332 / 12,267 / 11,959 cells in EXC_custom / ALL_custom / EXC_fable). Old copy kept in
+  ref/b1_tables_v1_1310/; new copy in ref/b1_tables/ (with clusters_defined_by_metadata.tsv).
+[13:42] JOB 63973555 b4_redesign: scripts/02_refresh_and_design.sh = 01b_update_flags.py (refresh flags from the new
+  copy; old table kept as work/<tag>/cells_v1.parquet) then the design again. Sex halves now: EXC female 60 donors /
+  138,754 nuclei, male 78 / 263,013 (identical to the custom team's own sex_harmonised counts); ALL female 85 / 377,067,
+  male 99 / 454,438. Every other half unchanged. Tasks: EXC_custom 1,080, ALL_custom 1,581, EXC_fable 212.
+[13:42] JOBS 63973556 / 63973557 b4_tasks_EXC0/1 (16 CPU, 64G, 4 workers x 4 threads): scripts/04_tasks.py EXC_custom,
+  chunks 0 and 1 of 2.
+[13:44] JOB b4_tasks_FAB (16 CPU, 64G): scripts/04_tasks.py EXC_fable (sex halves, 100 matched each, 10 cell-subsample).

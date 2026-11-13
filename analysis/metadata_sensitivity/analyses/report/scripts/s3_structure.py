@@ -1,0 +1,1085 @@
+"""Section 3, metadata structure (B1): which metadata structures each team's embedding and clustering, and
+which clusters one metadata value defines.
+
+Reads B1's tables (analyses/metadata_structure/tables/): covariate_ranking.tsv, covariate_ranking_wide.tsv,
+integration_effect.tsv, clusters_defined_by_metadata.tsv, cluster_composition_all.tsv,
+cluster_donor_level_tests_all.tsv, cross_team_agreement.tsv, cross_team_cluster_match.tsv, pr542_cross_check.tsv,
+donor_flags.tsv; and the 60,000-nucleus layout subsamples B1 wrote on NEMO
+(results/<object>/layout_subsample.parquet), copied read-only to analyses/report/inputs/b1_layouts/.
+Writes figures 3.1-3.4, tables 3.1-3.3, the section text (fragment s3_body), values s3.*, and
+build/verdicts/B1.tsv for the summary.
+
+Every number in the text is computed here from those tables. Where B1's report.md says something its tables do
+not bear out, the text says so ("Checked against B1's tables").
+"""
+from __future__ import annotations
+
+import re
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
+
+import rstyle as S
+from rcommon import (ANALYSES, NUMBERS, NUMBER_WORDS, REPORT, Values, analysis_dir, build_root, f_num, f_p, f_range,
+                     fig_block, figures_dir, file_stem, frag, included, pending_block, read_tsv, table_block,
+                     test_mode, words_list)
+
+KEY = "B1"
+D = analysis_dir("metadata_structure")
+T = D / "tables"
+P = {n: T / f"{n}.tsv" for n in ["covariate_ranking", "covariate_ranking_wide", "integration_effect",
+                                 "clusters_defined_by_metadata", "clusters_dominated_by_composition",
+                                 "cluster_composition_all", "cluster_donor_level_tests_all", "cross_team_agreement",
+                                 "cross_team_cluster_match", "pr542_cross_check", "donor_flags"]}
+LAYOUTS = (analysis_dir("report_inputs") if test_mode() else REPORT / "inputs") / "b1_layouts"
+REVIEW_DIR = ANALYSES / "review"
+NEMO_B1 = "results/sort_audit/analyses/metadata_structure"
+
+ALPHA = 0.05
+OBJECTS = ["EXC_custom", "EXC_fable", "EXC_clawbio", "ALL_custom", "ALL_fable"]
+EXC = OBJECTS[:3]
+ALL = OBJECTS[3:]
+OBJ_TEAM = {"EXC_custom": "custom", "EXC_fable": "fable5.1", "EXC_clawbio": "ClawBio", "ALL_custom": "custom",
+            "ALL_fable": "fable5.1"}
+OBJ_POOL = {o: ("excGSE263468" if o.startswith("EXC") else "ALL") for o in OBJECTS}
+OBJ_LABEL = {o: f"{OBJ_TEAM[o]}, {OBJ_POOL[o]}" for o in OBJECTS}
+OBJ_TXT = {o: f"{OBJ_POOL[o]} {OBJ_TEAM[o]}" for o in OBJECTS}
+OBJ_SHORT = {"EXC_custom": "cu", "EXC_fable": "fa", "EXC_clawbio": "cb", "ALL_custom": "cu", "ALL_fable": "fa"}
+REP = {"EXC_custom": "Harmony PCA", "EXC_fable": "Harmony PCA", "EXC_clawbio": "scVI", "ALL_custom": "Harmony PCA",
+       "ALL_fable": "Harmony PCA"}
+OFFSET = dict(zip(OBJECTS, [-0.3, -0.15, 0.0, 0.15, 0.3]))
+COV_LABEL = {"library": "Library", "donor": "Donor", "qc_n_genes": "Genes per nucleus (log)",
+             "qc_total_counts": "Counts per nucleus (log)", "batch_within_study": "Batch within study",
+             "region_detail": "Region (detailed)", "study": "Study", "qc_pct_mt": "Mitochondrial %",
+             "condition": "Condition (4 levels)", "chemistry": "Chemistry", "age": "Age (numeric)",
+             "qc_g2m_score": "G2/M score", "age_flag": "Age (median split)", "qc_s_score": "S score",
+             "region": "Region (frontal/other)", "qc_doublet": "Doublet score", "pmi_flag": "PMI (median split)",
+             "sort": "Sort", "pmi": "PMI (numeric)", "apoe4": "APOE ε4", "AD_vs_Control": "AD vs control",
+             "sex": "Sex"}
+COV_TXT = {"donor": "donor", "study": "study", "chemistry": "chemistry", "region": "region", "sort": "sort",
+           "pmi_flag": "the PMI median split", "condition": "condition", "AD_vs_Control": "AD vs control",
+           "sex": "sex", "apoe4": "APOE ε4", "age_flag": "the age median split", "age": "age",
+           "batch_within_study": "batch within study", "region_detail": "detailed region", "pmi": "PMI"}
+GROUP_COVS = ["AD_vs_Control", "condition", "sex", "apoe4", "age", "age_flag", "pmi", "pmi_flag"]
+SEX_COLOURS = {"female": "#AA3377", "male": "#4477AA"}
+DEFINED_COLOUR = "#EE7733"
+
+
+# ------------------------------------------------------------------------------------------------ helpers
+def pc(x, d=1) -> str:
+    return "NA" if x is None or not np.isfinite(x) else f"{f_num(x * 100, d)}%"
+
+
+def pv(p, name="p") -> str:
+    s = f_p(p)
+    return f"{name} {s}" if s.startswith("<") or s == "NA" else f"{name} = {s}"
+
+
+def pc_range(values, d=1) -> str:
+    return f_range([v * 100 for v in values], d) + "%"
+
+
+def kind_of(verdict: str) -> str:
+    v = str(verdict)
+    for prefix, k in (("unit of replication", "unit"), ("per-cell QC", "qc"), ("not separable", "not separable"),
+                      ("study", "study"), ("reference", "reference"), ("exceeds", "tested"),
+                      ("within", "tested")):
+        if v.startswith(prefix):
+            return k
+    return "other"
+
+
+def nw(n: int) -> str:
+    return NUMBER_WORDS.get(int(n), str(int(n)))
+
+
+def obj_marker(ax, x, y, o, size=14, ring=False, z=3):
+    t = OBJ_TEAM[o]
+    ax.scatter(x, y, s=size, marker=S.TEAM_MARKERS[t], facecolor=S.TEAM_COLOURS[t] if o in ALL else "white",
+               edgecolor=S.TEAM_COLOURS[t], linewidth=0.8, zorder=z)
+    if ring:
+        ax.scatter(x, y, s=size * 4.2, marker="o", facecolor="none", edgecolor="black", linewidth=0.6, zorder=z + 1)
+
+
+def object_handles():
+    return [Line2D([], [], marker=S.TEAM_MARKERS[OBJ_TEAM[o]], linestyle="", markersize=4.2,
+                   markerfacecolor=S.TEAM_COLOURS[OBJ_TEAM[o]] if o in ALL else "white",
+                   markeredgecolor=S.TEAM_COLOURS[OBJ_TEAM[o]], label=OBJ_LABEL[o]) for o in OBJECTS]
+
+
+def parse_other_teams(s: str) -> list[dict]:
+    """'EXC_fable cl 0 holds 90% (Jaccard 0.03); study=GSE287652 there 7% | ...' -> list of dicts."""
+    out = []
+    for part in str(s).split("|"):
+        m = re.search(r"(\w+) cl (\S+) holds (\d+)% \(Jaccard ([\d.]+)\)(?:; (\S+?)=(\S+) there (\d+)%)?", part)
+        if m:
+            out.append({"object": m.group(1), "cluster": m.group(2), "holds": int(m.group(3)) / 100,
+                        "jaccard": float(m.group(4)), "value_share": int(m.group(7)) / 100 if m.group(7) else np.nan})
+    return out
+
+
+def donors_per_object() -> dict:
+    df = read_tsv(P["donor_flags"])
+    return {o: int((df[f"cells_{o}"] > 0).sum()) for o in OBJECTS}
+
+
+def load():
+    c = read_tsv(P["covariate_ranking"])
+    c["kind"] = c["verdict"].map(kind_of)
+    w = read_tsv(P["covariate_ranking_wide"])
+    d = read_tsv(P["clusters_defined_by_metadata"])
+    return c, w, d
+
+
+def cv_obj(c, cv, o, col):
+    x = c[(c["covariate"] == cv) & (c["object"] == o)]
+    return x[col].iloc[0] if len(x) else np.nan
+
+
+# ------------------------------------------------------------------------------------------------ figures
+def status_text(c, cv) -> tuple[str, str]:
+    """What panel b says for a covariate without a permutation test in some objects."""
+    g = c[c["covariate"] == cv]
+    kinds = set(g["kind"])
+    if kinds == {"unit"}:
+        return "no null: unit of replication", "left"
+    if kinds == {"qc"}:
+        return "no null: per-nucleus quantity", "left"
+    if kinds == {"study"}:
+        return "no null: top of the design", "left"
+    ns = g[g["kind"] == "not separable"]["object"]
+    if len(ns) and set(ns) == set(EXC):
+        return "excGSE263468: not separable from study", "right"
+    if len(ns):
+        return "not separable from study in " + ", ".join(OBJ_LABEL[o] for o in ns), "right"
+    return "", ""
+
+
+def fig_ranking(c, covs, donors):
+    x = c[c["covariate"].isin(covs)]
+    fig, axes = plt.subplots(1, 2, figsize=(S.TEXT_WIDTH_IN, 4.6), sharey=True,
+                             gridspec_kw={"width_ratios": [1, 1.15], "wspace": 0.06})
+    ys = {cv: i for i, cv in enumerate(covs)}
+    ax = axes[0]
+    for r in x.itertuples():
+        if np.isfinite(r.r2_within_class):
+            obj_marker(ax, max(r.r2_within_class, 1e-4) * 100, ys[r.covariate] + OFFSET[r.object], r.object)
+    ax.set_xscale("log")
+    ax.set_xlim(0.05, 40)
+    ax.set_xlabel("% of within-class embedding variance (log scale)")
+    ax.set_title("a  Variance explained within cell class", fontsize=7.2)
+    ax.grid(axis="x", color="#EEEEEE", linewidth=0.5)
+    ax.set_yticks(range(len(covs)), [COV_LABEL[v] for v in covs])
+    ax.set_ylim(len(covs) - 0.5, -0.5)
+    for i in range(len(covs)):
+        if i % 2 == 0:
+            for a in axes:
+                a.axhspan(i - 0.5, i + 0.5, color="#F6F6F6", zorder=0, linewidth=0)
+    ax = axes[1]
+    p = x[x["permutation"].notna()]
+    for r in p.itertuples():
+        y = ys[r.covariate] + OFFSET[r.object]
+        ax.hlines(y, r.r2_null_mean * 100, r.r2_null_q95 * 100, color=S.NULL_COLOUR, linewidth=2.4, zorder=1)
+        obj_marker(ax, r.r2_within_unit * 100, y, r.object, ring=r.p_r2 < ALPHA)
+    ax.set_xscale("log")
+    lo, hi = 0.005, 30
+    ax.set_xlim(lo, hi)
+    for cv in covs:
+        txt, side = status_text(c, cv)
+        if txt:
+            ax.text(hi * 0.9 if side == "right" else lo * 1.15, ys[cv], txt, ha=side, va="center", fontsize=5.5,
+                    color="#555555", style="italic")
+    ax.set_xlabel("% of variance inside study (or donor): observed, and the null")
+    ax.set_title("b  Against the restricted permutation null", fontsize=7.2)
+    ax.grid(axis="x", color="#EEEEEE", linewidth=0.5)
+    handles = object_handles()
+    handles += [Line2D([], [], color=S.NULL_COLOUR, linewidth=2.4, label="null: mean to 95th percentile"),
+                Line2D([], [], marker="o", linestyle="", markersize=7, markerfacecolor="none",
+                       markeredgecolor="black", markeredgewidth=0.6, label="ringed: p < 0.05")]
+    fig.legend(handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.075), fontsize=6.2)
+    stem = S.save(fig, figures_dir() / file_stem("fig", "structure-ranking"))
+    dtxt = ", ".join(f"{OBJ_LABEL[o]} {donors[o]}" for o in OBJECTS)
+    fig_block("structure-ranking", stem,
+              "Which metadata structures the teams' embeddings. (a) Share of the embedding's variance that each "
+              "covariate explains within broad cell class (cell-type-adjusted principal component regression, on the "
+              "representation each team built its neighbour graph on: Harmony PCA for custom and fable5.1, scVI for "
+              "ClawBio). Rows in B1's order (mean over the five objects). (b) The test: the variance the covariate "
+              "explains inside study (donor-level covariates; batch: libraries within study) or inside donor "
+              "(chemistry, region and sort in ALL, which vary between a GSE263468 donor's libraries), against 999 "
+              "restricted permutations (donors shuffled within study, libraries within donor). Grey bar: null mean "
+              "to its 95th percentile; ringed: one-sided p < 0.05 (the smallest p 999 permutations give is 0.001). "
+              "Italic: covariates with no valid null. Open markers: excGSE263468 pool; filled: ALL. Donors per "
+              f"object: {dtxt}. Point estimates, cell-weighted; no interval on them (B1 did not resample donors); "
+              "the tests treat donors (libraries) as the units. Source: B1 `covariate_ranking.tsv`, "
+              "`covariate_ranking_wide.tsv`.", [P["covariate_ranking"], P["covariate_ranking_wide"], P["donor_flags"]])
+
+
+def fig_mixing(c, covs, donors):
+    covs = [cv for cv in covs if c[(c["covariate"] == cv)]["mixing"].notna().any()]
+    x = c[c["covariate"].isin(covs)]
+    fig, axes = plt.subplots(1, 2, figsize=(S.TEXT_WIDTH_IN, 3.6), sharey=True, gridspec_kw={"wspace": 0.06})
+    ys = {cv: i for i, cv in enumerate(covs)}
+    for i in range(len(covs)):
+        if i % 2 == 0:
+            for a in axes:
+                a.axhspan(i - 0.5, i + 0.5, color="#F6F6F6", zorder=0, linewidth=0)
+    ax = axes[0]
+    for r in x.itertuples():
+        if np.isfinite(r.mixing):
+            obj_marker(ax, r.mixing, ys[r.covariate] + OFFSET[r.object], r.object)
+    ax.axvline(1, color="#999999", linestyle="--", linewidth=0.6)
+    ax.set_xlim(0, 1.08)
+    ax.set_yticks(range(len(covs)), [COV_LABEL[v] for v in covs])
+    ax.set_ylim(len(covs) - 0.5, -0.5)
+    ax.set_xlabel("Neighbour mixing within class (1 = as by chance)")
+    ax.set_title("a  Whole pool, descriptive", fontsize=7.2)
+    ax.grid(axis="x", color="#EEEEEE", linewidth=0.5)
+    ax = axes[1]
+    p = x[x["permutation"].notna() & x["mixing_within_unit"].notna()]
+    for r in p.itertuples():
+        y = ys[r.covariate] + OFFSET[r.object]
+        ax.hlines(y, min(r.mixing_null_mean, r.mixing_within_unit), max(r.mixing_null_mean, r.mixing_within_unit),
+                  color="#999999", linewidth=0.6, zorder=1)
+        ax.scatter(r.mixing_null_mean, y, marker="|", s=22, color="#777777", linewidth=1.0, zorder=2)
+        obj_marker(ax, r.mixing_within_unit, y, r.object, ring=r.p_mixing < ALPHA)
+    ax.axvline(1, color="#999999", linestyle="--", linewidth=0.6)
+    ax.set_xlim(0, 1.08)
+    for cv in covs:
+        if not len(p[p["covariate"] == cv]):
+            txt, _ = status_text(c, cv)
+            ax.text(0.03, ys[cv], txt or "no null", ha="left", va="center", fontsize=5.5, color="#555555",
+                    style="italic")
+    ax.set_xlabel("Mixing inside study (or donor): observed, and null mean")
+    ax.set_title("b  Inside study or donor, against the null", fontsize=7.2)
+    ax.grid(axis="x", color="#EEEEEE", linewidth=0.5)
+    handles = object_handles()
+    handles += [Line2D([], [], marker="|", color="#777777", linestyle="", markersize=6, label="null mean"),
+                Line2D([], [], marker="o", linestyle="", markersize=7, markerfacecolor="none",
+                       markeredgecolor="black", markeredgewidth=0.6, label="ringed: p < 0.05 (fewer mixed)")]
+    fig.legend(handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.1), fontsize=6.2)
+    stem = S.save(fig, figures_dir() / file_stem("fig", "structure-mixing"))
+    dtxt = ", ".join(f"{OBJ_LABEL[o]} {donors[o]}" for o in OBJECTS)
+    fig_block("structure-mixing", stem,
+              "Neighbourhood mixing by covariate, the second statistic B1 computed. On each team's own "
+              "nearest-neighbour graph, keeping only neighbours of the same broad class: the share of a nucleus's "
+              "neighbours carrying a different value of the covariate, divided by the share expected if values were "
+              "spread at random within the class (1: mixed as by chance; 0: never mixed). (a) Over the whole pool, "
+              "descriptive. (b) On edges inside one study (or one donor, for chemistry, region and sort in ALL), "
+              "with the mean of the same restricted permutation null as the ranking (999 permutations; tick: null "
+              "mean); ringed: fewer mixed than the null, one-sided p < 0.05. Open markers: excGSE263468; filled: "
+              f"ALL. Donors per object: {dtxt}. Point estimates; no interval (B1 gives the null mean and p only). "
+              "Source: B1 `covariate_ranking.tsv` (columns `mixing`, `mixing_within_unit`, `mixing_null_mean`, "
+              "`p_mixing`).", [P["covariate_ranking"], P["donor_flags"]])
+
+
+def fig_dominance(d):
+    cc = read_tsv(P["cluster_composition_all"])
+    covs = ["study", "donor", "chemistry", "region", "sort", "condition", "sex", "apoe4", "age_flag", "pmi_flag"]
+    col_label = {"study": "study", "donor": "donor", "chemistry": "chemistry", "region": "region", "sort": "sort",
+                 "condition": "condition", "sex": "sex", "apoe4": "APOE ε4", "age_flag": "age split",
+                 "pmi_flag": "PMI split"}
+    fig, axes = plt.subplots(1, len(OBJECTS), figsize=(S.LANDSCAPE_WIDTH_IN, 5.9), gridspec_kw={"wspace": 0.95})
+    cmap = plt.get_cmap("Greys")
+    defined = {(r.object, str(r.cluster)): r.covariate for r in d.itertuples()}
+    for ax, obj in zip(axes, OBJECTS):
+        g = cc[cc["object"] == obj].copy()
+        g = g.sort_values("cluster", key=lambda s: pd.to_numeric(s, errors="coerce")).reset_index(drop=True)
+        for i, r in g.iterrows():
+            for j, cv in enumerate(covs):
+                v = r.get(f"{cv}_top_share", np.nan)
+                v = 0 if not np.isfinite(v) else v
+                ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, facecolor=cmap(0.04 + 0.86 * v),
+                                           edgecolor="white", linewidth=0.3))
+            dc = defined.get((obj, str(r["cluster"])))
+            if dc is not None:
+                j = covs.index(dc) if dc in covs else None
+                if j is not None:
+                    ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, facecolor="none",
+                                               edgecolor=DEFINED_COLOUR, linewidth=1.4))
+            n90 = r.get("donor_n_for_90pct", np.nan)
+            ax.text(len(covs) - 0.2, i, "" if not np.isfinite(n90) else str(int(n90)), fontsize=4.4, va="center",
+                    ha="left", color=DEFINED_COLOUR if dc is not None else "#444444")
+        ax.set_xlim(-0.5, len(covs) - 0.5)
+        ax.set_ylim(len(g) - 0.5, -0.5)
+        labels = [f"{cl} {str(lab)[:14]}" for cl, lab in zip(g["cluster"], g["team_label"].fillna(""))]
+        ax.set_yticks(range(len(g)), labels, fontsize=4.4)
+        for lab, cl in zip(ax.get_yticklabels(), g["cluster"]):
+            if (obj, str(cl)) in defined:
+                lab.set_color(DEFINED_COLOUR)
+                lab.set_fontweight("bold")
+        ax.set_xticks(range(len(covs)), [col_label[c] for c in covs], rotation=70, ha="right", fontsize=5.2)
+        ax.tick_params(length=0, pad=1)
+        ax.spines[:].set_visible(False)
+        ax.set_title(f"{OBJ_LABEL[obj]}\n{len(g)} clusters", fontsize=6.6)
+        ax.text(len(covs) - 0.2, -1.0, "n90", fontsize=4.6, ha="left", va="bottom", color="#444444")
+    sm = plt.cm.ScalarMappable(cmap=plt.matplotlib.colors.LinearSegmentedColormap.from_list(
+        "g", [cmap(0.04), cmap(0.9)]), norm=plt.Normalize(0, 1))
+    cb = fig.colorbar(sm, ax=axes, orientation="horizontal", fraction=0.022, pad=0.11, aspect=60)
+    cb.set_label("Share of the cluster's nuclei (with a recorded value) that carry the covariate's most common value",
+                 fontsize=6.3)
+    cb.ax.tick_params(labelsize=6)
+    fig.legend(handles=[Patch(facecolor="none", edgecolor=DEFINED_COLOUR, linewidth=1.4,
+                              label="cluster defined by this covariate under B1's rule (cluster name in orange)")],
+               loc="lower center", bbox_to_anchor=(0.5, -0.045), fontsize=6.3)
+    stem = S.save(fig, figures_dir() / file_stem("fig", "structure-dominance"))
+    fig_block("structure-dominance", stem,
+              "Cluster-by-covariate composition. One row per resolution-1 Leiden cluster of each team's object "
+              "(number and the team's label), one column per covariate; shade: the share of the cluster's nuclei, "
+              "among those with a recorded value, that carry the covariate's most common value (a donor column near "
+              "1 means one donor makes the cluster; APOE, age and PMI are recorded for a few studies only, so their "
+              "shares rest on those studies). n90: donors needed to make up 90% of the cluster. Orange: the 48 "
+              "clusters B1's rule calls defined by one value, boxed on the covariate that defines them (at least 90% "
+              "one value, a share expected from the cluster's own cell classes below 75%, the value recorded for at "
+              "least half its nuclei; or one or two donors holding 90%). Counts of nuclei; no intervals. Source: B1 "
+              "`cluster_composition_all.tsv`, `clusters_defined_by_metadata.tsv` (five pooled objects: custom, "
+              "fable5.1 and ClawBio excGSE263468; custom and fable5.1 ALL).",
+              [P["cluster_composition_all"], P["clusters_defined_by_metadata"]], landscape=True)
+
+
+def fig_umaps(donors):
+    objs = EXC
+    covs = ["donor", "study", "condition", "sex"]
+    data = {}
+    for o in objs:
+        fp = LAYOUTS / f"{o}.parquet"
+        if fp.exists():
+            data[o] = pd.read_parquet(fp).sample(frac=1, random_state=0)
+    if len(data) < len(objs):
+        return False
+    fig, axes = plt.subplots(len(covs), len(objs), figsize=(S.TEXT_WIDTH_IN, 7.7),
+                             gridspec_kw={"wspace": 0.04, "hspace": 0.1})
+    rng = np.random.default_rng(1)
+    all_donors = sorted(set().union(*[set(d["donor"].astype(str)) for d in data.values()]))
+    pal = plt.get_cmap("tab20")
+    perm = rng.permutation(len(all_donors))
+    donor_col = {dn: pal(perm[k] % 20) for k, dn in enumerate(all_donors)}
+    studies = sorted(set().union(*[set(d["study"].astype(str)) for d in data.values()]),
+                     key=lambda s: S.STUDY_ORDER.index(s) if s in S.STUDY_ORDER else 99)
+    for j, o in enumerate(objs):
+        d = data[o]
+        for i, cv in enumerate(covs):
+            ax = axes[i, j]
+            vals = d[cv].astype(str)
+            m = {"donor": donor_col, "study": S.STUDY_COLOURS, "condition": S.CONDITION_COLOURS,
+                 "sex": SEX_COLOURS}[cv]
+            cols = vals.map(m)
+            cols = cols.where(cols.notna(), "#DDDDDD")
+            ax.scatter(d["x"], d["y"], s=0.12, c=list(cols), linewidths=0, rasterized=True)
+            ax.set_xticks([])
+            ax.set_yticks([])
+            for sp in ax.spines.values():
+                sp.set_visible(False)
+            if i == 0:
+                ax.set_title(f"{OBJ_TEAM[o]} ({REP[o]}; {donors[o]} donors)", fontsize=6.8)
+            if j == 0:
+                ax.set_ylabel(cv.capitalize(), fontsize=7.5)
+    leg = {"study": [Patch(color=S.STUDY_COLOURS[s], label=s) for s in studies],
+           "condition": [Patch(color=S.CONDITION_COLOURS[c], label=c) for c in S.CONDITION_ORDER],
+           "sex": [Patch(color=SEX_COLOURS[s], label=s) for s in SEX_COLOURS]}
+    for i, cv in enumerate(covs):
+        if cv in leg:
+            axes[i, -1].legend(handles=leg[cv], loc="center left", bbox_to_anchor=(1.0, 0.5), fontsize=5.6,
+                               handlelength=0.8)
+        else:
+            axes[i, -1].text(1.03, 0.5, "one colour per donor\n(colours repeat;\nno legend)", fontsize=5.6,
+                             transform=axes[i, -1].transAxes, va="center")
+    stem = S.save(fig, figures_dir() / file_stem("fig", "structure-umap"))
+    n = len(next(iter(data.values())))
+    missing = {o: [x for x in S.CONDITION_ORDER if x not in set(data[o]["condition"].astype(str))] for o in objs}
+    miss_txt = " ".join(f"{OBJ_TEAM[o]}'s object has no {words_list(m)} nuclei (those donors were removed)."
+                        for o, m in missing.items() if m)
+    fig_block("structure-umap", stem,
+              f"The three teams' UMAPs of the excGSE263468 pool, side by side, coloured by donor, study, condition "
+              f"and sex ({n:,} random nuclei per object, as B1 sampled them; donors per object in the column "
+              f"titles). A picture only: distances and cluster sizes in a UMAP are not measurements, and no "
+              f"conclusion of this section rests on these panels; the measurements are in the ranking and mixing "
+              f"figures. {miss_txt} The ALL "
+              f"layouts are in B1's `figures/fig3_layout_<object>.png`. No interval. Source: B1 "
+              f"`{NEMO_B1}/results/<object>/layout_subsample.parquet` on NEMO, copied read-only to "
+              f"`analyses/report/inputs/b1_layouts/` (custom, fable5.1 and ClawBio excGSE263468 objects).",
+              [LAYOUTS / f"{o}.parquet" for o in objs])
+    return True
+
+
+# ------------------------------------------------------------------------------------------------ tables
+def table_ranking(c, covs, V):
+    rows, full = [], []
+    for rank, cv in enumerate(covs, 1):
+        g = c[c["covariate"] == cv].set_index("object")
+        lev = []
+        for pool, objs in (("excGSE263468", EXC), ("ALL", ALL)):
+            levs = sorted(set(g.loc[[o for o in objs if o in g.index], "effective_level"].dropna()) - {
+                "constant in object"})
+            lev.append(f"{'/'.join(levs)} ({'exc' if pool != 'ALL' else 'ALL'})")
+        levels = sorted(set(g["effective_level"].dropna()) - {"constant in object"})
+        r = {"#": str(rank), "Covariate": COV_LABEL[cv],
+             "Varies at": levels[0] if len(levels) == 1 else "; ".join(lev)}
+        for o in OBJECTS:
+            v = g.loc[o, "r2_within_class"] if o in g.index else np.nan
+            if not np.isfinite(v):
+                r[OBJ_LABEL[o]] = "–"
+                continue
+            cell = f_num(v * 100, 1)
+            if o in g.index and pd.notna(g.loc[o, "permutation"]):
+                p = g.loc[o, "p_r2"]
+                ptxt = f"p {f_p(p)}" if not f_p(p).startswith("<") else f"p {f_p(p)}"
+                cell += f" ({ptxt})"
+                if p < ALPHA:
+                    cell = f"**{cell}**"
+            r[OBJ_LABEL[o]] = cell
+        kinds = set(g["kind"])
+        perm = g[g["permutation"].notna()]
+        if len(perm):
+            nulls = sorted(set(perm["permutation"]))
+            null = "; ".join(nulls)
+            if "not separable" in kinds:
+                null += " (ALL); excGSE263468: not separable from study"
+        else:
+            null = {"unit": "none: unit of replication", "qc": "none: per nucleus",
+                    "study": "none: top of the design",
+                    "not separable": "none: not separable from study"}.get(sorted(kinds)[0], "")
+        r["Null (999 restricted permutations)"] = null
+        rows.append(r)
+        for o in OBJECTS:
+            if o in g.index:
+                x = g.loc[o]
+                full.append({"rank": rank, "covariate": cv, "object": o, "team": OBJ_TEAM[o], "pool": OBJ_POOL[o],
+                             "effective_level": x["effective_level"], "r2_within_class": x["r2_within_class"],
+                             "permutation": x["permutation"], "r2_within_unit": x["r2_within_unit"],
+                             "r2_null_mean": x["r2_null_mean"], "r2_null_q95": x["r2_null_q95"], "p_r2": x["p_r2"],
+                             "q_r2": x["q_r2"], "mixing_within_unit": x["mixing_within_unit"],
+                             "mixing_null_mean": x["mixing_null_mean"], "p_mixing": x["p_mixing"],
+                             "q_mixing": x["q_mixing"], "b1_verdict": x["verdict"]})
+    t = pd.DataFrame(rows)
+    table_block("structure-ranking", t, "Covariates ranked by the share of within-class embedding variance they "
+                "explain (%), with the p-value of the restricted permutation test where one exists.",
+                [P["covariate_ranking"], P["covariate_ranking_wide"]], landscape=True, tsv=pd.DataFrame(full),
+                notes="Columns: the five pooled objects (team, pool). Statistic: cell-type-adjusted principal "
+                      "component regression (scIB definition) on each team's graph representation, as % of the "
+                      "embedding's within-class variance; point estimates, cell-weighted. p: one-sided restricted "
+                      "permutation test of the variance the covariate explains inside study (donor-level covariates; "
+                      "within-study batch: libraries within study) or inside donor (chemistry, region and sort in "
+                      "ALL: libraries within donor); 999 permutations, so p = 0.001 is the smallest possible; bold: "
+                      "p < 0.05. B1's BH q within object, the observed and null values, and the mixing test are in "
+                      "the table file. A covariate constant within every study of a pool has no valid "
+                      "null and is not separable from study. Rank: B1's (mean over the five objects).",
+                widths=[3, 22, 16, 13, 13, 13, 13, 13, 40])
+
+
+def short_reading(r) -> str:
+    s = str(r["reading"])
+    if r["defined_by"] == "donor":
+        return "one or two donors: artefact or the donor's own state; no group meaning"
+    if r["defined_by"] == "study":
+        extra = []
+        m = re.findall(r"holds only (\w+)=([^ ]+(?: [^ (]+)*) donors \((\d+)% of nuclei", s)
+        for cv, val, sh in m:
+            extra.append(f"inside the study only {cv} = {val} donors ({sh}%)")
+        if "separable from study there" in s:
+            extra.append("inside GSE263468 a region split, separable from study")
+        return "one study: not separable from study" + ("; " + "; ".join(extra) if extra else "")
+    if r["defined_by"] == "design":
+        m = re.search(r"spans (\d+) studies", s)
+        return f"design variable across {m.group(1) if m else 'several'} studies: technical or regional"
+    if r["defined_by"] == "donor-level covariate":
+        return "donor-level covariate across donors: candidate biology or a donor-level confound"
+    return s.split(";")[0]
+
+
+def table_defined(d):
+    d = d.copy()
+    d["reading_short"] = d.apply(short_reading, axis=1)
+
+    def others(s):
+        parts = []
+        for x in parse_other_teams(s):
+            parts.append(f"{OBJ_TEAM.get(x['object'], x['object'])} {x['cluster']}: J {x['jaccard']:.2f}")
+        return "; ".join(parts) if parts else "–"
+
+    d["other_teams_short"] = d["in_other_teams"].map(others)
+    order = {"donor": 0, "study": 1, "design": 2, "donor-level covariate": 3}
+    d["_o"] = d["defined_by"].map(order)
+    d["_obj"] = d["object"].map({o: i for i, o in enumerate(OBJECTS)})
+    d = d.sort_values(["_o", "covariate", "_obj", "cluster"]).drop(columns=["_o", "_obj"])
+    show = pd.DataFrame({
+        "Object": d["object"].map(OBJ_LABEL),
+        "Cluster (team label)": d["cluster"].astype(str) + " (" + d["team_label"].astype(str) + ")",
+        "Nuclei": d["n_cells"].map(lambda x: f"{int(x):,}"),
+        "Defined by (share; expected)": d.apply(
+            lambda r: f"{COV_TXT.get(r['covariate'], r['covariate'])} = {r['value']} ({r['share'] * 100:.0f}%; "
+                      f"{r['expected_share_from_class'] * 100:.0f}%)", axis=1),
+        "Donors for 90%": d["donors_for_90pct"].map(lambda x: str(int(x)) if np.isfinite(x) else "–"),
+        "Top study (share)": d["top_study"] + " (" + (d["top_study_share"] * 100).round(0).astype(int).astype(str)
+        + "%)",
+        "Best match in other teams (Jaccard)": d["other_teams_short"],
+        "Reading by B1's rule (inferred, not measured)": d["reading_short"]})
+    table_block("structure-defined", show, "The clusters one metadata value defines, by B1's rule, with the donors "
+                "and studies behind them and B1's reading of each.", [P["clusters_defined_by_metadata"]],
+                landscape=True, small=True, tsv=d.drop(columns=["reading_short"]),
+                notes="Rule (B1): at least 90% of the cluster's nuclei with a recorded value carry one value, the "
+                      "share expected from the cluster's own cell classes is below 75%, and the value is recorded "
+                      "for at least half its nuclei; or one donor holds 90%, or two donors do. Each cluster gets one "
+                      "explanation, following the nesting of the design: donor, then study, then design variables "
+                      "that vary between libraries, then donor-level covariates. 'Expected': the share of that value "
+                      "predicted from the cluster's class make-up. Best match: the other team's cluster holding most "
+                      "of these nuclei (shared nuclei matched by study and barcode), with the Jaccard index. The "
+                      "reading is the interpretation B1's rule attaches (artefact or a donor's own state, not "
+                      "separable from study, technical or regional, candidate biology); it is inferred, not "
+                      "measured. B1's full reading, its QC flags and its donor-level tests are in the table file.",
+                widths=[12, 22, 7, 28, 6, 15, 26, 44])
+
+
+def table_teams():
+    a = read_tsv(P["cross_team_agreement"])
+    ncl = f_range(read_tsv(P["cluster_composition_all"]).groupby("object").size(), 0)
+    show = pd.DataFrame({"Pool": a["pool"].map({"EXC": "excGSE263468", "ALL": "ALL"}),
+                         "Pair": a["object_a"].map(OBJ_TEAM) + " vs " + a["object_b"].map(OBJ_TEAM),
+                         "Shared nuclei": a["n_shared"].map(lambda x: f"{int(x):,}"),
+                         "ARI of clusters": a["ari_clusters"].map(lambda x: f_num(x, 2)),
+                         "NMI of clusters": a["nmi_clusters"].map(lambda x: f_num(x, 2)),
+                         "Broad class agreement": a["broad_class_agreement"].map(lambda x: pc(x, 1))})
+    table_block("structure-teams", show, "Agreement between the teams' clusterings and broad classes on the nuclei "
+                "they share.", [P["cross_team_agreement"]],
+                notes="Nuclei matched across objects by study and barcode (the teams kept different nuclei after "
+                      f"their own quality control). Clusters: each team's resolution-1 Leiden clusters ({ncl} per "
+                      "object). Broad class: the teams' own labels mapped to common classes by B1. Point values on "
+                      "all shared nuclei; no interval.", widths=[12, 22, 10, 8, 8, 10])
+    return a
+
+
+# ------------------------------------------------------------------------------------------------ text
+def build_text(c, w, d, covs, donors, V, vt) -> str:
+    g = lambda cv: c[c["covariate"] == cv].set_index("object")  # noqa: E731
+    ie = read_tsv(P["integration_effect"])
+    dn, lib, st = g("donor"), g("library"), g("study")
+    depth = pd.concat([g("qc_n_genes")["r2_within_class"], g("qc_total_counts")["r2_within_class"]])
+    pre = ie[(~ie["is_graph_embedding"].astype(bool)) & ie["embedding"].isin(["X_pca_unintegrated", "X_pca"]) &
+             (ie["covariate"] == "study")]
+    cls = c[c["covariate"] == "cell_class (reference)"].set_index("object")["r2_global"]
+    a = read_tsv(P["cross_team_agreement"])
+    cc = read_tsv(P["cluster_composition_all"])
+    tests = read_tsv(P["cluster_donor_level_tests_all"])
+    match = read_tsv(P["cross_team_cluster_match"])
+    pr = read_tsv(P["pr542_cross_check"])
+
+    def r2(cv, o, col="r2_within_class"):
+        return cv_obj(c, cv, o, col)
+
+    def per_obj(cv, objs, col="r2_within_class"):
+        return ", ".join(f"{OBJ_TEAM[o]} {pc(r2(cv, o, col))}" for o in objs)
+
+    def test_list(cv, objs):
+        return "; ".join(f"{OBJ_TXT[o]} {pc(r2(cv, o, 'r2_within_unit'))} against a null mean of "
+                         f"{pc(r2(cv, o, 'r2_null_mean'))} ({pv(r2(cv, o, 'p_r2'))}, {pv(r2(cv, o, 'q_r2'), 'q')})"
+                         for o in objs)
+
+    def sig_objs(cv, col="p_r2"):
+        x = c[(c["covariate"] == cv) & c["permutation"].notna()]
+        return [o for o in OBJECTS if o in set(x[x[col] < ALPHA]["object"])]
+
+    def p_range(cv, objs=OBJECTS):
+        x = c[(c["covariate"] == cv) & c["object"].isin(objs) & c["permutation"].notna()]
+        return x["p_r2"]
+
+    ns = c[c["kind"] == "not separable"]
+    ns_covs = [cv for cv in covs if cv in set(ns["covariate"])]
+    ns_pools = sorted({OBJ_POOL[o] for o in ns["object"]})
+    tested = c[c["permutation"].notna()]
+    V["donor_range"] = pc_range(dn["r2_within_class"])
+    V["study_range"] = pc_range(st["r2_within_class"])
+    V["study_pre_range"] = pc_range(pre["r2_within_class"])
+    V["depth_range"] = pc_range(depth)
+    V["class_range"] = pc_range(cls, 0)
+    V["not_separable_exc"] = words_list([COV_LABEL[x].lower() for x in ns_covs])
+
+    # ---- AD vs control, condition, flags
+    ad_sig = sig_objs("AD_vs_Control")
+    ad_sig_q = sig_objs("AD_vs_Control", "q_r2")
+    V["ad_sig_objects"] = words_list([OBJ_TXT[o] for o in ad_sig])
+    V["ad_sig_teams"] = words_list(sorted({OBJ_TEAM[o] for o in ad_sig}))
+    V["ad_q_sig_objects"] = words_list([OBJ_TXT[o] for o in ad_sig_q])
+    cond_sig = sig_objs("condition")
+    cond_ns = [o for o in OBJECTS if o not in cond_sig]
+    sex_p = p_range("sex")
+    apoe_p = p_range("apoe4")
+    age_p = p_range("age")
+    agef_p = p_range("age_flag")
+    pmi_p = p_range("pmi")
+    pmif_sig = sig_objs("pmi_flag")
+    pmif_q = sig_objs("pmi_flag", "q_r2")
+    batch_sig = sig_objs("batch_within_study")
+    batch_ns = [o for o in OBJECTS if o not in batch_sig]
+    V["sex_p_min"] = f_p(sex_p.min())
+    V["n_sex_sig"] = str(int((sex_p < ALPHA).sum()))
+    chem_ratio = [r2("chemistry", "ALL_custom", "r2_within_unit") / r2("chemistry", "ALL_fable", "r2_within_unit"),
+                  r2("region", "ALL_custom", "r2_within_unit") / r2("region", "ALL_fable", "r2_within_unit")]
+
+    # discordance between the two statistics
+    disc = tested[(tested["p_mixing"] < ALPHA) & ~(tested["p_r2"] < ALPHA)]
+    disc = disc[disc["covariate"].isin(GROUP_COVS)]
+    disc_q = disc[disc["q_mixing"] < ALPHA]
+    V["n_mixing_only"] = str(len(disc))
+    V["mixing_only_q"] = words_list([f"{COV_TXT[r.covariate]} in {OBJ_TXT[r.object]}" for r in disc_q.itertuples()])
+
+    # ---- defined clusters
+    n_def = len(d)
+    by = d["defined_by"].value_counts()
+    bycov = d["covariate"].value_counts()
+    per = d.groupby("object").size()
+    grp = d[d["covariate"].isin(GROUP_COVS)]
+    V["n_defined"] = str(n_def)
+    for k, n in by.items():
+        V[f"n_defined_{re.sub(r'[^a-z]+', '_', k)}"] = str(int(n))
+    V["n_defined_group_cov"] = str(len(grp))
+    nonad = d[d["reading"].str.contains("condition=Non-AD dementia", na=False)]
+    epend = d[d["team_label"].str.contains("pendym", case=False, na=False)]
+    donor_def = d[(d["defined_by"] == "donor") & ~d.index.isin(epend.index)]
+    dj = []
+    for r in donor_def.itertuples():
+        for x in parse_other_teams(r.in_other_teams):
+            dj.append((r.object, r.cluster, x["object"], x["cluster"], x["jaccard"], x["holds"], x["value_share"]))
+    dj = pd.DataFrame(dj, columns=["object", "cluster", "other", "other_cluster", "jaccard", "holds", "donor_there"])
+    dj_best = dj.sort_values("jaccard").groupby(["object", "cluster"]).tail(1)
+    hi_j = dj[dj["jaccard"] > 0.06]
+    ep_j = [x["jaccard"] for s in epend["in_other_teams"] for x in parse_other_teams(s) if x["jaccard"] > 0.5]
+    design = d[d["defined_by"] == "design"]
+
+    # ---- astrocytes
+    astro_tests = tests[(tests["majority_class"] == "Astro") & (tests["covariate"] == "AD_vs_Control")]
+    astro = {}
+    for o in EXC:
+        y = astro_tests[(astro_tests["object"] == o) & (astro_tests["diff_prop_a_minus_b"] > 0) &
+                        (astro_tests["p_perm"] < ALPHA)].sort_values("diff_prop_a_minus_b", ascending=False)
+        if len(y):
+            astro[o] = y.iloc[0]
+    acl = cc[cc["majority_class"] == "Astro"].copy()
+    acl["share_of_astro"] = acl["n_cells"] / acl.groupby("object")["n_cells"].transform("sum")
+    big_astro = acl[acl["share_of_astro"] >= 0.10].groupby("object").size()
+    other_assoc = tests[(tests["covariate"] == "AD_vs_Control") & (tests["q_bh"] < ALPHA) &
+                        (tests["majority_class"] != "Astro")].merge(
+        cc[["object", "cluster", "team_label", "n_cells"]], on=["object", "cluster"], how="left")
+    sex_q_min = tests[tests["covariate"] == "sex"]["q_bh"].min()
+
+    # ---------------------------------------------------------------- text
+    def pool_donors(objs):
+        groups = {}
+        for o in objs:
+            groups.setdefault(donors[o], []).append(OBJ_TEAM[o])
+        return ", ".join(f"{words_list(t)} {n}" + (" each" if len(t) > 1 else "") for n, t in groups.items())
+
+    flags_q = {pool: [r.flag for r in vt.itertuples() if r.pool == pool and r.category == "matters"]
+               for pool in ("excGSE263468", "ALL")}
+    lib_ge = all(lib.loc[o, "r2_within_class"] >= dn.loc[o, "r2_within_class"] - 1e-9 for o in OBJECTS)
+    mixmean = c[c["mixing"].notna()].groupby("covariate")["mixing"].mean().sort_values()
+    low3 = list(mixmean.index[:3])
+    df_ = read_tsv(P["donor_flags"])
+    exc_d = df_[df_["cells_EXC_custom"] > 0]
+
+    def recorded(col):
+        n_all = exc_d.groupby("study").size()
+        n_rec = exc_d[exc_d[col].notna()].groupby("study").size()
+        parts = [f"{s}" + ("" if n_rec[s] == n_all[s] else f", {n_rec[s]} of {n_all[s]} donors") for s in n_rec.index]
+        return f"{nw(len(n_rec))} {'study' if len(n_rec) == 1 else 'studies'} ({'; '.join(parts)})"
+
+    L = []
+    L.append(
+        f"B1 asked which metadata variables structure each team's embedding and clustering, how strongly, and which "
+        f"clusters a single metadata value defines. It worked on the teams' own objects: the excGSE263468 pool from "
+        f"all three teams ({pool_donors(EXC)} donors) and the ALL pool from custom and fable5.1 "
+        f"({pool_donors(ALL)} donors). "
+        f"The ClawBio ALL object did not exist when B1 ran, and is not covered. Everything here uses the teams' "
+        f"embeddings, clusters and labels, which were made with knowledge of the design: these are not blind "
+        f"analyses. Methods in brief are in section 2; B1's `methods.md` has the detail.")
+    L.append("**In short.**")
+    bl = [
+        f"The donor is the largest structure in every embedding ({V['donor_range']} of the within-class variance), "
+        f"then nuclear depth ({V['depth_range']}). Study remains at {V['study_range']} after integration, against "
+        f"{V['study_pre_range']} before it. How much donor and study remain depends on how each team integrated.",
+        f"Of the eight flags, those that structure the embedding beyond the restricted null after BH correction are "
+        f"{words_list([S.FLAG_LABELS[f].lower() if f != 'pmi' else 'the PMI median split' for f in flags_q['ALL']])} "
+        f"in ALL"
+        + (f" and {words_list([S.FLAG_LABELS[f].lower() for f in flags_q['excGSE263468']])} in excGSE263468"
+           if flags_q["excGSE263468"] else ", none in excGSE263468")
+        + f". Chemistry and region are tested between the libraries of the same GSE263468 donors; in excGSE263468 "
+          f"they, and the sort, are constant within every study and so not separable from study. The PMI split "
+          f"reaches p < 0.05 in {nw(len(pmif_sig))} of five objects but BH q < 0.05 in {nw(len(pmif_q))}, and "
+          f"numeric PMI stays within its null everywhere. Sex, APOE ε4 and age stay within their null in every "
+          f"object. The NeuN sort does not move nuclei of the same class within a donor.",
+        f"AD against control exceeds the null in the custom objects only ({V['ad_sig_objects']}; BH q < 0.05 in "
+        f"{V['ad_q_sig_objects']}); not in fable5.1, and ClawBio is borderline.",
+        f"{n_def} clusters are defined by one metadata value under B1's rule: {int(by.get('donor', 0))} by one or two "
+        f"donors, {int(by.get('study', 0))} by a study, {nw(by.get('design', 0))} by a design variable (chemistry, "
+        f"region or sort) and {nw(by.get('donor-level covariate', 0))} by a donor-level covariate (the PMI split, in "
+        f"a cluster the custom team labelled doublet/ambient). None is defined by AD against control, sex, APOE or "
+        f"age.",
+        f"Two teams' clusterings give AD donors a larger share of astrocytes in a GFAP-high cluster. B1 reads this "
+        f"as candidate biology; the composition analysis (B3, section 5) is testing it.",
+    ]
+    L.append("\n".join(f"- {b}" for b in bl))
+
+    # 3.1 ranking
+    L.append("## How strongly each covariate structures the embedding")
+    L.append(
+        "B1 measured, for each covariate, the share of the embedding's variance it explains *within broad cell "
+        "class*: cell-type-adjusted principal component regression (the scIB definition) on the representation each "
+        "team built its neighbour graph and clusters on (Harmony PCA for custom and fable5.1, scVI for ClawBio). "
+        "Adjusting for class removes 'the covariate changes the cell-type mix' (a NeuN sort moves nuclei simply by "
+        "selecting neurons) and keeps 'the covariate moves nuclei of the same type'. The null is a restricted "
+        "permutation (999 draws): donor-level covariates shuffled across donors *within study*, library-level "
+        "covariates across libraries *within donor*. The tested quantity is the variance the covariate explains "
+        "inside study (or inside donor), so a covariate that is constant within every study of a pool has no valid "
+        "null: it is **not separable from study**, whatever its size. Donor and library are the units of "
+        "replication, study is the top of the design, and per-nucleus quality measures have effect sizes only. "
+        "{{fig:structure-ranking}} and {{tab:structure-ranking}} show the result.")
+    L.append(
+        f"**Donor, depth and study.** Within cell class, donor explains {per_obj('donor', EXC)} of the variance in "
+        f"the excGSE263468 objects and {per_obj('donor', ALL)} in ALL; library, the unit nested in donor, "
+        + ("as much or slightly more in each object" if lib_ge else f"{pc_range(lib['r2_within_class'])}")
+        + f". Nuclear depth (genes and counts per nucleus) explains {V['depth_range']} in every object. Study "
+          f"explains {per_obj('study', EXC)} in excGSE263468 and {per_obj('study', ALL)} in ALL, against "
+          f"{V['study_pre_range']} in the unintegrated PCA of the same objects (B1 `integration_effect.tsv`). For "
+          f"scale, broad cell class explains {V['class_range']} of the total variance.")
+    L.append(
+        f"**Covariates tested against the null.** Within-study batch exceeds its null in "
+        f"{words_list([OBJ_TXT[o] for o in batch_sig])} and not in {words_list([OBJ_TXT[o] for o in batch_ns])}. "
+        f"The four-level condition exceeds it in {words_list([OBJ_TXT[o] for o in cond_sig])}, not in "
+        f"{words_list([OBJ_TXT[o] for o in cond_ns])}; B1 attributes most of this to the non-AD dementias "
+        f"(GSE303823's DLB/PDD neurons form their own clusters, below; GSE327289's tauopathy donors were all "
+        f"sequenced in one batch). AD against control: {test_list('AD_vs_Control', OBJECTS)}. In ALL, the "
+        f"library-level covariates inside GSE263468 donors: chemistry {test_list('chemistry', ALL)}; region "
+        f"{test_list('region', ALL)}; both {f_range(chem_ratio, 0)} times larger in custom than in fable5.1. Sort "
+        f"does not: {test_list('sort', ALL)}. Sex (p {f_range(sex_p, 2)}), APOE ε4 (p {f_range(apoe_p, 2)}), age "
+        f"(numeric p {f_range(age_p, 2)}; median split p {f_range(agef_p, 2)}) and numeric PMI (p "
+        f"{f_range(pmi_p, 2)}) stay within the null in every object. The PMI median split exceeds it in "
+        f"{words_list([OBJ_TXT[o] for o in pmif_sig])} (BH q < 0.05 in {words_list([OBJ_TXT[o] for o in pmif_q])}); "
+        f"in excGSE263468, PMI is recorded only for GSE284141's donors, so that test speaks for one study.")
+    L.append(
+        f"**Not separable from study.** In the {words_list(ns_pools)} pool, {V['not_separable_exc']} are constant "
+        f"within every study, so they have no valid null and their within-class variance "
+        f"({', '.join(f'{COV_LABEL[cv].lower()} {pc_range(ns[ns.covariate == cv].r2_within_class)}' for cv in ns_covs)}) "
+        f"cannot be told apart from study. In ALL they vary between the libraries of GSE263468's donors and are "
+        f"tested there, as above.")
+    L.append("{{insert:fig:structure-ranking}}")
+    L.append("{{insert:tab:structure-ranking}}")
+    # mixing
+    mix_disc_txt = "; ".join(
+        f"{COV_TXT[r.covariate]} in {OBJ_TXT[r.object]} ({pv(r.p_mixing)}, {pv(r.q_mixing, 'q')})"
+        for r in disc.sort_values(["q_mixing"]).itertuples())
+    srt = c[(c["covariate"] == "sort") & c["permutation"].notna()]
+    pr_dn = pr[pr["covariate"] == "donor"]["cilisi_scaled"]
+    L.append(
+        f"**Neighbourhood mixing** ({{{{fig:structure-mixing}}}}) is B1's second statistic: on each team's own "
+        f"neighbour graph, among neighbours of the same class, how often a nucleus's neighbours carry a different "
+        f"value, relative to chance. The ratio depends on how many values a covariate has, so it does not rank "
+        f"covariates against each other: by it, donor and library are among the most mixed (mean over objects "
+        f"{f_num(mixmean['donor'], 2)} and {f_num(mixmean['library'], 2)}) and "
+        f"{words_list([COV_LABEL[x].lower() for x in low3])} the least ({f_range(mixmean[low3], 2)}), the reverse "
+        f"of the variance ranking. The cross-check's scaled CiLISI, which is normalised by the number of values, "
+        f"does put donor among the least mixed ({f_range(pr_dn, 2)}; below). Within a covariate, the mixing test "
+        f"inside study mostly agrees with the variance test, but not always. In {nw(len(disc))} object-covariate "
+        f"pairs of donor-level covariates, mixing inside study is lower than its null at p < 0.05 while the "
+        f"variance stays within its null: {mix_disc_txt}. After BH correction within object, "
+        f"{V['mixing_only_q'] if len(disc_q) else 'none of them'} remain{'s' if len(disc_q) == 1 else ''} below "
+        f"q = 0.05. B1's report says the mixing statistics agree with the ranking in order and direction; its "
+        f"tables show they do not on the order, and not on every test. The variance test is the one B1 designated, "
+        f"and the one the summary uses. For the sort in ALL, same-class "
+        f"nuclei of a donor's NeuN+ and all-nuclei libraries mix more than the null predicts "
+        f"({'; '.join(f'{OBJ_TEAM[r.object]} {f_num(r.mixing_within_unit, 2)} against {f_num(r.mixing_null_mean, 2)}' for r in srt.itertuples())}), "
+        f"though less than chance (1).")
+    L.append("{{insert:fig:structure-mixing}}")
+
+    # 3.2 defined clusters
+    L.append("## Clusters that one metadata value defines")
+    L.append(
+        f"B1 called a cluster (the team's resolution-1 Leiden clusters, {f_range(cc.groupby('object').size(), 0)} "
+        f"per object) *defined* by a value when that value makes up at least 90% of its nuclei, the share expected "
+        f"from the cluster's own cell classes is below 75% (otherwise the value is simply what nuclei of that class "
+        f"carry in this pool), and the value is recorded for at least half its nuclei; or when one donor holds 90% "
+        f"of it, or two donors do. Each cluster gets one explanation, following the nesting of the design: donor "
+        f"first, then study, then design variables that vary between libraries, then donor-level covariates. The "
+        f"thresholds are B1's and provisional; its table lists every share and expectation, so others can be read "
+        f"off. {{{{fig:structure-dominance}}}} shows every cluster of every object; {{{{tab:structure-defined}}}} "
+        f"lists the {n_def} defined ones.")
+    L.append(
+        f"**What the table shows (measured).** {n_def} clusters across the five objects "
+        f"({', '.join(f'{OBJ_TXT[o]} {int(per.get(o, 0))}' for o in OBJECTS)}): "
+        f"{int(by.get('donor', 0))} defined by one or two donors, {int(by.get('study', 0))} by one study, "
+        f"{int(by.get('design', 0))} by a design variable ({', '.join(f'{COV_TXT[k]} {int(n)}' for k, n in bycov.items() if k in ('chemistry', 'region', 'sort'))}) "
+        f"and {int(by.get('donor-level covariate', 0))} by a donor-level covariate. No cluster is defined by AD "
+        f"against control, by the four-level condition, by sex, by APOE ε4 or by age. The one defined by a "
+        f"donor-level covariate is "
+        + words_list([f"{OBJ_TXT[r.object]} cluster {r.cluster} ({r.team_label}, {int(r.n_cells):,} nuclei): "
+                      f"{r.share * 100:.0f}% of its nuclei with a recorded PMI come from donors below the pool's PMI "
+                      f"median (expected {r.expected_share_from_class * 100:.0f}%), but PMI is recorded for only "
+                      f"{r.coverage * 100:.0f}% of its nuclei, those of {r.top_study}, the one study of this pool "
+                      f"with PMI" for r in grp.itertuples()])
+        + f". Within study, {nw(len(nonad))} of the study-defined clusters "
+        f"({words_list([f'{OBJ_TXT[r.object]} {r.cluster}' for r in nonad.itertuples()])}) hold only GSE303823's "
+        f"non-AD dementia donors.")
+    L.append(
+        "**B1's readings (interpretation, not measurement).** B1 reads the clusters as follows; these readings are "
+        "its inference from the composition, the QC medians and the teams' labels, not results of a test.")
+    rd = [
+        f"*One donor (or two):* artefact or that donor's own state, not a property of any group. Each is one "
+        f"team's own: the best-matching cluster in another team has Jaccard index {f_range(dj_best['jaccard'], 2)} "
+        f"with it" + (f", and the two above 0.06 ({words_list([f'{OBJ_TXT[r.object]} {r.cluster} in {OBJ_TEAM[r.other]} {r.other_cluster}, J {r.jaccard:.2f}, the donor {r.donor_there * 100:.0f}% of it' for r in hi_j.itertuples()])}) "
+                      f"are absorbed into larger clusters in which the donor is a minority" if len(hi_j) else "")
+        + f". Counted per object: {', '.join(f'{OBJ_TXT[o]} {int(((d.object == o) & (d.defined_by == 'donor')).sum())}' for o in OBJECTS)}.",
+        f"*Ependymal nuclei of one GSE303823 donor* ({words_list([f'{OBJ_TXT[r.object]} {r.cluster}' for r in epend.itertuples()])}; "
+        f"the top donor holds {pc_range(epend['share'], 0)}): the same nuclei in each team (Jaccard "
+        f"{f_range(ep_j, 2)}); dissection that included ventricle lining. Real cells with no group meaning.",
+        "*GSE303823's DLB/PDD neurons:* not separable from study and condition; most likely artefact (B1 notes a "
+        "median gene count well above the class's, and the team's own notes flag an implausible inhibitory share "
+        "in these samples). Not AD-related; a filter on non-AD dementia removes them.",
+        "*GSE287652's entorhinal excitatory neurons, GSE327289's sorted vascular and immune nuclei:* not separable "
+        "from study; plausibly regional biology or enrichment by the sort, but region, lab and cohort are fixed "
+        "within each study.",
+        "*Region inside GSE263468 (ALL custom's visual-cortex L2/3 IT neurons) and frontal L4 IT neurons across "
+        "studies:* biology most likely (areal identity), the first separable from study because the same donors "
+        "contributed frontal tissue too; chemistry and region are partly crossed in that design.",
+        "*Chemistry splits (ClawBio's oligodendrocytes by 10x v3 against v2; small 10x-v3-only clusters in "
+        "fable5.1):* technical most likely; formally chemistry is study-level in excGSE263468.",
+        "*QC classes* (the PMI-split cluster and a sort-defined doublet cluster, both labelled doublet or ambient by "
+        "the custom team): artefact.",
+    ]
+    L.append("\n".join(f"- {x}" for x in rd))
+    L.append("{{insert:tab:structure-defined}}")
+    L.append("{{insert:fig:structure-dominance}}")
+
+    # 3.3 teams
+    has_teams = ("tab", "structure-teams") in NUMBERS
+    ari, nmi, bca = f_range(a["ari_clusters"], 2), f_range(a["nmi_clusters"], 2), pc_range(a["broad_class_agreement"])
+    V["ari_range"], V["nmi_range"], V["class_agree_range"] = ari, nmi, bca
+    L.append("## Where the three teams agree and disagree")
+    L.append(
+        f"**They agree** on cell types (broad class agreement on shared nuclei {bca}"
+        + (", {{tab:structure-teams}})" if has_teams else ", B1 `cross_team_agreement.tsv`)")
+        + ", on the order of the ranking, on what does not structure the data (sex, APOE and age stay within the "
+          "null in every object under the variance test; the sort does not move same-class nuclei within donors in "
+          "either ALL object), and on two artefact clusters (the one-donor ependymal cluster, and the GSE303823 "
+          "DLB/PDD neurons where those donors are kept).")
+    L.append(
+        f"**They disagree on how much donor and study remain**: donor explains {per_obj('donor', EXC)} of the "
+        f"within-class variance in excGSE263468, study {per_obj('study', EXC)}. fable5.1 integrated by sample, "
+        f"custom by study-chemistry batch, ClawBio by library with scVI on the genes all six studies share (B1's "
+        f"account of the teams' pipelines). B1 reads the differences below as following from this. "
+        f"**On whether disease structures the embedding**: AD against control exceeds the null in "
+        f"{V['ad_sig_teams']} only; the lighter the integration, the more donor and disease signal remain, and the "
+        f"embedding alone cannot say which is right. **On which clusters exist**: the resolution-1 clusterings agree "
+        f"only moderately (ARI {ari}, NMI {nmi} on shared nuclei), and the clusters that carry metadata are the ones "
+        f"that differ: the donor-defined clusters are each team's own, ClawBio alone splits oligodendrocytes by "
+        f"chemistry, custom and fable5.1 alone split astrocytes in two. **On region and chemistry inside GSE263468 "
+        f"donors**: both exceed the null in both ALL objects, but are {f_range(chem_ratio, 0)} times larger in "
+        f"custom than in fable5.1.")
+    if has_teams:
+        L.append("{{insert:tab:structure-teams}}")
+
+    # 3.4 astrocytes
+    L.append("## A donor-level association: astrocytes")
+    if len(astro) >= 2:
+        o1, o2 = [o for o in EXC if o in astro][:2]
+        r1, r2_ = astro[o1], astro[o2]
+        mm = match[(match["object"] == o1) & (match["cluster"] == r1["cluster"]) & (match["other_object"] == o2)]
+        jac = mm["jaccard"].iloc[0] if len(mm) else np.nan
+        same = len(mm) and str(mm["best_match"].iloc[0]) == str(r2_["cluster"])
+        V["astro_custom"] = f"+{r1['diff_prop_a_minus_b'] * 100:.0f} percentage points"
+        V["astro_fable"] = f"+{r2_['diff_prop_a_minus_b'] * 100:.0f} percentage points"
+
+        def astro_txt(o, r):
+            return (f"{OBJ_TEAM[o]} cluster {r['cluster']}, +{r['diff_prop_a_minus_b'] * 100:.0f} percentage points "
+                    f"({pv(r['p_perm'])}, {pv(r['q_bh'], 'q')}; {int(r['n_donors_a'])} AD and "
+                    f"{int(r['n_donors_b'])} control donors from {len(str(r['studies_used']).split(','))} studies)")
+        cl_ast = [o for o in EXC if o not in astro]
+        claw_main = acl[(acl["object"] == "EXC_clawbio")].sort_values("n_cells", ascending=False)
+        claw_hold = match[(match["object"] == "EXC_clawbio") & match["cluster"].isin(
+            d[(d["object"] == "EXC_clawbio") & (d["majority_class"] == "Astro")]["cluster"]) &
+            (match["other_object"] == o1) & (match["best_match"].astype(str) == str(r1["cluster"]))]
+        L.append(
+            f"No cluster is defined by AD, but B1's donor-level test finds one AD shift in two teams. In "
+            f"excGSE263468, custom and fable5.1 each split astrocytes into two large clusters, which B1 identifies "
+            f"from the teams' marker notes as protoplasmic (SLC1A2, GPC5) and GFAP-high (the marker reading is B1's; "
+            f"its tables do not hold markers). The GFAP-high clusters match across the two teams with Jaccard "
+            f"{f_num(jac, 2)}{'' if same else ' (not each other’s best match)'}. AD donors have a larger share of "
+            f"their astrocytes in the GFAP-high cluster: {astro_txt(o1, r1)}; {astro_txt(o2, r2_)}. These are "
+            f"per-donor proportions compared within study and averaged across studies with at least two donors of "
+            f"each group, with labels permuted within study (999 permutations; BH within object over its clusters); "
+            f"B1's setting includes GSE327289's sorted nuclei. ClawBio keeps one large astrocyte cluster "
+            f"({int(claw_main['n_cells'].iloc[0]):,} nuclei, {pc(claw_main['share_of_astro'].iloc[0], 0)} of its "
+            f"astrocyte-majority nuclei) and {nw(len(claw_main) - 1)} small ones"
+            + (f"; two of these are donor-defined and lie almost wholly inside custom's GFAP-high cluster "
+               f"({words_list([f'ClawBio {r.cluster}: {r.share_in_best * 100:.0f}% of it inside custom {r.best_match}' for r in claw_hold.itertuples()])})"
+               if len(claw_hold) else "")
+            + f". In the ALL pool neither team splits astrocytes: each has "
+              f"{nw(int(big_astro.get('ALL_custom', 0)))} astrocyte cluster holding at least 10% of its astrocytes. "
+              f"B1 reads the shift as candidate biology (reactive astrocytes in AD) and passed it to the composition "
+              f"analysis, which is testing it (B3, section 5). The smallest BH q for a sex association in any cluster "
+              f"is {f_p(sex_q_min)}.")
+    if len(other_assoc):
+        L.append(
+            f"B1's table holds {nw(len(other_assoc))} other donor-level AD associations at q < 0.05 that its report "
+            f"does not discuss, both in ALL custom: "
+            + words_list([f"cluster {r.cluster} ({r.team_label}, {int(r.n_cells):,} nuclei), "
+                          f"{r.diff_prop_a_minus_b * 100:+.1f} percentage points of the donor's {r.majority_class} "
+                          f"nuclei ({pv(r.p_perm)}, {pv(r.q_bh, 'q')}; {int(r.n_donors_a)} AD and "
+                          f"{int(r.n_donors_b)} control donors)" for r in other_assoc.itertuples()])
+            + ". They are listed here as found, not interpreted.")
+
+    # 3.5 umap
+    L.append("## The teams' embeddings, as pictures")
+    L.append(
+        "{{fig:structure-umap}} shows the three teams' UMAPs of the excGSE263468 pool coloured by donor, study, "
+        "condition and sex. It is there to orient the reader. Distances and apparent separations in a UMAP are not "
+        "measurements, and nothing in this section is concluded from it.")
+    L.append("{{insert:fig:structure-umap}}")
+
+    # 3.6 caveats
+    L.append("## What was not covered, and what to keep in mind")
+    cav = [
+        "**Not covered.** The ClawBio ALL object (absent when B1 ran). kBET (it treats the nuclei of a "
+        "neighbourhood as independent draws and saturates at this size), silhouette by covariate (shown to reward "
+        "poor integration; Rautenstrauch and Ohler 2025) and gene-level variance partitioning (it needs the counts "
+        "and is differential expression's ground, section 6). No re-embedding or re-clustering: that is section 4.",
+        "**Cross-check.** ClawBio PR #542's scIB re-implementation (cell-type-adjusted iLISI on 30,000 nuclei per "
+        f"object) puts donor among the least-mixed covariates in every object (scaled CiLISI "
+        f"{f_range(pr[pr.covariate == 'donor'].cilisi_scaled, 2)}) and sex and APOE among the most mixed "
+        f"({f_range(pr[pr.covariate.isin(['sex', 'apoe4'])].cilisi_scaled, 2)}). In excGSE263468, region and sort "
+        f"are as unmixed as donor ({f_range(pr[(pr.covariate.isin(['region', 'sort'])) & pr.object.isin(EXC)].cilisi_scaled, 2)}), "
+        f"which there reflects study (B1 `pr542_cross_check.tsv`).",
+        "**Effect sizes are cell-weighted.** Donors with many nuclei count more in the variance shares; the "
+        "permutation null keeps that weighting, so the tests stay valid.",
+        "**The classes come from the teams' labels**, made from the same clusters. Adjusting for them removes "
+        "composition, and also any covariate effect large enough to have changed a cluster's label.",
+        f"**Thin covariates.** In excGSE263468, PMI is recorded for {recorded('pmi_h')}, age for "
+        f"{recorded('age')} and APOE for {recorded('apoe4_flag')}: tests of these speak for those studies only. "
+        "Inside GSE327289 the four-level condition is confounded with sequencing batch (B1); AD against control is "
+        "not.",
+        f"**Multiplicity.** Each object has {f_range(tested.groupby('object').size(), 0)} covariates with a "
+        f"permutation null; B1's BH q-values within object are in the table file of {{{{tab:structure-ranking}}}}. "
+        f"The 90% and 75% thresholds of the cluster rule are provisional.",
+    ]
+    L.append("\n".join(f"- {x}" for x in cav))
+
+    # checks against B1's report
+    chk = []
+    if len(grp):
+        chk.append(
+            f"B1's report says no cluster is defined by PMI and that every defined cluster is a donor, a study or a "
+            f"design variable; its table defines {words_list([f'{OBJ_TXT[r.object]} cluster {r.cluster}' for r in grp.itertuples()])} "
+            f"by the PMI median split (a donor-level covariate). The report lists it as a QC class (doublet/ambient), "
+            f"its table's reading as candidate biology or a donor-level confound. Within this pool PMI is one "
+            f"study's, so it cannot define a cluster across studies.")
+    if len(disc):
+        chk.append("The report says the mixing and cluster statistics agree with the variance ranking; on order they "
+                   f"do, but {nw(len(disc))} mixing tests of donor-level covariates fall below the null where the "
+                   f"variance test does not (above).")
+    if len(hi_j):
+        chk.append(f"The report gives Jaccard ≤ 0.06 for every donor-defined cluster's best match in another team; "
+                   f"{nw(len(hi_j))} reach {f_range(hi_j['jaccard'], 2)} (ClawBio's donor-defined astrocyte "
+                   f"clusters inside custom's GFAP-high cluster).")
+    nastro_claw = int((acl["object"] == "EXC_clawbio").sum())
+    if nastro_claw > 1:
+        chk.append(f"The report says ClawBio keeps one astrocyte cluster; it keeps one large one and "
+                   f"{nw(nastro_claw - 1)} small ones.")
+    if len(other_assoc):
+        chk.append(f"The report mentions only the astrocyte association; the table has {nw(len(other_assoc))} more "
+                   f"at q < 0.05 (above).")
+    V["n_report_table_differences"] = str(len(chk))
+    L.append("**Checked against B1's tables.** Every number above is computed from B1's tables. Where B1's "
+             "report reads them differently, the table is followed here:")
+    L.append("\n".join(f"- {x}" for x in chk))
+
+    # review placeholder
+    rev = sorted(REVIEW_DIR.glob("B1*review*.md")) if REVIEW_DIR.exists() else []
+    if rev:
+        L.append("::: {.pending}\n**Independent statistical review of B1.** The review has handed back "
+                 f"(`analyses/review/{rev[0].name}`); its findings are to be summarised here and in section 9.\n:::")
+    else:
+        L.append("::: {.pending}\n**Independent statistical review of B1: under way.** An independent reviewer is "
+                 "checking B1's statistics. Its findings will be placed here, and any that change a verdict will be "
+                 "marked in the summary and in section 9.\n:::")
+    V["review_present"] = "yes" if rev else "no"
+    return "\n\n".join(L)
+
+
+# ------------------------------------------------------------------------------------------------ verdicts
+def write_verdicts(c):
+    """Per pool and flag: does the flag structure the embedding inside study beyond B1's restricted null?
+    'matters' needs BH q < 0.05 within object in at least one team's object (12 to 14 tests per object)."""
+    m = {"sex": ["sex"], "chemistry": ["chemistry"], "region": ["region"], "sort": ["sort"], "apoe4": ["apoe4"],
+         "age": ["age_flag", "age"], "pmi": ["pmi_flag", "pmi"], "study": ["study"]}
+    rows = []
+
+    def teams_of(x):
+        return ", ".join(t for t in S.TEAM_ORDER if t in {OBJ_TEAM[o] for o in x["object"]})
+
+    for pool, objs in (("excGSE263468", EXC), ("ALL", ALL)):
+        for flag, covs in m.items():
+            g = c[c["object"].isin(objs) & (c["covariate"] == covs[0])]
+            partial = 0
+            if flag == "study":
+                cat = "not separable"
+                det = f"study itself: no null; {pc_range(g['r2_within_class'])} of within-class variance"
+            elif len(g) and (g["kind"] == "not separable").all():
+                cat, det = "not separable", "constant within every study"
+            else:
+                perm = g[g["permutation"].notna()]
+                sig = perm[(perm["p_r2"] < ALPHA) & (perm["q_r2"] < ALPHA)]
+                nom = perm[(perm["p_r2"] < ALPHA) & ~(perm["q_r2"] < ALPHA)]
+                mix = perm[(perm["p_mixing"] < ALPHA) & ~(perm["p_r2"] < ALPHA)]
+                if len(sig):
+                    cat = "matters"
+                    det = "beyond the null (q < 0.05) in " + teams_of(sig)
+                elif len(nom):
+                    cat = "no detectable effect"
+                    det = "p < 0.05 but q ≥ 0.05 in " + teams_of(nom)
+                    partial = len(nom)
+                else:
+                    cat, det = "no detectable effect", f"within the null in all {len(perm)} objects"
+                if len(mix) and cat != "matters":
+                    det += "; mixing test below its null (p < 0.05) in " + teams_of(mix)
+                    partial += len(mix)
+                if flag == "pmi" and pool == "excGSE263468":
+                    det += "; PMI recorded for one study"
+            rows.append({"analysis": KEY, "pool": pool, "flag": flag, "flag_detail": covs[0],
+                         "category": cat, "detail": det, "partial": partial})
+    out = build_root() / "verdicts"
+    out.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(out / f"{KEY}.tsv", sep="\t", index=False)
+    return pd.DataFrame(rows)
+
+
+def main():
+    V = Values("s3")
+    if not included(KEY):
+        frag("s3_body", pending_block(KEY))
+        V.write()
+        return
+    c, w, d = load()
+    covs = [x for x in w["covariate"] if x in COV_LABEL]
+    donors = donors_per_object()
+    for o in OBJECTS:
+        V[f"donors_{o}"] = str(donors[o])
+    fig_ranking(c, covs, donors)
+    fig_mixing(c, covs, donors)
+    fig_dominance(d)
+    V["umap_made"] = "yes" if fig_umaps(donors) else "no"
+    table_ranking(c, covs, V)
+    table_defined(d)
+    if ("tab", "structure-teams") in NUMBERS:
+        table_teams()
+    vt = write_verdicts(c)
+    text = build_text(c, w, d, covs, donors, V, vt)
+    if V["umap_made"] == "no":
+        text = text.replace("{{insert:fig:structure-umap}}", "::: {.pending}\nThe layout subsamples were not found "
+                            "in `analyses/report/inputs/b1_layouts/`; the UMAP figure is not drawn.\n:::")
+    for r in vt.itertuples():
+        V[f"verdict_{r.pool}_{r.flag}"] = r.category
+    frag("s3_body", text)
+    V.write()
+
+
+if __name__ == "__main__":
+    main()

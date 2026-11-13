@@ -1,10 +1,10 @@
 study	donor_id	diag	flag_sex	flag_apoe4	flag_age	flag_pmi	flag_chemistry	flag_region	flag_sort	sex_source	age	pmi_h	apoe
-GSE138852	GSE138852_AD1_AD2	AD					other	other	unsorted	pooled library of two donors: not assigned			
-GSE138852	GSE138852_AD3_AD4	AD					other	other	unsorted	pooled library of two donors: not assigned			
-GSE138852	GSE138852_AD5_AD6	AD					other	other	unsorted	pooled library of two donors: not assigned			
-GSE138852	GSE138852_Ct1_Ct2	Control					other	other	unsorted	pooled library of two donors: not assigned			
-GSE138852	GSE138852_Ct3_Ct4	Control					other	other	unsorted	pooled library of two donors: not assigned			
-GSE138852	GSE138852_Ct5_Ct6	Control					other	other	unsorted	pooled library of two donors: not assigned			
+GSE138852	GSE138852_AD1_AD2	AD	male				other	other	unsorted	pooled library, single-sex by XIST/chrY detection (B1 step 07)			
+GSE138852	GSE138852_AD3_AD4	AD	female				other	other	unsorted	pooled library, single-sex by XIST/chrY detection (B1 step 07)			
+GSE138852	GSE138852_AD5_AD6	AD	male				other	other	unsorted	pooled library, single-sex by XIST/chrY detection (B1 step 07)			
+GSE138852	GSE138852_Ct1_Ct2	Control	female				other	other	unsorted	pooled library, single-sex by XIST/chrY detection (B1 step 07)			
+GSE138852	GSE138852_Ct3_Ct4	Control	male				other	other	unsorted	pooled library, single-sex by XIST/chrY detection (B1 step 07)			
+GSE138852	GSE138852_Ct5_Ct6	Control	male				other	other	unsorted	pooled library, single-sex by XIST/chrY detection (B1 step 07)			
 GSE243292	GSE243292_D1	Control	male	no_e4			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E3/E3
 GSE243292	GSE243292_D10	AD	male	e4_carrier			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E3/E4
 GSE243292	GSE243292_D11	AD	male	e4_carrier			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E3/E4

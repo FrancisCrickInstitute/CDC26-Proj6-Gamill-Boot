@@ -159,12 +159,14 @@ def run_protocol(counts: sp.csr_matrix, obs: pd.DataFrame, genes: pd.DataFrame, 
     Xh *= (target / np.maximum(total, 1.0)).astype(np.float32)[:, None]
     np.log1p(Xh, out=Xh)
     if P["regress"]:
-        # ordinary least squares with an intercept, gene by gene (as scanpy regress_out), via the normal equations
+        # ordinary least squares with an intercept, gene by gene (as scanpy regress_out), via the normal equations.
+        # pinv: a regressor can be constant in a subset (pct_counts_mt is 0 for every GSE327289 nucleus), and then the
+        # least-squares fit with that column dropped is the right one.
         R = np.column_stack([np.ones(len(obs))] + [obs[c].astype(float).to_numpy() for c in P["regress"]])
         RtX = np.zeros((R.shape[1], Xh.shape[1]))
         for s in range(0, Xh.shape[0], 100000):
             RtX += R[s:s + 100000].T @ Xh[s:s + 100000].astype(np.float64)
-        beta = np.linalg.solve(R.T @ R, RtX)
+        beta = np.linalg.pinv(R.T @ R) @ RtX
         for s in range(0, Xh.shape[0], 100000):
             Xh[s:s + 100000] -= (R[s:s + 100000] @ beta).astype(np.float32)
     hvad = ad.AnnData(X=Xh)

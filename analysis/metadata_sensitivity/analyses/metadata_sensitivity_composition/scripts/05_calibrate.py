@@ -25,15 +25,26 @@ import numpy as np
 import pandas as pd
 
 OUT = "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_composition"
-if len(sys.argv) > 1:
-    OUT = sys.argv[1]
+ARGS = sys.argv[1:]
+SET = ARGS[ARGS.index("--set") + 1] if "--set" in ARGS else "broad"
+POS = [a for i, a in enumerate(ARGS) if not a.startswith("--") and (i == 0 or ARGS[i - 1] != "--set")]
+if POS:
+    OUT = POS[0]
 R = 1000
 B = 1000
-if len(sys.argv) > 2 and sys.argv[2] == "--quick":  # code test only
+if "--quick" in ARGS:  # code test only
     R = B = 30
 SEED = 20261113
 MIN_PER_CONDITION = 3
-CLASS_IDS = ["glut", "gaba", "astro", "oligo", "opc", "micro", "endo", "vasc", "tcell", "epend"]
+if SET == "broad":
+    CLASS_IDS = ["glut", "gaba", "astro", "oligo", "opc", "micro", "endo", "vasc", "tcell", "epend"]
+    PFX = ""
+elif SET == "core":  # review correction: six-class log-ratio basis
+    CLASS_IDS = ["glut", "gaba", "astro", "oligo", "opc", "micro"]
+    PFX = "core_"
+else:  # astrocyte states: the CLR effect of "gfap" is half the log-ratio GFAP-high : other astrocytes
+    CLASS_IDS = ["gfap", "oastro"]
+    PFX = "astro_"
 
 
 def clr(counts):
@@ -123,7 +134,7 @@ def separability(inter):
 
 def main():
     rng = np.random.default_rng(SEED)
-    u = pd.read_csv(f"{OUT}/work/units.tsv.gz", sep="\t", keep_default_na=False)
+    u = pd.read_csv(f"{OUT}/work/{PFX}units.tsv.gz", sep="\t", keep_default_na=False)
     eff_rows, cal_rows, flag_rows = [], [], []
     for (source, pool, variant), g in u.groupby(["source", "pool", "variant"]):
         full = g[g["analysis"] == "full"].reset_index(drop=True)
@@ -197,9 +208,9 @@ def main():
                                   assessable=assess, separable=sep, studies_with_both_levels=studies,
                                   within_study_units=";".join(f"{lv} {c}: {n}" for (lv, c), n in cnts.items())))
         print(source, pool, variant, "done", flush=True)
-    pd.DataFrame(eff_rows).to_csv(f"{OUT}/tables/effects.tsv", sep="\t", index=False)
-    pd.DataFrame(cal_rows).to_csv(f"{OUT}/tables/calibration.tsv", sep="\t", index=False)
-    pd.DataFrame(flag_rows).to_csv(f"{OUT}/tables/flag_design.tsv", sep="\t", index=False)
+    pd.DataFrame(eff_rows).to_csv(f"{OUT}/tables/{PFX}effects.tsv", sep="\t", index=False)
+    pd.DataFrame(cal_rows).to_csv(f"{OUT}/tables/{PFX}calibration.tsv", sep="\t", index=False)
+    pd.DataFrame(flag_rows).to_csv(f"{OUT}/tables/{PFX}flag_design.tsv", sep="\t", index=False)
     print("DONE", flush=True)
 
 

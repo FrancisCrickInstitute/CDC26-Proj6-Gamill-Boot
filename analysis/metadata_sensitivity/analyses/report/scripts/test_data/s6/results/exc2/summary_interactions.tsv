@@ -1,0 +1,44 @@
+class	flag	contrast	estimable	n_units	n_donors	repeated_donors	n_AD_A	n_C_A	n_AD_B	n_C_B	assessable	r_AB	sign_AB	dup_cor	n_sig_int	n_sig_int_fdr10	pi1_int_all	pi1_int_ref	perm_n_sig_q95	p_perm_n_sig	perm_pi1_ref_q95	p_perm_pi1_ref	perm_r_AB_q05	p_perm_r_AB	n_perm	status
+astrocyte	sex	female vs male x AD	TRUE	48	48.0	FALSE	15.0	7.0	17.0	9.0	TRUE	0.8447243170563011	0.9122026009455897		0.0	2.0	0.018401355516478257	0.15638413997866898	28.0	0.7227722772277227	0.3762310267025894	0.3564356435643564	0.758656039142151	0.541641379967422	100.0	tested
+astrocyte	apoe4	e4_carrier vs no_e4 x AD	FALSE	33	33.0	FALSE	13.0	0.0	11.0	9.0	FALSE															not separable (flag does not vary within any study holding both conditions)
+astrocyte	age	ge_median vs lt_median x AD	TRUE	40	40.0	FALSE	14.0	6.0	15.0	5.0	TRUE	0.668617530546223	0.911712415157695		0.0	2.0	0.1385900973510041	0.02881985991874013	18.0	0.32673267326732675	0.49546219296455696	0.48514851485148514	0.7300624753882842	0.15385969648473632	100.0	tested
+astrocyte	pmi	ge_median vs lt_median x AD	TRUE	16	16.0	FALSE	7.0	1.0	5.0	3.0	FALSE				1.0	2.0	0.022449568712168657	0.05479422072471746	10.0	0.9207920792079208	0.3723297687564443	0.5247524752475248	0.7663439981919977	0.8232320888915345	100.0	tested
+astrocyte	chemistry	10x_v3 vs other x AD	FALSE	55	55.0	FALSE	16.0	7.0	23.0	9.0	TRUE	0.8225685746348974	0.9012912105483617													not separable (flag does not vary within any study holding both conditions)
+astrocyte	region	frontal vs other x AD	FALSE	55	55.0	FALSE	16.0	7.0	23.0	9.0	TRUE	0.7632731706718316	0.9563140403710603													not separable (flag does not vary within any study holding both conditions)
+astrocyte	sort	sorted vs unsorted x AD	FALSE	55	55.0	FALSE	16.0	7.0	23.0	9.0	TRUE	0.7426033302666291	0.9862007978337471													not separable (flag does not vary within any study holding both conditions)
+astrocyte	study	GSE138852 vs rest	TRUE	60											0.0	0.0	0.08938872926959389	0.14973952666604692								
+astrocyte	study	GSE243292 vs rest	TRUE	60											0.0	0.0	0.0924777601249206	0.10282031555315196								
+astrocyte	study	GSE284141 vs rest	TRUE	60											1.0	0.0	0.06534596908270614	0.1903235491283375								
+astrocyte	study	GSE303823 vs rest	TRUE	60											0.0	0.0	0.07301976641110668	0.1887597196774832								
+astrocyte	study	GSE327289 vs rest	TRUE	60											0.0	0.0	0.009793996168512065	0.047618084400636064								
+glutamatergic neuron	sex	female vs male x AD	TRUE	48	48.0	FALSE	15.0	7.0	17.0	9.0	TRUE	0.733998102525141	0.9060141601979731		3.0	2.0	0.040880179019063094	0.02489371586346075	18.0	0.12871287128712872	0.3478717316870416	0.504950495049505	0.5415639846720566	0.15624897606442908	100.0	tested
+glutamatergic neuron	apoe4	e4_carrier vs no_e4 x AD	FALSE	33	33.0	FALSE	13.0	0.0	11.0	9.0	FALSE															not separable (flag does not vary within any study holding both conditions)
+glutamatergic neuron	age	ge_median vs lt_median x AD	FALSE	16	16.0	FALSE	0.0	0.0	12.0	4.0	FALSE															not separable (flag does not vary within any study holding both conditions)
+glutamatergic neuron	pmi	ge_median vs lt_median x AD	TRUE	16	16.0	FALSE	7.0	1.0	5.0	3.0	FALSE				1.0	2.0	0.0855126187562919	0.2776402305529634	7.0	0.9306930693069307	0.4115450297209403	0.504950495049505	0.5054233471885734	0.8967408536059012	100.0	tested
+glutamatergic neuron	chemistry	10x_v3 vs other x AD	FALSE	55	55.0	FALSE	16.0	7.0	23.0	9.0	TRUE	0.8581089442884919	0.9133656808674359													not separable (flag does not vary within any study holding both conditions)
+glutamatergic neuron	region	frontal vs other x AD	FALSE	55	55.0	FALSE	16.0	7.0	23.0	9.0	TRUE	0.7448794897006216	0.9696191801437276													not separable (flag does not vary within any study holding both conditions)
+glutamatergic neuron	sort	sorted vs unsorted x AD	FALSE	55	55.0	FALSE	16.0	7.0	23.0	9.0	TRUE	0.6156122603156756	0.9001471416513693													not separable (flag does not vary within any study holding both conditions)
+glutamatergic neuron	study	GSE243292 vs rest	TRUE	42											0.0	0.0	0.047403130615911664	0.0925685679648367								
+glutamatergic neuron	study	GSE284141 vs rest	TRUE	42											0.0	0.0	0.013796721744891183	0.011476349415895615								
+glutamatergic neuron	study	GSE303823 vs rest	TRUE	42											0.0	0.0	0.053525446319725084	0.14423603892379286								
+microglial cell	sex	female vs male x AD	TRUE	48	48.0	FALSE	15.0	7.0	17.0	9.0	TRUE	0.610283323896541	0.9635662273874182		0.0	2.0	0.062060490348993504	0.06812940082133387	5.0	0.1188118811881188	0.5219206481349644	0.5445544554455446	0.5795209721692532	0.6686653602202538	100.0	tested
+microglial cell	apoe4	e4_carrier vs no_e4 x AD	FALSE	33	33.0	FALSE	13.0	0.0	11.0	9.0	FALSE															not separable (flag does not vary within any study holding both conditions)
+microglial cell	age	ge_median vs lt_median x AD	TRUE	40	40.0	FALSE	14.0	6.0	15.0	5.0	TRUE	0.6200423163984256	0.9578860905981433		1.0	2.0	0.08641582554133338	0.08335157213862006	13.0	0.38613861386138615	0.47296825253692415	0.900990099009901	0.5059470546041877	0.2777721708373416	100.0	tested
+microglial cell	pmi	ge_median vs lt_median x AD	TRUE	16	16.0	FALSE	7.0	1.0	5.0	3.0	FALSE				0.0	2.0	0.18345730152017273	0.08081774348488613	11.0	0.3564356435643564	0.32915802283664225	0.7227722772277227	0.7845885582489314	0.7168535820838043	100.0	tested
+microglial cell	chemistry	10x_v3 vs other x AD	FALSE	55	55.0	FALSE	16.0	7.0	23.0	9.0	TRUE	0.7739345175100261	0.9686903998190985													not separable (flag does not vary within any study holding both conditions)
+microglial cell	region	frontal vs other x AD	FALSE	55	55.0	FALSE	16.0	7.0	23.0	9.0	TRUE	0.8414037118313682	0.9500966763332388													not separable (flag does not vary within any study holding both conditions)
+microglial cell	sort	sorted vs unsorted x AD	FALSE	55	55.0	FALSE	16.0	7.0	23.0	9.0	TRUE	0.7626578489005877	0.930873514443008													not separable (flag does not vary within any study holding both conditions)
+microglial cell	study	GSE138852 vs rest	TRUE	60											0.0	0.0	0.03509469297963085	0.1714165168342519								
+microglial cell	study	GSE243292 vs rest	TRUE	60											0.0	0.0	0.04472588961263727	0.17720158839531758								
+microglial cell	study	GSE284141 vs rest	TRUE	60											0.0	0.0	0.03434951251507723	0.19314474411820826								
+microglial cell	study	GSE303823 vs rest	TRUE	60											0.0	0.0	0.004355433292317335	0.04743172556708167								
+microglial cell	study	GSE327289 vs rest	TRUE	60											2.0	0.0	0.044748857983173976	0.061219932876950135								
+T cell	sex	female vs male x AD	TRUE	48	48.0	FALSE	15.0	7.0	17.0	9.0	TRUE	0.6356042438422996	0.9419690923553365		1.0	2.0	0.09202630180326887	0.1707454975412062	4.0	0.36633663366336633	0.5401349536944648	0.6732673267326733	0.677428152843063	0.23270942916310347	100.0	tested
+T cell	apoe4	e4_carrier vs no_e4 x AD	FALSE	33	33.0	FALSE	13.0	0.0	11.0	9.0	FALSE															not separable (flag does not vary within any study holding both conditions)
+T cell	age	ge_median vs lt_median x AD	TRUE	40	40.0	FALSE	14.0	6.0	15.0	5.0	TRUE	0.6975831448230931	0.9624266356920508		0.0	2.0	0.1336447940440564	0.04748440167521495	25.0	0.7029702970297029	0.5597831029230196	0.1188118811881188	0.6209280697189765	0.6280831078700937	100.0	tested
+T cell	pmi	ge_median vs lt_median x AD	TRUE	16	16.0	FALSE	7.0	1.0	5.0	3.0	FALSE				1.0	2.0	0.11972149697039847	0.24541348342679403	10.0	0.6633663366336634	0.38495550563086484	0.7227722772277227	0.7348945354467034	0.813141889206101	100.0	tested
+T cell	chemistry	10x_v3 vs other x AD	FALSE	55	55.0	FALSE	16.0	7.0	23.0	9.0	TRUE	0.858993570413278	0.9568641743181058													not separable (flag does not vary within any study holding both conditions)
+T cell	region	frontal vs other x AD	FALSE	55	55.0	FALSE	16.0	7.0	23.0	9.0	TRUE	0.7093448265190688	0.9334580769815819													not separable (flag does not vary within any study holding both conditions)
+T cell	sort	sorted vs unsorted x AD	FALSE	55	55.0	FALSE	16.0	7.0	23.0	9.0	TRUE	0.8672640213312515	0.9031822281444895													not separable (flag does not vary within any study holding both conditions)
+T cell	study	GSE284141 vs rest	TRUE	33											0.0	0.0	0.09342263452671373	0.06732186891814083								
+T cell	study	GSE327289 vs rest	TRUE	33											0.0	0.0	0.09093840423636593	0.17142931051649135								

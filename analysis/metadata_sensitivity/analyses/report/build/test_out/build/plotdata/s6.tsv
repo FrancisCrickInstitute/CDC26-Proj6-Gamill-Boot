@@ -1,0 +1,259 @@
+figure	pool	class	flag	level	quantity	value	axis_label	x_label
+de-verdicts	exc	glutamatergic neuron	sex		verdict	no detectable effect	Sex	Glutamatergic
+de-verdicts	exc	astrocyte	sex		verdict	no detectable effect (a only)	Sex	Astrocyte
+de-verdicts	exc	microglial cell	sex		verdict	no detectable effect	Sex	Microglia (+PVM)
+de-verdicts	exc	T cell	sex		verdict	no detectable effect	Sex	T cell (+NK)
+de-verdicts	exc	glutamatergic neuron	chemistry		verdict	not separable	Chemistry	Glutamatergic
+de-verdicts	exc	astrocyte	chemistry		verdict	not separable	Chemistry	Astrocyte
+de-verdicts	exc	microglial cell	chemistry		verdict	not separable	Chemistry	Microglia (+PVM)
+de-verdicts	exc	T cell	chemistry		verdict	not separable	Chemistry	T cell (+NK)
+de-verdicts	exc	glutamatergic neuron	region		verdict	not separable	Region	Glutamatergic
+de-verdicts	exc	astrocyte	region		verdict	not separable	Region	Astrocyte
+de-verdicts	exc	microglial cell	region		verdict	not separable	Region	Microglia (+PVM)
+de-verdicts	exc	T cell	region		verdict	not separable	Region	T cell (+NK)
+de-verdicts	exc	glutamatergic neuron	sort		verdict	not separable	Sort	Glutamatergic
+de-verdicts	exc	astrocyte	sort		verdict	not separable	Sort	Astrocyte
+de-verdicts	exc	microglial cell	sort		verdict	not separable	Sort	Microglia (+PVM)
+de-verdicts	exc	T cell	sort		verdict	not separable	Sort	T cell (+NK)
+de-verdicts	exc	glutamatergic neuron	apoe4		verdict	not assessable	APOE4	Glutamatergic
+de-verdicts	exc	astrocyte	apoe4		verdict	not assessable	APOE4	Astrocyte
+de-verdicts	exc	microglial cell	apoe4		verdict	not assessable	APOE4	Microglia (+PVM)
+de-verdicts	exc	T cell	apoe4		verdict	not assessable	APOE4	T cell (+NK)
+de-verdicts	exc	glutamatergic neuron	age		verdict	not assessable	Age	Glutamatergic
+de-verdicts	exc	astrocyte	age		verdict	no detectable effect	Age	Astrocyte
+de-verdicts	exc	microglial cell	age		verdict	no detectable effect	Age	Microglia (+PVM)
+de-verdicts	exc	T cell	age		verdict	no detectable effect	Age	T cell (+NK)
+de-verdicts	exc	glutamatergic neuron	pmi		verdict	not assessable	PMI	Glutamatergic
+de-verdicts	exc	astrocyte	pmi		verdict	not assessable	PMI	Astrocyte
+de-verdicts	exc	microglial cell	pmi		verdict	not assessable	PMI	Microglia (+PVM)
+de-verdicts	exc	T cell	pmi		verdict	not assessable	PMI	T cell (+NK)
+de-verdicts	exc	glutamatergic neuron	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	Glutamatergic
+de-verdicts	exc	astrocyte	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	Astrocyte
+de-verdicts	exc	microglial cell	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	Microglia (+PVM)
+de-verdicts	exc	glutamatergic neuron	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	Glutamatergic
+de-verdicts	exc	astrocyte	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	Astrocyte
+de-verdicts	exc	microglial cell	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	Microglia (+PVM)
+de-verdicts	exc	glutamatergic neuron	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Glutamatergic
+de-verdicts	exc	astrocyte	study:GSE284141		verdict	no detectable effect (b only)	Study left out: GSE284141	Astrocyte
+de-verdicts	exc	microglial cell	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Microglia (+PVM)
+de-verdicts	exc	T cell	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	T cell (+NK)
+de-verdicts	exc	astrocyte	study:GSE327289		verdict	no detectable effect	Study left out: GSE327289	Astrocyte
+de-verdicts	exc	microglial cell	study:GSE327289		verdict	matters	Study left out: GSE327289	Microglia (+PVM)
+de-verdicts	exc	T cell	study:GSE327289		verdict	no detectable effect	Study left out: GSE327289	T cell (+NK)
+de-verdicts	exc	astrocyte	study:GSE138852		verdict	no detectable effect	Study left out: GSE138852	Astrocyte
+de-verdicts	exc	microglial cell	study:GSE138852		verdict	no detectable effect	Study left out: GSE138852	Microglia (+PVM)
+de-verdicts	all	glutamatergic neuron	sex		verdict	no detectable effect	Sex	Glutamatergic
+de-verdicts	all	astrocyte	sex		verdict	no detectable effect	Sex	Astrocyte
+de-verdicts	all	microglial cell	sex		verdict	no detectable effect	Sex	Microglia (+PVM)
+de-verdicts	all	T cell	sex		verdict	no detectable effect	Sex	T cell (+NK)
+de-verdicts	all	smooth muscle cell	sex		verdict	no detectable effect	Sex	Smooth muscle
+de-verdicts	all	glutamatergic neuron	chemistry		verdict	no detectable effect	Chemistry	Glutamatergic
+de-verdicts	all	astrocyte	chemistry		verdict	no detectable effect	Chemistry	Astrocyte
+de-verdicts	all	microglial cell	chemistry		verdict	no detectable effect	Chemistry	Microglia (+PVM)
+de-verdicts	all	T cell	chemistry		verdict	not separable	Chemistry	T cell (+NK)
+de-verdicts	all	smooth muscle cell	chemistry		verdict	not separable	Chemistry	Smooth muscle
+de-verdicts	all	glutamatergic neuron	region		verdict	no detectable effect (b only)	Region	Glutamatergic
+de-verdicts	all	astrocyte	region		verdict	no detectable effect	Region	Astrocyte
+de-verdicts	all	microglial cell	region		verdict	no detectable effect	Region	Microglia (+PVM)
+de-verdicts	all	T cell	region		verdict	not separable	Region	T cell (+NK)
+de-verdicts	all	smooth muscle cell	region		verdict	not separable	Region	Smooth muscle
+de-verdicts	all	glutamatergic neuron	sort		verdict	no detectable effect	Sort	Glutamatergic
+de-verdicts	all	astrocyte	sort		verdict	no detectable effect (a only)	Sort	Astrocyte
+de-verdicts	all	microglial cell	sort		verdict	no detectable effect	Sort	Microglia (+PVM)
+de-verdicts	all	T cell	sort		verdict	not separable	Sort	T cell (+NK)
+de-verdicts	all	smooth muscle cell	sort		verdict	not separable	Sort	Smooth muscle
+de-verdicts	all	glutamatergic neuron	apoe4		verdict	no detectable effect	APOE4	Glutamatergic
+de-verdicts	all	astrocyte	apoe4		verdict	no detectable effect	APOE4	Astrocyte
+de-verdicts	all	microglial cell	apoe4		verdict	no detectable effect	APOE4	Microglia (+PVM)
+de-verdicts	all	T cell	apoe4		verdict	not assessable	APOE4	T cell (+NK)
+de-verdicts	all	smooth muscle cell	apoe4		verdict	not assessable	APOE4	Smooth muscle
+de-verdicts	all	glutamatergic neuron	age		verdict	no detectable effect	Age	Glutamatergic
+de-verdicts	all	astrocyte	age		verdict	no detectable effect	Age	Astrocyte
+de-verdicts	all	microglial cell	age		verdict	matters	Age	Microglia (+PVM)
+de-verdicts	all	T cell	age		verdict	no detectable effect	Age	T cell (+NK)
+de-verdicts	all	smooth muscle cell	age		verdict	no detectable effect	Age	Smooth muscle
+de-verdicts	all	glutamatergic neuron	pmi		verdict	no detectable effect	PMI	Glutamatergic
+de-verdicts	all	astrocyte	pmi		verdict	no detectable effect	PMI	Astrocyte
+de-verdicts	all	microglial cell	pmi		verdict	no detectable effect	PMI	Microglia (+PVM)
+de-verdicts	all	T cell	pmi		verdict	not assessable	PMI	T cell (+NK)
+de-verdicts	all	smooth muscle cell	pmi		verdict	not assessable	PMI	Smooth muscle
+de-verdicts	all	glutamatergic neuron	study:GSE263468		verdict	no detectable effect	Study left out: GSE263468	Glutamatergic
+de-verdicts	all	astrocyte	study:GSE263468		verdict	no detectable effect	Study left out: GSE263468	Astrocyte
+de-verdicts	all	microglial cell	study:GSE263468		verdict	no detectable effect	Study left out: GSE263468	Microglia (+PVM)
+de-verdicts	all	glutamatergic neuron	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	Glutamatergic
+de-verdicts	all	astrocyte	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	Astrocyte
+de-verdicts	all	microglial cell	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	Microglia (+PVM)
+de-verdicts	all	glutamatergic neuron	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	Glutamatergic
+de-verdicts	all	astrocyte	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	Astrocyte
+de-verdicts	all	microglial cell	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	Microglia (+PVM)
+de-verdicts	all	glutamatergic neuron	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Glutamatergic
+de-verdicts	all	astrocyte	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Astrocyte
+de-verdicts	all	microglial cell	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Microglia (+PVM)
+de-verdicts	all	T cell	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	T cell (+NK)
+de-verdicts	all	astrocyte	study:GSE327289		verdict	no detectable effect	Study left out: GSE327289	Astrocyte
+de-verdicts	all	microglial cell	study:GSE327289		verdict	no detectable effect	Study left out: GSE327289	Microglia (+PVM)
+de-verdicts	all	T cell	study:GSE327289		verdict	no detectable effect	Study left out: GSE327289	T cell (+NK)
+de-verdicts	all	smooth muscle cell	study:GSE327289		verdict	not assessable	Study left out: GSE327289	Smooth muscle
+de-verdicts	all	astrocyte	study:GSE138852		verdict	no detectable effect	Study left out: GSE138852	Astrocyte
+de-verdicts	all	microglial cell	study:GSE138852		verdict	no detectable effect	Study left out: GSE138852	Microglia (+PVM)
+de-replication	exc	glutamatergic neuron	sex	female	r	0.8933765526295739	Sex: female	Glutamatergic
+de-replication	exc	glutamatergic neuron	sex	male	r	0.9777884854456189	Sex: male	Glutamatergic
+de-replication	exc	glutamatergic neuron	study:GSE243292		r	0.8996804645888694	without GSE243292	Glutamatergic
+de-replication	exc	glutamatergic neuron	study:GSE303823		r	0.9719908566883774	without GSE303823	Glutamatergic
+de-replication	exc	glutamatergic neuron	study:GSE284141		r	0.8030669998419144	without GSE284141	Glutamatergic
+de-replication	all	glutamatergic neuron	sex	female	r	0.8039909933959054	Sex: female	Glutamatergic
+de-replication	all	glutamatergic neuron	sex	male	r	0.867289998549401	Sex: male	Glutamatergic
+de-replication	all	glutamatergic neuron	chemistry	10x_v3	r	0.8735256100584742	Chemistry: 10x v3	Glutamatergic
+de-replication	all	glutamatergic neuron	chemistry	other	r	0.8073364742646375	Chemistry: other	Glutamatergic
+de-replication	all	glutamatergic neuron	region	frontal	r	0.857314568564974	Region: frontal	Glutamatergic
+de-replication	all	glutamatergic neuron	region	other	r	0.8224474927932002	Region: other	Glutamatergic
+de-replication	all	glutamatergic neuron	sort	sorted	r	0.9836045711634802	Sort: sorted	Glutamatergic
+de-replication	all	glutamatergic neuron	sort	unsorted	r	0.955330751120632	Sort: unsorted	Glutamatergic
+de-replication	all	glutamatergic neuron	apoe4	e4_carrier	r	0.8220847210529061	APOE4: ε4 carrier	Glutamatergic
+de-replication	all	glutamatergic neuron	apoe4	no_e4	r	0.9268680195140983	APOE4: no ε4	Glutamatergic
+de-replication	all	glutamatergic neuron	age	ge_median	r	0.8523294687209784	Age: ≥ median	Glutamatergic
+de-replication	all	glutamatergic neuron	age	lt_median	r	0.8573200221401907	Age: < median	Glutamatergic
+de-replication	all	glutamatergic neuron	pmi	ge_median	r	0.807646812657767	PMI: ≥ median	Glutamatergic
+de-replication	all	glutamatergic neuron	pmi	lt_median	r	0.8656934767362193	PMI: < median	Glutamatergic
+de-replication	all	glutamatergic neuron	study:GSE263468		r	0.8431124851887656	without GSE263468	Glutamatergic
+de-replication	all	glutamatergic neuron	study:GSE243292		r	0.8157761871216089	without GSE243292	Glutamatergic
+de-replication	all	glutamatergic neuron	study:GSE303823		r	0.8421047399439213	without GSE303823	Glutamatergic
+de-replication	all	glutamatergic neuron	study:GSE284141		r	0.9054663027632961	without GSE284141	Glutamatergic
+de-replication	exc	astrocyte	sex	female	r	0.8329751001264379	Sex: female	Astrocyte
+de-replication	exc	astrocyte	sex	male	r	0.9121730040911378	Sex: male	Astrocyte
+de-replication	exc	astrocyte	age	ge_median	r	0.9042432209578095	Age: ≥ median	Astrocyte
+de-replication	exc	astrocyte	age	lt_median	r	0.8083234191848836	Age: < median	Astrocyte
+de-replication	exc	astrocyte	study:GSE243292		r	0.8918382096067893	without GSE243292	Astrocyte
+de-replication	exc	astrocyte	study:GSE303823		r	0.9235380066099144	without GSE303823	Astrocyte
+de-replication	exc	astrocyte	study:GSE284141		r	0.8335654360793129	without GSE284141	Astrocyte
+de-replication	exc	astrocyte	study:GSE327289		r	0.976519209500927	without GSE327289	Astrocyte
+de-replication	exc	astrocyte	study:GSE138852		r	0.8953060485126441	without GSE138852	Astrocyte
+de-replication	all	astrocyte	sex	female	r	0.8561144831301287	Sex: female	Astrocyte
+de-replication	all	astrocyte	sex	male	r	0.9850158342738925	Sex: male	Astrocyte
+de-replication	all	astrocyte	chemistry	10x_v3	r	0.9691876133390585	Chemistry: 10x v3	Astrocyte
+de-replication	all	astrocyte	chemistry	other	r	0.8150104796058614	Chemistry: other	Astrocyte
+de-replication	all	astrocyte	region	frontal	r	0.9216013090979752	Region: frontal	Astrocyte
+de-replication	all	astrocyte	region	other	r	0.8477415145495094	Region: other	Astrocyte
+de-replication	all	astrocyte	sort	sorted	r	0.8799817185871399	Sort: sorted	Astrocyte
+de-replication	all	astrocyte	sort	unsorted	r	0.907850487661924	Sort: unsorted	Astrocyte
+de-replication	all	astrocyte	apoe4	e4_carrier	r	0.9436723685684848	APOE4: ε4 carrier	Astrocyte
+de-replication	all	astrocyte	apoe4	no_e4	r	0.8716130953376237	APOE4: no ε4	Astrocyte
+de-replication	all	astrocyte	age	ge_median	r	0.8807286788872083	Age: ≥ median	Astrocyte
+de-replication	all	astrocyte	age	lt_median	r	0.8290026465664041	Age: < median	Astrocyte
+de-replication	all	astrocyte	pmi	ge_median	r	0.9433534700009412	PMI: ≥ median	Astrocyte
+de-replication	all	astrocyte	pmi	lt_median	r	0.8889968261199921	PMI: < median	Astrocyte
+de-replication	all	astrocyte	study:GSE263468		r	0.8570511511985519	without GSE263468	Astrocyte
+de-replication	all	astrocyte	study:GSE243292		r	0.9185752923450268	without GSE243292	Astrocyte
+de-replication	all	astrocyte	study:GSE303823		r	0.9439384810981433	without GSE303823	Astrocyte
+de-replication	all	astrocyte	study:GSE284141		r	0.9808245816124525	without GSE284141	Astrocyte
+de-replication	all	astrocyte	study:GSE327289		r	0.8501488068474456	without GSE327289	Astrocyte
+de-replication	all	astrocyte	study:GSE138852		r	0.9541435154890533	without GSE138852	Astrocyte
+de-replication	exc	microglial cell	sex	female	r	0.9712811797412715	Sex: female	Microglia (+PVM)
+de-replication	exc	microglial cell	sex	male	r	0.8982962707772604	Sex: male	Microglia (+PVM)
+de-replication	exc	microglial cell	age	ge_median	r	0.8933220244515985	Age: ≥ median	Microglia (+PVM)
+de-replication	exc	microglial cell	age	lt_median	r	0.8521419293964602	Age: < median	Microglia (+PVM)
+de-replication	exc	microglial cell	study:GSE243292		r	0.8968594643041856	without GSE243292	Microglia (+PVM)
+de-replication	exc	microglial cell	study:GSE303823		r	0.8079510739648894	without GSE303823	Microglia (+PVM)
+de-replication	exc	microglial cell	study:GSE284141		r	0.9862320862395957	without GSE284141	Microglia (+PVM)
+de-replication	exc	microglial cell	study:GSE327289		r	0.8417938811381823	without GSE327289	Microglia (+PVM)
+de-replication	exc	microglial cell	study:GSE138852		r	0.9497835252459526	without GSE138852	Microglia (+PVM)
+de-replication	all	microglial cell	sex	female	r	0.9122086886790168	Sex: female	Microglia (+PVM)
+de-replication	all	microglial cell	sex	male	r	0.856530599444809	Sex: male	Microglia (+PVM)
+de-replication	all	microglial cell	chemistry	10x_v3	r	0.9432866679645769	Chemistry: 10x v3	Microglia (+PVM)
+de-replication	all	microglial cell	chemistry	other	r	0.88654207615564	Chemistry: other	Microglia (+PVM)
+de-replication	all	microglial cell	region	frontal	r	0.8621360484867269	Region: frontal	Microglia (+PVM)
+de-replication	all	microglial cell	region	other	r	0.9619539981733264	Region: other	Microglia (+PVM)
+de-replication	all	microglial cell	sort	sorted	r	0.8551830265510382	Sort: sorted	Microglia (+PVM)
+de-replication	all	microglial cell	sort	unsorted	r	0.9364733613063194	Sort: unsorted	Microglia (+PVM)
+de-replication	all	microglial cell	apoe4	e4_carrier	r	0.8006873130110065	APOE4: ε4 carrier	Microglia (+PVM)
+de-replication	all	microglial cell	apoe4	no_e4	r	0.8201598026942811	APOE4: no ε4	Microglia (+PVM)
+de-replication	all	microglial cell	age	ge_median	r	0.8323341649673393	Age: ≥ median	Microglia (+PVM)
+de-replication	all	microglial cell	age	lt_median	r	0.8261690451461216	Age: < median	Microglia (+PVM)
+de-replication	all	microglial cell	pmi	ge_median	r	0.8773898122231445	PMI: ≥ median	Microglia (+PVM)
+de-replication	all	microglial cell	pmi	lt_median	r	0.9403716863584817	PMI: < median	Microglia (+PVM)
+de-replication	all	microglial cell	study:GSE263468		r	0.9814474471208969	without GSE263468	Microglia (+PVM)
+de-replication	all	microglial cell	study:GSE243292		r	0.9040765954074551	without GSE243292	Microglia (+PVM)
+de-replication	all	microglial cell	study:GSE303823		r	0.8383795304062718	without GSE303823	Microglia (+PVM)
+de-replication	all	microglial cell	study:GSE284141		r	0.8013710209335276	without GSE284141	Microglia (+PVM)
+de-replication	all	microglial cell	study:GSE327289		r	0.884366535201957	without GSE327289	Microglia (+PVM)
+de-replication	all	microglial cell	study:GSE138852		r	0.8312500868482862	without GSE138852	Microglia (+PVM)
+de-replication	exc	T cell	sex	female	r	0.8822024011847109	Sex: female	T cell (+NK)
+de-replication	exc	T cell	sex	male	r	0.8520349297120285	Sex: male	T cell (+NK)
+de-replication	exc	T cell	age	ge_median	r	0.8030721943466932	Age: ≥ median	T cell (+NK)
+de-replication	exc	T cell	age	lt_median	r	0.8098184452664942	Age: < median	T cell (+NK)
+de-replication	exc	T cell	study:GSE284141		r	0.8021143097357739	without GSE284141	T cell (+NK)
+de-replication	exc	T cell	study:GSE327289		r	0.8087828981046387	without GSE327289	T cell (+NK)
+de-replication	all	T cell	sex	female	r	0.8899285039629057	Sex: female	T cell (+NK)
+de-replication	all	T cell	sex	male	r	0.8639127037251112	Sex: male	T cell (+NK)
+de-replication	all	T cell	age	ge_median	r	0.9655088112748031	Age: ≥ median	T cell (+NK)
+de-replication	all	T cell	age	lt_median	r	0.8911957675919834	Age: < median	T cell (+NK)
+de-replication	all	T cell	study:GSE284141		r	0.805083386277055	without GSE284141	T cell (+NK)
+de-replication	all	T cell	study:GSE327289		r	0.9556215376667853	without GSE327289	T cell (+NK)
+de-replication	all	smooth muscle cell	sex	female	r	0.8410058986469737	Sex: female	Smooth muscle
+de-replication	all	smooth muscle cell	sex	male	r	0.9105035112477806	Sex: male	Smooth muscle
+de-replication	all	smooth muscle cell	age	ge_median	r	0.8998137354531517	Age: ≥ median	Smooth muscle
+de-replication	all	smooth muscle cell	age	lt_median	r	0.8859123046883146	Age: < median	Smooth muscle
+de-interaction	exc	glutamatergic neuron	sex		int_nsig	3.0	Sex · Glutamatergic	
+de-interaction	exc	astrocyte	sex		int_nsig	0.0	Sex · Astrocyte	
+de-interaction	exc	microglial cell	sex		int_nsig	0.0	Sex · Microglia (+PVM)	
+de-interaction	exc	T cell	sex		int_nsig	1.0	Sex · T cell (+NK)	
+de-interaction	exc	astrocyte	age		int_nsig	0.0	Age · Astrocyte	
+de-interaction	exc	microglial cell	age		int_nsig	1.0	Age · Microglia (+PVM)	
+de-interaction	exc	T cell	age		int_nsig	0.0	Age · T cell (+NK)	
+de-interaction	all	glutamatergic neuron	sex		int_nsig	0.0	Sex · Glutamatergic	
+de-interaction	all	astrocyte	sex		int_nsig	1.0	Sex · Astrocyte	
+de-interaction	all	microglial cell	sex		int_nsig	0.0	Sex · Microglia (+PVM)	
+de-interaction	all	T cell	sex		int_nsig	1.0	Sex · T cell (+NK)	
+de-interaction	all	smooth muscle cell	sex		int_nsig	1.0	Sex · Smooth muscle	
+de-interaction	all	glutamatergic neuron	chemistry		int_nsig	2.0	Chemistry · Glutamatergic	
+de-interaction	all	astrocyte	chemistry		int_nsig	0.0	Chemistry · Astrocyte	
+de-interaction	all	microglial cell	chemistry		int_nsig	1.0	Chemistry · Microglia (+PVM)	
+de-interaction	all	glutamatergic neuron	region		int_nsig	1.0	Region · Glutamatergic	
+de-interaction	all	astrocyte	region		int_nsig	0.0	Region · Astrocyte	
+de-interaction	all	microglial cell	region		int_nsig	0.0	Region · Microglia (+PVM)	
+de-interaction	all	glutamatergic neuron	sort		int_nsig	2.0	Sort · Glutamatergic	
+de-interaction	all	astrocyte	sort		int_nsig	2.0	Sort · Astrocyte	
+de-interaction	all	microglial cell	sort		int_nsig	1.0	Sort · Microglia (+PVM)	
+de-interaction	all	glutamatergic neuron	apoe4		int_nsig	1.0	APOE4 · Glutamatergic	
+de-interaction	all	astrocyte	apoe4		int_nsig	1.0	APOE4 · Astrocyte	
+de-interaction	all	microglial cell	apoe4		int_nsig	0.0	APOE4 · Microglia (+PVM)	
+de-interaction	all	glutamatergic neuron	age		int_nsig	2.0	Age · Glutamatergic	
+de-interaction	all	astrocyte	age		int_nsig	1.0	Age · Astrocyte	
+de-interaction	all	microglial cell	age		int_nsig	14.0	Age · Microglia (+PVM)	
+de-interaction	all	T cell	age		int_nsig	3.0	Age · T cell (+NK)	
+de-interaction	all	smooth muscle cell	age		int_nsig	0.0	Age · Smooth muscle	
+de-interaction	all	glutamatergic neuron	pmi		int_nsig	0.0	PMI · Glutamatergic	
+de-interaction	all	astrocyte	pmi		int_nsig	2.0	PMI · Astrocyte	
+de-interaction	all	microglial cell	pmi		int_nsig	1.0	PMI · Microglia (+PVM)	
+de-interaction	exc	glutamatergic neuron	sex		int_pi1_ref	0.02489371586346075	Sex · Glutamatergic	
+de-interaction	exc	astrocyte	sex		int_pi1_ref	0.15638413997866898	Sex · Astrocyte	
+de-interaction	exc	microglial cell	sex		int_pi1_ref	0.06812940082133387	Sex · Microglia (+PVM)	
+de-interaction	exc	T cell	sex		int_pi1_ref	0.1707454975412062	Sex · T cell (+NK)	
+de-interaction	exc	astrocyte	age		int_pi1_ref	0.02881985991874013	Age · Astrocyte	
+de-interaction	exc	microglial cell	age		int_pi1_ref	0.08335157213862006	Age · Microglia (+PVM)	
+de-interaction	exc	T cell	age		int_pi1_ref	0.04748440167521495	Age · T cell (+NK)	
+de-interaction	all	glutamatergic neuron	sex		int_pi1_ref	0.03623485043019903	Sex · Glutamatergic	
+de-interaction	all	astrocyte	sex		int_pi1_ref	0.23851387215916214	Sex · Astrocyte	
+de-interaction	all	microglial cell	sex		int_pi1_ref	0.2603171473565405	Sex · Microglia (+PVM)	
+de-interaction	all	T cell	sex		int_pi1_ref	0.14030660440331796	Sex · T cell (+NK)	
+de-interaction	all	smooth muscle cell	sex		int_pi1_ref	0.05295269063577568	Sex · Smooth muscle	
+de-interaction	all	glutamatergic neuron	chemistry		int_pi1_ref	0.26304309180896907	Chemistry · Glutamatergic	
+de-interaction	all	astrocyte	chemistry		int_pi1_ref	0.22057504600594793	Chemistry · Astrocyte	
+de-interaction	all	microglial cell	chemistry		int_pi1_ref	0.14415961181971243	Chemistry · Microglia (+PVM)	
+de-interaction	all	glutamatergic neuron	region		int_pi1_ref	0.04915670282188987	Region · Glutamatergic	
+de-interaction	all	astrocyte	region		int_pi1_ref	0.17508836100106093	Region · Astrocyte	
+de-interaction	all	microglial cell	region		int_pi1_ref	0.27494007776966495	Region · Microglia (+PVM)	
+de-interaction	all	glutamatergic neuron	sort		int_pi1_ref	0.19791916380211455	Sort · Glutamatergic	
+de-interaction	all	astrocyte	sort		int_pi1_ref	0.11282034334350005	Sort · Astrocyte	
+de-interaction	all	microglial cell	sort		int_pi1_ref	0.011269882892512783	Sort · Microglia (+PVM)	
+de-interaction	all	glutamatergic neuron	apoe4		int_pi1_ref	0.12685537543278005	APOE4 · Glutamatergic	
+de-interaction	all	astrocyte	apoe4		int_pi1_ref	0.20210188615655963	APOE4 · Astrocyte	
+de-interaction	all	microglial cell	apoe4		int_pi1_ref	0.21478732836796965	APOE4 · Microglia (+PVM)	
+de-interaction	all	glutamatergic neuron	age		int_pi1_ref	0.20199682399641952	Age · Glutamatergic	
+de-interaction	all	astrocyte	age		int_pi1_ref	0.03881257056524329	Age · Astrocyte	
+de-interaction	all	microglial cell	age		int_pi1_ref	0.10034650440966625	Age · Microglia (+PVM)	
+de-interaction	all	T cell	age		int_pi1_ref	0.11748574931195989	Age · T cell (+NK)	
+de-interaction	all	smooth muscle cell	age		int_pi1_ref	0.21973320018826578	Age · Smooth muscle	
+de-interaction	all	glutamatergic neuron	pmi		int_pi1_ref	0.2148907319870884	PMI · Glutamatergic	
+de-interaction	all	astrocyte	pmi		int_pi1_ref	0.06910501898162281	PMI · Astrocyte	
+de-interaction	all	microglial cell	pmi		int_pi1_ref	0.12690002425299093	PMI · Microglia (+PVM)	

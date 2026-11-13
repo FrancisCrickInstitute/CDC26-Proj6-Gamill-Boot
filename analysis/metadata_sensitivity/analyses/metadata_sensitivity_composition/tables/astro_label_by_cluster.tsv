@@ -1,0 +1,12 @@
+source	label	cluster	n	b3_class
+cus_exc	Astrocyte GFAP-high	8	11877	astrocyte GFAP-high
+cus_exc	Astrocyte protoplasmic (SLC1A2/GPC5)	7	28758	astrocyte other
+cus_exc	Reactive astrocyte CHI3L1+ (GSE303823 single sample)	35	303	astrocyte other
+fab_exc	Astrocyte (GFAP-high)	11	13799	astrocyte GFAP-high
+fab_exc	Astrocyte (GFAP-high; stress/IEG-high)	37	702	astrocyte other
+fab_exc	Astrocyte (protoplasmic-like)	10	23916	astrocyte other
+fab_exc	Astrocyte (protoplasmic-like)	14	204	astrocyte other
+fab_exc_ieg	Astrocyte (GFAP-high)	11	13799	astrocyte GFAP-high
+fab_exc_ieg	Astrocyte (GFAP-high; stress/IEG-high)	37	702	astrocyte GFAP-high
+fab_exc_ieg	Astrocyte (protoplasmic-like)	10	23916	astrocyte other
+fab_exc_ieg	Astrocyte (protoplasmic-like)	14	204	astrocyte other

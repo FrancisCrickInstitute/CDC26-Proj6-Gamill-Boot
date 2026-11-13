@@ -1,0 +1,58 @@
+{
+ "plotted_values": {
+  "compared": 661,
+  "mismatches": [],
+  "ok": true
+ },
+ "html": {
+  "bytes": 3751954,
+  "external_refs": [],
+  "n_img": 16,
+  "n_figure": 16,
+  "n_table": 20,
+  "n_fig_md": 16,
+  "n_tab_md": 20,
+  "images_loaded": 16,
+  "images_total": 16,
+  "toc_entries": 12,
+  "requests_blocked": [],
+  "opened_from": "/private/var/folders/bz/mcd91b7943dgjb_pkmry9wtc0000gn/T/opencode/report_html_alone_r9s34ujv/report.html",
+  "ok": true
+ },
+ "pdf": {
+  "pages": 54,
+  "bytes": 3995749,
+  "outline_entries": 12,
+  "captions_expected": 36,
+  "captions_missing": [],
+  "pages_without_number": [],
+  "toc_present": true,
+  "landscape_pages": [
+   4,
+   5,
+   7,
+   9,
+   16,
+   18,
+   19,
+   20,
+   27,
+   28,
+   30,
+   39,
+   42,
+   43,
+   44,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54
+  ],
+  "pages_with_ink_in_right_margin": [],
+  "figure_pages_blank": [],
+  "ok": true
+ }
+}

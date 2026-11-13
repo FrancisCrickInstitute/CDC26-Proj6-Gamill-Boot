@@ -86,3 +86,20 @@ All times UTC, 2026-11-13. Jobs are named b2_* (the Slurm user ext-joshim is sha
   age: 95th percentile 44 genes at FDR<0.05 under relabelling within study x condition), i.e. limma's nominal FDR for
   flag:AD is not reliable here on its own; this is why the verdict uses permutation P values.
 13:21  Resubmitted: de_exc 63973354 (results/exc2), de_allA 63973355 (results/all2_A), de_allB 63973356 (results/all2_B).
+
+13:40  B1's four findings (orchestrator message) checked against B2's work:
+  1. condition field: B2 never read a condition from an object; condition comes from B1's donor_flags.tsv (built on
+     ad_path_stage). No change.
+  2. GSE327289 tauopathies: B2's units carry B1's condition; GSE327289 enters as 16 AD / 7 Control donors, all 48
+     tauopathy donors (CBD 7, PSP 33, PiD 8) are Non-AD dementia and excluded. No change. Noted: within GSE327289 AD
+     donors are all in one sequencing batch, controls in both, so its AD-control contrast is partly batch-aligned.
+  3. GSE243292 chemistry: B2 uses B1's chemistry_flag, which already put GSE243292 in "other" (not v3). No change.
+     Its sex call rests on chrY alone (no XIST in the deposit): noted in the report.
+  4. Thin flags: PMI (exc) only GSE284141, e4 carriers without controls, PMI>=median with one control: these come out
+     as "not assessable" by the pre-set rule. No change.
+  One change found by diffing B1's 13:18 tables against B2's 12:04 copy: GSE138852's six pooled libraries now have a
+  sex (single-sex by XIST/chrY: AD 2 male / 1 female, Control 2 male / 1 female). Flag values otherwise identical.
+  -> old copy kept in ref/b1_1204/, new copy in ref/b1/ (SHA256SUMS); pb_groups tables rebuilt (jobs 63973540,
+     63973541, COMPLETED 5 s); the sex flag re-run on its own for both pools with the new tables:
+     de_exc_sex 63973546 (results/exc_sex), de_all_sex 63973547 (results/all_sex). The main runs' sex rows (old tables)
+     are replaced by these in the summary. Full fits and the other flags do not use sex and are unaffected.

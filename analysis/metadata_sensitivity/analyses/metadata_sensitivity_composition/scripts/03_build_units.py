@@ -18,13 +18,31 @@ import numpy as np
 import pandas as pd
 
 OUT = "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_composition"
-if len(sys.argv) > 1:
-    OUT = sys.argv[1]
-MIN_CELLS = 200
-CLASSES = ["glutamatergic neuron", "GABAergic interneuron", "astrocyte", "oligodendrocyte",
-           "oligodendrocyte precursor cell", "microglial cell", "endothelial cell",
-           "brain vascular cell (mural/fibroblast)", "T cell", "ependymal cell"]
-CLASS_IDS = ["glut", "gaba", "astro", "oligo", "opc", "micro", "endo", "vasc", "tcell", "epend"]
+ARGS = sys.argv[1:]
+SET = ARGS[ARGS.index("--set") + 1] if "--set" in ARGS else "broad"
+POS = [a for i, a in enumerate(ARGS) if not a.startswith("--") and (i == 0 or ARGS[i - 1] != "--set")]
+if POS:
+    OUT = POS[0]
+if SET == "broad":
+    MIN_CELLS = 200
+    CLASSES = ["glutamatergic neuron", "GABAergic interneuron", "astrocyte", "oligodendrocyte",
+               "oligodendrocyte precursor cell", "microglial cell", "endothelial cell",
+               "brain vascular cell (mural/fibroblast)", "T cell", "ependymal cell"]
+    CLASS_IDS = ["glut", "gaba", "astro", "oligo", "opc", "micro", "endo", "vasc", "tcell", "epend"]
+    IN_COUNTS, OUT_UNITS, OUT_TABLE = "work/counts_sample.tsv.gz", "work/units.tsv.gz", "tables/units_per_analysis.tsv"
+elif SET == "core":  # review correction (13:50Z): log-ratio basis = the six classes present in >= 80% of units of every study
+    MIN_CELLS = 200
+    CLASSES = ["glutamatergic neuron", "GABAergic interneuron", "astrocyte", "oligodendrocyte",
+               "oligodendrocyte precursor cell", "microglial cell"]
+    CLASS_IDS = ["glut", "gaba", "astro", "oligo", "opc", "micro"]
+    IN_COUNTS, OUT_UNITS, OUT_TABLE = ("work/counts_sample.tsv.gz", "work/core_units.tsv.gz",
+                                       "tables/core_units_per_analysis.tsv")
+else:  # follow-up: astrocyte states (step 9); unit = donor with >= 20 astrocytes (fixed 13:40Z)
+    MIN_CELLS = 20
+    CLASSES = ["astrocyte GFAP-high", "astrocyte other"]
+    CLASS_IDS = ["gfap", "oastro"]
+    IN_COUNTS, OUT_UNITS, OUT_TABLE = ("work/astro_counts_sample.tsv.gz", "work/astro_units.tsv.gz",
+                                       "tables/astro_units_per_analysis.tsv")
 B1_POOL = {"exc": "excGSE263468", "all": "ALL"}
 DONOR_FLAGS = {"sex": "sex_flag", "apoe4": "apoe4_flag", "age": "age_flag_{pool}", "pmi": "pmi_flag_{pool}"}
 LIB_FLAGS = {"chemistry": "chemistry_flag", "region": "region_flag"}
@@ -44,8 +62,8 @@ def aggregate(c, keys):
 
 
 def main():
-    cnt = pd.read_csv(f"{OUT}/work/counts_sample.tsv.gz", sep="\t", keep_default_na=False)
-    cnt = cnt[cnt["class"] != "EXCLUDED"].copy()
+    cnt = pd.read_csv(f"{OUT}/{IN_COUNTS}", sep="\t", keep_default_na=False)
+    cnt = cnt[cnt["class"].isin(CLASSES)].copy()
     cnt["cid"] = cnt["class"].map(dict(zip(CLASSES, CLASS_IDS)))
     assert cnt["cid"].notna().all()
     don = pd.read_csv(f"{OUT}/work/b1/donor_flags.tsv", sep="\t", dtype=str, keep_default_na=False).set_index("donor_id")
@@ -114,10 +132,10 @@ def main():
     cols = ["source", "pool", "variant", "analysis", "flag", "level", "unit_id", "donor_id", "study", "condition",
             "n_classed"] + CLASS_IDS
     u = u[cols]
-    u.to_csv(f"{OUT}/work/units.tsv.gz", sep="\t", index=False, compression="gzip")
+    u.to_csv(f"{OUT}/{OUT_UNITS}", sep="\t", index=False, compression="gzip")
     s = (u.groupby(["source", "pool", "variant", "analysis", "flag", "level", "condition"]).size()
          .unstack("condition", fill_value=0).reset_index())
-    s.to_csv(f"{OUT}/tables/units_per_analysis.tsv", sep="\t", index=False)
+    s.to_csv(f"{OUT}/{OUT_TABLE}", sep="\t", index=False)
     print(s[s["analysis"] != "inter"].to_string())
     print("units:", u.shape, flush=True)
 

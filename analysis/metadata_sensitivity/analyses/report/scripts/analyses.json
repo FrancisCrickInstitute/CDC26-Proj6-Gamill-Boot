@@ -11,9 +11,9 @@
   "folder": "metadata_structure",
   "section": "3",
   "question": "Which metadata structures each team's embedding and clustering, and which clusters one metadata value defines?",
-  "included": false,
-  "included_utc": "",
-  "note": ""
+  "included": true,
+  "included_utc": "2026-11-13",
+  "note": "Handed back about 13:35 UTC."
  },
  "B4": {
   "folder": "metadata_sensitivity_clustering",
@@ -29,7 +29,8 @@
   "question": "Does cell-type composition, AD against control, hold in each half of each flag?",
   "included": true,
   "included_utc": "2026-11-13",
-  "note": "Handed back about 13:30 UTC."
+  "note": "Handed back about 13:30 UTC. B3 is correcting after the review; this report reads the version it handed back, which B3 has moved to superseded/.",
+  "tables": "superseded/tables"
  },
  "B2": {
   "folder": "metadata_sensitivity_de",
@@ -45,6 +46,7 @@
   "question": "Do the 59 published claims hold in each half of each flag?",
   "included": true,
   "included_utc": "2026-11-13",
-  "note": "Handed back about 13:25 UTC."
+  "note": "Handed back about 13:25 UTC. B5 is correcting after the review; this report reads the version it handed back, which B5 has moved to superseded/v1_2026-11-13T1323/.",
+  "tables": "superseded/v1_2026-11-13T1323/tables"
  }
 }

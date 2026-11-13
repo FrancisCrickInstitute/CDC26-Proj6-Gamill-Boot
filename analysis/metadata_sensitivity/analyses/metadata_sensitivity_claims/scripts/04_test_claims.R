@@ -10,7 +10,10 @@
 #   direction_only = claimed direction otherwise; contradicted = opposite direction meeting the threshold;
 #   not_reproduced = opposite direction otherwise; untestable = gene / cells / donors unavailable.
 #   p is BH-adjusted over all genes tested in that analysis unless the claim's registered criterion is nominal.
-# Usage: Rscript 04_test_claims.R <mapping.tsv> <out_tag> [n_random=200] [min_cells=10] [unit_filter_regex]
+# Usage: Rscript 04_test_claims.R <mapping.tsv> <out_tag> [n_random=200] [min_cells=10] [unit_filter_regex] [exclusions.tsv]
+# v2 (after review): sample exclusions file as argument 6 (one-batch Estrella sensitivity); pseudobulks read from
+#   work/pb_v2/ when present there, else work/pb/; interactions with a flag x group cell under 3 donors are estimated
+#   but marked not assessable (column interaction_assessable), instead of "weak".
 #   primary run: inputs/claim_mapping.tsv, tag "primary", 200, 10
 #   exploratory (post hoc, Nguyen only): inputs/claim_mapping_exploratory.tsv, tag "explore_min3", 200, 3
 .libPaths(c(Sys.getenv("R_LIBS_USER"), .libPaths()))
@@ -21,6 +24,7 @@ TAG <- args[2]
 NRAND <- if (length(args) >= 3) as.integer(args[3]) else 200L
 MIN_CELLS <- if (length(args) >= 4) as.integer(args[4]) else 10L  # a donor-group pseudobulk needs this many cells
 UNIT_RE <- if (length(args) >= 5) args[5] else "."
+EXCL <- if (length(args) >= 6) args[6] else "inputs/sample_exclusions.tsv"
 OUT <- "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_claims"
 CORES <- as.integer(Sys.getenv("B5_CORES", "4"))
 MIN_DONORS <- 3L      # per group, in the full data and in a half (context file rule)
@@ -30,8 +34,9 @@ set.seed(SEED)
 cat("edgeR", as.character(packageVersion("edgeR")), "cores", CORES, "n_random", NRAND, "min_cells", MIN_CELLS, "mapping", MAPPING, "\n")
 
 claims <- read.delim(file.path(OUT, MAPPING), stringsAsFactors = FALSE, na.strings = c("", "NA"))
-donors <- read.delim(file.path(OUT, "inputs/donors.tsv"), stringsAsFactors = FALSE, na.strings = c("", "NA"))
-excl <- read.delim(file.path(OUT, "inputs/sample_exclusions.tsv"), stringsAsFactors = FALSE)
+donors <- read.delim(file.path(OUT, dirname(MAPPING), "donors.tsv"), stringsAsFactors = FALSE, na.strings = c("", "NA"))
+excl <- read.delim(file.path(OUT, EXCL), stringsAsFactors = FALSE)
+cat("sample exclusions:", EXCL, nrow(excl), "\n")
 FLAGS <- c("sex", "apoe4", "age", "pmi", "chemistry", "region", "sort")
 dir.create(file.path(OUT, "work/de"), showWarnings = FALSE, recursive = TRUE)
 dir.create(file.path(OUT, "tables"), showWarnings = FALSE)
@@ -39,9 +44,11 @@ dir.create(file.path(OUT, "tables"), showWarnings = FALSE)
 pb_cache <- list()
 load_pb <- function(gse) {
   if (is.null(pb_cache[[gse]])) {
-    cnt <- read.delim(gzfile(file.path(OUT, "work/pb", paste0(gse, "_counts.tsv.gz"))), row.names = 1,
+    pbdir <- if (file.exists(file.path(OUT, "work/pb_v2", paste0(gse, "_counts.tsv.gz")))) "work/pb_v2" else "work/pb"
+    cat("pseudobulk", gse, "from", pbdir, "\n")
+    cnt <- read.delim(gzfile(file.path(OUT, pbdir, paste0(gse, "_counts.tsv.gz"))), row.names = 1,
                       check.names = FALSE)
-    cd <- read.delim(file.path(OUT, "work/pb", paste0(gse, "_coldata.tsv")), stringsAsFactors = FALSE)
+    cd <- read.delim(file.path(OUT, pbdir, paste0(gse, "_coldata.tsv")), stringsAsFactors = FALSE)
     cd <- cd[!cd$sample_id %in% excl$sample_id, ]
     pb_cache[[gse]] <<- list(cnt = as.matrix(cnt[, cd$column]), cd = cd)
   }
@@ -251,14 +258,15 @@ for (k in seq_len(nrow(units))) {
             e <- ie[ie$gene == u$claims$gene[i], ]
             int_rows[[length(int_rows) + 1]] <- cbind(ir, data.frame(claim_id = u$claims$claim_id[i],
               interaction_log2FC = e$logFC, interaction_PValue = e$PValue, residual_df = nrow(X) - qr(X)$rank,
-              note = if (min(cells) < MIN_DONORS) "weak: a flag x condition cell has < 3 donors" else "",
+              interaction_assessable = min(cells) >= MIN_DONORS,
+              note = if (min(cells) < MIN_DONORS) "not assessable: a flag x group cell has < 3 donors" else "",
               stringsAsFactors = FALSE))
           }
         }
       } else {
         for (i in seq_len(nrow(u$claims))) int_rows[[length(int_rows) + 1]] <- cbind(ir, data.frame(
           claim_id = u$claims$claim_id[i], interaction_log2FC = NA, interaction_PValue = NA, residual_df = NA,
-          note = "not estimable: a flag x condition cell has no donor", stringsAsFactors = FALSE))
+          interaction_assessable = FALSE, note = "not estimable: a flag x group cell has no donor", stringsAsFactors = FALSE))
       }
     }
   }

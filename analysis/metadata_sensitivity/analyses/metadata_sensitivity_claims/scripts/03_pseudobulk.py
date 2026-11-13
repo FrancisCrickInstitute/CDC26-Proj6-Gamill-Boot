@@ -14,7 +14,9 @@ Groups per study (claim cell type -> data):
   GSE327289  sidecar CellTypeFinalAll == Capillary EC
   GSE138852  sidecar oupSample.cellType in {endo, mg}; subclusters a2 and O1-O4 kept for the mapping record
   GSE287652  the authors' deposited subset objects (step 02): major Oligo / Inh / Exc, subclusters Astro_s2, Inh_s0, Inh_s1
-Usage: 03_pseudobulk.py <GSE> [<GSE> ...]
+Usage: 03_pseudobulk.py [--out work/pb_v2] <GSE> [<GSE> ...]
+v2 (after review): GSE284141 also gets the registry's label groups `reg:<cell_type_coarse>` (step 03b) when that file
+exists; v2 output goes to work/pb_v2/ so the v1 matrices on NEMO are left untouched (no overwrite on the share).
 """
 import json
 import os
@@ -163,13 +165,25 @@ def groups_for(gse, obs):
         cl_class = clus.map(named)
         for v in ["astrocyte", "endothelial cell", "pericyte", "microglial cell"]:
             g[f"cls:{v}"] = (cl_class == v).to_numpy()
+        regf = f"{OUT}/work/labels/GSE284141_registry_cell_type_coarse.csv.gz"
+        if os.path.exists(regf):
+            reg = pd.read_csv(regf).set_index("cell_id")["cell_type_coarse"].reindex(obs.index)
+            rec["registry_labels_joined"] = int(reg.notna().sum())
+            for v in ["Endothelial", "Mural cell", "Astrocyte", "Microglia/PVM"]:
+                g[f"reg:{v}"] = (reg == v).to_numpy()
     for k, v in g.items():
         rec.setdefault("cells_per_group", {})[k] = int(v.sum())
     return g, rec
 
 
 def main():
-    for gse in sys.argv[1:]:
+    global PB
+    args = sys.argv[1:]
+    if args and args[0] == "--out":
+        PB = f"{OUT}/{args[1]}"
+        os.makedirs(PB, exist_ok=True)
+        args = args[2:]
+    for gse in args:
         path, obs, sym = read_prepared(gse)
         print(f"== {gse}: {len(obs)} cells, {len(sym)} genes")
         groups, rec = groups_for(gse, obs)

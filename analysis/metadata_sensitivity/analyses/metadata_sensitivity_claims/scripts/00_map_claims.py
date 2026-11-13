@@ -5,7 +5,10 @@ Writes
   tables/claim_mapping_exploratory.tsv   post hoc panel (Nguyen states with a 3-cell floor), labelled exploratory
   tables/donors.tsv                      one row per donor of the six studies: claim diagnosis + the flags (B1's donor_flags.tsv)
   tables/sample_exclusions.tsv           samples left out (none: GSE327289's two-library donors share no barcodes)
-All choices here were fixed before any half or random subset was tested.
+All choices here were fixed before any half or random subset was tested (v1).
+v2 (after the independent review, 2026-11-13 ~13:50 UTC): Grubman C11 and C12 tested as adaptations on the authors'
+broad astrocyte and OPC classes; all five Farrell claims moved from our Azimuth-named author clusters to the registry's
+own label column (fable5.1 `cell_type_coarse`). v1 mapping kept in superseded/.
 """
 from pathlib import Path
 
@@ -34,21 +37,24 @@ for cid, ct, cmp_ in [("chia2025_C01", "Microglia", "AD"), ("chia2025_C02", "Oli
                   control="Control", status="testable",
                   note=f"authors' cell.type == {ct} (sidecar); diagnosis {cmp_} vs Control (deposited group CTRL/ADD/DLB/PDD). "
                        "Registered criterion: nominal P < 0.05 (article).")
-farrell_reason = ("the authors deposited no cell-type labels; their clusters were named by the majority Azimuth class with a "
-                  "70% floor fixed in advance, and no cluster reached it for this class (endothelial cluster 7: 61%; "
-                  "pericyte cluster 24: 62%)")
+REG = {"endothelial cell": "Endothelial", "pericyte": "Mural cell", "astrocyte": "Astrocyte",
+       "microglial cell": "Microglia/PVM"}
 for cid, cls, case, ctrl, unit in [("farrell2025_C01", "endothelial cell", "DSAD", "EOAD", "farrell_End_DSAD_vs_EOAD"),
                                    ("farrell2025_C02", "pericyte", "DSAD", "EOAD", "farrell_Per_DSAD_vs_EOAD"),
                                    ("farrell2025_C03", "astrocyte", "DSAD", "EOAD", "farrell_Ast_DSAD_vs_EOAD"),
                                    ("farrell2025_C04", "microglial cell", "DSAD", "EOAD", "farrell_Mic_DSAD_vs_EOAD"),
                                    ("farrell2025_C05", "astrocyte", "DSAD", "Control", "farrell_Ast_DSAD_vs_Control")]:
-    ok = cls in ("astrocyte", "microglial cell")
-    M[cid] = dict(unit=unit, type="condition", group=f"cls:{cls}", ref_group="", case=case, control=ctrl,
-                  status="adapted" if ok else "untestable",
-                  note=("ADAPTATION, not the paper's subtype: the authors' own clusters (sidecar seurat_clusters, cells in the "
-                        "authors' object) named by the majority class of our Pan-human Azimuth labels (>= 70%). "
-                        + ("Astrocyte = clusters 4, 11, 22, 28. " if cls == "astrocyte" else "Microglia = cluster 10 (cluster 2, 60% microglia, left out). ")
-                        + "The paper's claim is for a subtype of this class.") if ok else farrell_reason)
+    lab = REG[cls]
+    M[cid] = dict(unit=unit, type="condition", group=f"reg:{lab}", ref_group="", case=case, control=ctrl,
+                  status="adapted",
+                  note=("ADAPTATION, not the paper's subtype: the authors deposited no cell-type labels, so the registry's own "
+                        "label column is used (`cell_type_coarse` of the fable5.1 excGSE263468 object, joined to the prepared "
+                        f"object by cell ID): `{lab}`. "
+                        + ("The registry's label 'Pericyte' does not exist in that column; 'Mural cell' (pericytes and smooth "
+                           "muscle cells; the paper names pericytes by PDGFRB, which both express) is the nearest. "
+                           if cls == "pericyte" else "")
+                        + ("'Microglia/PVM' includes perivascular macrophages. " if cls == "microglial cell" else "")
+                        + "The paper's claim is for a subtype of this class."))
 for i in range(1, 15):
     cid = f"estrella2026_C{i:02d}"
     M[cid] = dict(unit="estrella_CapEC_AD_vs_Control", type="condition", group="Capillary EC", ref_group="", case="AD",
@@ -61,15 +67,17 @@ for i in range(1, 11):
     M[cid] = dict(unit=f"grubman_{t}_AD_vs_Control", type="condition", group=f"type:{t}", ref_group="", case="AD",
                   control="Control", status="testable",
                   note=f"authors' oupSample.cellType == {t} (sidecar); unit = pooled library of two donors (3 AD, 3 control).")
-M["grubman2019_C11"] = dict(unit="grubman_a2_AD_vs_Control", type="condition", group="sub:a2", ref_group="", case="AD",
-                            control="Control", status="untestable",
-                            note="a2 is the authors' AD-specific astrocyte subcluster: 213 of its 219 nuclei come from one AD "
-                                 "library (AD3_AD4) and 3 from controls, so AD vs control within a2 cannot be formed. The paper's "
-                                 "C3 result is a2 against other astrocytes; that is a different comparison and is not substituted.")
-M["grubman2019_C12"] = dict(unit="grubman_OPCsub_AD_vs_Control", type="condition", group="", ref_group="", case="AD",
-                            control="Control", status="untestable",
-                            note="registry leaves the OPC subpopulation unmapped (UNMAPPED); the paper's APOE result is subcluster "
-                                 "O1 against the rest of the OPCs, not AD vs control. Not substituted.")
+M["grubman2019_C11"] = dict(unit="grubman_astro_AD_vs_Control", type="condition", group="type:astro", ref_group="",
+                            case="AD", control="Control", status="adapted",
+                            note="ADAPTATION (v2): the authors' broad astrocyte class (oupSample.cellType == astro). The paper: 'C3 "
+                                 "was upregulated in Alzheimer's disease astrocytes ... specifically in the presently defined a2 "
+                                 "subcluster' (paper.md line 71). AD vs control within a2 itself cannot be formed (213 of a2's 219 "
+                                 "nuclei come from one AD library).")
+M["grubman2019_C12"] = dict(unit="grubman_OPC_AD_vs_Control", type="condition", group="type:OPC", ref_group="", case="AD",
+                            control="Control", status="adapted",
+                            note="ADAPTATION (v2): the authors' broad OPC class (oupSample.cellType == OPC). The paper: 'APOE was "
+                                 "downregulated in Alzheimer's disease OPC (O1)' (paper.md line 144); O1 is an AD subcluster "
+                                 "(32/49/78 nuclei in AD libraries, 8/3/1 in controls). The registry left the subpopulation unmapped.")
 rod = {"Oligodendrocyte": ("major:Oligo", "rodriguez_Oligo"), "Inhibitory neuron": ("major:Inh", "rodriguez_Inh"),
        "Excitatory neuron": ("major:Exc", "rodriguez_Exc"), "Astro_s2": ("sub:Astro_s2", "rodriguez_Astro_s2"),
        "Inh_s0": ("sub:Inh_s0", "rodriguez_Inh_s0"), "Inh_s1": ("sub:Inh_s1", "rodriguez_Inh_s1")}
@@ -94,11 +102,8 @@ mp["reason_untestable"] = mp.apply(lambda r: r.note if r.status == "untestable" 
 (HERE / "tables").mkdir(exist_ok=True)
 mp.to_csv(HERE / "tables/claim_mapping.tsv", sep="\t", index=False)
 
-ex = mp[mp.paper == "nguyen2020"].copy()
-ex["unit"] = ex["unit"] + "_explore_min3"
-ex["status"] = "exploratory"
-ex["note"] = "POST HOC: same paired test with a 3-cell floor per state per donor (the primary 10-cell floor leaves < 3 donors)."
-ex.to_csv(HERE / "tables/claim_mapping_exploratory.tsv", sep="\t", index=False)
+# v2: the v1 exploratory Nguyen mapping (3-nucleus floor) is superseded by the low-floor sensitivity, which runs
+# claim_mapping.tsv itself with a 2-nucleus floor on every unit where the floor binds (Nguyen, Grubman endothelial).
 
 # donors and flags
 fl = pd.read_csv(HERE.parent / "metadata_structure/tables/donor_flags.tsv", sep="\t")
@@ -123,6 +128,13 @@ don = pd.DataFrame({"study": fl.study, "donor_id": fl.donor_id, "diag": fl.diag,
                     "sex_source": fl.sex_source, "age": fl.age, "pmi_h": fl.pmi_h, "apoe": fl.apoe})
 don.to_csv(HERE / "tables/donors.tsv", sep="\t", index=False)
 pd.DataFrame(columns=["sample_id", "reason"]).to_csv(HERE / "tables/sample_exclusions.tsv", sep="\t", index=False)
+# one-batch Estrella sensitivity: drop the tauopathy sub-study ("...MG") libraries of the AD and control donors
+sm = pd.read_csv(HERE / "inputs_local/GSE327289/sample_metadata_harmonised.csv")
+adc = set(don.loc[(don.study == "GSE327289") & don.diag.isin(["AD", "Control"]), "donor_id"])
+mg = sm[sm.donor_id.isin(adc) & sm.sample_id.str.endswith("MG")]
+pd.DataFrame({"sample_id": mg.sample_id, "reason": "one-batch sensitivity: tauopathy sub-study library of an AD/control donor"}
+             ).to_csv(HERE / "tables/sample_exclusions_estrella_one_batch.tsv", sep="\t", index=False)
+print("one-batch exclusions:", mg[["sample_id", "donor_id", "diagnosis"]].to_string(index=False))
 print(mp.groupby(["paper", "status"]).size())
 print(don.groupby("study").size())
 print(don[["study", "diag", "flag_sex"]].value_counts().sort_index().to_string())

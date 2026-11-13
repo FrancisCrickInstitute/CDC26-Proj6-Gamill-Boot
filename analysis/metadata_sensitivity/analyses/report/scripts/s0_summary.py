@@ -1,0 +1,138 @@
+"""Summary (section 0): the flag-by-finding matrix, from the verdict files each section script writes
+(build/verdicts/<analysis>.tsv) and the design facts of section 1. Analyses not yet in show as 'awaiting result'.
+Reviewer notes (scripts/review_notes.tsv: text only, each with its source) are marked on the cells they concern.
+"""
+from __future__ import annotations
+
+import matplotlib.pyplot as plt
+import pandas as pd
+
+import rstyle as S
+from rcommon import (ANALYSES_META, SCRIPTS, Values, build_root, fig_block, figures_dir, file_stem, included,
+                     read_tsv, table_block)
+
+FINDINGS = [("B1", "Embedding structure"), ("B4", "Cell populations (clustering)"), ("B3", "Composition"),
+            ("B2", "Differential expression"), ("B5", "Published claims")]
+POOLS = ["excGSE263468", "ALL"]
+NOTES = SCRIPTS / "review_notes.tsv"
+
+
+def load():
+    rows = []
+    for key, _ in FINDINGS:
+        p = build_root() / "verdicts" / f"{key}.tsv"
+        if included(key) and p.exists():
+            rows.append(read_tsv(p, dtype=str))
+    v = pd.concat(rows, ignore_index=True) if rows else pd.DataFrame(
+        columns=["analysis", "pool", "flag", "category", "detail"])
+    notes = read_tsv(NOTES, dtype=str) if NOTES.exists() else pd.DataFrame(columns=["analysis", "pool", "flag",
+                                                                                     "note"])
+    return v, notes
+
+
+def cell(v, notes, key, pool, flag):
+    if not included(key) or not (build_root() / "verdicts" / f"{key}.tsv").exists():
+        return "awaiting result", "running", ""
+    x = v[(v["analysis"] == key) & (v["pool"] == pool) & (v["flag"] == flag)]
+    if not len(x):
+        if key == "B5" and pool == "ALL":
+            return "not assessable", "claims are from the six excGSE263468 studies", ""
+        return "not assessable", "not tested", ""
+    r = x.iloc[0]
+    n = notes[(notes["analysis"] == key) & (notes["pool"].isin([pool, "*"])) & (notes["flag"].isin([flag, "*"]))]
+    specific = n[(n["pool"] != "*") | (n["flag"] != "*")]
+    note = "; ".join(specific["note"]) if len(specific) else ""
+    if len(n) and r["category"] == "no detectable effect" and not note:
+        note = "; ".join(n["note"])
+    elif len(n[(n["pool"] == "*") & (n["flag"] == "*")]) and r["category"] == "no detectable effect" and note:
+        note += "; " + "; ".join(n[(n["pool"] == "*") & (n["flag"] == "*")]["note"])
+    return r["category"], r["detail"], note
+
+
+def main():
+    V = Values("s0")
+    v, notes = load()
+    rows = []
+    for pool in POOLS:
+        for flag in S.FLAG_ORDER:
+            for key, name in FINDINGS:
+                cat, det, note = cell(v, notes, key, pool, flag)
+                rows.append({"pool": pool, "flag": flag, "analysis": key, "finding": name, "category": cat,
+                             "detail": det, "review_note": note})
+    m = pd.DataFrame(rows)
+    # figure
+    fig, axes = plt.subplots(1, 2, figsize=(S.TEXT_WIDTH_IN, 3.9), gridspec_kw={"wspace": 0.08})
+    for ax, pool in zip(axes, POOLS):
+        g = m[m["pool"] == pool]
+        for i, flag in enumerate(S.FLAG_ORDER):
+            for j, (key, name) in enumerate(FINDINGS):
+                r = g[(g["flag"] == flag) & (g["analysis"] == key)].iloc[0]
+                cat = r["category"]
+                ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, facecolor=S.VERDICT_COLOURS[cat],
+                                           edgecolor="#444444" if cat == "awaiting result" else "white",
+                                           linestyle="--" if cat == "awaiting result" else "-",
+                                           linewidth=0.6 if cat == "awaiting result" else 1.0,
+                                           hatch=S.VERDICT_HATCH.get(cat, "")))
+                if r["review_note"]:
+                    ax.text(j + 0.38, i - 0.3, "†", fontsize=8, ha="center", va="center", fontweight="bold",
+                            color="black" if cat not in ("no detectable effect", "not separable") else "white")
+        ax.set_xlim(-0.5, len(FINDINGS) - 0.5)
+        ax.set_ylim(len(S.FLAG_ORDER) - 0.5, -0.5)
+        ax.set_xticks(range(len(FINDINGS)), [f"{n}\n({k})" for k, n in FINDINGS], rotation=35, ha="right",
+                      rotation_mode="anchor", fontsize=6.3)
+        ax.set_yticks(range(len(S.FLAG_ORDER)), [S.FLAG_LABELS[f] for f in S.FLAG_ORDER] if pool == POOLS[0]
+                      else [""] * len(S.FLAG_ORDER))
+        ax.tick_params(length=0)
+        ax.spines[:].set_visible(False)
+        ax.set_title(S.POOL_LABELS[pool], fontsize=7.2)
+    cats = ["matters", "no detectable effect", "not separable", "not assessable", "awaiting result"]
+    handles = [S.verdict_patch(c) for c in cats]
+    handles.append(plt.Line2D([], [], marker="$†$", color="black", linestyle="", markersize=6,
+                              label="independent review qualifies this cell"))
+    fig.legend(handles=handles, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), fontsize=6.4)
+    stem = S.save(fig, figures_dir() / file_stem("fig", "summary-matrix"))
+    fig_block("summary-matrix", stem,
+              "Which metadata matters for which finding, so far. Rows: the eight flags; columns: the five kinds of "
+              "finding, one per analysis; one panel per pool. Colour: the analysis's verdict for that flag over all "
+              "the cell classes, clusters or claims it tested (any 'matters' makes the cell 'matters'). "
+              "'Matters' for the embedding (B1) means the flag explains more within-study variance than a restricted "
+              "permutation of donors gives; for the other analyses it means the flag changes the AD-against-control "
+              "finding beyond what matched random subsets and the interaction test allow. 'Not separable': the flag "
+              "splits along study lines. 'Not assessable': too few donors of a condition in a half, or not testable. "
+              "Dashed: analysis still running. †: the independent statistical review qualifies the cell (table "
+              "below and section 9). Verdicts, no intervals; donors and intervals are in each section. Source: each "
+              "section's verdict table (`build/verdicts/`), from the analyses' own tables.",
+              [build_root() / "verdicts" / f"{k}.tsv" for k, _ in FINDINGS if (build_root() / "verdicts" /
+                                                                                f"{k}.tsv").exists()]
+              + [NOTES])
+    # table
+    t = m.copy()
+    t["Verdict"] = t["category"] + t["detail"].map(lambda s: f" ({s})" if s else "") + \
+        t["review_note"].map(lambda s: f" † {s}" if s else "")
+    wide = t.pivot_table(index=["pool", "flag"], columns="finding", values="Verdict", aggfunc="first").reset_index()
+    wide["_p"] = wide["pool"].map({p: i for i, p in enumerate(POOLS)})
+    wide["_f"] = wide["flag"].map({f: i for i, f in enumerate(S.FLAG_ORDER)})
+    wide = wide.sort_values(["_p", "_f"]).drop(columns=["_p", "_f"])
+    wide["flag"] = wide["flag"].map(S.FLAG_LABELS)
+    wide = wide.rename(columns={"pool": "Pool", "flag": "Flag"})
+    wide = wide[["Pool", "Flag"] + [n for _, n in FINDINGS]]
+    table_block("summary-matrix", wide, "Flag by finding type, with what lies behind each verdict.",
+                [build_root() / "verdicts" / f"{k}.tsv" for k, _ in FINDINGS if (build_root() / "verdicts" /
+                                                                                 f"{k}.tsv").exists()] + [NOTES],
+                landscape=True, small=True, tsv=m,
+                notes="Each cell: the verdict, then in brackets what it rests on (classes, clusters or claims "
+                      "tested; why a flag could not be tested), then any qualification by the independent review "
+                      "(†, with its source in `scripts/review_notes.tsv`). 'Awaiting result (running)': the analysis "
+                      "has not handed back.", widths=[12, 12, 30, 30, 34, 30, 34])
+    # values
+    for key, _ in FINDINGS:
+        V[f"included_{key}"] = "yes" if included(key) else "no"
+    mt = m[(m["category"] == "matters")]
+    V["n_matters_cells"] = str(len(mt))
+    V["matters_cells"] = "; ".join(f"{S.FLAG_LABELS[r.flag]} in {r.pool} for {r.finding.lower()} ({r.detail})"
+                                   for r in mt.itertuples()) or "none"
+    V.write()
+
+
+if __name__ == "__main__":
+    main()

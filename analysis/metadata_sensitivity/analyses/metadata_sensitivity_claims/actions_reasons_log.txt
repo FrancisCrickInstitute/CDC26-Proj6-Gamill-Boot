@@ -90,3 +90,61 @@ Not blind: the authors' own labels and the authors' published claims are used th
        (post-run reporting additions; no rule changed).
   Then everything except the local venv was copied to NEMO results/sort_audit/analyses/metadata_sensitivity_claims/ (rsync).
   Nothing pushed to GitHub. No other agent's folder written. META_DATA.xlsx never touched.
+
+==== v2: corrections after the independent statistical review (analyses/review/B5_claims_review.md, read 13:43) ====
+Instruction (orchestrator, for Mrinal): apply the corrections, rerun what they touch, one rule on the reproduction threshold;
+the registry's pre-specified rule stays primary; the reviewer's claim-level rule, the paper-method checks (DESeq2 for
+Rodriguez-Rodriguez, sex for Chia) and the one-batch Estrella fit are sensitivity analyses labelled as chosen after the
+results were seen; both counts side by side; rewrite the flag conclusion; no effect-size agreement analysis; disagreements
+in a reply section of report.md; superseded tables under superseded/; log each change.
+
+13:45  CHANGE 0  v1 kept. Local: report.md, methods.md, report_template, claim_mapping(+_exploratory), all assembled tables and
+  tables/nemo/ (v1 step-04 outputs) -> superseded/v1_2026-11-13T1323/ (moved; report/methods copied then rewritten).
+  NEMO: copied (cp -rp, nothing moved or deleted, per the team's no-rm/no-mv rule) to superseded/v1_2026-11-13T1323/;
+  the v1 files stay where they were and are not results any more. v2 inputs go to inputs/v2/, v2 pseudobulk to work/pb_v2/,
+  v2 outputs carry the tags v2primary / v2sens_*.
+  CHECK: the reviewer's 36 of 41 under its claim-level rule recomputed from my v1 p-values: 36 (BH); Holm gives 17.
+
+13:46  CHANGE 1  mapping v2 (scripts/00_map_claims.py -> tables/claim_mapping.tsv, inputs/v2/)
+  - Grubman C11 (C3): now tested, ADAPTED, on the authors' broad astrocyte class. WHY: the review is right that the paper's
+    sentence is "C3 was upregulated in AD astrocytes ... specifically in the presently defined a2 subcluster"; my v1 reason
+    ("a2 against other astrocytes") misread it.
+  - Grubman C12 (APOE, OPC): now tested, ADAPTED, on the authors' broad OPC class (paper: "downregulated in AD OPC (O1)").
+  - Farrell C01-C05: all five moved to the registry's own label column (fable5.1 cell_type_coarse; Endothelial, Mural cell,
+    Astrocyte, Microglia/PVM). WHY: the registry pre-specifies that column; one label source for the whole study. The
+    registry's "Pericyte" does not exist there; "Mural cell" (pericytes + SMC) is the nearest and is flagged.
+    v1's Azimuth-named author clusters are superseded.
+  - Grubman C01-C03 kept under the 10-nucleus floor in the primary; the 2-nucleus floor is a sensitivity applied to every
+    unit where the floor binds (Nguyen too). WHY: one floor rule (see report reply section).
+  - The v1 3-nucleus Nguyen exploratory mapping is superseded by that 2-nucleus floor sensitivity.
+  FOUND: B1 rewrote donor_flags.tsv at 13:19: GSE138852's pooled libraries now carry sex (single-sex by XIST/chrY):
+    AD 2 male / 1 female, control 2 male / 1 female. Picked up in v2 (halves 2/2 and 1/1: not assessable).
+  New: tables/sample_exclusions_estrella_one_batch.tsv (the 5 "...MG" tauopathy-batch libraries of controls D1669, D1703,
+    D2018, D2068, D2097) for the one-batch sensitivity.
+
+13:47  CHANGE 2  code
+  - 04_test_claims.R: argument 6 = sample-exclusions file; donors read beside the mapping; pseudobulk from work/pb_v2/ when
+    present; interactions with a flag x group cell under 3 donors are now marked NOT ASSESSABLE (column
+    interaction_assessable) instead of "weak", as the review asks (the context file's 3-donor rule).
+  - 03_pseudobulk.py: --out work/pb_v2; GSE284141 gets reg:<cell_type_coarse> groups. 03b_registry_labels_farrell.py new.
+  - 07_paper_method_checks.R new (Chia + sex with edgeR; Rodriguez-Rodriguez with DESeq2). 00b_install_deseq2.R new.
+  - 05_report_v2.py, 06_write_report_v2.py, report_template_v2.md new; the v1 scripts are kept unchanged as provenance.
+
+13:47  JOBS
+  bash scripts/submit.sh deseq2 8 16G 01:30:00 -- scripts/00b_install_deseq2.R                                          job 63973634
+  bash scripts/submit.sh reglab 2 32G 00:30:00 -- scripts/03b_registry_labels_farrell.py                                 job 63973635 FAILED
+    (fable obs index is a string-array group; fixed in 03b) ; its dependent pb job 63973636 cancelled by me (scancel)
+  bash scripts/submit.sh v2_primary 16 64G 01:30:00 -- scripts/04_test_claims.R inputs/v2/claim_mapping.tsv v2primary 200 10
+       "^(chia|grubman|rodriguez|nguyen|estrella)" inputs/v2/sample_exclusions.tsv                                      job 63973637 COMPLETED
+  bash scripts/submit.sh reglab2 2 32G 00:30:00 -- scripts/03b_registry_labels_farrell.py                                job 63973645
+  bash scripts/submit.sh pb_v2_farrell2 2 32G 00:30:00 --dependency=afterok:63973645 -- scripts/03_pseudobulk.py --out work/pb_v2 GSE284141   job 63973646
+  bash scripts/submit.sh v2sens_onebatch 16 48G 01:00:00 -- scripts/04_test_claims.R inputs/v2/claim_mapping.tsv
+       v2sens_estrella_one_batch 200 10 "^estrella" inputs/v2/sample_exclusions_estrella_one_batch.tsv                 job 63973647
+  reglab2 63973645 COMPLETED: fable IDs "GSE284141:<barcode>" join 137,182/137,182 to the prepared object (":" -> "_").
+    cell_type_coarse in GSE284141: Endothelial 4,452; Mural cell 2,110; Astrocyte 13,140; Microglia/PVM 7,927 nuclei.
+  pb_v2_farrell2 63973646 COMPLETED -> work/pb_v2/GSE284141_* (reg: groups; every donor has >= 29 nuclei in each).
+  deseq2 63973634 COMPLETED (DESeq2 1.52.0 in env/Rlib). v2sens_onebatch 63973647 COMPLETED.
+13:52  JOBS
+  bash scripts/submit.sh v2_primary_farrell 8 32G 01:00:00 -- scripts/04_test_claims.R inputs/v2/claim_mapping.tsv v2primary 200 10 "^farrell" inputs/v2/sample_exclusions.tsv
+  bash scripts/submit.sh v2sens_floor2 8 32G 01:00:00 -- scripts/04_test_claims.R inputs/v2/claim_mapping.tsv v2sens_floor2 200 2 "^(nguyen|grubman_endo)" inputs/v2/sample_exclusions.tsv
+  bash scripts/submit.sh v2_paper_methods 4 16G 00:30:00 -- scripts/07_paper_method_checks.R

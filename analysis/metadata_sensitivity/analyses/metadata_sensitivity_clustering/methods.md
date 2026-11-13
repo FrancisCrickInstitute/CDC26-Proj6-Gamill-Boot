@@ -80,8 +80,8 @@ that the protocol was reproduced.
 * **Matched random subsets (the null).** For a half with *k* units in the stratum (study, condition), draw *k* units
   at random, without replacement, from all units of that stratum in the object, for every stratum. Condition is B1's
   `condition` (AD, Control, Intermediate, Non-AD dementia). The draw keeps the number of donors (or libraries) per
-  study and per condition, and so removes size and study composition and leaves the flag. R = 100 for every object
-  (raised from 50/40 before any result; section 4).
+  study and per condition, and so removes size and study composition and leaves the flag. R = 100 for EXC_custom and
+  EXC_fable, 50 for ALL_custom (section 4).
 * **Cells.** Every subset is subsampled uniformly to *N* = min(50,000, cells in the half) cells; the half and its
   random subsets use the same *N* (a random subset with fewer cells uses all of them; recorded). 50,000 is a compute
   limit (the job limits allow about 1,500 subset runs in the time available), chosen before any run.
@@ -155,5 +155,15 @@ versions except scipy, held below 1.17 because scipy 1.17 broke two scanpy 1.11.
   smoke test (two runs on 20,000 random cells, not a result) showed a run takes about 10 s once compiled, so more
   replicates cost little and give a finer null (with R = 100 the verdict no longer requires the half to be below
   every random subset). No subset result existed at the time.
+* 13:48. ALL_custom: R = 50 matched random subsets per half (the first 50 of the 100 drawn), not 100. Reason:
+  compute. A 50,000-cell run takes about 50 s with 4 threads (not 10 s as the 20,000-cell smoke test suggested), so
+  1,581 ALL tasks would take about 3 h of four jobs. Decided before any ALL subset had run. With R = 50 the verdict
+  rule (p ≤ 0.025) means the half is below every matched random subset. Some EXC_custom subset results existed at
+  this time; they play no part in the choice, which concerns ALL_custom only.
+* 13:40. B1's `donor_flags.tsv` was rewritten at 13:19 (GSE138852's six pooled libraries got a sex: 4 male, 2 female).
+  My copy dated from 13:10. The flags were refreshed from the new copy and the design redone before any subset result
+  existed (the first task job had failed on two bugs, so nothing had been computed). Only the `sex` halves change.
+* 13:41. Two bugs fixed before any result: a duplicated key in the result record, and a singular regression for
+  subsets made only of GSE327289 (`pct_counts_mt` is 0 there; fitted with a pseudo-inverse, i.e. that column dropped).
 * 13:16. scanpy 1.11.5 calls `getnnz()` on scipy sparse arrays, which scipy 1.16 no longer has; restored with its
   original meaning (`b4lib.py`, top), as the custom team did in `compat_run.py`. No effect on results.

@@ -24,12 +24,21 @@ SHORT = {"glutamatergic neuron": "Exc", "GABAergic interneuron": "Inh", "astrocy
 CLASS_ORDER = list(SHORT)
 
 
+RUNS = {"exc": (["exc2"], "exc_sex"), "all": (["all2_A", "all2_B"], "all_sex")}
+
+
 def load(res, pool):
-    parts = [res / pool] if pool == "exc" else [res / "all_A", res / "all_B"]
+    """Main runs, with the sex rows replaced by the re-run on B1's 13:18 tables (GSE138852 libraries now have a sex)."""
+    parts, sexrun = RUNS[pool]
     out = {}
     for k in ["summary_full", "summary_subsets", "summary_interactions", "crosstabs"]:
-        fs = [p / f"{k}.tsv" for p in parts if (p / f"{k}.tsv").exists()]
-        out[k] = pd.concat([pd.read_csv(f, sep="\t") for f in fs], ignore_index=True) if fs else pd.DataFrame()
+        fs = [res / p / f"{k}.tsv" for p in parts if (res / p / f"{k}.tsv").exists()]
+        d = pd.concat([pd.read_csv(f, sep="\t") for f in fs], ignore_index=True) if fs else pd.DataFrame()
+        fsx = res / sexrun / f"{k}.tsv"
+        if k != "summary_full" and fsx.exists() and len(d):
+            x = pd.read_csv(fsx, sep="\t")
+            d = pd.concat([d[d["flag"] != "sex"], x[x["flag"] == "sex"]], ignore_index=True)
+        out[k] = d
     return out
 
 

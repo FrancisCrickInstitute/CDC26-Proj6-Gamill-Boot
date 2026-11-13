@@ -49,10 +49,34 @@ for arm in ("H", "U"):
         row["top_study"] = st.index[0]
         row["top_study_frac"] = round(float(st.iloc[0]), 3)
         row["n_studies_ge5pct"] = int((st >= 0.05).sum())
+        dn = sub["donor"].value_counts(normalize=True)
+        row["top_donor"] = dn.index[0]
+        row["top_donor_frac"] = round(float(dn.iloc[0]), 3)
+        row["donors_for_90pct"] = int(np.searchsorted(np.cumsum(dn.to_numpy()), 0.9 - 1e-9) + 1)
+        # B1's rule for a cluster defined by donors: one donor >= 90 %, or two donors hold 90 %
+        row["one_or_two_donor_cluster"] = bool(row["donors_for_90pct"] <= 2)
+        row["defining_donors"] = ",".join(dn.index[:row["donors_for_90pct"]]) if row["one_or_two_donor_cluster"] else ""
+        # best-matching team cluster, and B1's reading of it if B1 listed it as defined by one metadata value
+        tc = next((c for c in ("team_cluster", "team_leiden_int_r1.0") if c in cells.columns), None)
+        if tc:
+            inter = sub[tc].value_counts()
+            tsize = cells[tc].value_counts()
+            jac = (inter / (m.sum() + tsize.reindex(inter.index) - inter)).sort_values(ascending=False)
+            row["team_cluster_best"] = str(jac.index[0])
+            row["team_cluster_jaccard"] = round(float(jac.iloc[0]), 3)
         rc_rows.append(row)
 RC = pd.DataFrame(rc_rows)
 lab0 = lab_cols[1] if "team_cell_state" in lab_cols else lab_cols[0]
 RC["name"] = RC.apply(lambda r: f"{r['arm']}{r['ref_cluster']} {r[lab0 + '_majority']}", axis=1)
+b1f = f"{OUT}/ref/b1_tables/clusters_defined_by_metadata.tsv"
+if os.path.exists(b1f) and "team_cluster_best" in RC.columns:
+    b1 = pd.read_csv(b1f, sep="\t", dtype=str, keep_default_na=False)
+    b1 = b1[b1["object"] == tag].set_index("cluster")
+    RC["b1_defined_by"] = [f"{b1.loc[c, 'defined_by']}: {b1.loc[c, 'covariate']}={b1.loc[c, 'value']}"
+                           if (c in b1.index and j >= 0.5) else "" for c, j in zip(RC["team_cluster_best"],
+                                                                                 RC["team_cluster_jaccard"])]
+else:
+    RC["b1_defined_by"] = ""
 RC.to_csv(f"{T}/reference_clusters.tsv", sep="\t", index=False)
 names = {(r.arm, r.ref_cluster): r["name"] for _, r in RC.iterrows()}
 log("reference clusters", RC.groupby("arm").size().to_dict())
@@ -132,10 +156,18 @@ log("headline\n" + HT[[c for c in ("half_id", "status", "n_null", "ami_H", "ami_
 
 # ---------------------------------------------------------------- per-cluster recovery
 crow = []
+tasks = json.load(open(f"{W}/design/tasks.json"))
+half_donors = {}
+for t in tasks:
+    if t["kind"] == "half":
+        col = "donor" if t["unit"] == "donor" else "lib"
+        half_donors[t["half_id"]] = set(cells.loc[cells[col].isin(t["units"]), "donor"])
+RCi = RC.set_index(["arm", "ref_cluster"])
 if len(CL):
     CL = CL.merge(R[["task_id", "kind", "half_id"]], on="task_id")
     for _, h in halves.iterrows():
         hid = h["duplicate_of"] or h["half_id"]
+        hdon = half_donors.get(hid, set())
         hc = CL[(CL["kind"] == "half") & (CL["half_id"] == hid)]
         nullkind = "match" if h["status"] == "testable" else "size"
         nc = CL[(CL["kind"] == nullkind) & (CL["half_id"] == hid)]
@@ -144,8 +176,13 @@ if len(CL):
             hca = hc[hc["arm"] == arm].set_index("ref_cluster")
             nca = nc[nc["arm"] == arm]
             for c in refs:
+                ri = RCi.loc[(arm, int(c))]
                 r = {"half_id": h["half_id"], "flag": h["flag"], "group": h["group"], "status": h["status"],
-                     "arm": arm, "ref_cluster": int(c), "name": names[(arm, int(c))]}
+                     "arm": arm, "ref_cluster": int(c), "name": names[(arm, int(c))],
+                     "ref_n_cells": int(ri["n_cells"]), "one_or_two_donor_cluster": bool(ri["one_or_two_donor_cluster"]),
+                     "defining_donors": ri["defining_donors"], "top_study": ri["top_study"],
+                     "top_study_frac": ri["top_study_frac"], "b1_defined_by": ri.get("b1_defined_by", "")}
+                dd = set(str(ri["defining_donors"]).split(",")) - {""}
                 n_in = int(hca.loc[c, "n_in_subset"]) if c in hca.index else 0
                 r["n_in_half"] = n_in
                 nn = nca[(nca["ref_cluster"] == c) & nca["assessable"]]
@@ -175,7 +212,14 @@ if len(CL):
                     else:
                         r["fate"] = "dissolved (no matched null)" if J <= 0.5 else "held (no matched null)"
                 else:
-                    r["fate"] = "absent (<30 cells)"
+                    if dd and not (dd & hdon):
+                        r["fate"] = "absent: its defining donor(s) not in this half"
+                    elif ri["top_study_frac"] >= 0.9 and ri["top_study"] not in str(h["studies"]).split(","):
+                        r["fate"] = "absent: its study not in this half"
+                    else:
+                        r["fate"] = "absent (<30 cells)"
+                if r["one_or_two_donor_cluster"] and r["fate"] in ("lost with the flag", "dissolved, within the null range"):
+                    r["fate"] += " (one- or two-donor cluster)"
                 crow.append(r)
 CR = pd.DataFrame(crow)
 CR.to_csv(f"{T}/cluster_recovery.tsv", sep="\t", index=False)

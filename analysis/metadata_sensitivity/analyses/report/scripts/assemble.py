@@ -9,7 +9,7 @@ import json
 import re
 import sys
 
-from rcommon import NUMBERS, REPORT, build_root, num, test_mode
+from rcommon import NUMBERS, REPORT, build_root, included, num, test_mode
 
 TEMPLATE = REPORT / "src" / "report_template.md"
 OUT = REPORT / "report.md"
@@ -25,6 +25,12 @@ def main():
         for k, v in json.loads(f.read_text()).items():
             values[f"{sec}.{k}"] = v
     text = TEMPLATE.read_text()
+    # {{if:KEY}} ... {{endif:KEY}}: kept only when analysis KEY's section was built (not a placeholder)
+    status = build_root() / "status"
+    for m in list(re.finditer(r"\{\{if:(\w+)\}\}(.*?)\{\{endif:\1\}\}", text, flags=re.S)):
+        key = m.group(1)
+        keep = included(key) and not (status / f"{key}.pending").exists()
+        text = text.replace(m.group(0), m.group(2) if keep else "")
     errors = []
     used_frags = set()
 

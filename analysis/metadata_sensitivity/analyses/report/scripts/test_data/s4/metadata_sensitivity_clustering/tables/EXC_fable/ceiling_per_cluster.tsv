@@ -1,0 +1,169 @@
+arm	ref_cluster	kind	median	min	count	name
+H	0	all donors, 50k cells	0.923	0.838	10	H0 Exc L2/3 IT
+H	0	full data, other seed	0.889	0.888	2	H0 Exc L2/3 IT
+H	1	all donors, 50k cells	0.855	0.762	10	H1 Exc L4 IT
+H	1	full data, other seed	0.802	0.778	2	H1 Exc L4 IT
+H	2	all donors, 50k cells	0.632	0.607	10	H2 Exc L5 IT
+H	2	full data, other seed	0.614	0.593	2	H2 Exc L5 IT
+H	3	all donors, 50k cells	0.726	0.683	10	H3 Exc L6 IT
+H	3	full data, other seed	0.722	0.696	2	H3 Exc L6 IT
+H	4	all donors, 50k cells	0.748	0.726	10	H4 Exc L6 CT
+H	4	full data, other seed	0.763	0.76	2	H4 Exc L6 CT
+H	5	all donors, 50k cells	0.368	0.32	10	H5 Exc L5/6 NP
+H	5	full data, other seed	0.41	0.379	2	H5 Exc L5/6 NP
+H	6	all donors, 50k cells	0.863	0.828	10	H6 Exc L6b
+H	6	full data, other seed	0.898	0.888	2	H6 Exc L6b
+H	7	all donors, 50k cells	0.67	0.572	10	H7 Inh PVALB
+H	7	full data, other seed	0.614	0.594	2	H7 Inh PVALB
+H	8	all donors, 50k cells	0.689	0.624	10	H8 Inh SST
+H	8	full data, other seed	0.714	0.695	2	H8 Inh SST
+H	9	all donors, 50k cells	0.854	0.822	10	H9 Inh VIP
+H	9	full data, other seed	0.864	0.85	2	H9 Inh VIP
+H	10	all donors, 50k cells	0.705	0.661	10	H10 Inh LAMP5
+H	10	full data, other seed	0.683	0.638	2	H10 Inh LAMP5
+H	11	all donors, 50k cells	0.745	0.685	10	H11 Inh SNCG
+H	11	full data, other seed	0.727	0.711	2	H11 Inh SNCG
+H	12	all donors, 50k cells	0.708	0.666	10	H12 Inh CHANDELIER
+H	12	full data, other seed	0.719	0.698	2	H12 Inh CHANDELIER
+H	13	all donors, 50k cells	0.683	0.655	10	H13 Oligodendrocyte
+H	13	full data, other seed	0.746	0.735	2	H13 Oligodendrocyte
+H	14	all donors, 50k cells	0.688	0.623	10	H14 Oligodendrocyte
+H	14	full data, other seed	0.746	0.727	2	H14 Oligodendrocyte
+H	15	all donors, 50k cells	0.933	0.835	10	H15 Oligodendrocyte
+H	15	full data, other seed	0.958	0.917	2	H15 Oligodendrocyte
+H	16	all donors, 50k cells	0.689	0.631	10	H16 OPC
+H	16	full data, other seed	0.67	0.635	2	H16 OPC
+H	17	all donors, 50k cells	0.841	0.745	10	H17 Astrocyte
+H	17	full data, other seed	0.828	0.801	2	H17 Astrocyte
+H	18	all donors, 50k cells	0.778	0.736	10	H18 Astrocyte
+H	18	full data, other seed	0.773	0.755	2	H18 Astrocyte
+H	19	all donors, 50k cells	0.717	0.686	10	H19 Microglia
+H	19	full data, other seed	0.688	0.655	2	H19 Microglia
+H	20	all donors, 50k cells	0.869	0.818	10	H20 Microglia
+H	20	full data, other seed	0.838	0.829	2	H20 Microglia
+H	21	all donors, 50k cells	0.738	0.692	10	H21 Endothelial
+H	21	full data, other seed	0.655	0.629	2	H21 Endothelial
+H	22	all donors, 50k cells	0.671	0.632	10	H22 Pericyte
+H	22	full data, other seed	0.699	0.682	2	H22 Pericyte
+H	23	all donors, 50k cells	0.751	0.729	10	H23 SMC
+H	23	full data, other seed	0.788	0.776	2	H23 SMC
+H	24	all donors, 50k cells	0.691	0.661	10	H24 VLMC
+H	24	full data, other seed	0.706	0.663	2	H24 VLMC
+H	25	all donors, 50k cells	0.656	0.571	10	H25 T cell
+H	25	full data, other seed	0.665	0.645	2	H25 T cell
+H	26	all donors, 50k cells	0.936	0.92	10	H26 PVM
+H	26	full data, other seed	0.92	0.897	2	H26 PVM
+H	27	all donors, 50k cells	0.746	0.648	10	H27 Ependymal
+H	27	full data, other seed	0.747	0.746	2	H27 Ependymal
+H	28	all donors, 50k cells	0.624	0.596	10	H28 Exc L2/3 IT
+H	28	full data, other seed	0.656	0.655	2	H28 Exc L2/3 IT
+H	29	all donors, 50k cells	0.668	0.601	10	H29 Exc L4 IT
+H	29	full data, other seed	0.664	0.64	2	H29 Exc L4 IT
+H	30	all donors, 50k cells	0.873	0.811	10	H30 Exc L5 IT
+H	30	full data, other seed	0.875	0.875	2	H30 Exc L5 IT
+H	31	all donors, 50k cells	0.905	0.865	10	H31 Exc L6 IT
+H	31	full data, other seed	0.905	0.883	2	H31 Exc L6 IT
+H	32	all donors, 50k cells	0.868	0.823	10	H32 Exc L6 CT
+H	32	full data, other seed	0.914	0.828	2	H32 Exc L6 CT
+H	33	all donors, 50k cells	0.713	0.614	10	H33 Exc L5/6 NP
+H	33	full data, other seed	0.781	0.75	2	H33 Exc L5/6 NP
+H	34	all donors, 50k cells	0.894	0.84	10	H34 Exc L6b
+H	34	full data, other seed	0.955	0.917	2	H34 Exc L6b
+H	35	all donors, 50k cells	0.389	0.328	10	H35 Inh PVALB
+H	35	full data, other seed	0.37	0.36	2	H35 Inh PVALB
+H	36	all donors, 50k cells	0.774	0.736	10	H36 Inh SST
+H	36	full data, other seed	0.816	0.785	2	H36 Inh SST
+U	0	all donors, 50k cells	0.909	0.84	10	U0 Exc L2/3 IT
+U	0	full data, other seed	0.921	0.884	2	U0 Exc L2/3 IT
+U	1	all donors, 50k cells	0.834	0.744	10	U1 Exc L4 IT
+U	1	full data, other seed	0.817	0.802	2	U1 Exc L4 IT
+U	2	all donors, 50k cells	0.662	0.633	10	U2 Exc L5 IT
+U	2	full data, other seed	0.717	0.651	2	U2 Exc L5 IT
+U	3	all donors, 50k cells	0.768	0.647	10	U3 Exc L6 IT
+U	3	full data, other seed	0.715	0.683	2	U3 Exc L6 IT
+U	4	all donors, 50k cells	0.759	0.702	10	U4 Exc L6 CT
+U	4	full data, other seed	0.782	0.757	2	U4 Exc L6 CT
+U	5	all donors, 50k cells	0.36	0.283	10	U5 Exc L5/6 NP
+U	5	full data, other seed	0.396	0.379	2	U5 Exc L5/6 NP
+U	6	all donors, 50k cells	0.837	0.802	10	U6 Exc L6b
+U	6	full data, other seed	0.845	0.824	2	U6 Exc L6b
+U	7	all donors, 50k cells	0.856	0.783	10	U7 Inh PVALB
+U	7	full data, other seed	0.852	0.808	2	U7 Inh PVALB
+U	8	all donors, 50k cells	0.852	0.789	10	U8 Inh SST
+U	8	full data, other seed	0.895	0.894	2	U8 Inh SST
+U	9	all donors, 50k cells	0.644	0.571	10	U9 Inh VIP
+U	9	full data, other seed	0.652	0.638	2	U9 Inh VIP
+U	10	all donors, 50k cells	0.774	0.702	10	U10 Inh LAMP5
+U	10	full data, other seed	0.794	0.777	2	U10 Inh LAMP5
+U	11	all donors, 50k cells	0.93	0.896	10	U11 Inh SNCG
+U	11	full data, other seed	0.979	0.959	2	U11 Inh SNCG
+U	12	all donors, 50k cells	0.661	0.594	10	U12 Inh CHANDELIER
+U	12	full data, other seed	0.692	0.669	2	U12 Inh CHANDELIER
+U	13	all donors, 50k cells	0.789	0.718	10	U13 Oligodendrocyte
+U	13	full data, other seed	0.775	0.773	2	U13 Oligodendrocyte
+U	14	all donors, 50k cells	0.673	0.64	10	U14 Oligodendrocyte
+U	14	full data, other seed	0.742	0.734	2	U14 Oligodendrocyte
+U	15	all donors, 50k cells	0.902	0.853	10	U15 Oligodendrocyte
+U	15	full data, other seed	0.871	0.827	2	U15 Oligodendrocyte
+U	16	all donors, 50k cells	0.845	0.779	10	U16 OPC
+U	16	full data, other seed	0.835	0.835	2	U16 OPC
+U	17	all donors, 50k cells	0.778	0.75	10	U17 Astrocyte
+U	17	full data, other seed	0.78	0.744	2	U17 Astrocyte
+U	18	all donors, 50k cells	0.854	0.791	10	U18 Astrocyte
+U	18	full data, other seed	0.882	0.857	2	U18 Astrocyte
+U	19	all donors, 50k cells	0.723	0.695	10	U19 Microglia
+U	19	full data, other seed	0.702	0.694	2	U19 Microglia
+U	20	all donors, 50k cells	0.751	0.691	10	U20 Microglia
+U	20	full data, other seed	0.794	0.754	2	U20 Microglia
+U	21	all donors, 50k cells	0.93	0.875	10	U21 Endothelial
+U	21	full data, other seed	0.946	0.937	2	U21 Endothelial
+U	22	all donors, 50k cells	0.824	0.771	10	U22 Pericyte
+U	22	full data, other seed	0.819	0.772	2	U22 Pericyte
+U	23	all donors, 50k cells	0.865	0.81	10	U23 SMC
+U	23	full data, other seed	0.893	0.89	2	U23 SMC
+U	24	all donors, 50k cells	0.879	0.81	10	U24 VLMC
+U	24	full data, other seed	0.891	0.887	2	U24 VLMC
+U	25	all donors, 50k cells	0.668	0.656	10	U25 T cell
+U	25	full data, other seed	0.661	0.657	2	U25 T cell
+U	26	all donors, 50k cells	0.722	0.661	10	U26 PVM
+U	26	full data, other seed	0.743	0.72	2	U26 PVM
+U	27	all donors, 50k cells	0.669	0.622	10	U27 Ependymal
+U	27	full data, other seed	0.629	0.58	2	U27 Ependymal
+U	28	all donors, 50k cells	0.778	0.718	10	U28 Exc L2/3 IT
+U	28	full data, other seed	0.725	0.711	2	U28 Exc L2/3 IT
+U	29	all donors, 50k cells	0.619	0.592	10	U29 Exc L4 IT
+U	29	full data, other seed	0.632	0.604	2	U29 Exc L4 IT
+U	30	all donors, 50k cells	0.934	0.896	10	U30 Exc L5 IT
+U	30	full data, other seed	0.909	0.886	2	U30 Exc L5 IT
+U	31	all donors, 50k cells	0.688	0.587	10	U31 Exc L6 IT
+U	31	full data, other seed	0.652	0.646	2	U31 Exc L6 IT
+U	32	all donors, 50k cells	0.719	0.632	10	U32 Exc L6 CT
+U	32	full data, other seed	0.687	0.674	2	U32 Exc L6 CT
+U	33	all donors, 50k cells	0.66	0.635	10	U33 Exc L5/6 NP
+U	33	full data, other seed	0.64	0.594	2	U33 Exc L5/6 NP
+U	34	all donors, 50k cells	0.808	0.75	10	U34 Exc L6b
+U	34	full data, other seed	0.799	0.792	2	U34 Exc L6b
+U	35	all donors, 50k cells	0.673	0.597	10	U35 Inh PVALB
+U	35	full data, other seed	0.652	0.643	2	U35 Inh PVALB
+U	36	all donors, 50k cells	0.674	0.612	10	U36 Inh SST
+U	36	full data, other seed	0.714	0.71	2	U36 Inh SST
+U	37	all donors, 50k cells	0.723	0.673	10	U37 Inh VIP
+U	37	full data, other seed	0.705	0.705	2	U37 Inh VIP
+U	38	all donors, 50k cells	0.959	0.835	10	U38 Inh LAMP5
+U	38	full data, other seed	0.839	0.829	2	U38 Inh LAMP5
+U	39	all donors, 50k cells	0.861	0.811	10	U39 Inh SNCG
+U	39	full data, other seed	0.857	0.806	2	U39 Inh SNCG
+U	40	all donors, 50k cells	0.901	0.833	10	U40 Inh CHANDELIER
+U	40	full data, other seed	0.893	0.857	2	U40 Inh CHANDELIER
+U	41	all donors, 50k cells	0.729	0.646	10	U41 Oligodendrocyte
+U	41	full data, other seed	0.761	0.75	2	U41 Oligodendrocyte
+U	42	all donors, 50k cells	0.624	0.565	10	U42 Oligodendrocyte
+U	42	full data, other seed	0.644	0.632	2	U42 Oligodendrocyte
+U	43	all donors, 50k cells	0.722	0.675	10	U43 Oligodendrocyte
+U	43	full data, other seed	0.716	0.687	2	U43 Oligodendrocyte
+U	44	all donors, 50k cells	0.799	0.737	10	U44 OPC
+U	44	full data, other seed	0.817	0.817	2	U44 OPC
+U	45	all donors, 50k cells	0.372	0.324	10	U45 Astrocyte
+U	45	full data, other seed	0.392	0.38	2	U45 Astrocyte
+U	46	all donors, 50k cells	0.748	0.715	10	U46 Astrocyte
+U	46	full data, other seed	0.752	0.73	2	U46 Astrocyte

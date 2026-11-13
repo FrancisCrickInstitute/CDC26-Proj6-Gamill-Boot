@@ -137,7 +137,8 @@ def check_pdf(md_text: str) -> dict:
         if w > h:
             landscape.append(i + 1)
         scale = 72 / 72 * 1.4
-        img = page.render(scale=scale).to_pil().convert("L")
+        rgb = page.render(scale=scale).to_pil().convert("RGB")
+        img = rgb.convert("L")
         a = np.asarray(img)
         px_per_cm = a.shape[1] / (w / 72 * 2.54)
         strip = a[:, int(a.shape[1] - 1.2 * px_per_cm):]           # outer 1.2 cm of the 2 cm right margin
@@ -145,12 +146,71 @@ def check_pdf(md_text: str) -> dict:
             margin_hits.append(i + 1)
         if i in fig_pages and (a < 235).mean() < 0.02:
             blank_figs.append(i + 1)
-        img.save(out / f"page-{i + 1:02d}.png")
+        rgb.save(out / f"page-{i + 1:02d}.png")
     res["landscape_pages"] = landscape
     res["pages_with_ink_in_right_margin"] = margin_hits
     res["figure_pages_blank"] = blank_figs
     res["ok"] = bool(not missing and not res["pages_without_number"] and res["toc_present"] and not margin_hits
                      and not blank_figs and res["outline_entries"] > 0)
+    return res
+
+
+def check_plotdata() -> dict:
+    """Compare the values each figure plotted (recorded by the section scripts, with the axis label shown at each
+    point's row) with the analyses' source tables, read here independently."""
+    from rcommon import ANALYSES, read_tsv
+    res = {"compared": 0, "mismatches": []}
+    pd_dir = REPORT / "build" / "plotdata"
+    p5 = pd_dir / "s5.tsv"
+    if p5.exists():
+        from s5_composition import CLS_SHORT
+        from rcommon import tables_of
+        t = tables_of("B3")
+        v = read_tsv(t / "verdicts.tsv")
+        sc = read_tsv(t / "sort_contrast.tsv")
+        d = read_tsv(p5)
+        for r in d.itertuples():
+            if r.figure == "comp-full":
+                src = v[(v["flag"] == "sex") & (v["pool"] == r.pool) & (v["team"] == r.team) & (v["cls"] == r.cls)]
+                want = src["full"].iloc[0]
+            elif r.figure.startswith("comp-halves"):
+                src = v[(v["flag"] == r.flag) & (v["pool"] == r.pool) & (v["team"] == r.team) & (v["cls"] == r.cls)]
+                want = src[r.quantity].iloc[0]
+            elif r.figure == "comp-sort":
+                src = sc[(sc["pool"] == r.pool) & (sc["team"] == r.team) & (sc["cls"] == r.cls)]
+                want = src["shift"].iloc[0]
+            else:
+                continue
+            res["compared"] += 1
+            if len(src) != 1 or abs(float(want) - float(r.value)) > 1e-9:
+                res["mismatches"].append(f"{r.figure} {r.pool} {r.team} {r.cls} {r.quantity}: plotted {r.value}, "
+                                         f"table {want} ({len(src)} source rows)")
+            if r.axis_label != CLS_SHORT[r.cls]:
+                res["mismatches"].append(f"{r.figure} {r.pool} {r.team} {r.cls}: plotted on the row labelled "
+                                         f"'{r.axis_label}'")
+    p7 = pd_dir / "s7.tsv"
+    if p7.exists():
+        from rcommon import tables_of
+        t = tables_of("B5")
+        f = read_tsv(t / "claims_full_data.tsv").set_index("claim_id")
+        h = read_tsv(t / "claims_by_half.tsv")
+        norm = {"reproduced": "reproduced", "direction_only": "direction only", "not_reproduced": "not reproduced",
+                "contradicted": "contradicted", "untestable": "untestable"}
+        d = read_tsv(p7, dtype={"half": str})
+        for r in d.itertuples():
+            res["compared"] += 1
+            gene = str(f.loc[r.claim_id, "gene"])
+            if f" {gene} " not in f" {r.row_label} ".replace("·", " "):
+                res["mismatches"].append(f"claims-grid {r.claim_id}: row label '{r.row_label}' lacks gene {gene}")
+            if r.flag == "full":
+                want = norm[f.loc[r.claim_id, "verdict_full"]]
+            else:
+                x = h[(h["claim_id"] == r.claim_id) & (h["flag"] == r.flag) & (h["half"] == r.half)]
+                want = norm.get(x["verdict"].iloc[0], "") if len(x) == 1 else f"{len(x)} rows"
+            if want != r.plotted_verdict:
+                res["mismatches"].append(f"claims-grid {r.claim_id} {r.flag} {r.half}: plotted {r.plotted_verdict}, "
+                                         f"table {want}")
+    res["ok"] = not res["mismatches"] and res["compared"] > 0
     return res
 
 
@@ -167,10 +227,10 @@ def _flatten(o):
 def main():
     (REPORT / "build" / "check_pages").mkdir(parents=True, exist_ok=True)
     md = (REPORT / "report.md").read_text()
-    res = {"html": check_html(md), "pdf": check_pdf(md)}
+    res = {"plotted_values": check_plotdata(), "html": check_html(md), "pdf": check_pdf(md)}
     (REPORT / "build" / "checks.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))
-    if not (res["html"]["ok"] and res["pdf"]["ok"]):
+    if not (res["html"]["ok"] and res["pdf"]["ok"] and res["plotted_values"]["ok"]):
         sys.exit("check_outputs.py: a check failed (see above)")
     print("checks passed")
 

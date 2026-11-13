@@ -1,0 +1,43 @@
+class	flag	study	condition	level	units	donors
+T cell	sex	GSE284141	AD	female	2	2
+T cell	sex	GSE284141	Control	female	2	2
+T cell	sex	GSE327289	AD	female	2	2
+T cell	sex	GSE327289	Control	female	2	2
+T cell	apoe4	GSE284141	AD	e4_carrier	2	2
+T cell	apoe4	GSE284141	Control	e4_carrier	2	2
+T cell	apoe4	GSE327289	AD	e4_carrier	2	2
+T cell	apoe4	GSE327289	Control	e4_carrier	2	2
+T cell	age	GSE284141	AD	ge_median	2	2
+T cell	age	GSE284141	Control	ge_median	2	2
+T cell	age	GSE327289	AD	ge_median	2	2
+T cell	age	GSE327289	Control	ge_median	2	2
+T cell	pmi	GSE284141	AD	ge_median	2	2
+T cell	pmi	GSE284141	Control	ge_median	2	2
+T cell	pmi	GSE327289	AD	ge_median	2	2
+T cell	pmi	GSE327289	Control	ge_median	2	2
+T cell	chemistry	GSE284141	AD	10x_v3	2	2
+T cell	chemistry	GSE284141	Control	10x_v3	2	2
+T cell	chemistry	GSE327289	AD	10x_v3	2	2
+T cell	chemistry	GSE327289	Control	10x_v3	2	2
+T cell	region	GSE284141	AD	frontal	2	2
+T cell	region	GSE284141	Control	frontal	2	2
+T cell	region	GSE327289	AD	frontal	2	2
+T cell	region	GSE327289	Control	frontal	2	2
+T cell	sort	GSE284141	AD	sorted	2	2
+T cell	sort	GSE284141	Control	sorted	2	2
+T cell	sort	GSE327289	AD	sorted	2	2
+T cell	sort	GSE327289	Control	sorted	2	2
+smooth muscle cell	sex	GSE327289	AD	female	2	2
+smooth muscle cell	sex	GSE327289	Control	female	2	2
+smooth muscle cell	apoe4	GSE327289	AD	e4_carrier	2	2
+smooth muscle cell	apoe4	GSE327289	Control	e4_carrier	2	2
+smooth muscle cell	age	GSE327289	AD	ge_median	2	2
+smooth muscle cell	age	GSE327289	Control	ge_median	2	2
+smooth muscle cell	pmi	GSE327289	AD	ge_median	2	2
+smooth muscle cell	pmi	GSE327289	Control	ge_median	2	2
+smooth muscle cell	chemistry	GSE327289	AD	10x_v3	2	2
+smooth muscle cell	chemistry	GSE327289	Control	10x_v3	2	2
+smooth muscle cell	region	GSE327289	AD	frontal	2	2
+smooth muscle cell	region	GSE327289	Control	frontal	2	2
+smooth muscle cell	sort	GSE327289	AD	sorted	2	2
+smooth muscle cell	sort	GSE327289	Control	sorted	2	2

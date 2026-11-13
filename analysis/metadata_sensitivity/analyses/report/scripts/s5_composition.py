@@ -15,13 +15,13 @@ import pandas as pd
 from matplotlib.lines import Line2D
 
 import rstyle as S
-from rcommon import (MIN_DONORS, Values, analysis_dir, build_root, f_ci, f_num, f_p, f_range, fig_block,
+from rcommon import (MIN_DONORS, Values, analysis_dir, build_root, tables_of, f_ci, f_num, f_p, f_range, fig_block,
                      figures_dir, file_stem, frag, included, pending_block, read_tsv, source_record, table_block,
                      words_list)
 
 KEY = "B3"
 D = analysis_dir("metadata_sensitivity_composition")
-T = D / "tables"
+T = tables_of("B3")
 P = {n: T / f"{n}.tsv" for n in ["verdicts", "verdicts_consensus", "effects", "limma_results", "sort_contrast",
                                  "labelling_comparison", "labelling_summary", "global_checks",
                                  "units_per_analysis", "flag_design"]}
@@ -346,6 +346,32 @@ def fig_verdicts(v, hl):
               "ClawBio's ALL labels are its per-study labels).", [P["verdicts"]])
 
 
+def by_class(df: pd.DataFrame) -> pd.DataFrame:
+    """One row per class, in CLS order. Fails loudly on a duplicate or a missing class: a duplicate would shift
+    every value onto the wrong row label (the fault found in the first draft of the full-effects figure)."""
+    dup = df["cls"][df["cls"].duplicated()].tolist()
+    assert not dup, f"duplicate rows for classes {dup}"
+    missing = [c for c in CLS if c not in set(df["cls"])]
+    assert not missing, f"missing classes {missing}"
+    return df.set_index("cls").loc[CLS]
+
+
+PLOTDATA: list[dict] = []
+
+
+def record(fig_id, ax, points):
+    """Record what was plotted, with the y tick label the axis shows at each point's row, for check_outputs."""
+    labels = {int(round(t)): lab.get_text() for t, lab in zip(ax.get_yticks(), ax.get_yticklabels())}
+    for p in points:
+        PLOTDATA.append({"figure": fig_id, **p, "axis_label": labels.get(int(round(p["y"])), "")})
+
+
+def write_plotdata():
+    out = build_root() / "plotdata"
+    out.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(PLOTDATA).to_csv(out / "s5.tsv", sep="\t", index=False)
+
+
 def forest(ax, y, est, lo, hi, color, marker, filled=True, size=11, lw=0.8, z=3):
     ax.hlines(y, lo, hi, color=color, linewidth=lw, zorder=z)
     ax.scatter(est, y, s=size, marker=marker, facecolor=color if filled else "white", edgecolor=color,
@@ -356,12 +382,16 @@ def full_effects(v, V):
     """Full-data effects in log2, taken from verdicts.tsv (log2, as B3's report). B3's effects.tsv holds the same
     estimates in natural-log units (no unit column): checked here and recorded."""
     lr = read_tsv(P["limma_results"])
-    q = lr[(lr["analysis"] == "full") & (lr["model"] == "clr") & (lr["coef_name"] == "conditionAD")]
+    q = lr[(lr["analysis"] == "full") & (lr["model"] == "clr") & (lr["coef_name"] == "conditionAD")
+           & (lr["variant"] == "primary")]
+    assert not q.duplicated(["source", "class"]).any(), "limma_results: more than one primary full fit per class"
     e = v[(v["flag"] == "sex")][["source", "team", "pool", "cls", "full", "full_lo", "full_hi", "full_n"]].copy()
     e = e.rename(columns={"full": "effect", "full_lo": "ci_lo", "full_hi": "ci_hi"})
     e["n_ad"] = e["full_n"].str.split("/").str[0].astype(int)
     e["n_ctrl"] = e["full_n"].str.split("/").str[1].astype(int)
-    e = e.merge(q[["source", "class", "q_bh"]].rename(columns={"class": "cls"}), on=["source", "cls"], how="left")
+    e = e.merge(q[["source", "class", "q_bh"]].rename(columns={"class": "cls"}), on=["source", "cls"], how="left",
+                validate="one_to_one")
+    assert not e.duplicated(["source", "cls"]).any()
     ef = read_tsv(P["effects"])
     ef = ef[(ef["flag"] == "none") & (ef["variant"] == "primary")][["source", "cls", "effect"]]
     m = e.merge(ef, on=["source", "cls"], suffixes=("", "_effects_tsv"))
@@ -375,14 +405,17 @@ def fig_full(V, v):
     e = full_effects(v, V)
     fig, axes = plt.subplots(1, 2, figsize=(S.TEXT_WIDTH_IN, 3.0), sharey=True, gridspec_kw={"wspace": 0.08})
     off = {"custom": -0.22, "fable5.1": 0.0, "ClawBio": 0.22}
+    pts = []
     for ax, pool in zip(axes, POOLS):
         g = e[e["pool"] == pool]
         for t in TEAMS:
-            x = g[g["team"] == t].set_index("cls").loc[CLS]
+            x = by_class(g[g["team"] == t])
             ys = np.arange(len(CLS)) + off[t]
-            for yy, r in zip(ys, x.itertuples()):
-                forest(ax, yy, r.effect, r.ci_lo, r.ci_hi, S.TEAM_COLOURS[t], S.TEAM_MARKERS[t],
-                       filled=r.q_bh < ALPHA)
+            for yy, (cls, r) in zip(ys, x.iterrows()):
+                forest(ax, yy, r["effect"], r["ci_lo"], r["ci_hi"], S.TEAM_COLOURS[t], S.TEAM_MARKERS[t],
+                       filled=r["q_bh"] < ALPHA)
+                pts.append((ax, {"pool": pool, "team": t, "cls": cls, "flag": "none", "quantity": "full",
+                                 "value": r["effect"], "y": yy}))
         ax.axvline(0, color="#999999", linewidth=0.6, zorder=0)
         n = g.iloc[0]
         ax.set_title(f"{S.POOL_LABELS[pool]}\n{int(n['n_ad'])} AD, {int(n['n_ctrl'])} control units", fontsize=7.2)
@@ -396,6 +429,8 @@ def fig_full(V, v):
                 Line2D([], [], marker="o", markerfacecolor="white", color="#444444", linestyle="", markersize=4,
                        label="open: q ≥ 0.05")]
     fig.legend(handles=handles, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.12))
+    for ax, p in pts:
+        record("comp-full", axes[0], [p])
     stem = S.save(fig, figures_dir() / file_stem("fig", "comp-full"))
     fig_block("comp-full", stem,
               "The finding being tested: the change in each class's share, AD against control, in the full data "
@@ -432,21 +467,23 @@ def fig_halves(v, pool, ident, ncol):
     fig, axes = plt.subplots(nrow, ncol, figsize=(S.TEXT_WIDTH_IN, 2.5 * nrow + 0.4), sharey=True,
                              gridspec_kw={"wspace": 0.1, "hspace": 0.75})
     axes = np.atleast_1d(axes).ravel()
+    pts = []
     for ax, flag in zip(axes, flags):
-        g = cu[cu["flag"] == flag].set_index("cls").loc[CLS]
+        g = by_class(cu[cu["flag"] == flag])
         col = S.FLAG_COLOURS[flag_base(flag)]
         ys = np.arange(len(CLS))
-        for yy, r in zip(ys, g.itertuples()):
-            forest(ax, yy - 0.22, r.full, r.full_lo, r.full_hi, "black", "D", size=9)
-            forest(ax, yy, r.h1, r.h1_lo, r.h1_hi, col, "o", filled=True)
-            forest(ax, yy + 0.22, r.h2, r.h2_lo, r.h2_hi, col, "o", filled=False)
-            pc = [r.h1_pcal] if r.is_study else [r.h1_pcal, r.h2_pcal]
+        for yy, (cls, r) in zip(ys, g.iterrows()):
+            for qn, dy in (("full", -0.22), ("h1", 0.0), ("h2", 0.22)):
+                pts.append({"pool": pool, "team": "custom", "cls": cls, "flag": flag, "quantity": qn,
+                            "value": r[qn], "y": yy + dy})
+            forest(ax, yy - 0.22, r["full"], r["full_lo"], r["full_hi"], "black", "D", size=9)
+            forest(ax, yy, r["h1"], r["h1_lo"], r["h1_hi"], col, "o", filled=True)
+            forest(ax, yy + 0.22, r["h2"], r["h2_lo"], r["h2_hi"], col, "o", filled=False)
+            pc = [r["h1_pcal"]] if r["is_study"] else [r["h1_pcal"], r["h2_pcal"]]
             for k, p in enumerate(pc):
                 if np.isfinite(p) and p < ALPHA:
-                    ax.text(1.0, (yy + (0 if k == 0 else 0.22)) / len(CLS), "", transform=ax.transAxes)
-                    xx = r.h1 if k == 0 else r.h2
-                    ax.scatter(xx, yy + (0 if k == 0 else 0.22), s=55, facecolor="none", edgecolor="black",
-                               linewidth=0.7, zorder=6)
+                    ax.scatter(r["h1"] if k == 0 else r["h2"], yy + (0 if k == 0 else 0.22), s=55,
+                               facecolor="none", edgecolor="black", linewidth=0.7, zorder=6)
         ax.axvline(0, color="#999999", linewidth=0.6, zorder=0)
         r0 = g.iloc[0]
         title = flag_label(flag).replace("Study left out: ", "")
@@ -462,6 +499,7 @@ def fig_halves(v, pool, ident, ncol):
     for k in range(0, n, ncol):
         axes[k].set_yticks(range(len(CLS)), [CLS_SHORT[c] for c in CLS])
     fig.supxlabel("AD − control, log2 change in centred log-ratio", fontsize=7, y=0.0)
+    record(ident, axes[0], pts)
     handles = [Line2D([], [], marker="D", color="black", markersize=3.5, label="full data"),
                Line2D([], [], marker="o", color="#555555", markersize=4, label="half 1 (●)"),
                Line2D([], [], marker="o", color="#555555", markerfacecolor="white", markersize=4,
@@ -542,13 +580,16 @@ def fig_sort(V):
     sc = read_tsv(P["sort_contrast"])
     fig, axes = plt.subplots(1, 2, figsize=(S.TEXT_WIDTH_IN, 3.0), sharey=True, gridspec_kw={"wspace": 0.08})
     off = {"custom": -0.22, "fable5.1": 0.0, "ClawBio": 0.22}
+    pts = []
     for ax, pool in zip(axes, POOLS):
         g = sc[sc["pool"] == pool]
         for t in TEAMS:
-            x = g[g["team"] == t].set_index("cls").loc[CLS]
-            for yy, r in zip(np.arange(len(CLS)) + off[t], x.itertuples()):
-                forest(ax, yy, r.shift, r.shift_lo, r.shift_hi, S.TEAM_COLOURS[t], S.TEAM_MARKERS[t],
-                       filled=bool(r.ci_excludes_0))
+            x = by_class(g[g["team"] == t])
+            for yy, (cls, r) in zip(np.arange(len(CLS)) + off[t], x.iterrows()):
+                forest(ax, yy, r["shift"], r["shift_lo"], r["shift_hi"], S.TEAM_COLOURS[t], S.TEAM_MARKERS[t],
+                       filled=bool(r["ci_excludes_0"]))
+                pts.append({"pool": pool, "team": t, "cls": cls, "flag": "sort", "quantity": "shift",
+                            "value": r["shift"], "y": yy})
         ax.axvline(0, color="#999999", linewidth=0.6, zorder=0)
         n = g.iloc[0]
         ax.set_title(f"{S.POOL_LABELS[pool]}\nunits {int(n['n_units_sorted_excluded'])} without → "
@@ -558,6 +599,7 @@ def fig_sort(V):
                   y=0.02)
     axes[0].set_yticks(range(len(CLS)), [CLS_SHORT[c] for c in CLS])
     axes[0].set_ylim(len(CLS) - 0.5, -0.5)
+    record("comp-sort", axes[0], pts)
     handles = [Line2D([], [], marker=S.TEAM_MARKERS[t], color=S.TEAM_COLOURS[t], markersize=4, label=f"{t} labels")
                for t in TEAMS]
     handles += [Line2D([], [], marker="o", color="#444444", linestyle="", markersize=4,
@@ -721,6 +763,7 @@ def main():
     values_misc(v, sc, ls, V)
     b1_version(V)
     write_verdicts(v)
+    write_plotdata()
     frag("s5_body", "")
     V.write()
 

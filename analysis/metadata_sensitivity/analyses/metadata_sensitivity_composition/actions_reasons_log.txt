@@ -117,3 +117,48 @@ Labels used here are the teams' labels, made by pipelines that could see the met
   - Flags, halves, interaction (OLS ~ study + level + condition + condition:level; donor random intercept with nlme
     if a donor contributed to both levels), calibration (R = 1000, matched on donors per study x condition), donor
     bootstrap (B = 1000) and verdict rules: as for the broad classes, with q = p for the single response.
+[13:40Z] ASTRO jobs: 63973536 (09_astro_counts.py, 12 s), 63973537 (03_build_units.py --set astro, 8 s), 63973538
+  (05_calibrate.py --set astro, 41 s), 63973539 (10_astro_models.R, 6 s), all COMPLETED. Steps 3 and 5 gained a
+  "--set astro" option (same code path, astrocyte classes, MIN_CELLS 20, outputs prefixed astro_). Labels coincide
+  with B1's clusters exactly (tables/astro_label_by_cluster.tsv). fable5.1's 702 "stress/IEG" GFAP-high nuclei occur
+  in no AD or control donor, so the secondary definition gives identical results.
+[13:42Z] Job 63973561 (11_astro_assemble.py) COMPLETED: tables/astro_verdicts.tsv, astro_full.md, astro_flags.md.
+  RESULT (sorted excluded, study as covariate): GFAP-high share higher in AD with both teams' clusters:
+  custom +29.3 pp [+10.3, +48.3], p=0.003 (log-ratio +3.01 log2, p=0.005; quasi-binomial +1.67, p=0.048);
+  fable5.1 +15.0 pp [+5.1, +25.0], p=0.004 (log-ratio +1.04, p=0.005; quasi-binomial +0.65, p=0.017).
+  With GSE327289 (B1's setting) the shares reproduce B1's +23 and +13 pp. Flags: sex and three study leave-outs
+  "does not matter detectably"; chemistry, region, sort not separable; apoe4, age, pmi, GSE243292, GSE287652 not
+  assessable. Read after the independent review (13:33Z) had arrived; the review's corrections are applied after.
+
+==== REVIEW CORRECTIONS (review: analyses/review/B3_composition_review.md, 13:33Z; read 13:44Z) ====
+[13:50Z] Plan, in the review's order of importance; every rule below fixed BEFORE any corrected result was computed.
+  (1a, 5) LOG-RATIO BASIS. A class enters the CLR basis of an analysis set only if it is non-zero in >= 80% of the
+   set's units in EVERY study, with EVERY labelling of the pool. Chosen after reading the zero fractions per class x
+   study x labelling (structure, not outcomes): in the unsorted data the six major classes pass (lowest 0.83, fable5.1
+   glutamatergic in GSE138852); endothelial, mural/fibroblast, T cell and ependymal fail (zero in 10-100% of units of
+   some study). So the primary basis is glutamatergic, GABAergic, astrocyte, oligodendrocyte, OPC, microglia. The four
+   other classes are reported descriptively only (median donor share by condition, share of zero units). With GSE327289
+   included the rule leaves astrocyte and microglia only: GSE327289 is reported as log2(microglia/astrocyte) and
+   descriptively, never for classes it cannot contain. Implemented as "--set core" in steps 3 and 5 (six classes,
+   >= 200 nuclei of the six per unit) and in the new steps 12-14.
+  (1b, 1c, 1d) SORT. The pooled "sorted" level of ALL (NeuN+ together with GSE327289) is dropped. NeuN+ sorting is
+   tested paired within donor x region (and donor x region x chemistry) in GSE263468: per pair NeuN+ minus All-nuclei,
+   averaged per donor, AD vs control; primary quantity log2(glutamatergic/GABAergic), secondary the core basis. The ALL
+   sorted-material shift is decomposed step by step. Calibration is deleted for library-level flags (chemistry,
+   region, sort): random whole-donor subsets are not comparable with part-donor halves.
+  (2) INTERACTION within study: ~ study + study:condition + study:level + condition:level, on studies holding all four
+   level x condition cells; separable only if those studies give >= 3 AD and >= 3 control units at each level; donor
+   block (duplicateCorrelation) where a donor contributes to both levels. Age and PMI also as continuous terms centred
+   within study (age per 10 years; log2 PMI, per doubling): ~ study + study:condition + study:x + condition:x.
+  (3) VERDICT RULE revised after the review (disclosed; the original rule's verdicts stay in superseded/):
+   "matters" = within-study interaction BH q < 0.05 within the flag AND pool-wide BH q < 0.05 (all flag x class tests
+   of that pool and labelling); "candidate" = within-flag q < 0.05 only; otherwise "no detectable modification", with
+   the minimum detectable interaction (80% power) beside it. Calibration is reported for donor-level flags and study
+   leave-outs only, as description, not in the verdict.
+  (4) POWER: every interaction with its 95% t interval; minimum detectable interaction at alpha 0.05 and at 0.05/6.
+  (6) GSE263468 library groups: sensitivity fit with donor x region x chemistry units, region and chemistry terms,
+   donor block, for GSE263468 alone and inside the ALL pool.
+  (7) INTERVALS: limma moderated-t intervals replace the within-stratum bootstrap; labelling differences fitted as
+   limma on per-unit CLR differences (shared donors, core basis); meta-analysis with Hartung-Knapp-Sidik-Jonkman.
+  (8) Sign convention stated per row (level 2 minus level 1, named); fact fixes (GSE303823 is recorded as prefrontal).
+  Also: steps 3-7 rerun with B1's 13:18Z flags (GSE138852 sex). Superseded tables/figures move to superseded/.

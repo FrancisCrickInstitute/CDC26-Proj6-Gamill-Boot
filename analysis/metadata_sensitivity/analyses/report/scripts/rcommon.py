@@ -73,6 +73,13 @@ def analysis_dir(folder: str) -> Path:
 ANALYSES_META = json.loads((SCRIPTS / "analyses.json").read_text())
 
 
+def tables_of(key: str) -> Path:
+    """The tables folder of an analysis, at the version this report reads (analyses.json, key 'tables')."""
+    m = ANALYSES_META[key]
+    return analysis_dir(m["folder"]) / (m.get("tables") or "tables") if not test_mode() else \
+        analysis_dir(m["folder"]) / "tables"
+
+
 def included(key: str) -> bool:
     """Whether an analysis has been brought into the report (set by hand in analyses.json when it finishes)."""
     if test_mode():
@@ -103,6 +110,7 @@ NUMBERING: list[tuple[str, str, str, str]] = [
     ("fig", "structure-mixing", "3", "Neighbourhood mixing per covariate and team"),
     ("fig", "structure-dominance", "3", "Cluster-by-covariate composition, clusters one value defines marked"),
     ("tab", "structure-defined", "3", "Clusters defined by one metadata value, with donors and studies behind them"),
+    ("tab", "structure-teams", "3", "Agreement between the teams' clusterings and broad classes"),
     ("fig", "structure-umap", "3", "UMAPs of the three teams coloured by the leading covariates (display only)"),
     ("tab", "clustering-headline", "4", "Flag by half: each stability measure, its percentile among matched "
                                         "random subsets, verdict"),
@@ -111,9 +119,9 @@ NUMBERING: list[tuple[str, str, str, str]] = [
     ("fig", "clustering-recovery", "4", "Recovery of each full-data cluster in each half"),
     ("tab", "clustering-ceiling", "4", "Seed-to-seed variation of the full-data clustering"),
     ("fig", "clustering-umap", "4", "Full-data and half UMAPs coloured by the full-data clusters (display only)"),
+    ("fig", "comp-full", "5", "Composition: the full-data AD-against-control effects, by team's labels"),
     ("fig", "comp-verdicts", "5", "Composition: verdict for each flag and cell class, both pools"),
     ("tab", "comp-headline", "5", "Composition: flag by pool summary"),
-    ("fig", "comp-full", "5", "Composition: the full-data AD-against-control effects, by team's labels"),
     ("fig", "comp-halves-exc", "5", "Composition: each half against the full data, excGSE263468"),
     ("fig", "comp-halves-all", "5", "Composition: each half against the full data, ALL"),
     ("fig", "comp-calibration", "5", "Composition: departure of each half from the full data against matched "
@@ -131,14 +139,14 @@ NUMBERING: list[tuple[str, str, str, str]] = [
     ("fig", "de-verdicts", "6", "Differential expression: verdict for each flag and cell type"),
     ("fig", "claims-grid", "7", "Claims: verdict of each claim in each flag half, with the share of matched "
                                 "random subsets that reproduce it"),
-    ("tab", "claims-headline", "7", "Claims: claim by flag half, verdict, random-subset share, interaction"),
-    ("fig", "claims-summary", "7", "Claims: per study and flag, how many claims hold in every half"),
     ("tab", "claims-summary", "7", "Claims: summary per study and per flag"),
+    ("fig", "claims-summary", "7", "Claims: per study and flag, how many claims hold in every half"),
     ("tab", "claims-untestable", "7", "Claims: the untestable claims and why"),
+    ("tab", "claims-headline", "7", "Claims: claim by flag half, verdict, random-subset share, interaction"),
     ("fig", "synthesis-matrix", "8", "Flag by finding, both pools, every analysis"),
     ("tab", "synthesis-robust", "8", "Findings robust to every flag tested"),
-    ("tab", "sources", "A", "Every table behind every figure and table, with its paths and checksum"),
     ("tab", "software", "A", "Software versions"),
+    ("tab", "sources", "A", "Every table behind every figure and table, with its paths and checksum"),
     ("tab", "comp-full-table", "A", "Composition: every flag and class, effects, calibration, interaction, verdict"),
 ]
 
@@ -300,8 +308,9 @@ def pending_block(key: str) -> str:
     """Placeholder for a section whose analysis has not finished: who fills it, and the reserved numbers."""
     m = ANALYSES_META[key]
     lines = [f"::: {{.pending}}",
-             f"**Awaiting {key}** (`analyses/{m['folder']}/`): {m['question']} "
-             f"This section is filled when {key} hands back its `report.md`, `methods.md` and tables.",
+             f"**Running: {key}** (`analyses/{m['folder']}/`). {m['question']} "
+             f"This section is filled when {key} hands back its report, methods and tables; nothing from its "
+             f"partial outputs is used here.",
              "", "Planned figures and tables (numbers reserved):", ""]
     for number, _, desc in planned(m["section"]):
         lines.append(f"- {number}: {desc}.")

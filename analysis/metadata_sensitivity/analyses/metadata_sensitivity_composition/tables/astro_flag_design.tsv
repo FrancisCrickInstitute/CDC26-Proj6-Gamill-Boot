@@ -1,0 +1,37 @@
+source	pool	variant	flag	halves	assessable	separable	studies_with_both_levels	within_study_units
+cus_exc	exc	primary	age	lt_median: 12 AD / 4 control	False	False		lt_median AD: 0;lt_median Control: 0
+cus_exc	exc	primary	apoe4	e4_carrier: 6 AD / 0 control;no_e4: 2 AD / 2 control	False	False	GSE243292	e4_carrier AD: 6;e4_carrier Control: 0;no_e4 AD: 2;no_e4 Control: 2
+cus_exc	exc	primary	chemistry	10x_v3: 16 AD / 18 control;other: 11 AD / 5 control	True	False		10x_v3 AD: 0;10x_v3 Control: 0;other AD: 0;other Control: 0
+cus_exc	exc	primary	pmi	ge_median: 7 AD / 1 control;lt_median: 5 AD / 3 control	False	False	GSE284141	ge_median AD: 7;ge_median Control: 1;lt_median AD: 5;lt_median Control: 3
+cus_exc	exc	primary	region	frontal: 24 AD / 10 control;other: 3 AD / 13 control	True	False		frontal AD: 0;frontal Control: 0;other AD: 0;other Control: 0
+cus_exc	exc	primary	sex	female: 11 AD / 8 control;male: 16 AD / 15 control	True	True	GSE138852,GSE284141,GSE303823	female AD: 11;female Control: 4;male AD: 8;male Control: 7
+cus_exc	exc	primary	study:GSE138852	only: 3 AD / 3 control;without: 24 AD / 20 control	True	True	n/a (the flag is the study)	
+cus_exc	exc	primary	study:GSE243292	only: 8 AD / 2 control;without: 19 AD / 21 control	False	True	n/a (the flag is the study)	
+cus_exc	exc	primary	study:GSE284141	only: 12 AD / 4 control;without: 15 AD / 19 control	True	True	n/a (the flag is the study)	
+cus_exc	exc	primary	study:GSE287652	only: 0 AD / 10 control;without: 27 AD / 13 control	False	True	n/a (the flag is the study)	
+cus_exc	exc	primary	study:GSE303823	only: 4 AD / 4 control;without: 23 AD / 19 control	True	True	n/a (the flag is the study)	
+cus_exc	exc	with_sorted	sort	sorted: 3 AD / 3 control;unsorted: 27 AD / 23 control	True	False		sorted AD: 0;sorted Control: 0;unsorted AD: 0;unsorted Control: 0
+fab_exc	exc	primary	age	lt_median: 12 AD / 4 control	False	False		lt_median AD: 0;lt_median Control: 0
+fab_exc	exc	primary	apoe4	e4_carrier: 6 AD / 0 control;no_e4: 2 AD / 2 control	False	False	GSE243292	e4_carrier AD: 6;e4_carrier Control: 0;no_e4 AD: 2;no_e4 Control: 2
+fab_exc	exc	primary	chemistry	10x_v3: 16 AD / 18 control;other: 11 AD / 5 control	True	False		10x_v3 AD: 0;10x_v3 Control: 0;other AD: 0;other Control: 0
+fab_exc	exc	primary	pmi	ge_median: 7 AD / 1 control;lt_median: 5 AD / 3 control	False	False	GSE284141	ge_median AD: 7;ge_median Control: 1;lt_median AD: 5;lt_median Control: 3
+fab_exc	exc	primary	region	frontal: 24 AD / 10 control;other: 3 AD / 13 control	True	False		frontal AD: 0;frontal Control: 0;other AD: 0;other Control: 0
+fab_exc	exc	primary	sex	female: 11 AD / 8 control;male: 16 AD / 15 control	True	True	GSE138852,GSE284141,GSE303823	female AD: 11;female Control: 4;male AD: 8;male Control: 7
+fab_exc	exc	primary	study:GSE138852	only: 3 AD / 3 control;without: 24 AD / 20 control	True	True	n/a (the flag is the study)	
+fab_exc	exc	primary	study:GSE243292	only: 8 AD / 2 control;without: 19 AD / 21 control	False	True	n/a (the flag is the study)	
+fab_exc	exc	primary	study:GSE284141	only: 12 AD / 4 control;without: 15 AD / 19 control	True	True	n/a (the flag is the study)	
+fab_exc	exc	primary	study:GSE287652	only: 0 AD / 10 control;without: 27 AD / 13 control	False	True	n/a (the flag is the study)	
+fab_exc	exc	primary	study:GSE303823	only: 4 AD / 4 control;without: 23 AD / 19 control	True	True	n/a (the flag is the study)	
+fab_exc	exc	with_sorted	sort	sorted: 8 AD / 6 control;unsorted: 27 AD / 23 control	True	False		sorted AD: 0;sorted Control: 0;unsorted AD: 0;unsorted Control: 0
+fab_exc_ieg	exc	primary	age	lt_median: 12 AD / 4 control	False	False		lt_median AD: 0;lt_median Control: 0
+fab_exc_ieg	exc	primary	apoe4	e4_carrier: 6 AD / 0 control;no_e4: 2 AD / 2 control	False	False	GSE243292	e4_carrier AD: 6;e4_carrier Control: 0;no_e4 AD: 2;no_e4 Control: 2
+fab_exc_ieg	exc	primary	chemistry	10x_v3: 16 AD / 18 control;other: 11 AD / 5 control	True	False		10x_v3 AD: 0;10x_v3 Control: 0;other AD: 0;other Control: 0
+fab_exc_ieg	exc	primary	pmi	ge_median: 7 AD / 1 control;lt_median: 5 AD / 3 control	False	False	GSE284141	ge_median AD: 7;ge_median Control: 1;lt_median AD: 5;lt_median Control: 3
+fab_exc_ieg	exc	primary	region	frontal: 24 AD / 10 control;other: 3 AD / 13 control	True	False		frontal AD: 0;frontal Control: 0;other AD: 0;other Control: 0
+fab_exc_ieg	exc	primary	sex	female: 11 AD / 8 control;male: 16 AD / 15 control	True	True	GSE138852,GSE284141,GSE303823	female AD: 11;female Control: 4;male AD: 8;male Control: 7
+fab_exc_ieg	exc	primary	study:GSE138852	only: 3 AD / 3 control;without: 24 AD / 20 control	True	True	n/a (the flag is the study)	
+fab_exc_ieg	exc	primary	study:GSE243292	only: 8 AD / 2 control;without: 19 AD / 21 control	False	True	n/a (the flag is the study)	
+fab_exc_ieg	exc	primary	study:GSE284141	only: 12 AD / 4 control;without: 15 AD / 19 control	True	True	n/a (the flag is the study)	
+fab_exc_ieg	exc	primary	study:GSE287652	only: 0 AD / 10 control;without: 27 AD / 13 control	False	True	n/a (the flag is the study)	
+fab_exc_ieg	exc	primary	study:GSE303823	only: 4 AD / 4 control;without: 23 AD / 19 control	True	True	n/a (the flag is the study)	
+fab_exc_ieg	exc	with_sorted	sort	sorted: 8 AD / 6 control;unsorted: 27 AD / 23 control	True	False		sorted AD: 0;sorted Control: 0;unsorted AD: 0;unsorted Control: 0

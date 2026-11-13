@@ -1,0 +1,55 @@
+source	step	n_ad	n_ctrl	cls	effect_log2
+cla_all	1 primary (sorted excluded)	44	35	glut	-0.29732596548490065
+cla_all	1 primary (sorted excluded)	44	35	gaba	-0.5839921215569966
+cla_all	1 primary (sorted excluded)	44	35	astro	0.19449832968867764
+cla_all	1 primary (sorted excluded)	44	35	oligo	0.38645429772089207
+cla_all	1 primary (sorted excluded)	44	35	opc	-0.1967457513108675
+cla_all	1 primary (sorted excluded)	44	35	micro	0.4971112109431927
+cla_all	2 + NeuN+ libraries summed into the same donors	44	35	glut	-0.30387207001717714
+cla_all	2 + NeuN+ libraries summed into the same donors	44	35	gaba	-0.6083071370653358
+cla_all	2 + NeuN+ libraries summed into the same donors	44	35	astro	0.1737530177111151
+cla_all	2 + NeuN+ libraries summed into the same donors	44	35	oligo	0.3994600937151961
+cla_all	2 + NeuN+ libraries summed into the same donors	44	35	opc	-0.17653771964212872
+cla_all	2 + NeuN+ libraries summed into the same donors	44	35	micro	0.5155038152983327
+cla_all	3 + 6 donors with NeuN+ libraries only (1 AD)	45	40	glut	-0.6685776188481748
+cla_all	3 + 6 donors with NeuN+ libraries only (1 AD)	45	40	gaba	-0.8780864720171437
+cla_all	3 + 6 donors with NeuN+ libraries only (1 AD)	45	40	astro	0.29868193063083154
+cla_all	3 + 6 donors with NeuN+ libraries only (1 AD)	45	40	oligo	0.6436293704201951
+cla_all	3 + 6 donors with NeuN+ libraries only (1 AD)	45	40	opc	-0.02089776543361883
+cla_all	3 + 6 donors with NeuN+ libraries only (1 AD)	45	40	micro	0.6252505552479104
+cus_all	1 primary (sorted excluded)	44	35	glut	-0.28518992811880495
+cus_all	1 primary (sorted excluded)	44	35	gaba	-0.6191293738487313
+cus_all	1 primary (sorted excluded)	44	35	astro	0.1362888003068516
+cus_all	1 primary (sorted excluded)	44	35	oligo	0.36922861194559503
+cus_all	1 primary (sorted excluded)	44	35	opc	-0.2041363450942085
+cus_all	1 primary (sorted excluded)	44	35	micro	0.6029382348092984
+cus_all	2 + NeuN+ libraries summed into the same donors	44	35	glut	-0.29103238908316836
+cus_all	2 + NeuN+ libraries summed into the same donors	44	35	gaba	-0.6458288236870976
+cus_all	2 + NeuN+ libraries summed into the same donors	44	35	astro	0.11582367092020716
+cus_all	2 + NeuN+ libraries summed into the same donors	44	35	oligo	0.38608103715586234
+cus_all	2 + NeuN+ libraries summed into the same donors	44	35	opc	-0.1847124346841316
+cus_all	2 + NeuN+ libraries summed into the same donors	44	35	micro	0.6196689393783297
+cus_all	3 + 5 donors with NeuN+ libraries only (1 AD)	45	39	glut	-0.6007780501052565
+cus_all	3 + 5 donors with NeuN+ libraries only (1 AD)	45	39	gaba	-0.8866030786489809
+cus_all	3 + 5 donors with NeuN+ libraries only (1 AD)	45	39	astro	0.1924899750372333
+cus_all	3 + 5 donors with NeuN+ libraries only (1 AD)	45	39	oligo	0.5774755981952219
+cus_all	3 + 5 donors with NeuN+ libraries only (1 AD)	45	39	opc	-0.033778382956553894
+cus_all	3 + 5 donors with NeuN+ libraries only (1 AD)	45	39	micro	0.7511939384783329
+fab_all	1 primary (sorted excluded)	44	35	glut	-0.24298901190218183
+fab_all	1 primary (sorted excluded)	44	35	gaba	-0.6144826667926921
+fab_all	1 primary (sorted excluded)	44	35	astro	0.17818726546800773
+fab_all	1 primary (sorted excluded)	44	35	oligo	0.3810322639723295
+fab_all	1 primary (sorted excluded)	44	35	opc	-0.22735558078565432
+fab_all	1 primary (sorted excluded)	44	35	micro	0.5256077300401907
+fab_all	2 + NeuN+ libraries summed into the same donors	44	35	glut	-0.2413563099179089
+fab_all	2 + NeuN+ libraries summed into the same donors	44	35	gaba	-0.6275772086397673
+fab_all	2 + NeuN+ libraries summed into the same donors	44	35	astro	0.15423720295726717
+fab_all	2 + NeuN+ libraries summed into the same donors	44	35	oligo	0.388325575225532
+fab_all	2 + NeuN+ libraries summed into the same donors	44	35	opc	-0.21168609774642294
+fab_all	2 + NeuN+ libraries summed into the same donors	44	35	micro	0.5380568381213
+fab_all	3 + 6 donors with NeuN+ libraries only (1 AD)	45	40	glut	-0.617535659694382
+fab_all	3 + 6 donors with NeuN+ libraries only (1 AD)	45	40	gaba	-0.896300343175866
+fab_all	3 + 6 donors with NeuN+ libraries only (1 AD)	45	40	astro	0.2814008031925085
+fab_all	3 + 6 donors with NeuN+ libraries only (1 AD)	45	40	oligo	0.6283326797062441
+fab_all	3 + 6 donors with NeuN+ libraries only (1 AD)	45	40	opc	-0.03663254502307363
+fab_all	3 + 6 donors with NeuN+ libraries only (1 AD)	45	40	micro	0.6407350649945668

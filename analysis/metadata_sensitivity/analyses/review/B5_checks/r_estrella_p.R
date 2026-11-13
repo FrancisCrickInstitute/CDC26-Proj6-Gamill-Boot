@@ -1,0 +1,5 @@
+source_lines <- readLines("r_b5_checks.R"); eval(parse(text = source_lines[1:(grep("== 1. reproduce", source_lines)[1] - 1)]))
+u <- "estrella_CapEC_AD_vs_Control"; g <- unique(claims$gene[claims$unit == u])
+s0 <- condition_set(u); s1 <- condition_set(u, keep_sample = function(x) !grepl("MG$", x))
+r0 <- edger(s0$m, model.matrix(~ s0$cond), 2, s0$cond, g); r1 <- edger(s1$m, model.matrix(~ s1$cond), 2, s1$cond, g)
+print(data.frame(gene = g, summed_P = signif(r0$PValue, 2), H_only_logFC = round(r1$logFC, 2), H_only_P = signif(r1$PValue, 2)), row.names = FALSE)

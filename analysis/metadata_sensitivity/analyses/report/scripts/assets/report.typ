@@ -50,6 +50,7 @@ $endif$
   #text(8.5pt, fill: luma(90))[$date$]
 ]
 
-#outline(title: [Contents], depth: 2, indent: auto)
+#block(above: 0.8em, below: 0.6em, text(12pt, weight: "bold", fill: accent)[Contents])
+#outline(title: none, depth: 2, indent: auto)
 
 $body$

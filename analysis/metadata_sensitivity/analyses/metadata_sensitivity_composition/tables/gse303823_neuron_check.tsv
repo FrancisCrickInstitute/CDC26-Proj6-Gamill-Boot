@@ -1,0 +1,41 @@
+source	lib	n	n_hit	donor_id	condition	label
+cus_exc	ADD_4	10277	0	GSE303823_ADD_4	AD	MSN-like
+cus_exc	ADD_5	5673	0	GSE303823_ADD_5	AD	MSN-like
+cus_exc	ADD_6	9371	0	GSE303823_ADD_6	AD	MSN-like
+cus_exc	ADD_7	6947	0	GSE303823_ADD_7	AD	MSN-like
+cus_exc	CTRL_4	7497	0	GSE303823_CTRL_4	Control	MSN-like
+cus_exc	CTRL_5	2848	0	GSE303823_CTRL_5	Control	MSN-like
+cus_exc	CTRL_6	9162	0	GSE303823_CTRL_6	Control	MSN-like
+cus_exc	CTRL_7	1078	0	GSE303823_CTRL_7	Control	MSN-like
+cus_exc	DLB_2	6645	2122	GSE303823_DLB_2	Non-AD dementia	MSN-like
+cus_exc	DLB_4	243	0	GSE303823_DLB_4	Non-AD dementia	MSN-like
+cus_exc	DLB_5	823	289	GSE303823_DLB_5	Non-AD dementia	MSN-like
+cus_exc	DLB_6	4762	67	GSE303823_DLB_6	Non-AD dementia	MSN-like
+cus_exc	DLB_7	4865	2651	GSE303823_DLB_7	Non-AD dementia	MSN-like
+cus_exc	DLB_8	3700	1534	GSE303823_DLB_8	Non-AD dementia	MSN-like
+cus_exc	PDD_1	368	28	GSE303823_PDD_1	Non-AD dementia	MSN-like
+cus_exc	PDD_2	285	35	GSE303823_PDD_2	Non-AD dementia	MSN-like
+cus_exc	PDD_4	317	27	GSE303823_PDD_4	Non-AD dementia	MSN-like
+cus_exc	PDD_5	2993	1031	GSE303823_PDD_5	Non-AD dementia	MSN-like
+cus_exc	PDD_7	2020	1015	GSE303823_PDD_7	Non-AD dementia	MSN-like
+cus_exc	PDD_9	3954	1	GSE303823_PDD_9	Non-AD dementia	MSN-like
+fab_exc	ADD_4	10628	13	GSE303823_ADD_4	AD	Neuron (unresolved)
+fab_exc	ADD_5	5777	5	GSE303823_ADD_5	AD	Neuron (unresolved)
+fab_exc	ADD_6	9293	3	GSE303823_ADD_6	AD	Neuron (unresolved)
+fab_exc	ADD_7	7043	1	GSE303823_ADD_7	AD	Neuron (unresolved)
+fab_exc	CTRL_4	7707	3	GSE303823_CTRL_4	Control	Neuron (unresolved)
+fab_exc	CTRL_5	3543	0	GSE303823_CTRL_5	Control	Neuron (unresolved)
+fab_exc	CTRL_6	9345	8	GSE303823_CTRL_6	Control	Neuron (unresolved)
+fab_exc	CTRL_7	1107	0	GSE303823_CTRL_7	Control	Neuron (unresolved)
+fab_exc	DLB_2	6548	2239	GSE303823_DLB_2	Non-AD dementia	Neuron (unresolved)
+fab_exc	DLB_4	249	1	GSE303823_DLB_4	Non-AD dementia	Neuron (unresolved)
+fab_exc	DLB_5	811	311	GSE303823_DLB_5	Non-AD dementia	Neuron (unresolved)
+fab_exc	DLB_6	4762	1184	GSE303823_DLB_6	Non-AD dementia	Neuron (unresolved)
+fab_exc	DLB_7	4509	2986	GSE303823_DLB_7	Non-AD dementia	Neuron (unresolved)
+fab_exc	DLB_8	3733	1553	GSE303823_DLB_8	Non-AD dementia	Neuron (unresolved)
+fab_exc	PDD_1	383	31	GSE303823_PDD_1	Non-AD dementia	Neuron (unresolved)
+fab_exc	PDD_2	300	57	GSE303823_PDD_2	Non-AD dementia	Neuron (unresolved)
+fab_exc	PDD_4	315	29	GSE303823_PDD_4	Non-AD dementia	Neuron (unresolved)
+fab_exc	PDD_5	3050	1053	GSE303823_PDD_5	Non-AD dementia	Neuron (unresolved)
+fab_exc	PDD_7	2022	1090	GSE303823_PDD_7	Non-AD dementia	Neuron (unresolved)
+fab_exc	PDD_9	3678	2	GSE303823_PDD_9	Non-AD dementia	Neuron (unresolved)

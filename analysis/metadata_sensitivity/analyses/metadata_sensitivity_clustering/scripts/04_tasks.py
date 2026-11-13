@@ -68,6 +68,7 @@ def run_task(t):
                        umap_arms=("H",) if t["kind"] == "half" else (), threads=G["threads"])
     info = res["info"]
     hvg = info.pop("hvg_genes")
+    info.pop("n_cells", None)
     rec = {k: t[k] for k in ("task_id", "kind", "half_id", "rep", "seed", "unit", "n_target")}
     rec.update(n_units=len(t["units"]), n_cells_available=int(n_avail), n_cells=int(len(rows)),
                n_donors=int(obs["donor"].nunique()), n_studies=int(obs["study"].nunique()),
@@ -101,12 +102,15 @@ def main():
     ap.add_argument("--budget-min", type=float, default=215)
     ap.add_argument("--kinds", default="half,match,size,cellsub")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--max-rep", type=int, default=0, help="run matched/size replicates 1..max_rep only")
     a = ap.parse_args()
     from b4lib import OUT, log
     W = f"{OUT}/work/{a.tag}"
     os.makedirs(f"{W}/results", exist_ok=True)
     tasks = json.load(open(f"{W}/design/tasks.json"))
     kinds = set(a.kinds.split(","))
+    if a.max_rep:
+        tasks = [t for t in tasks if t["kind"] not in ("match", "size") or t["rep"] <= a.max_rep]
     tasks = [t for i, t in enumerate(tasks) if i % a.nchunks == a.chunk and t["kind"] in kinds]
     tasks = [t for t in tasks if not os.path.exists(f"{W}/results/{t['task_id']}.json")]
     if a.limit:

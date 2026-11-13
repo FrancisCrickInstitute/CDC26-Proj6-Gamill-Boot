@@ -1,0 +1,30 @@
+[
+ {
+  "local": "analyses/report/scripts/test_data/s6/tables/verdicts_exc.tsv",
+  "sha256": "c78a90acaac0",
+  "modified_utc": "2026-11-13 13:48",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/scripts/test_data/s6/tables/verdicts_exc.tsv",
+  "nemo": ""
+ },
+ {
+  "local": "analyses/report/scripts/test_data/s6/tables/subsets_exc.tsv",
+  "sha256": "b2472b4f26e6",
+  "modified_utc": "2026-11-13 13:48",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/scripts/test_data/s6/tables/subsets_exc.tsv",
+  "nemo": ""
+ },
+ {
+  "local": "analyses/report/scripts/test_data/s6/tables/verdicts_all.tsv",
+  "sha256": "0e2d5649a2a0",
+  "modified_utc": "2026-11-13 13:48",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/scripts/test_data/s6/tables/verdicts_all.tsv",
+  "nemo": ""
+ },
+ {
+  "local": "analyses/report/scripts/test_data/s6/tables/subsets_all.tsv",
+  "sha256": "555adef8e33c",
+  "modified_utc": "2026-11-13 13:48",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/scripts/test_data/s6/tables/subsets_all.tsv",
+  "nemo": ""
+ }
+]

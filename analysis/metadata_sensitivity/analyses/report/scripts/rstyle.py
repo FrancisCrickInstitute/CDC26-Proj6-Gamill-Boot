@@ -172,7 +172,7 @@ def save(fig, path_stem: Path) -> dict:
                  ha="center", va="center", transform=fig.transFigure, zorder=1000)
     png = path_stem.with_suffix(".png")
     svg = path_stem.with_suffix(".svg")
-    fig.savefig(png, dpi=220)
+    fig.savefig(png, dpi=160)
     fig.savefig(svg)
     plt.close(fig)
     return {"png": png, "svg": svg}

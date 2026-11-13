@@ -1,0 +1,241 @@
+source	pool	variant	group	condition	cls	n_units	median_share_pct	share_units_zero	median_classed_nuclei
+cla_all	all	with_sorted	GSE327289	AD	glut	16	0.0	1.0	535.0
+cla_all	all	with_sorted	GSE327289	Control	glut	7	0.0	1.0	1172.0
+cla_all	all	with_sorted	unsorted studies	AD	glut	45	31.619954550373336	0.0	6795.0
+cla_all	all	with_sorted	unsorted studies	Control	glut	40	40.67445004115273	0.0	3430.5
+cla_all	all	with_sorted	GSE327289	AD	gaba	16	0.25714302497709063	0.4375	535.0
+cla_all	all	with_sorted	GSE327289	Control	gaba	7	0.08532423208191127	0.14285714285714285	1172.0
+cla_all	all	with_sorted	unsorted studies	AD	gaba	45	10.844608446084461	0.0	6795.0
+cla_all	all	with_sorted	unsorted studies	Control	gaba	40	14.029499862945816	0.0	3430.5
+cla_all	all	with_sorted	GSE327289	AD	astro	16	4.295770819743422	0.0	535.0
+cla_all	all	with_sorted	GSE327289	Control	astro	7	3.3385093167701863	0.0	1172.0
+cla_all	all	with_sorted	unsorted studies	AD	astro	45	7.122884473877851	0.0	6795.0
+cla_all	all	with_sorted	unsorted studies	Control	astro	40	5.721340577214972	0.025	3430.5
+cla_all	all	with_sorted	GSE327289	AD	oligo	16	0.9125270258359214	0.1875	535.0
+cla_all	all	with_sorted	GSE327289	Control	oligo	7	0.3412969283276451	0.14285714285714285	1172.0
+cla_all	all	with_sorted	unsorted studies	AD	oligo	45	27.889939517846496	0.022222222222222223	6795.0
+cla_all	all	with_sorted	unsorted studies	Control	oligo	40	22.142217368169707	0.05	3430.5
+cla_all	all	with_sorted	GSE327289	AD	opc	16	0.0	1.0	535.0
+cla_all	all	with_sorted	GSE327289	Control	opc	7	0.0	1.0	1172.0
+cla_all	all	with_sorted	unsorted studies	AD	opc	45	2.935962774207844	0.022222222222222223	6795.0
+cla_all	all	with_sorted	unsorted studies	Control	opc	40	3.3697682320356663	0.05	3430.5
+cla_all	all	with_sorted	GSE327289	AD	micro	16	11.73875572313493	0.0	535.0
+cla_all	all	with_sorted	GSE327289	Control	micro	7	18.43003412969283	0.0	1172.0
+cla_all	all	with_sorted	unsorted studies	AD	micro	45	2.4594363791631086	0.022222222222222223	6795.0
+cla_all	all	with_sorted	unsorted studies	Control	micro	40	2.1951171918996137	0.075	3430.5
+cla_all	all	with_sorted	GSE327289	AD	endo	16	46.065419667325216	0.0	535.0
+cla_all	all	with_sorted	GSE327289	Control	endo	7	37.71331058020478	0.0	1172.0
+cla_all	all	with_sorted	unsorted studies	AD	endo	45	0.27627244713632987	0.24444444444444444	6795.0
+cla_all	all	with_sorted	unsorted studies	Control	endo	40	0.18368394044157563	0.25	3430.5
+cla_all	all	with_sorted	GSE327289	AD	vasc	16	20.852867121875725	0.0	535.0
+cla_all	all	with_sorted	GSE327289	Control	vasc	7	18.32460732984293	0.0	1172.0
+cla_all	all	with_sorted	unsorted studies	AD	vasc	45	0.31028368794326244	0.2	6795.0
+cla_all	all	with_sorted	unsorted studies	Control	vasc	40	0.3183395032049554	0.325	3430.5
+cla_all	all	with_sorted	GSE327289	AD	tcell	16	15.176848026057845	0.0	535.0
+cla_all	all	with_sorted	GSE327289	Control	tcell	7	14.659685863874344	0.0	1172.0
+cla_all	all	with_sorted	unsorted studies	AD	tcell	45	0.0	0.7555555555555555	6795.0
+cla_all	all	with_sorted	unsorted studies	Control	tcell	40	0.0	0.675	3430.5
+cla_all	all	with_sorted	GSE327289	AD	epend	16	0.0	1.0	535.0
+cla_all	all	with_sorted	GSE327289	Control	epend	7	0.0	1.0	1172.0
+cla_all	all	with_sorted	unsorted studies	AD	epend	45	0.0	1.0	6795.0
+cla_all	all	with_sorted	unsorted studies	Control	epend	40	0.0	1.0	3430.5
+cla_exc	exc	with_sorted	GSE327289	AD	glut	16	0.0	1.0	531.5
+cla_exc	exc	with_sorted	GSE327289	Control	glut	7	0.0	1.0	1167.0
+cla_exc	exc	with_sorted	unsorted studies	AD	glut	27	21.91639072847682	0.0	7303.0
+cla_exc	exc	with_sorted	unsorted studies	Control	glut	23	24.944696091857157	0.0	2976.0
+cla_exc	exc	with_sorted	GSE327289	AD	gaba	16	0.0	1.0	531.5
+cla_exc	exc	with_sorted	GSE327289	Control	gaba	7	0.0	1.0	1167.0
+cla_exc	exc	with_sorted	unsorted studies	AD	gaba	27	7.633503212940394	0.0	7303.0
+cla_exc	exc	with_sorted	unsorted studies	Control	gaba	23	11.201344161299357	0.0	2976.0
+cla_exc	exc	with_sorted	GSE327289	AD	astro	16	4.356754658385094	0.0	531.5
+cla_exc	exc	with_sorted	GSE327289	Control	astro	7	3.3620015637216576	0.0	1167.0
+cla_exc	exc	with_sorted	unsorted studies	AD	astro	27	12.070626003210274	0.0	7303.0
+cla_exc	exc	with_sorted	unsorted studies	Control	astro	23	11.428571428571429	0.0	2976.0
+cla_exc	exc	with_sorted	GSE327289	AD	oligo	16	0.0	1.0	531.5
+cla_exc	exc	with_sorted	GSE327289	Control	oligo	7	0.0	1.0	1167.0
+cla_exc	exc	with_sorted	unsorted studies	AD	oligo	27	40.70626003210273	0.0	7303.0
+cla_exc	exc	with_sorted	unsorted studies	Control	oligo	23	39.59412780656304	0.0	2976.0
+cla_exc	exc	with_sorted	GSE327289	AD	opc	16	0.0	1.0	531.5
+cla_exc	exc	with_sorted	GSE327289	Control	opc	7	0.0	1.0	1167.0
+cla_exc	exc	with_sorted	unsorted studies	AD	opc	27	5.0268880056114105	0.0	7303.0
+cla_exc	exc	with_sorted	unsorted studies	Control	opc	23	4.86441151803187	0.0	2976.0
+cla_exc	exc	with_sorted	GSE327289	AD	micro	16	11.93585992841974	0.0	531.5
+cla_exc	exc	with_sorted	GSE327289	Control	micro	7	18.50899742930591	0.0	1167.0
+cla_exc	exc	with_sorted	unsorted studies	AD	micro	27	5.189648089826099	0.0	7303.0
+cla_exc	exc	with_sorted	unsorted studies	Control	micro	23	5.555555555555555	0.0	2976.0
+cla_exc	exc	with_sorted	GSE327289	AD	endo	16	46.375997953606095	0.0	531.5
+cla_exc	exc	with_sorted	GSE327289	Control	endo	7	37.874892887746356	0.0	1167.0
+cla_exc	exc	with_sorted	unsorted studies	AD	endo	27	1.0638297872340425	0.1111111111111111	7303.0
+cla_exc	exc	with_sorted	unsorted studies	Control	endo	23	1.100466079751424	0.13043478260869565	2976.0
+cla_exc	exc	with_sorted	GSE327289	AD	vasc	16	21.06407587323618	0.0	531.5
+cla_exc	exc	with_sorted	GSE327289	Control	vasc	7	18.485915492957748	0.0	1167.0
+cla_exc	exc	with_sorted	unsorted studies	AD	vasc	27	0.7902461052156242	0.037037037037037035	7303.0
+cla_exc	exc	with_sorted	unsorted studies	Control	vasc	23	1.0737581535373808	0.043478260869565216	2976.0
+cla_exc	exc	with_sorted	GSE327289	AD	tcell	16	15.249256249976192	0.0	531.5
+cla_exc	exc	with_sorted	GSE327289	Control	tcell	7	14.788732394366196	0.0	1167.0
+cla_exc	exc	with_sorted	unsorted studies	AD	tcell	27	0.0	0.5925925925925926	7303.0
+cla_exc	exc	with_sorted	unsorted studies	Control	tcell	23	0.07459903021260723	0.43478260869565216	2976.0
+cla_exc	exc	with_sorted	GSE327289	AD	epend	16	0.0	1.0	531.5
+cla_exc	exc	with_sorted	GSE327289	Control	epend	7	0.0	1.0	1167.0
+cla_exc	exc	with_sorted	unsorted studies	AD	epend	27	0.0	1.0	7303.0
+cla_exc	exc	with_sorted	unsorted studies	Control	epend	23	0.0	1.0	2976.0
+cus_all	all	with_sorted	GSE327289	AD	glut	16	0.0	0.9375	521.5
+cus_all	all	with_sorted	GSE327289	Control	glut	7	0.0	1.0	1229.0
+cus_all	all	with_sorted	unsorted studies	AD	glut	45	33.236363636363635	0.0	6875.0
+cus_all	all	with_sorted	unsorted studies	Control	glut	39	43.12637149864464	0.0	4295.0
+cus_all	all	with_sorted	GSE327289	AD	gaba	16	0.0	0.9375	521.5
+cus_all	all	with_sorted	GSE327289	Control	gaba	7	0.0	0.8571428571428571	1229.0
+cus_all	all	with_sorted	unsorted studies	AD	gaba	45	12.142857142857142	0.0	6875.0
+cus_all	all	with_sorted	unsorted studies	Control	gaba	39	14.944649446494465	0.0	4295.0
+cus_all	all	with_sorted	GSE327289	AD	astro	16	1.1767595569846374	0.0	521.5
+cus_all	all	with_sorted	GSE327289	Control	astro	7	0.8945686900958467	0.0	1229.0
+cus_all	all	with_sorted	unsorted studies	AD	astro	45	7.5357535753575355	0.0	6875.0
+cus_all	all	with_sorted	unsorted studies	Control	astro	39	6.174417461409891	0.0	4295.0
+cus_all	all	with_sorted	GSE327289	AD	oligo	16	0.07032348804500703	0.5	521.5
+cus_all	all	with_sorted	GSE327289	Control	oligo	7	0.0	0.5714285714285714	1229.0
+cus_all	all	with_sorted	unsorted studies	AD	oligo	45	22.235157159487777	0.022222222222222223	6875.0
+cus_all	all	with_sorted	unsorted studies	Control	oligo	39	23.14826419350796	0.02564102564102564	4295.0
+cus_all	all	with_sorted	GSE327289	AD	opc	16	0.0	0.9375	521.5
+cus_all	all	with_sorted	GSE327289	Control	opc	7	0.0	1.0	1229.0
+cus_all	all	with_sorted	unsorted studies	AD	opc	45	2.8839115795637533	0.022222222222222223	6875.0
+cus_all	all	with_sorted	unsorted studies	Control	opc	39	3.7521815008726005	0.02564102564102564	4295.0
+cus_all	all	with_sorted	GSE327289	AD	micro	16	12.2308345795508	0.0	521.5
+cus_all	all	with_sorted	GSE327289	Control	micro	7	18.820468343451864	0.0	1229.0
+cus_all	all	with_sorted	unsorted studies	AD	micro	45	2.684674297949436	0.022222222222222223	6875.0
+cus_all	all	with_sorted	unsorted studies	Control	micro	39	2.34023402340234	0.05128205128205128	4295.0
+cus_all	all	with_sorted	GSE327289	AD	endo	16	47.3830598069949	0.0	521.5
+cus_all	all	with_sorted	GSE327289	Control	endo	7	38.161318300086734	0.0	1229.0
+cus_all	all	with_sorted	unsorted studies	AD	endo	45	0.2717615086881331	0.24444444444444444	6875.0
+cus_all	all	with_sorted	unsorted studies	Control	endo	39	0.1370007376962799	0.28205128205128205	4295.0
+cus_all	all	with_sorted	GSE327289	AD	vasc	16	26.96634351563929	0.0	521.5
+cus_all	all	with_sorted	GSE327289	Control	vasc	7	26.362896663954434	0.0	1229.0
+cus_all	all	with_sorted	unsorted studies	AD	vasc	45	0.4611710450465289	0.1111111111111111	6875.0
+cus_all	all	with_sorted	unsorted studies	Control	vasc	39	0.4320792496574981	0.28205128205128205	4295.0
+cus_all	all	with_sorted	GSE327289	AD	tcell	16	13.382130608109938	0.0	521.5
+cus_all	all	with_sorted	GSE327289	Control	tcell	7	12.042310821806348	0.0	1229.0
+cus_all	all	with_sorted	unsorted studies	AD	tcell	45	0.0	0.5555555555555556	6875.0
+cus_all	all	with_sorted	unsorted studies	Control	tcell	39	0.0	0.5641025641025641	4295.0
+cus_all	all	with_sorted	GSE327289	AD	epend	16	0.0	0.9375	521.5
+cus_all	all	with_sorted	GSE327289	Control	epend	7	0.0	1.0	1229.0
+cus_all	all	with_sorted	unsorted studies	AD	epend	45	0.0	0.7333333333333333	6875.0
+cus_all	all	with_sorted	unsorted studies	Control	epend	39	0.0	0.8717948717948718	4295.0
+cus_exc	exc	with_sorted	GSE327289	AD	glut	16	0.0	1.0	539.0
+cus_exc	exc	with_sorted	GSE327289	Control	glut	7	0.0	0.8571428571428571	1228.0
+cus_exc	exc	with_sorted	unsorted studies	AD	glut	27	19.459623557984212	0.0	6837.0
+cus_exc	exc	with_sorted	unsorted studies	Control	glut	23	27.490774907749078	0.0	2833.0
+cus_exc	exc	with_sorted	GSE327289	AD	gaba	16	0.12680085007537006	0.375	539.0
+cus_exc	exc	with_sorted	GSE327289	Control	gaba	7	0.0	0.5714285714285714	1228.0
+cus_exc	exc	with_sorted	unsorted studies	AD	gaba	27	7.872478854912167	0.0	6837.0
+cus_exc	exc	with_sorted	unsorted studies	Control	gaba	23	11.866316184754037	0.0	2833.0
+cus_exc	exc	with_sorted	GSE327289	AD	astro	16	1.9423242414038238	0.0	539.0
+cus_exc	exc	with_sorted	GSE327289	Control	astro	7	1.5472312703583062	0.0	1228.0
+cus_exc	exc	with_sorted	unsorted studies	AD	astro	27	11.99149969641773	0.0	6837.0
+cus_exc	exc	with_sorted	unsorted studies	Control	astro	23	10.736386138613861	0.0	2833.0
+cus_exc	exc	with_sorted	GSE327289	AD	oligo	16	0.0	0.875	539.0
+cus_exc	exc	with_sorted	GSE327289	Control	oligo	7	0.0	0.7142857142857143	1228.0
+cus_exc	exc	with_sorted	unsorted studies	AD	oligo	27	39.72230313622681	0.0	6837.0
+cus_exc	exc	with_sorted	unsorted studies	Control	oligo	23	40.750551876379696	0.0	2833.0
+cus_exc	exc	with_sorted	GSE327289	AD	opc	16	0.0	1.0	539.0
+cus_exc	exc	with_sorted	GSE327289	Control	opc	7	0.0	1.0	1228.0
+cus_exc	exc	with_sorted	unsorted studies	AD	opc	27	5.425717166162588	0.0	6837.0
+cus_exc	exc	with_sorted	unsorted studies	Control	opc	23	5.476451259583789	0.0	2833.0
+cus_exc	exc	with_sorted	GSE327289	AD	micro	16	11.730928465997048	0.0	539.0
+cus_exc	exc	with_sorted	GSE327289	Control	micro	7	18.251928020565554	0.0	1228.0
+cus_exc	exc	with_sorted	unsorted studies	AD	micro	27	3.438843298163345	0.0	6837.0
+cus_exc	exc	with_sorted	unsorted studies	Control	micro	23	4.23841059602649	0.0	2833.0
+cus_exc	exc	with_sorted	GSE327289	AD	endo	16	47.29349970671359	0.0	539.0
+cus_exc	exc	with_sorted	GSE327289	Control	endo	7	39.33161953727507	0.0	1228.0
+cus_exc	exc	with_sorted	unsorted studies	AD	endo	27	0.6142903330100227	0.037037037037037035	6837.0
+cus_exc	exc	with_sorted	unsorted studies	Control	endo	23	0.39687171705381113	0.08695652173913043	2833.0
+cus_exc	exc	with_sorted	GSE327289	AD	vasc	16	22.248375219314504	0.0	539.0
+cus_exc	exc	with_sorted	GSE327289	Control	vasc	7	20.074349442379184	0.0	1228.0
+cus_exc	exc	with_sorted	unsorted studies	AD	vasc	27	0.7083586318558996	0.0	6837.0
+cus_exc	exc	with_sorted	unsorted studies	Control	vasc	23	0.6646525679758308	0.0	2833.0
+cus_exc	exc	with_sorted	GSE327289	AD	tcell	16	15.291955590921146	0.0	539.0
+cus_exc	exc	with_sorted	GSE327289	Control	tcell	7	14.169381107491857	0.0	1228.0
+cus_exc	exc	with_sorted	unsorted studies	AD	tcell	27	0.011113580795732384	0.4444444444444444	6837.0
+cus_exc	exc	with_sorted	unsorted studies	Control	tcell	23	0.038921864357302716	0.30434782608695654	2833.0
+cus_exc	exc	with_sorted	GSE327289	AD	epend	16	0.0	0.8125	539.0
+cus_exc	exc	with_sorted	GSE327289	Control	epend	7	0.0	1.0	1228.0
+cus_exc	exc	with_sorted	unsorted studies	AD	epend	27	0.0	0.8888888888888888	6837.0
+cus_exc	exc	with_sorted	unsorted studies	Control	epend	23	0.0	0.8260869565217391	2833.0
+fab_all	all	with_sorted	GSE327289	AD	glut	16	0.0	1.0	473.5
+fab_all	all	with_sorted	GSE327289	Control	glut	7	0.0	1.0	1063.0
+fab_all	all	with_sorted	unsorted studies	AD	glut	45	31.291822615402065	0.0	6916.0
+fab_all	all	with_sorted	unsorted studies	Control	glut	40	40.387977468489034	0.0	3587.5
+fab_all	all	with_sorted	GSE327289	AD	gaba	16	0.0	0.875	473.5
+fab_all	all	with_sorted	GSE327289	Control	gaba	7	0.0	1.0	1063.0
+fab_all	all	with_sorted	unsorted studies	AD	gaba	45	11.74924924924925	0.0	6916.0
+fab_all	all	with_sorted	unsorted studies	Control	gaba	40	13.808763917792454	0.0	3587.5
+fab_all	all	with_sorted	GSE327289	AD	astro	16	1.9513742071881606	0.0	473.5
+fab_all	all	with_sorted	GSE327289	Control	astro	7	1.7873941674506115	0.0	1063.0
+fab_all	all	with_sorted	unsorted studies	AD	astro	45	7.737693863789616	0.0	6916.0
+fab_all	all	with_sorted	unsorted studies	Control	astro	40	5.876876218576224	0.025	3587.5
+fab_all	all	with_sorted	GSE327289	AD	oligo	16	0.0	0.8125	473.5
+fab_all	all	with_sorted	GSE327289	Control	oligo	7	0.19960079840319359	0.42857142857142855	1063.0
+fab_all	all	with_sorted	unsorted studies	AD	oligo	45	25.516519089783873	0.022222222222222223	6916.0
+fab_all	all	with_sorted	unsorted studies	Control	oligo	40	23.316891103109228	0.05	3587.5
+fab_all	all	with_sorted	GSE327289	AD	opc	16	0.0	1.0	473.5
+fab_all	all	with_sorted	GSE327289	Control	opc	7	0.0	1.0	1063.0
+fab_all	all	with_sorted	unsorted studies	AD	opc	45	2.961172382535126	0.022222222222222223	6916.0
+fab_all	all	with_sorted	unsorted studies	Control	opc	40	2.9524361043829246	0.05	3587.5
+fab_all	all	with_sorted	GSE327289	AD	micro	16	14.052033492822968	0.0	473.5
+fab_all	all	with_sorted	GSE327289	Control	micro	7	18.85014137606032	0.0	1063.0
+fab_all	all	with_sorted	unsorted studies	AD	micro	45	2.488868592305058	0.022222222222222223	6916.0
+fab_all	all	with_sorted	unsorted studies	Control	micro	40	1.6281000678340145	0.075	3587.5
+fab_all	all	with_sorted	GSE327289	AD	endo	16	45.28320603114771	0.0	473.5
+fab_all	all	with_sorted	GSE327289	Control	endo	7	36.66352497643732	0.0	1063.0
+fab_all	all	with_sorted	unsorted studies	AD	endo	45	0.2589215355172802	0.26666666666666666	6916.0
+fab_all	all	with_sorted	unsorted studies	Control	endo	40	0.19858198273641942	0.3	3587.5
+fab_all	all	with_sorted	GSE327289	AD	vasc	16	20.717929077520324	0.0	473.5
+fab_all	all	with_sorted	GSE327289	Control	vasc	7	17.30950141110066	0.0	1063.0
+fab_all	all	with_sorted	unsorted studies	AD	vasc	45	0.29683753853179584	0.13333333333333333	6916.0
+fab_all	all	with_sorted	unsorted studies	Control	vasc	40	0.28301177722145454	0.3	3587.5
+fab_all	all	with_sorted	GSE327289	AD	tcell	16	15.21226839359597	0.0	473.5
+fab_all	all	with_sorted	GSE327289	Control	tcell	7	17.073170731707318	0.0	1063.0
+fab_all	all	with_sorted	unsorted studies	AD	tcell	45	0.019353590090961874	0.35555555555555557	6916.0
+fab_all	all	with_sorted	unsorted studies	Control	tcell	40	0.0	0.525	3587.5
+fab_all	all	with_sorted	GSE327289	AD	epend	16	0.0	0.9375	473.5
+fab_all	all	with_sorted	GSE327289	Control	epend	7	0.0	1.0	1063.0
+fab_all	all	with_sorted	unsorted studies	AD	epend	45	0.0	0.6666666666666666	6916.0
+fab_all	all	with_sorted	unsorted studies	Control	epend	40	0.0	0.675	3587.5
+fab_exc	exc	with_sorted	GSE327289	AD	glut	16	0.0	1.0	517.5
+fab_exc	exc	with_sorted	GSE327289	Control	glut	7	0.0	1.0	1145.0
+fab_exc	exc	with_sorted	unsorted studies	AD	glut	27	21.96096336034699	0.037037037037037035	7042.0
+fab_exc	exc	with_sorted	unsorted studies	Control	glut	23	24.763640505752363	0.0	2855.0
+fab_exc	exc	with_sorted	GSE327289	AD	gaba	16	0.0	0.8125	517.5
+fab_exc	exc	with_sorted	GSE327289	Control	gaba	7	0.0	1.0	1145.0
+fab_exc	exc	with_sorted	unsorted studies	AD	gaba	27	7.544800821823992	0.0	7042.0
+fab_exc	exc	with_sorted	unsorted studies	Control	gaba	23	11.346316680779001	0.0	2855.0
+fab_exc	exc	with_sorted	GSE327289	AD	astro	16	3.586717392522841	0.0	517.5
+fab_exc	exc	with_sorted	GSE327289	Control	astro	7	2.5451559934318557	0.0	1145.0
+fab_exc	exc	with_sorted	unsorted studies	AD	astro	27	11.854741896758703	0.0	7042.0
+fab_exc	exc	with_sorted	unsorted studies	Control	astro	23	11.08433734939759	0.0	2855.0
+fab_exc	exc	with_sorted	GSE327289	AD	oligo	16	0.0	0.875	517.5
+fab_exc	exc	with_sorted	GSE327289	Control	oligo	7	0.0	1.0	1145.0
+fab_exc	exc	with_sorted	unsorted studies	AD	oligo	27	41.61849710982659	0.0	7042.0
+fab_exc	exc	with_sorted	unsorted studies	Control	oligo	23	41.06235565819861	0.0	2855.0
+fab_exc	exc	with_sorted	GSE327289	AD	opc	16	0.0	0.875	517.5
+fab_exc	exc	with_sorted	GSE327289	Control	opc	7	0.0	1.0	1145.0
+fab_exc	exc	with_sorted	unsorted studies	AD	opc	27	4.712769123921024	0.0	7042.0
+fab_exc	exc	with_sorted	unsorted studies	Control	opc	23	4.697380307136405	0.0	2855.0
+fab_exc	exc	with_sorted	GSE327289	AD	micro	16	11.332437275985663	0.0	517.5
+fab_exc	exc	with_sorted	GSE327289	Control	micro	7	18.078602620087338	0.0	1145.0
+fab_exc	exc	with_sorted	unsorted studies	AD	micro	27	5.445124823363166	0.0	7042.0
+fab_exc	exc	with_sorted	unsorted studies	Control	micro	23	4.9389889599070305	0.0	2855.0
+fab_exc	exc	with_sorted	GSE327289	AD	endo	16	46.66683843484833	0.0	517.5
+fab_exc	exc	with_sorted	GSE327289	Control	endo	7	37.20524017467249	0.0	1145.0
+fab_exc	exc	with_sorted	unsorted studies	AD	endo	27	1.0331872260488417	0.0	7042.0
+fab_exc	exc	with_sorted	unsorted studies	Control	endo	23	0.985630066322771	0.043478260869565216	2855.0
+fab_exc	exc	with_sorted	GSE327289	AD	vasc	16	21.89432335836832	0.0	517.5
+fab_exc	exc	with_sorted	GSE327289	Control	vasc	7	19.4043321299639	0.0	1145.0
+fab_exc	exc	with_sorted	unsorted studies	AD	vasc	27	0.8591617151116107	0.0	7042.0
+fab_exc	exc	with_sorted	unsorted studies	Control	vasc	23	1.105527638190955	0.0	2855.0
+fab_exc	exc	with_sorted	GSE327289	AD	tcell	16	15.320969755547504	0.0	517.5
+fab_exc	exc	with_sorted	GSE327289	Control	tcell	7	15.252707581227437	0.0	1145.0
+fab_exc	exc	with_sorted	unsorted studies	AD	tcell	27	0.022996435552489362	0.37037037037037035	7042.0
+fab_exc	exc	with_sorted	unsorted studies	Control	tcell	23	0.07415647015202076	0.30434782608695654	2855.0
+fab_exc	exc	with_sorted	GSE327289	AD	epend	16	0.0	0.875	517.5
+fab_exc	exc	with_sorted	GSE327289	Control	epend	7	0.0	1.0	1145.0
+fab_exc	exc	with_sorted	unsorted studies	AD	epend	27	0.0	0.8888888888888888	7042.0
+fab_exc	exc	with_sorted	unsorted studies	Control	epend	23	0.0	0.8695652173913043	2855.0
