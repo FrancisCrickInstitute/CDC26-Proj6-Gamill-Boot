@@ -150,6 +150,7 @@ NUMBERING: list[tuple[str, str, str, str]] = [
     ("tab", "claims-scenarios", "7", "Claims: reproduced counts under the registry rule and the claim-level rule, "
                                      "primary and sensitivity analyses"),
     ("fig", "claims-summary", "7", "Claims: per study and flag, how many claims hold in every half"),
+    ("tab", "claims-s6", "7", "Claims: the Chia DLB/PDD claims with the striatal tissue taken into account (S6)"),
     ("tab", "claims-untestable", "7", "Claims: the untestable claims and why"),
     ("tab", "claims-headline", "7", "Claims: claim by flag half, verdict, random-subset share, interaction"),
     ("fig", "synthesis-matrix", "8", "Flag by finding, both pools, every analysis"),

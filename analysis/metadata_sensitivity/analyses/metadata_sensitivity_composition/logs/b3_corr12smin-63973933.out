@@ -1,0 +1,21 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn080
+2026-11-13T14:16:09Z
+threads=4 job=none
+Warning messages:
+1: Partial NA coefficients for 1 probe(s) 
+2: Partial NA coefficients for 1 probe(s) 
+3: Partial NA coefficients for 1 probe(s) 
+4: Partial NA coefficients for 1 probe(s) 
+There were 34 warnings (use warnings() to see them)
+There were 22 warnings (use warnings() to see them)
+There were 14 warnings (use warnings() to see them)
+Warning messages:
+1: Partial NA coefficients for 1 probe(s) 
+2: Partial NA coefficients for 1 probe(s) 
+DONE
+2026-11-13T14:16:11Z
+STEP_DONE

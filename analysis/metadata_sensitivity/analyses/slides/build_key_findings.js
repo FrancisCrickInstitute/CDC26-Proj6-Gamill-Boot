@@ -184,7 +184,7 @@ const band = [
 	{
 		head: "Also found",
 		bullets: [
-			"Candidate only: more GFAP-high astrocytes in AD donors (+15 to +29 points). Same donors in both teams, not robust to dropping a study, absent in GSE263468's donors.",
+			"Candidate only: more GFAP-high astrocytes in AD (+15 to +29 points); same donors in both teams, shrinks under checks, absent in GSE263468.",
 			"Metadata fixes: GSE243292 is male-only, v2-generation 10x; GSE327289's AD donors share one batch; condition fields differ by object.",
 		],
 	},
@@ -192,7 +192,7 @@ const band = [
 		head: "Still running",
 		bullets: [
 			"B2: does cell-type differential expression hold in each flag half? B4: do clusters and neighbourhoods hold?",
-			"Reviews of B1, B3 and B5 done: B3 and B5 corrected (rechecks under way), B1 being corrected. Full report (HTML + PDF) being updated.",
+			"Reviews: B3 and B5 corrected and rechecked (sound); B1 being corrected. Full report (HTML + PDF) being updated.",
 		],
 	},
 ];

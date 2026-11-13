@@ -1,0 +1,23 @@
+[
+ {
+  "local": "analyses/metadata_sensitivity_claims/tables/counts_side_by_side_v2.tsv",
+  "sha256": "55b8a6bde7b5",
+  "modified_utc": "2026-11-13 14:12",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_claims/tables/counts_side_by_side_v2.tsv",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_claims/tables/counts_side_by_side_v2.tsv"
+ },
+ {
+  "local": "analyses/metadata_sensitivity_claims/report.md",
+  "sha256": "d43ec1a09091",
+  "modified_utc": "2026-11-13 14:13",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_claims/report.md",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_claims/report.md"
+ },
+ {
+  "local": "analyses/report/tables/tab7-2_claims-scenarios.tsv",
+  "sha256": "fd0c4967ce7e",
+  "modified_utc": "2026-11-13 14:17",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/tables/tab7-2_claims-scenarios.tsv",
+  "nemo": ""
+ }
+]

@@ -29,7 +29,7 @@ D = analysis_dir("metadata_sensitivity_composition")
 T = tables_of("B3")
 NAMES = ["corr_full", "corr_meta", "corr_g63_sensitivity", "corr_verdicts", "corr_interactions", "corr_robustness",
          "corr_gse327289", "neun_paired", "corr_labelling", "core_units_per_analysis", "astro_models",
-         "astro_within_study", "sort_decomposition_all"]
+         "astro_within_study", "sort_decomposition_all", "astro_checks", "mincount_comparison_studymin20"]
 P = {n: T / f"{n}.tsv" for n in NAMES}
 LOG2 = 1 / np.log(2)
 
@@ -148,9 +148,10 @@ def fig_full(cf, cm, V):
             ax.axvline(0, color="#999999", linewidth=0.6, zorder=0)
             ax.grid(axis="x", color="#EEEEEE", linewidth=0.5)
             n = cf[(cf["pool"] == pool)].iloc[0]
-            title = (f"{POOL_LONG[pool]}: study fixed\n{int(n['n_ad'])} AD, {int(n['n_ctrl'])} control units"
+            short = {"exc": "exc", "all": "ALL"}[pool]
+            title = (f"{short}: study fixed\n{int(n['n_ad'])}/{int(n['n_ctrl'])} units"
                      if model == "fixed" else
-                     f"{POOL_LONG[pool]}: study random\n{int(cm[cm['pool'] == pool]['k_studies'].iloc[0])} studies, HKSJ")
+                     f"{short}: study random\n{int(cm[cm['pool'] == pool]['k_studies'].iloc[0])} studies")
             ax.set_title(title, fontsize=6.6)
             ax.tick_params(axis="x", labelsize=6)
     axes[0].set_yticks(range(len(CLS)), [CLS_SHORT[c] for c in CLS])
@@ -237,8 +238,6 @@ def fig_verdicts(v):
         ax.tick_params(length=0)
         ax.spines[:].set_visible(False)
         ax.set_title(S.POOL_LABELS[pool], fontsize=7.5)
-        for i, flag in enumerate(fl):
-            ax.add_patch(plt.Rectangle((-0.6, i - 0.5), 0.08, 1, color=S.FLAG_COLOURS[flag_base(flag)], clip_on=False))
     handles = [S.verdict_patch(x) for x in ["matters", "candidate", "no detectable effect", "not separable",
                                             "not assessable"]]
     fig.legend(handles=handles, loc="lower center", ncol=5, bbox_to_anchor=(0.55, -0.02), fontsize=6.3)
@@ -250,8 +249,9 @@ def fig_verdicts(v):
               "pool-wide; candidate: within the flag only. Colour: the most severe verdict among the three "
               "labellings; where they differ, the cell shows custom·fable5.1·ClawBio (M matters, c candidate, – no "
               "detectable modification). Row labels give the median interaction (log2) the design could detect with "
-              "80% power at α = 0.05, custom labels. Both 'matters' verdicts fail B3's leave-one-donor-out check "
-              "(composition robustness table). Source: B3 `corr_verdicts.tsv`, version 2.", [P["corr_verdicts"]])
+              "80% power at α = 0.05, custom labels. Both 'matters' verdicts come from one labelling; the PMI one loses "
+              "q < 0.05 when one donor is left out (composition robustness table). Source: B3 `corr_verdicts.tsv`, "
+              "version 2.", [P["corr_verdicts"]])
 
 
 def fig_interactions(v, pool, ident, ncol):
@@ -523,6 +523,51 @@ def table_units(V):
         V[f"units_{pool}"] = f"{int(x['AD'].iloc[0])} AD and {int(x['Control'].iloc[0])} control"
 
 
+def astro_checks(V):
+    """B3's re-test of the astrocyte signal after the review of B1 (Addendum A.2), and the cross-team correlation of
+    per-donor shares from the review's own check (analyses/review/B1_checks/astro_per_donor_both_teams.tsv)."""
+    from rcommon import ANALYSES
+    c = read_tsv(P["astro_checks"])
+    rows = []
+    for r in c.itertuples():
+        rows.append({"Teams' clusters": r.team, "Check": r.check, "AD/control donors": f"{r.n_ad}/{r.n_ctrl}",
+                     "Share, percentage points [95% CI]": f_ci(r.share_pp, r.share_lo, r.share_hi, 1),
+                     "p (linear)": f_p(r.share_p),
+                     "Quasi-binomial (log2), p": f"{f_num(r.quasibinomial_log2, 2, True)}, p {f_p(r.quasibinomial_p)}"})
+    pr = ANALYSES / "review" / "B1_checks" / "astro_per_donor_both_teams.tsv"
+    table_block("comp-astro", pd.DataFrame(rows), "Composition addendum: the GFAP-high astrocyte share, AD against "
+                "control, excGSE263468, with B3's checks after the review of B1.", [P["astro_checks"], P["astro_models"]]
+                + ([pr] if pr.exists() else []),
+                notes="A candidate, not a finding: the signal was selected in these data, so this donor-level "
+                      "re-estimate cannot confirm it and its p-values are not confirmatory. Donor-level, study as "
+                      "covariate, donors with at least 20 astrocytes; clusters are B1's (custom cluster 8, fable5.1 "
+                      "cluster 11). The 'whole-donor' AD donors are three whose astrocytes sit almost entirely in "
+                      "custom's GFAP-high cluster; the oligodendrocyte share is a proxy for white-matter content. "
+                      "Leave-one-study-out rows test robustness to a single study. Source: B3 `astro_checks.tsv`.",
+                small=True, widths=[9, 30, 8, 22, 8, 18])
+    cu = c[c["team"] == "custom"].set_index("check")
+    fa = c[c["team"] == "fable5.1"].set_index("check")
+    V["astro_cus_all"] = f"{f_num(cu.loc['all donors (as in the addendum)', 'share_pp'], 1, True)}"
+    V["astro_cus_oligo"] = f_num(cu.loc["+ oligodendrocyte share as covariate", "share_pp"], 1, True)
+    V["astro_cus_no3"] = f_num(cu.loc["without the 3 whole-donor AD donors", "share_pp"], 1, True)
+    both = cu.loc["without them, + oligodendrocyte share"]
+    V["astro_cus_both"] = f"{f_num(both['share_pp'], 1, True)} (p {f_p(both['share_p'])})"
+    fb = fa.loc["without them, + oligodendrocyte share"]
+    V["astro_fab_both"] = f"{f_num(fb['share_pp'], 1, True)} (p {f_p(fb['share_p'])})"
+    lo = c[c["check"].str.startswith("leave out")]
+    V["astro_loso_pmax"] = f_p(lo["share_p"].max())
+    lc = lo[lo["team"] == "custom"]
+    V["astro_cus_qb_ns"] = f"{int((lc['quasibinomial_p'] >= ALPHA).sum())} of {len(lc)}"
+    if pr.exists():
+        d = read_tsv(pr)
+        V["astro_team_r"] = f_num(np.corrcoef(d["prop_hi_custom"], d["prop_hi_fable"])[0, 1], 2)
+        V["astro_team_n"] = str(len(d))
+    m = read_tsv(P["mincount_comparison_studymin20"])
+    g = m[(m["source"] == "cus_exc") & (m["cls"] == "glut") & (m["model"] == "clr")].iloc[0]
+    V["min20_glut_exc_custom"] = f"{f_num(g['estimate_min20'] * LOG2, 2, True)} (q {f_p(g['q_within_min20'])})"
+    V["min20_glut_exc_custom_v2"] = f"{f_num(g['estimate_v2'] * LOG2, 2, True)} (q {f_p(g['q_within_v2'])})"
+
+
 def astro(V):
     a = read_tsv(P["astro_models"])
     a = a[(a["analysis"] == "full") & a["source"].isin(["cus_exc", "fab_exc"])].copy()
@@ -539,7 +584,9 @@ def astro(V):
                      "Quasi-binomial (log2), p": f"{f_num(qb['estimate'] * LOG2, 2, True)}, p {f_p(qb['p'])}"})
         if var == "primary":
             V[f"astro_{team_of(src)}"] = f"{f_num(sh['estimate'] * 100, 0, True)} percentage points (p {f_p(sh['p'])})"
-    table_block("comp-astro", pd.DataFrame(rows), "Composition addendum: the share of a donor's astrocytes in the "
+    if True:
+        return
+    table_block("comp-astro-old", pd.DataFrame(rows), "Composition addendum: the share of a donor's astrocytes in the "
                 "GFAP-high state, AD against control (B1's signal), excGSE263468.", [P["astro_models"]],
                 notes="Chosen after B1 saw the signal, in the same data: a confirmation, not an independent "
                       "replication. Donor-level, study as covariate, donors with at least 20 astrocytes; clusters are "
@@ -589,11 +636,12 @@ def full_table_appendix(v):
 
 
 def write_verdicts(v):
-    """Per pool and flag: the summary category. A 'matters' that occurs in one labelling only and fails B3's
-    leave-one-donor-out check is summarised as 'candidate', following B3's own reading (no flag robustly changes
-    the finding); a robust 'matters' would stay 'matters'."""
+    """Per pool and flag: the summary category. A 'matters' that occurs in one labelling only, or fails B3's
+    leave-one-donor-out check, is summarised as 'candidate', following B3's own reading (no flag robustly changes
+    the finding) and the review's; a 'matters' in at least two labellings that survives the check stays 'matters'."""
     rob = read_tsv(P["corr_robustness"])
     fragile = {(r.pool, r.flag, r.cls) for r in rob.itertuples() if r.loo_q_within_max >= ALPHA}
+    loo = {(r.pool, r.flag, r.cls, team_of(r.source)): r.loo_q_within_max for r in rob.itertuples()}
     rows = []
     v = v.copy()
     v["base"] = v["flag"].map(flag_base)
@@ -609,8 +657,12 @@ def write_verdicts(v):
                 cat = "candidate"
                 det = "; ".join(f"{r.verdict_r}: {CLS_SHORT[r.cls]} ({r.team})"
                                 for r in g[g["verdict_r"].isin(["matters", "candidate"])].itertuples())
+                for r in mt.itertuples():
+                    q = loo.get((r.pool, r.flag, r.cls, r.team))
+                    if q is not None:
+                        det += f"; leave-one-donor-out largest q {q:.2f}"
                 if len(mt):
-                    det += "; not robust to leaving one donor out"
+                    det += "; 'matters' in one labelling only"
             elif "no detectable effect" in s:
                 cat = "no detectable effect"
                 n = g[g["verdict_r"] == "no detectable effect"]
@@ -650,6 +702,7 @@ def main():
     table_labelling(V)
     table_units(V)
     astro(V)
+    astro_checks(V)
     g63_values(V)
     full_table_appendix(v)
     write_verdicts(v)

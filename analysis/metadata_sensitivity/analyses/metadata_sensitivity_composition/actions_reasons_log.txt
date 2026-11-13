@@ -213,3 +213,20 @@ Labels used here are the teams' labels, made by pipelines that could see the met
   p < 0.001. report.md Addendum A: status changed to CANDIDATE; the two teams' versions stated as not independent
   (same donors, r = 0.55); ClawBio statement corrected (one astrocyte label, four astrocyte clusters); A.2 checks and
   A.3 restated conclusion added; "In short" and hand-back item 5 rewritten. Synced to NEMO.
+[14:40-14:55Z] REVIEW FOLLOW-UP (end of analyses/review/B3_composition_review.md, verdict "sound"), three points:
+  (1) WORDING: the astrocyte test is now called "a donor-level re-estimate of a signal selected in these data; its
+      p-values are not confirmatory" everywhere ("confirmation" removed from report.md and methods.md).
+  (2) WORDING: GSE138852 glutamatergic "matters" (custom) survives leave-one-donor-out (largest q 0.09); report now says
+      it is set aside because it holds with one labelling only and rests on 2-8 nuclei per library.
+  (3) MINIMUM COUNT, post hoc. First tried per unit x class (cells < 20 missing): job 63973903 FAILED in the meta-
+      analysis on NA estimates after writing four tables; guard added; job 63973916 COMPLETED. Comparison showed the
+      per-unit rule masks 5-6 low-microglia Drop-seq (mostly high-PMI control) units of GSE263468 and makes ALL PMI x
+      condition "matter" for microglia: selection on the outcome. REJECTED; its tables moved (mv -n) to
+      superseded/tables_min20_perunit_rejected/ locally and on NEMO. Replaced by a STUDY-LEVEL rule: a class is used
+      in a study only if its median count per unit there is >= 20 (steps 12 and 15 take the argument; suffix
+      _studymin20). Jobs 63973933 (12, 8 s) and 63973934 (15, 6 s) COMPLETED. scripts/17_mincount_compare.py (local).
+      RESULT: removes only GSE138852 glutamatergic (custom, fable5.1); its leave-out verdicts become not assessable
+      (incl. the custom "matters"); no other verdict changes; GABAergic and microglia effects unchanged; glutamatergic
+      full-data effect in excGSE263468 strengthens (custom -0.79, q 0.018; fable5.1 -0.65, q 0.044): post hoc, not
+      adopted. report.md section 1e added; methods.md updated. Also folded in from the follow-up: GSE327289's
+      microglia/astrocyte effect described as label-dependent in size; the continuous age/PMI power claim qualified.

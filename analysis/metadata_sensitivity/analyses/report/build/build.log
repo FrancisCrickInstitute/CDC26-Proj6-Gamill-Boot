@@ -1,17 +1,67 @@
 == s1_design
 == s3_structure
-Traceback (most recent call last):
-  File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/scripts/s3_structure.py", line 1476, in <module>
-    main()
-  File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/scripts/s3_structure.py", line 1465, in main
-    text = build_text(c, w, d, covs, donors, V, vt, dt, dlabel)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/scripts/s3_structure.py", line 1256, in build_text
-    f"not a correction.") if all(v is not None for v in adj.values()) else "",
-                             ^^^^^^^^^^^^^^^^^
-  File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/.venv/lib/python3.12/site-packages/pandas/core/generic.py", line 1445, in __bool__
-    raise ValueError(
-ValueError: The truth value of a Series is ambiguous. Use a.empty, a.item(), a.any() or a.all().
-WARNING: s3_structure.py FAILED although B1 is included: its section is rendered as a placeholder this time
 == s4_clustering
 == s5_composition
+== s6_de
+== s7_claims
+wrote analyses/report/report.md (1095 lines)
+wrote report.html
+wrote report.pdf
+{
+ "plotted_values": {
+  "compared": 293,
+  "mismatches": [],
+  "ok": true
+ },
+ "html": {
+  "bytes": 3540794,
+  "external_refs": [],
+  "n_img": 15,
+  "n_figure": 15,
+  "n_table": 23,
+  "n_fig_md": 15,
+  "n_tab_md": 23,
+  "images_loaded": 15,
+  "images_total": 15,
+  "toc_entries": 18,
+  "requests_blocked": [],
+  "opened_from": "/private/var/folders/bz/mcd91b7943dgjb_pkmry9wtc0000gn/T/opencode/report_html_alone_1m1odxkl/report.html",
+  "ok": true
+ },
+ "pdf": {
+  "pages": 55,
+  "bytes": 3867649,
+  "outline_entries": 18,
+  "captions_expected": 38,
+  "captions_missing": [],
+  "pages_without_number": [],
+  "toc_present": true,
+  "landscape_pages": [
+   4,
+   5,
+   6,
+   8,
+   10,
+   19,
+   22,
+   23,
+   24,
+   32,
+   33,
+   41,
+   44,
+   45,
+   46,
+   47,
+   51,
+   52,
+   53,
+   54,
+   55
+  ],
+  "pages_with_ink_in_right_margin": [],
+  "figure_pages_blank": [],
+  "ok": true
+ }
+}
+checks passed

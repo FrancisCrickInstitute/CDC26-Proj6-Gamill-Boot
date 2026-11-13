@@ -173,7 +173,7 @@ date: "Provisional version, built {{v:build.date_utc}} UTC · Track B repository
 :::
 
 ::: {.callout}
-**What the review changed.** This section reads B5's second version, corrected after an independent review (`analyses/review/B5_claims_review.md`); the first version is in `analyses/metadata_sensitivity_claims/superseded/v1_2026-11-13T1323/`. Two Grubman claims are now tested at broad class and all five Farrell claims on the registry's label column, as adaptations ("mural cell" stands in for pericyte and also includes smooth muscle cells); the claims reproduced only at an uncorrected threshold are counted apart; interactions with a cell of fewer than three donors are "not assessable"; and post hoc sensitivity analyses report every count under both the registry's rule and the reviewer's claim-level rule. "Direction is stable" is no longer a conclusion.
+**What the review changed.** This section reads B5's third version (the second, corrected after an independent review, plus sensitivity analysis S6) (`analyses/review/B5_claims_review.md`); earlier versions are in `analyses/metadata_sensitivity_claims/superseded/`. Two Grubman claims are now tested at broad class and all five Farrell claims on the registry's label column, as adaptations ("mural cell" stands in for pericyte and also includes smooth muscle cells); the claims reproduced only at an uncorrected threshold are counted apart; interactions with a cell of fewer than three donors are "not assessable"; and post hoc sensitivity analyses report every count under both the registry's rule and the reviewer's claim-level rule. "Direction is stable" is no longer a conclusion.
 :::
 
 **The claims in the full data** ({{fig:claims-grid}}, {{tab:claims-summary}}). Of the {{v:s7.n_claims}} registered claims, {{v:s7.n_tested}} are tested ({{v:s7.n_tested_authors}} on the authors' own labels, {{v:s7.n_adapted}} in adapted form) and {{v:s7.n_untestable}} are untestable ({{tab:claims-untestable}}). **Under the registry's rule**, {{v:s7.n_reproduced}} reproduce, from {{v:s7.reproduced_studies}}: {{v:s7.n_genome_wide}} at a corrected threshold ({{v:s7.genome_wide_list}}) and {{v:s7.n_nominal_only}} only at the registry's uncorrected threshold ({{v:s7.nominal_only_list}}; their BH FDR is {{v:s7.nominal_only_fdr_range}}). {{v:s7.n_direction_only}} point the paper's way but miss its threshold, {{v:s7.n_not_reproduced}} go the other way (near zero), and {{v:s7.n_contradicted}} are contradicted.
@@ -186,6 +186,10 @@ date: "Provisional version, built {{v:build.date_utc}} UTC · Track B repository
 
 {{insert:tab:claims-scenarios}}
 
+**The Chia DLB/PDD claims and striatal tissue** ({{tab:claims-s6}}). GSE303823's DLB and PDD donors hold striatal-like nuclei that its AD and control donors lack. B5's sensitivity analysis S6 takes that into account: with the striatal fraction as a covariate (S6a), {{v:s7.S6a_counts}}; keeping only DLB/PDD donors with less than 20% striatal tissue (S6b), {{v:s7.S6b_counts}}. The claims concerned ({{v:s7.s6_qualified}}) are marked †S6 in the grid. B5's reading: the MSR1 claims are not explained by tissue (their effect grows with the covariate); HSPA1A keeps its direction but its fold change drops by about 1 log2, so C04 is reproduced only without the adjustment and C06 holds only in S6b.
+
+{{insert:tab:claims-s6}}
+
 {{insert:fig:claims-summary}}
 
 **What the halves can say.** Halves with at least three donors of each group exist only for {{v:s7.assessable_studies}}: {{v:s7.n_assessable_halves}} claim-halves of {{v:s7.n_assessable_claims}} claims. Matched random subsets of a half's size reproduce these claims in {{v:s7.random_share_range}} of draws, and no half did worse than its matched subsets (smallest p(weaker) {{v:s7.min_p_weaker}}); the halves share most of their donors with those subsets, so this check can only flag a gross departure. **Chemistry, region and sort never vary within a study**, so they cannot split any claim ({{v:s7.n_crs_split}} splits).
@@ -193,7 +197,7 @@ date: "Provisional version, built {{v:build.date_utc}} UTC · Track B repository
 {{insert:tab:claims-untestable}}
 
 ::: {.callout}
-**Independent review of B5 version 2: sound** (addendum to `analyses/review/B5_claims_review.md`). A point that remains: **Chia 2025 claims C03 to C06 carry a tissue confound.** GSE303823's DLB and PDD donors contain striatal-like nuclei and its AD and control donors do not. The MSR1 increase holds in donors with little striatal content; HSPA1A's direction holds, but the fold changes of C04 and C06 are probably inflated. B5 is adding a sensitivity analysis (S6) for this. B5's disagreements with the first review are set out in its `report.md`, section "Reply to the review".
+**Independent review of B5 version 2: sound** (addendum to `analyses/review/B5_claims_review.md`). A point that remained: **Chia 2025 claims C03 to C06 carry a tissue confound.** GSE303823's DLB and PDD donors contain striatal-like nuclei and its AD and control donors do not. The MSR1 increase holds in donors with little striatal content; HSPA1A's direction holds, but the fold changes of C04 and C06 are probably inflated. B5's version 3 answers it with sensitivity analysis S6 (above). B5's disagreements with the first review are set out in its `report.md`, section "Reply to the review".
 :::
 
 **Other caveats specific to B5.** Sex is inferred from expression for {{v:s7.n_sex_inferred_studies}} studies ({{v:s7.sex_inferred_studies}}). One method for all claims means no covariates in the primary analysis and pseudobulk instead of cell-level tests for Nguyen, Grubman and Estrella; B5's `methods.md` lists where it differs from each paper.

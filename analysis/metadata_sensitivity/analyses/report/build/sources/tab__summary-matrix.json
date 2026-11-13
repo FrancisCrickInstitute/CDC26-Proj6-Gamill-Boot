@@ -1,0 +1,37 @@
+[
+ {
+  "local": "analyses/report/build/verdicts/B1.tsv",
+  "sha256": "1acba756d3d7",
+  "modified_utc": "2026-11-13 14:17",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B1.tsv",
+  "nemo": ""
+ },
+ {
+  "local": "analyses/report/build/verdicts/B3.tsv",
+  "sha256": "947baa71fa21",
+  "modified_utc": "2026-11-13 14:17",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B3.tsv",
+  "nemo": ""
+ },
+ {
+  "local": "analyses/report/build/verdicts/B5.tsv",
+  "sha256": "aa237aacbe99",
+  "modified_utc": "2026-11-13 14:17",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B5.tsv",
+  "nemo": ""
+ },
+ {
+  "local": "analyses/report/scripts/review_notes.tsv",
+  "sha256": "f0e6794cb7ec",
+  "modified_utc": "2026-11-13 14:17",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/scripts/review_notes.tsv",
+  "nemo": ""
+ },
+ {
+  "local": "analyses/report/tables/tab0-1_summary-matrix.tsv",
+  "sha256": "4d9fd3ddb872",
+  "modified_utc": "2026-11-13 14:17",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/tables/tab0-1_summary-matrix.tsv",
+  "nemo": ""
+ }
+]

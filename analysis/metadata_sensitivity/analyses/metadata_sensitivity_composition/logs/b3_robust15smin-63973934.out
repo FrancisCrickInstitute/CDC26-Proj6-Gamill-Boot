@@ -1,0 +1,21 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn080
+2026-11-13T14:16:16Z
+threads=2 job=none
+There were 50 or more warnings (use warnings() to see the first 50)
+hits: 4 
+   source pool            flag   cls estimate_log2 q_within q_pool n_loo
+1 cla_exc  exc  pmi_continuous micro          3.36  0.01914 0.1149    16
+2 cus_exc  exc  pmi_continuous micro          4.50  0.00609 0.0355    16
+3 fab_all  all study:GSE303823  glut         -1.58  0.01531 0.1506    79
+4 fab_exc  exc  pmi_continuous micro          3.67  0.01924 0.1122    16
+  loo_est_min loo_est_max loo_q_within_max loo_share_q_lt_005 loo_p_max
+1        1.79        3.73            0.593              0.875    0.3342
+2        2.46        5.23            0.624              0.938    0.2572
+3       -1.97       -1.16            0.181              0.962    0.0302
+4        1.99        3.98            0.556              0.875    0.3253
+2026-11-13T14:16:17Z
+STEP_DONE

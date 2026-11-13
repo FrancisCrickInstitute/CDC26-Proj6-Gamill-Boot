@@ -279,8 +279,11 @@ def fig_ranking(c, covs, donors, dt=None, dlabel=""):
         if dt is not None:
             m = dt[(dt["object"] == r.object) & (dt["covariate"] == r.covariate)]
             pd_ = m["p"].iloc[0] if len(m) else np.nan
-            ring = np.isfinite(pd_) and pd_ < ALPHA
-            obj_marker(ax, r.r2_within_unit * 100, y, r.object, ring=ring, ring2=(not ring) and r.p_r2 < ALPHA)
+            if np.isfinite(pd_):
+                ring = pd_ < ALPHA
+                obj_marker(ax, r.r2_within_unit * 100, y, r.object, ring=ring, ring2=(not ring) and r.p_r2 < ALPHA)
+            else:
+                obj_marker(ax, r.r2_within_unit * 100, y, r.object, ring=r.p_r2 < ALPHA)
         else:
             obj_marker(ax, r.r2_within_unit * 100, y, r.object, ring=r.p_r2 < ALPHA)
     ax.set_xscale("log")
@@ -317,6 +320,8 @@ def fig_ranking(c, covs, donors, dt=None, dlabel=""):
               + ("Black ring: one-sided p < 0.05 with the design held fixed (strata study × batch × chemistry × "
                  "region × sort, donors permuted within study × batch; chemistry, region and sort each with the other "
                  f"two held fixed), from {dlabel}; dashed grey ring: p < 0.05 under B1's original null only. "
+                 "Within-study batch and detailed region were not retested with the design held fixed; their rings "
+                 "use B1's null. "
                  if dt is not None else "Ringed: one-sided p < 0.05. ")
               + "The smallest p 999 permutations give is 0.001. Italic: covariates with no valid null ('exc: not "
               "separable': constant within every study of the excGSE263468 pool, tested in ALL only). Open markers: "
@@ -752,6 +757,7 @@ def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="") -> str:
     SORT = "sort"
     PROV = "they are provisional until B1 publishes its corrected tables, which this section will then use"
     CORR = "they come from B1's corrected tables"
+    EXC_COND_NOTE = "; in excGSE263468 custom the signal is B1's GSE303823 DLB/PDD study-by-condition cluster"
     have_d = dt is not None
     d_review = have_d and bool((dt["source"] == "review").all())
 
@@ -827,10 +833,18 @@ def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="") -> str:
                     f"B1's summary that no cluster is defined by PMI should be read with this: under its rule one "
                     f"cluster is, and that rests on one study.")
         if np.isfinite(exp_comp) and abs(exp_comp - r.expected_share_from_class) > 0.05:
-            txt += (f" B1's two tables also disagree on the share expected from the cluster's class make-up: "
-                    f"{r.expected_share_from_class * 100:.0f}% in `clusters_defined_by_metadata.tsv`, "
-                    f"{exp_comp * 100:.0f}% in `cluster_composition_all.tsv`; with the second, the cluster would "
-                    f"{'fail' if exp_comp >= 0.75 else 'still meet'} the rule's 75% limit.")
+            txt += (f" It passes the rule only through an exception B1 added after seeing the results: for its "
+                    f"majority class ({CLASS_TXT.get(r.majority_class, r.majority_class)}) the expected share is taken "
+                    f"over all nuclei, {r.expected_share_from_class * 100:.0f}% (`clusters_defined_by_metadata.tsv`). "
+                    f"The cluster's own class make-up gives {exp_comp * 100:.0f}% (`cluster_composition_all.tsv`) "
+                    f"against {r.share * 100:.1f}% observed, so under the rule as first written it would "
+                    f"{'have gone to the clusters dominated by composition' if exp_comp >= 0.75 else 'still pass'} "
+                    f"(independent review, finding 6).")
+        if two_donors and r.covariate.startswith("pmi"):
+            txt += (f" Inside {studies[0]}, two short-PMI donors, {two_donors[1]} ({two_donors[2]} h) and "
+                    f"{two_donors[3]} ({two_donors[4]} h), supply {two_donors[0]}% of its nuclei (the review's count, "
+                    f"in its text only): a two-donor QC artefact that happens to fall below the PMI median, which the "
+                    f"donor rule misses because the other studies dilute it.")
         return txt
 
     V["n_defined"] = str(n_def)
@@ -936,6 +950,9 @@ def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="") -> str:
         x = ac[(ac["object"] == o) & (ac["analysis"] == analysis)]
         return x.iloc[0] if len(x) else None
 
+    chem_ratio_d = [lib_part[("ALL_custom", cv)][0] / lib_part[("ALL_fable", cv)][0] for cv in ("chemistry", "region")
+                    if ("ALL_custom", cv) in lib_part and ("ALL_fable", cv) in lib_part]
+
     # ---- in short
     pmi_d = dsig("pmi_flag")
     pmi_dq = dsig("pmi_flag", q=True)
@@ -975,8 +992,8 @@ def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="") -> str:
         f"or age"
         + (f", which is what chance gives (0 to {f_num(crn['null_mean_after_nesting'].max(), 1)} such clusters per "
            f"object under permuted values)" if crn is not None else "")
-        + ". The PMI-split cluster is a doublet/ambient cluster resting on GSE284141 alone, a study effect, and it "
-          "passes the rule only through an exception added after the results were seen.",
+        + ". The PMI-split cluster is a doublet/ambient artefact resting on GSE284141 alone, a study effect and not "
+          "a PMI one, and it passes the rule only through an exception added after the results were seen.",
         "Two teams' clusterings give AD donors a larger share of astrocytes in a GFAP-high cluster. **This is a "
         "candidate, not two-team evidence**: the same donors measured twice, not robust in custom's version to "
         "leaving out a study, partly tracking oligodendrocyte share, and not seen in GSE263468's independent donors "
@@ -1038,11 +1055,12 @@ def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="") -> str:
             f"are given below with BH q within object computed here over the covariates it tested; "
             f"{PROV if d_review else CORR}. "
             f"Condition: {'; '.join(dtxt(o, 'condition') for o in cond_sig)} (the objects where B1's null was "
-            f"exceeded). The two that remain are B1's GSE303823 DLB/PDD study-by-condition cluster (excGSE263468 "
-            f"custom) and ALL custom. AD against control: {'; '.join(dtxt(o, 'AD_vs_Control') for o in ad_sig + [o for o in ad_d if o not in ad_sig])}"
+            f"exceeded). The {nw(len(cond_d))} that remain {'is' if len(cond_d) == 1 else 'are'} "
+            f"{words_list([OBJ_TXT[o] for o in cond_d])}"
+            f"{EXC_COND_NOTE if 'EXC_custom' in cond_d else ''}. AD against control: {'; '.join(dtxt(o, 'AD_vs_Control') for o in ad_sig + [o for o in ad_d if o not in ad_sig])}"
             + (f"; ALL custom's AD signal comes mainly from {words_list([f'{r.study} ({r.share * 100:.0f}% of its sum of squares)' for r in ssb.head(2).itertuples()])}"
                if ssb is not None else "")
-            + (f", and in that object {words_list([dtxt(o_, cv) for cv in all_custom_other for o_ in ['ALL_custom']])} "
+            + (f", and in that object {words_list([COV_TXT[cv] + ' (' + dtxt('ALL_custom', cv, strata=False).replace('ALL custom ', '') + ')' for cv in all_custom_other])} "
                f"exceed the null too: in GSE263468 age is nearly collinear with condition, so disease, age and PMI "
                f"form one axis there that cannot be separated" if all_custom_other else "")
             + f". The PMI median split: {'; '.join(dtxt(o, 'pmi_flag') for o in OBJECTS)}: beyond the null in "
@@ -1067,7 +1085,8 @@ def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="") -> str:
                 "**Nuclear depth within library.** B1's depth figure mixes depth differences between libraries and "
                 "studies with per-nucleus depth. Within class and library, genes per nucleus explain "
                 + ", ".join(f"{OBJ_TXT[o]} {pc(depth_lib[o])}" for o in OBJECTS if o in depth_lib)
-                + f": above donor in fable5.1 ({per_obj('donor', ['EXC_fable', 'ALL_fable'])}), and in ClawBio "
+                + f": above donor in fable5.1 (donor {pc(r2('donor', 'EXC_fable'))} in excGSE263468, "
+                  f"{pc(r2('donor', 'ALL_fable'))} in ALL), and in ClawBio "
                   f"under half of B1's figure. Within a broad class, gene count also tracks subtype, so 'per-nucleus "
                   f"quality' overstates the technical share (the review's suspicion, not tested).")
     L.append("{{insert:fig:structure-ranking}}")
@@ -1092,8 +1111,12 @@ def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="") -> str:
         f"variance stays within its null: {mix_disc_txt}. After BH correction within object, "
         f"{V['mixing_only_q'] if len(disc_q) else 'none of them'} remain{'s' if len(disc_q) == 1 else ''} below "
         f"q = 0.05. B1's report says the mixing statistics agree with the ranking in order and direction; its "
-        f"tables show they do not on the order, and not on every test. The variance test is the one B1 designated, "
-        f"and the one the summary uses. For the sort in ALL, same-class "
+        f"tables show they do not on the order, and not on every test. Sex segregating neighbourhoods in ALL "
+        f"custom while explaining little variance may come from the chrY and XIST genes among the highly variable "
+        f"genes (B1 `hvg_sex_genes.tsv`), which separate the sexes along a few low-variance directions that the "
+        f"neighbour graph sees; the mixing nulls have not been rerun with the design held fixed, so some of these "
+        f"may weaken (both the review's suspicion, not tested). The variance test is the one B1 designated, and the "
+        f"one the summary uses. For the sort in ALL, same-class "
         f"nuclei of a donor's NeuN+ and all-nuclei libraries mix more than the null predicts "
         f"({'; '.join(f'{OBJ_TEAM[r.object]} {f_num(r.mixing_within_unit, 2)} against {f_num(r.mixing_null_mean, 2)}' for r in srt.itertuples())}), "
         f"though less than chance (1).")
@@ -1149,6 +1172,23 @@ def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="") -> str:
         "the custom team): artefact.",
     ]
     L.append("\n".join(f"- {x}" for x in rd))
+    if crn is not None:
+        bef = crn[["observed_pass_before_nesting", "null_mean_before_nesting"]]
+        top = crn.sort_values("p_any_after_nesting_under_null", ascending=False).iloc[0]
+        L.append(
+            f"**What chance gives (independent review).** With sex, condition and APOE values permuted across donors "
+            f"within study (`B1_checks/cluster_rule_null.tsv`), the rule before B1's nesting fires about as often as "
+            f"on the real values (observed {f_range(bef['observed_pass_before_nesting'], 0)} clusters per object and "
+            f"covariate, chance means {f_range(bef['null_mean_before_nesting'], 1)}); every such hit is inherited "
+            f"from a donor- or study-specific cluster, which is why the nesting is needed. After nesting, chance "
+            f"gives {f_range(crn['null_mean_after_nesting'], 1)} defined clusters per object and covariate (at most "
+            f"a {pc(top['p_any_after_nesting_under_null'], 0)} chance of at least one, {OBJ_TXT[top['object']]} "
+            f"{COV_TXT.get(top['covariate'], top['covariate'])}). So 'no cluster is defined by AD, sex or APOE' is "
+            f"what chance gives: the rule detects only a near-exclusive state, and says nothing about weaker "
+            f"associations, which the donor-level test below addresses. The rule also has no minimum size (two "
+            f"defined clusters hold {f_range(d.nsmallest(2, 'n_cells')['n_cells'], 0)} nuclei), and B1 tightened it "
+            f"twice after seeing the results; the review asks that the thresholds be reported as tuned on these "
+            f"data.")
     L.append("{{insert:tab:structure-defined}}")
     L.append("{{insert:fig:structure-dominance}}")
 
@@ -1160,23 +1200,27 @@ def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="") -> str:
     L.append(
         f"**They agree** on cell types (broad class agreement on shared nuclei {bca}"
         + (", {{tab:structure-teams}})" if has_teams else ", B1 `cross_team_agreement.tsv`)")
-        + ", on the order of the ranking, on what does not structure the data (sex, APOE and age stay within the "
-          "null in every object under the variance test; the sort does not move same-class nuclei within donors in "
-          "either ALL object), and on two artefact clusters (the one-donor ependymal cluster, and the GSE303823 "
+        + ", on what does not structure the data by the variance test (sex and APOE ε4 stay within the null in "
+          "every object, with or without the design held fixed, although sex segregates neighbourhoods in ALL "
+          "custom; the sort does not move same-class nuclei within donors in either ALL object), and on two artefact clusters (the one-donor ependymal cluster, and the GSE303823 "
           "DLB/PDD neurons where those donors are kept).")
     L.append(
         f"**They disagree on how much donor and study remain**: donor explains {per_obj('donor', EXC)} of the "
         f"within-class variance in excGSE263468, study {per_obj('study', EXC)}. fable5.1 integrated by sample, "
         f"custom by study-chemistry batch, ClawBio by library with scVI on the genes all six studies share (B1's "
         f"account of the teams' pipelines). B1 reads the differences below as following from this. "
-        f"**On whether disease structures the embedding**: AD against control exceeds the null in "
-        f"{V['ad_sig_teams']} only; the lighter the integration, the more donor and disease signal remain, and the "
-        f"embedding alone cannot say which is right. **On which clusters exist**: the resolution-1 clusterings agree "
+        f"**On whether disease structures the embedding**: under B1's null AD against control exceeds it in "
+        f"custom's objects only; with the design held fixed, only in {words_list([OBJ_TXT[o] for o in ad_d]) if have_d else 'the same'}"
+        f"{', where it cannot be separated from age and PMI' if have_d and all_custom_other else ''}. B1 reads this "
+        f"as the lighter integration leaving more donor and disease signal; the embedding alone cannot say which "
+        f"team is right. **On which clusters exist**: the resolution-1 clusterings agree "
         f"only moderately (ARI {ari}, NMI {nmi} on shared nuclei), and the clusters that carry metadata are the ones "
         f"that differ: the donor-defined clusters are each team's own, ClawBio alone splits oligodendrocytes by "
         f"chemistry, custom and fable5.1 alone split astrocytes in two. **On region and chemistry inside GSE263468 "
-        f"donors**: both exceed the null in both ALL objects, but are {f_range(chem_ratio, 0)} times larger in "
-        f"custom than in fable5.1.")
+        f"donors**: both exceed the null in both ALL objects, and are "
+        f"{f_range(chem_ratio_d if have_d else chem_ratio, 0)} times larger in custom than in fable5.1"
+        f"{' with the other held fixed' if have_d else ''}, a description rather than a calibrated comparison, since "
+        f"the embeddings differ in size and construction.")
     if has_teams:
         L.append("{{insert:tab:structure-teams}}")
 
@@ -1200,7 +1244,8 @@ def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="") -> str:
             d[(d["object"] == "EXC_clawbio") & (d["majority_class"] == "Astro")]["cluster"]) &
             (match["other_object"] == o1) & (match["best_match"].astype(str) == str(r1["cluster"]))]
         L.append(
-            f"No cluster is defined by AD, but B1's donor-level test finds one AD shift in two teams. In "
+            f"No cluster is defined by AD, but B1's donor-level test finds an AD shift in the same astrocyte state "
+            f"in two teams' clusterings. In "
             f"excGSE263468, custom and fable5.1 each split astrocytes into two large clusters, which B1 identifies "
             f"from the teams' marker notes as protoplasmic (SLC1A2, GPC5) and GFAP-high (the marker reading is B1's; "
             f"its tables do not hold markers). The GFAP-high clusters match across the two teams with Jaccard "
@@ -1250,8 +1295,8 @@ def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="") -> str:
                 f"absorbs whole donors: {nw(len(whole))} AD donors have at least 98% of their astrocytes in it "
                 f"({words_list([f'{r.donor.split('_', 1)[1]} of {r.study}, against {pc(r.prop_hi_fable, 0)} in fable5.1' for r in whole.itertuples()])}).",
                 (f"*It partly tracks tissue composition.* The donor's oligodendrocyte share predicts the GFAP-high "
-                 f"share and is higher in AD donors ({'; '.join(f'{OBJ_TEAM[o]} {oli[o].diff * 100:+.1f} points, {pv(oli[o].p)}' for o in (o1, o2) if oli[o] is not None)}). "
-                 f"Adjusted for it, the shift is {'; '.join(f'{OBJ_TEAM[o]} {adj[o].diff * 100:+.1f} points ({pv(adj[o].p)})' for o in (o1, o2) if adj[o] is not None)}. "
+                 f"share and is higher in AD donors ({'; '.join(f'{OBJ_TEAM[o]} {oli[o]['diff'] * 100:+.1f} points, {pv(oli[o]['p'])}' for o in (o1, o2) if oli[o] is not None)}). "
+                 f"Adjusted for it, the shift is {'; '.join(f'{OBJ_TEAM[o]} {adj[o]['diff'] * 100:+.1f} points ({pv(adj[o]['p'])})' for o in (o1, o2) if adj[o] is not None)}. "
                  f"Oligodendrocyte share may itself rise with neuron loss in AD, so this is a sensitivity analysis, "
                  f"not a correction.") if all(v is not None for v in adj.values()) else "",
                 (f"*The only test in independent donors is null (exploratory).* Neither ALL clustering splits "
@@ -1263,7 +1308,7 @@ def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="") -> str:
             ]
             L.append(
                 "**The independent review's assessment: a candidate, not two-team evidence.** The review reproduced "
-                f"B1's test (custom {pv(bl_.p)} with 4,999 permutations) and found:" if bl_ is not None else
+                f"B1's test (custom {pv(bl_['p'])} with 4,999 permutations) and found:" if bl_ is not None else
                 "**The independent review's assessment: a candidate, not two-team evidence.**")
             L.append("\n".join(f"- {x}" for x in rv_txt if x))
             if len(claw_ad):
@@ -1307,8 +1352,9 @@ def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="") -> str:
         "composition, and also any covariate effect large enough to have changed a cluster's label.",
         f"**Thin covariates.** In excGSE263468, PMI is recorded for {recorded('pmi_h')}, age for "
         f"{recorded('age')} and APOE for {recorded('apoe4_flag')}: tests of these speak for those studies only. "
-        "Inside GSE327289 the four-level condition is confounded with sequencing batch (B1); AD against control is "
-        "not.",
+        "Inside GSE327289 every non-AD dementia donor and every AD donor was sequenced in a different batch, and "
+        "only some controls share the AD donors' batch: the four-level condition is confounded with batch, and AD "
+        "against control is not clean of it either (the review's correction of B1's 'clean').",
         f"**Multiplicity.** Each object has {f_range(tested.groupby('object').size(), 0)} covariates with a "
         f"permutation null; B1's BH q-values within object are in the table file of {{{{tab:structure-ranking}}}}. "
         f"The 90% and 75% thresholds of the cluster rule are provisional.",
@@ -1342,15 +1388,34 @@ def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="") -> str:
         chk.append(f"The report mentions only the astrocyte association; the table has {nw(len(other_assoc))} more "
                    f"at q < 0.05 (above).")
     V["n_report_table_differences"] = str(len(chk))
-    L.append("**Checked against B1's tables.** Every number above is computed from B1's tables. Where B1's "
-             "report reads them differently, the table is followed here:")
+    rev = sorted(REVIEW_DIR.glob("B1*review*.md")) if REVIEW_DIR.exists() else []
+    L.append("**Checked against B1's tables.** Every number above is computed from B1's tables"
+             + (" and, where marked, the independent review's" if rev else "")
+             + ". Where B1's report reads them differently, the table is followed here"
+             + ("; the independent review found each of these too:" if rev else ":"))
     L.append("\n".join(f"- {x}" for x in chk))
 
-    # review placeholder
-    rev = sorted(REVIEW_DIR.glob("B1*review*.md")) if REVIEW_DIR.exists() else []
+    # independent review
     if rev:
-        L.append("::: {.pending}\n**Independent statistical review of B1.** The review has handed back "
-                 f"(`analyses/review/{rev[0].name}`); its findings are to be summarised here and in section 9.\n:::")
+        status = ("B1 is correcting its analysis; until its corrected tables land, the design-fixed results above "
+                  "come from the review's rerun and are provisional. This section takes B1's corrected tables when "
+                  "they appear." if d_review or not have_d else
+                  "B1 has published corrected tables; the design-fixed results above come from them.")
+        items = [
+            "the design-fixed null (condition, AD against control, the PMI split; above);",
+            "sex and the neighbour tests (above);",
+            "the astrocyte shift as a candidate, with its reasons (above);",
+            "chemistry and region at about half the stated size, and the sort's mixing (above);",
+            "the cluster rule's chance calibration and the PMI cluster's exception (above);",
+            "metadata facts other sections rely on: GSE243292's XIST is measured (and male-like), not absent; in "
+            "GSE327289 AD against control is not clean of batch (every AD donor in one batch); the condition field "
+            "differs between objects, so `donor_flags.tsv` should be used (sections 1, 5 and 6).",
+        ]
+        L.append("::: {.callout}\n**Independent statistical review of B1** "
+                 f"(`analyses/review/{rev[0].name}`, checks in `analyses/review/B1_checks/`). "
+                 + (f"Verdict: *{review_verdict[0]}* " if review_verdict else "")
+                 + "Every R² and permutation p in B1's tables reproduces exactly. Its corrections are carried into "
+                   "this section:\n\n" + "\n".join(f"- {x}" for x in items) + f"\n\n{status}\n:::")
     else:
         L.append("::: {.pending}\n**Independent statistical review of B1: under way.** An independent reviewer is "
                  "checking B1's statistics. Its findings will be placed here, and any that change a verdict will be "
@@ -1423,10 +1488,13 @@ def write_verdicts(c, dt=None, dlabel=""):
                 if len(covs) > 1:
                     num = tests(objs, covs[1])
                     nsig = num[(num["p"] < ALPHA) & (num["q"] < ALPHA)]
-                    if len(num) and not len(nsig):
-                        det += f"; numeric {flag} within its null (q {f_range(num['q'], 2)})"
-                    elif len(nsig):
+                    nnom = num[(num["p"] < ALPHA) & ~(num["q"] < ALPHA)]
+                    if len(nsig):
                         det += f"; numeric {flag} beyond it in {pq(nsig)}"
+                    elif len(nnom):
+                        det += f"; numeric {flag} p < 0.05 but q ≥ 0.05 in {pq(nnom)}"
+                    elif len(num):
+                        det += f"; numeric {flag} within its null (q {f_range(num['q'], 2)})"
                 if flag in ("pmi", "age", "apoe4"):
                     col = {"pmi": "pmi_h", "age": "age", "apoe4": "apoe4_flag"}[flag]
                     df_ = read_tsv(P["donor_flags"])

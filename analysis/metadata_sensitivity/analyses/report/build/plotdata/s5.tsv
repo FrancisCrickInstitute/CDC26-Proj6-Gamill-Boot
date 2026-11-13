@@ -1,0 +1,169 @@
+figure	pool	team	cls	flag	quantity	value	y	axis_label
+comp-full	exc	custom	glut	fixed	effect	-0.3286642290723523	-0.22	Glutamatergic
+comp-full	exc	custom	gaba	fixed	effect	-0.8912666668672797	0.78	GABAergic
+comp-full	exc	custom	astro	fixed	effect	-0.065606028092506	1.78	Astrocyte
+comp-full	exc	custom	oligo	fixed	effect	0.411502713700011	2.78	Oligodendrocyte
+comp-full	exc	custom	opc	fixed	effect	-0.21979630396893207	3.78	OPC
+comp-full	exc	custom	micro	fixed	effect	1.0938305143010605	4.78	Microglia (+PVM)
+comp-full	exc	fable5.1	glut	fixed	effect	-0.46566194337458	0.0	Glutamatergic
+comp-full	exc	fable5.1	gaba	fixed	effect	-0.678770095716859	1.0	GABAergic
+comp-full	exc	fable5.1	astro	fixed	effect	0.0843364946824446	2.0	Astrocyte
+comp-full	exc	fable5.1	oligo	fixed	effect	0.34223012379359874	3.0	Oligodendrocyte
+comp-full	exc	fable5.1	opc	fixed	effect	-0.10187283860541088	4.0	OPC
+comp-full	exc	fable5.1	micro	fixed	effect	0.8197382592208056	5.0	Microglia (+PVM)
+comp-full	exc	ClawBio	glut	fixed	effect	-0.4541307690551184	0.22	Glutamatergic
+comp-full	exc	ClawBio	gaba	fixed	effect	-0.7014838128507447	1.22	GABAergic
+comp-full	exc	ClawBio	astro	fixed	effect	0.1024463743827007	2.22	Astrocyte
+comp-full	exc	ClawBio	oligo	fixed	effect	0.3568056958204148	3.22	Oligodendrocyte
+comp-full	exc	ClawBio	opc	fixed	effect	-0.048547022934569424	4.22	OPC
+comp-full	exc	ClawBio	micro	fixed	effect	0.7449095346373168	5.22	Microglia (+PVM)
+comp-full	exc	custom	glut	random	effect	-0.29158842722926526	-0.22	Glutamatergic
+comp-full	exc	custom	gaba	random	effect	-0.8673921520284175	0.78	GABAergic
+comp-full	exc	custom	astro	random	effect	-0.11741740561670636	1.78	Astrocyte
+comp-full	exc	custom	oligo	random	effect	0.3741578083966873	2.78	Oligodendrocyte
+comp-full	exc	custom	opc	random	effect	-0.24406040323191897	3.78	OPC
+comp-full	exc	custom	micro	random	effect	0.9974368657315303	4.78	Microglia (+PVM)
+comp-full	exc	fable5.1	glut	random	effect	-0.545599155779571	0.0	Glutamatergic
+comp-full	exc	fable5.1	gaba	random	effect	-0.735197236211928	1.0	GABAergic
+comp-full	exc	fable5.1	astro	random	effect	0.1076747644389831	2.0	Astrocyte
+comp-full	exc	fable5.1	oligo	random	effect	0.25858584320671124	3.0	Oligodendrocyte
+comp-full	exc	fable5.1	opc	random	effect	-0.13514847362827076	4.0	OPC
+comp-full	exc	fable5.1	micro	random	effect	0.8662293681563242	5.0	Microglia (+PVM)
+comp-full	exc	ClawBio	glut	random	effect	-0.4598411196387196	0.22	Glutamatergic
+comp-full	exc	ClawBio	gaba	random	effect	-0.718521768056337	1.22	GABAergic
+comp-full	exc	ClawBio	astro	random	effect	0.19692948389949053	2.22	Astrocyte
+comp-full	exc	ClawBio	oligo	random	effect	0.20284486357841483	3.22	Oligodendrocyte
+comp-full	exc	ClawBio	opc	random	effect	-0.060638698529171316	4.22	OPC
+comp-full	exc	ClawBio	micro	random	effect	0.8131862001701502	5.22	Microglia (+PVM)
+comp-full	all	custom	glut	fixed	effect	-0.2851899281188048	-0.22	Glutamatergic
+comp-full	all	custom	gaba	fixed	effect	-0.6191293738487321	0.78	GABAergic
+comp-full	all	custom	astro	fixed	effect	0.13628880030685087	1.78	Astrocyte
+comp-full	all	custom	oligo	fixed	effect	0.369228611945596	2.78	Oligodendrocyte
+comp-full	all	custom	opc	fixed	effect	-0.204136345094209	3.78	OPC
+comp-full	all	custom	micro	fixed	effect	0.6029382348092978	4.78	Microglia (+PVM)
+comp-full	all	fable5.1	glut	fixed	effect	-0.24298901190218422	0.0	Glutamatergic
+comp-full	all	fable5.1	gaba	fixed	effect	-0.6144826667926937	1.0	GABAergic
+comp-full	all	fable5.1	astro	fixed	effect	0.17818726546800764	2.0	Astrocyte
+comp-full	all	fable5.1	oligo	fixed	effect	0.38103226397233086	3.0	Oligodendrocyte
+comp-full	all	fable5.1	opc	fixed	effect	-0.22735558078565407	4.0	OPC
+comp-full	all	fable5.1	micro	fixed	effect	0.5256077300401907	5.0	Microglia (+PVM)
+comp-full	all	ClawBio	glut	fixed	effect	-0.2973259654848999	0.22	Glutamatergic
+comp-full	all	ClawBio	gaba	fixed	effect	-0.5839921215569965	1.22	GABAergic
+comp-full	all	ClawBio	astro	fixed	effect	0.1944983296886782	2.22	Astrocyte
+comp-full	all	ClawBio	oligo	fixed	effect	0.3864542977208934	3.22	Oligodendrocyte
+comp-full	all	ClawBio	opc	fixed	effect	-0.19674575131086755	4.22	OPC
+comp-full	all	ClawBio	micro	fixed	effect	0.4971112109431923	5.22	Microglia (+PVM)
+comp-full	all	custom	glut	random	effect	-0.3682016599824156	-0.22	Glutamatergic
+comp-full	all	custom	gaba	random	effect	-0.6181686321680618	0.78	GABAergic
+comp-full	all	custom	astro	random	effect	0.10487202001906204	1.78	Astrocyte
+comp-full	all	custom	oligo	random	effect	0.3370821639319133	2.78	Oligodendrocyte
+comp-full	all	custom	opc	random	effect	-0.24126719835472252	3.78	OPC
+comp-full	all	custom	micro	random	effect	0.7302528382029259	4.78	Microglia (+PVM)
+comp-full	all	fable5.1	glut	random	effect	-0.2881801605701575	0.0	Glutamatergic
+comp-full	all	fable5.1	gaba	random	effect	-0.6047930179469864	1.0	GABAergic
+comp-full	all	fable5.1	astro	random	effect	0.1838859000485726	2.0	Astrocyte
+comp-full	all	fable5.1	oligo	random	effect	0.2644356366999149	3.0	Oligodendrocyte
+comp-full	all	fable5.1	opc	random	effect	-0.28241205658158736	4.0	OPC
+comp-full	all	fable5.1	micro	random	effect	0.6617157953399239	5.0	Microglia (+PVM)
+comp-full	all	ClawBio	glut	random	effect	-0.3585137237950559	0.22	Glutamatergic
+comp-full	all	ClawBio	gaba	random	effect	-0.5608626525699831	1.22	GABAergic
+comp-full	all	ClawBio	astro	random	effect	0.24865986225723527	2.22	Astrocyte
+comp-full	all	ClawBio	oligo	random	effect	0.22817279326626952	3.22	Oligodendrocyte
+comp-full	all	ClawBio	opc	random	effect	-0.19751456633198974	4.22	OPC
+comp-full	all	ClawBio	micro	random	effect	0.6307834576912681	5.22	Microglia (+PVM)
+comp-int-exc	exc	custom	glut	sex	interaction	0.3748155927376734	0.0	Glutamatergic
+comp-int-exc	exc	custom	gaba	sex	interaction	-0.7730371657762763	1.0	GABAergic
+comp-int-exc	exc	custom	astro	sex	interaction	0.1331891660602426	2.0	Astrocyte
+comp-int-exc	exc	custom	oligo	sex	interaction	-0.8653895072393272	3.0	Oligodendrocyte
+comp-int-exc	exc	custom	opc	sex	interaction	0.5447516101213452	4.0	OPC
+comp-int-exc	exc	custom	micro	sex	interaction	0.5856703040963374	5.0	Microglia (+PVM)
+comp-int-exc	exc	custom	glut	age_continuous	interaction	0.36311106530418213	0.0	Glutamatergic
+comp-int-exc	exc	custom	gaba	age_continuous	interaction	0.7011036917743434	1.0	GABAergic
+comp-int-exc	exc	custom	astro	age_continuous	interaction	0.8093657012915056	2.0	Astrocyte
+comp-int-exc	exc	custom	oligo	age_continuous	interaction	-0.8055132238084207	3.0	Oligodendrocyte
+comp-int-exc	exc	custom	opc	age_continuous	interaction	0.2564451223640407	4.0	OPC
+comp-int-exc	exc	custom	micro	age_continuous	interaction	-1.3245123569256467	5.0	Microglia (+PVM)
+comp-int-exc	exc	custom	glut	pmi_continuous	interaction	-0.8828862431704837	0.0	Glutamatergic
+comp-int-exc	exc	custom	gaba	pmi_continuous	interaction	-1.675370751320454	1.0	GABAergic
+comp-int-exc	exc	custom	astro	pmi_continuous	interaction	-1.4685312786299047	2.0	Astrocyte
+comp-int-exc	exc	custom	oligo	pmi_continuous	interaction	0.9052568581519219	3.0	Oligodendrocyte
+comp-int-exc	exc	custom	opc	pmi_continuous	interaction	-1.3821293585899235	4.0	OPC
+comp-int-exc	exc	custom	micro	pmi_continuous	interaction	4.503660773558851	5.0	Microglia (+PVM)
+comp-int-exc	exc	custom	glut	study:GSE138852	interaction	2.4748735029481708	0.0	Glutamatergic
+comp-int-exc	exc	custom	gaba	study:GSE138852	interaction	-0.2079631770332601	1.0	GABAergic
+comp-int-exc	exc	custom	astro	study:GSE138852	interaction	-0.969942015237655	2.0	Astrocyte
+comp-int-exc	exc	custom	oligo	study:GSE138852	interaction	0.8297214506941403	3.0	Oligodendrocyte
+comp-int-exc	exc	custom	opc	study:GSE138852	interaction	-0.577697351180755	4.0	OPC
+comp-int-exc	exc	custom	micro	study:GSE138852	interaction	-1.5489924101906452	5.0	Microglia (+PVM)
+comp-int-exc	exc	custom	glut	study:GSE284141	interaction	-0.2899922831252191	0.0	Glutamatergic
+comp-int-exc	exc	custom	gaba	study:GSE284141	interaction	0.9428720107797441	1.0	GABAergic
+comp-int-exc	exc	custom	astro	study:GSE284141	interaction	0.05862478009669307	2.0	Astrocyte
+comp-int-exc	exc	custom	oligo	study:GSE284141	interaction	-0.42195367117697574	3.0	Oligodendrocyte
+comp-int-exc	exc	custom	opc	study:GSE284141	interaction	-0.4582931007995646	4.0	OPC
+comp-int-exc	exc	custom	micro	study:GSE284141	interaction	0.16874226422532307	5.0	Microglia (+PVM)
+comp-int-exc	exc	custom	glut	study:GSE303823	interaction	-1.4810073879531285	0.0	Glutamatergic
+comp-int-exc	exc	custom	gaba	study:GSE303823	interaction	-0.6417749570120954	1.0	GABAergic
+comp-int-exc	exc	custom	astro	study:GSE303823	interaction	-0.06704759561518986	2.0	Astrocyte
+comp-int-exc	exc	custom	oligo	study:GSE303823	interaction	1.099111672106586	3.0	Oligodendrocyte
+comp-int-exc	exc	custom	opc	study:GSE303823	interaction	0.6391594349583053	4.0	OPC
+comp-int-exc	exc	custom	micro	study:GSE303823	interaction	0.45155883351552517	5.0	Microglia (+PVM)
+comp-int-all	all	custom	glut	sex	interaction	0.6598111188553012	0.0	Glutamatergic
+comp-int-all	all	custom	gaba	sex	interaction	-0.14264117541716817	1.0	GABAergic
+comp-int-all	all	custom	astro	sex	interaction	0.3861364627050458	2.0	Astrocyte
+comp-int-all	all	custom	oligo	sex	interaction	-0.8566073053739651	3.0	Oligodendrocyte
+comp-int-all	all	custom	opc	sex	interaction	0.16353605362648196	4.0	OPC
+comp-int-all	all	custom	micro	sex	interaction	-0.210235154395691	5.0	Microglia (+PVM)
+comp-int-all	all	custom	glut	chemistry	interaction	0.5430075166142168	0.0	Glutamatergic
+comp-int-all	all	custom	gaba	chemistry	interaction	0.9470657509962761	1.0	GABAergic
+comp-int-all	all	custom	astro	chemistry	interaction	-0.25681967320297117	2.0	Astrocyte
+comp-int-all	all	custom	oligo	chemistry	interaction	-0.45529367703470347	3.0	Oligodendrocyte
+comp-int-all	all	custom	opc	chemistry	interaction	0.3817736723688462	4.0	OPC
+comp-int-all	all	custom	micro	chemistry	interaction	-1.1597335897416672	5.0	Microglia (+PVM)
+comp-int-all	all	custom	glut	region	interaction	0.006229096698196402	0.0	Glutamatergic
+comp-int-all	all	custom	gaba	region	interaction	-0.24203821639527387	1.0	GABAergic
+comp-int-all	all	custom	astro	region	interaction	-0.3228351734211051	2.0	Astrocyte
+comp-int-all	all	custom	oligo	region	interaction	0.3762703020876652	3.0	Oligodendrocyte
+comp-int-all	all	custom	opc	region	interaction	-0.4254041753499436	4.0	OPC
+comp-int-all	all	custom	micro	region	interaction	0.6077781663804598	5.0	Microglia (+PVM)
+comp-int-all	all	custom	glut	apoe4	interaction	-0.06392617872762872	0.0	Glutamatergic
+comp-int-all	all	custom	gaba	apoe4	interaction	-0.43650144928846724	1.0	GABAergic
+comp-int-all	all	custom	astro	apoe4	interaction	-0.13386173029053	2.0	Astrocyte
+comp-int-all	all	custom	oligo	apoe4	interaction	0.6926381839257869	3.0	Oligodendrocyte
+comp-int-all	all	custom	opc	apoe4	interaction	0.19591383211147734	4.0	OPC
+comp-int-all	all	custom	micro	apoe4	interaction	-0.2542626577306407	5.0	Microglia (+PVM)
+comp-int-all	all	custom	glut	age_continuous	interaction	0.035528498112064724	0.0	Glutamatergic
+comp-int-all	all	custom	gaba	age_continuous	interaction	0.04669849772521962	1.0	GABAergic
+comp-int-all	all	custom	astro	age_continuous	interaction	-0.14200092753046076	2.0	Astrocyte
+comp-int-all	all	custom	oligo	age_continuous	interaction	0.07775405862644956	3.0	Oligodendrocyte
+comp-int-all	all	custom	opc	age_continuous	interaction	-0.05694004562827997	4.0	OPC
+comp-int-all	all	custom	micro	age_continuous	interaction	0.03895991869500584	5.0	Microglia (+PVM)
+comp-int-all	all	custom	glut	pmi_continuous	interaction	-0.4156014091004034	0.0	Glutamatergic
+comp-int-all	all	custom	gaba	pmi_continuous	interaction	-0.2587137084993543	1.0	GABAergic
+comp-int-all	all	custom	astro	pmi_continuous	interaction	-0.3164813109286945	2.0	Astrocyte
+comp-int-all	all	custom	oligo	pmi_continuous	interaction	0.5523196944733789	3.0	Oligodendrocyte
+comp-int-all	all	custom	opc	pmi_continuous	interaction	-0.18352491466176069	4.0	OPC
+comp-int-all	all	custom	micro	pmi_continuous	interaction	0.6220016487168311	5.0	Microglia (+PVM)
+comp-int-all	all	custom	glut	study:GSE138852	interaction	1.0135890479858054	0.0	Glutamatergic
+comp-int-all	all	custom	gaba	study:GSE138852	interaction	-0.4012865893966062	1.0	GABAergic
+comp-int-all	all	custom	astro	study:GSE138852	interaction	-0.7986635305390396	2.0	Astrocyte
+comp-int-all	all	custom	oligo	study:GSE138852	interaction	1.0088789042349375	3.0	Oligodendrocyte
+comp-int-all	all	custom	opc	study:GSE138852	interaction	-0.3566032827907757	4.0	OPC
+comp-int-all	all	custom	micro	study:GSE138852	interaction	-0.46591454949431854	5.0	Microglia (+PVM)
+comp-int-all	all	custom	glut	study:GSE263468	interaction	0.2707016403705659	0.0	Glutamatergic
+comp-int-all	all	custom	gaba	study:GSE263468	interaction	0.34456277152156733	1.0	GABAergic
+comp-int-all	all	custom	astro	study:GSE263468	interaction	0.17157444037810657	2.0	Astrocyte
+comp-int-all	all	custom	oligo	study:GSE263468	interaction	0.040213506608222135	3.0	Oligodendrocyte
+comp-int-all	all	custom	opc	study:GSE263468	interaction	-0.23259667741248774	4.0	OPC
+comp-int-all	all	custom	micro	study:GSE263468	interaction	-0.5944556814659743	5.0	Microglia (+PVM)
+comp-int-all	all	custom	glut	study:GSE284141	interaction	-0.028023382833151016	0.0	Glutamatergic
+comp-int-all	all	custom	gaba	study:GSE284141	interaction	0.6781943126996727	1.0	GABAergic
+comp-int-all	all	custom	astro	study:GSE284141	interaction	-0.01251803261347783	2.0	Astrocyte
+comp-int-all	all	custom	oligo	study:GSE284141	interaction	-0.4385290117777291	3.0	Oligodendrocyte
+comp-int-all	all	custom	opc	study:GSE284141	interaction	-0.07670196543002916	4.0	OPC
+comp-int-all	all	custom	micro	study:GSE284141	interaction	-0.12242192004528278	5.0	Microglia (+PVM)
+comp-int-all	all	custom	glut	study:GSE303823	interaction	-1.257230118508219	0.0	Glutamatergic
+comp-int-all	all	custom	gaba	study:GSE303823	interaction	-0.7978103187954582	1.0	GABAergic
+comp-int-all	all	custom	astro	study:GSE303823	interaction	-0.22822056119383471	2.0	Astrocyte
+comp-int-all	all	custom	oligo	study:GSE303823	interaction	0.8058989234317244	3.0	Oligodendrocyte
+comp-int-all	all	custom	opc	study:GSE303823	interaction	0.5815275718528586	4.0	OPC
+comp-int-all	all	custom	micro	study:GSE303823	interaction	0.8958345032129248	5.0	Microglia (+PVM)

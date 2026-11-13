@@ -74,6 +74,12 @@ The matched-random-subset calibration is no longer part of the verdict.
 - **Kept as description** for sex, APOE4 and the study leave-outs: R = 1,000, matched on donors per study × condition, or per condition for a study left out.
 - **Removed** for chemistry, region and sort, a departure from the brief made on the review's advice.
 
+**Post hoc minimum count** (added after the review's follow-up, about 14:50 UTC; reported beside version 2, not replacing it).
+
+- **The rule.** A class is used in a study only if its median count per unit there, in that labelling and pool, is at least 20. Otherwise that class is missing for every unit of that study, and limma fits each class on its available units.
+- **How it runs.** Steps 12 and 15 with the argument 20, writing `*_studymin20.tsv`; compared with version 2 by `17_mincount_compare.py`.
+- **A per-unit version, tried first and rejected.** It treated every unit × class cell below 20 as missing, which selects units on the outcome. It masked low-microglia Drop-seq control units of GSE263468, and so created a spurious PMI interaction. Its tables are kept in `superseded/tables_min20_perunit_rejected/`.
+
 **Robustness.** For every interaction with q < 0.05 within its flag, the model is refitted leaving out one donor at a time, and the data it rests on are tabulated (`tables/corr_robustness*.tsv`).
 
 **Sorted material (review findings 1a to 1d).**
@@ -88,7 +94,7 @@ The matched-random-subset calibration is no longer part of the verdict.
 
 **Labelling comparison (review finding 7).** On donors shared by all three labellings: limma on each unit's CLR difference between two labellings, `~ study + condition`, with moderated-t intervals. Also the correlation and sign agreement of the effect vectors.
 
-**Astrocyte follow-up (fixed in the log at 13:40 UTC, before computing).** It was chosen after B1 saw the signal: a confirmation in the same data.
+**Astrocyte follow-up (fixed in the log at 13:40 UTC, before computing).** It is a donor-level re-estimate of a signal selected in these data. Its p-values are not confirmatory, because the hypothesis was chosen after B1 saw the signal, on clusters drawn from the same nuclei.
 
 - **Classes.** The two teams' own astrocyte states, which coincide exactly with B1's clusters: GFAP-high against all other astrocytes.
 - **Scope.** excGSE263468 only.
@@ -125,4 +131,6 @@ The matched-random-subset calibration is no longer part of the verdict.
 | 13 | `13_library_level.py` | NeuN+ paired test, decomposition, descriptive tables, GSE263468 library groups, GSE303823 check | current |
 | 14 | `14_corrected_assemble.py` | revised verdicts, report tables, figures 1–4 | current |
 | 15 | `15_robustness.R` | leave-one-donor-out for every q < 0.05 interaction | current |
+| 16 | `16_astro_checks.R` | astrocyte checks after B1's review: leave one study out, oligodendrocyte-share covariate, three whole-donor AD donors left out (run locally, base R) | current |
+| 17 | `17_mincount_compare.py` | version 2 against the post hoc study-level minimum count (steps 12 and 15 with argument 20) | current |
 | – | `supersede_v1.sh` | moved version 1's outputs to `superseded/` | run once |

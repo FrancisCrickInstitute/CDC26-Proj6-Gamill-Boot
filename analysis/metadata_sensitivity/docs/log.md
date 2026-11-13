@@ -78,6 +78,15 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 27. **Mrinal asked how to present the slide.** Gave a three-minute walk-through, the caveats to say up front and likely questions, including the Chia tissue caveat.
 28. **B5 version 3: S6, the Chia striatal check.** The primary count is unchanged at 10 of 45, with C03–C06 qualified. With striatal fraction as a covariate (S6a): 8 of 45 under the registry rule, 39 under the claim-level rule. On DLB/PDD donors under 20% striatal (S6b): 9 of 43 and 38. MSR1 is not explained by tissue (its effect grows). HSPA1A keeps its direction but drops about 1 log2; C04 is reproduced only without the adjustment. Sent to BR.
 
+29. **B3: astrocyte re-test and review wording.**
+    - **Astrocytes are a candidate, not a finding.** Custom: +29 points, falling to +10.9 (p 0.15) with the oligodendrocyte-share covariate and without the three whole-donor AD donors. fable5.1: +15, holding at +11.7 (p 0.016) under both. The test is called a donor-level re-estimate, not a confirmation.
+    - **GSE138852 glutamatergic result.** Now excluded by a post hoc minimum-count rule (median at least 20 per unit per study). The rule changes nothing else.
+    - **Slide.** The astrocyte line in version 2 was shortened to "shrinks under checks", and the review status was updated; the slide was re-rendered and checked.
+30. **RS3: section 3 updated with the B1 review.**
+    - **Design-fixed null.** AD vs control is beyond the null only in ALL custom, where it cannot be separated from age or the PMI split. Sex segregates neighbourhoods in ALL custom.
+    - **PMI in ALL.** Under the agreed rule (p and q < 0.05), PMI in ALL is now "no detectable effect": q = 0.055 in both objects. I confirmed the rule stays.
+    - **For B1.** Told the file-naming convention for its corrected design-fixed tables, so the section takes them without changes.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

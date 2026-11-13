@@ -2,6 +2,15 @@
 
 One entry per build that brought something in. Times UTC, 2026-11-13.
 
+## 14:17: B3 version 2, B5 version 3, B1 review folded in
+
+- **Built:** `report.html` (3.5 MB) and `report.pdf` (55 pages). Checks passed: HTML opened alone and offline, every figure loaded, no external reference; PDF has every caption, page numbers, contents and no margin overflow; every plotted value matches its source table (composition against B3's version-2 tables, claims against B5's version-3 tables).
+- **Section 5 rebuilt from B3 version 2** (`tables/corr_*`, `core_*`, `neun_paired`, `astro_*`): six-class finding with study fixed and random; within-study interaction verdicts; leave-one-donor-out table; interaction forest plots with the detectable-size band; GSE327289 on log2(microglia/astrocyte) and the paired NeuN+ test; labelling agreement; astrocyte addendum as a re-estimate, not a confirmation; review addendum (sound) and its remaining points. B3's tables give most effects in natural-log units; the report converts to log2 and checks the convention against `corr_verdicts`/`corr_interactions`.
+- **Section 7 rebuilt from B5 version 3:** "cannot be answered" with B5's four reasons first; counts under both rules; one sensitivity table (S2 to S6b, Holm read from B5's report); S6 table for the Chia DLB/PDD claims; †S6 qualifier beside C03 to C06 in the grid, the claims table and the text; review addendum (sound).
+- **Summary:** B1 bullet qualified (design-fixed AD test, neighbour test for sex, cluster rule under chance); composition bullet rewritten (solid for these donors, not established across studies; no flag robustly modifies it); claims bullet rewritten. Summary matrix: B3 column from version 2 (a 'matters' in one labelling, or lost on leaving one donor out, is shown as 'candidate'); B5 column 'not assessable' wherever a flag splits a study (the question cannot be answered); review notes replaced (`scripts/review_notes.tsv`).
+- **Section 1:** metadata facts corrected after the B1 review, from B1's tables: GSE327289's batch entanglement, the condition field per object, GSE243292's XIST and chrY.
+- **Synthesis and limitations** rewritten for the corrected analyses and the three reviews.
+
 ## 14:00: first complete render (provisional)
 
 - **Built:** `report.md`, `report.html` (self-contained, 3.9 MB), `report.pdf` (56 pages, A4), by `scripts/build_report.sh`. Checks passed (`build/checks.json`): HTML opened alone in an empty folder with the network blocked, 16 of 16 figures loaded, no external reference; PDF has every figure and table caption, page numbers on every page, a table of contents, nothing printed into the margins; 661 plotted values match their source tables.

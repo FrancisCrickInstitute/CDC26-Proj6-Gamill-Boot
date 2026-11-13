@@ -9,11 +9,13 @@ suppressPackageStartupMessages({ .libPaths(c(Sys.getenv("R_LIBS_USER"), .libPath
 args <- commandArgs(trailingOnly = TRUE)
 OUT <- if (length(args)) args[1] else
   "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_composition"
-# optional second argument (post hoc, after the review's follow-up, 14:40Z): minimum nuclei of a class in a unit.
-# A (unit, class) cell below it is missing for that class (the CLR is still computed over all six classes); outputs
-# then carry the suffix _min<N>. Without it, version 2 exactly.
+# optional second argument (post hoc, after the review's follow-up, 14:50Z): a class is used in a study only if its
+# MEDIAN count per unit in that study (primary full units of that labelling and pool) is at least N; otherwise that
+# class is missing for every unit of the study (the CLR is still computed over all six classes). A per-unit rule was
+# tried first and rejected: it drops units because the outcome class is rare in them (selection on the outcome).
+# Outputs carry the suffix _studymin<N>. Without the argument, version 2 exactly.
 MINC <- if (length(args) >= 2) as.numeric(args[2]) else 0
-SUF <- if (MINC > 0) paste0("_min", MINC) else ""
+SUF <- if (MINC > 0) paste0("_studymin", MINC) else ""
 CORE <- c("glut", "gaba", "astro", "oligo", "opc", "micro")
 ALLC <- c(CORE, "endo", "vasc", "tcell", "epend")
 rd <- function(f, num) { x <- read.delim(gzfile(file.path(OUT, f)), colClasses = "character", na.strings = character(0))
@@ -25,8 +27,20 @@ gl <- rd("work/g63_libgroups.tsv.gz", c("n_classed", CORE))
 don <- read.delim(file.path(OUT, "work/b1/donor_flags.tsv"), colClasses = "character", na.strings = character(0))
 MIN <- 3
 
-clr <- function(m) { l <- log(m + 0.5); z <- sweep(l, 2, colMeans(l)); if (MINC > 0) z[m < MINC] <- NA; z }
-cntm <- function(d, cls = CORE) { m <- t(as.matrix(d[, cls])); colnames(m) <- d$unit_id; m }
+clr <- function(m) { l <- log(m + 0.5); z <- sweep(l, 2, colMeans(l)); mk <- attr(m, "mask"); if (!is.null(mk)) z[mk] <- NA; z }
+MEDTAB <- NULL
+if (MINC > 0) {
+  fu <- cu[cu$variant == "primary" & cu$analysis == "full", ]
+  MEDTAB <- t(sapply(split(fu[, CORE], paste(fu$source, fu$pool, fu$study)), function(x) apply(x, 2, median)))
+}
+cntm <- function(d, cls = CORE) {
+  m <- t(as.matrix(d[, cls])); colnames(m) <- d$unit_id
+  if (!is.null(MEDTAB) && all(c("source", "pool", "study") %in% names(d))) {
+    key <- paste(d$source, d$pool, d$study)
+    attr(m, "mask") <- t(MEDTAB[key, cls, drop = FALSE] < MINC)
+  }
+  m
+}
 logitp <- function(m) { p <- sweep(m + 0.5, 2, colSums(m + 0.5), "/"); log(p / (1 - p)) }
 reduce <- function(X, keep) { q <- qr(X); ok <- sort(q$pivot[seq_len(q$rank)])
   if (!(keep %in% colnames(X)[ok])) return(NULL); X[, ok, drop = FALSE] }

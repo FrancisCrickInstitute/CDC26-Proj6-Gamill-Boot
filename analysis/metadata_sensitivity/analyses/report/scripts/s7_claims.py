@@ -47,7 +47,8 @@ def load():
     f = read_tsv(P["claims_full_data"])
     if "verdict_full" not in f.columns:  # version 2: registry rule in verdict_registry, tier, claim-level rule
         f["verdict_full"] = f["verdict_registry"]
-        f["reason_full"] = f["reason_untestable"].fillna(f["reason"]) if "reason" in f.columns else f["reason_untestable"]
+        ru = f["reason_untestable"].astype(object)
+        f["reason_full"] = ru.where(ru.notna(), f["reason"].astype(object)) if "reason" in f.columns else ru
     f["v"] = f["verdict_full"].map(V_NORM)
     f["adapted"] = f["label_source"].fillna("").str.startswith("adapted") | \
         (f["status"].fillna("") == "adapted" if "status" in f.columns else False)
@@ -94,7 +95,9 @@ def fig_grid(f, h):
         paper = g["paper"].iloc[0]
         rows.append(("header", f"{PAPER_LABEL.get(paper, paper)} ({st}): {len(g)} claims", None))
         for _, r in g.iterrows():
-            rows.append(("claim", short_claim(r) + (" (adapted)" if r["adapted"] else ""), r))
+            q = r.get("qualification", None)
+            rows.append(("claim", short_claim(r) + (" (adapted)" if r["adapted"] else "")
+                         + (" †S6" if isinstance(q, str) and "S6" in q else ""), r))
     n = len(rows)
     ncol = 1 + len(FLAG_COLS)
     fig = plt.figure(figsize=(S.TEXT_WIDTH_IN, 0.1 * n + 1.3))
@@ -189,7 +192,9 @@ def fig_grid(f, h):
               "(drawn from the claim's donors regardless of the flag) in which the claim is reproduced. Pale grey: "
               f"the half has fewer than {MIN_DONORS} donors of a group (case/control donors shown); hatched: the flag "
               "is constant within the study, so it cannot split the claim; dotted: not recorded there. Units: donors "
-              "(GSE138852: pooled libraries). Source: B5 `claims_full_data.tsv`, `claims_by_half.tsv` (per-study "
+              "(GSE138852: pooled libraries). †S6: Chia claims whose DLB/PDD donors hold striatal-like tissue that "
+              "the AD and control donors lack (B5 sensitivity S6). Source: B5 `claims_full_data.tsv`, "
+              "`claims_by_half.tsv` (per-study "
               "prepared objects of the custom team, authors' own labels; 'adapted': authors' clusters named by our "
               "Azimuth labels).", [P["claims_full_data"], P["claims_by_half"]])
 
@@ -303,6 +308,8 @@ def table_headline(f, h, i):
         else:
             itxt = "not estimable (no donor in a cell)"
         full = V_NORM[r["verdict_full"]] + (" (uncorrected threshold only)" if r["nominal_only"] else "")
+        if isinstance(r.get("qualification", None), str) and "S6" in r["qualification"]:
+            full += "; †S6 striatal tissue in DLB/PDD donors"
         rows.append({"Claim": cid + (" (adapted)" if r["adapted"] else ""),
                      "Gene, cells, comparison": f"{r['gene']}, {r['claim_cell_type']}, {r['comparison']}",
                      "Full data": full, "Flag": S.FLAG_LABELS[flag],
@@ -369,8 +376,15 @@ def table_summary(f, h, i, V):
     V["n_reproduced_adapted"] = str(int(rep["adapted"].sum()))
     no = rep[rep["nominal_only"]]
     V["n_nominal_only"] = str(len(no))
-    V["nominal_only_list"] = words_list([c.replace("2025_", " ").replace("chia", "Chia").replace(
-        "rodriguez", "Rodriguez-Rodriguez") for c in no["claim_id"]])
+
+    def nm(cid):
+        q = f.set_index("claim_id").loc[cid, "qualification"] if "qualification" in f.columns else None
+        base = cid.replace("2025_", " ").replace("chia", "Chia").replace("rodriguez", "Rodriguez-Rodriguez") \
+            .replace("farrell", "Farrell")
+        return base + (" (striatal tissue in DLB/PDD donors, S6)" if isinstance(q, str) and "S6" in q else "")
+    V["nominal_only_list"] = words_list([nm(c) for c in no["claim_id"]])
+    qual = f[f["qualification"].fillna("").str.contains("S6")] if "qualification" in f.columns else f.iloc[0:0]
+    V["s6_qualified"] = words_list([c.split("_")[-1] for c in qual["claim_id"]]) or "none"
     V["nominal_only_fdr_range"] = f_range(no["FDR"], 2)
     by = no.groupby("paper").size()
     V["nominal_only_by_paper"] = words_list([f"{n} {PAPER_LABEL[p]}" for p, n in by.items()])
@@ -496,7 +510,8 @@ def table_scenarios(V):
                     "sensitivity analysis (S2 to S5) was chosen after the primary results were seen: S2 adds sex as "
                     "a covariate for Chia; S3 uses DESeq2 for Rodriguez-Rodriguez, as the paper did; S4 keeps one "
                     "library per Estrella donor (removing the controls' second, other-batch library); S5 lowers the "
-                    "nucleus floor to 2, which makes every claim testable." + note_holm),
+                    "nucleus floor to 2, which makes every claim testable; S6a adds each donor's striatal fraction as a covariate "
+                    "for the Chia DLB/PDD claims, S6b keeps only DLB/PDD donors with less than 20% striatal tissue." + note_holm),
                 widths=[26, 10, 10, 10, 12, 10, 10])
     prim = c[c["analysis"].str.startswith("Primary")].iloc[0]
     V["sc_tested"] = str(int(prim["tested"]))
@@ -505,6 +520,40 @@ def table_scenarios(V):
     V["sc_registry_range"] = f_range(c["reproduced_registry_rule"], 0)
     V["sc_claimlevel_range"] = f_range(c["reproduced_claim_level_rule"], 0)
     V["holm"] = f"{holm.group(1)} of {holm.group(2)}" if holm else "not stated"
+
+
+def table_s6(V):
+    p = T / "sensitivity_chia_striatal_v3.tsv"
+    if not p.exists():
+        return
+    x = read_tsv(p)
+    f = read_tsv(P["claims_full_data"]).set_index("claim_id")
+    rows = []
+    for cid, g in x.groupby("claim_id", sort=False):
+        r = f.loc[cid]
+        row = {"Claim": cid, "Gene, cells, comparison": f"{r['gene']}, {r['claim_cell_type']}, {r['comparison']}",
+               "Primary: log2FC, p, verdict": f"{f_num(r['logFC'], 2, True)}, p {f_p(r['p_used'])}, "
+                                               f"{V_NORM.get(r['verdict_registry'], r['verdict_registry'])}"}
+        for k, (_, q) in enumerate(g.iterrows()):
+            lab = "S6a (striatal covariate)" if str(q["analysis"]).startswith("S6a") else "S6b (< 20% striatal)"
+            row[lab] = (f"{f_num(q['logFC'], 2, True)}, p {f_p(q['p_used'])}, {V_NORM.get(q['verdict'], q['verdict'])}"
+                        if np.isfinite(q["logFC"]) else f"untestable ({q['note']})")
+        rows.append(row)
+    t = pd.DataFrame(rows)
+    table_block("claims-s6", t, "Claims: the Chia 2025 DLB/PDD claims with the striatal tissue taken into account "
+                "(B5 sensitivity S6, post hoc).", [p, P["claims_full_data"]],
+                notes="GSE303823's DLB and PDD donors hold striatal (medium-spiny-like) nuclei that its AD and control "
+                      "donors lack, although all are recorded as prefrontal cortex (B3's check). S6a adds each "
+                      "donor's striatal fraction as a covariate; S6b keeps only DLB/PDD donors with less than 20% "
+                      "striatal tissue. Verdicts under the registry rule; p as the registry's criterion (nominal for "
+                      "Chia).", widths=[16, 30, 22, 24, 24])
+    c = read_tsv(P["counts_side_by_side_v2"])
+    for tag in ("S6a", "S6b"):
+        y = c[c["analysis"].str.startswith(tag)]
+        if len(y):
+            y = y.iloc[0]
+            V[f"{tag}_counts"] = f"{int(y['reproduced_registry_rule'])} of {int(y['tested'])} (registry rule), " \
+                                 f"{int(y['reproduced_claim_level_rule'])} (claim-level rule)"
 
 
 def exploratory_values(V):
@@ -538,11 +587,14 @@ def write_verdicts(f, h, i):
         nrep = ass[ass["claim_id"].isin(rep)]["claim_id"].nunique()
         if (x["split"] == "split").sum() == 0:
             cat, det = "not separable", "constant within every study"
-        elif nrep == 0:
-            cat = "not assessable"
-            det = f"0 of {len(rep)} reproduced claims assessable; {ass['claim_id'].nunique()} others tested"
         else:
-            cat, det = "no detectable effect", f"{nrep} reproduced claims assessable"
+            # B5's conclusion: the flag question cannot be answered with these claims. A reproduced claim with an
+            # assessable half that fails there as often as matched random subsets do carries no evidence either way.
+            cat = "not assessable"
+            det = f"cannot be answered: {nrep} of {len(rep)} reproduced claims splittable" + (
+                f" (reproduced in {int((ass[ass['claim_id'].isin(rep)]['verdict'] == 'reproduced').sum())} of "
+                f"{len(ass[ass['claim_id'].isin(rep)])} halves; random subsets of that size reproduce it in "
+                f"{ass[ass['claim_id'].isin(rep)]['random_share_reproduced'].max() * 100:.0f}% or fewer)" if nrep else "")
         rows.append({"analysis": KEY, "pool": "excGSE263468", "flag": flag, "flag_detail": flag, "category": cat,
                      "detail": det, "partial": 0})
     rows.append({"analysis": KEY, "pool": "excGSE263468", "flag": "study", "flag_detail": "study",
@@ -565,6 +617,7 @@ def main():
     table_summary(f, h, i, V)
     table_untestable(f, m, V)
     table_scenarios(V)
+    table_s6(V)
     sex_source_values(V)
     write_verdicts(f, h, i)
     write_plotdata()

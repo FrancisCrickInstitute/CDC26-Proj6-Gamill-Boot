@@ -20,9 +20,9 @@ Track B, agent B3, for Mrinal Joshi. **Version 2, 2026-11-13, about 14:05 UTC**,
 
   The finding is solid for these donors under a fixed-study model. Across studies it is not established.
 - **No metadata flag robustly changes the finding.** The interaction is now tested within study, as the review asked.
-  - **Two "matters" verdicts under the revised rule.** Both are with the custom labels, in excGSE263468 only. Neither survives a check:
-    - **PMI × condition for microglia.** It rests on GSE284141 alone (12 AD, 4 controls), and on one control donor: leaving that donor out gives q = 0.62. fable5.1 and ClawBio reach only "candidate", and leaving the same donor out undoes those as well.
-    - **GSE138852's own glutamatergic effect.** It rests on 2–8 glutamatergic nuclei per library with custom labels, and neither other labelling shows it.
+  - **Two "matters" verdicts under the revised rule.** Both are with the custom labels, in excGSE263468 only, and I set both aside:
+    - **PMI × condition for microglia: fails leaving out one donor.** It rests on GSE284141 alone (12 AD, 4 controls), and on one control donor: leaving that donor out gives q = 0.62. fable5.1 and ClawBio reach only "candidate", and leaving the same donor out undoes those as well.
+    - **GSE138852's own glutamatergic effect: survives leaving out any one donor (largest q 0.09).** I set it aside for two other reasons: it holds with one labelling only (fable5.1 q 0.41, ClawBio q 0.26), and it rests on 2–8 glutamatergic nuclei per library. A study-level minimum count, added post hoc (section 1e), excludes it by rule.
   - **One further candidate.** GSE303823's glutamatergic effect in ALL, with fable5.1 labels only (pool-wide q 0.12).
   - **Everything else shows no detectable modification.**
 - **What "no detectable modification" means here.** The design can only detect large modifications. With 80% power at α = 0.05, the smallest detectable interaction is:
@@ -32,11 +32,11 @@ Track B, agent B3, for Mrinal Joshi. **Version 2, 2026-11-13, about 14:05 UTC**,
   The finding itself is 0.5 to 1.1 log2, so a flag would have to roughly cancel or reverse it to be seen.
 - **Most flags cannot be tested in excGSE263468.** APOE4, chemistry and region split along study lines there, and are not separable. Age and PMI are testable only inside GSE284141, where 4 controls make them nearly uninformative. In ALL, GSE263468 makes chemistry, region and APOE4 testable within one study.
 - **Sorted material, corrected.** Version 1's sort results were mostly artefacts of the log-ratio and misattributed, as the review found:
-  - **GSE327289**, the vascular/immune-selected nuclei, contains no neurons, oligodendrocytes or OPCs. It is now compared only on what it holds, log2(microglia/astrocyte). There its AD effect runs the other way to the unsorted studies: the interaction is −1.3 to −1.9 log2, p 0.003 to 0.051, in five of six fits (fable5.1 in ALL: −0.5, p = 0.44). It is one study, so this cannot be told apart from a study effect.
+  - **GSE327289**, the vascular/immune-selected nuclei, contains no neurons, oligodendrocytes or OPCs. It is now compared only on what it holds, log2(microglia/astrocyte). There its AD effect points the other way to the unsorted studies, with a label-dependent size: the interaction is −1.3 to −1.9 log2, p 0.003 to 0.051, in five of six fits (fable5.1 in ALL: −0.5, p = 0.44). It is one study, so this cannot be told apart from a study effect.
   - **GSE263468's NeuN+ fraction, compared within donor and region,** does not change the AD effect of any class (q ≥ 0.76). It does not change log2(glutamatergic/GABAergic) either: difference +0.14 to +0.17, p 0.12 to 0.20.
   - **Version 1's OPC "sign flip"** came from 5–6 donors that have only NeuN+ libraries, mostly controls, and from GSE327289's zeros. It did not come from sorting.
 - **Whose labels.** In ALL the three labellings agree (r = 0.99 to 1.00; no class differs at q < 0.05). In excGSE263468, fable5.1 and ClawBio agree exactly (r = 1.00). The custom labels give a GABAergic effect about 0.2 log2 stronger and a microglia effect 0.3 log2 stronger than ClawBio's, with q ≈ 0.01. The verdicts do not depend on the labelling, apart from the custom-only results above.
-- **Astrocyte addendum (B1's signal): a candidate, not a finding.** This test was chosen after B1 saw the signal, so it is a confirmation in the same data, not an independent one.
+- **Astrocyte addendum (B1's signal): a candidate, not a finding.** The test is a donor-level re-estimate of a signal selected in these data. Its p-values are not confirmatory: the hypothesis was chosen after B1 saw the signal, on clusters drawn from the same nuclei by pipelines that could see condition. It shows the signal holds when each donor counts once.
   - **The two teams' versions are not independent evidence:** they are the same donors measured with two clusterings (per-donor r = 0.55).
   - **Donor-level, with study as covariate,** the share of astrocytes in the GFAP-high state is higher in AD: custom +29 percentage points, fable5.1 +15 (p ≈ 0.004).
   - **custom's version is fragile.** With its three whole-donor AD donors removed and white-matter content (oligodendrocyte share) adjusted for, it falls to +11 points, p = 0.15. Under a count model it is not robust to leaving out one study.
@@ -212,12 +212,54 @@ Track B, agent B3, for Mrinal Joshi. **Version 2, 2026-11-13, about 14:05 UTC**,
 | GSE138852's AD effect minus the others', glutamatergic, excGSE263468 | custom | +2.47 | 0.005 · 0.018 (**matters**) | +1.90 to +3.12; 0.09 | 2–8 glutamatergic nuclei per GSE138852 library with custom labels (entorhinal cortex, pooled libraries). fable5.1: q 0.41; ClawBio, with 7–157 per library: q 0.26 |
 | GSE303823's AD effect minus the others', glutamatergic, ALL | fable5.1 | −1.72 | 0.012 · 0.12 (candidate) | −2.12 to −1.30; 0.14 | 4 AD and 4 control donors. custom −1.26 (q 0.14), ClawBio −1.62 (q 0.08) |
 
-**Reading.** Neither "matters" verdict is a robust property of the flag:
+**Reading.** I set both "matters" verdicts aside, for different reasons:
 
-- **The PMI result** hangs on a single control donor, and its controls span only 19–29 hours.
-- **The GSE138852 result** is a property of the custom team's very low glutamatergic counts in an entorhinal study.
+- **The PMI result fails leaving out one donor.** It hangs on a single control donor, and its controls span only 19–29 hours, so the control slope is barely identified.
+- **The GSE138852 result survives leaving out one donor** (largest q 0.09; 96% of the refits keep q < 0.05). I set it aside because it holds with one labelling only and rests on 2–8 glutamatergic nuclei per library in an entorhinal study. The post hoc minimum count of section 1e excludes it by rule.
 
 The candidates are of the same kind. The review's within-study refit made PMI "matter" in ALL, with PMI as a median split and the ten-class log-ratio. The review also recommended treating PMI as continuous, and its own continuous result there was q 0.21–0.43. With the six-class basis and continuous PMI, the ALL result has q 0.06–0.09 within the flag, and 0.30 or more pool-wide.
+
+### 1e. Post hoc: a minimum count per class (added after the review's follow-up, about 14:50 UTC)
+
+**The gap the review found.** Being present in 80% of units, the basis rule, is not the same as having enough nuclei. GSE138852's glutamatergic class passes it while holding 2–8 nuclei per library with custom labels.
+
+**The rule, added post hoc** (20 is the review's example, fixed before refitting): a class is used in a study only if its median count per unit in that study is at least 20. Otherwise that class is missing for every unit of the study. The log-ratio is still computed over all six classes, and limma fits each class on the units it has.
+
+**What it touches.** In the primary data it removes exactly one thing: GSE138852's glutamatergic class with custom labels (median 5.5 per unit in excGSE263468, 14.5 in ALL) and fable5.1 labels (6.5 and 11). ClawBio's labels give a median of at least 20 there.
+
+**A per-unit rule, tried first and rejected.** That rule treats every unit × class cell with fewer than 20 nuclei as missing. It drops units because the class being measured is rare in them, which is selection on the outcome.
+
+- **What it did.** It masked 5–6 GSE263468 units for microglia: Drop-seq libraries, mostly of high-PMI controls with almost no microglia. That made continuous PMI × condition "matter" for microglia in ALL with fable5.1 and ClawBio labels.
+- **Why that is an artefact.** It comes from the censoring, and from the Drop-seq / high-PMI confound in GSE263468's controls that the review noted.
+- **Where it is.** Its tables are kept in `superseded/tables_min20_perunit_rejected/` and not used.
+
+**Results with the study-level rule** (`tables/*_studymin20.tsv`, `tables/mincount_comparison_studymin20.tsv`; robustness `tables/corr_robustness_studymin20.tsv`):
+
+| What | Labelling (pool) | Class | Version 2 | Study-level minimum: median ≥ 20 nuclei per unit |
+|---|---|---|---|---|
+| full-data effect | ClawBio (all) | gaba | −0.58, q=0.002 | −0.58, q=0.002 |
+| full-data effect | ClawBio (all) | micro | +0.50, q=0.034 | +0.50, q=0.034 |
+| full-data effect | ClawBio (exc) | gaba | −0.70, q=0.017 | −0.70, q=0.017 |
+| full-data effect | ClawBio (exc) | micro | +0.74, q=0.017 | +0.74, q=0.017 |
+| full-data effect | custom (all) | gaba | −0.62, q=0.001 | −0.62, q=0.001 |
+| full-data effect | custom (all) | micro | +0.60, q=0.007 | +0.60, q=0.007 |
+| full-data effect | custom (exc) | gaba | −0.89, q=0.001 | −0.89, q=0.001 |
+| full-data effect | custom (exc) | micro | +1.09, q=0.001 | +1.09, q=0.001 |
+| full-data effect | fable5.1 (all) | gaba | −0.61, q=0.001 | −0.61, q=0.001 |
+| full-data effect | fable5.1 (all) | micro | +0.53, q=0.023 | +0.53, q=0.022 |
+| full-data effect | fable5.1 (exc) | gaba | −0.68, q=0.017 | −0.68, q=0.023 |
+| full-data effect | fable5.1 (exc) | micro | +0.82, q=0.013 | +0.82, q=0.008 |
+| verdict change: study:GSE138852 | custom (all) | glut | no detectable modification (q 0.348 · 0.496) | not assessable |
+| verdict change: study:GSE138852 | custom (exc) | glut | matters (q 0.005 · 0.018) | not assessable |
+| verdict change: study:GSE138852 | fable5.1 (all) | glut | no detectable modification (q 0.120 · 0.299) | not assessable |
+| verdict change: study:GSE138852 | fable5.1 (exc) | glut | no detectable modification (q 0.412 · 0.486) | not assessable |
+
+**Reading.**
+
+- **GSE138852 glutamatergic.** It becomes "not assessable" with custom and fable5.1 labels, so it is excluded by rule. Its exclusion no longer rests on judgement alone.
+- **No other verdict changes.** Of the earlier "matters" verdicts, only custom's PMI result in excGSE263468 is left, and it still fails leaving out one control donor (q 0.62).
+- **The finding is unchanged.** The GABAergic and microglia full-data effects stay the same.
+- **Glutamatergic, which v2 did not report as a finding, strengthens.** Removing GSE138852's few glutamatergic nuclei makes the glutamatergic decrease in AD stronger in excGSE263468: custom −0.33 → −0.79 (q 0.018), fable5.1 −0.47 → −0.65 (q 0.044). In ALL it stays above q 0.05 (q 0.07–0.08). This comes from a post hoc rule, so it is reported here and not adopted as a finding.
 
 ## 2. Sorted material (corrected)
 
@@ -267,7 +309,7 @@ GSE327289 holds no glutamatergic neurons, OPCs or ependymal cells; GABAergic neu
 | fable5.1 (exc) | unsorted studies + GSE327289 | 43/30 | +0.16 [−0.56, +0.89] | 0.653 |
 | fable5.1 (exc) | GSE327289 minus the unsorted studies | 43/30 | −1.52 [−2.98, −0.06] | 0.041 |
 
-**Reading.** In GSE327289's selected fraction, the AD effect on microglia relative to astrocytes runs the other way to the unsorted studies. The interaction is −1.3 to −1.9 log2, p 0.003 to 0.051, with five of six labelling × pool fits; fable5.1 in ALL gives −0.5, p = 0.44.
+**Reading.** In GSE327289's selected fraction, the AD effect on microglia relative to astrocytes points the other way to the unsorted studies, with a size that depends on whose labels are used. GSE327289 alone gives −0.19 (fable5.1, ALL labels) to −1.40 (custom, ALL labels) on the same 16 AD and 7 control donors, and only one of the six GSE327289-only fits has p < 0.05. The interaction is −1.3 to −1.9 log2, p 0.003 to 0.051, with five of six labelling × pool fits; fable5.1 in ALL gives −0.5, p = 0.44.
 
 Including GSE327289 in a pool cancels the unsorted studies' microglia : astrocyte effect. That is what the sort flag does to this pool. It cannot be attributed to sorting as such: GSE327289 is also one study, of another region (inferior temporal cortex) and another cohort.
 
@@ -583,7 +625,7 @@ Version 1's figures are in `superseded/figures/`.
   - **Version 1's separability rule** was changed after a code-test run that printed design counts.
   - **The revised rule (13:50Z)** was written after the review and after version 1's results were known. It was fixed before any corrected result was computed.
   - **The 80% basis threshold** was chosen after looking at zero fractions.
-- **The astrocyte test** was chosen after B1 saw the signal. It is a confirmation in the same data.
+- **The astrocyte test** is a donor-level re-estimate of a signal selected in these data. Its p-values are not confirmatory: the hypothesis was chosen after B1 saw the signal, on clusters drawn from the same nuclei by pipelines that could see condition.
 - **Not done.**
   - sccomp and scCODA, which would be better count models (`methods.md`).
   - A random-library-split calibration for library-level flags; the review offered deleting it as the alternative, and that was done.
@@ -594,7 +636,13 @@ Version 1's figures are in `superseded/figures/`.
 
 ## Addendum A. Astrocytes: the GFAP-high share (B1's signal): a candidate
 
-**Status: a candidate, not a finding.** The two teams' versions are the same donors measured with two clusterings (per-donor shares correlate at r = 0.55, B1's review), so they are **not independent evidence**. **This test was chosen after B1 had seen the signal, in the same data. It is a confirmation in the same data, not an independent replication.** Its design was fixed in the log at 13:40 UTC, before it was computed.
+**Status: a candidate, not a finding.** The two teams' versions are the same donors measured with two clusterings (per-donor shares correlate at r = 0.55, B1's review), so they are **not independent evidence**. **The test is a donor-level re-estimate of a signal selected in these data. Its p-values are not confirmatory: the hypothesis was chosen after B1 saw the signal, on clusters drawn from the same nuclei by pipelines that could see condition.** What it can show:
+
+- the cluster-level signal holds when each donor counts once, so it is not cell-level pseudoreplication;
+- it does not rest on any single donor (leave-one-donor-out in B1's review);
+- with custom's clusters, three whole-donor AD donors carry about a third of it (A.2).
+
+Its design was fixed in the log at 13:40 UTC, before it was computed. That does not make it confirmatory, because the hypothesis itself came from these data.
 
 **What was tested.** The share of a donor's astrocytes in the GFAP-high state, AD against control, at donor level with study as a covariate. Clusters:
 
@@ -716,7 +764,7 @@ I accept findings 1a, 1b, 1c, 1d, 2, 3, 4, 5, 6, 7 and 8, and the corrections ab
    - **Where PMI does cross the revised rule** (excGSE263468, custom labels; candidate with the other two), it rests on one control donor, GSE284141_D13 (section 1d).
    - **So I report PMI as the review recommends,** as an unresolved candidate. My reason is the narrower one: too few controls with recorded PMI. The review's chemistry confound may also apply, but it is not what these data show here.
 3. **Calibration (finding 3).** The review's option of redrawing random subsets as library-level splits within donor would keep the brief's calibration for library-level flags. I took the other option it offered and deleted it, because the interaction already answers the same question. The brief asked for the calibration, so this is a departure from the brief, made on the review's advice.
-4. **"Every null verdict sits at a power that could only detect a reversal" (finding 4).** This holds for the categorical flags and the study leave-outs. In ALL, the continuous age and PMI tests could detect 0.5–0.7 log2 per 10 years or per doubling. That is the size of the finding itself, so those two are moderately informative nulls.
+4. **"Every null verdict sits at a power that could only detect a reversal" (finding 4).** This holds for the categorical flags and the study leave-outs. In ALL, the continuous age and PMI tests could detect 0.5–0.7 log2 per 10 years or per doubling. That is about the size of the finding, but only where the variable spreads by about one unit within study. PMI spans several doublings in GSE263468, but less than one among GSE284141's controls. Those two nulls are therefore informative mainly through GSE263468 (the review's follow-up).
 5. **The meta-analysis (finding 7).** The review found that the GABAergic random-effects interval excludes 0 with custom labels. With the six-class basis it includes 0 with every labelling. This strengthens the review's point rather than contradicting it.
 
 ## Hand-back: what changed in the conclusions
@@ -726,7 +774,7 @@ I accept findings 1a, 1b, 1c, 1d, 2, 3, 4, 5, 6, 7 and 8, and the corrections ab
    - **Across studies.** Treating study as random, no interval excludes 0. Modelling GSE263468's region and chemistry mix also weakens the ALL microglia effect.
 2. **"No flag matters" now comes with its power, and two exceptions that do not hold up.**
    - The tests could only see modifications of about 1.2–3 log2.
-   - The two "matters" verdicts under the revised within-study rule are custom-label-only. One rests on one control donor (PMI), the other on single-digit counts (GSE138852 glutamatergic).
+   - The two "matters" verdicts under the revised within-study rule are custom-label-only. The PMI one fails leaving out one control donor. The GSE138852 glutamatergic one survives leaving out any donor, but holds with one labelling only and rests on 2–8 nuclei per library; a post hoc study-level minimum count excludes it by rule.
 3. **The sort conclusions are replaced.**
    - **GSE327289.** It now matters only for microglia relative to astrocytes, opposite to the unsorted studies and not separable from study. Version 1's other five class shifts were artefacts of the log-ratio.
    - **NeuN+ within donor.** It changes nothing.
@@ -734,4 +782,4 @@ I accept findings 1a, 1b, 1c, 1d, 2, 3, 4, 5, 6, 7 and 8, and the corrections ab
 4. **Label dependence is smaller.**
    - In ALL, the three labellings agree.
    - In excGSE263468, the custom labels make the two main effects 0.2–0.35 log2 stronger than the other two teams'.
-5. **New, a candidate: the GFAP-high astrocyte share is higher in AD** with custom's and fable5.1's clusters (+29 and +15 percentage points, p ≈ 0.004). This is a confirmation in the same data B1 used, and the two teams' versions are the same donors, not independent evidence. custom's version does not survive removing three whole-donor AD donors together with adjusting for oligodendrocyte share (+11, p = 0.15). fable5.1's survives every check (+11 to +20) but tracks white-matter content. It was not seen in GSE263468's independent donors.
+5. **New, a candidate: the GFAP-high astrocyte share is higher in AD** with custom's and fable5.1's clusters (+29 and +15 percentage points, p ≈ 0.004). This is a donor-level re-estimate of a signal selected in the same data B1 used; its p-values are not confirmatory, and the two teams' versions are the same donors, not independent evidence. custom's version does not survive removing three whole-donor AD donors together with adjusting for oligodendrocyte share (+11, p = 0.15). fable5.1's survives every check (+11 to +20) but tracks white-matter content. It was not seen in GSE263468's independent donors.

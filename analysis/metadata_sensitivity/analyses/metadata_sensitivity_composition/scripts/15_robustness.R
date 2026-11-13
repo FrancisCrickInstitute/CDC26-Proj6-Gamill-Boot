@@ -5,14 +5,28 @@ suppressPackageStartupMessages({ .libPaths(c(Sys.getenv("R_LIBS_USER"), .libPath
 args <- commandArgs(trailingOnly = TRUE)
 OUT <- if (length(args)) args[1] else
   "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_composition"
+MINC <- if (length(args) >= 2) as.numeric(args[2]) else 0   # post hoc study-level minimum count, as in step 12
+SUF <- if (MINC > 0) paste0("_studymin", MINC) else ""
 CORE <- c("glut", "gaba", "astro", "oligo", "opc", "micro")
 cu <- read.delim(gzfile(file.path(OUT, "work/core_units.tsv.gz")), colClasses = "character", na.strings = character(0))
 for (k in c("n_classed", CORE)) cu[[k]] <- as.numeric(cu[[k]])
 don <- read.delim(file.path(OUT, "work/b1/donor_flags.tsv"), colClasses = "character", na.strings = character(0))
-ir <- read.delim(file.path(OUT, "tables/corr_interactions.tsv"), na.strings = c("", "NA"))
-hits <- ir[!is.na(ir$q_within) & ir$q_within < 0.05, ]
-clr <- function(m) { l <- log(m + 0.5); sweep(l, 2, colMeans(l)) }
-cntm <- function(d) { m <- t(as.matrix(d[, CORE])); colnames(m) <- d$unit_id; m }
+ir <- read.delim(file.path(OUT, paste0("tables/corr_interactions", SUF, ".tsv")), na.strings = c("", "NA"))
+hits <- ir[!is.na(ir$q_within) & ir$q_within < 0.05 & ir$separable %in% TRUE, ]
+clr <- function(m) { l <- log(m + 0.5); z <- sweep(l, 2, colMeans(l)); mk <- attr(m, "mask"); if (!is.null(mk)) z[mk] <- NA; z }
+MEDTAB <- NULL
+if (MINC > 0) {
+  fu <- cu[cu$variant == "primary" & cu$analysis == "full", ]
+  MEDTAB <- t(sapply(split(fu[, CORE], paste(fu$source, fu$pool, fu$study)), function(x) apply(x, 2, median)))
+}
+cntm <- function(d, cls = CORE) {
+  m <- t(as.matrix(d[, cls])); colnames(m) <- d$unit_id
+  if (!is.null(MEDTAB) && all(c("source", "pool", "study") %in% names(d))) {
+    key <- paste(d$source, d$pool, d$study)
+    attr(m, "mask") <- t(MEDTAB[key, cls, drop = FALSE] < MINC)
+  }
+  m
+}
 sdum <- function(st) { lv <- sort(unique(st)); S <- sapply(lv, function(s) as.numeric(st == s)); if (is.null(dim(S))) S <- matrix(S, ncol = 1); colnames(S) <- paste0("st_", lv); S }
 fitq <- function(Y, X, coef, block = NULL) {
   q <- qr(X); X <- X[, sort(q$pivot[seq_len(q$rank)]), drop = FALSE]
@@ -72,7 +86,7 @@ for (i in seq_len(nrow(hits))) {
     dd$x <- NA; dd$flag <- h$flag; dd$source <- h$source; dd$pool <- h$pool; drows[[length(drows) + 1]] <- dd[, c("donor_id", "study", "condition", "x", CORE, "flag", "source", "pool")]
   }
 }
-write.table(do.call(rbind, rows), file.path(OUT, "tables/corr_robustness.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+write.table(do.call(rbind, rows), file.path(OUT, paste0("tables/corr_robustness", SUF, ".tsv")), sep = "\t", quote = FALSE, row.names = FALSE)
 if (length(drows)) write.table(do.call(rbind, lapply(drows, function(x) x[, c("source", "pool", "flag", "donor_id", "study", "condition", "x", CORE)])),
-                               file.path(OUT, "tables/corr_robustness_data.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+                               file.path(OUT, paste0("tables/corr_robustness_data", SUF, ".tsv")), sep = "\t", quote = FALSE, row.names = FALSE)
 cat("hits:", nrow(hits), "\n"); print(do.call(rbind, rows), digits = 3)
