@@ -1,0 +1,15 @@
+{
+  "name": "paper-to-benchmark",
+  "displayName": "Paper to benchmark",
+  "version": "0.1.0",
+  "description": "Turns a published bioinformatics paper and its code into a reproducibility benchmark: a background file for the agent under test, a ground-truth record of every step, tool, version, parameter and result, and a TOML marking rubric, each checked by independent reviewer agents.",
+  "repository": "https://github.com/FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot",
+  "keywords": [
+    "benchmark",
+    "reproducibility",
+    "ground-truth",
+    "rubric",
+    "evaluation",
+    "bioinformatics"
+  ]
+}

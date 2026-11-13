@@ -20,6 +20,14 @@
       "version": "0.1.0",
       "category": "bioinformatics",
       "tags": ["single-cell", "scrna-seq", "snrna-seq", "scanpy", "scverse", "differential-expression"]
+    },
+    {
+      "name": "paper-to-benchmark",
+      "source": "./SKILLS/skills_paper_to_benchmark",
+      "description": "Turns a published bioinformatics paper and its code into a reproducibility benchmark: background context, ground truth and a TOML marking rubric.",
+      "version": "0.1.0",
+      "category": "evaluation",
+      "tags": ["benchmark", "reproducibility", "ground-truth", "rubric", "evaluation"]
     }
   ]
 }
