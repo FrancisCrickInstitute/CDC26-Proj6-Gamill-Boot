@@ -1,0 +1,31 @@
+# Task metadata in the terminal-bench-science layout. The harness reads task.md, variants.json and
+# graders/; the thresholds live only in the grader files, so this file does not repeat them.
+schema_version = "1.0"
+
+artifacts = [
+    "objects/05_integration/05_embeddings_only.h5ad",
+    "objects/06_annotation/06_final_annotated_metadata.csv",
+]
+
+[task]
+name = "cdc26-proj6/integration-quality"
+description = "Integrate a multi-study human brain snRNA-seq dataset so that cells group by cell type rather than by sample."
+keywords = ["single-cell", "snrna-seq", "integration", "batch-correction", "scib", "sbee"]
+
+[metadata]
+domain = "life-sciences"
+field = "biology"
+subfield = "single-cell-genomics"
+tags = ["single-cell", "snrna-seq", "integration", "batch-correction", "alzheimers-disease"]
+
+[verifier]
+# Grading reads local copies of the two artefacts; `cdc-eval fetch` copies them from NEMO first.
+graders = [
+    "scib-author-labels",
+    "gates-author-labels",
+    "clusters-author-labels",
+    "scib-own-labels",
+    "scib-harmony-author-labels",
+]
+cells_scored = 50000
+seed = 0
