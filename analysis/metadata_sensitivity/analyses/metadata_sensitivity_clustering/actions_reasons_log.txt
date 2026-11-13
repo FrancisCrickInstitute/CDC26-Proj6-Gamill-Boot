@@ -176,3 +176,25 @@ Labels used here are the teams' (not blind in the sense of the full pipeline). T
 [~16:16] CORRECTION (RS4 wording check) to the ~15:59 entry: only halves WITHOUT GSE138852 move to the larger gene
   universe (16,026-25,685 genes: chemistry 10x v3, region frontal, sort sorted, leave out GSE138852). Leaving out
   GSE327289 stays at 9,808 genes. report.md section 1.2 corrected.
+[16:07-16:35] WATCHED the four ALL jobs (squeue every few minutes). 63974953 b4_ALL_libmatch and 63976466 b4_ALL_libR
+  ended ~16:20 (all 330 library-type-matched tasks done); 63976465 b4_ALL_mainR ended 16:33; 63974952 b4_ALL_main ended
+  16:35 after its built-in aggregation. No task failed; no .claim file was left without a result.
+[16:36] JOB 63977864 b4_aggALL: 05_aggregate_all.sh ALL_custom (05_aggregate.py + 07_null_covariates.py). COMPLETED 16:37.
+[16:40] CHANGE 05_aggregate.py: per-cluster screen refactored into a function and also applied to the library-type
+  matched runs (halflib rep 0 vs matchlib) -> tables/ALL_custom/cluster_recovery_libmatch.tsv; new column
+  null_median_n in cluster_recovery*.tsv. JOB 63978192 b4_aggALL2 reran the ALL aggregation. COMPLETED 16:42.
+[16:43] COPIED tables/ and figures/ (EXC_custom, EXC_fable, ALL_custom) to the local folder.
+[16:45] READ ALL results. Donor-level halves (R = 50): all hold in both arms; female unresolved in H (kNN 6th pct), male
+  unresolved in U (AMI 8th). Library-level halves, judged by methods 1.8 against library-type-matched draws (R = 50):
+  chemistry 10x v3 holds (above every draw); chemistry other CHANGES (below every draw on AMI and kNN, both arms,
+  within neurons too, all 5 reruns at 0-2nd pct), interval label unresolved; region frontal holds (kNN 6th,
+  unresolved); region other CHANGES (AMI below every draw, both arms, whole and within neurons, all 5 reruns),
+  interval label unresolved; sort sorted and unsorted hold within neurons in arm H (U: unsorted within-neuron AMI 0th).
+  Library-type draws do not match library size (halves at 0th/100th pct on nuclei and GSE263468 share).
+[~16:46] Checked the region-specific clusters against B1: my H29 = B1's ALL cluster 22 (92 % region "other" inside
+  GSE263468); my H31 = B1's cluster 28 (defined by region = frontal).
+[~16:48] WROTE report.md version 3 (version 2 kept as superseded/report_v2_1610.md, methods as methods_v2_1610.md):
+  ALL sections 1.3, 2, 3, 4, 5, 8, 9; RS4 wording correction of section 1.2 (only halves without GSE138852 move to
+  the larger gene universe). methods.md section 4: ALL notes.
+[~16:50] JOB 63978780 b4_aggEXC2: reran 05_aggregate_all.sh for EXC_custom and EXC_fable so their tables carry the
+  new null_median_n column; verdicts and flag counts unchanged. Copied tables/ and figures/ locally again.

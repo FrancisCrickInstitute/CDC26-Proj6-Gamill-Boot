@@ -1,0 +1,100 @@
+arm	ref_cluster	kind	median	min	count	name
+H	0	all donors, 50k cells	0.938	0.866	20	H0 Endothelial
+H	1	all donors, 50k cells	0.891	0.867	20	H1 Astrocyte
+H	2	all donors, 50k cells	0.71	0.683	20	H2 Microglia
+H	4	all donors, 50k cells	0.244	0.22	20	H4 Microglia
+H	5	all donors, 50k cells	0.94	0.892	20	H5 Sst
+H	6	all donors, 50k cells	0.348	0.276	20	H6 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24
+H	7	all donors, 50k cells	0.039	0.02	20	H7 Smooth muscle cell (SEA-AD supertype SMC; astrocyte signal mixed in; 99% GSE327289)
+H	8	all donors, 50k cells	0.572	0.076	20	H8 VLMC / fibroblast-like
+H	9	all donors, 50k cells	0.04	0.033	20	H9 Astro+oligo programmes, high Scrublet score (cluster flag)
+H	10	all donors, 50k cells	0.233	0.05	20	H10 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)
+H	11	all donors, 50k cells	0.76	0.328	20	H11 L2/3 IT (SEA-AD supertype L2/3 IT_5)
+H	12	all donors, 50k cells	0.01	0.005	18	H12 L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)
+H	13	all donors, 50k cells	0.97	0.959	20	H13 OPC
+H	14	all donors, 50k cells	0.92	0.88	20	H14 L5 IT
+H	15	all donors, 50k cells	0.744	0.376	20	H15 L2/3 IT
+H	16	all donors, 50k cells	0.285	0.213	20	H16 Low-complexity IT neurons (mixed IT subclasses, 861 genes)
+H	17	all donors, 50k cells	0.869	0.844	20	H17 Pvalb
+H	18	all donors, 50k cells	0.103	0.086	20	H18 Chandelier
+H	19	all donors, 50k cells	0.907	0.86	20	H19 L4 IT
+H	20	all donors, 50k cells	0.017	0.014	18	H20 Pvalb (GSE263468 10x v3, 5 samples)
+H	21	all donors, 50k cells	0.02	0.013	20	H21 L2/3 IT
+H	22	all donors, 50k cells	0.965	0.916	20	H22 Vip
+H	23	all donors, 50k cells	0.977	0.963	20	H23 Lamp5
+H	24	all donors, 50k cells	0.935	0.506	20	H24 L6 CT
+H	25	all donors, 50k cells	0.553	0.363	20	H25 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)
+H	26	all donors, 50k cells	0.935	0.467	20	H26 L6b
+H	27	all donors, 50k cells	0.946	0.019	20	H27 GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823
+H	28	all donors, 50k cells	0.26	0.016	20	H28 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)
+H	29	all donors, 50k cells	0.806	0.615	20	H29 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)
+H	30	all donors, 50k cells	0.168	0.081	20	H30 96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)
+H	31	all donors, 50k cells	0.852	0.346	20	H31 L4 IT
+H	32	all donors, 50k cells	0.94	0.917	20	H32 L6 IT Car3
+H	33	all donors, 50k cells	0.485	0.334	20	H33 Oligodendrocyte
+H	35	all donors, 50k cells	0.522	0.35	20	H35 Oligodendrocyte (low depth)
+H	36	all donors, 50k cells	0.767	0.723	20	H36 Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)
+H	37	all donors, 50k cells	0.833	0.805	20	H37 T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289
+H	38	all donors, 50k cells	0.02	0.016	20	H38 L5 IT
+H	39	all donors, 50k cells	0.961	0.864	20	H39 L5/6 NP
+H	40	all donors, 50k cells	0.917	0.898	20	H40 L6 IT
+H	42	all donors, 50k cells	0.801	0.624	20	H42 100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)
+U	0	all donors, 50k cells	0.953	0.917	20	U0 Endothelial
+U	1	all donors, 50k cells	0.665	0.341	20	U1 Astrocyte
+U	2	all donors, 50k cells	0.865	0.818	20	U2 L2/3 IT
+U	3	all donors, 50k cells	0.791	0.761	20	U3 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24
+U	4	all donors, 50k cells	0.47	0.243	20	U4 L4 IT
+U	5	all donors, 50k cells	0.526	0.347	20	U5 L6 IT
+U	6	all donors, 50k cells	0.445	0.284	20	U6 L4 IT
+U	7	all donors, 50k cells	0.962	0.94	20	U7 Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)
+U	8	all donors, 50k cells	0.352	0.24	20	U8 Astrocyte
+U	9	all donors, 50k cells	0.473	0.352	20	U9 Astrocyte
+U	10	all donors, 50k cells	0.898	0.766	20	U10 L2/3 IT
+U	11	all donors, 50k cells	0.966	0.957	20	U11 Microglia
+U	13	all donors, 50k cells	0.978	0.971	20	U13 OPC
+U	14	all donors, 50k cells	0.326	0.304	20	U14 Lamp5
+U	15	all donors, 50k cells	0.476	0.221	20	U15 Pvalb
+U	16	all donors, 50k cells	0.508	0.49	20	U16 Oligodendrocyte
+U	17	all donors, 50k cells	0.452	0.427	20	U17 Oligodendrocyte (low depth)
+U	18	all donors, 50k cells	0.39	0.369	20	U18 Vip
+U	19	all donors, 50k cells	0.293	0.253	20	U19 L6 IT Car3
+U	20	all donors, 50k cells	0.57	0.257	20	U20 L5 IT
+U	21	all donors, 50k cells	0.609	0.519	20	U21 L2/3 IT
+U	22	all donors, 50k cells	0.337	0.307	20	U22 L2/3 IT (SEA-AD supertype L2/3 IT_5)
+U	23	all donors, 50k cells	0.445	0.407	20	U23 L2/3 IT
+U	24	all donors, 50k cells	0.312	0.265	20	U24 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)
+U	25	all donors, 50k cells	0.716	0.221	20	U25 L5 IT
+U	26	all donors, 50k cells	0.253	0.097	20	U26 L2/3 IT
+U	27	all donors, 50k cells	0.941	0.523	20	U27 L5 IT
+U	28	all donors, 50k cells	0.906	0.891	20	U28 Oligodendrocyte (low depth)
+U	29	all donors, 50k cells	0.986	0.963	20	U29 T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289
+U	30	all donors, 50k cells	0.971	0.936	20	U30 VLMC / fibroblast-like
+U	31	all donors, 50k cells	0.95	0.913	20	U31 L6b
+U	32	all donors, 50k cells	0.023	0.013	20	U32 Astrocyte
+U	33	all donors, 50k cells	0.935	0.624	20	U33 L6 IT
+U	34	all donors, 50k cells	0.758	0.551	20	U34 L4 IT
+U	35	all donors, 50k cells	0.698	0.644	20	U35 L5/6 NP
+U	36	all donors, 50k cells	0.878	0.631	20	U36 Pvalb
+U	37	all donors, 50k cells	0.627	0.594	20	U37 Sst
+U	38	all donors, 50k cells	0.119	0.074	20	U38 Chandelier
+U	39	all donors, 50k cells	0.8	0.231	20	U39 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)
+U	40	all donors, 50k cells	0.68	0.65	20	U40 L6 CT
+U	42	all donors, 50k cells	0.303	0.276	20	U42 L6b
+U	43	all donors, 50k cells	0.598	0.567	20	U43 Vip
+U	44	all donors, 50k cells	0.986	0.982	20	U44 Oligodendrocyte
+U	45	all donors, 50k cells	0.04	0.032	20	U45 Oligodendrocyte (low depth)
+U	46	all donors, 50k cells	0.688	0.644	20	U46 L6 IT Car3
+U	47	all donors, 50k cells	0.959	0.897	20	U47 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24
+U	48	all donors, 50k cells	0.035	0.025	20	U48 L2/3 IT
+U	49	all donors, 50k cells	0.512	0.009	18	U49 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)
+U	50	all donors, 50k cells	0.676	0.036	20	U50 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)
+U	51	all donors, 50k cells	0.028	0.022	20	U51 Sst
+U	52	all donors, 50k cells	0.662	0.639	20	U52 Lamp5
+U	53	all donors, 50k cells	0.209	0.151	20	U53 96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)
+U	54	all donors, 50k cells	0.422	0.147	20	U54 L6 IT
+U	55	all donors, 50k cells	0.279	0.246	20	U55 L5/6 NP
+U	56	all donors, 50k cells	1.0	0.866	20	U56 GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823
+U	57	all donors, 50k cells	0.782	0.719	20	U57 100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)
+U	59	all donors, 50k cells	0.017	0.014	20	U59 Oligodendrocyte
+U	60	all donors, 50k cells	0.021	0.017	19	U60 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)
+U	61	all donors, 50k cells	0.016	0.015	2	U61 L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)

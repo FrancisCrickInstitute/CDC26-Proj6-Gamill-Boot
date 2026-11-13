@@ -1,0 +1,106 @@
+arm	ref_cluster	n_cells	n_donors	team_cell_type_majority	team_cell_type_frac	team_cell_state_majority	team_cell_state_frac	top_study	top_study_frac	n_studies_ge5pct	top_donor	top_donor_frac	donors_for_90pct	one_or_two_donor_cluster	defining_donors	team_cluster_best	team_cluster_jaccard	name	b1_defined_by
+H	0	15644	159	Endothelial	0.986	Endothelial	0.986	GSE327289	0.685	2	GSE327289_D2223	0.045	73	False		0	0.981	H0 Endothelial	
+H	1	54917	178	Astrocyte	0.994	Astrocyte	0.994	GSE263468	0.265	4	GSE303823_ADD_4	0.036	64	False		1	0.985	H1 Astrocyte	
+H	2	22885	172	Microglia-PVM	0.978	Microglia	0.978	GSE284141	0.361	5	GSE284141_D09	0.056	64	False		17	0.741	H2 Microglia	
+H	3	164	1	Microglia-PVM	1.0	Microglia	1.0	GSE303823	1.0	1	GSE303823_DLB_8	1.0	1	True	GSE303823_DLB_8	17	0.006	H3 Microglia	
+H	4	7111	90	Microglia-PVM	1.0	Microglia	0.978	GSE327289	0.997	1	GSE327289_D1669	0.051	50	False		17	0.233	H4 Microglia	
+H	5	22043	112	Sst	0.983	Sst	0.983	GSE263468	0.652	4	GSE263468_D124	0.048	55	False		27	0.964	H5 Sst	
+H	6	19738	180	Low-quality / mixed	0.943	Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	0.943	GSE263468	0.425	6	GSE284141_D03	0.076	67	False		4	0.775	H6 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	
+H	7	1893	77	SMC	0.978	Smooth muscle cell (SEA-AD supertype SMC; astrocyte signal mixed in; 99% GSE327289)	0.978	GSE327289	0.992	1	GSE327289_D1886	0.111	38	False		3	0.971	H7 Smooth muscle cell (SEA-AD supertype SMC; astrocyte signal mixed in; 99% GSE327289)	study: study=GSE327289
+H	8	2952	89	VLMC	0.981	VLMC / fibroblast-like	0.981	GSE327289	0.992	1	GSE327289_D2350	0.057	48	False		2	0.884	H8 VLMC / fibroblast-like	
+H	9	2757	67	Doublet (astro-oligo)	0.945	Astro+oligo programmes, high Scrublet score (cluster flag)	0.945	GSE243292	0.518	2	GSE243292_D9	0.1	26	False		5	0.723	H9 Astro+oligo programmes, high Scrublet score (cluster flag)	design: sort=unsorted
+H	10	8577	87	Doublet (neuron-glia)	0.426	Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	0.426	GSE284141	0.686	3	GSE284141_D03	0.344	21	False		15	0.369	H10 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	
+H	11	55175	104	L2/3 IT	0.998	L2/3 IT (SEA-AD supertype L2/3 IT_5)	0.934	GSE263468	0.666	4	GSE263468_D124	0.052	50	False		14	0.854	H11 L2/3 IT (SEA-AD supertype L2/3 IT_5)	
+H	12	645	8	L2/3 IT	0.991	L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	0.636	GSE287652	0.984	1	GSE287652_AD4	0.496	3	False		36	0.625	H12 L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	study: study=GSE287652
+H	13	26241	112	OPC	0.993	OPC	0.993	GSE284141	0.284	5	GSE284141_D13	0.033	64	False		21	0.992	H13 OPC	
+H	14	42986	98	L5 IT	0.993	L5 IT	0.993	GSE263468	0.714	3	GSE263468_D114	0.043	56	False		10	0.963	H14 L5 IT	
+H	15	68697	101	L2/3 IT	0.999	L2/3 IT	0.954	GSE263468	0.697	4	GSE263468_D50	0.055	54	False		13	0.864	H15 L2/3 IT	
+H	16	31648	109	L2/3 IT	0.985	Low-complexity IT neurons (mixed IT subclasses, 861 genes)	0.923	GSE263468	0.703	4	GSE263468_D30	0.076	53	False		8	0.866	H16 Low-complexity IT neurons (mixed IT subclasses, 861 genes)	
+H	17	32208	108	Pvalb	0.986	Pvalb	0.986	GSE263468	0.698	3	GSE263468_D114	0.042	55	False		16	0.98	H17 Pvalb	
+H	18	3551	98	Chandelier	0.989	Chandelier	0.989	GSE263468	0.549	4	GSE263468_D114	0.043	56	False		33	0.981	H18 Chandelier	
+H	19	37806	101	L4 IT	0.985	L4 IT	0.985	GSE263468	0.657	3	GSE263468_D114	0.041	55	False		9	0.963	H19 L4 IT	
+H	20	577	3	Pvalb	0.938	Pvalb (GSE263468 10x v3, 5 samples)	0.929	GSE263468	0.997	1	GSE263468_D137	0.997	1	True	GSE263468_D137	35	0.899	H20 Pvalb (GSE263468 10x v3, 5 samples)	donor: donor=GSE263468_D137
+H	21	1117	12	L2/3 IT	0.977	L2/3 IT	0.946	GSE263468	0.999	1	GSE263468_D44	0.987	1	True	GSE263468_D44	13	0.015	H21 L2/3 IT	
+H	22	38392	114	Vip	0.991	Vip	0.991	GSE263468	0.594	4	GSE263468_D124	0.047	60	False		24	0.986	H22 Vip	
+H	23	16514	111	Lamp5	0.997	Lamp5	0.997	GSE263468	0.655	4	GSE263468_D137	0.04	60	False		25	0.99	H23 Lamp5	
+H	24	14790	103	L6 CT	0.992	L6 CT	0.992	GSE263468	0.738	3	GSE263468_D50	0.057	57	False		23	0.984	H24 L6 CT	
+H	25	3147	18	L2/3 IT	1.0	L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	0.833	GSE263468	0.65	2	GSE263468_D137	0.646	3	False		34	0.722	H25 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	donor: donor=GSE263468_D137
+H	26	14428	103	L6b	0.988	L6b	0.988	GSE263468	0.712	3	GSE263468_D114	0.055	58	False		29	0.982	H26 L6b	
+H	27	1158	33	Ependymal-like	1.0	GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	1.0	GSE303823	0.946	1	GSE303823_DLB_6	0.814	2	True	GSE303823_DLB_6,GSE303823_DLB_2	12	0.991	H27 GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	donor: donor=GSE303823_DLB_6
+H	28	1153	89	Doublet (neuron-glia)	0.977	Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	0.977	GSE263468	0.761	3	GSE263468_D30	0.059	51	False		15	0.226	H28 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	
+H	29	24839	90	L2/3 IT	0.995	L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	0.961	GSE263468	0.964	1	GSE263468_D146	0.102	20	False		22	0.935	H29 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	study: study=GSE263468
+H	30	2897	63	Neuron, unresolved (study-specific)	0.985	96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	0.982	GSE303823	0.967	1	GSE303823_DLB_6	0.469	5	False		30	0.971	H30 96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	study: study=GSE303823
+H	31	11558	93	L4 IT	0.889	L4 IT	0.889	GSE263468	0.555	4	GSE263468_D19	0.038	55	False		28	0.866	H31 L4 IT	design: region=frontal
+H	32	8205	95	L6 IT Car3	0.956	L6 IT Car3	0.956	GSE263468	0.688	4	GSE263468_D50	0.047	59	False		31	0.954	H32 L6 IT Car3	
+H	33	82335	121	Oligodendrocyte	0.999	Oligodendrocyte	0.655	GSE284141	0.253	6	GSE303823_ADD_6	0.056	56	False		6	0.478	H33 Oligodendrocyte	
+H	34	124	3	Oligodendrocyte	1.0	Oligodendrocyte (minor, 99% GSE303823)	0.992	GSE303823	0.992	1	GSE303823_DLB_2	0.548	2	True	GSE303823_DLB_2,GSE303823_DLB_7	7	0.939	H34 Oligodendrocyte (minor, 99% GSE303823)	donor: donor=GSE303823_DLB_2
+H	35	88511	122	Oligodendrocyte	0.999	Oligodendrocyte (low depth)	0.656	GSE284141	0.295	4	GSE284141_D09	0.058	56	False		19	0.496	H35 Oligodendrocyte (low depth)	
+H	36	10143	163	Pericyte	0.986	Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	0.986	GSE327289	0.599	3	GSE284141_D12	0.04	93	False		20	0.973	H36 Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	
+H	37	6361	116	Lymphocyte (T/NK)	0.995	T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	0.995	GSE327289	0.952	1	GSE327289_D1821	0.123	54	False		11	0.989	H37 T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	
+H	38	1589	15	L5 IT	0.608	L5 IT	0.608	GSE263468	0.935	2	GSE263468_D137	0.926	1	True	GSE263468_D137	34	0.103	H38 L5 IT	
+H	39	8083	95	L5/6 NP	0.992	L5/6 NP	0.992	GSE263468	0.708	3	GSE263468_D137	0.046	55	False		32	0.986	H39 L5/6 NP	
+H	40	28785	100	L6 IT	0.992	L6 IT	0.992	GSE263468	0.71	3	GSE263468_D114	0.048	57	False		26	0.983	H40 L6 IT	
+H	41	305	6	VLMC	0.98	VLMC / fibroblast-like	0.98	GSE303823	0.987	1	GSE303823_DLB_8	0.984	1	True	GSE303823_DLB_8	2	0.093	H41 VLMC / fibroblast-like	
+H	42	8856	11	Neuron, unresolved (study-specific)	0.994	100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	0.993	GSE303823	1.0	1	GSE303823_DLB_7	0.305	5	False		37	0.992	H42 100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	study: study=GSE303823
+U	0	16483	158	Endothelial	0.924	Endothelial	0.924	GSE327289	0.707	2	GSE327289_D2223	0.046	72	False		0	0.909	U0 Endothelial	
+U	1	21009	97	Astrocyte	0.931	Astrocyte	0.931	GSE284141	0.54	3	GSE303823_ADD_4	0.089	25	False		1	0.346	U1 Astrocyte	
+U	2	30732	50	L2/3 IT	0.889	L2/3 IT	0.497	GSE284141	0.572	3	GSE303823_ADD_4	0.106	19	False		13	0.173	U2 L2/3 IT	
+U	3	25177	102	Low-quality / mixed	0.343	Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	0.343	GSE284141	0.646	2	GSE284141_D03	0.283	14	False		4	0.219	U3 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	
+U	4	7466	41	L4 IT	0.987	L4 IT	0.987	GSE284141	0.747	2	GSE284141_D13	0.104	18	False		9	0.193	U4 L4 IT	
+U	5	4317	39	L6 IT	0.973	L6 IT	0.973	GSE284141	0.741	2	GSE284141_D09	0.093	20	False		26	0.145	U5 L6 IT	
+U	6	13115	45	L4 IT	0.51	L4 IT	0.51	GSE243292	0.983	1	GSE243292_D5	0.117	12	False		9	0.113	U6 L4 IT	
+U	7	8994	155	Pericyte	0.92	Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	0.92	GSE327289	0.696	2	GSE284141_D12	0.037	83	False		20	0.763	U7 Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	
+U	8	14564	77	Astrocyte	0.998	Astrocyte	0.998	GSE263468	0.992	1	GSE263468_D35	0.101	25	False		1	0.264	U8 Astrocyte	
+U	9	21594	108	Astrocyte	0.882	Astrocyte	0.882	GSE243292	0.728	3	GSE243292_D3	0.095	25	False		1	0.331	U9 Astrocyte	
+U	10	17025	53	L2/3 IT	0.955	L2/3 IT	0.468	GSE243292	0.987	1	GSE243292_D3	0.161	11	False		13	0.097	U10 L2/3 IT	
+U	11	28565	180	Microglia-PVM	0.992	Microglia	0.992	GSE284141	0.266	6	GSE284141_D09	0.042	104	False		17	0.946	U11 Microglia	
+U	12	171	7	Microglia-PVM	1.0	Microglia	1.0	GSE303823	0.977	1	GSE303823_DLB_8	0.965	1	True	GSE303823_DLB_8	17	0.006	U12 Microglia	
+U	13	25511	112	OPC	0.996	OPC	0.996	GSE284141	0.266	5	GSE284141_D13	0.031	65	False		21	0.969	U13 OPC	
+U	14	5418	68	Lamp5	0.986	Lamp5	0.986	GSE284141	0.419	4	GSE284141_D09	0.054	34	False		25	0.321	U14 Lamp5	
+U	15	16432	69	Pvalb	0.544	Pvalb	0.544	GSE284141	0.473	3	GSE284141_D09	0.077	31	False		27	0.229	U15 Pvalb	
+U	16	42716	64	Oligodendrocyte	0.998	Oligodendrocyte	0.828	GSE303823	0.587	3	GSE303823_ADD_7	0.134	26	False		6	0.386	U16 Oligodendrocyte	
+U	17	40571	91	Oligodendrocyte	0.992	Oligodendrocyte (low depth)	0.737	GSE284141	0.826	2	GSE284141_D09	0.143	17	False		19	0.307	U17 Oligodendrocyte (low depth)	
+U	18	14759	73	Vip	0.981	Vip	0.981	GSE284141	0.424	4	GSE284141_D09	0.059	35	False		24	0.376	U18 Vip	
+U	19	2445	49	L6 IT Car3	0.986	L6 IT Car3	0.986	GSE284141	0.446	3	GSE284141_D09	0.054	33	False		31	0.306	U19 L6 IT Car3	
+U	20	7497	39	L5 IT	0.994	L5 IT	0.994	GSE284141	0.699	2	GSE284141_D08	0.099	20	False		10	0.169	U20 L5 IT	
+U	21	44043	75	L2/3 IT	0.905	L2/3 IT	0.357	GSE263468	0.997	1	GSE263468_D30	0.116	29	False		8	0.188	U21 L2/3 IT	
+U	22	27524	38	L2/3 IT	0.849	L2/3 IT (SEA-AD supertype L2/3 IT_5)	0.788	GSE263468	1.0	1	GSE263468_D124	0.1	15	False		14	0.346	U22 L2/3 IT (SEA-AD supertype L2/3 IT_5)	
+U	23	27485	41	L2/3 IT	1.0	L2/3 IT	0.903	GSE263468	1.0	1	GSE263468_D124	0.115	17	False		13	0.329	U23 L2/3 IT	
+U	24	20591	38	L2/3 IT	0.881	L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	0.719	GSE263468	1.0	1	GSE263468_D45	0.094	16	False		22	0.488	U24 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	
+U	25	30358	67	L5 IT	0.307	L5 IT	0.307	GSE263468	0.998	1	GSE263468_D30	0.087	27	False		10	0.143	U25 L5 IT	
+U	26	9445	24	L2/3 IT	0.975	L2/3 IT	0.516	GSE263468	1.0	1	GSE263468_D50	0.29	5	False		14	0.065	U26 L2/3 IT	
+U	27	22360	40	L5 IT	0.99	L5 IT	0.99	GSE263468	1.0	1	GSE263468_D137	0.084	19	False		10	0.5	U27 L5 IT	
+U	28	49171	69	Oligodendrocyte	0.997	Oligodendrocyte (low depth)	0.632	GSE243292	0.877	2	GSE243292_D2	0.112	15	False		19	0.296	U28 Oligodendrocyte (low depth)	
+U	29	7698	115	Lymphocyte (T/NK)	0.827	T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	0.827	GSE327289	0.955	1	GSE327289_D1821	0.107	54	False		11	0.827	U29 T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	
+U	30	5218	152	VLMC	0.555	VLMC / fibroblast-like	0.555	GSE327289	0.767	3	GSE327289_D2350	0.044	81	False		2	0.522	U30 VLMC / fibroblast-like	
+U	31	7464	60	L6b	0.5	L6b	0.5	GSE243292	0.464	4	GSE243292_D8	0.068	33	False		29	0.206	U31 L6b	
+U	32	985	10	Astrocyte	0.998	Astrocyte	0.998	GSE303823	0.983	1	GSE303823_ADD_5	0.978	1	True	GSE303823_ADD_5	1	0.018	U32 Astrocyte	
+U	33	13934	35	L6 IT	0.967	L6 IT	0.967	GSE263468	1.0	1	GSE263468_D114	0.089	19	False		26	0.46	U33 L6 IT	
+U	34	18149	40	L4 IT	0.99	L4 IT	0.99	GSE263468	1.0	1	GSE263468_D114	0.08	19	False		9	0.47	U34 L4 IT	
+U	35	5727	54	L5/6 NP	0.995	L5/6 NP	0.995	GSE263468	0.998	1	GSE263468_D137	0.064	28	False		32	0.704	U35 L5/6 NP	
+U	36	23129	69	Pvalb	0.959	Pvalb	0.959	GSE263468	0.998	1	GSE263468_D114	0.059	29	False		16	0.674	U36 Pvalb	
+U	37	13974	76	Sst	0.981	Sst	0.981	GSE263468	0.995	1	GSE263468_D124	0.077	29	False		27	0.613	U37 Sst	
+U	38	3015	88	Chandelier	0.987	Chandelier	0.987	GSE263468	0.468	4	GSE263468_D114	0.048	50	False		33	0.832	U38 Chandelier	
+U	39	8178	19	L2/3 IT	0.999	L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	0.942	GSE263468	1.0	1	GSE263468_D146	0.325	5	False		22	0.308	U39 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	
+U	40	15227	64	L6 CT	0.706	L6 CT	0.706	GSE263468	0.997	1	GSE263468_D50	0.068	32	False		23	0.557	U40 L6 CT	
+U	41	120	1	L6 CT	1.0	L6 CT	1.0	GSE263468	1.0	1	GSE263468_D137	1.0	1	True	GSE263468_D137	23	0.008	U41 L6 CT	
+U	42	6601	31	L6b	0.995	L6b	0.995	GSE263468	1.0	1	GSE263468_D124	0.105	19	False		29	0.457	U42 L6b	
+U	43	22936	78	Vip	0.996	Vip	0.996	GSE263468	0.995	1	GSE263468_D124	0.079	28	False		24	0.596	U43 Vip	
+U	44	35930	91	Oligodendrocyte	0.998	Oligodendrocyte	0.544	GSE263468	0.995	1	GSE263468_D124	0.108	22	False		6	0.194	U44 Oligodendrocyte	
+U	45	2139	23	Oligodendrocyte	0.812	Oligodendrocyte (low depth)	0.802	GSE138852	0.973	1	GSE138852_AD1_AD2	0.883	2	True	GSE138852_AD1_AD2,GSE138852_Ct1_Ct2	19	0.02	U45 Oligodendrocyte (low depth)	
+U	46	5686	60	L6 IT Car3	0.938	L6 IT Car3	0.938	GSE263468	0.997	1	GSE263468_D50	0.068	30	False		31	0.65	U46 L6 IT Car3	
+U	47	1540	24	Low-quality / mixed	0.995	Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	0.995	GSE303823	0.978	1	GSE303823_DLB_8	0.966	1	True	GSE303823_DLB_8	4	0.067	U47 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	
+U	48	2063	6	L2/3 IT	0.624	L2/3 IT	0.508	GSE263468	1.0	1	GSE263468_D44	0.987	1	True	GSE263468_D44	9	0.02	U48 L2/3 IT	
+U	49	631	28	Doublet (neuron-glia)	0.994	Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	0.994	GSE263468	1.0	1	GSE263468_D114	0.103	16	False		15	0.126	U49 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	
+U	50	2066	7	L2/3 IT	1.0	L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	0.986	GSE263468	1.0	1	GSE263468_D137	0.997	1	True	GSE263468_D137	34	0.651	U50 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	donor: donor=GSE263468_D137
+U	51	1177	1	Sst	0.521	Sst	0.521	GSE263468	1.0	1	GSE263468_D137	1.0	1	True	GSE263468_D137	35	0.469	U51 Sst	
+U	52	10828	59	Lamp5	0.996	Lamp5	0.996	GSE263468	0.998	1	GSE263468_D137	0.06	29	False		25	0.65	U52 Lamp5	
+U	53	2918	42	Neuron, unresolved (study-specific)	0.961	96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	0.958	GSE303823	0.985	1	GSE303823_DLB_6	0.466	5	False		30	0.931	U53 96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	study: study=GSE303823
+U	54	3611	33	L6 IT	0.956	L6 IT	0.956	GSE243292	0.985	1	GSE243292_D8	0.144	11	False		26	0.119	U54 L6 IT	
+U	55	2238	48	L5/6 NP	0.994	L5/6 NP	0.994	GSE243292	0.456	3	GSE243292_D6	0.065	29	False		32	0.275	U55 L5/6 NP	
+U	56	1181	25	Ependymal-like	0.971	GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	0.971	GSE303823	0.955	1	GSE303823_DLB_6	0.815	2	True	GSE303823_DLB_6,GSE303823_DLB_2	12	0.953	U56 GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	donor: donor=GSE303823_DLB_6
+U	57	8852	11	Neuron, unresolved (study-specific)	0.995	100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	0.993	GSE303823	1.0	1	GSE303823_DLB_7	0.304	5	False		37	0.992	U57 100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	study: study=GSE303823
+U	58	304	4	VLMC	0.97	VLMC / fibroblast-like	0.97	GSE303823	0.993	1	GSE303823_DLB_8	0.99	1	True	GSE303823_DLB_8	2	0.091	U58 VLMC / fibroblast-like	
+U	59	1399	7	Oligodendrocyte	1.0	Oligodendrocyte	0.733	GSE287652	0.988	1	GSE287652_AD4	0.987	1	True	GSE287652_AD4	6	0.012	U59 Oligodendrocyte	
+U	60	641	4	L2/3 IT	0.997	L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	0.93	GSE284141	0.998	1	GSE284141_D04	0.995	1	True	GSE284141_D04	34	0.189	U60 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	
+U	61	408	5	L2/3 IT	0.993	L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	0.983	GSE287652	0.995	1	GSE287652_AD4	0.642	3	False		36	0.937	U61 L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	study: study=GSE287652

@@ -213,6 +213,18 @@ versions except scipy, held below 1.17 because scipy 1.17 broke two scanpy 1.11.
 
 ## 4. Changes to section 1, with times
 
+* **About 16:40–16:55, ALL pool** (after its results existed; none of these changes a verdict):
+  * The extra full-data seeds for ALL (section 1.4) were never run; the job slots went to the library-type-matched
+    draws. ALL's ceiling is the cell-subsample baseline only.
+  * `05_aggregate.py` now also writes `cluster_recovery_libmatch.tsv` (the per-cluster screen of section 1.7 for the
+    `halflib` rep 0 runs against the `matchlib` draws) and a `null_median_n` column (the draws' median count of each
+    cluster's nuclei), used to mark count artefacts.
+  * Consequence of R = 50 under the interval rule of section 1.8, stated in the report: a Clopper–Pearson interval
+    for 0 of 50 reaches 0.071, so no ALL half can be labelled "changes" by that rule, only *unresolved*.
+  * The library-type-matched draws turned out not to match library size: every library-level half lies at the 0th
+    or 100th percentile of its draws on nuclei available and on GSE263468's share. The post-hoc covariate adjustment
+    extrapolates there and is not used to read those halves.
+
 * **About 15:05–15:40, after the independent review** (`analyses/review/B4_clustering_review.md`, "sound with
   corrections"). Version 1 of this file and of the report is in `superseded/`.
   * Section 1.8 added (ALL library-level flags), before any ALL subset result was read.

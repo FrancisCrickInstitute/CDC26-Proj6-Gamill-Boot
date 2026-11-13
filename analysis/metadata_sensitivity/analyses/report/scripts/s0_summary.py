@@ -197,6 +197,55 @@ def _words(keys):
     return words_list(list(keys))
 
 
+def b4_values(V, m):
+    """B4 (final) for the summary line and the synthesis lead, from B4's headline, headline_libmatch and
+    cluster_recovery_libmatch tables (custom object; fable5.1 sex check) and the matrix (B1's region in ALL)."""
+    import re
+    from rcommon import analysis_dir, words_list
+    t = analysis_dir(ANALYSES_META["B4"]["folder"]) / "tables"
+    ex, fa, al = (read_tsv(t / o / "headline.tsv") for o in ("EXC_custom", "EXC_fable", "ALL_custom"))
+    lib = read_tsv(t / "ALL_custom" / "headline_libmatch.tsv")
+    rec = read_tsv(t / "ALL_custom" / "cluster_recovery_libmatch.tsv")
+    donor = ["sex", "apoe4", "age", "pmi"]
+    lab = lambda f: {"apoe4": "APOE ε4", "pmi": "PMI"}.get(f, f)
+    for key, h in (("exc", ex[ex["status"] == "testable"]), ("fab", fa[fa["status"] == "testable"]),
+                   ("all", al[(al["status"] == "testable") & al["flag"].isin(donor)])):
+        V[f"b4_{key}_n"] = str(len(h))
+        V[f"b4_{key}_flags"] = words_list([lab(f) for f in dict.fromkeys(h["flag"])])
+        V[f"b4_{key}_R"] = "–".join(str(int(x)) for x in sorted(set(h["n_null"])))
+        if not (h["verdict_H"] == "structure holds").all():
+            print(f"WARN s0: a B4 {key} donor-level half does not hold with Harmony; the B4 summary line says all do")
+    V["b4_lib_n"] = str(len(lib))
+    ch = lib[lib["verdict_H"] == "structure changes"]
+    word = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+    V["b4_lib_changed_n"] = word.get(len(ch), str(len(ch)))
+    V["b4_lib_R"] = "–".join(str(int(x)) for x in sorted(set(ch["n_null"])))
+    if ((ch["ami_H_pct"] == 0) & (ch["knn_pres_H_pct"] == 0)).all():
+        V["b4_lib_below"] = (f"below every one of {'their' if len(ch) > 1 else 'its'} {V['b4_lib_R']} "
+                             f"library-type-matched random subsets on both AMI and kNN preservation")
+    else:
+        V["b4_lib_below"] = "; ".join(f"{r.half_id}: AMI {r.ami_H_pct:.0f}th and kNN preservation "
+                                      f"{r.knn_pres_H_pct:.0f}th percentile of its {int(r.n_null)} subsets"
+                                      for r in ch.itertuples())
+    V["b4_lib_label"] = words_list(sorted(set(ch["cp_label_H"])))
+    clean = lambda n: re.sub(r"^H\d+ ", "", str(n)).split(" (")[0].replace("-", "–")
+    rh = rec[(rec["arm"] == "H") & (rec["fate"] == "lost with the flag")]
+    reg = rh[(rh["half_id"] == "region=other") & rh["b1_defined_by"].fillna("").str.contains("region") |
+             (rh["half_id"] == "region=frontal")]
+    pops = sorted([(("frontal" if r.half_id == "region=other" else "non-frontal"), clean(r.name), r.best_J,
+                    r.null_median_J) for r in reg.itertuples()])
+    V["b4_region_pops_short"] = words_list([f"a {a} {n} cluster" for a, n, _, _ in pops])
+    V["b4_region_pops"] = "; ".join(f"without {a} libraries a {a} {n} cluster is lost (best Jaccard {j:.2f} against "
+                                    f"{nj:.2f} in the subsets)" for a, n, j, nj in pops)
+    chm = rh[rh["half_id"] == "chemistry=other"]
+    V["b4_chem_pops"] = words_list([clean(n) for n in chm["name"]])
+    b1 = m[(m["analysis"] == "B1") & (m["pool"] == "ALL") & (m["flag"] == "region")]
+    b1_region = len(b1) and b1["category"].iloc[0] == "matters"
+    V["b4_b1_region"] = ". B1 also found that region structures the embedding in ALL" if b1_region else ""
+    V["b4_b1_region_lead"] = " and matches B1, where region structures the embedding in ALL" if b1_region else ""
+    return set(ch["half_id"].str.split("=").str[0])
+
+
 def b2_values(V, m):
     """B2 (final) for the summary line, from B2's verdicts_<pool>.tsv and full_de_<pool>.tsv and the matrix."""
     from rcommon import f_num, tables_of, words_list
@@ -333,6 +382,11 @@ def main():
         b1_values(V)
     if included("B2") and not interim("B2"):
         b2_values(V, m)
+    b4_changed = b4_values(V, m) if included("B4") and not interim("B4") else set()
+    names = {"B1": "metadata structure", "B2": "differential expression", "B3": "composition",
+             "B4": "cell populations", "B5": "published claims"}
+    V["versions_list"] = "; ".join(f"{k} ({n}) version {ANALYSES_META[k].get('version', '?')}"
+                                   for k, n in names.items())
     n_int = [k for k in ANALYSES_META if included(k) and interim(k)]
     V["interim_phrase"] = (f"{_words(n_int)} on interim results" if len(n_int) == 1 else
                            f"{len(n_int)} of them on interim results" if n_int else "all of them final")
@@ -346,34 +400,53 @@ def main():
                      set(m[m["detail"].fillna("").str.contains("awaiting")]["analysis"]))
     withdrawn = sens[(sens["category"] != "matters") & (sens["review_note"] != "") &
                      sens["detail"].fillna("").str.contains("rule: matters|interim 'changes'", regex=True)]
+    word = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+    one = lambda n, a, b: a if n == 1 else b
+    b4lib = qualified[(qualified["analysis"] == "B4") & (qualified["pool"] == "ALL") &
+                      qualified["flag"].isin(["chemistry", "region"]) & qualified["flag"].isin(b4_changed)]
+    other_q = qualified.drop(b4lib.index)
     if len(robust) == 0:
-        lead = ("- **Across the analyses in, no metadata flag robustly changes a finding.** No flag-by-analysis cell of "
-                "the four sensitivity analyses (cell populations, composition, differential expression, published "
-                "claims) is 'matters' without a qualification")
-        word = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
-        one = lambda n, a, b: a if n == 1 else b
-        if len(qualified):
-            lead += (f"; the {word.get(len(qualified), len(qualified))} 'matters' "
-                     f"{one(len(qualified), 'verdict that remains carries', 'verdicts that remain each carry')} one "
-                     f"(†), tracing to study, technology or cell-type differences, or to instability on rerun")
+        lead = ("- **No metadata flag robustly changes an AD finding.** No cell of the flag-by-finding matrix for the "
+                "four sensitivity analyses (cell populations, composition, differential expression, published claims) "
+                "is 'matters' without a qualification.")
+        if len(b4lib):
+            n = len(b4lib)
+            parts = []
+            if "region" in set(b4lib["flag"]):
+                parts.append(f"region changes the cluster structure because some neuron populations are "
+                             f"region-specific ({V['b4_region_pops_short']} are lost from the half without their "
+                             f"region), which is expected biology{V['b4_b1_region_lead']}")
+            if "chemistry" in set(b4lib["flag"]):
+                parts.append("chemistry changes it through technology, in the half of Drop-seq and 10x v2 "
+                             "libraries without the deeper 10x v3 ones")
+            lead += (f" The {word.get(n, n)} 'matters †' {one(n, 'cell is', 'cells are')} B4's library "
+                     f"{one(n, 'half', 'halves')} in ALL, which concern the cell populations, not AD against "
+                     f"control: " + "; ".join(parts) + f". {one(n, 'It lies', 'Both lie')} {V['b4_lib_below']}, and "
+                     f"{one(n, 'is', 'are')} labelled {V['b4_lib_label']} because {V['b4_lib_R']} subsets cannot show a tail probability "
+                     f"below the rule's threshold.")
+        if len(other_q):
+            n = len(other_q)
+            lead += (f" {word.get(n, n).capitalize()} other 'matters' {one(n, 'verdict carries', 'verdicts carry')} "
+                     f"a qualification (†): " + "; ".join(f"{r.analysis}, {S.FLAG_LABELS[r.flag].lower()} in "
+                                                          f"{r.pool}" for r in other_q.itertuples()) + ".")
         if len(withdrawn):
             why = sorted({"instability on rerun" if "interim 'changes'" in d else "a cell-type mismatch or an "
                           "uncalibrated test" for d in withdrawn["detail"].fillna("")})
             n = len(withdrawn)
-            lead += (f"; {word.get(n, n)} {one(n, 'cell', 'cells')} that had been 'matters' by "
+            lead += (f" {word.get(n, n).capitalize()} {one(n, 'cell', 'cells')} that had been 'matters' by "
                      f"{one(n, 'its', 'an')} analysis's own rule {one(n, 'was', 'were')} withdrawn on review "
-                     f"({_wl(why)}; marked †)")
+                     f"({_wl(why)}; marked †).")
         chance = sens[(sens["category"] != "matters") & sens["detail"].fillna("").str.contains("at chance level")]
         if len(chance):
             who = _wl(sorted({f"{r.analysis}'s " + ("study leave-outs" if r.flag == "study" else
                                                     S.FLAG_LABELS[r.flag].lower()) for r in chance.itertuples()}))
             n = len(chance)
-            lead += (f"; in {word.get(n, n)} {'more ' if len(withdrawn) else ''}{one(n, 'cell', 'cells')} ({who}, "
+            lead += (f" In {word.get(n, n)} {one(n, 'cell', 'cells')} ({who}, "
                      f"{_wl(sorted(set(chance['pool']), reverse=True))}) the single 'matters' call among many tests "
-                     f"is at the rate chance gives (marked †)")
-        lead += (". Each analysis could detect only large effects, so this means that no flag changes a finding "
+                     f"is at the rate chance gives (marked †).")
+        lead += (" Each analysis could detect only large effects, so this means that no flag changes an AD finding "
                  "by much, not that none changes it at all.")
-        if len(struct):
+        if len(struct) and not (len(b4lib) and V.d.get("b4_b1_region_lead")):
             lead += (" For the embedding itself (B1), " + _wl(sorted({S.FLAG_LABELS[f].lower() for f in struct['flag']})) +
                      " structure nuclei of the same donors inside GSE263468 in ALL: a property of the library "
                      "design, not a change in a finding.")

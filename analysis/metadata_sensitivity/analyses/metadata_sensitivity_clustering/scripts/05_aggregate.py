@@ -241,64 +241,79 @@ for t in tasks:
         col = "donor" if t["unit"] == "donor" else "lib"
         half_donors[t["half_id"]] = set(cells.loc[cells[col].isin(t["units"]), "donor"])
 RCi = RC.set_index(["arm", "ref_cluster"])
+def cluster_rows(h, hid, hc, nc, testable, hdon):
+    out = []
+    for arm in ("H", "U"):
+        refs = RC.loc[RC["arm"] == arm, "ref_cluster"]
+        hca = hc[hc["arm"] == arm].set_index("ref_cluster")
+        nca = nc[nc["arm"] == arm]
+        for c in refs:
+            ri = RCi.loc[(arm, int(c))]
+            r = {"half_id": h["half_id"], "flag": h["flag"], "group": h["group"], "status": h["status"],
+                 "arm": arm, "ref_cluster": int(c), "name": names[(arm, int(c))],
+                 "ref_n_cells": int(ri["n_cells"]), "one_or_two_donor_cluster": bool(ri["one_or_two_donor_cluster"]),
+                 "defining_donors": ri["defining_donors"], "top_study": ri["top_study"],
+                 "top_study_frac": ri["top_study_frac"], "b1_defined_by": ri.get("b1_defined_by", "")}
+            dd = set(str(ri["defining_donors"]).split(",")) - {""}
+            n_in = int(hca.loc[c, "n_in_subset"]) if c in hca.index else 0
+            r["n_in_half"] = n_in
+            nn = nca[(nca["ref_cluster"] == c) & nca["assessable"]]
+            r["n_null_assessable"] = int(len(nn))
+            r["null_median_J"] = round(float(nn["best_jaccard"].median()), 3) if len(nn) else np.nan
+            r["null_p05_J"] = round(float(nn["best_jaccard"].quantile(0.05)), 3) if len(nn) else np.nan
+            r["null_median_n"] = float(nca[nca["ref_cluster"] == c]["n_in_subset"].median()) if len(nca) else np.nan
+            if n_in >= 30:
+                x = hca.loc[c]
+                J = float(x["best_jaccard"])
+                r.update(best_J=round(J, 3), reciprocal=bool(x["reciprocal"]),
+                         containment=round(float(x["containment"]), 3), precision=round(float(x["precision"]), 3),
+                         knn_pres=round(float(x.get("knn_pres", np.nan)), 3),
+                         cls=recovery_class(J, float(x["containment"]), float(x["precision"])))
+                if len(nn):
+                    pc, p, n = pct_p(J, nn["best_jaccard"].to_numpy())
+                    r["J_pct"] = round(pc, 1)
+                if testable and len(nn) >= 10:
+                    med = float(nn["best_jaccard"].median())
+                    if J <= 0.5 and med > 0.5 and J < float(nn["best_jaccard"].quantile(0.05)):
+                        r["fate"] = "lost with the flag"
+                    elif J <= 0.5 and med <= 0.5:
+                        r["fate"] = "lost with size"
+                    elif J <= 0.5:
+                        r["fate"] = "dissolved, within the null range"
+                    else:
+                        r["fate"] = "held"
+                else:
+                    r["fate"] = "dissolved (no matched null)" if J <= 0.5 else "held (no matched null)"
+            else:
+                if dd and not (dd & hdon):
+                    r["fate"] = "absent: its defining donor(s) not in this half"
+                elif ri["top_study_frac"] >= 0.9 and ri["top_study"] not in str(h["studies"]).split(","):
+                    r["fate"] = "absent: its study not in this half"
+                else:
+                    r["fate"] = "absent (<30 cells)"
+            if r["one_or_two_donor_cluster"] and r["fate"] in ("lost with the flag", "dissolved, within the null range"):
+                r["fate"] += " (one- or two-donor cluster)"
+            out.append(r)
+    return out
+
+
 if len(CL):
     CL = CL.merge(R[["task_id", "kind", "half_id"]], on="task_id")
     for _, h in halves.iterrows():
         hid = h["duplicate_of"] or h["half_id"]
-        hdon = half_donors.get(hid, set())
         hc = CL[(CL["kind"] == "half") & (CL["half_id"] == hid)]
         nullkind = "match" if h["status"] == "testable" else "size"
         nc = CL[(CL["kind"] == nullkind) & (CL["half_id"] == hid)]
-        for arm in ("H", "U"):
-            refs = RC.loc[RC["arm"] == arm, "ref_cluster"]
-            hca = hc[hc["arm"] == arm].set_index("ref_cluster")
-            nca = nc[nc["arm"] == arm]
-            for c in refs:
-                ri = RCi.loc[(arm, int(c))]
-                r = {"half_id": h["half_id"], "flag": h["flag"], "group": h["group"], "status": h["status"],
-                     "arm": arm, "ref_cluster": int(c), "name": names[(arm, int(c))],
-                     "ref_n_cells": int(ri["n_cells"]), "one_or_two_donor_cluster": bool(ri["one_or_two_donor_cluster"]),
-                     "defining_donors": ri["defining_donors"], "top_study": ri["top_study"],
-                     "top_study_frac": ri["top_study_frac"], "b1_defined_by": ri.get("b1_defined_by", "")}
-                dd = set(str(ri["defining_donors"]).split(",")) - {""}
-                n_in = int(hca.loc[c, "n_in_subset"]) if c in hca.index else 0
-                r["n_in_half"] = n_in
-                nn = nca[(nca["ref_cluster"] == c) & nca["assessable"]]
-                r["n_null_assessable"] = int(len(nn))
-                r["null_median_J"] = round(float(nn["best_jaccard"].median()), 3) if len(nn) else np.nan
-                r["null_p05_J"] = round(float(nn["best_jaccard"].quantile(0.05)), 3) if len(nn) else np.nan
-                if n_in >= 30:
-                    x = hca.loc[c]
-                    J = float(x["best_jaccard"])
-                    r.update(best_J=round(J, 3), reciprocal=bool(x["reciprocal"]),
-                             containment=round(float(x["containment"]), 3), precision=round(float(x["precision"]), 3),
-                             knn_pres=round(float(x.get("knn_pres", np.nan)), 3),
-                             cls=recovery_class(J, float(x["containment"]), float(x["precision"])))
-                    if len(nn):
-                        pc, p, n = pct_p(J, nn["best_jaccard"].to_numpy())
-                        r["J_pct"] = round(pc, 1)
-                    if h["status"] == "testable" and len(nn) >= 10:
-                        med = float(nn["best_jaccard"].median())
-                        if J <= 0.5 and med > 0.5 and J < float(nn["best_jaccard"].quantile(0.05)):
-                            r["fate"] = "lost with the flag"
-                        elif J <= 0.5 and med <= 0.5:
-                            r["fate"] = "lost with size"
-                        elif J <= 0.5:
-                            r["fate"] = "dissolved, within the null range"
-                        else:
-                            r["fate"] = "held"
-                    else:
-                        r["fate"] = "dissolved (no matched null)" if J <= 0.5 else "held (no matched null)"
-                else:
-                    if dd and not (dd & hdon):
-                        r["fate"] = "absent: its defining donor(s) not in this half"
-                    elif ri["top_study_frac"] >= 0.9 and ri["top_study"] not in str(h["studies"]).split(","):
-                        r["fate"] = "absent: its study not in this half"
-                    else:
-                        r["fate"] = "absent (<30 cells)"
-                if r["one_or_two_donor_cluster"] and r["fate"] in ("lost with the flag", "dissolved, within the null range"):
-                    r["fate"] += " (one- or two-donor cluster)"
-                crow.append(r)
+        crow += cluster_rows(h, hid, hc, nc, h["status"] == "testable", half_donors.get(hid, set()))
+    if (CL["kind"] == "halflib").any():
+        lrow = []
+        for _, h in halves[halves["flag"].isin(["chemistry", "region", "sort"])].iterrows():
+            hid = h["half_id"]
+            hc = CL[(CL["kind"] == "halflib") & (CL["half_id"] == hid) & CL["task_id"].str.endswith("__r000")]
+            nc = CL[(CL["kind"] == "matchlib") & (CL["half_id"] == hid)]
+            if len(hc):
+                lrow += cluster_rows(h, hid, hc, nc, True, half_donors.get(hid, set()))
+        pd.DataFrame(lrow).to_csv(f"{T}/cluster_recovery_libmatch.tsv", sep="\t", index=False)
 CR = pd.DataFrame(crow)
 CR.to_csv(f"{T}/cluster_recovery.tsv", sep="\t", index=False)
 

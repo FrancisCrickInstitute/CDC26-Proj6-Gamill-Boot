@@ -1,0 +1,631 @@
+half_id	flag	group	status	arm	ref_cluster	name	ref_n_cells	one_or_two_donor_cluster	defining_donors	top_study	top_study_frac	b1_defined_by	n_in_half	n_null_assessable	null_median_J	null_p05_J	null_median_n	best_J	reciprocal	containment	precision	knn_pres	cls	J_pct	fate
+chemistry=10x_v3	chemistry	10x_v3	testable	H	0	H0 Endothelial	15644	False		GSE327289	0.685		1493	50	0.91	0.884	1964.0	0.924	True	0.948	0.973	0.369	recovered	76.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	1	H1 Astrocyte	54917	False		GSE263468	0.265		3206	50	0.863	0.645	3439.5	0.884	True	0.968	0.911	0.402	recovered	98.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	2	H2 Microglia	22885	False		GSE284141	0.361		1671	50	0.626	0.608	1847.5	0.667	True	0.964	0.684	0.395	partly recovered	100.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	3	H3 Microglia	164	True	GSE303823_DLB_8	GSE303823	1.0		16	2	0.953	0.911	22.0								absent (<30 cells)
+chemistry=10x_v3	chemistry	10x_v3	testable	H	4	H4 Microglia	7111	False		GSE327289	0.997		701	50	0.335	0.321	923.5	0.297	False	0.999	0.297	0.373	merged	0.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	H	5	H5 Sst	22043	False		GSE263468	0.652		1342	50	0.917	0.826	1162.5	0.937	True	0.946	0.99	0.483	recovered	92.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	6	H6 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	19738	False		GSE263468	0.425		1038	50	0.471	0.364	1453.5	0.469	True	0.84	0.515	0.302	dissolved	50.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	H	7	H7 Smooth muscle cell (SEA-AD supertype SMC; astrocyte signal mixed in; 99% GSE327289)	1893	False		GSE327289	0.992	study: study=GSE327289	179	50	0.052	0.042	244.0	0.052	False	0.296	0.06	0.247	split/scattered	52.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	H	8	H8 VLMC / fibroblast-like	2952	False		GSE327289	0.992		280	50	0.608	0.552	375.0	0.628	True	0.979	0.637	0.32	partly recovered	82.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	9	H9 Astro+oligo programmes, high Scrublet score (cluster flag)	2757	False		GSE243292	0.518	design: sort=unsorted	126	50	0.038	0.032	157.5	0.034	False	0.929	0.034	0.604	merged	14.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	H	10	H10 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	8577	False		GSE284141	0.686		699	50	0.275	0.201	894.5	0.252	True	0.475	0.35	0.426	split/scattered	30.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	H	11	H11 L2/3 IT (SEA-AD supertype L2/3 IT_5)	55175	False		GSE263468	0.666		3264	50	0.685	0.301	2681.0	0.814	True	0.925	0.872	0.478	recovered	100.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	12	H12 L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	645	False		GSE287652	0.984	study: study=GSE287652	53	50	0.104	0.019	80.5	0.064	False	0.623	0.067	0.636	dissolved	38.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	H	13	H13 OPC	26241	False		GSE284141	0.284		1447	50	0.962	0.95	1732.0	0.961	True	0.968	0.992	0.37	recovered	38.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	14	H14 L5 IT	42986	False		GSE263468	0.714		2457	50	0.905	0.867	1921.5	0.929	True	0.987	0.941	0.468	recovered	68.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	15	H15 L2/3 IT	68697	False		GSE263468	0.697		3724	50	0.753	0.522	3142.0	0.782	True	0.963	0.807	0.423	recovered	80.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	16	H16 Low-complexity IT neurons (mixed IT subclasses, 861 genes)	31648	False		GSE263468	0.703		1203	50	0.23	0.176	1347.5	0.138	False	0.292	0.207	0.343	split/scattered	0.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	H	17	H17 Pvalb	32208	False		GSE263468	0.698		1832	50	0.813	0.779	1467.5	0.917	True	0.989	0.927	0.468	recovered	98.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	18	H18 Chandelier	3551	False		GSE263468	0.549		198	50	0.11	0.096	183.0	0.884	True	0.889	0.994	0.599	recovered	88.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	19	H19 L4 IT	37806	False		GSE263468	0.657		2246	50	0.899	0.87	1794.0	0.917	True	0.965	0.948	0.459	recovered	80.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	20	H20 Pvalb (GSE263468 10x v3, 5 samples)	577	True	GSE263468_D137	GSE263468	0.997	donor: donor=GSE263468_D137	54	27	0.037	0.029	54.0	0.027	False	0.981	0.027	0.701	merged	3.7	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	H	21	H21 L2/3 IT	1117	True	GSE263468_D44	GSE263468	0.999		105	29	0.021	0.013	68.0	0.022	False	0.724	0.022	0.681	dissolved	58.6	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	H	22	H22 Vip	38392	False		GSE263468	0.594		2397	50	0.939	0.875	2113.5	0.926	True	0.985	0.939	0.509	recovered	30.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	23	H23 Lamp5	16514	False		GSE263468	0.655		932	50	0.955	0.932	816.0	0.968	True	0.974	0.993	0.53	recovered	88.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	24	H24 L6 CT	14790	False		GSE263468	0.738		776	50	0.463	0.437	574.5	0.951	True	0.955	0.996	0.54	recovered	100.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	25	H25 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	3147	False		GSE263468	0.65	donor: donor=GSE263468_D137	339	50	0.596	0.036	297.0	0.691	True	0.693	0.996	0.692	partly recovered	68.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	26	H26 L6b	14428	False		GSE263468	0.712		801	50	0.487	0.45	604.5	0.956	True	0.988	0.968	0.527	recovered	100.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	27	H27 GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	1158	True	GSE303823_DLB_6,GSE303823_DLB_2	GSE303823	0.946	donor: donor=GSE303823_DLB_6	101	50	0.964	0.675	150.5	0.927	True	1.0	0.927	0.597	recovered	14.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	28	H28 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	1153	False		GSE263468	0.761		62	50	0.029	0.01	49.0	0.062	False	0.952	0.062	0.686	merged	70.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	H	29	H29 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	24839	False		GSE263468	0.964	study: study=GSE263468	856	50	0.107	0.051	517.5	0.82	True	0.829	0.986	0.561	recovered	100.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	30	H30 96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	2897	False		GSE303823	0.967	study: study=GSE303823	304	50	0.723	0.096	363.0	0.139	False	0.503	0.161	0.597	dissolved	18.0	dissolved, within the null range
+chemistry=10x_v3	chemistry	10x_v3	testable	H	31	H31 L4 IT	11558	False		GSE263468	0.555	design: region=frontal	717	50	0.85	0.401	623.0	0.849	True	0.876	0.965	0.523	recovered	48.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	32	H32 L6 IT Car3	8205	False		GSE263468	0.688		466	50	0.947	0.913	385.0	0.972	True	0.979	0.993	0.58	recovered	98.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	33	H33 Oligodendrocyte	82335	False		GSE284141	0.253		5221	50	0.596	0.382	5760.0	0.436	True	0.585	0.631	0.197	dissolved	12.0	dissolved, within the null range
+chemistry=10x_v3	chemistry	10x_v3	testable	H	34	H34 Oligodendrocyte (minor, 99% GSE303823)	124	True	GSE303823_DLB_2,GSE303823_DLB_7	GSE303823	0.992	donor: donor=GSE303823_DLB_2	16	0			16.0								absent (<30 cells)
+chemistry=10x_v3	chemistry	10x_v3	testable	H	35	H35 Oligodendrocyte (low depth)	88511	False		GSE284141	0.295		5120	50	0.519	0.401	5940.0	0.448	True	0.644	0.596	0.195	dissolved	10.0	dissolved, within the null range
+chemistry=10x_v3	chemistry	10x_v3	testable	H	36	H36 Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	10143	False		GSE327289	0.599		944	50	0.784	0.741	1213.5	0.802	True	0.863	0.919	0.396	recovered	90.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	37	H37 T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	6361	False		GSE327289	0.952		646	50	0.816	0.787	818.0	0.833	True	0.978	0.848	0.229	recovered	86.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	38	H38 L5 IT	1589	True	GSE263468_D137	GSE263468	0.935		157	31	0.045	0.021	132.5	0.039	False	0.656	0.04	0.688	dissolved	19.4	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	H	39	H39 L5/6 NP	8083	False		GSE263468	0.708		467	50	0.936	0.851	345.5	0.879	True	0.964	0.909	0.55	recovered	12.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	40	H40 L6 IT	28785	False		GSE263468	0.71		1469	50	0.876	0.832	1197.5	0.94	True	0.979	0.959	0.518	recovered	100.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	H	41	H41 VLMC / fibroblast-like	305	True	GSE303823_DLB_8	GSE303823	0.987		28	48	0.956	0.009	39.0								absent (<30 cells)
+chemistry=10x_v3	chemistry	10x_v3	testable	H	42	H42 100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	8856	False		GSE303823	1.0	study: study=GSE303823	847	50	0.975	0.892	1148.5	0.92	True	1.0	0.92	0.429	recovered	18.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	0	U0 Endothelial	16483	False		GSE327289	0.707		1581	50	0.95	0.92	2081.0	0.951	True	0.953	0.998	0.441	recovered	56.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	1	U1 Astrocyte	21009	False		GSE284141	0.54		2035	50	0.7	0.647	2698.0	0.814	True	0.991	0.82	0.471	recovered	100.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	2	U2 L2/3 IT	30732	False		GSE284141	0.572		2965	50	0.515	0.502	3974.0	0.938	True	0.978	0.958	0.564	recovered	100.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	3	U3 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	25177	False		GSE284141	0.646		2406	50	0.822	0.802	3162.5	0.755	True	0.914	0.813	0.45	recovered	0.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	4	U4 L4 IT	7466	False		GSE284141	0.747		725	50	0.898	0.649	968.0	0.943	True	0.985	0.957	0.557	recovered	72.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	5	U5 L6 IT	4317	False		GSE284141	0.741		418	50	0.936	0.888	561.5	0.939	True	0.993	0.945	0.638	recovered	54.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	6	U6 L4 IT	13115	False		GSE243292	0.983		28	17	0.009	0.007	27.5								absent: its study not in this half
+chemistry=10x_v3	chemistry	10x_v3	testable	U	7	U7 Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	8994	False		GSE327289	0.696		877	50	0.955	0.833	1119.0	0.962	True	0.984	0.977	0.571	recovered	82.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	8	U8 Astrocyte	14564	False		GSE263468	0.992		856	50	0.103	0.067	321.5	0.974	True	0.978	0.996	0.556	recovered	100.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	9	U9 Astrocyte	21594	False		GSE243292	0.728		338	50	0.126	0.113	454.0	0.114	False	0.846	0.116	0.487	merged	10.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	U	10	U10 L2/3 IT	17025	False		GSE243292	0.987		23	11	0.006	0.005	25.5								absent: its study not in this half
+chemistry=10x_v3	chemistry	10x_v3	testable	U	11	U11 Microglia	28565	False		GSE284141	0.266		2296	50	0.617	0.591	2647.5	0.965	True	0.983	0.981	0.498	recovered	88.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	12	U12 Microglia	171	True	GSE303823_DLB_8	GSE303823	0.977		16	5	0.933	0.014	22.0								absent (<30 cells)
+chemistry=10x_v3	chemistry	10x_v3	testable	U	13	U13 OPC	25511	False		GSE284141	0.266		1397	50	0.971	0.943	1645.0	0.777	True	0.79	0.979	0.455	recovered	0.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	14	U14 Lamp5	5418	False		GSE284141	0.419		339	50	0.561	0.484	471.0	0.361	False	0.968	0.366	0.647	merged	0.0	lost with the flag
+chemistry=10x_v3	chemistry	10x_v3	testable	U	15	U15 Pvalb	16432	False		GSE284141	0.473		1119	50	0.445	0.363	1439.5	0.458	True	0.496	0.856	0.558	split/scattered	64.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	U	16	U16 Oligodendrocyte	42716	False		GSE303823	0.587		4136	50	0.676	0.452	5493.0	0.701	True	0.737	0.935	0.267	partly recovered	58.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	17	U17 Oligodendrocyte (low depth)	40571	False		GSE284141	0.826		3783	50	0.712	0.618	5144.0	0.721	True	0.961	0.743	0.189	partly recovered	58.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	18	U18 Vip	14759	False		GSE284141	0.424		1007	50	0.646	0.581	1331.5	0.423	False	0.98	0.426	0.579	merged	0.0	lost with the flag
+chemistry=10x_v3	chemistry	10x_v3	testable	U	19	U19 L6 IT Car3	2445	False		GSE284141	0.446		146	50	0.542	0.47	204.5	0.309	False	0.959	0.313	0.686	merged	0.0	lost with the flag
+chemistry=10x_v3	chemistry	10x_v3	testable	U	20	U20 L5 IT	7497	False		GSE284141	0.699		718	50	0.956	0.944	972.0	0.949	True	0.979	0.968	0.589	recovered	10.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	21	U21 L2/3 IT	44043	False		GSE263468	0.997		317	50	0.425	0.33	1088.5	0.047	False	0.776	0.047	0.486	merged	0.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	U	22	U22 L2/3 IT (SEA-AD supertype L2/3 IT_5)	27524	False		GSE263468	1.0		2479	50	0.3	0.18	792.5	0.383	False	0.858	0.409	0.541	merged	88.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	U	23	U23 L2/3 IT	27485	False		GSE263468	1.0		2599	50	0.402	0.26	860.0	0.496	True	0.994	0.497	0.456	merged	98.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	U	24	U24 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	20591	False		GSE263468	1.0		22	50	0.171	0.101	363.5								absent (<30 cells)
+chemistry=10x_v3	chemistry	10x_v3	testable	U	25	U25 L5 IT	30358	False		GSE263468	0.998		142	50	0.251	0.157	743.0	0.023	False	0.458	0.024	0.526	split/scattered	0.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	U	26	U26 L2/3 IT	9445	False		GSE263468	1.0		18	49	0.12	0.029	338.5								absent (<30 cells)
+chemistry=10x_v3	chemistry	10x_v3	testable	U	27	U27 L5 IT	22360	False		GSE263468	1.0		1807	50	0.842	0.535	756.5	0.96	True	0.99	0.97	0.521	recovered	96.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	28	U28 Oligodendrocyte (low depth)	49171	False		GSE243292	0.877		98	50	0.019	0.015	118.0	0.016	False	0.806	0.016	0.219	merged	8.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	U	29	U29 T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	7698	False		GSE327289	0.955		767	50	0.989	0.965	992.0	0.996	True	0.996	1.0	0.323	recovered	98.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	30	U30 VLMC / fibroblast-like	5218	False		GSE327289	0.767		462	50	0.978	0.961	617.0	0.976	True	0.981	0.996	0.491	recovered	44.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	31	U31 L6b	7464	False		GSE243292	0.464		391	50	0.956	0.685	515.0	0.485	True	0.499	0.947	0.673	split/scattered	4.0	lost with the flag
+chemistry=10x_v3	chemistry	10x_v3	testable	U	32	U32 Astrocyte	985	True	GSE303823_ADD_5	GSE303823	0.983		88	50	0.281	0.164	127.5	0.036	False	1.0	0.036	0.711	merged	4.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	U	33	U33 L6 IT	13934	False		GSE263468	1.0		1015	50	0.864	0.352	434.0	0.949	True	0.968	0.979	0.563	recovered	80.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	34	U34 L4 IT	18149	False		GSE263468	1.0		1429	50	0.704	0.42	598.5	0.736	True	0.987	0.743	0.515	partly recovered	64.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	35	U35 L5/6 NP	5727	False		GSE263468	0.998		332	50	0.516	0.382	171.5	0.689	True	0.949	0.716	0.6	partly recovered	100.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	36	U36 Pvalb	23129	False		GSE263468	0.998		1158	50	0.754	0.334	647.0	0.849	True	0.992	0.854	0.513	recovered	64.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	37	U37 Sst	13974	False		GSE263468	0.995		745	50	0.327	0.272	400.5	0.55	True	0.964	0.562	0.556	partly recovered	100.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	38	U38 Chandelier	3015	False		GSE263468	0.468		195	50	0.135	0.1	170.5	0.102	False	0.4	0.12	0.659	split/scattered	10.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	U	39	U39 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	8178	False		GSE263468	1.0		790	44	0.117	0.02	203.0	0.825	True	0.853	0.961	0.603	recovered	84.1	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	40	U40 L6 CT	15227	False		GSE263468	0.997		581	50	0.622	0.439	397.0	0.671	True	0.916	0.715	0.593	partly recovered	80.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	41	U41 L6 CT	120	True	GSE263468_D137	GSE263468	1.0		11	0			11.5								absent (<30 cells)
+chemistry=10x_v3	chemistry	10x_v3	testable	U	42	U42 L6b	6601	False		GSE263468	1.0		544	50	0.326	0.178	200.0	0.949	True	0.998	0.951	0.565	recovered	100.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	43	U43 Vip	22936	False		GSE263468	0.995		1319	50	0.329	0.261	670.0	0.567	True	0.998	0.568	0.596	partly recovered	100.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	44	U44 Oligodendrocyte	35930	False		GSE263468	0.995		2238	50	0.241	0.046	824.5	0.956	True	0.99	0.965	0.281	recovered	98.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	45	U45 Oligodendrocyte (low depth)	2139	True	GSE138852_AD1_AD2,GSE138852_Ct1_Ct2	GSE138852	0.973		2	0			3.0								absent: its defining donor(s) not in this half
+chemistry=10x_v3	chemistry	10x_v3	testable	U	46	U46 L6 IT Car3	5686	False		GSE263468	0.997		312	50	0.414	0.317	165.5	0.668	True	0.974	0.68	0.612	partly recovered	100.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	47	U47 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	1540	True	GSE303823_DLB_8	GSE303823	0.978		154	50	0.977	0.957	193.0	0.968	True	0.974	0.993	0.664	recovered	22.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	48	U48 L2/3 IT	2063	True	GSE263468_D44	GSE263468	1.0		188	29	0.066	0.041	121.5	0.047	False	0.5	0.049	0.68	dissolved	10.3	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	U	49	U49 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	631	False		GSE263468	1.0		42	3	0.082	0.058	18.0	1.0	True	1.0	1.0	0.802	recovered	100.0	held (no matched null)
+chemistry=10x_v3	chemistry	10x_v3	testable	U	50	U50 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	2066	True	GSE263468_D137	GSE263468	1.0	donor: donor=GSE263468_D137	220	31	0.817	0.034	168.5	0.829	True	0.968	0.852	0.714	recovered	51.6	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	51	U51 Sst	1177	True	GSE263468_D137	GSE263468	1.0		100	31	0.07	0.029	107.5	0.04	False	0.55	0.041	0.671	dissolved	16.1	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	U	52	U52 Lamp5	10828	False		GSE263468	0.998		564	50	0.396	0.317	324.0	0.623	True	0.995	0.625	0.585	partly recovered	100.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	53	U53 96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	2918	False		GSE303823	0.985	study: study=GSE303823	316	50	0.932	0.811	374.0	0.885	True	0.946	0.931	0.702	recovered	16.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	54	U54 L6 IT	3611	False		GSE243292	0.985		6	0			6.5								absent: its study not in this half
+chemistry=10x_v3	chemistry	10x_v3	testable	U	55	U55 L5/6 NP	2238	False		GSE243292	0.456		124	50	0.458	0.394	155.0	0.279	False	0.992	0.28	0.663	merged	0.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	U	56	U56 GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	1181	True	GSE303823_DLB_6,GSE303823_DLB_2	GSE303823	0.955	donor: donor=GSE303823_DLB_6	108	50	0.994	0.977	154.5	1.0	True	1.0	1.0	0.697	recovered	83.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	57	U57 100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	8852	False		GSE303823	1.0	study: study=GSE303823	848	50	0.985	0.974	1148.5	0.989	True	0.999	0.991	0.429	recovered	62.0	held
+chemistry=10x_v3	chemistry	10x_v3	testable	U	58	U58 VLMC / fibroblast-like	304	True	GSE303823_DLB_8	GSE303823	0.993		28	48	0.978	0.064	39.0								absent (<30 cells)
+chemistry=10x_v3	chemistry	10x_v3	testable	U	59	U59 Oligodendrocyte	1399	True	GSE287652_AD4	GSE287652	0.988		131	50	0.094	0.028	180.5	0.038	False	0.947	0.038	0.505	merged	32.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	U	60	U60 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	641	True	GSE284141_D04	GSE284141	0.998		64	50	0.037	0.029	84.0	0.021	False	0.984	0.021	0.72	merged	0.0	lost with size
+chemistry=10x_v3	chemistry	10x_v3	testable	U	61	U61 L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	408	False		GSE287652	0.995	study: study=GSE287652	37	50	0.829	0.019	52.0	0.013	False	0.973	0.013	0.816	merged	0.0	lost with the flag
+chemistry=other	chemistry	other	testable	H	0	H0 Endothelial	15644	False		GSE327289	0.685		69	50	0.38	0.309	57.5	0.393	False	0.957	0.4	0.63	merged	61.0	lost with size
+chemistry=other	chemistry	other	testable	H	1	H1 Astrocyte	54917	False		GSE263468	0.265		3555	50	0.936	0.928	3149.0	0.906	True	0.987	0.917	0.334	recovered	0.0	held
+chemistry=other	chemistry	other	testable	H	2	H2 Microglia	22885	False		GSE284141	0.361		902	50	0.929	0.911	955.5	0.894	True	0.91	0.981	0.315	recovered	0.0	held
+chemistry=other	chemistry	other	testable	H	3	H3 Microglia	164	True	GSE303823_DLB_8	GSE303823	1.0		0	0											absent: its defining donor(s) not in this half
+chemistry=other	chemistry	other	testable	H	4	H4 Microglia	7111	False		GSE327289	0.997		2	0			1.0								absent: its study not in this half
+chemistry=other	chemistry	other	testable	H	5	H5 Sst	22043	False		GSE263468	0.652		1277	50	0.954	0.929	1468.0	0.952	True	0.981	0.97	0.38	recovered	46.0	held
+chemistry=other	chemistry	other	testable	H	6	H6 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	19738	False		GSE263468	0.425		1436	50	0.269	0.171	946.5	0.082	False	0.346	0.097	0.213	split/scattered	0.0	lost with size
+chemistry=other	chemistry	other	testable	H	7	H7 Smooth muscle cell (SEA-AD supertype SMC; astrocyte signal mixed in; 99% GSE327289)	1893	False		GSE327289	0.992	study: study=GSE327289	0	0			1.0								absent: its study not in this half
+chemistry=other	chemistry	other	testable	H	8	H8 VLMC / fibroblast-like	2952	False		GSE327289	0.992		1	0			1.0								absent: its study not in this half
+chemistry=other	chemistry	other	testable	H	9	H9 Astro+oligo programmes, high Scrublet score (cluster flag)	2757	False		GSE243292	0.518	design: sort=unsorted	240	50	0.041	0.034	168.0	0.059	False	0.95	0.06	0.496	merged	96.0	lost with size
+chemistry=other	chemistry	other	testable	H	10	H10 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	8577	False		GSE284141	0.686		279	50	0.253	0.025	177.5	0.02	False	0.344	0.021	0.445	split/scattered	4.0	lost with size
+chemistry=other	chemistry	other	testable	H	11	H11 L2/3 IT (SEA-AD supertype L2/3 IT_5)	55175	False		GSE263468	0.666		3361	50	0.678	0.405	3884.5	0.586	True	0.881	0.637	0.388	partly recovered	36.0	held
+chemistry=other	chemistry	other	testable	H	12	H12 L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	645	False		GSE287652	0.984	study: study=GSE287652	1	0			1.0								absent: its study not in this half
+chemistry=other	chemistry	other	testable	H	13	H13 OPC	26241	False		GSE284141	0.284		1670	50	0.978	0.97	1418.5	0.986	True	0.989	0.996	0.312	recovered	90.0	held
+chemistry=other	chemistry	other	testable	H	14	H14 L5 IT	42986	False		GSE263468	0.714		2785	50	0.883	0.856	3195.0	0.792	True	0.982	0.804	0.382	recovered	0.0	held
+chemistry=other	chemistry	other	testable	H	15	H15 L2/3 IT	68697	False		GSE263468	0.697		4675	50	0.632	0.412	5033.0	0.307	True	0.493	0.449	0.329	split/scattered	0.0	lost with the flag
+chemistry=other	chemistry	other	testable	H	16	H16 Low-complexity IT neurons (mixed IT subclasses, 861 genes)	31648	False		GSE263468	0.703		3136	50	0.228	0.173	2395.0	0.268	False	0.557	0.341	0.254	dissolved	74.0	lost with size
+chemistry=other	chemistry	other	testable	H	17	H17 Pvalb	32208	False		GSE263468	0.698		2183	50	0.96	0.942	2349.5	0.876	True	0.988	0.885	0.36	recovered	0.0	held
+chemistry=other	chemistry	other	testable	H	18	H18 Chandelier	3551	False		GSE263468	0.549		201	50	0.957	0.932	236.5	0.083	False	1.0	0.083	0.463	merged	0.0	lost with the flag
+chemistry=other	chemistry	other	testable	H	19	H19 L4 IT	37806	False		GSE263468	0.657		2200	50	0.903	0.87	2722.0	0.831	True	0.961	0.86	0.363	recovered	4.0	held
+chemistry=other	chemistry	other	testable	H	20	H20 Pvalb (GSE263468 10x v3, 5 samples)	577	True	GSE263468_D137	GSE263468	0.997	donor: donor=GSE263468_D137	0	23	0.024	0.016	26.0								absent: its defining donor(s) not in this half
+chemistry=other	chemistry	other	testable	H	21	H21 L2/3 IT	1117	True	GSE263468_D44	GSE263468	0.999		3	43	0.027	0.008	96.0								absent (<30 cells)
+chemistry=other	chemistry	other	testable	H	22	H22 Vip	38392	False		GSE263468	0.594		2250	50	0.981	0.976	2500.5	0.972	True	0.989	0.983	0.406	recovered	0.0	held
+chemistry=other	chemistry	other	testable	H	23	H23 Lamp5	16514	False		GSE263468	0.655		1103	50	0.983	0.612	1160.5	0.978	True	0.99	0.987	0.424	recovered	40.0	held
+chemistry=other	chemistry	other	testable	H	24	H24 L6 CT	14790	False		GSE263468	0.738		1123	50	0.933	0.909	1153.5	0.905	True	0.988	0.915	0.422	recovered	2.0	held
+chemistry=other	chemistry	other	testable	H	25	H25 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	3147	False		GSE263468	0.65	donor: donor=GSE263468_D137	0	42	0.713	0.027	79.0								absent (<30 cells)
+chemistry=other	chemistry	other	testable	H	26	H26 L6b	14428	False		GSE263468	0.712		1021	50	0.947	0.927	1120.5	0.923	True	0.981	0.939	0.434	recovered	2.0	held
+chemistry=other	chemistry	other	testable	H	27	H27 GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	1158	True	GSE303823_DLB_6,GSE303823_DLB_2	GSE303823	0.946	donor: donor=GSE303823_DLB_6	0	0			2.0								absent: its defining donor(s) not in this half
+chemistry=other	chemistry	other	testable	H	28	H28 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	1153	False		GSE263468	0.761		102	50	0.904	0.33	86.0	0.888	True	0.931	0.95	0.582	recovered	34.0	held
+chemistry=other	chemistry	other	testable	H	29	H29 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	24839	False		GSE263468	0.964	study: study=GSE263468	2433	50	0.76	0.672	2326.0	0.682	True	0.917	0.726	0.335	partly recovered	6.0	held
+chemistry=other	chemistry	other	testable	H	30	H30 96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	2897	False		GSE303823	0.967	study: study=GSE303823	6	0			4.5								absent: its study not in this half
+chemistry=other	chemistry	other	testable	H	31	H31 L4 IT	11558	False		GSE263468	0.555	design: region=frontal	669	50	0.789	0.334	767.5	0.76	True	0.895	0.834	0.453	recovered	44.0	held
+chemistry=other	chemistry	other	testable	H	32	H32 L6 IT Car3	8205	False		GSE263468	0.688		564	50	0.967	0.934	587.0	0.991	True	0.998	0.993	0.5	recovered	100.0	held
+chemistry=other	chemistry	other	testable	H	33	H33 Oligodendrocyte	82335	False		GSE284141	0.253		4351	50	0.444	0.386	4132.5	0.336	False	0.768	0.374	0.159	merged	2.0	lost with size
+chemistry=other	chemistry	other	testable	H	34	H34 Oligodendrocyte (minor, 99% GSE303823)	124	True	GSE303823_DLB_2,GSE303823_DLB_7	GSE303823	0.992	donor: donor=GSE303823_DLB_2	0	0			1.0								absent: its defining donor(s) not in this half
+chemistry=other	chemistry	other	testable	H	35	H35 Oligodendrocyte (low depth)	88511	False		GSE284141	0.295		5646	50	0.533	0.511	4826.0	0.608	True	0.976	0.617	0.152	partly recovered	100.0	held
+chemistry=other	chemistry	other	testable	H	36	H36 Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	10143	False		GSE327289	0.599		104	50	0.551	0.456	86.0	0.555	True	0.923	0.582	0.498	partly recovered	54.0	held
+chemistry=other	chemistry	other	testable	H	37	H37 T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	6361	False		GSE327289	0.952		2	0			2.0								absent: its study not in this half
+chemistry=other	chemistry	other	testable	H	38	H38 L5 IT	1589	True	GSE263468_D137	GSE263468	0.935		0	42	0.025	0.007	58.5								absent: its defining donor(s) not in this half
+chemistry=other	chemistry	other	testable	H	39	H39 L5/6 NP	8083	False		GSE263468	0.708		604	50	0.978	0.963	612.5	0.985	True	0.993	0.992	0.463	recovered	92.0	held
+chemistry=other	chemistry	other	testable	H	40	H40 L6 IT	28785	False		GSE263468	0.71		2045	50	0.929	0.898	2223.5	0.882	True	0.978	0.899	0.412	recovered	2.0	held
+chemistry=other	chemistry	other	testable	H	41	H41 VLMC / fibroblast-like	305	True	GSE303823_DLB_8	GSE303823	0.987		1	0			1.0								absent: its defining donor(s) not in this half
+chemistry=other	chemistry	other	testable	H	42	H42 100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	8856	False		GSE303823	1.0	study: study=GSE303823	0	0											absent: its study not in this half
+chemistry=other	chemistry	other	testable	U	0	U0 Endothelial	16483	False		GSE327289	0.707		67	50	0.38	0.214	57.0	0.398	True	0.985	0.4	0.687	merged	60.0	lost with size
+chemistry=other	chemistry	other	testable	U	1	U1 Astrocyte	21009	False		GSE284141	0.54		11	0			11.0								absent (<30 cells)
+chemistry=other	chemistry	other	testable	U	2	U2 L2/3 IT	30732	False		GSE284141	0.572		4	0			2.0								absent (<30 cells)
+chemistry=other	chemistry	other	testable	U	3	U3 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	25177	False		GSE284141	0.646		87	50	0.019	0.01	73.0	0.052	False	0.529	0.054	0.41	dissolved	100.0	lost with size
+chemistry=other	chemistry	other	testable	U	4	U4 L4 IT	7466	False		GSE284141	0.747		1	0			1.0								absent (<30 cells)
+chemistry=other	chemistry	other	testable	U	5	U5 L6 IT	4317	False		GSE284141	0.741		1	0			1.0								absent (<30 cells)
+chemistry=other	chemistry	other	testable	U	6	U6 L4 IT	13115	False		GSE243292	0.983		2041	50	0.952	0.833	1452.5	0.585	True	0.59	0.985	0.486	partly recovered	0.0	held
+chemistry=other	chemistry	other	testable	U	7	U7 Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	8994	False		GSE327289	0.696		51	50	0.303	0.148	44.0	0.278	False	0.922	0.285	0.521	merged	36.0	lost with size
+chemistry=other	chemistry	other	testable	U	8	U8 Astrocyte	14564	False		GSE263468	0.992		1012	50	0.982	0.95	1336.5	0.984	True	0.993	0.991	0.469	recovered	72.0	held
+chemistry=other	chemistry	other	testable	U	9	U9 Astrocyte	21594	False		GSE243292	0.728		2870	50	0.955	0.935	2032.0	0.971	True	0.979	0.992	0.399	recovered	94.0	held
+chemistry=other	chemistry	other	testable	U	10	U10 L2/3 IT	17025	False		GSE243292	0.987		2677	50	0.947	0.88	1885.5	0.961	True	0.981	0.98	0.418	recovered	92.0	held
+chemistry=other	chemistry	other	testable	U	11	U11 Microglia	28565	False		GSE284141	0.266		799	50	0.972	0.951	893.0	0.983	True	0.994	0.989	0.379	recovered	88.0	held
+chemistry=other	chemistry	other	testable	U	12	U12 Microglia	171	True	GSE303823_DLB_8	GSE303823	0.977		0	0											absent: its defining donor(s) not in this half
+chemistry=other	chemistry	other	testable	U	13	U13 OPC	25511	False		GSE284141	0.266		1662	50	0.978	0.652	1417.0	0.992	True	0.993	0.999	0.385	recovered	96.0	held
+chemistry=other	chemistry	other	testable	U	14	U14 Lamp5	5418	False		GSE284141	0.419		284	50	0.179	0.156	211.0	0.256	False	0.989	0.256	0.535	merged	100.0	lost with size
+chemistry=other	chemistry	other	testable	U	15	U15 Pvalb	16432	False		GSE284141	0.473		826	50	0.581	0.133	584.0	0.634	True	0.64	0.983	0.478	partly recovered	94.0	held
+chemistry=other	chemistry	other	testable	U	16	U16 Oligodendrocyte	42716	False		GSE303823	0.587		12	0			11.0								absent (<30 cells)
+chemistry=other	chemistry	other	testable	U	17	U17 Oligodendrocyte (low depth)	40571	False		GSE284141	0.826		82	50	0.012	0.009	76.0	0.009	False	0.841	0.009	0.199	merged	2.0	lost with size
+chemistry=other	chemistry	other	testable	U	18	U18 Vip	14759	False		GSE284141	0.424		719	50	0.196	0.176	497.5	0.316	False	0.993	0.316	0.472	merged	100.0	lost with size
+chemistry=other	chemistry	other	testable	U	19	U19 L6 IT Car3	2445	False		GSE284141	0.446		143	50	0.172	0.143	97.5	0.249	False	0.986	0.25	0.653	merged	88.0	lost with size
+chemistry=other	chemistry	other	testable	U	20	U20 L5 IT	7497	False		GSE284141	0.699		1	0			1.0								absent (<30 cells)
+chemistry=other	chemistry	other	testable	U	21	U21 L2/3 IT	44043	False		GSE263468	0.997		6362	50	0.845	0.737	4009.0	0.517	True	0.532	0.951	0.372	partly recovered	4.0	held
+chemistry=other	chemistry	other	testable	U	22	U22 L2/3 IT (SEA-AD supertype L2/3 IT_5)	27524	False		GSE263468	1.0		330	50	0.428	0.315	2385.5	0.137	False	0.688	0.146	0.627	dissolved	0.0	lost with size
+chemistry=other	chemistry	other	testable	U	23	U23 L2/3 IT	27485	False		GSE263468	1.0		84	50	0.569	0.454	2343.5	0.042	False	0.786	0.042	0.497	merged	0.0	lost with the flag
+chemistry=other	chemistry	other	testable	U	24	U24 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	20591	False		GSE263468	1.0		3180	50	0.884	0.827	2016.0	0.871	True	0.935	0.927	0.36	recovered	20.0	held
+chemistry=other	chemistry	other	testable	U	25	U25 L5 IT	30358	False		GSE263468	0.998		4520	50	0.629	0.502	2764.5	0.361	True	0.417	0.729	0.422	split/scattered	2.0	lost with the flag
+chemistry=other	chemistry	other	testable	U	26	U26 L2/3 IT	9445	False		GSE263468	1.0		1481	50	0.753	0.439	838.0	0.513	True	0.695	0.662	0.566	partly recovered	10.0	held
+chemistry=other	chemistry	other	testable	U	27	U27 L5 IT	22360	False		GSE263468	1.0		657	50	0.939	0.737	1923.5	0.252	False	0.994	0.253	0.584	merged	0.0	lost with the flag
+chemistry=other	chemistry	other	testable	U	28	U28 Oligodendrocyte (low depth)	49171	False		GSE243292	0.877		7714	50	0.971	0.966	5433.5	0.977	True	0.992	0.985	0.16	recovered	98.0	held
+chemistry=other	chemistry	other	testable	U	29	U29 T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	7698	False		GSE327289	0.955		1	0			2.0								absent: its study not in this half
+chemistry=other	chemistry	other	testable	U	30	U30 VLMC / fibroblast-like	5218	False		GSE327289	0.767		53	49	0.275	0.151	41.0	0.305	False	0.962	0.309	0.495	merged	79.6	lost with size
+chemistry=other	chemistry	other	testable	U	31	U31 L6b	7464	False		GSE243292	0.464		568	50	0.959	0.243	388.0	0.965	True	0.975	0.989	0.56	recovered	64.0	held
+chemistry=other	chemistry	other	testable	U	32	U32 Astrocyte	985	True	GSE303823_ADD_5	GSE303823	0.983		0	0			1.0								absent: its defining donor(s) not in this half
+chemistry=other	chemistry	other	testable	U	33	U33 L6 IT	13934	False		GSE263468	1.0		412	50	0.955	0.625	1211.5	0.25	True	0.993	0.25	0.595	merged	0.0	lost with the flag
+chemistry=other	chemistry	other	testable	U	34	U34 L4 IT	18149	False		GSE263468	1.0		423	50	0.899	0.668	1522.5	0.217	False	0.981	0.218	0.563	merged	0.0	lost with the flag
+chemistry=other	chemistry	other	testable	U	35	U35 L5/6 NP	5727	False		GSE263468	0.998		426	50	0.808	0.777	497.0	0.705	True	1.0	0.705	0.584	partly recovered	0.0	held
+chemistry=other	chemistry	other	testable	U	36	U36 Pvalb	23129	False		GSE263468	0.998		1780	50	0.93	0.794	2050.0	0.911	True	0.989	0.921	0.436	recovered	22.0	held
+chemistry=other	chemistry	other	testable	U	37	U37 Sst	13974	False		GSE263468	0.995		988	50	0.812	0.778	1225.5	0.75	True	0.981	0.761	0.445	partly recovered	0.0	held
+chemistry=other	chemistry	other	testable	U	38	U38 Chandelier	3015	False		GSE263468	0.468		127	50	0.761	0.313	187.0	0.066	False	0.992	0.066	0.628	merged	0.0	lost with the flag
+chemistry=other	chemistry	other	testable	U	39	U39 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	8178	False		GSE263468	1.0		2	50	0.856	0.7	729.0								absent (<30 cells)
+chemistry=other	chemistry	other	testable	U	40	U40 L6 CT	15227	False		GSE263468	0.997		1525	50	0.72	0.524	1360.5	0.876	True	0.99	0.884	0.505	recovered	66.0	held
+chemistry=other	chemistry	other	testable	U	41	U41 L6 CT	120	True	GSE263468_D137	GSE263468	1.0		0	0			7.0								absent: its defining donor(s) not in this half
+chemistry=other	chemistry	other	testable	U	42	U42 L6b	6601	False		GSE263468	1.0		172	50	0.647	0.284	586.5	0.101	False	1.0	0.101	0.634	merged	0.0	lost with the flag
+chemistry=other	chemistry	other	testable	U	43	U43 Vip	22936	False		GSE263468	0.995		1527	50	0.795	0.774	2011.5	0.668	True	0.992	0.672	0.482	partly recovered	0.0	held
+chemistry=other	chemistry	other	testable	U	44	U44 Oligodendrocyte	35930	False		GSE263468	0.995		1944	50	0.99	0.985	3291.0	0.975	True	0.992	0.983	0.289	recovered	0.0	held
+chemistry=other	chemistry	other	testable	U	45	U45 Oligodendrocyte (low depth)	2139	True	GSE138852_AD1_AD2,GSE138852_Ct1_Ct2	GSE138852	0.973		342	50	0.766	0.615	237.0	0.808	True	0.971	0.828	0.336	recovered	82.0	held
+chemistry=other	chemistry	other	testable	U	46	U46 L6 IT Car3	5686	False		GSE263468	0.997		427	50	0.825	0.792	489.5	0.737	True	0.986	0.745	0.602	partly recovered	0.0	held
+chemistry=other	chemistry	other	testable	U	47	U47 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	1540	True	GSE303823_DLB_8	GSE303823	0.978		3	0			2.0								absent: its defining donor(s) not in this half
+chemistry=other	chemistry	other	testable	U	48	U48 L2/3 IT	2063	True	GSE263468_D44	GSE263468	1.0		0	43	0.041	0.026	141.5								absent (<30 cells)
+chemistry=other	chemistry	other	testable	U	49	U49 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	631	False		GSE263468	1.0		40	50	0.778	0.049	53.5	0.47	True	0.975	0.476	0.725	merged	30.0	dissolved, within the null range
+chemistry=other	chemistry	other	testable	U	50	U50 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	2066	True	GSE263468_D137	GSE263468	1.0	donor: donor=GSE263468_D137	0	42	0.723	0.015	81.0								absent: its defining donor(s) not in this half
+chemistry=other	chemistry	other	testable	U	51	U51 Sst	1177	True	GSE263468_D137	GSE263468	1.0		0	42	0.027	0.014	62.0								absent: its defining donor(s) not in this half
+chemistry=other	chemistry	other	testable	U	52	U52 Lamp5	10828	False		GSE263468	0.998		805	50	0.808	0.789	944.0	0.727	True	0.994	0.73	0.517	partly recovered	0.0	held
+chemistry=other	chemistry	other	testable	U	53	U53 96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	2918	False		GSE303823	0.985	study: study=GSE303823	1	0			2.0								absent: its study not in this half
+chemistry=other	chemistry	other	testable	U	54	U54 L6 IT	3611	False		GSE243292	0.985		578	50	0.957	0.777	398.5	0.966	True	0.988	0.978	0.511	recovered	84.0	held
+chemistry=other	chemistry	other	testable	U	55	U55 L5/6 NP	2238	False		GSE243292	0.456		178	50	0.181	0.158	111.5	0.29	False	0.989	0.291	0.628	merged	100.0	lost with size
+chemistry=other	chemistry	other	testable	U	56	U56 GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	1181	True	GSE303823_DLB_6,GSE303823_DLB_2	GSE303823	0.955	donor: donor=GSE303823_DLB_6	0	0											absent: its defining donor(s) not in this half
+chemistry=other	chemistry	other	testable	U	57	U57 100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	8852	False		GSE303823	1.0	study: study=GSE303823	0	0											absent: its study not in this half
+chemistry=other	chemistry	other	testable	U	58	U58 VLMC / fibroblast-like	304	True	GSE303823_DLB_8	GSE303823	0.993		0	0											absent: its defining donor(s) not in this half
+chemistry=other	chemistry	other	testable	U	59	U59 Oligodendrocyte	1399	True	GSE287652_AD4	GSE287652	0.988		0	0											absent: its defining donor(s) not in this half
+chemistry=other	chemistry	other	testable	U	60	U60 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	641	True	GSE284141_D04	GSE284141	0.998		0	0											absent: its defining donor(s) not in this half
+chemistry=other	chemistry	other	testable	U	61	U61 L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	408	False		GSE287652	0.995	study: study=GSE287652	0	0											absent: its study not in this half
+region=frontal	region	frontal	testable	H	0	H0 Endothelial	15644	False		GSE327289	0.685		359	50	0.529	0.439	379.0	0.538	True	0.983	0.543	0.488	partly recovered	70.0	held
+region=frontal	region	frontal	testable	H	1	H1 Astrocyte	54917	False		GSE263468	0.265		3718	50	0.903	0.884	3641.5	0.888	True	0.998	0.89	0.358	recovered	12.0	held
+region=frontal	region	frontal	testable	H	2	H2 Microglia	22885	False		GSE284141	0.361		1539	50	0.921	0.906	1508.5	0.93	True	0.97	0.958	0.327	recovered	76.0	held
+region=frontal	region	frontal	testable	H	3	H3 Microglia	164	True	GSE303823_DLB_8	GSE303823	1.0		9	0			15.0								absent (<30 cells)
+region=frontal	region	frontal	testable	H	4	H4 Microglia	7111	False		GSE327289	0.997		2	0			1.0								absent: its study not in this half
+region=frontal	region	frontal	testable	H	5	H5 Sst	22043	False		GSE263468	0.652		1427	50	0.936	0.859	1341.5	0.951	True	0.979	0.971	0.372	recovered	94.0	held
+region=frontal	region	frontal	testable	H	6	H6 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	19738	False		GSE263468	0.425		806	50	0.292	0.231	916.0	0.194	False	0.619	0.221	0.27	dissolved	0.0	lost with size
+region=frontal	region	frontal	testable	H	7	H7 Smooth muscle cell (SEA-AD supertype SMC; astrocyte signal mixed in; 99% GSE327289)	1893	False		GSE327289	0.992	study: study=GSE327289	0	0			1.0								absent: its study not in this half
+region=frontal	region	frontal	testable	H	8	H8 VLMC / fibroblast-like	2952	False		GSE327289	0.992		2	0			2.0								absent: its study not in this half
+region=frontal	region	frontal	testable	H	9	H9 Astro+oligo programmes, high Scrublet score (cluster flag)	2757	False		GSE243292	0.518	design: sort=unsorted	221	50	0.049	0.041	220.0	0.046	False	0.878	0.047	0.481	merged	26.0	lost with size
+region=frontal	region	frontal	testable	H	10	H10 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	8577	False		GSE284141	0.686		594	50	0.133	0.075	616.5	0.082	False	0.365	0.096	0.393	split/scattered	10.0	lost with size
+region=frontal	region	frontal	testable	H	11	H11 L2/3 IT (SEA-AD supertype L2/3 IT_5)	55175	False		GSE263468	0.666		3905	50	0.71	0.519	3428.0	0.784	True	0.906	0.853	0.326	recovered	98.0	held
+region=frontal	region	frontal	testable	H	12	H12 L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	645	False		GSE287652	0.984	study: study=GSE287652	1	0			1.0								absent: its study not in this half
+region=frontal	region	frontal	testable	H	13	H13 OPC	26241	False		GSE284141	0.284		1798	50	0.969	0.956	1804.0	0.956	True	0.962	0.994	0.295	recovered	8.0	held
+region=frontal	region	frontal	testable	H	14	H14 L5 IT	42986	False		GSE263468	0.714		2756	50	0.884	0.855	2590.5	0.911	True	0.984	0.925	0.344	recovered	98.0	held
+region=frontal	region	frontal	testable	H	15	H15 L2/3 IT	68697	False		GSE263468	0.697		4080	50	0.71	0.556	4130.0	0.79	True	0.887	0.879	0.28	recovered	100.0	held
+region=frontal	region	frontal	testable	H	16	H16 Low-complexity IT neurons (mixed IT subclasses, 861 genes)	31648	False		GSE263468	0.703		1589	50	0.21	0.137	1695.5	0.359	True	0.639	0.45	0.234	dissolved	100.0	lost with size
+region=frontal	region	frontal	testable	H	17	H17 Pvalb	32208	False		GSE263468	0.698		2035	50	0.934	0.887	1934.5	0.949	True	0.973	0.975	0.346	recovered	98.0	held
+region=frontal	region	frontal	testable	H	18	H18 Chandelier	3551	False		GSE263468	0.549		253	50	0.953	0.322	231.5	0.962	True	0.996	0.966	0.427	recovered	72.0	held
+region=frontal	region	frontal	testable	H	19	H19 L4 IT	37806	False		GSE263468	0.657		2223	50	0.713	0.682	2303.0	0.696	True	0.711	0.971	0.302	partly recovered	22.0	held
+region=frontal	region	frontal	testable	H	20	H20 Pvalb (GSE263468 10x v3, 5 samples)	577	True	GSE263468_D137	GSE263468	0.997	donor: donor=GSE263468_D137	1	34	0.018	0.015	36.0								absent (<30 cells)
+region=frontal	region	frontal	testable	H	21	H21 L2/3 IT	1117	True	GSE263468_D44	GSE263468	0.999		1	43	0.016	0.007	57.0								absent (<30 cells)
+region=frontal	region	frontal	testable	H	22	H22 Vip	38392	False		GSE263468	0.594		2493	50	0.963	0.682	2392.0	0.951	True	0.986	0.963	0.397	recovered	30.0	held
+region=frontal	region	frontal	testable	H	23	H23 Lamp5	16514	False		GSE263468	0.655		1102	50	0.97	0.938	1011.5	0.972	True	0.994	0.978	0.412	recovered	58.0	held
+region=frontal	region	frontal	testable	H	24	H24 L6 CT	14790	False		GSE263468	0.738		808	50	0.936	0.917	832.0	0.952	True	0.963	0.989	0.386	recovered	98.0	held
+region=frontal	region	frontal	testable	H	25	H25 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	3147	False		GSE263468	0.65	donor: donor=GSE263468_D137	80	50	0.466	0.02	208.5	0.212	True	0.45	0.286	0.503	split/scattered	16.0	lost with size
+region=frontal	region	frontal	testable	H	26	H26 L6b	14428	False		GSE263468	0.712		957	50	0.936	0.916	848.0	0.942	True	0.981	0.959	0.385	recovered	66.0	held
+region=frontal	region	frontal	testable	H	27	H27 GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	1158	True	GSE303823_DLB_6,GSE303823_DLB_2	GSE303823	0.946	donor: donor=GSE303823_DLB_6	88	50	0.919	0.292	90.0	0.956	True	0.989	0.967	0.589	recovered	82.0	held
+region=frontal	region	frontal	testable	H	28	H28 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	1153	False		GSE263468	0.761		86	50	0.854	0.092	68.0	0.966	True	0.988	0.977	0.606	recovered	96.0	held
+region=frontal	region	frontal	testable	H	29	H29 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	24839	False		GSE263468	0.964	study: study=GSE263468	169	50	0.582	0.116	1090.5	0.023	False	0.568	0.023	0.345	dissolved	0.0	lost with the flag
+region=frontal	region	frontal	testable	H	30	H30 96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	2897	False		GSE303823	0.967	study: study=GSE303823	226	50	0.206	0.082	239.5	0.174	False	0.699	0.188	0.562	dissolved	38.0	lost with size
+region=frontal	region	frontal	testable	H	31	H31 L4 IT	11558	False		GSE263468	0.555	design: region=frontal	787	50	0.835	0.578	756.0	0.847	True	0.922	0.912	0.383	recovered	76.0	held
+region=frontal	region	frontal	testable	H	32	H32 L6 IT Car3	8205	False		GSE263468	0.688		530	50	0.966	0.937	498.0	0.957	True	0.97	0.987	0.417	recovered	24.0	held
+region=frontal	region	frontal	testable	H	33	H33 Oligodendrocyte	82335	False		GSE284141	0.253		5522	50	0.577	0.328	5433.0	0.555	True	0.591	0.901	0.153	partly recovered	40.0	held
+region=frontal	region	frontal	testable	H	34	H34 Oligodendrocyte (minor, 99% GSE303823)	124	True	GSE303823_DLB_2,GSE303823_DLB_7	GSE303823	0.992	donor: donor=GSE303823_DLB_2	10	0			9.5								absent (<30 cells)
+region=frontal	region	frontal	testable	H	35	H35 Oligodendrocyte (low depth)	88511	False		GSE284141	0.295		6329	50	0.512	0.372	6354.0	0.54	True	0.706	0.697	0.144	partly recovered	68.0	held
+region=frontal	region	frontal	testable	H	36	H36 Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	10143	False		GSE327289	0.599		270	50	0.391	0.325	289.5	0.388	False	0.952	0.395	0.554	merged	46.0	lost with size
+region=frontal	region	frontal	testable	H	37	H37 T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	6361	False		GSE327289	0.952		21	6	0.016	0.012	21.5								absent: its study not in this half
+region=frontal	region	frontal	testable	H	38	H38 L5 IT	1589	True	GSE263468_D137	GSE263468	0.935		11	46	0.022	0.009	98.0								absent (<30 cells)
+region=frontal	region	frontal	testable	H	39	H39 L5/6 NP	8083	False		GSE263468	0.708		561	50	0.97	0.947	482.5	0.98	True	0.984	0.996	0.422	recovered	90.0	held
+region=frontal	region	frontal	testable	H	40	H40 L6 IT	28785	False		GSE263468	0.71		1938	50	0.922	0.908	1718.0	0.956	True	0.978	0.977	0.376	recovered	100.0	held
+region=frontal	region	frontal	testable	H	41	H41 VLMC / fibroblast-like	305	True	GSE303823_DLB_8	GSE303823	0.987		23	11	0.917	0.008	25.0								absent (<30 cells)
+region=frontal	region	frontal	testable	H	42	H42 100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	8856	False		GSE303823	1.0	study: study=GSE303823	670	50	0.903	0.793	737.0	0.799	True	1.0	0.799	0.396	recovered	8.0	held
+region=frontal	region	frontal	testable	U	0	U0 Endothelial	16483	False		GSE327289	0.707		343	50	0.527	0.504	369.5	0.522	True	0.994	0.524	0.548	partly recovered	36.0	held
+region=frontal	region	frontal	testable	U	1	U1 Astrocyte	21009	False		GSE284141	0.54		1472	50	0.692	0.424	1580.5	0.698	True	0.714	0.97	0.479	partly recovered	52.0	held
+region=frontal	region	frontal	testable	U	2	U2 L2/3 IT	30732	False		GSE284141	0.572		2225	50	0.84	0.803	2409.5	0.839	True	0.881	0.946	0.502	recovered	46.0	held
+region=frontal	region	frontal	testable	U	3	U3 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	25177	False		GSE284141	0.646		1408	50	0.702	0.655	1404.0	0.647	True	0.695	0.902	0.441	partly recovered	2.0	held
+region=frontal	region	frontal	testable	U	4	U4 L4 IT	7466	False		GSE284141	0.747		544	50	0.4	0.362	599.0	0.39	True	0.991	0.391	0.504	merged	40.0	lost with size
+region=frontal	region	frontal	testable	U	5	U5 L6 IT	4317	False		GSE284141	0.741		361	50	0.516	0.482	345.0	0.532	True	0.992	0.534	0.605	partly recovered	74.0	held
+region=frontal	region	frontal	testable	U	6	U6 L4 IT	13115	False		GSE243292	0.983		1010	50	0.328	0.285	1096.5	0.314	False	0.564	0.414	0.461	dissolved	30.0	lost with size
+region=frontal	region	frontal	testable	U	7	U7 Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	8994	False		GSE327289	0.696		191	50	0.286	0.261	198.0	0.287	False	0.984	0.289	0.602	merged	54.0	lost with size
+region=frontal	region	frontal	testable	U	8	U8 Astrocyte	14564	False		GSE263468	0.992		871	50	0.272	0.173	693.5	0.923	True	0.938	0.983	0.514	recovered	84.0	held
+region=frontal	region	frontal	testable	U	9	U9 Astrocyte	21594	False		GSE243292	0.728		1570	50	0.572	0.427	1567.0	0.708	True	0.963	0.728	0.425	partly recovered	96.0	held
+region=frontal	region	frontal	testable	U	10	U10 L2/3 IT	17025	False		GSE243292	0.987		1384	50	0.917	0.853	1424.5	0.856	True	0.968	0.88	0.406	recovered	6.0	held
+region=frontal	region	frontal	testable	U	11	U11 Microglia	28565	False		GSE284141	0.266		1447	50	0.943	0.928	1418.5	0.943	True	0.992	0.951	0.389	recovered	56.0	held
+region=frontal	region	frontal	testable	U	12	U12 Microglia	171	True	GSE303823_DLB_8	GSE303823	0.977		9	0			15.0								absent (<30 cells)
+region=frontal	region	frontal	testable	U	13	U13 OPC	25511	False		GSE284141	0.266		1743	50	0.977	0.967	1742.0	0.973	True	0.98	0.992	0.392	recovered	26.0	held
+region=frontal	region	frontal	testable	U	14	U14 Lamp5	5418	False		GSE284141	0.419		406	50	0.412	0.385	422.0	0.371	False	0.993	0.372	0.568	merged	2.0	lost with size
+region=frontal	region	frontal	testable	U	15	U15 Pvalb	16432	False		GSE284141	0.473		1265	50	0.516	0.287	1306.0	0.262	False	0.444	0.389	0.514	split/scattered	0.0	lost with the flag
+region=frontal	region	frontal	testable	U	16	U16 Oligodendrocyte	42716	False		GSE303823	0.587		3048	50	0.797	0.462	3172.0	0.833	True	0.955	0.867	0.249	recovered	84.0	held
+region=frontal	region	frontal	testable	U	17	U17 Oligodendrocyte (low depth)	40571	False		GSE284141	0.826		3088	50	0.703	0.319	3280.0	0.745	True	0.826	0.883	0.171	partly recovered	80.0	held
+region=frontal	region	frontal	testable	U	18	U18 Vip	14759	False		GSE284141	0.424		1095	50	0.472	0.452	1132.0	0.438	False	0.988	0.44	0.508	merged	0.0	lost with size
+region=frontal	region	frontal	testable	U	19	U19 L6 IT Car3	2445	False		GSE284141	0.446		186	50	0.396	0.357	197.0	0.35	False	0.984	0.352	0.596	merged	2.0	lost with size
+region=frontal	region	frontal	testable	U	20	U20 L5 IT	7497	False		GSE284141	0.699		559	50	0.561	0.508	597.5	0.549	True	0.989	0.552	0.556	partly recovered	34.0	held
+region=frontal	region	frontal	testable	U	21	U21 L2/3 IT	44043	False		GSE263468	0.997		2451	50	0.561	0.417	2181.0	0.757	True	0.939	0.796	0.321	recovered	100.0	held
+region=frontal	region	frontal	testable	U	22	U22 L2/3 IT (SEA-AD supertype L2/3 IT_5)	27524	False		GSE263468	1.0		1815	50	0.309	0.245	1367.0	0.402	True	0.813	0.442	0.454	merged	96.0	lost with size
+region=frontal	region	frontal	testable	U	23	U23 L2/3 IT	27485	False		GSE263468	1.0		1360	50	0.36	0.266	1276.5	0.362	False	0.918	0.374	0.377	merged	54.0	lost with size
+region=frontal	region	frontal	testable	U	24	U24 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	20591	False		GSE263468	1.0		19	50	0.284	0.221	923.0								absent (<30 cells)
+region=frontal	region	frontal	testable	U	25	U25 L5 IT	30358	False		GSE263468	0.998		1649	50	0.227	0.207	1459.0	0.223	False	0.401	0.334	0.381	split/scattered	40.0	lost with size
+region=frontal	region	frontal	testable	U	26	U26 L2/3 IT	9445	False		GSE263468	1.0		723	50	0.16	0.13	785.0	0.123	False	0.617	0.134	0.457	dissolved	4.0	lost with size
+region=frontal	region	frontal	testable	U	27	U27 L5 IT	22360	False		GSE263468	1.0		1310	50	0.65	0.605	1202.5	0.65	True	0.989	0.655	0.46	partly recovered	50.0	held
+region=frontal	region	frontal	testable	U	28	U28 Oligodendrocyte (low depth)	49171	False		GSE243292	0.877		3566	50	0.905	0.758	3684.0	0.898	True	0.936	0.956	0.167	recovered	38.0	held
+region=frontal	region	frontal	testable	U	29	U29 T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	7698	False		GSE327289	0.955		28	9	0.02	0.018	26.0								absent: its study not in this half
+region=frontal	region	frontal	testable	U	30	U30 VLMC / fibroblast-like	5218	False		GSE327289	0.767		75	50	0.112	0.099	81.0	0.113	False	0.987	0.114	0.568	merged	58.0	lost with size
+region=frontal	region	frontal	testable	U	31	U31 L6b	7464	False		GSE243292	0.464		532	50	0.951	0.275	589.5	0.942	True	0.979	0.961	0.593	recovered	32.0	held
+region=frontal	region	frontal	testable	U	32	U32 Astrocyte	985	True	GSE303823_ADD_5	GSE303823	0.983		77	50	0.051	0.024	82.0	0.037	False	1.0	0.037	0.737	merged	34.0	lost with size
+region=frontal	region	frontal	testable	U	33	U33 L6 IT	13934	False		GSE263468	1.0		900	50	0.662	0.561	754.5	0.666	True	0.998	0.667	0.493	partly recovered	62.0	held
+region=frontal	region	frontal	testable	U	34	U34 L4 IT	18149	False		GSE263468	1.0		940	50	0.555	0.446	947.0	0.68	True	0.989	0.685	0.431	partly recovered	86.0	held
+region=frontal	region	frontal	testable	U	35	U35 L5/6 NP	5727	False		GSE263468	0.998		363	50	0.611	0.577	296.0	0.646	True	0.992	0.65	0.536	partly recovered	88.0	held
+region=frontal	region	frontal	testable	U	36	U36 Pvalb	23129	False		GSE263468	0.998		1322	50	0.914	0.599	1195.0	0.625	True	0.962	0.641	0.428	partly recovered	10.0	held
+region=frontal	region	frontal	testable	U	37	U37 Sst	13974	False		GSE263468	0.995		864	50	0.517	0.495	709.0	0.583	True	0.985	0.589	0.458	partly recovered	100.0	held
+region=frontal	region	frontal	testable	U	38	U38 Chandelier	3015	False		GSE263468	0.468		223	50	0.856	0.12	203.5	0.851	True	0.996	0.854	0.632	recovered	42.0	held
+region=frontal	region	frontal	testable	U	39	U39 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	8178	False		GSE263468	1.0		48	49	0.677	0.047	298.0	0.014	False	1.0	0.014	0.618	merged	0.0	lost with the flag
+region=frontal	region	frontal	testable	U	40	U40 L6 CT	15227	False		GSE263468	0.997		786	50	0.657	0.525	747.5	0.692	True	0.695	0.995	0.498	partly recovered	92.0	held
+region=frontal	region	frontal	testable	U	41	U41 L6 CT	120	True	GSE263468_D137	GSE263468	1.0		0	0			7.0								absent (<30 cells)
+region=frontal	region	frontal	testable	U	42	U42 L6b	6601	False		GSE263468	1.0		450	50	0.317	0.275	352.5	0.649	True	0.993	0.652	0.487	partly recovered	100.0	held
+region=frontal	region	frontal	testable	U	43	U43 Vip	22936	False		GSE263468	0.995		1357	50	0.511	0.49	1213.0	0.549	True	0.996	0.55	0.484	partly recovered	100.0	held
+region=frontal	region	frontal	testable	U	44	U44 Oligodendrocyte	35930	False		GSE263468	0.995		2192	50	0.917	0.376	1704.0	0.947	True	0.967	0.979	0.269	recovered	100.0	held
+region=frontal	region	frontal	testable	U	45	U45 Oligodendrocyte (low depth)	2139	True	GSE138852_AD1_AD2,GSE138852_Ct1_Ct2	GSE138852	0.973		4	0			3.0								absent: its defining donor(s) not in this half
+region=frontal	region	frontal	testable	U	46	U46 L6 IT Car3	5686	False		GSE263468	0.997		331	50	0.579	0.531	298.0	0.627	True	0.991	0.631	0.555	partly recovered	96.0	held
+region=frontal	region	frontal	testable	U	47	U47 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	1540	True	GSE303823_DLB_8	GSE303823	0.978		127	50	0.961	0.92	125.0	0.925	True	0.976	0.947	0.615	recovered	8.0	held
+region=frontal	region	frontal	testable	U	48	U48 L2/3 IT	2063	True	GSE263468_D44	GSE263468	1.0		1	44	0.029	0.015	98.0								absent (<30 cells)
+region=frontal	region	frontal	testable	U	49	U49 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	631	False		GSE263468	1.0		54	43	0.75	0.013	36.0	0.716	True	0.981	0.726	0.695	partly recovered	44.2	held
+region=frontal	region	frontal	testable	U	50	U50 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	2066	True	GSE263468_D137	GSE263468	1.0	donor: donor=GSE263468_D137	15	46	0.282	0.014	118.0								absent (<30 cells)
+region=frontal	region	frontal	testable	U	51	U51 Sst	1177	True	GSE263468_D137	GSE263468	1.0		4	41	0.03	0.015	67.0								absent (<30 cells)
+region=frontal	region	frontal	testable	U	52	U52 Lamp5	10828	False		GSE263468	0.998		671	50	0.565	0.54	570.5	0.611	True	0.991	0.615	0.513	partly recovered	100.0	held
+region=frontal	region	frontal	testable	U	53	U53 96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	2918	False		GSE303823	0.985	study: study=GSE303823	223	50	0.923	0.208	244.0	0.952	True	0.973	0.977	0.692	recovered	72.0	held
+region=frontal	region	frontal	testable	U	54	U54 L6 IT	3611	False		GSE243292	0.985		287	50	0.431	0.404	300.0	0.412	False	0.972	0.416	0.503	merged	14.0	lost with size
+region=frontal	region	frontal	testable	U	55	U55 L5/6 NP	2238	False		GSE243292	0.456		187	50	0.366	0.324	176.5	0.333	False	0.989	0.334	0.631	merged	10.0	lost with size
+region=frontal	region	frontal	testable	U	56	U56 GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	1181	True	GSE303823_DLB_6,GSE303823_DLB_2	GSE303823	0.955	donor: donor=GSE303823_DLB_6	88	50	1.0	0.961	93.0	0.978	True	0.989	0.989	0.659	recovered	10.0	held
+region=frontal	region	frontal	testable	U	57	U57 100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	8852	False		GSE303823	1.0	study: study=GSE303823	669	50	0.983	0.747	736.5	0.985	True	0.999	0.987	0.396	recovered	60.0	held
+region=frontal	region	frontal	testable	U	58	U58 VLMC / fibroblast-like	304	True	GSE303823_DLB_8	GSE303823	0.993		23	12	0.109	0.024	25.5								absent (<30 cells)
+region=frontal	region	frontal	testable	U	59	U59 Oligodendrocyte	1399	True	GSE287652_AD4	GSE287652	0.988		1	0			1.0								absent: its defining donor(s) not in this half
+region=frontal	region	frontal	testable	U	60	U60 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	641	True	GSE284141_D04	GSE284141	0.998		40	50	0.024	0.02	54.5	0.019	False	1.0	0.019	0.626	merged	4.0	lost with size
+region=frontal	region	frontal	testable	U	61	U61 L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	408	False		GSE287652	0.995	study: study=GSE287652	0	0			1.0								absent: its study not in this half
+region=other	region	other	testable	H	0	H0 Endothelial	15644	False		GSE327289	0.685		2759	50	0.948	0.926	2400.0	0.967	True	0.985	0.981	0.344	recovered	94.0	held
+region=other	region	other	testable	H	1	H1 Astrocyte	54917	False		GSE263468	0.265		2193	50	0.855	0.833	2473.5	0.827	True	0.945	0.869	0.464	recovered	0.0	held
+region=other	region	other	testable	H	2	H2 Microglia	22885	False		GSE284141	0.361		945	50	0.371	0.33	1025.5	0.314	False	0.915	0.323	0.337	merged	0.0	lost with size
+region=other	region	other	testable	H	3	H3 Microglia	164	True	GSE303823_DLB_8	GSE303823	1.0		0	0											absent: its defining donor(s) not in this half
+region=other	region	other	testable	H	4	H4 Microglia	7111	False		GSE327289	0.997		1798	50	0.609	0.573	1538.5	0.646	True	0.977	0.656	0.399	partly recovered	94.0	held
+region=other	region	other	testable	H	5	H5 Sst	22043	False		GSE263468	0.652		1138	50	0.949	0.82	1293.0	0.939	True	0.971	0.966	0.503	recovered	36.0	held
+region=other	region	other	testable	H	6	H6 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	19738	False		GSE263468	0.425		2308	50	0.336	0.271	1851.5	0.304	True	0.574	0.392	0.215	dissolved	24.0	lost with size
+region=other	region	other	testable	H	7	H7 Smooth muscle cell (SEA-AD supertype SMC; astrocyte signal mixed in; 99% GSE327289)	1893	False		GSE327289	0.992	study: study=GSE327289	461	50	0.076	0.066	410.0	0.088	False	0.497	0.096	0.318	split/scattered	86.0	lost with size
+region=other	region	other	testable	H	8	H8 VLMC / fibroblast-like	2952	False		GSE327289	0.992		737	50	0.705	0.684	626.0	0.7	True	0.996	0.702	0.376	partly recovered	32.0	held
+region=other	region	other	testable	H	9	H9 Astro+oligo programmes, high Scrublet score (cluster flag)	2757	False		GSE243292	0.518	design: sort=unsorted	44	46	0.011	0.008	35.0	0.015	False	0.795	0.015	0.57	merged	93.5	lost with size
+region=other	region	other	testable	H	10	H10 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	8577	False		GSE284141	0.686		284	50	0.654	0.152	242.0	0.356	True	0.539	0.512	0.457	dissolved	14.0	dissolved, within the null range
+region=other	region	other	testable	H	11	H11 L2/3 IT (SEA-AD supertype L2/3 IT_5)	55175	False		GSE263468	0.666		1495	50	0.686	0.411	2950.0	0.16	False	0.606	0.179	0.557	dissolved	0.0	lost with the flag
+region=other	region	other	testable	H	12	H12 L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	645	False		GSE287652	0.984	study: study=GSE287652	175	50	0.522	0.273	137.5	0.313	False	0.646	0.378	0.737	dissolved	10.0	dissolved, within the null range
+region=other	region	other	testable	H	13	H13 OPC	26241	False		GSE284141	0.284		996	50	0.972	0.959	1013.0	0.983	True	0.99	0.993	0.503	recovered	90.0	held
+region=other	region	other	testable	H	14	H14 L5 IT	42986	False		GSE263468	0.714		2064	50	0.866	0.803	2583.5	0.746	True	0.835	0.875	0.504	partly recovered	0.0	held
+region=other	region	other	testable	H	15	H15 L2/3 IT	68697	False		GSE263468	0.697		3988	50	0.649	0.364	4206.5	0.507	True	0.763	0.601	0.465	partly recovered	22.0	held
+region=other	region	other	testable	H	16	H16 Low-complexity IT neurons (mixed IT subclasses, 861 genes)	31648	False		GSE263468	0.703		2999	50	0.335	0.248	2414.0	0.27	True	0.357	0.526	0.293	split/scattered	18.0	lost with size
+region=other	region	other	testable	H	17	H17 Pvalb	32208	False		GSE263468	0.698		1655	50	0.876	0.846	1952.5	0.852	True	0.978	0.868	0.481	recovered	14.0	held
+region=other	region	other	testable	H	18	H18 Chandelier	3551	False		GSE263468	0.549		113	50	0.08	0.067	172.0	0.074	False	0.15	0.127	0.528	split/scattered	24.0	lost with size
+region=other	region	other	testable	H	19	H19 L4 IT	37806	False		GSE263468	0.657		2129	50	0.83	0.686	2147.5	0.527	True	0.695	0.685	0.531	partly recovered	0.0	held
+region=other	region	other	testable	H	20	H20 Pvalb (GSE263468 10x v3, 5 samples)	577	True	GSE263468_D137	GSE263468	0.997	donor: donor=GSE263468_D137	112	29	0.481	0.012	32.0	0.822	True	0.991	0.828	0.735	recovered	72.4	held
+region=other	region	other	testable	H	21	H21 L2/3 IT	1117	True	GSE263468_D44	GSE263468	0.999		263	35	0.048	0.018	99.0	0.265	True	0.943	0.27	0.76	merged	65.7	lost with size
+region=other	region	other	testable	H	22	H22 Vip	38392	False		GSE263468	0.594		1639	50	0.973	0.964	2071.5	0.951	True	0.956	0.995	0.459	recovered	2.0	held
+region=other	region	other	testable	H	23	H23 Lamp5	16514	False		GSE263468	0.655		812	50	0.981	0.966	936.0	0.945	True	0.986	0.957	0.552	recovered	0.0	held
+region=other	region	other	testable	H	24	H24 L6 CT	14790	False		GSE263468	0.738		1076	50	0.864	0.51	1029.0	0.613	True	0.882	0.667	0.486	partly recovered	14.0	held
+region=other	region	other	testable	H	25	H25 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	3147	False		GSE263468	0.65	donor: donor=GSE263468_D137	476	33	0.859	0.034	125.5	0.977	True	0.989	0.987	0.739	recovered	87.9	held
+region=other	region	other	testable	H	26	H26 L6b	14428	False		GSE263468	0.712		504	50	0.89	0.437	890.5	0.285	False	0.847	0.3	0.444	merged	0.0	lost with the flag
+region=other	region	other	testable	H	27	H27 GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	1158	True	GSE303823_DLB_6,GSE303823_DLB_2	GSE303823	0.946	donor: donor=GSE303823_DLB_6	10	0			11.0								absent: its defining donor(s) not in this half
+region=other	region	other	testable	H	28	H28 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	1153	False		GSE263468	0.761		31	50	0.127	0.016	70.5	0.015	False	0.71	0.015	0.616	dissolved	6.0	lost with size
+region=other	region	other	testable	H	29	H29 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	24839	False		GSE263468	0.964	study: study=GSE263468	5549	50	0.746	0.597	2557.0	0.698	True	0.735	0.933	0.365	partly recovered	34.0	held
+region=other	region	other	testable	H	30	H30 96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	2897	False		GSE303823	0.967	study: study=GSE303823	4	0			7.0								absent: its study not in this half
+region=other	region	other	testable	H	31	H31 L4 IT	11558	False		GSE263468	0.555	design: region=frontal	254	50	0.698	0.128	509.5	0.101	False	0.874	0.103	0.608	merged	2.0	lost with the flag
+region=other	region	other	testable	H	32	H32 L6 IT Car3	8205	False		GSE263468	0.688		451	50	0.898	0.851	478.0	0.967	True	0.971	0.995	0.611	recovered	100.0	held
+region=other	region	other	testable	H	33	H33 Oligodendrocyte	82335	False		GSE284141	0.253		3198	50	0.495	0.378	3727.0	0.466	True	0.78	0.537	0.331	dissolved	28.0	lost with size
+region=other	region	other	testable	H	34	H34 Oligodendrocyte (minor, 99% GSE303823)	124	True	GSE303823_DLB_2,GSE303823_DLB_7	GSE303823	0.992	donor: donor=GSE303823_DLB_2	0	0											absent: its defining donor(s) not in this half
+region=other	region	other	testable	H	35	H35 Oligodendrocyte (low depth)	88511	False		GSE284141	0.295		2340	50	0.424	0.359	2578.0	0.432	False	0.901	0.454	0.3	merged	54.0	lost with size
+region=other	region	other	testable	H	36	H36 Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	10143	False		GSE327289	0.599		1630	50	0.829	0.754	1444.5	0.825	True	0.89	0.919	0.456	recovered	36.0	held
+region=other	region	other	testable	H	37	H37 T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	6361	False		GSE327289	0.952		1559	50	0.831	0.801	1323.5	0.286	True	0.294	0.92	0.226	split/scattered	0.0	lost with the flag
+region=other	region	other	testable	H	38	H38 L5 IT	1589	True	GSE263468_D137	GSE263468	0.935		358	31	0.081	0.02	87.0	0.937	True	0.989	0.947	0.735	recovered	67.7	held
+region=other	region	other	testable	H	39	H39 L5/6 NP	8083	False		GSE263468	0.708		344	50	0.948	0.883	463.5	0.937	True	0.945	0.991	0.566	recovered	38.0	held
+region=other	region	other	testable	H	40	H40 L6 IT	28785	False		GSE263468	0.71		1108	50	0.846	0.774	1760.0	0.645	True	0.841	0.734	0.529	partly recovered	0.0	held
+region=other	region	other	testable	H	41	H41 VLMC / fibroblast-like	305	True	GSE303823_DLB_8	GSE303823	0.987		1	0			1.0								absent: its defining donor(s) not in this half
+region=other	region	other	testable	H	42	H42 100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	8856	False		GSE303823	1.0	study: study=GSE303823	0	0											absent: its study not in this half
+region=other	region	other	testable	U	0	U0 Endothelial	16483	False		GSE327289	0.707		3011	50	0.945	0.934	2601.0	0.943	True	0.943	1.0	0.428	recovered	36.0	held
+region=other	region	other	testable	U	1	U1 Astrocyte	21009	False		GSE284141	0.54		583	50	0.419	0.388	501.5	0.431	True	0.986	0.433	0.728	merged	60.0	lost with size
+region=other	region	other	testable	U	2	U2 L2/3 IT	30732	False		GSE284141	0.572		473	50	0.501	0.449	384.5	0.532	True	0.932	0.553	0.739	partly recovered	74.0	held
+region=other	region	other	testable	U	3	U3 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	25177	False		GSE284141	0.646		2023	50	0.861	0.834	1789.5	0.84	True	0.939	0.888	0.421	recovered	10.0	held
+region=other	region	other	testable	U	4	U4 L4 IT	7466	False		GSE284141	0.747		69	50	0.086	0.069	63.0	0.083	False	0.957	0.083	0.802	merged	34.0	lost with size
+region=other	region	other	testable	U	5	U5 L6 IT	4317	False		GSE284141	0.741		34	26	0.044	0.038	30.0	0.041	False	0.971	0.041	0.809	merged	23.1	lost with size
+region=other	region	other	testable	U	6	U6 L4 IT	13115	False		GSE243292	0.983		11	0			8.0								absent: its study not in this half
+region=other	region	other	testable	U	7	U7 Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	8994	False		GSE327289	0.696		1605	50	0.978	0.847	1426.0	0.981	True	0.982	0.999	0.579	recovered	78.0	held
+region=other	region	other	testable	U	8	U8 Astrocyte	14564	False		GSE263468	0.992		911	50	0.981	0.901	1354.5	0.973	True	0.99	0.983	0.589	recovered	24.0	held
+region=other	region	other	testable	U	9	U9 Astrocyte	21594	False		GSE243292	0.728		686	50	0.45	0.398	615.5	0.43	False	0.882	0.456	0.537	merged	24.0	lost with size
+region=other	region	other	testable	U	10	U10 L2/3 IT	17025	False		GSE243292	0.987		11	0			6.0								absent: its study not in this half
+region=other	region	other	testable	U	11	U11 Microglia	28565	False		GSE284141	0.266		2652	50	0.827	0.636	2502.0	0.959	True	0.988	0.971	0.508	recovered	56.0	held
+region=other	region	other	testable	U	12	U12 Microglia	171	True	GSE303823_DLB_8	GSE303823	0.977		0	0			1.0								absent: its defining donor(s) not in this half
+region=other	region	other	testable	U	13	U13 OPC	25511	False		GSE284141	0.266		994	50	0.789	0.523	1007.5	0.729	True	0.733	0.992	0.607	partly recovered	24.0	held
+region=other	region	other	testable	U	14	U14 Lamp5	5418	False		GSE284141	0.419		90	50	0.174	0.076	79.0	0.215	False	0.7	0.237	0.718	dissolved	86.0	lost with size
+region=other	region	other	testable	U	15	U15 Pvalb	16432	False		GSE284141	0.473		220	50	0.479	0.143	179.0	0.427	True	0.455	0.877	0.697	split/scattered	44.0	lost with size
+region=other	region	other	testable	U	16	U16 Oligodendrocyte	42716	False		GSE303823	0.587		1125	50	0.843	0.677	983.5	0.861	True	0.988	0.871	0.513	recovered	84.0	held
+region=other	region	other	testable	U	17	U17 Oligodendrocyte (low depth)	40571	False		GSE284141	0.826		338	50	0.11	0.091	287.5	0.101	False	0.438	0.116	0.423	split/scattered	26.0	lost with size
+region=other	region	other	testable	U	18	U18 Vip	14759	False		GSE284141	0.424		276	50	0.586	0.385	262.5	0.585	True	0.725	0.752	0.601	partly recovered	48.0	held
+region=other	region	other	testable	U	19	U19 L6 IT Car3	2445	False		GSE284141	0.446		12	0			12.0								absent (<30 cells)
+region=other	region	other	testable	U	20	U20 L5 IT	7497	False		GSE284141	0.699		61	50	0.106	0.089	79.0	0.07	False	0.918	0.07	0.814	merged	0.0	lost with size
+region=other	region	other	testable	U	21	U21 L2/3 IT	44043	False		GSE263468	0.997		3177	50	0.825	0.761	3831.0	0.589	True	0.673	0.825	0.425	partly recovered	0.0	held
+region=other	region	other	testable	U	22	U22 L2/3 IT (SEA-AD supertype L2/3 IT_5)	27524	False		GSE263468	1.0		968	50	0.661	0.32	2323.5	0.241	False	0.789	0.257	0.674	merged	0.0	lost with the flag
+region=other	region	other	testable	U	23	U23 L2/3 IT	27485	False		GSE263468	1.0		2561	50	0.565	0.337	2580.0	0.504	True	0.723	0.624	0.564	partly recovered	36.0	held
+region=other	region	other	testable	U	24	U24 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	20591	False		GSE263468	1.0		4896	50	0.85	0.713	1948.5	0.683	True	0.706	0.955	0.363	partly recovered	2.0	held
+region=other	region	other	testable	U	25	U25 L5 IT	30358	False		GSE263468	0.998		2420	50	0.852	0.661	2788.5	0.803	True	0.929	0.855	0.485	recovered	40.0	held
+region=other	region	other	testable	U	26	U26 L2/3 IT	9445	False		GSE263468	1.0		17	4	0.009	0.004	17.5								absent (<30 cells)
+region=other	region	other	testable	U	27	U27 L5 IT	22360	False		GSE263468	1.0		1445	50	0.964	0.837	1707.5	0.968	True	0.983	0.984	0.655	recovered	66.0	held
+region=other	region	other	testable	U	28	U28 Oligodendrocyte (low depth)	49171	False		GSE243292	0.877		1276	50	0.657	0.629	1106.5	0.859	True	0.918	0.931	0.295	recovered	84.0	held
+region=other	region	other	testable	U	29	U29 T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	7698	False		GSE327289	0.955		1867	50	0.99	0.972	1604.5	0.989	True	0.989	1.0	0.335	recovered	48.0	held
+region=other	region	other	testable	U	30	U30 VLMC / fibroblast-like	5218	False		GSE327289	0.767		1063	50	0.981	0.966	896.5	0.977	True	0.977	0.999	0.51	recovered	28.0	held
+region=other	region	other	testable	U	31	U31 L6b	7464	False		GSE243292	0.464		109	50	0.813	0.1	93.5	0.829	True	0.936	0.879	0.738	recovered	56.0	held
+region=other	region	other	testable	U	32	U32 Astrocyte	985	True	GSE303823_ADD_5	GSE303823	0.983		4	0			2.0								absent: its defining donor(s) not in this half
+region=other	region	other	testable	U	33	U33 L6 IT	13934	False		GSE263468	1.0		659	50	0.965	0.888	1070.5	0.594	True	0.85	0.664	0.695	partly recovered	0.0	held
+region=other	region	other	testable	U	34	U34 L4 IT	18149	False		GSE263468	1.0		1345	50	0.881	0.712	1437.5	0.708	True	0.723	0.971	0.632	partly recovered	6.0	held
+region=other	region	other	testable	U	35	U35 L5/6 NP	5727	False		GSE263468	0.998		318	50	0.972	0.897	442.0	0.962	True	0.965	0.997	0.693	recovered	28.0	held
+region=other	region	other	testable	U	36	U36 Pvalb	23129	False		GSE263468	0.998		1558	50	0.924	0.525	1896.5	0.948	True	0.988	0.959	0.546	recovered	76.0	held
+region=other	region	other	testable	U	37	U37 Sst	13974	False		GSE263468	0.995		906	50	0.914	0.837	1161.5	0.858	True	0.97	0.882	0.564	recovered	12.0	held
+region=other	region	other	testable	U	38	U38 Chandelier	3015	False		GSE263468	0.468		78	50	0.077	0.048	123.5	0.054	False	0.218	0.066	0.569	split/scattered	24.0	lost with size
+region=other	region	other	testable	U	39	U39 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	8178	False		GSE263468	1.0		1893	50	0.84	0.473	1026.5	0.862	True	0.881	0.975	0.595	recovered	62.0	held
+region=other	region	other	testable	U	40	U40 L6 CT	15227	False		GSE263468	0.997		1256	50	0.608	0.567	1342.5	0.678	True	0.687	0.982	0.533	partly recovered	72.0	held
+region=other	region	other	testable	U	41	U41 L6 CT	120	True	GSE263468_D137	GSE263468	1.0		25	0			16.0								absent (<30 cells)
+region=other	region	other	testable	U	42	U42 L6b	6601	False		GSE263468	1.0		210	50	0.971	0.473	494.0	0.334	True	0.981	0.337	0.631	merged	2.0	lost with the flag
+region=other	region	other	testable	U	43	U43 Vip	22936	False		GSE263468	0.995		1339	50	0.957	0.949	1788.0	0.937	True	0.986	0.95	0.52	recovered	0.0	held
+region=other	region	other	testable	U	44	U44 Oligodendrocyte	35930	False		GSE263468	0.995		2042	50	0.991	0.98	3440.5	0.992	True	0.997	0.995	0.414	recovered	62.0	held
+region=other	region	other	testable	U	45	U45 Oligodendrocyte (low depth)	2139	True	GSE138852_AD1_AD2,GSE138852_Ct1_Ct2	GSE138852	0.973		506	50	0.273	0.252	460.0	0.725	True	0.988	0.731	0.366	partly recovered	94.0	held
+region=other	region	other	testable	U	46	U46 L6 IT Car3	5686	False		GSE263468	0.997		435	50	0.961	0.885	466.0	0.953	True	0.972	0.979	0.686	recovered	28.0	held
+region=other	region	other	testable	U	47	U47 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	1540	True	GSE303823_DLB_8	GSE303823	0.978		1	0			3.0								absent: its defining donor(s) not in this half
+region=other	region	other	testable	U	48	U48 L2/3 IT	2063	True	GSE263468_D44	GSE263468	1.0		519	35	0.065	0.042	202.0	0.418	True	0.996	0.419	0.726	merged	100.0	lost with size
+region=other	region	other	testable	U	49	U49 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	631	False		GSE263468	1.0		13	47	0.837	0.013	37.0								absent (<30 cells)
+region=other	region	other	testable	U	50	U50 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	2066	True	GSE263468_D137	GSE263468	1.0	donor: donor=GSE263468_D137	476	34	0.812	0.013	125.5	0.743	True	0.989	0.749	0.744	partly recovered	41.2	held
+region=other	region	other	testable	U	51	U51 Sst	1177	True	GSE263468_D137	GSE263468	1.0		235	31	0.065	0.026	77.0	0.903	True	0.991	0.91	0.718	recovered	80.6	held
+region=other	region	other	testable	U	52	U52 Lamp5	10828	False		GSE263468	0.998		713	50	0.961	0.894	841.5	0.939	True	1.0	0.939	0.629	recovered	16.0	held
+region=other	region	other	testable	U	53	U53 96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	2918	False		GSE303823	0.985	study: study=GSE303823	1	0			3.0								absent: its study not in this half
+region=other	region	other	testable	U	54	U54 L6 IT	3611	False		GSE243292	0.985		0	0			1.0								absent: its study not in this half
+region=other	region	other	testable	U	55	U55 L5/6 NP	2238	False		GSE243292	0.456		17	0			15.0								absent (<30 cells)
+region=other	region	other	testable	U	56	U56 GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	1181	True	GSE303823_DLB_6,GSE303823_DLB_2	GSE303823	0.955	donor: donor=GSE303823_DLB_6	10	0			11.0								absent: its defining donor(s) not in this half
+region=other	region	other	testable	U	57	U57 100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	8852	False		GSE303823	1.0	study: study=GSE303823	0	0											absent: its study not in this half
+region=other	region	other	testable	U	58	U58 VLMC / fibroblast-like	304	True	GSE303823_DLB_8	GSE303823	0.993		0	0											absent: its defining donor(s) not in this half
+region=other	region	other	testable	U	59	U59 Oligodendrocyte	1399	True	GSE287652_AD4	GSE287652	0.988		347	50	0.871	0.199	297.5	0.883	True	1.0	0.883	0.599	recovered	68.0	held
+region=other	region	other	testable	U	60	U60 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	641	True	GSE284141_D04	GSE284141	0.998		0	0			1.0								absent: its defining donor(s) not in this half
+region=other	region	other	testable	U	61	U61 L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	408	False		GSE287652	0.995	study: study=GSE287652	110	50	0.125	0.096	86.0	0.138	False	1.0	0.138	0.793	merged	82.0	lost with size
+sort=sorted	sort	sorted	testable	H	0	H0 Endothelial	15644	False		GSE327289	0.685		1925	50	0.964	0.952	2162.5	0.957	True	0.971	0.986	0.212	recovered	20.0	held
+sort=sorted	sort	sorted	testable	H	1	H1 Astrocyte	54917	False		GSE263468	0.265		263	50	0.834	0.802	1661.5	0.386	True	0.722	0.453	0.34	dissolved	0.0	lost with the flag
+sort=sorted	sort	sorted	testable	H	2	H2 Microglia	22885	False		GSE284141	0.361		184	50	0.289	0.243	681.5	0.09	False	0.723	0.094	0.274	dissolved	0.0	lost with size
+sort=sorted	sort	sorted	testable	H	3	H3 Microglia	164	True	GSE303823_DLB_8	GSE303823	1.0		0	0											absent: its defining donor(s) not in this half
+sort=sorted	sort	sorted	testable	H	4	H4 Microglia	7111	False		GSE327289	0.997		1283	50	0.701	0.643	1433.5	0.894	True	0.995	0.899	0.332	recovered	100.0	held
+sort=sorted	sort	sorted	testable	H	5	H5 Sst	22043	False		GSE263468	0.652		1756	50	0.955	0.938	1581.5	0.957	True	0.975	0.981	0.387	recovered	60.0	held
+sort=sorted	sort	sorted	testable	H	6	H6 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	19738	False		GSE263468	0.425		1268	50	0.248	0.182	1119.5	0.259	True	0.734	0.285	0.221	dissolved	66.0	lost with size
+sort=sorted	sort	sorted	testable	H	7	H7 Smooth muscle cell (SEA-AD supertype SMC; astrocyte signal mixed in; 99% GSE327289)	1893	False		GSE327289	0.992	study: study=GSE327289	347	50	0.101	0.081	376.0	0.349	False	0.571	0.473	0.325	dissolved	100.0	lost with size
+sort=sorted	sort	sorted	testable	H	8	H8 VLMC / fibroblast-like	2952	False		GSE327289	0.992		516	50	0.742	0.7	596.5	0.74	True	0.99	0.745	0.298	partly recovered	40.0	held
+sort=sorted	sort	sorted	testable	H	9	H9 Astro+oligo programmes, high Scrublet score (cluster flag)	2757	False		GSE243292	0.518	design: sort=unsorted	0	0			2.0								absent (<30 cells)
+sort=sorted	sort	sorted	testable	H	10	H10 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	8577	False		GSE284141	0.686		17	0			20.0								absent (<30 cells)
+sort=sorted	sort	sorted	testable	H	11	H11 L2/3 IT (SEA-AD supertype L2/3 IT_5)	55175	False		GSE263468	0.666		4823	50	0.637	0.461	4057.0	0.642	True	0.697	0.891	0.342	partly recovered	54.0	held
+sort=sorted	sort	sorted	testable	H	12	H12 L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	645	False		GSE287652	0.984	study: study=GSE287652	0	0											absent: its study not in this half
+sort=sorted	sort	sorted	testable	H	13	H13 OPC	26241	False		GSE284141	0.284		28	50	0.993	0.988	603.5								absent (<30 cells)
+sort=sorted	sort	sorted	testable	H	14	H14 L5 IT	42986	False		GSE263468	0.714		4155	50	0.876	0.841	3339.0	0.874	True	0.953	0.913	0.349	recovered	44.0	held
+sort=sorted	sort	sorted	testable	H	15	H15 L2/3 IT	68697	False		GSE263468	0.697		6208	50	0.635	0.44	5155.0	0.564	True	0.731	0.711	0.293	partly recovered	20.0	held
+sort=sorted	sort	sorted	testable	H	16	H16 Low-complexity IT neurons (mixed IT subclasses, 861 genes)	31648	False		GSE263468	0.703		2829	50	0.227	0.158	2321.0	0.246	False	0.425	0.369	0.211	split/scattered	72.0	lost with size
+sort=sorted	sort	sorted	testable	H	17	H17 Pvalb	32208	False		GSE263468	0.698		2837	50	0.908	0.862	2423.0	0.937	True	0.988	0.947	0.347	recovered	66.0	held
+sort=sorted	sort	sorted	testable	H	18	H18 Chandelier	3551	False		GSE263468	0.549		175	50	0.478	0.07	209.5	0.835	True	0.84	0.993	0.544	recovered	50.0	held
+sort=sorted	sort	sorted	testable	H	19	H19 L4 IT	37806	False		GSE263468	0.657		3160	50	0.721	0.669	2704.5	0.737	True	0.754	0.971	0.353	partly recovered	56.0	held
+sort=sorted	sort	sorted	testable	H	20	H20 Pvalb (GSE263468 10x v3, 5 samples)	577	True	GSE263468_D137	GSE263468	0.997	donor: donor=GSE263468_D137	83	26	0.031	0.011	31.5	0.027	False	0.964	0.027	0.64	merged	34.6	lost with size
+sort=sorted	sort	sorted	testable	H	21	H21 L2/3 IT	1117	True	GSE263468_D44	GSE263468	0.999		132	47	0.031	0.013	104.0	0.039	False	0.72	0.04	0.683	dissolved	72.3	lost with size
+sort=sorted	sort	sorted	testable	H	22	H22 Vip	38392	False		GSE263468	0.594		2817	50	0.989	0.981	2476.0	0.98	True	0.995	0.985	0.407	recovered	6.0	held
+sort=sorted	sort	sorted	testable	H	23	H23 Lamp5	16514	False		GSE263468	0.655		1396	50	0.988	0.982	1156.5	0.618	True	0.621	0.992	0.413	partly recovered	0.0	held
+sort=sorted	sort	sorted	testable	H	24	H24 L6 CT	14790	False		GSE263468	0.738		1415	50	0.919	0.876	1191.5	0.916	True	0.941	0.972	0.395	recovered	42.0	held
+sort=sorted	sort	sorted	testable	H	25	H25 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	3147	False		GSE263468	0.65	donor: donor=GSE263468_D137	281	42	0.622	0.006	122.0	0.923	True	0.932	0.989	0.617	recovered	92.9	held
+sort=sorted	sort	sorted	testable	H	26	H26 L6b	14428	False		GSE263468	0.712		1346	50	0.942	0.907	1139.0	0.942	True	0.954	0.987	0.398	recovered	50.0	held
+sort=sorted	sort	sorted	testable	H	27	H27 GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	1158	True	GSE303823_DLB_6,GSE303823_DLB_2	GSE303823	0.946	donor: donor=GSE303823_DLB_6	2	0			7.0								absent: its defining donor(s) not in this half
+sort=sorted	sort	sorted	testable	H	28	H28 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	1153	False		GSE263468	0.761		132	50	0.875	0.588	97.0	0.907	True	0.962	0.941	0.588	recovered	70.0	held
+sort=sorted	sort	sorted	testable	H	29	H29 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	24839	False		GSE263468	0.964	study: study=GSE263468	2819	50	0.698	0.608	2586.0	0.667	True	0.741	0.871	0.299	partly recovered	26.0	held
+sort=sorted	sort	sorted	testable	H	30	H30 96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	2897	False		GSE303823	0.967	study: study=GSE303823	8	0			4.0								absent: its study not in this half
+sort=sorted	sort	sorted	testable	H	31	H31 L4 IT	11558	False		GSE263468	0.555	design: region=frontal	838	50	0.772	0.339	687.5	0.411	True	0.964	0.417	0.416	merged	42.0	dissolved, within the null range
+sort=sorted	sort	sorted	testable	H	32	H32 L6 IT Car3	8205	False		GSE263468	0.688		801	50	0.94	0.893	612.0	0.976	True	0.984	0.992	0.464	recovered	100.0	held
+sort=sorted	sort	sorted	testable	H	33	H33 Oligodendrocyte	82335	False		GSE284141	0.253		71	50	0.466	0.386	1848.5	0.372	False	1.0	0.372	0.437	merged	4.0	lost with size
+sort=sorted	sort	sorted	testable	H	34	H34 Oligodendrocyte (minor, 99% GSE303823)	124	True	GSE303823_DLB_2,GSE303823_DLB_7	GSE303823	0.992	donor: donor=GSE303823_DLB_2	0	0											absent: its defining donor(s) not in this half
+sort=sorted	sort	sorted	testable	H	35	H35 Oligodendrocyte (low depth)	88511	False		GSE284141	0.295		90	50	0.524	0.414	2093.0	0.434	True	0.944	0.445	0.414	merged	8.0	dissolved, within the null range
+sort=sorted	sort	sorted	testable	H	36	H36 Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	10143	False		GSE327289	0.599		1141	50	0.848	0.788	1220.0	0.809	True	0.839	0.958	0.381	recovered	18.0	held
+sort=sorted	sort	sorted	testable	H	37	H37 T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	6361	False		GSE327289	0.952		1105	50	0.824	0.759	1225.0	0.81	True	0.99	0.817	0.143	recovered	24.0	held
+sort=sorted	sort	sorted	testable	H	38	H38 L5 IT	1589	True	GSE263468_D137	GSE263468	0.935		206	38	0.025	0.014	83.0	0.033	False	0.141	0.042	0.625	split/scattered	52.6	lost with size
+sort=sorted	sort	sorted	testable	H	39	H39 L5/6 NP	8083	False		GSE263468	0.708		784	50	0.977	0.958	616.5	0.981	True	0.996	0.985	0.415	recovered	74.0	held
+sort=sorted	sort	sorted	testable	H	40	H40 L6 IT	28785	False		GSE263468	0.71		2759	50	0.907	0.881	2257.5	0.88	True	0.912	0.962	0.376	recovered	4.0	held
+sort=sorted	sort	sorted	testable	H	41	H41 VLMC / fibroblast-like	305	True	GSE303823_DLB_8	GSE303823	0.987		0	0			1.0								absent: its defining donor(s) not in this half
+sort=sorted	sort	sorted	testable	H	42	H42 100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	8856	False		GSE303823	1.0	study: study=GSE303823	0	0											absent: its study not in this half
+sort=sorted	sort	sorted	testable	U	0	U0 Endothelial	16483	False		GSE327289	0.707		2086	50	0.95	0.937	2348.0	0.934	True	0.934	1.0	0.285	recovered	2.0	held
+sort=sorted	sort	sorted	testable	U	1	U1 Astrocyte	21009	False		GSE284141	0.54		41	47	0.024	0.014	39.5	0.121	False	1.0	0.121	0.543	merged	97.9	lost with size
+sort=sorted	sort	sorted	testable	U	2	U2 L2/3 IT	30732	False		GSE284141	0.572		0	0											absent (<30 cells)
+sort=sorted	sort	sorted	testable	U	3	U3 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	25177	False		GSE284141	0.646		7	0			15.0								absent (<30 cells)
+sort=sorted	sort	sorted	testable	U	4	U4 L4 IT	7466	False		GSE284141	0.747		0	0											absent (<30 cells)
+sort=sorted	sort	sorted	testable	U	5	U5 L6 IT	4317	False		GSE284141	0.741		0	0											absent (<30 cells)
+sort=sorted	sort	sorted	testable	U	6	U6 L4 IT	13115	False		GSE243292	0.983		0	0			1.0								absent: its study not in this half
+sort=sorted	sort	sorted	testable	U	7	U7 Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	8994	False		GSE327289	0.696		1179	50	0.987	0.978	1251.0	0.992	True	0.994	0.998	0.467	recovered	86.0	held
+sort=sorted	sort	sorted	testable	U	8	U8 Astrocyte	14564	False		GSE263468	0.992		173	50	0.91	0.878	1553.5	0.512	True	1.0	0.512	0.517	partly recovered	0.0	held
+sort=sorted	sort	sorted	testable	U	9	U9 Astrocyte	21594	False		GSE243292	0.728		8	0			14.0								absent (<30 cells)
+sort=sorted	sort	sorted	testable	U	10	U10 L2/3 IT	17025	False		GSE243292	0.987		0	0			1.0								absent: its study not in this half
+sort=sorted	sort	sorted	testable	U	11	U11 Microglia	28565	False		GSE284141	0.266		1386	50	0.744	0.688	2027.0	0.953	True	0.998	0.955	0.377	recovered	86.0	held
+sort=sorted	sort	sorted	testable	U	12	U12 Microglia	171	True	GSE303823_DLB_8	GSE303823	0.977		1	0			1.0								absent: its defining donor(s) not in this half
+sort=sorted	sort	sorted	testable	U	13	U13 OPC	25511	False		GSE284141	0.266		28	50	0.997	0.993	602.0								absent (<30 cells)
+sort=sorted	sort	sorted	testable	U	14	U14 Lamp5	5418	False		GSE284141	0.419		1	0			1.0								absent (<30 cells)
+sort=sorted	sort	sorted	testable	U	15	U15 Pvalb	16432	False		GSE284141	0.473		1	0			1.0								absent (<30 cells)
+sort=sorted	sort	sorted	testable	U	16	U16 Oligodendrocyte	42716	False		GSE303823	0.587		0	0			1.0								absent (<30 cells)
+sort=sorted	sort	sorted	testable	U	17	U17 Oligodendrocyte (low depth)	40571	False		GSE284141	0.826		1	0			6.0								absent (<30 cells)
+sort=sorted	sort	sorted	testable	U	18	U18 Vip	14759	False		GSE284141	0.424		2	0			1.0								absent (<30 cells)
+sort=sorted	sort	sorted	testable	U	19	U19 L6 IT Car3	2445	False		GSE284141	0.446		0	0											absent (<30 cells)
+sort=sorted	sort	sorted	testable	U	20	U20 L5 IT	7497	False		GSE284141	0.699		0	0			1.0								absent (<30 cells)
+sort=sorted	sort	sorted	testable	U	21	U21 L2/3 IT	44043	False		GSE263468	0.997		5699	50	0.826	0.681	4518.5	0.847	True	0.897	0.938	0.277	recovered	86.0	held
+sort=sorted	sort	sorted	testable	U	22	U22 L2/3 IT (SEA-AD supertype L2/3 IT_5)	27524	False		GSE263468	1.0		3663	50	0.621	0.421	3150.0	0.672	True	0.774	0.837	0.472	partly recovered	72.0	held
+sort=sorted	sort	sorted	testable	U	23	U23 L2/3 IT	27485	False		GSE263468	1.0		3661	50	0.77	0.565	3107.5	0.794	True	0.892	0.879	0.386	recovered	60.0	held
+sort=sorted	sort	sorted	testable	U	24	U24 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	20591	False		GSE263468	1.0		2447	50	0.854	0.806	2257.0	0.874	True	0.951	0.915	0.291	recovered	92.0	held
+sort=sorted	sort	sorted	testable	U	25	U25 L5 IT	30358	False		GSE263468	0.998		3853	50	0.577	0.362	3174.0	0.419	True	0.431	0.939	0.346	split/scattered	28.0	dissolved, within the null range
+sort=sorted	sort	sorted	testable	U	26	U26 L2/3 IT	9445	False		GSE263468	1.0		1151	50	0.394	0.106	851.0	0.71	True	0.855	0.807	0.477	partly recovered	84.0	held
+sort=sorted	sort	sorted	testable	U	27	U27 L5 IT	22360	False		GSE263468	1.0		3063	50	0.927	0.798	2482.5	0.957	True	0.985	0.972	0.467	recovered	88.0	held
+sort=sorted	sort	sorted	testable	U	28	U28 Oligodendrocyte (low depth)	49171	False		GSE243292	0.877		0	0			2.0								absent (<30 cells)
+sort=sorted	sort	sorted	testable	U	29	U29 T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	7698	False		GSE327289	0.955		1362	50	0.987	0.974	1488.0	0.977	True	0.977	1.0	0.192	recovered	20.0	held
+sort=sorted	sort	sorted	testable	U	30	U30 VLMC / fibroblast-like	5218	False		GSE327289	0.767		707	50	0.991	0.955	815.5	0.992	True	0.993	0.999	0.396	recovered	52.0	held
+sort=sorted	sort	sorted	testable	U	31	U31 L6b	7464	False		GSE243292	0.464		0	0			1.0								absent (<30 cells)
+sort=sorted	sort	sorted	testable	U	32	U32 Astrocyte	985	True	GSE303823_ADD_5	GSE303823	0.983		1	0			1.0								absent: its defining donor(s) not in this half
+sort=sorted	sort	sorted	testable	U	33	U33 L6 IT	13934	False		GSE263468	1.0		1873	50	0.921	0.618	1567.5	0.814	True	0.822	0.988	0.519	recovered	28.0	held
+sort=sorted	sort	sorted	testable	U	34	U34 L4 IT	18149	False		GSE263468	1.0		2375	50	0.678	0.527	2016.5	0.626	True	0.661	0.922	0.449	partly recovered	26.0	held
+sort=sorted	sort	sorted	testable	U	35	U35 L5/6 NP	5727	False		GSE263468	0.998		788	50	0.987	0.978	614.0	0.972	True	0.981	0.991	0.508	recovered	0.0	held
+sort=sorted	sort	sorted	testable	U	36	U36 Pvalb	23129	False		GSE263468	0.998		2894	50	0.948	0.9	2489.0	0.945	True	0.981	0.962	0.416	recovered	46.0	held
+sort=sorted	sort	sorted	testable	U	37	U37 Sst	13974	False		GSE263468	0.995		1685	50	0.937	0.895	1554.5	0.915	True	0.974	0.937	0.432	recovered	14.0	held
+sort=sorted	sort	sorted	testable	U	38	U38 Chandelier	3015	False		GSE263468	0.468		129	50	0.861	0.055	157.0	0.851	True	0.977	0.869	0.658	recovered	48.0	held
+sort=sorted	sort	sorted	testable	U	39	U39 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	8178	False		GSE263468	1.0		958	50	0.785	0.637	858.5	0.831	True	0.853	0.97	0.582	recovered	68.0	held
+sort=sorted	sort	sorted	testable	U	40	U40 L6 CT	15227	False		GSE263468	0.997		1964	50	0.738	0.543	1651.0	0.586	True	0.596	0.972	0.463	partly recovered	6.0	held
+sort=sorted	sort	sorted	testable	U	41	U41 L6 CT	120	True	GSE263468_D137	GSE263468	1.0		18	0			8.5								absent (<30 cells)
+sort=sorted	sort	sorted	testable	U	42	U42 L6b	6601	False		GSE263468	1.0		871	50	0.652	0.496	741.5	0.933	True	0.966	0.966	0.499	recovered	76.0	held
+sort=sorted	sort	sorted	testable	U	43	U43 Vip	22936	False		GSE263468	0.995		2813	50	0.992	0.989	2475.5	0.982	True	0.997	0.986	0.46	recovered	0.0	held
+sort=sorted	sort	sorted	testable	U	44	U44 Oligodendrocyte	35930	False		GSE263468	0.995		158	50	0.701	0.504	3928.0	0.975	True	1.0	0.975	0.474	recovered	68.0	held
+sort=sorted	sort	sorted	testable	U	45	U45 Oligodendrocyte (low depth)	2139	True	GSE138852_AD1_AD2,GSE138852_Ct1_Ct2	GSE138852	0.973		0	0			1.0								absent: its defining donor(s) not in this half
+sort=sorted	sort	sorted	testable	U	46	U46 L6 IT Car3	5686	False		GSE263468	0.997		802	50	0.975	0.936	615.0	0.983	True	0.986	0.996	0.54	recovered	78.0	held
+sort=sorted	sort	sorted	testable	U	47	U47 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	1540	True	GSE303823_DLB_8	GSE303823	0.978		0	0			2.0								absent: its defining donor(s) not in this half
+sort=sorted	sort	sorted	testable	U	48	U48 L2/3 IT	2063	True	GSE263468_D44	GSE263468	1.0		211	47	0.09	0.034	209.0	0.056	False	0.483	0.06	0.679	split/scattered	29.8	lost with size
+sort=sorted	sort	sorted	testable	U	49	U49 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	631	False		GSE263468	1.0		98	50	0.829	0.665	68.0	0.96	True	0.99	0.97	0.702	recovered	96.0	held
+sort=sorted	sort	sorted	testable	U	50	U50 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	2066	True	GSE263468_D137	GSE263468	1.0	donor: donor=GSE263468_D137	279	42	0.557	0.009	124.0	0.943	True	0.95	0.993	0.629	recovered	88.1	held
+sort=sorted	sort	sorted	testable	U	51	U51 Sst	1177	True	GSE263468_D137	GSE263468	1.0		157	38	0.031	0.022	73.0	0.041	False	0.478	0.043	0.63	split/scattered	55.3	lost with size
+sort=sorted	sort	sorted	testable	U	52	U52 Lamp5	10828	False		GSE263468	0.998		1399	50	0.99	0.984	1154.5	0.619	True	0.623	0.991	0.476	partly recovered	0.0	held
+sort=sorted	sort	sorted	testable	U	53	U53 96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	2918	False		GSE303823	0.985	study: study=GSE303823	4	0			2.0								absent: its study not in this half
+sort=sorted	sort	sorted	testable	U	54	U54 L6 IT	3611	False		GSE243292	0.985		0	0											absent: its study not in this half
+sort=sorted	sort	sorted	testable	U	55	U55 L5/6 NP	2238	False		GSE243292	0.456		0	0											absent (<30 cells)
+sort=sorted	sort	sorted	testable	U	56	U56 GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	1181	True	GSE303823_DLB_6,GSE303823_DLB_2	GSE303823	0.955	donor: donor=GSE303823_DLB_6	3	0			7.5								absent: its defining donor(s) not in this half
+sort=sorted	sort	sorted	testable	U	57	U57 100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	8852	False		GSE303823	1.0	study: study=GSE303823	0	0											absent: its study not in this half
+sort=sorted	sort	sorted	testable	U	58	U58 VLMC / fibroblast-like	304	True	GSE303823_DLB_8	GSE303823	0.993		0	0											absent: its defining donor(s) not in this half
+sort=sorted	sort	sorted	testable	U	59	U59 Oligodendrocyte	1399	True	GSE287652_AD4	GSE287652	0.988		0	0											absent: its defining donor(s) not in this half
+sort=sorted	sort	sorted	testable	U	60	U60 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	641	True	GSE284141_D04	GSE284141	0.998		0	0											absent: its defining donor(s) not in this half
+sort=sorted	sort	sorted	testable	U	61	U61 L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	408	False		GSE287652	0.995	study: study=GSE287652	0	0											absent: its study not in this half
+sort=unsorted	sort	unsorted	testable	H	0	H0 Endothelial	15644	False		GSE327289	0.685		435	50	0.523	0.421	421.0	0.429	True	0.97	0.435	0.53	merged	10.0	dissolved, within the null range
+sort=unsorted	sort	unsorted	testable	H	1	H1 Astrocyte	54917	False		GSE263468	0.265		4861	50	0.912	0.735	3996.5	0.83	True	0.871	0.946	0.529	recovered	8.0	held
+sort=unsorted	sort	unsorted	testable	H	2	H2 Microglia	22885	False		GSE284141	0.361		1944	50	0.931	0.915	1682.5	0.943	True	0.977	0.965	0.43	recovered	92.0	held
+sort=unsorted	sort	unsorted	testable	H	3	H3 Microglia	164	True	GSE303823_DLB_8	GSE303823	1.0		17	0			14.0								absent (<30 cells)
+sort=unsorted	sort	unsorted	testable	H	4	H4 Microglia	7111	False		GSE327289	0.997		2	0			2.0								absent: its study not in this half
+sort=unsorted	sort	unsorted	testable	H	5	H5 Sst	22043	False		GSE263468	0.652		1100	50	0.938	0.875	1205.0	0.901	True	0.974	0.923	0.61	recovered	12.0	held
+sort=unsorted	sort	unsorted	testable	H	6	H6 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	19738	False		GSE263468	0.425		1217	50	0.367	0.278	1204.0	0.304	True	0.739	0.341	0.396	dissolved	14.0	lost with size
+sort=unsorted	sort	unsorted	testable	H	7	H7 Smooth muscle cell (SEA-AD supertype SMC; astrocyte signal mixed in; 99% GSE327289)	1893	False		GSE327289	0.992	study: study=GSE327289	2	0			2.0								absent: its study not in this half
+sort=unsorted	sort	unsorted	testable	H	8	H8 VLMC / fibroblast-like	2952	False		GSE327289	0.992		0	0			2.0								absent: its study not in this half
+sort=unsorted	sort	unsorted	testable	H	9	H9 Astro+oligo programmes, high Scrublet score (cluster flag)	2757	False		GSE243292	0.518	design: sort=unsorted	248	50	0.049	0.043	238.0	0.048	False	0.169	0.062	0.605	split/scattered	44.0	lost with size
+sort=unsorted	sort	unsorted	testable	H	10	H10 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	8577	False		GSE284141	0.686		757	50	0.222	0.106	725.0	0.148	False	0.579	0.166	0.577	dissolved	36.0	lost with size
+sort=unsorted	sort	unsorted	testable	H	11	H11 L2/3 IT (SEA-AD supertype L2/3 IT_5)	55175	False		GSE263468	0.666		2423	50	0.706	0.379	3032.5	0.504	True	0.693	0.649	0.635	partly recovered	12.0	held
+sort=unsorted	sort	unsorted	testable	H	12	H12 L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	645	False		GSE287652	0.984	study: study=GSE287652	52	50	0.016	0.009	54.5	0.013	False	0.673	0.014	0.728	dissolved	28.0	lost with size
+sort=unsorted	sort	unsorted	testable	H	13	H13 OPC	26241	False		GSE284141	0.284		2371	50	0.971	0.957	1981.0	0.971	True	0.974	0.997	0.491	recovered	50.0	held
+sort=unsorted	sort	unsorted	testable	H	14	H14 L5 IT	42986	False		GSE263468	0.714		1794	50	0.906	0.867	2257.5	0.911	True	0.964	0.943	0.631	recovered	60.0	held
+sort=unsorted	sort	unsorted	testable	H	15	H15 L2/3 IT	68697	False		GSE263468	0.697		3153	50	0.701	0.476	3679.5	0.654	True	0.977	0.664	0.568	partly recovered	32.0	held
+sort=unsorted	sort	unsorted	testable	H	16	H16 Low-complexity IT neurons (mixed IT subclasses, 861 genes)	31648	False		GSE263468	0.703		1423	50	0.28	0.175	1753.5	0.238	False	0.549	0.296	0.42	dissolved	34.0	lost with size
+sort=unsorted	sort	unsorted	testable	H	17	H17 Pvalb	32208	False		GSE263468	0.698		1478	50	0.929	0.821	1716.0	0.945	True	0.975	0.968	0.611	recovered	80.0	held
+sort=unsorted	sort	unsorted	testable	H	18	H18 Chandelier	3551	False		GSE263468	0.549		226	50	0.952	0.091	217.5	0.974	True	0.996	0.978	0.688	recovered	98.0	held
+sort=unsorted	sort	unsorted	testable	H	19	H19 L4 IT	37806	False		GSE263468	0.657		1736	50	0.904	0.867	2087.0	0.904	True	0.954	0.946	0.599	recovered	50.0	held
+sort=unsorted	sort	unsorted	testable	H	20	H20 Pvalb (GSE263468 10x v3, 5 samples)	577	True	GSE263468_D137	GSE263468	0.997	donor: donor=GSE263468_D137	11	20	0.024	0.018	24.0								absent (<30 cells)
+sort=unsorted	sort	unsorted	testable	H	21	H21 L2/3 IT	1117	True	GSE263468_D44	GSE263468	0.999		48	39	0.015	0.008	50.0	0.018	False	0.979	0.018	0.773	merged	64.1	lost with size
+sort=unsorted	sort	unsorted	testable	H	22	H22 Vip	38392	False		GSE263468	0.594		2074	50	0.955	0.913	2244.0	0.945	True	0.952	0.992	0.587	recovered	28.0	held
+sort=unsorted	sort	unsorted	testable	H	23	H23 Lamp5	16514	False		GSE263468	0.655		812	50	0.969	0.945	919.0	0.907	True	0.988	0.918	0.627	recovered	2.0	held
+sort=unsorted	sort	unsorted	testable	H	24	H24 L6 CT	14790	False		GSE263468	0.738		593	50	0.902	0.473	758.5	0.47	False	0.987	0.473	0.651	merged	4.0	lost with the flag
+sort=unsorted	sort	unsorted	testable	H	25	H25 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	3147	False		GSE263468	0.65	donor: donor=GSE263468_D137	137	50	0.607	0.029	158.5	0.204	True	0.204	1.0	0.774	split/scattered	12.0	dissolved, within the null range
+sort=unsorted	sort	unsorted	testable	H	26	H26 L6b	14428	False		GSE263468	0.712		620	50	0.911	0.468	758.0	0.494	True	0.99	0.497	0.668	merged	18.0	dissolved, within the null range
+sort=unsorted	sort	unsorted	testable	H	27	H27 GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	1158	True	GSE303823_DLB_6,GSE303823_DLB_2	GSE303823	0.946	donor: donor=GSE303823_DLB_6	90	50	0.939	0.847	97.5	0.889	True	0.978	0.907	0.724	recovered	12.0	held
+sort=unsorted	sort	unsorted	testable	H	28	H28 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	1153	False		GSE263468	0.761		46	50	0.092	0.015	61.5	0.017	False	0.935	0.017	0.775	merged	16.0	lost with size
+sort=unsorted	sort	unsorted	testable	H	29	H29 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	24839	False		GSE263468	0.964	study: study=GSE263468	860	50	0.685	0.338	1039.5	0.216	False	0.712	0.236	0.553	dissolved	2.0	lost with the flag
+sort=unsorted	sort	unsorted	testable	H	30	H30 96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	2897	False		GSE303823	0.967	study: study=GSE303823	220	50	0.261	0.154	245.0	0.161	False	0.764	0.169	0.768	merged	8.0	lost with size
+sort=unsorted	sort	unsorted	testable	H	31	H31 L4 IT	11558	False		GSE263468	0.555	design: region=frontal	640	50	0.835	0.424	697.0	0.885	True	0.941	0.938	0.648	recovered	96.0	held
+sort=unsorted	sort	unsorted	testable	H	32	H32 L6 IT Car3	8205	False		GSE263468	0.688		349	50	0.952	0.924	442.5	0.952	True	0.968	0.983	0.675	recovered	50.0	held
+sort=unsorted	sort	unsorted	testable	H	33	H33 Oligodendrocyte	82335	False		GSE284141	0.253		7447	50	0.474	0.337	6281.0	0.627	True	0.708	0.846	0.344	partly recovered	88.0	held
+sort=unsorted	sort	unsorted	testable	H	34	H34 Oligodendrocyte (minor, 99% GSE303823)	124	True	GSE303823_DLB_2,GSE303823_DLB_7	GSE303823	0.992	donor: donor=GSE303823_DLB_2	8	0			10.0								absent (<30 cells)
+sort=unsorted	sort	unsorted	testable	H	35	H35 Oligodendrocyte (low depth)	88511	False		GSE284141	0.295		7891	50	0.519	0.402	6746.5	0.453	True	0.475	0.907	0.33	split/scattered	20.0	dissolved, within the null range
+sort=unsorted	sort	unsorted	testable	H	36	H36 Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	10143	False		GSE327289	0.599		366	50	0.403	0.337	341.0	0.363	False	0.973	0.367	0.595	merged	20.0	lost with size
+sort=unsorted	sort	unsorted	testable	H	37	H37 T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	6361	False		GSE327289	0.952		22	13	0.017	0.014	26.0								absent: its study not in this half
+sort=unsorted	sort	unsorted	testable	H	38	H38 L5 IT	1589	True	GSE263468_D137	GSE263468	0.935		48	39	0.026	0.01	52.5	0.017	False	0.646	0.017	0.757	dissolved	33.3	lost with size
+sort=unsorted	sort	unsorted	testable	H	39	H39 L5/6 NP	8083	False		GSE263468	0.708		366	50	0.954	0.868	420.0	0.959	True	0.967	0.992	0.674	recovered	58.0	held
+sort=unsorted	sort	unsorted	testable	H	40	H40 L6 IT	28785	False		GSE263468	0.71		1266	50	0.916	0.894	1487.5	0.919	True	0.965	0.951	0.642	recovered	62.0	held
+sort=unsorted	sort	unsorted	testable	H	41	H41 VLMC / fibroblast-like	305	True	GSE303823_DLB_8	GSE303823	0.987		30	14	0.973	0.588	25.5	0.041	False	0.933	0.041	0.787	merged	7.1	lost with the flag (one- or two-donor cluster)
+sort=unsorted	sort	unsorted	testable	H	42	H42 100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	8856	False		GSE303823	1.0	study: study=GSE303823	817	50	0.974	0.779	766.0	0.823	True	1.0	0.823	0.645	recovered	36.0	held
+sort=unsorted	sort	unsorted	testable	U	0	U0 Endothelial	16483	False		GSE327289	0.707		424	50	0.532	0.5	413.5	0.532	True	0.988	0.536	0.684	partly recovered	52.0	held
+sort=unsorted	sort	unsorted	testable	U	1	U1 Astrocyte	21009	False		GSE284141	0.54		1878	50	0.705	0.581	1784.5	0.687	True	0.736	0.91	0.644	partly recovered	40.0	held
+sort=unsorted	sort	unsorted	testable	U	2	U2 L2/3 IT	30732	False		GSE284141	0.572		2782	50	0.846	0.821	2641.5	0.822	True	0.873	0.933	0.738	recovered	6.0	held
+sort=unsorted	sort	unsorted	testable	U	3	U3 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	25177	False		GSE284141	0.646		2252	50	0.807	0.779	2154.0	0.757	True	0.857	0.867	0.613	recovered	0.0	held
+sort=unsorted	sort	unsorted	testable	U	4	U4 L4 IT	7466	False		GSE284141	0.747		648	50	0.679	0.463	644.0	0.546	True	0.954	0.561	0.75	partly recovered	8.0	held
+sort=unsorted	sort	unsorted	testable	U	5	U5 L6 IT	4317	False		GSE284141	0.741		401	50	0.527	0.482	370.0	0.522	True	0.993	0.524	0.797	partly recovered	44.0	held
+sort=unsorted	sort	unsorted	testable	U	6	U6 L4 IT	13115	False		GSE243292	0.983		1134	50	0.897	0.327	1121.0	0.805	True	0.84	0.95	0.68	recovered	28.0	held
+sort=unsorted	sort	unsorted	testable	U	7	U7 Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	8994	False		GSE327289	0.696		244	50	0.302	0.273	234.5	0.302	False	0.975	0.304	0.735	merged	52.0	lost with size
+sort=unsorted	sort	unsorted	testable	U	8	U8 Astrocyte	14564	False		GSE263468	0.992		1240	50	0.17	0.112	585.0	0.979	True	0.984	0.995	0.657	recovered	100.0	held
+sort=unsorted	sort	unsorted	testable	U	9	U9 Astrocyte	21594	False		GSE243292	0.728		1959	50	0.686	0.598	1842.0	0.696	True	0.877	0.771	0.601	partly recovered	56.0	held
+sort=unsorted	sort	unsorted	testable	U	10	U10 L2/3 IT	17025	False		GSE243292	0.987		1546	50	0.928	0.841	1458.0	0.871	True	0.913	0.95	0.632	recovered	24.0	held
+sort=unsorted	sort	unsorted	testable	U	11	U11 Microglia	28565	False		GSE284141	0.266		1870	50	0.944	0.923	1592.0	0.949	True	0.981	0.966	0.518	recovered	62.0	held
+sort=unsorted	sort	unsorted	testable	U	12	U12 Microglia	171	True	GSE303823_DLB_8	GSE303823	0.977		18	0			14.0								absent (<30 cells)
+sort=unsorted	sort	unsorted	testable	U	13	U13 OPC	25511	False		GSE284141	0.266		2307	50	0.975	0.932	1913.0	0.978	True	0.992	0.986	0.596	recovered	74.0	held
+sort=unsorted	sort	unsorted	testable	U	14	U14 Lamp5	5418	False		GSE284141	0.419		499	50	0.503	0.467	464.0	0.604	True	0.978	0.612	0.758	partly recovered	100.0	held
+sort=unsorted	sort	unsorted	testable	U	15	U15 Pvalb	16432	False		GSE284141	0.473		1505	50	0.497	0.312	1408.0	0.412	True	0.576	0.591	0.716	dissolved	44.0	lost with size
+sort=unsorted	sort	unsorted	testable	U	16	U16 Oligodendrocyte	42716	False		GSE303823	0.587		3839	50	0.784	0.581	3662.5	0.795	True	0.893	0.878	0.47	recovered	54.0	held
+sort=unsorted	sort	unsorted	testable	U	17	U17 Oligodendrocyte (low depth)	40571	False		GSE284141	0.826		3626	50	0.705	0.439	3477.5	0.752	True	0.857	0.859	0.37	recovered	68.0	held
+sort=unsorted	sort	unsorted	testable	U	18	U18 Vip	14759	False		GSE284141	0.424		1303	50	0.572	0.536	1266.5	0.631	True	0.988	0.636	0.696	partly recovered	100.0	held
+sort=unsorted	sort	unsorted	testable	U	19	U19 L6 IT Car3	2445	False		GSE284141	0.446		215	50	0.48	0.439	210.0	0.632	True	1.0	0.632	0.824	partly recovered	100.0	held
+sort=unsorted	sort	unsorted	testable	U	20	U20 L5 IT	7497	False		GSE284141	0.699		683	50	0.954	0.576	635.5	0.953	True	0.98	0.972	0.775	recovered	48.0	held
+sort=unsorted	sort	unsorted	testable	U	21	U21 L2/3 IT	44043	False		GSE263468	0.997		1060	50	0.555	0.423	1903.0	0.341	True	0.946	0.348	0.663	merged	0.0	lost with the flag
+sort=unsorted	sort	unsorted	testable	U	22	U22 L2/3 IT (SEA-AD supertype L2/3 IT_5)	27524	False		GSE263468	1.0		622	50	0.325	0.281	1010.5	0.389	True	0.971	0.393	0.799	merged	94.0	lost with size
+sort=unsorted	sort	unsorted	testable	U	23	U23 L2/3 IT	27485	False		GSE263468	1.0		653	50	0.403	0.328	1058.5	0.356	False	0.881	0.375	0.745	merged	12.0	lost with size
+sort=unsorted	sort	unsorted	testable	U	24	U24 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	20591	False		GSE263468	1.0		705	50	0.251	0.202	807.5	0.244	False	0.999	0.244	0.646	merged	46.0	lost with size
+sort=unsorted	sort	unsorted	testable	U	25	U25 L5 IT	30358	False		GSE263468	0.998		783	50	0.327	0.224	1258.5	0.232	False	0.883	0.24	0.707	merged	8.0	lost with size
+sort=unsorted	sort	unsorted	testable	U	26	U26 L2/3 IT	9445	False		GSE263468	1.0		260	50	0.147	0.099	393.0	0.097	False	0.608	0.103	0.754	dissolved	6.0	lost with size
+sort=unsorted	sort	unsorted	testable	U	27	U27 L5 IT	22360	False		GSE263468	1.0		524	50	0.604	0.402	859.0	0.516	True	0.998	0.517	0.804	partly recovered	38.0	held
+sort=unsorted	sort	unsorted	testable	U	28	U28 Oligodendrocyte (low depth)	49171	False		GSE243292	0.877		4356	50	0.932	0.837	4218.5	0.937	True	0.971	0.964	0.356	recovered	58.0	held
+sort=unsorted	sort	unsorted	testable	U	29	U29 T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	7698	False		GSE327289	0.955		28	26	0.019	0.016	30.0								absent: its study not in this half
+sort=unsorted	sort	unsorted	testable	U	30	U30 VLMC / fibroblast-like	5218	False		GSE327289	0.767		108	50	0.131	0.113	104.0	0.137	False	0.991	0.137	0.759	merged	64.0	lost with size
+sort=unsorted	sort	unsorted	testable	U	31	U31 L6b	7464	False		GSE243292	0.464		669	50	0.957	0.935	645.0	0.536	True	0.984	0.541	0.782	partly recovered	4.0	held
+sort=unsorted	sort	unsorted	testable	U	32	U32 Astrocyte	985	True	GSE303823_ADD_5	GSE303823	0.983		101	50	0.263	0.034	84.5	0.952	True	0.98	0.971	0.824	recovered	94.0	held
+sort=unsorted	sort	unsorted	testable	U	33	U33 L6 IT	13934	False		GSE263468	1.0		303	50	0.835	0.527	526.5	0.85	True	0.957	0.884	0.812	recovered	52.0	held
+sort=unsorted	sort	unsorted	testable	U	34	U34 L4 IT	18149	False		GSE263468	1.0		431	50	0.71	0.527	697.5	0.413	False	0.979	0.417	0.793	merged	4.0	lost with the flag
+sort=unsorted	sort	unsorted	testable	U	35	U35 L5/6 NP	5727	False		GSE263468	0.998		139	50	0.53	0.478	226.5	0.362	False	0.95	0.369	0.84	merged	0.0	lost with the flag
+sort=unsorted	sort	unsorted	testable	U	36	U36 Pvalb	23129	False		GSE263468	0.998		579	50	0.791	0.456	923.5	0.375	False	0.964	0.38	0.747	merged	0.0	lost with the flag
+sort=unsorted	sort	unsorted	testable	U	37	U37 Sst	13974	False		GSE263468	0.995		433	50	0.437	0.407	536.0	0.387	True	0.97	0.391	0.728	merged	2.0	lost with size
+sort=unsorted	sort	unsorted	testable	U	38	U38 Chandelier	3015	False		GSE263468	0.468		212	50	0.837	0.088	194.5	0.918	True	1.0	0.918	0.795	recovered	88.0	held
+sort=unsorted	sort	unsorted	testable	U	39	U39 L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	8178	False		GSE263468	1.0		253	50	0.82	0.127	348.0	0.081	False	0.925	0.081	0.821	merged	2.0	lost with the flag
+sort=unsorted	sort	unsorted	testable	U	40	U40 L6 CT	15227	False		GSE263468	0.997		394	50	0.679	0.643	599.0	0.316	False	0.982	0.318	0.788	merged	0.0	lost with the flag
+sort=unsorted	sort	unsorted	testable	U	41	U41 L6 CT	120	True	GSE263468_D137	GSE263468	1.0		4	0			6.0								absent (<30 cells)
+sort=unsorted	sort	unsorted	testable	U	42	U42 L6b	6601	False		GSE263468	1.0		142	50	0.292	0.255	246.0	0.117	False	1.0	0.117	0.831	merged	0.0	lost with size
+sort=unsorted	sort	unsorted	testable	U	43	U43 Vip	22936	False		GSE263468	0.995		711	50	0.411	0.383	908.5	0.348	False	0.993	0.349	0.732	merged	0.0	lost with size
+sort=unsorted	sort	unsorted	testable	U	44	U44 Oligodendrocyte	35930	False		GSE263468	0.995		3283	50	0.939	0.331	1461.5	0.978	True	0.994	0.984	0.481	recovered	100.0	held
+sort=unsorted	sort	unsorted	testable	U	45	U45 Oligodendrocyte (low depth)	2139	True	GSE138852_AD1_AD2,GSE138852_Ct1_Ct2	GSE138852	0.973		202	50	0.774	0.038	182.5	0.769	True	0.941	0.809	0.534	recovered	46.0	held
+sort=unsorted	sort	unsorted	testable	U	46	U46 L6 IT Car3	5686	False		GSE263468	0.997		129	50	0.499	0.436	225.0	0.344	False	0.93	0.353	0.836	merged	0.0	lost with size
+sort=unsorted	sort	unsorted	testable	U	47	U47 Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	1540	True	GSE303823_DLB_8	GSE303823	0.978		149	50	0.976	0.935	131.5	0.936	True	0.98	0.954	0.739	recovered	6.0	held
+sort=unsorted	sort	unsorted	testable	U	48	U48 L2/3 IT	2063	True	GSE263468_D44	GSE263468	1.0		77	40	0.039	0.026	92.0	0.032	False	0.649	0.033	0.833	dissolved	20.0	lost with size
+sort=unsorted	sort	unsorted	testable	U	49	U49 Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	631	False		GSE263468	1.0		13	8	0.082	0.01	25.0								absent (<30 cells)
+sort=unsorted	sort	unsorted	testable	U	50	U50 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	2066	True	GSE263468_D137	GSE263468	1.0	donor: donor=GSE263468_D137	63	39	0.094	0.016	62.0	0.039	False	0.952	0.039	0.859	merged	38.5	lost with size
+sort=unsorted	sort	unsorted	testable	U	51	U51 Sst	1177	True	GSE263468_D137	GSE263468	1.0		22	32	0.031	0.015	42.0								absent (<30 cells)
+sort=unsorted	sort	unsorted	testable	U	52	U52 Lamp5	10828	False		GSE263468	0.998		292	50	0.469	0.437	421.5	0.365	False	0.997	0.365	0.781	merged	0.0	lost with size
+sort=unsorted	sort	unsorted	testable	U	53	U53 96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	2918	False		GSE303823	0.985	study: study=GSE303823	230	50	0.922	0.226	248.0	0.935	True	0.939	0.995	0.81	recovered	58.0	held
+sort=unsorted	sort	unsorted	testable	U	54	U54 L6 IT	3611	False		GSE243292	0.985		340	50	0.427	0.291	306.5	0.432	False	0.976	0.437	0.705	merged	52.0	lost with size
+sort=unsorted	sort	unsorted	testable	U	55	U55 L5/6 NP	2238	False		GSE243292	0.456		217	50	0.449	0.41	191.0	0.593	True	0.986	0.598	0.809	partly recovered	100.0	held
+sort=unsorted	sort	unsorted	testable	U	56	U56 GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	1181	True	GSE303823_DLB_6,GSE303823_DLB_2	GSE303823	0.955	donor: donor=GSE303823_DLB_6	90	50	0.991	0.959	98.5	1.0	True	1.0	1.0	0.842	recovered	77.0	held
+sort=unsorted	sort	unsorted	testable	U	57	U57 100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	8852	False		GSE303823	1.0	study: study=GSE303823	817	50	0.982	0.751	765.5	0.989	True	1.0	0.989	0.646	recovered	74.0	held
+sort=unsorted	sort	unsorted	testable	U	58	U58 VLMC / fibroblast-like	304	True	GSE303823_DLB_8	GSE303823	0.993		29	14	1.0	0.061	25.0								absent (<30 cells)
+sort=unsorted	sort	unsorted	testable	U	59	U59 Oligodendrocyte	1399	True	GSE287652_AD4	GSE287652	0.988		131	50	0.059	0.025	121.0	0.032	False	0.969	0.033	0.708	merged	34.0	lost with size
+sort=unsorted	sort	unsorted	testable	U	60	U60 L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	641	True	GSE284141_D04	GSE284141	0.998		37	50	0.074	0.018	55.5	0.014	False	1.0	0.014	0.797	merged	0.0	lost with size
+sort=unsorted	sort	unsorted	testable	U	61	U61 L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	408	False		GSE287652	0.995	study: study=GSE287652	36	40	0.017	0.012	33.0	0.014	False	1.0	0.014	0.91	merged	35.0	lost with size

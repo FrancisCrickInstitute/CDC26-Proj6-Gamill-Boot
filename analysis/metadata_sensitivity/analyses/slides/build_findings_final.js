@@ -24,18 +24,20 @@ const b1Rows = [["donor", "Donor"], ["qc_n_genes", "Depth"], ["study", "Study"],
 const TEAMS = [["custom", "EXC_custom"], ["fable5.1", "EXC_fable"], ["ClawBio", "EXC_clawbio"]];
 const b1Data = TEAMS.map(([name, col]) => ({ name, labels: b1Rows.map((r) => r[1]), values: b1Rows.map(([c]) => +(100 * parseFloat(rank[c][col])).toFixed(1)) }));
 
-// B4: kNN-preservation percentile of each testable half among its matched random subsets (Harmony arm).
-const b4 = [];
-const halfName = { "sex=female": "Female", "sex=male": "Male", "apoe4=e4_carrier": "APOE4 carrier", "apoe4=no_e4": "No APOE4", "age=ge_median": "Age ≥ 72", "age=lt_median": "Age < 72", "pmi=ge_median": "PMI ≥ 26.5 h", "pmi=lt_median": "PMI < 26.5 h" };
-for (const [obj, tag] of [["EXC_custom", "custom"]]) {
-	for (const r of tsv(`B4_${obj}_headline.tsv`)) {
-		if (r.status !== "testable" || r.knn_pres_H_pct === "") continue;
-		b4.push({ label: `${halfName[r.half_id] || r.half_id}${tag === "fable5.1" ? " (fable5.1)" : ""}`, team: tag, pct: parseFloat(r.knn_pres_H_pct), n: r.n_null });
-	}
-}
-const b4Data = [{ name: "custom", labels: b4.map((d) => d.label), values: b4.map((d) => d.pct) }];
+// B4: kNN-preservation percentile of each donor-level half among its matched random subsets (Harmony arm),
+// excGSE263468 (100 subsets per half) and ALL (50), custom object; ALL library halves from the library-type-matched null.
+const halfName = { "sex=female": "Female", "sex=male": "Male", "apoe4=e4_carrier": "APOE4 carrier", "apoe4=no_e4": "No APOE4", "age=ge_median": "Age ≥ median", "age=lt_median": "Age < median", "pmi=ge_median": "PMI ≥ median", "pmi=lt_median": "PMI < median" };
+const b4exc = Object.fromEntries(tsv("B4_EXC_custom_headline.tsv").filter((r) => r.status === "testable").map((r) => [r.half_id, parseFloat(r.knn_pres_H_pct)]));
+const b4all = Object.fromEntries(tsv("B4_ALL_custom_headline.tsv").filter((r) => r.status === "testable" && halfName[r.half_id]).map((r) => [r.half_id, parseFloat(r.knn_pres_H_pct)]));
+const b4ids = Object.keys(halfName);
+const b4Data = [
+	{ name: "excGSE263468", labels: b4ids.map((h) => halfName[h]), values: b4ids.map((h) => b4exc[h] ?? 0) },
+	{ name: "ALL", labels: b4ids.map((h) => halfName[h]), values: b4ids.map((h) => b4all[h] ?? 0) },
+];
+const lib = Object.fromEntries(tsv("B4_ALL_custom_headline_libmatch.tsv").map((r) => [r.half_id, r]));
+const libChanges = Object.values(lib).filter((r) => r.verdict_H === "structure changes").map((r) => r.half_id);
 const fab = tsv("B4_EXC_fable_headline.tsv").filter((r) => r.flag === "sex").map((r) => Math.round(parseFloat(r.knn_pres_H_pct)));
-const b4MinN = Math.min(...b4.filter((d) => d.team === "custom").map((d) => parseFloat(d.n)));
+const b4MinN = Math.min(...tsv("B4_EXC_custom_headline.tsv").filter((r) => r.status === "testable").map((r) => parseFloat(r.n_null)));
 
 // B3 (version 2): AD - control, log2 change in share, six-class log-ratio, study as fixed covariate.
 const corr = tsv("B3_corr_full.tsv").filter((r) => r.model === "clr");
@@ -108,7 +110,7 @@ pres.defineSlideMaster({
 pres.addSection({ title: "Findings" });
 const s = pres.addSlide({ masterName: "FINDINGS", sectionTitle: "Findings" });
 s.addText("Metadata sensitivity (Track B): what the five analyses show", { placeholder: "title" });
-s.addText("No flag robustly changes a finding; every “matters” traced to study, technology or cell type. Donor dominates. Only large effects were detectable.", { placeholder: "body" });
+s.addText("No flag robustly changes an AD finding; every “matters” traced to study, technology, cell type or region-specific neurons. Only large effects detectable.", { placeholder: "body" });
 
 // team colour key for panels 1, 3
 s.addText(
@@ -131,10 +133,10 @@ const panels = [
 		key: "Donor 4–23%; AD 0.1–1.3%, kept only by custom's lighter integration; sex no variance.",
 	},
 	{
-		id: "B4", title: "Clusters: hold in every testable half",
-		chart: (x, y, w, h) => s.addChart(pres.charts.BAR, b4Data, { x, y, w, h, objectName: "B4 chart", barDir: "bar", barGrouping: "clustered", barGapWidthPct: 25, chartColors: [K.accent1], catAxisOrientation: "maxMin", catAxisLabelFrequency: 1, valAxisHidden: true, valAxisMinVal: 0, valAxisMaxVal: 115, valGridLine: { style: "none" }, catGridLine: { style: "none" }, showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0", dataLabelFontSize: 8, dataLabelColor: K.dk1, showLegend: false, ...axis, catAxisLabelFontSize: 8 }),
-		caption: "kNN preservation percentile, custom (exc)",
-		key: `All 8 halves hold at 100 subsets; 3 sit near the cut-off (age ≥ 72: cell numbers). fable5.1 sex: ${fab.join(", ")}th.`,
+		id: "B4", title: "Clusters: hold, except region and chemistry",
+		chart: (x, y, w, h) => s.addChart(pres.charts.BAR, b4Data, { x, y, w, h, objectName: "B4 chart", barDir: "bar", barGrouping: "clustered", barGapWidthPct: 25, chartColors: [K.accent1, "86BFE0"], catAxisOrientation: "maxMin", catAxisLabelFrequency: 1, valAxisMinVal: 0, valAxisMaxVal: 100, valAxisMajorUnit: 50, valAxisLabelFormatCode: "0", showLegend: false, ...grid(), ...axis, catAxisLabelFontSize: 8 }),
+		caption: [{ text: "kNN preservation percentile: " }, { text: "\u25A0 exc ", options: { color: K.accent1 } }, { text: "\u25A0 ALL", options: { color: "86BFE0" } }],
+		key: `Donor flags hold in both pools (fable5.1 sex too). ALL: ${libChanges.length} library halves change: region-specific neurons, Drop-seq.`,
 	},
 	{
 		id: "B3", title: "Composition: fewer GABA, more microglia",
@@ -193,8 +195,9 @@ s.addTable(rows, { x: MX, y: MY, w: LW + 10 * CW, colW: [LW, ...Array(10).fill(C
 // right box: legend, candidates, caveats
 const BX = MX + LW + 10 * CW + 0.3, BW = 12.83 - BX, BY = MY, BH = rows.length * RH;
 s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: BX, y: BY, w: BW, h: BH, rectRadius: 0.06, fill: { color: C.background1 }, line: { color: "C9CED6", width: 0.75 }, objectName: "Notes box" });
-const legend = [["holds", "no detectable effect"], ["yes", "structures the data (B1)"], ["study", "not separable from study"], ["n/a", "not assessable"], ["cand.", "candidate, fails a check"], ["…", "still running"], ["—", "claims are per study"]];
-const lg = legend.flatMap(([code, txt], k) => {
+const legend = [["holds", "no detectable effect"], ["yes", "changes it (B1: structures data)"], ["study", "not separable from study"], ["n/a", "not assessable"], ["cand.", "candidate, fails a check"], ["…", "still running"], ["—", "claims are per study"]];
+const used = new Set(rows.slice(2).flatMap((r) => r.slice(1).map((c) => c.text.replace(" †", ""))));
+const lg = legend.filter(([code]) => used.has(code)).flatMap(([code, txt], k) => {
 	const c = Object.values(CAT).find((x) => x.code === code);
 	return [{ text: ` ${code} `, options: { fill: { color: c.fill }, color: c.color, highlight: c.fill, bold: true } }, { text: ` ${txt}`, options: { color: K.dk1, breakLine: k % 2 === 1 } }, ...(k % 2 === 0 ? [{ text: "   " }] : [])];
 });
@@ -222,5 +225,5 @@ s.addNotes(
 (async () => {
 	await pres.writeFile({ fileName: OUT });
 	await applyTheme(OUT, THEME);
-	console.log("wrote", OUT, "| B4 halves", b4.length, "min subsets", b4MinN, "| daggers", dagger);
+	console.log("wrote", OUT, "| B4 lib changes", libChanges.join(","), "min exc subsets", b4MinN, "| daggers", dagger);
 })();

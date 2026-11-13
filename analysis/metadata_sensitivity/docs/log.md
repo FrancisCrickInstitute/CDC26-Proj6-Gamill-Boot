@@ -244,6 +244,16 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 
 56. **Tenth report render** (BR, 16:14 UTC, 86 pages): section 4 is RS4's version based on B4's final excGSE263468 tables. All checks pass. No verdict changed. Only B4's ALL pool is still to come.
 
+57. **B4 version 3, final: ALL pool done (16:35 UTC).**
+    - **Donor-level flags:** sex, APOE ε4, age and PMI hold in ALL as well.
+    - **Library halves:** judged by the rule fixed in advance (a null stratified by library type). Two change, both labelled unresolved at 50 subsets:
+      - chemistry "other" (Drop-seq/v2): technical;
+      - region "other": biological. Region-specific IT clusters are lost; this matches B1.
+    - **Sort:** holds within neurons.
+    - **Not done:** nuclei-matched subsets.
+    - **Follow-ups:** RS4 brought section 4 up to date. BS4's follow-up review of version 3 has started.
+58. **Final slide** (`analyses/slides/trackB_findings_final.pptx`/`.pdf`, snapshot 17:02 UTC): every analysis is final and the matrix complete. The B4 panel shows both pools; ALL chemistry and region read "yes †". The matrix key lists only the codes in use. BR is running the final report build.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

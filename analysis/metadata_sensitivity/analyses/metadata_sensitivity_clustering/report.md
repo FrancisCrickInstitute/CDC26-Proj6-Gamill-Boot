@@ -1,7 +1,8 @@
 # B4 report: does the cluster structure of the pooled data hold when the data are filtered by a metadata flag?
 
-Agent B4 (Track B), for Mrinal Joshi. **Version 2, about 16:10 UTC on 2026-11-13**, revised after the independent
-review (`analyses/review/B4_clustering_review.md`, "sound with corrections"). Version 1 (14:40) is in `superseded/`;
+Agent B4 (Track B), for Mrinal Joshi. **Version 3, about 16:50 UTC on 2026-11-13**: version 2 (16:10, revised after
+the independent review `analyses/review/B4_clustering_review.md`, "sound with corrections") plus the ALL pool.
+Versions 1 (14:40) and 2 are in `superseded/`;
 what changed is listed at the end, with a reply to the review. Methods, sources and the protocol fixed before any
 result: `methods.md` (changes after results are in its section 4). Every step: `actions_reasons_log.txt`.
 Tables: `tables/<object>/`.
@@ -17,8 +18,8 @@ labels play no part in any measure, except that the ALL library-flag analysis (m
 | excGSE263468, custom object: 8 testable halves (sex, apoe4, age, pmi) | **Final**, 100 matched random subsets per half |
 | excGSE263468, fable5.1 object: `sex` (team check) | **Final**, 100 per half |
 | excGSE263468: chemistry, region, sort, study leave-outs | Final, descriptive. Verdict fixed by design: not separable from study |
-| Seed-to-seed ceiling (custom 6 seeds, fable5.1 3 seeds) and cell-subsample baseline | **Final** |
-| ALL pool, custom object | **Running** (jobs 63974952/3 and helpers 63976465/6; now expected about 16:40 UTC). How its library-flag halves will be judged was fixed in `methods.md` 1.8 before any ALL result was read |
+| Seed-to-seed ceiling (custom 6 seeds, fable5.1 3 seeds) and cell-subsample baseline | **Final** (ALL: cell-subsample baseline only; its extra full-data seeds were never run) |
+| ALL pool, custom object: 8 donor-level halves (50 matched subsets each), 6 library-level halves (library-type-matched null, 50 each, judged as fixed in `methods.md` 1.8 before any ALL result was read), 7 study leave-outs | **Final** (all runs ended 16:35 UTC, none failed; the library-type-matched runs finished at about 16:20, before the 18:00 limit) |
 | Nuclei-matched random subsets (review, finding 3) | Not started; estimate in section 6 |
 
 ## 1. Headline table
@@ -75,16 +76,60 @@ GSE138852) move to a universe of 16,026–25,685 genes instead of 9,617, and the
 0.08–0.10 lower; GSE287652: not lower). Per-half numbers: `tables/EXC_custom/headline.tsv` (rows with
 `null_kind` = `size`) and `all_runs.tsv` (`n_candidate_genes`, `hvg_jaccard_vs_ref`).
 
-### ALL pool: running
+### 1.3 ALL pool, custom team's object (831,505 nuclei, 184 donors)
 
-How the ALL halves are judged was written into `methods.md` section 1.8 at about 15:05 UTC, before any ALL subset
-result was read. In short: `chemistry`, `region` and `sort` split GSE263468's libraries, which hold different cells by
-design, so draws within study × condition are **uninformative by construction** (kept at R = 20 as description).
-They are judged instead against draws stratified by library type (the two other library attributes), R = 50, with the
-measures also computed within neurons on exactly 5,000 neurons per run. `sort` is judged within neurons. The
-`sort = sorted` half is labelled for what it is: **GSE263468's NeuN+ libraries plus all of GSE327289
-(NeuN−/OLIG2−)**. The donor-level ALL halves are reported with their percentile on nuclei, effective donors, study
-shares and class mix beside each verdict.
+How these halves are judged was written into `methods.md` section 1.8 at about 15:05 UTC, before any ALL subset result
+was read. Same layout, rule and *unresolved* label as above; R = 50, so p ≤ 0.025 means the half is below every
+random subset, and a Clopper–Pearson interval can never lie wholly below 0.025 (for 0 of 50 its upper end is 0.071):
+with 50 draws a "changes" can at best be *unresolved* by the interval rule.
+
+**Donor-level flags** (draws within study × condition; GSE263468's donors bring all their libraries, so library
+types are held only on average). The last column gives the half's percentile on nuclei available and effective donors
+among its draws (review, check c2; declared in advance for ALL).
+
+| Flag | Half | Donors (nuclei) | AMI, H | kNN pres., H | AMI, U | kNN pres., U | Verdict H | Verdict U | Nuclei / eff. donors (pct) |
+|---|---|---|---|---|---|---|---|---|---|
+| sex | female | 85 (377,067) | 0.832 (0.847; 10th) | 0.527 (0.548; 6th; p 0.078; 0.01–0.17) | 0.905 (0.899; 80th) | 0.665 (0.679; 14th) | holds (unresolved) | holds | 42nd / 8th |
+| sex | male | 99 (454,438) | 0.835 (0.841; 24th) | 0.558 (0.536; 86th) | 0.882 (0.888; 8th) | 0.697 (0.677; 88th) | holds | holds (unresolved) | 46th / 100th |
+| apoe4 | ε4 carrier | 38 (233,182) | 0.845 (0.839; 76th) | 0.317 (0.321; 32nd) | 0.903 (0.895; 72nd) | 0.407 (0.406; 54th) | holds | holds | 0th / 4th |
+| apoe4 | no ε4 | 45 (300,092) | 0.853 (0.848; 66th) | 0.372 (0.371; 58th) | 0.882 (0.889; 34th) | 0.461 (0.463; 44th) | holds | holds | 96th / 98th |
+| age | ≥ 73 y | 69 (284,113) | 0.853 (0.840; 90th) | 0.341 (0.347; 38th) | 0.887 (0.886; 52nd) | 0.413 (0.412; 50th) | holds | holds | 70th / 42nd |
+| age | < 73 y | 64 (299,475) | 0.828 (0.833; 34th) | 0.344 (0.353; 18th) | 0.866 (0.865; 54th) | 0.437 (0.442; 24th) | holds | holds | 46th / 58th |
+| pmi | ≥ 15.5 h | 31 (242,524) | 0.840 (0.817; 98th) | 0.273 (0.276; 42nd) | 0.861 (0.853; 82nd) | 0.364 (0.358; 76th) | holds | holds | 12th / 14th |
+| pmi | < 15.5 h | 30 (288,674) | 0.813 (0.825; 20th) | 0.263 (0.275; 20th) | 0.853 (0.861; 20th) | 0.342 (0.353; 18th) | holds | holds | 94th / 74th |
+
+Chance alone: about 0.3 "changes" expected per arm over these 8 halves. Post-hoc adjustment for nuclei, donors,
+study shares and class mix moves no half below the 4th percentile (`tables/ALL_custom/adjusted_percentiles.tsv`).
+
+**Library-level flags, judged against library-type-matched draws** (methods 1.8; `headline_libmatch.tsv`). The half
+was run with 5 seeds; rep 0 is judged, and "reruns" gives the percentile of all five. Primary measures: whole
+structure for chemistry and region, within neurons (5,000 per run) for sort. Every run evaluated exactly 5,000 neurons.
+
+| Flag | Half | Libraries (nuclei) | Primary: AMI, H (reruns) | Primary: kNN pres., H (reruns) | Within neurons, H: AMI / kNN | Arm U, primary measures | Verdict H (rule) | Interval label |
+|---|---|---|---|---|---|---|---|---|
+| chemistry | 10x v3 (GSE263468 v3 libraries + GSE284141, GSE287652, GSE303823, GSE327289) | 167 (514,275) | 0.854 (0.822; 100th; all 5 at 100th) | 0.398 (0.357; 100th; all 5) | 100th / 100th | 100th / 100th | holds (above every draw) | holds |
+| chemistry | other (GSE263468 Drop-seq and v2 libraries + GSE243292, GSE138852) | 219 (317,230) | 0.813 (0.852; **0th**; reruns 0–2nd) | 0.319 (0.406; **0th**; all 5 at 0th) | 2nd / 0th | 2nd / 0th | **changes** | unresolved (R = 50) |
+| region | frontal (GSE263468 BA9 libraries + GSE243292, GSE284141, GSE303823) | 187 (628,586) | 0.843 (0.834; 90th) | 0.300 (0.307; 6th; reruns 0–12th) | 98th / 18th | 94th / 8th | holds | unresolved |
+| region | other (GSE263468 BA7 and BA17 libraries + GSE138852, GSE287652, GSE327289) | 199 (202,919) | 0.775 (0.827; **0th**; all 5 at 0th) | 0.417 (0.455; **0th**; all 5 at 0th) | 0th / 0th | 0th / 0th | **changes** | unresolved (R = 50) |
+| sort | sorted: GSE263468 NeuN+ libraries + all of GSE327289 (NeuN−/OLIG2−) | 204 (275,860) | within neurons: 0.812 (0.825; 18th; reruns 2–52nd) | within neurons: 0.524 (0.523; 54th) | (primary) | 70th / 64th | holds | holds |
+| sort | unsorted: GSE263468 All-nuclei libraries + the five other studies | 182 (555,645) | within neurons: 0.834 (0.852; 10th; reruns 0–54th) | within neurons: 0.707 (0.706; 52nd) | (primary) | **0th** / 46th | holds | holds (H); U changes by the rule, unresolved |
+
+What these comparisons still leave free: library-type matching does not match library size. In every library-level
+half the nuclei available and GSE263468's share of the 50,000 sampled nuclei lie at the 0th or 100th percentile of the
+draws (for example, the chemistry "other" half's GSE263468 share is 0.58, below every draw), because libraries of one
+chemistry or region are systematically larger or smaller. The post-hoc covariate adjustment therefore extrapolates
+beyond the null's range for these halves and is not used to read them. It leaves chemistry "other" at the 0th
+percentile on every measure, and region "other" at the 0th on AMI (whole and within neurons), while region "other"'s
+kNN shortfall disappears after adjustment (86th–94th).
+
+The study × condition library draws (R = 20 to 30) for these six halves are uninformative by construction, as declared:
+with R = 20 the smallest attainable p is 0.048, so their "holds" in `headline.tsv` means nothing. They are kept only
+as description.
+
+**Study leave-outs (not separable from study; size-only null, R = 20).** Leaving out GSE138852 keeps neighbourhoods far
+worse (kNN preservation 0.40 against 0.66), again the gene-universe effect (HVG overlap with the reference 0.50).
+Leaving out GSE263468 (the largest study, 395,000 nuclei) gives 0.45 against 0.58. Leaving out GSE303823 or GSE327289
+gives 0.61 / 0.55 against 0.65 / 0.60. Leaving out GSE243292, GSE284141 or GSE287652 makes little or no difference.
 
 ## 2. Reading (what was run, then what I infer)
 
@@ -125,6 +170,34 @@ GSE327289.
 
 **Size matters more than any flag.** Absolute values move far more between halves than between a half and its null,
 because halves differ in studies, donors and gene universe; hence every comparison is against matched subsets.
+
+**ALL pool: donor-level flags hold.** Sex, APOE ε4, age and PMI: no detectable change in the overall partition or
+neighbourhoods in either arm. The female half is again the lowest on neighbourhoods (6th percentile in arm H, p 0.078,
+*unresolved*), as in excGSE263468, and again has fewer effective donors than most of its draws (8th percentile). Sex
+gives the same answer in both pools and both teams' objects.
+
+**ALL pool: two library-level halves change, and both look real.** By the rule fixed in methods 1.8:
+
+* **chemistry "other"** (GSE263468's Drop-seq and 10x v2 libraries, with the two v2 studies) reproduces the full-data
+  structure worse than every library-type-matched draw, on AMI and kNN, in both arms, within neurons too, and in all
+  five of its reruns. Its complement, the 10x v3 half, does *better* than every draw. So the deeper 10x v3 libraries
+  shape the pooled clustering more than the rest, and a subset without them clusters less like the whole. Within
+  GSE263468, chemistry largely follows donor (B1: most donors were profiled with one chemistry), so this is chemistry
+  together with depth and the donor sets run on each, a technical axis rather than biology.
+* **region "other"** (GSE263468's BA7 and BA17 libraries, with the entorhinal and temporal studies) is below every
+  draw on AMI in both arms, whole and within neurons, in all five reruns. Its kNN shortfall disappears after the
+  post-hoc covariate adjustment, but its AMI shortfall does not. This is the region-specific neuron structure B1 found
+  (a frontal L4 IT cluster and a non-frontal L2/3 IT cluster, section 3), so it is plausibly biology.
+* Both are labelled *unresolved* by the interval rule, as declared: with 50 draws no tail probability can be shown to
+  lie below 0.025. They are nonetheless the strongest departures in the whole analysis (on their primary measures all
+  reruns sit at the 0th–2nd percentile, z of −3 to −17), unlike the age < 72 y half of excGSE263468.
+* One caution applies to both: library-type matching does not match library size, so these halves still differ from
+  their draws in nuclei and in GSE263468's share of the sample.
+
+**ALL pool: the sort halves hold within neurons** in arm H: neurons from GSE263468's NeuN+ libraries are clustered and
+neighboured like neurons from matched libraries that include All-nuclei material. The whole-structure measures differ
+(the NeuN+ half holds almost no glia), as expected by design and declared uninformative in advance. Arm U disagrees
+for the unsorted half's within-neuron AMI (0th percentile, *unresolved*); arm H is primary.
 
 ## 3. Populations (per reference cluster)
 
@@ -174,6 +247,36 @@ Not tested by the screen: a cluster with fewer than 30 nuclei in a half but pres
 ependymal U42 in the male half: 28 nuclei, while 57 of 85 draws hold 30 or more). Those are flag-linked absences of
 composition, and are visible in `cluster_recovery.tsv` as "absent (<30 cells)".
 
+### ALL pool
+
+The chance level of the screen was not estimated for ALL (the review's check c3 was run on excGSE263468 only, at about
+3.9 flags per arm for a similar number of pairs). Read the flags below with that in mind, and as count artefacts
+wherever the half holds far fewer of the cluster's nuclei than its draws.
+
+**Donor-level halves, arm H: 6 flags** (`cluster_recovery.tsv`), about the excGSE263468 chance level. Two L2/3 IT
+clusters (H11 in both sex halves; H29, the GSE263468-dominated L2–4 IT cluster, in the female half), L4 IT (H31) in
+the female and age < 73 y halves, and T cells (H37) in the no-ε4 half. None is a count artefact (the halves hold
+roughly as many of these nuclei as their draws). They are the L2/3–L4 IT clusters that split differently from run to
+run; no single population was detectably lost with a donor-level flag.
+
+**Library-level halves against library-type-matched draws, arm H** (`cluster_recovery_libmatch.tsv`):
+
+| Half | Reference cluster (team label) | Nuclei in half (draw median) | Best Jaccard (null median) | Reading |
+|---|---|---|---|---|
+| chemistry = other | H18 Chandelier interneurons | 201 (237) | **0.08** (0.96) | Not separated from other interneurons without the 10x v3 libraries: a depth effect on a small, transcriptionally close population |
+| chemistry = other | H15 L2/3 IT | 4,675 (5,033) | 0.31 (0.63) | IT neurons split differently |
+| region = other | H31 L4 IT (B1: defined by region = frontal) | 254 (510) | 0.10 (0.70) | Frontal L4 IT population, depleted and not recovered without BA9 |
+| region = other | H11 L2/3 IT; H26 L6b | 1,495 (2,950); 504 (891) | 0.16 (0.69); 0.29 (0.89) | Fewer frontal nuclei; IT and deep-layer clusters re-split |
+| region = other | H37 T cells (95 % GSE327289) | 1,559 (1,324) | 0.29 (0.83) | Not a count effect; unexplained |
+| region = frontal | H29 L2–4 IT CUX2/RORB (96 % GSE263468) | 169 (1,091) | 0.02 (0.58) | **Count artefact**: B1 found 92 % of this cluster's nuclei in GSE263468's non-frontal libraries (its BA17 L2/3 cluster); a region-specific population |
+| sort = sorted | H1 Astrocyte | 263 (1,662) | 0.39 (0.83) | **Count artefact**: NeuN+ libraries hold almost no glia (by design; the sort halves are judged within neurons) |
+| sort = unsorted | H24 L6 CT; H29 L2–4 IT | 593 (759); 860 (1,040) | 0.47 (0.90); 0.22 (0.69) | IT and deep-layer neurons re-split without NeuN+ depth |
+
+So the library-level populations that depend on a flag are: **Chandelier interneurons on chemistry** (not resolved in
+Drop-seq and v2 data), and **frontal L4 IT and the non-frontal L2–4 IT cluster on region**, which B1 had already listed
+as defined by region. One- and two-donor clusters (H3, H20, H21, H27 ependymal, H34, H38, H41) are absent from halves
+without their donors and are reported apart, as for excGSE263468.
+
 ## 4. Seed-to-seed ceiling
 
 | | Arm | AMI | ARI | kNN pres. (50k sample) | Mean best Jaccard | Clusters | Dissolved (J ≤ 0.5) |
@@ -184,6 +287,8 @@ composition, and are visible in `cluster_recovery.tsv` as "absent (<30 cells)".
 | | U | 0.892 (0.884–0.900) | 0.80 | 0.777 | 0.72 | 36 | 10.5 |
 | fable5.1, full data, seeds 1–2 | H | 0.870 (0.864–0.877) | | 0.944 | 0.78 | 33 | |
 | fable5.1, all donors, 50,000 nuclei, 10 seeds | H | 0.842 (0.836–0.852) | | 0.365 | 0.69 | 27 | |
+| ALL custom, all donors, 50,000 nuclei, 20 seeds | H | 0.851 (0.830–0.862) | | 0.666 | 0.62 | 30 | 14 |
+| | U | 0.881 (0.865–0.891) | | 0.762 | 0.58 | 39 | 24 |
 
 The full-data clustering is not stable with itself: with Harmony, 3 to 6 of the 40 reference clusters dissolve between
 seeds (the oligodendrocyte subclusters, the stress and doublet clusters, the 309-nucleus OPC cluster). In arm U the
@@ -192,7 +297,9 @@ runs keep every donor, so they are a ceiling for size alone, not a comparator fo
 fable5.1 female half's AMI H (0.829) and both fable5.1 halves' kNN H lie below all 10 fable5.1 cell-subsample runs.
 
 The references reproduce the teams' own clusterings: AMI 0.89 (custom, 40 vs 39 clusters), 0.86 (fable5.1), 0.91
-(ALL, custom).
+(ALL, custom). For ALL the extra full-data seeds planned in methods 1.4 were never run (the job slots went to the
+library-type-matched draws); its ceiling is the cell-subsample baseline only, in which 14 of 43 reference clusters
+dissolve at 50,000 nuclei even with every donor present.
 
 ## 5. With and without integration
 
@@ -207,6 +314,8 @@ The references reproduce the teams' own clusterings: AMI 0.89 (custom, 40 vs 39 
   pmi ≥ 26.5 h halves (review, finding 8).
 * B1: donor explains 23 % of within-class variance in the custom embedding and 4 % in fable5.1's, because the custom
   team corrected study-plus-sequencing batch and fable5.1 corrected each sample. Sex holds under both.
+* ALL: the two arms agree on every donor-level verdict and on chemistry and region. They disagree only on the
+  unsorted half's within-neuron AMI (H 10th, U 0th percentile); arm H is primary.
 
 ## 6. Nuclei-matched random subsets: time needed (not started)
 
@@ -214,15 +323,18 @@ The review's main fix for the null (finding 3) is to draw, per study × conditio
 half has there, and to equalise N for halves under the cap. Estimate: about 30 min to code (a per-stratum nuclei target
 in the task runner and the design), then excGSE263468 (8 halves × 100 draws + 5 reruns of each half, about 840 runs of
 ~50 s on 4 threads) takes about 45 min with four 16-CPU jobs, or 90 min with two. The donor-level ALL halves
-(8 × 50 + reruns, about 440 runs) add about 25 min with four jobs. Four job slots are free only after the ALL pool
-ends (about 17:30 UTC), so results could exist at about 18:45 UTC. Not started, as asked.
+(8 × 50 + reruns, about 440 runs) add about 25 min with four jobs. All four job slots are free now (the ALL pool
+ended at 16:35 UTC), so results could exist about 1 h 40 min after a go-ahead. Not started: as instructed, they stay a
+stated limitation unless Mrinal asks for them. The same idea for the ALL library-level halves would need draws
+matched on library size as well as type.
 
 ## 7. Figures (pictures only; no conclusion is drawn from them)
 
 * `figures/<object>/umap_<flag>.png`: the full-data UMAP and each half's own UMAP, coloured by the reference clusters
   (legend `reference_cluster_legend.png`).
 * `figures/<object>/null_distributions.png`: each half (red) against its matched random subsets (grey).
-* `figures/<object>/recovery_heatmap_H.png`: best Jaccard of every reference cluster in every half.
+* `figures/<object>/recovery_heatmap_H.png`: best Jaccard of every reference cluster in every half (main nulls).
+* `figures/ALL_custom/umap_<flag>.png` show the original library-flag half runs, not the `halflib` reruns.
 
 ## 8. What is provisional or limited
 
@@ -233,7 +345,10 @@ ends (about 17:30 UTC), so results could exist at about 18:45 UTC. Not started, 
   (85–100 draws, 3–8 covariates).
 * The per-cluster screen in arm U is above chance and partly count artefacts; arm H's flags are at chance.
 * 50,000 nuclei per subset: populations under about 0.1 % of the pool are not assessable in a subset.
-* ALL pool pending.
+* ALL: 50 draws per half, so no tail probability below 0.025 can be shown (the two library-level "changes" are
+  *unresolved* for that reason); no extra full-data seeds; the per-cluster screen's chance level not estimated; the
+  library-type-matched draws do not match library size.
+* Nuclei-matched draws (review, finding 3) were not run: a stated limitation.
 
 ## 9. What changed from version 1, and reply to the review
 
@@ -253,6 +368,8 @@ Changes (each logged in `actions_reasons_log.txt`; old files in `superseded/`):
 8. Ceiling now reported; the version-1 sentence comparing the fable5.1 halves with the cell-subsample runs withdrawn.
 9. New: the gene-universe effect on the study-level halves (section 1.2), found when the size-only nulls finished.
 10. `methods.md` 1.8 (ALL library flags), written before any ALL result was read.
+11. Version 3: the ALL pool (sections 1.3, 2, 3, 4, 5), judged by methods 1.8; the gene-universe sentence of
+    section 1.2 corrected (only halves without GSE138852 move to the larger universe; RS4 wording check).
 
 **Reply.** I agree with every verified finding and have no substantive disagreement. Two notes. (i) On finding 3, a
 nuclei-matched null answers a slightly narrower question: it fixes how much each study contributes to the 50,000

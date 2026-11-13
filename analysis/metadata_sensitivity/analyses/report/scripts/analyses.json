@@ -15,7 +15,8 @@
   "included": true,
   "included_utc": "2026-11-13",
   "note": "Handed back about 13:35 UTC.",
-  "interim": false
+  "interim": false,
+  "version": "3"
  },
  "B4": {
   "folder": "metadata_sensitivity_clustering",
@@ -23,8 +24,9 @@
   "question": "Do the cell populations (embedding and clustering) hold in each half of each flag?",
   "included": true,
   "included_utc": "2026-11-13",
-  "note": "excGSE263468 final (version 2, 16:10 UTC); ALL pending",
-  "interim": true
+  "note": "final (version 3, 16:35 UTC)",
+  "interim": false,
+  "version": "3"
  },
  "B3": {
   "folder": "metadata_sensitivity_composition",
@@ -34,7 +36,8 @@
   "included_utc": "2026-11-13",
   "note": "Version 2 (corrected after the review) handed back about 14:05 UTC; version 1 is in superseded/.",
   "tables": "tables",
-  "interim": false
+  "interim": false,
+  "version": "2"
  },
  "B2": {
   "folder": "metadata_sensitivity_de",
@@ -43,7 +46,8 @@
   "included": true,
   "included_utc": "2026-11-13",
   "note": "final, version 2.1",
-  "interim": false
+  "interim": false,
+  "version": "2.1"
  },
  "B5": {
   "folder": "metadata_sensitivity_claims",
@@ -53,6 +57,7 @@
   "included_utc": "2026-11-13",
   "note": "Version 3 (version 2 corrected after the review, plus S6) about 14:20 UTC; earlier versions in superseded/.",
   "tables": "tables",
-  "interim": false
+  "interim": false,
+  "version": "3"
  }
 }

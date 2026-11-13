@@ -5,3 +5,5 @@ B5	excGSE263468	*	analyses/review/B5_claims_review.md, addendum	review: the flag
 B4	excGSE263468	age	analyses/metadata_sensitivity_clustering/report.md (version 2); analyses/review/B4_clustering_review.md	< 72 y is not a result (B4 version 2, after review): it holds, unresolved, with Harmony, the pre-set primary; the 'changes' without integration has no basis for age	
 B2	excGSE263468	study	analyses/metadata_sensitivity_de/tables/verdicts_exc.tsv, verdicts_all.tsv (note)	OPC without GSE138852: chance level, carried by one control library	
 B2	ALL	study	analyses/metadata_sensitivity_de/tables/verdicts_exc.tsv, verdicts_all.tsv (note)	OPC without GSE138852: chance level, carried by one control library	
+B4	ALL	chemistry	analyses/metadata_sensitivity_clustering/report.md (version 3), headline_libmatch.tsv	technical: the Drop-seq and 10x v2 half against 10x v3 libraries; unresolved by the interval rule	
+B4	ALL	region	analyses/metadata_sensitivity_clustering/report.md (version 3), headline_libmatch.tsv	biological: region-specific neuron populations, as B1 found; unresolved by the interval rule	

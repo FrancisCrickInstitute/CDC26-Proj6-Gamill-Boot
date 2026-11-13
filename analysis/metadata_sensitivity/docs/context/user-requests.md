@@ -62,3 +62,7 @@ restart the stalled subagents, go
 ## 2026-11-13T15:58Z (message 4536)
 
 get this done quick then remake the one slide with the new results, as graphical as possible with maximal result coverage from the subagents once done
+
+## 2026-11-13T16:22Z (message 4808)
+
+explain how i present the original version of the slide please
