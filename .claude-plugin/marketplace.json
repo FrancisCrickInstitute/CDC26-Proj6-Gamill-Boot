@@ -1,25 +1,55 @@
 {
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "cdc26-proj6-gamill-boot",
   "owner": {
     "name": "jamesboot"
   },
-  "description": "Claude Code plugins from the CDC26 Project 6 repository.",
+  "description": "Claude Code plugins from the CDC26 Project 6 repository: three alternative scRNA-seq/snRNA-seq skill sets (best practices, custom/opinionated, ClawBio) compared on Alzheimer's disease brain datasets. See SKILLS/README.md and SKILLS/comparison/.",
+  "metadata": {
+    "description": "Three alternative single-cell analysis skill sets, installable side by side for comparison.",
+    "version": "0.2.0"
+  },
   "plugins": [
     {
       "name": "scrnaseq-best-practices",
+      "displayName": "scRNA-seq best practices",
       "source": "./SKILLS/skills_fable5.1",
-      "description": "Best-practice single-cell RNA-seq analysis from loading to pseudobulk differential expression, in Python or R.",
+      "description": "Arm 1 (unguided best practice): statistically sound scRNA-seq analysis from loading to pseudobulk differential expression, in Python (scanpy) or R (Seurat, Bioconductor).",
       "version": "0.1.0",
+      "author": {
+        "name": "jamesboot"
+      },
       "category": "bioinformatics",
-      "tags": ["single-cell", "scrna-seq", "scanpy", "seurat", "differential-expression"]
+      "tags": ["single-cell", "scrna-seq", "snrna-seq", "scanpy", "seurat", "pseudobulk", "differential-expression"]
     },
     {
       "name": "scrnaseq-custom",
+      "displayName": "scRNA-seq custom workflow",
       "source": "./SKILLS/skills_custom",
-      "description": "Opinionated scverse workflow for scRNA-seq/snRNA-seq, from count matrix to pseudobulk differential expression (Ferran Cardoso's approach).",
+      "description": "Arm 2 (human-guided): opinionated scverse workflow for scRNA-seq/snRNA-seq following Ferran Cardoso's approach, from count matrix to pseudobulk differential expression, with MapMyCells/SEA-AD annotation.",
       "version": "0.1.0",
+      "author": {
+        "name": "Ferran Cardoso and Ahsan Arif"
+      },
       "category": "bioinformatics",
-      "tags": ["single-cell", "scrna-seq", "snrna-seq", "scanpy", "scverse", "differential-expression"]
+      "tags": ["single-cell", "scrna-seq", "snrna-seq", "scanpy", "scverse", "pseudobulk", "differential-expression", "alzheimers"]
+    },
+    {
+      "name": "clawbio",
+      "displayName": "ClawBio (pinned for CDC26 comparison)",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/ClawBio/ClawBio.git",
+        "sha": "c0fd95165222a6c587816e74ecf1b45a9c67d7dc"
+      },
+      "description": "Arm 3 (third-party skill library): upstream ClawBio, pinned to the commit reviewed in SKILLS/comparison. The single-cell route is scrna-orchestrator (Scanpy QC, clustering, markers, CellTypist) and scrna-embedding (scVI/scANVI). The plugin ships 100+ skills; prompts for this arm are in SKILLS/skills_clawbio/.",
+      "version": "0.7.1",
+      "author": {
+        "name": "Manuel Corpas"
+      },
+      "homepage": "https://clawbio.ai",
+      "category": "bioinformatics",
+      "tags": ["single-cell", "scrna-seq", "scanpy", "scvi", "celltypist", "third-party"]
     }
   ]
 }

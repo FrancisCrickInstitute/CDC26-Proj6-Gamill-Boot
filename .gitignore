@@ -1,3 +1,6 @@
 .claude/
 .claude/sandbox.local.json
 analysis_nobig/
+__pycache__/
+*.pyc
+.DS_Store
