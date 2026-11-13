@@ -146,7 +146,7 @@ def test_umap_results(tmp_path):
     """A run with umap_integrated.parquet + metadata.parquet gets a Results button and a UMAP figure."""
     import pandas as pd
 
-    from components.umap import MAX_HIGHLIGHT, build_figure
+    from components.umap import OTHER_COLOUR, build_figure
     from data.results import colour_options, group_sizes, has_results, umap_frame
 
     run = _write_run(tmp_path, "r4", {})
@@ -162,4 +162,38 @@ def test_umap_results(tmp_path):
     fig = build_figure(df, ["A", "B"], labels=True)
     assert len(fig.data) == 1 + 2  # grey rest, two highlighted groups
     assert {a.text for a in fig.layout.annotations} == {"A", "B", "C", "Not recorded"}  # labels drawn above the dots
-    assert MAX_HIGHLIGHT == 4
+    every = build_figure(df, [], labels=False)  # nothing highlighted: every group has its own colour
+    colours = {tr.name.split(" (")[0]: tr.marker.color for tr in every.data}
+    assert set(colours) == {"A", "B", "C", "Not recorded"}
+    assert len({colours[g] for g in "ABC"}) == 3 and colours["Not recorded"] == OTHER_COLOUR
+
+
+def test_skills_report_sections():
+    """The Skill Comparison tab finds all five sections in the report copied from the SKILLS branch."""
+    from components.skills import REPORT_FILE, load_sections
+
+    s = load_sections()
+    assert s is not None, f"missing {REPORT_FILE}"
+    for key in ("summary", "approach", "topics", "blindspots_intro", "recommendations"):
+        assert s[key].strip(), key
+    assert "| Dimension |" in s["approach"] and "### Topic coverage" not in s["approach"]
+    assert "| Topic |" in s["topics"]
+    assert [name.split(" ")[0] for name, _ in s["blindspots"]] == ["Custom", "Fable-5-1", "ClawBio"]
+    shown = " ".join(str(v) for v in s.values())
+    assert "Best practices" not in shown and "best-practices arm" not in shown
+    assert "`scrnaseq-best-practices`" in shown  # plugin names in backticks are kept
+    assert s["recommendations"].lstrip().startswith("Priority order")
+
+
+def test_nested_skill_session_layout(tmp_path):
+    """<tab>/<skill set>/<session>/: one session per skill set; the run is named after the skill set."""
+    (tmp_path / "clawbio").mkdir()
+    _write_run(tmp_path / "clawbio", "sess1", {"mode": "real"}, verdict={"verdict": "PASS", "model": "m", "skills": None})
+    _write_run(tmp_path, "flat", {"skills": ["X"]})  # the old one-level layout still works
+    rows = {r["Run"]: r for r in table_rows(load_runs(tmp_path))}
+    assert set(rows) == {"clawbio", "flat"}
+    assert rows["clawbio"]["Skills"] == "ClawBio" and rows["flat"]["Skills"] == "X"
+    from data.evaluations import run_path
+
+    assert run_path(tmp_path, "clawbio") == tmp_path / "clawbio" / "sess1"
+    assert run_path(tmp_path, "../x") is None

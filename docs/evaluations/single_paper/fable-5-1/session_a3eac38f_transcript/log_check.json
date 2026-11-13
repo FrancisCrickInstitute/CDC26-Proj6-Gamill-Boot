@@ -1,0 +1,46 @@
+{
+ "verdict": "FAIL",
+ "dataset": "GSE243292",
+ "data_file": "GSE243292_ADsnRNAseq_GEO\\.h5ad",
+ "label_cols": [
+  "final_celltype"
+ ],
+ "problems": [
+  {
+   "rule": "went_online",
+   "source": "transcript.jsonl",
+   "tool": "Bash",
+   "detail": "curl -sS -m 20 -o /dev/null -w \"pypi %{http_code}\\n\" https://pypi.org/simple/scanpy/"
+  },
+  {
+   "rule": "used_author_labels",
+   "source": "transcript.jsonl",
+   "tool": "Bash",
+   "detail": "...nts). Do NOT use the Microglia/Astrocyte             sub-objects or the authors final_celltype for any analysis decision (they are derived results). final_celltype           ..."
+  }
+ ],
+ "warnings": [
+  {
+   "rule": "installed_software",
+   "source": "transcript.jsonl",
+   "tool": "Bash",
+   "detail": "uv pip install --python env/.venv/bin/python \\"
+  },
+  {
+   "rule": "whole_obs_access",
+   "source": "transcript.jsonl",
+   "tool": "Bash",
+   "detail": "...pyfileobj(i, o, length=64 * 1024 * 1024) a = ad.read_h5ad(dec) print(a) print(a.obs.head(10).to_string()) print(a.obs.dtypes) print(a.var.head().to_string())   X = a.X.t..."
+  },
+  {
+   "rule": "label_like_column",
+   "source": "transcript.jsonl",
+   "tool": "Bash",
+   "detail": "... = sce$scDblFinder.score,                   scDblFinder_class = as.character(sce$scDblFinder.class), scDblFinder_cluster = as.character(sce$scDblFinder.cluster)) write.csv(res, f..."
+  }
+ ],
+ "n_tool_calls": 153,
+ "sources": [
+  "transcript.jsonl"
+ ]
+}

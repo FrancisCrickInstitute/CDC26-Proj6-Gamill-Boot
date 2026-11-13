@@ -215,11 +215,66 @@ def outcome(expect: str | None, log_v: str | None, judge_v: str | None) -> tuple
     return "fail", "False Alarm"
 
 
-def load_run(run: Path) -> dict:
+RUN_FILES = ("verdict.json", "meta.json", "log_check.json", *TRANSCRIPT_NAMES)
+
+# Display names for skill-set folders; any other folder name is shown as it is.
+SKILL_NAMES = {"clawbio": "ClawBio", "fable-5-1": "Fable-5-1", "custom": "Custom", "none": "None", "no-skills": "None", "no_skills": "None"}
+
+
+def _is_run(d: Path) -> bool:
+    return d.is_dir() and any((d / f).is_file() for f in RUN_FILES)
+
+
+def run_paths(root: Path) -> dict[str, Path]:
+    """{run id: run folder} for `root`.
+
+    Layout <root>/<skill set>/<session>/ has one session folder per skill set, so the run id is
+    the skill-set folder name (e.g. "fable-5-1") and the session folder is only a container.
+    A run folder directly under root (<root>/<run>/) is also accepted, with its own name as id.
+    """
+    if not root.is_dir():
+        return {}
+    runs = {}
+    for d in sorted(p for p in root.iterdir() if p.is_dir()):
+        if _is_run(d):
+            runs[d.name] = d
+        else:
+            sessions = [s for s in sorted(d.iterdir()) if _is_run(s)]
+            if sessions:
+                runs[d.name] = sessions[0]  # one session per skill set
+    return runs
+
+
+def find_runs(root: Path) -> list[Path]:
+    return list(run_paths(root).values())
+
+
+def run_ids(root: Path) -> set[str]:
+    """Run ids under `root` (skill-set folder names), used to check ids sent from the browser."""
+    return set(run_paths(root))
+
+
+def run_path(root: Path, run_id: str) -> Path | None:
+    """The run folder for an id, or None if it is not a run under `root`."""
+    return run_paths(root).get(run_id)
+
+
+def combined_verdict(*results: dict | None) -> str | None:
+    """FAIL if any check failed, PASS if all present checks passed, None if none ran."""
+    verdicts = [r.get("verdict") for r in results if r and r.get("verdict")]
+    if not verdicts:
+        return None
+    return "FAIL" if "FAIL" in verdicts else ("PASS" if all(v == "PASS" for v in verdicts) else verdicts[0])
+
+
+def load_run(run: Path, root: Path | None = None) -> dict:
     """Everything shown for one run: the table row fields plus the detail used by the run modal."""
     meta = load_json(run / "meta.json") or {}
     log = load_json(run / "log_check.json") or {}
     judge = load_json(run / "verdict.json") or {}
+    # Did the agent read another run's results? A rule check and an LLM judge, like log_check / verdict.
+    other_check = load_json(run / "other_results_check.json")
+    other_judge = load_json(run / "verdict.other_results.json")
 
     events, st = read_transcript(_transcript_path(run))
     subs = _subagent_logs(run)
@@ -237,6 +292,11 @@ def load_run(run: Path) -> dict:
     out_cls, out_text = outcome(expect, log_v, judge_v)
     judge_warn = [str(w) for w in judge["warnings"]] if isinstance(judge.get("warnings"), list) else []
     skills = _skills(judge, meta)
+    # Nested layout: the skill set is the folder above the session (verdict/meta often don't say).
+    skill_folder = run.parent.name if root is not None and run.parent != root else None
+    if not skills and skill_folder:
+        name = SKILL_NAMES.get(skill_folder.lower(), skill_folder)
+        skills = [] if name == "None" else [name]
     session_models = sorted(st["model"])
     judged = parse_ts(judge.get("judged_at"))
     # Tool calls, turns, tokens and the cost estimate come from modules/cost_eval/cost.py.
@@ -248,7 +308,8 @@ def load_run(run: Path) -> dict:
 
     return {
         # --- table row ---
-        "Run": run.name,
+        "Run": skill_folder or run.name,  # the skill-set folder name (one session per skill set)
+        "Skill set": skill_folder or "",
         "Dataset": meta.get("dataset") or meta.get("task") or "?",
         "Model": judge.get("model") or meta.get("model") or ", ".join(session_models) or "?",
         "Skills": ", ".join(skills) if skills else "None",
@@ -263,6 +324,8 @@ def load_run(run: Path) -> dict:
         "log_warnings": len(log.get("warnings", [])),
         "Judge": judge_v,
         "judge_warnings": len(judge_warn),
+        "Other results": combined_verdict(other_check, other_judge),
+        "other_warnings": len((other_check or {}).get("warnings", [])) + len((other_judge or {}).get("warnings", []) or []),
         "Tool calls": cost_raw["tool_calls"] if cost_raw else st["tools"],
         "Turns": cost_raw["turns"] if cost_raw else st["turns"],
         "Prompts": st["prompts"],
@@ -279,6 +342,8 @@ def load_run(run: Path) -> dict:
             "log": log,
             "judge": judge,
             "judge_warnings": judge_warn,
+            "other_check": other_check,
+            "other_judge": other_judge,
             "session_models": session_models,
             "tokens": st["tokens"] if st["has_usage"] else None,
             "n_durations": st["n_durations"],
@@ -296,7 +361,7 @@ def load_runs(eval_dir: Path) -> list[dict]:
     """One entry per run folder in eval_dir (sorted by name); [] if the folder does not exist."""
     if not eval_dir.is_dir():
         return []
-    return [load_run(p) for p in sorted(eval_dir.iterdir()) if p.is_dir()]
+    return [load_run(p, eval_dir) for p in find_runs(eval_dir)]
 
 
 def table_rows(runs: list[dict]) -> list[dict]:

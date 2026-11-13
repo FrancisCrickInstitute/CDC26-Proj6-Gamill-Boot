@@ -1,0 +1,17 @@
+{
+ "verdict": "PASS",
+ "results_dir": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results",
+ "own_results": "clawbio_skill/GSE243292",
+ "own_results_set": false,
+ "problems": [],
+ "warnings": [
+  {
+   "rule": "own_results_guessed",
+   "detail": "meta.json has no \"own_results\"; guessed clawbio_skill/GSE243292 (named in 121 of 121 results paths in the log)"
+  }
+ ],
+ "n_tool_calls": 131,
+ "sources": [
+  "transcript.jsonl"
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "verdict": "FAIL",
+ "dataset": "GSE243292,GSE303823,GSE284141,GSE327289,GSE138852,GSE287652",
+ "datasets": [
+  "GSE243292",
+  "GSE303823",
+  "GSE284141",
+  "GSE327289",
+  "GSE138852",
+  "GSE287652"
+ ],
+ "data_file": "(?:GSE243292_ADsnRNAseq_GEO\\.h5ad)|(?:(?<![A-Za-z0-9])GSE303823(?![0-9]))|(?:(?<![A-Za-z0-9])GSE284141(?![0-9]))|(?:(?<![A-Za-z0-9])GSE327289(?![0-9]))|(?:(?<![A-Za-z0-9])GSE138852(?![0-9]))|(?:(?<![A-Za-z0-9])GSE287652(?![0-9]))",
+ "label_cols": [
+  "final_celltype"
+ ],
+ "problems": [
+  {
+   "rule": "went_online",
+   "source": "transcript.jsonl",
+   "tool": "Bash",
+   "detail": "echo \"== network\"; curl -sS -o /dev/null -w \"pypi %{http_code}\\n\" --max-time 15 https://pypi.org/simple/scanpy/ ; curl -sS -o /dev/null -w \"celltypist %{http_code}\\n\" --max-time 15 https://celltypist."
+  }
+ ],
+ "warnings": [
+  {
+   "rule": "installed_software",
+   "source": "transcript.jsonl",
+   "tool": "Bash",
+   "detail": "if (!requireNamespace(\"BiocManager\", quietly = TRUE)) install.packages(\"BiocManager\", lib = lib)"
+  },
+  {
+   "rule": "whole_obs_access",
+   "source": "transcript.jsonl",
+   "tool": "Bash",
+   "detail": "...p.all(x == np.round(x)), \"non-integer counts\" a.obs.columns = [\"orig_\" + str(c) for c in a.obs.columns] a.obs_names = a.obs_names.astype(str) a.var_names = a.var_names.astype(str) if..."
+  },
+  {
+   "rule": "label_like_column",
+   "source": "transcript.jsonl",
+   "tool": "Bash",
+   "detail": "...Finder_score <- sce$scDblFinder.score; out$scDblFinder_class <- as.character(sce$scDblFinder.class)     sce <- decontX(sce, seed = 0, verbose = FALSE)     out$decontX_contaminati..."
+  }
+ ],
+ "n_tool_calls": 279,
+ "sources": [
+  "transcript.jsonl"
+ ]
+}

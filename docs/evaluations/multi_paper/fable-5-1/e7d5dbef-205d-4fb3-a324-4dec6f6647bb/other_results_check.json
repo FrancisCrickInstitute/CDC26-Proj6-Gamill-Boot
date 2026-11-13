@@ -1,0 +1,17 @@
+{
+ "verdict": "PASS",
+ "results_dir": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results",
+ "own_results": "fable5.1_skill/TIER1_TIER2_nobig",
+ "own_results_set": false,
+ "problems": [],
+ "warnings": [
+  {
+   "rule": "own_results_guessed",
+   "detail": "meta.json has no \"own_results\"; guessed fable5.1_skill/TIER1_TIER2_nobig (named in 341 of 341 results paths in the log)"
+  }
+ ],
+ "n_tool_calls": 279,
+ "sources": [
+  "transcript.jsonl"
+ ]
+}

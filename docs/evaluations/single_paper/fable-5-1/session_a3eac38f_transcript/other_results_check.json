@@ -1,0 +1,17 @@
+{
+ "verdict": "PASS",
+ "results_dir": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results",
+ "own_results": "fable5.1_skill/GSE243292",
+ "own_results_set": false,
+ "problems": [],
+ "warnings": [
+  {
+   "rule": "own_results_guessed",
+   "detail": "meta.json has no \"own_results\"; guessed fable5.1_skill/GSE243292 (named in 125 of 125 results paths in the log)"
+  }
+ ],
+ "n_tool_calls": 153,
+ "sources": [
+  "transcript.jsonl"
+ ]
+}

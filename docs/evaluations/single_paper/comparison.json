@@ -1,5 +1,6 @@
 {
-  "runs": ["claude-1", "claude-2"],
+  "runs": ["fable-5-1", "clawbio"],
+  "labels": ["No Skills", "ClawBio"],
   "note": "The {b} run was asked to stop after cell-type annotation, so it has no differential expression by design.",
   "rows": [
     {

@@ -835,3 +835,22 @@ a { color: var(--crick-blue); }
 
 /* UMAP results modal controls. */
 .umap-label { font-size: 0.8rem; font-weight: 600; color: #52514e; margin-bottom: 0.2rem; }
+
+/* ---------- Skill Comparison tab ---------- */
+
+.skills-page { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+.skills-card { margin: 0; }
+.skills-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 0.6rem; }
+.skills-md { font-size: 0.9rem; }
+.skills-md p:last-child { margin-bottom: 0; }
+/* Wide tables scroll inside the card, never the page. */
+.skills-md table { display: block; max-width: 100%; overflow-x: auto; font-size: 0.82rem; }
+.skills-md th { white-space: nowrap; }
+.skills-md td { vertical-align: top; }
+.skills-md code { white-space: normal; }
+.skills-accordion { margin-top: 0.75rem; }
+.skills-accordion .accordion-button { font-weight: 600; }
+.skills-accordion .accordion-button:not(.collapsed) { background: var(--crick-purple-20); color: inherit; box-shadow: none; }
+
+/* Results modal: keep room for the spinner while the UMAP controls load. */
+.results-body { min-height: 60vh; }

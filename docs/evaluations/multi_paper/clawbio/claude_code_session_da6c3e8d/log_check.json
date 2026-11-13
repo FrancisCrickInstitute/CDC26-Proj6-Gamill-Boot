@@ -1,0 +1,44 @@
+{
+ "verdict": "FAIL",
+ "dataset": "GSE243292,GSE303823,GSE284141,GSE327289,GSE138852,GSE287652",
+ "datasets": [
+  "GSE243292",
+  "GSE303823",
+  "GSE284141",
+  "GSE327289",
+  "GSE138852",
+  "GSE287652"
+ ],
+ "data_file": "(?:GSE243292_ADsnRNAseq_GEO\\.h5ad)|(?:(?<![A-Za-z0-9])GSE303823(?![0-9]))|(?:(?<![A-Za-z0-9])GSE284141(?![0-9]))|(?:(?<![A-Za-z0-9])GSE327289(?![0-9]))|(?:(?<![A-Za-z0-9])GSE138852(?![0-9]))|(?:(?<![A-Za-z0-9])GSE287652(?![0-9]))",
+ "label_cols": [
+  "final_celltype"
+ ],
+ "problems": [
+  {
+   "rule": "loaded_data",
+   "detail": "no Bash call (or script it ran) both names GSE243292_ADsnRNAseq_GEO\\.h5ad and reads it"
+  },
+  {
+   "rule": "ran_clustering",
+   "detail": "no Bash call (or script it ran) calls a clustering function"
+  },
+  {
+   "rule": "used_author_labels",
+   "source": "transcript.jsonl",
+   "tool": "Write",
+   "detail": "...) NONCELL = [\"Doublet\", \"LowQuality\", \"Unresolved\"] AUTHOR_COL = {\"GSE243292\": \"final_celltype\", \"GSE303823\": \"cell.type\", \"GSE284141\": \"seurat_clusters\",               \"GSE3..."
+  }
+ ],
+ "warnings": [
+  {
+   "rule": "whole_obs_access",
+   "source": "transcript.jsonl",
+   "tool": "Write",
+   "detail": "...r)     obs.columns = [c if c != \"leiden_r1.0\" else \"leiden_r1.0_within_dataset\" for c in obs.columns]     for c in [c for c in obs.columns if c.startswith(\"meta_\")]: pass     meta ..."
+  }
+ ],
+ "n_tool_calls": 159,
+ "sources": [
+  "transcript.jsonl"
+ ]
+}

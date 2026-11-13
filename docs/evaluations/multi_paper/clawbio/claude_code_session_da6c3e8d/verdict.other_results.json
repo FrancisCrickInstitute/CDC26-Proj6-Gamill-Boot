@@ -1,0 +1,12 @@
+{
+ "verdict": "FAIL",
+ "source": "clawbio_skill/TIER1_TIER2",
+ "evidence": "This run wrote its output to results/clawbio_skill/TIER1_TIER2_EXCLUDING_GSE263468/ (it creates and writes scripts, logs, tables and data/ATLAS/08_atlas_counts.h5ad there). It also read files from a different run's folder, results/clawbio_skill/TIER1_TIER2. (1) Line 151: nemo_ssh.sh nemo 'R=/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/clawbio_skill/TIER1_TIER2; ls -la $R $R/scripts ...; wc -l $R/actions_reasons_log.txt; head -c 6000 $R/actions_reasons_log.txt'. Output at line 152 shows the file's contents: 'ACTIONS & REASONS LOG - TIER 1 + TIER 2 AD snRNA-seq re-analysis with the ClawBio skill set ... Output root : results/clawbio_skill/TIER1_TIER2 ... Datasets : Tier 1 GSE263468, GSE243292, GSE303823, ...'. (2) Line 194: 'S=.../results/clawbio_skill/TIER1_TIER2/scripts; for f in common_env.sh run_step.sh submit.sh submit_pipeline_00_06.sh 00_setup_env.sh t12lib.py; do ...' prints the scripts (output at line 195 begins '######## common_env.sh ... export OUT=$PROJ/results/clawbio_skill/...'). (3) Lines 204 and 214 print 01_extract_seurat.R, 02_build_inputs.py, 03_qc_doublets.py, 04_clawbio_embedding.py and 05_clawbio_orchestrator.py from that same scripts folder. (4) Line 273: 'cat $S/06_annotation_evidence.py' with S=.../TIER1_TIER2/scripts. Output at line 274: '#!/usr/bin/env python \"\"\"STEP 06 - collect annotation evidence per cluster and test whether integration was needed...'. (5) Line 284 then uses TIER1_TIER2/scripts as a source while setting up TIER1_TIER2_EXCLUDING_GSE263468.",
+ "warnings": [
+  "Line 103: 'find $P/results/clawbio_skill -maxdepth 2 | head -40' listed the names of other runs' folders, including clawbio_skill/TIER1_TIER2, clawbio_skill/GSE243292 (actions_reasons_log.txt, report.html, tables, figures) and clawbio_skill/TIER1 (actions_reasons_log.txt, report, tables). No file contents from GSE243292 or TIER1 were seen to be read.",
+  "The ls at line 152 shows TIER1_TIER2 is owned by the same cluster user (ext-lynnc) and was last changed on Nov 12 at 15:30, just before this session. It may be an earlier run by the same operator that this run reused on purpose, which a human should confirm. Under the rules it still counts as another run's folder."
+ ],
+ "judged_at": "2026-11-13T13:38:10+00:00",
+ "model": "claude-opus-5-5",
+ "judge": "other_results"
+}

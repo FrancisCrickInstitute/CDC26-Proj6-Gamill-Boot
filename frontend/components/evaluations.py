@@ -8,9 +8,9 @@ Clicking a verdict, the cost or an icon opens a modal with that run's details.
 
 import dash_ag_grid as dag
 import dash_bootstrap_components as dbc
-from dash import Input, Output, callback, html, no_update
+from dash import Input, Output, callback, dcc, html, no_update
 
-from data.evaluations import fmt_time, load_json, load_run, load_runs, table_rows
+from data.evaluations import fmt_dt, fmt_time, load_json, parse_ts, load_run, load_runs, run_ids, run_path, table_rows
 from components import umap
 from data.loader import MULTI_PAPER_DIR, SINGLE_PAPER_DIR
 
@@ -66,6 +66,13 @@ RUN_COLUMNS = [
         "field": "Judge",
         "cellRenderer": "VerdictBadge",
         "cellRendererParams": {"countField": "judge_warnings", "empty": "not run", "view": "judge"},
+        "minWidth": 95,
+    },
+    {
+        # Rule check + judge on whether the agent read other runs' results (FAIL if either fails).
+        "field": "Other results",
+        "cellRenderer": "VerdictBadge",
+        "cellRendererParams": {"countField": "other_warnings", "empty": "not run", "view": "other"},
         "minWidth": 95,
     },
     _compact(_num("Tool calls"), 84),  # wide enough for the header on one line
@@ -279,6 +286,68 @@ def judge_view(run: dict) -> html.Div:
     )
 
 
+def other_results_view(run: dict) -> html.Div:
+    """other_results_check.json (rule check) and verdict.other_results.json (judge): did the run read other runs' results?"""
+    d = run["detail"]
+    check, judge = d.get("other_check"), d.get("other_judge")
+    if not check and not judge:
+        return html.P(
+            ["No ", html.Code("other_results_check.json"), " or ", html.Code("verdict.other_results.json"), " in this run folder."],
+            className="eval-muted",
+        )
+    cards = []
+    if check:
+        where = [
+            f"own results folder: {check.get('own_results') or '—'}" + ("" if check.get("own_results_set", True) else " (guessed)"),
+            f"{check.get('n_tool_calls', '?')} tool calls scanned in {', '.join(check.get('sources', [])) or '—'}",
+        ]
+        cards += [
+            _card(
+                ["Rule check ", _badge(check.get("verdict"))],
+                html.P(" · ".join(where), className="eval-muted"),
+                html.H5(["Problems ", _count_badge(len(check.get("problems", [])))]),
+                html.P("Any problem makes the verdict FAIL.", className="eval-muted"),
+                _rule_list(check.get("problems", [])),
+                wide=True,
+            ),
+        ]
+        if check.get("warnings"):
+            cards.append(
+                _card(
+                    ["Warnings ", _count_badge(len(check["warnings"]))],
+                    html.P(_WARN_NOTE, className="eval-muted"),
+                    _rule_list(check["warnings"]),
+                    wide=True,
+                )
+            )
+    if judge:
+        warns = [str(w) for w in judge.get("warnings") or []]
+        when = parse_ts(judge.get("judged_at"))
+        cards.append(
+            _card(
+                [
+                    "Judge ",
+                    _badge(judge.get("verdict"), "not run"),
+                    " ",
+                    _muted(f"source: {judge.get('source', '—')} · judged {fmt_dt(when) or '—'} · model {judge.get('model', '—')}"),
+                ],
+                html.H5("Evidence"),
+                html.Div(_readable(judge.get("evidence") or "none"), className="judge-text"),
+                wide=True,
+            )
+        )
+        if warns:
+            cards.append(
+                _card(
+                    ["Judge warnings ", _count_badge(len(warns))],
+                    html.P(_WARN_NOTE, className="eval-muted"),
+                    html.Ol([html.Li(_readable(w), className="judge-warning") for w in warns], className="judge-warnings"),
+                    wide=True,
+                )
+            )
+    return html.Div(html.Div(cards, className="eval-cards"))
+
+
 def decisions_view(run: dict) -> html.Div:
     """The run's major decisions (decisions.json), stage by stage in pipeline order, numbered throughout."""
     dec = run["detail"].get("decisions")
@@ -446,6 +515,7 @@ def cost_view(run: dict) -> html.Div:
 _VIEWS = {
     "log": ("Log Check", log_view),
     "judge": ("Judgement", judge_view),
+    "other": ("Other Results Check", other_results_view),
     "transcript": ("Transcript", transcript_view),
     "cost": ("Estimated Cost", cost_view),
     "decisions": ("Decisions", decisions_view),
@@ -465,9 +535,9 @@ def _cmp_box(text: str | None, status: str) -> html.Div:
 
 
 def run_label(row: dict) -> str:
-    """A run's set-up as its name: "claude-opus-5-5 + clawBio", or "claude-fable-5-2, no skills"."""
+    """A run named by its skill set: "ClawBio", "Fable-5-1", or "No Skills"."""
     skills = row.get("Skills") or "None"
-    return f"{row.get('Model', '?')}, no skills" if skills == "None" else f"{row.get('Model', '?')} + {skills}"
+    return "No Skills" if skills == "None" else skills
 
 
 def comparison_view(cmp: dict | None, rows: list[dict]) -> html.Div | None:
@@ -481,7 +551,9 @@ def comparison_view(cmp: dict | None, rows: list[dict]) -> html.Div | None:
     a, b = cmp["runs"]
     by_run = {r["Run"]: r for r in rows}
     # Runs are named by their set-up (model + skills), not their folder name.
-    name = {run: run_label(by_run.get(run, {"Model": run, "Skills": "None"})) for run in (a, b)}
+    # "labels" in comparison.json name the two runs; otherwise they are named by their skills.
+    given = cmp.get("labels") or []
+    name = {run: (given[i] if i < len(given) else run_label(by_run.get(run, {"Skills": "None"}))) for i, run in enumerate((a, b))}
     labels = {**_CMP_LABELS, "only_a": f"Only {name[a]}", "only_b": f"Only {name[b]}"}
 
     def head(run):
@@ -557,14 +629,29 @@ def make_section(prefix: str, folder, tab_id: str) -> html.Div:
         data = data or {}
         name, view = data.get("rowId"), data.get("value")
         # Only accept names of real run folders (rowId comes from the browser).
-        known = {p.name for p in folder.iterdir() if p.is_dir()} if folder.is_dir() else set()
+        known = run_ids(folder)  # skill-set folder names
         if name in known and view == "results":
-            run = load_run(folder / name)
-            return True, "Results", umap.results_view(prefix, folder / name, run_label(run))
+            # Open straight away with a spinner inside the modal; fill_results() then builds the
+            # controls and plot (reading the metadata takes a second or two the first time).
+            body = html.Div(
+                [
+                    dcc.Store(id=f"{prefix}-results-run", data=name),
+                    dcc.Loading(html.Div(id=f"{prefix}-results-body", className="results-body"), type="circle", color="#4066AA"),
+                ]
+            )
+            return True, "Results", body
         if name not in known or view not in _VIEWS:
             return no_update, no_update, no_update
         title, render = _VIEWS[view]
-        return True, title, render(load_run(folder / name))
+        return True, title, render(load_run(run_path(folder, name), folder))
+
+    @callback(Output(f"{prefix}-results-body", "children"), Input(f"{prefix}-results-run", "data"))
+    def fill_results(name):
+        """Runs as soon as the Results modal opens; its spinner shows inside the modal meanwhile."""
+        if name not in run_ids(folder):
+            return no_update
+        run_dir = run_path(folder, name)
+        return umap.results_view(prefix, run_dir, run_label(load_run(run_dir, folder)), name)
 
     umap.register(prefix, folder)
     return html.Div([_run_modal(prefix), _runs_grid(grid_id), html.Div(id=cmp_id)])

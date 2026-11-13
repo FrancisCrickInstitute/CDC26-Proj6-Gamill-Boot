@@ -3,7 +3,7 @@ import dash_ag_grid as dag
 import dash_bootstrap_components as dbc
 from dash import Input, Output, callback, dcc, html, no_update
 
-from components import evaluations, explore
+from components import evaluations, explore, skills
 from data.loader import JUDGE_PROMPT_FILE, background_path, load_studies
 
 dash.register_page(__name__, path="/", title="ADscape – Studies")
@@ -168,7 +168,7 @@ layout = html.Div(
                     label="Multi Paper Analysis",
                     tab_id="multi-paper",
                 ),
-                dbc.Tab(_placeholder("Skill comparison coming soon."), label="Skill Comparison", tab_id="skill-comparison"),
+                dbc.Tab(skills.layout, label="Skill Comparison", tab_id="skill-comparison"),  # from docs/skills_comparison/
             ],
             id="studies-tabs",
             active_tab="overview",
