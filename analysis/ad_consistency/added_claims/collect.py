@@ -24,7 +24,8 @@ frames=[pd.read_csv(out/p/m/'claim_effects.csv') for p in ['farrell2025','rodrig
 z=pd.concat(frames,ignore_index=True);assert len(z)==32 and not z.duplicated(['claim_id','layer']).any()
 z.to_csv(out/'claim_effects.csv',index=False)
 for path in ['added_claims_integrated_v2/cell_coverage.csv','added_claims_integrated_v2/COMPLETE.json','new_claim_inputs/sources.json','added_claims_sources_v1/SOURCES.json']:
- (out/Path(path).name).write_text(remote.ssh('cat '+run+'/'+path)+'\n')
+ name={'new_claim_inputs/sources.json':'original_sources.json','added_claims_sources_v1/SOURCES.json':'subtype_sources.json'}.get(path,Path(path).name)
+ (out/name).write_text(remote.ssh('cat '+run+'/'+path)+'\n')
 snap=out/'code_snapshots';snap.mkdir(exist_ok=True)
 for version in ['v1','v2']:
  subprocess.run(['scp','-r',remote.HOST+':'+run+'/added_claims_code_'+version,str(snap)+'/'],check=True)
