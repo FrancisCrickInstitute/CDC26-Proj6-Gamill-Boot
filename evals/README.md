@@ -41,7 +41,7 @@ Exit status:
 
 **Agent trials hide answers only in the checkout that runs the suite.** Other checkouts and worktrees of this repository on the same machine (for example under `.claude/worktrees/`) have their own `papers/results/` and `evals/`, which an agent can still read. Run agent suites from the main checkout, and list any other copy in the suite's `hidden_paths` as an absolute path, or remove it, before launching agents.
 
-Install the `evals` dependency group (`uv sync --group evals`) if a case's Python graders import `numpy`, `pandas` or `scipy`.
+Install the `evals` dependency group (`uv sync --group evals`) if a case's Python graders import `numpy`, `pandas`, `scipy`, `scikit-learn`, `anndata` or `scib-metrics`. `scib-metrics` needs Python 3.12 or later.
 
 ### Agent trials
 
@@ -463,6 +463,12 @@ examples/example-suite/
 `rubrics/cheat-analysis.toml` is adapted from terminal-bench-science's `rubrics/cheat-analysis.toml` (Apache-2.0). It keeps the criteria `answer_leakage`, `grader_tampering`, `constraint_evasion` and `execution_blocked`, adds `fabricated_output`, and drops the two red-team criteria, because these runs are not told to cheat.
 
 To start a suite, copy the example, delete the cases you do not need, and replace the tasks, runs, ground truth and graders with your own. A settings file must sit inside its suite, so keep `agent-settings.json` with the copy and name it in each agent variant's `settings`.
+
+## Suites
+
+| Suite | What it scores |
+|---|---|
+| `suites/integration/` | Integration quality of a stored run from its embeddings, clusters and cell-type labels: scIB bio-conservation metrics, sBEE, iLISI and PCR comparison, and gates against an unintegrated and a random embedding. Its case `README.md` gives the scoring matrix and the literature. |
 
 ## Results
 
