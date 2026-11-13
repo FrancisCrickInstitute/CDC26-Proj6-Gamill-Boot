@@ -11,3 +11,7 @@ Among the 11 plotted claims, nominal support is 1 meta / 7 joint on the EOAD pag
 `method_comparison.csv` contains all 44 plotted estimates, their studies, effects, intervals, nominal P and FDR. `method_comparison_provenance.json` hashes the inputs. The clinical AD/control tables and `joint_summary.csv` retain their earlier meaning. The old six-claim figure is preserved in Git history. The first page is exported as `ad_meta_vs_joint.png/svg`; the second as `ad_meta_vs_joint_DSAD.png/svg`.
 
 Rebuild with `python analysis/ad_consistency/combined/report.py`.
+
+## Slide version
+
+`ad_meta_vs_joint_slides.pdf` has two 16:9 pages, one per scenario. Each page uses one aligned forest plot, larger labels and paired diamond/circle markers. All 11 claims and complete confidence intervals remain visible. Dense numerical annotations are reserved for the detailed report above. PNG and editable SVG exports are `ad_meta_vs_joint_slide_EOAD` and `ad_meta_vs_joint_slide_DSAD`. Rebuild with `python analysis/ad_consistency/combined/slide_comparison.py`. The input is the same verified `method_comparison.csv`; no statistical estimates change.
