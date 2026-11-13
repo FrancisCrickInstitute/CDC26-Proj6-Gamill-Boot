@@ -165,6 +165,10 @@ class CountExtraction(unittest.TestCase):
             self.assertEqual(pooled.shape, (6, 2))
             self.assertEqual(pooled_meta.donor_id.nunique(), 6)
             self.assertEqual(pooled_meta.loc['c1','donor_id'], studies[1]+':d1')
+            schema.write_text(json.dumps({'columns':{'study':'study','donor_id':'donor_id'},'gene_col':'__index__'}))
+            by_index, _, symbols = validate.extract(lock, studies[1])
+            self.assertEqual(list(symbols), ['id1','id2','id3'])
+            self.assertEqual(by_index.shape, (6,3))
 
 
 if __name__ == '__main__':

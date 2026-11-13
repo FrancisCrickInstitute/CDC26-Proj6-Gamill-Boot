@@ -20,7 +20,7 @@ def main():
  with h5py.File(source) as h:
   obs=read_frame(h['obs']);var=read_frame(h['var'])
   if set(obs[schema['columns']['study']].unique())!=expected:raise ValueError('Object does not contain the allowed studies for this mode')
-  if schema['gene_col'] not in var:raise ValueError('Explicit gene-symbol column is missing')
+  if schema['gene_col']!='__index__' and schema['gene_col'] not in var:raise ValueError('Explicit gene-symbol column is missing')
   if not set(schema['columns'].values())<=set(obs):raise ValueError('Schema references missing metadata columns')
   labels=pd.read_csv(a.labels,dtype=str)
   if 'cell_id' not in labels or labels.cell_id.duplicated().any():raise ValueError('Labels require unique exact cell IDs')

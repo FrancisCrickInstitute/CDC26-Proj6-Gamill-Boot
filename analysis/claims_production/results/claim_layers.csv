@@ -1,0 +1,178 @@
+claim_id,paper,gene,cell_type,layer,status,logFC,padj,pval,reason,verification
+nguyen2020_C01,nguyen2020,CD163,ARM,original,reproduced,5.060073375701904,2.7512161236920823e-07,4.749324997742189e-10,,nguyen2020_original_nguyen.json
+nguyen2020_C01,nguyen2020,CD163,ARM,retained,reproduced,4.998194694519043,6.174054580364665e-07,1.2458083970955697e-09,,nguyen2020_retained.json
+nguyen2020_C01,nguyen2020,CD163,ARM,pooled,not_run,,,,No verified production result for this layer,
+nguyen2020_C02,nguyen2020,ARHGAP15,Motile,original,reproduced,1.3367984294891357,4.958050564766408e-06,5.196477164058503e-09,,nguyen2020_original_nguyen.json
+nguyen2020_C02,nguyen2020,ARHGAP15,Motile,retained,reproduced,1.2859441041946411,1.611040883908992e-05,2.241916064443351e-08,,nguyen2020_retained.json
+nguyen2020_C02,nguyen2020,ARHGAP15,Motile,pooled,not_run,,,,No verified production result for this layer,
+nguyen2020_C03,nguyen2020,ARHGAP24,Motile,original,reproduced,0.8861110210418701,0.0009214236803104439,1.7042361534718445e-06,,nguyen2020_original_nguyen.json
+nguyen2020_C03,nguyen2020,ARHGAP24,Motile,retained,reproduced,0.8410806655883789,0.0023185298917651645,5.162326505460984e-06,,nguyen2020_retained.json
+nguyen2020_C03,nguyen2020,ARHGAP24,Motile,pooled,not_run,,,,No verified production result for this layer,
+nguyen2020_C04,nguyen2020,BMP2K,Motile,original,reproduced,1.0743067264556885,0.004467534793907933,1.0191047310394176e-05,,nguyen2020_original_nguyen.json
+nguyen2020_C04,nguyen2020,BMP2K,Motile,retained,reproduced,1.0337576866149902,0.0081607580656734,2.3280759858934692e-05,,nguyen2020_retained.json
+nguyen2020_C04,nguyen2020,BMP2K,Motile,pooled,not_run,,,,No verified production result for this layer,
+nguyen2020_C05,nguyen2020,CSGALNACT1,Motile,original,reproduced,1.6662096977233887,2.114664914706835e-05,2.737852232357801e-08,,nguyen2020_original_nguyen.json
+nguyen2020_C05,nguyen2020,CSGALNACT1,Motile,retained,reproduced,1.6347535848617554,3.695994133859447e-05,5.657658707549947e-08,,nguyen2020_retained.json
+nguyen2020_C05,nguyen2020,CSGALNACT1,Motile,pooled,not_run,,,,No verified production result for this layer,
+nguyen2020_C06,nguyen2020,FGD4,Motile,original,reproduced,1.0657540559768677,0.03455832322614512,0.00011505237078987894,,nguyen2020_original_nguyen.json
+nguyen2020_C06,nguyen2020,FGD4,Motile,retained,reproduced,1.0408711433410645,0.04240667364001412,0.00017703871544676083,,nguyen2020_retained.json
+nguyen2020_C06,nguyen2020,FGD4,Motile,pooled,not_run,,,,No verified production result for this layer,
+nguyen2020_C07,nguyen2020,FOXP1,Motile,original,reproduced,1.2137967348098755,0.014138963573230863,3.92264710724654e-05,,nguyen2020_original_nguyen.json
+nguyen2020_C07,nguyen2020,FOXP1,Motile,retained,reproduced,1.2167421579360962,0.013504213300137614,4.416212253732729e-05,,nguyen2020_retained.json
+nguyen2020_C07,nguyen2020,FOXP1,Motile,pooled,not_run,,,,No verified production result for this layer,
+nguyen2020_C08,nguyen2020,N4BP2L2,Motile,original,reproduced,1.0298056602478027,0.03549178956534652,0.0001203482383535178,,nguyen2020_original_nguyen.json
+nguyen2020_C08,nguyen2020,N4BP2L2,Motile,retained,reproduced,1.044702172279358,0.02878179969829978,0.00011197688523501745,,nguyen2020_retained.json
+nguyen2020_C08,nguyen2020,N4BP2L2,Motile,pooled,not_run,,,,No verified production result for this layer,
+nguyen2020_C09,nguyen2020,USP39,Motile,original,reproduced,1.3122998476028442,0.017115584842471197,4.9595097878923935e-05,,nguyen2020_original_nguyen.json
+nguyen2020_C09,nguyen2020,USP39,Motile,retained,reproduced,1.3310750722885132,0.013368506156762987,4.278814940238641e-05,,nguyen2020_retained.json
+nguyen2020_C09,nguyen2020,USP39,Motile,pooled,not_run,,,,No verified production result for this layer,
+nguyen2020_C10,nguyen2020,FTL,Dystrophic,original,reproduced,3.9230260848999023,3.6062258217817487e-50,2.2233204819862815e-54,,nguyen2020_original_nguyen.json
+nguyen2020_C10,nguyen2020,FTL,Dystrophic,retained,reproduced,3.889103412628174,3.291051979395825e-48,2.289905357219472e-52,,nguyen2020_retained.json
+nguyen2020_C10,nguyen2020,FTL,Dystrophic,pooled,not_run,,,,No verified production result for this layer,
+nguyen2020_C11,nguyen2020,FTH1,Dystrophic,original,reproduced,2.991989850997925,1.5748201747469189e-27,3.883650245985003e-31,,nguyen2020_original_nguyen.json
+nguyen2020_C11,nguyen2020,FTH1,Dystrophic,retained,reproduced,2.975013256072998,1.7437528564685613e-26,4.85319470211122e-30,,nguyen2020_retained.json
+nguyen2020_C11,nguyen2020,FTH1,Dystrophic,pooled,not_run,,,,No verified production result for this layer,
+chia2025_C01,chia2025,MSR1,Microglia,original,reproduced,1.37101357070791,0.972100681382693,0.0240437130768038,Stated pseudobulk criterion: nominal P<.05; input scope is recorded separately.,chia2025_original_chia.json
+chia2025_C01,chia2025,MSR1,Microglia,retained,reproduced,1.15098418497252,0.999725419094678,0.0391908885367924,Stated pseudobulk criterion: nominal P<.05; input scope is recorded separately.,chia2025_retained.json
+chia2025_C01,chia2025,MSR1,Microglia,pooled,not_run,,,,No verified production result for this layer,
+chia2025_C02,chia2025,HSPA1A,Oligodendrocyte,original,direction_only,0.855274074447378,0.999609618240048,0.161344881950054,Stated pseudobulk criterion: nominal P<.05; input scope is recorded separately.,chia2025_original_chia.json
+chia2025_C02,chia2025,HSPA1A,Oligodendrocyte,retained,direction_only,0.852557739259773,0.99977719663596,0.161959480643952,Stated pseudobulk criterion: nominal P<.05; input scope is recorded separately.,chia2025_retained.json
+chia2025_C02,chia2025,HSPA1A,Oligodendrocyte,pooled,not_run,,,,No verified production result for this layer,
+chia2025_C03,chia2025,MSR1,Microglia,original,direction_only,0.877034767250695,0.999932665704468,0.215584876503367,Stated pseudobulk criterion: nominal P<.05; input scope is recorded separately.,chia2025_original_chia.json
+chia2025_C03,chia2025,MSR1,Microglia,retained,reproduced,1.14958776545611,0.609503771099277,0.0165629282703436,Stated pseudobulk criterion: nominal P<.05; input scope is recorded separately.,chia2025_retained.json
+chia2025_C03,chia2025,MSR1,Microglia,pooled,not_run,,,,No verified production result for this layer,
+chia2025_C04,chia2025,HSPA1A,Oligodendrocyte,original,reproduced,2.72169477939123,0.00290909744276469,1.17445822866693e-05,Stated pseudobulk criterion: nominal P<.05; input scope is recorded separately.,chia2025_original_chia.json
+chia2025_C04,chia2025,HSPA1A,Oligodendrocyte,retained,reproduced,2.65515845198718,0.0027332239986958,1.05282176296438e-05,Stated pseudobulk criterion: nominal P<.05; input scope is recorded separately.,chia2025_retained.json
+chia2025_C04,chia2025,HSPA1A,Oligodendrocyte,pooled,not_run,,,,No verified production result for this layer,
+chia2025_C05,chia2025,MSR1,Microglia,original,reproduced,1.49013091821212,0.105711986225841,0.0032887211857588,Stated pseudobulk criterion: nominal P<.05; input scope is recorded separately.,chia2025_original_chia.json
+chia2025_C05,chia2025,MSR1,Microglia,retained,reproduced,1.30416820966487,0.150576858076328,0.00951612753800262,Stated pseudobulk criterion: nominal P<.05; input scope is recorded separately.,chia2025_retained.json
+chia2025_C05,chia2025,MSR1,Microglia,pooled,not_run,,,,No verified production result for this layer,
+chia2025_C06,chia2025,HSPA1A,Oligodendrocyte,original,reproduced,2.05517581470058,0.209917924562879,0.0243895100728568,Stated pseudobulk criterion: nominal P<.05; input scope is recorded separately.,chia2025_original_chia.json
+chia2025_C06,chia2025,HSPA1A,Oligodendrocyte,retained,reproduced,2.04958121014613,0.211286661444939,0.0247639754548637,Stated pseudobulk criterion: nominal P<.05; input scope is recorded separately.,chia2025_retained.json
+chia2025_C06,chia2025,HSPA1A,Oligodendrocyte,pooled,not_run,,,,No verified production result for this layer,
+farrell2025_C01,farrell2025,APOE,Endothelial cell,original,not_run,,,,No verified production result for this layer,
+farrell2025_C01,farrell2025,APOE,Endothelial cell,retained,untestable,,,,Exact published subtype mapping is unavailable; broad-cell tests cannot verify this claim.,farrell2025_retained.json
+farrell2025_C01,farrell2025,APOE,Endothelial cell,pooled,not_run,,,,No verified production result for this layer,
+farrell2025_C02,farrell2025,APOE,Pericyte,original,not_run,,,,No verified production result for this layer,
+farrell2025_C02,farrell2025,APOE,Pericyte,retained,untestable,,,,Exact published subtype mapping is unavailable; broad-cell tests cannot verify this claim.,farrell2025_retained.json
+farrell2025_C02,farrell2025,APOE,Pericyte,pooled,not_run,,,,No verified production result for this layer,
+farrell2025_C03,farrell2025,APOE,Astrocyte,original,not_run,,,,No verified production result for this layer,
+farrell2025_C03,farrell2025,APOE,Astrocyte,retained,untestable,,,,Exact published subtype mapping is unavailable; broad-cell tests cannot verify this claim.,farrell2025_retained.json
+farrell2025_C03,farrell2025,APOE,Astrocyte,pooled,not_run,,,,No verified production result for this layer,
+farrell2025_C04,farrell2025,APOE,Microglia,original,not_run,,,,No verified production result for this layer,
+farrell2025_C04,farrell2025,APOE,Microglia,retained,untestable,,,,Exact published subtype mapping is unavailable; broad-cell tests cannot verify this claim.,farrell2025_retained.json
+farrell2025_C04,farrell2025,APOE,Microglia,pooled,not_run,,,,No verified production result for this layer,
+farrell2025_C05,farrell2025,APOE,Astrocyte,original,not_run,,,,No verified production result for this layer,
+farrell2025_C05,farrell2025,APOE,Astrocyte,retained,untestable,,,,Exact published subtype mapping is unavailable; broad-cell tests cannot verify this claim.,farrell2025_retained.json
+farrell2025_C05,farrell2025,APOE,Astrocyte,pooled,not_run,,,,No verified production result for this layer,
+estrella2026_C01,estrella2026,HSPA1A,Capillary EC,original,not_run,,,,No verified production result for this layer,
+estrella2026_C01,estrella2026,HSPA1A,Capillary EC,retained,untestable,,,,Published MAST fixed-donor design confounds donor and diagnosis; no unique disease estimate.,estrella2026_retained.json
+estrella2026_C01,estrella2026,HSPA1A,Capillary EC,pooled,not_run,,,,No verified production result for this layer,
+estrella2026_C02,estrella2026,HSPA1B,Capillary EC,original,not_run,,,,No verified production result for this layer,
+estrella2026_C02,estrella2026,HSPA1B,Capillary EC,retained,untestable,,,,Published MAST fixed-donor design confounds donor and diagnosis; no unique disease estimate.,estrella2026_retained.json
+estrella2026_C02,estrella2026,HSPA1B,Capillary EC,pooled,not_run,,,,No verified production result for this layer,
+estrella2026_C03,estrella2026,HSPH1,Capillary EC,original,not_run,,,,No verified production result for this layer,
+estrella2026_C03,estrella2026,HSPH1,Capillary EC,retained,untestable,,,,Published MAST fixed-donor design confounds donor and diagnosis; no unique disease estimate.,estrella2026_retained.json
+estrella2026_C03,estrella2026,HSPH1,Capillary EC,pooled,not_run,,,,No verified production result for this layer,
+estrella2026_C04,estrella2026,HSP90AA1,Capillary EC,original,not_run,,,,No verified production result for this layer,
+estrella2026_C04,estrella2026,HSP90AA1,Capillary EC,retained,untestable,,,,Published MAST fixed-donor design confounds donor and diagnosis; no unique disease estimate.,estrella2026_retained.json
+estrella2026_C04,estrella2026,HSP90AA1,Capillary EC,pooled,not_run,,,,No verified production result for this layer,
+estrella2026_C05,estrella2026,RPS11,Capillary EC,original,not_run,,,,No verified production result for this layer,
+estrella2026_C05,estrella2026,RPS11,Capillary EC,retained,untestable,,,,Published MAST fixed-donor design confounds donor and diagnosis; no unique disease estimate.,estrella2026_retained.json
+estrella2026_C05,estrella2026,RPS11,Capillary EC,pooled,not_run,,,,No verified production result for this layer,
+estrella2026_C06,estrella2026,RPS13,Capillary EC,original,not_run,,,,No verified production result for this layer,
+estrella2026_C06,estrella2026,RPS13,Capillary EC,retained,untestable,,,,Published MAST fixed-donor design confounds donor and diagnosis; no unique disease estimate.,estrella2026_retained.json
+estrella2026_C06,estrella2026,RPS13,Capillary EC,pooled,not_run,,,,No verified production result for this layer,
+estrella2026_C07,estrella2026,RPS27,Capillary EC,original,not_run,,,,No verified production result for this layer,
+estrella2026_C07,estrella2026,RPS27,Capillary EC,retained,untestable,,,,Published MAST fixed-donor design confounds donor and diagnosis; no unique disease estimate.,estrella2026_retained.json
+estrella2026_C07,estrella2026,RPS27,Capillary EC,pooled,not_run,,,,No verified production result for this layer,
+estrella2026_C08,estrella2026,RPS27A,Capillary EC,original,not_run,,,,No verified production result for this layer,
+estrella2026_C08,estrella2026,RPS27A,Capillary EC,retained,untestable,,,,Published MAST fixed-donor design confounds donor and diagnosis; no unique disease estimate.,estrella2026_retained.json
+estrella2026_C08,estrella2026,RPS27A,Capillary EC,pooled,not_run,,,,No verified production result for this layer,
+estrella2026_C09,estrella2026,RPL3,Capillary EC,original,not_run,,,,No verified production result for this layer,
+estrella2026_C09,estrella2026,RPL3,Capillary EC,retained,untestable,,,,Published MAST fixed-donor design confounds donor and diagnosis; no unique disease estimate.,estrella2026_retained.json
+estrella2026_C09,estrella2026,RPL3,Capillary EC,pooled,not_run,,,,No verified production result for this layer,
+estrella2026_C10,estrella2026,RPL9,Capillary EC,original,not_run,,,,No verified production result for this layer,
+estrella2026_C10,estrella2026,RPL9,Capillary EC,retained,untestable,,,,Published MAST fixed-donor design confounds donor and diagnosis; no unique disease estimate.,estrella2026_retained.json
+estrella2026_C10,estrella2026,RPL9,Capillary EC,pooled,not_run,,,,No verified production result for this layer,
+estrella2026_C11,estrella2026,RPL23A,Capillary EC,original,not_run,,,,No verified production result for this layer,
+estrella2026_C11,estrella2026,RPL23A,Capillary EC,retained,untestable,,,,Published MAST fixed-donor design confounds donor and diagnosis; no unique disease estimate.,estrella2026_retained.json
+estrella2026_C11,estrella2026,RPL23A,Capillary EC,pooled,not_run,,,,No verified production result for this layer,
+estrella2026_C12,estrella2026,RPL41,Capillary EC,original,not_run,,,,No verified production result for this layer,
+estrella2026_C12,estrella2026,RPL41,Capillary EC,retained,untestable,,,,Published MAST fixed-donor design confounds donor and diagnosis; no unique disease estimate.,estrella2026_retained.json
+estrella2026_C12,estrella2026,RPL41,Capillary EC,pooled,not_run,,,,No verified production result for this layer,
+estrella2026_C13,estrella2026,HLA-B,Capillary EC,original,not_run,,,,No verified production result for this layer,
+estrella2026_C13,estrella2026,HLA-B,Capillary EC,retained,untestable,,,,Published MAST fixed-donor design confounds donor and diagnosis; no unique disease estimate.,estrella2026_retained.json
+estrella2026_C13,estrella2026,HLA-B,Capillary EC,pooled,not_run,,,,No verified production result for this layer,
+estrella2026_C14,estrella2026,CLDN5,Capillary EC,original,not_run,,,,No verified production result for this layer,
+estrella2026_C14,estrella2026,CLDN5,Capillary EC,retained,untestable,,,,Published MAST fixed-donor design confounds donor and diagnosis; no unique disease estimate.,estrella2026_retained.json
+estrella2026_C14,estrella2026,CLDN5,Capillary EC,pooled,not_run,,,,No verified production result for this layer,
+grubman2019_C01,grubman2019,HLA-E,Endothelial,original,direction_only,1.77232813420237,0.0139794166259976,9.06520061512241e-05,,grubman2019_original_grubman.json
+grubman2019_C01,grubman2019,HLA-E,Endothelial,retained,direction_only,1.76562500547527,0.0216405809137082,0.000153870202824838,,grubman2019_retained.json
+grubman2019_C01,grubman2019,HLA-E,Endothelial,pooled,not_run,,,,No verified production result for this layer,
+grubman2019_C02,grubman2019,MEF2C,Endothelial,original,direction_only,1.55436588476069,0.0413453879539244,0.000523249863238662,,grubman2019_original_grubman.json
+grubman2019_C02,grubman2019,MEF2C,Endothelial,retained,direction_only,1.72196396322163,0.0275998173558666,0.000228625275068933,,grubman2019_retained.json
+grubman2019_C02,grubman2019,MEF2C,Endothelial,pooled,not_run,,,,No verified production result for this layer,
+grubman2019_C03,grubman2019,NFKBIA,Endothelial,original,direction_only,1.626645088059,0.0307927466897137,0.000344610803869821,,grubman2019_original_grubman.json
+grubman2019_C03,grubman2019,NFKBIA,Endothelial,retained,direction_only,1.50994285496348,0.0812615462047391,0.00132621610483331,,grubman2019_retained.json
+grubman2019_C03,grubman2019,NFKBIA,Endothelial,pooled,not_run,,,,No verified production result for this layer,
+grubman2019_C04,grubman2019,CX3CR1,Microglia,original,reproduced,-1.63146164643837,7.41415225077984e-12,1.61834964190886e-14,,grubman2019_original_grubman.json
+grubman2019_C04,grubman2019,CX3CR1,Microglia,retained,reproduced,-1.65504495923581,8.03353230045647e-12,1.4543793588249e-14,,grubman2019_retained.json
+grubman2019_C04,grubman2019,CX3CR1,Microglia,pooled,not_run,,,,No verified production result for this layer,
+grubman2019_C05,grubman2019,P2RY12,Microglia,original,reproduced,-1.25347874243677,1.23361143701832e-08,4.56589598972329e-11,,grubman2019_original_grubman.json
+grubman2019_C05,grubman2019,P2RY12,Microglia,retained,reproduced,-1.20840407129445,9.90510009221271e-08,3.30327301788895e-10,,grubman2019_retained.json
+grubman2019_C05,grubman2019,P2RY12,Microglia,pooled,not_run,,,,No verified production result for this layer,
+grubman2019_C06,grubman2019,P2RY13,Microglia,original,reproduced,-1.28136091420667,5.61442637821164e-07,2.71743138738535e-09,,grubman2019_original_grubman.json
+grubman2019_C06,grubman2019,P2RY13,Microglia,retained,reproduced,-1.28761954148186,9.99003241938737e-07,4.85461318140787e-09,,grubman2019_retained.json
+grubman2019_C06,grubman2019,P2RY13,Microglia,pooled,not_run,,,,No verified production result for this layer,
+grubman2019_C07,grubman2019,CD86,Microglia,original,reproduced,-1.24358989244067,1.62229432444692e-07,7.5441227956628e-10,,grubman2019_original_grubman.json
+grubman2019_C07,grubman2019,CD86,Microglia,retained,reproduced,-1.25709185278891,2.20973616047154e-07,8.48014493959395e-10,,grubman2019_retained.json
+grubman2019_C07,grubman2019,CD86,Microglia,pooled,not_run,,,,No verified production result for this layer,
+grubman2019_C08,grubman2019,CD83,Microglia,original,reproduced,-1.95131140391903,5.77500068506837e-15,7.12489407856969e-18,,grubman2019_original_grubman.json
+grubman2019_C08,grubman2019,CD83,Microglia,retained,reproduced,-1.92972929519371,5.14824961827086e-14,6.86760311155713e-17,,grubman2019_retained.json
+grubman2019_C08,grubman2019,CD83,Microglia,pooled,not_run,,,,No verified production result for this layer,
+grubman2019_C09,grubman2019,LPAR6,Microglia,original,reproduced,-1.5047122960045,7.06042438097911e-16,6.70060205084855e-19,,grubman2019_original_grubman.json
+grubman2019_C09,grubman2019,LPAR6,Microglia,retained,reproduced,-1.46800132028186,9.30969320077949e-15,9.75765842863977e-18,,grubman2019_retained.json
+grubman2019_C09,grubman2019,LPAR6,Microglia,pooled,not_run,,,,No verified production result for this layer,
+grubman2019_C10,grubman2019,GPR183,Microglia,original,reproduced,-1.2586385415481,2.30526146133699e-06,1.26891112040946e-08,,grubman2019_original_grubman.json
+grubman2019_C10,grubman2019,GPR183,Microglia,retained,reproduced,-1.17979587519533,2.61587583883938e-05,1.62012319699438e-07,,grubman2019_retained.json
+grubman2019_C10,grubman2019,GPR183,Microglia,pooled,not_run,,,,No verified production result for this layer,
+grubman2019_C11,grubman2019,C3,a2,original,untestable,,,,Exact reference population is unspecified or ambiguous; no replacement contrast.,grubman2019_original_grubman.json
+grubman2019_C11,grubman2019,C3,a2,retained,untestable,,,,Exact reference population is unspecified or ambiguous; no replacement contrast.,grubman2019_retained.json
+grubman2019_C11,grubman2019,C3,a2,pooled,not_run,,,,No verified production result for this layer,
+grubman2019_C12,grubman2019,APOE,OPC subpopulations,original,untestable,,,,Exact reference population is unspecified or ambiguous; no replacement contrast.,grubman2019_original_grubman.json
+grubman2019_C12,grubman2019,APOE,OPC subpopulations,retained,untestable,,,,Exact reference population is unspecified or ambiguous; no replacement contrast.,grubman2019_retained.json
+grubman2019_C12,grubman2019,APOE,OPC subpopulations,pooled,not_run,,,,No verified production result for this layer,
+rodriguez2025_C01,rodriguez2025,BIN1,Oligodendrocyte,original,not_run,,,,No verified production result for this layer,
+rodriguez2025_C01,rodriguez2025,BIN1,Oligodendrocyte,retained,not_run,,,,No verified production result for this layer,
+rodriguez2025_C01,rodriguez2025,BIN1,Oligodendrocyte,pooled,not_run,,,,No verified production result for this layer,
+rodriguez2025_C02,rodriguez2025,FBN2,Inhibitory neuron,original,not_run,,,,No verified production result for this layer,
+rodriguez2025_C02,rodriguez2025,FBN2,Inhibitory neuron,retained,not_run,,,,No verified production result for this layer,
+rodriguez2025_C02,rodriguez2025,FBN2,Inhibitory neuron,pooled,not_run,,,,No verified production result for this layer,
+rodriguez2025_C03,rodriguez2025,RELN,Inhibitory neuron,original,not_run,,,,No verified production result for this layer,
+rodriguez2025_C03,rodriguez2025,RELN,Inhibitory neuron,retained,not_run,,,,No verified production result for this layer,
+rodriguez2025_C03,rodriguez2025,RELN,Inhibitory neuron,pooled,not_run,,,,No verified production result for this layer,
+rodriguez2025_C04,rodriguez2025,SPRY4-AS1,Inhibitory neuron,original,not_run,,,,No verified production result for this layer,
+rodriguez2025_C04,rodriguez2025,SPRY4-AS1,Inhibitory neuron,retained,not_run,,,,No verified production result for this layer,
+rodriguez2025_C04,rodriguez2025,SPRY4-AS1,Inhibitory neuron,pooled,not_run,,,,No verified production result for this layer,
+rodriguez2025_C05,rodriguez2025,FGF1,Inhibitory neuron,original,not_run,,,,No verified production result for this layer,
+rodriguez2025_C05,rodriguez2025,FGF1,Inhibitory neuron,retained,not_run,,,,No verified production result for this layer,
+rodriguez2025_C05,rodriguez2025,FGF1,Inhibitory neuron,pooled,not_run,,,,No verified production result for this layer,
+rodriguez2025_C06,rodriguez2025,RELN,Excitatory neuron,original,not_run,,,,No verified production result for this layer,
+rodriguez2025_C06,rodriguez2025,RELN,Excitatory neuron,retained,not_run,,,,No verified production result for this layer,
+rodriguez2025_C06,rodriguez2025,RELN,Excitatory neuron,pooled,not_run,,,,No verified production result for this layer,
+rodriguez2025_C07,rodriguez2025,SNX31,Inhibitory neuron,original,not_run,,,,No verified production result for this layer,
+rodriguez2025_C07,rodriguez2025,SNX31,Inhibitory neuron,retained,not_run,,,,No verified production result for this layer,
+rodriguez2025_C07,rodriguez2025,SNX31,Inhibitory neuron,pooled,not_run,,,,No verified production result for this layer,
+rodriguez2025_C08,rodriguez2025,SNX31,Excitatory neuron,original,not_run,,,,No verified production result for this layer,
+rodriguez2025_C08,rodriguez2025,SNX31,Excitatory neuron,retained,not_run,,,,No verified production result for this layer,
+rodriguez2025_C08,rodriguez2025,SNX31,Excitatory neuron,pooled,not_run,,,,No verified production result for this layer,
+rodriguez2025_C09,rodriguez2025,AQP4,Astro_s2,original,not_run,,,,No verified production result for this layer,
+rodriguez2025_C09,rodriguez2025,AQP4,Astro_s2,retained,not_run,,,,No verified production result for this layer,
+rodriguez2025_C09,rodriguez2025,AQP4,Astro_s2,pooled,not_run,,,,No verified production result for this layer,
+rodriguez2025_C10,rodriguez2025,ENC1,Inh_s0,original,not_run,,,,No verified production result for this layer,
+rodriguez2025_C10,rodriguez2025,ENC1,Inh_s0,retained,not_run,,,,No verified production result for this layer,
+rodriguez2025_C10,rodriguez2025,ENC1,Inh_s0,pooled,not_run,,,,No verified production result for this layer,
+rodriguez2025_C11,rodriguez2025,FGF1,Inh_s1,original,not_run,,,,No verified production result for this layer,
+rodriguez2025_C11,rodriguez2025,FGF1,Inh_s1,retained,not_run,,,,No verified production result for this layer,
+rodriguez2025_C11,rodriguez2025,FGF1,Inh_s1,pooled,not_run,,,,No verified production result for this layer,

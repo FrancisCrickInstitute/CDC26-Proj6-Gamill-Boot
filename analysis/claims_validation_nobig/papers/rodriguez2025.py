@@ -92,7 +92,7 @@ def extract(lock, study):
         labels = pd.read_csv(lock['labels']['path'], dtype=str).set_index('cell_id')
         for col in labels:
             m[col] = labels[col].reindex(m.index)
-        symbols = var[schema['gene_col']].fillna(pd.Series(var.index, index=var.index)).astype(str).replace(schema.get('gene_aliases', {}))
+        symbols = (pd.Series(var.index, index=var.index) if schema['gene_col']=='__index__' else var[schema['gene_col']].fillna(pd.Series(var.index, index=var.index))).astype(str).replace(schema.get('gene_aliases', {}))
         codes, genes = pd.factorize(symbols)
         mapper = sparse.csr_matrix((np.ones(len(var)), (np.arange(len(var)), codes)), shape=(len(var), len(genes)))
         a = h['layers/counts']

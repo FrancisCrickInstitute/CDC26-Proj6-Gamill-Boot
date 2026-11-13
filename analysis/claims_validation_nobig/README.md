@@ -1,8 +1,9 @@
 # Six-study claims-to-code validation
 
-**Status: development package; the restricted biological validation is pending.**
-No six-study result or completion time is claimed. Historical reproduction runs used
-other inputs and are not results for this package.
+**Status: first original and retained-study production runs are verified.**
+See [production results](../claims_production/README.md) for Nguyen, Grubman and
+Chia, and the explicit Farrell/Estrella limitations. Rodriguez and pooled runs
+remain outstanding. Historical broader-cohort results are not substituted.
 
 Integrated analyses are restricted to `TIER1+TIER2_excGSE263468`, whose verified
 NEMO folder is `TIER1_TIER2_nobig`. Paper mode accepts each of these six papers'
