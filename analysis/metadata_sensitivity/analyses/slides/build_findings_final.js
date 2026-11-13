@@ -134,7 +134,7 @@ const panels = [
 		id: "B4", title: "Clusters: hold in every testable half",
 		chart: (x, y, w, h) => s.addChart(pres.charts.BAR, b4Data, { x, y, w, h, objectName: "B4 chart", barDir: "bar", barGrouping: "clustered", barGapWidthPct: 25, chartColors: [K.accent1], catAxisOrientation: "maxMin", catAxisLabelFrequency: 1, valAxisHidden: true, valAxisMinVal: 0, valAxisMaxVal: 115, valGridLine: { style: "none" }, catGridLine: { style: "none" }, showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0", dataLabelFontSize: 8, dataLabelColor: K.dk1, showLegend: false, ...axis, catAxisLabelFontSize: 8 }),
 		caption: "kNN preservation percentile, custom (exc)",
-		key: `All above the 2.5% cut-off (age ≥ 72: cell-number effect). fable5.1 sex: ${fab.join(" and ")}th.`,
+		key: `All 8 halves hold at 100 subsets; 3 sit near the cut-off (age ≥ 72: cell numbers). fable5.1 sex: ${fab.join(", ")}th.`,
 	},
 	{
 		id: "B3", title: "Composition: fewer GABA, more microglia",
@@ -146,7 +146,7 @@ const panels = [
 		id: "B2", title: "DE genes: AD signal survives every flag",
 		chart: (x, y, w, h) => s.addChart(pres.charts.BAR, b2Data, { x, y, w, h, objectName: "B2 chart", barDir: "col", barGrouping: "clustered", barGapWidthPct: 30, chartColors: [K.dk2, "A8B2C1"], catAxisLabelFrequency: 1, valAxisLogScaleBase: 10, valAxisMinVal: 1, valAxisMaxVal: 10000, valAxisLabelFormatCode: "#,##0", showLegend: false, ...grid(), ...axis, catAxisLabelFontSize: 8, catAxisLabelRotate: 0 }),
 		caption: [{ text: "AD genes, FDR < 0.05 (log): " }, { text: "\u25A0 exc ", options: { color: K.dk2 } }, { text: "\u25A0 ALL", options: { color: "A8B2C1" } }],
-		key: "No “matters” survives review (PVM ≠ microglia; Drop-seq ≠ 10x). † mostly one sorted study.",
+		key: "No flag changes the AD genes; one OPC call per pool is chance. † mostly one sorted study.",
 	},
 	{
 		id: "B5", title: "Claims: too few donors to split",

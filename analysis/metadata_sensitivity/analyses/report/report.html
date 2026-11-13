@@ -69,8 +69,8 @@ font-size: .93rem; }
 sensitive the findings are to it</h1>
 <p class="subtitle">Crick Data Challenge 2026, Project 6 (Gamill-Boot) ·
 sort audit, Track B · for Mrinal Joshi</p>
-<p class="date">Provisional version, built 2026-11-13 16:07 UTC · Track
-B repository commit 9d9d3b2 (branch metadata-sensitivity)</p>
+<p class="date">Provisional version, built 2026-11-13 16:09 UTC · Track
+B repository commit d50b358 (branch metadata-sensitivity)</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -195,17 +195,17 @@ as their halves hold different cells; B4 is fixing how they will be
 judged before reading them.</p></li>
 <li><p><strong>Differential expression (B2, final): no flag detectably
 changes the AD genes where it can be tested.</strong> None of the 43
-tests of a two-level flag in a cell type matters (tested: sex and age in
-excGSE263468, sex, sort, APOE4, age and PMI in ALL). Chemistry and
-region in ALL are not separable: inside GSE263468 both are tied to
+tests of a two-level flag in a cell type matters (flags tested: sex and
+age in excGSE263468; sex, sort, APOE4, age and PMI in ALL). Chemistry
+and region in ALL are not separable: inside GSE263468 both are tied to
 Drop-seq against 10x libraries, a technical confound. Leaving out one
-study shows no detectable effect (30 in excGSE263468 and 35 in ALL
-leave-outs): the one “matters” call in each pool, OPCs without
+study shows no detectable effect (leave-outs tested: 30 in excGSE263468
+and 35 in ALL): the one “matters” call in each pool, OPCs without
 GSE138852, is at the rate chance gives (0.9 and 1.2 expected) and is
 carried by one control library. GSE327289’s “microglia” are perivascular
 macrophages, now analysed apart, and their AD signal is borderline (6
 genes with limma, none with edgeR; 16 AD and 7 control donors). The AD
-genes for pericytes, endothelial cells, T cells, fibroblasts and smooth
+genes for endothelial cells, pericytes, T cells, fibroblasts and smooth
 muscle cells rest mostly on that one sorted study (54–100% of their
 counts) (section 6).</p></li>
 <li><p><strong>The published claims: whether they hold in each half
@@ -362,8 +362,10 @@ to 0.34); recorded for 87 donors of two studies (GSE284141,
 GSE327289))</td>
 <td>no detectable effect (no detectable change in the overall partition
 or neighbourhoods in 2 of 2 halves; within GSE327289 only; changes
-without integration in &lt; 72 y) † review of B4: the interim “changes”
-was not a result (detail) [interim]</td>
+without integration in &lt; 72 y) † &lt; 72 y is not a result (B4
+version 2, after review): it holds, unresolved, with Harmony, the
+pre-set primary; the ‘changes’ without integration has no basis for age
+[interim]</td>
 <td>no detectable effect (6 classes; detectable ≥ 0.8 log2)</td>
 <td>no detectable effect (3 classes tested; 1 crit. in 1)</td>
 <td>not assessable (cannot be answered: 0 of 10 reproduced claims
@@ -6987,8 +6989,8 @@ follows.</p>
 <li><p><strong>Across the analyses in, no metadata flag robustly changes
 a finding.</strong> No flag-by-analysis cell of the four sensitivity
 analyses (cell populations, composition, differential expression,
-published claims) is ‘matters’ without a qualification; in two more
-(B2’s study leave-outs, excGSE263468 and ALL), the single ‘matters’ call
+published claims) is ‘matters’ without a qualification; in two cells
+(B2’s study leave-outs, excGSE263468 and ALL) the single ‘matters’ call
 among many tests is at the rate chance gives (marked †). Each analysis
 could detect only large effects, so this means that no flag changes a
 finding by much, not that none changes it at all. For the embedding
@@ -7035,9 +7037,9 @@ reading them.</p></li>
 two-level flag detectably changes the AD genes where it can be tested,
 and no study leave-out does beyond chance. Chemistry and region in ALL
 are a technical confound and not separable. GSE327289’s macrophages,
-analysed apart from microglia, give only a borderline signal, and the
-vascular cell types’ AD genes rest mostly on that one sorted
-study.</p></li>
+analysed apart from microglia, give only a borderline signal, and the AD
+genes of the vascular cell types and T cells rest mostly on that one
+sorted study.</p></li>
 </ul>
 <h1 id="limitations">9. Limitations</h1>
 <ul>
@@ -7079,11 +7081,11 @@ exist.</li>
 </ul>
 <h1 id="appendix">Appendix</h1>
 <h2 id="a.-build-and-provenance">A. Build and provenance</h2>
-<p>This report was built on 2026-11-13 16:07 UTC by
+<p>This report was built on 2026-11-13 16:09 UTC by
 <code>analyses/report/scripts/build_report.sh</code>, from the analyses’
 tables at the versions identified by checksum in the table below. Track
-B’s repository was at commit 9d9d3b2 on branch
-<code>metadata-sensitivity</code> (2026-11-13 16:04); the report folder
+B’s repository was at commit d50b358 on branch
+<code>metadata-sensitivity</code> (2026-11-13 16:07); the report folder
 may hold changes not yet pushed there. Every number in the text, figures
 and tables is produced by a script from those tables; none is typed by
 hand. The log of Track B is <code>docs/log-track-b.md</code>, and each
@@ -7191,7 +7193,7 @@ table of this report.</caption>
 <td>Figure 0.1, Table 0.1</td>
 <td><code>analyses/report/build/verdicts/B1.tsv</code></td>
 <td>8c7fc7b9dc0c</td>
-<td>2026-11-13 16:06</td>
+<td>2026-11-13 16:08</td>
 <td><code>metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B1.tsv</code></td>
 <td></td>
 </tr>
@@ -7199,7 +7201,7 @@ table of this report.</caption>
 <td>Figure 0.1, Table 0.1</td>
 <td><code>analyses/report/build/verdicts/B2.tsv</code></td>
 <td>064a5f1ad78a</td>
-<td>2026-11-13 16:07</td>
+<td>2026-11-13 16:09</td>
 <td><code>metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B2.tsv</code></td>
 <td></td>
 </tr>
@@ -7207,7 +7209,7 @@ table of this report.</caption>
 <td>Figure 0.1, Table 0.1</td>
 <td><code>analyses/report/build/verdicts/B3.tsv</code></td>
 <td>947baa71fa21</td>
-<td>2026-11-13 16:06</td>
+<td>2026-11-13 16:09</td>
 <td><code>metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B3.tsv</code></td>
 <td></td>
 </tr>
@@ -7215,7 +7217,7 @@ table of this report.</caption>
 <td>Figure 0.1, Table 0.1</td>
 <td><code>analyses/report/build/verdicts/B4.tsv</code></td>
 <td>ac35c696f10f</td>
-<td>2026-11-13 16:06</td>
+<td>2026-11-13 16:09</td>
 <td><code>metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B4.tsv</code></td>
 <td></td>
 </tr>
@@ -7223,15 +7225,15 @@ table of this report.</caption>
 <td>Figure 0.1, Table 0.1</td>
 <td><code>analyses/report/build/verdicts/B5.tsv</code></td>
 <td>aa237aacbe99</td>
-<td>2026-11-13 16:07</td>
+<td>2026-11-13 16:09</td>
 <td><code>metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B5.tsv</code></td>
 <td></td>
 </tr>
 <tr>
 <td>Figure 0.1, Table 0.1</td>
 <td><code>analyses/report/scripts/review_notes.tsv</code></td>
-<td>d254e3735ae2</td>
-<td>2026-11-13 16:06</td>
+<td>1a0f09042c19</td>
+<td>2026-11-13 16:08</td>
 <td><code>metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/scripts/review_notes.tsv</code></td>
 <td></td>
 </tr>

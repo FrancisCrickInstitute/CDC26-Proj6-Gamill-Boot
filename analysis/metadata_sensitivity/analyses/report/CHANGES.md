@@ -4,6 +4,15 @@ One entry per build that brought something in. Times UTC, 2026-11-13.
 
 Times from 15:17 on are file times of the build. Earlier headers were estimated when written and some are out of order; the order of the entries (newest first) is right.
 
+## 16:09: B2 final (version 2.1)
+
+- **Built:** `report.html` (2.3 MB), `report.pdf` (86 pages, 4.3 MB); all checks passed (HTML alone and offline, 22 of 22 figures loaded, no external reference; PDF every caption, numbering, contents, no margin overflow, no blank figure page; 680 plotted values against their sources, every plotted row).
+- **B2:** pin removed, `interim: false`, note "final, version 2.1"; section 6 is RS6's, from the final tables. `check_s6` compares Figure 6.3 with `r_AB` (`s[r.quantity]`) and checks its row labels; `NUMBERING` descriptions of `de-headline` and `de-replication` updated.
+- **Review notes:** the three interim B2 lines removed; one line for study in both pools ("OPC without GSE138852: chance level, carried by one control library", from B2's verdict-table note). B2's interim review text removed from `summary_notes.tsv`.
+- **Summary:** B2's line hand-written, every value read by `s0_summary.py` from B2's `verdicts_<pool>.tsv` and `full_de_<pool>.tsv`. The tables list five cell types whose AD genes rest mostly on GSE327289 (endothelial cells, pericytes, T cells, fibroblasts, smooth muscle cells; 54–100% of counts), not three.
+- **Synthesis:** lead counts B2's two chance-level study cells; a B2 line; interim count generated ("B4 on interim results"); limitations: B2's corrections applied, and its post hoc pseudo-study null and macrophage class listed.
+- **B4 version 2 picked up:** B4 wrote its version 2 (excGSE263468 complete, after review) into `tables/` at about 16:06; B4 is not pinned, so section 4 and the matrix read it. Age in excGSE263468 is "no detectable effect" from B4's own table (Harmony: holds, unresolved; without integration: changes by the rule, which B4 calls not a result); its † note rewritten to match. B4 stays interim (ALL running).
+
 ## 15:20: GSE327289's "microglia" as perivascular macrophages (section 5)
 
 - **Built:** `report.html` (2.3 MB), `report.pdf` (81 pages, 4.2 MB); all checks passed (HTML alone and offline, 22 of 22 figures loaded, no external reference; PDF every caption, numbering, contents, no margin overflow, no blank figure page; 732 plotted values against their sources). B2 still read from its pinned interim tables.

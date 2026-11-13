@@ -25,7 +25,7 @@ excGSE263468	apoe4	B3	Composition	not separable	split along study lines
 excGSE263468	apoe4	B2	Differential expression	not assessable	< 3 donors of a condition in a half	
 excGSE263468	apoe4	B5	Published claims	not assessable	cannot be answered: 0 of 10 reproduced claims splittable	review: the flag question cannot be answered with these claims
 excGSE263468	age	B1	Embedding structure	no detectable effect	within the null (design held fixed, B1) in all three objects; neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.032, q 0.038); numeric age within its null (q 0.17 to 0.34); recorded for 87 donors of two studies (GSE284141, GSE327289)	
-excGSE263468	age	B4	Cell populations (clustering)	no detectable effect	no detectable change in the overall partition or neighbourhoods in 2 of 2 halves; within GSE327289 only; changes without integration in < 72 y	"review of B4: the interim ""changes"" was not a result (detail)"
+excGSE263468	age	B4	Cell populations (clustering)	no detectable effect	no detectable change in the overall partition or neighbourhoods in 2 of 2 halves; within GSE327289 only; changes without integration in < 72 y	< 72 y is not a result (B4 version 2, after review): it holds, unresolved, with Harmony, the pre-set primary; the 'changes' without integration has no basis for age
 excGSE263468	age	B3	Composition	no detectable effect	6 classes; detectable ≥ 0.8 log2	
 excGSE263468	age	B2	Differential expression	no detectable effect	3 classes tested; 1 crit. in 1	
 excGSE263468	age	B5	Published claims	not assessable	cannot be answered: 0 of 10 reproduced claims splittable	review: the flag question cannot be answered with these claims

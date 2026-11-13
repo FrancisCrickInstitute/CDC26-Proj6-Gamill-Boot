@@ -69,8 +69,9 @@ SEEDS, CELLSUB = "full data, other seed", "all donors, 50k cells"
 R_TARGET = {"EXC_custom": 100, "ALL_custom": 50, "EXC_fable": 100}
 R_SIZE_TARGET = 20
 # B4's expected finishing times (interim hand-back, 14:40 UTC). Shown only while the part is unfinished.
-SCHEDULE = {"subsets": "about 15:40 UTC", "ceiling": "about 15:00 UTC", "ALL": "about 17:30 UTC",
+SCHEDULE = {"subsets": "about 15:40 UTC", "ceiling": "about 15:00 UTC", "ALL": "about 16:40–17:00 UTC",
             "ns": "after the matched random subsets"}
+V1 = D / "superseded" / "tables_v1_1430"  # B4's version-1 tables (interim, 14:30), for the history of a verdict
 P_CUT = 0.025          # B4's rule: p <= 0.025 for AMI or neighbourhood preservation (Bonferroni over the two)
 P_BORDER = 0.05        # a half that holds with p <= 0.05 on a measure is called borderline (B4's word)
 J_LOST = 0.5           # Hennig's cut-off: best Jaccard <= 0.5 is dissolved
@@ -80,9 +81,10 @@ MIN_CELLS = 30         # B4: a reference cluster needs 30 nuclei in a run to be 
 RV = (TEST_DATA / "s4" / "review") if test_mode() else ANALYSES / "review"
 RV_MD = RV / "B4_clustering_review.md"
 RV_OUT = RV / "B4_checks" / "out"
-REVIEW_OVERRIDES = {("EXC_custom", "age=lt_median"): "structure holds"}  # review finding 1
+REVIEW_OVERRIDES: dict = {}  # none: B4's version 2 carries the review's verdicts itself
 # Review S1: in ALL the library-level halves (chemistry, region, sort) differ from donor-matched library draws in cell
-# content by construction, so their verdicts are shown as pending until B4 compares them with stratified draws.
+# content by construction. B4 judges them against library-type-stratified draws (methods 1.8; headline_libmatch.tsv);
+# until that table is brought in here, they are shown as pending.
 ALL_LIBRARY_PENDING = True
 BAND_COLOUR = "#E8ECFB"
 VERDICT_MAP = {"structure changes": "matters", "structure holds": "no detectable effect"}
@@ -196,6 +198,8 @@ def load():
     H["n_null"] = pd.to_numeric(H["n_null"], errors="coerce").fillna(0) if "n_null" in H.columns else 0
     H["r_target"] = [R_TARGET[t] if st == "testable" else R_SIZE_TARGET for t, st in zip(H["tag"], H["status"])]
     H["interim"] = H["has_values"] & (H["n_null"] < H["r_target"])
+    for arm in ("H", "U"):
+        H[f"cp_{arm}"] = H[f"cp_label_{arm}"].map(s) if f"cp_label_{arm}" in H.columns else ""
     rv = load_review()
     H["verdict_H_b4"] = H["verdict_H"]
     H["rv_override"] = False
@@ -356,6 +360,9 @@ def measure_cell(r, m, arm, with_p=True) -> str:
         inner = ordinal(r[f"{m}_{arm}_pct"])
         if with_p and has(r, f"{m}_{arm}_p"):
             inner += f"; p {f_p(r[f'{m}_{arm}_p'])}"
+            ci = s(r.get(f"{m}_{arm}_tail_ci"))
+            if ci and r[f"{m}_{arm}_p"] <= 0.1:
+                inner += f" {ci}"
         out += f" ({inner})"
     return out
 
@@ -404,8 +411,11 @@ def b4_report_date() -> str:
     p = D / "report.md"
     if not p.exists():
         return ""
-    m = re.search(r"Interim report,\s*([^*]+?)\.?\*\*", p.read_text())
-    return m.group(1).strip() if m else ""
+    m = re.search(r"\*\*((?:Interim report|Version \d+),[^*]+?)\.?\*\*", p.read_text())
+    if not m:
+        return ""
+    t = m.group(1).strip()
+    return t[:1].lower() + t[1:]
 
 
 def status_parts(H, C):
@@ -467,11 +477,34 @@ def status_parts(H, C):
 # ------------------------------------------------------------------------------------------------ tables
 def verdict_display(r) -> str:
     v = {"structure holds": "no detectable change", "structure changes": "changes"}.get(r["verdict_H"], r["verdict_H"])
+    if r["cp_H"] == "unresolved" and r["cat_H"] in ("matters", "no detectable effect"):
+        v += " (unresolved)"
     if r["rv_override"]:
         v += f" § (B4 interim: {r['verdict_H_b4'].replace('structure ', '')})"
     elif r["interim"] and r["cat_H"] in ("matters", "no detectable effect"):
         v += " (interim)"
     return v
+
+
+def u_display(r) -> str:
+    if r["cat_U"] not in ("matters", "no detectable effect"):
+        return "–"
+    v = "changes by the rule" if r["cat_U"] == "matters" else "no detectable change"
+    if r["cp_U"] == "unresolved":
+        v += " (unresolved" + ("; not a result)" if r["cat_U"] == "matters" else ")")
+    return f"{v}: AMI {ordinal(r.get('ami_U_pct'))}, kNN {ordinal(r.get('knn_pres_U_pct'))}"
+
+
+def adjusted_cell(r, A) -> str:
+    """B4's post-hoc kNN percentile with Harmony, adjusted within the null: technical covariates / with class mix."""
+    if A is None:
+        return ""
+    x = A[(A["tag"] == r["tag"]) & (A["half_id"] == r["half_id"]) & (A["measure"] == "knn_pres_H")]
+    if not len(x):
+        return "–"
+    t = x[x["covariates"] == "technical"]["adj_pct"]
+    c = x[x["covariates"] != "technical"]["adj_pct"]
+    return " / ".join(ordinal(v.iloc[0]) for v in (t, c) if len(v))
 
 
 def review_cell(r, rv) -> str:
@@ -487,7 +520,7 @@ def review_cell(r, rv) -> str:
     return f"{int(x.loc['ami', 'R'])}: {v} (AMI p {f_p(pa)}; kNN p {f_p(pk)})"
 
 
-def table_headline(H, paths, interim, rv):
+def table_headline(H, paths, interim, rv, A=None, ap=()):
     rows = []
     rv_col = bool(rv) and any(review_cell(r, rv) for _, r in H[H["has_values"]].iterrows())
     for tag in [t for t in OBJECTS if t in set(H["tag"])]:
@@ -498,16 +531,15 @@ def table_headline(H, paths, interim, rv):
                 cells += f" ({f_int(r['n_cells_run'])})"
             ss = [x for x in r["studies_split"].split(",") if x]
             sw = [x for x in r["studies_whole"].split(",") if x]
-            u = "–"
-            if r["cat_U"] in ("matters", "no detectable effect"):
-                u = f"{'changes' if r['cat_U'] == 'matters' else 'no detectable change'} (AMI " \
-                    f"{ordinal(r.get('ami_U_pct'))}, kNN {ordinal(r.get('knn_pres_U_pct'))})"
+            u = u_display(r)
             row = {"Object": OBJ_LABEL[tag], "Half": hl(r) + (" §" if r["rv_override"] else ""),
                    "Units": units_text(r), "Nuclei (run)": cells, "Random subsets": null_text(r),
                    "AMI (pct; p)": measure_cell(r, "ami", "H"),
                    "kNN preservation (pct; p)": measure_cell(r, "knn_pres", "H"),
                    "Mean best Jaccard (pct)": measure_cell(r, "mean_best_jaccard", "H", with_p=False),
                    "Verdict, Harmony (primary)": verdict_display(r), "Without integration": u}
+            if A is not None:
+                row["kNN pct, adjusted (post hoc)"] = adjusted_cell(r, A) if r["status"] == "testable" else "–"
             if rv_col:
                 row["Review's recount (subsets: verdict)"] = review_cell(r, rv) or "–"
             row["Studies split / whole"] = f"{len(ss)} / {len(sw)}"
@@ -534,6 +566,8 @@ def table_headline(H, paths, interim, rv):
                    "AMI (pct; p)": "pending", "kNN preservation (pct; p)": "pending",
                    "Mean best Jaccard (pct)": "pending", "Verdict, Harmony (primary)": verdict,
                    "Without integration": "–"}
+            if A is not None:
+                row["kNN pct, adjusted (post hoc)"] = "–"
             if rv_col:
                 row["Review's recount (subsets: verdict)"] = "–"
             row["Studies split / whole"] = f"{len([x for x in g['studies_split'].iloc[0].split(',') if x])} / " \
@@ -561,6 +595,15 @@ def table_headline(H, paths, interim, rv):
              "where some are whole, the test speaks for the divided ones only. Units: AD and control from B1's "
              "condition; 'other': intermediate pathology and non-AD dementia. Age and PMI halves are split at B1's "
              "medians in the pool.")
+    if A is not None:
+        notes = ("kNN pct, adjusted (post hoc): B4's percentile of the half's kNN preservation with Harmony after "
+                 "adjusting, within its random subsets, for nuclei available and used, effective donors and study shares, "
+                 "and (second number) also the cell-class mix; added after the independent review, rough (3 to 8 "
+                 "covariates on 100 subsets). ") + notes
+    if H["cp_H"].eq("unresolved").any() or H["cp_U"].eq("unresolved").any():
+        notes = ("Unresolved: the 95% Clopper–Pearson interval for the half's tail probability (in brackets after p, "
+                 "where p ≤ 0.1) straddles 0.025 on AMI or kNN preservation, so 100 subsets cannot place it on either "
+                 "side of the cut-off; 'changes by the rule' when unresolved is not a result. ") + notes
     if rv_col:
         notes = ("Review's recount: the independent review's recomputation of the same rule from B4's runs at a later "
                  f"snapshot ({rv.get('snapshot', '')}), with more random subsets per half; the number before the colon. "
@@ -571,9 +614,10 @@ def table_headline(H, paths, interim, rv):
                  "(see text). ") + notes
     if interim:
         notes = "Interim: verdicts marked interim rest on fewer random subsets than planned. " + notes
-    widths = [14, 20, 20, 13, 11, 17, 17, 13, 18, 20] + ([24] if rv_col else []) + [8]
+    widths = [13, 18, 19, 12, 10, 19, 19, 12, 18, 22] + ([10] if A is not None else []) + ([24] if rv_col else []) \
+        + [7]
     table_block("clustering-headline", t, "Clustering: each flag half against matched random subsets, by pooled "
-                "object" + (", interim" if interim else "") + ".", paths + (rv.get("paths", []) if rv_col else []),
+                "object" + (", interim" if interim else "") + ".", paths + list(ap) + (rv.get("paths", []) if rv_col else []),
                 notes=notes, landscape=True, small=True, tsv=full, widths=widths)
 
 
@@ -1016,7 +1060,7 @@ def verdict_word(c) -> str:
             "not assessable": "not assessable", "awaiting result": "not run"}[c]
 
 
-def values(H, R, CR, RC, C, V, final, interim, pending, rv):
+def values(H, R, CR, RC, C, V, final, interim, pending, rv, A=None, RCOV=None, CPC=None, ref_genes=None):
     tags = [t for t in OBJECTS if t in set(H["tag"])]
     if rv:
         V["rv_verdict"] = rv["verdict"]
@@ -1090,10 +1134,14 @@ def values(H, R, CR, RC, C, V, final, interim, pending, rv):
             V[f"{o}_knn_pct_range_H"] = f"{ordinal(te['knn_pres_H_pct'].min())} and " \
                                         f"{ordinal(te['knn_pres_H_pct'].max())}"
             V[f"{o}_knn_range_H"] = f_range(te["knn_pres_H"], 2)
+    V["has_interim"] = "yes" if interim else "no"
+    chance_values(H, V)
     sex_paragraph(H, V)
-    female_reruns(V, rv)
+    female_reruns(V, rv, A)
     changes_paragraph(H, V, rv)
-    borderline_paragraph(H, V, rv)
+    borderline_paragraph(H, V, rv, RCOV, A)
+    gene_universe(H, R, V, ref_genes)
+    ceiling_text_values(C, CPC, V)
     small_flags(H, V)
     fable_clause(H, V)
     integration_values(H, R, V)
@@ -1134,19 +1182,73 @@ def sex_paragraph(H, V):
 
 
 def changes_paragraph(H, V, rv):
+    """A real change (with Harmony, resolved), or a 'changes by the rule' that is not a result (unresolved)."""
     out = []
-    for _, r in H[H["cat_H"] == "matters"].iterrows():
-        on = low_p(r, "H")
-        m = on[0] if on else "ami"
-        txt = (f"**{hl(r)} ({OBJ_LABEL[r['tag']]}) changes{' (interim)' if r['interim'] else ''}.** With Harmony "
-               f"its {MEAS_WORD[m]} is {f_num(r[f'{m}_H'], 3)} against a matched median of "
-               f"{f_num(r[f'{m}_H_null_median'], 3)} ({pct_p(r, m, 'H')}"
-               + (f", with {int(r['n_null'])} of {int(r['r_target'])} subsets so far" if r["interim"] else "") + "); "
-               f"without integration it {verdict_word(r['cat_U'])} ({pct_p(r, m, 'U')}).")
-        out.append(txt)
+    for _, r in tested(H).iterrows():
+        arms = [a for a in ("H", "U") if r[f"cat_{a}"] == "matters"]
+        if not arms or r["rv_override"]:
+            continue
+        if r["cat_H"] == "matters" and r["cp_H"] != "unresolved":
+            on = low_p(r, "H")
+            m = on[0] if on else "ami"
+            out.append(f"**{hl(r)} ({OBJ_LABEL[r['tag']]}) changes{' (interim)' if r['interim'] else ''}.** With "
+                       f"Harmony its {MEAS_WORD[m]} is {f_num(r[f'{m}_H'], 3)} against a matched median of "
+                       f"{f_num(r[f'{m}_H_null_median'], 3)} ({pct_p(r, m, 'H')}); without integration it "
+                       f"{verdict_word(r['cat_U'])} ({pct_p(r, m, 'U')}).")
+        else:
+            out.append(not_a_result(r, rv))
     for _, r in H[H["rv_override"]].iterrows():
         out.append(override_paragraph(r, rv))
     V["changes_paragraphs"] = "\n\n".join(out)
+
+
+def ci(r, m, a) -> str:
+    c = s(r.get(f"{m}_{a}_tail_ci"))
+    return f", 95% interval for the tail {c}" if c else ""
+
+
+def not_a_result(r, rv) -> str:
+    m = "ami" if (has(r, "ami_U_p") and r["ami_U_p"] <= P_CUT) or (has(r, "ami_H_p") and r["ami_H_p"] <= 0.05) \
+        else "knn_pres"
+    txt = (f"**{hl(r)} ({OBJ_LABEL[r['tag']]}): not a result.** With Harmony, the primary, it shows no detectable change"
+           f" ({MEAS_WORD[m]} {pct_p(r, m, 'H')}{ci(r, m, 'H')})"
+           + (", but the interval straddles 0.025, so it is unresolved" if r["cp_H"] == "unresolved" else "") +
+           f"; without integration it crosses the line ({pct_p(r, m, 'U')}{ci(r, m, 'U')})"
+           + (", also unresolved" if r["cp_U"] == "unresolved" else "") + ".")
+    v1 = read_b4(V1 / r["tag"] / "headline.tsv")
+    if v1 is not None and "half_id" in v1.columns:
+        x = v1[v1["half_id"] == r["half_id"]]
+        if len(x) and s(x["verdict_H"].iloc[0]) != r["verdict_H"]:
+            x = x.iloc[0]
+            txt += (f" The label has moved as subsets arrived: with {int(x['n_null'])} subsets, in B4's version 1, it "
+                    f"{verdict_word(category(x['verdict_H']))} with Harmony and {verdict_word(category(x['verdict_U']))}"
+                    f" without; with {int(r['n_null'])} it {verdict_word(r['cat_H'])} with Harmony and "
+                    f"{verdict_word(r['cat_U'])} without.")
+    rr = rv.get("reruns") if rv else None
+    if rr is not None:
+        x = rr[(rr["half"] == r["half_id"]) & (rr["arm"] == "H") & (rr["measure"] == m)]
+        if len(x):
+            x = x.iloc[0]
+            pcts = sorted(float(p) for p in str(x["rerun_pcts"]).split())
+            vals = [float(x["original"])] + [float(v) for v in str(x["reruns"]).split()]
+            below = all(v < float(x["null_median"]) for v in vals)
+            txt += (f" Rerun {len(pcts)} times with new seeds by the independent review, its {MEAS_WORD[m]} with "
+                    f"Harmony falls between the {ordinal(pcts[0])} and {ordinal(pcts[-1])} percentiles (median "
+                    f"{ordinal(x['rerun_median_pct'])})" + (f", every one of the {len(vals)} runs below the subsets' "
+                                                             f"median: a small, consistent shortfall with Harmony, "
+                                                             f"below the cut-off, cause not identified" if below else "")
+                    + ".")
+    whole = [x for x in r["studies_whole"].split(",") if x]
+    if whole and has(r, "cells_in_split_studies") and r["n_cells"]:
+        share = 100 * (1 - r["cells_in_split_studies"] / r["n_cells"])
+        txt += (f" The comparison is narrow: {share:.0f}% of the half's nuclei come from {words_list(whole)}, "
+                f"identical in the half and in every subset, so only "
+                f"{words_list([x for x in r['studies_split'].split(',') if x])} varies.")
+    if r["tag"] == "EXC_custom" and r["half_id"] == "age=lt_median":
+        txt += (" B4 has withdrawn the tauopathy-subtype reading of its version 1: the enrichment of corticobasal "
+                "degeneration and Pick's disease among the younger GSE327289 donors is weak and does not predict AMI "
+                "among the subsets (review, finding 1).")
+    return txt
 
 
 def override_paragraph(r, rv) -> str:
@@ -1194,27 +1296,117 @@ def override_paragraph(r, rv) -> str:
     return txt
 
 
-def borderline_paragraph(H, V, rv):
+def borderline_paragraph(H, V, rv, RCOV=None, A=None):
+    """Halves that show no detectable change but are unresolved (or borderline) with Harmony, with their readings."""
     out = []
     for _, r in tested(H[(H["cat_H"] == "no detectable effect") & ~H["rv_override"]]).iterrows():
+        if any(r[f"cat_{a}"] == "matters" for a in ("H", "U")):
+            continue  # handled as 'not a result'
         hits = [(m, a) for a in ("H", "U") for m in low_p(r, a, P_BORDER) if m not in low_p(r, a, P_CUT)]
-        if not hits:
+        if not hits and r["cp_H"] != "unresolved":
             continue
-        ms = sorted({m for m, _ in hits})
-        arms = sorted({a for _, a in hits})
-        txt = (f"{hl(r)} ({OBJ_LABEL[r['tag']]}) is borderline on {words_list([MEAS_WORD[m] for m in ms])}"
-               f" {'in both versions' if len(arms) == 2 else 'with Harmony' if arms == ['H'] else 'without integration'}"
-               f" (" + "; ".join(f"{pct_p(r, m, a)} {'with Harmony' if a == 'H' else 'without'}" for m, a in hits)
-               + (", interim" if r["interim"] else "") + ").")
-        under_cap = has(r, "n_cells_run") and has(r, "n_target") and r["n_cells"] <= r["n_target"]
-        if "knn_pres" in ms and under_cap and "cmp_pct" in rv and r["tag"] == "EXC_custom" and \
-                r["half_id"] == "age=ge_median":
-            txt += (f" The review shows this is a matter of cell number, not of the flag: the half is under the "
-                    f"50,000 cap, so it runs on all its nuclei, and {rv['n_fewer']} of its {rv['n_draws']} subsets ran "
-                    f"on fewer; neighbourhood preservation falls with cell number, and among the {rv['cmp_n']} subsets "
-                    f"with at least {rv['cmp_cells']} nuclei the half sits at the {ordinal(rv['cmp_pct'])} percentile.")
+        ms = sorted({m for m, _ in hits}) or ["knn_pres"]
+        word = "unresolved" if r["cp_H"] == "unresolved" else "borderline"
+        txt = (f"{hl(r)} ({OBJ_LABEL[r['tag']]}) is {word} on {words_list([MEAS_WORD[m] for m in ms])} ("
+               + "; ".join(f"{pct_p(r, m, a)}{ci(r, m, a)} {'with Harmony' if a == 'H' else 'without'}"
+                           for m, a in hits) + ").")
+        if RCOV is not None and has(r, "n_target") and r["n_cells"] <= r["n_target"]:
+            x = RCOV[(RCOV["tag"] == r["tag"]) & (RCOV["half_id"] == r["half_id"])]
+            hc, mc = x[x["kind"] == "half"]["n_cells"], x[x["kind"] == "match"]["n_cells"]
+            if len(hc) and len(mc) and (mc < hc.iloc[0]).mean() > 0.9:
+                txt += (f" B4 re-reads it as a matter of cell number: the half is under the 50,000 cap and runs on all "
+                        f"its nuclei, and {int((mc < hc.iloc[0]).sum())} of its {len(mc)} subsets ran on fewer; "
+                        f"neighbourhood preservation falls with cell number")
+                if rv and "cmp_pct" in rv and r["half_id"] == "age=ge_median":
+                    txt += (f", and among the {rv['cmp_n']} subsets with at least {rv['cmp_cells']} nuclei the half "
+                            f"sits at the {ordinal(rv['cmp_pct'])} percentile (review)")
+                txt += "."
+        adj = adjusted_cell(r, A) if A is not None else ""
+        if adj and adj != "–":
+            txt += f" Adjusted post hoc, its kNN percentile with Harmony is the {adj.replace(' / ', ' to ')}."
         out.append(txt)
     V["borderline_paragraph"] = " ".join(out)
+    un = tested(H[H["cp_H"] == "unresolved"])
+    V["unresolved_H"] = words_list([hl(r) for _, r in un.iterrows()]) if len(un) else "none"
+    V["n_unresolved_H"] = str(len(un))
+    adj_low = []
+    if A is not None:
+        for _, r in tested(H[(H["cp_H"] != "unresolved") & (H["cat_H"] == "no detectable effect")]).iterrows():
+            x = A[(A["tag"] == r["tag"]) & (A["half_id"] == r["half_id"]) & (A["measure"] == "knn_pres_H")]
+            if len(x) and x["adj_pct"].min() < 10 and r.get("knn_pres_H_pct", 100) >= 10:
+                adj_low.append(f"the {half_name(r['flag'], r['group'], r['tag'])} half's falls to the "
+                               f"{adjusted_cell(r, A).replace(' / ', ' to ')} percentile ({OBJ_LABEL[r['tag']]})")
+    V["adjusted_low"] = (" After B4's post-hoc adjustment for nuclei, effective donors, study shares and cell-class "
+                         "mix, " + words_list(adj_low) + ", still above the cut-off.") if adj_low else ""
+
+
+def chance_values(H, V):
+    """Expected chance 'changes' per arm: each half is tested at size at most 2 x (b_max + 1)/(R + 1)."""
+    for tag in [t for t in OBJECTS if t in set(H["tag"])]:
+        te = tested(H[H["tag"] == tag])
+        if not len(te):
+            continue
+        R = int(te["n_null"].min())
+        bmax = int(np.floor(P_CUT * (R + 1) - 1))
+        size = min(1.0, 2 * (bmax + 1) / (R + 1))
+        o = OBJ_SHORT[tag]
+        V[f"{o}_expected_chance"] = f_num(size * len(te), 1)
+        V[f"{o}_p_any_chance"] = f_num(1 - (1 - size) ** len(te), 2)
+        V[f"{o}_size_per_half"] = f_num(size, 2)
+
+
+def gene_universe(H, R, V, ref_genes):
+    """Halves not separable from study: the gene universe of the half's own run against the reference's."""
+    V["gene_paragraph"] = ""
+    if R is None or "n_candidate_genes" not in R.columns or not ref_genes:
+        return
+    ns = H[(H["tag"] == "EXC_custom") & (H["status"] != "testable") & H["has_values"]]
+    if not len(ns):
+        return
+    runs = R[R["tag"] == "EXC_custom"]
+    rows = []
+    for _, r in ns.iterrows():
+        h = runs[(runs["kind"] == "half") & (runs["half_id"] == r["run_id"])]
+        z = runs[(runs["kind"] == r["null_kind"]) & (runs["half_id"] == r["run_id"])]
+        if not len(h) or not len(z):
+            continue
+        h = h.iloc[0]
+        rows.append({"label": hl(r), "genes": int(h["n_candidate_genes"]), "hj": float(h["hvg_jaccard_vs_ref"]),
+                     "knn": float(h["knn_pres_H"]), "zhj": z["hvg_jaccard_vs_ref"].astype(float),
+                     "zknn": z["knn_pres_H"].astype(float), "studies": set(r["studies"].split(","))})
+    big = [x for x in rows if x["genes"] >= 1.2 * ref_genes]
+    rest = [x for x in rows if x["genes"] < 1.2 * ref_genes]
+    if not big:
+        return
+    lim = set.intersection(*[x["studies"] for x in rest]) - set.union(*[x["studies"] for x in big]) if rest else set()
+    zhj = pd.concat([x["zhj"] for x in big])
+    lost = [x for x in rest if x["knn"] < x["zknn"].min()]
+    V["gene_paragraph"] = (
+        f"**Halves not separable from study (descriptive).** Against random subsets with the same donors per condition "
+        f"from any study, several of these halves keep neighbourhoods far worse. B4 found that much of this is the "
+        f"protocol's gene universe, not biology: the candidate genes are those measured in every study present"
+        + (f", and {words_list(sorted(lim))} measures the fewest" if len(lim) == 1 else "") +
+        f". The {len(big)} halves without it ({words_list([x['label'] for x in big])}) run on "
+        f"{f_int(min(x['genes'] for x in big))} to {f_int(max(x['genes'] for x in big))} candidate genes instead of the "
+        f"reference's {f_int(ref_genes)}; their variable genes overlap the reference's by "
+        f"{f_range([x['hj'] for x in big], 2)}, against {f_range(zhj, 2)} for their subsets, and their kNN preservation "
+        f"is {f_range([x['knn'] for x in big], 2)}, against {f_range(pd.concat([x['zknn'] for x in big]), 2)}."
+        + (f" Of the halves on the reference's gene universe, {words_list([x['label'] for x in lost])} still fall "
+           f"below all their subsets on kNN preservation." if lost else "") +
+        " These halves differ from the full data in study as much as in the flag, so no verdict is given.")
+
+
+def ceiling_text_values(C, CPC, V):
+    if C is None:
+        return
+    x = C[(C["tag"] == "EXC_custom") & (C["arm"] == "H") & (C["kind"] == SEEDS)]
+    if len(x):
+        V["exc_seed_dissolved"] = int_range(x["n_dissolved"])
+    if CPC is not None:
+        y = CPC[(CPC["tag"] == "EXC_custom") & (CPC["arm"] == "H") & (CPC["kind"] == SEEDS)]
+        un = y[pd.to_numeric(y["min"], errors="coerce") <= J_LOST]
+        if len(un):
+            V["exc_seed_unstable"] = words_list([short_name(n) for n in un.sort_values("ref_cluster")["name"]])
 
 
 def small_flags(H, V):
@@ -1230,7 +1422,7 @@ def small_flags(H, V):
                         f"those studies: {'; '.join(out)}.") if out else ""
 
 
-def female_reruns(V, rv):
+def female_reruns(V, rv, A=None):
     rr = rv.get("reruns") if rv else None
     V["female_knn_clause"] = ""
     if rr is None:
@@ -1238,19 +1430,26 @@ def female_reruns(V, rv):
     x = rr[(rr["half"] == "sex=female") & (rr["measure"] == "knn_pres")].set_index("arm")
     if not {"H", "U"} <= set(x.index):
         return
+
     def rng(a):
         p = [float(x.loc[a, "original_pct"])] + [float(v) for v in str(x.loc[a, "rerun_pcts"]).split()]
         vals = [float(x.loc[a, "original"])] + [float(v) for v in str(x.loc[a, "reruns"]).split()]
         return min(p), max(p), len(p), all(v < float(x.loc[a, "null_median"]) for v in vals)
     lo, hi, n, below = rng("H")
     lou, hiu, _, belowu = rng("U")
+    adj = ""
+    if A is not None:
+        y = A[(A["tag"] == "EXC_custom") & (A["half_id"] == "sex=female") & (A["measure"] == "knn_pres_H")]
+        if len(y):
+            adj = (f"; adjusting for that and for study shares (and cell-class mix) moves it to the "
+                   f"{ordinal(y['adj_pct'].min())} to {ordinal(y['adj_pct'].max())} percentile")
     V["female_knn_clause"] = (
         f" In the custom object the female half keeps neighbourhoods consistently a little worse than its subsets: over "
-        f"{n} runs (the original and the review's reruns with new seeds) its neighbourhood preservation is between the "
+        f"{n} runs (B4's and the review's reruns with new seeds) its neighbourhood preservation is between the "
         f"{ordinal(lo)} and {ordinal(hi)} percentiles with Harmony and the {ordinal(lou)} and {ordinal(hiu)} without"
         + (", every run below the subsets' median" if below and belowu else "") +
-        ", always above the cut-off. Part of it is that a few donors with large libraries dominate the half's nuclei "
-        "(review, finding 7). \"No detectable change\" stands.")
+        ", always above the cut-off. Part of it is that a few donors with large libraries dominate the half's nuclei"
+        + adj + " (review, finding 7). \"No detectable change\" stands.")
 
 
 def fable_clause(H, V):

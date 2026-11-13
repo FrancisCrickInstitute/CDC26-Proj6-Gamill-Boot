@@ -238,7 +238,7 @@ def b2_values(V, m):
     V["b2_pvm_limma"] = str(int(r["n_sig"]))
     V["b2_pvm_edger"] = {0: "none"}.get(int(r["n_sig_edgeR"]), str(int(r["n_sig_edgeR"])))
     V["b2_pvm_donors"] = f"{int(r['n_AD'])} AD and {int(r['n_Control'])} control donors"
-    order = list(dict.fromkeys(srt.sort_values("largest_study_share")["class"]))
+    order = list(dict.fromkeys(srt["class"]))
     V["b2_sorted_classes"] = words_list([plural(c) for c in order])
     lo, hi = srt["largest_study_share"].min() * 100, srt["largest_study_share"].max() * 100
     V["b2_sorted_share"] = f"{lo:.0f}–{hi:.0f}%"
@@ -368,8 +368,9 @@ def main():
             who = _wl(sorted({f"{r.analysis}'s " + ("study leave-outs" if r.flag == "study" else
                                                     S.FLAG_LABELS[r.flag].lower()) for r in chance.itertuples()}))
             n = len(chance)
-            lead += (f"; in {word.get(n, n)} more ({who}, {_wl(sorted(set(chance['pool']), reverse=True))}), the "
-                     f"single 'matters' call among many tests is at the rate chance gives (marked †)")
+            lead += (f"; in {word.get(n, n)} {'more ' if len(withdrawn) else ''}{one(n, 'cell', 'cells')} ({who}, "
+                     f"{_wl(sorted(set(chance['pool']), reverse=True))}) the single 'matters' call among many tests "
+                     f"is at the rate chance gives (marked †)")
         lead += (". Each analysis could detect only large effects, so this means that no flag changes a finding "
                  "by much, not that none changes it at all.")
         if len(struct):

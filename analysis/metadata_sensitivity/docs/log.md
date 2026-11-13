@@ -235,6 +235,13 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
     - **B1's `work/`.** No longer needed by any agent.
     - **Next.** RS4 updates section 4 from the final excGSE263468 tables; B4 watches ALL, aggregates, and hands back.
 
+54. **Ninth report render** (BR, 16:09 UTC, 86 pages).
+    - **B2:** final (version 2.1). Its summary line is written by hand from the final values.
+    - **B4:** the excGSE263468 rows come from B4 version 2.
+    - **Synthesis lead:** no metadata flag robustly changes a finding. B2's single "matters" study calls occur at the rate chance gives.
+    - **Checks:** all pass; 680 plotted values match their sources.
+55. **Final slide delivered:** `analyses/slides/trackB_findings_final.pptx` and `.pdf`, built from the 16:10 UTC snapshot in `inputs_final/` (`SOURCES.md`, `MD5SUMS.txt`). All verdicts are final except B4's ALL pool, shown as "…" until it finishes. To refresh, rerun `snapshot_final.sh` and the build.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

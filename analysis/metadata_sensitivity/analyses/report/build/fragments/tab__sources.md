@@ -3,12 +3,12 @@
 
 | Used in | Input table | SHA-256 (12) | Modified (UTC) | GitHub (branch:path) | NEMO |
 |--------------|--------------------------------------------------|---------|-----------|--------------------------------------------------|----------------------------------------|
-| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B1.tsv` | 8c7fc7b9dc0c | 2026-11-13 16:06 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B1.tsv` |  |
-| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B2.tsv` | 064a5f1ad78a | 2026-11-13 16:07 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B2.tsv` |  |
-| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B3.tsv` | 947baa71fa21 | 2026-11-13 16:06 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B3.tsv` |  |
-| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B4.tsv` | ac35c696f10f | 2026-11-13 16:06 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B4.tsv` |  |
-| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B5.tsv` | aa237aacbe99 | 2026-11-13 16:07 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B5.tsv` |  |
-| Figure 0.1, Table 0.1 | `analyses/report/scripts/review_notes.tsv` | d254e3735ae2 | 2026-11-13 16:06 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/scripts/review_notes.tsv` |  |
+| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B1.tsv` | 8c7fc7b9dc0c | 2026-11-13 16:08 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B1.tsv` |  |
+| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B2.tsv` | 064a5f1ad78a | 2026-11-13 16:09 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B2.tsv` |  |
+| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B3.tsv` | 947baa71fa21 | 2026-11-13 16:09 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B3.tsv` |  |
+| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B4.tsv` | ac35c696f10f | 2026-11-13 16:09 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B4.tsv` |  |
+| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B5.tsv` | aa237aacbe99 | 2026-11-13 16:09 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B5.tsv` |  |
+| Figure 0.1, Table 0.1 | `analyses/report/scripts/review_notes.tsv` | 1a0f09042c19 | 2026-11-13 16:08 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/scripts/review_notes.tsv` |  |
 | Table 1.1, Figure 1.1, Table 1.2, Table 1.3, Figure 1.2, Table 1.4, Figure 1.3, Table 1.5, Figure 3.1, Figure 3.2 | `analyses/metadata_structure/tables/donor_flags.tsv` | 2dfa51fd3b8c | 2026-11-13 14:10 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/donor_flags.tsv` | `…/analyses/metadata_structure/tables/donor_flags.tsv` |
 | Table 1.1 | `analyses/metadata_structure/tables/object_keys.tsv` | e421bca48dde | 2026-11-13 14:10 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/object_keys.tsv` | `…/analyses/metadata_structure/tables/object_keys.tsv` |
 | Table 1.1 | `analyses/report/inputs/nemo_object_stat.tsv` | e65dabe42014 | 2026-11-13 13:20 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/inputs/nemo_object_stat.tsv` |  |
