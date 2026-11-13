@@ -1,6 +1,6 @@
 # B3: does a metadata flag change the cell-type composition findings?
 
-Track B, agent B3, for Mrinal Joshi. **Version 2, 2026-11-13, about 14:15 UTC**, corrected after an independent statistical review (`analyses/review/B3_composition_review.md`). Version 1 (13:30 UTC) and its tables and figures are in `superseded/`, unchanged. Methods and sources: `methods.md`. Every step, command and job: `actions_reasons_log.txt`. Tables on NEMO: `results/sort_audit/analyses/metadata_sensitivity_composition/tables/`; the same files are in `tables/` here.
+Track B, agent B3, for Mrinal Joshi. **Version 2, 2026-11-13, about 14:05 UTC**, corrected after an independent statistical review (`analyses/review/B3_composition_review.md`). Version 1 (13:30 UTC) and its tables and figures are in `superseded/`, unchanged. Methods and sources: `methods.md`. Every step, command and job: `actions_reasons_log.txt`. Tables on NEMO: `results/sort_audit/analyses/metadata_sensitivity_composition/tables/`; the same files are in `tables/` here.
 
 **Not blind.** The cell-type labels are the three teams' own (custom, fable5.1, ClawBio). They were made by pipelines that could see the metadata, the sort fraction included, so they are not the blind labels of the sort-audit spec.
 

@@ -130,7 +130,14 @@ This is Winkler et al.'s own point: the exchangeability blocks must follow the d
 **Custom's version is fragile.**
 
 - **Leave one study out.** p rises to 0.11 without GSE138852 (three against three pooled libraries, which contribute +58 pp). It is 0.12 without GSE284141 and 0.10 without GSE303823. fable5.1's version stays ≤ 0.017 throughout.
+- **Leave one donor out.** Removing any single donor keeps p below 0.05 in both teams: custom at worst 0.049, fable5.1 at worst 0.006 (`astro_lodo.py`).
 - **GSE243292.** The sign is negative there in both teams (8 AD, 2 controls).
+- **Custom's GFAP-high cluster absorbs whole donors.**
+  - Three AD donors have 98–100% of their astrocytes in it: GSE303823 ADD_5 (951 astrocytes), GSE138852 AD1_AD2, and GSE284141 D04 (1,251).
+  - For D04, fable5.1 puts only 37% in its GFAP-high cluster, below its study's median of 41%.
+  - ClawBio's two donor-defined astrocyte clusters (27: D04 and one other donor; 28: GSE243292 D3) lie 99% and 96% inside custom's cluster 8.
+  - So part of custom's "GFAP-high" cluster is donor-specific astrocyte structure, not a shared state. That also explains why custom's effect (+23 pp) is larger than fable5.1's (+13 pp).
+- **ClawBio's clustering.** The report says ClawBio "keeps one astrocyte cluster". It has four: one large (cluster 3, 30,677 nuclei) and three small (26, 27, 28; 1,792–1,902 each). Two of the small ones are donor-defined, and none shows an AD shift (p ≥ 0.13).
 
 **Tissue composition, a partial confounder.**
 
@@ -166,6 +173,17 @@ This is Winkler et al.'s own point: the exchangeability blocks must follow the d
 | EXC custom | age split | 0.764 (0.811) | 0.027, 0.038 | 0.20 |
 | ALL fable5.1 | AD vs Control | 0.838 (0.882) | 0.018, 0.033 | 0.40 |
 
+These four are the ones with q < 0.05. **Eight** mixing tests in all fall below their null where the R² test does not. The other four are age split and APOE in ClawBio, and APOE and the PMI split in EXC fable5.1 (q 0.05–0.09).
+
+**The plain mixing ratio disagrees with the variance ranking in order too.**
+
+- Within class over all edges (Fig 1 panel c), donor and library are among the *most* mixed covariates:
+  - 0.69 in EXC custom, above sex (0.63) and AD vs Control (0.52);
+  - 0.93–0.94 in ALL fable5.1, the highest of all.
+- Yet they explain the most variance.
+- The cause is the ratio (1 − observed) / (1 − expected), which compresses covariates with many levels. Same-donor neighbours are 10.6 times their chance rate in EXC custom (33% against 3%) and 4.4 times in ALL fable5.1. Two-level covariates sit at 1.1–1.6 times. Because chance is only 2–3%, the ratio still comes out near 0.7–0.9.
+- The ratio is therefore not comparable across covariates with different numbers of levels. An enrichment of same-value neighbours (observed / expected) is.
+
 **What follows.**
 
 - "Sex does not structure any embedding" is not supported for ALL custom. Sex segregates local neighbourhoods there while explaining little variance.
@@ -176,7 +194,9 @@ This is Winkler et al.'s own point: the exchangeability blocks must follow the d
 **Fix.**
 
 - Report the neighbour statistic beside R² and say where they disagree.
+- Use the enrichment of same-value neighbours to compare across covariates.
 - Rerun the mixing nulls with design blocks.
+- Drop "agree with the ranking in order and direction".
 
 ### 4. Library-level tests: chemistry and region overlap, and "mix more than chance" is wrong (report §1 rows 7, 9, 11; §3, §5)
 
@@ -252,6 +272,10 @@ So "no cluster is defined by AD, sex, APOE, age or PMI" is exactly what chance g
 **The donor rule.**
 
 - Sampling alone cannot make a cluster of 96 or more nuclei 90% one donor. Donor clusters are real embedding structure, as B1 says.
+- But "none has a counterpart in another team (Jaccard ≤ 0.06)" is wrong for ClawBio 27 and 28.
+  - Their best match is custom's GFAP-high astrocyte cluster 8, at Jaccard 0.18.
+  - 99% and 96% of their nuclei lie inside it.
+  - ClawBio splits off as donor clusters what custom absorbs into a shared state cluster (finding 2).
 - The rule has no minimum size: ALL fable5.1 clusters 14 and 23 hold 24 and 26 nuclei.
 - It has no expectation check. The ependymal class is itself 81% DLB_6, so its cluster is "donor-defined" trivially.
 
@@ -327,6 +351,12 @@ The report's readings are the better ones, but a reader of the table gets differ
 
 *Verified against the tables.*
 
+- **Two AD associations are missing from the report.** Both are in ALL custom, and both have a lower q than custom's astrocyte result (0.19), which the report features:
+  - **cluster 4**, "Low-quality / mixed": 22,917 nuclei, 38% GSE263468; AD donors +12.6 pp of their QC nuclei, p 0.001, **q 0.035**;
+  - **cluster 25**, Lamp5: 16,566 nuclei, 65% GSE263468; AD donors +4.5 pp of their inhibitory neurons, p 0.002, **q 0.035**.
+  - The report's "No cluster is defined by AD, but one AD shift is consistent across two teams" omits them.
+  - *Suspected, not run:* both are GSE263468-led and inherit the exchangeability problem of finding 1. A QC cluster that tracks condition is more likely chemistry or library quality than biology.
+  - The same direction appears for an inhibitory cluster in each excGSE263468 object: custom 22, +7.8 pp; fable5.1 26, +5.2 pp; q 0.11 each. Whether these are the same Lamp5 population was not checked.
 - **ClawBio "condition exceeds the null" (p = 0.037)** has q = 0.17. "Exceeds" needs the q.
 - **"No cluster shows a sex association at q < 0.15"** is true by a margin of 0.002 (minimum q 0.152).
 - **Correct as stated:**
@@ -353,7 +383,8 @@ The report's readings are the better ones, but a reader of the table gets differ
 3. **The astrocyte finding.**
    - The donor-level test is right and reproduces.
    - The two teams' agreement is the same donors measured twice (r = 0.55).
-   - Custom's version depends on single studies, and both partly track oligodendrocyte share.
+   - Custom's version depends on single studies, and its cluster absorbs whole donors' astrocytes.
+   - Both versions partly track oligodendrocyte share.
    - The one independent test, in GSE263468's donors, is null (2).
 4. **Metadata facts.**
    - v2 chemistry: verified, with a 5′ caveat.
@@ -366,6 +397,7 @@ The report's readings are the better ones, but a reader of the table gets differ
    - PMI "within null", while the figure stars the PMI split in four objects on raw p and the text uses raw p for AD (1).
    - "No cluster defined by PMI" against a table that lists one (6).
    - "Mix more than chance" (4).
+   - Mixing "agrees with the ranking", one ClawBio astrocyte cluster, one-donor clusters without counterparts, and two omitted AD associations at q 0.035 (3, 2, 6, 8).
    - Depth "nearly as large as donor" (5).
    - The astrocyte "consistent across two teams" (2).
 
@@ -380,7 +412,11 @@ The report's readings are the better ones, but a reader of the table gets differ
 | Chemistry 1.6% and region 1.8% inside donors | 0.8% and 1.0% (custom), 0.12% and 0.10% (fable5.1), each with the other held fixed; both still exceed their nulls |
 | NeuN+ and All-nuclei nuclei "mix more than chance" | Mix at 0.83–0.94 of chance; no sort effect beyond region and chemistry |
 | Nuclear depth "nearly as large as donor in fable5.1" | Within library: 14% (EXC) and 11% (ALL) in fable5.1, above donor; 3.8% in ClawBio |
-| Astrocyte GFAP-high shift "consistent across two teams" | One set of donors, two clusterings (per-donor r = 0.55). Custom's version is not robust to leaving out one study; not seen in GSE263468's 28 donors (−5 pp, p 0.53). A candidate for B3 |
+| Astrocyte GFAP-high shift "consistent across two teams" | One set of donors, two clusterings (per-donor r = 0.55). Custom's version is not robust to leaving out one study, and its cluster absorbs whole donors (three AD donors at 98–100%). Not seen in GSE263468's 28 donors (−5 pp, p 0.53). A candidate for B3 |
+| ClawBio "keeps one astrocyte cluster" | One large and three small; two of the small ones are donor-defined and lie inside custom's GFAP-high cluster |
+| One-donor clusters: "none has a counterpart in another team (Jaccard ≤ 0.06)" | Except ClawBio 27 and 28: Jaccard 0.18 with custom's GFAP-high cluster 8, 99% and 96% inside it |
+| Mixing and cluster statistics "agree with the ranking in order and direction" | They do not. The plain ratio puts donor and library among the most mixed, because it compresses many-level covariates; use same-value neighbour enrichment. Eight mixing tests fall below their null where R² does not, four with q < 0.05 (sex ALL custom; APOE and age split EXC custom; AD vs Control ALL fable5.1) |
+| "No cluster is defined by AD"; only the astrocyte AD shift reported | Add ALL custom clusters 4 (low-quality/mixed, +12.6 pp) and 25 (Lamp5, +4.5 pp), both q 0.035, with the design caveat of finding 1 |
 | "No cluster is defined by AD, sex…" | Add: chance gives the same; the rule detects only near-exclusive states |
 | No cluster is defined by PMI (while the table lists EXC custom 4 as PMI-defined) | EXC custom 4 is a doublet/ambient cluster, 60% GSE284141, 82% of that from two short-PMI donors. It passes only through the parent-group exception (class expectation 0.94 against 0.945 observed). Report it as a two-donor QC artefact, and make the table agree |
 | GSE243292 has no XIST counts; male call on chrY alone | XIST is measured (41 nuclei) and male-like; chrY agrees |

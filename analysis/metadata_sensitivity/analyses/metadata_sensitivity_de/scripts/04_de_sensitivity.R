@@ -23,7 +23,7 @@ suppressPackageStartupMessages({
 
 # ---------------------------------------------------------------- arguments
 args <- commandArgs(trailingOnly = TRUE)
-opt <- list(pool = "exc", out = NULL, ndraw = 100L, nperm = 100L, seed = 20261113L, classes = "", flags = "",
+opt <- list(pool = "exc", out = NULL, exclude = "", ndraw = 100L, nperm = 100L, seed = 20261113L, classes = "", flags = "",
             ncores = as.integer(Sys.getenv("NCORES", "4")), min_cells = 10L, min_per_cond = 3L, fdr = 0.05,
             ref_min = 20L, ref_top = 100L)
 for (i in seq(1, length(args), by = 2)) {
@@ -42,6 +42,15 @@ grp <- fread(file.path(pb_dir, "pb_groups_class13.tsv"), colClasses = list(chara
 for (cc in c("sex_flag", "apoe4_flag", "age_flag", "pmi_flag", "chemistry_flag", "region_flag", "sort_flag"))
   grp[is.na(get(cc)), (cc) := ""]
 safe <- function(x) gsub("^_|_$", "", gsub("[^A-Za-z0-9]+", "_", x))
+# optional: libraries to leave out (B1/orchestrator 14:10: in GSE327289 every AD donor is in the AD-progression
+# sequencing batch; 5 of its 7 control donors also have a library in the tauopathy batch -> those 5 libraries are
+# dropped so that AD and control are compared within the shared batch; no donor is lost)
+if (!is.null(opt$exclude) && nzchar(opt$exclude)) {
+  ex <- readLines(opt$exclude)
+  cat("excluding", sum(grp$sample_id_harmonised %in% ex), "columns from", length(ex), "libraries listed in", opt$exclude, "\n")
+  grp <- grp[!sample_id_harmonised %in% ex]
+}
+
 
 FLAGS <- list(  # flag -> column, level A, level B, unit
   sex = list(col = "sex_flag", A = "female", B = "male", unit = "donor"),

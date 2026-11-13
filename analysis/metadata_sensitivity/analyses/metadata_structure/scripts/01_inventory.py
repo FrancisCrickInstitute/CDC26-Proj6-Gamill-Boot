@@ -249,8 +249,12 @@ lib["chemistry_from_barcodes"] = lib["sample_id"].map(bc["chemistry_from_barcode
 lib["chemistry_flag"] = lib["chemistry"].map(chem_flag)
 lib["region_flag"] = lib["region"].map(region_flag)
 lib["sort_flag"] = lib.apply(sort_flag, axis=1)
+WL = {"10x_3p_v2": "737K-august-2016 (10x v2 generation: 3' v2, or 5' v1/v2, which use the same list)",
+      "10x_3p_v3": "3M-february-2018 (10x 3' v3)", "not 10x (no 16-nt barcode)": "none (no 16-nt barcode)",
+      "undetermined": "undetermined", "": ""}
+lib["barcode_whitelist"] = lib["chemistry_from_barcodes"].map(WL).fillna("")
 lib_out = lib[["study", "sample_id", "donor_id", "donor_pooled", "chemistry", "chemistry_from_barcodes", "chemistry_flag", "region", "region_flag",
-               "sort_fraction", "sort_flag", "batch"]].copy()
+               "sort_fraction", "sort_flag", "batch", "barcode_whitelist"]].copy()
 
 
 def first_nonempty(x):
@@ -273,6 +277,8 @@ for f in ["chemistry_flag", "region_flag", "sort_flag"]:
     don[f] = lib.groupby("donor_id")[f].agg(collapse)
 don["chemistry"] = lib.groupby("donor_id")["chemistry"].agg(collapse)
 don["chemistry_from_barcodes"] = lib.groupby("donor_id")["chemistry_from_barcodes"].agg(collapse)
+don["batch"] = lib.groupby("donor_id")["batch"].agg(collapse)
+don["barcode_whitelist"] = lib.groupby("donor_id")["barcode_whitelist"].agg(collapse)
 don["region"] = lib.groupby("donor_id")["region"].agg(collapse)
 don["condition"] = don.apply(condition_of, axis=1)
 don["control_strict"] = np.where(don["condition"] == "Control", np.where(don["diagnosis"] == "Control", "Control (diagnosis Control)", "Low pathology (not diagnosed Control)"), "")
@@ -303,6 +309,12 @@ don["sex_gene_detection"] = ""
 if os.path.exists(sg_p):
     sg = pd.read_csv(sg_p, sep="\t")
     sg["donor_id"] = sg["sample_id"].map(lib2donor)
+    sg["n_xist"] = (sg["frac_XIST"] * sg["n_nuclei"]).round().astype(int)
+    sg["n_chrY"] = (sg["frac_any_chrY"] * sg["n_nuclei"]).round().astype(int)
+    don["sex_gene_counts"] = ""
+    for d, sub in sg.groupby("donor_id"):
+        don.loc[d, "sex_gene_counts"] = (f"XIST in {sub['n_xist'].sum()} of {sub['n_nuclei'].sum()} nuclei; "
+                                         f"chrY (5 genes) in {sub['n_chrY'].sum()} of {sub['n_nuclei'].sum()}")
     for d, sub in sg.groupby("donor_id"):
         x, y = sub["frac_XIST"].mean(), sub["frac_any_chrY"].mean()
         don.loc[d, "sex_gene_detection"] = f"XIST in {x:.1%} of nuclei, chrY (5 genes) in {y:.1%}"
@@ -342,7 +354,8 @@ cols = ["donor_id", "study", "donor_pooled", "n_libraries", "condition", "contro
         "sex_gene_detection",
         "chemistry", "chemistry_from_barcodes", "chemistry_flag", "region", "region_flag", "sort_flag", "apoe", "apoe4_flag", "age",
         "age_flag_ALL", "age_flag_excGSE263468", "pmi_h", "pmi_flag_ALL", "pmi_flag_excGSE263468", "in_ALL", "in_excGSE263468"] + \
-       [c for c in don.columns if c.startswith("cells_")]
+       [c for c in don.columns if c.startswith("cells_")] + \
+       ["batch", "barcode_whitelist", "sex_gene_counts"]  # appended 2026-11-13 after the review (additions only)
 don[cols].to_csv(os.path.join(OUTD, "donor_flags.tsv"), sep="\t", index=False)
 lib_out = lib_out.merge(don[["donor_id", "condition"]], on="donor_id", how="left")
 lib_out.to_csv(os.path.join(OUTD, "library_flags.tsv"), sep="\t", index=False)

@@ -1,7 +1,7 @@
 ---
 title: "Track B: what metadata shapes the pooled data, and how sensitive the findings are to it"
 subtitle: "Crick Data Challenge 2026, Project 6 (Gamill-Boot) · sort audit, Track B · for Mrinal Joshi"
-date: "Provisional version, built 2026-11-13 14:02 UTC · Track B repository commit 3a5f152 (branch metadata-sensitivity)"
+date: "Provisional version, built 2026-11-13 14:05 UTC · Track B repository commit 0b1b07d (branch metadata-sensitivity)"
 ---
 
 ::: {.caveat}
@@ -14,7 +14,7 @@ date: "Provisional version, built 2026-11-13 14:02 UTC · Track B repository com
 
 **What the answer is so far.**
 
-- **The donor is the largest structure in every team's embedding; sex is not a structure at all.** Donor (or library) explains 4.0% to 23.4% of the within-class variance of the embeddings, depending on the team's integration; then nuclear depth, within-study batch, study and region. AD against control exceeds a within-study permutation null only with custom's integration. Sex exceeds it in 0 of 5 objects. Of the 48 clusters that one metadata value defines, none is defined by condition, AD against control, sex, APOE and age; every one is a donor, a study or a design variable. B1's table does record 1 cluster defined by the PMI split: custom's excGSE263468 cluster 4 (Doublet/ambient, 13,861 nuclei), 94% of whose nuclei with a value are PMI below the median, top study GSE284141 (60%); in that pool PMI is recorded only for GSE284141. That is a study effect, not a PMI effect: PMI exists only for that study in that pool (section 3).
+- **The donor is the largest structure in every team's embedding; sex barely structures any.** Donor (or library) explains 4.0% to 23.4% of the within-class variance of the embeddings, depending on the team's integration; then nuclear depth, within-study batch, study and region. On the variance test, AD against control exceeds a within-study permutation null only with custom's integration, and sex in 0 of 5 objects; the neighbour-mixing test is below its null in 4 further cases (sex in ALL custom (q 0.002), AD against control in ALL fable5.1 (q 0.033), APOE in excGSE263468 custom (q 0.023) and age in excGSE263468 custom (q 0.038)). PMI structures the embedding in ALL only, through its median split in ALL custom (p 0.009, q 0.017); numeric PMI is within its null in every object, and in ALL PMI is recorded for only 61 donors of GSE263468 and GSE284141. Of the 48 clusters that one metadata value defines, none is defined by condition, AD against control, sex, APOE or age; every one is a donor, a study or a design variable, except 1 defined by the PMI split: custom's excGSE263468 cluster 4 (Doublet/ambient, 13,861 nuclei, 60% of them from GSE284141). In that pool PMI is recorded only for GSE284141, so only those nuclei carry a value, and 94% of them are below the pool's median. That reflects that study, not PMI as a property of donors across studies (section 3).
 - **The composition finding: fewer GABAergic neurons and more microglia in AD, the microglia increase the weaker of the two.** With sorted material excluded and study as a covariate, the GABAergic share is lower in AD with all three teams' labels (log2 −0.63 to −0.50 in ALL) and the microglial share higher (+0.54 to +0.59); the GABAergic change passes BH q < 0.05 with 2 of three labellings in ALL, microglia with 0. The independent review confirms the computation; with its corrected intervals the microglia increase is not established under a random-effects meta-analysis, while the GABAergic decrease holds (section 5).
 - **No flag meets B3's rule for changing that finding, but this is a statement about power, not an absence of effect.** The review finds that only an interaction large enough to reverse the effect could have been detected, and that a within-study interaction model makes the post-mortem interval cross the rule for microglia, on one study and fragilely. The sorted-material results are mostly an artefact of the log-ratio method and are not findings (section 5).
 - **The published claims: whether they hold in each half cannot be answered with these claims.** 41 of 59 claims are testable; under the registry's rule 9 are reproduced in the full data, 6 of them only at an uncorrected threshold. None of the 9 has a half with at least three donors of each group, and the interaction tests detect only very large differences (section 7).
@@ -233,9 +233,9 @@ A flag is separable from study only where it varies inside a study that holds bo
 | B1-flags | The metadata inventory and the per-donor flags (B1, step 1). | analyses/metadata_structure/ | 1 | in this report | 2026-11-13 | 6b86a73e84d5 | 56d5b7b55c8f |
 | B1 | Which metadata structures each team's embedding and clustering, and which clusters one metadata value defines? | analyses/metadata_structure/ | 3 | in this report | 2026-11-13 | 6b86a73e84d5 | 56d5b7b55c8f |
 | B4 | Do the cell populations (embedding and clustering) hold in each half of each flag? | analyses/metadata_sensitivity_clustering/ | 4 | awaiting result |  |  |  |
-| B3 | Does cell-type composition, AD against control, hold in each half of each flag? | analyses/metadata_sensitivity_composition/ | 5 | in this report | 2026-11-13 | d28bd0fa07e2 | 456b978aba65 |
+| B3 | Does cell-type composition, AD against control, hold in each half of each flag? | analyses/metadata_sensitivity_composition/ | 5 | in this report | 2026-11-13 | 91b5b83b0fe4 | 5e1f349ca962 |
 | B2 | Does cell-type differential expression, AD against control, hold in each half of each flag? | analyses/metadata_sensitivity_de/ | 6 | awaiting result |  |  |  |
-| B5 | Do the 59 published claims hold in each half of each flag? | analyses/metadata_sensitivity_claims/ | 7 | in this report | 2026-11-13 | 4fc5ddaf2b24 | a46fc8235780 |
+| B5 | Do the 59 published claims hold in each half of each flag? | analyses/metadata_sensitivity_claims/ | 7 | in this report | 2026-11-13 | bd3f7540ee51 | bb663b11774e |
 
 : **Table 2.1.** The analyses behind this report and their status at this build.
 
@@ -665,10 +665,11 @@ A unit is a donor (GSE138852: a library pooling two donors) with at least 200 cl
 
 Planned figures and tables (numbers reserved):
 
+- Figure 6.1: Differential expression: the full-data AD-against-control genes per cell type, both pools.
+- Figure 6.2: Differential expression: verdict for each flag and cell type.
 - Table 6.1: Differential expression: flag by cell type, replication against matched random subsets, interaction, verdict.
-- Figure 6.1: Differential expression: agreement of each half with the full data against matched random subsets.
-- Figure 6.2: Differential expression: genes with a flag-by-condition interaction against the permutation null.
-- Figure 6.3: Differential expression: verdict for each flag and cell type.
+- Figure 6.3: Differential expression: agreement of each half with the full data against matched random subsets.
+- Figure 6.4: Differential expression: genes with a flag-by-condition interaction against the permutation null.
 :::
 
 
@@ -816,7 +817,7 @@ Half: case/control donors (state claims: donors), verdict in the half, share of 
 
 With three of five analyses in, the flag-by-finding matrix (Figure 0.1, Table 0.1) reads as follows.
 
-- **Which metadata matters.** For the embedding, donor and library dominate; region and chemistry structure nuclei of the same donor inside GSE263468; sex, APOE and age do not structure any embedding. For composition, no flag meets B3's rule, at a power that detects only a reversal, and the PMI interaction is an unresolved candidate (section 5). For the published claims the question cannot be answered.
+- **Which metadata matters.** For the embedding, donor and library dominate; region and chemistry structure nuclei of the same donor inside GSE263468; on the variance test sex, APOE and age structure no embedding, while the neighbour-mixing test is below its null in 4 cases (sex in ALL custom (q 0.002), AD against control in ALL fable5.1 (q 0.033), APOE in excGSE263468 custom (q 0.023) and age in excGSE263468 custom (q 0.038)); PMI does so in ALL only, on few donors. For composition, no flag meets B3's rule, at a power that detects only a reversal, and the PMI interaction is an unresolved candidate (section 5). For the published claims the question cannot be answered.
 - **What is robust so far.** The lower GABAergic share in AD holds with every team's labels, in both pools and under the reviewer's corrected intervals. The higher microglial share has the same direction everywhere but is weaker. No metadata-defined cluster carries AD, sex, APOE or age.
 - **Where the teams' pipelines disagree.** Integration strength decides how much donor and disease structure remains in an embedding (section 3); label choice moves composition effects by up to 0.47 log2 but not the verdicts (section 5).
 - **What cannot be said yet.** Whether the cell populations themselves (B4) and differential expression (B2) hold; both are running.
@@ -834,7 +835,7 @@ With three of five analyses in, the flag-by-finding matrix (Figure 0.1, Table 0.
 
 ## A. Build and provenance
 
-This report was built on 2026-11-13 14:02 UTC by `analyses/report/scripts/build_report.sh`, from the analyses' tables at the versions identified by checksum in the table below. Track B's repository was at commit 3a5f152 on branch `metadata-sensitivity` (2026-11-13 14:02); the report folder may hold changes not yet pushed there. Every number in the text, figures and tables is produced by a script from those tables; none is typed by hand. The log of Track B is `docs/log-track-b.md`, and each analysis keeps an `actions_reasons_log.txt` of every step and job.
+This report was built on 2026-11-13 14:05 UTC by `analyses/report/scripts/build_report.sh`, from the analyses' tables at the versions identified by checksum in the table below. Track B's repository was at commit 0b1b07d on branch `metadata-sensitivity` (2026-11-13 14:04); the report folder may hold changes not yet pushed there. Every number in the text, figures and tables is produced by a script from those tables; none is typed by hand. The log of Track B is `docs/log-track-b.md`, and each analysis keeps an `actions_reasons_log.txt` of every step and job.
 
 []{#tbl-software}
 
@@ -863,9 +864,9 @@ Table file: `analyses/report/tables/tabA-1_software.tsv`.
 
 | Used in | Input table | SHA-256 (12) | Modified (UTC) | GitHub (branch:path) | NEMO |
 |--------------|--------------------------------------------------|---------|-----------|--------------------------------------------------|----------------------------------------|
-| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B1.tsv` | 35cf1c156bb8 | 2026-11-13 14:02 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B1.tsv` |  |
-| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B3.tsv` | 7cb9c6953358 | 2026-11-13 14:02 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B3.tsv` |  |
-| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B5.tsv` | 58578e06e660 | 2026-11-13 14:02 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B5.tsv` |  |
+| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B1.tsv` | 35cf1c156bb8 | 2026-11-13 14:05 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B1.tsv` |  |
+| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B3.tsv` | 7cb9c6953358 | 2026-11-13 14:05 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B3.tsv` |  |
+| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B5.tsv` | 58578e06e660 | 2026-11-13 14:05 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B5.tsv` |  |
 | Figure 0.1, Table 0.1 | `analyses/report/scripts/review_notes.tsv` | 0ad16e333a77 | 2026-11-13 13:44 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/scripts/review_notes.tsv` |  |
 | Table 1.1, Figure 1.1, Table 1.2, Table 1.3, Figure 1.2, Table 1.4, Figure 1.3, Table 1.5, Figure 3.1, Figure 3.2 | `analyses/metadata_structure/tables/donor_flags.tsv` | e010fa2815df | 2026-11-13 13:18 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/donor_flags.tsv` | `…/analyses/metadata_structure/tables/donor_flags.tsv` |
 | Table 1.1 | `analyses/metadata_structure/tables/object_keys.tsv` | e421bca48dde | 2026-11-13 13:18 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/object_keys.tsv` | `…/analyses/metadata_structure/tables/object_keys.tsv` |

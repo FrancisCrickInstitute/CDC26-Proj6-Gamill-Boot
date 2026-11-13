@@ -150,7 +150,7 @@ in a reply section of report.md; superseded tables under superseded/; log each c
   bash scripts/submit.sh v2_paper_methods 4 16G 00:30:00 -- scripts/07_paper_method_checks.R
   v2_primary_farrell 63973682 COMPLETED; v2sens_floor2 63973683 COMPLETED; v2_paper_methods 63973684 COMPLETED.
 ~14:00  (a model call hung ~6 min mid-session; nothing lost; jobs had completed.)
-14:02  STEP v2-05  assembled tables: .venv/bin/python scripts/05_report_v2.py (reads tables/nemo_v2/, rsync of NEMO tables/*v2*)
+13:58  STEP v2-05  assembled tables: .venv/bin/python scripts/05_report_v2.py (reads tables/nemo_v2/, rsync of NEMO tables/*v2*)
   tables/ restored to a complete current set: unversioned names (claims_full_data, claims_by_half, claims_interactions,
   claim_flag_categories, summary_by_study, summary_by_flag) now hold v2, plus _v2 copies, side-by-side counts, scenario
   table, S4/S5 halves and interactions, tables/README.md. Copied to NEMO tables/local_copies/ (v1 copies of those files
@@ -168,3 +168,10 @@ in a reply section of report.md; superseded tables under superseded/; log each c
      "lost in a half, explained by donor loss". Its interactions are not assessable (1 EOAD man; 1 EOAD donor below 26.5 h).
    - Interactions: 64 estimated, 14 assessable (Estrella sex), none p < 0.05; 80%-power minimum detectable difference
      1.3-4.2 log2 (ribosomal 1.3-2.3; heat-shock 2.8-4.2), larger than the full-data effects of the same genes (0.4-2.5).
+14:03  STEP v2-06  report: .venv/bin/python scripts/06_write_report_v2.py -> report.md (v2, from scripts/report_template_v2.md).
+  report.md rewritten: "what changed" table; flag conclusion rewritten as "cannot be answered with these claims" with four
+  reasons; lead table with both rules; side-by-side counts (primary + S2-S5, both rules); per study / per flag; details;
+  reply to the review (agreements; partial disagreement on the Grubman floor; within-study age/PMI splits not done).
+  methods.md: section 8 appended (v2 changes and the post hoc sensitivity definitions); sections 1-7 kept as written.
+  No effect-size agreement analysis (as instructed). Review file not modified.
+14:05  SYNC to NEMO: report.md, methods.md, actions_reasons_log.txt, tables/ (-> tables/local_copies/), scripts/, superseded/.

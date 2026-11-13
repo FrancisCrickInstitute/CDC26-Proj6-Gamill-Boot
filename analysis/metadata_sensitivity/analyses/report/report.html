@@ -69,8 +69,8 @@ font-size: .93rem; }
 sensitive the findings are to it</h1>
 <p class="subtitle">Crick Data Challenge 2026, Project 6 (Gamill-Boot) ·
 sort audit, Track B · for Mrinal Joshi</p>
-<p class="date">Provisional version, built 2026-11-13 14:02 UTC · Track
-B repository commit 3a5f152 (branch metadata-sensitivity)</p>
+<p class="date">Provisional version, built 2026-11-13 14:05 UTC · Track
+B repository commit 0b1b07d (branch metadata-sensitivity)</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -132,19 +132,26 @@ not read as an effect.</p>
 <p><strong>What the answer is so far.</strong></p>
 <ul>
 <li><strong>The donor is the largest structure in every team’s
-embedding; sex is not a structure at all.</strong> Donor (or library)
+embedding; sex barely structures any.</strong> Donor (or library)
 explains 4.0% to 23.4% of the within-class variance of the embeddings,
 depending on the team’s integration; then nuclear depth, within-study
-batch, study and region. AD against control exceeds a within-study
-permutation null only with custom’s integration. Sex exceeds it in 0 of
-5 objects. Of the 48 clusters that one metadata value defines, none is
-defined by condition, AD against control, sex, APOE and age; every one
-is a donor, a study or a design variable. B1’s table does record 1
-cluster defined by the PMI split: custom’s excGSE263468 cluster 4
-(Doublet/ambient, 13,861 nuclei), 94% of whose nuclei with a value are
-PMI below the median, top study GSE284141 (60%); in that pool PMI is
-recorded only for GSE284141. That is a study effect, not a PMI effect:
-PMI exists only for that study in that pool (section 3).</li>
+batch, study and region. On the variance test, AD against control
+exceeds a within-study permutation null only with custom’s integration,
+and sex in 0 of 5 objects; the neighbour-mixing test is below its null
+in 4 further cases (sex in ALL custom (q 0.002), AD against control in
+ALL fable5.1 (q 0.033), APOE in excGSE263468 custom (q 0.023) and age in
+excGSE263468 custom (q 0.038)). PMI structures the embedding in ALL
+only, through its median split in ALL custom (p 0.009, q 0.017); numeric
+PMI is within its null in every object, and in ALL PMI is recorded for
+only 61 donors of GSE263468 and GSE284141. Of the 48 clusters that one
+metadata value defines, none is defined by condition, AD against
+control, sex, APOE or age; every one is a donor, a study or a design
+variable, except 1 defined by the PMI split: custom’s excGSE263468
+cluster 4 (Doublet/ambient, 13,861 nuclei, 60% of them from GSE284141).
+In that pool PMI is recorded only for GSE284141, so only those nuclei
+carry a value, and 94% of them are below the pool’s median. That
+reflects that study, not PMI as a property of donors across studies
+(section 3).</li>
 <li><strong>The composition finding: fewer GABAergic neurons and more
 microglia in AD, the microglia increase the weaker of the two.</strong>
 With sorted material excluded and study as a covariate, the GABAergic
@@ -1556,8 +1563,8 @@ each flag?</td>
 <td>5</td>
 <td>in this report</td>
 <td>2026-11-13</td>
-<td>d28bd0fa07e2</td>
-<td>456b978aba65</td>
+<td>91b5b83b0fe4</td>
+<td>5e1f349ca962</td>
 </tr>
 <tr>
 <td>B2</td>
@@ -1577,8 +1584,8 @@ each half of each flag?</td>
 <td>7</td>
 <td>in this report</td>
 <td>2026-11-13</td>
-<td>4fc5ddaf2b24</td>
-<td>a46fc8235780</td>
+<td>bd3f7540ee51</td>
+<td>bb663b11774e</td>
 </tr>
 </tbody>
 </table>
@@ -1614,10 +1621,11 @@ median split in ALL, none in excGSE263468. Chemistry and region are
 tested between the libraries of the same GSE263468 donors; in
 excGSE263468 they, and the sort, are constant within every study and so
 not separable from study. The PMI split reaches p &lt; 0.05 in four of
-five objects but BH q &lt; 0.05 in one, and numeric PMI stays within its
-null everywhere. Sex, APOE ε4 and age stay within their null in every
-object. The NeuN sort does not move nuclei of the same class within a
-donor.</li>
+five objects but BH q &lt; 0.05 only in ALL custom (q = 0.017); numeric
+PMI stays within its null everywhere (q 0.12 to 0.44), and in ALL PMI is
+recorded for two studies only. Sex, APOE ε4 and age stay within their
+null in every object. The NeuN sort does not move nuclei of the same
+class within a donor.</li>
 <li>AD against control exceeds the null in the custom objects only
 (excGSE263468 custom and ALL custom; BH q &lt; 0.05 in ALL custom); not
 in excGSE263468 fable5.1 (p = 0.10), excGSE263468 ClawBio (p = 0.058)
@@ -1625,8 +1633,10 @@ and ALL fable5.1 (p = 0.40).</li>
 <li>48 clusters are defined by one metadata value under B1’s rule: 23 by
 one or two donors, 16 by a study, eight by a design variable (chemistry,
 region or sort) and one by a donor-level covariate (the PMI split, in a
-cluster the custom team labelled doublet/ambient). None is defined by AD
-against control, sex, APOE or age.</li>
+cluster the custom team labelled doublet/ambient; the definition rests
+on GSE284141 alone, the only study of that pool with PMI, so it is a
+study effect, not a PMI one). None is defined by AD against control,
+sex, APOE or age.</li>
 <li>Two teams’ clusterings give AD donors a larger share of astrocytes
 in a GFAP-high cluster. B1 reads this as candidate biology; the
 composition analysis (B3, section 5) is testing it.</li>
@@ -2082,14 +2092,27 @@ excGSE263468 ClawBio 7, ALL custom 12, ALL fable5.1 8): 23 defined by
 one or two donors, 16 by one study, eight by a design variable
 (chemistry 5, region 2, sort 1) and one by a donor-level covariate. No
 cluster is defined by AD against control, by the four-level condition,
-by sex, by APOE ε4 or by age. The one defined by a donor-level covariate
-is excGSE263468 custom cluster 4 (Doublet/ambient, 13,861 nuclei): 94%
-of its nuclei with a recorded PMI come from donors below the pool’s PMI
-median (expected 54%), but PMI is recorded for only 60% of its nuclei,
-those of GSE284141, the one study of this pool with PMI. Within study,
-six of the study-defined clusters (excGSE263468 custom 24, excGSE263468
-custom 34, excGSE263468 fable5.1 33, ALL custom 30, ALL custom 37 and
-ALL fable5.1 22) hold only GSE303823’s non-AD dementia donors.</p>
+by sex, by APOE ε4 or by age. The one cluster defined by a donor-level
+covariate is excGSE263468 custom cluster 4 (Doublet/ambient, 13,861
+nuclei), defined by the PMI median split: 94% of its nuclei with a
+recorded value come from donors below the median. <strong>This is a
+GSE284141 effect, not a PMI one.</strong> In this pool PMI is recorded
+only for GSE284141’s 16 donors (8 ≥ median and 8 &lt; median), so the
+split is a split of that study’s donors. Only the cluster’s GSE284141
+nuclei carry a value (60% of the cluster; three studies contribute at
+least 5% each), and the 94% is computed on them: the rule detects that
+this cluster’s GSE284141 nuclei come mostly from that study’s
+shorter-PMI donors, which cannot be told apart from anything else that
+distinguishes those donors within GSE284141. B1’s summary that no
+cluster is defined by PMI should be read with this: under its rule one
+cluster is, and that rests on one study. B1’s two tables also disagree
+on the share expected from the cluster’s class make-up: 54% in
+<code>clusters_defined_by_metadata.tsv</code>, 94% in
+<code>cluster_composition_all.tsv</code>; with the second, the cluster
+would fail the rule’s 75% limit. Within study, six of the study-defined
+clusters (excGSE263468 custom 24, excGSE263468 custom 34, excGSE263468
+fable5.1 33, ALL custom 30, ALL custom 37 and ALL fable5.1 22) hold only
+GSE303823’s non-AD dementia donors.</p>
 <p><strong>B1’s readings (interpretation, not measurement).</strong> B1
 reads the clusters as follows; these readings are its inference from the
 composition, the QC medians and the teams’ labels, not results of a
@@ -2905,8 +2928,8 @@ cluster is a donor, a study or a design variable; its table defines
 excGSE263468 custom cluster 4 by the PMI median split (a donor-level
 covariate). The report lists it as a QC class (doublet/ambient), its
 table’s reading as candidate biology or a donor-level confound. Within
-this pool PMI is one study’s, so it cannot define a cluster across
-studies.</li>
+this pool PMI is one study’s, so the definition is a GSE284141 effect
+(above), and B1’s two tables give different expected shares for it.</li>
 <li>The report says the mixing statistics agree with the variance
 ranking in order and direction; the descriptive mixing ratio orders the
 covariates differently (donor among the most mixed), and eight mixing
@@ -4082,14 +4105,16 @@ flag? This section is filled when B2 hands back its report, methods and
 tables; nothing from its partial outputs is used here.</p>
 <p>Planned figures and tables (numbers reserved):</p>
 <ul>
+<li>Figure 6.1: Differential expression: the full-data
+AD-against-control genes per cell type, both pools.</li>
+<li>Figure 6.2: Differential expression: verdict for each flag and cell
+type.</li>
 <li>Table 6.1: Differential expression: flag by cell type, replication
 against matched random subsets, interaction, verdict.</li>
-<li>Figure 6.1: Differential expression: agreement of each half with the
+<li>Figure 6.3: Differential expression: agreement of each half with the
 full data against matched random subsets.</li>
-<li>Figure 6.2: Differential expression: genes with a flag-by-condition
+<li>Figure 6.4: Differential expression: genes with a flag-by-condition
 interaction against the permutation null.</li>
-<li>Figure 6.3: Differential expression: verdict for each flag and cell
-type.</li>
 </ul>
 </div>
 <h1 id="do-the-published-claims-hold-b5">7. Do the published claims
@@ -5104,11 +5129,14 @@ flag split its six pooled libraries in B5’s flag table. Table file:
 <ul>
 <li><strong>Which metadata matters.</strong> For the embedding, donor
 and library dominate; region and chemistry structure nuclei of the same
-donor inside GSE263468; sex, APOE and age do not structure any
-embedding. For composition, no flag meets B3’s rule, at a power that
-detects only a reversal, and the PMI interaction is an unresolved
-candidate (section 5). For the published claims the question cannot be
-answered.</li>
+donor inside GSE263468; on the variance test sex, APOE and age structure
+no embedding, while the neighbour-mixing test is below its null in 4
+cases (sex in ALL custom (q 0.002), AD against control in ALL fable5.1
+(q 0.033), APOE in excGSE263468 custom (q 0.023) and age in excGSE263468
+custom (q 0.038)); PMI does so in ALL only, on few donors. For
+composition, no flag meets B3’s rule, at a power that detects only a
+reversal, and the PMI interaction is an unresolved candidate (section
+5). For the published claims the question cannot be answered.</li>
 <li><strong>What is robust so far.</strong> The lower GABAergic share in
 AD holds with every team’s labels, in both pools and under the
 reviewer’s corrected intervals. The higher microglial share has the same
@@ -5150,11 +5178,11 @@ exist.</li>
 </ul>
 <h1 id="appendix">Appendix</h1>
 <h2 id="a.-build-and-provenance">A. Build and provenance</h2>
-<p>This report was built on 2026-11-13 14:02 UTC by
+<p>This report was built on 2026-11-13 14:05 UTC by
 <code>analyses/report/scripts/build_report.sh</code>, from the analyses’
 tables at the versions identified by checksum in the table below. Track
-B’s repository was at commit 3a5f152 on branch
-<code>metadata-sensitivity</code> (2026-11-13 14:02); the report folder
+B’s repository was at commit 0b1b07d on branch
+<code>metadata-sensitivity</code> (2026-11-13 14:04); the report folder
 may hold changes not yet pushed there. Every number in the text, figures
 and tables is produced by a script from those tables; none is typed by
 hand. The log of Track B is <code>docs/log-track-b.md</code>, and each
@@ -5262,7 +5290,7 @@ table of this report.</caption>
 <td>Figure 0.1, Table 0.1</td>
 <td><code>analyses/report/build/verdicts/B1.tsv</code></td>
 <td>35cf1c156bb8</td>
-<td>2026-11-13 14:02</td>
+<td>2026-11-13 14:05</td>
 <td><code>metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B1.tsv</code></td>
 <td></td>
 </tr>
@@ -5270,7 +5298,7 @@ table of this report.</caption>
 <td>Figure 0.1, Table 0.1</td>
 <td><code>analyses/report/build/verdicts/B3.tsv</code></td>
 <td>7cb9c6953358</td>
-<td>2026-11-13 14:02</td>
+<td>2026-11-13 14:05</td>
 <td><code>metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B3.tsv</code></td>
 <td></td>
 </tr>
@@ -5278,7 +5306,7 @@ table of this report.</caption>
 <td>Figure 0.1, Table 0.1</td>
 <td><code>analyses/report/build/verdicts/B5.tsv</code></td>
 <td>58578e06e660</td>
-<td>2026-11-13 14:02</td>
+<td>2026-11-13 14:05</td>
 <td><code>metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B5.tsv</code></td>
 <td></td>
 </tr>

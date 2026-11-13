@@ -16,3 +16,18 @@ The numbers in the slide's text were checked against these tables and these sour
 - The two reviews, `review/B3_composition_review.md` and `review/B5_claims_review.md`.
 
 The B3 estimates in `limma_results.tsv` are natural-log changes in the centred log-ratio; the slide divides them by ln 2 to give log2, as B3's report does.
+
+## Version 2 of the slide (`trackB_key_findings_2026-11-13_v2`, about 15:40 UTC)
+
+Built from the corrected analyses. The first version's files above are kept so that `trackB_key_findings_2026-11-13` can be traced.
+
+| File | Copied from (under `analyses/`) | md5 |
+|---|---|---|
+| `B3v2_corr_full.tsv` | `metadata_sensitivity_composition/tables/corr_full.tsv` (B3 version 2: log-ratio over the six classes present in every unit) | `45c38593913ad8a1e2edc77f4c77b1c4` |
+| `B5v2_claims_full_data.tsv` | `metadata_sensitivity_claims/tables/claims_full_data_v2.tsv` (B5 version 2; registry rule in `verdict_registry`) | `139cdc40ba455ec661ddfb4f28fcf4ba` |
+
+Text also checked against these sources:
+
+- B3 version 2's `report.md` ("In short", power and Hartung–Knapp results).
+- B5 version 2's `counts_side_by_side_v2.tsv`.
+- The B1 review, `review/B1_structure_review.md`, for the astrocyte caveats, GSE327289's batch and the chance rate of defined clusters.

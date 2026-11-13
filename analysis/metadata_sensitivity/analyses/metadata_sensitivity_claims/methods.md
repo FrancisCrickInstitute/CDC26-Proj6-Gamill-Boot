@@ -169,3 +169,33 @@ Recorded here as they happen; none changes a verdict rule.
 - Schurch NJ et al. (2016). How many biological replicates are needed in an RNA-seq experiment and which
   differential expression tool should you use? *RNA* 22:839-851. Used for: subsampling replicates shows how much
   significance is lost with fewer replicates; edgeR/DESeq2 at low replicate numbers.
+
+## 8. Version 2 (about 13:45 to 14:05 UTC): changes after the independent review
+
+The review is `analyses/review/B5_claims_review.md`. Every change is logged in `actions_reasons_log.txt`. v1 is in
+`superseded/v1_2026-11-13T1323/`.
+
+**Primary analysis.** The registry's rule (section 1) stays primary. Sections 3 to 6 are unchanged, except:
+
+- **Mapping.** Grubman C11 (C3) and C12 (APOE) are tested as adaptations on the authors' broad astrocyte and OPC
+  classes. The five Farrell claims use the registry's label column (fable5.1 `cell_type_coarse`): Endothelial, Mural cell
+  (the registry's "Pericyte" is absent from that column), Astrocyte, Microglia/PVM. These cells are joined to the
+  prepared object by cell ID (137,182 of 137,182).
+- **Interactions.** An interaction with a flag-by-group cell under 3 donors is still estimated but marked not
+  assessable. BH runs only over the assessable interactions. For each one, an approximate standard error
+  (abs(estimate) / z of its two-sided p) and the 80%-power minimum detectable difference (2.80 x SE) are reported.
+- **Flags.** B1's 13:19 `donor_flags.tsv` gives the GSE138852 pooled libraries a sex, and it is used.
+
+**Sensitivity analyses.** All were chosen after the results and the review were seen; none changes the primary verdicts.
+
+- **S1, claim-level rule.** The claim gene's one-sided p in the claimed direction (p/2 when the estimate has the
+  claimed sign, else 1 - p/2), BH across all tested claims of the analysis. Reproduced when q is below the claim's alpha
+  and abs(log2FC) is above its floor. Contradicted needs the same in the opposite direction. A half-level verdict is not
+  defined under this rule, because the correction set changes with every subset.
+- **S2, Chia with sex.** edgeR quasi-likelihood with design `~ sex + condition`.
+- **S3, Rodriguez-Rodriguez with DESeq2.** DESeq2 1.52.0, Wald test, `~ condition`, on genes with at least 10 counts.
+- **S4, Estrella with one library per donor.** The five control "...MG" libraries are dropped. The full data, halves,
+  random subsets and interactions are rerun.
+- **S5, 2-nucleus floor.** Applied to every unit where the 10-nucleus floor binds: Nguyen, and Grubman endothelial.
+  This replaces v1's 3-nucleus Nguyen exploratory run. It is one floor rule rather than one per study.
+- **Counts.** Each scenario replaces only the affected claims' estimates, then rescores every claim under both rules.

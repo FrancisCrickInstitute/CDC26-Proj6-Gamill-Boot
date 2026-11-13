@@ -305,3 +305,98 @@ So "a random-effects meta-analysis gives the same picture" holds for the point e
 | Labelling differences, "up to 5 of 10 classes" | Up to 4, mostly ClawBio against custom; custom against fable5.1 differs only in GABAergic |
 | Meta-analysis "same picture" | Same point estimates. With HKSJ the microglia increase is not established |
 | GSE303823 "striatal and ventricular" | Prefrontal cortex |
+
+---
+
+## Addendum: follow-up check of version 2 (2026-11-13, about 14:20 UTC)
+
+I read `report.md` version 2 in full, including the reply section, and scripts 12 (corrected models), 15 (leave-one-donor-out) and 10 (astrocytes). I checked the new tables against the report: `corr_*`, `core_*`, `astro_*` and `gse303823_neuron_check.tsv`. Version 1 is preserved in `superseded/`. I did not rerun the corrected models; this follow-up reads code and tables.
+
+### Verdict on version 2
+
+**Sound.** Every finding of the review is addressed, most of them fully. Three new points need small corrections, two of them in wording. One observation bears on B5's analysis rather than B3's.
+
+### 1. Status of each finding
+
+| Finding | Status | Where |
+|---|---|---|
+| 1a. Absent classes in GSE327289 turned into effects | **Addressed** | The basis is restricted to classes present in every unit. GSE327289 is compared only on log2(microglia/astrocyte) (§2.1). The v1 shifts are withdrawn |
+| 1b. The ALL "within-donor" sort test and the OPC flip | **Addressed** | §2.3 decomposition. The same pattern as my rerun: summed NeuN+ libraries move nothing (≤ 0.03); the NeuN+-only donors move everything |
+| 1c. Paired NeuN+ against All-nuclei comparison | **Addressed** | §2.2. The figures reproduce mine (log2 glut/GABA +0.14 to +0.17, p 0.12–0.20) |
+| 1d. Calibration for library-level flags | **Addressed (by deletion)** | §4.5 keeps it, descriptively, for sex, APOE4 and the study leave-outs |
+| 2. Interaction not within study; separability check | **Addressed** | Code checked (`12_corrected_models.R` C): study, study × AD, study × level, AD × level, fitted only in studies with all four cells; donor block for library-level flags. Age and PMI are continuous, centred within study, with study-specific slopes. Pool-wide BH is added |
+| 3. Verdict rule redundant; pre-specification | **Addressed** | The revised rule needs both the within-flag and the pool-wide q < 0.05; calibration is out of the verdict. §5 states the timing plainly, including that v1's 13:10 time was an estimate |
+| 4. Power | **Addressed** | Minimum detectable effect per row and per flag (§1c), and in the headline |
+| 5. Rare classes and fact errors | **Addressed** | Rare classes are descriptive (§4.2); tissue facts corrected. On the striatal neurons, B3 is right and I was wrong (point 4 below) |
+| 6. GSE263468 library mix | **Addressed** | §4.4. The headline now says the ALL microglia effect shrinks to +0.37 to +0.43, and is not significant with ClawBio's labels |
+| 7. Intervals and meta-analysis | **Addressed** | Bootstrap replaced by moderated-t intervals; Hartung–Knapp–Sidik–Jonkman meta-analysis; labelling differences tested by limma on the unit-level difference |
+| 8. Reporting details | **Addressed** | The sign convention is stated in every row label |
+
+### 2. The new methods
+
+**Six-class log-ratio basis, with an 80% presence threshold chosen after looking at zero rates: acceptable, with one gap.**
+
+- **Why the timing is acceptable.** The threshold was chosen on zero rates, not on effects, so the risk that choosing it after looking biases the AD effects is small, and B3 says when it was chosen.
+- **What it changes.** It does tighten the headline. Microglia in ALL goes from q 0.07–0.10 (ten classes) to q ≤ 0.034. Part of "firmer within these data" is the choice of basis.
+- **The gap: presence is not the same as adequate counts.** GSE138852's glutamatergic class passes the threshold with the custom labels while holding only 2–8 nuclei per library. The one "matters" verdict that survives leaving out a donor (largest q 0.09, 96% of drops keep q < 0.05) is of exactly that kind. B3 dismisses it because it is label-dependent and rests on few nuclei, which is right. A minimum count per class and unit (for example 20 nuclei) would exclude it by rule rather than by judgement.
+- **A cheap check worth adding.** Pairwise log-ratios that do not depend on the basis, such as log(GABAergic/glutamatergic) and log(microglia/oligodendrocyte).
+
+**Within-study interaction: correct.**
+
+- **The design.** It is the model I recommended, and separability now requires every level × condition cell within a study.
+- **One thin spot.** Separability sums the cell counts over the qualifying studies. Sex in excGSE263468 passes on 4 female controls spread over three studies, and the minimum detectable effect (about 1.9 log2) reflects how thin that is.
+- **Continuous age and PMI.** The specification is correct: centred within study, with study-specific slopes. In excGSE263468 the PMI test rests on GSE284141's 4 controls, whose PMI spans only 19–29 hours. The control slope is therefore barely identified, and that is why one donor removes the result. B3 reports this.
+
+**Hartung–Knapp meta-analysis: correct.**
+
+- **The formula.** SE² = Σwᵢ(yᵢ − μ)² / ((k − 1)Σwᵢ), with t on k − 1 degrees of freedom. This is the untruncated version. With I² of 37–67% for the two classes of interest the truncation would not matter.
+- **What it shows.** No interval excludes 0, and B3's reading ("not established as something every study would show") is right.
+
+**Minimum detectable effect: correct.**
+
+- **The formula.** (t₀.₉₇₅,df + t₀.₈,df) × SE, plus a version Bonferroni-corrected over the six classes.
+- **B3's claim for continuous age and PMI.** B3 calls these tests "moderately informative" because their detectable effect (0.5–0.7 log2 per 10 years, or per doubling of PMI) is about the size of the finding. That holds only if the variables vary by about one unit within study. Within-study PMI spans several doublings in GSE263468 but less than one among GSE284141's controls. Quote the detectable effect over the interquartile range, not per unit.
+
+**Leave-one-donor-out checks: correct.**
+
+- **The method.** `15_robustness.R` refits the identical model, leaving out each donor in turn.
+- **PMI.** Leaving out GSE284141's control D13 takes q to 0.62. That fully supports "rests on one control donor".
+- **GSE138852 glutamatergic.** It survives leaving out donors (largest q 0.09). Its dismissal rests on label dependence and few nuclei, not on this check, and the report's §1d should say so plainly. The current wording "Neither survives a check" slightly overstates for this one.
+
+**log2(microglia/astrocyte) for GSE327289: sound.**
+
+- **Why it works.** The two classes are present in every unit. The 0.5 pseudocount biases units with few astrocytes slightly, about −0.05 to −0.1 log2 for counts around 5–10, small next to −1.3 to −1.9.
+- **What it depends on.** The effect depends on whose labels are used. With the same 16/7 donors, the GSE327289-only AD effect ranges from −0.19 (fable5.1, ALL labels) to −1.40 (custom, ALL labels), and only one of the six GSE327289-only fits has p < 0.05. Since the interaction is not separable from study anyway, report it as "points the other way in GSE327289, with label-dependent size".
+
+### 3. The astrocyte addendum
+
+**The test is correctly built.**
+
+- one value per donor;
+- study as a covariate;
+- three scales: log-ratio, share, and a quasi-binomial GLM on the counts, which handles overdispersion;
+- donors with at least 20 astrocytes.
+
+**But the wording claims too much.**
+
+- **Why it cannot confirm.** The hypothesis was chosen after B1 saw the signal. The GFAP-high clusters were drawn on the same nuclei, by pipelines that could see condition. So the p-values (0.002–0.005) are not confirmatory, and "a confirmation in the same data" is a contradiction in terms.
+- **What the analysis does show.** The cluster-level signal is not a cell-level pseudoreplication artefact: it holds when each donor counts once, it is positive in three of the four informative studies, and it does not depend on one or two donors.
+- **Not independent support.** The two teams' clusterings share nuclei and donors, so their agreement is not two pieces of evidence.
+- **Fix.** Describe the result as "a donor-level re-estimate of a signal selected in these data", without "confirmation". Keep the dissection caveat (white-matter content), which is the most plausible alternative explanation.
+
+### 4. B3's points of disagreement
+
+1. **Striatal neurons in GSE303823: I accept B3's correction.** `gse303823_neuron_check.tsv` shows a medium-spiny-like population in 10 of the 12 DLB and PDD donors, up to 2,651 of 4,865 nuclei (DLB_7) with custom labels. It is absent from all AD and control donors. My "nothing supports it" was wrong. B3 is also right that it does not touch the AD-against-control contrast.
+
+   **This bears on B5.** It suggests that several DLB and PDD samples contain striatal tissue although the recorded region is prefrontal cortex. Chia's DLB and PDD claims (C03–C06) compare those donors' microglia and oligodendrocytes with prefrontal controls, so they may be confounded with region. I flag this in the B5 addendum.
+2. **PMI in ALL as a continuous variable: accepted.** It was my recommendation. Within flag q is 0.06–0.09, and pool-wide q is 0.30 or more; "unresolved candidate" is the right label. The chemistry imbalance among GSE263468's controls that I noted is still in the design, but it no longer matters, because nothing is significant.
+3. **Deleting the calibration for library-level flags: accepted.** It was one of the two options I offered, and the within-study interaction answers the same question. B3 records it as a departure from the brief, which is correct.
+
+### What still changes a conclusion
+
+Nothing in B3's conclusions. The two wording fixes are:
+
+- the astrocyte result is a donor-level re-estimate, not a confirmation;
+- §1d should say the GSE138852 result survives leaving out donors and is set aside because it is label-dependent and rests on few nuclei.
+
+The striatal tissue in GSE303823's DLB and PDD donors changes a conclusion in B5, not in B3.

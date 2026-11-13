@@ -5,9 +5,9 @@
 | B1-flags | The metadata inventory and the per-donor flags (B1, step 1). | analyses/metadata_structure/ | 1 | in this report | 2026-11-13 | 6b86a73e84d5 | 56d5b7b55c8f |
 | B1 | Which metadata structures each team's embedding and clustering, and which clusters one metadata value defines? | analyses/metadata_structure/ | 3 | in this report | 2026-11-13 | 6b86a73e84d5 | 56d5b7b55c8f |
 | B4 | Do the cell populations (embedding and clustering) hold in each half of each flag? | analyses/metadata_sensitivity_clustering/ | 4 | awaiting result |  |  |  |
-| B3 | Does cell-type composition, AD against control, hold in each half of each flag? | analyses/metadata_sensitivity_composition/ | 5 | in this report | 2026-11-13 | d28bd0fa07e2 | 456b978aba65 |
+| B3 | Does cell-type composition, AD against control, hold in each half of each flag? | analyses/metadata_sensitivity_composition/ | 5 | in this report | 2026-11-13 | 91b5b83b0fe4 | 5e1f349ca962 |
 | B2 | Does cell-type differential expression, AD against control, hold in each half of each flag? | analyses/metadata_sensitivity_de/ | 6 | awaiting result |  |  |  |
-| B5 | Do the 59 published claims hold in each half of each flag? | analyses/metadata_sensitivity_claims/ | 7 | in this report | 2026-11-13 | 4fc5ddaf2b24 | a46fc8235780 |
+| B5 | Do the 59 published claims hold in each half of each flag? | analyses/metadata_sensitivity_claims/ | 7 | in this report | 2026-11-13 | bd3f7540ee51 | bb663b11774e |
 
 : **Table 2.1.** The analyses behind this report and their status at this build.
 

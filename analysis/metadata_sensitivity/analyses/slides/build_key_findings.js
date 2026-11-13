@@ -28,14 +28,16 @@ const b1Data = b1Teams.map(([col, name]) => ({
 }));
 
 // B3: AD - control, change in the class's centred log-ratio, converted from natural log to log2.
-const limma = tsv("B3v1_limma_results.tsv").filter(
-	(r) => r.analysis === "full" && r.variant === "primary" && r.model === "clr" && r.coef_name === "conditionAD",
-);
+// B3 version 2 (after review): log-ratio over the six classes present in every unit, study as fixed covariate.
+const corr = tsv("B3v2_corr_full.tsv").filter((r) => r.model === "clr");
 const est = (src, cls) => {
-	const r = limma.find((x) => x.source === src && x.class === cls);
+	const r = corr.find((x) => x.source === src && x.cls === cls);
 	return +(parseFloat(r.estimate) / Math.LN2).toFixed(2);
 };
-if (Math.abs(est("cus_exc", "gaba") + 1.03) > 0.01) throw new Error("B3 snapshot is not the reviewed first version");
+const qOf = (src, cls) => parseFloat(corr.find((x) => x.source === src && x.cls === cls).q_within);
+for (const src of ["cus_exc", "fab_exc", "cla_exc", "cus_all", "fab_all", "cla_all"]) {
+	for (const cls of ["gaba", "micro"]) if (!(qOf(src, cls) < 0.05)) throw new Error(`B3 v2: ${src} ${cls} q >= 0.05; update the slide text`);
+}
 const b3Cats = [["gaba", "exc", "GABAergic, exc"], ["gaba", "all", "GABAergic, ALL"], ["micro", "exc", "Microglia, exc"], ["micro", "all", "Microglia, ALL"]];
 const b3Data = [["cus", "custom"], ["fab", "fable5.1"], ["cla", "ClawBio"]].map(([pre, name]) => ({
 	name,
@@ -44,16 +46,16 @@ const b3Data = [["cus", "custom"], ["fab", "fable5.1"], ["cla", "ClawBio"]].map(
 }));
 
 // B5: claims per study by verdict, under the registry's own threshold.
-const claims = tsv("B5v1_claims_full_data.tsv");
+const claims = tsv("B5v2_claims_full_data.tsv"); // version 2, after review
 const papers = [["chia2025", "Chia 2025"], ["rodriguez", "Rodriguez-R. 2025"], ["estrella2026", "Estrella 2026"], ["farrell2025", "Farrell 2025"], ["grubman2019", "Grubman 2019"], ["nguyen2020", "Nguyen 2020"]];
-const count = (key, v) => claims.filter((r) => r.paper.startsWith(key) && r.verdict_full === v).length;
-const b5Data = [["reproduced", "Reproduced"], ["direction_only", "Right direction, below threshold"], ["untestable", "Untestable"]].map(([v, name]) => ({
+const count = (key, v) => claims.filter((r) => r.paper.startsWith(key) && r.verdict_registry === v).length;
+const b5Data = [["reproduced", "Reproduced"], ["direction_only", "Right direction, below threshold"], ["not_reproduced", "Opposite sign, not significant"], ["untestable", "Untestable"]].map(([v, name]) => ({
 	name,
 	labels: papers.map(([, lab]) => lab),
 	values: papers.map(([key]) => count(key, v)),
 }));
-const total = (v) => claims.filter((r) => r.verdict_full === v).length;
-if (claims.length !== 59 || total("reproduced") !== 9 || total("direction_only") !== 32) {
+const total = (v) => claims.filter((r) => r.verdict_registry === v).length;
+if (claims.length !== 59 || total("reproduced") !== 10 || total("direction_only") !== 33 || total("not_reproduced") !== 2 || total("untestable") !== 14) {
 	throw new Error(`claims table changed: ${claims.length} claims, ${total("reproduced")} reproduced; update the slide text`);
 }
 if (b5Data.reduce((s, d) => s + d.values.reduce((a, b) => a + b, 0), 0) !== 59) throw new Error("paper keys miss some claims");
@@ -71,7 +73,7 @@ const THEME = {
 };
 const K = THEME.colors;
 const TEAM = [K.accent1, K.accent2, K.accent3];
-const VERDICT = [K.accent4, K.accent5, K.accent6];
+const VERDICT = [K.accent4, K.accent5, "B5523B", K.accent6];
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 in
@@ -109,7 +111,7 @@ const cards = [
 		caption: "% of embedding variance within cell class, excGSE263468",
 		bullets: [
 			"Donor explains 4–23% (by team); AD vs control 0.1–1.3%; sex at most 1.5%.",
-			"48 clusters are defined by one metadata value, mostly one donor or one study. None by AD, sex, APOE4 or age.",
+			"48 clusters are defined by a single donor, study or design value. None by AD, sex, APOE4 or age (rare by chance anyway).",
 		],
 		chart: (x, y, w, h) =>
 			s.addChart(pres.charts.BAR, b1Data, {
@@ -121,11 +123,11 @@ const cards = [
 			}),
 	},
 	{
-		title: "AD donors have fewer GABAergic neurons",
-		caption: "AD − control, log2 change in share, study-adjusted",
+		title: "AD donors: fewer GABAergic neurons, more microglia",
+		caption: "AD − control, log2 change in share, study as fixed effect",
 		bullets: [
-			"GABAergic: q\u00A0<\u00A00.05 in 3 of 6 team × pool fits. The microglia rise is weaker: 1 of 6, and not established with study as random.",
-			"No flag met the rule for changing either, but only a reversal was detectable. PMI × microglia: fragile, under review.",
+			"Both at q\u00A0<\u00A00.05 with every team's labels in both pools. With study as random (4–5 studies), neither interval excludes 0.",
+			"No flag robustly changes either, but only changes of 1.2 to 3 log2 were detectable; the effects are 0.5 to 1.1.",
 		],
 		chart: (x, y, w, h) =>
 			s.addChart(pres.charts.BAR, b3Data, {
@@ -137,20 +139,29 @@ const cards = [
 			}),
 	},
 	{
-		title: "Published claims: none contradicted, none can be split",
+		title: "Published claims: too few donors to split by a flag",
 		caption: "59 claims by study, on the registry's own threshold",
 		bullets: [
-			"41 testable: 9 reproduced (6 only at uncorrected p), 32 right direction, 0 contradicted. A claim-level test: 36 (post hoc).",
-			"Reproduced claims have ~4 donors per group, too few to split; Estrella's splittable ones miss FDR\u00A0<\u00A00.05 and are batch-confounded.",
+			"45 testable: 10 reproduced (6 only at uncorrected p), 33 right direction, 2 opposite sign near zero. A claim-level test: 40 (post hoc).",
+			"9 of the 10 have about 4 donors per group, too few to split. The tenth fails in both halves, as random subsets of that size do.",
 		],
-		chart: (x, y, w, h) =>
+		chart: (x, y, w, h) => {
+			s.addText(
+				b5Data.flatMap((d, k) => [
+					{ text: "\u25A0 ", options: { color: VERDICT[k], fontSize: 10 } },
+					{ text: d.name, options: { color: K.dk1, fontSize: 10, breakLine: k === 1 } },
+					...(k === 0 || k === 2 ? [{ text: "    ", options: { fontSize: 10 } }] : []),
+				]),
+				{ x: x + 0.1, y, w: w - 0.1, h: 0.4, isTextBox: true, margin: 0, valign: "top", objectName: "B5 claims legend" },
+			);
 			s.addChart(pres.charts.BAR, b5Data, {
-				x, y, w, h, objectName: "B5 claims chart",
+				x, y: y + 0.42, w, h: h - 0.42, objectName: "B5 claims chart",
 				barDir: "bar", barGrouping: "stacked", barGapWidthPct: 40, chartColors: VERDICT,
 				catAxisOrientation: "maxMin", valAxisHidden: true, valAxisMaxVal: 14, valGridLine: { style: "none" }, catGridLine: { style: "none" },
 				showValue: true, dataLabelPosition: "ctr", dataLabelFormatCode: "0;;;", dataLabelColor: "FFFFFF", dataLabelFontSize: 10, dataLabelFontBold: true,
-				catAxisLabelFontSize: 10, showLegend: true, legendPos: "t", legendFontSize: 10, ...axisText,
-			}),
+				catAxisLabelFontSize: 10, showLegend: false, ...axisText,
+			});
+		},
 	},
 ];
 
@@ -173,15 +184,15 @@ const band = [
 	{
 		head: "Also found",
 		bullets: [
-			"Candidate: more GFAP-high astrocytes in AD donors in two teams' clusterings (+23 points, q = 0.19; +13 points, q = 0.047). Being retested on the same data.",
-			"Metadata fixes: GSE243292 is 10x v2 and male-only; GSE327289's tauopathies coincide with batch; the custom condition field is ad_path_stage.",
+			"Candidate only: more GFAP-high astrocytes in AD donors (+15 to +29 points). Same donors in both teams, not robust to dropping a study, absent in GSE263468's donors.",
+			"Metadata fixes: GSE243292 is male-only, v2-generation 10x; GSE327289's AD donors share one batch; condition fields differ by object.",
 		],
 	},
 	{
 		head: "Still running",
 		bullets: [
 			"B2: does cell-type differential expression hold in each flag half? B4: do clusters and neighbourhoods hold?",
-			"Independent reviews: B3 and B5 done, corrections being applied; B1 under way. Full report (HTML + PDF) to follow.",
+			"Reviews of B1, B3 and B5 done: B3 and B5 corrected (rechecks under way), B1 being corrected. Full report (HTML + PDF) being updated.",
 		],
 	},
 ];
@@ -201,9 +212,9 @@ s.addNotes(
 	[
 		"Sources (Track B, cdc26-sort-audit/analyses/):",
 		"1: metadata_structure/tables/covariate_ranking_wide.tsv, clusters_defined_by_metadata.tsv, cluster_donor_level_tests_all.tsv.",
-		"2: metadata_sensitivity_composition/tables/limma_results.tsv (CLR limma, study as covariate, sorted material excluded; estimates converted to log2); review: review/B3_composition_review.md.",
-		"3: metadata_sensitivity_claims/superseded/v1_2026-11-13T1323/tables/claims_full_data.tsv (first version, before the review corrections); review: review/B5_claims_review.md (claim-level rule: the gene's one-sided p, BH across the 41 claims; chosen after results were seen).",
-		"Caveats: the composition review found the sorted-material contrast is mostly a log-ratio artefact and the null flag verdicts can detect only large interactions (about 1.4 to 2.5 log2). Corrections are being applied.",
+		"2: metadata_sensitivity_composition/tables/corr_full.tsv, version 2 after review (CLR over the six classes present in every unit, limma, study as fixed covariate, sorted material excluded; estimates converted to log2). Random-effects (Hartung-Knapp) and power: corr_meta.tsv, md_power.md. Astrocytes: astro_full.md.",
+		"3: metadata_sensitivity_claims/tables/claims_full_data_v2.tsv, version 2 after review (registry rule primary; claim-level rule: the gene's one-sided p, BH across the 45 tested claims, chosen after results were seen; sensitivity counts in counts_side_by_side_v2.tsv).",
+		"Caveats: B3 v2 revised its verdict rule and its six-class threshold after v1 results were known; the reviewers are rechecking both corrected analyses.",
 	].join("\n"),
 );
 

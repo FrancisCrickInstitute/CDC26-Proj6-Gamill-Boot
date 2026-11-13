@@ -1,6 +1,6 @@
 # B5: do the published claims hold when the data are filtered by a metadata flag?
 
-**Version 2**, 2026-11-13, about 14:10 UTC, revised after an independent statistical review
+**Version 2**, 2026-11-13, about 14:05 UTC, revised after an independent statistical review
 (`analyses/review/B5_claims_review.md`; verdict "sound with corrections"). Version 1 (13:23 UTC) is in
 `superseded/v1_2026-11-13T1323/`. Written by the B5 agent for Mrinal Joshi, Crick Data Challenge 2026, Project 6.
 

@@ -4,7 +4,7 @@
 == s5_composition
 == s6_de
 == s7_claims
-wrote analyses/report/report.md (1072 lines)
+wrote analyses/report/report.md (1073 lines)
 wrote report.html
 wrote report.pdf
 {
@@ -14,7 +14,7 @@ wrote report.pdf
   "ok": true
  },
  "html": {
-  "bytes": 3883746,
+  "bytes": 3885699,
   "external_refs": [],
   "n_img": 16,
   "n_figure": 16,
@@ -25,12 +25,12 @@ wrote report.pdf
   "images_total": 16,
   "toc_entries": 18,
   "requests_blocked": [],
-  "opened_from": "/private/var/folders/bz/mcd91b7943dgjb_pkmry9wtc0000gn/T/opencode/report_html_alone_g4pjmwqx/report.html",
+  "opened_from": "/private/var/folders/bz/mcd91b7943dgjb_pkmry9wtc0000gn/T/opencode/report_html_alone_0qbjpma_/report.html",
   "ok": true
  },
  "pdf": {
   "pages": 56,
-  "bytes": 4120977,
+  "bytes": 4124061,
   "outline_entries": 18,
   "captions_expected": 36,
   "captions_missing": [],

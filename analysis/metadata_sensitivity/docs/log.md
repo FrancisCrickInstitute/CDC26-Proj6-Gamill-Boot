@@ -42,6 +42,28 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 
 21. **Report sections ready.** RS3 finished section 3 (B1). Its PMI verdict follows the rule (p and q < 0.05 in at least one object): PMI matters for the embedding in ALL only, through the median split in ALL custom (p = 0.009, q = 0.017); numeric PMI is within its null. The PMI-defined cluster is 60% GSE284141, not all of it (correcting entry 20). RS3 found further gaps between B1's tables and its report, which went to BS1 for the review: mixing tests below their null for sex, APOE, age and AD in some objects; ClawBio donor clusters inside custom's GFAP-high astrocytes; two unreported AD associations; and an expected share that differs between B1's two tables. RS6 (section 6, B2) and RS4 (section 4, B4) have scripts ready and tested on synthetic tables, showing "pending" until B2 and B4 copy their final tables into their local `tables/` folders, as both were asked to do.
 
+22. **B3 version 2 (after review).**
+    - **Main result.** On a log-ratio over the six classes present in every unit, AD has lower GABAergic share (−0.58 to −0.89 log2) and higher microglia share (+0.50 to +1.09). Both reach q < 0.05 with every labelling in both pools, with study as a fixed covariate. With study as random (Hartung–Knapp), neither interval excludes 0.
+    - **Flags.** Tested within study. The two "matters" verdicts (custom only) each fall to one donor or a handful of nuclei. The smallest detectable interaction is 1.2–3 log2.
+    - **Sorted material.** The version 1 results are withdrawn. GSE327289 is compared on microglia/astrocyte only, and there its AD effect runs the opposite way (not separable from study).
+    - **Astrocytes.** The GFAP-high addendum gives +29 (custom) and +15 (fable5.1) points.
+    - **Post hoc.** The revised rule and the 80% six-class threshold were set after version 1 was known.
+    - Sent to BR to integrate and to BS for a follow-up check.
+23. **B5 version 2 (after review).**
+    - **Registry rule.** 10 of 45 tested claims reproduce: 6 at the uncorrected tier, 4 genome-wide. 33 go the claimed direction; 2 Farrell claims have the opposite sign near zero; 14 are untestable.
+    - **Claim-level rule.** 40 of 45 (21 with Holm), labelled post hoc. Sensitivity analyses: Chia with sex, Rodriguez-Rodriguez with DESeq2 (17), Estrella on one batch, and a 2-nucleus floor.
+    - **Flags.** The flag question cannot be answered with these claims, for four stated reasons.
+    - Sent to BR and to BS for a follow-up check.
+24. **B1 review (BS1).** Sound with corrections, two major.
+    - **Null.** With the design held fixed, AD vs control exceeds its null only in custom ALL (where age and the PMI split do too). Condition exceeds it in 2 of 4 objects.
+    - **Astrocytes.** The shift is not two-team evidence: same donors, not robust to leaving out a study, tracks oligodendrocyte share, and −5 points in GSE263468's 28 donors (exploratory).
+    - **Sex.** Sex segregates neighbours in custom ALL (q 0.002).
+    - **GSE327289.** Every AD donor is in one batch, with 5 of 12 controls in the other.
+    - **Condition fields.** These differ by object (`ad_path_stage` in custom ALL only; `ad_stage`; `disease_group`).
+    - **Defined clusters.** Chance gives 0–0.4 defined clusters per object.
+    - **Sent on.** B1 to correct; B2 and B4 to check the metadata facts; B3 to re-test the astrocyte addendum (leave-one-study-out, oligodendrocyte share, whole-donor donors); BR and RS3 to carry it in the report.
+25. **Slide version 2** (`analyses/slides/trackB_key_findings_2026-11-13_v2.pptx` and `.pdf`). Built from B3 and B5 version 2 and the B1 review. The astrocyte finding is downgraded to a candidate; the claims chart shows all six studies with a text legend. Version 1 is kept.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

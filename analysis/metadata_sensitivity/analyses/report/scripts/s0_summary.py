@@ -86,15 +86,32 @@ def b1_values(V):
             st = sorted(inpool[inpool[col].fillna("") != ""]["study"].unique())
             rec = f"; in that pool {GROUP_COVS[r.covariate]} is recorded only for {words_list(st)}" \
                 if len(st) == 1 else f"; in that pool {GROUP_COVS[r.covariate]} is recorded for {len(st)} studies"
-        parts.append(f"{team}'s {pool} cluster {r.cluster} ({r.team_label}, {int(r.n_cells):,} nuclei), "
-                     f"{r.share * 100:.0f}% of whose nuclei with a value are {GROUP_COVS[r.covariate]} "
-                     f"{'below' if str(r.value).startswith('lt') else 'at or above'} the median"
-                     if r.covariate in ("pmi_flag", "age_flag") else
-                     f"{team}'s {pool} cluster {r.cluster} ({r.team_label}, {int(r.n_cells):,} nuclei), "
-                     f"{GROUP_COVS[r.covariate]} = {r.value}")
-        parts[-1] += f", top study {r.top_study} ({r.top_study_share * 100:.0f}%){rec}"
+            rec = rec.replace("; in that pool", ". In that pool")
+        if r.covariate in ("pmi_flag", "age_flag"):
+            parts.append(f"{team}'s {pool} cluster {r.cluster} ({r.team_label}, {int(r.n_cells):,} nuclei, "
+                         f"{r.top_study_share * 100:.0f}% of them from {r.top_study}){rec}, so only those nuclei "
+                         f"carry a value, and {r.share * 100:.0f}% of them are "
+                         f"{'below' if str(r.value).startswith('lt') else 'at or above'} the pool's median")
+        else:
+            parts.append(f"{team}'s {pool} cluster {r.cluster} ({r.team_label}, {int(r.n_cells):,} nuclei), "
+                         f"{GROUP_COVS[r.covariate]} = {r.value}, top study {r.top_study} "
+                         f"({r.top_study_share * 100:.0f}%){rec}")
     V["b1_n_group_cov_clusters"] = str(len(g))
     V["b1_group_cov_clusters"] = "; ".join(parts) if parts else "none"
+    # the mixing test, where the variance test does not flag the covariate
+    lab = {"sex": "sex", "apoe4": "APOE", "age_flag": "age", "AD_vs_Control": "AD against control"}
+    mx = c[c["covariate"].isin(lab) & (c["q_mixing"] < 0.05) & ~(c["p_r2"] < 0.05)]
+    V["b1_n_mixing_only"] = str(len(mx))
+    V["b1_mixing_only"] = words_list([f"{lab[r.covariate]} in {B1_OBJ[r.object][1]} {B1_OBJ[r.object][0]} "
+                                      f"(q {f_p(r.q_mixing)})" for r in mx.itertuples()])
+    # PMI: the median split and the numeric covariate
+    pf = c[(c["covariate"] == "pmi_flag") & (c["p_r2"] < 0.05) & (c["q_r2"] < 0.05)]
+    V["b1_pmi_flag_sig"] = words_list([f"{B1_OBJ[r.object][1]} {B1_OBJ[r.object][0]} (p {f_p(r.p_r2)}, "
+                                       f"q {f_p(r.q_r2)})" for r in pf.itertuples()]) or "no object"
+    V["b1_pmi_flag_sig_pools"] = words_list(sorted({B1_OBJ[o][1] for o in pf["object"]})) or "no pool"
+    pn = c[c["covariate"] == "pmi"]
+    V["b1_pmi_numeric"] = "within its null in every object" if not (pn["p_r2"] < 0.05).any() else \
+        "beyond its null in " + words_list([B1_OBJ[o][1] + " " + B1_OBJ[o][0] for o in pn[pn["p_r2"] < 0.05]["object"]])
 
 
 def main():

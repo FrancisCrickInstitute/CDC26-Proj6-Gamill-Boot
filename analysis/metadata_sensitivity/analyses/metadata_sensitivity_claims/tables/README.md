@@ -20,3 +20,6 @@ are v1 or the smoke test and are superseded).
 | `claims_by_half_S4_estrella_one_batch_v2.tsv`, `claims_interactions_S4_estrella_one_batch_v2.tsv` | | S4 halves and interactions |
 | `claims_by_half_S5_floor2_v2.tsv`, `claims_interactions_S5_floor2_v2.tsv` | | S5 halves and interactions |
 | `nemo_v2/` | | raw v2 outputs of steps 04 and 07 copied from NEMO, including every random draw |
+
+On NEMO, `tables/local_copies/claim_mapping_exploratory.tsv` and `tables/local_copies/report_fragments.md` are v1
+leftovers (the share's no-rm rule keeps them); they are superseded and also archived in `superseded/v1_2026-11-13T1323/`.
