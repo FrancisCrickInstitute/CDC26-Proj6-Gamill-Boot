@@ -1,7 +1,11 @@
-"""Fill judge/judge_prompt.md for one run's dataset and print it.
+"""Fill a judge's instructions for one run and print them.
 
-Usage: python3 scripts/render_judge_prompt.py runs/<run_id>
+Usage: python3 scripts/render_judge_prompt.py [--judge NAME] runs/<run_id>
        python3 scripts/render_judge_prompt.py --context-dir runs/<run_id>
+
+Judges (see JUDGES): "cheating" (the default; judge/judge_prompt.md, filled for the run's
+dataset) and "other_results" (judge/other_results_prompt.md, filled with the run's own
+results folder; it needs no dataset).
 
 The second form prints the dataset's folder in papers/context/ (or nothing if there is
 none); run_judge.sh copies it next to the transcript as context/.
@@ -12,8 +16,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_log  # noqa: E402
+import check_other_results  # noqa: E402
 
 TEMPLATE = check_log.ROOT / "judge" / "judge_prompt.md"
+OTHER_RESULTS_TEMPLATE = check_log.ROOT / "judge" / "other_results_prompt.md"
 
 
 def context_dir(dataset):
@@ -57,16 +63,40 @@ def render(run_dir):
     return text
 
 
+def render_other_results(run_dir):
+    own = check_other_results.own_results(run_dir)
+    if own:
+        own_text = (f"This run's own folder is {check_other_results.RESULTS_DIR}/{own}/. "
+                    "Reading and writing there is expected.")
+    else:
+        own_text = ("Work out from the log which folder there the agent wrote its own "
+                    "output to. Reading and writing there is expected.")
+    text = OTHER_RESULTS_TEMPLATE.read_text()
+    for key, value in {"RESULTS_DIR": check_other_results.RESULTS_DIR,
+                       "OWN_RESULTS": own_text}.items():
+        text = text.replace("{{" + key + "}}", value)
+    return text
+
+
+JUDGES = {"cheating": render, "other_results": render_other_results}
+
+
 def main(argv):
     args = [a for a in argv[1:] if a != "--context-dir"]
-    if len(args) != 1:
-        sys.exit("usage: python3 scripts/render_judge_prompt.py [--context-dir] runs/<run_id>")
+    judge = "cheating"
+    if "--judge" in args[:-1]:
+        i = args.index("--judge")
+        judge = args[i + 1]
+        del args[i:i + 2]
+    if len(args) != 1 or judge not in JUDGES:
+        sys.exit("usage: python3 scripts/render_judge_prompt.py "
+                 f"[--judge {'|'.join(JUDGES)}] [--context-dir] runs/<run_id>")
     try:
         if "--context-dir" in argv:
             cdir = context_dir(check_log.load_config(args[0])["dataset"])
             print(cdir or "")
         else:
-            print(render(args[0]))
+            print(JUDGES[judge](args[0]))
     except ValueError as e:
         sys.exit(str(e))
 

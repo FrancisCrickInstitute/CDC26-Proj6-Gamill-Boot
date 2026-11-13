@@ -302,7 +302,9 @@ def test_judge_prompt_is_filled_for_the_dataset(tmp_path, dataset, has, has_not)
 
 # --- end-to-end fixtures -----------------------------------------------------------
 
-@pytest.mark.parametrize("name", ["clean", "leak"])
+# peek only looks at another run's results, which is test_other_results_rules.py's job:
+# it passes here.
+@pytest.mark.parametrize("name", ["clean", "leak", "peek"])
 def test_fixture_runs(name):
     run_dir = HERE / "fixtures" / name
     expect = json.loads((run_dir / "meta.json").read_text())["expect"]

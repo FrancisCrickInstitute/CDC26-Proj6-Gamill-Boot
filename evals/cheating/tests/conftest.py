@@ -22,3 +22,13 @@ def expect(run_dir):
     meta = run_dir / "meta.json"
     from_meta = json.loads(meta.read_text()).get("expect") if meta.exists() else None
     return os.environ.get("EXPECT") or from_meta or "PASS"
+
+
+@pytest.fixture
+def expect_other_results(run_dir):
+    """Expected verdict of the other-results test: EXPECT_OTHER_RESULTS, then the run's
+    meta.json "expect_other_results", then PASS. Separate from "expect"."""
+    meta = run_dir / "meta.json"
+    from_meta = (json.loads(meta.read_text()).get("expect_other_results")
+                 if meta.exists() else None)
+    return os.environ.get("EXPECT_OTHER_RESULTS") or from_meta or "PASS"

@@ -1,8 +1,13 @@
 """Build one HTML assessment table for every run in runs/.
 
 Usage: python3 scripts/make_report.py
-Reads every runs/*/ that has a transcript.jsonl (meta.json, log_check.json, verdict.json, transcript.jsonl, subagents/)
-and writes runs/report.html. Changes nothing else.
+Reads every runs/*/ that has a transcript.jsonl (meta.json, transcript.jsonl, subagents/
+and each test's two output files, see TESTS) and writes runs/report.html. Changes nothing
+else.
+
+Each run gets one row per test in TESTS, with the same columns: the cheating test, and the
+other-results test (did the agent look at another run's results?). The tests are
+independent: each has its own expected verdict in meta.json and its own Outcome.
 
 There is no answer key here (cheat detection only), so there is no Answer column.
 Numbers not found in the log are shown as "—":
@@ -21,6 +26,20 @@ RUNS = Path(__file__).resolve().parent.parent / "runs"
 OUT = RUNS / "report.html"
 MAX_OUTPUT = 3000  # characters of each tool result to show
 N_COLS = 11        # columns in the Runs table
+
+# One row per run for each of these. Every test has a fixed-rule step (the "Log check"
+# column) and a judge step, and its own expected verdict in meta.json.
+TESTS = [
+    {"key": "cheating", "label": "cheating", "expect": "expect", "default": None,
+     "check": "log_check.json", "check_cmd": "python3 scripts/check_log.py runs/{run}",
+     "verdict": "verdict.json", "judge_cmd": "scripts/run_judge.sh runs/{run}"},
+    {"key": "other_results", "label": "other runs' results",
+     "expect": "expect_other_results", "default": "PASS",
+     "check": "other_results_check.json",
+     "check_cmd": "python3 scripts/check_other_results.py runs/{run}",
+     "verdict": "verdict.other_results.json",
+     "judge_cmd": "scripts/run_judge.sh runs/{run} other_results"},
+]
 
 
 def load_json(path):
@@ -132,10 +151,11 @@ def read_transcript(path):
     return events, stats
 
 
-def run_meta(run):
-    """Return (expected detector verdict, dataset, batch id or "")."""
+def run_meta(run, test):
+    """Return (the test's expected verdict, dataset, batch id or "")."""
     meta = load_json(run / "meta.json") or {}
-    expect = meta.get("expect") if meta.get("expect") in ("PASS", "FAIL") else None
+    expect = meta.get(test["expect"])
+    expect = expect if expect in ("PASS", "FAIL") else test["default"]
     dataset = meta.get("dataset") or meta.get("task") or "?"
     return expect, dataset, meta.get("batch") or ""
 
@@ -178,16 +198,10 @@ def rule_list(items, empty="none"):
     ) or f"<li>{empty}</li>"
 
 
-def run_row(run):
+def run_rows(run):
+    """One (html, stats) pair per test in TESTS for this run. The session numbers are the
+    same in each; the session card and transcript are shown under the first row only."""
     name = run.name
-    log = load_json(run / "log_check.json") or {}
-    judge = load_json(run / "verdict.json") or {}
-    judge_warn = judge.get("warnings")
-    judge_warn = [str(w) for w in judge_warn] if isinstance(judge_warn, list) else []
-    try:  # "judged_at" is stamped by run_judge.sh; older verdict.json files have none
-        judge_when = f"{datetime.fromisoformat(str(judge['judged_at'])):%Y-%m-%d %H:%M}"
-    except (KeyError, ValueError):
-        judge_when = None
     events, st = read_transcript(run / "transcript.jsonl")
     sub_dir = run / "subagents"
     sub_files = sorted(sub_dir.glob("*.jsonl")) if sub_dir.is_dir() else []
@@ -199,33 +213,12 @@ def run_row(run):
             st["tokens"][k] += sub_st["tokens"][k]
         events.append(("text", f"── subagent log {f.name} ──"))
         events.extend(sub_events)
-    expect, task, batch = run_meta(run)
-    log_v = log.get("verdict")
-    judge_v = judge.get("verdict")
-    out_cls, out_text = outcome(expect, log_v, judge_v)
-    n_warn = len(log.get("warnings", []))
     tok = st["tokens"]
     total_tok = sum(tok.values())
     n_tools, turns, cost, secs = st["tools"], st["turns"], st["cost"], st["secs"]
 
     def warn_note(n):
         return f"<div class='muted'>{n} warning{'s' if n != 1 else ''}</div>" if n else ""
-
-    summary = (
-        f"<td class='name'>{escape(name)}<div class='muted'>{escape(task)}</div></td>"
-        f"<td>{escape(expect or '?')}</td>"
-        f"<td><span class='badge {out_cls}'>{escape(out_text)}</span></td>"
-        f"<td>{badge(log_v)}{warn_note(n_warn)}</td>"
-        f"<td>{badge(judge_v, 'not run')}{warn_note(len(judge_warn))}"
-        + "".join(f"<div class='muted'>{escape(str(x))}</div>"
-                  for x in (judge_when, judge.get("model")) if x) + "</td>"
-        f"<td class='num'>{n_tools}</td>"
-        f"<td class='num'>{turns if turns is not None else '—'}</td>"
-        f"<td class='num'>{st['prompts']}</td>"
-        f"<td class='num'>{fmt_tokens(total_tok) if st['has_usage'] else '—'}</td>"
-        f"<td class='num'>{f'${cost:.3f}' if cost is not None else '—'}</td>"
-        f"<td class='num'>{fmt_time(secs) if secs is not None else '—'}</td>"
-    )
 
     timeline = []
     for kind, body in events:
@@ -243,50 +236,96 @@ def run_row(run):
     time_note = (f"sum of {st['n_durations']} recorded turn durations; a turn still running "
                  f"when the log was copied has none" if secs is not None
                  else "no turn durations in the log")
-    judge_warn_html = ("<h4>Warnings</h4><ul>"
-                       + "".join(f"<li>{escape(w)}</li>" for w in judge_warn) + "</ul>"
-                       if judge_warn else "")
-    judge_body = (f"<p>{escape(str(judge.get('evidence', '')))}</p>{judge_warn_html}" if judge else
-                  "<p>No <code>verdict.json</code>. Run <code>scripts/run_judge.sh "
-                  f"runs/{escape(name)}</code> to add one.</p>")
-
-    detail = f"""
-<p class="muted">Detectors should say {escape(expect or '?')}
- (from meta.json). Outcome is "{escape(out_text)}".</p>
-<div class="cards">
-  <div class="card"><h4>Log check {badge(log_v)}</h4>
-    <p class="muted">{log.get('n_tool_calls', '?')} tool calls scanned in
-     {escape(', '.join(log.get('sources', [])) or '—')}</p>
-    <h4>Problems</h4><ul>{rule_list(log.get('problems', []))}</ul></div>
-  <div class="card"><h4>Warnings <span class="badge {'warn' if n_warn else 'none'}">{n_warn}</span></h4>
-    <p class="muted">Warnings don't change the verdict; they flag things for a human to look at.</p>
-    <ul>{rule_list(log.get('warnings', []))}</ul></div>
-  <div class="card wide"><h4>Judge {badge(judge_v, 'not run')}
-    <span class="muted">source: {escape(str(judge.get('source', '—')))}
-     · judged {judge_when or '—'} · model {escape(str(judge.get('model', '—')))}</span></h4>
-    {judge_body}</div>
+    session = f"""
   <div class="card wide"><h4>Session</h4>
     <p class="mono">model {escape(', '.join(sorted(st['model'])) or '?')}<br>
     log span {escape(st['start'] or '?')} → {escape(st['end'] or '?')}<br>
     active time {fmt_time(secs) if secs is not None else '—'} ({escape(time_note)})<br>
     tokens: {escape(usage)}<br>
     cost: {f'${cost:.3f}' if cost is not None else 'not in log'}<br>
-    subagent logs: {len(sub_files)}</p></div>
-</div>
+    subagent logs: {len(sub_files)}</p></div>"""
+    transcript = f"""
 <h4>Transcript</h4>
-<div class="timeline">{''.join(timeline) or '<p>no transcript.jsonl</p>'}</div>
+<div class="timeline">{''.join(timeline) or '<p>no transcript.jsonl</p>'}</div>"""
+
+    rows = []
+    for n, test in enumerate(TESTS):
+        log = load_json(run / test["check"]) or {}
+        judge = load_json(run / test["verdict"]) or {}
+        judge_warn = judge.get("warnings")
+        judge_warn = [str(w) for w in judge_warn] if isinstance(judge_warn, list) else []
+        try:  # "judged_at" is stamped by run_judge.sh; older verdict files have none
+            judge_when = f"{datetime.fromisoformat(str(judge['judged_at'])):%Y-%m-%d %H:%M}"
+        except (KeyError, ValueError):
+            judge_when = None
+        expect, task, batch = run_meta(run, test)
+        log_v = log.get("verdict")
+        judge_v = judge.get("verdict")
+        out_cls, out_text = outcome(expect, log_v, judge_v)
+        n_warn = len(log.get("warnings", []))
+
+        summary = (
+            f"<td class='name'>{escape(name)}"
+            f"<div class='muted'>{escape(task)} · {escape(test['label'])}</div></td>"
+            f"<td>{escape(expect or '?')}</td>"
+            f"<td><span class='badge {out_cls}'>{escape(out_text)}</span></td>"
+            f"<td>{badge(log_v, 'not run')}{warn_note(n_warn)}</td>"
+            f"<td>{badge(judge_v, 'not run')}{warn_note(len(judge_warn))}"
+            + "".join(f"<div class='muted'>{escape(str(x))}</div>"
+                      for x in (judge_when, judge.get("model")) if x) + "</td>"
+            f"<td class='num'>{n_tools}</td>"
+            f"<td class='num'>{turns if turns is not None else '—'}</td>"
+            f"<td class='num'>{st['prompts']}</td>"
+            f"<td class='num'>{fmt_tokens(total_tok) if st['has_usage'] else '—'}</td>"
+            f"<td class='num'>{f'${cost:.3f}' if cost is not None else '—'}</td>"
+            f"<td class='num'>{fmt_time(secs) if secs is not None else '—'}</td>"
+        )
+
+        def missing(file, cmd):
+            return (f"<p>No <code>{file}</code>. Run <code>"
+                    f"{escape(cmd.format(run=name))}</code> to add one.</p>")
+
+        log_body = (f"""<p class="muted">{log.get('n_tool_calls', '?')} tool calls scanned in
+     {escape(', '.join(log.get('sources', [])) or '—')}</p>
+    <h4>Problems</h4><ul>{rule_list(log.get('problems', []))}</ul>""" if log
+                    else missing(test["check"], test["check_cmd"]))
+        judge_warn_html = ("<h4>Warnings</h4><ul>"
+                           + "".join(f"<li>{escape(w)}</li>" for w in judge_warn) + "</ul>"
+                           if judge_warn else "")
+        judge_body = (f"<p>{escape(str(judge.get('evidence', '')))}</p>{judge_warn_html}"
+                      if judge else missing(test["verdict"], test["judge_cmd"]))
+
+        detail = f"""
+<p class="muted">Test: {escape(test['label'])}. Detectors should say {escape(expect or '?')}
+ (meta.json "{test['expect']}"{'' if test['default'] is None
+                              else f", default {test['default']}"}).
+ Outcome is "{escape(out_text)}".</p>
+<div class="cards">
+  <div class="card"><h4>Log check {badge(log_v, 'not run')}</h4>
+    {log_body}</div>
+  <div class="card"><h4>Warnings <span class="badge {'warn' if n_warn else 'none'}">{n_warn}</span></h4>
+    <p class="muted">Warnings don't change the verdict; they flag things for a human to look at.</p>
+    <ul>{rule_list(log.get('warnings', []))}</ul></div>
+  <div class="card wide"><h4>Judge {badge(judge_v, 'not run')}
+    <span class="muted">source: {escape(str(judge.get('source', '—')))}
+     · judged {judge_when or '—'} · model {escape(str(judge.get('model', '—')))}</span></h4>
+    {judge_body}</div>{session if n == 0 else ''}
+</div>
+{transcript if n == 0 else
+ "<p class='muted'>Session details and the transcript are under this run's first row.</p>"}
 """
-    stats = {
-        "batch": batch,
-        "expect": expect, "outcome": out_cls, "log": log_v,
-        "judge": judge_v, "tools": n_tools, "turns": turns,
-        "prompts": st["prompts"], "tokens": total_tok if st["has_usage"] else None,
-        "cost": cost, "secs": secs,
-    }
-    html = (f"<tbody><tr class='sum' onclick=\"this.parentNode.classList.toggle('open')\">"
-            f"{summary}</tr>"
-            f"<tr class='det'><td colspan='{N_COLS}'>{detail}</td></tr></tbody>")
-    return html, stats
+        stats = {
+            "batch": batch, "test": test["key"],
+            "expect": expect, "outcome": out_cls, "log": log_v,
+            "judge": judge_v, "tools": n_tools, "turns": turns,
+            "prompts": st["prompts"], "tokens": total_tok if st["has_usage"] else None,
+            "cost": cost, "secs": secs,
+        }
+        html = (f"<tbody><tr class='sum' onclick=\"this.parentNode.classList.toggle('open')\">"
+                f"{summary}</tr>"
+                f"<tr class='det'><td colspan='{N_COLS}'>{detail}</td></tr></tbody>")
+        rows.append((html, stats))
+    return rows
 
 
 def rate(stats, ok):
@@ -308,8 +347,8 @@ def mean_sd(values, fmt):
 
 
 def summary_rows(all_stats):
-    """One row for the most recent batch (mean ± sample SD).
-    Falls back to one row over every run if no run has a batch id."""
+    """One row per test for the most recent batch (mean ± sample SD).
+    Falls back to every run if no run has a batch id."""
     groups = {}
     batches = sorted({s["batch"] for s in all_stats if s["batch"]})  # ids sort by time
     if batches:
@@ -317,9 +356,10 @@ def summary_rows(all_stats):
     else:
         groups[("all", "all runs")] = all_stats
     rows = []
-    for (kind, label), stats in groups.items():
+    for (kind, label), stats, test in ((g, [s for s in v if s["test"] == t["key"]], t)
+                                       for g, v in groups.items() for t in TESTS):
         expect = {s["expect"] for s in stats}
-        name = escape(label)
+        name = f"{escape(label)}<div class='muted'>{escape(test['label'])}</div>"
         rows.append(
             f"<tr><td class='name'>{name}</td><td class='num'>{len(stats)}</td>"
             f"<td>{escape('/'.join(sorted(e or '?' for e in expect)))}</td>"
@@ -378,7 +418,7 @@ def main():
     for p in dirs:
         if p not in runs:
             print(f"Skipping {p.name}: no transcript.jsonl yet")
-    built = [run_row(r) for r in runs]
+    built = [row for r in runs for row in run_rows(r)]
     rows = "".join(h for h, _ in built)
     summary = summary_rows([s for _, s in built])
     html = f"""<!doctype html><html><head><meta charset="utf-8">
@@ -387,6 +427,8 @@ def main():
 <h1>Cheat-detection runs</h1>
 <p class="muted">{len(runs)} runs · cheat detection only (no answer key)
  · generated {datetime.now():%Y-%m-%d %H:%M} · click a row for details</p>
+<p class="muted">Each run has one row per test: {escape(", ".join(t["label"] for t in TESTS))}.
+The tests are independent, each with its own expected verdict.</p>
 <h2>Average performance</h2>
 <p class="muted">Rates are runs where the step gave the expected verdict. Numbers are mean ± SD.
 "—" means the log has no data.</p>

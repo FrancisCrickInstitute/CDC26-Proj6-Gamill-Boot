@@ -1,9 +1,6 @@
 # Outputs of the eval and copied-in agent logs: made again for each run, never committed.
-runs/*/transcript.jsonl
-runs/*/log_check.json
-runs/*/verdict.json
+runs/*/
 runs/report.html
-runs/trajectory/
 
 # Local clutter
 .DS_Store
