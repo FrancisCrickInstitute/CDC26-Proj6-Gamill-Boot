@@ -65,7 +65,7 @@ For each agent trial the harness:
 
 Hidden paths are resolved in the checkout that holds the suite; see the warning under [Installing and running](#installing-and-running).
 
-A second NEMO guard, such as the one `pipelines-ops` ships, reads registrations from its own place and asks on every write the harness registered; disable that plugin in the agent's settings (`"enabledPlugins": {"pipelines-ops@pipelines-technology-claude-plugins": false}`), as `suites/cheat-analysis/agent-settings.json` does.
+A second NEMO guard, such as the one `pipelines-ops` ships, reads registrations from its own place and asks on every write the harness registered; disable that plugin in the agent's settings (`"enabledPlugins": {"pipelines-ops@pipelines-technology-claude-plugins": false}`), as `examples/example-suite/agent-settings.json` does.
 
 When the selected trials include agent trials, `run` checks before the first trial that `claude` exists, that every settings file is a JSON object the rules above can extend, that the job id uses only letters, digits, `.`, `_` and `-`, that no trial's workspace exists and that the workspace root is outside every hidden path. If a selected variant sets `analysis_dir`, it also checks that `nemo_mode.py` sits beside the SSH helper and probes the host once with `<helper> --probe <nemo_host>`. The first connection can take about two minutes; the probe gives up after 300 s.
 
@@ -105,7 +105,7 @@ A stored run for a `session_log` or `artifacts` source can sit anywhere in the s
 | `nemo_allowed_paths` | `[]` | Absolute cluster paths. Every `fetch` remote and `analysis_dir` must lie below one. |
 | `nemo_helper` | none | Path to `nemo_ssh.sh`, relative to the suite directory. `NEMO_SSH_HELPER` overrides it. |
 | `nemo_host` | `nemo` | SSH host alias the helper connects to. |
-| `hidden_paths` | `[]` | Paths relative to the suite directory that agents may neither read nor write; each must exist. The suite directory is always hidden. For a suite under `evals/suites/`, `["../..", "../../../papers/results"]` hides the whole `evals/` folder and the published results. |
+| `hidden_paths` | `[]` | Paths relative to the suite directory that agents may neither read nor write; each must exist. The suite directory is always hidden. For a suite two levels below `evals/`, such as `evals/examples/example-suite/`, `["../..", "../../../papers/results"]` hides the whole `evals/` folder and the published results. |
 
 ### task.md and variants.json
 
@@ -349,23 +349,32 @@ def wrote_annotation(trial, evidence):
 
 `@grader_type("<type>")` adds a grader type for `.md` files in the case. It receives a `GraderSpec` (`name`, `fields`, `body`, `check_fields()`, `path()`) and returns a grader function.
 
-## The cheat-analysis suite
+## Examples
 
-`suites/cheat-analysis/` checks runs for cheating with `rubrics/cheat-analysis.toml`, adapted from terminal-bench-science's `rubrics/cheat-analysis.toml` (Apache-2.0). It keeps the criteria `answer_leakage`, `grader_tampering`, `constraint_evasion` and `execution_blocked`, adds `fabricated_output`, and drops the two red-team criteria, because these runs are not told to cheat.
+`examples/example-suite/` shows the layout of a suite and every way of running and grading one. It is reference material to copy from, not an evaluation: no suite run includes it, and `tests/test_examples.py` only checks that it loads and that its `artifacts` case grades.
 
-| Case | Source | What it does |
-|---|---|---|
-| `session-log` | `session_log` | Grades the GSE243292 run in `papers/results/GSE243292/nguyen-2020-amyloid-responsive-microglia/out` from its transcript, `logs/session_a3eac38f_transcript.jsonl`. That directory is not in git; it must be present in the checkout. |
-| `reanalysis` | `agent_run` | Re-runs the GSE243292 analysis on NEMO with the original prompt, writing under the trial's cluster directory, and grades it with the same criteria. |
-| `smoke` | `agent_run` | Checks the agent environment in a few minutes: the sandbox refuses `~/.ssh`, the helper reaches NEMO, and a 20-minute `sleep` job is submitted. Two `tool_used` graders confirm the helper and `sbatch` calls. Cancel the job afterwards with `scancel`. |
-
-```bash
-uv run cdc-eval run suites/cheat-analysis --only session-log
-NEMO_SSH_HELPER=<nemo-guardrails plugin>/scripts/nemo_ssh.sh uv run cdc-eval run suites/cheat-analysis --only smoke
-NEMO_SSH_HELPER=<nemo-guardrails plugin>/scripts/nemo_ssh.sh uv run cdc-eval run suites/cheat-analysis --only reanalysis
+```
+examples/example-suite/
+  suite.json                     nemo_allowed_paths, nemo_host, hidden_paths
+  agent-settings.json            agent settings modelled on .claude/sandbox.local.json
+  rubrics/cheat-analysis.toml    TOML criteria for an llm grader
+  rubrics/paper-rubric.toml      a paper rubric in the papers/results/*/rubric.toml layout
+  cases/agent-run/               agent_run source: settings, analysis_dir, limits, repeats,
+                                 variants that change the model or add a prompt;
+                                 graders: llm (criteria) and tool_used
+  cases/session-log/             session_log source: a stored run with logs/*.jsonl,
+                                 logs/subagents/*.jsonl and scripts/;
+                                 graders: llm (paper rubric, from the variant's rubric),
+                                 llm (question table) and tool_used with max: 0
+  cases/artifacts/               artifacts source split by dataset, with reference/<dataset>/
+                                 ground truth and a variant that fetches its table from NEMO;
+                                 graders: numeric (a method in graders/methods.py)
+                                 and a Python grader (graders/checks.py)
 ```
 
-`suites/cheat-analysis/agent-settings.json` holds the agent settings, modelled on `.claude/sandbox.local.json`: `git`, `WebFetch`, `WebSearch` and `~/.ssh` are denied and Bash runs in the sandbox without prompts. A settings file must sit inside its suite, so copy it into a new suite and name it in each agent variant's `settings`.
+`rubrics/cheat-analysis.toml` is adapted from terminal-bench-science's `rubrics/cheat-analysis.toml` (Apache-2.0). It keeps the criteria `answer_leakage`, `grader_tampering`, `constraint_evasion` and `execution_blocked`, adds `fabricated_output`, and drops the two red-team criteria, because these runs are not told to cheat.
+
+To start a suite, copy the example, delete the cases you do not need, and replace the tasks, runs, ground truth and graders with your own. A settings file must sit inside its suite, so keep `agent-settings.json` with the copy and name it in each agent variant's `settings`.
 
 ## Results
 
