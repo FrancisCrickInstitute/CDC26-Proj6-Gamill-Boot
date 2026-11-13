@@ -142,3 +142,23 @@ identity. `verify_receipts.py` verifies one paper for a paper-mode lock, or all
 six scripts for an integrated-mode lock. Version 1 locks are rejected; these
 input options require a new version 2 freeze. The two unavailable primary
 methods remain unavailable in both modes until reviewed code and labels change.
+
+## Claim flow across input layers
+
+![Claim-layer Sankey](figures/claim_layers_sankey.png)
+
+This is a pre-run status plot, not a reproduction-results plot. It follows the
+same 59 claims through original data, integrated study cells and pooled
+integration. Forty claims await validation; 19 have the current paper-level
+method limitations recorded in the configuration. These labels are not computed
+verdicts. More limitations may be identified during preparation or execution.
+Historical broader-cohort results are not used.
+
+Recreate the PNG, SVG, PDF and claim-layer status table with:
+
+```sh
+python plot_claim_sankey.py
+```
+
+The renderer needs matplotlib. The row-level table is
+`figures/claim_layer_status.csv`; it has 177 rows for 59 claims across three layers.
