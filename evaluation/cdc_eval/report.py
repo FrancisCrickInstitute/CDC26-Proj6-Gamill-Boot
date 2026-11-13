@@ -78,6 +78,11 @@ def _style(prefix: str, value: str) -> str:
     return prefix + re.sub(r"[^a-z0-9_]", "", value.lower())
 
 
+def _verdict(score: dict) -> str:
+    """The verdict as text: `ScoreItem.verdict` is not checked, so a grader may have written a number."""
+    return str(score.get("verdict") or NO_VERDICT)
+
+
 def _text(value: Any) -> str:
     return escape("" if value is None else str(value))
 
@@ -109,7 +114,7 @@ def _metrics(stats: dict[str, Spread]) -> str:
 def _score_rows(scores: list[dict]) -> str:
     rows = []
     for score in scores:
-        verdict = score.get("verdict") or NO_VERDICT
+        verdict = _verdict(score)
         value = _num(score.get("value")) + ("" if score.get("scorable", True) else ' <span class="tag">metric</span>')
         cells = [
             _text(score.get("grader")),
@@ -164,7 +169,7 @@ def _guard(call: dict) -> str:
 def _input_text(raw: Any) -> str:
     """A tool input as `key: value` lines, strings unquoted, so a command reads as it was run."""
     if not isinstance(raw, dict):
-        return json.dumps(raw, ensure_ascii=False)
+        return _clip(json.dumps(raw, ensure_ascii=False))
     lines = [f"{k}: {v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)}" for k, v in raw.items()]
     return _clip("\n".join(lines))
 
@@ -176,7 +181,7 @@ def _transcript(evidence: dict) -> str:
     rows = [
         _row(
             [
-                str(call.get("index", "")),
+                _text(call.get("index")),
                 _text(call.get("time")),
                 _text(call.get("tool")),
                 f"<pre>{escape(_input_text(call.get('input')))}</pre>",
@@ -194,7 +199,7 @@ def _transcript(evidence: dict) -> str:
 def _tokens(evidence: dict) -> str:
     models = evidence.get("tokens") or {}
     return "; ".join(
-        f"{_text(model)}: " + ", ".join(f"{_text(k)} {v}" for k, v in counts.items())
+        f"{_text(model)}: " + ", ".join(f"{_text(k)} {_text(v)}" for k, v in counts.items())
         for model, counts in models.items()
     )
 
@@ -223,7 +228,8 @@ def _trial(trial: TrialView) -> str:
     status = str(record.get("status", ""))
     note = f' <span class="muted">{_text(record.get("note"))}</span>' if record.get("note") else ""
     whole = [score for score in trial.scores if not score.get("subcase")]
-    rewards = _means(trial, whole, "") if whole else f"{len(record.get('subcases') or [])} subcase(s)"
+    subcases = len(record.get("subcases") or [])
+    rewards = _means(trial, whole, "") if whole else f"{subcases} subcase(s)" if subcases else ""
     return (
         f'<details class="trial"><summary>Trial {int(record.get("repeat", 0)):02d} '
         f'<span class="tag {_style("s-", status)}">{escape(status)}</span> {rewards}{note}</summary>'
@@ -260,7 +266,7 @@ def _variant_stats(stats: dict[tuple[str, str, str], Spread], case_id: str, vari
 def _case_page(job_id: str, case_id: str, trials: list[TrialView], stats: dict[tuple[str, str, str], Spread]) -> str:
     variants = _by_variant(trials)
     graders = sorted({str(s.get("grader")) for t in trials for s in t.scores})
-    verdicts = sorted({s.get("verdict") or NO_VERDICT for t in trials for s in t.scores})
+    verdicts = sorted({_verdict(s) for t in trials for s in t.scores})
     filters = (
         _options("variant", "Variant", list(variants))
         + _options("grader", "Grader", graders)
