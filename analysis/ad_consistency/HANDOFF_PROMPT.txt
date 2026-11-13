@@ -1,0 +1,30 @@
+Please pick up the Alzheimer’s Data Challenge work below. Use the finished figures and verified results to help prepare the presentation and explain which paper claims agree. Preserve the analysis scope and distinguish within-study support from independent cross-study agreement. Do not launch more analyses unless needed for an explicitly requested extension.
+
+Repository: /Users/jaymoore/Documents/CDC26-Proj6-Gamill-Boot
+GitHub: https://github.com/FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot
+Branch: jay/claims-reproducibility-20261113
+PR: https://github.com/FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot/pull/29
+
+Only use TIER1+TIER2_excGSE263468 (canonical TIER1_TIER2_nobig). Do not add GSE263468 or other datasets. The approved integrated object contains six studies and 396,375 cells. AD-related contrasts must remain explicitly labelled: clinical AD, EOAD, DSAD and preclinical AD pathology. Do not include DLB/PDD or other non-AD diseases.
+
+FINISHED FIGURES (paths relative to repository; PDF, PNG and SVG available):
+- analysis/ad_consistency/results/final_sankey/ad_claim_flow.pdf
+- analysis/ad_consistency/results/final_meta/ad_meta_forest.pdf
+Both use shared plot_style.py: green = expected direction with nominal P < 0.05; blue = direction-only. Basic labels and counts, no overall title or surrounding commentary. Use the same visual style for further plots.
+
+The Sankey has 42 claims: Chia 2, Grubman 10, Estrella 14, Farrell 5 and Rodriguez 11. Stages are original paper claim → within-study original-data DE → within-study retained integrated-data DE → final integrated-data analysis. Nominal support counts are 35/42 → 34/42 → 31/42; the remaining claims match direction without nominal significance. FDR is retained in tables but does not gate this plot. These are targeted nominal checks, not multiple-testing-corrected discoveries.
+
+All 16 newly added claims completed both original and retained tests (32 DE runs). Farrell: 3/5 supported originally, 2/5 retained; Astro_2 APOE moves from P=0.0308 to P=0.0559. Rodriguez: 11/11 supported at both stages. Separate executable scripts are analysis/ad_consistency/added_claims/farrell2025.R and rodriguez2025.R. Code snapshots, full gene-level DE, checksums and claim results are under added_claims/results. Estrella now uses its completed donor-level DE adaptation; its non-identifiable exact fixed-donor MAST audit is separate.
+
+IMPORTANT LIMIT: The new Farrell/Rodriguez claims preserve their exact disease contrasts and deposited author subtypes. Each has only one eligible source study; their retained and final estimates coincide. Do not call these independent replications. The final stage for the original 26 claims uses the completed study-region-adjusted joint AD-related/control model. Raw counts are summed per donor/pool; cells are not independent replicates.
+
+The meta-analysis plot refreshes completed REML/modified Hartung–Knapp results, with 95% intervals and study count k. There are 6 eligible clinical-AD claims, 9 with EOAD added, and 11 in either expanded preclinical scenario. None of the 16 new paper claims has enough independent study estimates for meta-analysis. Of the full 42-claim registry, 31 have no multi-study estimate. HSPA1A in oligodendrocytes has nominal support in expanded scenarios; NFKBIA in endothelium also has nominal support in the DSAD/preclinical scenario. None passes the existing meta-analysis panel FDR. Keep scenarios separate. Potential cohort overlap remains unresolved.
+
+Read these before interpreting results:
+- analysis/ad_consistency/added_claims/README.md
+- analysis/ad_consistency/results/final_sankey/README.md and claim_transitions.csv
+- analysis/ad_consistency/results/final_meta/README.md, plotted_estimates.csv and panel_coverage.csv
+- analysis/ad_consistency/completion/README.md
+Rodriguez’s own-paper tests use C1–C4 versus AD2–AD5, exclude AD1/C5 and external Leng cells, and collapse repeat-library donor IDs. This differs from the older broad preclinical sensitivity population.
+
+Operational constraints: keep the study-adjusted setup; the user cancelled no-study-adjustment work. Leave unrelated untracked files untouched. Do not merge the PR without instruction. Do not use qstat, qselect, PBS polling or scheduler probes. Read existing logs and verified receipts instead. Scientific jobs for this addition are complete; no need to resubmit them. Write in plain, concise technical English.

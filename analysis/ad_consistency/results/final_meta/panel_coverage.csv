@@ -1,0 +1,43 @@
+claim_id,paper,gene,evaluation_cell_type,has_multistudy_estimate,reason
+chia2025_C01,chia2025,MSR1,Microglia,True,Estimated in at least one scenario
+chia2025_C02,chia2025,HSPA1A,Oligodendrocyte,True,Estimated in at least one scenario
+estrella2026_C01,estrella2026,HSPA1A,Capillary EC,False,Fewer than two eligible independent study estimates for this claim/population
+estrella2026_C02,estrella2026,HSPA1B,Capillary EC,False,Fewer than two eligible independent study estimates for this claim/population
+estrella2026_C03,estrella2026,HSPH1,Capillary EC,False,Fewer than two eligible independent study estimates for this claim/population
+estrella2026_C04,estrella2026,HSP90AA1,Capillary EC,False,Fewer than two eligible independent study estimates for this claim/population
+estrella2026_C05,estrella2026,RPS11,Capillary EC,False,Fewer than two eligible independent study estimates for this claim/population
+estrella2026_C06,estrella2026,RPS13,Capillary EC,False,Fewer than two eligible independent study estimates for this claim/population
+estrella2026_C07,estrella2026,RPS27,Capillary EC,False,Fewer than two eligible independent study estimates for this claim/population
+estrella2026_C08,estrella2026,RPS27A,Capillary EC,False,Fewer than two eligible independent study estimates for this claim/population
+estrella2026_C09,estrella2026,RPL3,Capillary EC,False,Fewer than two eligible independent study estimates for this claim/population
+estrella2026_C10,estrella2026,RPL9,Capillary EC,False,Fewer than two eligible independent study estimates for this claim/population
+estrella2026_C11,estrella2026,RPL23A,Capillary EC,False,Fewer than two eligible independent study estimates for this claim/population
+estrella2026_C12,estrella2026,RPL41,Capillary EC,False,Fewer than two eligible independent study estimates for this claim/population
+estrella2026_C13,estrella2026,HLA-B,Capillary EC,False,Fewer than two eligible independent study estimates for this claim/population
+estrella2026_C14,estrella2026,CLDN5,Capillary EC,False,Fewer than two eligible independent study estimates for this claim/population
+grubman2019_C01,grubman2019,HLA-E,Endothelial cell,True,Estimated in at least one scenario
+grubman2019_C02,grubman2019,MEF2C,Endothelial cell,True,Estimated in at least one scenario
+grubman2019_C03,grubman2019,NFKBIA,Endothelial cell,True,Estimated in at least one scenario
+grubman2019_C04,grubman2019,CX3CR1,Microglia,True,Estimated in at least one scenario
+grubman2019_C05,grubman2019,P2RY12,Microglia,True,Estimated in at least one scenario
+grubman2019_C06,grubman2019,P2RY13,Microglia,True,Estimated in at least one scenario
+grubman2019_C07,grubman2019,CD86,Microglia,True,Estimated in at least one scenario
+grubman2019_C08,grubman2019,CD83,Microglia,False,Fewer than two eligible independent study estimates for this claim/population
+grubman2019_C09,grubman2019,LPAR6,Microglia,True,Estimated in at least one scenario
+grubman2019_C10,grubman2019,GPR183,Microglia,True,Estimated in at least one scenario
+farrell2025_C01,farrell2025,APOE,Endothelial,False,Fewer than two eligible independent study estimates for this claim/population
+farrell2025_C02,farrell2025,APOE,Pericytes,False,Fewer than two eligible independent study estimates for this claim/population
+farrell2025_C03,farrell2025,APOE,Astro_2,False,Fewer than two eligible independent study estimates for this claim/population
+farrell2025_C04,farrell2025,APOE,Micro_2,False,Fewer than two eligible independent study estimates for this claim/population
+farrell2025_C05,farrell2025,APOE,Astro_1,False,Fewer than two eligible independent study estimates for this claim/population
+rodriguez2025_C01,rodriguez2025,BIN1,Oligodendrocyte,False,Fewer than two eligible independent study estimates for this claim/population
+rodriguez2025_C02,rodriguez2025,FBN2,Inhibitory neuron,False,Fewer than two eligible independent study estimates for this claim/population
+rodriguez2025_C03,rodriguez2025,RELN,Inhibitory neuron,False,Fewer than two eligible independent study estimates for this claim/population
+rodriguez2025_C04,rodriguez2025,SPRY4-AS1,Inhibitory neuron,False,Fewer than two eligible independent study estimates for this claim/population
+rodriguez2025_C05,rodriguez2025,FGF1,Inhibitory neuron,False,Fewer than two eligible independent study estimates for this claim/population
+rodriguez2025_C06,rodriguez2025,RELN,Excitatory neuron,False,Fewer than two eligible independent study estimates for this claim/population
+rodriguez2025_C07,rodriguez2025,SNX31,Inhibitory neuron,False,Fewer than two eligible independent study estimates for this claim/population
+rodriguez2025_C08,rodriguez2025,SNX31,Excitatory neuron,False,Fewer than two eligible independent study estimates for this claim/population
+rodriguez2025_C09,rodriguez2025,AQP4,Astro_s2,False,Fewer than two eligible independent study estimates for this claim/population
+rodriguez2025_C10,rodriguez2025,ENC1,Inh_s0,False,Fewer than two eligible independent study estimates for this claim/population
+rodriguez2025_C11,rodriguez2025,FGF1,Inh_s1,False,Fewer than two eligible independent study estimates for this claim/population

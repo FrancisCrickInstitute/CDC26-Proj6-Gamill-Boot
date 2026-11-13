@@ -1,9 +1,13 @@
 # AD-focused cross-study consistency
 
-**Latest completed analysis:** [expanded joint results](completion/README.md) and
-[Estrella original-data audit and donor-level adaptation](estrella_original/README.md).
-The final Sankey now uses the broad AD-related joint model; primary AD/control
-results below are retained as a separate reference.
+**Latest claim panel:** [42 claims, including Farrell and Rodriguez](added_claims/README.md), with [the four-stage Sankey](results/final_sankey/ad_claim_flow.pdf).
+The current Sankey uses expected direction and nominal P < 0.05 for support.
+Estrella uses completed donor-level DE. New paper-specific disease and subtype
+contrasts retain their sample definitions and single-study coverage.
+
+The [expanded joint results](completion/README.md) and
+[Estrella original-data audit](estrella_original/README.md) remain available.
+Primary AD/control results below are a separate reference.
 
 [Additional AD-related studies and contrasts](expanded/README.md) add Farrell and Rodriguez while preserving the original primary results.
 
@@ -11,7 +15,7 @@ The combined analyses are now available: [meta-analysis and joint final-dataset 
 
 [Download the full gene-level DE tables](results/full_de/README.md).
 
-[Updated AD-only Sankey](results/ad_claim_layers_sankey.pdf) · [Per-claim layer assignments](results/ad_claim_layers.csv).
+[Earlier meta-analysis Sankey (26 claims)](results/ad_claim_layers_sankey.pdf) · [Per-claim layer assignments](results/ad_claim_layers.csv).
 
 The Sankey follows the same 26 claims through study-specific direction agreement,
 random-effects meta-analysis and the study-adjusted joint model. Its layer labels
@@ -149,3 +153,5 @@ include all final cells before claim-cell-type and donor-support filters.
 This describes the original primary analysis. The subsequent AD-related expansion
 adds separate EOAD, DSAD and preclinical contrasts as documented below. Control-only
 strata are not added to the original joint disease contrast. GSE263468 remains excluded.
+
+[Final meta-analysis forest plot](results/final_meta/ad_meta_forest.pdf) uses the same style and nominal-support colours as the 42-claim Sankey. [Coverage and interpretation](results/final_meta/README.md) explain why only 11 claims have multi-study estimates in the expanded scenarios.

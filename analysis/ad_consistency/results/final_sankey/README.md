@@ -1,51 +1,15 @@
-# Final AD claim flow
+# AD claim flow
 
-The main `ad_claim_flow` PNG, PDF and SVG contain only stage names, category
-labels and counts. They have no overall title, subtitle, footnotes or legend.
-The background is transparent for slide placement. Unlabelled exports are also
-retained as `ad_claim_flow_unlabelled`. Each stage contains the same 26 registered
-AD claims. Ribbon width counts claims, not cells.
+The plot has basic stage labels, categories and claim counts. It has no overall title, subtitle or surrounding notes. Ribbon width counts claims, not cells.
 
-The stages, left to right, are:
+There are 42 claims: Chia 2, Grubman 10, Estrella 14, Farrell 5 and Rodriguez 11. The four stages show the original paper claim, original-data within-study DE, retained-cell within-study DE, and the final integrated-data analysis.
 
-1. Original published claim, grouped by source paper: Chia 2, Grubman 10,
-   Estrella 14.
-2. Within-study code reproduction on original paper data: 8 reproduced under
-   the registered paper-specific criterion, 4 direction-only, 14 untestable after original-data design audit.
-3. Within-study code reproduction on that study's retained cells in the final
-   integration: 8 reproduced, 4 direction-only, 14 untestable with the available
-   exact-paper method/labels.
-4. Completed study-adjusted joint AD-related/control model using all eligible
-   cells in the final integration, aggregated by donor/pool: 1 estimate (NFKBIA
-   in broad endothelium) matches the published direction and passes full-gene
-   FDR; 25 match direction without passing FDR. The case grouping explicitly
-   includes AD, EOAD, DSAD and preclinical AD neuropathology. Fourteen capillary
-   claims still use a single study.
+Every stage now uses the same decision rule: expected direction and nominal P < 0.05. FDR remains in the tables but does not gate support. Matching direction without nominal significance is direction-only. Opposite effects are shown separately. Not-testable means missing or filtered genes or insufficient sample support, not failure to pass FDR.
 
-Colours are green for registered reproduction/support, blue for matching direction
-without significance, grey for not run, brown for untestable, and amber for an
-uncertain opposite estimated direction. Source-paper nodes are slate blue.
+Estrella's original and retained stages use valid donor-level DE adaptations. They no longer use the non-identifiable fixed-donor MAST specification as a gate. The exact-method audit remains available separately. Chia and Grubman retain their previously run within-paper estimators, rescored by nominal P; the methods are not identical across papers.
 
-The final stage changes the statistical model and decision rule. Earlier stages
-retain paper-specific rules, including nominal-P rules where registered. The joint
-stage uses donor/pool limma-voom with study-region adjustment and full-gene BH FDR
-< 0.05. Therefore a green-to-blue transition is not evidence that adding cells
-alone removed a result. The standardized joint model does not reproduce the exact
-paper method. Untestable earlier claims can have joint estimates because the
-joint model tests a standardized gene/cell-type contrast.
+The final stage uses the completed study-region-adjusted joint analysis for the original 26 claims. It includes eligible AD, EOAD, DSAD and preclinical AD pathology cells. For the 16 new claims, the exact disease contrast and author subtype have support in one study only. Their retained and final estimates coincide; these are not independent replications. Fourteen Estrella capillary claims also have single-study coverage. See `joint_n_studies` and `joint_studies` in `claim_transitions.csv`.
 
-“All eligible cells” refers to AD-related/control cells meeting the documented cell-type
-and donor-support rules; it is not a test treating all cells as independent donors.
-Farrell EOAD/DSAD and Rodriguez preclinical samples are included in this broad
-joint model; shared controls are counted once. Original clinical AD/control
-results and separately labelled sensitivity analyses remain available. This diagram does not substitute
-meta-analysis or direction agreement for either within-study reproduction stage.
+All eligible cells means cells matching a claim's population and donor-support rules. Cells are not treated as independent donors in the donor-level models. The expanded panel does not add data outside `TIER1+TIER2_excGSE263468`.
 
-`claim_transitions.csv` contains exact claim assignments, original verification
-record names, effects, P values and FDR values. `stage_counts.json` gives the node
-counts. `PROVENANCE.json` hashes the input files and plotting code. Rebuild with
-`python analysis/ad_consistency/final_sankey.py`.
-
-Estrella original data were audited directly. The exact fixed-donor method is
-non-identifiable; its separate donor-level adaptation is not substituted for an
-exact-method reproduction verdict. See `../../estrella_original/README.md`.
+`claim_transitions.csv` gives effects, nominal P, FDR, assignments and methods. `stage_counts.json` gives counts. `PROVENANCE.json` hashes the plot inputs. Rebuild with `python analysis/ad_consistency/final_sankey.py`. New paper scripts and sample definitions are in `../../added_claims/README.md`.

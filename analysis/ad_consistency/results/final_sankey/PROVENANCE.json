@@ -1,8 +1,8 @@
 {
   "inputs": {
     "claims": {
-      "path": "analysis/ad_consistency/claims.csv",
-      "sha256": "f8fe8d164fde61a739af00a9f521640dcd615ea6a1f4515dd7c73cd60bcc4b22"
+      "path": "analysis/ad_consistency/added_claims/claims.csv",
+      "sha256": "9ad61ba833129363022c44832bab8eba4fa9d879760613fecbaf178e9a8a27ca"
     },
     "paper_layers": {
       "path": "analysis/claims_production/results/claim_layers.csv",
@@ -12,13 +12,23 @@
       "path": "analysis/ad_consistency/completion/results/results/all_AD_related/joint_effects.csv",
       "sha256": "903077d216b74ec27fde9399a010a95755899432dce669d7bfb838972e6640c9"
     },
-    "paper_method_audit": {
-      "path": "analysis/ad_consistency/estrella_original/results/paper_method_verdicts.csv",
-      "sha256": "e5296f174510bde72bd36b6ef20f3f7c194dc25ed300078e3c13ef7b441fd673"
+    "estrella_original": {
+      "path": "analysis/ad_consistency/estrella_original/results/claim_effects.csv",
+      "sha256": "8fe3890e06e5e145df22f452fded844aef5ff9cc76e0257b2c6aedaf1edbbed9"
+    },
+    "estrella_retained": {
+      "path": "analysis/ad_consistency/combined/results/joint/joint_effects.csv",
+      "sha256": "64b41495c3db854c7cb6e164f246a54048ade39259d1da2315ea6fded541dfd0"
+    },
+    "added": {
+      "path": "analysis/ad_consistency/added_claims/results/claim_effects.csv",
+      "sha256": "d3fffa4c77ac423de7769669484ad6fb2a0e3824eb91b1ddff447f3c58c9e788"
     }
   },
-  "script_sha256": "5a37c5c08b2bf83290d57ec1872ed40864b844edd2c9b64aaea21a7c4441b8a6",
-  "claim_count": 26,
+  "script_sha256": "f514c80d6e41de58665b267f69b145504e398e5d0b57831b9ac8ef04d2bd71c9",
+  "style_sha256": "fcca1d507fc330610340fdcfeaabf40741536309e12de319a84a597e46818475",
+  "scoring_sha256": "5f190c8c6aff3cda1fd15eee2a761bfcf46689171062f1b510ff301e22a6d681",
+  "claim_count": 42,
   "basic_labels_only": true,
   "unlabelled_export_also_saved": true
 }

@@ -1,0 +1,13 @@
+{
+  "inputs": {
+    "expanded/results/meta_sensitivity.csv": "9674d94d5ceb83d47acf7a427dd4f568f067febb45f05f1e0940a66594fb550e",
+    "added_claims/claims.csv": "9ad61ba833129363022c44832bab8eba4fa9d879760613fecbaf178e9a8a27ca",
+    "meta_forest.py": "3599860c19db4d9ec79dda3a54a2b1dd48a43f782a9514e1c9a5e11eddc31ea0",
+    "plot_style.py": "fcca1d507fc330610340fdcfeaabf40741536309e12de319a84a597e46818475",
+    "added_claims/scoring.py": "5f190c8c6aff3cda1fd15eee2a761bfcf46689171062f1b510ff301e22a6d681"
+  },
+  "registered_claims": 42,
+  "claims_with_multistudy_estimates": 11,
+  "new_claims_with_multistudy_estimates": 0,
+  "method": "REML; modified Hartung-Knapp; t(k-1); nominal P support"
+}
