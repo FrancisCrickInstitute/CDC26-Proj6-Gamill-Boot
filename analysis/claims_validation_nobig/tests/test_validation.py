@@ -8,7 +8,8 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import contract
-import validate
+from papers import nguyen2020 as validate
+from papers import chia2025, rodriguez2025
 
 
 class Scoring(unittest.TestCase):
@@ -17,7 +18,8 @@ class Scoring(unittest.TestCase):
                           alpha=.05, min_abs_logfc=.1, direction='up')
 
     def score(self, fc, p, nominal=None):
-        return validate.verdict(self.claim, dict(logFC=fc, padj=p,
+        module = {'chia2025': chia2025, 'rodriguez2025': rodriguez2025}.get(self.claim['paper'], validate)
+        return module.verdict(self.claim, dict(logFC=fc, padj=p,
                                                 pval=p if nominal is None else nominal))[0]
 
     def test_sign_and_significance(self):
@@ -94,7 +96,7 @@ class FreezeGuards(unittest.TestCase):
             contract.validate_lock(self.lock)
 
     def test_code_tamper_is_rejected(self):
-        self.lock['code_sha256']['validate.py'] = 'changed'
+        self.lock['code_sha256']['papers/nguyen2020.py'] = 'changed'
         with self.assertRaisesRegex(ValueError, 'Code, claims'):
             contract.validate_lock(self.lock)
 

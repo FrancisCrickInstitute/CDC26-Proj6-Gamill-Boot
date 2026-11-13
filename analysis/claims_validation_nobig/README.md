@@ -23,7 +23,11 @@ and 34,221 genes. The only permitted count source is:
 | Farrell 2025 | GSE284141 | 5 | `papers/farrell2025.py` | Untestable: exact published subtypes unavailable |
 | Estrella 2026 | GSE327289 | 14 | `papers/estrella2026.py` | Untestable: published fixed-donor disease model is confounded |
 
-All six entry points share the validation engine. Four older paper scripts are
+Each paper script contains its own selection, analysis, scoring and receipt code.
+The three R-based analyses embed their R model directly in the corresponding
+Python script and save that exact model with each contrast. There is no central
+analysis dispatcher or shared statistical model. Only lock checks and H5AD
+metadata decoding use shared infrastructure. Four older paper scripts are
 saved as non-executable text in `reference_methods/`, with historical provenance.
 Those files depend on historical inputs and are not approved run commands.
 Farrell and Estrella now have explicit entry points that record the known
@@ -80,7 +84,7 @@ Development checks:
 ```sh
 python -m unittest discover -s tests -v
 python -m compileall -q .
-Rscript -e 'for (f in list.files(".", pattern="[.]R$", full.names=TRUE)) parse(f)'
+python -m unittest discover -s tests -p test_paper_scripts.py -v
 ```
 
 These checks do not establish biological reproduction or validate the production

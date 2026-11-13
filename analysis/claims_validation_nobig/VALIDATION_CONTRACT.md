@@ -2,7 +2,11 @@
 
 ## Scope and responsibility
 
-The actual validation run is **code only**. A person or agent may prepare and
+The actual validation run is **code only**. Each paper has a distinct script
+that contains its own analysis and scoring logic. There is no central analysis
+dispatcher. R model source is embedded in the relevant paper script; the script
+saves and runs that exact source. Shared modules only check input integrity and
+decode H5AD metadata. A person or agent may prepare and
 review claims, methods, input mappings and code before the freeze. After the
 freeze, the validator must execute the registered code without scientific
 judgment, agent calls, language-model calls or interactive decisions.
