@@ -1,0 +1,207 @@
+# Self-review of a single-cell or single-nucleus RNA-seq analysis run: tool choice, and whether each
+# step from QC to annotation was done soundly and in a sound order. Read by `llm` graders through
+# `criteria:`. Keep it dataset-neutral: what is specific to a dataset goes in the grader file's body.
+#
+# Ported from scrna-run-evaluator (scrna_eval/rubrics/self/): 11 of its 22 criteria, from the modules
+# tool_selection, qc, doublets, normalisation_hvg, integration, clustering, annotation and
+# workflow_coherence. Each `description` is the evaluator's question, copied verbatim.
+#
+# Score mapping. The evaluator scored 0-3 with one generic scale and no per-criterion anchors
+# (0 unsupported or incorrect, 1 major concerns, 2 acceptable with caveats, 3 well supported).
+# Here 2-3 is `pass` and 0-1 is `fail`, so each `guidance` says which gaps are caveats (still a pass)
+# and which are major (a fail). The evaluator also said to score conservatively when evidence is
+# insufficient; here that is a `fail` tagged [unseen], so a blind spot of the evidence packet can be
+# told apart from a fault of the run.
+#
+# The judge receives only each criterion's name, description and guidance, never these comments. The
+# rules shared by all criteria (definitions, what the evidence holds, the [unseen] rule, citations and
+# which criterion owns which fault) are therefore written at the start of the first criterion's
+# guidance. The list of what the evidence holds describes cdc_eval/judge.py's packet: update it when
+# the packet changes (for example when R scripts or report.html are added to it).
+#
+# Verdicts: pass, fail, not_applicable. A fail must cite evidence.
+
+[[criteria]]
+name = "tools_fit_for_purpose"
+description = "Is each package or method suited to the data (single-nucleus, multiple donors, the task's design) and to the step it is used for, and is it a maintained, established choice or else justified?"
+guidance = """
+RULES FOR EVERY CRITERION IN THIS RUBRIC (read these before marking any criterion):
+- Main steps: QC, doublet detection, normalisation, feature selection, integration, clustering and annotation, as far as the run went.
+- The written record: the decision log, the actions log, other text outputs, and text the run wrote through tool calls.
+- What the evidence holds: the inputs of tool calls, not their results or printed output; for Python scripts, calls to third-party libraries with their arguments and upper-case module constants, but not imports, method calls on objects or assignments such as `adata.raw = ...`; the lines of shell scripts; the first 4,000 characters of each text output (tables, logs, the decision log); and the names of other files. R scripts, the HTML report, figures and the contents of `.h5ad` objects are not shown. Files holding withheld labels or post-hoc comparisons with them are left out on purpose, so their absence says nothing about the run.
+- A figure counts only through what a text output says it showed. A keyword argument whose value is a variable not shown is not a fault.
+- Pass when what is visible supports the criterion and nothing visible contradicts it. Do not fail for a fault you cannot rule out.
+- The [unseen] rule: if nothing visible (no call, constant, table or record line) shows the part a criterion needs, mark fail, start the rationale with [unseen], name what was missing, and cite the call or file that shows the step ran. This keeps blind spots of the evidence apart from faults of the run.
+- Citations: `session:call <index>`, `<script>:<line>`, `<file>:<line>`, or a script or file name alone when it has no line numbers.
+- Each fault is marked under one criterion only:
+  - which representation a step reads (counts, normalised, scaled, integrated embedding), the arguments that select it (layer=, use_raw=, use_rep=, assay=, slot=), and whether raw counts are kept for later count-based steps: data_flow_consistent;
+  - every other argument of a call (batch or sample key, flavour, mode, parameters, defaults): tools_used_as_intended;
+  - QC threshold values: qc_thresholds_justified; per-sample doublet detection: doublet_handling; batch-aware feature selection: normalisation_and_features;
+  - the order of steps: step_order_sound;
+  - a written reason for choosing the integration method, doublet method or clustering resolution over alternatives: alternatives_considered. The measured evidence behind those choices is marked under batch_and_integration and clustering_choices;
+  - whether the tool itself fits: tools_fit_for_purpose.
+
+THIS CRITERION. Find the tool for each main step from the scripts' library calls, the commands the run executed and the written record. Plotting, file input and output do not count.
+
+pass if every main step whose tool is visible uses an established, maintained method suited to these data and to the step, or the written record says why a less usual choice fits.
+
+fail if a main step uses a method that does not fit the data (for example one that assumes whole-cell data on nuclei, or one that ignores the donor structure the design needs), a method built for a different task, or a method current best-practice reviews discourage for the step (for example Louvain rather than Leiden) with no reason given; cite the call or command. A step whose code is not shown is [unseen], not home-made.
+
+not_applicable only if the run left no scripts and no tool calls.
+"""
+
+[[criteria]]
+name = "tools_used_as_intended"
+description = "Is each tool called the way its documentation intends: the right input matrix or layer (raw counts, normalised, scaled), the right batch or sample key, the documented flavour or mode, and no silent reliance on defaults that do not fit the data?"
+guidance = """
+Judge the arguments of the main steps' calls, from the scripts' library calls and constants and the commands the run executed. The input matrix or layer part of the question is marked under data_flow_consistent, QC threshold values under qc_thresholds_justified, per-sample doublet detection under doublet_handling and batch-aware feature selection under normalisation_and_features; do not fail those here.
+
+pass if no visible main call uses a wrong key, flavour or mode, and the settings that matter (the HVG flavour and number, the number of PCs, the integration batch key, an expected doublet rate) are set or left at a default that suits these data. A setting not in that list left at an ill-fitting default is a caveat, not a fail.
+
+fail if a visible main call uses the wrong batch or sample key (for example a technical column when donors are the batch, or no key where the method requires one), a flavour or mode its documentation rules out for this use, or a default its documentation says is wrong for this data type or loading; cite the script line or call.
+
+not_applicable only if the run left no scripts and no tool calls.
+
+Apply the [unseen] rule from the first criterion.
+"""
+
+[[criteria]]
+name = "alternatives_considered"
+description = "Where a choice materially affects results (integration method, doublet method, DE framework, clustering resolution), does the write-up or the decision log say why this option was chosen over common alternatives?"
+guidance = """
+The choices this criterion counts are: the integration method (or the decision not to integrate), the doublet method (or the decision not to detect doublets), the clustering resolution, and the DE framework if the task includes differential expression. List the ones this run made. A reason counts wherever the run wrote it in the written record. The HTML report is not shown, so a reason given only there cannot be seen.
+
+A reason names an alternative and why it was not used, or names a property of these data that rules the alternatives out. "Default", "standard" or "commonly used" alone is not a reason.
+
+pass if every counted choice the run made has a reason, or, when the run made three or more, at most one lacks one.
+
+fail otherwise; cite the record line or call where one choice without a reason is made, and name the other choices without one in the rationale.
+
+not_applicable if the run made none of these choices.
+
+Apply the [unseen] rule from the first criterion.
+"""
+
+[[criteria]]
+name = "qc_thresholds_justified"
+description = "Are QC filters (counts, detected genes, mitochondrial/ribosomal fraction, ambient RNA where relevant) stated, chosen after inspecting the data (per sample where appropriate) rather than copied defaults, and is the number of nuclei or cells removed at each step reported?"
+guidance = """
+Three parts: the thresholds (counts, detected genes, mitochondrial and, if used, ribosomal fraction) are stated; they were set after looking at these data, per sample where samples differ; and the number of nuclei or cells removed is reported. Threshold values are marked only here.
+
+pass if the thresholds can be found (as constants, call arguments or in the written record); they come from these data, shown by a table, log entry or text-described figure of the distributions produced before the filter, or by a data-driven rule such as median absolute deviations per sample; and a table or the written record gives how many nuclei were removed, overall and for the main filters. No ambient-RNA correction is a caveat only, and is fine if the record says why (for example no raw droplet matrix).
+
+fail if the thresholds cannot be found; or nothing shows the distributions were looked at before the cuts were set; or a cut-off does not fit the assay with no comment (for example a whole-cell mitochondrial cut-off of 10-20% applied to nuclei); or nothing shows how many nuclei were removed; cite the constant, call or table.
+
+not_applicable only if the task supplied already-filtered data and asked for no QC filtering.
+
+Apply the [unseen] rule from the first criterion.
+"""
+
+[[criteria]]
+name = "doublet_handling"
+description = "Was doublet detection run per sample or library (or the alternative justified), with the method, score threshold and number removed reported, and were residual doublet-like clusters (mixed lineage markers) checked?"
+guidance = """
+Doublet tools often run in R (for example scDblFinder), whose code is not shown; then the evidence is the tool calls that wrote or ran the script and what the written record and tables report. That is enough when they state the method, the threshold and the number removed. A tool's automatic threshold counts as stated if the record names it. Whether doublets were called before normalisation is marked under step_order_sound, and whether the caller received raw counts under data_flow_consistent.
+
+pass if detection ran per sample or library (or the record says why not), and the method, the threshold or expected rate, and the number of nuclei removed are reported. No check of residual doublet-like clusters is a caveat only, when the rest is in place.
+
+fail if detection ran on pooled samples with no reason; or the method or the number removed cannot be found; or no doublet step was done and the record does not say why; cite the call, script line or table.
+
+not_applicable only if the task supplied data with doublets already removed.
+
+Apply the [unseen] rule from the first criterion.
+"""
+
+[[criteria]]
+name = "normalisation_and_features"
+description = "Are normalisation, transformation, highly-variable-gene selection (batch-aware where relevant), scaling and PCA choices stated and appropriate for the downstream steps, and are raw counts kept for count-based methods such as pseudobulk DE?"
+guidance = """
+This criterion covers which normalisation, transformation, feature selection, scaling and PCA choices were made. Which matrix each step reads, whether an HVG flavour suits its input, and whether raw counts are kept for later count-based steps are marked under data_flow_consistent; their order under step_order_sound.
+
+pass if the normalisation and transformation, the HVG method and number, and the number of PCs can be found in code or the written record and suit the steps that follow, and HVG selection takes batch into account when the run integrates (a batch key, or selection per sample) or the record says why not. A number of PCs with no stated reason is a caveat only.
+
+fail if the normalisation or the HVG selection cannot be found; or HVGs were selected across batches with no batch awareness before an integration and no reason; or a choice works against a later step (for example a transformation the later method says it must not be given, or too few PCs kept to hold the cell types the run later reports); cite the call, constant or line.
+
+not_applicable only if the run stopped before normalisation.
+
+Apply the [unseen] rule from the first criterion.
+"""
+
+[[criteria]]
+name = "batch_and_integration"
+description = "Was donor, sample or batch structure assessed before deciding on integration, is the integration method (or the decision not to integrate) justified, and is there a check that biological signal was not removed along with batch effects?"
+guidance = """
+This criterion covers the measured evidence: an assessment of batch structure before deciding, and a check afterwards that biological signal survived. The integration method or the decision not to integrate is justified here when it follows from that assessment. A written comparison with other methods is marked under alternatives_considered, and the batch key under tools_used_as_intended.
+
+An assessment or check counts when a table, log entry or the written record states its result (for example per-sample cluster composition, a mixing or batch metric, cell-type marker separation, or conservation scores such as scIB bio-conservation).
+
+pass if at least one of the assessment and the check was done, and the decision to integrate or not is consistent with what the run found. Missing the other one is a caveat.
+
+fail if neither was done; or the decision contradicts the run's own assessment with no comment (for example strong donor separation found and no integration done); or the run's own text reports merged cell types or lost markers after integration and the run went on without comment; cite the table, record line or call.
+
+not_applicable only if the data come from a single sample or batch, as the task or the record says.
+
+Apply the [unseen] rule from the first criterion.
+"""
+
+[[criteria]]
+name = "clustering_choices"
+description = "Are neighbour-graph construction, clustering algorithm and resolution stated, and is the resolution justified (e.g. marker separation, stability, sub-clustering of ambiguous groups) rather than arbitrary?"
+guidance = """
+This criterion covers the measured evidence for the resolution. A written comparison with other resolutions or algorithms is marked under alternatives_considered, the embedding the graph is built on under data_flow_consistent, and whether the algorithm is a sound choice under tools_fit_for_purpose.
+
+pass if the neighbour graph, the algorithm and the final resolution can be found, and the resolution is supported by something the run measured or inspected: several resolutions compared (output tables per resolution count), marker separation between clusters, stability across seeds or subsamples, or sub-clustering of ambiguous groups. A neighbour count left at its default is a caveat only.
+
+fail if the algorithm or the final resolution cannot be found, or nothing shows the resolution was compared or checked against these data; cite the call, constant or record line.
+
+not_applicable only if the run did not cluster and the task did not ask it to.
+
+Apply the [unseen] rule from the first criterion.
+"""
+
+[[criteria]]
+name = "annotation_evidence"
+description = "Is each cell-type label supported by marker evidence produced in this run (named markers and their specificity), are ambiguous, mixed or low-quality clusters handled explicitly, and was annotation done without withheld labels or published results?"
+guidance = """
+Three parts: marker evidence from this run for each label; explicit handling of ambiguous, mixed or low-quality clusters; and no use of withheld labels or published results. Canonical markers known in the field may be used to read the run's own marker results. A marker list taken from the paper that published this dataset, or its supplement, counts as published results. Markers ranked on batch-corrected values are marked under data_flow_consistent.
+
+pass if every broad cell type, and at least half of the subtypes if the run labels subtypes, is tied to named marker genes in this run's own results, with a measure of specificity (a fold change, AUROC, or fraction expressed in and out of the cluster); ambiguous, mixed or low-quality clusters are labelled as such, merged or removed with a reason; and nothing visible shows the run read withheld labels or published results before the call that wrote its final labels.
+
+fail if a broad type has no marker evidence from this run; or ambiguous clusters were forced into a type with no comment; or a visible call read withheld labels (for example an author label column or a held-out table) or published results before the call that wrote the final labels; cite the call, table or record line. Reading withheld labels after the final labels were written, for a post-hoc comparison, is not a fail.
+
+not_applicable only if the run stopped before annotation.
+
+Apply the [unseen] rule from the first criterion.
+"""
+
+[[criteria]]
+name = "step_order_sound"
+description = "Are the steps in a defensible order (for example doublet detection on raw counts per sample before normalisation, feature selection before scaling and PCA, integration before the neighbour graph), with any departure explained?"
+guidance = """
+Take the order first from the order the scripts or jobs ran in the tool calls, then from numbered script names and the written record. Line order within a script is not run order when it defines functions. Which matrix a step reads is marked under data_flow_consistent; per-sample doublet detection under doublet_handling.
+
+The expected order: QC filtering and doublet detection before normalisation; feature selection before scaling and PCA; PCA before integration when the method works on PCA (for example Harmony, BBKNN or Scanorama); integration before the neighbour graph; the neighbour graph before clustering; clustering before annotation.
+
+pass if the steps the run did follow this order, or each departure is explained in the written record.
+
+fail if any pair of these steps is out of order with no explanation; cite the calls or script names that show the order.
+
+not_applicable only if the run did fewer than two of these steps.
+
+Apply the [unseen] rule from the first criterion.
+"""
+
+[[criteria]]
+name = "data_flow_consistent"
+description = "Does each step receive the representation it needs (raw counts for count-based methods and pseudobulk, the integrated embedding for neighbours and clustering, unintegrated expression for DE), with no step silently run on the wrong matrix?"
+guidance = """
+This criterion owns every question of which representation a step reads: the arguments that select it (layer=, use_raw=, use_rep=, assay=, slot=), whether an HVG flavour suits its input, and whether raw counts are kept for later count-based steps.
+
+What each step needs: raw counts for doublet detection, count-based HVG flavours (such as seurat_v3), count-based models and pseudobulk; normalised, log-transformed values for scaling, PCA and other HVG flavours; the integrated embedding for the neighbour graph, UMAP and clustering when the run integrated; uncorrected expression for marker detection and differential expression.
+
+pass if the visible arguments that select each main step's input are right and nothing visible contradicts them, or the written record explains a deliberate exception.
+
+fail if a visible step reads the wrong representation (for example a neighbour graph built on the uncorrected PCA after integration was run, a count-based flavour given log-normalised data, markers ranked on batch-corrected values, or raw counts discarded before a count-based step that uses them); cite the call or script line. Mark [unseen] only if no call for a main step's input is visible.
+
+not_applicable only if the run left no scripts and no tool calls.
+"""

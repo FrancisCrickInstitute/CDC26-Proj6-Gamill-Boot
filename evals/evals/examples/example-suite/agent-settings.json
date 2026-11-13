@@ -1,0 +1,29 @@
+{
+  "enabledPlugins": {
+    "pipelines-ops@pipelines-technology-claude-plugins": false
+  },
+  "permissions": {
+    "deny": [
+      "Bash(git)",
+      "Bash(git *)",
+      "WebFetch",
+      "WebSearch",
+      "Read(~/.ssh/**)",
+      "Edit(~/.ssh/**)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
+    "credentials": {
+      "files": [
+        {
+          "path": "~/.ssh",
+          "mode": "deny"
+        }
+      ]
+    }
+  }
+}

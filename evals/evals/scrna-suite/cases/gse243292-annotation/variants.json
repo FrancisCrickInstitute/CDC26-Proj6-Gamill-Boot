@@ -1,0 +1,7 @@
+[
+  {
+    "id": "baseline",
+    "source": {"type": "session_log", "path": "../../../../../scrna-run-evaluator/example_data/GSE243292"},
+    "graders": ["review"]
+  }
+]
