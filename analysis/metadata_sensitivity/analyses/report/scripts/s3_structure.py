@@ -478,7 +478,16 @@ def fig_dominance(d):
                  "pmi_flag": "PMI split"}
     fig, axes = plt.subplots(1, len(OBJECTS), figsize=(S.LANDSCAPE_WIDTH_IN, 5.9), gridspec_kw={"wspace": 0.95})
     cmap = plt.get_cmap("Greys")
-    defined = {(r.object, str(r.cluster)): r.covariate for r in d.itertuples()}
+    v2 = v2_class(d)
+    col_of = {"donor": "donor", "donor (2 donors)": "donor", "study": "study",
+              "study x condition (below threshold)": "study", "region inside GSE263468": "region",
+              "QC artefact, two donors": "donor"}
+    defined, reclass = {}, set()
+    for r, k in zip(d.itertuples(), v2):
+        key = (r.object, str(r.cluster))
+        defined[key] = col_of.get(k, r.covariate)
+        if V2_LABEL.get(k, k) != V2_LABEL.get(str(r.defined_by), str(r.defined_by)):
+            reclass.add(key)
     for ax, obj in zip(axes, OBJECTS):
         g = cc[cc["object"] == obj].copy()
         g = g.sort_values("cluster", key=lambda s: pd.to_numeric(s, errors="coerce")).reset_index(drop=True)
@@ -493,7 +502,8 @@ def fig_dominance(d):
                 j = covs.index(dc) if dc in covs else None
                 if j is not None:
                     ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, facecolor="none",
-                                               edgecolor=DEFINED_COLOUR, linewidth=1.4))
+                                               edgecolor=DEFINED_COLOUR, linewidth=1.4,
+                                               linestyle=(0, (2, 1)) if (obj, str(r["cluster"])) in reclass else "-"))
             n90 = r.get("donor_n_for_90pct", np.nan)
             ax.text(len(covs) - 0.2, i, "" if not np.isfinite(n90) else str(int(n90)), fontsize=4.4, va="center",
                     ha="left", color=DEFINED_COLOUR if dc is not None else "#444444")
@@ -517,8 +527,10 @@ def fig_dominance(d):
                  fontsize=6.3)
     cb.ax.tick_params(labelsize=6)
     fig.legend(handles=[Patch(facecolor="none", edgecolor=DEFINED_COLOUR, linewidth=1.4,
-                              label="cluster defined by this covariate under B1's rule (cluster name in orange)")],
-               loc="lower center", bbox_to_anchor=(0.5, -0.045), fontsize=6.3)
+                              label="cluster defined by this covariate under B1's rule (cluster name in orange)"),
+                        Patch(facecolor="none", edgecolor=DEFINED_COLOUR, linewidth=1.4, linestyle=(0, (2, 1)),
+                              label="reclassified by B1's version 2")],
+               loc="lower center", bbox_to_anchor=(0.5, -0.045), fontsize=6.3, ncol=2)
     stem = S.save(fig, figures_dir() / file_stem("fig", "structure-dominance"))
     fig_block("structure-dominance", stem,
               "Cluster-by-covariate composition. One row per resolution-1 Leiden cluster of each team's object "
@@ -528,7 +540,9 @@ def fig_dominance(d):
               "shares rest on those studies; white: no value recorded). n90: donors needed to make up 90% of the cluster. Orange: the 48 "
               "clusters B1's rule calls defined by one value, boxed on the covariate that defines them (at least 90% "
               "one value, a share expected from the cluster's own cell classes below 75%, the value recorded for at "
-              "least half its nuclei; or one or two donors holding 90%). Counts of nuclei; no intervals. Source: B1 "
+              "least half its nuclei; or one or two donors holding 90%), as B1's version 2 classifies them; dashed: "
+              "reclassified in version 2 (custom excGSE263468 cluster 4, listed by version 1 as defined by the PMI "
+              "split, is boxed on donor as a two-donor quality-control artefact). Counts of nuclei; no intervals. Source: B1 "
               "`cluster_composition_all.tsv`, `clusters_defined_by_metadata.tsv` (five pooled objects: custom, "
               "fable5.1 and ClawBio excGSE263468; custom and fable5.1 ALL).",
               [P["cluster_composition_all"], P["clusters_defined_by_metadata"]], landscape=True)
@@ -732,7 +746,8 @@ def table_defined(d):
                                      d["reading_short"])
     else:
         d["reading_show"] = d["reading_short"]
-    changed = d[d["class_v2"] != d["defined_by"].astype(str)]
+    changed = d[d["class_v2"].map(lambda k: V2_LABEL.get(k, k)) !=
+                d["defined_by"].astype(str).map(lambda k: V2_LABEL.get(k, k))]
 
     def others(s):
         parts = []
@@ -743,7 +758,7 @@ def table_defined(d):
     def defined_txt(r):
         rule = (f"{COV_TXT.get(r['covariate'], r['covariate'])} = {r['value']} ({r['share'] * 100:.0f}%; "
                 f"{r['expected_share_from_class'] * 100:.0f}%)")
-        if r["class_v2"] != str(r["defined_by"]):
+        if V2_LABEL.get(r["class_v2"], r["class_v2"]) != V2_LABEL.get(str(r["defined_by"]), str(r["defined_by"])):
             return f"**{V2_LABEL.get(r['class_v2'], r['class_v2'])}** (v1 table: {rule}) ‡"
         return rule
 

@@ -247,3 +247,25 @@ Labels used here are the teams' labels, made by pipelines that could see the met
   - Artefact checks: log GABAergic count as covariate; units with >= 200 GABAergic nuclei only; donor median genes
     per nucleus (custom's pre-QC per-library table, nuclei-weighted) as covariate; GSE263468 as donor x region x
     chemistry units with region and chemistry terms (donor random intercept), and BA9-only.
+[15:05Z] B1 REVIEWER'S POINTS on the Lamp5 candidate (relayed by the user). Checked BEFORE any Lamp5 model was fit:
+  - Selection bound: B1's cluster_donor_level_tests_all.tsv has 349 tests (171 AD, 178 sex); custom ALL has 35 AD tests.
+    0.0006 x 35 = 0.021 and 0.0006 x 171 = 0.10: the reviewer's ~0.02 and ~0.1 reproduce (Bonferroni on the design p).
+    With the screen's own p (0.002): 0.07 and 0.34.
+  - "GSE263468 holds 65% of the cluster's nuclei": reproduces only WITH its NeuN+ sorted libraries (cluster 25: GSE263468
+    7,687 sorted + 3,131 unsorted of 16,566). In the unsorted primary units GSE263468 holds 28% of Lamp5 nuclei (GSE284141
+    37%), but the most donors (28 of 73). Sign test 5/5 positive: two-sided p = 0.0625.
+  - B1's donor shares include GSE263468's sorted nuclei; B3's primary excludes them.
+  ADDITIONS, fixed now (no Lamp5 result seen yet):
+  - Subtype share of all neurons (pp; and log2 of the share) and of the six-class nuclei (log2 of the share); a 10-part
+    log-ratio basis (the six classes with GABAergic split into its subtypes), CLR per part. For cus/fab/cla the six-class
+    counts come from work/core_units.tsv.gz (gaba and glut match the Lamp5 units exactly: 73/73, 73/73, 74/74). For
+    cus_all_mmc (its own MapMyCells classes): share of all neurons only.
+  - CLR within GABAergic: "other" is a part only where the labelling's median "other" per unit is >= 20 (ClawBio 72,
+    MapMyCells 70: 5 parts; custom clusters 18, fable5.1 0: 4 parts). A count rule, not an outcome rule.
+  - Glutamatergic reference (log subtype/glut, share of all neurons): section 1e's study-level rule; GSE138852 is left
+    out where its median glutamatergic count per unit is < 20 (custom 7, fable5.1 11; MapMyCells 22 and ClawBio 30 kept).
+  - Reconciliation with B1: custom clusters with GSE263468's sorted libraries included (B1's basis), full units only.
+  - Reading rule: "Lamp5 gain" if Lamp5 rises against glutamatergic neurons / all neurons / six-class nuclei while the
+    other subtypes stay flat; "relative sparing" if Lamp5 is flat against those references while Pvalb/Sst/Vip fall;
+    otherwise "cannot tell". All references are themselves compositional (no absolute counts), so this is a reading of
+    ratios, not of cell numbers.

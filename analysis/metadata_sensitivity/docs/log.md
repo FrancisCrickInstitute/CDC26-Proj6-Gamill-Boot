@@ -122,6 +122,14 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
     - **GSE327289.** The reviewer corrected its own control count to 7; no numbers change.
     - **Sent on.** B1 to adopt the combined p and add the Lamp5 qualifications. B3 to use them in the Lamp5 addendum.
 
+36. **B1 version 3:** both corrections from the follow-up made; no open disagreement with the reviewer.
+    - **Neighbour tests:** the primary result is now twice the smaller p, with `p_combined` and `q_combined` added. 12 of 30 tests exceed the null.
+    - **AD vs control:** the neighbourhood signal is in both custom objects, so custom's lighter integration keeps a small AD signal.
+    - **Sex in custom ALL:** a local neighbourhood signal.
+    - **Lamp5:** now a credible candidate, with the reviewer's qualifications.
+    - **Cluster 4:** marked a two-donor QC artefact in a new column.
+    - Sent to RS3 for section 3.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

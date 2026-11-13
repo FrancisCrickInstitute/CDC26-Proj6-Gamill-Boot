@@ -41,6 +41,12 @@ Written 2026-11-13 12:04 UTC; checked complete at 13:01 UTC. B2, B3, B4 and B5 c
 - **`age_flag_<pool>`, `pmi_flag_<pool>`**: at or above / below the donor median of that pool (ALL: age 73 y over 133 donors, PMI 15.5 h over 61 donors; excGSE263468: age 72 y over 87 donors, PMI 26.5 h over **16 donors, all GSE284141**). The excGSE263468 PMI split is GSE284141 against nothing: it cannot test anything across studies.
 - **`study`**: leave-one-study-out rows are in `flag_donor_counts.tsv`.
 
+## Version 3 (14:30 UTC), after the reviewer's follow-up
+
+- `tables/design_null_neighbours.tsv` and `tables/covariate_tests_design_fixed.tsv`: columns `p_combined` (twice the smaller of the mixing and enrichment p-values; the primary neighbour result) and `q_combined` (BH within object) appended; `covariate_tests_design_fixed.tsv` also gains `verdict_v3`. Existing columns unchanged.
+- `tables/clusters_defined_by_metadata.tsv`: column `classification_final` appended (EXC custom cluster 4: "QC artefact, two donors (GSE284141 D03, D06); not PMI-defined"; other rows equal `defined_by_v2`). No row removed.
+- `report.md` v3: §0 lists the changes (AD and sex neighbourhood readings; Lamp5 qualifications; PMI wording). Version 2 files are in `superseded/v2_2026-11-13T1425/`.
+
 ## Version 2 (14:25 UTC), after the independent review
 
 `report.md` and `methods.md` are rewritten; version 1 of both (and of this README, the flags and the ranking tables) is in `superseded/v1_2026-11-13T1340/`. **The conclusions that changed are listed in §0 of `report.md`.** New and changed files:

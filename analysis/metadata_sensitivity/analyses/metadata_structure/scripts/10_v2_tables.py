@@ -109,3 +109,24 @@ for _, r in t[t["p_mixing"].notna()].iterrows():
                          p_design=r[p], q=r[q], design_scheme=r["scheme"],
                          beyond_null_both_neighbour_statistics=bool(r["p_mixing"] <= 0.05 and r["p_enrichment"] <= 0.05)))
 pd.DataFrame(rows).to_csv(os.path.join(TAB, "design_null_neighbours.tsv"), sep="\t", index=False)
+
+# ---------------------------------------------------------------- v3 (after the review's follow-up): combined neighbour p
+# Mixing and enrichment are two normalisations of the same quantity (o vs e). The primary neighbour result is now the
+# standard valid combination of two tests of one null: twice the smaller p (Bonferroni over two), capped at 1.
+# BH q within object over the neighbour tests of that object. Columns appended; existing columns unchanged.
+t["p_combined"] = np.minimum(1.0, 2 * np.minimum(t["p_mixing"], t["p_enrichment"]))
+t["q_combined"] = np.nan
+for o_, idx in t.groupby("object").groups.items():
+    t.loc[idx, "q_combined"] = bh(t.loc[idx, "p_combined"])
+t["verdict_v3"] = [("R2 beyond null" if pr <= 0.05 else "R2 within null") + "; " +
+                   ("" if np.isnan(pc) else ("neighbours beyond null (combined p)" if pc <= 0.05 else "neighbours within null"))
+                   for pr, pc in zip(t["p_r2"], t["p_combined"])]
+t.sort_values(["object", "covariate"]).to_csv(os.path.join(TAB, "covariate_tests_design_fixed.tsv"), sep="\t", index=False)
+nb = pd.read_csv(os.path.join(TAB, "design_null_neighbours.tsv"), sep="\t")
+nb = nb.merge(t[["object", "covariate", "p_combined", "q_combined"]], on=["object", "covariate"], how="left")
+nb.to_csv(os.path.join(TAB, "design_null_neighbours.tsv"), sep="\t", index=False)
+d = pd.read_csv(os.path.join(TAB, "clusters_defined_by_metadata.tsv"), sep="\t", dtype={"cluster": str})
+d["classification_final"] = d["defined_by_v2"]
+d.loc[(d["object"] == "EXC_custom") & (d["cluster"] == "4"), "classification_final"] = \
+    "QC artefact, two donors (GSE284141 D03, D06); not PMI-defined"
+d.to_csv(os.path.join(TAB, "clusters_defined_by_metadata.tsv"), sep="\t", index=False)

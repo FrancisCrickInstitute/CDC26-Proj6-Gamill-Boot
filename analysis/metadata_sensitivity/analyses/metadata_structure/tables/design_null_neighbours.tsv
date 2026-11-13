@@ -1,109 +1,109 @@
-object	covariate	statistic	value	null_mean	p_design	q	design_scheme	beyond_null_both_neighbour_statistics
-ALL_custom	AD_vs_Control	mixing	0.2421533881105064	0.36855293619476376	0.001	0.0022500000000000003	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	AD_vs_Control	enrichment	1.438979192321748	1.382714270723574	0.102	0.279	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	AD_vs_Control	cnmi	0.039188047279579176	0.02943338283590601	0.08	0.18	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	age_flag	mixing	0.4490515522911203	0.5093198159468771	0.016	0.024000000000000004	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	age_flag	enrichment	1.2659591913770125	1.2410888633374442	0.248	0.37200000000000005	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	age_flag	cnmi	0.017923650356133174	0.02120774893684041	0.66	0.8485714285714286	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	apoe4	mixing	0.4659171142854711	0.5033830873836581	0.065	0.08357142857142856	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	apoe4	enrichment	1.4060156611221224	1.4015744796086382	0.51	0.57375	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	apoe4	cnmi	0.012105747426342258	0.019123442045760792	0.99	0.99	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	chemistry	mixing	0.171602660967205	0.22058917483399615	0.001	0.0022500000000000003	partial: unit and blocks donor x region x sort	True
-ALL_custom	chemistry	enrichment	1.033674972181434	1.024753584481615	0.001	0.0045000000000000005	partial: unit and blocks donor x region x sort	True
-ALL_custom	chemistry	cnmi	0.06575033856749465	0.0539453868743685	0.005	0.0225	partial: unit and blocks donor x region x sort	True
-ALL_custom	condition	mixing	0.3680974400203614	0.4578691860024031	0.001	0.0022500000000000003	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	condition	enrichment	1.595844454004336	1.5467133809803364	0.155	0.279	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	condition	cnmi	0.03150303070453015	0.02466395985029685	0.08	0.18	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	pmi_flag	mixing	0.3770989270176271	0.3974570777634704	0.227	0.255375	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	pmi_flag	enrichment	1.4565651459588578	1.4263900597172467	0.317	0.4075714285714286	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	pmi_flag	cnmi	0.034940412918273	0.026839436696568318	0.15	0.26999999999999996	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	region	mixing	0.20932131954086486	0.3187345708570444	0.001	0.0022500000000000003	partial: unit and blocks donor x chemistry x sort	True
-ALL_custom	region	enrichment	1.0300976804695752	1.0264939858240647	0.001	0.0045000000000000005	partial: unit and blocks donor x chemistry x sort	True
-ALL_custom	region	cnmi	0.21174198483983714	0.15566531833756642	0.005	0.0225	partial: unit and blocks donor x chemistry x sort	True
-ALL_custom	sex	mixing	0.3597083131690077	0.4197493890221507	0.002	0.0036000000000000003	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	sex	enrichment	1.3886456991629523	1.3603560052778314	0.138	0.279	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	sex	cnmi	0.029134087839645058	0.025172476498939566	0.21	0.315	design+batch: unit study x design cell; donors within study x batch	False
-ALL_custom	sort	mixing	0.8421049906416639	0.7985194465164833	1.0	1.0	partial: unit and blocks donor x chemistry x region	False
-ALL_custom	sort	enrichment	1.0299973163623366	1.0390870619700912	1.0	1.0	partial: unit and blocks donor x chemistry x region	False
-ALL_custom	sort	cnmi	0.013903940829000306	0.02876582752931847	0.98	0.99	partial: unit and blocks donor x chemistry x region	False
-ALL_fable	AD_vs_Control	mixing	0.7364640159260527	0.7889755452853295	0.036	0.0648	design+batch: unit study x design cell; donors within study x batch	False
-ALL_fable	AD_vs_Control	enrichment	1.1560938127168061	1.1292892755278268	0.072	0.1296	design+batch: unit study x design cell; donors within study x batch	False
-ALL_fable	AD_vs_Control	cnmi	0.008128997079802105	0.007115556013862184	0.205	0.34714285714285714	design+batch: unit study x design cell; donors within study x batch	False
-ALL_fable	age_flag	mixing	0.8708375745387297	0.8767719270441201	0.371	0.477	design+batch: unit study x design cell; donors within study x batch	False
-ALL_fable	age_flag	enrichment	1.0639036010383347	1.0613464475307572	0.453	0.5824285714285714	design+batch: unit study x design cell; donors within study x batch	False
-ALL_fable	age_flag	cnmi	0.004909243812395096	0.004328960455293782	0.25	0.34714285714285714	design+batch: unit study x design cell; donors within study x batch	False
-ALL_fable	apoe4	mixing	0.8901697621726419	0.8896155010665129	0.519	0.583875	design+batch: unit study x design cell; donors within study x batch	False
-ALL_fable	apoe4	enrichment	1.0869208079206405	1.090202111033124	0.623	0.700875	design+batch: unit study x design cell; donors within study x batch	False
-ALL_fable	apoe4	cnmi	0.004659261529778692	0.004197510505204717	0.27	0.34714285714285714	design+batch: unit study x design cell; donors within study x batch	False
-ALL_fable	chemistry	mixing	0.33134321601272665	0.38666825523588816	0.001	0.0045000000000000005	partial: unit and blocks donor x region x sort	True
-ALL_fable	chemistry	enrichment	1.0244566159872692	1.0172281003972756	0.001	0.0045000000000000005	partial: unit and blocks donor x region x sort	True
-ALL_fable	chemistry	cnmi	0.03260830231828064	0.028258972456466133	0.01	0.03	partial: unit and blocks donor x region x sort	True
-ALL_fable	condition	mixing	0.7831856974514899	0.8377990863019456	0.003	0.00675	design+batch: unit study x design cell; donors within study x batch	True
-ALL_fable	condition	enrichment	1.2204675280738808	1.1691617295856047	0.015	0.03375	design+batch: unit study x design cell; donors within study x batch	True
-ALL_fable	condition	cnmi	0.012554769339557239	0.008421470287822875	0.01	0.03	design+batch: unit study x design cell; donors within study x batch	True
-ALL_fable	pmi_flag	mixing	0.7273244884981782	0.8223676714832217	0.003	0.00675	design+batch: unit study x design cell; donors within study x batch	True
-ALL_fable	pmi_flag	enrichment	1.2128479296049595	1.1290715408510035	0.006	0.018	design+batch: unit study x design cell; donors within study x batch	True
-ALL_fable	pmi_flag	cnmi	0.008848633467653393	0.005868167083618031	0.045	0.10124999999999999	design+batch: unit study x design cell; donors within study x batch	True
-ALL_fable	region	mixing	0.5655896274406488	0.6155663364197876	0.001	0.0045000000000000005	partial: unit and blocks donor x chemistry x sort	True
-ALL_fable	region	enrichment	1.012432450165188	1.0111338677566433	0.001	0.0045000000000000005	partial: unit and blocks donor x chemistry x sort	True
-ALL_fable	region	cnmi	0.029696533417590616	0.02204462080968203	0.005	0.03	partial: unit and blocks donor x chemistry x sort	True
-ALL_fable	sex	mixing	0.7837673991338437	0.7981357645065267	0.185	0.2775	design+batch: unit study x design cell; donors within study x batch	False
-ALL_fable	sex	enrichment	1.136790367541457	1.1316091087333275	0.318	0.47700000000000004	design+batch: unit study x design cell; donors within study x batch	False
-ALL_fable	sex	cnmi	0.006977945277008355	0.008740056655682418	0.855	0.855	design+batch: unit study x design cell; donors within study x batch	False
-ALL_fable	sort	mixing	0.9473838826729827	0.9055572398221086	0.96	0.9600000000000001	partial: unit and blocks donor x chemistry x region	False
-ALL_fable	sort	enrichment	1.0081600560282007	1.0149590538212505	0.974	0.974	partial: unit and blocks donor x chemistry x region	False
-ALL_fable	sort	cnmi	0.007108992190437678	0.008073475476887783	0.785	0.855	partial: unit and blocks donor x chemistry x region	False
-EXC_clawbio	AD_vs_Control	mixing	0.4349628900616565	0.49968156308966954	0.036	0.07050000000000001	design+batch: unit study x design cell; donors within study x batch	True
-EXC_clawbio	AD_vs_Control	enrichment	1.3372788470255792	1.274771391342017	0.041	0.118	design+batch: unit study x design cell; donors within study x batch	True
-EXC_clawbio	AD_vs_Control	cnmi	0.058448114587172535	0.05119073842221485	0.275	0.41250000000000003	design+batch: unit study x design cell; donors within study x batch	True
-EXC_clawbio	age_flag	mixing	0.5259800240333043	0.6780385919198623	0.047	0.07050000000000001	design+batch: unit study x design cell; donors within study x batch	False
-EXC_clawbio	age_flag	enrichment	1.0166212549215579	1.0115786361466204	0.13	0.147	design+batch: unit study x design cell; donors within study x batch	False
-EXC_clawbio	age_flag	cnmi	0.0037687453873042204	0.004806988833900727	0.67	0.67	design+batch: unit study x design cell; donors within study x batch	False
-EXC_clawbio	apoe4	mixing	0.634742774028403	0.7131454165897142	0.015	0.07050000000000001	design+batch: unit study x design cell; donors within study x batch	True
-EXC_clawbio	apoe4	enrichment	1.324250163818202	1.2178241259772973	0.006	0.036000000000000004	design+batch: unit study x design cell; donors within study x batch	True
-EXC_clawbio	apoe4	cnmi	0.022775081629792887	0.02221545736123361	0.425	0.51	design+batch: unit study x design cell; donors within study x batch	True
-EXC_clawbio	condition	mixing	0.5459421718942751	0.5938859957959073	0.037	0.07050000000000001	design+batch: unit study x design cell; donors within study x batch	False
-EXC_clawbio	condition	enrichment	1.3921674031950604	1.3379048764873045	0.059	0.118	design+batch: unit study x design cell; donors within study x batch	False
-EXC_clawbio	condition	cnmi	0.05431224912270595	0.04638551336419413	0.27	0.41250000000000003	design+batch: unit study x design cell; donors within study x batch	False
-EXC_clawbio	pmi_flag	mixing	0.4372561688535827	0.4666123173759621	0.21	0.21	design+batch: unit study x design cell; donors within study x batch	False
-EXC_clawbio	pmi_flag	enrichment	1.5311275596247118	1.4897397327665514	0.147	0.147	design+batch: unit study x design cell; donors within study x batch	False
-EXC_clawbio	pmi_flag	cnmi	0.0798935553754761	0.06341192091045125	0.16	0.41250000000000003	design+batch: unit study x design cell; donors within study x batch	False
-EXC_clawbio	sex	mixing	0.43051383951577615	0.4601895708621106	0.16	0.192	design+batch: unit study x design cell; donors within study x batch	False
-EXC_clawbio	sex	enrichment	1.2086954687398856	1.1879279323287601	0.087	0.1305	design+batch: unit study x design cell; donors within study x batch	False
-EXC_clawbio	sex	cnmi	0.07374341452245943	0.058159214896582184	0.13	0.41250000000000003	design+batch: unit study x design cell; donors within study x batch	False
-EXC_custom	AD_vs_Control	mixing	0.2550771307060945	0.361226282439561	0.003	0.009000000000000001	design+batch: unit study x design cell; donors within study x batch	False
-EXC_custom	AD_vs_Control	enrichment	1.4020750307133447	1.332225616586043	0.093	0.1995	design+batch: unit study x design cell; donors within study x batch	False
-EXC_custom	AD_vs_Control	cnmi	0.03633902364106434	0.044544446095237264	0.78	0.7799999999999999	design+batch: unit study x design cell; donors within study x batch	False
-EXC_custom	age_flag	mixing	0.6787842147022702	0.7401947794432314	0.016	0.019200000000000002	design+batch: unit study x design cell; donors within study x batch	False
-EXC_custom	age_flag	enrichment	1.041287852781271	1.0398872708799758	0.35	0.379	design+batch: unit study x design cell; donors within study x batch	False
-EXC_custom	age_flag	cnmi	0.006388273817437526	0.0015380878899148636	0.005	0.03	design+batch: unit study x design cell; donors within study x batch	False
-EXC_custom	apoe4	mixing	0.5511448201723995	0.6557182931837644	0.01	0.015	design+batch: unit study x design cell; donors within study x batch	True
-EXC_custom	apoe4	enrichment	1.4034492192555315	1.2624294518020311	0.007	0.042	design+batch: unit study x design cell; donors within study x batch	True
-EXC_custom	apoe4	cnmi	0.011236894662431983	0.013356869250246005	0.52	0.624	design+batch: unit study x design cell; donors within study x batch	True
-EXC_custom	condition	mixing	0.3991148353905555	0.48782969576835955	0.001	0.006	design+batch: unit study x design cell; donors within study x batch	False
-EXC_custom	condition	enrichment	1.4952787189038517	1.4338858301249215	0.133	0.1995	design+batch: unit study x design cell; donors within study x batch	False
-EXC_custom	condition	cnmi	0.06349176954723508	0.04437504486696817	0.025	0.07500000000000001	design+batch: unit study x design cell; donors within study x batch	False
-EXC_custom	pmi_flag	mixing	0.19423417999752313	0.27037446908563006	0.008	0.015	design+batch: unit study x design cell; donors within study x batch	False
-EXC_custom	pmi_flag	enrichment	1.6246628417716895	1.6069384847632044	0.379	0.379	design+batch: unit study x design cell; donors within study x batch	False
-EXC_custom	pmi_flag	cnmi	0.052856803551845355	0.05004508706256235	0.38	0.624	design+batch: unit study x design cell; donors within study x batch	False
-EXC_custom	sex	mixing	0.3408890399216227	0.36939351263487813	0.149	0.149	design+batch: unit study x design cell; donors within study x batch	False
-EXC_custom	sex	enrichment	1.2991313818113999	1.2720561371211674	0.1	0.1995	design+batch: unit study x design cell; donors within study x batch	False
-EXC_custom	sex	cnmi	0.05385899656615762	0.0538377034097395	0.46	0.624	design+batch: unit study x design cell; donors within study x batch	False
-EXC_fable	AD_vs_Control	mixing	0.734036377694792	0.7765205170142181	0.065	0.0975	design+batch: unit study x design cell; donors within study x batch	False
-EXC_fable	AD_vs_Control	enrichment	1.148384267555408	1.123852190691147	0.108	0.171	design+batch: unit study x design cell; donors within study x batch	False
-EXC_fable	AD_vs_Control	cnmi	0.010895505347142759	0.010573320732394986	0.4	0.4800000000000001	design+batch: unit study x design cell; donors within study x batch	False
-EXC_fable	age_flag	mixing	0.9247468631186594	0.9415505643903598	0.059	0.0975	design+batch: unit study x design cell; donors within study x batch	False
-EXC_fable	age_flag	enrichment	1.0124805554472212	1.0114402836808833	0.324	0.355	design+batch: unit study x design cell; donors within study x batch	False
-EXC_fable	age_flag	cnmi	0.0008566864263386447	0.0006157908682419268	0.13	0.42000000000000004	design+batch: unit study x design cell; donors within study x batch	False
-EXC_fable	apoe4	mixing	0.8957793321788167	0.9335203292804866	0.041	0.0975	design+batch: unit study x design cell; donors within study x batch	True
-EXC_fable	apoe4	enrichment	1.090686850445752	1.0511510787540412	0.028	0.168	design+batch: unit study x design cell; donors within study x batch	True
-EXC_fable	apoe4	cnmi	0.003183969313524702	0.0028689662225326305	0.31	0.46499999999999997	design+batch: unit study x design cell; donors within study x batch	True
-EXC_fable	condition	mixing	0.7798015297482643	0.8188262988624264	0.026	0.0975	design+batch: unit study x design cell; donors within study x batch	False
-EXC_fable	condition	enrichment	1.166598645061668	1.1561779326178023	0.355	0.355	design+batch: unit study x design cell; donors within study x batch	False
-EXC_fable	condition	cnmi	0.01423071320382387	0.012598445396868168	0.225	0.45	design+batch: unit study x design cell; donors within study x batch	False
-EXC_fable	pmi_flag	mixing	0.6750228049228733	0.7323643287839018	0.108	0.1296	design+batch: unit study x design cell; donors within study x batch	False
-EXC_fable	pmi_flag	enrichment	1.299302688356815	1.2486771214669563	0.114	0.171	design+batch: unit study x design cell; donors within study x batch	False
-EXC_fable	pmi_flag	cnmi	0.016693775135832617	0.011633188311688209	0.14	0.42000000000000004	design+batch: unit study x design cell; donors within study x batch	False
-EXC_fable	sex	mixing	0.7454500829265828	0.7577537001540006	0.264	0.264	design+batch: unit study x design cell; donors within study x batch	False
-EXC_fable	sex	enrichment	1.1410334127167225	1.1249441964883329	0.102	0.171	design+batch: unit study x design cell; donors within study x batch	False
-EXC_fable	sex	cnmi	0.013326843901615698	0.014139777102868146	0.55	0.55	design+batch: unit study x design cell; donors within study x batch	False
+object	covariate	statistic	value	null_mean	p_design	q	design_scheme	beyond_null_both_neighbour_statistics	p_combined	q_combined
+ALL_custom	AD_vs_Control	mixing	0.2421533881105064	0.36855293619476376	0.001	0.0022500000000000003	design+batch: unit study x design cell; donors within study x batch	False	0.002	0.0045000000000000005
+ALL_custom	AD_vs_Control	enrichment	1.438979192321748	1.382714270723574	0.102	0.279	design+batch: unit study x design cell; donors within study x batch	False	0.002	0.0045000000000000005
+ALL_custom	AD_vs_Control	cnmi	0.039188047279579176	0.02943338283590601	0.08	0.18	design+batch: unit study x design cell; donors within study x batch	False	0.002	0.0045000000000000005
+ALL_custom	age_flag	mixing	0.4490515522911203	0.5093198159468771	0.016	0.024000000000000004	design+batch: unit study x design cell; donors within study x batch	False	0.032	0.04800000000000001
+ALL_custom	age_flag	enrichment	1.2659591913770125	1.2410888633374442	0.248	0.37200000000000005	design+batch: unit study x design cell; donors within study x batch	False	0.032	0.04800000000000001
+ALL_custom	age_flag	cnmi	0.017923650356133174	0.02120774893684041	0.66	0.8485714285714286	design+batch: unit study x design cell; donors within study x batch	False	0.032	0.04800000000000001
+ALL_custom	apoe4	mixing	0.4659171142854711	0.5033830873836581	0.065	0.08357142857142856	design+batch: unit study x design cell; donors within study x batch	False	0.13	0.16714285714285712
+ALL_custom	apoe4	enrichment	1.4060156611221224	1.4015744796086382	0.51	0.57375	design+batch: unit study x design cell; donors within study x batch	False	0.13	0.16714285714285712
+ALL_custom	apoe4	cnmi	0.012105747426342258	0.019123442045760792	0.99	0.99	design+batch: unit study x design cell; donors within study x batch	False	0.13	0.16714285714285712
+ALL_custom	chemistry	mixing	0.171602660967205	0.22058917483399615	0.001	0.0022500000000000003	partial: unit and blocks donor x region x sort	True	0.002	0.0045000000000000005
+ALL_custom	chemistry	enrichment	1.033674972181434	1.024753584481615	0.001	0.0045000000000000005	partial: unit and blocks donor x region x sort	True	0.002	0.0045000000000000005
+ALL_custom	chemistry	cnmi	0.06575033856749465	0.0539453868743685	0.005	0.0225	partial: unit and blocks donor x region x sort	True	0.002	0.0045000000000000005
+ALL_custom	condition	mixing	0.3680974400203614	0.4578691860024031	0.001	0.0022500000000000003	design+batch: unit study x design cell; donors within study x batch	False	0.002	0.0045000000000000005
+ALL_custom	condition	enrichment	1.595844454004336	1.5467133809803364	0.155	0.279	design+batch: unit study x design cell; donors within study x batch	False	0.002	0.0045000000000000005
+ALL_custom	condition	cnmi	0.03150303070453015	0.02466395985029685	0.08	0.18	design+batch: unit study x design cell; donors within study x batch	False	0.002	0.0045000000000000005
+ALL_custom	pmi_flag	mixing	0.3770989270176271	0.3974570777634704	0.227	0.255375	design+batch: unit study x design cell; donors within study x batch	False	0.454	0.51075
+ALL_custom	pmi_flag	enrichment	1.4565651459588578	1.4263900597172467	0.317	0.4075714285714286	design+batch: unit study x design cell; donors within study x batch	False	0.454	0.51075
+ALL_custom	pmi_flag	cnmi	0.034940412918273	0.026839436696568318	0.15	0.26999999999999996	design+batch: unit study x design cell; donors within study x batch	False	0.454	0.51075
+ALL_custom	region	mixing	0.20932131954086486	0.3187345708570444	0.001	0.0022500000000000003	partial: unit and blocks donor x chemistry x sort	True	0.002	0.0045000000000000005
+ALL_custom	region	enrichment	1.0300976804695752	1.0264939858240647	0.001	0.0045000000000000005	partial: unit and blocks donor x chemistry x sort	True	0.002	0.0045000000000000005
+ALL_custom	region	cnmi	0.21174198483983714	0.15566531833756642	0.005	0.0225	partial: unit and blocks donor x chemistry x sort	True	0.002	0.0045000000000000005
+ALL_custom	sex	mixing	0.3597083131690077	0.4197493890221507	0.002	0.0036000000000000003	design+batch: unit study x design cell; donors within study x batch	False	0.004	0.007200000000000001
+ALL_custom	sex	enrichment	1.3886456991629523	1.3603560052778314	0.138	0.279	design+batch: unit study x design cell; donors within study x batch	False	0.004	0.007200000000000001
+ALL_custom	sex	cnmi	0.029134087839645058	0.025172476498939566	0.21	0.315	design+batch: unit study x design cell; donors within study x batch	False	0.004	0.007200000000000001
+ALL_custom	sort	mixing	0.8421049906416639	0.7985194465164833	1.0	1.0	partial: unit and blocks donor x chemistry x region	False	1.0	1.0
+ALL_custom	sort	enrichment	1.0299973163623366	1.0390870619700912	1.0	1.0	partial: unit and blocks donor x chemistry x region	False	1.0	1.0
+ALL_custom	sort	cnmi	0.013903940829000306	0.02876582752931847	0.98	0.99	partial: unit and blocks donor x chemistry x region	False	1.0	1.0
+ALL_fable	AD_vs_Control	mixing	0.7364640159260527	0.7889755452853295	0.036	0.0648	design+batch: unit study x design cell; donors within study x batch	False	0.072	0.1296
+ALL_fable	AD_vs_Control	enrichment	1.1560938127168061	1.1292892755278268	0.072	0.1296	design+batch: unit study x design cell; donors within study x batch	False	0.072	0.1296
+ALL_fable	AD_vs_Control	cnmi	0.008128997079802105	0.007115556013862184	0.205	0.34714285714285714	design+batch: unit study x design cell; donors within study x batch	False	0.072	0.1296
+ALL_fable	age_flag	mixing	0.8708375745387297	0.8767719270441201	0.371	0.477	design+batch: unit study x design cell; donors within study x batch	False	0.742	0.954
+ALL_fable	age_flag	enrichment	1.0639036010383347	1.0613464475307572	0.453	0.5824285714285714	design+batch: unit study x design cell; donors within study x batch	False	0.742	0.954
+ALL_fable	age_flag	cnmi	0.004909243812395096	0.004328960455293782	0.25	0.34714285714285714	design+batch: unit study x design cell; donors within study x batch	False	0.742	0.954
+ALL_fable	apoe4	mixing	0.8901697621726419	0.8896155010665129	0.519	0.583875	design+batch: unit study x design cell; donors within study x batch	False	1.0	1.0
+ALL_fable	apoe4	enrichment	1.0869208079206405	1.090202111033124	0.623	0.700875	design+batch: unit study x design cell; donors within study x batch	False	1.0	1.0
+ALL_fable	apoe4	cnmi	0.004659261529778692	0.004197510505204717	0.27	0.34714285714285714	design+batch: unit study x design cell; donors within study x batch	False	1.0	1.0
+ALL_fable	chemistry	mixing	0.33134321601272665	0.38666825523588816	0.001	0.0045000000000000005	partial: unit and blocks donor x region x sort	True	0.002	0.009000000000000001
+ALL_fable	chemistry	enrichment	1.0244566159872692	1.0172281003972756	0.001	0.0045000000000000005	partial: unit and blocks donor x region x sort	True	0.002	0.009000000000000001
+ALL_fable	chemistry	cnmi	0.03260830231828064	0.028258972456466133	0.01	0.03	partial: unit and blocks donor x region x sort	True	0.002	0.009000000000000001
+ALL_fable	condition	mixing	0.7831856974514899	0.8377990863019456	0.003	0.00675	design+batch: unit study x design cell; donors within study x batch	True	0.006	0.0135
+ALL_fable	condition	enrichment	1.2204675280738808	1.1691617295856047	0.015	0.03375	design+batch: unit study x design cell; donors within study x batch	True	0.006	0.0135
+ALL_fable	condition	cnmi	0.012554769339557239	0.008421470287822875	0.01	0.03	design+batch: unit study x design cell; donors within study x batch	True	0.006	0.0135
+ALL_fable	pmi_flag	mixing	0.7273244884981782	0.8223676714832217	0.003	0.00675	design+batch: unit study x design cell; donors within study x batch	True	0.006	0.0135
+ALL_fable	pmi_flag	enrichment	1.2128479296049595	1.1290715408510035	0.006	0.018	design+batch: unit study x design cell; donors within study x batch	True	0.006	0.0135
+ALL_fable	pmi_flag	cnmi	0.008848633467653393	0.005868167083618031	0.045	0.10124999999999999	design+batch: unit study x design cell; donors within study x batch	True	0.006	0.0135
+ALL_fable	region	mixing	0.5655896274406488	0.6155663364197876	0.001	0.0045000000000000005	partial: unit and blocks donor x chemistry x sort	True	0.002	0.009000000000000001
+ALL_fable	region	enrichment	1.012432450165188	1.0111338677566433	0.001	0.0045000000000000005	partial: unit and blocks donor x chemistry x sort	True	0.002	0.009000000000000001
+ALL_fable	region	cnmi	0.029696533417590616	0.02204462080968203	0.005	0.03	partial: unit and blocks donor x chemistry x sort	True	0.002	0.009000000000000001
+ALL_fable	sex	mixing	0.7837673991338437	0.7981357645065267	0.185	0.2775	design+batch: unit study x design cell; donors within study x batch	False	0.37	0.555
+ALL_fable	sex	enrichment	1.136790367541457	1.1316091087333275	0.318	0.47700000000000004	design+batch: unit study x design cell; donors within study x batch	False	0.37	0.555
+ALL_fable	sex	cnmi	0.006977945277008355	0.008740056655682418	0.855	0.855	design+batch: unit study x design cell; donors within study x batch	False	0.37	0.555
+ALL_fable	sort	mixing	0.9473838826729827	0.9055572398221086	0.96	0.9600000000000001	partial: unit and blocks donor x chemistry x region	False	1.0	1.0
+ALL_fable	sort	enrichment	1.0081600560282007	1.0149590538212505	0.974	0.974	partial: unit and blocks donor x chemistry x region	False	1.0	1.0
+ALL_fable	sort	cnmi	0.007108992190437678	0.008073475476887783	0.785	0.855	partial: unit and blocks donor x chemistry x region	False	1.0	1.0
+EXC_clawbio	AD_vs_Control	mixing	0.4349628900616565	0.49968156308966954	0.036	0.07050000000000001	design+batch: unit study x design cell; donors within study x batch	True	0.072	0.14100000000000001
+EXC_clawbio	AD_vs_Control	enrichment	1.3372788470255792	1.274771391342017	0.041	0.118	design+batch: unit study x design cell; donors within study x batch	True	0.072	0.14100000000000001
+EXC_clawbio	AD_vs_Control	cnmi	0.058448114587172535	0.05119073842221485	0.275	0.41250000000000003	design+batch: unit study x design cell; donors within study x batch	True	0.072	0.14100000000000001
+EXC_clawbio	age_flag	mixing	0.5259800240333043	0.6780385919198623	0.047	0.07050000000000001	design+batch: unit study x design cell; donors within study x batch	False	0.094	0.14100000000000001
+EXC_clawbio	age_flag	enrichment	1.0166212549215579	1.0115786361466204	0.13	0.147	design+batch: unit study x design cell; donors within study x batch	False	0.094	0.14100000000000001
+EXC_clawbio	age_flag	cnmi	0.0037687453873042204	0.004806988833900727	0.67	0.67	design+batch: unit study x design cell; donors within study x batch	False	0.094	0.14100000000000001
+EXC_clawbio	apoe4	mixing	0.634742774028403	0.7131454165897142	0.015	0.07050000000000001	design+batch: unit study x design cell; donors within study x batch	True	0.012	0.07200000000000001
+EXC_clawbio	apoe4	enrichment	1.324250163818202	1.2178241259772973	0.006	0.036000000000000004	design+batch: unit study x design cell; donors within study x batch	True	0.012	0.07200000000000001
+EXC_clawbio	apoe4	cnmi	0.022775081629792887	0.02221545736123361	0.425	0.51	design+batch: unit study x design cell; donors within study x batch	True	0.012	0.07200000000000001
+EXC_clawbio	condition	mixing	0.5459421718942751	0.5938859957959073	0.037	0.07050000000000001	design+batch: unit study x design cell; donors within study x batch	False	0.074	0.14100000000000001
+EXC_clawbio	condition	enrichment	1.3921674031950604	1.3379048764873045	0.059	0.118	design+batch: unit study x design cell; donors within study x batch	False	0.074	0.14100000000000001
+EXC_clawbio	condition	cnmi	0.05431224912270595	0.04638551336419413	0.27	0.41250000000000003	design+batch: unit study x design cell; donors within study x batch	False	0.074	0.14100000000000001
+EXC_clawbio	pmi_flag	mixing	0.4372561688535827	0.4666123173759621	0.21	0.21	design+batch: unit study x design cell; donors within study x batch	False	0.294	0.294
+EXC_clawbio	pmi_flag	enrichment	1.5311275596247118	1.4897397327665514	0.147	0.147	design+batch: unit study x design cell; donors within study x batch	False	0.294	0.294
+EXC_clawbio	pmi_flag	cnmi	0.0798935553754761	0.06341192091045125	0.16	0.41250000000000003	design+batch: unit study x design cell; donors within study x batch	False	0.294	0.294
+EXC_clawbio	sex	mixing	0.43051383951577615	0.4601895708621106	0.16	0.192	design+batch: unit study x design cell; donors within study x batch	False	0.174	0.2088
+EXC_clawbio	sex	enrichment	1.2086954687398856	1.1879279323287601	0.087	0.1305	design+batch: unit study x design cell; donors within study x batch	False	0.174	0.2088
+EXC_clawbio	sex	cnmi	0.07374341452245943	0.058159214896582184	0.13	0.41250000000000003	design+batch: unit study x design cell; donors within study x batch	False	0.174	0.2088
+EXC_custom	AD_vs_Control	mixing	0.2550771307060945	0.361226282439561	0.003	0.009000000000000001	design+batch: unit study x design cell; donors within study x batch	False	0.006	0.018000000000000002
+EXC_custom	AD_vs_Control	enrichment	1.4020750307133447	1.332225616586043	0.093	0.1995	design+batch: unit study x design cell; donors within study x batch	False	0.006	0.018000000000000002
+EXC_custom	AD_vs_Control	cnmi	0.03633902364106434	0.044544446095237264	0.78	0.7799999999999999	design+batch: unit study x design cell; donors within study x batch	False	0.006	0.018000000000000002
+EXC_custom	age_flag	mixing	0.6787842147022702	0.7401947794432314	0.016	0.019200000000000002	design+batch: unit study x design cell; donors within study x batch	False	0.032	0.038400000000000004
+EXC_custom	age_flag	enrichment	1.041287852781271	1.0398872708799758	0.35	0.379	design+batch: unit study x design cell; donors within study x batch	False	0.032	0.038400000000000004
+EXC_custom	age_flag	cnmi	0.006388273817437526	0.0015380878899148636	0.005	0.03	design+batch: unit study x design cell; donors within study x batch	False	0.032	0.038400000000000004
+EXC_custom	apoe4	mixing	0.5511448201723995	0.6557182931837644	0.01	0.015	design+batch: unit study x design cell; donors within study x batch	True	0.014	0.024
+EXC_custom	apoe4	enrichment	1.4034492192555315	1.2624294518020311	0.007	0.042	design+batch: unit study x design cell; donors within study x batch	True	0.014	0.024
+EXC_custom	apoe4	cnmi	0.011236894662431983	0.013356869250246005	0.52	0.624	design+batch: unit study x design cell; donors within study x batch	True	0.014	0.024
+EXC_custom	condition	mixing	0.3991148353905555	0.48782969576835955	0.001	0.006	design+batch: unit study x design cell; donors within study x batch	False	0.002	0.012
+EXC_custom	condition	enrichment	1.4952787189038517	1.4338858301249215	0.133	0.1995	design+batch: unit study x design cell; donors within study x batch	False	0.002	0.012
+EXC_custom	condition	cnmi	0.06349176954723508	0.04437504486696817	0.025	0.07500000000000001	design+batch: unit study x design cell; donors within study x batch	False	0.002	0.012
+EXC_custom	pmi_flag	mixing	0.19423417999752313	0.27037446908563006	0.008	0.015	design+batch: unit study x design cell; donors within study x batch	False	0.016	0.024
+EXC_custom	pmi_flag	enrichment	1.6246628417716895	1.6069384847632044	0.379	0.379	design+batch: unit study x design cell; donors within study x batch	False	0.016	0.024
+EXC_custom	pmi_flag	cnmi	0.052856803551845355	0.05004508706256235	0.38	0.624	design+batch: unit study x design cell; donors within study x batch	False	0.016	0.024
+EXC_custom	sex	mixing	0.3408890399216227	0.36939351263487813	0.149	0.149	design+batch: unit study x design cell; donors within study x batch	False	0.2	0.20000000000000004
+EXC_custom	sex	enrichment	1.2991313818113999	1.2720561371211674	0.1	0.1995	design+batch: unit study x design cell; donors within study x batch	False	0.2	0.20000000000000004
+EXC_custom	sex	cnmi	0.05385899656615762	0.0538377034097395	0.46	0.624	design+batch: unit study x design cell; donors within study x batch	False	0.2	0.20000000000000004
+EXC_fable	AD_vs_Control	mixing	0.734036377694792	0.7765205170142181	0.065	0.0975	design+batch: unit study x design cell; donors within study x batch	False	0.13	0.195
+EXC_fable	AD_vs_Control	enrichment	1.148384267555408	1.123852190691147	0.108	0.171	design+batch: unit study x design cell; donors within study x batch	False	0.13	0.195
+EXC_fable	AD_vs_Control	cnmi	0.010895505347142759	0.010573320732394986	0.4	0.4800000000000001	design+batch: unit study x design cell; donors within study x batch	False	0.13	0.195
+EXC_fable	age_flag	mixing	0.9247468631186594	0.9415505643903598	0.059	0.0975	design+batch: unit study x design cell; donors within study x batch	False	0.118	0.195
+EXC_fable	age_flag	enrichment	1.0124805554472212	1.0114402836808833	0.324	0.355	design+batch: unit study x design cell; donors within study x batch	False	0.118	0.195
+EXC_fable	age_flag	cnmi	0.0008566864263386447	0.0006157908682419268	0.13	0.42000000000000004	design+batch: unit study x design cell; donors within study x batch	False	0.118	0.195
+EXC_fable	apoe4	mixing	0.8957793321788167	0.9335203292804866	0.041	0.0975	design+batch: unit study x design cell; donors within study x batch	True	0.056	0.168
+EXC_fable	apoe4	enrichment	1.090686850445752	1.0511510787540412	0.028	0.168	design+batch: unit study x design cell; donors within study x batch	True	0.056	0.168
+EXC_fable	apoe4	cnmi	0.003183969313524702	0.0028689662225326305	0.31	0.46499999999999997	design+batch: unit study x design cell; donors within study x batch	True	0.056	0.168
+EXC_fable	condition	mixing	0.7798015297482643	0.8188262988624264	0.026	0.0975	design+batch: unit study x design cell; donors within study x batch	False	0.052	0.168
+EXC_fable	condition	enrichment	1.166598645061668	1.1561779326178023	0.355	0.355	design+batch: unit study x design cell; donors within study x batch	False	0.052	0.168
+EXC_fable	condition	cnmi	0.01423071320382387	0.012598445396868168	0.225	0.45	design+batch: unit study x design cell; donors within study x batch	False	0.052	0.168
+EXC_fable	pmi_flag	mixing	0.6750228049228733	0.7323643287839018	0.108	0.1296	design+batch: unit study x design cell; donors within study x batch	False	0.216	0.216
+EXC_fable	pmi_flag	enrichment	1.299302688356815	1.2486771214669563	0.114	0.171	design+batch: unit study x design cell; donors within study x batch	False	0.216	0.216
+EXC_fable	pmi_flag	cnmi	0.016693775135832617	0.011633188311688209	0.14	0.42000000000000004	design+batch: unit study x design cell; donors within study x batch	False	0.216	0.216
+EXC_fable	sex	mixing	0.7454500829265828	0.7577537001540006	0.264	0.264	design+batch: unit study x design cell; donors within study x batch	False	0.204	0.216
+EXC_fable	sex	enrichment	1.1410334127167225	1.1249441964883329	0.102	0.171	design+batch: unit study x design cell; donors within study x batch	False	0.204	0.216
+EXC_fable	sex	cnmi	0.013326843901615698	0.014139777102868146	0.55	0.55	design+batch: unit study x design cell; donors within study x batch	False	0.204	0.216

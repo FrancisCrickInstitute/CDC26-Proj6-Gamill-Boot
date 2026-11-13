@@ -1,6 +1,8 @@
 """B3 Addendum B, step 18 (run locally): units for the Lamp5 test (rules fixed in the log at 14:30Z).
 Inputs (local copies): work/obs/{cus,fab,cla}_all.tsv.gz, tables/donor_crosswalk.tsv, tables/label_to_class.tsv,
   work/b1/donor_flags.tsv, work/b1/library_flags.tsv, work/qc/custom_TIER1n2_thresholds_per_sample.csv
+Analyses: full (donor), inter (donor x chemistry or region flag), g63lib (GSE263468 donor x region x chemistry),
+  full_withsorted (custom clusters only, GSE263468's sorted libraries kept: B1's basis, added 15:05Z).
 Output: work/lamp5_units.tsv.gz (one row per unit: source, analysis, flag, level, unit_id, donor_id, study, condition,
   region, chemistry, lamp5, pvalb, sst, vip, other, gaba, glut, covariates), tables/lamp5_label_map.tsv
 """
@@ -90,6 +92,8 @@ def main():
     x["region_flag"] = np.where(known, x.sample_id.map(lf["region_flag"]), x.donor_id.map(don["region_flag"]))
     x["chemistry"] = np.where(known, x.sample_id.map(lf["chemistry"]), "")
     x["chemistry_flag"] = np.where(known, x.sample_id.map(lf["chemistry_flag"]), x.donor_id.map(don["chemistry_flag"]))
+    # B1's basis, for reconciliation (custom clusters only): GSE263468's sorted libraries kept (15:05Z log entry)
+    xs = x[(x.source == "cus_all") & (x.study != "GSE327289")].copy()
     x = x[(x.sort_flag == "unsorted") & (x.study != "GSE327289")]
     assert not x.region_flag.str.startswith("mixed").any()
     x["sub"] = x["sub"].fillna("")
@@ -120,6 +124,12 @@ def main():
         rows.append(gl)
         for r in rows[-4:]:
             r.insert(0, "source", src)
+    xs["sub"] = xs["sub"].fillna("")
+    xs["k"] = np.where(xs.cls == "GABAergic interneuron", xs["sub"], np.where(xs.cls == "glutamatergic neuron", "glut", "nonneuronal"))
+    ws = agg(xs, ["study", "donor_id", "condition"])
+    ws["analysis"], ws["flag"], ws["level"] = "full_withsorted", "none", "all"
+    ws.insert(0, "source", "cus_all")
+    rows.append(ws)
     U = pd.concat(rows, ignore_index=True)
     U = U[U.gaba >= MIN_GABA].copy()
     U["unit_id"] = U.donor_id + np.where(U.analysis == "full", "", "|" + U.level.astype(str) + U.get("region", "").fillna("") + U.get("chemistry", "").fillna(""))

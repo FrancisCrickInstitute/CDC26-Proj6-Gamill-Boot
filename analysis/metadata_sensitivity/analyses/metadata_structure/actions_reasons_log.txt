@@ -107,3 +107,19 @@ Times UTC, 2026-11-13.
   Decision: a neighbour result counts only if both mixing ratio and enrichment exceed the design-fixed null, because the
   two disagree in 12 of 30 donor-level tests (always mixing-only).
 [14:25] report.md v2 (changes in section 0; reply to the review in section 8), methods.md v2, README v2 section. Synced.
+
+==== Version 3, after the reviewer's follow-up (addendum of analyses/review/B1_structure_review.md) ====
+[14:27] Follow-up read: two corrections (neighbour decision rule; Lamp5 qualifications). Reviewer withdrew its PMI wording
+  and corrected its GSE327289 control count (7, not 12); no number changes. No new NEMO jobs (per instruction).
+[14:28] report.md, methods.md, README.md and the three affected tables copied to superseded/v2_2026-11-13T1425/.
+  Checked the reviewer's numbers from my tables: Bonferroni 35 x 0.0006 = 0.021 and 171 x 0.0006 = 0.10; inhibitory
+  clusters of ALL custom (v1 scheme): Lamp5 +4.5 (p 0.002), Pvalb +3.4 (0.073), Vip -4.2 (0.071), Sst -3.05 (0.051).
+[14:30] 10_v2_tables.py extended and re-run locally: p_combined = min(1, 2 x min(p_mixing, p_enrichment)), q_combined
+  (BH within object) appended to design_null_neighbours.tsv and covariate_tests_design_fixed.tsv (+ verdict_v3);
+  classification_final appended to clusters_defined_by_metadata.tsv. Verified every existing column of all three tables
+  identical to the v2 versions. 12 donor-level neighbour tests pass the combined p (v2 rule: 6), as the reviewer counted.
+  Readings changed: AD vs Control neighbourhoods = EXC custom (0.006) and ALL custom (0.002), not ClawBio (0.072);
+  sex ALL custom = local neighbourhood signal (0.004), not a variance axis; APOE: custom and ClawBio, not fable5.1 (0.056);
+  age split in both custom objects (0.032); PMI split EXC custom (0.016) and ALL fable5.1 (0.006).
+[14:29] report.md v3 (section 0 change table; sections 1, 2, 3, 5, 7, 8 edited), methods.md item 2, README v3 section.
+  Synced to NEMO.
