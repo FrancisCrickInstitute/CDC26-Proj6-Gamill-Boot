@@ -95,3 +95,11 @@ run inside the project container through env/R-4.6.0 with BABS_CMD=bash, partiti
   out/a13/rbfox3_by_status.tsv), 63973439 (tidy with status -> out/a13/tidy_status), 63973440 (tables).
   63973434 (tables, labels) -> out/a13/tables_labels.md; 63973442 (f3moved) -> out/a13/what_moved.tsv: 194 of 882
   (study x fraction x labelling x category) rows changed.
+  63973433 COMPLETED 00:09:36 (per-cell statuses written); 63973438 (f3rbfox) COMPLETED: 424,528 of 424,528 nuclei
+  joined to F6's RBFOX3; 63973439/63973440 COMPLETED.
+[2026-11-13T13:40Z] Full status run under A13 (second reference = unsorted studies; quantiles 1/99, 10/90): job
+  63973544 (f3statFull) scripts/f3_status.py --a13 a13 ... --outdir out/a13/status_full (4 CPU, 64G, 3h). Running
+  when the report was written.
+[2026-11-13T13:50Z] REPORT.md rewritten on A13's tables (teams first; statuses; RBFOX3; what moved), numbers checked
+  against the tables; copied to NEMO. tidy/ (A13, with status_counts, status_detection, rbfox3_by_status,
+  what_moved_f1_to_a13) copied to NEMO as out/a13/tidy_final/ and to the Mac as tidy/.

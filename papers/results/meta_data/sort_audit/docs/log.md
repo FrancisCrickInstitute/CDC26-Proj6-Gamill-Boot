@@ -127,6 +127,15 @@ Kept by the orchestrating agent. Times are given only where they were observed. 
     - **Reading:** F5 had not read the labels by subclass alone, because F1's and F2's broad columns already read the supertype inside the mixed groups.
     - **Files:** new outputs in `fasttrack/positive/tables/a13/`, old ones in `f1_provisional/`.
 
+46. **F3 finished** (A13's tables, Mrinal's on-target rule).
+    - **Off-target share:** the three curated teams put 0.70 to 0.82% of the 259,454 NeuN-sorted nuclei outside neurons, at a within-donor ratio of 0.016 to 0.018, about 60-fold depletion.
+    - **Marker evidence:** 0.58 to 0.72% are confirmed non-neuronal single nuclei, and 0.06 to 0.17% are hybrids. MapMyCells' extra calls are mostly unconfirmed.
+    - **RBFOX3:** confirmed non-neuronal nuclei are RBFOX3-negative (4.4% with any count, against 73% of sorted neurons). The unconfirmed MapMyCells calls carry it at nearly the neuronal rate (39%), so they are misclassified neurons.
+    - **Donor D91:** its sorted fraction is 8 to 9% non-neuronal, a weak sort in one donor.
+    - **Interval coverage:** the Korn-Graubard interval covers 86 to 94% under unequal donor sizes; a bias-reduced version is given beside it.
+    - **Still running:** job 63973544, two sensitivity analyses; F3 will add them.
+47. **The slide was updated** with F3's marker and RBFOX3 result. The report agent's renumbered RBFOX3-against-capture figure (`fig6b`, 13:43) draws its vertical error bars in the wrong place, so the report agent was asked to fix it. The slide uses a pinned copy of the correct 13:22 version (`slides/fig_rbfox3_vs_capture.png`), so report rebuilds cannot change it.
+
 ## What the Azimuth run changes in the spec
 
 Applied in the second draft, together with the independent reviewer's findings.

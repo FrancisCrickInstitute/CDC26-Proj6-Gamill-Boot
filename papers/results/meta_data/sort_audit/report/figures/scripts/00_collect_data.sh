@@ -38,8 +38,11 @@ fi
 if want f5; then  # F5 positive sort test (custom team's per-cell MapMyCells, >= 300 genes, unless named otherwise)
   copy "$FT/positive/headline_paired_subclass.tsv" "$D/f5"
   P="$FT/positive/tables/cus/g300"
-  cp -p "$P/paired/positive_control.tsv" "$D/f5/positive_control_cus_g300.tsv"
-  cp -p "$FT/positive/tables/f2/g300/paired/positive_control.tsv" "$D/f5/positive_control_f2_g300.tsv"
+  # positive control: F5's rerun on A13's class tables (section 9 of its report); neuronal tables were unchanged by it
+  cp -p "$FT/positive/tables/a13/cus/g300/paired/positive_control.tsv" "$D/f5/positive_control_cus_g300.tsv"
+  cp -p "$FT/positive/tables/a13/f2/g300/paired/positive_control.tsv" "$D/f5/positive_control_f2_g300.tsv"
+  copy "$FT/positive/tables/a13/positive_control_f1_vs_a13.tsv" "$D/f5"
+  copy "$FT/positive/tables/a13/neuronal_unchanged_check.tsv" "$D/f5"
   cp -p "$P/paired/pathology_subclass_10x.tsv" "$D/f5/pathology_subclass_10x_cus_g300.tsv"
   cp -p "$P/paired/presence_subclass_10x.tsv" "$D/f5/presence_subclass_10x_cus_g300.tsv"
   cp -p "$P/pool/known_answer_frontal_10x_subclass_vs_paired_10x.tsv" "$D/f5/"

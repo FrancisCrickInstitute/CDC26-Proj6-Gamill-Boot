@@ -65,3 +65,20 @@ BABS_CMD=bash, --partition=ncpu, account u_datachallenge) via scripts/submit.sh.
      ~5,500 (real data: 1,431 DA in E1_k100); in E2 the test is anti-conservative (fewer donors per neighbourhood:
      13.9 against 19.8, from uncorrected donor structure). By rule 32 the DA calls of every analysis are reported
      as unreliable and the verdicts are read from the effect sizes and their intervals.
+
+[13:42 UTC] STEP 3 - labels (after the diagnostics above were read and logged).
+  CMD: bash scripts/submit.sh labels 4 48G 01:00:00 -- scripts/run_step.sh scripts/03_labels.py --emb emb --milo milo
+       --cells harvest/cells.tsv.gz --f2 mmc_gse263468/labels.tsv.gz --f5 positive/headline_paired_subclass.tsv
+       --out labels                                                                  JOB 63973553
+  STEP 4 chained: scripts/04_report_tables.py --milo milo --labels labels --out .   JOB 63973554
+  RESULT: both COMPLETED (22 s; tables a few s). Chandelier (rule 35): E1_k100 "agrees, beyond the margin" 0.29
+  (0.23-0.38), 18 of 19 dominated neighbourhoods depleted; E1_k50 "agrees in direction" 0.39 (0.29-0.52);
+  E2_k100 beyond margin 0.31 (0.23-0.43); E3_k100 0.35 (0.28-0.45); E2_k50 0.27 (0.18-0.42) but only 17 of 37
+  depleted -> "does not agree" by the DA-count part. Spec 7.11 combination (rule 35): agrees. Shuffles (rule 39):
+  Chandelier 0.73-1.61, no Chandelier neighbourhood depleted in any shuffle.
+  Rule 36: 257 candidate neighbourhoods in E1_k100 -> 16 groups across Vip, Pvalb/Sst, L2/3 IT, L4 IT, Lamp5/Sncg,
+  L6b, L5/6 NP, L6 IT, L6 CT, L5 IT, Lamp5 Lhx6; 10 "replicated". Each group about 1:1 sorted:unsorted against
+  2.2:1 overall.
+
+[13:50 UTC] RULES.md addendum 2 written (post hoc description of the loss groups, no verdict), then scripts/05_describe.py
+  written and tested on the synthetic data.

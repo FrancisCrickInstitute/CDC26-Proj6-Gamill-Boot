@@ -7,7 +7,8 @@ const { applyTheme } = require(process.env.PPTX_SKILL + "/scripts/apply_theme.js
 
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(__dirname, "sort_audit_key_findings.pptx");
-const FIG = path.join(ROOT, "report/figures/fig6_rbfox3_vs_capture.png");
+// A pinned copy of the report's 13:22 RBFOX3-against-capture figure, so report rebuilds cannot change the slide.
+const FIG = path.join(__dirname, "fig_rbfox3_vs_capture.png");
 
 const THEME = {
   name: "Sort audit",
@@ -51,7 +52,7 @@ const THEME = {
     { big: "0.995", bigColor: C.accent2, head: "Teams' labels match the papers",
       body: "Pooled Jaccard vs the authors' classes, GSE263468, all 3 teams (0.84–0.999 across 6 studies). Our blind Azimuth: 0.994." },
     { big: "0.7–0.8%", bigColor: C.accent2, head: "The sorted fraction is clean",
-      body: "of 259,454 NeuN-sorted nuclei are not neurons by the 3 teams' labels (95% CI 0.47–1.16%). Glia pass the sort at about 1/60 of their unsorted rate." },
+      body: "of 259,454 NeuN-sorted nuclei are not neurons (3 teams; 95% CI 0.47–1.16%). Glia pass at about 1/60 of their unsorted rate; marker-confirmed ones are RBFOX3-negative." },
     { big: "0.34", bigColor: C.accent1, head: "Chandelier cells are under-captured",
       body: "Captured at 0.34 of the median subclass (95% CI 0.26–0.44). Excitatory 0.98–1.12; Sncg, Pax6, Vip, Sst 0.68–0.75 (within twofold)." },
     { big: "5.5×", bigColor: C.accent1, head: "…and are lowest in NeuN transcript",
@@ -87,10 +88,10 @@ const THEME = {
   s.addNotes([
     "Sources (all under cdc26-sort-audit/fasttrack/):",
     "Mapping: concordance/summary_metrics_vs_authors.tsv, subset all, both_labelled, pooled_jaccard. GSE263468: custom 0.9956, fable5.1 0.9953, clawbio 0.9950, Azimuth 0.9942. Curated range over 6 studies 0.8436 (fable5.1, GSE303823) to 0.9994 (clawbio, GSE327289). Rerun on A13's class tables (job 63973402).",
-    "Negative test: negative/tidy/offtarget_share.tsv, GSE263468, denominator all, stratum all. custom 2,140 (0.82%, KG 0.57-1.16), fable5.1 1,822 (0.70%, 0.47-1.01), clawbio 1,844 (0.71%, 0.47-1.03). Within-donor sorted/unsorted ratio 0.016-0.018 (41 donors). F3 is still finishing.",
+    "Negative test: negative/tidy/offtarget_share.tsv, GSE263468, denominator all, stratum all. custom 2,140 (0.82%, KG 0.57-1.16), fable5.1 1,822 (0.70%, 0.47-1.01), clawbio 1,844 (0.71%, 0.47-1.03). Within-donor sorted/unsorted ratio 0.016-0.018 (41 donors). Marker evidence (negative/REPORT.md): 0.58-0.72% of sorted nuclei are confirmed non-neuronal single nuclei; 4.4% (3.1-6.1) of these have any RBFOX3 count, against 73% of sorted neurons. Donor D91's sort was weak (8-9% non-neuronal). Two sensitivity analyses (job 63973544) were still running.",
     "Positive test: positive/headline_paired_subclass.tsv, cus, g300, 10x. Chandelier rc 0.337, 95% t interval 0.26-0.44, depleted. Positive control: glia depleted 37- to 156-fold (positive/REPORT.md).",
     "RBFOX3: profiles/rbfox3_by_subtype.tsv (chandelier -2.45 log2 vs neuronal mean), rbfox3_by_class.tsv (glia median 17-20-fold below neurons), rbfox3_sorted_vs_unsorted.tsv (chandelier sorted vs unsorted log2 +0.89, 95% 0.43-1.36, 14 of 15 donors), rbfox3_vs_capture.tsv (Spearman 0.35, one-sided permutation p 0.083).",
-    "Figure: report/figures/fig6_rbfox3_vs_capture.png.",
+    "Figure: slides/fig_rbfox3_vs_capture.png (the report's RBFOX3-against-capture figure as of 13:22).",
   ].join("\n"));
 
   await pres.writeFile({ fileName: OUT });

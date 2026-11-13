@@ -89,3 +89,13 @@ What F5 found (Chandelier 0.34, 95% 0.26 to 0.44; Sncg 0.68, Pax6 0.70, Vip 0.71
 Rule 8 as written failed: in job 63973406 scanpy's `seurat_v3` loess fit stopped with "reciprocal condition number 1.86e-14" in one of the 21 per-donor fits, before any embedding or count by fraction had been made. The likely cause is many genes with a single count in a small donor, which gives identical mean-variance points. **Rule 8 is now** `scanpy.pp.highly_variable_genes(flavor="seurat", n_top_genes=3000, batch_key="donor")` on the log-normalised values of the analysis neurons, after rule 7, with no other change (the order of rule 9 becomes: normalise, log, select genes, scale, PCA). The `seurat` flavour is scanpy's dispersion-based method, with per-donor selection and ranking by the number of donors in which a gene is variable; it has no loess fit. Nothing was seen that could favour one result.
 
 Also recorded, not changed: the ribosomal pattern of rule 7(b) matches the ribosomal-protein pseudogenes as well (`RPL7P1` and the like), 1,110 symbols in all; the sex-linked rule matched 48 symbols (mostly `TTTY*`); the off-target rule 7(f) matched 3,286 genes (counts from the failed job's log, which stopped before any embedding).
+
+## Addendum 2, 2026-11-13 about 13:50 UTC: a post hoc description of the loss groups (written after rule 36 gave 16 groups, before this description was computed)
+
+Rule 36 found depleted neighbourhoods beyond the margin inside nearly every "captured" subclass, each group holding sorted and unsorted nuclei in about equal numbers. The same pattern could come from a real loss inside each subclass (a NeuN-low part of every type) or from a technical axis that separates part of every subclass by fraction (neuron–glia doublets or glial stray RNA, which only unsorted libraries can carry much of; or low-RNA nuclei). To tell these apart I describe, **without any new verdict or threshold**, the nuclei of the loss groups against nuclei of the same subclasses and fraction that lie in no DA neighbourhood ("reference"), in E1 at the primary k:
+
+- `n_genes`, `n_counts`, `pct_mito` (F1, identical to F7's);
+- F7's Scrublet `doublet_score` (F7 warns it is weak for neuron–glia doublets in sorted libraries) and its label-free marker fractions: glial (sum of the astrocyte, oligodendrocyte, precursor and microglia panels) and the other neuronal class's panel;
+- from the counts: the share of a nucleus's counts on the 3,286 off-target genes of rule 7(f), and *RBFOX3* counts per 10,000.
+
+Medians per fraction, per group and over all groups; the same for all nuclei in any depleted neighbourhood and in any enriched one. It is descriptive and the report labels it post hoc.

@@ -98,11 +98,14 @@ def main():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, axes = plt.subplots(1, 2, figsize=(14, 7), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(14, 7))
+    order = None
     for ax, n in zip(axes, [f"E1_k{kp}", f"E2_k{kp}"]):
         t = pd.read_csv(f"{a.labels}/{n}_nhoods_labelled.tsv.gz", sep="\t")
         t = t[t["testable"]]
-        order = t.groupby("cus_dominant")["log2_rc"].median().sort_values().index.tolist()
+        if order is None:  # one order for both panels: E1's medians
+            order = t.groupby("cus_dominant")["log2_rc"].median().sort_values().index.tolist()
+        order += [S for S in t["cus_dominant"].unique() if S not in order]
         rng = np.random.default_rng(0)
         for i, S in enumerate(order):
             x = t[t["cus_dominant"] == S]

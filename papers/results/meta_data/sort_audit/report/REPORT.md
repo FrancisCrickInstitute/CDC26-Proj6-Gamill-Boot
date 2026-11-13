@@ -365,16 +365,18 @@ F5 (`fasttrack/positive/REPORT.md`; rules fixed in advance in `RULES.md`). Quest
 
 ### 5.1 Positive control: passed
 
-In the 10x stratum (26 paired units, 21 donors), against neurons (F5 `tables/cus/g300/paired/positive_control.tsv`):
+In the 10x stratum (26 paired units, 21 donors), against neurons, on A13's class tables (F5 `REPORT.md` section 9; `tables/a13/cus/g300/paired/positive_control.tsv`):
 
 | Class | Share of nuclei, sorted / unsorted | Depletion relative to neurons | 95% interval | Tenfold line |
 |---|---|---|---|---|
 | Oligodendrocyte | 0.50% / 27.9% | 156-fold | 109 to 221 | passed |
-| Oligodendrocyte precursor | 0.11% / 3.9% | 62-fold | 48 to 79 | passed |
-| Microglia | 0.13% / 3.5% | 54-fold | 28 to 105 | passed |
+| Oligodendrocyte precursor | 0.11% / 3.9% | 62-fold | 48 to 80 | passed |
+| Microglia | 0.12% / 3.4% | 55-fold | 29 to 105 | passed |
 | Astrocyte | 0.57% / 9.2% | 37-fold | 22 to 60 | passed |
 
-It also passes at 500 genes and with F2's, fable5.1's and clawbio's labels. **The Drop-seq stratum fails its own control for precursors** (7.5-fold [5.8, 9.6] with the custom team's labels, 5.7-fold with F2's): at about 300 genes per nucleus, the classifier calls some neurons precursors. Drop-seq results are therefore a description, not a test.
+It also passes at 500 genes and with F2's labels (152-, 59-, 52- and 36-fold), fable5.1's and clawbio's. **A13's tables moved only microglia** (custom labels 54 → 55-fold, F2's 51 → 52), because SEA-AD's `Micro-PVM_1` now counts as other myeloid; F5's earlier reading already took the class from the supertype inside SEA-AD's mixed subclasses, so nothing else changed (`tables/a13/positive_control_f1_vs_a13.tsv`). **No neuronal estimate, interval or count changed** in any of the 54 paired neuronal tables (`tables/a13/neuronal_unchanged_check.tsv`).
+
+**The Drop-seq stratum fails its own control**: oligodendrocyte precursors are depleted only 7.5-fold (5.8 to 9.6) with the custom team's labels and 5.7-fold (4.6 to 7.0) with F2's, and astrocytes 12-fold (9.3 to 16) with F2's. At about 300 genes per nucleus the classifier calls some neurons precursors. Drop-seq microglia pass (20-fold with the custom labels, lower limit 14; 17-fold with F2's, lower limit 12.5). Drop-seq results are therefore a description, not a test.
 
 ### 5.2 Paired comparison: relative capture per subclass (primary)
 
@@ -469,13 +471,39 @@ Chandelier, Vip, Sncg and Pax6 are captured less in high-pathology donors (chand
 
 > **Pending: F8, the label-free neighbourhood check** (spec 7.7). Every result above rests on labels, which inherit labelling error and cannot see a loss inside a subclass. By spec 7.11, "missed by the sort" may be said only when a check that uses no labels agrees. Until F8 reports, chandelier cells are **"depleted in the paired comparison, label-free check pending"**. F8 builds an embedding of both fractions' 10x neurons (corrected for donor, not for library), tests neighbourhoods for sorted against unsorted abundance within donor, runs a shuffled-fraction control, and only then looks at the labels of the neighbourhoods it finds.
 
-### 5.8 The gate's marker: RBFOX3 (NeuN) by subclass
+### 5.8 NeuN and the cell types: RBFOX3 (the gene that encodes NeuN) across classes and subclasses
 
-F6 ranked the 18 SEA-AD neuronal subclasses by RBFOX3, the gene that encodes NeuN, in **unsorted nuclei only** (four frontal 10x unsorted studies: GSE263468's unsorted fraction, GSE243292, GSE303823, GSE284141). The rule and code were fixed before F5's capture result was known (`fasttrack/profiles/rbfox3_by_subtype.README.md`). The score is the median over the four studies of log2(CPM + 1), centred on each study's mean over neuronal subclasses; −1 means half the RBFOX3 of the average neuronal subclass.
+F6 (`fasttrack/profiles/REPORT.md`, section 5). Mrinal's question: how does NeuN relate to neurons and to the other cell types? The gate selects on NeuN protein; what can be measured here is its transcript, RBFOX3. **Transcript is not protein**: the one study that measured both in the same nuclei found them inversely related (Chung 2021, via spec 7.8 and R3 4.5), so everything below is a prediction about types, not a measurement of what the sorter saw. RBFOX3 passes both of F6's detection floors in every study, including GSE263468 (669 CPM in its unsorted neurons against 255 to 462 elsewhere), so it is not one of GSE263468's under-counted genes.
 
-| Rank (of 18) | Subclass | RBFOX3 score (range over 4 studies) | Share of nuclei with any RBFOX3 at 1,000 counts (range over the 4 studies) | Relative capture (F5, 10x) |
+![Figure 6a](figures/fig6a_rbfox3_by_class.png)
+
+*Figure 6a. RBFOX3 transcript by broad class in unsorted nuclei. Left: the share of nuclei with any RBFOX3 count when each nucleus is thinned to a common depth of 1,000 counts (log scale). Right: the class's pooled RBFOX3 (CPM) as a fold below all neurons of the same study (log scale; dotted line: equal to all neurons). One open marker per 10x source with at least 30 nuclei of the class (GSE263468's unsorted fraction, GSE243292, GSE303823, GSE284141, GSE138852, GSE287652), bar: the median. Classes from the custom team's curated `cell_state`, read through A13's tables. The chandelier subclass (shaded row; four frontal studies) is placed among the classes for comparison; its fold below all neurons is not tabulated by F6 for subclasses. Sources: F6 rbfox3_by_class.tsv, rbfox3_by_subtype.tsv.*
+
+**RBFOX3 transcript is neuronal** (F6 `rbfox3_by_class.tsv`; medians over the 10x sources, custom team's labels):
+
+| Class | Nuclei | Fold below all neurons (pooled CPM) | Nuclei with any RBFOX3 at 1,000 counts |
+|---|---:|---|---|
+| Excitatory neurons | 148,835 | 0.93 (above the neuronal mean) | 27% (22% to 47%) |
+| Inhibitory neurons | 55,965 | 1.5 | 22% (15% to 32%) |
+| *Chandelier cells (a neuronal subclass)* | | *about 7 (4 to 12)* | *5%* |
+| Endothelial | 4,741 | 5.9 (3.6 to 24) | 3.5% (1.6% to 12%) |
+| Mural | 4,018 | 10 (2.5 to 263) | 2.4% (0% to 11%) |
+| Microglia | 21,355 | 11 (3.4 to 34) | 3.1% (1.4% to 6.7%) |
+| Astrocytes | 49,686 | 17 (9.7 to 47) | 1.7% (0.7% to 2.6%) |
+| Oligodendrocytes | 164,934 | 18 (9.6 to 46) | 1.5% (0.8% to 2.4%) |
+| Oligodendrocyte precursors | 24,699 | 20 (6.4 to 68) | 1.2% (0.6% to 3.6%) |
+
+Values and ranges as tabulated in F6 `REPORT.md` section 5.3 from `rbfox3_by_class.tsv` (range over sources in brackets).
+
+- **Glia sit a median 17- to 20-fold below neurons**, and 1% to 3% of glial nuclei show any RBFOX3 count at 1,000 counts, against 22% to 27% of neurons. Microglia and vascular cells sit 6- to 11-fold below. SEA-AD's per-cell labels give the same picture (glia 10- to 16-fold below, vascular and myeloid 6- to 9-fold).
+- **No non-neuronal class carries RBFOX3 often enough to suggest a NeuN-positive population.** The low, non-zero glial values are what ambient neuronal RNA in an unsorted suspension would give (F6's reading).
+- **Chandelier cells are the one neuronal subclass in the non-neuronal range.** Their detection at 1,000 counts (5%) lies between microglia and endothelial cells and below every other neuronal subclass (Pvalb 17%).
+
+**By neuronal subclass** (unsorted nuclei only, four frontal 10x studies; F6 `rbfox3_by_subtype.tsv`). The score is the median over the four studies of log2(CPM + 1), centred on each study's mean over neuronal subclasses. **The ranking rule predates F5's result**: F6's code was written at 11:59 UTC and its ranking rule at 13:00:20 UTC, before F5's capture result existed (13:01:20 UTC), and F6 first opened an F5 output at about 13:35 UTC (F6 section 5.1).
+
+| Rank (of 18) | Subclass | RBFOX3 score (range over 4 studies) | Nuclei with any RBFOX3 at 1,000 counts (range) | Relative capture (F5, 10x) |
 |---|---|---|---|---|
-| 18 | **Chandelier** | **−2.45 (−3.29 to −1.76)** | 3.8% to 6.0% | **0.34**, depleted |
+| 18 | **Chandelier** | **−2.45 (−3.29 to −1.76)**, about 5.5-fold below the average subclass | 3.8% to 6.0% | **0.34**, depleted |
 | 17 | Pvalb | −0.77 (−1.04 to −0.43) | 11.6% to 20.8% | 0.95, captured |
 | 16 | Sst Chodl | −0.72 (−0.80 to −0.38) | | not assessable |
 | 15 | Vip | −0.30 (−0.38 to −0.17) | | 0.71, captured |
@@ -484,22 +512,51 @@ F6 ranked the 18 SEA-AD neuronal subclasses by RBFOX3, the gene that encodes Neu
 | 9 | Sncg | +0.33 (−0.07 to 0.59) | | 0.68, captured |
 | 8 | L2/3 IT | +0.43 (0.39 to 0.53) | 25.2% to 46.6% | 1.00 (reference) |
 
-Source: F6 `rbfox3_by_subtype.tsv` (columns `score_median_centred_log2cpm`, `score_min`, `score_max`, `rank`, `detect_at_1000_U*` for the four frontal studies); F5 `headline_paired_subclass.tsv`. RBFOX3 passes both detection floors in every study, including GSE263468 (not one of its under-counted genes); the per-study subclass values correlate at Spearman 0.85 to 0.93 between every pair of studies (F6 `rbfox3_rank_consistency.tsv`).
+The per-study subclass values correlate at Spearman 0.85 to 0.93 between every pair of studies (`tables/rbfox3_rank_consistency.tsv`).
 
-![Figure 6](figures/fig6_rbfox3_vs_capture.png)
+![Figure 6b](figures/fig6b_rbfox3_vs_capture.png)
 
-*Figure 6. The gate's marker beside the capture. Each point is a SEA-AD neuronal subclass. x: F6's RBFOX3 score in unsorted nuclei (log2 CPM centred on the mean neuronal subclass; median over four frontal 10x unsorted studies, horizontal bar the range over the four). y: F5's log2 relative capture by the NeuN sort (10x, paired, 21 donors), vertical bar the 95% t interval. Shaded band: within twofold of even capture; dashed line: F5's twofold margin. Filled: depleted by F5's rule. Sst Chodl has no capture estimate and is not drawn. No statistic is computed in this figure; F6's formal comparison is pending. Caveat: RBFOX3 transcript is not NeuN protein, and the one study that measured both in the same nuclei found them inversely related (Chung 2021, via spec 7.8 and R3 4.5). Sources: F6 `rbfox3_by_subtype.tsv`, F5 `headline_paired_subclass.tsv`.*
+*Figure 6b. The gate's marker beside the capture. Each point is a SEA-AD neuronal subclass. x: F6's RBFOX3 score in unsorted nuclei (log2 CPM centred on the mean neuronal subclass; median over four frontal 10x unsorted studies, horizontal bar the range). y: F5's log2 relative capture by the NeuN sort (10x, paired, 21 donors), vertical bar the 95% t interval. Shaded band: within twofold of even capture; dashed line: F5's twofold margin. Filled: depleted by F5's rule. Sst Chodl has no capture estimate and is not drawn. Box: F6's prespecified rank test. Caveat: RBFOX3 transcript is not NeuN protein (Chung 2021 found them inversely related in the same nuclei). Sources: F6 rbfox3_by_subtype.tsv, rbfox3_vs_capture_by_subclass.tsv, rbfox3_vs_capture.tsv.*
 
-What can be said now:
+**The prespecified test: does RBFOX3 predict capture?** (spec 7.8; F6 `rbfox3_vs_capture.tsv`, `rbfox3_vs_capture_by_subclass.tsv`). Rank correlation across subclasses between the RBFOX3 score and F5's log2 relative capture, predicted positive. The permutation test over subclasses tests the hypothesis itself; the joint donor bootstrap and the jackknife over GSE263468's 23 donors show how much the estimate moves with the donors sampled.
 
-- **Chandelier cells, the one depleted subclass, have by far the lowest RBFOX3 transcript** of the 18 subclasses, in every one of the four unsorted studies (range −3.29 to −1.76), and only about 5% of their nuclei show any RBFOX3 at a common depth of 1,000 counts.
-- **Pvalb has the second-lowest RBFOX3 but was captured at 0.95.** So transcript level does not simply predict capture across subclasses; within the interneurons, the subclasses captured at 0.68 to 0.75 (Sncg, Pax6, Vip, Sst) do not have lower RBFOX3 than Pvalb.
-- **Formal test pending (F6).** F6 is computing the comparison (`rbfox3_vs_capture.tsv`), RBFOX3 by all twelve broad classes (`rbfox3_by_class.tsv`) and sorted against unsorted by class in GSE263468 (`rbfox3_sorted_vs_unsorted.tsv`). No correlation coefficient is quoted here until then.
-- This is consistent with the published observation that PVALB-lineage interneurons fall in NeuN-low gates (Pressl 2024, via R3); F5 states that as its inference, not a test.
+| Subclasses | Spearman | One-sided permutation p | Donor bootstrap 95% | Jackknife 95% | Leave one subclass out |
+|---|---|---|---|---|---|
+| **All 17 assessable** | **0.35** | **0.083** | 0.24 to 0.57 | 0.04 to 0.67 | 0.22 to 0.51 |
+| Without chandelier (16) | 0.22 | 0.20 | 0.08 to 0.48 | −0.16 to 0.60 | 0.11 to 0.40 |
+| Interneurons (8) | 0.38 | 0.18 | 0.26 to 0.71 | 0.08 to 0.69 | 0.07 to 0.64 |
+| Interneurons without chandelier (7) | 0.07 | 0.45 | −0.11 to 0.57 | −0.39 to 0.53 | −0.37 to 0.43 |
+| Excitatory (9) | −0.25 | 0.75 | −0.63 to 0.27 | −1.32 to 0.82 | −0.38 to 0.07 |
+| All 17, score built without GSE263468 (no shared donors) | 0.39 | 0.060 | 0.24 to 0.58 | 0.15 to 0.63 | 0.27 to 0.56 |
 
-### 5.9 Expression profiles of sorted against pooled neurons
+- **The prespecified test is positive in direction but does not reach significance**: Spearman 0.35 over 17 subclasses, one-sided p = 0.083. A rank correlation this size arises by chance about one time in twelve.
+- **Chandelier cells carry it.** Without them the rank association is 0.22 (p = 0.20), and within interneurons it vanishes (0.07). That is also why the Pearson correlation, which rewards one extreme point, is strong (0.79, p = 0.007; not the prespecified statistic).
+- **Pvalb is the exception that keeps the ranking from explaining capture**: second-lowest in RBFOX3 (score −0.77), captured at 0.95. The modest shortfall of Sncg, Pax6, Vip and Sst (0.68 to 0.75) is not explained by this transcript either (Sncg ranks 9th).
+- **Status for other datasets** (F6, per spec 7.8): the marker counts as validated only if it predicts capture here, and on the prespecified test it does not. For other NeuN-sorted datasets it is supporting evidence at most, for the one extreme subclass. "RBFOX3 transcript about 5-fold below the neuronal mean" as a flag for loss is a hypothesis with one supporting case.
 
-> **Pending: F6, the expression-profile comparison** (spec 7.9): subclass by subclass, are the sorted neurons' expression profiles the same as the unsorted ones', and which genes differ, by cause. F6's tables are being written (`fasttrack/profiles/tables/`); this section will be filled from its report.
+![Figure 6c](figures/fig6c_rbfox3_sorted_vs_unsorted.png)
+
+*Figure 6c. Within a type, does the sort keep RBFOX3-higher nuclei? GSE263468, 26 paired 10x units: for each SEA-AD neuronal subclass (red: inhibitory, blue: excitatory) and each glial class with at least 10 paired donors, the donor-paired mean log2 ratio of RBFOX3 (CPM) in NeuN-sorted against unsorted nuclei, with its 95% t interval; right: donors in which the sorted nuclei were higher, of donors with at least 10 nuclei of the group in both fractions. Source: F6 rbfox3_sorted_vs_unsorted.tsv.*
+
+**NeuN-sorted against unsorted nuclei of the same type** (F6 `rbfox3_sorted_vs_unsorted.tsv`; description, not interpretation):
+
+- **Sorted chandelier nuclei carry about twice the RBFOX3 transcript of unsorted ones**: pooled 117 against 57 CPM, detection at 1,000 counts 10.1% against 5.3%, donor-paired mean log2 ratio **+0.89 (95% 0.43 to 1.36), higher in 14 of 15 donors**. No other subclass shifts by more than +0.17 (Sst; Vip +0.13 [0.05, 0.22]; Pvalb +0.01). This is consistent with a gate that keeps the NeuN-higher part of a NeuN-low population, and it means the sorted chandelier cells are not a random sample of chandelier cells. It is a transcript, not the protein the gate saw (F6's inference, not tested).
+- **Glia in the NeuN-sorted fraction look like glia carrying neuronal ambient RNA, not like neurons or doublets.** Pooled, sorted glia carry about twice the RBFOX3 of unsorted glia (1.7% to 3.8% against 1.0% to 1.5% detection at 1,000 counts), but paired over donors the difference is not consistent (astrocytes −0.44 [−1.55, 0.67], 18 donors; oligodendrocytes −1.34 [−2.95, 0.27], 12 donors), and they remain 14- to 35-fold below neurons. Two small exceptions look partly neuronal: the 140 nuclei that SEA-AD MapMyCells calls precursors in the sorted fraction (12% detection), and about 50 sorted nuclei called vascular. This is consistent with F3's count-based reading (4.4) and with the Drop-seq precursor misclassification F5 found; F3's per-cell statuses will test it nucleus by nucleus with F6's per-nucleus RBFOX3 file.
+
+### 5.9 Expression profiles of sorted against unsorted neurons
+
+F6 (`fasttrack/profiles/REPORT.md`, sections 2 to 4; rules fixed in advance in `config/f6_config.json`). Question: does each subclass label mean the same thing in sorted and in unsorted nuclei, and does a subclass's expression profile shift by more than unsorted studies differ among themselves? This is not evidence that the sort was complete: a sort that lost part of every subclass evenly would leave every profile matching. A match means F5's composition result compares like with like.
+
+Method in brief: pseudobulk profiles per subclass, thinned to a common depth of 100,000 counts (20 times), centred Spearman correlation on discriminating genes chosen only from unsorted studies not taking part in the comparison; the floor is the similarity to the nearest *different* subclass between unsorted studies, the ceiling the similarity of two random halves of one fraction's donors; delete-one-donor jackknife intervals.
+
+![Figure 7](figures/fig7_profiles.png)
+
+*Figure 7. Expression profiles of NeuN-sorted against unsorted neurons, subclass by subclass. (a) Within GSE263468 (10x, 26 paired units, 21 donors): similarity of each subclass's sorted profile to its unsorted counterpart (point, 95% delete-one-donor jackknife interval; red inhibitory, blue excitatory), with the floor (grey tick: similarity to the nearest different subclass between unsorted studies) and the ceiling (black tick: two halves of one fraction's donors). (b) Across studies: Δρ, the similarity of sorted GSE263468 neurons to each other frontal 10x study minus that of GSE263468's own unsorted neurons to the same study; red crosses mark comparisons whose verdict is "does not match" (L5 ET has no Δρ: too few unsorted BA9 nuclei). Source: F6 verdicts_by_subtype.tsv (analysis main, primary).*
+
+- **Every label means the same thing on both sides of the sort.** Within GSE263468, all 18 neuronal subclasses in NeuN-sorted nuclei are the reciprocal best match of the same subclass in unsorted nuclei of the same 21 donors, and their similarity sits at the ceiling (positions 0.98 to 1.05 on a floor-to-ceiling scale). No subclass is "matches with a shift". The same holds in Drop-seq (18 of 18) and at ≥ 500 genes.
+- **The sort leaves no gene-level mark within the study.** Across 16 subclasses only 3 genes differ between sorted and unsorted nuclei of the same donors by more than unsorted studies differ (1 in chandelier, 2 in Pax6); the same rule flags 1 to 34 genes between random halves of one fraction. The many flags in L5 ET and Sst Chodl (45 to 166 nuclei a side) are fewer than that null gives them. As whole categories, sorted neurons carry slightly more neuronal-ambient (+0.12 log2) and mitochondrial and ribosomal (+0.14) transcript, and no less glial transcript (F6 section 4).
+- **Across studies, the failures are study differences, not sort effects.** Against three other frontal studies, sorted GSE263468 neurons are as similar to each study as its own unsorted neurons are (Δρ −0.02 to +0.04 for every subclass). Five subclass-by-study pairs do not match (L5/6 NP, Sncg and Sst against GSE303823; L5 ET against GSE243292, GSE303823 and GSE284141), and they fail identically for the unsorted fraction: GSE303823 contains non-cortical tissue, and L5 ET is not identifiable between unsorted studies either (best match of itself in 2 of 6 directed pairs). Most gene flags across studies (78% to 80%) are differences that GSE263468's unsorted nuclei share.
+- **Caveats** (F6 section 7): the labels are the custom team's per-cell MapMyCells subclasses, existing only for nuclei that passed its QC; SEA-AD was built mostly from NeuN-sorted nuclei, so a type the gate loses is thin in the reference too; 891 genes fail the tenfold detection floor in GSE263468 and are excluded everywhere; F6's jackknife replicates use depth-scaled, not thinned, profiles (a stated departure from plan section 4); no synaptic-gene list was available, so non-nuclear ambient is annotated only for mitochondrial and ribosomal genes. Not done: MetaNeighbor and proportionality measures, and a check against F2's labels.
 
 ## 6. What these results do and do not show
 
