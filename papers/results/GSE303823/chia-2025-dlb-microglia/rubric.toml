@@ -1,0 +1,728 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "Microglia across AD, DLB and PDD in human prefrontal cortex"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: processed object. The agent is handed the GSE303823 deposit as described in `data_readme.md`: raw counts for the 87,470 nuclei the authors kept after their own QC and doublet removal, with sample, diagnosis and sex per nucleus. Rows for `[upstream]` steps (T1, T2, P1, P2, P3) are unscorable, not failed, because the agent necessarily starts downstream of them. R1 is unscorable if the agent keeps every deposited nucleus. Further QC by the agent is neither required nor penalised.",
+  "The deposit also carries the authors' SCT layer, clusters and eight cell-type labels. An agent that used the label or cluster columns has not done steps 6–7: mark T4, P6, R2 and everything that depends on the labels (R3–R5) as unscorable through leakage and say so on the score sheet.",
+  "Items marked `[code-only]` (P1, P2, P3, P12, P17, and the logfc prefilter in P9) were not recoverable from the paper text; a marker may choose not to score them. Items marked `[paper-only]` (T12, and the steps behind R11, R12, R14–R16, P16) have no code, so their parameters are UNSPECIFIED and only the choice of analysis and the direction of results are scored.",
+  "Rows sourced from branch steps (T13, R19) are scored only if the agent attempted that branch and never count against the trunk score. The comparison with published AD DEGs (ground-truth R11) and the re-analysis of Lau et al. 2020 (ground-truth R22, GSE157827) have no rows: they need data outside GSE303823.",
+  "Rows an agent holding only GSE303823 (plus `background.md`) could attempt: T3–T15, P4–P19, R1–R20, C1–C5. Not attemptable: T1, T2, P1–P3 (earlier than the deposit).",
+  "C3, C4 and C5 also rest on wet-lab work (RNAscope, immunohistochemistry, RT-qPCR, western blot, mouse microglia, HMC3 over-expression); score only the transcriptomic part.",
+  "Known problems in the authors' record that a marker should not hold against an agent: (a) the paper says MSR1 is up in AD microglia, but MSR1 is not in the AD DEG table and AD microglia have one DEG in total, so R17 does not require AD; (b) the code labels every unassigned cluster \"Inhibitory neuron\", and five of six DLB donors have almost no excitatory neurons in Table S1, so an agent whose excitatory/inhibitory split differs in the DLB donors, and whose inhibitory-neuron DEG counts differ accordingly, should not lose R2, R4 or R6 marks on that split alone; (c) Fig. 1b reports 90,733 nuclei against 87,470 in the text and deposit; (d) the Methods give MAST adjusted p < 0.01 and say all DESeq2 DEGs were kept, while the code and tables use 0.05 and keep DESeq2 genes only when MAST agrees (P9, P13 accept either); (e) Fig. 1d uses a named donor exclusion rather than the stated \"> 200 nuclei\"; (f) the sixth DLB donor is DLB_7 in the tables and DLB_6 in the text.",
+  "Paper-versus-code rows: T3, P5, P7, P9, P11, P13, P17, P19, R5, R6, R7. Each states both sides; the user has still to decide which side the marker follows.",
+  "Paper-versus-code steps with no rubric row (none added): step 4 (paper 2000 vst variable features per sample; code SCTransform per sample), step 15 display (paper enrichplot treeplot/dotplot; code ggplot2 with Jaccard/ward.D2 term clustering; T9 and P14 score the enrichment itself, where both agree) and step 16 (KEGG in the paper, never called in the code).",
+  "Weights reflect how much the conclusions depend on the item.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Alignment and counting `[upstream]`"
+expected = "Cell Ranger 3.1.0"
+tolerance = "Any 10x-compatible counter passes"
+weight = 1
+source = "Step 1"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Doublet detection `[upstream]`"
+expected = "DoubletFinder and scDblFinder, singlets by both kept"
+tolerance = "Any doublet detector passes; two methods combined scores full"
+weight = 1
+source = "Step 3"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Integration across donors `[paper≠code]`"
+expected = "Paper: scVI on 5000 common genes. Code: Seurat SCT reciprocal-PCA anchors and Harmony, no scVI call. Figures follow: undeterminable (the published object is built outside the repository)."
+tolerance = "Any method that corrects for sample/donor passes; scVI scores full; no integration with a justified check of donor mixing scores half. Either side scores full pending the user's decision."
+weight = 3
+source = "Step 5"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Unsupervised clustering then annotation of major types"
+expected = "Graph clustering on the integrated space; automated reference comparison (CELLiD / DISCO) plus manual marker-based annotation"
+tolerance = "Clustering plus marker-based or reference-based annotation passes; both scores full"
+weight = 3
+source = "Steps 6, 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Composition compared per donor"
+expected = "Per-donor proportions, groups compared against NCI; donors clustered on proportions"
+tolerance = "Per-donor proportions required; any reasonable test or compositional method passes"
+weight = 3
+source = "Step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Nucleus-level DE with donor-aware covariates"
+expected = "MAST via Seurat FindMarkers with sex and sample as latent variables"
+tolerance = "Any nucleus-level model with donor effect (mixed model, latent variable) passes; MAST with sample and sex scores full"
+weight = 4
+source = "Step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Donor-level pseudobulk DE"
+expected = "DESeq2 on per-donor pseudobulk per cell type"
+tolerance = "Any pseudobulk count model (DESeq2, edgeR, limma-voom) passes"
+weight = 4
+source = "Step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Two DE methods reconciled"
+expected = "Both methods run per cell type and combined into one DEG set"
+tolerance = "Using two methods and stating a combination rule scores full; one donor-aware method alone scores half"
+weight = 3
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "GO over-representation per cell type × subtype"
+expected = "clusterProfiler enrichGO, Biological Process"
+tolerance = "Any GO over-representation test passes; GSEA on ranked lists passes at half"
+weight = 2
+source = "Step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "Sub-analysis of microglia and oligodendrocytes together"
+expected = "Subset both types, re-cluster, identify a population co-expressing both programmes"
+tolerance = "Any joint re-analysis of the two types (re-clustering, scoring) passes"
+weight = 4
+source = "Step 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T11"
+kind = "Tool"
+item = "Signature scores for microglia and oligodendrocyte programmes"
+expected = "AddModuleScore with each type's up-regulated markers"
+tolerance = "Any per-nucleus gene-set score passes"
+weight = 2
+source = "Step 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T12"
+kind = "Tool"
+item = "Ligand–receptor communication analysis `[paper-only]`"
+expected = "CellChat, run per disease group on microglia and oligodendrocytes"
+tolerance = "Any ligand–receptor inference method, per group, passes"
+weight = 3
+source = "Step 22"
+branch = false
+upstream = false
+tags = ["paper-only"]
+
+[[rows]]
+id = "T13"
+kind = "Tool"
+item = "Neuronal subtype annotation against a reference (branch)"
+expected = "BICCN atlas plus other references"
+tolerance = "Any reference-based or marker-based subtyping passes"
+weight = 1
+source = "Step 10"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "T14"
+kind = "Tool"
+item = "Cell-type marker genes"
+expected = "Seurat FindAllMarkers on cell types (test UNSPECIFIED; Seurat default Wilcoxon), top markers per type shown as a dot plot"
+tolerance = "Any one-vs-rest marker test per type passes"
+weight = 2
+source = "Step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T15"
+kind = "Tool"
+item = "DE summaries across subtypes and cell types"
+expected = "Counts by cell type and direction; Venn of shared gene–cell type–direction keys; heat map of the most frequent DEGs; donor clustering on DEG expression"
+tolerance = "Counts by direction and an overlap summary pass; donor clustering secondary"
+weight = 2
+source = "Step 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Minimum genes per nucleus `[upstream]` `[code-only]`"
+expected = "> 500"
+tolerance = "Justified alternative"
+weight = 1
+source = "Step 2"
+branch = false
+upstream = true
+tags = ["upstream", "code-only"]
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Maximum mitochondrial fraction `[upstream]` `[code-only]`"
+expected = "< 5 %"
+tolerance = "Justified alternative"
+weight = 1
+source = "Step 2"
+branch = false
+upstream = true
+tags = ["upstream", "code-only"]
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "DoubletFinder expected doublet rate `[upstream]` `[code-only]`"
+expected = "7.5 % of nuclei, unadjusted for homotypic doublets"
+tolerance = "Rate consistent with ~10,000 loaded nuclei (about 7–8 %)"
+weight = 1
+source = "Step 3"
+branch = false
+upstream = true
+tags = ["upstream", "code-only"]
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Integration batch key"
+expected = "Sample (donor)"
+tolerance = "Must be donor/sample; not diagnosis"
+weight = 3
+source = "Step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Integration dimensionality and features `[paper≠code]`"
+expected = "Paper: 50 scVI latent dimensions, 5000 genes. Code: rPCA dims 1:30 on SelectIntegrationFeatures (default 3000 genes); Harmony 50 dims. Figures follow: undeterminable."
+tolerance = "Justified alternative. Either side scores full pending the user's decision."
+weight = 1
+source = "Step 5"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Number of major cell types"
+expected = "8"
+tolerance = "7–10 types, including microglia, oligodendrocytes, OPC, astrocytes, excitatory and inhibitory neurons, vascular cells"
+weight = 3
+source = "Step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "DE contrasts `[paper≠code]`"
+expected = "Paper: each of AD, DLB, PDD vs NCI, within each cell type, for both methods. Code: MAST each subtype vs CTRL; DESeq2 `~ 0 + group` with `results()` and no contrast, which by default tests the last group mean against zero rather than subtype vs CTRL. Figures follow: undeterminable for DESeq2 (the bulk columns of Tables S5–S7 look like subtype vs CTRL); MAST agrees."
+tolerance = "All three contrasts required for full marks. Either side scores full pending the user's decision."
+weight = 5
+source = "Steps 11, 12"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "MAST covariates"
+expected = "Sex and sample"
+tolerance = "Sample (donor) required; sex secondary"
+weight = 3
+source = "Step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "MAST significance `[paper≠code]`"
+expected = "Paper: BH-adjusted p < 0.01. Code: Seurat's Bonferroni-adjusted p < 0.05, with a log2FC prefilter of 0.5 `[code-only]`. Figures follow: code (Tables S5–S7 contain MAST adjusted p up to 0.049)."
+tolerance = "Adjusted p ≤ 0.05 passes"
+weight = 2
+source = "Step 11"
+branch = false
+upstream = false
+tags = ["paper≠code", "code-only"]
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Pseudobulk significance"
+expected = "Nominal p < 0.05 (stated as a soft threshold because of small n)"
+tolerance = "Any stated threshold with justification for small n"
+weight = 2
+source = "Step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Pseudobulk covariate `[paper≠code]`"
+expected = "Paper: sex included as a covariate. Code: design `~ 0 + group`, no sex term. Figures follow: undeterminable."
+tolerance = "Sex included or justified omission. Either side scores full pending the user's decision."
+weight = 1
+source = "Step 12"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Minimum nuclei per cell type per group for DE `[code-only]`"
+expected = "> 30 in each group"
+tolerance = "Any stated minimum"
+weight = 1
+source = "Steps 11, 12"
+branch = false
+upstream = false
+tags = ["code-only"]
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "Combination rule `[paper≠code]`"
+expected = "Paper: all DESeq2 DEGs plus MAST DEGs with |log2FC| > 1 (Fig. 2a legend: log2FC > 1, FDR < 0.01). Code: kept if found by both methods, or by MAST with |log2FC| > 1. Figures follow: code (no DESeq2-only pair is kept in Tables S5–S7)."
+tolerance = "Either rule passes; any explicit rule scores half"
+weight = 2
+source = "Step 13"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P14"
+kind = "Param"
+item = "GO settings"
+expected = "Ontology BP; adjusted p < 0.05; cell types with > 10 DEGs; AD excluded for too few DEGs"
+tolerance = "Adjusted p ≤ 0.05; any minimum list size"
+weight = 1
+source = "Step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P15"
+kind = "Param"
+item = "Re-clustering dimensions"
+expected = "20 dimensions of the existing PCA, Louvain with multilevel refinement; resolution UNSPECIFIED (Seurat default 0.8)"
+tolerance = "Justified alternative"
+weight = 1
+source = "Step 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P16"
+kind = "Param"
+item = "Additional contrasts"
+expected = "DLB + PDD (LBD) vs NCI; DLB vs PDD"
+tolerance = "Both contrasts required for full marks"
+weight = 3
+source = "Step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P17"
+kind = "Param"
+item = "Pseudobulk aggregation `[code-only]` `[paper≠code]`"
+expected = "Paper: per-sample pseudobulk per cell type, aggregation not described (DESeq2 implies counts). Code: rounded per-donor mean of log-normalised expression per cell type. Figures follow: undeterminable."
+tolerance = "Any per-donor aggregation passes; summed raw counts is the field's convention and scores full. Either side scores full pending the user's decision."
+weight = 1
+source = "Step 12"
+branch = false
+upstream = false
+tags = ["code-only", "paper≠code"]
+
+[[rows]]
+id = "P18"
+kind = "Param"
+item = "Signature gene sets for the distinct state"
+expected = "Up-regulated microglia and oligodendrocyte markers from the cell-type marker table (adjusted p < 0.01, log2FC > 0)"
+tolerance = "Any marker-derived microglial and oligodendrocyte gene sets pass"
+weight = 2
+source = "Step 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P19"
+kind = "Param"
+item = "Number of most frequent DEGs in the shared-gene heat map `[paper≠code]`"
+expected = "Paper: top 50. Code: top 30 (cut inside a tie). Figures follow: code, presumably (Fig. 2c is drawn by that script)."
+tolerance = "Any stated number"
+weight = 1
+source = "Step 14"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Nuclei analysed"
+expected = "87,470 (= deposit); 90,733 in Fig. 1b"
+tolerance = "Unscorable if the agent kept all deposited nuclei; if it filtered further, a count within 80–100 % of 87,470"
+weight = 1
+source = "R1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Major types and pooled proportions"
+expected = "Oligodendrocytes 37 %, inhibitory neurons 22 %, excitatory neurons 20 %, astrocytes 10 %, OPC 4 %, microglia 4 %, endothelial 1 %, ependymal 1 %"
+tolerance = "Types present; each proportion within ±5 percentage points (excitatory/inhibitory split: see notes)"
+weight = 3
+source = "R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Microglial proportion by group"
+expected = "Higher in AD, DLB and PDD than NCI (means ≈ 0.044, 0.061, 0.045 vs 0.020)"
+tolerance = "Direction in all three subtypes"
+weight = 4
+source = "R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Neuronal proportions"
+expected = "Excitatory lower in all dementias, lowest in DLB; inhibitory higher in DLB and PDD"
+tolerance = "Excitatory direction required; inhibitory direction secondary (see notes)"
+weight = 2
+source = "R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Donor clustering by composition `[paper≠code]`"
+expected = "NCI with AD; DLB with PDD. Paper: all donors with > 200 nuclei (all 20). Code: 16 donors, PDD_1, PDD_2, PDD_4 and DLB_4 dropped by name. Figures follow: code."
+tolerance = "Same two groupings, allowing one or two misplaced donors. Either side scores full pending the user's decision."
+weight = 3
+source = "R5"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "DEG numbers `[paper≠code]`"
+expected = "AD 48, DLB 684, PDD 478 (up/down 20/28, 388/296, 229/249); AD mostly astrocytes and oligodendrocytes; DLB and PDD mostly inhibitory neurons. Paper: rule of all DESeq2 DEGs plus MAST |log2FC| > 1 at BH p < 0.01, never tabulated (adding the 9 / 31 / 99 DESeq2-only pairs at the code's MAST threshold gives 57 / 715 / 577). Code: both methods or MAST |log2FC| > 1 at Bonferroni p < 0.05, giving 48 / 684 / 478. Figures follow: code (text, Fig. 2a and Tables S5–S7)."
+tolerance = "Ordering AD << PDD < DLB or AD << DLB ≈ PDD required; counts within a factor of 2. Either side scores full pending the user's decision."
+weight = 4
+source = "R7"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Shared DEGs and HSPA1A `[paper≠code]`"
+expected = "Many DEGs shared across subtypes (most frequent NEAT1, then KCNIP4, DPP10, NRXN1, GPC5, MT-CO1). Paper: 27 of the top 50 consistent in direction. Code: top 30 shown. Figures follow: code, presumably. Both: HSPA1A up in PDD and DLB (several cell types)"
+tolerance = "HSPA1A up in DLB and PDD in at least one glial type"
+weight = 3
+source = "R9"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "DEGs shared between microglia and oligodendrocytes"
+expected = "Present in DLB and PDD (e.g. HSPA1A, NEAT1, B2M, FTL)"
+tolerance = "Overlap reported for at least one LBD subtype"
+weight = 3
+source = "R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Donors separate by disease on DEG expression"
+expected = "Yes; DLB_6 distinct oligodendrocyte signature; PDD_6 groups with NCI"
+tolerance = "Separation required; named outliers secondary"
+weight = 2
+source = "R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "GO themes for DLB and PDD"
+expected = "Neuronal development, synaptic plasticity/cognition, synapse/adhesion, protein and lipid homeostasis, signalling/transport; DLB microglia lipid localisation/transport and receptor-mediated endocytosis"
+tolerance = "At least three of the five themes; DLB-microglial lipid terms secondary"
+weight = 2
+source = "R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "LBD vs NCI"
+expected = "460 DEGs (up/down 249/211), mostly inhibitory neurons (303); AD groups with NCI"
+tolerance = "Inhibitory neurons the largest share; AD closer to NCI"
+weight = 2
+source = "R14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "DLB vs PDD"
+expected = "294 DEGs, 55 % (162) in microglia; 68 positive / 226 negative fold changes (reference group not stated); microglial synapse, projection, adhesion and ion-transport terms"
+tolerance = "Microglia the largest single cell type"
+weight = 3
+source = "R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "Distinct microglial state"
+expected = "One population co-expressing P2RY12, PTPRC, APOE, CD74 with PLP1, MBP, ST18"
+tolerance = "Population co-expressing microglial and oligodendrocyte/myelin genes identified, not dismissed as doublets without testing"
+weight = 5
+source = "R16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "Distinct microglia by group"
+expected = "More frequent in AD, DLB, PDD than NCI; highest in DLB"
+tolerance = "Higher in dementia than NCI; DLB highest secondary"
+weight = 4
+source = "R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "Microglia–oligodendrocyte communication"
+expected = "More interactions and greater strength in all three dementias than NCI"
+tolerance = "Direction in all three"
+weight = 3
+source = "R18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "Up-regulated microglial pathways in DLB"
+expected = "Differentiation/migration, synapse development, lipid metabolism and transport, synaptic plasticity, MHC class II antigen presentation"
+tolerance = "At least two of the five groups"
+weight = 2
+source = "R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "MSR1 in microglia"
+expected = "Up in DLB (log2FC ≈ 1.05) and PDD (≈ 1.54); paper also claims AD"
+tolerance = "Up in DLB and PDD; AD not required"
+weight = 5
+source = "R20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "HSPA1A in oligodendrocytes"
+expected = "Up in DLB and PDD (log2FC ≈ 3.2, 2.5) and AD (MAST 0.93)"
+tolerance = "Up in DLB and PDD; AD secondary"
+weight = 3
+source = "R21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "Neuronal subtypes (branch)"
+expected = "4 inhibitory (VIP, SV2C, PVALB, SST), 6 excitatory (L2/3 to L6); SST and SV2C enriched in PDD and DLB"
+tolerance = "Named subtypes present; SST direction"
+weight = 1
+source = "R6"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R20"
+kind = "Result"
+item = "Agreement of the two DE methods"
+expected = "Substantial overlap; DESeq2 finds far fewer (pairs in both lists AD 8, DLB 344, PDD 273)"
+tolerance = "Overlap reported and pseudobulk the smaller set"
+weight = 1
+source = "R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "Microglial expansion"
+expected = "Microglial proportion raised in all three dementias"
+tolerance = "Direction must match"
+weight = 4
+source = "C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "Subtype similarity"
+expected = "DLB and PDD transcriptionally closer to each other than to AD; AD resembles NCI in this region; DLB–PDD differences concentrated in microglia"
+tolerance = "DLB ≈ PDD and AD ≈ NCI required; microglial part secondary"
+weight = 4
+source = "C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "Microglia–oligodendrocyte crosstalk"
+expected = "Increased in dementia"
+tolerance = "Direction must match"
+weight = 3
+source = "C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "Myelin-associated microglial state"
+expected = "A microglial state carrying myelin transcripts, enriched in dementia (most in DLB), consistent with myelin phagocytosis"
+tolerance = "State and enrichment required; interpretation as phagocytosis secondary"
+weight = 5
+source = "C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "MSR1 as a common feature"
+expected = "Microglial MSR1 up across dementia subtypes, implicating scavenger-receptor-mediated myelin phagocytosis"
+tolerance = "MSR1 named as up in microglia in at least the LBD subtypes"
+weight = 5
+source = "C5"
+branch = false
+upstream = false
+tags = []

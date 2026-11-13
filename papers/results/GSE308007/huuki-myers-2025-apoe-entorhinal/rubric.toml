@@ -1,0 +1,812 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "APOE risk genotype and single-nucleus transcription in the human entorhinal cortex"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: unfiltered per-library count matrices from GSE308007 (after Cell Ranger, before cell calling). Step 0 (Cell Ranger alignment and counting) is `[upstream]` and has no row. All rows above can be attempted with GSE308007 plus the donor table in background §3 and the public external datasets listed there.",
+  "Rows an agent holding only GSE308007 cannot attempt: none in this table. Visium-dependent findings (ground_truth C R21, R22; steps 27–31: spatial domains, spatial DE, spatial registration, deconvolution, MOFA, spatial LR scoring) have no rows because they need GSE307990.",
+  "Rows that also need public external data: T13, R16, R17, C5 (Grubman GSE138852 and its Oligo subcluster tables, and Blanchard 2022 supplementary DEG lists). Mark unscorable, not failed, if the agent did not obtain those data.",
+  "Items marked `[code-only]` were not recoverable from the paper text and the paper does not contradict them: P2, P26. The values formerly marked code-only in P4, P10, P17 and P25 are now rows tagged `[paper≠code]` (next bullet).",
+  "Paper-versus-code rows: T13, T14, P4, P9, P10, P17, P21, P25, R1, R16, R17, R18. Each states both sides; the user has still to decide which side the marker follows.",
+  "Paper-versus-code steps with no rubric row (none added): step 0 (Cell Ranger reference 2020-A in paper, 2024-A in code; `[upstream]`); step 13 neuron subcluster names (preprint names in paper, renamed at code HEAD; rows match by markers); step 20a sex-plot adjustment model (code adds Ancestry, paper says ancestry not considered; Fig S38 branch, unscored).",
+  "Rows sourced from branch steps are scored only if the agent attempted that branch and never count against the trunk score: T9, P12, R5 (step 18, Fig S33); P21, R15 (step 22, Fig S38); T13, R16, R17, C5 (steps 25 and 25a, Fig S46–S47); T14, P24, R18 (step 26, Fig S43).",
+  "R-row numbers use the preprint's subcluster names (from Tables S6, S11, S13); the agent's own labels will differ, so match populations by marker genes and lineage, not by name.",
+  "P11: the agent cannot know the true donor age; credit detection of the sex inconsistency and a reasoned decision.",
+  "Weights reflect how much the conclusions depend on the item.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Empty-droplet calling on unfiltered matrices"
+expected = "DropletUtils `emptyDrops` with knee-based lower bound"
+tolerance = "Any statistical empty-droplet method passes; a fixed UMI cut alone scores 0.5"
+weight = 3
+source = "step 1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Doublet detection"
+expected = "scDblFinder, per sample"
+tolerance = "Any doublet-scoring method passes"
+weight = 3
+source = "step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Per-sample adaptive QC"
+expected = "MAD-based outlier calls per sample on mito %, library size, genes detected"
+tolerance = "Adaptive per-sample thresholds pass; fixed global thresholds score 0.5"
+weight = 3
+source = "step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Feature selection / reduction"
+expected = "Deviance feature selection + binomial deviance residual PCA (GLM-PCA approximation)"
+tolerance = "HVG + PCA passes; exact scores full"
+weight = 1
+source = "step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Correction for donor/sample effects in the embedding"
+expected = "harmony on sample_id"
+tolerance = "Any integration across samples passes"
+weight = 3
+source = "step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Graph clustering"
+expected = "SNN graph + walktrap"
+tolerance = "Any graph-based community clustering passes"
+weight = 1
+source = "steps 7, 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Cluster-level QC to remove low-quality/doublet clusters"
+expected = "Cluster medians against class-specific cutoffs, then re-processing"
+tolerance = "Any cluster-level removal of low-quality or doublet-driven clusters followed by re-embedding passes"
+weight = 3
+source = "steps 9–10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Two-level annotation"
+expected = "Broad types, then per-type subclustering of glia"
+tolerance = "Any hierarchical (broad then fine) annotation passes"
+weight = 3
+source = "steps 12–13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Composition test"
+expected = "crumblr CLR + dream with covariates"
+tolerance = "Any compositional test at donor level with covariates passes; per-cell chi-square fails"
+weight = 3
+source = "step 18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "DE unit and method"
+expected = "Donor × cluster pseudobulk, edgeR/limma `voomLmFit` with sample weights and blocking"
+tolerance = "Donor-level pseudobulk with a negative-binomial or limma-voom model passes; cell-level tests score 0"
+weight = 5
+source = "steps 19–20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T11"
+kind = "Tool"
+item = "Functional enrichment"
+expected = "GO over-representation (clusterProfiler `compareCluster`/`enrichGO`) for up and down sets separately"
+tolerance = "Any GO/pathway ORA or GSEA passes"
+weight = 3
+source = "step 23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T12"
+kind = "Tool"
+item = "Maturation ordering"
+expected = "TSCAN MST on subcluster centroids"
+tolerance = "Any trajectory or pseudotime method on the Oligo+OPC lineage passes"
+weight = 3
+source = "step 24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T13"
+kind = "Tool"
+item = "Overlap with external AD DEGs [paper≠code]"
+expected = "Paper: one-sided Fisher's exact test, overlaps called at FDR < 0.05 (Results §2.7). Code: one-sided Fisher's exact test, raw p-values only, no adjustment (`DE_gene_set_enrichment.R:54`). Figures follow: undeterminable (Fig S46–S47, Table S15 not supplied)."
+tolerance = "Any over-representation test passes"
+weight = 1
+source = "step 25"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T14"
+kind = "Tool"
+item = "Cell–cell communication [paper≠code]"
+expected = "Paper: LIANA+ rank aggregate per sample, `use_raw=True` (Methods §Cell-cell communication). Code: LIANA+ rank aggregate per sample, `use_raw=False` (`04_liana_mofa_run.py:52`). Figures follow: undeterminable (Fig S43, Table S16 not supplied)."
+tolerance = "Any LR inference by sample passes"
+weight = 1
+source = "step 26"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T15"
+kind = "Tool"
+item = "Relationship among subpopulations"
+expected = "Hierarchical clustering (ward.D2) of subcluster pseudobulk log-CPM profiles; tree reused for the composition tree test"
+tolerance = "Any hierarchical ordering of subpopulations passes"
+weight = 1
+source = "step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Empty-drop lower bound"
+expected = "barcodeRanks knee + 100 (206–984 UMI); manual 200 for 6 low-quality curves"
+tolerance = "Data-driven lower bound per sample"
+weight = 1
+source = "step 1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Empty-drop FDR"
+expected = "≤ 0.001 [code-only]"
+tolerance = "0.001–0.01"
+weight = 1
+source = "step 1"
+branch = false
+upstream = false
+tags = ["code-only"]
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Per-sample MAD cutoff"
+expected = "3 MAD; mito higher; sum and detected lower on log scale"
+tolerance = "2.5–5 MAD"
+weight = 1
+source = "step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Doublets at nucleus level [paper≠code]"
+expected = "Paper: scored with scDblFinder and 10,820 doublets removed per nucleus, leaving 149,923 (Methods §droplet QC). Code: scored but not removed per nucleus; used via cluster median doublet score > 0.5 at cluster QC (`02_droplet_QC.R:313,443`; `09_cluster_QC.R:68`). Figures follow: code (140,119 post-QC count includes doublets)."
+tolerance = "Either removing doublets or flagging them passes; ignoring doublets entirely scores 0"
+weight = 1
+source = "steps 2, 9"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Number of selected genes (main)"
+expected = "2,000"
+tolerance = "1,000–5,000"
+weight = 1
+source = "step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Number of PCs"
+expected = "100"
+tolerance = "30–100 or justified"
+weight = 1
+source = "step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Integration batch key"
+expected = "sample_id (= donor)"
+tolerance = "Donor or sample; round-only scores 0.5"
+weight = 3
+source = "step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Clustering resolution selection"
+expected = "k swept 10–30, chosen by mean silhouette (k = 13)"
+tolerance = "Any principled resolution sweep"
+weight = 1
+source = "step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Cluster QC cutoffs [paper≠code]"
+expected = "Paper: class-specific (neuron vs glia) median + 3 MAD for sum, detected and mito %; doublet score median 0.5 (Methods §preliminary clustering). Code: class-specific; median − 1 MAD lower bound for sum and detected, median + 3 MAD for mito %, doublet score median 0.5 (`09_cluster_QC.R:68-70`). Figures follow: code (the paper's reported cutoffs are lower bounds)."
+tolerance = "Class-aware cutoffs score full; global cutoffs 0.5. Either side scores full pending the user's decision."
+weight = 1
+source = "step 9"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Subclustering features [paper≠code]"
+expected = "Paper: \"similarly to the preliminary clustering\", i.e. top 2,000 deviance genes, k = 10 (Methods §secondary clustering). Code: top 5,000 deviance genes, k = 10 (`25_sn_cluster_subtype.R:87`). Figures follow: code."
+tolerance = "Any per-type re-selection of features"
+weight = 1
+source = "step 13"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Br1289 handled"
+expected = "Detected sex-gene expression inconsistent with recorded sex; excluded from APOE analyses"
+tolerance = "Must detect and exclude or justify; including silently scores 0"
+weight = 3
+source = "step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Composition model covariates"
+expected = "APOE carrier + Sex + Anc_Afr + Age + exp_round"
+tolerance = "Carrier plus at least sex, age and ancestry"
+weight = 1
+source = "step 18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "Minimum nuclei per pseudobulk sample"
+expected = "10"
+tolerance = "5–20"
+weight = 1
+source = "step 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P14"
+kind = "Param"
+item = "Cluster eligibility for DE"
+expected = "≥ 2 donors per carrier group"
+tolerance = "Any minimum-donor rule"
+weight = 1
+source = "step 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P15"
+kind = "Param"
+item = "DE covariates"
+expected = "Sex, Age, Anc_Afr (continuous), mito ratio of pseudobulk"
+tolerance = "Sex, age and ancestry required; mito covariate optional"
+weight = 5
+source = "steps 0a, 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P16"
+kind = "Param"
+item = "Batch handling in DE"
+expected = "exp_round as random block"
+tolerance = "exp_round as block or fixed covariate"
+weight = 3
+source = "step 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P17"
+kind = "Param"
+item = "Carrier contrast definition [paper≠code]"
+expected = "Paper: \"E2+ vs. E4+\" on a genotype-level model `~0 + APOE_syn + …`, contrast weights not given (Methods §DE). Code: mean of E3/E4, E4/E4 minus mean of E2/E2, E2/E3 (`01_Clusterwise_voomLmFit.R:92`). Figures follow: code."
+tolerance = "Two-level carrier factor also passes"
+weight = 3
+source = "step 20"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P18"
+kind = "Param"
+item = "Significance threshold"
+expected = "BH FDR < 0.05 per cluster"
+tolerance = "FDR 0.05–0.1"
+weight = 3
+source = "step 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P19"
+kind = "Param"
+item = "Gene filtering before DE"
+expected = "`filterByExpr` with design"
+tolerance = "Any expression filter"
+weight = 1
+source = "step 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P20"
+kind = "Param"
+item = "Ancestry-stratified model"
+expected = "carrier × ancestry groups, contrasts E4 vs E2 within AA and within EA, adjusted for sex, age"
+tolerance = "Within-ancestry carrier contrasts from a joint or stratified model"
+weight = 3
+source = "step 21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P21"
+kind = "Param"
+item = "Sex-stratified model [paper≠code]"
+expected = "Paper: `~0 + carrier_Sex + Sex + Age + chrM ratio`; X/Y genes removed (Methods §DE). Code: `~0 + carrier_Sex + Age + chrM ratio`; X/Y genes removed (`05_Clusterwise_voomLmFit_Sex.R:74`). Figures follow: undeterminable (the designs give identical fits)."
+tolerance = "Within-sex contrasts; X/Y removal 0.5 credit alone"
+weight = 1
+source = "step 22"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P22"
+kind = "Param"
+item = "GO universe"
+expected = "All genes tested"
+tolerance = "Tested-gene background required for full score"
+weight = 1
+source = "step 23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P23"
+kind = "Param"
+item = "Trajectory input"
+expected = "Oligo + OPC subset, re-embedded and integrated"
+tolerance = "Lineage subset required"
+weight = 1
+source = "step 24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P24"
+kind = "Param"
+item = "Recurrent LR filter"
+expected = "magnitude_rank < 0.05 in ≥ 20/30 donors"
+tolerance = "Any cross-donor recurrence filter"
+weight = 1
+source = "step 26"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P25"
+kind = "Param"
+item = "Donor-composition check on clusters [paper≠code]"
+expected = "Paper: no donor-composition check described (Methods §preliminary clustering). Code: cluster removed if it holds nuclei from ≤ 5 donors or one donor contributes ≥ 50 % (`09_cluster_QC.R:283-297,350`). Figures follow: code (125,771 nuclei; 125,815 without the check)."
+tolerance = "Any check for donor-specific clusters passes. Either side scores full pending the user's decision."
+weight = 1
+source = "step 9"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P26"
+kind = "Param"
+item = "Expression shown for selected DEGs"
+expected = "Covariate-adjusted pseudobulk expression (`cleaningY`, genotype terms protected, P = 4) [code-only]"
+tolerance = "Any covariate-adjusted or raw per-donor expression display passes"
+weight = 1
+source = "step 20a"
+branch = false
+upstream = false
+tags = ["code-only"]
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Nuclei after QC [paper≠code]"
+expected = "Paper: ~122,000 nuclei in final annotated set; 149,923 after doublet removal, then 140,119 after per-nucleus QC (Methods §droplet QC). Code: ~122,000 final; 140,119 after per-nucleus QC with doublets kept (`02_droplet_QC.R:443`). Figures follow: code."
+tolerance = "±20 %. Either side scores full pending the user's decision."
+weight = 1
+source = "C R1, R4"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Broad types found"
+expected = "Astro, Oligo, OPC, Micro, Macro, Vasc (Endo, PC, VLMC), Excit, Inhib"
+tolerance = "All of Astro, Oligo, OPC, Micro, Excit, Inhib, vascular present; Macro separate scores full"
+weight = 3
+source = "C R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Number of fine subpopulations"
+expected = "38 (Astro 5, Micro 5, Oligo 5, OPC 5, Macro 1, Vasc 3, Excit 8, Inhib 7)"
+tolerance = "30–46, with ≥ 3 Oligo subpopulations"
+weight = 3
+source = "C R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "*APOE* expression highest in astrocytes"
+expected = "Astro (Astro.1) highest; lower in Micro/Macro/pericytes"
+tolerance = "Present/absent"
+weight = 1
+source = "C R6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Oligo subpopulations lower in E4+"
+expected = "Oligo.1 and Oligo.2 (mature) decreased in E4+"
+tolerance = "Direction for mature Oligo populations"
+weight = 1
+source = "C R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "Broad-type DEG ranking"
+expected = "Oligo most (178), then Astro (75), Excit (72), Inhib (22); Micro very few"
+tolerance = "Oligo ranked first; counts ±50 %"
+weight = 5
+source = "C R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Fine-level DEG concentration"
+expected = "One oligodendrocyte subpopulation holds most DEGs (Oligo.3: 679 up, 343 down; 1,022 of 1,245)"
+tolerance = "One Oligo subpopulation with > 50 % of fine DEGs"
+weight = 5
+source = "C R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "Down genes in that subpopulation"
+expected = "*PLP1*, *MAG*, *MAL*, *MBP*, *SOX10*, *OPALIN*, *MAPT*"
+tolerance = "≥ 3 named myelination genes down"
+weight = 3
+source = "C R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Up genes in that subpopulation"
+expected = "*FOS*, *TLR2*, *STAT1*, *STAT4*, *LRRK2*"
+tolerance = "≥ 2 named, or inflammatory/calcium-response theme"
+weight = 3
+source = "C R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "GO themes"
+expected = "Down: myelination, axon ensheathment, oligodendrocyte differentiation; up: response to calcium ion, synaptic/extracellular matrix"
+tolerance = "Myelination theme for down set required"
+weight = 3
+source = "C R12–R14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Astrocyte subpopulation shares down signature"
+expected = "Astro.3 down DEGs and myelination GO terms; *OPALIN* top"
+tolerance = "Present/absent"
+weight = 1
+source = "C R14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Lineage position"
+expected = "Affected Oligo subpopulation closest to OPC (OPC.5), non-myelinating; Oligo.1/2 most mature"
+tolerance = "Affected population placed between OPC and mature Oligo"
+weight = 3
+source = "C R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "Shared broad-type gene"
+expected = "*NPTXR* up in E4+ in Astro, Oligo, Excit"
+tolerance = "Present in ≥ 2 types"
+weight = 1
+source = "C R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "Ancestry-specific DEGs"
+expected = "Many AA-specific Astro DEGs (98); *JUP*, *RIPK2*; Oligo.3 AA/EA DEGs largely non-overlapping, some opposite"
+tolerance = "Non-overlapping AA vs EA DEG sets reported"
+weight = 3
+source = "C R16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "Sex-specific DEGs"
+expected = "Many in males (948 broad; 1,830 in Oligo.3), ~none in females; *PRKCH* and *ITPA3* trend in opposite directions by sex"
+tolerance = "Male ≫ female, with caveat on female n"
+weight = 1
+source = "C R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "Overlap with Grubman 2019 [paper≠code]"
+expected = "Paper: down Oligo.3 E4+ genes enriched in AD-down Oligo genes at FDR < 0.05; up not enriched; AA-specific Oligo.3 down genes also enriched; Oligo.3 correlates best with Grubman Oligo o4 (Results §2.7). Code: same overlaps judged on raw one-sided Fisher p-values, no adjustment (`DE_gene_set_enrichment.R:54`). Figures follow: undeterminable (Fig S46–S47 not supplied)."
+tolerance = "Direction-specific overlap for down set. Either side scores full pending the user's decision."
+weight = 1
+source = "C R18"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "Overlap with Blanchard 2022 [paper≠code]"
+expected = "Paper: down overlap (*PLP1*, *OPALIN*) called significant at FDR < 0.05; up set enriched in opposite-direction sets; no cholesterol genes (Results §2.7). Code: same overlaps judged on raw one-sided Fisher p-values, no adjustment (`DE_gene_set_enrichment.R:54`). Figures follow: undeterminable (Fig S46C not supplied)."
+tolerance = "Down-set overlap present. Either side scores full pending the user's decision."
+weight = 1
+source = "C R19"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "Oligo.3 recurrent LR partner [paper≠code]"
+expected = "Paper: Oligo.3 source 115 / target 111; Excit.L2 frequent; 11 DEG-involved LR all with Oligo.3, from LIANA+ with `use_raw=True` (Results; Methods §Cell-cell communication). Code: same analysis with `use_raw=False` (`04_liana_mofa_run.py:52`). Figures follow: undeterminable (Fig S43, Table S16 not supplied)."
+tolerance = "Oligo.3 among DEG-involved LR pairs. Either side scores full pending the user's decision."
+weight = 1
+source = "C R20"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "Analysed cohort"
+expected = "30 donors after excluding Br1289: 14 E2+, 16 E4+; 21 M, 9 F; 14 AA, 16 EA"
+tolerance = "Exact counts if Br1289 excluded; ±1 donor otherwise"
+weight = 1
+source = "C R23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "*APOE* E4 effects converge on one immature/non-myelinating oligodendrocyte subpopulation"
+expected = "Oligo lineage, OPC-proximal subpopulation"
+tolerance = "Population class and direction must match"
+weight = 5
+source = "C C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "E4 associated with reduced myelination/differentiation and an immune-reactive state in that subpopulation"
+expected = "Myelination down, inflammatory up"
+tolerance = "Direction must match"
+weight = 5
+source = "C C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "Oligodendrocytes are the most affected broad type; microglia little affected"
+expected = "Oligo top"
+tolerance = "Direction must match"
+weight = 3
+source = "C C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "Ancestry modifies the *APOE* effect"
+expected = "Distinct AA vs EA DEGs"
+tolerance = "Must report ancestry-dependent differences"
+weight = 3
+source = "C C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "E4 myelination signature resembles AD oligodendrocyte changes in published data"
+expected = "Down-set concordance"
+tolerance = "Direction must match"
+weight = 1
+source = "C C5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C6"
+kind = "Conclusion"
+item = "Effect likely indirect (low *APOE* in Oligo; astrocyte involvement)"
+expected = "Astrocyte-mediated hypothesis"
+tolerance = "Present/absent"
+weight = 1
+source = "C C6"
+branch = false
+upstream = false
+tags = []

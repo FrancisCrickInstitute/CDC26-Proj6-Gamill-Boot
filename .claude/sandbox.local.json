@@ -7,6 +7,8 @@
       "WebSearch",
       "Read(//<path_to_CDC26-Proj6-Gamill-Boot>/papers/results/**)",
       "Edit(//<path_to_CDC26-Proj6-Gamill-Boot>/papers/results/**)",
+      "Read(//<path_to_CDC26-Proj6-Gamill-Boot>/evals/**)",
+      "Edit(//<path_to_CDC26-Proj6-Gamill-Boot>/evals/**)",
       "Read(~/.ssh/**)",
       "Edit(~/.ssh/**)",
       "Edit(//<path_to_CDC26-Proj6-Gamill-Boot>/.claude/sandbox.local.json)"
@@ -31,10 +33,12 @@
     },
     "filesystem": {
       "allowWrite": [
-        "/private/tmp"
+        "/private/tmp",
+        "~/.nemo-guardrails"
       ],
       "denyRead": [
-        "<path_to_CDC26-Proj6-Gamill-Boot>/papers/results"
+        "<path_to_CDC26-Proj6-Gamill-Boot>/papers/results",
+        "<path_to_CDC26-Proj6-Gamill-Boot>/evals"
       ]
     }
   }

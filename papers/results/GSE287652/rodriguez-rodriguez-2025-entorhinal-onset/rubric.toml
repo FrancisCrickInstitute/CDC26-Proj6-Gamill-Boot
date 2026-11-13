@@ -1,0 +1,702 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "Cell-type-specific profiling of human entorhinal cortex at the onset of Alzheimer's disease neuropathology"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: processed object. The agent is given the GSE287652 deposit, whose full Seurat object holds raw counts for the 27,706 nuclei that the authors kept after alignment, doublet removal and QC. Rows for `[upstream]` steps (T1, T2, P1, P2, P3) are unscorable, not failed, if the agent started downstream of them. R1 is inherited from the deposit. An agent that applies further filters to the deposited nuclei is not penalised if it says why.",
+  "The deposit also contains the authors' normalised data, cluster assignments and six per-cell-class subset objects. The background file tells the agent not to use them. If the transcript shows that the agent read cell-type or cluster assignments from those objects, mark T4, P8, P9, R2, R3, R4, R11 and the subpopulation rows (R12 to R16, R19, R21, R22, R28) as unscorable and say so.",
+  "Items marked `[code-only]` were not recoverable from the paper text. There are none here: the paper links no code. Three items rest on values observed in the supplementary tables and not stated in the Methods: P6 (adjusted P < 0.05), the tool in T7 (named only in a column header of Supplementary Data 2), and the remark on shrunken fold changes in R7. A marker may choose to treat them as lenient.",
+  "Rows sourced from branch steps are scored only if the agent attempted that branch and never count against the trunk score: R18 (step 15), the abundance part of R21 (step 17), R23 (steps 19, 20).",
+  "Which rows an agent holding only GSE287652 could attempt:\n  - Attemptable in full: T3, T4, T5, T6, T7; P4, P5, P6, P7, P8, P9; R1 to R16; R28; R19, R21, R22 (on the study's own excitatory neurons, without the external dataset; subcluster numbers will differ, so match by marker genes; the sorted-fraction part of R22 needs GSE287651); C1, C3, C4.\n  - Attemptable in part: C2 (microglial part), C5 (snRNA-seq part: RELN in excitatory and inhibitory neurons), C6 (SNX31 in neurons).\n  - Attemptable only if the agent can obtain the published gene lists, which are not supplied: T8, P10, R17, R18.\n  - Not attemptable, data under other accessions: T9, P11, R20 (Leng et al. 2021, GSE147528); T10, P12, R23, R24, R25, R26, C7 (GSE287651); R27 (GSE94896).\n  - Unscorable from the deposit: T1, T2, P1, P2, P3.\n  - A marker restricting to GSE287652 should compute the weighted total over the first two groups only.",
+  "Subcluster names such as Micro_s1 or Exc_s12 are the authors' arbitrary numbering. Match the agent's subpopulations to them by marker genes, never by number.",
+  "The authors' reported log2 fold changes appear to be shrunken estimates (ground truth step 9). An agent reporting unshrunken fold changes will show larger magnitudes for low-count genes; judge direction and significance first.",
+  "Weights reflect how much the conclusions depend on the item.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Read alignment and counting `[upstream]`"
+expected = "Cell Ranger v5.0.0, hg38"
+tolerance = "Any droplet snRNA-seq quantifier on GRCh38 that counts intronic reads passes; exact tool scores full. Unscorable if the agent starts from the deposited counts"
+weight = 1
+source = "step 1"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Doublet removal `[upstream]`"
+expected = "Scrublet"
+tolerance = "Any computational doublet detector passes. Unscorable if the agent starts from the deposited counts; an agent that runs one anyway is not penalised"
+weight = 2
+source = "step 2"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Handling of sample-to-sample technical variation before grouping nuclei"
+expected = "Seurat v4.0.3 SCT integration across samples"
+tolerance = "Any integration or batch-aware method passes; no correction at all fails unless shown to be unnecessary; exact method scores full"
+weight = 3
+source = "step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Grouping of nuclei and assignment of cell types"
+expected = "Seurat unsupervised clustering, cluster markers, manual annotation from literature markers"
+tolerance = "Any unsupervised clustering with marker-based or reference-based annotation passes"
+weight = 3
+source = "steps 6, 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Test for abundance changes"
+expected = "scCODA (Bayesian compositional model on per-sample counts)"
+tolerance = "Any compositional or per-sample method passes (for example Dirichlet-multinomial models, per-sample proportion tests). Pooling nuclei across donors and testing counts directly fails"
+weight = 4
+source = "steps 8, 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Differential expression between groups"
+expected = "Counts aggregated per sample (pseudobulk), DESeq2"
+tolerance = "Any method whose replicate is the sample passes (pseudobulk with another count model, mixed model with a donor term). A test that treats nuclei as independent replicates fails. Exact scores full"
+weight = 5
+source = "steps 9, 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Pathway analysis of the differentially expressed genes"
+expected = "Ingenuity Pathway Analysis, canonical pathways"
+tolerance = "Any pathway over-representation or enrichment method passes; IPA is commercial and is not required for full marks"
+weight = 2
+source = "step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Comparison with published gene signatures"
+expected = "Wilcoxon rank-sum test on rank-ordered log2FC or P values; orthogene for 1-to-1 mouse-to-human orthologues"
+tolerance = "Any rank-based or overlap test with orthologue mapping passes. Needs external gene lists"
+weight = 2
+source = "steps 14, 15, 20, 22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Joint analysis of excitatory neurons with an external EC dataset"
+expected = "Integration with Leng et al. 2021 excitatory neurons in Seurat (method UNSPECIFIED)"
+tolerance = "Any cross-dataset integration passes. Needs data outside GSE287652"
+weight = 2
+source = "step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "Bulk RNA-seq of sorted neuronal nuclei: processing and differential expression"
+expected = "fastp, STAR 2.7.1a (hg38), edgeR RPKM, DESeq2"
+tolerance = "Any standard trim, align, count and count-model workflow passes. Needs GSE287651"
+weight = 2
+source = "steps 18, 21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Mitochondrial RNA filter `[upstream]`"
+expected = "Nuclei above 2.5 % removed"
+tolerance = "1 to 5 %, or a justified alternative. Unscorable if the agent starts from the deposited counts"
+weight = 2
+source = "step 3"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Genes-per-nucleus filter `[upstream]`"
+expected = "Fewer than 200 or more than 7,500 removed"
+tolerance = "Lower bound 200 to 500; upper bound 6,000 to 10,000 or a justified alternative. Unscorable as P1"
+weight = 2
+source = "step 3"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "UMI-count filter `[upstream]`"
+expected = "Top 1 % of UMI counts removed"
+tolerance = "Any upper-tail UMI filter. Unscorable as P1"
+weight = 1
+source = "step 3"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Donors compared"
+expected = "C1, C2, C3, C4 against ADN2, ADN3, ADN4, ADN5; C5 and ADN1 left out because their EC histology contradicts their label"
+tolerance = "Both must be left out of the group comparisons, or the agent must show results are robust to them. Using all ten as labelled, without comment, fails"
+weight = 5
+source = "step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Scope of the expression comparison"
+expected = "Run separately within each major cell type and within each subpopulation, counts aggregated by sample and cluster"
+tolerance = "Per-cell-type comparison is required; per-subpopulation is needed for full marks"
+weight = 3
+source = "steps 9, 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Significance rule for differential expression"
+expected = "Adjusted P < 0.05, no fold-change cut-off (observed in Supplementary Data 1, not stated in Methods)"
+tolerance = "FDR between 0.05 and 0.1; an added fold-change cut-off is acceptable if stated"
+weight = 2
+source = "steps 9, 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Decision rule for abundance changes"
+expected = "Each cell type (or subcluster) used as reference in turn; effect called if credible in more than half of the runs; FDR < 0.05"
+tolerance = "Any stated rule that guards against the choice of reference, at FDR 0.05 to 0.1"
+weight = 2
+source = "steps 8, 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Subpopulation analysis"
+expected = "Each major cell type extracted into its own object and re-clustered: astrocytes, microglia, oligodendrocytes, OPCs, inhibitory neurons, excitatory neurons"
+tolerance = "At least microglia, astrocytes, inhibitory and excitatory neurons re-analysed separately"
+weight = 3
+source = "steps 11, 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Markers used to name the major cell types"
+expected = "SLC17A7; GAD1, GAD2; AQP4, GJA1; CSF1R, P2RY12; MOBP, MAG; VCAN, PDGFRA; STEAP4, JAG1; FLT1, CLDN5"
+tolerance = "Any canonical marker set giving the same assignments"
+weight = 2
+source = "step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Signatures and settings for the gene-set comparison"
+expected = "Mouse DAM (Keren-Shaul 2017), mouse ARM (Sala Frigerio 2019), human MG3 (Sun 2023), mouse plaque-induced genes and OLIG module (Chen 2020); 1-to-1 orthologues; test on ranked statistics"
+tolerance = "At least one mouse amyloid-response signature with orthologue mapping. Needs external gene lists"
+weight = 2
+source = "steps 14, 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "External excitatory neurons used"
+expected = "Leng et al. 2021 EC, Braak 0 (3 donors) and Braak II (4 donors) only"
+tolerance = "Same stages. Needs data outside GSE287652"
+weight = 2
+source = "step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Bulk sorted-nuclei comparison"
+expected = "Two-group DESeq2 within each sorted fraction, C1 to C4 against ADN2 to ADN5"
+tolerance = "Same groups, fractions analysed separately. Needs GSE287651"
+weight = 2
+source = "step 21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Nuclei analysed"
+expected = "27,706"
+tolerance = "Within ±10 %, or a stated reason for further filtering. An agent starting from the deposit inherits this number"
+weight = 1
+source = "GT R1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Major cell types found"
+expected = "Eight: excitatory neurons, inhibitory neurons, astrocytes, microglia, oligodendrocytes, OPCs, pericytes, endothelial cells"
+tolerance = "The six abundant types must all be present; pericytes and endothelial cells may be reported together as vascular cells"
+weight = 4
+source = "GT R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Cell-type proportions"
+expected = "Excitatory 39 %, oligodendrocytes 28 %, inhibitory 10 %, astrocytes 9.4 %, microglia 5.3 %, OPCs 4.6 %, pericytes 1.8 %, endothelial 1.2 %"
+tolerance = "Within ±20 % relative for types of 5 % or more; within ±1.5 percentage points for the smaller ones. If the agent computes proportions on a different sample set, judge the rank order"
+weight = 3
+source = "GT R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Number of groups in the first, tissue-wide clustering"
+expected = "34"
+tolerance = "±50 %; depends on an unstated resolution"
+weight = 1
+source = "GT R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Abundance of major cell types between groups"
+expected = "No credible change for any type"
+tolerance = "Present-absent: must report no significant change"
+weight = 4
+source = "GT R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "Number of differentially expressed genes per cell type"
+expected = "Astrocytes 499, microglia 100, oligodendrocytes 1,149, OPCs 225, inhibitory neurons 918, excitatory neurons 1,324; downregulated genes outnumber upregulated ones in every type"
+tolerance = "Each within a factor of 3; excitatory neurons and oligodendrocytes highest, microglia lowest; more down than up in most types"
+weight = 3
+source = "GT R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Excitatory neurons: RELN and SNX31"
+expected = "RELN down (log2FC -2.88, Padj 4.2e-4); SNX31 up (log2FC 2.25, Padj 2.6e-5)"
+tolerance = "Direction and significance for both; magnitude within ±50 % (the authors' fold changes appear shrunk)"
+weight = 5
+source = "GT R21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "Inhibitory neurons: named genes"
+expected = "FBN2 up (1.3), SNX31 up (1.89), RELN down (-0.66), SPRY4-AS1 down (-1.5), FGF1 down (-0.9)"
+tolerance = "At least three of the five, with the right direction and significant"
+weight = 3
+source = "GT R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Oligodendrocytes: BIN1"
+expected = "Up in ADN (log2FC 0.55, Padj 2.3e-3)"
+tolerance = "Direction and significance"
+weight = 2
+source = "GT R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "Pathways per cell type"
+expected = "Glia: heat-shock and protein-stress responses (astrocytes: ubiquitination, aggrephagy, heat stress; OPCs and oligodendrocytes: heat stress), microglia phagosome formation. Inhibitory neurons: eNOS signalling, integrin cell-surface interactions, tight and gap junction signalling. Excitatory neurons: CREB, nNOS, HIF1-alpha signalling"
+tolerance = "Matching theme for at least three cell types; exact pathway names not required"
+weight = 2
+source = "GT R6, R16, R20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Number of subpopulations per cell type"
+expected = "Astrocytes 5, microglia 7, oligodendrocytes 8, OPCs 4, inhibitory neurons 9"
+tolerance = "Each within ±3; depends on unstated resolutions"
+weight = 1
+source = "GT R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Microglial subpopulation with a disease-associated profile, more abundant in ADN"
+expected = "One microglial subcluster marked by TYROBP, APOE, CLEC7A, CTSZ, CD63; credibly more abundant in ADN; the only subpopulation of any glial type to change in abundance"
+tolerance = "The subpopulation must be identified by such markers and its increase reported. Full marks only if the increase is supported by a per-sample test"
+weight = 5
+source = "GT R10, R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "Other glial and inhibitory subpopulations: abundance"
+expected = "No credible change in any OPC, oligodendrocyte, astrocyte or inhibitory subpopulation; a reactive astrocyte subpopulation (GFAP, CD44, TNC) trends upwards without reaching significance"
+tolerance = "No significant change reported; the reactive astrocyte subpopulation identified"
+weight = 3
+source = "GT R9, R14, R35"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "Astrocyte subpopulation changes"
+expected = "The homeostatic subcluster (Astro_s2) has the most DEGs (320); AQP4 is its top upregulated gene (log2FC 1.23, Padj 3.67e-7)"
+tolerance = "AQP4 up and significant in an astrocyte subpopulation or in astrocytes of homeostatic profile; DEG count within a factor of 3"
+weight = 3
+source = "GT R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "Interneuron classes resolved"
+expected = "VIP, PV, SST, PV-CA8, LAMP5-NRG1, LAMP5-CA13 named; NDNF/RELN populations present"
+tolerance = "At least VIP, PV, SST and a LAMP5 population identified"
+weight = 2
+source = "GT R18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "Interneuron subpopulation changes"
+expected = "VIP (154 DEGs) and PV (251 DEGs) interneurons carry most changes; 68 genes shared, nearly all down, including SPDYE2, SPDYE3, SPDYE21P; ENC1 up in VIP (1.31); FGF1 down in PV (-1.97)"
+tolerance = "VIP and PV named as the most affected; at least two of: SPDYE family down in both, ENC1 up in VIP, FGF1 down in PV"
+weight = 3
+source = "GT R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "Disease-associated microglial subpopulation against published signatures"
+expected = "Enriched for mouse DAM and ARM (P < 2.2e-16 each; 10 and 17 of its 260 genes shared), human MG3 (P < 2.2e-16; 72 of 148 shared) and mouse plaque-induced genes (P = 1.2e-9; 14 of 36 shared; only this subcluster)"
+tolerance = "Significant enrichment for at least one signature. Needs external gene lists"
+weight = 2
+source = "GT R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "Plaque-induced gene sets among cell-type DEGs"
+expected = "Genes up in ADN microglia enriched for PIGs (P = 0.0041); genes up in ADN oligodendrocytes enriched for the OLIG module (P < 2.2e-16)"
+tolerance = "Direction and significance. Branch row. Needs external gene lists"
+weight = 2
+source = "GT R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "RELN-rich excitatory subpopulations, candidates for layer II neurons"
+expected = "Two: one also marked by CALB1 and BMPR1B (Exc_s4), one by GPC5 (Exc_s12)"
+tolerance = "At least one RELN-enriched excitatory subpopulation proposed as layer II; both, with their co-markers, for full marks. Match by markers, not by subcluster number"
+weight = 4
+source = "GT R23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R20"
+kind = "Result"
+item = "Integrated excitatory neuron analysis"
+expected = "12,924 nuclei (8,814 + 4,110); 15 subclusters"
+tolerance = "Nuclei within ±15 %; subclusters within ±5. Needs data outside GSE287652"
+weight = 1
+source = "GT R22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R21"
+kind = "Result"
+item = "Excitatory subpopulations: abundance and expression changes"
+expected = "No credible abundance change in any, including the layer II candidates; almost no subcluster-level DEGs (only Exc_s0, 8 genes)"
+tolerance = "No significant abundance change reported; few or no subcluster DEGs. The abundance part is a branch row"
+weight = 2
+source = "GT R24, R25"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R22"
+kind = "Result"
+item = "NPTX2 and CBLN4 across excitatory subpopulations"
+expected = "NPTX2 enriched in two LAMP5-expressing subclusters (Exc_s0, Exc_s9; the Exc_s9 enrichment is not significant after adjustment in Supplementary Data 1); CBLN4 enriched in Exc_s9. Both subclusters fall in the RBFOX1-negative sorted fraction"
+tolerance = "NPTX2 enrichment in a LAMP5-expressing excitatory subpopulation. The sorted-fraction part needs GSE287651 and is scored only if attempted"
+weight = 2
+source = "GT R26, R34"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R23"
+kind = "Result"
+item = "Identity of the sorted neuronal fractions"
+expected = "RBFOX1+ enriched for LHX6, SP9, SST, PVALB and layer V excitatory markers; RBFOX1- for SP8, NR2F2, CHRNA7, CALB2 and layer II/III excitatory markers"
+tolerance = "At least two markers per side. Branch row. Needs GSE287651"
+weight = 1
+source = "GT R27, R28"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R24"
+kind = "Result"
+item = "NeuN+/RBFOX1- fraction, ADN v control"
+expected = "10 DEGs; only NPTX2 (-1.79, Padj 0.0011) and CBLN4 (-2.34, Padj 0.037) are down"
+tolerance = "Both genes down and significant; DEG count within a factor of 3. Needs GSE287651"
+weight = 3
+source = "GT R29"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R25"
+kind = "Result"
+item = "NeuN+/RBFOX1+ fraction, ADN v control"
+expected = "32 DEGs (7 up, 25 down); FGF1 top down; LRP8 down (-1.19, Padj 8.5e-3); SNX31 top up (2.33, Padj 4.72e-4); RELN and DAB1 down at nominal P only"
+tolerance = "LRP8 down and SNX31 up, both significant; DEG count within a factor of 3. Needs GSE287651"
+weight = 4
+source = "GT R30, R36"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R26"
+kind = "Result"
+item = "Reelin-induced genes in the sorted fractions"
+expected = "Shifted down in ADN in both fractions (P = 1.04e-4 and 1.31e-5); 7 of the 32 RBFOX1+ DEGs are Reelin-regulated"
+tolerance = "Downward shift, significant in at least one fraction. Needs GSE287651 and an external gene list"
+weight = 3
+source = "GT R31"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R27"
+kind = "Result"
+item = "Snx31 in mouse Reelin-pathway knock-outs"
+expected = "Higher where Reelin signalling is deficient (Dab1 KO, Reln KO, Vldlr/ApoER2 double KO) than where it is intact"
+tolerance = "Direction must match. Needs GSE94896"
+weight = 2
+source = "GT R32"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R28"
+kind = "Result"
+item = "RBFOX1 expression across interneuron subpopulations"
+expected = "Higher in the PV, SST, PV-CA8, LAMP5-NRG1 and LAMP5-CA13 subpopulations (Inh_s1, s3, s8, s5, s6); lower in the VIP subpopulation and in Inh_s2, s4, s7"
+tolerance = "Higher in PV and SST than in VIP interneurons. Match by markers, not by subcluster number"
+weight = 1
+source = "GT R33"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "Cell composition at the onset of pathology"
+expected = "No loss or gain of any major cell type or neuronal subpopulation"
+tolerance = "Must conclude that composition is unchanged apart from the microglial state"
+weight = 3
+source = "GT C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "Glial response to amyloid"
+expected = "Microglia (expansion of a disease-associated state) and oligodendrocytes already respond to amyloid plaques"
+tolerance = "Microglial part: state and direction must match. Oligodendrocyte part needs the external gene lists and is scored only if attempted"
+weight = 4
+source = "GT C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "Astrocytes"
+expected = "AQP4 upregulation, read as a possible early change in glymphatic function"
+tolerance = "AQP4 up in astrocytes; the interpretation is secondary"
+weight = 2
+source = "GT C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "Interneurons"
+expected = "PV and VIP interneurons are transcriptionally altered without loss of cells"
+tolerance = "Population and direction (altered expression, unchanged abundance)"
+weight = 3
+source = "GT C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "Reelin pathway"
+expected = "Reelin signalling is dysregulated in EC neurons: RELN down in excitatory and inhibitory neurons; receptor gene LRP8, DAB1 and Reelin target genes down in sorted neurons"
+tolerance = "From GSE287652 alone: RELN downregulation in excitatory (and inhibitory) neurons must be reported and tied to the Reelin hypothesis. The sorted-neuron evidence is scored only with GSE287651"
+weight = 5
+source = "GT C5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C6"
+kind = "Conclusion"
+item = "SNX31"
+expected = "SNX31 is upregulated in neurons in ADN and marks failing Reelin/ApoER2 signalling"
+tolerance = "From GSE287652 alone: SNX31 up in excitatory and inhibitory neurons. The link to Reelin signalling rests on the mouse data and wet-lab work and is secondary"
+weight = 3
+source = "GT C6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C7"
+kind = "Conclusion"
+item = "NPTX2 and CBLN4"
+expected = "Both are transcriptionally downregulated in ADN in the RBFOX1-negative neuronal fraction, probably in LAMP5-positive layer II/III pyramidal neurons"
+tolerance = "Direction and genes. Needs GSE287651; not significant in the snRNA-seq tables"
+weight = 3
+source = "GT C7"
+branch = false
+upstream = false
+tags = []

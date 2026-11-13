@@ -1,0 +1,888 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "hnRNP network and glia in FTLD-TDP pathological subtypes (frontal cortex snRNA-seq)"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: processed object. The agent receives the GEO deposit for GSE288106 as an annotated Seurat object and is told to use only its un-normalised counts and experiment-describing metadata, not the authors' labels, clusters or embeddings. Rows for `[upstream]` steps (T1, T2, P1, P2, P3, P4, R1) are unscorable, not failed, if the agent started downstream of them. Whether the deposited object is already filtered to the authors' 15 libraries and 93 833 nuclei was not verified; if it turns out to hold unfiltered nuclei or all 17 libraries, T2, P2, P3, P4 and R1 become scorable.",
+  "Items marked `[code-only]` were not recoverable from the paper text. There are none: the paper links no code, so every row comes from the text, legends, figures or supplementary tables.",
+  "Rows sourced from branch steps are scored only if the agent attempted that branch and never count against the trunk score. Branch rows: P23 (Supp. Fig. 5), P24, R27, C7 (Supp. Fig. 6).",
+  "Weights reflect how much the conclusions depend on the item.",
+  "Rows an agent holding only GSE288106 can attempt: T3, T4, T5, T6, T7, T8, T9, T12, T13, T14; P5 to P13, P15, P17, P18, P19, P21, P22, P23; R2 to R11, R13 to R17, R19 to R22, R24, R25, R26; C1, C2, C3 (the transcript half), C4, C6.",
+  "Rows that also need the public POSTAR3 resource (or an equivalent CLIP-derived target catalogue), which is not in the deposit: T10, T11, P14, P16, R12, R18, and the target-dysregulation half of C5. Score them only if the agent had network access to such a resource; otherwise unscorable.",
+  "Rows that need per-case immunohistochemistry scores: P20 and R23. The diagnosis trait can be attempted from GSE288106 alone. The TDP-43 pathology trait can be attempted only if the agent could match the deposit's samples to the case table in the background file. The hnRNP E1/E2, G, R and Q inclusion-score traits cannot be attempted by anyone outside the authors' group, because per-case scores are not public; mark those parts unscorable.",
+  "Rows that need other accessions (Synapse syn45351388, GEO GSE219281): P24, R27, C7. Not attemptable from GSE288106.",
+  "T8, T9, P12, P13: IPA is commercial software. An agent without a licence cannot reproduce the exact tool; class-equivalent methods pass as set out in the tolerances, and pathway names will then differ from IPA's, so score R9, R10, R19, R20 and R21 on the biological theme, not on the IPA pathway label.",
+  "T7 and the count-based results (R4, R5, R7, R8, R12): the authors tested single nuclei with no donor-level aggregation, on three to five donors per group, which gives thousands of significant genes. An agent that tests at donor level will report far fewer. In that case score these rows on rank order and direction (which cell types and which subtype carry the most change), not on counts.",
+  "P9: the paper is inconsistent about the correction method (Benjamini–Hochberg in Methods and main legends, Bonferroni in two supplementary legends). Either passes.",
+  "R22: the paper is inconsistent about the module set (eight modules in Fig. 8; five in Supplementary Table 6). The tolerance spans both.",
+  "R7, R8 and C2: the Results text describes which pairs of subtypes are more alike (citing Supplementary Fig. 5) in a way the Venn counts from Supplementary Table 4 do not bear out. The rows follow the counts; the text's pairwise claims are recorded but not required.",
+  "R17 and C3 follow Supplementary Table 4 where it differs from the Discussion's wording: HNRNPL is the only hnRNP gene consistently reduced, not the only one significantly altered in all subtypes.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Read alignment and UMI counting `[upstream]`"
+expected = "Cell Ranger (version UNSPECIFIED)"
+tolerance = "Any droplet-data aligner and counter passes; exact scores full. Unscorable from the processed object"
+weight = 1
+source = "step 1"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Doublet detection `[upstream]`"
+expected = "scDblFinder"
+tolerance = "Any computational doublet caller passes; exact scores full. Unscorable if the object is already filtered"
+weight = 2
+source = "step 3"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Normalisation"
+expected = "SCTransform"
+tolerance = "Any depth normalisation with variance stabilisation or log-normalisation passes; exact scores full"
+weight = 2
+source = "step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Correction of batch differences between libraries"
+expected = "Harmony"
+tolerance = "Any integration or batch-correction method passes; exact scores full; no correction at all fails unless shown unnecessary"
+weight = 3
+source = "step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Grouping nuclei into populations"
+expected = "Graph-based Louvain clustering in Seurat"
+tolerance = "Any graph-based community detection passes (Leiden included); exact scores full"
+weight = 2
+source = "step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Cell-type annotation approach"
+expected = "Manual annotation from canonical markers per cluster, with reference datasets (CZ CELLxGENE, Gittings 2023) used to assign cortical layer to excitatory neurons"
+tolerance = "Marker-based, reference-based or combined annotation passes if it does not reuse the authors' labels; full if both markers and a layer-resolved reference are used"
+weight = 3
+source = "step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Differential expression test"
+expected = "Wilcoxon rank-sum on single nuclei (Seurat `FindMarkers`)"
+tolerance = "Any per-cell-type two-group test passes; cell-level Wilcoxon scores full. A donor-level method (pseudobulk, mixed model) is a justified alternative and passes, but see the note on counts below"
+weight = 4
+source = "step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Pathway analysis of the altered genes"
+expected = "Qiagen IPA Core Analysis, canonical pathways with activation z-score"
+tolerance = "Any pathway over-representation or enrichment method on a curated pathway collection passes; full if direction of pathway activity is also inferred"
+weight = 3
+source = "step 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Upstream regulator inference"
+expected = "IPA Upstream Regulator Analysis, reported for hnRNP and related RNA-binding proteins"
+tolerance = "Any regulator–target enrichment against a curated or experimental target resource passes; full for IPA"
+weight = 2
+source = "step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "Source of RNA-binding-protein targets"
+expected = "POSTAR3 human CLIP database"
+tolerance = "Any CLIP-derived catalogue of RBP targets passes; POSTAR3 scores full"
+weight = 2
+source = "steps 16, 18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T11"
+kind = "Tool"
+item = "Measure of overlap between RBP target sets and altered genes"
+expected = "Jaccard index"
+tolerance = "Any set-overlap statistic (Jaccard, overlap coefficient, hypergeometric enrichment) passes; Jaccard scores full"
+weight = 1
+source = "step 18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T12"
+kind = "Tool"
+item = "Co-expression network analysis"
+expected = "hdWGCNA on metacells"
+tolerance = "Any weighted gene co-expression network method adapted to sparse single-nucleus data (metacell or pseudobulk aggregation first) passes; hdWGCNA scores full; other gene-programme methods (for example factorisation) score half"
+weight = 4
+source = "step 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T13"
+kind = "Tool"
+item = "Functional enrichment of modules"
+expected = "clusterProfiler GO enrichment"
+tolerance = "Any GO over-representation tool passes; exact scores full"
+weight = 1
+source = "step 23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T14"
+kind = "Tool"
+item = "Two-dimensional visualisation of nuclei"
+expected = "UMAP"
+tolerance = "Any non-linear embedding for display passes; exact scores full"
+weight = 1
+source = "step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Reference genome and read counting `[upstream]`"
+expected = "hg38; intronic reads not counted"
+tolerance = "Unscorable from the processed object. If the agent re-aligns, hg38/GRCh38 passes; counting introns is a justified alternative and must be stated"
+weight = 1
+source = "step 1"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Detected-gene bounds per nucleus `[upstream]`"
+expected = "200 to 2500 genes"
+tolerance = "Lower bound 200 to 500 and an upper bound of the same order pass; data-driven bounds with justification pass. Unscorable if the object is already filtered"
+weight = 2
+source = "step 2"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Mitochondrial read fraction `[upstream]`"
+expected = "at most 5 %"
+tolerance = "1 to 10 % passes. Unscorable if the object is already filtered"
+weight = 2
+source = "step 2"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Library-level exclusion `[upstream]`"
+expected = "Two TDP C libraries (cases 30 and 34) excluded; 15 libraries analysed (cases 2, 3, 7; 20, 21, 25; 28, 29, 33, 35; 39, 44, 47, 49, 51)"
+tolerance = "Pass if the agent analyses the same 15 libraries, or, if all 17 are present, flags and removes low-quality TDP C libraries. Unscorable if the object holds only 15"
+weight = 3
+source = "step 4"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Covariate removed at normalisation"
+expected = "Mitochondrial content regressed out"
+tolerance = "Regressing mitochondrial fraction passes; not regressing it is a justified alternative if nuclei with high mitochondrial fraction are handled otherwise"
+weight = 1
+source = "step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Number of principal components"
+expected = "20, chosen from an elbow plot"
+tolerance = "15 to 40 passes; any value with a stated selection rule passes"
+weight = 2
+source = "step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Batch variable for correction"
+expected = "\"Sequencing batches\" (column not named in the paper)"
+tolerance = "Correcting by sequencing batch, by library or by donor passes"
+weight = 2
+source = "step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Comparison design"
+expected = "Each of TDP A, TDP A-C9 and TDP C against controls, separately within each annotated cell type"
+tolerance = "Must be subtype-versus-control within cell type; pooling the three subtypes into one \"FTLD\" group, or testing across all nuclei, fails"
+weight = 5
+source = "step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Significance rule for altered genes"
+expected = "Adjusted P < 0.05 (stated as FDR / Benjamini–Hochberg; two supplementary legends say Bonferroni)"
+tolerance = "Multiple-testing-adjusted P or FDR at 0.05 passes with either correction; 0.01 to 0.1 with justification passes; an unadjusted P fails"
+weight = 3
+source = "step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Minimum group size for testing"
+expected = "At least three nuclei per group"
+tolerance = "Any minimum from 3 upwards passes; a stricter minimum is a justified alternative"
+weight = 1
+source = "step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Gene sets compared between subtypes"
+expected = "All significant genes, both directions together, for L2–3 and for L3–5 excitatory neurons"
+tolerance = "Same sets pass; splitting by direction is acceptable if totals are also given"
+weight = 2
+source = "step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Pathway statistics"
+expected = "Right-tailed Fisher's exact test; activation z-score beyond ±2 taken as activated or inhibited; top 10 pathways reported"
+tolerance = "One-sided over-representation test with a stated significance rule passes; a directional score is needed for full marks"
+weight = 2
+source = "step 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "Input to pathway and regulator analysis"
+expected = "The significant genes of one cell type in one subtype-versus-control comparison, with fold changes; run for L2–3 neurons, L3–5 neurons, astrocytes and mature oligodendrocytes"
+tolerance = "Per-cell-type, per-subtype input passes; must cover at least the two excitatory layer groups and the two glial types for full marks"
+weight = 3
+source = "steps 14, 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P14"
+kind = "Param"
+item = "TDP-43 target overlay"
+expected = "TDP-43 targets from human CLIP data intersected with the significant genes of L2–3 and of L3–5 excitatory neurons, counted separately for up and down, per subtype; target genes also shown as log2 fold change against −log10 adjusted P"
+tolerance = "Same intersection with any documented CLIP-derived TDP-43 target list passes"
+weight = 2
+source = "step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P15"
+kind = "Param"
+item = "hnRNP gene panel"
+expected = "27 genes: FUS, HNRNPA0, A1, A2B1, A3, AB, C, D, DL, F, H1, H2, H3, K, L, LL, M, R, U, UL1, UL2, PCBP1, PCBP2, PTBP1, RBMX, SYNCRIP, TARDBP, examined in every cell type"
+tolerance = "A panel covering the major HNRNP genes plus TARDBP and FUS passes; at least 20 of the 27 for full marks"
+weight = 3
+source = "step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P16"
+kind = "Param"
+item = "RBP-target similarity design"
+expected = "Similarity computed for each of 17 RNA-binding proteins (FUS, HNRNPA1, A2B1, C, D, F, H, H1, K, L, M, U, UL1, PCBP1, PCBP2, PTBP1, TDP-43) against each cell type's significant genes, per subtype"
+tolerance = "Several hnRNPs plus TDP-43, per cell type and subtype, passes"
+weight = 2
+source = "step 18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P17"
+kind = "Param"
+item = "Soft-thresholding power"
+expected = "6, the lowest power with scale-free fit R² above 0.8"
+tolerance = "The same selection rule passes whatever power results on the agent's data; a power chosen without a fit criterion scores half"
+weight = 2
+source = "step 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P18"
+kind = "Param"
+item = "Module to cell-type assignment"
+expected = "Hypergeometric test of module genes against the top 400 positive markers per cell type (log2FC threshold 0.25), network genes as universe, Benjamini–Hochberg, FDR < 0.05 and at least 5 overlapping genes"
+tolerance = "Any statistical test of module–marker overlap with multiple-testing correction passes; assignment by eigengene expression alone scores half"
+weight = 2
+source = "step 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P19"
+kind = "Param"
+item = "Module activity between groups"
+expected = "Module eigengenes of each subtype against controls, Wilcoxon, Benjamini–Hochberg, FDR < 0.05"
+tolerance = "Subtype-versus-control comparison of module scores with correction passes"
+weight = 2
+source = "step 21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P20"
+kind = "Param"
+item = "Module–trait association"
+expected = "Pearson correlation of module eigengenes with diagnosis (control versus FTLD), TDP-43 pathology score and hnRNP E1/E2, G, R, Q inclusion scores; two-tailed t-test; Bonferroni; computed across nuclei"
+tolerance = "Correlation with diagnosis passes; the pathology and inclusion-score traits are scored only if the agent had those values (see notes)"
+weight = 2
+source = "step 22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P21"
+kind = "Param"
+item = "GO enrichment settings"
+expected = "Biological process, molecular function and cellular component; FDR < 0.05; run on the modules associated with disease"
+tolerance = "At least biological process, with adjusted significance, passes"
+weight = 1
+source = "step 23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P22"
+kind = "Param"
+item = "Hub-gene definition"
+expected = "Top 1 % of module genes by kME (correlation with the module eigengene); top 10 % shown in addition"
+tolerance = "Ranking by intramodular connectivity or kME with a stated top fraction or count passes"
+weight = 2
+source = "step 24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P23"
+kind = "Param"
+item = "Top-gene heatmaps `[branch-only]`"
+expected = "75 most significant genes in L2–3 and L3–5 excitatory neurons, Bonferroni-adjusted"
+tolerance = "Branch: scored only if attempted"
+weight = 1
+source = "step 13"
+branch = true
+upstream = false
+tags = ["branch-only"]
+
+[[rows]]
+id = "P24"
+kind = "Param"
+item = "External confirmation `[branch-only]`"
+expected = "hnRNP genes tested in *C9orf72* cases against controls per cell type in syn45351388 and GSE219281, Wilcoxon, Bonferroni"
+tolerance = "Branch: scored only if attempted; needs data outside GSE288106"
+weight = 1
+source = "step 25"
+branch = true
+upstream = false
+tags = ["branch-only"]
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Libraries and nuclei analysed `[upstream]`"
+expected = "15 libraries; 93 833 nuclei (controls 17 458; TDP A 17 237; TDP A-C9 17 608; TDP C 41 530)"
+tolerance = "±20 % on the total if the agent filtered for itself; unscorable if the object arrives already filtered"
+weight = 2
+source = "R1"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Number of transcriptional populations"
+expected = "34 clusters covering excitatory (7) and inhibitory (5) neuronal, oligodendrocyte (6), astrocyte (4), microglial (2), OPC (2) and vascular populations"
+tolerance = "27 to 41 clusters, with every named class present"
+weight = 2
+source = "R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Cell types identified"
+expected = "19 labels: astrocytes, mature oligodendrocytes, OPCs, microglia; excitatory L2–3, L3–5, L5–6 near-projecting, L6, L6/L6B; inhibitory PVALB, SST, VIP, LAMP5, RELN; endothelial, pericytes, smooth muscle, fibroblasts, other vascular. Mature oligodendrocytes are the largest population (24 911), then astrocytes (12 686), microglia (8802), L2–3 excitatory neurons (8184)"
+tolerance = "All major classes present; excitatory neurons split into at least superficial and deep layer groups; at least four of the five interneuron subclasses; per-type nuclei counts within ±30 % for the four largest types"
+weight = 4
+source = "R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Size of the altered-gene lists"
+expected = "5243 (TDP A), 4444 (TDP A-C9), 8394 (TDP C) gene-by-cell-type entries; TDP C largest"
+tolerance = "Rank order TDP C largest must match; counts within ±30 % only if a cell-level test was used (see notes)"
+weight = 2
+source = "R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Cell types with the most altered genes"
+expected = "Mature oligodendrocytes (1268 / 965 / 3125), astrocytes (712 / 1920 / 890), L2–3 excitatory neurons (767 / 477 / 1363), OPCs, L3–5 excitatory neurons"
+tolerance = "Mature oligodendrocytes, astrocytes and L2–3 excitatory neurons among the top four cell types in at least two of three comparisons"
+weight = 5
+source = "R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "Direction of glial changes"
+expected = "Mature oligodendrocytes predominantly up in all subtypes (over 80 % of significant genes); astrocytes predominantly up in TDP A and TDP C, predominantly down in TDP A-C9 (1791 of 1920)"
+tolerance = "Direction of the majority must match for oligodendrocytes in all three and for astrocytes in at least two"
+weight = 3
+source = "R6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Sharing of altered genes between subtypes, L2–3 excitatory neurons"
+expected = "155 shared by all three (8.4 % of 1853); TDP C has the most unique genes (817, 44 %). Pairwise-only overlaps: TDP A with TDP C 263, TDP A-C9 with TDP C 128, TDP A with TDP A-C9 53 (the text calls the two type A groups the more alike; the counts do not show it)"
+tolerance = "TDP C has the largest unique set; a three-way shared core exists and is a minority (under 20 %)"
+weight = 3
+source = "R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "Sharing of altered genes between subtypes, L3–5 excitatory neurons"
+expected = "12 shared by all three (1.0 % of 1197); TDP A has the most unique genes (551, 46 %). Pairwise-only overlaps: TDP A with TDP C 113, TDP A-C9 with TDP C 53, TDP A with TDP A-C9 22 (the text says TDP A-C9 and TDP C overlap more; the counts put TDP A with TDP C first)"
+tolerance = "Shared core smaller than in L2–3; TDP A has the largest unique set"
+weight = 2
+source = "R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Pathways in L2–3 excitatory neurons"
+expected = "Translation-related pathways (EIF2AK4/GCN2 response, translation initiation, elongation, termination, nonsense-mediated decay, SRP-dependent targeting, rRNA processing) predicted inhibited in all three subtypes, driven by ribosomal protein genes"
+tolerance = "Reduced translation or ribosomal-protein pathways reported in L2–3 neurons in at least two subtypes"
+weight = 4
+source = "R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "Pathways in L3–5 excitatory neurons"
+expected = "Synaptic signalling pathways predicted activated in TDP A and TDP C; mitochondrial and oxidative phosphorylation pathways predicted inhibited in TDP A-C9. (GABAergic receptor signalling in TDP A has a negative z-score, −1.15, although the text lists it as up)"
+tolerance = "Two of the three patterns (synaptic up in TDP A, synaptic up in TDP C, mitochondrial down in TDP A-C9)"
+weight = 3
+source = "R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Predicted RNA-binding-protein regulators in excitatory neurons"
+expected = "L2–3: significant only in TDP C (HNRNPU, HNRNPA2B1, FUS). L3–5: regulators significant in all three subtypes (HNRNPA2B1, HNRNPU, TARDBP, FUS, HNRNPR)"
+tolerance = "Any hnRNP or FUS/TARDBP regulator reported for TDP C L2–3 neurons and more regulators in L3–5 than in L2–3"
+weight = 2
+source = "R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "TDP-43 targets among altered genes"
+expected = "L2–3: most in TDP C (about 600), then TDP A (about 315), fewest in TDP A-C9 (about 180). L3–5: most in TDP A (about 345, nearly all up), then TDP C, fewest in TDP A-C9"
+tolerance = "Rank order across subtypes matches in each layer group"
+weight = 2
+source = "R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "*TARDBP* transcript"
+expected = "Not significantly changed in any cell type in any subtype"
+tolerance = "Present-absent: must report no significant change"
+weight = 4
+source = "R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "hnRNP genes in TDP A"
+expected = "Up in mature oligodendrocytes (HNRNPA2B1, A3, C, H1, U, RBMX) and astrocytes (HNRNPC, H1, RBMX); HNRNPL down in astrocytes; HNRNPDL down in L2–3 neurons"
+tolerance = "hnRNP changes concentrated in oligodendrocytes and astrocytes, with at least three of the named genes in the stated direction"
+weight = 3
+source = "R14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "hnRNP genes in TDP A-C9"
+expected = "Up in mature oligodendrocytes (HNRNPA2B1, C, D, H1, H3, PCBP1, RBMX); HNRNPL down in astrocytes (log2FC −1.32) and mature oligodendrocytes (−0.83)"
+tolerance = "hnRNP changes concentrated in oligodendrocytes and astrocytes; HNRNPL down in at least one glial type"
+weight = 3
+source = "R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "hnRNP genes in TDP C"
+expected = "Most of the panel up in mature oligodendrocytes (17 genes); HNRNPA2B1, C, DL, PCBP2, RBMX up in astrocytes; HNRNPA2B1 and HNRNPU up in OPCs; HNRNPL down in L2–3 neurons, mature oligodendrocytes and OPCs"
+tolerance = "Broad up-regulation of hnRNP genes in mature oligodendrocytes (at least eight genes) and HNRNPL down in at least one cell type"
+weight = 3
+source = "R16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "*HNRNPL* across subtypes"
+expected = "Reduced in at least one cell type in every subtype; the only hnRNP gene consistently reduced"
+tolerance = "HNRNPL reported as reduced in at least two of three subtypes"
+weight = 3
+source = "R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "Overlap of RBP target sets with altered genes"
+expected = "Highest in mature oligodendrocytes, strongest in TDP C; also raised in astrocytes, OPCs and L2–3 and L3–5 excitatory neurons; negligible in vascular cells and interneurons"
+tolerance = "Glial cell types (mature oligodendrocytes or astrocytes) show the highest overlap and TDP C the strongest"
+weight = 2
+source = "R18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "Pathways in astrocytes"
+expected = "TDP A: RHO GTPase cycle, netrin, synaptogenesis, ephrin signalling activated. TDP A-C9: RHO GTPase cycle, pre-mRNA processing, transcription and mitochondrial RNA pathways inhibited. TDP C: receptor-mediated neuromodulatory signalling (oestrogen receptor, opioid, serotonin)"
+tolerance = "Subtype-specific profiles reported, with TDP A-C9 astrocytes showing predominantly reduced pathway activity"
+weight = 2
+source = "R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R20"
+kind = "Result"
+item = "Pathways in mature oligodendrocytes"
+expected = "RHO GTPase cycle top and activated in all three; TDP A-C9 adds inhibited mitochondrial RNA pathways; TDP C adds protein ubiquitination, antigen processing and presentation, vesicle trafficking and protein sorting"
+tolerance = "Cytoskeletal/RHO GTPase signalling in at least two subtypes, and protein degradation or antigen presentation in TDP C"
+weight = 2
+source = "R20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R21"
+kind = "Result"
+item = "Predicted RNA-binding-protein regulators in glia"
+expected = "HNRNPA2B1 significant in astrocytes and mature oligodendrocytes in all three subtypes; broadest regulator set in TDP C (TARDBP, FUS, HNRNPU, HNRNPR, HNRNPK, HNRNPA1, PTBP1 in astrocytes)"
+tolerance = "HNRNPA2B1 reported in glia in at least two subtypes, or the broadest RBP involvement reported in TDP C"
+weight = 2
+source = "R21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R22"
+kind = "Result"
+item = "Co-expression modules and their cell types"
+expected = "Eight modules; one specific to mature oligodendrocytes (blue), one specific to astrocytes (green), one shared by astrocytes and oligodendrocytes and significant in astrocytes (brown); others for OPCs, microglia and neurons"
+tolerance = "5 to 12 modules; an oligodendrocyte module and at least one astrocyte module present"
+weight = 3
+source = "R22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R23"
+kind = "Result"
+item = "Module–trait correlations"
+expected = "Brown (r 0.12) and blue (r 0.10) most positively correlated with diagnosis; green 0.03; all correlations weak (|r| ≤ 0.12). Brown and green positively correlated with TDP-43 pathology score (0.07, 0.05); brown and blue with hnRNP E1/E2 and G inclusion scores"
+tolerance = "Diagnosis row: the oligodendrocyte and an astrocyte module positively associated with FTLD. Pathology rows scored only if the agent had the trait values"
+weight = 2
+source = "R23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R24"
+kind = "Result"
+item = "Module activity versus control"
+expected = "Shared astro–oligodendrocyte (brown) module higher in all three subtypes; oligodendrocyte (blue) module higher in TDP A-C9 and TDP C, lower in TDP A; astrocyte (green) module slightly lower in TDP A and TDP C (its rise in TDP A-C9 is drawn as non-significant). Not discussed in the text: yellow higher in all three; black highest in TDP A-C9; red lower in TDP A and TDP C (TDP C non-significant)"
+tolerance = "Direction must match for the brown-like module in at least two subtypes and for the oligodendrocyte module in TDP A-C9 and TDP C"
+weight = 3
+source = "R24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R25"
+kind = "Result"
+item = "Functions of the glial modules"
+expected = "Oligodendrocyte module: myelination and axon ensheathment. Shared/astrocyte brown module: RNA splicing, transcriptional regulation, chromatin organisation. Astrocyte green module: small-molecule metabolism, receptor activity, response to lipids"
+tolerance = "Myelination for the oligodendrocyte module and RNA splicing or RNA processing for a glial module"
+weight = 3
+source = "R25"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R26"
+kind = "Result"
+item = "Hub genes"
+expected = "Blue: ST18, CTNNA3, RNF220, PIP4K2A, SLC44A1, with QKI in the top 10 %. Brown: CDH20, ZBTB20, FBXL7, NPAS3, DOCK1, KANK1, MEGF10, SLC39A11, ZSWIM6, with NEAT1, MSI2, DDX17, ZCCHC24, CSRP1 in the top 10 %. Green: GABRB1, NTM, ITPKB"
+tolerance = "At least two of the named blue hubs in the agent's oligodendrocyte module top hubs, and at least two of the named brown or green hubs in an astrocyte module"
+weight = 2
+source = "R26"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R27"
+kind = "Result"
+item = "External *C9orf72* datasets `[branch-only]`"
+expected = "Oligodendrocytes show widespread HNRNP up-regulation; HNRNPL and HNRNPDL down across astrocytes, OPCs, SST interneurons and excitatory neurons"
+tolerance = "Branch: scored only if attempted; needs data outside GSE288106"
+weight = 1
+source = "R27"
+branch = true
+upstream = false
+tags = ["branch-only"]
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "Where the transcriptomic change lies"
+expected = "The most prominent changes are in oligodendrocytes and astrocytes and involve multiple hnRNP genes, in all three subtypes"
+tolerance = "Glial (oligodendrocyte and astrocyte) predominance and hnRNP involvement must both be stated"
+weight = 5
+source = "C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "Subtype distinctness"
+expected = "The subtypes have distinct transcriptomic profiles; in L2–3 neurons TDP C is the most distinct and the two type A groups are more alike; in L3–5 neurons TDP A is the most distinct"
+tolerance = "Must conclude that subtypes differ; full marks if the layer-specific pattern is also given (TDP C most distinct in L2–3, TDP A in L3–5). Do not require the \"type A groups more alike\" claim: the overlap counts in R7 do not support it"
+weight = 4
+source = "C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "Transcript versus protein"
+expected = "*TARDBP* expression is unchanged despite TDP-43 pathology, and hnRNP transcript changes (notably reduced *HNRNPL*) do not simply mirror protein-level pathology"
+tolerance = "Must state that TARDBP is unchanged at transcript level; the comparison with protein findings is not required of an agent holding only the sequencing data"
+weight = 4
+source = "C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "Layer-specific neuronal dysfunction"
+expected = "L2–3 excitatory neurons show reduced translation and stress-response pathway activity in all subtypes; L3–5 neurons show more variable, subtype-specific changes"
+tolerance = "Reduced translation in superficial neurons, and a contrast with deeper-layer neurons"
+weight = 3
+source = "C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "RNA-binding-protein target dysregulation"
+expected = "TDP-43 and hnRNP RNA targets are widely dysregulated, predicted RBP regulator involvement is broadest in TDP C, and HNRNPA2B1 is a predicted regulator in glia in all subtypes"
+tolerance = "Direction must match on at least one of: TDP C broadest; HNRNPA2B1 in glia"
+weight = 3
+source = "C5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C6"
+kind = "Conclusion"
+item = "Glial co-expression programmes"
+expected = "Glial modules (oligodendrocyte and astrocyte) are associated with diagnosis; an astrocyte-enriched module carries RNA-splicing functions and the oligodendrocyte module ties RNA-binding proteins (QKI) to myelination"
+tolerance = "Glial modules associated with disease, with RNA processing or splicing named as a function"
+weight = 4
+source = "C6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C7"
+kind = "Conclusion"
+item = "Replication `[branch-only]`"
+expected = "Glial hnRNP changes in *C9orf72* cases, in particular reduced *HNRNPL*, recur in two independent datasets"
+tolerance = "Branch: scored only if attempted; needs data outside GSE288106"
+weight = 1
+source = "C7"
+branch = true
+upstream = false
+tags = ["branch-only"]
