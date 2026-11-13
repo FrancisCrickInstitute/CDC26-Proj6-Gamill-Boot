@@ -11,3 +11,5 @@ results/design/*
 !results/design/metadata_discrepancy_summary.csv
 !results/design/pool_arm_cell_overlap.csv
 !results/design/cells_and_donors_per_study.csv
+# Large table; kept in the NEMO run directory only.
+results/deliverables/technical_effects_GSE263468.csv

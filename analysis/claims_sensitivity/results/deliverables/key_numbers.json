@@ -1,0 +1,86 @@
+{
+  "paper_panels": {
+    "chia2025": {
+      "claims": 6,
+      "classes": {
+        "depends_on_single_unit": 3,
+        "direction_unstable": 1,
+        "robust_within_study": 1,
+        "sensitive_to_model_or_covariate": 1
+      },
+      "replicate_level": {
+        "baseline_is_already_donor_level": 6
+      }
+    },
+    "grubman2019": {
+      "claims": 12,
+      "classes": {
+        "robust_within_study": 6,
+        "depends_on_single_unit": 4,
+        "untestable": 2
+      },
+      "replicate_level": {
+        "untestable_at_replicate_level": 6,
+        "same_direction_not_significant": 4,
+        "untestable": 2
+      }
+    },
+    "nguyen2020": {
+      "claims": 11,
+      "classes": {
+        "depends_on_single_unit": 5,
+        "significance_only_change": 4,
+        "robust_within_study": 2
+      },
+      "replicate_level": {
+        "same_direction_not_significant": 10,
+        "opposite_direction": 1
+      }
+    }
+  },
+  "conditions_run": 67,
+  "claim_condition_rows": 644,
+  "pseudobulk_models": {
+    "adjust_metadata": {
+      "complete": 176,
+      "untestable": 10
+    },
+    "adjust_quality": {
+      "complete": 326,
+      "untestable": 69
+    },
+    "arm_pool": {
+      "complete": 366,
+      "untestable": 97
+    },
+    "complete_case": {
+      "complete": 151,
+      "untestable": 9
+    },
+    "diagnosis_definition": {
+      "complete": 11,
+      "untestable": 3
+    },
+    "label_source": {
+      "complete": 8,
+      "untestable": 1
+    },
+    "leave_one_out": {
+      "complete": 232,
+      "untestable": 6
+    },
+    "technical_within_study": {
+      "complete": 54,
+      "untestable": 6
+    }
+  },
+  "studies_with_pb_results": [
+    "GSE138852",
+    "GSE243292",
+    "GSE263468",
+    "GSE284141",
+    "GSE287652",
+    "GSE303823",
+    "GSE327289"
+  ]
+}

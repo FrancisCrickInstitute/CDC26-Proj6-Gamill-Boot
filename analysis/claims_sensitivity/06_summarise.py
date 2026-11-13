@@ -82,6 +82,8 @@ def classify(rows):
         best_unit = unit[unit.state.eq('complete') & unit.logFC.notna()]
         if b.verdict == 'untestable':
             support = 'untestable'
+        elif b.get('replicate_unit') == 'donor':
+            support = 'baseline_is_already_donor_level'
         elif best_unit.empty:
             support = 'untestable_at_replicate_level'
         else:
@@ -183,6 +185,8 @@ def pseudobulk(res, claims):
                      'other_cell_types': '; '.join(f'{l}={v:.2f}' for l, v in zip(other.label, other.logFC))})
     specificity = pd.DataFrame(rows)
     technical = pb[pb.family.eq('technical_within_study')].copy()
+    flip = technical.coef.eq('sort_fraction__All_nuclei__vs__NeuN_sorted')
+    technical['logFC_sorted_vs_all_or_as_named'] = np.where(flip, -technical.logFC, technical.logFC)
     technical['claim_gene_in_this_cell_type'] = [bool(((c.gene == g) & (c.label == l)).any()) for g, l in zip(technical.gene, technical.label)]
     dx = disease[disease.family.isin(['diagnosis_definition']) | (disease.study.eq('GSE287652') & disease.family.eq('arm_pool') & disease.tag.eq('fable_nobig'))]
     dx = mapped[mapped.study.eq('GSE287652')][['claim_id', 'gene', 'label', 'direction']].merge(dx, on=['gene', 'label'])

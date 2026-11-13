@@ -125,7 +125,7 @@ def fig_arm_pool(res, out):
     a = a[a.runs_testable.ge(2)].reset_index(drop=True)
     if a.empty:
         return
-    fig, ax = plt.subplots(figsize=(8.4, 0.3 * len(a) + 1.8))
+    fig, ax = plt.subplots(figsize=(9.2, 0.3 * len(a) + 1.8), layout='constrained')
     runs = [('fable', BLUE, 'o', 'Best practices'), ('custom', ORANGE, '^', 'Custom'), ('clawbio', AQUA, 's', 'ClawBio')]
     for y, row in a.iterrows():
         ax.axhline(y, color=GRID, linewidth=0.6)
@@ -134,15 +134,17 @@ def fig_arm_pool(res, out):
                 value = row.get(f'{arm}_{pool}')
                 if pd.notna(value):
                     ax.scatter(value, y + (k - 1) * 0.2, s=34, marker=marker, facecolor=colour if filled else SURFACE, edgecolor=colour, linewidth=1.4, zorder=3)
-    ax.set_yticks(range(len(a)), [f'{r.gene} · {r.label} · {r.case_dx} vs {r.control_dx}  ({r.study})' for r in a.itertuples()], fontsize=8)
+    short = {'Preclinical AD neuropathology': 'preclinical', 'Control': 'control'}
+    ax.set_yticks(range(len(a)), [f'{r.gene} · {r.label} · {short.get(r.case_dx, r.case_dx)} vs {short.get(r.control_dx, r.control_dx)}  ({r.paper[:-4].capitalize()})'
+                                  for r in a.itertuples()], fontsize=8)
     ax.set_ylim(len(a) - 0.5, -0.5)
     style(ax)
     ax.set_xlabel('log2 fold change (donor-level limma-voom, same donors in every run)')
     handles = [Line2D([], [], marker=m, color=c, linestyle='', markersize=6, label=l) for _, c, m, l in runs]
     handles += [Line2D([], [], marker='o', color=MUTED, linestyle='', markersize=6, label='pool without GSE263468 (filled)'),
                 Line2D([], [], marker='o', markerfacecolor=SURFACE, markeredgecolor=MUTED, linestyle='', markersize=6, label='full pool (open)')]
-    ax.legend(handles=handles, loc='upper center', bbox_to_anchor=(0.5, -0.5 / max(len(a) * 0.3, 1) - 0.02), ncol=5, frameon=False, fontsize=8)
-    ax.set_title('The same claim in six pipeline runs: three skill sets, with and without the large dataset')
+    fig.legend(handles=handles, loc='outside lower center', ncol=5, frameon=False, fontsize=8)
+    fig.suptitle('The same claim in six pipeline runs: three skill sets, with and without the large dataset', x=0.01, ha='left', fontsize=11, fontweight='bold')
     save(fig, out, 'fig3_arm_pool')
 
 
@@ -157,7 +159,7 @@ def fig_cross(res, out):
     if c.empty:
         return
     c = c.reset_index(drop=True)
-    fig, ax = plt.subplots(figsize=(8.4, 0.24 * len(c) + 1.8))
+    fig, ax = plt.subplots(figsize=(9.2, 0.24 * len(c) + 1.8), layout='constrained')
     last, labels = None, []
     for y, r in c.iterrows():
         if r.claim_id != last:
@@ -171,10 +173,10 @@ def fig_cross(res, out):
     ax.set_ylim(len(c) - 0.5, -0.5)
     style(ax)
     ax.set_xlabel('log2 fold change, case vs control, with 95% interval (donor-level)')
-    ax.legend(handles=[Line2D([], [], marker='o', color=BLUE, linestyle='', markersize=6, label='study that made the claim'),
-                       Line2D([], [], marker='o', markerfacecolor=SURFACE, markeredgecolor=BLUE, linestyle='', markersize=6, label='another study, same cell type and contrast')],
-              loc='upper center', bbox_to_anchor=(0.5, -1.4 / max(len(c) * 0.24, 1)), ncol=2, frameon=False, fontsize=8)
-    ax.set_title('Claimed genes estimated in every study with the same contrast (arrow = claimed direction)')
+    fig.legend(handles=[Line2D([], [], marker='o', color=BLUE, linestyle='', markersize=6, label='study that made the claim'),
+                        Line2D([], [], marker='o', markerfacecolor=SURFACE, markeredgecolor=BLUE, linestyle='', markersize=6, label='another study, same cell type and contrast')],
+               loc='outside lower center', ncol=2, frameon=False, fontsize=8)
+    fig.suptitle('Claimed genes estimated in every study with the same contrast (arrow = claimed direction)', x=0.01, ha='left', fontsize=11, fontweight='bold')
     save(fig, out, 'fig4_cross_study')
 
 
@@ -187,27 +189,29 @@ def fig_technical(res, out):
     if t.empty:
         return
     t['factor'] = t.coef.str.split('__').str[0]
+    flip = t.coef.eq('sort_fraction__All_nuclei__vs__NeuN_sorted')  # report sorting always as NeuN-sorted vs all nuclei
+    t.loc[flip, 'logFC'] = -t.loc[flip, 'logFC']
     t['row'] = t.gene + ' · ' + t.label
     rows = list(t.row.drop_duplicates())
-    summary = pd.read_csv(res / 'deliverables' / 'claim_robustness_summary.csv')
-    fig, ax = plt.subplots(figsize=(8.4, 0.3 * len(rows) + 1.9))
+    own = pd.read_csv(res / 'deliverables' / 'arm_pool_comparison.csv')
+    fig, ax = plt.subplots(figsize=(9.2, 0.3 * len(rows) + 1.9), layout='constrained')
     series = [('sort_fraction', BLUE, 'o', 'sorting (NeuN+ vs all nuclei)'), ('technology', ORANGE, '^', 'chemistry (10x vs Drop-seq)'), ('brain_region', AQUA, 's', 'region (vs most-sampled region)')]
     for y, name in enumerate(rows):
         ax.axhline(y, color=GRID, linewidth=0.6)
         for k, (factor, colour, marker, _) in enumerate(series):
             pts = t[t.row.eq(name) & t.factor.eq(factor)]
             ax.scatter(pts.logFC, np.full(len(pts), y + (k - 1) * 0.2), s=30, marker=marker, color=colour, edgecolor=SURFACE, linewidth=0.8, zorder=3)
-        gene = name.split(' · ')[0]
-        claimed = summary[summary.gene.eq(gene) & summary.baseline_logFC.notna()]
-        ax.scatter(claimed.baseline_logFC, [y] * len(claimed), s=60, marker='D', color=INK, edgecolor=SURFACE, linewidth=1, zorder=4)
+        gene, label = name.split(' · ')
+        claimed = own[own.gene.eq(gene) & own.label.eq(label) & own.fable_nobig.notna()]
+        ax.scatter(claimed.fable_nobig, [y] * len(claimed), s=60, marker='D', color=INK, edgecolor=SURFACE, linewidth=1, zorder=4)
     ax.set_yticks(range(len(rows)), rows, fontsize=8)
     ax.set_ylim(len(rows) - 0.5, -0.5)
     style(ax)
     ax.set_xlabel('log2 fold change')
     handles = [Line2D([], [], marker=m, color=c, linestyle='', markersize=6, label=l) for _, c, m, l in series]
-    handles.append(Line2D([], [], marker='D', color=INK, linestyle='', markersize=7, label='claimed disease effect in its own study (paper method)'))
-    ax.legend(handles=handles, loc='upper center', bbox_to_anchor=(0.5, -1.2 / max(len(rows) * 0.3, 1)), ncol=2, frameon=False, fontsize=8)
-    ax.set_title('How far technical factors alone move the claimed genes (GSE263468, same donors, libraries as units)')
+    handles.append(Line2D([], [], marker='D', color=INK, linestyle='', markersize=7, label='disease effect in the study that made the claim (donor-level)'))
+    fig.legend(handles=handles, loc='outside lower center', ncol=2, frameon=False, fontsize=8)
+    fig.suptitle('How far technical factors alone move the claimed genes (GSE263468, same donors, libraries as units)', x=0.01, ha='left', fontsize=11, fontweight='bold')
     save(fig, out, 'fig5_technical_effects')
 
 

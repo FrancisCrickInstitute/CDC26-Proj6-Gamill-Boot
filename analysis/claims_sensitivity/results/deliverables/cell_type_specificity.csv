@@ -1,0 +1,39 @@
+paper,study,claim_id,gene,claimed_label,direction,logFC_claimed_cell_type,other_cell_types_tested,median_logFC_other_cell_types,other_cell_types_same_direction,other_cell_types_at_least_half_the_effect,other_cell_types
+chia2025,GSE303823,chia2025_C01,MSR1,Microglia/PVM,up,0.73831837273818,3,-0.507442621063565,1,0,Oligodendrocyte=-0.69; Inhibitory neuron=-0.51; Excitatory neuron=0.34
+chia2025,GSE303823,chia2025_C02,HSPA1A,Oligodendrocyte,up,1.22401448453788,4,1.364973222919995,4,4,Microglia/PVM=1.25; Astrocyte=1.71; Inhibitory neuron=1.48; Excitatory neuron=1.10
+chia2025,GSE303823,chia2025_C03,MSR1,Microglia/PVM,up,0.893126093571837,1,-1.41343685701092,0,0,Inhibitory neuron=-1.41
+chia2025,GSE303823,chia2025_C04,HSPA1A,Oligodendrocyte,up,2.21401117638731,4,1.7430739674171192,4,2,Microglia/PVM=3.50; Astrocyte=2.77; Inhibitory neuron=0.03; Excitatory neuron=0.72
+chia2025,GSE303823,chia2025_C05,MSR1,Microglia/PVM,up,1.63552106900129,1,-1.12650833796856,0,0,Inhibitory neuron=-1.13
+chia2025,GSE303823,chia2025_C06,HSPA1A,Oligodendrocyte,up,1.74422564308983,4,1.8179007901364634,4,2,Microglia/PVM=3.76; Astrocyte=2.95; Inhibitory neuron=0.60; Excitatory neuron=0.69
+farrell2025,GSE284141,farrell2025_C01,APOE,Endothelial,up,1.46239920860997,6,-0.023971356967711452,2,2,Microglia/PVM=-0.21; Oligodendrocyte=1.05; Mural cell=1.64; Astrocyte=-0.10; Inhibitory neuron=-0.04; Excitatory neuron=-0.00
+farrell2025,GSE284141,farrell2025_C02,APOE,Mural cell,up,1.63698430091488,6,-0.023971356967711452,2,2,Microglia/PVM=-0.21; Oligodendrocyte=1.05; Endothelial=1.46; Astrocyte=-0.10; Inhibitory neuron=-0.04; Excitatory neuron=-0.00
+farrell2025,GSE284141,farrell2025_C03,APOE,Astrocyte,up,-0.104345219073879,6,0.5241356400351275,3,1,Microglia/PVM=-0.21; Oligodendrocyte=1.05; Endothelial=1.46; Mural cell=1.64; Inhibitory neuron=-0.04; Excitatory neuron=-0.00
+farrell2025,GSE284141,farrell2025_C04,APOE,Microglia/PVM,down,-0.214718039069015,6,0.5241356400351275,3,0,Oligodendrocyte=1.05; Endothelial=1.46; Mural cell=1.64; Astrocyte=-0.10; Inhibitory neuron=-0.04; Excitatory neuron=-0.00
+farrell2025,GSE284141,farrell2025_C05,APOE,Astrocyte,up,-0.058884453898642,6,0.1732322574260855,3,3,Microglia/PVM=1.04; Oligodendrocyte=-0.16; Endothelial=-0.15; Mural cell=-0.15; Inhibitory neuron=0.78; Excitatory neuron=0.50
+estrella2026,GSE327289,estrella2026_C01,HSPA1A,Endothelial,up,1.37851536575645,3,1.26391734592669,3,2,Microglia/PVM=0.04; Mural cell=1.70; Astrocyte=1.26
+estrella2026,GSE327289,estrella2026_C02,HSPA1B,Endothelial,up,1.15607108324872,3,0.679017070384496,3,2,Microglia/PVM=0.27; Mural cell=1.44; Astrocyte=0.68
+estrella2026,GSE327289,estrella2026_C03,HSPH1,Endothelial,up,1.41330214429742,3,1.39769401244477,3,3,Microglia/PVM=1.40; Mural cell=1.41; Astrocyte=1.17
+estrella2026,GSE327289,estrella2026_C04,HSP90AA1,Endothelial,up,1.11252996578692,3,0.923552592791422,3,3,Microglia/PVM=0.91; Mural cell=1.28; Astrocyte=0.92
+estrella2026,GSE327289,estrella2026_C05,RPS11,Endothelial,up,0.845327493842461,3,0.81336420830003,3,2,Microglia/PVM=1.33; Mural cell=0.81; Astrocyte=0.37
+estrella2026,GSE327289,estrella2026_C06,RPS13,Endothelial,up,0.801964202198727,3,1.06007872857381,3,3,Microglia/PVM=1.25; Mural cell=0.79; Astrocyte=1.06
+estrella2026,GSE327289,estrella2026_C07,RPS27,Endothelial,up,1.17554827796873,3,1.1802717470713,3,2,Microglia/PVM=1.50; Mural cell=1.18; Astrocyte=0.57
+estrella2026,GSE327289,estrella2026_C08,RPS27A,Endothelial,up,0.754828184911524,3,0.862981360091195,3,3,Microglia/PVM=1.14; Mural cell=0.81; Astrocyte=0.86
+estrella2026,GSE327289,estrella2026_C09,RPL3,Endothelial,up,0.346087080020394,3,0.566031620151402,3,3,Microglia/PVM=0.57; Mural cell=0.64; Astrocyte=0.44
+estrella2026,GSE327289,estrella2026_C10,RPL9,Endothelial,up,0.853936541745118,3,0.724773631634633,3,2,Microglia/PVM=1.23; Mural cell=0.72; Astrocyte=0.28
+estrella2026,GSE327289,estrella2026_C11,RPL23A,Endothelial,up,0.705092582879515,3,0.917974207152227,3,3,Microglia/PVM=1.13; Mural cell=0.92; Astrocyte=0.56
+estrella2026,GSE327289,estrella2026_C12,RPL41,Endothelial,up,0.981718797894869,3,1.17034511916991,3,3,Microglia/PVM=1.18; Mural cell=1.17; Astrocyte=1.00
+estrella2026,GSE327289,estrella2026_C13,HLA-B,Endothelial,up,0.542346593774682,3,0.65388763980875,3,3,Microglia/PVM=0.40; Mural cell=0.71; Astrocyte=0.65
+estrella2026,GSE327289,estrella2026_C14,CLDN5,Endothelial,up,0.676320413662629,2,0.8507335938610481,2,2,Mural cell=1.05; Astrocyte=0.65
+grubman2019,GSE138852,grubman2019_C04,CX3CR1,Microglia/PVM,down,-2.10377695685501,0,,0,0,
+grubman2019,GSE138852,grubman2019_C05,P2RY12,Microglia/PVM,down,-1.53501999626618,0,,0,0,
+grubman2019,GSE138852,grubman2019_C06,P2RY13,Microglia/PVM,down,-3.14357652171456,0,,0,0,
+grubman2019,GSE138852,grubman2019_C07,CD86,Microglia/PVM,down,-2.37187763918071,0,,0,0,
+grubman2019,GSE138852,grubman2019_C09,LPAR6,Microglia/PVM,down,-1.70117236433292,1,-3.13929520224014,1,1,Oligodendrocyte=-3.14
+rodriguez2025,GSE287652,rodriguez2025_C01,BIN1,Oligodendrocyte,up,0.462200767016932,5,0.207188125067094,3,2,Microglia/PVM=-0.03; Endothelial=-0.09; Astrocyte=0.94; Inhibitory neuron=0.50; Excitatory neuron=0.21
+rodriguez2025,GSE287652,rodriguez2025_C02,FBN2,Inhibitory neuron,up,1.19011431078018,1,0.119194225657691,1,0,Excitatory neuron=0.12
+rodriguez2025,GSE287652,rodriguez2025_C03,RELN,Inhibitory neuron,down,-0.986320146321289,3,-1.16120486138858,2,2,Oligodendrocyte=0.86; Astrocyte=-1.16; Excitatory neuron=-2.74
+rodriguez2025,GSE287652,rodriguez2025_C04,SPRY4-AS1,Inhibitory neuron,down,-0.968339624895377,3,-1.1399616405243,3,2,Oligodendrocyte=-1.66; Astrocyte=-0.27; Excitatory neuron=-1.14
+rodriguez2025,GSE287652,rodriguez2025_C05,FGF1,Inhibitory neuron,down,-1.35831292180438,3,-0.29830393675214,2,1,Oligodendrocyte=0.03; Astrocyte=-0.30; Excitatory neuron=-1.25
+rodriguez2025,GSE287652,rodriguez2025_C06,RELN,Excitatory neuron,down,-2.73736677388673,3,-0.986320146321289,2,0,Oligodendrocyte=0.86; Astrocyte=-1.16; Inhibitory neuron=-0.99
+rodriguez2025,GSE287652,rodriguez2025_C07,SNX31,Inhibitory neuron,up,1.32597396539806,2,1.84288493395142,2,2,Astrocyte=1.64; Excitatory neuron=2.04
+rodriguez2025,GSE287652,rodriguez2025_C08,SNX31,Excitatory neuron,up,2.04215354336237,2,1.4847951449692651,2,2,Astrocyte=1.64; Inhibitory neuron=1.33

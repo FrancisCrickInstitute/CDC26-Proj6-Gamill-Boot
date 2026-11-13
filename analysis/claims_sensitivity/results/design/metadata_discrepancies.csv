@@ -1,0 +1,187 @@
+tag_a,tag_b,study,factor,value_a,value_b,n_cells,n_donors_in_a,kind
+fable_nobig,fable_full,GSE138852,quantification,<missing>,Cell Ranger GRCh38 pre-mRNA (version unstated),11853,6,missing_in_one_arm
+fable_nobig,fable_full,GSE243292,seq_batch,A2,<missing>,2336,1,missing_in_one_arm
+fable_nobig,fable_full,GSE243292,seq_batch,A3,<missing>,8625,1,missing_in_one_arm
+fable_nobig,fable_full,GSE243292,seq_batch,A4,<missing>,4164,1,missing_in_one_arm
+fable_nobig,fable_full,GSE243292,seq_batch,C2,<missing>,8721,1,missing_in_one_arm
+fable_nobig,fable_full,GSE243292,seq_batch,C3,<missing>,8268,1,missing_in_one_arm
+fable_nobig,fable_full,GSE243292,seq_batch,I1,<missing>,8827,1,missing_in_one_arm
+fable_nobig,fable_full,GSE243292,seq_batch,I2,<missing>,7257,1,missing_in_one_arm
+fable_nobig,fable_full,GSE243292,seq_batch,I3,<missing>,10563,1,missing_in_one_arm
+fable_nobig,fable_full,GSE243292,seq_batch,I4,<missing>,8886,1,missing_in_one_arm
+fable_nobig,fable_full,GSE243292,seq_batch,T2,<missing>,2987,1,missing_in_one_arm
+fable_nobig,fable_full,GSE243292,seq_batch,T3,<missing>,8337,1,missing_in_one_arm
+fable_nobig,fable_full,GSE243292,seq_batch,T4,<missing>,5414,1,missing_in_one_arm
+fable_nobig,fable_full,GSE243292,seq_batch,nosuffix,<missing>,20551,3,missing_in_one_arm
+fable_nobig,fable_full,GSE287652,diagnosis,Preclinical AD neuropathology,Control,3829,1,conflicting_grouping
+fable_nobig,fable_full,GSE287652,diagnosis,Preclinical AD neuropathology,Preclinical AD,10441,5,conflicting_grouping
+fable_nobig,fable_full,GSE287652,disease_group,1_Control,Control,5190,4,conflicting_grouping
+fable_nobig,fable_full,GSE287652,disease_group,2_Intermediate/preclinical AD pathology,Control,3829,1,conflicting_grouping
+fable_nobig,fable_full,GSE287652,disease_group,2_Intermediate/preclinical AD pathology,Early or asymptomatic AD pathology,10441,5,conflicting_grouping
+fable_nobig,fable_full,GSE243292,amyloid_status,A+T+,A+,51921,8,conflicting_grouping
+fable_nobig,fable_full,GSE243292,amyloid_status,A+T-,A+,36026,5,conflicting_grouping
+fable_nobig,fable_full,GSE243292,amyloid_status,A-T-,A-,16989,2,conflicting_grouping
+fable_nobig,fable_full,GSE287652,cerad,0,<missing>,6917,5,missing_in_one_arm
+fable_nobig,custom_nobig,GSE138852,seq_batch,<missing>,GSE138852,10380,6,missing_in_one_arm
+fable_nobig,custom_nobig,GSE243292,seq_batch,A2,GSE243292,2343,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE243292,seq_batch,A3,GSE243292,8667,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE243292,seq_batch,A4,GSE243292,4069,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE243292,seq_batch,C2,GSE243292,8739,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE243292,seq_batch,C3,GSE243292,8403,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE243292,seq_batch,I1,GSE243292,8864,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE243292,seq_batch,I2,GSE243292,7313,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE243292,seq_batch,I3,GSE243292,10637,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE243292,seq_batch,I4,GSE243292,8900,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE243292,seq_batch,T2,GSE243292,3010,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE243292,seq_batch,T3,GSE243292,8408,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE243292,seq_batch,T4,GSE243292,5464,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE243292,seq_batch,nosuffix,GSE243292,20786,3,conflicting_grouping
+fable_nobig,custom_nobig,GSE287652,seq_batch,<missing>,GSE287652,19142,10,missing_in_one_arm
+fable_nobig,custom_nobig,GSE303823,seq_batch,<missing>,GSE303823,81487,20,missing_in_one_arm
+fable_nobig,custom_nobig,GSE287652,diagnosis,Preclinical AD neuropathology,Control,3637,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE287652,diagnosis,Preclinical AD neuropathology,Preclinical AD pathology,10502,5,conflicting_grouping
+fable_nobig,custom_nobig,GSE287652,diagnosis_original,"AD1 (CERAD 0, Braak 2)",AD,1657,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE287652,diagnosis_original,"AD2b (CERAD B, Braak 2)",AD,1059,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE287652,diagnosis_original,"AD3b (CERAD B, Braak 2)",AD,2580,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE287652,diagnosis_original,"AD4 (CERAD B, Braak 2)",AD,3599,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE287652,diagnosis_original,"AD5 (CERAD B, Braak 2)",AD,1607,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE287652,diagnosis_original,"C1 (CERAD 0, Braak 0)",C,1789,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE287652,diagnosis_original,"C2 (CERAD 0, Braak 0)",C,779,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE287652,diagnosis_original,"C3 (CERAD 0, Braak 0)",C,1194,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE287652,diagnosis_original,"C4 (CERAD 0, Braak 0)",C,1241,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE287652,diagnosis_original,"C5 (CERAD B, Braak 0)",C,3637,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE287652,disease_group,1_Control,Control,5003,4,conflicting_grouping
+fable_nobig,custom_nobig,GSE287652,disease_group,2_Intermediate/preclinical AD pathology,Control,3637,1,conflicting_grouping
+fable_nobig,custom_nobig,GSE287652,disease_group,2_Intermediate/preclinical AD pathology,Early AD pathology,10502,5,conflicting_grouping
+fable_nobig,custom_nobig,GSE243292,amyloid_status,A+T+,A+,52222,8,conflicting_grouping
+fable_nobig,custom_nobig,GSE243292,amyloid_status,A+T-,A+,36239,5,conflicting_grouping
+fable_nobig,custom_nobig,GSE243292,amyloid_status,A-T-,A-,17142,2,conflicting_grouping
+fable_nobig,custom_nobig,GSE327289,amyloid_status,<missing>,A+,9870,19,missing_in_one_arm
+fable_nobig,custom_nobig,GSE327289,amyloid_status,<missing>,A-,12094,20,missing_in_one_arm
+fable_nobig,custom_nobig,GSE327289,cerad,<missing>,Not Assessed,3578,6,missing_in_one_arm
+fable_nobig,custom_full,GSE243292,seq_batch,A2,<missing>,2343,1,missing_in_one_arm
+fable_nobig,custom_full,GSE243292,seq_batch,A3,<missing>,8667,1,missing_in_one_arm
+fable_nobig,custom_full,GSE243292,seq_batch,A4,<missing>,4069,1,missing_in_one_arm
+fable_nobig,custom_full,GSE243292,seq_batch,C2,<missing>,8739,1,missing_in_one_arm
+fable_nobig,custom_full,GSE243292,seq_batch,C3,<missing>,8403,1,missing_in_one_arm
+fable_nobig,custom_full,GSE243292,seq_batch,I1,<missing>,8864,1,missing_in_one_arm
+fable_nobig,custom_full,GSE243292,seq_batch,I2,<missing>,7313,1,missing_in_one_arm
+fable_nobig,custom_full,GSE243292,seq_batch,I3,<missing>,10637,1,missing_in_one_arm
+fable_nobig,custom_full,GSE243292,seq_batch,I4,<missing>,8900,1,missing_in_one_arm
+fable_nobig,custom_full,GSE243292,seq_batch,T2,<missing>,3010,1,missing_in_one_arm
+fable_nobig,custom_full,GSE243292,seq_batch,T3,<missing>,8408,1,missing_in_one_arm
+fable_nobig,custom_full,GSE243292,seq_batch,T4,<missing>,5464,1,missing_in_one_arm
+fable_nobig,custom_full,GSE243292,seq_batch,nosuffix,<missing>,20786,3,missing_in_one_arm
+fable_nobig,custom_full,GSE287652,diagnosis,Preclinical AD neuropathology,"Asymptomatic, amyloid only (CERAD B, Braak 0)",4224,1,conflicting_grouping
+fable_nobig,custom_full,GSE287652,diagnosis,Preclinical AD neuropathology,"Asymptomatic, tau only (CERAD 0, Braak II)",1797,1,conflicting_grouping
+fable_nobig,custom_full,GSE287652,diagnosis,Preclinical AD neuropathology,"Preclinical AD (CERAD B, Braak II)",9235,4,conflicting_grouping
+fable_nobig,custom_full,GSE287652,diagnosis_original,"AD1 (CERAD 0, Braak 2)","CERAD 0, Braak II; no AD symptoms at death",1797,1,conflicting_grouping
+fable_nobig,custom_full,GSE287652,diagnosis_original,"AD2b (CERAD B, Braak 2)","CERAD B, Braak II; no AD symptoms at death",1078,1,conflicting_grouping
+fable_nobig,custom_full,GSE287652,diagnosis_original,"AD3b (CERAD B, Braak 2)","CERAD B, Braak II; no AD symptoms at death",2674,1,conflicting_grouping
+fable_nobig,custom_full,GSE287652,diagnosis_original,"AD4 (CERAD B, Braak 2)","CERAD B, Braak II; no AD symptoms at death",3773,1,conflicting_grouping
+fable_nobig,custom_full,GSE287652,diagnosis_original,"AD5 (CERAD B, Braak 2)","CERAD B, Braak II; no AD symptoms at death",1710,1,conflicting_grouping
+fable_nobig,custom_full,GSE287652,diagnosis_original,"C1 (CERAD 0, Braak 0)","CERAD 0, Braak 0; no AD symptoms at death",1854,1,conflicting_grouping
+fable_nobig,custom_full,GSE287652,diagnosis_original,"C2 (CERAD 0, Braak 0)","CERAD 0, Braak 0; no AD symptoms at death",834,1,conflicting_grouping
+fable_nobig,custom_full,GSE287652,diagnosis_original,"C3 (CERAD 0, Braak 0)","CERAD 0, Braak 0; no AD symptoms at death",1247,1,conflicting_grouping
+fable_nobig,custom_full,GSE287652,diagnosis_original,"C4 (CERAD 0, Braak 0)","CERAD 0, Braak 0; no AD symptoms at death",1471,1,conflicting_grouping
+fable_nobig,custom_full,GSE287652,diagnosis_original,"C5 (CERAD B, Braak 0)","CERAD B, Braak 0; no AD symptoms at death",4224,1,conflicting_grouping
+fable_nobig,custom_full,GSE327289,cerad,<missing>,0,5514,7,missing_in_one_arm
+fable_nobig,clawbio_nobig,GSE284141,diagnosis,DSAD,AD,68569,8,conflicting_grouping
+fable_nobig,clawbio_nobig,GSE284141,diagnosis,EOAD,AD,22119,4,conflicting_grouping
+fable_nobig,clawbio_nobig,GSE287652,diagnosis,Preclinical AD neuropathology,AD_incipient,8841,4,conflicting_grouping
+fable_nobig,clawbio_nobig,GSE287652,diagnosis,Preclinical AD neuropathology,Other_amyloid_only,3231,1,conflicting_grouping
+fable_nobig,clawbio_nobig,GSE287652,diagnosis,Preclinical AD neuropathology,Other_tau_only,1758,1,conflicting_grouping
+fable_nobig,clawbio_nobig,GSE287652,diagnosis_original,"AD1 (CERAD 0, Braak 2)",CERAD 0 / Braak II,1758,1,conflicting_grouping
+fable_nobig,clawbio_nobig,GSE287652,diagnosis_original,"AD2b (CERAD B, Braak 2)",CERAD B / Braak II,1080,1,conflicting_grouping
+fable_nobig,clawbio_nobig,GSE287652,diagnosis_original,"AD3b (CERAD B, Braak 2)",CERAD B / Braak II,2677,1,conflicting_grouping
+fable_nobig,clawbio_nobig,GSE287652,diagnosis_original,"AD4 (CERAD B, Braak 2)",CERAD B / Braak II,3554,1,conflicting_grouping
+fable_nobig,clawbio_nobig,GSE287652,diagnosis_original,"AD5 (CERAD B, Braak 2)",CERAD B / Braak II,1530,1,conflicting_grouping
+fable_nobig,clawbio_nobig,GSE287652,diagnosis_original,"C1 (CERAD 0, Braak 0)",CERAD 0 / Braak 0,1842,1,conflicting_grouping
+fable_nobig,clawbio_nobig,GSE287652,diagnosis_original,"C2 (CERAD 0, Braak 0)",CERAD 0 / Braak 0,764,1,conflicting_grouping
+fable_nobig,clawbio_nobig,GSE287652,diagnosis_original,"C3 (CERAD 0, Braak 0)",CERAD 0 / Braak 0,1202,1,conflicting_grouping
+fable_nobig,clawbio_nobig,GSE287652,diagnosis_original,"C4 (CERAD 0, Braak 0)",CERAD 0 / Braak 0,852,1,conflicting_grouping
+fable_nobig,clawbio_nobig,GSE287652,diagnosis_original,"C5 (CERAD B, Braak 0)",CERAD B / Braak 0,3231,1,conflicting_grouping
+fable_full,custom_nobig,GSE138852,seq_batch,<missing>,GSE138852,10690,6,missing_in_one_arm
+fable_full,custom_nobig,GSE243292,seq_batch,<missing>,GSE243292,107973,15,missing_in_one_arm
+fable_full,custom_nobig,GSE287652,seq_batch,<missing>,GSE287652,19627,10,missing_in_one_arm
+fable_full,custom_nobig,GSE303823,seq_batch,<missing>,GSE303823,79146,20,missing_in_one_arm
+fable_full,custom_nobig,GSE287652,diagnosis_original,library=AD1; asymptomatic at death,AD,1622,1,conflicting_grouping
+fable_full,custom_nobig,GSE287652,diagnosis_original,library=AD2b; asymptomatic at death,AD,1020,1,conflicting_grouping
+fable_full,custom_nobig,GSE287652,diagnosis_original,library=AD3b; asymptomatic at death,AD,2455,1,conflicting_grouping
+fable_full,custom_nobig,GSE287652,diagnosis_original,library=AD4; asymptomatic at death,AD,3542,1,conflicting_grouping
+fable_full,custom_nobig,GSE287652,diagnosis_original,library=AD5; asymptomatic at death,AD,1814,1,conflicting_grouping
+fable_full,custom_nobig,GSE287652,diagnosis_original,library=C1; asymptomatic at death,C,1711,1,conflicting_grouping
+fable_full,custom_nobig,GSE287652,diagnosis_original,library=C2; asymptomatic at death,C,826,1,conflicting_grouping
+fable_full,custom_nobig,GSE287652,diagnosis_original,library=C3; asymptomatic at death,C,1454,1,conflicting_grouping
+fable_full,custom_nobig,GSE287652,diagnosis_original,library=C4; asymptomatic at death,C,1323,1,conflicting_grouping
+fable_full,custom_nobig,GSE287652,diagnosis_original,library=C5; asymptomatic at death,C,3860,1,conflicting_grouping
+fable_full,custom_nobig,GSE327289,amyloid_status,<missing>,A+,10036,19,missing_in_one_arm
+fable_full,custom_nobig,GSE327289,amyloid_status,<missing>,A-,12074,20,missing_in_one_arm
+fable_full,custom_nobig,GSE287652,cerad,<missing>,0,6936,5,missing_in_one_arm
+fable_full,custom_nobig,GSE327289,cerad,<missing>,Not Assessed,3535,6,missing_in_one_arm
+fable_full,custom_full,GSE287652,diagnosis,Control,"Asymptomatic, amyloid only (CERAD B, Braak 0)",5724,1,conflicting_grouping
+fable_full,custom_full,GSE287652,diagnosis,Preclinical AD,"Asymptomatic, tau only (CERAD 0, Braak II)",1816,1,conflicting_grouping
+fable_full,custom_full,GSE287652,diagnosis,Preclinical AD,"Preclinical AD (CERAD B, Braak II)",9827,4,conflicting_grouping
+fable_full,custom_full,GSE263468,diagnosis_original,NP.Diagnosis=AD; Disease.Group=high; Amyloid=C2,AD,10728,1,conflicting_grouping
+fable_full,custom_full,GSE263468,diagnosis_original,NP.Diagnosis=AD; Disease.Group=high; Amyloid=C3,AD,126780,17,conflicting_grouping
+fable_full,custom_full,GSE263468,diagnosis_original,NP.Diagnosis=AD; Disease.Group=int; Amyloid=C1,AD,33255,5,conflicting_grouping
+fable_full,custom_full,GSE263468,diagnosis_original,NP.Diagnosis=AD; Disease.Group=int; Amyloid=DP (C0),AD,81904,5,conflicting_grouping
+fable_full,custom_full,GSE263468,diagnosis_original,NP.Diagnosis=AD; Disease.Group=low; Amyloid=DP (C0),AD,20575,3,conflicting_grouping
+fable_full,custom_full,GSE263468,diagnosis_original,NP.Diagnosis=Control; Disease.Group=low; Amyloid=No,Control,28171,5,conflicting_grouping
+fable_full,custom_full,GSE263468,diagnosis_original,NP.Diagnosis=PART; Disease.Group=low; Amyloid=No,PART,72063,10,conflicting_grouping
+fable_full,custom_full,GSE287652,diagnosis_original,library=AD1; asymptomatic at death,"CERAD 0, Braak II; no AD symptoms at death",1816,1,conflicting_grouping
+fable_full,custom_full,GSE287652,diagnosis_original,library=AD2b; asymptomatic at death,"CERAD B, Braak II; no AD symptoms at death",1050,1,conflicting_grouping
+fable_full,custom_full,GSE287652,diagnosis_original,library=AD3b; asymptomatic at death,"CERAD B, Braak II; no AD symptoms at death",2562,1,conflicting_grouping
+fable_full,custom_full,GSE287652,diagnosis_original,library=AD4; asymptomatic at death,"CERAD B, Braak II; no AD symptoms at death",4030,1,conflicting_grouping
+fable_full,custom_full,GSE287652,diagnosis_original,library=AD5; asymptomatic at death,"CERAD B, Braak II; no AD symptoms at death",2185,1,conflicting_grouping
+fable_full,custom_full,GSE287652,diagnosis_original,library=C1; asymptomatic at death,"CERAD 0, Braak 0; no AD symptoms at death",1788,1,conflicting_grouping
+fable_full,custom_full,GSE287652,diagnosis_original,library=C2; asymptomatic at death,"CERAD 0, Braak 0; no AD symptoms at death",945,1,conflicting_grouping
+fable_full,custom_full,GSE287652,diagnosis_original,library=C3; asymptomatic at death,"CERAD 0, Braak 0; no AD symptoms at death",1584,1,conflicting_grouping
+fable_full,custom_full,GSE287652,diagnosis_original,library=C4; asymptomatic at death,"CERAD 0, Braak 0; no AD symptoms at death",1964,1,conflicting_grouping
+fable_full,custom_full,GSE287652,diagnosis_original,library=C5; asymptomatic at death,"CERAD B, Braak 0; no AD symptoms at death",5724,1,conflicting_grouping
+fable_full,custom_full,GSE287652,disease_group,Control,AD neuropathologic change without AD diagnosis,5724,1,conflicting_grouping
+fable_full,custom_full,GSE287652,disease_group,Early or asymptomatic AD pathology,AD neuropathologic change without AD diagnosis,11643,5,conflicting_grouping
+fable_full,custom_full,GSE263468,cerad,<missing>,0,202713,23,missing_in_one_arm
+fable_full,custom_full,GSE287652,cerad,<missing>,0,8097,5,missing_in_one_arm
+fable_full,custom_full,GSE327289,cerad,<missing>,0,5578,7,missing_in_one_arm
+fable_full,clawbio_nobig,GSE284141,diagnosis,DSAD,AD,69664,8,conflicting_grouping
+fable_full,clawbio_nobig,GSE284141,diagnosis,EOAD,AD,22315,4,conflicting_grouping
+fable_full,clawbio_nobig,GSE287652,diagnosis,Control,Other_amyloid_only,2894,1,conflicting_grouping
+fable_full,clawbio_nobig,GSE287652,diagnosis,Preclinical AD,AD_incipient,8289,4,conflicting_grouping
+fable_full,clawbio_nobig,GSE287652,diagnosis,Preclinical AD,Other_tau_only,1679,1,conflicting_grouping
+fable_full,clawbio_nobig,GSE287652,diagnosis_original,library=AD1; asymptomatic at death,CERAD 0 / Braak II,1679,1,conflicting_grouping
+fable_full,clawbio_nobig,GSE287652,diagnosis_original,library=AD2b; asymptomatic at death,CERAD B / Braak II,1044,1,conflicting_grouping
+fable_full,clawbio_nobig,GSE287652,diagnosis_original,library=AD3b; asymptomatic at death,CERAD B / Braak II,2554,1,conflicting_grouping
+fable_full,clawbio_nobig,GSE287652,diagnosis_original,library=AD4; asymptomatic at death,CERAD B / Braak II,3283,1,conflicting_grouping
+fable_full,clawbio_nobig,GSE287652,diagnosis_original,library=AD5; asymptomatic at death,CERAD B / Braak II,1408,1,conflicting_grouping
+fable_full,clawbio_nobig,GSE287652,diagnosis_original,library=C1; asymptomatic at death,CERAD 0 / Braak 0,1758,1,conflicting_grouping
+fable_full,clawbio_nobig,GSE287652,diagnosis_original,library=C2; asymptomatic at death,CERAD 0 / Braak 0,748,1,conflicting_grouping
+fable_full,clawbio_nobig,GSE287652,diagnosis_original,library=C3; asymptomatic at death,CERAD 0 / Braak 0,1146,1,conflicting_grouping
+fable_full,clawbio_nobig,GSE287652,diagnosis_original,library=C4; asymptomatic at death,CERAD 0 / Braak 0,784,1,conflicting_grouping
+fable_full,clawbio_nobig,GSE287652,diagnosis_original,library=C5; asymptomatic at death,CERAD B / Braak 0,2894,1,conflicting_grouping
+custom_nobig,custom_full,GSE138852,seq_batch,GSE138852,<missing>,11332,6,missing_in_one_arm
+custom_nobig,custom_full,GSE243292,seq_batch,GSE243292,<missing>,121693,15,missing_in_one_arm
+custom_nobig,custom_full,GSE287652,seq_batch,GSE287652,<missing>,22027,10,missing_in_one_arm
+custom_nobig,custom_full,GSE303823,seq_batch,GSE303823,<missing>,83827,20,missing_in_one_arm
+custom_nobig,custom_full,GSE287652,diagnosis,Control,"Asymptomatic, amyloid only (CERAD B, Braak 0)",4475,1,conflicting_grouping
+custom_nobig,custom_full,GSE287652,diagnosis,Preclinical AD pathology,"Asymptomatic, tau only (CERAD 0, Braak II)",1763,1,conflicting_grouping
+custom_nobig,custom_full,GSE287652,diagnosis,Preclinical AD pathology,"Preclinical AD (CERAD B, Braak II)",10030,4,conflicting_grouping
+custom_nobig,custom_full,GSE287652,diagnosis_original,AD,"CERAD 0, Braak II; no AD symptoms at death",1763,1,conflicting_grouping
+custom_nobig,custom_full,GSE287652,diagnosis_original,AD,"CERAD B, Braak II; no AD symptoms at death",10030,4,conflicting_grouping
+custom_nobig,custom_full,GSE287652,diagnosis_original,C,"CERAD 0, Braak 0; no AD symptoms at death",5759,4,conflicting_grouping
+custom_nobig,custom_full,GSE287652,diagnosis_original,C,"CERAD B, Braak 0; no AD symptoms at death",4475,1,conflicting_grouping
+custom_nobig,custom_full,GSE287652,disease_group,Control,AD neuropathologic change without AD diagnosis,4475,1,conflicting_grouping
+custom_nobig,custom_full,GSE287652,disease_group,Early AD pathology,AD neuropathologic change without AD diagnosis,11793,5,conflicting_grouping
+custom_nobig,custom_full,GSE327289,cerad,<missing>,0,5944,7,missing_in_one_arm
+custom_nobig,custom_full,GSE327289,cerad,Not Assessed,<missing>,3667,6,missing_in_one_arm
+custom_nobig,clawbio_nobig,GSE284141,diagnosis,DSAD,AD,59935,8,conflicting_grouping
+custom_nobig,clawbio_nobig,GSE284141,diagnosis,EOAD,AD,18458,4,conflicting_grouping
+custom_nobig,clawbio_nobig,GSE287652,diagnosis,Control,Other_amyloid_only,2994,1,conflicting_grouping
+custom_nobig,clawbio_nobig,GSE287652,diagnosis,Preclinical AD pathology,AD_incipient,8512,4,conflicting_grouping
+custom_nobig,clawbio_nobig,GSE287652,diagnosis,Preclinical AD pathology,Other_tau_only,1639,1,conflicting_grouping
+custom_nobig,clawbio_nobig,GSE287652,diagnosis_original,AD,CERAD 0 / Braak II,1639,1,conflicting_grouping
+custom_nobig,clawbio_nobig,GSE287652,diagnosis_original,AD,CERAD B / Braak II,8512,4,conflicting_grouping
+custom_nobig,clawbio_nobig,GSE287652,diagnosis_original,C,CERAD 0 / Braak 0,4461,4,conflicting_grouping
+custom_nobig,clawbio_nobig,GSE287652,diagnosis_original,C,CERAD B / Braak 0,2994,1,conflicting_grouping
+custom_full,clawbio_nobig,GSE284141,diagnosis,DSAD,AD,71927,8,conflicting_grouping
+custom_full,clawbio_nobig,GSE284141,diagnosis,EOAD,AD,21722,4,conflicting_grouping

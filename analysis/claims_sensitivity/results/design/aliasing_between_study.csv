@@ -1,0 +1,20 @@
+tag,factor,n_levels_across_studies,separates_every_study,factors_with_identical_study_partition,GSE138852,GSE243292,GSE284141,GSE287652,GSE303823,GSE327289,GSE263468
+fable_nobig,brain_region,5,False,,entorhinal cortex,dorsolateral prefrontal cortex,frontal cortex grey matter,entorhinal cortex,prefrontal cortex,inferior temporal gyrus (BA20),
+fable_nobig,brain_region_broad,3,False,,entorhinal cortex,frontal cortex,frontal cortex,entorhinal cortex,frontal cortex,temporal cortex,
+fable_nobig,chemistry,3,False,,10x 3-prime v2,10x 3-prime (version not stated),10x 3-prime v3,10x 3-prime v3,10x 3-prime v3,10x 3-prime v3,
+fable_nobig,donor_pooled,2,False,,True,False,False,False,False,False,
+fable_nobig,enrichment_sorting,3,False,,none (unsorted nuclei),none (unsorted nuclei),none (unsorted nuclei),partial FACS (DyeCycle Ruby) for some samples,none (unsorted nuclei),FACS NeuN-/OLIG2- (vascular/immune enriched),
+fable_nobig,intron_counting,4,False,,yes (pre-mRNA reference),yes (intronic reads counted),yes (Cell Ranger 7 default),NA,NA,yes (pre-mRNA reference),
+fable_nobig,quantification,6,True,,NA,3.0.2,7.1.0,5.0.0,3.1.0,3.0.0,
+fable_nobig,sequencer,4,False,,NextSeq 500,HiSeq 2500,NovaSeq 6000,NovaSeq 6000,HiSeq 4000,NovaSeq 6000,
+fable_nobig,technology,1,False,,10x Chromium 3-prime snRNA-seq,10x Chromium 3-prime snRNA-seq,10x Chromium 3-prime snRNA-seq,10x Chromium 3-prime snRNA-seq,10x Chromium 3-prime snRNA-seq,10x Chromium 3-prime snRNA-seq,
+fable_full,quantification,7,True,,Cell Ranger GRCh38 pre-mRNA (version unstated),Cell Ranger 3.0.2 GRCh38 (+introns),Cell Ranger 7.1.0 GRCh38-2020-A (+introns default),Cell Ranger 5.0.0 GRCh38-2020-A,Cell Ranger 3.1.0 GRCh38,Cell Ranger 3.0.0 GRCh38 pre-mRNA,kallisto-bustools GRCh38 Ens105 (spliced+unspliced)
+custom_nobig,brain_region,5,False,,Entorhinal cortex,DLPFC,Frontal cortex,Entorhinal cortex,PFC,ITG (BA20),
+custom_nobig,brain_region_broad,3,False,,Entorhinal cortex,Frontal cortex,Frontal cortex,Entorhinal cortex,Frontal cortex,Temporal cortex,
+custom_nobig,chemistry,3,False,,v2,not stated (Cell Ranger 3.0.2),v3,v3,v3,v3,
+custom_nobig,donor_pooled,2,False,,True,False,False,False,False,False,
+custom_nobig,enrichment_sorting,3,False,,none (all nuclei),none (all nuclei),none (all nuclei),mixed (some FACS DyeCycle Ruby),none (all nuclei),NeuN-/OLIG2- FACS (vascular/immune-enriched),
+custom_nobig,sequencer,4,False,,NextSeq 500,HiSeq 2500,NovaSeq 6000,NovaSeq 6000,HiSeq 4000,NovaSeq 6000,
+custom_nobig,technology,1,False,,10x Chromium 3prime,10x Chromium 3prime,10x Chromium 3prime,10x Chromium 3prime,10x Chromium 3prime,10x Chromium 3prime,
+custom_full,donor_pooled,2,False,,True,False,False,False,False,False,False
+clawbio_nobig,brain_region,5,False,,Entorhinal cortex,Dorsolateral prefrontal cortex,Frontal cortex,Entorhinal cortex,Prefrontal cortex,Inferior temporal gyrus (BA20),

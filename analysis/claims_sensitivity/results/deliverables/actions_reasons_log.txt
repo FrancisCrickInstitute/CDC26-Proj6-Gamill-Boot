@@ -1,0 +1,43 @@
+Sensitivity run sensitivity_20261113T122244Z - actions and reasons
+Operator: Claude Fable 5.2 (Claude Code session of ext-rodrigf), all cluster access through nemo-guardrails.
+All times UTC, 13 November 2026. Job IDs are SLURM receipts; completion is shown by receipts, not by this log.
+
+[12:22] Run directory registered as the only write location. Nothing else on NEMO was written or modified.
+[12:26] 63972681 01_inventory: obs and var of 18 objects read (5 pooled objects, 13 ClawBio per-study objects). Counts not read.
+        Finding: ClawBio full-pool combined atlas absent; per-study objects used for that arm x pool.
+[12:35] 63972757 02_design_audit (first pass). Completed, superseded by 63972870.
+        Reason for rerun: Custom full-pool labels are neuron subclasses that the shared label vocabulary mapped
+        to "Other"; registry extended to fall back to the run's own cell_class, and to treat its
+        "Exclude (QC)" class as not kept. Registry entry mapping amyloid_orig (a continuous measure) to
+        amyloid_status removed.
+[12:40] 63972859-63972864 03_pseudobulk (first pass). 63972861 custom_nobig completed and is kept.
+        63972859/60/63/64 failed in 30 s: obs index stored as a categorical group in those objects;
+        reader changed to anndata read_elem. 63972862 custom_full cancelled before completion because
+        of the label fix above; its partial files were overwritten by the rerun, nothing was deleted.
+[12:47] 63972870 02_design_audit (final). 63972871-63972875 03_pseudobulk for fable_nobig, fable_full,
+        custom_full, clawbio_full (7 studies), clawbio_nobig (6 studies). All completed.
+[12:58] 63972935 03_pseudobulk clawbio_nobig recomputed in place. Reason: the no-big per-study objects
+        hold more cells than that run's final atlas (GSE287652: 25,518 vs 18,630); units restricted to
+        atlas cells so that "cells kept" means the run's final cell set.
+[12:55] 63972914 nguyen2020 panel: complete; baseline identical to the verified result on deposited and
+        retained cells.
+        63972915 grubman2019 panel: failed in R (an all-empty covariate column was read as NA). Driver
+        fixed; 63972939 rerun complete with baseline identical. No result existed before the fix.
+        63972916 chia2025 panel: see receipt.
+[13:01] 63973084-63973090 05_pseudobulk_panels, one job per study.
+[13:13] 63973221 05_pseudobulk_panels GSE287652 written to pb_panels/GSE287652_v2. Reason: the three
+        alternative diagnosis codings were all untestable in the first run because Braak stage was read
+        back as "2.0" and compared with "2". Coding comparison fixed; the first output is retained and
+        superseded, not edited. No other estimate in that study depends on the fixed lines.
+
+Decisions fixed before results were read
+- Factor registry (factors.py) and every panel's conditions (script docstrings) were written before the
+  corresponding job ran; each receipt stores the script hash.
+- The robustness rule in 06_summarise.py was extended once, after the Nguyen and Grubman panels and before
+  the Chia panel and donor-level results were read; the extension and its reason are in that docstring.
+- Defaults taken for open scope questions: GSE263468's own paper claims not added to the registry;
+  no landmark dataset; Rodriguez treated as held and provisional.
+
+Not done
+- No pooled cross-study model. No claim outside the 59 registered. No new data downloaded.
+- evals/ not read. META_DATA.xlsx under proj3-hare not touched.
