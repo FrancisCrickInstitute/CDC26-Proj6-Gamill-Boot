@@ -8,6 +8,10 @@ from tests.suite_fixtures import read_json, run, trial_dir
 
 SUITES = Path(__file__).resolve().parents[1] / "suites"
 RUN = "GSE243292-a3eac38f"
+# Stored runs are not committed; stage this one as README.md "Stored runs" describes to run these tests.
+pytestmark = pytest.mark.skipif(
+    not (SUITES.parent / "runs" / RUN / "logs" / "session.jsonl").is_file(), reason=f"stored run runs/{RUN} not staged"
+)
 
 
 @pytest.mark.parametrize(

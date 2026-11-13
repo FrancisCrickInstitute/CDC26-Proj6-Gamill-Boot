@@ -64,6 +64,10 @@ def test_rubric_holds_the_eleven_ported_criteria_in_order():
     assert [criterion["name"] for criterion in load_criteria(RUBRIC)] == CRITERIA
 
 
+@pytest.mark.skipif(
+    not all((EVALS / "runs" / case.name).is_dir() for case in (SUITE / "cases").iterdir()),
+    reason="stored runs are not committed; stage them as README.md describes",
+)
 def test_self_review_suite_loads_one_case_per_stored_run_on_the_shared_rubric():
     suite = load_suite(SUITE)
     assert {case.id for case in suite.cases} == {"GSE243292-a3eac38f", "fable5.1_skill-TIER1_TIER2_nobig"}

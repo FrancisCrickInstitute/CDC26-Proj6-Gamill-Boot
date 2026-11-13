@@ -1,4 +1,0 @@
-Embedding,Isolated labels,KMeans NMI,KMeans ARI,Silhouette label,cLISI,BRAS,iLISI,KBET,Graph connectivity,PCR comparison,Batch correction,Bio conservation,Total
-X_pca,0.5,0.5407658041526848,0.09475707830581911,0.47784948,0.99764013,0.7400598758696821,0.20180757,0.6869277330493854,0.605505700395966,0.0,0.4468601765505449,0.5222024997705094,0.4920655704825236
-X_pca_harmony,0.5,0.541953432030133,0.1089235090024156,0.4709092,0.99695563,0.797973125048607,0.32839373,0.7871374257283522,0.5845345370386787,0.30804147478468263,0.5612160580282579,0.5237483564510623,0.5387354370819406
-Metric Type,Bio conservation,Bio conservation,Bio conservation,Bio conservation,Bio conservation,Batch correction,Batch correction,Batch correction,Batch correction,Batch correction,Aggregate score,Aggregate score,Aggregate score

@@ -157,8 +157,9 @@ NEMO_SSH_HELPER=<path_to_nemo-guardrails>/scripts/nemo_ssh.sh uv run cdc-eval fe
 uv run cdc-eval run suites/integration
 ```
 
-The fetch copies 263 MB and 423 MB into `suites/integration/runs/` (ignored by git). No agent is
-launched.
+The fetch copies 263 MB and 423 MB into the stored run's `objects/` folder,
+`evals/runs/fable5.1_skill-TIER1_TIER2_nobig/objects/` (ignored by git), which the other suites grading this run share.
+No agent is launched.
 
 ## References
 

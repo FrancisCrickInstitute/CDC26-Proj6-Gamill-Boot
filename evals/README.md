@@ -424,7 +424,7 @@ def wrote_annotation(trial, evidence):
 
 ## Suites
 
-`suites/` holds the evaluations that are run. Each grades stored runs; none launches an agent. The integration suite fetches its objects from NEMO first (`cdc-eval fetch suites/integration`).
+`suites/` holds the evaluations that are run. Each grades stored runs; none launches an agent. The integration suite fetches its objects from NEMO first (`cdc-eval fetch suites/integration`), into the stored run's `objects/`.
 
 | Suite | Grader | Checks |
 |---|---|---|
@@ -443,12 +443,15 @@ uv run cdc-eval run suites/self-review     # asks the judge (claude -p): one cal
 
 Each run is stored once, in `runs/<run-id>/`, and every suite that grades it has a case named `<run-id>` whose source is `../../../../runs/<run-id>` and whose `task.md` is the prompt the run was given. Adding a run to the suites is then a directory copy per suite case, with only the dataset-specific parts of each grader changed.
 
+`runs/` is not committed: run data and analysis outputs stay local, and git ignores the folder. Stage a run before grading it, as below. Tests that grade a stored run skip when it is not staged.
+
 | Path | Holds | Read by |
 |---|---|---|
 | `logs/session.jsonl`, `logs/subagents/*.jsonl` | the transcript | every suite |
 | `scripts/`, `tables/` (files under 1 MB), `decision_log.md`, `actions_reasons_log.txt` | the run's text record | `self-review` (the judge's evidence) |
+| `objects/` | files fetched from NEMO by a suite's `fetch` list | `integration` |
 
-Leave out tables over 1 MB, `.h5ad` objects, figures, `report.html`, `env/` and job stdout logs, and anything named `heldout_*` or `*posthoc*`. For a run on NEMO:
+Objects a suite needs are fetched by `cdc-eval fetch` into `runs/<run-id>/objects/`, so every suite grading the run shares one copy. When staging the text record, leave out tables over 1 MB, `.h5ad` objects, figures, `report.html`, `env/` and job stdout logs, and anything named `heldout_*` or `*posthoc*`. For a run on NEMO:
 
 ```bash
 H=<nemo-guardrails>/scripts/nemo_ssh.sh; R=<run dir on NEMO>; D=runs/<run-id>

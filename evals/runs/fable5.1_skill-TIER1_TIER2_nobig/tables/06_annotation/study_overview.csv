@@ -1,7 +1,0 @@
-study,n_samples,n_donors,region,chemistry,cellranger,enrichment,diagnoses,final_annotated
-GSE138852,6,6,entorhinal cortex,10x 3-prime v2,not stated,none (unsorted nuclei),AD 3; Control 3,11959
-GSE243292,15,15,dorsolateral prefrontal cortex,10x 3-prime (version not stated),3.0.2,none (unsorted nuclei),AD 8; Pathological aging (amyloid only) 5; Control 2,106166
-GSE284141,16,16,frontal cortex grey matter,10x 3-prime v3,7.1.0,none (unsorted nuclei),DSAD 8; EOAD 4; Control 4,137182
-GSE287652,10,10,entorhinal cortex,10x 3-prime v3,5.0.0,partial FACS (DyeCycle Ruby) for some samples,Preclinical AD neuropathology 6; Control 4,20930
-GSE303823,20,20,prefrontal cortex,10x 3-prime v3,3.1.0,none (unsorted nuclei),DLB 6; PDD 6; AD 4; Control 4,84803
-GSE327289,76,71,inferior temporal gyrus (BA20),10x 3-prime v3,3.0.0,FACS NeuN-/OLIG2- (vascular/immune enriched),PSP 33; AD 16; Control 12; PiD 8; CBD 7,35335

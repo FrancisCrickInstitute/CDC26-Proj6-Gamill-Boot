@@ -3,7 +3,7 @@
     "id": "baseline",
     "source": {
       "type": "artifacts",
-      "path": "../../runs/fable5.1-tier1-tier2",
+      "path": "../../../../runs/fable5.1_skill-TIER1_TIER2_nobig",
       "fetch": [
         {
           "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/TIER1_TIER2_nobig/objects/05_integration/05_embeddings_only.h5ad",
