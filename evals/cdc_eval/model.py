@@ -14,12 +14,21 @@ class HarnessError(Exception):
     """A fault in the suite or the harness, as opposed to a low score."""
 
 
+# Files every suite may use, such as rubrics, named `shared:<path below this directory>`.
+SHARED_DIR = Path(__file__).resolve().parents[1] / "shared"
+SHARED_PREFIX = "shared:"
+
+
 def inside_suite(raw: Any, case_dir: Path, suite_dir: Path, name: str) -> Path:
+    """A file named relative to the case, inside the suite; or, as `shared:<path>`, inside `shared/`."""
     if not isinstance(raw, str):
         raise HarnessError(f"{case_dir.name}: {name} must be a path string, not {raw!r}")
-    resolved = (case_dir / raw).resolve()
-    if not resolved.is_relative_to(suite_dir):
-        raise HarnessError(f"{case_dir.name}: {name} path {raw} resolves outside the suite directory ({resolved})")
+    if raw.startswith(SHARED_PREFIX):
+        root, resolved = SHARED_DIR, (SHARED_DIR / raw.removeprefix(SHARED_PREFIX)).resolve()
+    else:
+        root, resolved = suite_dir, (case_dir / raw).resolve()
+    if not resolved.is_relative_to(root):
+        raise HarnessError(f"{case_dir.name}: {name} path {raw} resolves outside {root} ({resolved})")
     if not resolved.is_file():
         raise HarnessError(f"{case_dir.name}: {name} file {resolved} does not exist")
     return resolved

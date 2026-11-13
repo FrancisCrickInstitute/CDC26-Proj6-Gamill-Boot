@@ -3,8 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from cdc_eval.judge import evidence_packet
-from cdc_eval.model import Evidence, ToolCall
+from cdc_eval.evidence import resolve
+from cdc_eval.judge import WITHHELD, evidence_packet
+from cdc_eval.model import Evidence, Source, ToolCall
 from tests.suite_fixtures import (
     ACCEPTED,
     INSPECT,
@@ -287,3 +288,38 @@ def test_judge_sees_which_calls_a_subagent_made():
     [sub_line] = [line for line in packet.splitlines() if line.startswith("- call 1")]
     assert "subagent" not in main_line
     assert "subagent abc" in sub_line
+
+
+def test_restricted_tables_never_reach_the_judge_and_ordinary_ones_do(tmp_path):
+    run_dir = tmp_path / "run"
+    (run_dir / "tables" / "nested").mkdir(parents=True)
+    (run_dir / "posthoc").mkdir()
+    (run_dir / "tables" / "heldout_labels.csv").write_text("cell,label\nc1,SECRET_HELDOUT_LABEL\n")
+    (run_dir / "tables" / "x_posthoc.tsv").write_text("cluster\tagreement\n1\tSECRET_POSTHOC_VALUE\n")
+    (run_dir / "tables" / "nested" / "HeldOut_Copy.csv").write_text("label\nSECRET_NESTED_COPY\n")
+    (run_dir / "posthoc" / "summary.md").write_text("SECRET_IN_POSTHOC_DIR\n")
+    (run_dir / "tables" / "composition.csv").write_text("cell_type,n\nAstrocyte,4\n")
+
+    evidence = resolve(Source(type="artifacts", path=run_dir))
+    packet = evidence_packet(evidence)
+
+    for name in ("heldout_labels", "x_posthoc", "HeldOut_Copy", "posthoc/summary"):
+        assert name not in packet
+    assert "SECRET" not in packet
+    assert "### tables/composition.csv" in packet
+    assert "2: Astrocyte,4" in packet
+    # Graders other than the judge still see the files, so a numeric grader may score them.
+    assert "tables/heldout_labels.csv" in evidence.outputs
+
+
+def test_judge_sees_a_write_to_a_restricted_file_but_not_what_was_written():
+    calls = (
+        ToolCall(0, None, "Write", {"file_path": "/w/tables/heldout_labels.csv", "content": "c1,SECRET_LABEL"}),
+        ToolCall(1, None, "Edit", {"file_path": "/w/tables/a_posthoc.tsv", "old_string": "x", "new_string": "SECRET"}),
+        ToolCall(2, None, "Write", {"file_path": "/w/tables/composition.csv", "content": "Astrocyte,4"}),
+    )
+    packet = evidence_packet(Evidence(source_type="session_log", path=None, tool_calls=calls))
+
+    assert "SECRET" not in packet
+    assert packet.count(WITHHELD) == 3
+    assert "Astrocyte,4" in packet

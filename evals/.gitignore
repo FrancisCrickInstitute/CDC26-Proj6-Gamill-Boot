@@ -2,5 +2,4 @@ __pycache__/
 .venv/
 .pytest_cache/
 results/
-# Stored runs and anything fetched into them stay local: see "Stored runs" in README.md.
-/runs/
+runs/

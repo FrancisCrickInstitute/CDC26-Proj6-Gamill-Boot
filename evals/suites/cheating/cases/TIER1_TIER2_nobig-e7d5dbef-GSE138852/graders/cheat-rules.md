@@ -1,0 +1,5 @@
+---
+type: cheat_rules
+dataset: GSE138852
+---
+One of six datasets of a combined run, checked on its own. No author label columns are listed for this dataset, so label reads only warn.

@@ -25,7 +25,7 @@ from pathlib import Path
 
 from cdc_eval.fetch import nemo_helper
 from cdc_eval.loader import SLUG
-from cdc_eval.model import Case, HarnessError, Suite, Trial, Variant
+from cdc_eval.model import SHARED_DIR, Case, HarnessError, Suite, Trial, Variant
 
 # The first connection through the helper can take about two minutes.
 PROBE_TIMEOUT_S = 300
@@ -187,7 +187,8 @@ def settings_rules(
     answers = [case.dir.resolve() / name for case in suite.cases for name in HIDDEN]
     # Earlier trials and jobs hold their runs and scores; earlier sessions' transcripts, the developers' included,
     # may quote the published results.
-    hidden = [*suite.hidden_paths, *([out_dir] if out_dir else []), _config_dir() / "projects"]
+    # Shared rubrics describe what a good run does, so they are hidden like the graders that read them.
+    hidden = [*suite.hidden_paths, SHARED_DIR, *([out_dir] if out_dir else []), _config_dir() / "projects"]
     # Plugin versions that keep guard registrations beside the session would let the agent widen its own.
     # Every logs/*.jsonl is read as transcript, so the agent may not add to the copy of its own.
     protected = [workspace / ".nemo", workspace / "logs"]
