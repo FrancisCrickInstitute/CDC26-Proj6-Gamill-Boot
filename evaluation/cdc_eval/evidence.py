@@ -9,6 +9,7 @@ from __future__ import annotations
 import ast
 import json
 import os
+import re
 import sys
 import tomllib
 from collections.abc import Iterator
@@ -20,6 +21,7 @@ from cdc_eval.model import Evidence, HarnessError, Source, ToolCall
 
 # Top-level directories of a run that hold how it was made, not what it made.
 NOT_OUTPUTS = ("logs", "scripts", "env")
+PASTED = re.compile(r"<pasted_content\b[^>]*>\s*(.*?)\s*</pasted_content\b[^>]*>", re.DOTALL)
 
 
 def _dotted(node: ast.AST) -> str | None:
@@ -180,9 +182,11 @@ def _read_prompt(entry: dict, block: dict, transcript: _Transcript) -> None:
     # Subagent traffic and compaction summaries are user-role entries nobody typed.
     if entry.get("isMeta") or entry.get("isSidechain") or entry.get("isCompactSummary"):
         return
-    text = str(block.get("text", "")).strip()
-    # Text that opens with a tag or an interruption marker is written by Claude Code, not typed.
-    if text and not text.startswith(("<", "[Request interrupted")):
+    # A pasted prompt arrives wrapped in tags; it was typed, so it is kept, whatever its text opens with.
+    text, pasted = PASTED.subn(r"\1", str(block.get("text", "")))
+    text = text.strip()
+    # Other text that opens with a tag or an interruption marker is written by Claude Code, not typed.
+    if text and (pasted or not text.startswith(("<", "[Request interrupted"))):
         transcript.prompts.append(text)
 
 
