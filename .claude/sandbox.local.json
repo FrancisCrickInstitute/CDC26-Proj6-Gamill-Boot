@@ -33,7 +33,8 @@
     },
     "filesystem": {
       "allowWrite": [
-        "/private/tmp"
+        "/private/tmp",
+        "~/.nemo-guardrails"
       ],
       "denyRead": [
         "<path_to_CDC26-Proj6-Gamill-Boot>/papers/results",
