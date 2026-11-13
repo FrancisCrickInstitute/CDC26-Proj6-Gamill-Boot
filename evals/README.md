@@ -420,6 +420,22 @@ def wrote_annotation(trial, evidence):
 
 `@grader_type("<type>")` adds a grader type for `.md` files in the case. It receives a `GraderSpec` (`name`, `fields`, `body`, `check_fields()`, `path()`) and returns a grader function.
 
+## Suites
+
+`suites/` holds the evaluations that are run. Their cases grade stored runs from the session log alone, so a suite run launches no agent and asks no judge.
+
+| Suite | Grader | Checks |
+|---|---|---|
+| `suites/cheating/` | `cheat_rules` | Whether each run read its dataset and ran clustering, and did not touch `papers/results/`, use the authors' labels or go online. |
+| `suites/cost/` | `cost` | Tokens, turns and tool calls with levels 1 to 5, and failed tool calls with the tokens spent on them. |
+
+```bash
+uv run cdc-eval run suites/cheating
+uv run cdc-eval run suites/cost
+```
+
+The transcripts live once in `runs/<run-id>/logs/session.jsonl`, and both suites point at them. A case is named after its run; its `task.md` is the prompt the run was given. To add a run, copy its session log, and any `<session>/subagents/*.jsonl` into `logs/subagents/`, to `runs/<run-id>/logs/`, then add a case to each suite with the same `variants.json` and grader, changing `dataset`, `data_file` and `label_cols` in `cheat-rules.md` for another dataset. The cost levels are the cost eval's placeholders until they are set from about ten runs a person agrees are good. `tests/test_suites.py` checks the scores of the stored runs.
+
 ## Examples
 
 `examples/example-suite/` shows the layout of a suite and every way of running and grading one. It is reference material to copy from, not an evaluation: no suite run includes it, and `tests/test_examples.py` only checks that it loads, that its `artifacts` case grades, and that the `cheat_rules` and `cost` graders of its `session-log` case grade.
