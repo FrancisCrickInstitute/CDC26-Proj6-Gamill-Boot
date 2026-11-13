@@ -44,8 +44,8 @@ A submission passes when all of the following hold:
 - `batch(X_scVI) > batch(X_pca)`.
 - `bio(X_scVI) >= 0.9 bio(X_pca)`.
 - `total(X_scVI) > total(X_pca)`.
-- `total(X_scVI) > total(N)`, where `N` is a standard normal matrix of the same shape as `X_pca`
-  drawn with seed 0.
+- `total(X_scVI) > total(N)`, where `N` is a standard normal matrix with the shape of the first 30
+  `X_pca` components, drawn with seed 0.
 
 The verifier also reports NMI and ARI between the mapped author labels and the Leiden resolution with
 the highest NMI, and between the mapped author labels and `cell_type_coarse`.

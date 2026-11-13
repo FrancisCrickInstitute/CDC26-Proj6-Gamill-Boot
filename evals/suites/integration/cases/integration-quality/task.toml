@@ -1,5 +1,5 @@
 # Task metadata in the terminal-bench-science layout. The harness reads task.md, variants.json and
-# graders/; the thresholds live only in the grader files, so this file does not repeat them.
+# graders/; the graders, thresholds, cell count and seed live only in variants.json and the grader files.
 schema_version = "1.0"
 
 artifacts = [
@@ -17,15 +17,3 @@ domain = "life-sciences"
 field = "biology"
 subfield = "single-cell-genomics"
 tags = ["single-cell", "snrna-seq", "integration", "batch-correction", "alzheimers-disease"]
-
-[verifier]
-# Grading reads local copies of the two artefacts; `cdc-eval fetch` copies them from NEMO first.
-graders = [
-    "scib-author-labels",
-    "gates-author-labels",
-    "clusters-author-labels",
-    "scib-own-labels",
-    "scib-harmony-author-labels",
-]
-cells_scored = 50000
-seed = 0

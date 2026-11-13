@@ -205,3 +205,35 @@ def test_the_integration_suite_loads_with_its_graders():
     assert case.id == "integration-quality"
     assert {"scib-author-labels", "gates-author-labels", "clusters-author-labels"} <= set(case.variants[0].graders)
     assert (CASE / "reference" / "author_label_map.csv").is_file()
+
+
+def test_a_single_batch_ends_the_trial_with_a_named_error(tmp_path, capsys):
+    suite = graded_case(tmp_path, {"good": scib_grader("X_good").replace("batch: sample", "batch: one_batch")})
+    cells_csv = suite / "cases" / "integration" / RUN / "tables" / "cells.csv"
+    table = pd.read_csv(cells_csv)
+    table["one_batch"] = "b"
+    table.to_csv(cells_csv, index=False)
+
+    assert run(suite, tmp_path / "out") == 1
+    assert "at least two batches" in capsys.readouterr().err
+
+
+def test_cells_without_a_cluster_are_left_out_of_cluster_agreement(tmp_path):
+    grader = """---
+type: cluster_agreement
+obs_file: tables/cells.csv
+clusters: [clusters_r2]
+annotated: clusters_r2
+annotation: cell_type
+labels: {column: author_label, map: label_map.csv, by: study}
+---
+"""
+    suite = graded_case(tmp_path, {"clusters": grader})
+    cells_csv = suite / "cases" / "integration" / RUN / "tables" / "cells.csv"
+    table = pd.read_csv(cells_csv)
+    table.loc[table.index[1:40], "clusters_r2"] = None
+    table.to_csv(cells_csv, index=False)
+    assert run(suite, tmp_path / "out") == 0
+    trial = trial_dir(tmp_path / "out", "integration", "baseline", 1)
+
+    assert read_json(trial / "reward.json")["clusters"] == pytest.approx(1.0)

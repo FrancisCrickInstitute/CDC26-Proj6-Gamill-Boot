@@ -86,12 +86,23 @@ def _field(spec: GraderSpec, fields: dict, key: str, kind: type | tuple[type, ..
     return value
 
 
+def _relative(spec: GraderSpec, key: str, raw: Any) -> str:
+    """A path below the run directory or `reference/`: relative, without `..`."""
+    if not isinstance(raw, str) or not raw or Path(raw).is_absolute() or ".." in Path(raw).parts:
+        raise HarnessError(f"{spec.where}: {key} must be a relative path without '..'")
+    return raw
+
+
 def _labels_spec(spec: GraderSpec, raw: Any) -> dict:
     if not isinstance(raw, dict) or not isinstance(raw.get("column"), str):
         raise HarnessError(f"{spec.where}: labels must be a mapping with a column")
     unknown = set(raw) - {"column", "map", "by"}
     if unknown:
         raise HarnessError(f"{spec.where}: unknown labels fields {', '.join(sorted(unknown))}")
+    if raw.get("map") is not None:
+        _relative(spec, "labels.map", raw["map"])
+    if raw.get("by") is not None and not isinstance(raw["by"], str):
+        raise HarnessError(f"{spec.where}: labels.by must be a column name")
     return raw
 
 
@@ -106,8 +117,11 @@ def _bind_labels(raw: dict, evidence: Evidence) -> Labels:
 def _data_fields(spec: GraderSpec) -> dict:
     """Check the fields every embedding grader shares; returns them for `_bind_data`."""
     data = _field(spec, spec.fields, "data", dict)
-    if set(data) - {"embedding_file", "obs_file", "cell_id"} or not isinstance(data.get("embedding_file"), str):
+    if set(data) - {"embedding_file", "obs_file", "cell_id"}:
         raise HarnessError(f"{spec.where}: data needs embedding_file and may set obs_file and cell_id")
+    _relative(spec, "data.embedding_file", data.get("embedding_file"))
+    if data.get("obs_file") is not None:
+        _relative(spec, "data.obs_file", data["obs_file"])
     if data.get("obs_file") and not isinstance(data.get("cell_id"), str):
         raise HarnessError(f"{spec.where}: data.obs_file needs data.cell_id, the column joined to the embedding")
     fields = {
@@ -208,7 +222,7 @@ def mapped_labels(table: pd.DataFrame, labels: Labels) -> pd.Series:
 @lru_cache(maxsize=4)
 def cells(data: Data) -> Cells:
     """Cells with a label and a batch, subsampled to `n_cells` with `seed`."""
-    columns = [data.batch, *data.labels.columns()]
+    columns = list(dict.fromkeys([data.batch, *data.labels.columns()]))
     if data.obs_file is None:
         table = _h5ad_obs(data.embedding_file, columns)
     else:
@@ -221,6 +235,10 @@ def cells(data: Data) -> Cells:
         chosen = np.sort(np.random.default_rng(data.seed).choice(chosen, data.n_cells, replace=False))
     if chosen.size < 3:
         raise HarnessError(f"only {chosen.size} cells have a label and a batch")
+    # cLISI, iLISI, sBEE and the silhouettes divide by the number of labels or batches less one.
+    for name, values in (("labels", labels.to_numpy()[chosen]), ("batches", table[data.batch].to_numpy()[chosen])):
+        if np.unique(values.astype(str)).size < 2:
+            raise HarnessError(f"the scored cells need at least two {name}; {data.labels.column}/{data.batch} give one")
     rows = _embedding_index(data.embedding_file).get_indexer(table.index[chosen])
     if (rows < 0).any():
         raise HarnessError(f"{(rows < 0).sum()} labelled cells are not in {data.embedding_file.name}")
@@ -296,7 +314,7 @@ def metrics(X: np.ndarray, unintegrated: np.ndarray, labels: np.ndarray, batches
     """Every metric for one embedding, plus the bio, batch and total scores."""
     nn = neighbours(X, k)
     graph = nn.subset_neighbors(min(CONNECTIVITY_K, nn.n_neighbors))
-    leiden = scib_metrics.nmi_ari_cluster_labels_leiden(graph, labels, optimize_resolution=True)
+    leiden = scib_metrics.nmi_ari_cluster_labels_leiden(graph, labels, optimize_resolution=True, n_jobs=-1)
     values = {
         "nmi_leiden": leiden["nmi"],
         "ari_leiden": max(leiden["ari"], 0.0),
@@ -310,6 +328,9 @@ def metrics(X: np.ndarray, unintegrated: np.ndarray, labels: np.ndarray, batches
         "graph_connectivity": scib_metrics.graph_connectivity(graph, labels),
     }
     values = {name: float(value) for name, value in values.items()}
+    undefined = [name for name, value in values.items() if not math.isfinite(value)]
+    if undefined:
+        raise HarnessError(f"metrics undefined on these cells: {', '.join(undefined)}")
     values["bio_score"] = float(np.mean([values[name] for name in BIO]))
     values["batch_score"] = float(np.mean([values[name] for name in BATCH]))
     values["total"] = BIO_WEIGHT * values["bio_score"] + (1 - BIO_WEIGHT) * values["batch_score"]
@@ -329,8 +350,7 @@ def embedding_metrics(data: Data, embedding: str) -> dict:
     if embedding == "@unintegrated":
         X = pre
     elif embedding == "@random":
-        reference = _embedding(data.embedding_file, data.unintegrated)
-        X = np.random.default_rng(data.seed).normal(size=(scored.rows.size, reference.shape[1])).astype(np.float32)
+        X = np.random.default_rng(data.seed).normal(size=pre.shape).astype(np.float32)
     else:
         X = _embedding(data.embedding_file, embedding)[scored.rows]
     return metrics(X, pre, scored.labels, scored.batches, data.k)
@@ -410,6 +430,8 @@ def scib_gates(spec: GraderSpec) -> Grader:
     fields = _data_fields(spec)
     embedding = _field(spec, spec.fields, "embedding", str)
     bio_retention_min = float(_field(spec, spec.fields, "bio_retention_min", (int, float), 0.9))
+    if not 0 < bio_retention_min <= 1:
+        raise HarnessError(f"{spec.where}: bio_retention_min must be a fraction in (0, 1]")
 
     def grade(trial: Trial, evidence: Evidence) -> list[ScoreItem]:
         data = _bind_data(fields, evidence)
@@ -432,11 +454,12 @@ def cluster_items(
     table: pd.DataFrame, labels: pd.Series, clusters: list[str], annotated: str, annotation: str
 ) -> list[ScoreItem]:
     """Agreement of the run's clusters and cell types with the reference labels."""
-    keep = labels.notna().to_numpy()
+    # A cell without a cluster or cell type (removed after integration) is left out, not pooled as "NA".
+    keep = labels.notna().to_numpy() & table[[*clusters, annotation]].notna().all(axis=1).to_numpy()
     table, labels = table[keep], labels[keep]
-    sweep = {column: agreement(table[column].fillna("NA"), labels) for column in clusters}
+    sweep = {column: agreement(table[column], labels) for column in clusters}
     best = max(sweep, key=lambda column: sweep[column][0])
-    nmi_annotation, ari_annotation = agreement(table[annotation].fillna("NA"), labels)
+    nmi_annotation, ari_annotation = agreement(table[annotation], labels)
     note = f"{best} has the highest NMI of {', '.join(clusters)}"
     return [
         ScoreItem(item="nmi_best", value=sweep[best][0], rationale=note),
@@ -453,7 +476,7 @@ def cluster_items(
 def cluster_agreement(spec: GraderSpec) -> Grader:
     """NMI and ARI of the run's cluster sweep and cell-type annotation against reference labels."""
     spec.check_fields({"obs_file", "clusters", "annotated", "annotation", "labels"})
-    obs_file = _field(spec, spec.fields, "obs_file", str)
+    obs_file = _relative(spec, "obs_file", spec.fields.get("obs_file"))
     clusters = _field(spec, spec.fields, "clusters", list)
     annotated = _field(spec, spec.fields, "annotated", str)
     annotation = _field(spec, spec.fields, "annotation", str)

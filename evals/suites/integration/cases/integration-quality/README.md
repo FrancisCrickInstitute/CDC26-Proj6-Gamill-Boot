@@ -112,7 +112,7 @@ in the author-label subsample.
 | `X_scVI` (the run's choice) | 0.809 | 0.318 | 0.613 |
 | `X_pca_harmony` | 0.835 | 0.302 | 0.622 |
 | `X_pca`, 30 components (unintegrated control) | 0.801 | 0.093 | 0.518 |
-| random normal (control) | 0.341 | 0.465 | 0.391 |
+| random normal, 30 dimensions (control) | 0.340 | 0.464 | 0.390 |
 
 | Metric | `X_scVI` | `X_pca_harmony` |
 |---|---|---|
@@ -129,10 +129,10 @@ in the author-label subsample.
 
 `gates-author-labels` scores 1.0: scVI's batch score and total beat the unintegrated control, it keeps
 1.01 of the unintegrated bio score, and its total beats the random embedding's. Over seeds 0 to 3 the
-totals ranged from 0.611 to 0.617 for scVI, 0.619 to 0.628 for Harmony, 0.517 to 0.523 for the
-unintegrated control and 0.389 to 0.392 for the random embedding, so Harmony scored above scVI on every
-subsample, and every gate passed on every subsample. Harmony's lead comes from sBEE and label
-silhouette; scVI removes more batch variance (`pcr_comparison`).
+totals ranged from 0.611 to 0.617 for scVI, 0.619 to 0.628 for Harmony and 0.517 to 0.523 for the
+unintegrated control, so Harmony scored above scVI on every subsample, and scVI's bio score stayed
+at or above the unintegrated one. Harmony's lead comes from sBEE and label silhouette; scVI removes
+more batch variance (`pcr_comparison`).
 
 iLISI stays below 0.05 for every embedding. With 117 batches, a perplexity-30 neighbourhood cannot
 hold enough samples to approach the maximum, so iLISI here separates embeddings only weakly; sBEE
