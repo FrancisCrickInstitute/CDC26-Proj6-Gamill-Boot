@@ -165,14 +165,17 @@ def _require_sandbox(settings: dict, helper: Path | None, where: Path) -> None:
         _extend(settings, ("permissions", "allow"), [f"Bash({helper} *)"], where)
 
 
-def settings_rules(settings: dict, suite: Suite, workspace: Path, helper: Path | None) -> dict:
+def settings_rules(
+    settings: dict, suite: Suite, workspace: Path, helper: Path | None, job_dir: Path | None = None
+) -> dict:
     """The variant's settings with the suite's hidden paths and every case's graders and reference hidden, and the
     workspace writable.
 
     Permission rules cover the Read and Edit tools; the sandbox entries cover what Bash commands reach.
     """
     answers = [case.dir.resolve() / name for case in suite.cases for name in HIDDEN]
-    hidden = list(suite.hidden_paths)
+    # Earlier trials of the job hold their runs and scores; outside the suite only this rule hides them.
+    hidden = [*suite.hidden_paths, *([job_dir] if job_dir else [])]
     # Plugin versions that keep guard registrations beside the session would let the agent widen its own.
     # Every logs/*.jsonl is read as transcript, so the agent may not add to the copy of its own.
     protected = [workspace / ".nemo", workspace / "logs"]
@@ -268,13 +271,23 @@ class _Watch:
     started: float
     active: float
     checked_in: float
+    log: Path | None = None
+
+    def _last_write(self) -> float | None:
+        """Wall-clock time of the latest write to the session log or to a subagent transcript kept beside it."""
+        self.log = self.log or _session_log(self.session_id)
+        if self.log is None:
+            return None
+        # A subagent's transcript grows while the main log waits for it to return.
+        paths = [self.log, *(self.log.parent / self.session_id).rglob("*.jsonl")]
+        return max(path.stat().st_mtime for path in paths if path.is_file())
 
     def stop_reason(self, now: float) -> str:
-        log = _session_log(self.session_id)
-        if log is not None:
+        written = self._last_write()
+        if written is not None:
             # The log's own clock is not the harness's, so growth is judged by the harness's.
-            self.active = max(self.active, now - max(0.0, time.time() - log.stat().st_mtime))
-        if now - self.started >= float(self.variant.timeout or 0):
+            self.active = max(self.active, now - max(0.0, time.time() - written))
+        if self.variant.timeout is not None and now - self.started >= self.variant.timeout:
             return f"agent timed out after {self.variant.timeout:g} s"
         if self.variant.idle_timeout and now - self.active >= self.variant.idle_timeout:
             return f"agent stopped as idle: its session log did not grow for {self.variant.idle_timeout:g} s"
@@ -299,7 +312,17 @@ def _wait(process: subprocess.Popen, watch: _Watch) -> str:
     return ""
 
 
-def _run_claude(variant: Variant, command: list[str], prompt: str, workspace: Path, trial: Trial) -> str:
+def _send(process: subprocess.Popen, prompt: str) -> None:
+    # An agent that exits before reading its prompt reports why in its output and exit status.
+    with contextlib.suppress(BrokenPipeError):
+        if process.stdin is not None:
+            process.stdin.write(prompt)
+            process.stdin.close()
+
+
+def _run_claude(
+    variant: Variant, command: list[str], prompt: str, workspace: Path, trial: Trial, session_id: str
+) -> str:
     """Run the agent to its end or a limit; returns why it stopped early, else an empty string."""
     with (trial.dir / "claude-output.txt").open("w") as handle:
         process = subprocess.Popen(
@@ -312,13 +335,9 @@ def _run_claude(variant: Variant, command: list[str], prompt: str, workspace: Pa
             start_new_session=True,
         )
         try:
-            if process.stdin is not None:
-                process.stdin.write(prompt)
-                process.stdin.close()
+            _send(process, prompt)
             now = time.monotonic()
-            reason = _wait(
-                process, _Watch(variant, command[command.index("--session-id") + 1], _label(trial), now, now, now)
-            )
+            reason = _wait(process, _Watch(variant, session_id, _label(trial), now, now, now))
         except BaseException:
             # An interrupted harness must not leave an agent writing on the cluster unattended.
             _stop(process)
@@ -330,8 +349,16 @@ def _run_claude(variant: Variant, command: list[str], prompt: str, workspace: Pa
     return f"claude exited with status {process.returncode}" if process.returncode else ""
 
 
-def _keep(workspace: Path, session_id: str, run_dir: Path) -> bool:
-    """Copy the session log into the workspace, then move the workspace to the trial; False when there is no log."""
+def _keep(workspace: Path, session_id: str, run_dir: Path) -> str:
+    """Copy the session log into the workspace and move the workspace to the trial; returns why not, else ''."""
+    try:
+        found = _move(workspace, session_id, run_dir)
+    except OSError as error:
+        return f"could not move the agent workspace {workspace} to {run_dir}: {error}"
+    return "" if found else f"claude left no session log {session_id}"
+
+
+def _move(workspace: Path, session_id: str, run_dir: Path) -> bool:
     log = _session_log(session_id)
     if log is not None:
         (workspace / "logs").mkdir(exist_ok=True)
@@ -360,24 +387,22 @@ def launch(suite: Suite, case: Case, variant: Variant, trial: Trial, job_id: str
 
     settings_file = trial.dir / "settings.json"
     helper = nemo_helper(suite) if cluster_dir else None
-    settings = settings_rules(_own_settings(variant), suite, workspace, helper)
+    job_dir = trial.dir.resolve().parents[2]
+    settings = settings_rules(_own_settings(variant), suite, workspace, helper, job_dir)
     settings_file.write_text(json.dumps(settings, indent=2) + "\n")
     command = _command(variant, session_id, settings_file.resolve())
     try:
         workspace.mkdir(parents=True)
     except OSError as error:
         return replace(started, error=f"cannot create the agent workspace {workspace}: {error}")
-    note = ""
+    note, failed = "", ""
     try:
-        if cluster_dir:
-            refused = _register(suite, cluster_dir, session_id, workspace)
-            if refused:
-                return replace(started, error=refused)
-        note = _run_claude(variant, command, prompt, workspace, trial)
+        failed = _register(suite, cluster_dir, session_id, workspace) if cluster_dir else ""
+        if not failed:
+            note = _run_claude(variant, command, prompt, workspace, trial, session_id)
     except OSError as error:
-        return replace(started, error=f"launching {command[0]} failed: {error}")
+        failed = f"running {command[0]} failed: {error}"
     finally:
-        kept = _keep(workspace, session_id, run_dir)
-    if not kept:
-        return replace(started, note=note, error=f"claude left no session log {session_id}")
-    return replace(started, note=note)
+        # Runs on an interrupt too, so the workspace is not left behind; its own failure must not mask one above.
+        unkept = _keep(workspace, session_id, run_dir)
+    return replace(started, note=note, error=failed or unkept)

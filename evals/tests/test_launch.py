@@ -74,6 +74,15 @@ if mode == "append":
         time.sleep(0.2)
         with log.open("a") as handle:
             handle.write(line + "\\n")
+if mode == "subagent":
+    # The main log stays quiet while a subagent's transcript, kept beside it, grows.
+    side = log.parent / session / "subagents" / "agent-1.jsonl"
+    side.parent.mkdir(parents=True, exist_ok=True)
+    end = time.monotonic() + config.get("seconds", 2.5)
+    while time.monotonic() < end:
+        time.sleep(0.2)
+        with side.open("a") as handle:
+            handle.write("{}\\n")
 sys.exit(3 if mode == "fail" else 0)
 """
 
@@ -799,3 +808,21 @@ def test_moving_the_workspace_leaves_no_empty_directories_behind(tmp_path, stubs
 
     assert run(agent_suite(tmp_path, agent()), out) == 0
     assert not (stubs.workspace / JOB).exists()
+
+
+def test_agent_whose_subagent_keeps_working_is_not_stopped_as_idle(tmp_path, stubs):
+    stubs.configure(stubs.claude, mode="subagent", seconds=2.5)
+    out = tmp_path / "out"
+
+    assert run(agent_suite(tmp_path, agent(idle_timeout=1)), out) == 0
+    assert read_json(trial_dir(out, "c1", "baseline", 1) / "trial.json")["stopped"] == ""
+
+
+def test_a_job_directory_outside_the_suite_is_hidden_from_the_agent(tmp_path, stubs):
+    out = tmp_path / "elsewhere"
+
+    assert run(agent_suite(tmp_path, agent()), out) == 0
+    settings = read_json(trial_dir(out, "c1", "baseline", 1) / "settings.json")
+    job = (out / JOB).resolve()
+    assert f"Read(/{job}/**)" in settings["permissions"]["deny"]
+    assert str(job) in settings["sandbox"]["filesystem"]["denyRead"]
