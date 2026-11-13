@@ -14,6 +14,7 @@ from pathlib import Path
 
 from cdc_eval.fetch import fetch_suite
 from cdc_eval.model import HarnessError
+from cdc_eval.report import write_reports
 from cdc_eval.runner import run_suite, score_trial
 
 
@@ -36,6 +37,8 @@ def main(argv: list[str] | None = None) -> int:
         "fetch", help="copy the cluster files the suite's sources name; the only networked step"
     )
     fetch.add_argument("suite", type=Path)
+    report = commands.add_parser("report", help="rebuild a job's HTML reports from its result files")
+    report.add_argument("job", type=Path)
     args = parser.parse_args(argv)
 
     try:
@@ -43,6 +46,9 @@ def main(argv: list[str] | None = None) -> int:
             ok = run_suite(args.suite, args.out, args.job_id, args.only)
         elif args.command == "score":
             ok = score_trial(args.trial)
+        elif args.command == "report":
+            write_reports(args.job)
+            ok = True
         else:
             ok = fetch_suite(args.suite)
     except HarnessError as error:

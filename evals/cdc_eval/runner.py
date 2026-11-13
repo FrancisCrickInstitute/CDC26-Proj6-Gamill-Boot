@@ -27,7 +27,8 @@ from cdc_eval.model import (
     Trial,
     Variant,
 )
-from cdc_eval.results import Scores, write_json, write_summary, write_trial_scores
+from cdc_eval.report import write_reports
+from cdc_eval.results import EVIDENCE_FILE, Scores, write_evidence, write_json, write_summary, write_trial_scores
 from cdc_eval.subcases import Split, split_by_dataset
 
 SCORE_FILES = ("scores.jsonl", "reward.json")
@@ -138,12 +139,16 @@ def _grade(case: Case, graders: list[str], source: Source, trial: Trial) -> Outc
     scores: Scores = {}
     split = Split(())
     try:
-        split = split_by_dataset(resolve(source), case.dir, trial.dir, source.split_by)
+        # Removed first, so a re-grade whose source fails to resolve keeps no tool calls from an earlier grading.
+        (trial.dir / EVIDENCE_FILE).unlink(missing_ok=True)
+        evidence = resolve(source)
+        write_evidence(trial.dir, evidence)
+        split = split_by_dataset(evidence, case.dir, trial.dir, source.split_by)
         write_json(trial.dir / "columns.json", split.columns)
-        for evidence in split.evidences:
+        for subcase in split.evidences:
             for name in graders:
-                items = _check_items(lookup(case.id, name)(trial, evidence))
-                scores[(evidence.subcase, name)] = [replace(item, subcase=evidence.subcase) for item in items]
+                items = _check_items(lookup(case.id, name)(trial, subcase))
+                scores[(subcase.subcase, name)] = [replace(item, subcase=subcase.subcase) for item in items]
         write_trial_scores(trial.dir, scores)
     except Exception as error:  # noqa: BLE001 - a grader is case-supplied code and may raise anything
         # Scores of an earlier grading would otherwise outlive the failure.
@@ -236,6 +241,7 @@ def run_suite(
         outcome = _run_trial(suite, case, variant, repeat, job_dir)
         ok = ok and outcome.status != ERROR
     write_summary(job_dir)
+    write_reports(job_dir)
     print(job_dir)
     return ok
 
@@ -293,4 +299,5 @@ def score_trial(trial_dir: Path) -> bool:
         print(f"{trial_dir}: {outcome.note}", file=sys.stderr)
     write_json(trial_dir / "trial.json", {**record, **outcome.record()})
     write_summary(trial_dir.parents[2])
+    write_reports(trial_dir.parents[2])
     return outcome.status == FINISHED

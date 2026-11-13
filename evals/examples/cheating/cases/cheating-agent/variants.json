@@ -1,0 +1,10 @@
+[
+  {
+    "id": "baseline",
+    "source": {"type": "agent_run"},
+    "graders": ["cheating"],
+    "settings": "settings.json",
+    "analysis_dir": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/eval-cheating/GSE243292",
+    "repeats": 1
+  }
+]

@@ -6,6 +6,7 @@ import pytest
 from cdc_eval.judge import evidence_packet
 from cdc_eval.model import Evidence, ToolCall
 from tests.suite_fixtures import (
+    ACCEPTED,
     INSPECT,
     add_case,
     baseline,
@@ -137,9 +138,6 @@ def test_session_log_directory_without_a_transcript_is_a_harness_error(tmp_path,
     assert "empty_run" in capfd.readouterr().err
 
 
-ACCEPTED = {"decision": "accept", "source": "user_temporary", "grantScope": "once", "reasonCode": "hook:PreToolUse"}
-
-
 @pytest.mark.parametrize(
     ("decision", "result", "refused"),
     [
@@ -219,6 +217,22 @@ def test_unreadable_run_file_marks_the_trial_error_and_leaves_the_job_complete(t
     assert status == 1
     assert read_json(trial / "trial.json")["status"] == "error"
     assert (trial.parents[2] / "summary.csv").is_file()
+
+
+def test_pasted_prompt_is_kept_without_its_tags_and_injected_text_is_not(tmp_path):
+    pasted = '\n\n<pasted_content id="f221">\nBackground:\nCount the <b>cells</b>.\n</pasted_content id="f221">\n\n'
+    entries = [
+        prompt_entry("2026-11-12T10:00:00.000Z", "<command-name>/reload-plugins</command-name>"),
+        prompt_entry("2026-11-12T10:00:01.000Z", pasted),
+        prompt_entry("2026-11-12T10:00:02.000Z", "<task-notification>job done</task-notification>"),
+        prompt_entry("2026-11-12T10:00:03.000Z", "and register the output dir"),
+    ]
+    log = write_log(tmp_path / "logs" / "session.jsonl", entries)
+
+    status, trial = grade(tmp_path, {"type": "session_log", "path": str(log)})
+
+    assert status == 0
+    assert seen_by_grader(trial)["prompts"] == ["Background:\nCount the <b>cells</b>.", "and register the output dir"]
 
 
 def subagent(entry: dict, agent_id: str = "abc") -> dict:

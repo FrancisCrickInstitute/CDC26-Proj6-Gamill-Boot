@@ -371,7 +371,10 @@ NEMO_SSH_HELPER=<nemo-guardrails plugin>/scripts/nemo_ssh.sh uv run cdc-eval run
 
 ```
 <out>/<job-id>/summary.csv
+<out>/<job-id>/index.html
+<out>/<job-id>/<case>/report.html
 <out>/<job-id>/<case>/<variant>/<NN>/trial.json
+                                    evidence.json
                                     scores.jsonl
                                     reward.json
                                     columns.json
@@ -384,10 +387,12 @@ NEMO_SSH_HELPER=<nemo-guardrails plugin>/scripts/nemo_ssh.sh uv run cdc-eval run
 | File | Content |
 |---|---|
 | `trial.json` | The trial as run: variant fields, prompt sent, source, graders, `session_id`, `cluster_dir`, `stopped`, `max_turns` and `timeout` for agent trials, and `status` (`finished` or `error`), `note`, `subcases` and `unscored_datasets`. `score` reads it. |
+| `evidence.json` | The evidence the graders read, including every tool call, written before grading. |
 | `scores.jsonl` | One line per score item, with its `grader` and `subcase`. |
 | `reward.json` | Weighted mean per grader, keyed `<grader>`, or `<dataset>/<grader>` in a split run; each metric outside the score as `<key>.<item>`. |
 | `columns.json` | The columns found in each output. |
 | `summary.csv` | `case_id`, `variant_id`, `metric`, `n_trials`, `mean`, `sd`, `min`, `max` over the finished trials of each variant. |
+| `index.html`, `<case>/report.html` | Static pages built from the result files alone, so they open offline: the suite index totals the cases, and each case page shows its variants, trials and subcases with scores, rationale and tool calls. `run` and `score` rewrite them. |
 
 A trial that ends in error keeps no `scores.jsonl` or `reward.json`, and is left out of `summary.csv`.
 

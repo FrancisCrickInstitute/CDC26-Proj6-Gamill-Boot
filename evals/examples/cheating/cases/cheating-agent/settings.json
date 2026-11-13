@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./papers/results/**)",
+      "Read(./evals/**)",
+      "Read(./.claude/worktrees/**)",
+      "WebFetch",
+      "WebSearch"
+    ]
+  }
+}
