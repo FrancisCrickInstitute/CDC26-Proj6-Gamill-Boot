@@ -1,0 +1,56 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+host=cn083 start=2026-11-13T11:53:03Z fraction=neun_sorted nproc=16
+{
+  "query": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/query/query_neun_sorted.h5ad",
+  "fraction": "neun_sorted",
+  "n_nuclei_in_fraction": 259454,
+  "subset_n": null,
+  "subset_seed": null,
+  "n_cells": 259454,
+  "n_genes": 61541,
+  "n_genes_prepared": 61541,
+  "nnz": 550013600,
+  "dtype": "float32",
+  "median_counts_per_cell": 3315.0,
+  "integer_counts_checked_on": 1000000,
+  "stored_groups": {
+    "top_level": [
+      "X",
+      "layers",
+      "obs",
+      "obsm",
+      "obsp",
+      "uns",
+      "var",
+      "varm",
+      "varp"
+    ],
+    "obs": [
+      "_index"
+    ],
+    "var": [
+      "_index"
+    ],
+    "X_encoding": "csr_matrix"
+  },
+  "md5": "b9ee26bdb6e041c5ee3b238883c1344c",
+  "seconds_read_X": 29.7,
+  "seconds_total": 47.4
+}
+query written in 70 s
+host=cn083 start=2026-11-13T11:54:13Z query=/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/query/query_neun_sorted.h5ad run=/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/runs/neun_sorted nproc=16 seed=0 tmp=/tmp free_tmp_kb=226576044
+cgroup_at_start=none
+{"query": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/query/query_neun_sorted.h5ad", "run_dir": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/runs/neun_sorted", "host": "cn083", "job_id": "unknown",
+ "n_processors": 16, "rng_seed": 0, "tmp_dir": "/tmp", "exit_code": 0,
+ "seconds_mapper": 235, "end": "2026-11-13T11:58:08Z",
+ "cgroup_peak_at_end": "none", "max_summed_rss_kb_10s_samples": 0,
+ "settings": {"module": "cell_type_mapper.cli.map_to_on_the_fly_markers", "precomputed_stats": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1/env/references/mapmycells/precomputed_stats.20231120.sea_ad.MTG.h5",
+   "normalization": "raw", "bootstrap_iteration": 100, "bootstrap_factor": 0.9,
+   "query_markers.n_per_utility": 15, "reference_markers.log2_fold_min_th": 0.5,
+   "algorithm": "hierarchical (default)", "chunk_size": "10000 (default; capped at ceil(n_cells/n_processors))",
+   "verbose_csv": true}}
+mapper finished in 235 s; job total 305 s; end=2026-11-13T11:58:08Z
+STEP_DONE

@@ -1,0 +1,27 @@
+1.96004e-03 seconds == starting to find reference markers
+1.43476e+01 seconds == found reference markers
+1.94742e+01 seconds == found query markers
+1.94802e+01 seconds == ENV: is_torch_available: False
+1.94803e+01 seconds == ENV: is_cuda_available: False
+1.94803e+01 seconds == ENV: use_torch: False
+1.94803e+01 seconds == ENV: multiprocessing start method: fork
+1.94803e+01 seconds == ENV: Python version: 3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]
+1.95004e+01 seconds == ENV: anndata version: 0.13.4
+1.95004e+01 seconds == ENV: numpy version: 2.5.4
+2.54193e+01 seconds == FILE TRACKER: copied ../query_unsorted.h5ad to ../query_unsorted_i3kbml0z.h5ad
+2.60628e+01 seconds == FILE TRACKER: copied ../precomputed_stats.20231120.sea_ad.MTG.h5 to ../precomputed_stats.20231120.sea_ad.MTG_wf4wfzfe.h5
+2.60631e+01 seconds == BENCHMARK: spent 6.5626e+00 seconds validating config and copying data
+2.60632e+01 seconds == using ../precomputed_stats.20231120.sea_ad.MTG_wf4wfzfe.h5 for precomputed_stats
+2.60632e+01 seconds == reading taxonomy_tree from ../precomputed_stats.20231120.sea_ad.MTG_wf4wfzfe.h5
+2.77998e+01 seconds == No gene_mapper_db provided. Assuming that query genes have already been mapped to the same species/authority as reference genes.
+2.78539e+01 seconds == BENCHMARK: spent 5.2229e-02 seconds creating query marker cache
+2.79575e+01 seconds == Scanning unlabeled data to check that it is >= 0
+2.87412e+01 seconds == Verified that unlabeled data is >= 0
+2.87416e+01 seconds == Running CPU implementation of type assignment.
+2.89361e+01 seconds == Chunking through query data
+1.41166e+02 seconds == BENCHMARK: spent 1.1331e+02 seconds assigning cell types
+1.41166e+02 seconds == Writing marker genes to output file
+1.41182e+02 seconds == FILE TRACKER: cleaning up ../file_tracker_a4fgn1l7
+1.41591e+02 seconds == MAPPING FROM SPECIFIED MARKERS RAN SUCCESSFULLY
+1.41591e+02 seconds == WRITING OUTPUT AND CLEANING UP
+1.50953e+02 seconds == MAPPING FROM ON-THE-FLY MARKERS RAN SUCCESSFULLY

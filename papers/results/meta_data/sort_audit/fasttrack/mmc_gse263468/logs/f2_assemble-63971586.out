@@ -1,0 +1,14 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+host=cn079 start=2026-11-13T11:58:16Z
+Traceback (most recent call last):
+  File "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/scripts/03_assemble.py", line 223, in <module>
+    main()
+  File "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/scripts/03_assemble.py", line 80, in main
+    df, header = read_mapping_csv(run_csv(run_dir))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/scripts/mmc_io.py", line 31, in read_mapping_csv
+    raise KeyError(f"{path}: column {lv}_{suffix} missing; columns {list(df.columns)}")
+KeyError: "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/runs/neun_sorted/mapping.csv: column class_avg_correlation missing; columns ['class_label', 'class_name', 'class_bootstrapping_probability', 'class_aggregate_probability', 'class_correlation_coefficient', 'subclass_label', 'subclass_name', 'subclass_bootstrapping_probability', 'subclass_aggregate_probability', 'subclass_correlation_coefficient', 'supertype_label', 'supertype_name', 'supertype_alias', 'supertype_bootstrapping_probability', 'supertype_aggregate_probability', 'supertype_correlation_coefficient']"

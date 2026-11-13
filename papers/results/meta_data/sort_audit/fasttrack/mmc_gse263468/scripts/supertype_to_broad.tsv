@@ -1,0 +1,140 @@
+class	subclass	supertype	broad_class	broad_class_from_subclass_only	basis
+Neuronal: GABAergic	Lamp5 Lhx6	Lamp5_Lhx6_1	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Lamp5	Lamp5_1	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Lamp5	Lamp5_2	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Lamp5	Lamp5_3	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Lamp5	Lamp5_4	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Lamp5	Lamp5_5	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Lamp5	Lamp5_6	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Pax6	Pax6_1	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Pax6	Pax6_2	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Pax6	Pax6_3	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Pax6	Pax6_4	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sncg	Sncg_3	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sncg	Sncg_6	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sncg	Sncg_2	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sncg	Sncg_1	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sncg	Sncg_8	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sncg	Sncg_4	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sncg	Sncg_5	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Vip	Vip_14	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Vip	Vip_15	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Vip	Vip_16	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Vip	Vip_4	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Vip	Vip_5	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Vip	Vip_6	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Vip	Vip_9	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Vip	Vip_2	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Vip	Vip_11	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Vip	Vip_13	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Vip	Vip_1	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Vip	Vip_12	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Vip	Vip_18	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Vip	Vip_19	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Vip	Vip_21	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Vip	Vip_23	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst Chodl	Sst Chodl_1	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst Chodl	Sst Chodl_2	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst	Sst_1	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst	Sst_4	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst	Sst_5	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst	Sst_7	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst	Sst_3	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst	Sst_19	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst	Sst_9	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst	Sst_10	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst	Sst_13	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst	Sst_12	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst	Sst_11	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst	Sst_20	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst	Sst_22	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst	Sst_23	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst	Sst_25	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Sst	Sst_2	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Pvalb	Pvalb_6	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Pvalb	Pvalb_5	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Pvalb	Pvalb_8	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Pvalb	Pvalb_7	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Pvalb	Pvalb_1	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Pvalb	Pvalb_3	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Pvalb	Pvalb_2	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Pvalb	Pvalb_15	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Pvalb	Pvalb_14	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Pvalb	Pvalb_12	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Pvalb	Pvalb_10	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Pvalb	Pvalb_13	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Pvalb	Pvalb_9	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Chandelier	Chandelier_1	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: GABAergic	Chandelier	Chandelier_2	inhibitory_neuron	inhibitory_neuron	SEA-AD class Neuronal: GABAergic
+Neuronal: Glutamatergic	L2/3 IT	L2/3 IT_1	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L2/3 IT	L2/3 IT_2	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L2/3 IT	L2/3 IT_6	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L2/3 IT	L2/3 IT_7	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L2/3 IT	L2/3 IT_5	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L2/3 IT	L2/3 IT_13	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L2/3 IT	L2/3 IT_10	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L2/3 IT	L2/3 IT_8	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L2/3 IT	L2/3 IT_12	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L2/3 IT	L2/3 IT_3	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L4 IT	L4 IT_2	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L4 IT	L4 IT_3	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L4 IT	L4 IT_4	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L4 IT	L4 IT_1	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L5 IT	L5 IT_1	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L5 IT	L5 IT_3	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L5 IT	L5 IT_2	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L5 IT	L5 IT_5	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L5 IT	L5 IT_6	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L5 IT	L5 IT_7	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L6 IT	L6 IT_1	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L6 IT	L6 IT_2	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L6 IT Car3	L6 IT Car3_1	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L6 IT Car3	L6 IT Car3_2	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L6 IT Car3	L6 IT Car3_3	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L5 ET	L5 ET_1	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L5 ET	L5 ET_2	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L6 CT	L6 CT_1	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L6 CT	L6 CT_2	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L6 CT	L6 CT_3	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L6 CT	L6 CT_4	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L6b	L6b_1	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L6b	L6b_2	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L6b	L6b_3	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L6b	L6b_4	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L6b	L6b_5	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L6b	L6b_6	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L5/6 NP	L5/6 NP_1	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L5/6 NP	L5/6 NP_2	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L5/6 NP	L5/6 NP_3	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L5/6 NP	L5/6 NP_6	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Neuronal: Glutamatergic	L5/6 NP	L5/6 NP_4	excitatory_neuron	excitatory_neuron	SEA-AD class Neuronal: Glutamatergic
+Non-neuronal and Non-neural	Astrocyte	Astro_1	astrocyte	astrocyte	SEA-AD subclass Astrocyte
+Non-neuronal and Non-neural	Astrocyte	Astro_2	astrocyte	astrocyte	SEA-AD subclass Astrocyte
+Non-neuronal and Non-neural	Astrocyte	Astro_6-SEAAD	astrocyte	astrocyte	SEA-AD subclass Astrocyte
+Non-neuronal and Non-neural	Astrocyte	Astro_5	astrocyte	astrocyte	SEA-AD subclass Astrocyte
+Non-neuronal and Non-neural	Astrocyte	Astro_3	astrocyte	astrocyte	SEA-AD subclass Astrocyte
+Non-neuronal and Non-neural	Astrocyte	Astro_4	astrocyte	astrocyte	SEA-AD subclass Astrocyte
+Non-neuronal and Non-neural	OPC	OPC_1	oligodendrocyte_precursor	oligodendrocyte_precursor	SEA-AD subclass OPC (oligodendrocyte precursor cell)
+Non-neuronal and Non-neural	OPC	OPC_2	oligodendrocyte_precursor	oligodendrocyte_precursor	SEA-AD subclass OPC (oligodendrocyte precursor cell)
+Non-neuronal and Non-neural	OPC	OPC_2_1-SEAAD	oligodendrocyte_precursor	oligodendrocyte_precursor	SEA-AD subclass OPC (oligodendrocyte precursor cell)
+Non-neuronal and Non-neural	OPC	OPC_2_2-SEAAD	oligodendrocyte_precursor	oligodendrocyte_precursor	SEA-AD subclass OPC (oligodendrocyte precursor cell)
+Non-neuronal and Non-neural	Oligodendrocyte	Oligo_1	oligodendrocyte	oligodendrocyte	SEA-AD subclass Oligodendrocyte
+Non-neuronal and Non-neural	Oligodendrocyte	Oligo_2	oligodendrocyte	oligodendrocyte	SEA-AD subclass Oligodendrocyte
+Non-neuronal and Non-neural	Oligodendrocyte	Oligo_2_1-SEAAD	oligodendrocyte	oligodendrocyte	SEA-AD subclass Oligodendrocyte
+Non-neuronal and Non-neural	Oligodendrocyte	Oligo_4	oligodendrocyte	oligodendrocyte	SEA-AD subclass Oligodendrocyte
+Non-neuronal and Non-neural	Oligodendrocyte	Oligo_3	oligodendrocyte	oligodendrocyte	SEA-AD subclass Oligodendrocyte
+Non-neuronal and Non-neural	Endothelial	Endo_1	endothelial	endothelial	SEA-AD subclass Endothelial
+Non-neuronal and Non-neural	Endothelial	Endo_2	endothelial	endothelial	SEA-AD subclass Endothelial
+Non-neuronal and Non-neural	Endothelial	Endo_3	endothelial	endothelial	SEA-AD subclass Endothelial
+Non-neuronal and Non-neural	VLMC	VLMC_1	fibroblast	fibroblast	SEA-AD subclass VLMC; spec 6.2 files the vascular leptomeningeal cell under fibroblast
+Non-neuronal and Non-neural	VLMC	SMC-SEAAD	mural	fibroblast	supertype SMC-SEAAD (smooth muscle cell); spec 6.2 mural = pericyte, smooth muscle
+Non-neuronal and Non-neural	VLMC	Pericyte_1	mural	fibroblast	supertype Pericyte_1; spec 6.2 mural = pericyte, smooth muscle
+Non-neuronal and Non-neural	VLMC	Pericyte_2-SEAAD	mural	fibroblast	supertype Pericyte_2-SEAAD; spec 6.2 mural = pericyte, smooth muscle
+Non-neuronal and Non-neural	Microglia-PVM	Monocyte	other_myeloid	microglia	supertype Monocyte; spec 6.2 other myeloid = perivascular macrophage, monocyte
+Non-neuronal and Non-neural	Microglia-PVM	Micro-PVM_1	microglia	microglia	SEA-AD subclass Microglia-PVM; the taxonomy does not separate microglia from perivascular macrophages
+Non-neuronal and Non-neural	Microglia-PVM	Micro-PVM_2_1-SEAAD	microglia	microglia	SEA-AD subclass Microglia-PVM; the taxonomy does not separate microglia from perivascular macrophages
+Non-neuronal and Non-neural	Microglia-PVM	Micro-PVM_2	microglia	microglia	SEA-AD subclass Microglia-PVM; the taxonomy does not separate microglia from perivascular macrophages
+Non-neuronal and Non-neural	Microglia-PVM	Micro-PVM_2_3-SEAAD	microglia	microglia	SEA-AD subclass Microglia-PVM; the taxonomy does not separate microglia from perivascular macrophages
+Non-neuronal and Non-neural	Microglia-PVM	Micro-PVM_3-SEAAD	microglia	microglia	SEA-AD subclass Microglia-PVM; the taxonomy does not separate microglia from perivascular macrophages
+Non-neuronal and Non-neural	Microglia-PVM	Micro-PVM_4-SEAAD	microglia	microglia	SEA-AD subclass Microglia-PVM; the taxonomy does not separate microglia from perivascular macrophages
+Non-neuronal and Non-neural	Microglia-PVM	Lymphocyte	lymphoid	microglia	supertype Lymphocyte; spec 6.2 lymphoid

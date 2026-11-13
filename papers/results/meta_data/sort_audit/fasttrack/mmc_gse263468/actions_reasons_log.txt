@@ -1,0 +1,51 @@
+F2 actions and reasons log: MapMyCells per-cell labels for GSE263468 (fast track, 2026-11-13)
+Agent F2. Folder on NEMO: results/sort_audit/fasttrack/mmc_gse263468/ ; scripts kept locally under
+/Users/mj/Documents/Opencode/cdc26-sort-audit/fasttrack/mmc_gse263468/ and copied with rsync.
+Times are UTC.
+
+== 11:40 Read the brief, project context, NEMO facts; read the custom team's 07_annotate.py and 07_annotation.md.
+
+== 11:45 Inspected the custom team's MapMyCells runs (read only).
+- Their per-study script results/skills_custom/TIER1n2/scripts/07a_mapmycells_per_study.py ran
+  cell_type_mapper 1.7.5 (git 5c4998810ea64b98f0bb45834508e8d8a53e0ab2) from results/skills_custom/TIER1n2/env/.venv:
+  map_to_on_the_fly_markers, precomputed_stats.20231120.sea_ad.MTG.h5, normalization raw, --n_processors 32,
+  bootstrap_iteration 100, bootstrap_factor 0.9, rng_seed 0, query_markers.n_per_utility 15,
+  reference_markers.log2_fold_min_th 0.5. For GSE263468 they mapped 394,349 QC-passed nuclei x 43,692 genes
+  (genes left after their gene QC on the merged object), 848 s with 32 processors.
+- Reading the tool's code (cli/map_to_on_the_fly_markers.py, cli/query_markers.py, cli/reference_markers.py,
+  type_assignment/election.py, hierarchical_mapping.py):
+  * reference and query markers are chosen from the precomputed stats and the query's GENE LIST only
+    (var); the query's expression values are not used to choose markers;
+  * bootstrapping draws one random marker subset per iteration per parent node per chunk of cells, from an
+    RNG seeded per chunk (rng.integers from the master seed, in chunk order); chunk size is
+    min(10000, ceil(n_cells / n_processors)).
+  So by design a cell's label can depend on the rest of the file only through the random bootstrap draws,
+  provided the gene list is the same. The independence check below measures this.
+
+== Decisions recorded before any result
+- Environment: the custom team's TIER1n2/env/.venv, used read only (PYTHONDONTWRITEBYTECODE=1, caches in our
+  folder). Same version and settings as the team; rng_seed 0 as the team. OMP/MKL/OPENBLAS threads = 1
+  (the tool recommends it; it does not change the settings). 16 processors per fraction job.
+- verbose_csv True: adds avg_correlation and aggregate_probability columns to the CSV; no effect on mapping.
+- Query genes: every gene of the prepared object with an Ensembl ID, first occurrence kept (no expression
+  filter), identical for every query file. This differs from the team's GSE263468 query (43,692 genes after
+  their gene QC across seven studies); the precheck counts how many reference genes differ.
+- Query cells: all nuclei of the fraction, no QC filter (the brief asks for every nucleus).
+- Query content: X raw counts (CSR), var index Ensembl ID, obs index cell_key; nothing else.
+- cell_key = "GSE263468:" + obs["orig_barcode"] of the prepared object (= the deposit's obs index).
+- Independence check: 5,000 NeuN-sorted nuclei drawn with numpy default_rng(20261113) from the sorted
+  fraction's rows (no other criterion), written to their own query file with the same genes, mapped three
+  times with 8 processors: seed 0 (compared with the full run, as asked), seed 1 (noise floor of the bootstrap
+  on an unchanged file), seed 0 again (determinism; expected identical).
+  Reported per level (class, subclass, supertype): share of the 5,000 with the same label, with a Wilson 95%
+  interval (treats nuclei as independent; this is a technical check, not a donor-level estimate), and
+  by band of the full run's bootstrapping probability at that level: [0,0.5), [0.5,0.9), [0.9,1), 1.
+  Marker lookups of all runs compared for identity.
+- Quality measures: for each level, distribution (quantiles, share >= 0.5, >= 0.9, = 1) of
+  bootstrapping_probability and avg_correlation over all 424,528 nuclei pooled (not by fraction);
+  Spearman correlation of each with the nucleus's total counts; AUC of each (full-run value) for
+  predicting that the label is reproduced in the seed-1 rerun and in the subset run. "More informative"
+  is judged on spread (ceiling effect) and these AUCs, stated with the caveat that reproducibility under
+  re-sampling is what the bootstrap probability estimates by construction and is not correctness.
+- mmc_broad: from the subclass name, mapping written from the taxonomy before any label is read.
+- Not done, by instruction: no author labels opened; no tabulation of labels by fraction or metadata.

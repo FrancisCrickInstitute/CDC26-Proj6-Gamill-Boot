@@ -1,0 +1,39 @@
+F7 per-cell marker evidence: actions and reasons
+=================================================
+Local scripts: /Users/mj/Documents/Opencode/cdc26-sort-audit/fasttrack/evidence/
+NEMO folder:   /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/evidence/
+Times are UTC.
+
+2026-11-13T11:50Z  Read fast-track brief, project context, nemo-facts, spec 4.4/6.2/6.3/6.4, briefs A04 and A12, R2 section 3.
+2026-11-13T11:52Z  Team draft panel: not found at evals/tech_eval_test/technical_evals/marker_panel.json on NEMO (evals/ now holds only smoke-2; a
+                   find over the 2026 project tree to depth 6 found no marker_panel.json). Found on GitHub, branch evals-technical,
+                   technical_evals/marker_panel.json, commit a1b92391e127e89fb05df1c6ae8b65488789b2a2 (2026-11-13T09:31:58Z, "Added
+                   technical_evals folder"). Copied to ref/. Content matches the example quoted in R5 section 7.
+2026-11-13T11:53Z  Teammate's table copied to ref/skill_custom_markers_human_brain.csv.
+2026-11-13T11:55Z  Panels written: panel_spec.tsv (by hand, from the three sources + two literature references), panel_excluded.tsv
+                   (genes offered and left out, with reasons). No data opened. Reason for each choice in PANELS_AND_RULES.md.
+2026-11-13T11:56Z  00_resolve_panel.py -> marker_panels.tsv (Ensembl REST, GRCh38.p14, release 116; 75 genes, 12 panels, 4-8 genes
+                   each, every symbol resolved to one ENSG on a primary chromosome).
+2026-11-13T11:56Z  PANELS FIXED. SHA-256, recorded before any count matrix was read:
+  e36daadf0d28670f01fb50c44b576c8cd58ff0fdca66c579c22166c8c62ee502  marker_panels.tsv
+  21da2a49dff288ebe0f89cf46ab4691e312cfa71774ddd8b7b89ea7b82c6259c  panel_spec.tsv
+  f5f3172f208579169aace2879718a72e222b24b3e82703327c764f8edc482c5d  panel_excluded.tsv
+  0f2fcd04beb0f63de824a90ec6b92b6fc2ee66eea0ca0fcd1c539b5a11f40711  PANELS_AND_RULES.md   (pruning rule made exact, Scrublet settings)
+  991bdae1eafe046ad1d4a1f7210ec328017083319ac078487154d43ed9a8eb11  00_resolve_panel.py
+  2061aeb40bd483a0847ceeb0d7e5dffbcde0ffc6551a5f955889f2dbfe9197a0  ref/skill_custom_markers_human_brain.csv
+  30d6f64fb6a2841bcfae5158f215fd5ee2646bb1f5519278e304835925673b1a  ref/team_marker_panel_evals-technical_a1b9239.json
+2026-11-13T11:58Z  Wrote 01_evidence.py (per-study evidence, streaming X in 20,000-row chunks; reads obs study, orig_barcode,
+                   sample_id, chemistry only), 02_assemble.py (append-only gzip members in fixed study order + READY),
+                   03_check_against_f1.py (compare n_counts/n_genes/pct_mito with F1's harvest/counts). h5obs.py copied
+                   unchanged from F1 (fasttrack/harvest/h5obs.py) so obs is read the same way.
+2026-11-13T12:00Z  Synthetic test on the Mac (tests/test_evidence.py; uv venv, scanpy 1.12.5): planted PLP1 and AQP4 gaps both
+                   pruned and nothing else; absent CFAP43 reported absent; MS4A1 under another ID matched by symbol; every
+                   per-cell number equals a dense recomputation; library of 60 nuclei unscored; planted neuron+oligo doublets
+                   mean score 0.204 vs singlets 0.045. 02_assemble tested: append order enforced, repeat refused.
+2026-11-13T12:02Z  Rule added by the orchestrator: never read/list/open/copy META_DATA.xlsx at the project root without asking
+                   Mrinal; never write under analyses/ or results/sort_audit/analyses/. Before this arrived F7 had run one
+                   `ls` of the project root (output: data env evals results) and a `find -name marker_panel.json` over the
+                   2026 tree; neither opened that file.
+2026-11-13T12:03Z  rsync of the local folder to $OUT/scripts/ (marker_panels.tsv sha256 on NEMO = e36daadf... matches).
+                   Job 63971690 f7_setup (4 CPU, 16G, 1h): uv venv from /usr/bin/python3 (3.12.3) in $OUT/env/venv,
+                   packages from requirements_frozen.txt via the shared cache env/caches/uv, then the synthetic test.

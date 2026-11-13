@@ -1,0 +1,60 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn084
+2026-11-13T09:28:50Z
+threads=2
+original deposit /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/data/GSE263468/GSE263468_processed_data.h5ad: 28,722,059,495 bytes, mtime 2026-10-28T14:36:53Z
+original obs column NAMES (values not read): ['cell_barcodes', 'Unique.identifier', 'Assay', 'APOE_class', 'Brain.Region', 'SORT', 'Braak.stage', 'Disease.Group', 'Amyloid', 'Brain.weight', 'PMI.hr.', 'Race', 'Age', 'Sex', 'RIN', 'total_counts', 'pct_counts_mt', 'droplet_FDR', 'doublefinder', 'n_genes', 'sample', 'tissue_ontology_term_id', 'assay_ontology_term_id', 'cell_type_ontology_term_id', 'development_stage_ontology_term_id', 'self_reported_ethnicity_ontology_term_id', 'disease_ontology_term_id', 'sex_ontology_term_id', 'is_primary_data', 'organism_ontology_term_id', 'suspension_type', 'Donor', 'Age_group', 'PMI_group', 'RIN_group', 'Major_celltypes', 'NP.Diagonis', 'author_annotation']
+is_primary_data encoding: categorical
+original cells: 424528 | prepared cells: 424528
+is_primary_data values: {'True': 424528}
+first original ids: ['AGTACCATCCATCTGC-C0060', 'ACATCAGTCTTTAGTC-C0018', 'CCAATCCAGAATAGGG-C0018'] | first prepared ids: ['GSE263468:AGTACCATCCATCTGC-C0060', 'GSE263468:ACATCAGTCTTTAGTC-C0018', 'GSE263468:CCAATCCAGAATAGGG-C0018']
+prepared order == original order, IDs equal after removing the study prefix: True
+nuclei flagged is_primary_data=False: 0 of 424,528 (0.0%)
+
+by technology:
+cellxgene_is_primary_data    True     All
+technology                               
+10x Chromium 3p v2          61873   61873
+10x Chromium 3p v3         230350  230350
+Drop-seq (modified)        132305  132305
+All                        424528  424528
+
+by batch:
+cellxgene_is_primary_data    True     All
+batch                                    
+GSE263468_10xv2             61873   61873
+GSE263468_10xv3            230350  230350
+GSE263468_dropseq          132305  132305
+All                        424528  424528
+
+by sort_fraction:
+cellxgene_is_primary_data    True     All
+sort_fraction                            
+All nuclei                 165074  165074
+NeuN+                      259454  259454
+All                        424528  424528
+
+by region:
+cellxgene_is_primary_data    True     All
+region                                   
+Frontal/prefrontal cortex  288030  288030
+Precuneus                   72088   72088
+Primary visual cortex       64410   64410
+All                        424528  424528
+
+by region_detail:
+cellxgene_is_primary_data    True     All
+region_detail                            
+Frontal Cx (BA9)           288030  288030
+Precuneous (BA7)            72088   72088
+Primary Visual Cx (BA17)    64410   64410
+All                        424528  424528
+
+samples: 243 | entirely non-primary: 0 | entirely primary: 243 | mixed: 0
+
+wrote /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/azimuth_panhuman/GSE263468/GSE263468_cellxgene_is_primary_data.csv.gz
+2026-11-13T09:28:57Z
+STEP_DONE

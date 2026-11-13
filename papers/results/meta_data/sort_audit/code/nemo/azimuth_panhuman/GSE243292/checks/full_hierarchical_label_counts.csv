@@ -1,0 +1,934 @@
+study,full_hierarchical_labels,n
+GSE243292,Glial cell|Glial cell of brain|Oligodendrocyte,33968
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,12538
+GSE243292,Glial cell|Glial cell of brain|Astrocyte|Fibrous astrocyte,7765
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|TSHZ2 L4/5 excitatory neuron,6836
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron,5887
+GSE243292,Glial cell|Glial cell of brain|Astrocyte|Protoplasmic astrocyte,5775
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|PVALB inhibitory neuron,3750
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L4 excitatory neuron,3720
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L5/6 excitatory neuron,3424
+GSE243292,Glial cell|Glial cell of brain|Oligodendrocyte|Oligodendrocyte progenitor cell,3276
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron,2797
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte,2730
+GSE243292,Immune cell|Myeloid cell|Macrophage|Tissue resident macrophage|Microglia,2524
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|Oligodendrocyte progenitor cell,2253
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L6 excitatory neuron,1735
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron|SV2C inhibitory neuron,1689
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|MGE-derived inhibitory neuron|SST inhibitory neuron,1596
+GSE243292,Glial cell|Glial cell of brain|Astrocyte,1592
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L5 excitatory neuron,1411
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|CXCL14 inhibitory neuron,1311
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L5b excitatory neuron,1076
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Splatter neuron,905
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L2/3 excitatory neuron,876
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte,742
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|Oligodendrocyte progenitor cell,689
+GSE243292,Epithelial cell|Glial cell of brain|Oligodendrocyte,508
+GSE243292,Neuron|Glial cell of brain|Astrocyte,458
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron,347
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron,327
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Splatter neuron,302
+GSE243292,Neuron|Neuron of retina|Oligodendrocyte,299
+GSE243292,Epithelial cell|Epithelial cell of eye|Eye melanocyte,295
+GSE243292,Glial cell|Glial cell of brain|Eye melanocyte,257
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron,253
+GSE243292,Endothelial cell,220
+GSE243292,Epithelial cell|Glial cell of brain|Astrocyte|Fibrous astrocyte,195
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Fibrous astrocyte,191
+GSE243292,Epithelial cell|Epithelial cell of eye|Oligodendrocyte,188
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Oligodendrocyte progenitor cell,187
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Protoplasmic astrocyte,186
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Pyramidal neuron,185
+GSE243292,Neuron|Neuron of brain|Excitatory neuron,183
+GSE243292,Neuron,175
+GSE243292,Immune cell|Myeloid cell|Macrophage,171
+GSE243292,Perivascular cell|Pericyte,163
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron,156
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Upper rhombic lip-derived neuron,146
+GSE243292,Epithelial cell|Epithelial cell of eye|Ciliary body cell,146
+GSE243292,Glial cell|Neuron of brain|Oligodendrocyte,145
+GSE243292,Neuron|Glial cell of brain|Eye melanocyte,141
+GSE243292,Neuron|Neuron of retina|Amacrine cell,134
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Oligodendrocyte progenitor cell,124
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,116
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|Splatter neuron,101
+GSE243292,Glial cell|Glial cell of brain|Astrocyte|Tissue resident macrophage|Microglia,100
+GSE243292,Neuron|Glial cell of brain|Miscellaneous neuron|Splatter neuron,89
+GSE243292,Immune cell|Myeloid cell|Macrophage|cDC,88
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron,86
+GSE243292,Endothelial cell|Arterial EC,85
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Thalamic excitatory neuron,83
+GSE243292,Neuron|Neuron of brain,80
+GSE243292,Neuron|Neuron of retina|Eye melanocyte,77
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron,75
+GSE243292,Neuron|Epithelial cell of eye|Eye melanocyte,70
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron|Deep-layer excitatory neuron|TSHZ2 L4/5 excitatory neuron,68
+GSE243292,Glial cell|Epithelial cell of eye|Eye melanocyte,68
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,65
+GSE243292,Glial cell|Glial cell of brain|Ciliary body cell,64
+GSE243292,Epithelial cell|Glial cell of brain|Ciliary body cell|Fibrous astrocyte,64
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Midbrain-derived inhibitory neuron,61
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Splatter neuron,61
+GSE243292,Neuron|Neuron of retina|Ganglion cell,60
+GSE243292,Fibroblast|CFD+MGP+ fibroblast,57
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons,56
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Upper rhombic lip-derived neuron,56
+GSE243292,Glial cell|Glial cell of brain|Ciliary body cell|Fibrous astrocyte,55
+GSE243292,Glial cell|Neuron of retina|Oligodendrocyte,54
+GSE243292,Neuron|Glial cell of brain,52
+GSE243292,Epithelial cell|Glial cell of brain|Ciliary body cell,50
+GSE243292,Glial cell|Glial cell of brain|Oligodendrocyte|Fibrous astrocyte,50
+GSE243292,Immune cell|Myeloid cell|Dendritic cell|cDC,50
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Hippocampal dentate gyrus neuron,49
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|CGE-derived inhibitory neuron|VIP inhibitory neuron,48
+GSE243292,Epithelial cell|Neuron of brain|Oligodendrocyte,44
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|Splatter neuron,44
+GSE243292,Neuron|Neuron of brain|Amacrine cell,44
+GSE243292,Neuron|Neuron of retina|Miscellaneous neuron,43
+GSE243292,Glial cell|Glial cell of brain|Macrophage|Tissue resident macrophage|Microglia,43
+GSE243292,Endothelial cell|Venous EC,42
+GSE243292,Perivascular cell,42
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Hippocampal CA1-3 neuron,41
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Oligodendrocyte progenitor cell,40
+GSE243292,Neuron|Myeloid cell|Macrophage|Tissue resident macrophage|Microglia,38
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Upper-layer excitatory neuron|L6 excitatory neuron,38
+GSE243292,Glial cell|Glial cell of brain|Oligodendrocyte|Tissue resident macrophage|Microglia,37
+GSE243292,Neuron|Glial cell of brain|Miscellaneous neuron,36
+GSE243292,Perivascular cell|Vascular smooth muscle cell,35
+GSE243292,Immune cell|Myeloid cell|Macrophage|LYVE1 macrophage,35
+GSE243292,Glial cell|Glial cell of brain|Astrocyte|Oligodendrocyte progenitor cell,34
+GSE243292,Glial cell|Myeloid cell|Macrophage|Tissue resident macrophage|Microglia,32
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron|Deep-layer excitatory neuron,30
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Amygdala excitatory neuron,30
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Lower rhombic lip-derived neuron,29
+GSE243292,Glial cell|Glial cell of brain,29
+GSE243292,Glial cell|Epithelial cell of eye|Oligodendrocyte,29
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|CGE-derived inhibitory neuron|VIP inhibitory neuron,27
+GSE243292,Epithelial cell|Epithelial cell of eye|Ciliary body cell|Fibrous astrocyte,26
+GSE243292,Fibroblast|SCN7A fibroblast,25
+GSE243292,Epithelial cell|Glial cell of brain|Eye melanocyte,25
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Hippocampal CA4 neuron,25
+GSE243292,Epithelial cell|Glial cell of brain|Astrocyte,24
+GSE243292,Neuron|Glial cell of brain|Miscellaneous neuron|Oligodendrocyte progenitor cell,24
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|PVALB inhibitory neuron,23
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|PVALB inhibitory neuron,23
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Upper-layer excitatory neuron,22
+GSE243292,Neuron|Neuron of retina|Horizontal cell,22
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Splatter neuron|VIP inhibitory neuron,22
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|CXCL14 inhibitory neuron|VIP inhibitory neuron,22
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron,22
+GSE243292,Unassigned,21
+GSE243292,Epithelial cell|Epithelial cell of kidney|Ciliary body cell,21
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Tissue resident macrophage|Microglia,20
+GSE243292,Glial cell|Glial cell of brain|Oligodendrocyte|CGE-derived inhibitory neuron|VIP inhibitory neuron,19
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L5/6 excitatory neuron,19
+GSE243292,Neuron|Neuron of retina|Miscellaneous neuron|Splatter neuron,19
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|VIP inhibitory neuron,18
+GSE243292,Glial cell|Epithelial cell of eye|Ciliary body cell,18
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|PVALB inhibitory neuron,18
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cerebellar inhibitory neuron|PAX2 inhibitory neuron,17
+GSE243292,Neuron|Glial cell of brain|Ciliary body cell,17
+GSE243292,Neuron|Neuron of retina|Oligodendrocyte|Oligodendrocyte progenitor cell,17
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Pyramidal neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,17
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Cortical excitatory neuron|Deep-layer excitatory neuron,17
+GSE243292,Neuron|Neuron of brain|Astrocyte|Fibrous astrocyte,17
+GSE243292,Neuron|Neuron of retina|Inhibitory neuron,17
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L5 excitatory neuron,16
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Oligodendrocyte progenitor cell,16
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|VIP inhibitory neuron,16
+GSE243292,Epithelial cell|Neuron of retina|Oligodendrocyte,16
+GSE243292,Neuron|Neuron of retina|Excitatory neuron,15
+GSE243292,Neuron|Glial cell of brain|Inhibitory neuron|Oligodendrocyte progenitor cell,15
+GSE243292,Immune cell|Myeloid cell|Macrophage|Tissue resident macrophage,15
+GSE243292,Neuron|Glial cell of brain|Amacrine cell,14
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Hippocampal excitatory neurons|Hippocampal dentate gyrus neuron,14
+GSE243292,Epithelial cell|Glial cell of brain|Oligodendrocyte|Oligodendrocyte progenitor cell,13
+GSE243292,Endothelial cell|Capillary EC,13
+GSE243292,Neuron|Neuron of retina|Bipolar cell,13
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|Pyramidal neuron,13
+GSE243292,Neuron|Erythrocyte/Megakaryocyte|Red blood cell,13
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|MGE-derived inhibitory neuron|SST inhibitory neuron|L5/6 excitatory neuron,13
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Thalamic excitatory neuron|Deep-layer excitatory neuron|TSHZ2 L4/5 excitatory neuron,13
+GSE243292,Immune cell|Myeloid cell|Macrophage|cDC|Microglia,12
+GSE243292,Neuron|Neuron of retina|Miscellaneous neuron|Upper rhombic lip-derived neuron,12
+GSE243292,Immune cell|Erythrocyte/Megakaryocyte|Red blood cell,12
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L5/6 excitatory neuron,12
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Splatter neuron|SST inhibitory neuron,12
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Fibrous astrocyte,11
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Cortical excitatory neuron,11
+GSE243292,Glial cell|Neuron of brain|Oligodendrocyte|Oligodendrocyte progenitor cell,11
+GSE243292,Epithelial cell|Neuron of retina|Eye melanocyte,11
+GSE243292,Immune cell|Myeloid cell|Macrophage|M1 macrophage,11
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|CGE-derived inhibitory neuron,10
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Upper-layer excitatory neuron|L2/3 excitatory neuron,10
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Lower rhombic lip-derived neuron,10
+GSE243292,Neuron|Epithelial cell of eye|Ciliary body cell,10
+GSE243292,Neuron|Glial cell of brain|Inhibitory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron,10
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|Tissue resident macrophage|Microglia,10
+GSE243292,Neuron|Neuron of retina,10
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|SST inhibitory neuron|L5/6 excitatory neuron,9
+GSE243292,Epithelial cell|Epithelial cell of eye|Astrocyte,9
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|MGE-derived inhibitory neuron|SST inhibitory neuron,9
+GSE243292,Epithelial cell|Epithelial cell of eye|Astrocyte|Fibrous astrocyte,9
+GSE243292,Neuron|Neuron of retina|Ciliary body cell,9
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cerebellar inhibitory neuron,9
+GSE243292,Immune cell|Lymphoid cell|B cell|Plasma cell,9
+GSE243292,Fibroblast|Erythrocyte/Megakaryocyte|Red blood cell,9
+GSE243292,Neuron|Lymphoid cell,9
+GSE243292,Glial cell|Glial cell of brain|Oligodendrocyte|Splatter neuron,9
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Plasma cell,9
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|Hippocampal excitatory neurons|Hippocampal dentate gyrus neuron,9
+GSE243292,Immune cell|Myeloid cell|Macrophage|LYVE1 macrophage|Microglia,8
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L6 excitatory neuron,8
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|Cerebellar inhibitory neuron,8
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Thalamic excitatory neuron|Deep-layer excitatory neuron,8
+GSE243292,Fibroblast|PCOLCE2 fibroblast,8
+GSE243292,Epithelial cell|Epithelial cell of eye|Oligodendrocyte|ROBO2+ fetal Sertoli cell,8
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|Eccentric medium spiny neuron,8
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron,8
+GSE243292,Neuron|Glial cell of brain|Inhibitory neuron,8
+GSE243292,Neuron|Pericyte,8
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|MGE-derived inhibitory neuron,8
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|Hippocampal excitatory neurons|Hippocampal dentate gyrus neuron,7
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|Hippocampal excitatory neurons,7
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|Pyramidal neuron,7
+GSE243292,Neuron|Neuron of retina|Astrocyte,7
+GSE243292,Neuron|Lymphoid cell|B cell|Plasma cell,7
+GSE243292,Neuron|Neuron of brain|Astrocyte,7
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|CGE-derived inhibitory neuron,7
+GSE243292,Glial cell|Neuron of retina|Eye melanocyte,7
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Pyramidal neuron,7
+GSE243292,Neuron|Neuron of brain|Eye melanocyte,7
+GSE243292,Glial cell|Glial cell of brain|Oligodendrocyte|PVALB inhibitory neuron,7
+GSE243292,Neuron|Neuron of retina|Oligodendrocyte|PVALB inhibitory neuron,7
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Thalamic excitatory neuron|Deep-layer excitatory neuron|L5b excitatory neuron,7
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Deep-layer excitatory neuron,7
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Pyramidal neuron|Deep-layer excitatory neuron|L5 excitatory neuron,7
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|PVALB inhibitory neuron|VIP inhibitory neuron,6
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|Fibrous astrocyte,6
+GSE243292,Glial cell|Glial cell of brain|Eye melanocyte|Tissue resident macrophage|Microglia,6
+GSE243292,Neuron|Epithelial cell of eye|Astrocyte,6
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Splatter neuron,6
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|PVALB inhibitory neuron,6
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Pyramidal neuron,6
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|Upper rhombic lip-derived neuron,6
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron|VIP inhibitory neuron,6
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Cortical excitatory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,6
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron,6
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Hippocampal excitatory neurons,6
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Upper rhombic lip-derived neuron|Deep-layer excitatory neuron,6
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Upper rhombic lip-derived neuron|Deep-layer excitatory neuron|L5 excitatory neuron,6
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Medium spiny neurons|Deep-layer excitatory neuron|L5/6 excitatory neuron,6
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|Fibrous astrocyte,6
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Fibrous astrocyte|Upper-layer excitatory neuron|L2/3 excitatory neuron,6
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|PVALB inhibitory neuron|SST inhibitory neuron,6
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|VIP inhibitory neuron|L6 excitatory neuron,6
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Upper rhombic lip-derived neuron|Deep-layer excitatory neuron|TSHZ2 L4/5 excitatory neuron,6
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Upper rhombic lip-derived neuron|Deep-layer excitatory neuron|L5/6 excitatory neuron,6
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|PVALB inhibitory neuron|Deep-layer excitatory neuron|L5b excitatory neuron,6
+GSE243292,Epithelial cell|Glial cell of brain|Oligodendrocyte|PVALB inhibitory neuron,6
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Midbrain-derived inhibitory neuron|SST inhibitory neuron,6
+GSE243292,Immune cell|Myeloid cell|Macrophage|cDC|cDC2,6
+GSE243292,Neuron|Glial cell of brain|Macrophage|Tissue resident macrophage|Microglia,6
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Thalamic excitatory neuron,5
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Fibrous astrocyte,5
+GSE243292,Neuron|Neuron of retina|Inhibitory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron,5
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|MGE-derived inhibitory neuron|SST inhibitory neuron|L5/6 excitatory neuron,5
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|CGE-derived inhibitory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,5
+GSE243292,Fibroblast,5
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Pyramidal neuron|Deep-layer excitatory neuron|L6 excitatory neuron,5
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|CXCL14 inhibitory neuron|SST inhibitory neuron,5
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons,5
+GSE243292,Neuron|Neuron of retina|Oligodendrocyte|CGE-derived inhibitory neuron|VIP inhibitory neuron,5
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Pyramidal neuron|Deep-layer excitatory neuron,5
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|ILC|Upper-layer excitatory neuron|L2/3 excitatory neuron,5
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|D1 medium spiny neuron,5
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Cerebellar inhibitory neuron|PAX2 inhibitory neuron,5
+GSE243292,Neuron|Glial cell of brain|Ganglion cell,5
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Splatter neuron|Deep-layer excitatory neuron,5
+GSE243292,Neuron|Glial cell of brain|Inhibitory neuron|MGE-derived inhibitory neuron|SST inhibitory neuron,5
+GSE243292,Neuron|Glial cell of brain|Inhibitory neuron|Splatter neuron,5
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron|SST inhibitory neuron,5
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|CGE-derived inhibitory neuron,5
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|Upper rhombic lip-derived neuron,5
+GSE243292,Fibroblast|NR4A3 fibroblast,5
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L5b excitatory neuron,5
+GSE243292,Immune cell|Myeloid cell|Macrophage|DIAPH3+ macrophage,5
+GSE243292,Glial cell,5
+GSE243292,Immune cell|Lymphoid cell|B cell,5
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|MGE-derived inhibitory neuron|SST inhibitory neuron,5
+GSE243292,Glial cell|Glial cell of brain|Excitatory neuron,5
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|IL1RAPL1+ Leyding cell,5
+GSE243292,Immune cell|Myeloid cell|Dendritic cell|cDC|cDC2,5
+GSE243292,Glial cell|Glial cell of brain|Oligodendrocyte|Pyramidal neuron,5
+GSE243292,Glial cell|Epithelial cell of eye|Astrocyte,5
+GSE243292,Immune cell,5
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Upper-layer excitatory neuron|TSHZ2 L4/5 excitatory neuron,5
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|PVALB inhibitory neuron|SV2C inhibitory neuron,5
+GSE243292,Neuron|Neuron of retina|Bipolar cell|PCP4L1+ bipolar cell,4
+GSE243292,Unassigned|Glial cell of brain|Oligodendrocyte,4
+GSE243292,Epithelial cell|Epithelial cell of kidney|Astrocyte|Fibrous astrocyte,4
+GSE243292,Neuron|Neuron of retina|Oligodendrocyte|Splatter neuron,4
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Hippocampal CA1-3 neuron|L2/3 excitatory neuron,4
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron|Deep-layer excitatory neuron|L6 excitatory neuron,4
+GSE243292,Epithelial cell|Epithelial cell of kidney|Renal epithelial cell - distal tubules,4
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron|Upper-layer excitatory neuron,4
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|Oligodendrocyte progenitor cell,4
+GSE243292,Neuron|Neuron of brain|Astrocyte|Oligodendrocyte progenitor cell,4
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Upper-layer excitatory neuron|L5 excitatory neuron,4
+GSE243292,Fibroblast|Epithelial cell of eye|Eye melanocyte,4
+GSE243292,Neuron|Neuron of brain|B cell|Plasma cell,4
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Fibrous astrocyte|Upper-layer excitatory neuron|L2/3 excitatory neuron,4
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron,4
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Hippocampal CA1-3 neuron|L5 excitatory neuron,4
+GSE243292,Neuron|Lymphoid cell|Red blood cell,4
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Hippocampal CA4 neuron,4
+GSE243292,Glial cell|Muller glia|Astrocyte,4
+GSE243292,Neuron|Epithelial cell of eye|Oligodendrocyte,4
+GSE243292,Immune cell|Epithelial cell of eye|Eye melanocyte,4
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Hippocampal CA1-3 neuron,4
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Splatter neuron|VIP inhibitory neuron,4
+GSE243292,Epithelial cell|Neuron of brain|Oligodendrocyte|ROBO2+ fetal Sertoli cell,4
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|Hippocampal excitatory neurons,4
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|Oligodendrocyte progenitor cell|VIP inhibitory neuron,4
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Upper-layer excitatory neuron|L5/6 excitatory neuron,4
+GSE243292,Neuron|Lymphoid cell|B cell,4
+GSE243292,Unassigned|Erythrocyte/Megakaryocyte|Red blood cell,4
+GSE243292,Epithelial cell|Neuron of retina|Ciliary body cell,4
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Upper rhombic lip-derived neuron|Deep-layer excitatory neuron,4
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron|Hippocampal dentate gyrus neuron,4
+GSE243292,Neuron|Neuron of retina|Oligodendrocyte|Cone-OFF-bipolar cell,3
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,3
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Midbrain-derived inhibitory neuron|SV2C inhibitory neuron,3
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L4 excitatory neuron,3
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|Cortical excitatory neuron,3
+GSE243292,Unassigned|Glial cell of brain,3
+GSE243292,Epithelial cell|Epithelial cell of testis|Ciliary body cell,3
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|D1 medium spiny neuron|L5/6 excitatory neuron,3
+GSE243292,Endothelial cell|Endothelial‑mesenchymal transition EC,3
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|D2 medium spiny neuron,3
+GSE243292,Perivascular cell|Pericyte|Red blood cell,3
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|Deep-layer excitatory neuron|L5/6 excitatory neuron,3
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Midbrain-derived inhibitory neuron|VIP inhibitory neuron,3
+GSE243292,Neuron|Neuron of retina|Amacrine cell|PLCH1 L4/5 excitatory neuron,3
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|Hippocampal excitatory neurons,3
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Hippocampal dentate gyrus neuron,3
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Splatter neuron|VIP inhibitory neuron,3
+GSE243292,Epithelial cell|Epithelial cell of eye|Melanocyte,3
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Hippocampal CA1-3 neuron|L2/3 excitatory neuron,3
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Thalamic excitatory neuron|SV2C inhibitory neuron,3
+GSE243292,Epithelial cell|Epithelial cell of eye|Oligodendrocyte|PVALB inhibitory neuron,3
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Deep-layer excitatory neuron|L5 excitatory neuron,3
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Tissue resident macrophage|Microglia,3
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|PVALB inhibitory neuron|PAX2 inhibitory neuron,3
+GSE243292,Neuron|Neuron of brain|Amacrine cell|PLCH1 L4/5 excitatory neuron,3
+GSE243292,Glial cell|Glial cell of brain|Oligodendrocyte|Hippocampal excitatory neurons,3
+GSE243292,Epithelial cell|Epithelial cell of kidney|Ciliary body cell|Fibrous astrocyte,3
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|Protoplasmic astrocyte,3
+GSE243292,Epithelial cell,3
+GSE243292,Neuron|Neuron of brain|Astrocyte|Fibrous astrocyte|Deep-layer excitatory neuron|L5/6 excitatory neuron,3
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Thalamic excitatory neuron,3
+GSE243292,Endothelial cell|Pericyte,3
+GSE243292,Epithelial cell|Epithelial cell of kidney|Renal intercalated cell|Type B intercalated cell,3
+GSE243292,Epithelial cell|Mesothelial cell,3
+GSE243292,Neuron|Neuron of retina|Miscellaneous neuron|Cone-OFF-bipolar cell,3
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Midbrain-derived inhibitory neuron,3
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|Upper-layer excitatory neuron|L6 excitatory neuron,3
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Medium spiny neurons|D2 medium spiny neuron,3
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Lower rhombic lip-derived neuron,3
+GSE243292,Epithelial cell|Neuron of retina|Horizontal cell,3
+GSE243292,Neuron|Neuron of retina|Inhibitory neuron|PVALB inhibitory neuron,3
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Oligodendrocyte progenitor cell|Deep-layer excitatory neuron|L5b excitatory neuron,3
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Midbrain-derived inhibitory neuron,3
+GSE243292,Epithelial cell|Erythrocyte/Megakaryocyte|Red blood cell,3
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|Oligodendrocyte progenitor cell|Deep-layer excitatory neuron|L5b excitatory neuron,3
+GSE243292,Glial cell|Glial cell of brain|Astrocyte|Tissue resident macrophage,3
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|VIP inhibitory neuron,3
+GSE243292,Glial cell|Epithelial cell of eye|Ciliary body cell|Fibrous astrocyte,3
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|Midbrain-derived inhibitory neuron,3
+GSE243292,Epithelial cell|Neuron of brain|Oligodendrocyte|PVALB inhibitory neuron,3
+GSE243292,Immune cell|Myeloid cell|B cell|Plasma cell,3
+GSE243292,Neuron|CFD+MGP+ fibroblast,3
+GSE243292,Fibroblast|CFD+MGP+ fibroblast|Eye melanocyte,3
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron|Deep-layer excitatory neuron|L5b excitatory neuron,3
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron|Hippocampal CA4 neuron,3
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|SST inhibitory neuron,3
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|Upper-layer excitatory neuron,3
+GSE243292,Fibroblast|Metallothionein+ fibroblast,3
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Lower rhombic lip-derived neuron|Deep-layer excitatory neuron|L5 excitatory neuron,3
+GSE243292,Neuron|Glial cell of brain|Astrocyte|MGE-derived inhibitory neuron|SST inhibitory neuron,3
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Hippocampal excitatory neurons,3
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Eccentric medium spiny neuron,3
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|PVALB inhibitory neuron|Deep-layer excitatory neuron|L5b excitatory neuron,3
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Cortical excitatory neuron,3
+GSE243292,Immune cell|Lymphoid cell|T/NK cell|T cell,3
+GSE243292,Glial cell|Glial cell of brain|Astrocyte|Hippocampal excitatory neurons,3
+GSE243292,Neuron|Neuron of retina|B cell,3
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|Oligodendrocyte progenitor cell|VIP inhibitory neuron,3
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|CXCL14 inhibitory neuron|SV2C inhibitory neuron,3
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|ILC,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Mammillary body neuron|Hippocampal CA1-3 neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Upper rhombic lip-derived neuron|Hippocampal dentate gyrus neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|MGE-derived inhibitory neuron|SST inhibitory neuron|L5b excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Medium spiny neurons|Eccentric medium spiny neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron|TSHZ2 L4/5 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|VIP inhibitory neuron|L2/3 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|MGE-derived inhibitory neuron|SST inhibitory neuron,2
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cerebellar inhibitory neuron|SCGN inhibitory neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cone-OFF-bipolar cell,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Medium spiny neurons,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Tissue resident macrophage|Microglia,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Upper rhombic lip-derived neuron|Deep-layer excitatory neuron|L5 excitatory neuron,2
+GSE243292,Neuron|Mesothelial cell,2
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|PVALB inhibitory neuron|Eccentric medium spiny neuron,2
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|PLCH1 L4/5 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Oligodendrocyte progenitor cell|VIP inhibitory neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Hippocampal CA4 neuron|L2/3 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron|D1 medium spiny neuron,2
+GSE243292,Neuron|Neuron of brain|Amacrine cell|PVALB inhibitory neuron,2
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|SST inhibitory neuron|L5/6 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|CXCL14 inhibitory neuron|Deep-layer excitatory neuron|L6 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Hippocampal CA4 neuron|L6 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|PVALB inhibitory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|B cell|PVALB inhibitory neuron,2
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|MGE-derived inhibitory neuron|VIP inhibitory neuron,2
+GSE243292,Neuron|Neuron of brain|Astrocyte|Fibrous astrocyte|Upper-layer excitatory neuron|L2/3 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Pyramidal neuron|Deep-layer excitatory neuron|TSHZ2 L4/5 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|Deep-layer excitatory neuron|L6 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Pyramidal neuron|VIP inhibitory neuron,2
+GSE243292,Neuron|Neuron of brain|Amacrine cell|Splatter neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Tissue-resident NK cell|L6 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron|Deep-layer excitatory neuron|L5 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Hippocampal excitatory neurons|Hippocampal dentate gyrus neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Amygdala excitatory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|B cell precursor,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Splatter neuron|Deep-layer excitatory neuron|L5/6 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Deep-layer excitatory neuron|L6 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Splatter neuron|Deep-layer excitatory neuron|L5b excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron|Deep-layer excitatory neuron|L4 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Deep-layer excitatory neuron|L5/6 excitatory neuron,2
+GSE243292,Neuron|Myeloid cell|Monocyte,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Splatter neuron|Hippocampal dentate gyrus neuron,2
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Hippocampal excitatory neurons|VIP inhibitory neuron,2
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron|PAX2 inhibitory neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Medium spiny neurons|Eccentric medium spiny neuron|L2/3 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Medium spiny neurons|Upper-layer excitatory neuron|L2/3 excitatory neuron,2
+GSE243292,Adipocyte,2
+GSE243292,Neuron|Neuron of retina|Amacrine cell|Splatter neuron,2
+GSE243292,Glial cell|Glial cell of brain|Oligodendrocyte|CGE-derived inhibitory neuron,2
+GSE243292,Glial cell|Neuron of brain|Excitatory neuron,2
+GSE243292,Glial cell|Muller glia|Ciliary body cell|Fibrous astrocyte,2
+GSE243292,Neuron|Neuron of retina|Astrocyte|Protoplasmic astrocyte,2
+GSE243292,Glial cell|Muller glia|Astrocyte|Fibrous astrocyte,2
+GSE243292,Glial cell|Glial cell of brain|Oligodendrocyte|ROBO2+ fetal Sertoli cell,2
+GSE243292,Neuron|Neuron of retina|Bipolar cell|Cone-ON-bipolar cell,2
+GSE243292,Neuron|Neuron of retina|Bipolar cell|Lower rhombic lip-derived neuron,2
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Splatter neuron|PAX2 inhibitory neuron,2
+GSE243292,Glial cell|Glial cell of brain|Miscellaneous neuron,2
+GSE243292,Glial cell|Glial cell of brain|Excitatory neuron|Pyramidal neuron,2
+GSE243292,Glial cell|Glial cell of brain|Excitatory neuron|Hippocampal excitatory neurons,2
+GSE243292,Glial cell|Glial cell of brain|Excitatory neuron|Cortical excitatory neuron,2
+GSE243292,Glial cell|Glial cell of brain|Astrocyte|Pyramidal neuron,2
+GSE243292,Neuron|Neuron of retina|Excitatory neuron|Hippocampal excitatory neurons,2
+GSE243292,Glial cell|Neuron of brain|Oligodendrocyte|CGE-derived inhibitory neuron|VIP inhibitory neuron,2
+GSE243292,Glial cell|Neuron of retina,2
+GSE243292,Neuron|Neuron of retina|Amacrine cell|Oligodendrocyte progenitor cell,2
+GSE243292,Neuron|Neuron of brain|Red blood cell,2
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|Thalamic excitatory neuron,2
+GSE243292,Immune cell|Lymphoid cell|T/NK cell|T cell|CD4 T cell,2
+GSE243292,Immune cell|Myeloid cell,2
+GSE243292,Immune cell|Myeloid cell|B cell|Tissue resident macrophage|Microglia,2
+GSE243292,Immune cell|Myeloid cell|Eye melanocyte,2
+GSE243292,Immune cell|Myeloid cell|Eye melanocyte|Tissue resident macrophage|Microglia,2
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|Lower rhombic lip-derived neuron,2
+GSE243292,Immune cell|Myeloid cell|Macrophage|M1 macrophage|Microglia,2
+GSE243292,Immune cell|Myeloid cell|Macrophage|Plasma cell|Microglia,2
+GSE243292,Immune cell|Myeloid cell|Macrophage|T cell|Microglia,2
+GSE243292,Immune cell|Myeloid cell|Monocyte,2
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Upper rhombic lip-derived neuron|Eccentric medium spiny neuron,2
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Upper rhombic lip-derived neuron|Deep-layer excitatory neuron|L5/6 excitatory neuron,2
+GSE243292,Glial cell|Epithelial cell of eye|Astrocyte|Fibrous astrocyte,2
+GSE243292,Neuron|Neuron of retina|Excitatory neuron|PLCH1 L4/5 excitatory neuron,2
+GSE243292,Fibroblast|Adipose ITLN1 fibroblast,2
+GSE243292,Epithelial cell|Glial cell of brain|Oligodendrocyte|ROBO2+ fetal Sertoli cell,2
+GSE243292,Endothelial cell|CFD+MGP+ fibroblast,2
+GSE243292,Endothelial cell|Lymphoid cell|B cell|Plasma cell,2
+GSE243292,Perivascular cell|Glial cell of brain,2
+GSE243292,Neuron|Vascular smooth muscle cell,2
+GSE243292,Neuron|Skeletal muscle cell|Oligodendrocyte,2
+GSE243292,Epithelial cell|Epithelial cell of eye|B cell,2
+GSE243292,Epithelial cell|Epithelial cell of eye|Horizontal cell,2
+GSE243292,Epithelial cell|Epithelial cell of kidney|Granulosa cell,2
+GSE243292,Neuron|Neuron of retina|Oligodendrocyte|PCP4L1+ bipolar cell,2
+GSE243292,Epithelial cell|Epithelial cell of kidney|Renal intercalated cell|IL1RAPL1+ Leyding cell,2
+GSE243292,Epithelial cell|Epithelial cell of testis|Astrocyte|Fibrous astrocyte,2
+GSE243292,Epithelial cell|Epithelial cell of testis|Ciliary body cell|Fibrous astrocyte,2
+GSE243292,Epithelial cell|Glial cell of brain|Astrocyte|Protoplasmic astrocyte,2
+GSE243292,Neuron|Neuron of retina|Miscellaneous neuron|Upper rhombic lip-derived neuron|Deep-layer excitatory neuron|L5 excitatory neuron,2
+GSE243292,Epithelial cell|Glial cell of brain|Oligodendrocyte|Splatter neuron,2
+GSE243292,Epithelial cell|Neuron of retina|Oligodendrocyte|PVALB inhibitory neuron,2
+GSE243292,Epithelial cell|Lymphoid cell,2
+GSE243292,Neuron|Neuron of retina|Miscellaneous neuron|Lower rhombic lip-derived neuron,2
+GSE243292,Epithelial cell|Mesothelial cell|Astrocyte,2
+GSE243292,Epithelial cell|Mesothelial cell|Astrocyte|Fibrous astrocyte,2
+GSE243292,Neuron|Neuron of retina|Miscellaneous neuron|Cone-ON-bipolar cell,2
+GSE243292,Epithelial cell|Neuron of brain|Astrocyte|Fibrous astrocyte,2
+GSE243292,Neuron|Neuron of retina|Miscellaneous neuron|Cerebellar inhibitory neuron|PAX2 inhibitory neuron,2
+GSE243292,Neuron|Neuron of retina|Miscellaneous neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron,2
+GSE243292,Epithelial cell|Neuron of brain|Eye melanocyte,2
+GSE243292,Epithelial cell|Neuron of brain|Miscellaneous neuron,2
+GSE243292,Neuron|Neuron of retina|Inhibitory neuron|Splatter neuron,2
+GSE243292,Epithelial cell|Neuron of brain|Oligodendrocyte|Thalamic excitatory neuron,2
+GSE243292,Neuron|Neuron of retina|Inhibitory neuron|Midbrain-derived inhibitory neuron,2
+GSE243292,Neuron|Neuron of retina|Inhibitory neuron|MGE-derived inhibitory neuron|SST inhibitory neuron,2
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Splatter neuron|SST inhibitory neuron,2
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Fibrous astrocyte|Deep-layer excitatory neuron|L5/6 excitatory neuron,2
+GSE243292,Neuron|Glial cell of brain|Inhibitory neuron|Fibrous astrocyte,2
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Mammillary body neuron,2
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|Midbrain-derived inhibitory neuron,2
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|CGE-derived inhibitory neuron,2
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Splatter neuron|PAX2 inhibitory neuron,2
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|Cerebellar inhibitory neuron|SCGN inhibitory neuron,2
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|Cortical excitatory neuron|Upper-layer excitatory neuron,2
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|Cerebellar inhibitory neuron,2
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Splatter neuron|D1 medium spiny neuron,2
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Cerebellar inhibitory neuron,2
+GSE243292,Neuron|Glial cell of brain|Astrocyte|CGE-derived inhibitory neuron|VIP inhibitory neuron,2
+GSE243292,Neuron|Glial cell of brain|Megakaryocyte,2
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|MGE-derived inhibitory neuron|SST inhibitory neuron|L5/6 excitatory neuron,2
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron,2
+GSE243292,Neuron|Lymphoid cell|Amacrine cell,2
+GSE243292,Neuron|Neuron of brain|Macrophage|Tissue resident macrophage|Microglia,2
+GSE243292,Neuron|Epithelial cell of eye|Renal epithelial cell - distal tubules,2
+GSE243292,Neuron|Lymphoid cell|B cell|Plasma cell|ProB cell,2
+GSE243292,Neuron|Epithelial cell of eye|Oligodendrocyte|PVALB inhibitory neuron,2
+GSE243292,Neuron|Neuron of retina|Miscellaneous neuron|CGE-derived inhibitory neuron,1
+GSE243292,Neuron|Neuron of retina|Inhibitory neuron|Plasma cell|SV2C inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|CXCL14 inhibitory neuron|Deep-layer excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|NK cell|VIP inhibitory neuron,1
+GSE243292,Neuron|Neuron of retina|Inhibitory neuron|Oligodendrocyte progenitor cell,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Midbrain-derived inhibitory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|Eccentric medium spiny neuron|L5/6 excitatory neuron,1
+GSE243292,Neuron|Neuron of retina|Inhibitory neuron|PVALB inhibitory neuron|PAX2 inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Midbrain-derived inhibitory neuron|Deep-layer excitatory neuron,1
+GSE243292,Neuron|Neuron of retina|Miscellaneous neuron|Hippocampal excitatory neurons|Hippocampal dentate gyrus neuron,1
+GSE243292,Neuron|Neuron of retina|Miscellaneous neuron|Hippocampal excitatory neurons,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|Upper-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|Hippocampal CA4 neuron|L6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Upper rhombic lip-derived neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|SST inhibitory neuron|L5/6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Thalamic excitatory neuron|Deep-layer excitatory neuron|L5b excitatory neuron,1
+GSE243292,Neuron|Neuron of retina|Leydig cell|IL1RAPL1+ Leyding cell,1
+GSE243292,Neuron|Neuron of retina|Macrophage|Tissue resident macrophage|Microglia,1
+GSE243292,Neuron|Neuron of retina|Merkel cell carcinoma enriched epithelial cell,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|SV2C inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron|L6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Upper rhombic lip-derived neuron|Deep-layer excitatory neuron,1
+GSE243292,Neuron|Neuron of retina|Miscellaneous neuron|Cerebellar inhibitory neuron,1
+GSE243292,Neuron|Neuron of retina|Miscellaneous neuron|Upper rhombic lip-derived neuron|Hippocampal dentate gyrus neuron,1
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|PVALB inhibitory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of retina|Oligodendrocyte|B cell precursor|ProB cell,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|B cell precursor|VIP inhibitory neuron|L6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron|Eccentric medium spiny neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Pyramidal neuron|VIP inhibitory neuron,1
+GSE243292,Neuron|Vascular smooth muscle cell|Astrocyte,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Pyramidal neuron,1
+GSE243292,Perivascular cell|Pericyte|B cell|Plasma cell,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|PVALB inhibitory neuron|SCGN inhibitory neuron,1
+GSE243292,Unassigned|Epithelial cell of eye|Eye melanocyte,1
+GSE243292,Neuron|SCN7A fibroblast,1
+GSE243292,Unassigned|Erythrocyte/Megakaryocyte|Red blood cell|Erythroblast,1
+GSE243292,Unassigned|Glial cell of brain|Astrocyte,1
+GSE243292,Unassigned|Glial cell of brain|Astrocyte|Tissue resident macrophage|Microglia,1
+GSE243292,Unassigned|Glial cell of brain|Oligodendrocyte|CGE-derived inhibitory neuron|VIP inhibitory neuron,1
+GSE243292,Unassigned|Metallothionein+ fibroblast,1
+GSE243292,Neuron|Neuron of brain|Eye melanocyte|Plasma cell,1
+GSE243292,Neuron|Skeletal muscle cell|Skeletal muscle myoblast|Oligodendrocyte progenitor cell,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron|Microglia,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Naive B cell|ProB cell,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Splatter neuron|D2 medium spiny neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Splatter neuron|Eccentric medium spiny neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Upper rhombic lip-derived neuron|Deep-layer excitatory neuron|L5/6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Splatter neuron|Deep-layer excitatory neuron|L6 excitatory neuron,1
+GSE243292,Neuron|Neuron of retina|Oligodendrocyte|Cerebellar inhibitory neuron|PAX2 inhibitory neuron,1
+GSE243292,Neuron|Neuron of retina|Oligodendrocyte|Hippocampal excitatory neurons,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Splatter neuron|Deep-layer excitatory neuron|L5b excitatory neuron,1
+GSE243292,Neuron|Neuron of retina|Oligodendrocyte|PVALB inhibitory neuron|PAX2 inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|PVALB inhibitory neuron|Deep-layer excitatory neuron|TSHZ2 L4/5 excitatory neuron,1
+GSE243292,Neuron|Neuron of retina|Oligodendrocyte|Pyramidal neuron,1
+GSE243292,Neuron|Neuron of retina|PP cell,1
+GSE243292,Neuron|Neuron of retina|Renal epithelial cell - distal tubules,1
+GSE243292,Neuron|PCOLCE2 fibroblast,1
+GSE243292,Neuron|Pericyte|Astrocyte,1
+GSE243292,Neuron|Pericyte|Macrophage|Oligodendrocyte progenitor cell|Microglia,1
+GSE243292,Neuron|Neuron of retina|Oligodendrocyte|Cerebellar inhibitory neuron,1
+GSE243292,Neuron|Neuron of retina|Inhibitory neuron|CGE-derived inhibitory neuron|PAX2 inhibitory neuron,1
+GSE243292,Neuron|Neuron of retina|Inhibitory neuron|Cerebellar inhibitory neuron|PAX2 inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Tuft cell,1
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|PVALB inhibitory neuron|PAX2 inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|PVALB inhibitory neuron|VIP inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|MGE-derived inhibitory neuron|SV2C inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Renal epithelial cell - distal tubules,1
+GSE243292,Neuron|Neuron of brain|T/NK cell|ILC|SLAMF1-XCL+ ILC,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|SST inhibitory neuron,1
+GSE243292,Neuron|Neuron of retina|Amacrine cell|CGE-derived inhibitory neuron,1
+GSE243292,Neuron|Neuron of retina|Amacrine cell|PVALB inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|PAX2 inhibitory neuron,1
+GSE243292,Neuron|Neuron of retina|Amacrine cell|Cerebellar inhibitory neuron|PAX2 inhibitory neuron,1
+GSE243292,Neuron|Neuron of retina|Amacrine cell|Fibrous astrocyte,1
+GSE243292,Neuron|Neuron of retina|Amacrine cell|MGE-derived inhibitory neuron|SST inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|Eccentric medium spiny neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of retina|Amacrine cell|MT2A+ granulosa cell,1
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Lower rhombic lip-derived neuron|Deep-layer excitatory neuron|L5 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|MGE-derived inhibitory neuron|Deep-layer excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Medium spiny neurons|Deep-layer excitatory neuron|L5/6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|PCP4L1+ bipolar cell,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Lower rhombic lip-derived neuron|SST inhibitory neuron|L5/6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Oligodendrocyte|IL1RAPL1+ Leyding cell,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Lower rhombic lip-derived neuron|Deep-layer excitatory neuron|L6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|PCP4L1+ bipolar cell|Deep-layer excitatory neuron|L5 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Upper rhombic lip-derived neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|VIP inhibitory neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|ILC|SLAMF1-XCL+ ILC|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|VIP inhibitory neuron|L6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Thalamic excitatory neuron|PAX2 inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|ILC|SLAMF1+XCL- ILC,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|IL1RAPL1+ Leyding cell,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Hippocampal excitatory neurons,1
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Splatter neuron|Eccentric medium spiny neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Mammillary body neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Plasma cell|SV2C inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Upper rhombic lip-derived neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of retina|Excitatory neuron|Thalamic excitatory neuron,1
+GSE243292,Neuron|Neuron of retina|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|TSHZ2 L4/5 excitatory neuron,1
+GSE243292,Neuron|Neuron of retina|Excitatory neuron|Cortical excitatory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|D1 medium spiny neuron|L6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|Deep-layer excitatory neuron|L5b excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|CGE-derived inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cerebellar inhibitory neuron|VIP inhibitory neuron,1
+GSE243292,Neuron|Neuron of retina|Excitatory neuron|Upper rhombic lip-derived neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Mammillary body neuron|VIP inhibitory neuron,1
+GSE243292,Neuron|Neuron of retina|Ganglion cell|PVALB inhibitory neuron,1
+GSE243292,Neuron|Neuron of retina|Inhibitory neuron|CGE-derived inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Pyramidal neuron|VIP inhibitory neuron,1
+GSE243292,Neuron|Neuron of retina|Inhibitory neuron|CGE-derived inhibitory neuron|SV2C inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cerebellar inhibitory neuron|SV2C inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Leydig cell|IL1RAPL1+ Leyding cell,1
+GSE243292,Neuron|Neuron of retina|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L5 excitatory neuron,1
+GSE243292,Neuron|Neuron of retina|Excitatory neuron|Cone-OFF-bipolar cell|Deep-layer excitatory neuron|L5/6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Cone-OFF-bipolar cell,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|D2 medium spiny neuron|L6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|D2 medium spiny neuron|L5b excitatory neuron,1
+GSE243292,Neuron|Neuron of retina|Bipolar cell|Hippocampal excitatory neurons|Hippocampal dentate gyrus neuron,1
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Cone-OFF-bipolar cell|Deep-layer excitatory neuron|L5/6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Cone-OFF-bipolar cell|SST inhibitory neuron,1
+GSE243292,Neuron|Neuron of retina|B cell|B cell precursor|PreB cell,1
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|TSHZ2 L4/5 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Hippocampal excitatory neurons|SST inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Miscellaneous neuron|Hippocampal excitatory neurons|VIP inhibitory neuron,1
+GSE243292,Neuron|Neuron of retina|Astrocyte|Oligodendrocyte progenitor cell,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Upper rhombic lip-derived neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of retina|Astrocyte|Fibrous astrocyte,1
+GSE243292,Neuron|Neuron of retina|Astrocyte|Cone-OFF-bipolar cell,1
+GSE243292,Neuron|Neuron of brain|Inhibitory neuron|PVALB inhibitory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|B cell|Plasma cell|VIP inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Upper rhombic lip-derived neuron|SLAMF1-XCL+ ILC,1
+GSE243292,Glial cell|Muller glia|Ciliary body cell,1
+GSE243292,Glial cell|Neuron of brain|Oligodendrocyte|Cortical excitatory neuron,1
+GSE243292,Glial cell|Neuron of brain|Oligodendrocyte|PVALB inhibitory neuron,1
+GSE243292,Glial cell|Neuron of retina|Astrocyte|Fibrous astrocyte,1
+GSE243292,Glial cell|Neuron of retina|Bipolar cell,1
+GSE243292,Glial cell|Neuron of retina|Bipolar cell|Cone-ON-bipolar cell,1
+GSE243292,Glial cell|Neuron of retina|Oligodendrocyte|CGE-derived inhibitory neuron|VIP inhibitory neuron,1
+GSE243292,Glial cell|Neuron of retina|Oligodendrocyte|Cone-OFF-bipolar cell,1
+GSE243292,Immune cell|Adipose ITLN1 fibroblast,1
+GSE243292,Immune cell|CFD+MGP+ fibroblast,1
+GSE243292,Immune cell|Epithelial cell of eye|Eye melanocyte|Tissue resident macrophage|Microglia,1
+GSE243292,Immune cell|Erythrocyte/Megakaryocyte|Eye melanocyte,1
+GSE243292,Immune cell|Erythrocyte/Megakaryocyte|Fetal MHC- venous EC|Fetal MHC- Collagen+ venous EC|CD8 T cell|CD8aa+ T cell,1
+GSE243292,Immune cell|Erythrocyte/Megakaryocyte|Red blood cell|Erythroblast,1
+GSE243292,Immune cell|Glial cell of brain|Astrocyte,1
+GSE243292,Immune cell|Glial cell of brain|Astrocyte|Fibrous astrocyte,1
+GSE243292,Glial cell|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron,1
+GSE243292,Glial cell|Muller glia|Astrocyte|Protoplasmic astrocyte,1
+GSE243292,Neuron|Epithelial cell of eye|Oligodendrocyte|CGE-derived inhibitory neuron|VIP inhibitory neuron,1
+GSE243292,Glial cell|Muller glia,1
+GSE243292,Fibroblast|POSTN fibroblast,1
+GSE243292,Fibroblast|Pericyte,1
+GSE243292,Fibroblast|SCN7A fibroblast|Red blood cell,1
+GSE243292,Glial cell|Glial cell of brain|Astrocyte|CGE-derived inhibitory neuron|VIP inhibitory neuron,1
+GSE243292,Glial cell|Glial cell of brain|Astrocyte|Fibrous astrocyte|Upper-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE243292,Glial cell|Glial cell of brain|Bipolar cell|Secretory cell,1
+GSE243292,Glial cell|Glial cell of brain|Excitatory neuron|Fibrous astrocyte,1
+GSE243292,Glial cell|Glial cell of brain|Excitatory neuron|Hippocampal excitatory neurons|Hippocampal CA1-3 neuron,1
+GSE243292,Glial cell|Glial cell of brain|Excitatory neuron|Hippocampal excitatory neurons|VIP inhibitory neuron,1
+GSE243292,Glial cell|Glial cell of brain|Inhibitory neuron,1
+GSE243292,Glial cell|Glial cell of brain|Inhibitory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron,1
+GSE243292,Glial cell|Glial cell of brain|Miscellaneous neuron|Splatter neuron,1
+GSE243292,Glial cell|Glial cell of brain|Oligodendrocyte|Cerebellar inhibitory neuron,1
+GSE243292,Glial cell|Glial cell of brain|Oligodendrocyte|Cone-OFF-bipolar cell,1
+GSE243292,Glial cell|Glial cell of brain|Oligodendrocyte|Oligodendrocyte progenitor cell|VIP inhibitory neuron,1
+GSE243292,Immune cell|Glial cell of brain|Astrocyte|Tissue resident macrophage|Microglia,1
+GSE243292,Immune cell|Glial cell of brain|Macrophage|Tissue resident macrophage|Microglia,1
+GSE243292,Immune cell|Lymphoid cell,1
+GSE243292,Immune cell|Lymphoid cell|Astrocyte|Tissue resident macrophage|Microglia,1
+GSE243292,Muscle cell|Epithelial cell of eye|Eye melanocyte,1
+GSE243292,Muscle cell|Epithelial cell of eye|Oligodendrocyte,1
+GSE243292,Muscle cell|Erythrocyte/Megakaryocyte|Red blood cell,1
+GSE243292,Muscle cell|Lymphoid cell|Red blood cell,1
+GSE243292,Neuron|Adipose ITLN1 fibroblast,1
+GSE243292,Neuron|Arterial EC,1
+GSE243292,Neuron|CFD+MGP+ fibroblast|Red blood cell,1
+GSE243292,Neuron|CFD+MGP+ fibroblast|Red blood cell|Plasma cell,1
+GSE243292,Neuron|Cardiomyocyte|Astrocyte|Protoplasmic astrocyte,1
+GSE243292,Neuron|Endocardial cell,1
+GSE243292,Neuron|Endocrine cell,1
+GSE243292,Neuron|Epithelial cell of adrenal gland|Chromaffin cell,1
+GSE243292,Neuron|Epithelial cell of eye,1
+GSE243292,Neuron|Epithelial cell of eye|Amacrine cell|Splatter neuron,1
+GSE243292,Neuron|Epithelial cell of eye|Astrocyte|Protoplasmic astrocyte,1
+GSE243292,Immune cell|Vascular smooth muscle cell,1
+GSE243292,Immune cell|Myeloid cell|Monocyte|Neutrophil,1
+GSE243292,Immune cell|Myeloid cell|Monocyte|CD16 monocyte,1
+GSE243292,Immune cell|Lymphoid cell|T/NK cell|Tissue resident macrophage|Microglia,1
+GSE243292,Immune cell|Lymphoid cell|Macrophage,1
+GSE243292,Immune cell|Lymphoid cell|Macrophage|T cell|Microglia,1
+GSE243292,Immune cell|Lymphoid cell|Macrophage|Tissue resident macrophage|Microglia,1
+GSE243292,Immune cell|Lymphoid cell|Red blood cell,1
+GSE243292,Immune cell|Lymphoid cell|Red blood cell|T cell|abT (entry) cell,1
+GSE243292,Immune cell|Lymphoid cell|T/NK cell|T cell|abT (entry) cell,1
+GSE243292,Immune cell|Myeloid cell|B cell|Tissue resident macrophage|Hofbauer cell,1
+GSE243292,Immune cell|Myeloid cell|Macrophage|Tissue resident macrophage|Hofbauer cell,1
+GSE243292,Immune cell|Myeloid cell|B cell|cDC,1
+GSE243292,Immune cell|Myeloid cell|Macrophage|B cell precursor|ProB cell,1
+GSE243292,Immune cell|Myeloid cell|Macrophage|DIAPH3+ macrophage|Microglia,1
+GSE243292,Immune cell|Myeloid cell|Macrophage|Plasma cell,1
+GSE243292,Immune cell|Myeloid cell|Macrophage|T cell,1
+GSE243292,Immune cell|Myeloid cell|Macrophage|T cell|cDC2,1
+GSE243292,Fibroblast|NR4A3 fibroblast|Red blood cell|Oligodendrocyte progenitor cell,1
+GSE243292,Fibroblast|Mesothelial cell,1
+GSE243292,Fibroblast|Lymphoid cell|Red blood cell,1
+GSE243292,Epithelial cell|Epithelial cell of kidney|Renal epithelial cell - distal tubules|IL1RAPL1+ Leyding cell,1
+GSE243292,Epithelial cell|Epithelial cell of adrenal gland|Astrocyte,1
+GSE243292,Epithelial cell|Epithelial cell of adrenal gland|Ciliary body cell,1
+GSE243292,Epithelial cell|Epithelial cell of eye,1
+GSE243292,Epithelial cell|Epithelial cell of eye|B cell|Plasma cell,1
+GSE243292,Epithelial cell|Epithelial cell of eye|Eye melanocyte|ROBO2+ fetal Sertoli cell,1
+GSE243292,Epithelial cell|Epithelial cell of eye|Oligodendrocyte|IL1RAPL1+ Leyding cell,1
+GSE243292,Epithelial cell|Epithelial cell of eye|Renal epithelial cell - distal tubules,1
+GSE243292,Epithelial cell|Epithelial cell of eye|Renal intercalated cell|Type B intercalated cell,1
+GSE243292,Epithelial cell|Epithelial cell of eye|Sertoli cell|ROBO2+ fetal Sertoli cell,1
+GSE243292,Epithelial cell|Epithelial cell of kidney|B cell|Type B intercalated cell,1
+GSE243292,Epithelial cell|Epithelial cell of kidney|Ciliary body cell|Podocyte,1
+GSE243292,Epithelial cell|Epithelial cell of kidney|Ciliary body cell|T cell|CD4 T cell|Memory CD4 T cell,1
+GSE243292,Epithelial cell|Epithelial cell of kidney|Leydig cell|Splatter neuron,1
+GSE243292,Epithelial cell|Epithelial cell of kidney|Oligodendrocyte,1
+GSE243292,Epithelial cell|Epithelial cell of kidney|Oligodendrocyte|Fibrous astrocyte,1
+GSE243292,Epithelial cell|Endocrine cell|Ciliary body cell,1
+GSE243292,Epithelial cell|Endocrine cell,1
+GSE243292,Epithelial cell|Endocardial cell,1
+GSE243292,Endothelial cell|Glial cell of brain|Astrocyte,1
+GSE243292,Endothelial cell|Capillary EC|Red blood cell,1
+GSE243292,Endothelial cell|Endocardial cell,1
+GSE243292,Endothelial cell|Endocardial cell|Red blood cell,1
+GSE243292,Endothelial cell|Epithelial cell of eye|Eye melanocyte,1
+GSE243292,Endothelial cell|Epithelial cell of lung|Aerocyte,1
+GSE243292,Endothelial cell|Glial cell of brain,1
+GSE243292,Endothelial cell|Glial cell of brain|Oligodendrocyte,1
+GSE243292,Epithelial cell|CFD+MGP+ fibroblast,1
+GSE243292,Endothelial cell|Lymphatic EC,1
+GSE243292,Endothelial cell|Lymphatic EC|Red blood cell,1
+GSE243292,Endothelial cell|Lymphoid cell,1
+GSE243292,Endothelial cell|PCOLCE2 fibroblast,1
+GSE243292,Epithelial cell|Arterial EC,1
+GSE243292,Epithelial cell|Arterial EC|Excitatory neuron,1
+GSE243292,Epithelial cell|Epithelial cell of kidney|Oligodendrocyte|Plasma cell,1
+GSE243292,Epithelial cell|Epithelial cell of kidney|Renal epithelial cell - distal tubules|Type B intercalated cell,1
+GSE243292,Fibroblast|Epithelial cell of testis|Peritubular myoid cell|Peritubular myoid cell progenitor,1
+GSE243292,Epithelial cell|Epithelial cell of lung|Aerocyte,1
+GSE243292,Epithelial cell|Neuron of brain|Inhibitory neuron|PVALB inhibitory neuron,1
+GSE243292,Epithelial cell|Neuron of brain|Melanocyte,1
+GSE243292,Epithelial cell|Neuron of brain|Oligodendrocyte|CGE-derived inhibitory neuron,1
+GSE243292,Epithelial cell|Neuron of brain|Oligodendrocyte|CGE-derived inhibitory neuron|VIP inhibitory neuron,1
+GSE243292,Epithelial cell|Neuron of brain|Oligodendrocyte|Cerebellar inhibitory neuron,1
+GSE243292,Epithelial cell|Neuron of retina|Amacrine cell|PVALB inhibitory neuron,1
+GSE243292,Epithelial cell|Neuron of retina|Amacrine cell|ROBO2+ fetal Sertoli cell,1
+GSE243292,Epithelial cell|Neuron of retina|B cell|ROBO2+ fetal Sertoli cell,1
+GSE243292,Epithelial cell|Neuron of retina|Inhibitory neuron|Cerebellar inhibitory neuron,1
+GSE243292,Epithelial cell|Neuron of retina|Oligodendrocyte|IL1RAPL1+ Leyding cell,1
+GSE243292,Epithelial cell|Neuron of retina|Oligodendrocyte|Splatter neuron,1
+GSE243292,Fibroblast|CFD+MGP+ fibroblast|Red blood cell,1
+GSE243292,Fibroblast|CFD+MGP+ fibroblast|T/NK cell|T cell,1
+GSE243292,Fibroblast|Capillary EC|Red blood cell,1
+GSE243292,Fibroblast|Epithelial cell of eye,1
+GSE243292,Epithelial cell|Neuron of brain|Inhibitory neuron|Cerebellar inhibitory neuron|PAX2 inhibitory neuron,1
+GSE243292,Epithelial cell|Neuron of brain|Excitatory neuron|IL1RAPL1+ Leyding cell,1
+GSE243292,Epithelial cell|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Hippocampal dentate gyrus neuron,1
+GSE243292,Epithelial cell|Glial cell of brain|Renal epithelial cell - distal tubules,1
+GSE243292,Epithelial cell|Epithelial cell of testis|Leydig cell|IL1RAPL1+ Leyding cell,1
+GSE243292,Epithelial cell|Epithelial cell of testis|Leydig cell|ROBO2+ fetal Sertoli cell,1
+GSE243292,Epithelial cell|Epithelial cell of testis|Sertoli cell|ROBO2+ fetal Sertoli cell,1
+GSE243292,Epithelial cell|Glial cell of brain|Astrocyte|Podocyte,1
+GSE243292,Epithelial cell|Glial cell of brain|Oligodendrocyte|Fibrous astrocyte,1
+GSE243292,Epithelial cell|Glial cell of brain|Oligodendrocyte|IL1RAPL1+ Leyding cell,1
+GSE243292,Epithelial cell|Lymphoid cell|B cell,1
+GSE243292,Epithelial cell|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Hippocampal CA4 neuron,1
+GSE243292,Epithelial cell|Lymphoid cell|B cell|Plasma cell,1
+GSE243292,Epithelial cell|Lymphoid cell|Merkel cell carcinoma enriched epithelial cell,1
+GSE243292,Epithelial cell|NR4A3 fibroblast|Ciliary body cell,1
+GSE243292,Epithelial cell|Neuron of brain|Ciliary body cell,1
+GSE243292,Epithelial cell|Neuron of brain|Ciliary body cell|Fibrous astrocyte,1
+GSE243292,Epithelial cell|Neuron of brain|Excitatory neuron,1
+GSE243292,Neuron|Epithelial cell of eye|Ciliary body cell|Splatter neuron,1
+GSE243292,Neuron|Epithelial cell of eye|Red blood cell,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Upper rhombic lip-derived neuron|Eccentric medium spiny neuron,1
+GSE243292,Neuron|Neuron of brain|Bipolar cell|Lower rhombic lip-derived neuron,1
+GSE243292,Neuron|Neuron of brain|Ciliary body cell|Fibrous astrocyte,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Amygdala excitatory neuron|Deep-layer excitatory neuron|L5/6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Amygdala excitatory neuron|Hippocampal CA1-3 neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Amygdala excitatory neuron|VIP inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|B cell precursor|Deep-layer excitatory neuron|L5 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|B cell precursor|Deep-layer excitatory neuron|L6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|B cell precursor|Deep-layer excitatory neuron|TSHZ2 L4/5 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|CGE-derived inhibitory neuron|Deep-layer excitatory neuron|L6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|CGE-derived inhibitory neuron|Hippocampal dentate gyrus neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|CGE-derived inhibitory neuron|Microglia,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|CGE-derived inhibitory neuron|ProB cell,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cerebellar inhibitory neuron|PAX2 inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cerebellar inhibitory neuron|Upper-layer excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|D1 medium spiny neuron|L6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Ciliary body cell,1
+GSE243292,Neuron|Neuron of brain|Bipolar cell|Hippocampal excitatory neurons|Hippocampal dentate gyrus neuron,1
+GSE243292,Neuron|Epithelial cell of kidney|Astrocyte|MT2A+ granulosa cell,1
+GSE243292,Neuron|Neuron of brain|Bipolar cell|Hippocampal excitatory neurons,1
+GSE243292,Neuron|Neuron of brain|Amacrine cell|Cerebellar inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Amacrine cell|MGE-derived inhibitory neuron|SST inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Amacrine cell|Oligodendrocyte progenitor cell,1
+GSE243292,Neuron|Neuron of brain|Astrocyte|Cortical excitatory neuron|Upper-layer excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Astrocyte|Cortical excitatory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Astrocyte|PVALB inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Astrocyte|Plasma cell,1
+GSE243292,Neuron|Neuron of brain|Astrocyte|Protoplasmic astrocyte,1
+GSE243292,Neuron|Neuron of brain|Astrocyte|Pyramidal neuron,1
+GSE243292,Neuron|Neuron of brain|Astrocyte|Splatter neuron,1
+GSE243292,Neuron|Neuron of brain|Astrocyte|Tissue resident macrophage|Microglia,1
+GSE243292,Neuron|Neuron of brain|B cell|Oligodendrocyte progenitor cell,1
+GSE243292,Neuron|Neuron of brain|Bipolar cell,1
+GSE243292,Neuron|Neuron of brain|Bipolar cell|CGE-derived inhibitory neuron|ProB cell,1
+GSE243292,Neuron|Neuron of brain|Bipolar cell|Cone-OFF-bipolar cell|Deep-layer excitatory neuron|L5/6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|D2 medium spiny neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Eccentric medium spiny neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Eccentric medium spiny neuron|L5/6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Hippocampal CA4 neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Plasma cell,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Protoplasmic astrocyte,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Protoplasmic astrocyte|Upper-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Pyramidal neuron|Deep-layer excitatory neuron|L4 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Pyramidal neuron|Deep-layer excitatory neuron|L5/6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|ROBO2+ fetal Sertoli cell,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Splatter neuron|Hippocampal CA1-3 neuron|L5/6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|T cell|CD4 T cell|L5 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|T cell|CD8 T cell,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|T cell|Double positive T cell,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Thalamic excitatory neuron|Deep-layer excitatory neuron|Cycling late hemoglobin+ erythroblast,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Thalamic excitatory neuron|Deep-layer excitatory neuron|L4 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Thalamic excitatory neuron|PAX2 inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Tissue resident macrophage|Upper-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Upper rhombic lip-derived neuron|Deep-layer excitatory neuron|L4 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|PVALB inhibitory neuron|VIP inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|PVALB inhibitory neuron|Deep-layer excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron|VIP inhibitory neuron|L6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Hippocampal CA4 neuron|L6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|SCGN inhibitory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Upper-layer excitatory neuron|GZMK NK cell,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|VIP inhibitory neuron|TSHZ2 L4/5 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Fibrous astrocyte|Deep-layer excitatory neuron|L5b excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Fibrous astrocyte|Upper-layer excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Hippocampal CA1-3 neuron|L5b excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|VIP inhibitory neuron|L5b excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Oligodendrocyte progenitor cell|Deep-layer excitatory neuron|L6 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|ILC|Deep-layer excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|ILC|SLAMF1-XCL+ ILC,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Mammillary body neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Medium spiny neurons|Deep-layer excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Medium spiny neurons|Deep-layer excitatory neuron|L5 excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Excitatory neuron|Medium spiny neurons|Deep-layer excitatory neuron|L5b excitatory neuron,1
+GSE243292,Neuron|Neuron of brain|Amacrine cell|CGE-derived inhibitory neuron|VIP inhibitory neuron,1
+GSE243292,Neuron|Myeloid cell|Monocyte|Tissue resident macrophage|Microglia,1
+GSE243292,Neuron|Myeloid cell|Macrophage|Tissue resident macrophage|Hofbauer cell,1
+GSE243292,Neuron|Glial cell of brain|Inhibitory neuron|Tissue resident macrophage|Microglia,1
+GSE243292,Neuron|Glial cell of brain|Ciliary body cell|Fibrous astrocyte,1
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron,1
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L5 excitatory neuron,1
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|Cortical excitatory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|Hippocampal excitatory neurons|Hippocampal CA1-3 neuron,1
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|Hippocampal excitatory neurons|Hippocampal dentate gyrus neuron,1
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron|Deep-layer excitatory neuron,1
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|Pyramidal neuron|VIP inhibitory neuron,1
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|Thalamic excitatory neuron,1
+GSE243292,Neuron|Glial cell of brain|Excitatory neuron|Tissue resident macrophage|Microglia,1
+GSE243292,Neuron|Glial cell of brain|Eye melanocyte|Tissue resident macrophage|Microglia,1
+GSE243292,Neuron|Glial cell of brain|Horizontal cell,1
+GSE243292,Neuron|Glial cell of brain|Inhibitory neuron|CGE-derived inhibitory neuron,1
+GSE243292,Neuron|Glial cell of brain|Inhibitory neuron|Hippocampal excitatory neurons|SST inhibitory neuron,1
+GSE243292,Neuron|Glial cell of brain|Inhibitory neuron|MGE-derived inhibitory neuron|VIP inhibitory neuron,1
+GSE243292,Neuron|Glial cell of brain|Bipolar cell,1
+GSE243292,Neuron|Glial cell of brain|Atrial cardiomyocyte,1
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Tissue resident macrophage,1
+GSE243292,Neuron|Glial cell of brain|Amacrine cell|Splatter neuron,1
+GSE243292,Neuron|Epithelial cell of kidney|Oligodendrocyte|Fibrous astrocyte,1
+GSE243292,Neuron|Epithelial cell of pancreas|Eye melanocyte,1
+GSE243292,Neuron|Erythrocyte/Megakaryocyte|Eye melanocyte,1
+GSE243292,Neuron|Erythrocyte/Megakaryocyte|Megakaryocyte,1
+GSE243292,Neuron|Erythrocyte/Megakaryocyte|Miscellaneous neuron|Splatter neuron,1
+GSE243292,Neuron|Erythrocyte/Megakaryocyte|Red blood cell|Plasma cell,1
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Cortical excitatory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Protoplasmic astrocyte|Upper-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Fibrous astrocyte|Deep-layer excitatory neuron|L5b excitatory neuron,1
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Fibrous astrocyte|Deep-layer excitatory neuron|L6 excitatory neuron,1
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Hippocampal excitatory neurons|Hippocampal dentate gyrus neuron,1
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Oligodendrocyte progenitor cell|Microglia,1
+GSE243292,Neuron|Glial cell of brain|Astrocyte|PLCH1 L4/5 excitatory neuron,1
+GSE243292,Neuron|Glial cell of brain|Astrocyte|Protoplasmic astrocyte|Deep-layer excitatory neuron|L6 excitatory neuron,1
+GSE243292,Neuron|Glial cell of brain|Inhibitory neuron|Midbrain-derived inhibitory neuron,1
+GSE243292,Neuron|Glial cell of brain|Miscellaneous neuron|Upper rhombic lip-derived neuron,1
+GSE243292,Neuron|Myeloid cell|Macrophage|Tissue resident macrophage,1
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|CCSER1 mammary basal cell,1
+GSE243292,Neuron|Lymphoid cell|T/NK cell|T cell|abT (entry) cell,1
+GSE243292,Neuron|Lymphoid cell|T/NK cell|Tissue resident macrophage|Microglia,1
+GSE243292,Neuron|Metallothionein+ fibroblast,1
+GSE243292,Neuron|Myeloid cell,1
+GSE243292,Neuron|Myeloid cell|Astrocyte|Tissue resident macrophage|Microglia,1
+GSE243292,Neuron|Myeloid cell|Excitatory neuron|Tissue resident macrophage|Microglia,1
+GSE243292,Neuron|Myeloid cell|Eye melanocyte,1
+GSE243292,Neuron|Myeloid cell|Eye melanocyte|Tissue resident macrophage|Microglia,1
+GSE243292,Neuron|Myeloid cell|Inhibitory neuron|Tissue resident macrophage|Microglia,1
+GSE243292,Neuron|Myeloid cell|Macrophage,1
+GSE243292,Neuron|Myeloid cell|Macrophage|CXCL14 inhibitory neuron,1
+GSE243292,Neuron|Myeloid cell|Macrophage|Cortical excitatory neuron|Microglia|L6 excitatory neuron,1
+GSE243292,Neuron|Myeloid cell|Macrophage|DIAPH3+ macrophage,1
+GSE243292,Neuron|Myeloid cell|Macrophage|LYVE1 macrophage,1
+GSE243292,Neuron|Myeloid cell|Macrophage|LYVE1 macrophage|Deep-layer excitatory neuron|L5/6 excitatory neuron,1
+GSE243292,Neuron|Lymphoid cell|T/NK cell|Pyramidal neuron,1
+GSE243292,Neuron|Lymphoid cell|Miscellaneous neuron,1
+GSE243292,Neuron|Lymphoid cell|Horizontal cell,1
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|Pyramidal neuron|Microglia,1
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|CGE-derived inhibitory neuron|Microglia,1
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|MGE-derived inhibitory neuron,1
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|MGE-derived inhibitory neuron|SST inhibitory neuron,1
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|Oligodendrocyte progenitor cell|Deep-layer excitatory neuron|L5b excitatory neuron,1
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|Oligodendrocyte progenitor cell|Microglia,1
+GSE243292,Neuron|Glial cell of brain|Oligodendrocyte|PCP4L1+ bipolar cell,1
+GSE243292,Neuron|Glial cell of brain|Red blood cell,1
+GSE243292,Neuron|Lymphoid cell|Eye melanocyte,1
+GSE243292,Neuron|Glial cell of brain|Red blood cell|CCSER1 mammary basal cell,1
+GSE243292,Neuron|Lymphoid cell|B cell|B cell precursor|ProB cell,1
+GSE243292,Neuron|Lymphoid cell|B cell|Erythroblast|Late hemoglobin+ erythroblast,1
+GSE243292,Neuron|Lymphoid cell|Excitatory neuron|B cell precursor,1
+GSE243292,Neuron|Lymphoid cell|Excitatory neuron|Erythroblast|Late hemoglobin+ erythroblast|Cycling late hemoglobin+ erythroblast,1
+GSE243292,Neuron|Lymphoid cell|Excitatory neuron|T cell|Deep-layer excitatory neuron|L4 excitatory neuron,1
+GSE243292,Unassigned|Skeletal muscle cell|Skeletal muscle myoblast,1

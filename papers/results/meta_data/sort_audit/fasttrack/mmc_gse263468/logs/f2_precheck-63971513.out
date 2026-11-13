@@ -1,0 +1,199 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+host=cn079 start=2026-11-13T11:53:03Z
+{
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "platform": "Linux-4.18.0-553.126.1.el8_10.x86_64-x86_64-with-glibc2.39",
+  "executable": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1n2/env/.venv/bin/python",
+  "cell_type_mapper": "1.7.5",
+  "anndata": "0.13.4",
+  "h5py": "3.16.0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "pandas": "2.3.3",
+  "cell_type_mapper_source": {
+    "url": "https://github.com/AllenInstitute/cell_type_mapper",
+    "vcs_info": {
+      "vcs": "git",
+      "commit_id": "5c4998810ea64b98f0bb45834508e8d8a53e0ab2",
+      "requested_revision": "v1.7.5"
+    }
+  },
+  "ref_stats": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1/env/references/mapmycells/precomputed_stats.20231120.sea_ad.MTG.h5",
+  "ref_stats_md5": "60ee2e7e19b34d40ff91841777b34c9d",
+  "ref_stats_team_run": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1n2/env/references/mapmycells/precomputed_stats.20231120.sea_ad.MTG.h5",
+  "ref_stats_team_run_md5": "60ee2e7e19b34d40ff91841777b34c9d",
+  "ref_stats_identical_to_team_run": true,
+  "n_reference_genes": 36601,
+  "hierarchy": [
+    "CCN20230505_CLAS",
+    "CCN20230505_SUBC",
+    "CCN20230505_SUPT"
+  ],
+  "n_nodes_per_level": {
+    "CCN20230505_CLAS": 3,
+    "CCN20230505_SUBC": 24,
+    "CCN20230505_SUPT": 139
+  },
+  "prepared_n_genes": 61541,
+  "prepared_var_columns": [
+    "symbol",
+    "ensembl_id",
+    "ensembl_source"
+  ],
+  "prepared_n_ensembl_unique": 61541,
+  "prepared_index_equals_ensembl_id": true,
+  "query_genes_in_reference": 36476,
+  "reference_genes_absent_from_query": 125,
+  "team_query_n_genes": 43692,
+  "team_query_genes_in_reference": 34764,
+  "team_query_subset_of_ours": true,
+  "reference_genes_ours_not_team": 1712
+}
+CCN20230505_CLAS_label       CCN20230505_CLAS_name CCN20230505_SUBC_label CCN20230505_SUBC_name CCN20230505_SUPT_label CCN20230505_SUPT_name CCN20230505_SUPT_alias
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0001            Lamp5 Lhx6   CS20230505_SUPT_0001          Lamp5_Lhx6_1           Lamp5_Lhx6_1
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0002                 Lamp5   CS20230505_SUPT_0002               Lamp5_1                Lamp5_1
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0002                 Lamp5   CS20230505_SUPT_0003               Lamp5_2                Lamp5_2
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0002                 Lamp5   CS20230505_SUPT_0004               Lamp5_3                Lamp5_3
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0002                 Lamp5   CS20230505_SUPT_0005               Lamp5_4                Lamp5_4
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0002                 Lamp5   CS20230505_SUPT_0006               Lamp5_5                Lamp5_5
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0002                 Lamp5   CS20230505_SUPT_0007               Lamp5_6                Lamp5_6
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0003                  Pax6   CS20230505_SUPT_0008                Pax6_1                 Pax6_1
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0003                  Pax6   CS20230505_SUPT_0009                Pax6_2                 Pax6_2
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0003                  Pax6   CS20230505_SUPT_0010                Pax6_3                 Pax6_3
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0003                  Pax6   CS20230505_SUPT_0011                Pax6_4                 Pax6_4
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0004                  Sncg   CS20230505_SUPT_0012                Sncg_3                 Sncg_3
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0004                  Sncg   CS20230505_SUPT_0013                Sncg_6                 Sncg_6
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0004                  Sncg   CS20230505_SUPT_0014                Sncg_2                 Sncg_2
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0004                  Sncg   CS20230505_SUPT_0015                Sncg_1                 Sncg_1
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0004                  Sncg   CS20230505_SUPT_0016                Sncg_8                 Sncg_8
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0004                  Sncg   CS20230505_SUPT_0017                Sncg_4                 Sncg_4
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0004                  Sncg   CS20230505_SUPT_0018                Sncg_5                 Sncg_5
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0005                   Vip   CS20230505_SUPT_0019                Vip_14                 Vip_14
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0005                   Vip   CS20230505_SUPT_0020                Vip_15                 Vip_15
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0005                   Vip   CS20230505_SUPT_0021                Vip_16                 Vip_16
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0005                   Vip   CS20230505_SUPT_0022                 Vip_4                  Vip_4
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0005                   Vip   CS20230505_SUPT_0023                 Vip_5                  Vip_5
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0005                   Vip   CS20230505_SUPT_0024                 Vip_6                  Vip_6
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0005                   Vip   CS20230505_SUPT_0025                 Vip_9                  Vip_9
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0005                   Vip   CS20230505_SUPT_0026                 Vip_2                  Vip_2
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0005                   Vip   CS20230505_SUPT_0027                Vip_11                 Vip_11
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0005                   Vip   CS20230505_SUPT_0028                Vip_13                 Vip_13
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0005                   Vip   CS20230505_SUPT_0029                 Vip_1                  Vip_1
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0005                   Vip   CS20230505_SUPT_0030                Vip_12                 Vip_12
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0005                   Vip   CS20230505_SUPT_0031                Vip_18                 Vip_18
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0005                   Vip   CS20230505_SUPT_0032                Vip_19                 Vip_19
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0005                   Vip   CS20230505_SUPT_0033                Vip_21                 Vip_21
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0005                   Vip   CS20230505_SUPT_0034                Vip_23                 Vip_23
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0006             Sst Chodl   CS20230505_SUPT_0035           Sst Chodl_1            Sst Chodl_1
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0006             Sst Chodl   CS20230505_SUPT_0046           Sst Chodl_2            Sst Chodl_2
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0007                   Sst   CS20230505_SUPT_0036                 Sst_1                  Sst_1
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0007                   Sst   CS20230505_SUPT_0037                 Sst_4                  Sst_4
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0007                   Sst   CS20230505_SUPT_0038                 Sst_5                  Sst_5
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0007                   Sst   CS20230505_SUPT_0039                 Sst_7                  Sst_7
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0007                   Sst   CS20230505_SUPT_0040                 Sst_3                  Sst_3
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0007                   Sst   CS20230505_SUPT_0041                Sst_19                 Sst_19
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0007                   Sst   CS20230505_SUPT_0042                 Sst_9                  Sst_9
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0007                   Sst   CS20230505_SUPT_0043                Sst_10                 Sst_10
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0007                   Sst   CS20230505_SUPT_0044                Sst_13                 Sst_13
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0007                   Sst   CS20230505_SUPT_0045                Sst_12                 Sst_12
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0007                   Sst   CS20230505_SUPT_0047                Sst_11                 Sst_11
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0007                   Sst   CS20230505_SUPT_0048                Sst_20                 Sst_20
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0007                   Sst   CS20230505_SUPT_0049                Sst_22                 Sst_22
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0007                   Sst   CS20230505_SUPT_0050                Sst_23                 Sst_23
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0007                   Sst   CS20230505_SUPT_0051                Sst_25                 Sst_25
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0007                   Sst   CS20230505_SUPT_0052                 Sst_2                  Sst_2
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0008                 Pvalb   CS20230505_SUPT_0053               Pvalb_6                Pvalb_6
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0008                 Pvalb   CS20230505_SUPT_0054               Pvalb_5                Pvalb_5
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0008                 Pvalb   CS20230505_SUPT_0055               Pvalb_8                Pvalb_8
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0008                 Pvalb   CS20230505_SUPT_0056               Pvalb_7                Pvalb_7
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0008                 Pvalb   CS20230505_SUPT_0057               Pvalb_1                Pvalb_1
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0008                 Pvalb   CS20230505_SUPT_0058               Pvalb_3                Pvalb_3
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0008                 Pvalb   CS20230505_SUPT_0059               Pvalb_2                Pvalb_2
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0008                 Pvalb   CS20230505_SUPT_0060              Pvalb_15               Pvalb_15
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0008                 Pvalb   CS20230505_SUPT_0061              Pvalb_14               Pvalb_14
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0008                 Pvalb   CS20230505_SUPT_0062              Pvalb_12               Pvalb_12
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0008                 Pvalb   CS20230505_SUPT_0063              Pvalb_10               Pvalb_10
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0008                 Pvalb   CS20230505_SUPT_0064              Pvalb_13               Pvalb_13
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0008                 Pvalb   CS20230505_SUPT_0065               Pvalb_9                Pvalb_9
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0009            Chandelier   CS20230505_SUPT_0066          Chandelier_1           Chandelier_1
+  CS20230505_CLAS_0001         Neuronal: GABAergic   CS20230505_SUBC_0009            Chandelier   CS20230505_SUPT_0067          Chandelier_2           Chandelier_2
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0010               L2/3 IT   CS20230505_SUPT_0068             L2/3 IT_1              L2/3 IT_1
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0010               L2/3 IT   CS20230505_SUPT_0069             L2/3 IT_2              L2/3 IT_2
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0010               L2/3 IT   CS20230505_SUPT_0070             L2/3 IT_6              L2/3 IT_6
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0010               L2/3 IT   CS20230505_SUPT_0071             L2/3 IT_7              L2/3 IT_7
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0010               L2/3 IT   CS20230505_SUPT_0072             L2/3 IT_5              L2/3 IT_5
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0010               L2/3 IT   CS20230505_SUPT_0073            L2/3 IT_13             L2/3 IT_13
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0010               L2/3 IT   CS20230505_SUPT_0074            L2/3 IT_10             L2/3 IT_10
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0010               L2/3 IT   CS20230505_SUPT_0075             L2/3 IT_8              L2/3 IT_8
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0010               L2/3 IT   CS20230505_SUPT_0076            L2/3 IT_12             L2/3 IT_12
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0010               L2/3 IT   CS20230505_SUPT_0084             L2/3 IT_3              L2/3 IT_3
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0011                 L4 IT   CS20230505_SUPT_0079               L4 IT_2                L4 IT_2
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0011                 L4 IT   CS20230505_SUPT_0080               L4 IT_3                L4 IT_3
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0011                 L4 IT   CS20230505_SUPT_0081               L4 IT_4                L4 IT_4
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0011                 L4 IT   CS20230505_SUPT_0085               L4 IT_1                L4 IT_1
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0012                 L5 IT   CS20230505_SUPT_0082               L5 IT_1                L5 IT_1
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0012                 L5 IT   CS20230505_SUPT_0083               L5 IT_3                L5 IT_3
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0012                 L5 IT   CS20230505_SUPT_0086               L5 IT_2                L5 IT_2
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0012                 L5 IT   CS20230505_SUPT_0087               L5 IT_5                L5 IT_5
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0012                 L5 IT   CS20230505_SUPT_0088               L5 IT_6                L5 IT_6
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0012                 L5 IT   CS20230505_SUPT_0089               L5 IT_7                L5 IT_7
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0013                 L6 IT   CS20230505_SUPT_0077               L6 IT_1                L6 IT_1
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0013                 L6 IT   CS20230505_SUPT_0078               L6 IT_2                L6 IT_2
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0014            L6 IT Car3   CS20230505_SUPT_0102          L6 IT Car3_1           L6 IT Car3_1
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0014            L6 IT Car3   CS20230505_SUPT_0103          L6 IT Car3_2           L6 IT Car3_2
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0014            L6 IT Car3   CS20230505_SUPT_0104          L6 IT Car3_3           L6 IT Car3_3
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0015                 L5 ET   CS20230505_SUPT_0090               L5 ET_1                L5 ET_1
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0015                 L5 ET   CS20230505_SUPT_0091               L5 ET_2                L5 ET_2
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0016                 L6 CT   CS20230505_SUPT_0092               L6 CT_1                L6 CT_1
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0016                 L6 CT   CS20230505_SUPT_0093               L6 CT_2                L6 CT_2
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0016                 L6 CT   CS20230505_SUPT_0094               L6 CT_3                L6 CT_3
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0016                 L6 CT   CS20230505_SUPT_0095               L6 CT_4                L6 CT_4
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0017                   L6b   CS20230505_SUPT_0096                 L6b_1                  L6b_1
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0017                   L6b   CS20230505_SUPT_0097                 L6b_2                  L6b_2
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0017                   L6b   CS20230505_SUPT_0098                 L6b_3                  L6b_3
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0017                   L6b   CS20230505_SUPT_0099                 L6b_4                  L6b_4
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0017                   L6b   CS20230505_SUPT_0100                 L6b_5                  L6b_5
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0017                   L6b   CS20230505_SUPT_0101                 L6b_6                  L6b_6
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0018               L5/6 NP   CS20230505_SUPT_0105             L5/6 NP_1              L5/6 NP_1
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0018               L5/6 NP   CS20230505_SUPT_0106             L5/6 NP_2              L5/6 NP_2
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0018               L5/6 NP   CS20230505_SUPT_0107             L5/6 NP_3              L5/6 NP_3
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0018               L5/6 NP   CS20230505_SUPT_0108             L5/6 NP_6              L5/6 NP_6
+  CS20230505_CLAS_0002     Neuronal: Glutamatergic   CS20230505_SUBC_0018               L5/6 NP   CS20230505_SUPT_0109             L5/6 NP_4              L5/6 NP_4
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0019             Astrocyte   CS20230505_SUPT_0110               Astro_1                Astro_1
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0019             Astrocyte   CS20230505_SUPT_0111               Astro_2                Astro_2
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0019             Astrocyte   CS20230505_SUPT_0112         Astro_6-SEAAD          Astro_6-SEAAD
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0019             Astrocyte   CS20230505_SUPT_0113               Astro_5                Astro_5
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0019             Astrocyte   CS20230505_SUPT_0114               Astro_3                Astro_3
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0019             Astrocyte   CS20230505_SUPT_0115               Astro_4                Astro_4
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0020                   OPC   CS20230505_SUPT_0116                 OPC_1                  OPC_1
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0020                   OPC   CS20230505_SUPT_0117                 OPC_2                  OPC_2
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0020                   OPC   CS20230505_SUPT_0118         OPC_2_1-SEAAD          OPC_2_1-SEAAD
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0020                   OPC   CS20230505_SUPT_0119         OPC_2_2-SEAAD          OPC_2_2-SEAAD
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0021       Oligodendrocyte   CS20230505_SUPT_0120               Oligo_1                Oligo_1
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0021       Oligodendrocyte   CS20230505_SUPT_0121               Oligo_2                Oligo_2
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0021       Oligodendrocyte   CS20230505_SUPT_0122       Oligo_2_1-SEAAD        Oligo_2_1-SEAAD
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0021       Oligodendrocyte   CS20230505_SUPT_0123               Oligo_4                Oligo_4
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0021       Oligodendrocyte   CS20230505_SUPT_0124               Oligo_3                Oligo_3
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0022           Endothelial   CS20230505_SUPT_0125                Endo_1                 Endo_1
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0022           Endothelial   CS20230505_SUPT_0126                Endo_2                 Endo_2
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0022           Endothelial   CS20230505_SUPT_0127                Endo_3                 Endo_3
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0023                  VLMC   CS20230505_SUPT_0128                VLMC_1                 VLMC_1
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0023                  VLMC   CS20230505_SUPT_0129             SMC-SEAAD              SMC-SEAAD
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0023                  VLMC   CS20230505_SUPT_0130            Pericyte_1             Pericyte_1
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0023                  VLMC   CS20230505_SUPT_0131      Pericyte_2-SEAAD       Pericyte_2-SEAAD
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0024         Microglia-PVM   CS20230505_SUPT_0132              Monocyte               Monocyte
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0024         Microglia-PVM   CS20230505_SUPT_0133           Micro-PVM_1            Micro-PVM_1
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0024         Microglia-PVM   CS20230505_SUPT_0134   Micro-PVM_2_1-SEAAD    Micro-PVM_2_1-SEAAD
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0024         Microglia-PVM   CS20230505_SUPT_0135           Micro-PVM_2            Micro-PVM_2
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0024         Microglia-PVM   CS20230505_SUPT_0136   Micro-PVM_2_3-SEAAD    Micro-PVM_2_3-SEAAD
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0024         Microglia-PVM   CS20230505_SUPT_0137     Micro-PVM_3-SEAAD      Micro-PVM_3-SEAAD
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0024         Microglia-PVM   CS20230505_SUPT_0138     Micro-PVM_4-SEAAD      Micro-PVM_4-SEAAD
+  CS20230505_CLAS_0003 Non-neuronal and Non-neural   CS20230505_SUBC_0024         Microglia-PVM   CS20230505_SUPT_0139            Lymphocyte             Lymphocyte
+Filesystem              Size  Used Avail Use% Mounted on
+/dev/mapper/system-tmp  337G   39G  299G  12% /tmp
+essproject              7.0T  3.5T  3.6T  50% /nemo/project/proj-datachallenge/2026/proj6-gamill-boot
+end=2026-11-13T11:53:45Z
+STEP_DONE

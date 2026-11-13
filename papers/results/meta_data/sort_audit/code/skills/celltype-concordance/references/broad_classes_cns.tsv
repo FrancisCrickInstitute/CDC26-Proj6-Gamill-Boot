@@ -1,0 +1,17 @@
+# Broad-class anchors for central nervous system tissue. Each cl_id was looked up by exact name in
+# cl-basic.obo, cl/releases/2026-06-08/cl-basic.owl (sha256 73996c6349283e7a8cbd8183367a1cb810d0077e9c291ae0c72bd31e869f8c1c);
+# none was typed. The skill re-checks every row against the release it loads and stops on a mismatch.
+cl_id	cl_name
+CL:0000679	glutamatergic neuron
+CL:0011005	GABAergic interneuron
+CL:0000127	astrocyte
+CL:0000129	microglial cell
+CL:0000128	oligodendrocyte
+CL:0002453	oligodendrocyte precursor cell
+CL:0000115	endothelial cell
+CL:0000669	pericyte
+CL:0000192	smooth muscle cell
+CL:0000057	fibroblast
+CL:0000084	T cell
+CL:0000065	ependymal cell
+CL:4023072	brain vascular cell

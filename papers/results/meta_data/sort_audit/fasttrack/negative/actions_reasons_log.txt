@@ -1,0 +1,34 @@
+F3 — negative sort test on existing labels (fast track). Actions and reasons log.
+Folder: /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/negative
+Local copy of every script: /Users/mj/Documents/Opencode/cdc26-sort-audit/fasttrack/negative/
+Scripts are written on the Mac, copied with rsync, and verified by md5 on both sides.
+Python: results/azimuth_panhuman/env/venv (read-only use; numpy 1.26.4, pandas 2.2.3, scipy 1.15.2),
+run inside the project container through env/R-4.6.0 with BABS_CMD=bash, partition ncpu.
+
+[2026-11-13T11:43Z] START. harvest/READY absent (fasttrack/ folder did not exist yet).
+  Read: fast-track brief, project context, nemo facts, spec 2, 3.1, 6; R2; R1 (GSE263468, GSE327289).
+
+[2026-11-13T11:47Z] THRESHOLDS.md written (sections 1-9) before any real data were read.
+[2026-11-13T11:50Z] THRESHOLDS.md section 10 added (per-cell statuses from F7's evidence), on Mrinal's
+  instruction, before the evidence file existed.
+
+[2026-11-13T11:50-12:00Z] Code written and tested on the Mac against synthetic tables in the brief's format
+  (make_synthetic.py; known truth incl. one donor with a failed sort):
+  f3_stats.py (intervals; wilson, clopper_pearson, donor_design copied from the celltype-concordance
+  skill's stats module), f3_io.py (loading, categories), f3_negative.py (sections 1-9),
+  f3_status.py (section 10), test_f3.py (hand-computed Korn-Graubard, zero bound, log-ratio, floor,
+  AUROC; pipeline checks: categories partition the cells, truth inside the interval, positive control).
+  All tests pass.
+
+[2026-11-13T11:58Z] Folder created: scripts/ logs/ out/ test/. Scripts and synthetic tables copied; md5 equal.
+[2026-11-13T11:59Z] SMOKE TEST on synthetic tables (test/), two jobs:
+  Command: cd $OUT && BABS_DOTENV=<proj>/env/.env BABS_PROJECT_ROOT=<proj> BABS_CMD=bash sbatch --parsable
+           --account=u_datachallenge --partition=ncpu --cpus-per-task=2 --mem=8G --time=00:30:00
+           --job-name=f3smoke-neg --output=logs/%x-%j.out <proj>/env/R-4.6.0 scripts/run_step.sh
+           scripts/f3_negative.py --cells test/cells.tsv.gz --vocab test/vocab_to_class.tsv
+           --f2 test/f2_labels.tsv.gz --outdir test/out
+           (and the same with f3_status.py --evidence test/evidence.tsv.gz --outdir test/out_status)
+  Jobs: 63971629 (f3smoke-neg) COMPLETED 00:00:17, MaxRSS 0.3 GB. 63971630 (f3smoke-status) see below.
+[2026-11-13T12:02Z] f3_io.py updated after reading F1's 01_build_table.py (read-only): vocab_to_class.tsv
+  is keyed by (source, column); pct_mito is 100 x counts on the 13 genes / n_counts (percent).
+  Real runs pass --mito-scale percent.

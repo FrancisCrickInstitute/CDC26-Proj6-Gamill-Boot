@@ -1,0 +1,27 @@
+1.78623e-03 seconds == starting to find reference markers
+1.92961e+01 seconds == found reference markers
+2.45176e+01 seconds == found query markers
+2.45243e+01 seconds == ENV: is_torch_available: False
+2.45243e+01 seconds == ENV: is_cuda_available: False
+2.45243e+01 seconds == ENV: use_torch: False
+2.45243e+01 seconds == ENV: multiprocessing start method: fork
+2.45243e+01 seconds == ENV: Python version: 3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]
+2.45574e+01 seconds == ENV: anndata version: 0.13.4
+2.45574e+01 seconds == ENV: numpy version: 2.5.4
+3.46255e+01 seconds == FILE TRACKER: copied ../query_neun_sorted.h5ad to ../query_neun_sorted_rn6rbhkr.h5ad
+3.51995e+01 seconds == FILE TRACKER: copied ../precomputed_stats.20231120.sea_ad.MTG.h5 to ../precomputed_stats.20231120.sea_ad.MTG_s33elh80.h5
+3.51998e+01 seconds == BENCHMARK: spent 1.0642e+01 seconds validating config and copying data
+3.51999e+01 seconds == using ../precomputed_stats.20231120.sea_ad.MTG_s33elh80.h5 for precomputed_stats
+3.51999e+01 seconds == reading taxonomy_tree from ../precomputed_stats.20231120.sea_ad.MTG_s33elh80.h5
+3.67800e+01 seconds == No gene_mapper_db provided. Assuming that query genes have already been mapped to the same species/authority as reference genes.
+3.68294e+01 seconds == BENCHMARK: spent 4.7515e-02 seconds creating query marker cache
+3.69732e+01 seconds == Scanning unlabeled data to check that it is >= 0
+3.81013e+01 seconds == Verified that unlabeled data is >= 0
+3.81016e+01 seconds == Running CPU implementation of type assignment.
+3.83485e+01 seconds == Chunking through query data
+1.94267e+02 seconds == BENCHMARK: spent 1.5744e+02 seconds assigning cell types
+1.94267e+02 seconds == Writing marker genes to output file
+1.94282e+02 seconds == FILE TRACKER: cleaning up ../file_tracker__i1g314b
+1.94871e+02 seconds == MAPPING FROM SPECIFIED MARKERS RAN SUCCESSFULLY
+1.94871e+02 seconds == WRITING OUTPUT AND CLEANING UP
+2.06563e+02 seconds == MAPPING FROM ON-THE-FLY MARKERS RAN SUCCESSFULLY

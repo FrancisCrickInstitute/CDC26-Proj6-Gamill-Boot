@@ -1,0 +1,15 @@
+{
+  "glutamatergic neuron": ["SLC17A7", "SLC17A6", "SATB2", "CAMK2A", "NRGN", "RBFOX3", "SYT1", "RALYL", "LDB2", "CBLN2"],
+  "GABAergic interneuron": ["GAD1", "GAD2", "SLC32A1", "ERBB4", "GRIP1", "NXPH1", "SST", "PVALB", "VIP", "LAMP5"],
+  "astrocyte": ["AQP4", "GFAP", "SLC1A2", "SLC1A3", "GJA1", "ALDH1L1", "GPC5", "ATP1A2", "ADGRV1"],
+  "oligodendrocyte": ["MBP", "MOBP", "PLP1", "MOG", "MAG", "ST18", "CTNNA3", "OPALIN"],
+  "oligodendrocyte precursor cell": ["PDGFRA", "VCAN", "CSPG4", "PTPRZ1", "PCDH15", "LHFPL3", "OLIG1", "OLIG2"],
+  "microglial cell": ["CSF1R", "P2RY12", "CX3CR1", "C3", "DOCK8", "APBB1IP", "CD74", "PTPRC", "ITGAM", "TMEM119"],
+  "endothelial cell": ["CLDN5", "FLT1", "VWF", "ABCB1", "PECAM1", "ERG", "ATP10A"],
+  "pericyte": ["PDGFRB", "RGS5", "NOTCH3", "KCNJ8", "ABCC9"],
+  "smooth muscle cell": ["ACTA2", "MYH11", "TAGLN", "CNN1"],
+  "fibroblast": ["DCN", "COL1A2", "COL1A1", "LAMA2", "CEMIP"],
+  "brain vascular cell": ["CLDN5", "FLT1", "VWF", "PDGFRB", "RGS5", "NOTCH3", "DCN", "COL1A2", "LAMA2", "CALD1"],
+  "T cell": ["PTPRC", "CD247", "SKAP1", "THEMIS", "CD3E", "IL7R"],
+  "ependymal cell": ["FOXJ1", "RSPH1", "DNAH9", "CFAP43"]
+}

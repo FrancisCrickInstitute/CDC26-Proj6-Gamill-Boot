@@ -1,0 +1,30 @@
+symbol	offered_by	would_have_gone_to	reason_left_out
+RBFOX3	R2;TEAM;CUSTOM	neuron	NeuN is the RBFOX3 protein, the gate of the sort under test. Evidence for "neuron" must not rest on the sort marker itself
+SNAP25	R2;CUSTOM	neuron	pan-neuronal: does not separate the two neuron classes, so it would add the same counts to both neuron panels; also under-detected in GSE263468 (spec 4.4)
+SYT1	R2;TEAM;CUSTOM	neuron	pan-neuronal: does not separate the two neuron classes
+SLC17A6	TEAM	excitatory_neuron	VGLUT2: in neocortex confined to a small subset; mostly subcortical
+LDB2	TEAM	excitatory_neuron	also expressed in endothelial cells
+CUX2	CUSTOM	excitatory_neuron	layer marker only; specificity outside neurons not established for this panel
+RORB	CUSTOM	excitatory_neuron	layer marker only; specificity outside neurons not established for this panel
+FEZF2	CUSTOM	excitatory_neuron	layer marker only, low in nuclei
+THEMIS	TEAM;CUSTOM	lymphoid or excitatory_neuron	expressed both in T cells and in L5-6 IT neurons (the teammate's table says so)
+LAMP5	TEAM;CUSTOM	inhibitory_neuron	also in human L2 excitatory types (Hodge 2019 names "Exc L2 LAMP5 LTK")
+ERBB4	TEAM	inhibitory_neuron	not restricted to interneurons
+GRIP1	TEAM	inhibitory_neuron	broadly expressed
+NXPH1	TEAM	inhibitory_neuron	also in deep-layer excitatory neurons
+SLC1A2	CUSTOM;TEAM	astrocyte	carried by neurons at lower level ("leaks into neurons", teammate's table)
+ATP1A2	TEAM	astrocyte	also in mural cells
+PTPRZ1	TEAM;CUSTOM	oligodendrocyte_precursor	also in astrocytes
+CSPG4	TEAM	oligodendrocyte_precursor	NG2: also in pericytes
+OLIG1	TEAM	oligodendrocyte_precursor	whole oligodendrocyte lineage: does not separate OPC from oligodendrocyte
+OLIG2	TEAM	oligodendrocyte_precursor	whole oligodendrocyte lineage
+PTPRC	TEAM;CUSTOM	microglia or lymphoid	CD45: every immune class
+CD74	TEAM	microglia	MHC class II: higher in border macrophages, monocytes and B cells than in microglia
+ITGAM	TEAM	microglia	all myeloid cells
+APBB1IP	TEAM	microglia	leukocytes broadly
+PECAM1	TEAM	endothelial	also leukocytes
+PDGFRB	TEAM;CUSTOM	mural	also fibroblasts
+TAGLN	TEAM	mural	also fibroblasts
+CALD1	TEAM	mural	broadly expressed
+LAMA2	TEAM	fibroblast	also astrocytes and mural cells
+TTR	CUSTOM	ependymal	choroid plexus epithelium, not ependymal; very abundant transcript

@@ -1,0 +1,39 @@
+seurat_cluster	n_cells	HA	EOAD	DSAD	name	major	status
+0	5474	1048	277	4149	Excit_1	Excitatory neurons (8 clusters)	exact
+1	5103	215	11	4877	Olig_1	Oligodendrocytes (13 clusters)	exact
+10	3483	186	528	2769	Micro_2	Microglia (2 clusters)	exact
+11	3401	392	656	2353	Astro_2	Astrocytes (4 clusters)	exact
+12	3131	1104	472	1555	VIP_Inhib	Inhibitory neurons (4 clusters)	exact
+13	3025	396	336	2293	Excit_4	Excitatory neurons (8 clusters)	exact
+14	2706	2578	3	125	Olig_4	Oligodendrocytes (13 clusters)	exact
+15	2656	808	179	1669	SST_Inhib	Inhibitory neurons (4 clusters)	exact
+16	2584	1343	859	382	Excit_5	Excitatory neurons (8 clusters)	exact
+17	2439	8	10	2421	Olig_5	Oligodendrocytes (13 clusters)	exact
+18	2364	427	14	1923	OPC_2	OPCs (2 clusters)	exact
+19	2343	721	490	1132	PVALB_Inhib	Inhibitory neurons (4 clusters)	exact
+2	4247	1924	587	1736	Micro_1	Microglia (2 clusters)	exact
+20	1989	0	2	1987	Olig_6	Oligodendrocytes (13 clusters)	exact
+21	1893	50	559	1284	Olig_7	Oligodendrocytes (13 clusters)	exact
+22	1887	1248	308	331	Astro_3	Astrocytes (4 clusters)	exact
+23	1781	3	1381	397	Olig_8	Oligodendrocytes (13 clusters)	exact
+24	1500	229	525	746	Pericytes	Pericytes	exact
+25	1422	1371	14	37	Olig_9	Oligodendrocytes (13 clusters)	exact
+26	1388	6	709	673	Excit_6	Excitatory neurons (8 clusters)	exact
+27	1321	379	265	677	LAMP5_Inhib	Inhibitory neurons (4 clusters)	exact
+28	1055	392	243	420	Astro_4	Astrocytes (4 clusters)	exact
+29	990	904	11	75	Olig_10	Oligodendrocytes (13 clusters)	exact
+3	4246	2202	1320	724	Excit_2	Excitatory neurons (8 clusters)	exact
+30	830	180	272	378	Smooth.musc	Smooth muscle	exact
+31	701	341	62	298	Olig_11	Oligodendrocytes (13 clusters)	exact
+32	692	129	195	368	Fibroblasts	Fibroblasts	exact
+33	680	172	7	501	Excit_7	Excitatory neurons (8 clusters)	exact
+34	384	83	72	229	T.cells	T cells	exact
+35	343	0	342	1	Olig_12	Oligodendrocytes (13 clusters)	exact
+36	265	110	71	84	Excit_8	Excitatory neurons (8 clusters)	exact
+37	244	0	244	0	Olig_13	Oligodendrocytes (13 clusters)	exact
+4	4230	1052	1778	1400	Astro_1	Astrocytes (4 clusters)	exact
+5	4034	1609	918	1507	OPC_1	OPCs (2 clusters)	exact
+6	3901	53	55	3793	Olig_2	Oligodendrocytes (13 clusters)	exact
+7	3831	553	1155	2123	Endothelial	Endothelial cells	exact
+8	3577	1880	1438	259	Olig_3	Oligodendrocytes (13 clusters)	exact
+9	3509	571	290	2648	Excit_3	Excitatory neurons (8 clusters)	exact

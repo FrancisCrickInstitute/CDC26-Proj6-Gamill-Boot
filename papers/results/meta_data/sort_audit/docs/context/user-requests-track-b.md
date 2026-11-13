@@ -1,0 +1,16 @@
+# What Mrinal asked for in the Track B session, verbatim
+
+Session `ses_e2b4ad9c0ffeo78KXCtS1fu0lm`, messages after the fork. Several were dictated, so the
+wording is as spoken.
+
+## 2026-11-13T11:43Z (message 2040)
+
+Okay, so the other thing that we also want to do, then forgetting about the cell type of things for a minute, is to actually try to do a UMAP comparison and sensitivity analysis. So, the other major thing that we're trying to do is actually try to figure out what metadata actually affects the data. So, on a UMAP, e.g., we want to see what clustering, what bits of metadata affect the clustering. So can a piece of metadata actually look at the clustering and see the can it can a bit of metadata actually define a cluster, e.g., is the one thing that we want to see. And then we want to run a sensitivity analysis. So we want to try to filter by different flags on the metadata. Most of these will be true or false or like yes or no or like binary data, basically. And we want to see whether or not we can recapitulate the findings of the data set just on one filtered set. So, e.g., if it's male and female, can we reproduce the findings that were done on male and female, or only male and only female? So, does the the s sensensititivivityity, so analysis that way, so does that bit of metadata actually affect the outcome? I want you to go through the repo fully to make sure and all of its branches to check if anybody has made any skills to help you do this, and I also want you to use any clubbier skills that might be relevant and look up best practices online to try and figure out exactly what you need to do and how this can be done and what the statistical valid way of doing this is, and just go now.
+
+## 2026-11-13T11:56Z (message 2140)
+
+Track A is already going in a diffent session, kill agents in this session working on that, I only want you to focus all your efforts on B
+
+## 2026-11-13T11:58Z (message 2169)
+
+Flag it in a clear place to the other agents in the other session if important and then kill

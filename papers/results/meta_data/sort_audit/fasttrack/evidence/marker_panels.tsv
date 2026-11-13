@@ -1,0 +1,76 @@
+broad_class	gene_id	symbol	source	separates	note	ensembl_release
+excitatory_neuron	ENSG00000104888	SLC17A7	R2;TEAM	inhibitory_neuron	VGLUT1, pan-excitatory in neocortex	116
+excitatory_neuron	ENSG00000119042	SATB2	TEAM;CUSTOM	inhibitory_neuron	most cortical excitatory neurons	116
+excitatory_neuron	ENSG00000070808	CAMK2A	TEAM	inhibitory_neuron	higher in excitatory; inhibitory neurons carry less	116
+excitatory_neuron	ENSG00000154146	NRGN	TEAM	inhibitory_neuron	higher in excitatory	116
+excitatory_neuron	ENSG00000184672	RALYL	TEAM	inhibitory_neuron	excitatory-enriched in human cortex	116
+excitatory_neuron	ENSG00000141668	CBLN2	TEAM	inhibitory_neuron	upper-layer IT subset only	116
+inhibitory_neuron	ENSG00000128683	GAD1	R2;TEAM;CUSTOM	excitatory_neuron	pan-GABAergic	116
+inhibitory_neuron	ENSG00000136750	GAD2	TEAM;CUSTOM	excitatory_neuron	pan-GABAergic	116
+inhibitory_neuron	ENSG00000101438	SLC32A1	TEAM	excitatory_neuron	VGAT, pan-GABAergic	116
+inhibitory_neuron	ENSG00000157005	SST	TEAM;CUSTOM	excitatory_neuron	MGE subset	116
+inhibitory_neuron	ENSG00000100362	PVALB	TEAM;CUSTOM	excitatory_neuron	MGE subset; weakly captured in nuclei	116
+inhibitory_neuron	ENSG00000146469	VIP	TEAM;CUSTOM	excitatory_neuron	CGE subset	116
+inhibitory_neuron	ENSG00000106852	LHX6	CUSTOM	excitatory_neuron	MGE-derived interneurons	116
+inhibitory_neuron	ENSG00000185736	ADARB2	CUSTOM	excitatory_neuron	CGE-derived interneurons	116
+astrocyte	ENSG00000171885	AQP4	R2;TEAM;CUSTOM		also ependymal; under-detected in GSE263468 (spec 4.4)	116
+astrocyte	ENSG00000131095	GFAP	R2;TEAM;CUSTOM		also ependymal and reactive states; under-detected in GSE263468 (spec 4.4)	116
+astrocyte	ENSG00000144908	ALDH1L1	R2;TEAM;CUSTOM			116
+astrocyte	ENSG00000152661	GJA1	TEAM;CUSTOM		also ependymal	116
+astrocyte	ENSG00000179399	GPC5	TEAM			116
+astrocyte	ENSG00000164199	ADGRV1	TEAM			116
+astrocyte	ENSG00000079215	SLC1A3	TEAM		lower in OPC and ependymal	116
+oligodendrocyte	ENSG00000197971	MBP	TEAM;CUSTOM		lower in OPC	116
+oligodendrocyte	ENSG00000168314	MOBP	R2;TEAM;CUSTOM	oligodendrocyte_precursor	mature oligodendrocyte	116
+oligodendrocyte	ENSG00000123560	PLP1	R2;TEAM;CUSTOM		lower in OPC; under-detected in GSE263468 (spec 4.4)	116
+oligodendrocyte	ENSG00000204655	MOG	R2;TEAM	oligodendrocyte_precursor	mature oligodendrocyte	116
+oligodendrocyte	ENSG00000105695	MAG	TEAM	oligodendrocyte_precursor	mature oligodendrocyte	116
+oligodendrocyte	ENSG00000147488	ST18	TEAM;CUSTOM	oligodendrocyte_precursor		116
+oligodendrocyte	ENSG00000183230	CTNNA3	TEAM			116
+oligodendrocyte	ENSG00000197430	OPALIN	TEAM;CUSTOM	oligodendrocyte_precursor	mature oligodendrocyte	116
+oligodendrocyte_precursor	ENSG00000134853	PDGFRA	TEAM;CUSTOM	oligodendrocyte	also fibroblasts	116
+oligodendrocyte_precursor	ENSG00000038427	VCAN	TEAM;CUSTOM	oligodendrocyte	also monocytes (not in the other_myeloid panel)	116
+oligodendrocyte_precursor	ENSG00000150275	PCDH15	TEAM	oligodendrocyte		116
+oligodendrocyte_precursor	ENSG00000187416	LHFPL3	TEAM	oligodendrocyte		116
+microglia	ENSG00000169313	P2RY12	R2;TEAM;CUSTOM	other_myeloid	homeostatic microglia; absent from border macrophages and monocytes	116
+microglia	ENSG00000183160	TMEM119	TEAM	other_myeloid	microglia-restricted among myeloid cells	116
+microglia	ENSG00000168329	CX3CR1	R2;TEAM;CUSTOM	other_myeloid	partly: border macrophages and some monocytes carry it at lower level	116
+microglia	ENSG00000182578	CSF1R	R2;TEAM;CUSTOM		shared with other_myeloid	116
+microglia	ENSG00000125730	C3	TEAM;CUSTOM		shared with other_myeloid; reactive astrocytes can carry it	116
+microglia	ENSG00000107099	DOCK8	TEAM;CUSTOM		shared with other_myeloid and lymphoid	116
+other_myeloid	ENSG00000260314	MRC1	LIT_VANHOVE2019	microglia	CD206, border-associated (perivascular) macrophage	116
+other_myeloid	ENSG00000133800	LYVE1	LIT_VANHOVE2019	microglia	border-associated macrophage subset	116
+other_myeloid	ENSG00000177575	CD163	LIT_VANHOVE2019	microglia	border-associated macrophage; some monocytes	116
+other_myeloid	ENSG00000124491	F13A1	LIT_VANHOVE2019	microglia	border-associated macrophage (human orthologue of the mouse marker set)	116
+other_myeloid	ENSG00000085265	FCN1	LIT_HAO2021	microglia	classical monocyte	116
+other_myeloid	ENSG00000143546	S100A8	LIT_HAO2021	microglia	monocyte and neutrophil	116
+other_myeloid	ENSG00000163220	S100A9	LIT_HAO2021	microglia	monocyte and neutrophil	116
+lymphoid	ENSG00000198851	CD3E	TEAM		T cell	116
+lymphoid	ENSG00000116824	CD2	CUSTOM		T and NK cell	116
+lymphoid	ENSG00000198821	CD247	TEAM;CUSTOM		T and NK cell	116
+lymphoid	ENSG00000141293	SKAP1	TEAM;CUSTOM		T cell	116
+lymphoid	ENSG00000168685	IL7R	TEAM		T cell, innate lymphoid	116
+lymphoid	ENSG00000105374	NKG7	LIT_HAO2021		NK and cytotoxic T cell	116
+lymphoid	ENSG00000156738	MS4A1	LIT_HAO2021		B cell	116
+endothelial	ENSG00000184113	CLDN5	R2;TEAM;CUSTOM	mural;fibroblast		116
+endothelial	ENSG00000102755	FLT1	TEAM;CUSTOM	mural;fibroblast		116
+endothelial	ENSG00000110799	VWF	TEAM;CUSTOM	mural;fibroblast	arterial and venous more than capillary	116
+endothelial	ENSG00000085563	ABCB1	TEAM	mural;fibroblast	capillary (blood-brain barrier)	116
+endothelial	ENSG00000157554	ERG	TEAM	mural;fibroblast		116
+endothelial	ENSG00000206190	ATP10A	TEAM	mural;fibroblast		116
+mural	ENSG00000143248	RGS5	TEAM;CUSTOM	endothelial;fibroblast	pericyte and arteriolar smooth muscle	116
+mural	ENSG00000074181	NOTCH3	TEAM	endothelial;fibroblast	pericyte and smooth muscle	116
+mural	ENSG00000121361	KCNJ8	TEAM	endothelial;fibroblast	pericyte	116
+mural	ENSG00000069431	ABCC9	TEAM	endothelial;fibroblast	pericyte	116
+mural	ENSG00000107796	ACTA2	TEAM;CUSTOM	endothelial;fibroblast	smooth muscle; myofibroblasts can carry it	116
+mural	ENSG00000133392	MYH11	TEAM	endothelial;fibroblast	smooth muscle	116
+mural	ENSG00000130176	CNN1	TEAM	endothelial;fibroblast	smooth muscle	116
+fibroblast	ENSG00000011465	DCN	TEAM;CUSTOM	endothelial;mural	perivascular and meningeal fibroblast, VLMC	116
+fibroblast	ENSG00000139329	LUM	CUSTOM	endothelial;mural		116
+fibroblast	ENSG00000164692	COL1A2	TEAM;CUSTOM	endothelial;mural		116
+fibroblast	ENSG00000108821	COL1A1	TEAM	endothelial;mural		116
+fibroblast	ENSG00000103888	CEMIP	TEAM	endothelial;mural		116
+ependymal	ENSG00000129654	FOXJ1	TEAM;CUSTOM		motile-cilia transcription factor	116
+ependymal	ENSG00000160188	RSPH1	TEAM		motile cilia	116
+ependymal	ENSG00000007174	DNAH9	TEAM		motile cilia	116
+ependymal	ENSG00000197748	CFAP43	TEAM		motile cilia	116

@@ -1,0 +1,49 @@
+F5 - positive sort test (spec section 7) for GSE263468, fast track
+NEMO folder: /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/positive
+Local folder: /Users/mj/Documents/Opencode/cdc26-sort-audit/fasttrack/positive
+Scripts are written on the Mac and copied with rsync; md5 sums are printed on NEMO after each copy.
+Python: results/azimuth_panhuman/env/venv (read-only use; pandas 2.2.3, numpy 1.26.4, scipy 1.15.2), run in the
+project container through env/R-4.6.0 with BABS_CMD=bash, partition ncpu, account u_datachallenge.
+
+[2026-11-13T11:44Z] START. Read the fast-track plan, project context, NEMO facts, spec sections 2, 3, 7 and the
+  first half of 5-6, and R3 in full. harvest/ and mmc_gse263468/ did not exist yet.
+
+[2026-11-13T11:47Z] METADATA ONLY (no labels): read results/skills_custom/TIER1n2/tables/00_metadata/
+  harmonisation_dictionary_technology_region.csv and sample_metadata_harmonised.csv to learn the design.
+  Why: to fix the units, strata and pool matching before any data. Found:
+  - GSE263468 paired units: 10x 26 (20 v3 in 17 donors, 6 v2 in 6 donors; 21 donors), Drop-seq 56 (33 donors).
+  - Units with >= 2 unsorted libraries: 26, ALL Drop-seq. So the null of spec 7.5 has no 10x unit.
+  - 10x donors by pathology stage: 7 low, 6 intermediate, 8 high.
+  - Pool, frontal 10x: GSE243292 (DLPFC, 10x 3' chemistry not stated), GSE303823 (PFC, v3), GSE284141 (frontal
+    grey matter, v3): K = 3. Entorhinal 10x: GSE138852 (v2, two donors per library), GSE287652 (v3).
+    GSE263468's own regions are BA9 (frontal), BA7 (parietal), BA17 (occipital); only frontal has comparators.
+    No unsorted Drop-seq study exists besides GSE263468's own fraction.
+
+[2026-11-13T11:49Z] STEP 00 - does the container hold crumblr? (SLURM job 63971452)
+  Command: cd $OUT && STEP=r bash scripts/submit.sh checkr 1 4G 00:15:00 -- scripts/00_check_r.R
+  Result : COMPLETED 4 s. R 4.6.0; libPaths /usr/local/lib/R/site-library, /usr/local/lib/R/library.
+           crumblr, variancePartition, lme4, limma, edgeR, remaCor: all NOT available.
+  Decision: nothing installed (brief). The mixed-model estimator is not run; the simple estimator is reported alone.
+
+[2026-11-13T11:56Z] RULES.md written (every threshold, the margin, the half-count, the reference, the unit and
+  subtype minimums, the presence rule, the pool design), before any label was read.
+
+[2026-11-13T11:50-12:05Z] Code written and tested on the Mac against synthetic tables in the format of plan
+  section 3 (test/make_synthetic.py; design copied from the sample table; planted capture Vip 0.30, Pvalb 0.45,
+  L4 IT 0.70, Sst Chodl 0.25, glia 0.01; study effects sd 0.3 in log space for the pool studies).
+  Planted scenario, 10x subclass: recovered log2 relative capture Vip -1.75 (truth -1.74), Sst Chodl -1.73
+  (truth -2.00, pulled towards 0 by the half-count), Pvalb -1.11 (truth -1.15), L4 IT -0.44 (truth -0.51);
+  verdicts Vip and Sst Chodl depleted, Pvalb inconclusive (its truth sits at the margin), everything else captured.
+  Null scenario: all 18 subclasses captured, positive control passes. Pool: Vip, Sst Chodl, Pvalb "outside the range
+  and beyond the margin"; known-answer correlation with the paired result 0.88.
+  Fixes found by the tests: (1) the subtype that is itself the weighted median has a degenerate jackknife (its
+  leave-one-out value is 0 by definition); its verdict then rests on the t interval and it is flagged
+  is_reference_subtype. (2) The presence statistics only fall when a sorted donor is removed, so the jackknife
+  bias correction extrapolates past 1; the presence interval is centred on the plug-in estimate (jackknife se,
+  clipped), and the bias-corrected value is kept in its own column.
+
+[2026-11-13T12:03Z] Rule received from the orchestrator: never read, list, open or copy META_DATA.xlsx without
+  asking Mrinal; never write in analyses/ or results/sort_audit/analyses/. Neither had been touched.
+
+[2026-11-13T12:04Z] SMOKE TEST on NEMO with the synthetic table (SLURM job 63971680)
+  Command: cd $OUT && bash scripts/submit_bash.sh smoke 2 16G 00:30:00 -- scripts/run_smoke.sh

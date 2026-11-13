@@ -1,0 +1,76 @@
+broad_class	symbol	source	separates	note
+excitatory_neuron	SLC17A7	R2;TEAM	inhibitory_neuron	VGLUT1, pan-excitatory in neocortex
+excitatory_neuron	SATB2	TEAM;CUSTOM	inhibitory_neuron	most cortical excitatory neurons
+excitatory_neuron	CAMK2A	TEAM	inhibitory_neuron	higher in excitatory; inhibitory neurons carry less
+excitatory_neuron	NRGN	TEAM	inhibitory_neuron	higher in excitatory
+excitatory_neuron	RALYL	TEAM	inhibitory_neuron	excitatory-enriched in human cortex
+excitatory_neuron	CBLN2	TEAM	inhibitory_neuron	upper-layer IT subset only
+inhibitory_neuron	GAD1	R2;TEAM;CUSTOM	excitatory_neuron	pan-GABAergic
+inhibitory_neuron	GAD2	TEAM;CUSTOM	excitatory_neuron	pan-GABAergic
+inhibitory_neuron	SLC32A1	TEAM	excitatory_neuron	VGAT, pan-GABAergic
+inhibitory_neuron	SST	TEAM;CUSTOM	excitatory_neuron	MGE subset
+inhibitory_neuron	PVALB	TEAM;CUSTOM	excitatory_neuron	MGE subset; weakly captured in nuclei
+inhibitory_neuron	VIP	TEAM;CUSTOM	excitatory_neuron	CGE subset
+inhibitory_neuron	LHX6	CUSTOM	excitatory_neuron	MGE-derived interneurons
+inhibitory_neuron	ADARB2	CUSTOM	excitatory_neuron	CGE-derived interneurons
+astrocyte	AQP4	R2;TEAM;CUSTOM		also ependymal; under-detected in GSE263468 (spec 4.4)
+astrocyte	GFAP	R2;TEAM;CUSTOM		also ependymal and reactive states; under-detected in GSE263468 (spec 4.4)
+astrocyte	ALDH1L1	R2;TEAM;CUSTOM		
+astrocyte	GJA1	TEAM;CUSTOM		also ependymal
+astrocyte	GPC5	TEAM		
+astrocyte	ADGRV1	TEAM		
+astrocyte	SLC1A3	TEAM		lower in OPC and ependymal
+oligodendrocyte	MBP	TEAM;CUSTOM		lower in OPC
+oligodendrocyte	MOBP	R2;TEAM;CUSTOM	oligodendrocyte_precursor	mature oligodendrocyte
+oligodendrocyte	PLP1	R2;TEAM;CUSTOM		lower in OPC; under-detected in GSE263468 (spec 4.4)
+oligodendrocyte	MOG	R2;TEAM	oligodendrocyte_precursor	mature oligodendrocyte
+oligodendrocyte	MAG	TEAM	oligodendrocyte_precursor	mature oligodendrocyte
+oligodendrocyte	ST18	TEAM;CUSTOM	oligodendrocyte_precursor	
+oligodendrocyte	CTNNA3	TEAM		
+oligodendrocyte	OPALIN	TEAM;CUSTOM	oligodendrocyte_precursor	mature oligodendrocyte
+oligodendrocyte_precursor	PDGFRA	TEAM;CUSTOM	oligodendrocyte	also fibroblasts
+oligodendrocyte_precursor	VCAN	TEAM;CUSTOM	oligodendrocyte	also monocytes (not in the other_myeloid panel)
+oligodendrocyte_precursor	PCDH15	TEAM	oligodendrocyte	
+oligodendrocyte_precursor	LHFPL3	TEAM	oligodendrocyte	
+microglia	P2RY12	R2;TEAM;CUSTOM	other_myeloid	homeostatic microglia; absent from border macrophages and monocytes
+microglia	TMEM119	TEAM	other_myeloid	microglia-restricted among myeloid cells
+microglia	CX3CR1	R2;TEAM;CUSTOM	other_myeloid	partly: border macrophages and some monocytes carry it at lower level
+microglia	CSF1R	R2;TEAM;CUSTOM		shared with other_myeloid
+microglia	C3	TEAM;CUSTOM		shared with other_myeloid; reactive astrocytes can carry it
+microglia	DOCK8	TEAM;CUSTOM		shared with other_myeloid and lymphoid
+other_myeloid	MRC1	LIT_VANHOVE2019	microglia	CD206, border-associated (perivascular) macrophage
+other_myeloid	LYVE1	LIT_VANHOVE2019	microglia	border-associated macrophage subset
+other_myeloid	CD163	LIT_VANHOVE2019	microglia	border-associated macrophage; some monocytes
+other_myeloid	F13A1	LIT_VANHOVE2019	microglia	border-associated macrophage (human orthologue of the mouse marker set)
+other_myeloid	FCN1	LIT_HAO2021	microglia	classical monocyte
+other_myeloid	S100A8	LIT_HAO2021	microglia	monocyte and neutrophil
+other_myeloid	S100A9	LIT_HAO2021	microglia	monocyte and neutrophil
+lymphoid	CD3E	TEAM		T cell
+lymphoid	CD2	CUSTOM		T and NK cell
+lymphoid	CD247	TEAM;CUSTOM		T and NK cell
+lymphoid	SKAP1	TEAM;CUSTOM		T cell
+lymphoid	IL7R	TEAM		T cell, innate lymphoid
+lymphoid	NKG7	LIT_HAO2021		NK and cytotoxic T cell
+lymphoid	MS4A1	LIT_HAO2021		B cell
+endothelial	CLDN5	R2;TEAM;CUSTOM	mural;fibroblast	
+endothelial	FLT1	TEAM;CUSTOM	mural;fibroblast	
+endothelial	VWF	TEAM;CUSTOM	mural;fibroblast	arterial and venous more than capillary
+endothelial	ABCB1	TEAM	mural;fibroblast	capillary (blood-brain barrier)
+endothelial	ERG	TEAM	mural;fibroblast	
+endothelial	ATP10A	TEAM	mural;fibroblast	
+mural	RGS5	TEAM;CUSTOM	endothelial;fibroblast	pericyte and arteriolar smooth muscle
+mural	NOTCH3	TEAM	endothelial;fibroblast	pericyte and smooth muscle
+mural	KCNJ8	TEAM	endothelial;fibroblast	pericyte
+mural	ABCC9	TEAM	endothelial;fibroblast	pericyte
+mural	ACTA2	TEAM;CUSTOM	endothelial;fibroblast	smooth muscle; myofibroblasts can carry it
+mural	MYH11	TEAM	endothelial;fibroblast	smooth muscle
+mural	CNN1	TEAM	endothelial;fibroblast	smooth muscle
+fibroblast	DCN	TEAM;CUSTOM	endothelial;mural	perivascular and meningeal fibroblast, VLMC
+fibroblast	LUM	CUSTOM	endothelial;mural	
+fibroblast	COL1A2	TEAM;CUSTOM	endothelial;mural	
+fibroblast	COL1A1	TEAM	endothelial;mural	
+fibroblast	CEMIP	TEAM	endothelial;mural	
+ependymal	FOXJ1	TEAM;CUSTOM		motile-cilia transcription factor
+ependymal	RSPH1	TEAM		motile cilia
+ependymal	DNAH9	TEAM		motile cilia
+ependymal	CFAP43	TEAM		motile cilia
