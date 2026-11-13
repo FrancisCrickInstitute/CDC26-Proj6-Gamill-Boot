@@ -122,6 +122,8 @@ def main():
              color='#526375', linespacing=1.6)
     for extension in ['png', 'svg', 'pdf']:
         fig.savefig(args.out/f'claim_layers_sankey.{extension}', dpi=180, facecolor=fig.get_facecolor())
+    svg = args.out/'claim_layers_sankey.svg'
+    svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines())+'\n')
     plt.close(fig)
     print(f'Saved Sankey and 177 claim-layer status rows to {args.out}')
 
