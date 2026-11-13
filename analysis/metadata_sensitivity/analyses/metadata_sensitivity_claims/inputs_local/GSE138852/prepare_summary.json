@@ -1,0 +1,23 @@
+{
+  "study": "GSE138852",
+  "n_cells": 13214,
+  "n_genes": 10850,
+  "nnz": 9275598,
+  "n_samples": 6,
+  "n_donors": 6,
+  "gene_key_sources": {
+    "symbol lookup": 9998,
+    "unmapped": 852
+  },
+  "n_dup_gene_keys_dropped": 0,
+  "integer_counts": true,
+  "max_count": 768.0,
+  "median_counts_per_cell": 917.0,
+  "diagnosis_cells": {
+    "AD": 6673,
+    "Control": 6541
+  },
+  "batch_cells": {
+    "GSE138852_10x_3p_v2": 13214
+  }
+}

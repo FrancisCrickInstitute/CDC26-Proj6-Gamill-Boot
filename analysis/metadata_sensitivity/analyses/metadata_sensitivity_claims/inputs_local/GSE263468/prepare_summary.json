@@ -1,0 +1,25 @@
+{
+  "study": "GSE263468",
+  "n_cells": 424528,
+  "n_genes": 61541,
+  "nnz": 866586242,
+  "n_samples": 243,
+  "n_donors": 46,
+  "gene_key_sources": {
+    "provided": 61541
+  },
+  "n_dup_gene_keys_dropped": 0,
+  "integer_counts": true,
+  "max_count": 2537.0,
+  "median_counts_per_cell": 2956.0,
+  "diagnosis_cells": {
+    "AD": 310773,
+    "PART": 81714,
+    "Control": 32041
+  },
+  "batch_cells": {
+    "GSE263468_10x_3p_v3": 230350,
+    "GSE263468_dropseq": 132305,
+    "GSE263468_10x_3p_v2": 61873
+  }
+}

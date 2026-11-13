@@ -1,0 +1,24 @@
+{
+  "study": "GSE287652",
+  "n_cells": 27706,
+  "n_genes": 36601,
+  "nnz": 79028693,
+  "n_samples": 10,
+  "n_donors": 10,
+  "gene_key_sources": {
+    "provided": 36601
+  },
+  "n_dup_gene_keys_dropped": 0,
+  "integer_counts": true,
+  "max_count": 10645.0,
+  "median_counts_per_cell": 4522.0,
+  "diagnosis_cells": {
+    "Preclinical AD (CERAD B, Braak II)": 11858,
+    "Control": 7126,
+    "Asymptomatic, amyloid only (CERAD B, Braak 0)": 6711,
+    "Asymptomatic, tau only (CERAD 0, Braak II)": 2011
+  },
+  "batch_cells": {
+    "GSE287652_10x_3p_v3": 27706
+  }
+}

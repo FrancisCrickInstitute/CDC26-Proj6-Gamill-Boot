@@ -1,0 +1,23 @@
+{
+  "study": "GSE243292",
+  "n_cells": 122606,
+  "n_genes": 26423,
+  "nnz": 138925244,
+  "n_samples": 15,
+  "n_donors": 15,
+  "gene_key_sources": {
+    "provided": 26423
+  },
+  "n_dup_gene_keys_dropped": 0,
+  "integer_counts": true,
+  "max_count": 2094.0,
+  "median_counts_per_cell": 1238.0,
+  "diagnosis_cells": {
+    "AD": 61552,
+    "Pathological aging (A+T-)": 41162,
+    "Control": 19892
+  },
+  "batch_cells": {
+    "GSE243292_10x_3p_unknown": 122606
+  }
+}

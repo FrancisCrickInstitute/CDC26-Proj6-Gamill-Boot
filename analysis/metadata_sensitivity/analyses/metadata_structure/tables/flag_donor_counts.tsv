@@ -1,172 +1,172 @@
 pool	scope	flag	group	unit	n_AD	n_Control	n_Intermediate	n_Non-AD dementia	n_donors	testable_AD_vs_Control
-ALL	deposited	sex	(not recorded)	donor	3	3	0	0	6	True
-ALL	deposited	sex	female	donor	32	17	7	27	83	True
-ALL	deposited	sex	male	donor	26	27	9	33	95	True
-ALL	deposited	apoe4	(not recorded)	donor	19	22	0	60	101	True
-ALL	deposited	apoe4	e4_carrier	donor	24	3	11	0	38	True
-ALL	deposited	apoe4	no_e4	donor	18	22	5	0	45	True
-ALL	deposited	age	(not recorded)	donor	15	19	5	12	51	True
-ALL	deposited	age	ge_median	donor	29	11	8	21	69	True
-ALL	deposited	age	lt_median	donor	17	17	3	27	64	True
-ALL	deposited	pmi	(not recorded)	donor	31	26	6	60	123	True
-ALL	deposited	pmi	ge_median	donor	15	12	4	0	31	True
-ALL	deposited	pmi	lt_median	donor	15	9	6	0	30	True
-ALL	deposited	chemistry	10x_v3	donor with >=1 library in group	40	33	5	60	138	True
-ALL	deposited	chemistry	other	donor with >=1 library in group	26	17	15	0	58	True
-ALL	deposited	region	frontal	donor with >=1 library in group	39	26	16	12	93	True
-ALL	deposited	region	other	donor with >=1 library in group	33	27	7	48	115	True
-ALL	deposited	sort	sorted	donor with >=1 library in group	34	24	11	48	117	True
-ALL	deposited	sort	unsorted	donor with >=1 library in group	44	36	16	12	108	True
-ALL	deposited	study	leave out GSE138852	donor	58	44	16	60	178	True
-ALL	deposited	study	leave out GSE243292	donor	53	45	11	60	169	True
-ALL	deposited	study	leave out GSE263468	donor	43	30	5	60	138	True
-ALL	deposited	study	leave out GSE284141	donor	49	43	16	60	168	True
-ALL	deposited	study	leave out GSE287652	donor	61	37	16	60	174	True
-ALL	deposited	study	leave out GSE303823	donor	57	43	16	48	164	True
-ALL	deposited	study	leave out GSE327289	donor	45	40	16	12	113	True
-ALL	ALL_custom	sex	(not recorded)	donor	3	3	0	0	6	True
-ALL	ALL_custom	sex	female	donor	32	17	7	27	83	True
-ALL	ALL_custom	sex	male	donor	26	27	9	33	95	True
-ALL	ALL_custom	apoe4	(not recorded)	donor	19	22	0	60	101	True
-ALL	ALL_custom	apoe4	e4_carrier	donor	24	3	11	0	38	True
-ALL	ALL_custom	apoe4	no_e4	donor	18	22	5	0	45	True
-ALL	ALL_custom	age	(not recorded)	donor	15	19	5	12	51	True
-ALL	ALL_custom	age	ge_median	donor	29	11	8	21	69	True
-ALL	ALL_custom	age	lt_median	donor	17	17	3	27	64	True
-ALL	ALL_custom	pmi	(not recorded)	donor	31	26	6	60	123	True
-ALL	ALL_custom	pmi	ge_median	donor	15	12	4	0	31	True
-ALL	ALL_custom	pmi	lt_median	donor	15	9	6	0	30	True
-ALL	ALL_custom	chemistry	10x_v3	donor with >=1 library in group	40	33	5	60	138	True
-ALL	ALL_custom	chemistry	other	donor with >=1 library in group	26	17	15	0	58	True
-ALL	ALL_custom	region	frontal	donor with >=1 library in group	39	26	16	12	93	True
-ALL	ALL_custom	region	other	donor with >=1 library in group	33	27	7	48	115	True
-ALL	ALL_custom	sort	sorted	donor with >=1 library in group	34	24	11	48	117	True
-ALL	ALL_custom	sort	unsorted	donor with >=1 library in group	44	36	16	12	108	True
-ALL	ALL_custom	study	leave out GSE138852	donor	58	44	16	60	178	True
-ALL	ALL_custom	study	leave out GSE243292	donor	53	45	11	60	169	True
-ALL	ALL_custom	study	leave out GSE263468	donor	43	30	5	60	138	True
-ALL	ALL_custom	study	leave out GSE284141	donor	49	43	16	60	168	True
-ALL	ALL_custom	study	leave out GSE287652	donor	61	37	16	60	174	True
-ALL	ALL_custom	study	leave out GSE303823	donor	57	43	16	48	164	True
-ALL	ALL_custom	study	leave out GSE327289	donor	45	40	16	12	113	True
-ALL	ALL_fable	sex	(not recorded)	donor	3	3	0	0	6	True
-ALL	ALL_fable	sex	female	donor	32	17	7	27	83	True
-ALL	ALL_fable	sex	male	donor	26	27	9	33	95	True
-ALL	ALL_fable	apoe4	(not recorded)	donor	19	22	0	60	101	True
-ALL	ALL_fable	apoe4	e4_carrier	donor	24	3	11	0	38	True
-ALL	ALL_fable	apoe4	no_e4	donor	18	22	5	0	45	True
-ALL	ALL_fable	age	(not recorded)	donor	15	19	5	12	51	True
-ALL	ALL_fable	age	ge_median	donor	29	11	8	21	69	True
-ALL	ALL_fable	age	lt_median	donor	17	17	3	27	64	True
-ALL	ALL_fable	pmi	(not recorded)	donor	31	26	6	60	123	True
-ALL	ALL_fable	pmi	ge_median	donor	15	12	4	0	31	True
-ALL	ALL_fable	pmi	lt_median	donor	15	9	6	0	30	True
-ALL	ALL_fable	chemistry	10x_v3	donor with >=1 library in group	40	33	5	60	138	True
-ALL	ALL_fable	chemistry	other	donor with >=1 library in group	26	17	15	0	58	True
-ALL	ALL_fable	region	frontal	donor with >=1 library in group	39	26	16	12	93	True
-ALL	ALL_fable	region	other	donor with >=1 library in group	33	27	7	48	115	True
-ALL	ALL_fable	sort	sorted	donor with >=1 library in group	34	24	11	48	117	True
-ALL	ALL_fable	sort	unsorted	donor with >=1 library in group	44	36	16	12	108	True
-ALL	ALL_fable	study	leave out GSE138852	donor	58	44	16	60	178	True
-ALL	ALL_fable	study	leave out GSE243292	donor	53	45	11	60	169	True
-ALL	ALL_fable	study	leave out GSE263468	donor	43	30	5	60	138	True
-ALL	ALL_fable	study	leave out GSE284141	donor	49	43	16	60	168	True
-ALL	ALL_fable	study	leave out GSE287652	donor	61	37	16	60	174	True
-ALL	ALL_fable	study	leave out GSE303823	donor	57	43	16	48	164	True
-ALL	ALL_fable	study	leave out GSE327289	donor	45	40	16	12	113	True
-excGSE263468	deposited	sex	(not recorded)	donor	3	3	0	0	6	True
-excGSE263468	deposited	sex	female	donor	20	11	0	27	58	True
-excGSE263468	deposited	sex	male	donor	20	16	5	33	74	True
-excGSE263468	deposited	apoe4	(not recorded)	donor	19	21	0	60	100	True
-excGSE263468	deposited	apoe4	e4_carrier	donor	13	0	4	0	17	False
-excGSE263468	deposited	apoe4	no_e4	donor	11	9	1	0	21	True
-excGSE263468	deposited	age	(not recorded)	donor	15	19	5	12	51	True
-excGSE263468	deposited	age	ge_median	donor	14	6	0	24	44	True
-excGSE263468	deposited	age	lt_median	donor	14	5	0	24	43	True
-excGSE263468	deposited	pmi	(not recorded)	donor	31	26	5	60	122	True
-excGSE263468	deposited	pmi	ge_median	donor	7	1	0	0	8	False
-excGSE263468	deposited	pmi	lt_median	donor	5	3	0	0	8	True
-excGSE263468	deposited	chemistry	10x_v3	donor with >=1 library in group	32	25	0	60	117	True
-excGSE263468	deposited	chemistry	other	donor with >=1 library in group	11	5	5	0	21	True
-excGSE263468	deposited	region	frontal	donor with >=1 library in group	24	10	5	12	51	True
-excGSE263468	deposited	region	other	donor with >=1 library in group	19	20	0	48	87	True
-excGSE263468	deposited	sort	sorted	donor with >=1 library in group	16	7	0	48	71	True
-excGSE263468	deposited	sort	unsorted	donor with >=1 library in group	27	23	5	12	67	True
-excGSE263468	deposited	study	leave out GSE138852	donor	40	27	5	60	132	True
-excGSE263468	deposited	study	leave out GSE243292	donor	35	28	0	60	123	True
-excGSE263468	deposited	study	leave out GSE284141	donor	31	26	5	60	122	True
-excGSE263468	deposited	study	leave out GSE287652	donor	43	20	5	60	128	True
-excGSE263468	deposited	study	leave out GSE303823	donor	39	26	5	48	118	True
-excGSE263468	deposited	study	leave out GSE327289	donor	27	23	5	12	67	True
-excGSE263468	EXC_custom	sex	(not recorded)	donor	3	3	0	0	6	True
-excGSE263468	EXC_custom	sex	female	donor	20	11	0	27	58	True
-excGSE263468	EXC_custom	sex	male	donor	20	16	5	33	74	True
-excGSE263468	EXC_custom	apoe4	(not recorded)	donor	19	21	0	60	100	True
-excGSE263468	EXC_custom	apoe4	e4_carrier	donor	13	0	4	0	17	False
-excGSE263468	EXC_custom	apoe4	no_e4	donor	11	9	1	0	21	True
-excGSE263468	EXC_custom	age	(not recorded)	donor	15	19	5	12	51	True
-excGSE263468	EXC_custom	age	ge_median	donor	14	6	0	24	44	True
-excGSE263468	EXC_custom	age	lt_median	donor	14	5	0	24	43	True
-excGSE263468	EXC_custom	pmi	(not recorded)	donor	31	26	5	60	122	True
-excGSE263468	EXC_custom	pmi	ge_median	donor	7	1	0	0	8	False
-excGSE263468	EXC_custom	pmi	lt_median	donor	5	3	0	0	8	True
-excGSE263468	EXC_custom	chemistry	10x_v3	donor with >=1 library in group	32	25	0	60	117	True
-excGSE263468	EXC_custom	chemistry	other	donor with >=1 library in group	11	5	5	0	21	True
-excGSE263468	EXC_custom	region	frontal	donor with >=1 library in group	24	10	5	12	51	True
-excGSE263468	EXC_custom	region	other	donor with >=1 library in group	19	20	0	48	87	True
-excGSE263468	EXC_custom	sort	sorted	donor with >=1 library in group	16	7	0	48	71	True
-excGSE263468	EXC_custom	sort	unsorted	donor with >=1 library in group	27	23	5	12	67	True
-excGSE263468	EXC_custom	study	leave out GSE138852	donor	40	27	5	60	132	True
-excGSE263468	EXC_custom	study	leave out GSE243292	donor	35	28	0	60	123	True
-excGSE263468	EXC_custom	study	leave out GSE284141	donor	31	26	5	60	122	True
-excGSE263468	EXC_custom	study	leave out GSE287652	donor	43	20	5	60	128	True
-excGSE263468	EXC_custom	study	leave out GSE303823	donor	39	26	5	48	118	True
-excGSE263468	EXC_custom	study	leave out GSE327289	donor	27	23	5	12	67	True
-excGSE263468	EXC_fable	sex	(not recorded)	donor	3	3	0	0	6	True
-excGSE263468	EXC_fable	sex	female	donor	20	11	0	27	58	True
-excGSE263468	EXC_fable	sex	male	donor	20	16	5	33	74	True
-excGSE263468	EXC_fable	apoe4	(not recorded)	donor	19	21	0	60	100	True
-excGSE263468	EXC_fable	apoe4	e4_carrier	donor	13	0	4	0	17	False
-excGSE263468	EXC_fable	apoe4	no_e4	donor	11	9	1	0	21	True
-excGSE263468	EXC_fable	age	(not recorded)	donor	15	19	5	12	51	True
-excGSE263468	EXC_fable	age	ge_median	donor	14	6	0	24	44	True
-excGSE263468	EXC_fable	age	lt_median	donor	14	5	0	24	43	True
-excGSE263468	EXC_fable	pmi	(not recorded)	donor	31	26	5	60	122	True
-excGSE263468	EXC_fable	pmi	ge_median	donor	7	1	0	0	8	False
-excGSE263468	EXC_fable	pmi	lt_median	donor	5	3	0	0	8	True
-excGSE263468	EXC_fable	chemistry	10x_v3	donor with >=1 library in group	32	25	0	60	117	True
-excGSE263468	EXC_fable	chemistry	other	donor with >=1 library in group	11	5	5	0	21	True
-excGSE263468	EXC_fable	region	frontal	donor with >=1 library in group	24	10	5	12	51	True
-excGSE263468	EXC_fable	region	other	donor with >=1 library in group	19	20	0	48	87	True
-excGSE263468	EXC_fable	sort	sorted	donor with >=1 library in group	16	7	0	48	71	True
-excGSE263468	EXC_fable	sort	unsorted	donor with >=1 library in group	27	23	5	12	67	True
-excGSE263468	EXC_fable	study	leave out GSE138852	donor	40	27	5	60	132	True
-excGSE263468	EXC_fable	study	leave out GSE243292	donor	35	28	0	60	123	True
-excGSE263468	EXC_fable	study	leave out GSE284141	donor	31	26	5	60	122	True
-excGSE263468	EXC_fable	study	leave out GSE287652	donor	43	20	5	60	128	True
-excGSE263468	EXC_fable	study	leave out GSE303823	donor	39	26	5	48	118	True
-excGSE263468	EXC_fable	study	leave out GSE327289	donor	27	23	5	12	67	True
-excGSE263468	EXC_clawbio	sex	(not recorded)	donor	3	3	0	0	6	True
-excGSE263468	EXC_clawbio	sex	female	donor	20	11	0	0	31	True
-excGSE263468	EXC_clawbio	sex	male	donor	20	16	5	0	41	True
-excGSE263468	EXC_clawbio	apoe4	(not recorded)	donor	19	21	0	0	40	True
-excGSE263468	EXC_clawbio	apoe4	e4_carrier	donor	13	0	4	0	17	False
-excGSE263468	EXC_clawbio	apoe4	no_e4	donor	11	9	1	0	21	True
-excGSE263468	EXC_clawbio	age	(not recorded)	donor	15	19	5	0	39	True
-excGSE263468	EXC_clawbio	age	ge_median	donor	14	6	0	0	20	True
-excGSE263468	EXC_clawbio	age	lt_median	donor	14	5	0	0	19	True
-excGSE263468	EXC_clawbio	pmi	(not recorded)	donor	31	26	5	0	62	True
-excGSE263468	EXC_clawbio	pmi	ge_median	donor	7	1	0	0	8	False
-excGSE263468	EXC_clawbio	pmi	lt_median	donor	5	3	0	0	8	True
-excGSE263468	EXC_clawbio	chemistry	10x_v3	donor with >=1 library in group	32	25	0	0	57	True
-excGSE263468	EXC_clawbio	chemistry	other	donor with >=1 library in group	11	5	5	0	21	True
-excGSE263468	EXC_clawbio	region	frontal	donor with >=1 library in group	24	10	5	0	39	True
-excGSE263468	EXC_clawbio	region	other	donor with >=1 library in group	19	20	0	0	39	True
-excGSE263468	EXC_clawbio	sort	sorted	donor with >=1 library in group	16	7	0	0	23	True
-excGSE263468	EXC_clawbio	sort	unsorted	donor with >=1 library in group	27	23	5	0	55	True
-excGSE263468	EXC_clawbio	study	leave out GSE138852	donor	40	27	5	0	72	True
-excGSE263468	EXC_clawbio	study	leave out GSE243292	donor	35	28	0	0	63	True
-excGSE263468	EXC_clawbio	study	leave out GSE284141	donor	31	26	5	0	62	True
-excGSE263468	EXC_clawbio	study	leave out GSE287652	donor	43	20	5	0	68	True
-excGSE263468	EXC_clawbio	study	leave out GSE303823	donor	39	26	5	0	70	True
-excGSE263468	EXC_clawbio	study	leave out GSE327289	donor	27	23	5	0	55	True
+ALL	deposited	sex	(not recorded)	donor	3	3	0	0	6	
+ALL	deposited	sex	female	donor	32	17	7	27	83	yes
+ALL	deposited	sex	male	donor	26	27	9	33	95	yes
+ALL	deposited	apoe4	(not recorded)	donor	19	22	0	60	101	
+ALL	deposited	apoe4	e4_carrier	donor	24	3	11	0	38	yes
+ALL	deposited	apoe4	no_e4	donor	18	22	5	0	45	yes
+ALL	deposited	age	(not recorded)	donor	15	19	5	12	51	
+ALL	deposited	age	ge_median	donor	29	11	8	21	69	yes
+ALL	deposited	age	lt_median	donor	17	17	3	27	64	yes
+ALL	deposited	pmi	(not recorded)	donor	31	26	6	60	123	
+ALL	deposited	pmi	ge_median	donor	15	12	4	0	31	yes
+ALL	deposited	pmi	lt_median	donor	15	9	6	0	30	yes
+ALL	deposited	chemistry	10x_v3	donor with >=1 library in group	40	33	5	60	138	yes
+ALL	deposited	chemistry	other	donor with >=1 library in group	26	17	15	0	58	yes
+ALL	deposited	region	frontal	donor with >=1 library in group	39	26	16	12	93	yes
+ALL	deposited	region	other	donor with >=1 library in group	33	27	7	48	115	yes
+ALL	deposited	sort	sorted	donor with >=1 library in group	34	24	11	48	117	yes
+ALL	deposited	sort	unsorted	donor with >=1 library in group	44	36	16	12	108	yes
+ALL	deposited	study	leave out GSE138852	donor	58	44	16	60	178	yes
+ALL	deposited	study	leave out GSE243292	donor	53	45	11	60	169	yes
+ALL	deposited	study	leave out GSE263468	donor	43	30	5	60	138	yes
+ALL	deposited	study	leave out GSE284141	donor	49	43	16	60	168	yes
+ALL	deposited	study	leave out GSE287652	donor	61	37	16	60	174	yes
+ALL	deposited	study	leave out GSE303823	donor	57	43	16	48	164	yes
+ALL	deposited	study	leave out GSE327289	donor	45	40	16	12	113	yes
+ALL	ALL_custom	sex	(not recorded)	donor	3	3	0	0	6	
+ALL	ALL_custom	sex	female	donor	32	17	7	27	83	yes
+ALL	ALL_custom	sex	male	donor	26	27	9	33	95	yes
+ALL	ALL_custom	apoe4	(not recorded)	donor	19	22	0	60	101	
+ALL	ALL_custom	apoe4	e4_carrier	donor	24	3	11	0	38	yes
+ALL	ALL_custom	apoe4	no_e4	donor	18	22	5	0	45	yes
+ALL	ALL_custom	age	(not recorded)	donor	15	19	5	12	51	
+ALL	ALL_custom	age	ge_median	donor	29	11	8	21	69	yes
+ALL	ALL_custom	age	lt_median	donor	17	17	3	27	64	yes
+ALL	ALL_custom	pmi	(not recorded)	donor	31	26	6	60	123	
+ALL	ALL_custom	pmi	ge_median	donor	15	12	4	0	31	yes
+ALL	ALL_custom	pmi	lt_median	donor	15	9	6	0	30	yes
+ALL	ALL_custom	chemistry	10x_v3	donor with >=1 library in group	40	33	5	60	138	yes
+ALL	ALL_custom	chemistry	other	donor with >=1 library in group	26	17	15	0	58	yes
+ALL	ALL_custom	region	frontal	donor with >=1 library in group	39	26	16	12	93	yes
+ALL	ALL_custom	region	other	donor with >=1 library in group	33	27	7	48	115	yes
+ALL	ALL_custom	sort	sorted	donor with >=1 library in group	34	24	11	48	117	yes
+ALL	ALL_custom	sort	unsorted	donor with >=1 library in group	44	36	16	12	108	yes
+ALL	ALL_custom	study	leave out GSE138852	donor	58	44	16	60	178	yes
+ALL	ALL_custom	study	leave out GSE243292	donor	53	45	11	60	169	yes
+ALL	ALL_custom	study	leave out GSE263468	donor	43	30	5	60	138	yes
+ALL	ALL_custom	study	leave out GSE284141	donor	49	43	16	60	168	yes
+ALL	ALL_custom	study	leave out GSE287652	donor	61	37	16	60	174	yes
+ALL	ALL_custom	study	leave out GSE303823	donor	57	43	16	48	164	yes
+ALL	ALL_custom	study	leave out GSE327289	donor	45	40	16	12	113	yes
+ALL	ALL_fable	sex	(not recorded)	donor	3	3	0	0	6	
+ALL	ALL_fable	sex	female	donor	32	17	7	27	83	yes
+ALL	ALL_fable	sex	male	donor	26	27	9	33	95	yes
+ALL	ALL_fable	apoe4	(not recorded)	donor	19	22	0	60	101	
+ALL	ALL_fable	apoe4	e4_carrier	donor	24	3	11	0	38	yes
+ALL	ALL_fable	apoe4	no_e4	donor	18	22	5	0	45	yes
+ALL	ALL_fable	age	(not recorded)	donor	15	19	5	12	51	
+ALL	ALL_fable	age	ge_median	donor	29	11	8	21	69	yes
+ALL	ALL_fable	age	lt_median	donor	17	17	3	27	64	yes
+ALL	ALL_fable	pmi	(not recorded)	donor	31	26	6	60	123	
+ALL	ALL_fable	pmi	ge_median	donor	15	12	4	0	31	yes
+ALL	ALL_fable	pmi	lt_median	donor	15	9	6	0	30	yes
+ALL	ALL_fable	chemistry	10x_v3	donor with >=1 library in group	40	33	5	60	138	yes
+ALL	ALL_fable	chemistry	other	donor with >=1 library in group	26	17	15	0	58	yes
+ALL	ALL_fable	region	frontal	donor with >=1 library in group	39	26	16	12	93	yes
+ALL	ALL_fable	region	other	donor with >=1 library in group	33	27	7	48	115	yes
+ALL	ALL_fable	sort	sorted	donor with >=1 library in group	34	24	11	48	117	yes
+ALL	ALL_fable	sort	unsorted	donor with >=1 library in group	44	36	16	12	108	yes
+ALL	ALL_fable	study	leave out GSE138852	donor	58	44	16	60	178	yes
+ALL	ALL_fable	study	leave out GSE243292	donor	53	45	11	60	169	yes
+ALL	ALL_fable	study	leave out GSE263468	donor	43	30	5	60	138	yes
+ALL	ALL_fable	study	leave out GSE284141	donor	49	43	16	60	168	yes
+ALL	ALL_fable	study	leave out GSE287652	donor	61	37	16	60	174	yes
+ALL	ALL_fable	study	leave out GSE303823	donor	57	43	16	48	164	yes
+ALL	ALL_fable	study	leave out GSE327289	donor	45	40	16	12	113	yes
+excGSE263468	deposited	sex	(not recorded)	donor	3	3	0	0	6	
+excGSE263468	deposited	sex	female	donor	20	11	0	27	58	yes
+excGSE263468	deposited	sex	male	donor	20	16	5	33	74	yes
+excGSE263468	deposited	apoe4	(not recorded)	donor	19	21	0	60	100	
+excGSE263468	deposited	apoe4	e4_carrier	donor	13	0	4	0	17	no
+excGSE263468	deposited	apoe4	no_e4	donor	11	9	1	0	21	yes
+excGSE263468	deposited	age	(not recorded)	donor	15	19	5	12	51	
+excGSE263468	deposited	age	ge_median	donor	14	6	0	24	44	yes
+excGSE263468	deposited	age	lt_median	donor	14	5	0	24	43	yes
+excGSE263468	deposited	pmi	(not recorded)	donor	31	26	5	60	122	
+excGSE263468	deposited	pmi	ge_median	donor	7	1	0	0	8	no
+excGSE263468	deposited	pmi	lt_median	donor	5	3	0	0	8	yes
+excGSE263468	deposited	chemistry	10x_v3	donor with >=1 library in group	32	25	0	60	117	yes
+excGSE263468	deposited	chemistry	other	donor with >=1 library in group	11	5	5	0	21	yes
+excGSE263468	deposited	region	frontal	donor with >=1 library in group	24	10	5	12	51	yes
+excGSE263468	deposited	region	other	donor with >=1 library in group	19	20	0	48	87	yes
+excGSE263468	deposited	sort	sorted	donor with >=1 library in group	16	7	0	48	71	yes
+excGSE263468	deposited	sort	unsorted	donor with >=1 library in group	27	23	5	12	67	yes
+excGSE263468	deposited	study	leave out GSE138852	donor	40	27	5	60	132	yes
+excGSE263468	deposited	study	leave out GSE243292	donor	35	28	0	60	123	yes
+excGSE263468	deposited	study	leave out GSE284141	donor	31	26	5	60	122	yes
+excGSE263468	deposited	study	leave out GSE287652	donor	43	20	5	60	128	yes
+excGSE263468	deposited	study	leave out GSE303823	donor	39	26	5	48	118	yes
+excGSE263468	deposited	study	leave out GSE327289	donor	27	23	5	12	67	yes
+excGSE263468	EXC_custom	sex	(not recorded)	donor	3	3	0	0	6	
+excGSE263468	EXC_custom	sex	female	donor	20	11	0	27	58	yes
+excGSE263468	EXC_custom	sex	male	donor	20	16	5	33	74	yes
+excGSE263468	EXC_custom	apoe4	(not recorded)	donor	19	21	0	60	100	
+excGSE263468	EXC_custom	apoe4	e4_carrier	donor	13	0	4	0	17	no
+excGSE263468	EXC_custom	apoe4	no_e4	donor	11	9	1	0	21	yes
+excGSE263468	EXC_custom	age	(not recorded)	donor	15	19	5	12	51	
+excGSE263468	EXC_custom	age	ge_median	donor	14	6	0	24	44	yes
+excGSE263468	EXC_custom	age	lt_median	donor	14	5	0	24	43	yes
+excGSE263468	EXC_custom	pmi	(not recorded)	donor	31	26	5	60	122	
+excGSE263468	EXC_custom	pmi	ge_median	donor	7	1	0	0	8	no
+excGSE263468	EXC_custom	pmi	lt_median	donor	5	3	0	0	8	yes
+excGSE263468	EXC_custom	chemistry	10x_v3	donor with >=1 library in group	32	25	0	60	117	yes
+excGSE263468	EXC_custom	chemistry	other	donor with >=1 library in group	11	5	5	0	21	yes
+excGSE263468	EXC_custom	region	frontal	donor with >=1 library in group	24	10	5	12	51	yes
+excGSE263468	EXC_custom	region	other	donor with >=1 library in group	19	20	0	48	87	yes
+excGSE263468	EXC_custom	sort	sorted	donor with >=1 library in group	16	7	0	48	71	yes
+excGSE263468	EXC_custom	sort	unsorted	donor with >=1 library in group	27	23	5	12	67	yes
+excGSE263468	EXC_custom	study	leave out GSE138852	donor	40	27	5	60	132	yes
+excGSE263468	EXC_custom	study	leave out GSE243292	donor	35	28	0	60	123	yes
+excGSE263468	EXC_custom	study	leave out GSE284141	donor	31	26	5	60	122	yes
+excGSE263468	EXC_custom	study	leave out GSE287652	donor	43	20	5	60	128	yes
+excGSE263468	EXC_custom	study	leave out GSE303823	donor	39	26	5	48	118	yes
+excGSE263468	EXC_custom	study	leave out GSE327289	donor	27	23	5	12	67	yes
+excGSE263468	EXC_fable	sex	(not recorded)	donor	3	3	0	0	6	
+excGSE263468	EXC_fable	sex	female	donor	20	11	0	27	58	yes
+excGSE263468	EXC_fable	sex	male	donor	20	16	5	33	74	yes
+excGSE263468	EXC_fable	apoe4	(not recorded)	donor	19	21	0	60	100	
+excGSE263468	EXC_fable	apoe4	e4_carrier	donor	13	0	4	0	17	no
+excGSE263468	EXC_fable	apoe4	no_e4	donor	11	9	1	0	21	yes
+excGSE263468	EXC_fable	age	(not recorded)	donor	15	19	5	12	51	
+excGSE263468	EXC_fable	age	ge_median	donor	14	6	0	24	44	yes
+excGSE263468	EXC_fable	age	lt_median	donor	14	5	0	24	43	yes
+excGSE263468	EXC_fable	pmi	(not recorded)	donor	31	26	5	60	122	
+excGSE263468	EXC_fable	pmi	ge_median	donor	7	1	0	0	8	no
+excGSE263468	EXC_fable	pmi	lt_median	donor	5	3	0	0	8	yes
+excGSE263468	EXC_fable	chemistry	10x_v3	donor with >=1 library in group	32	25	0	60	117	yes
+excGSE263468	EXC_fable	chemistry	other	donor with >=1 library in group	11	5	5	0	21	yes
+excGSE263468	EXC_fable	region	frontal	donor with >=1 library in group	24	10	5	12	51	yes
+excGSE263468	EXC_fable	region	other	donor with >=1 library in group	19	20	0	48	87	yes
+excGSE263468	EXC_fable	sort	sorted	donor with >=1 library in group	16	7	0	48	71	yes
+excGSE263468	EXC_fable	sort	unsorted	donor with >=1 library in group	27	23	5	12	67	yes
+excGSE263468	EXC_fable	study	leave out GSE138852	donor	40	27	5	60	132	yes
+excGSE263468	EXC_fable	study	leave out GSE243292	donor	35	28	0	60	123	yes
+excGSE263468	EXC_fable	study	leave out GSE284141	donor	31	26	5	60	122	yes
+excGSE263468	EXC_fable	study	leave out GSE287652	donor	43	20	5	60	128	yes
+excGSE263468	EXC_fable	study	leave out GSE303823	donor	39	26	5	48	118	yes
+excGSE263468	EXC_fable	study	leave out GSE327289	donor	27	23	5	12	67	yes
+excGSE263468	EXC_clawbio	sex	(not recorded)	donor	3	3	0	0	6	
+excGSE263468	EXC_clawbio	sex	female	donor	20	11	0	0	31	yes
+excGSE263468	EXC_clawbio	sex	male	donor	20	16	5	0	41	yes
+excGSE263468	EXC_clawbio	apoe4	(not recorded)	donor	19	21	0	0	40	
+excGSE263468	EXC_clawbio	apoe4	e4_carrier	donor	13	0	4	0	17	no
+excGSE263468	EXC_clawbio	apoe4	no_e4	donor	11	9	1	0	21	yes
+excGSE263468	EXC_clawbio	age	(not recorded)	donor	15	19	5	0	39	
+excGSE263468	EXC_clawbio	age	ge_median	donor	14	6	0	0	20	yes
+excGSE263468	EXC_clawbio	age	lt_median	donor	14	5	0	0	19	yes
+excGSE263468	EXC_clawbio	pmi	(not recorded)	donor	31	26	5	0	62	
+excGSE263468	EXC_clawbio	pmi	ge_median	donor	7	1	0	0	8	no
+excGSE263468	EXC_clawbio	pmi	lt_median	donor	5	3	0	0	8	yes
+excGSE263468	EXC_clawbio	chemistry	10x_v3	donor with >=1 library in group	32	25	0	0	57	yes
+excGSE263468	EXC_clawbio	chemistry	other	donor with >=1 library in group	11	5	5	0	21	yes
+excGSE263468	EXC_clawbio	region	frontal	donor with >=1 library in group	24	10	5	0	39	yes
+excGSE263468	EXC_clawbio	region	other	donor with >=1 library in group	19	20	0	0	39	yes
+excGSE263468	EXC_clawbio	sort	sorted	donor with >=1 library in group	16	7	0	0	23	yes
+excGSE263468	EXC_clawbio	sort	unsorted	donor with >=1 library in group	27	23	5	0	55	yes
+excGSE263468	EXC_clawbio	study	leave out GSE138852	donor	40	27	5	0	72	yes
+excGSE263468	EXC_clawbio	study	leave out GSE243292	donor	35	28	0	0	63	yes
+excGSE263468	EXC_clawbio	study	leave out GSE284141	donor	31	26	5	0	62	yes
+excGSE263468	EXC_clawbio	study	leave out GSE287652	donor	43	20	5	0	68	yes
+excGSE263468	EXC_clawbio	study	leave out GSE303823	donor	39	26	5	0	70	yes
+excGSE263468	EXC_clawbio	study	leave out GSE327289	donor	27	23	5	0	55	yes

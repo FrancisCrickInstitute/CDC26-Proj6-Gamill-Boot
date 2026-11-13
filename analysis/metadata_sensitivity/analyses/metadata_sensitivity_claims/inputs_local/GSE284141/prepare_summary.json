@@ -1,0 +1,24 @@
+{
+  "study": "GSE284141",
+  "n_cells": 178406,
+  "n_genes": 36601,
+  "nnz": 285496298,
+  "n_samples": 16,
+  "n_donors": 16,
+  "gene_key_sources": {
+    "provided": 36601
+  },
+  "n_dup_gene_keys_dropped": 0,
+  "integer_counts": true,
+  "max_count": 3695.0,
+  "median_counts_per_cell": 1848.0,
+  "diagnosis_cells": {
+    "DSAD": 103050,
+    "Control": 43846,
+    "EOAD": 31510
+  },
+  "batch_cells": {
+    "GSE284141_10x_3p_v3_Batch2": 89821,
+    "GSE284141_10x_3p_v3_Batch1": 88585
+  }
+}

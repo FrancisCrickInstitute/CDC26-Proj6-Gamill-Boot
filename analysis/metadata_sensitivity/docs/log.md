@@ -16,6 +16,8 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 
 6. **About 12:45. Track B gets its own place on GitHub**: branch `metadata-sensitivity`, folder `analysis/metadata_sensitivity/`, pushed from its own clone (`/Users/mj/Documents/CDC26-Proj6-Gamill-Boot-trackB`) by `tools/push_track_b.sh`. The first push holds the records: this log, the context, every brief and hand-back. F1 had extracted the per-cell metadata of every source to parquet on NEMO before stopping; B1 and B3 were told, and the location was added to the shared context and to `COORDINATION.md` for Track A.
 
+7. **About 13:00. All five Track B agents had stalled at the same moment, around 12:05.** Each one's last tool call had completed about 55 minutes earlier, and its next request to the model had hung. No Track B job was running on NEMO and no local process of theirs was alive. Mrinal asked for stalled agents to be interrupted and restarted. Each was interrupted through the local OpenCode service (`POST /api/session/<id>/interrupt`, authenticated with the service's own credential, never printed) and then resumed with a message: check the last written files are whole, check the state of its NEMO jobs, carry on. B1's inventory and per-donor flags had been written at 12:04, in `analyses/metadata_structure/tables/`, and the others were pointed to them.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

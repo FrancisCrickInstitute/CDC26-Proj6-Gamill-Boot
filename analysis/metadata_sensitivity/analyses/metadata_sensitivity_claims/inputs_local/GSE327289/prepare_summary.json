@@ -1,0 +1,27 @@
+{
+  "study": "GSE327289",
+  "n_cells": 37265,
+  "n_genes": 17176,
+  "nnz": 76112671,
+  "n_samples": 76,
+  "n_donors": 71,
+  "gene_key_sources": {
+    "symbol lookup": 17173,
+    "unmapped": 3
+  },
+  "n_dup_gene_keys_dropped": 15,
+  "integer_counts": true,
+  "max_count": 5527.0,
+  "median_counts_per_cell": 3750.0,
+  "diagnosis_cells": {
+    "PSP": 14333,
+    "AD": 9182,
+    "Control": 8430,
+    "PiD": 3008,
+    "CBD": 2312
+  },
+  "batch_cells": {
+    "GSE327289_10x_3p_v3_Tauopathy": 22095,
+    "GSE327289_10x_3p_v3_ADprogression": 15170
+  }
+}

@@ -1,0 +1,17 @@
+sample_number,batch,sex,Disease_subtype,AAD,PMD
+1,Batch1,Male,ADDS,55,77
+2,Batch1,Male,EOAD,59,44
+3,Batch1,Female,ADDS,60,13
+4,Batch1,Male,ADDS,53,84
+5,Batch1,Male,ctrl,53,19
+6,Batch1,Female,ADDS,45,9
+7,Batch1,Male,ctrl,46,24
+8,Batch1,Female,EOAD,67,47
+9,Batch2,Male,ADDS,67,4
+10,Batch2,Female,EOAD,58,70
+11,Batch2,Male,ADDS,63,40
+12,Batch2,Female,ADDS,48,24
+13,Batch2,Male,ctrl,47,29
+14,Batch2,Female,ADDS,58,48
+15,Batch2,Female,ctrl,59,19
+16,Batch2,Female,EOAD,63,11

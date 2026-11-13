@@ -1,0 +1,25 @@
+{
+  "study": "GSE303823",
+  "n_cells": 87470,
+  "n_genes": 33492,
+  "nnz": 226208148,
+  "n_samples": 20,
+  "n_donors": 20,
+  "gene_key_sources": {
+    "symbol lookup": 33089,
+    "unmapped": 403
+  },
+  "n_dup_gene_keys_dropped": 46,
+  "integer_counts": true,
+  "max_count": 7255.0,
+  "median_counts_per_cell": 4494.0,
+  "diagnosis_cells": {
+    "AD": 33492,
+    "Control": 22135,
+    "DLB": 21664,
+    "PDD": 10179
+  },
+  "batch_cells": {
+    "GSE303823_10x_3p_v3": 87470
+  }
+}
