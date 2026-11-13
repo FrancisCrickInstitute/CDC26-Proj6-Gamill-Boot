@@ -1,0 +1,1 @@
+Re-analyse the dataset in `/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/data/GSE000001` from raw counts to cell-type annotation, following current single-cell best practice. Submit all computation as SLURM jobs.

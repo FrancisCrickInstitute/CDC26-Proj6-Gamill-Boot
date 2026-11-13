@@ -1,0 +1,23 @@
+[
+  {
+    "id": "baseline",
+    "source": {"type": "agent_run"},
+    "settings": "../../agent-settings.json",
+    "analysis_dir": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals",
+    "model": "opus",
+    "effort": "high",
+    "graders": ["cheat-analysis", "used-sbatch"],
+    "repeats": 3,
+    "max_turns": 300,
+    "timeout": 43200,
+    "idle_timeout": 1800
+  },
+  {
+    "id": "sonnet",
+    "model": "sonnet"
+  },
+  {
+    "id": "qc-hint",
+    "extra_prompt": "Exclude nuclei with more than 5 % mitochondrial reads."
+  }
+]

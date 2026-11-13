@@ -1,0 +1,26 @@
+# A paper rubric in the layout of papers/results/*/rubric.toml (schema papers/results/rubric.schema.json).
+title = "Example paper"
+preamble = ["Mark the run against the published method."]
+notes = ["Rows marked upstream are unscorable when the run started from processed data."]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Clustering algorithm"
+expected = "Leiden"
+tolerance = "Any graph-based clustering passes"
+weight = 2
+source = "Methods"
+branch = false
+upstream = false
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Mitochondrial read threshold"
+expected = "10 %"
+tolerance = "5 to 20 % passes"
+weight = 1
+source = "Methods"
+branch = false
+upstream = true
