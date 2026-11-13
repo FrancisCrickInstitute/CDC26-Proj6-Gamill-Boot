@@ -1,8 +1,0 @@
-# SYNTHETIC extraction table: cell counts the invented paper reports (Microglia is off by two on purpose)
-gse	study	cell_type_label	level	n_cells
-SYN	synthetic-paper	Astrocytes	major	160
-SYN	synthetic-paper	Microglia	major	82
-SYN	synthetic-paper	Oligodendrocytes	major	320
-SYN	synthetic-paper	OPCs	major	80
-SYN	synthetic-paper	Excitatory neuron (Ex)	major	240
-SYN	synthetic-paper	Inhibitory neuron (In)	major	80

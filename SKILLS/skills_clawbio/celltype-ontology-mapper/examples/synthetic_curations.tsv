@@ -1,2 +1,0 @@
-subject_id	subject_label	object_id	predicate_id	confidence	justification
-DEMO:15	Fibrous astrocytes (white matter)	CL:0000127	skos:broadMatch	0.9	CL:4042008 fibrous astrocyte is defined as a layer-1 neocortex astrocyte; these are white-matter astrocytes, so only the parent class astrocyte applies (synthetic demo curation)

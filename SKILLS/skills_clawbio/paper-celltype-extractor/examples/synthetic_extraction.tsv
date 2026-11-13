@@ -1,6 +1,0 @@
-dataset	study	cell_type_label	level	parent_class	n_cells	n_basis	changes_identified	source
-SYNTH-1	synthetic-demo	Excitatory neurons	major	-	460	reported in synthetic Table S1 (per donor); summed here	no change reported	Table S1
-SYNTH-1	synthetic-demo	Ex1 : CUX2-LAMP5	subtype	Excitatory neurons	460	reported in synthetic Table S1 (per donor); summed here	largest excitatory cluster	Fig 2; Table S1
-SYNTH-1	synthetic-demo	Astrocytes	major	-	180	reported in paper (n = 180) and synthetic Table S1	no change in proportion	Results; Table S1
-SYNTH-1	synthetic-demo	Microglia	major	-	287	reported in synthetic Table S1 (per donor); summed here	more abundant in AD donors (qualitative)	Results; Table S1
-SYNTH-1	synthetic-demo	Interferon-responsive microglia	subtype	Microglia	not reported	NOT PUBLISHED: checked synthetic_paper.md, Tables S1-S3, synthetic_deposit_readme.txt; label found only in synthetic_analysis.R	no change reported	synthetic_analysis.R

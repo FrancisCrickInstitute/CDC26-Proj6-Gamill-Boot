@@ -1,4 +1,0 @@
-# SYNTHETIC prior mapping decisions, in the format of celltype-ontology-mapper tables/mappings.tsv
-subject_id	subject_label	object_id	object_label	predicate_id	confidence	status	comment
-SYN:synthetic-paper-excitatory-neuron-ex	Excitatory neuron (Ex)	CL:0000679	glutamatergic neuron	skos:closeMatch	0.90	curated	synthetic demo decision: excitatory class defined by glutamatergic markers
-SYN:synthetic-paper-inhibitory-neuron-in	Inhibitory neuron (In)	CL:0011005	GABAergic interneuron	skos:closeMatch	0.90	curated	synthetic demo decision: inhibitory class defined by GABAergic markers
