@@ -262,6 +262,18 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 
 60. **Last report render** (17:06 UTC): two wording leftovers fixed; verdicts and synthesis unchanged; all checks pass. Still waiting for BS4's follow-up on B4 version 3.
 
+61. **BS4 follow-up on B4 version 3: sound, with small corrections.**
+    - **New check.** A small NEMO job matched study shares for the two ALL "changes" halves. Both stay below all 50 draws, so library size does not explain them.
+    - **Wording corrections:**
+      - Region's kNN shortfall does not disappear after adjustment; the post hoc adjustment applies only to donor-level halves.
+      - The T-cell loss is a study-weighting artefact.
+      - Region "changes" follows from area-specific neurons.
+      - Chemistry is technical but not separated from the donor set; the Chandelier loss depends on the seed.
+      - Age ≥ 72 is "partly cell number".
+      - With fewer than 146 draws a half can only be "holds" or "unresolved".
+    - **Next.** Sent to B4 (wording) and RS4 (section 4); then a last BR render.
+    - **Slide.** The headline and matrix need no change.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

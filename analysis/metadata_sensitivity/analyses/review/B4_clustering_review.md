@@ -341,9 +341,9 @@ I ran one small NEMO job (63979122, `ncpu`, 5 min, B4's current `b4lib.py`, writ
 
    | Half | Measure (arm H) | Draws: median (SD) | B4's 5 reruns | Share-matched, 3 seeds | Percentile among draws | Gap closed |
    |---|---|---|---|---|---|---|
-   | chemistry "other" | AMI | 0.852 (0.010) | 0.813–0.827 | 0.804–0.821 | 0, 0, 0 | none |
-   | | kNN | 0.406 (0.006) | 0.316–0.321 | 0.309–0.311 | 0, 0, 0 | none |
-   | | kNN within neurons | 0.602 (0.007) | 0.526–0.530 | 0.504–0.513 | 0, 0, 0 | none |
+   | chemistry "other" | AMI | 0.852 (0.010) | 0.813–0.827 | 0.804–0.821 | 0, 0, 0 | none (widened) |
+   | | kNN | 0.406 (0.006) | 0.316–0.321 | 0.309–0.311 | 0, 0, 0 | none (widened) |
+   | | kNN within neurons | 0.602 (0.007) | 0.526–0.530 | 0.504–0.513 | 0, 0, 0 | none (widened) |
    | region "other" | AMI | 0.827 (0.009) | 0.775–0.797 | 0.784–0.792 | 0, 0, 0 | 9% |
    | | kNN | 0.455 (0.010) | 0.417–0.423 | 0.426–0.432 | 0, 0, 0 | 27% |
    | | AMI within neurons | 0.803 (0.016) | 0.713–0.739 | 0.729–0.745 | 0, 0, 0 | 16% |
