@@ -1,6 +1,6 @@
 # Sort audit: design spec
 
-**Status: draft in progress, not yet reviewed.** Sections 1 to 4 and 6 are written. The others wait on research reports R3 and R4 and are marked "pending".
+**Status: draft in progress, not yet reviewed.** Every section is written except 7 (the positive sort test), which waits on research report R3, and 13 (open questions), which is collected last.
 
 **This document is sealed from the blind stage.** It says what each dataset was sorted for. No agent or rule that assigns cell types may read it (section 10). Nothing in here is approved for implementation until Mrinal has reviewed the finished draft.
 
@@ -116,7 +116,24 @@ This overlaps with the `celltype-concordance` skill. The two differ in that the 
 
 ## 5. Pipeline overview
 
-Pending R4 and R5.
+One Snakemake workflow definition, run in several invocations with a person between them. Each step that does analysis is a skill (section 8); the workflow connects them and enforces the order.
+
+| # | Stage | Side | What happens |
+|---|---|---|---|
+| 1 | Preflight | | Free space on the share, container image present, environments built, configuration valid, decision records present. Fails with a message saying what to do |
+| 2 | Ingest | Sealed | One standard object per dataset: raw counts, every deposited cell, library and donor identifiers. Teammates' prepared objects are reused where they exist; the three GEO-only datasets are loaded. Barcodes are compared between series (3.4) |
+| 3 | Blind copy | Sealed to blind | Each dataset gets a neutral code and a stripped copy (section 10). Sorted datasets and unsorted studies are coded alike, so the blind stage cannot tell which is which |
+| 4 | Blind stage | Blind | Two per-cell classifiers and the label-free evidence (6.3). Fixed parameters, no judgement, no agent |
+| 5 | Freeze | Blind | Leak scan, then checksums of every label and evidence table, of the blind-stage configuration and of the scoring-rules file. **The run stops here until Mrinal approves unblinding** |
+| 6 | Calibration | Sealed | Blanks, spike-ins and artefact sets are built from unsorted material (6.6) and labelled by the same blind-stage rules. The pipeline refuses to label them if the blind-stage configuration differs from the frozen one, so nothing can be tuned at this point |
+| 7 | Scoring | Sealed | The negative test for each sorted dataset. The positive test for each sorted dataset against the pool |
+| 8 | Report and audit | Sealed | A report per dataset and a summary; an export of the cluster's job accounting; a self-check of the package |
+
+Three points about this shape:
+
+- **The blind stage contains no judgement.** Blinding hides what the authors claim, not the data: a dataset that is 95% neurons is plainly neuron-enriched to anyone who looks. A classifier with fixed parameters is not influenced by that, and a person or an agent would be. So nothing in stage 4 is decided by either.
+- **No shared normalised dataset is needed, and none is used.** Each classifier takes raw counts and normalises them itself, as its authors specify. Expression profiles are compared on per-donor sums of raw counts, normalised inside the comparison. The tests therefore do not depend on anyone's choice of integration or batch correction. This departs from Mrinal's description, which assumed a fully normalised pool comes first.
+- **Agent judgement enters only as recorded decisions** (9.4), and only outside the blind stage. The one kind this pipeline needs is the mapping of each label vocabulary to Cell Ontology terms.
 
 ## 6. The negative sort test
 
@@ -219,23 +236,167 @@ Pending R3.
 
 ## 8. Skills
 
-Pending R4 and R5.
+Each skill does one task, follows the ClawBio rules (`AGENTS.md` in the ClawBio repository: the template, tests written first, synthetic demo data, `--input`, `--output`, `--demo`, a report, a machine-readable result and a reproducibility bundle), and contains nothing specific to this project or to the Crick. Every skill that works on cells accepts a table of cell IDs, so it can be run on any subset.
+
+| Skill | Task | Takes | Gives | State |
+|---|---|---|---|---|
+| `paper-celltype-extractor` | Record what a study's authors published about their cell types | Paper, supplements, deposit metadata | Table of cell types with counts and sources | Exists |
+| `celltype-ontology-mapper` | Map cell-type labels to Cell Ontology terms | Label table, ontology release, curations | Mapping set with review status | Exists (0.2.2) |
+| `celltype-concordance` | Compare two labellings of the same cells | Two per-cell label tables, mappings, donor per cell | Per-cell comparison, per-class Jaccard with donor-level intervals | Being built |
+| `dataset-blinder` | Make a stripped, coded copy of a dataset and a sealed key; scan a folder for leaks | Counts object, list of what identifies it | Blinded copy, ID map, key commitment, leak report | New |
+| `celltype-azimuth` | Label every cell with Pan-human Azimuth | Raw counts | Per-cell labels at each level, confidence, Cell Ontology terms | New. The scripts of the current run on NEMO are its starting point |
+| `celltype-mapmycells` | Label every cell with Allen MapMyCells against a named taxonomy | Raw counts, taxonomy files | Per-cell labels at each level, the tool's quality measures | New. A teammate's skill already wraps the tool; this one is per cell with no cluster smoothing |
+| `cell-evidence-profiler` | Label-free evidence for every cell | Raw counts, marker panels, library per cell | Counts, genes, mitochondrial fraction, doublet score, marker fraction per class | New |
+| `mixture-builder` | Build count matrices with a known composition | Counts, a cell selection, a recipe | Blanks, spike-ins, synthetic doublets, ambient-loaded cells, with a truth table | New |
+| `sort-purity-audit` | The negative sort test (section 6) | Frozen labels and evidence, target set, reference distributions, calibration results, rules file | Per-cell status, both purities with bounds and intervals, detection calls | New |
+| `expression-profile-correlator` | Compare expression profiles of matching cell groups (Mrinal's "correlation mapper") | Raw counts, group and donor per cell | Per-donor profiles, similarity between groups, the baseline for "the same" | New. Design in section 7 |
+| `sort-completeness-audit` | The positive sort test (section 7) | Labels for the sorted set and the pool, target set, profile comparison | Which subtypes are present, in what proportion, and what the sort appears to have missed | New. Design in section 7 |
+
+Two classifiers, and why these two. Pan-human Azimuth is the primary: no team has used it, it labels each cell independently, and it ships its own mapping to the Cell Ontology. MapMyCells against the SEA-AD taxonomy is the second: its reference is a different atlas, it resolves cortical neurons into subclasses and supertypes (which the positive test needs and the team's vocabulary lacks), and its reference files are already on NEMO. Neither reference is built from a dataset under test, as far as the research found; the pipeline records this check per classifier and per dataset. MapMyCells cannot decline to label a cell, so its correlation measure is recorded as its abstention signal.
+
+What is not a skill: loading each GEO deposit (specific to each deposit, so it lives in the workflow), the barcode comparison between series, and the freeze, approval and audit steps (which are about the order of events, so they belong to the workflow).
+
+Order of building: `dataset-blinder`, `celltype-azimuth`, `cell-evidence-profiler`, `mixture-builder` and `sort-purity-audit` first, because the negative test needs them. `celltype-mapmycells` next. The two positive-test skills last.
 
 ## 9. Workflow and execution on NEMO
 
-Pending R4.
+The reasoning, the cluster facts and what was tested are in `docs/research/R4-workflow-and-reproducibility.md`. Nothing in this section has run on NEMO yet. Section 9.6 lists what a first set of small test jobs must settle.
+
+### 9.1 Two things that constrain everything
+
+- **The project share is full.** 7.0 TB of 7.0 TB used, about 42 GB free on the morning of 2026-11-13 and falling. A write that hits the limit leaves a truncated file. The pipeline checks free space before it starts and before each large write, and its own footprint is kept small (9.5). Someone on the team has to free space or have the limit raised before the larger datasets can be processed. This is not something the pipeline can solve.
+- **The cluster is down for maintenance on Monday 16 November, 10:00 to 18:00.** A job whose time limit crosses Monday 10:00 will not start until that evening.
+
+### 9.2 How it runs
+
+- **Snakemake is installed by us**, version 9.27.1 with the Slurm executor plugin 2.8.0, pinned in a lock file. NEMO's own modules stop at version 7.
+- **The controlling process is one small Slurm job**, started by a script `run_on_nemo.sh`. It runs on the host, because the project's container has no Slurm commands. It is not run on a login node.
+- **Each rule is its own Slurm job, and the rule's command calls the project's container launcher.** Each step asks for what it needs, and each leaves its own record in the cluster's accounting. Jobs of six hours or less on the `ncpu` partition go to nodes reserved for the data challenge, so rules are kept under six hours wherever that is honest.
+- **Fallback: one allocation.** The same rules and the same commands under a second profile, with Snakemake running everything inside one job. It is used for the smoke test, and for real runs if a compute node turns out not to be allowed to submit jobs.
+- **One wrapper script holds everything that knows about the launcher**: which folder the container may see, the thread count, where caches and temporary files go. Rules then read as one line each.
+
+### 9.3 A skill as a rule
+
+A rule runs one skill. Its output is the skill's whole output folder plus a small receipt file. The receipt is written only after the skill's contract has been checked (report, result file and checksums present, checksums verified), and holds content hashes, the skill version, the ClawBio commit and the hash of the configuration. Later rules depend on the receipt.
+
+Each software environment is a folder holding a lock file, built by its own rule. More than one is needed: Pan-human Azimuth pins older numerical libraries than the ClawBio single-cell stack.
+
+Rules are written to be read: one file per stage, a sentence on every rule saying what it does and which stage it belongs to, no logic hidden in helper functions beyond one shared file, and a picture of the rule graph with a document that walks through it.
+
+### 9.4 Decisions made by an agent or a person
+
+No rule calls a language model. A judgement enters as a decision record, written outside the pipeline, committed, and read like any other input:
+
+- the decision itself, in a table the pipeline validates;
+- the request exactly as it was given (prompt and evidence files, each with its hash);
+- the response as it came back;
+- who or what made it (model, version, session), and who accepted it and when.
+
+The pipeline stops before any job starts when a decision is missing, and says which file is missing and how to build the request. It refuses a decision whose evidence has changed since it was made, and one that was edited after acceptance.
+
+The decisions this pipeline needs are the mappings of each label vocabulary to Cell Ontology terms: the authors' labels (done, in pull request #8), the MapMyCells taxonomy, and a check of the mapping Pan-human Azimuth ships.
+
+### 9.5 Keeping the footprint small
+
+- Blinded copies are the only large files the pipeline writes. They are marked temporary and removed once a dataset's blind-stage outputs are frozen. Where node-local disk can be used, the copy is made and consumed inside one job and never touches the share.
+- Label and evidence tables are compressed tables, not copies of the expression data.
+- One environment per classifier, with no private download cache kept.
+- The team's rule that nothing on the share is deleted needs one stated exception: Snakemake removes its own incomplete outputs. That is confined to this pipeline's run folder.
+
+### 9.6 What the first test jobs must settle
+
+Small jobs, a few minutes each, before anything is built on the answers:
+
+1. Whether a job on a compute node can submit jobs. This decides between per-rule jobs and one allocation.
+2. Whether, with the container restricted to the blind folder, the raw data and the key are really out of its reach. This decides whether the blinding design holds as written.
+3. Whether the launcher works inside a job submitted by the Slurm plugin, and what thread count the container then sees.
+4. Whether the controller environment builds on the host.
+5. The time and memory each real rule needs on the smallest dataset.
+
+### 9.7 Testing without real data
+
+Format and lint checks; a dry run on a test configuration; dry-run tests of each gate (a missing decision stops the run, a stale decision is refused, unblinding without approval is refused, a planted accession is caught by the leak scan); unit tests of helper code; the scoring rules run on fixture label tables with a planted answer; then the whole graph on a small synthetic dataset, on a laptop and on NEMO. The synthetic dataset has three small "studies", one of them "sorted" with a known number of off-target cells planted.
+
+A mock classifier is not added: it would test a path the real run never takes. Whether the real classifiers label synthetic profiles sensibly is unknown, so the whole-graph test asserts on plumbing for the cell-typing rules and on numbers only for the scoring rules.
 
 ## 10. Blinding
 
-Pending R4.
+### 10.1 What is hidden, and from what
+
+The answer key holds, per dataset: which accession a code stands for, the gate, the target set, and what the authors report. The pipeline's blind-stage jobs must be unable to read it or anything that reveals it.
+
+Instruction alone has already been shown not to be enough here. No team hid the sort from its annotation step. The Pan-human Azimuth run now in progress reads its inputs through a filter that lets the sort column through, and its agent was told one dataset's gate. Its labels cannot have been affected, because the classifier takes no metadata and its parameters were not tuned, but the run is not blind in this spec's sense. The pipeline regenerates those labels under the mechanism below. Inference with fixed weights should reproduce them exactly, and the comparison is reported.
+
+### 10.2 Mechanism
+
+1. **Neutral codes.** Datasets are `D01`, `D02` and so on, assigned in a random order from a recorded seed. Codes are the only dataset identifier in rule names, file paths, logs and job names on the blind side.
+2. **A blinded copy built from a list of what is kept**, not of what is removed. It holds raw counts; gene identifiers in one common namespace; cell IDs rewritten as code plus a running number, in shuffled order; and library and donor identifiers recoded to opaque values, which the blind stage needs for per-library doublet scores. Nothing else: no other metadata, no embeddings, no stored colours, no extra layers.
+3. **The container cannot see the rest.** The run folder has a `blind/` tree and a `sealed/` tree. Blind-stage rules start the container with only `blind/` visible. The original data, teammates' results and `sealed/` are outside it. Everything a blind-stage job needs (environments, skill code, scripts) therefore lives under `blind/`.
+4. **A leak scan.** A sealed-side rule builds a deny-list from the key (accessions, author names, gate and marker words, original sample and donor IDs) and scans the blind tree: file names, text files, text fields inside each object, and logs. The freeze depends on a clean report.
+5. **Freeze.** Every blind-stage output is checksummed into a manifest, with the hashes of the blind-stage configuration and of the scoring-rules file. The frozen tables are write-protected.
+6. **Unblinding needs Mrinal's recorded approval**, which quotes the freeze manifest's hash. If the hash differs from what is on disk, unblinding fails. Scoring re-verifies the frozen files before using them.
+7. **A commitment to the key.** The key's hash is recorded when the blinded copies are made, so anyone can later check that the key revealed is the key that was used.
+
+Three chained records (blinded, frozen, unblinded), each holding the hash of the one before, together with the cluster's own job accounting and the Git history, show that things happened in that order.
+
+### 10.3 What this cannot guarantee
+
+- A dataset can be recognised without its name: by its cell count, its gene list, or the expression values themselves.
+- The composition is visible to anything that looks at the data. That is why the blind stage has no judgement in it.
+- Compute nodes can reach the internet, and anyone running as the same user on NEMO can read the original data. The mechanism binds the pipeline's jobs, not a person or an agent with a shell.
+- This repository unblinds whoever reads it: the research reports, this spec and the log name every dataset and its gate.
+- Mrinal and the orchestrating agent are not blind. What is protected is the cell-typing computation.
+- A re-run after unblinding is blind only mechanically.
 
 ## 11. The documentation package
 
-Pending R4.
+One folder holds everything needed to understand, check and re-run the work: `papers/results/meta_data/sort_audit/` in the project repository. It sits there because the team's sandbox settings keep its analysis agents out of `papers/results/`, and this package says what each dataset was sorted for.
+
+| Part | Holds |
+|---|---|
+| `README.md`, `docs/START_HERE.md`, `docs/HOW_TO_RUN.md` | What this is and what state it is in; the reading order for a newcomer; how to run the smoke test and a real run, what to do at each stop, how to resume, how to add a dataset |
+| `docs/context/` | What every agent was told about the project, what was observed on NEMO, and Mrinal's requests as made |
+| `docs/prompts/` | Every brief and every message sent to an agent, verbatim, regenerated from the session record by `tools/archive_prompts.py` |
+| `docs/research/`, `docs/spec/`, `docs/plan/` | The research reports, this spec, the implementation plan |
+| `docs/log.md` | What was done, in order, and why |
+| `workflow/` | The Snakemake workflow: rules, scripts, environments, schemas, the rule graph and a walk-through. Nothing specific to the Crick or to this project |
+| `config/` | Parameters, skill versions, the coded dataset table, the scoring-rules file. The answer key is added only after unblinding |
+| `profiles/` | The NEMO settings (per-rule jobs, and one allocation) and a laptop profile |
+| `decisions/` | Each decision record (9.4), including the approval to unblind |
+| `runs/<run>/` | Small files only: the three stage records, the freeze manifest, receipts, the accounting export, the report |
+| `.test/` | The synthetic dataset's generator, the test configuration and the expected values |
+
+Each skill lives in ClawBio, with a copy under `SKILLS/skills_clawbio/` in the project repository as pull request #8 already does for the first two.
+
+A self-check, run as one command, verifies the package without data: every decision has its request and response; every hash matches; the stage records chain; every prompt named exists.
+
+What "anyone can re-run it" will honestly mean: anyone with access to the project share can re-run it as it ran. Anyone else can re-run the workflow from its lock files on data they fetch themselves, and should expect small numerical differences. The container image needs Crick credentials to pull.
+
+A formal provenance export (RO-Crate) is produced at the end of a run if the new Snakemake plugin for it works on the synthetic run. Nothing depends on it.
 
 ## 12. How the work is divided between agents
 
-Pending the sections above.
+After Mrinal approves this spec, an implementation plan is written (one task per row below, with the files, tests and checks for each), and he reviews that too. The division it will follow:
+
+| Wave | Agents | Work | Depends on |
+|---|---|---|---|
+| 0 | One | The test jobs of 9.6 on NEMO, and a controller environment | Nothing |
+| 1 | One per skill, in parallel, each in its own ClawBio worktree | `dataset-blinder`, `celltype-azimuth`, `cell-evidence-profiler`, `mixture-builder`, `sort-purity-audit` | Nothing. Each is built and tested against synthetic data and the fixed input and output formats in the plan |
+| 1 | One | The workflow skeleton: preflight, blind copy, freeze, approval, unblinding, the stage records, the gates and their tests, on the synthetic dataset | Nothing |
+| 2 | One | Connect the skills into the workflow; whole graph on synthetic data, on a laptop then on NEMO | Waves 0 and 1 |
+| 2 | One | The interval simulation for fractions near zero (6.6) | `sort-purity-audit`'s statistics module |
+| 3 | One | First real run: GSE263468, to the freeze. Stops for approval | Wave 2, and space on the share |
+| 3 | One per skill | `celltype-mapmycells`, then `expression-profile-correlator` and `sort-completeness-audit` | Section 7 |
+| 4 | One | Calibration and scoring for GSE263468; the report | Approval to unblind |
+| 5 | As needed | The other sorted datasets, in the order of 3.1; the positive test | Wave 4 |
+
+Rules for every agent:
+
+- Its brief, and every later message to it, is archived verbatim.
+- It writes tests first, and its report separates what it ran from what it inferred.
+- Each skill is reviewed by a second agent that did not write it, and the statistics of `sort-purity-audit` and `sort-completeness-audit` by one briefed as a statistician. Reviews are archived with the code.
+- On NEMO it writes only inside the run folder, keeps to stated job sizes, checks free space, and never touches another team's files or jobs.
+- No agent that builds or runs a blind-stage rule is given the answer key. The agents that build the scoring skills work from synthetic data and do not need it either. Only the agent that assembles the key from R1's inventory, and the one that runs the scoring stage, see it.
 
 ## 13. Open questions for Mrinal
 
