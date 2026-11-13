@@ -9,7 +9,7 @@ import numpy as np
 import scipy.sparse as sp
 
 # Sample-level design columns that may be read from obs. Anything else in obs is left untouched.
-SAFE_OBS_COLS = ("technology", "batch", "sort_fraction", "region", "sample_id")
+SAFE_OBS_COLS = ("technology", "batch", "sort_fraction", "region", "region_detail", "sample_id")
 
 
 def _strings(ds):

@@ -7,7 +7,9 @@ Testing whether sorted single-cell brain datasets contain what their authors say
 
 ## Status
 
-Design stage. The pipeline does not exist yet; `code/` holds work-in-progress snapshots of two pieces it will use. Research for the spec is in progress; the spec will be written to `docs/spec/` and reviewed by Mrinal before an implementation plan is made. `docs/log.md` records what has been done and when.
+Design stage. The pipeline does not exist yet. The design spec is a complete draft awaiting Mrinal's review (`docs/spec/2026-11-13-sort-audit-design.md`); nothing in it is approved for implementation. `code/` holds snapshots of two pieces the pipeline will use: a finished cell-typing run and a skill still being built. `docs/log.md` records what has been done and when.
+
+This folder is under `papers/results/` on purpose. It says what each dataset was sorted for, and the team's sandbox settings keep its analysis agents out of `papers/results/`.
 
 ## Layout
 
@@ -19,6 +21,7 @@ Design stage. The pipeline does not exist yet; `code/` holds work-in-progress sn
 | `docs/prompts/briefs/` | Briefs written before this package existed (the `celltype-concordance` skill brief) |
 | `docs/prompts/research/` | The briefs written for the research agents |
 | `docs/prompts/dispatched/` | Every message sent to a sub-agent, verbatim, in order |
+| `docs/handbacks/` | Each sub-agent's final message, as received |
 | `docs/research/` | The research agents' reports |
 | `docs/spec/`, `docs/plan/` | The design spec and the implementation plan (not yet written) |
 | `docs/log.md` | Activity and decision log |

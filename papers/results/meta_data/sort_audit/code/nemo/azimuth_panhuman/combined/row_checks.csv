@@ -1,0 +1,5 @@
+study,expected_cells,cells_in_input_now,rows_parquet,rows_csv,rows_equal_expected,ids_unique,ids_identical_to_input_in_order_parquet,ids_identical_to_input_in_order_csv,all_ids_have_study_prefix,rows_with_a_final_level_label,n_columns
+GSE263468,424528,424528,424528,424528,True,True,True,True,True,424528,44
+GSE284141,178406,178406,178406,178406,True,True,True,True,True,178406,44
+GSE243292,122606,122606,122606,122606,True,True,True,True,True,122606,44
+GSE303823,87470,87470,87470,87470,True,True,True,True,True,87470,44

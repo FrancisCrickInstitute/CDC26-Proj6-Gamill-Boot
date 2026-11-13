@@ -33,6 +33,34 @@ Kept by the orchestrating agent. Times are given only where they were observed. 
 
 11. **Research report R3 received** (methods for the positive test). Its main point: compositions cannot show whether a sort captured all of a population, only whether capture was uneven across subtypes. Spec section 7 written from it, then section 13 (decisions for Mrinal). The spec is a complete draft and is with Mrinal for review. An independent reviewer agent was asked to check it against the five research reports.
 
+12. **About 10:15 UTC. The Azimuth run finished.** All 813,010 nuclei of the four studies are labelled, one row each, IDs unchanged (jobs 63967922 to 63967925, 4 to 12 minutes each, at most 12.6 GB). Its scripts, logs, manifests and summaries were copied into `code/nemo/azimuth_panhuman/`; the label tables stay on NEMO. The agent's account is in `docs/handbacks/`. `tools/archive_prompts.py` now archives every agent's final message as well as every brief.
+13. **The share has space again.** `df` at about 10:15 UTC showed 3.5 TB used of 7.0 TB. Someone on the team freed space; the blocker in spec 9.1 no longer holds as written.
+
+14. **Independent review of the spec received** (`docs/spec/2026-11-13-sort-audit-design.review.md`). It found the facts carried over accurately from the research and found four structural problems, with eleven smaller groups of findings. The spec was revised (second draft). The main changes:
+    - *When rules are fixed.* The first draft gave three different answers. There are now three locks: configuration before the blind stage, labels at the freeze, and measured values (from unsorted material only) before any sorted data are scored.
+    - *Order of work.* The second classifier is now built before the first freeze, because three rules of the negative test need it. Work that had no owner (the answer key, rules files, marker panels, vocabulary mappings, loaders) has one.
+    - *Positive controls.* Both pass lines contradicted the authors' own labels and would have failed a correct pipeline. They are rewritten with numbers from R1.
+    - *Calibration.* The "strict blank" gave a floor of zero by construction and is gone. Blanks and spike-ins are read from the frozen label tables; only synthetic doublets and loaded cells are built and labelled.
+    - *Per-cell statuses* are now an ordered list that partitions the cells, with stated quantiles.
+    - *Target sets* are per library; GSE327289's is the authors' selection, not a complement; GSE146639 is scored against two.
+    - *Blinding.* The claim that operating agents are blind is dropped; blindness is a property of the computation. GSE268599's fraction assignment is no longer inferred from the data it would then be scored on.
+    - *Added:* the comparison with the authors' own labels (the question Mrinal first asked), matched-region counts per dataset, intervals on the subtype Jaccard.
+    - *Removed:* the Rogan-Gladen correction, the RO-Crate export, the re-labelling of blanks.
+15. **Mrinal's instruction, about 10:45 UTC:** once the spec work is done, dispatch a swarm of twenty sub-agents to plan, implement and run the Tier 1 and Tier 2 studies on NEMO as soon as possible. Taken as approval to proceed on the defaults of spec section 13, with the first run holding the seven Tier 1 and Tier 2 studies. The stop for his approval before unblinding stays.
+
+## What the Azimuth run changes in the spec
+
+Applied in the second draft, together with the independent reviewer's findings.
+
+- **Which label column is the class level** (spec 6.2, 6.3). `level_3_labels` is the usable class level, but there Oligodendrocyte includes precursors and Macrophage includes microglia, so the broad class has to be read from `final_level_labels` through the crosswalk. The three refined columns are not usable for brain.
+- **Pan-human Azimuth does not resolve neuronal subtypes onto the Cell Ontology** (spec 7, 8). 57% of nuclei map to plain "neuron" at the final level. The subtype level of the positive test therefore rests on the second classifier, or on Azimuth's own label names without the ontology.
+- **GSE263468's gene gaps are confirmed and explained** (spec 4.4): the unspliced part of the authors' matrix is empty for those genes. About 3% of the model's commonly detected genes are depleted more than tenfold. Labels from other organs appear in this study at a few percent (for example "Ciliary body cell" on 3.0% of its unsorted nuclei).
+- **Drop-seq nuclei are labelled much less confidently** (median 0.77, 30% below 0.5, against 0.97 to 0.99 on 10x). This supports making the 10x units the primary stratum (spec 7.5) and bears on the confidence threshold (spec 6.2).
+- **GSE303823 contains striatum** in 8 of its 20 samples (12.6% of nuclei labelled medium spiny neurons, with striatal markers). The model's D1 and D2 names look swapped.
+- **Training data.** None of the four studies appears to be in Azimuth's training corpus. The agent verified what it could and inferred the rest from dates.
+- **A first look that is not the test.** By these labels the NeuN-sorted nuclei of GSE263468 are 98.4% neurons and its unsorted nuclei 66.0%. By the authors' labels the figures are 99.1% and 63.6%.
+- **6,932 nuclei of GSE263468 are flagged in CELLxGENE as also held in another dataset**, which fits the overlap R1 inferred (spec 3.4).
+
 ## Agents and their state at 09:12 UTC, 2026-11-13
 
 | Agent | Session | Task | State |

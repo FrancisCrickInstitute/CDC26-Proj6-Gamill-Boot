@@ -3,6 +3,7 @@
 
 Reads the local OpenCode database read-only and writes:
   docs/prompts/dispatched/NNNN-<slug>.md   one file per sub-agent call
+  docs/handbacks/NNNN-<slug>.md            each sub-agent's final message, as received
   docs/context/user-requests.md            the user's messages, in order
 
 Usage: python3 tools/archive_prompts.py [SESSION_ID]
@@ -42,14 +43,33 @@ def main() -> int:
 
     out_dir = ROOT / "docs/prompts/dispatched"
     out_dir.mkdir(parents=True, exist_ok=True)
+    back_dir = ROOT / "docs/handbacks"
+    back_dir.mkdir(parents=True, exist_ok=True)
     requests: list[str] = []
     n = 0
+    handbacks = 0
     for seq, kind, created, raw in rows:
         data = json.loads(raw)
         if kind == "user" and not data.get("metadata"):
             text = (data.get("text") or "").strip()
             if text:
                 requests.append(f"## {stamp(created)} (message {seq})\n\n{text}\n")
+        meta = data.get("metadata") or {}
+        if kind == "synthetic" and meta.get("source") == "subagent":
+            handbacks += 1
+            name = f"{seq:04d}-{slug(data.get('description', ''))}.md"
+            header = [
+                "---",
+                f"session: {session}",
+                f"message: {seq}",
+                f"received: {stamp(created)}",
+                f"agent_session: {meta.get('childID', '')}",
+                f"state: {meta.get('state', '')}",
+                f"description: {data.get('description', '')}",
+                "---",
+                "",
+            ]
+            (back_dir / name).write_text("\n".join(header) + (data.get("text") or "").rstrip() + "\n")
         if kind != "assistant":
             continue
         for part in data.get("content", []):
@@ -82,7 +102,10 @@ def main() -> int:
         f"Extracted from OpenCode session `{session}`. Several messages were dictated,\n"
         "so the wording is as spoken.\n\n" + "\n".join(requests)
     )
-    print(f"{n} agent briefs, {len(requests)} user messages archived under {ROOT / 'docs'}")
+    print(
+        f"{n} agent briefs, {handbacks} agent hand-backs, {len(requests)} user messages "
+        f"archived under {ROOT / 'docs'}"
+    )
     return 0
 
 

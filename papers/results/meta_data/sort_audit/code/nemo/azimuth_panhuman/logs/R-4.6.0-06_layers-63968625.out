@@ -1,0 +1,84 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn079
+2026-11-13T10:08:42Z
+threads=2
+original top-level keys: ['X', 'layers', 'obs', 'obsm', 'obsp', 'uns', 'var', 'varm', 'varp']
+original var: n=61541 index_name='genes' columns=['mt', 'ribo', 'hb', 'ENSEMBLE GENE', 'genes']
+  var index head: ['TNFRSF4', 'TNFRSF18', 'ATAD3B', 'ENSG00000260179.1', 'ENSG00000234396.3']
+  var[ENSEMBLE GENE] head: ['ENSG00000186827', 'ENSG00000186891', 'ENSG00000160072', 'ENSG00000260179', 'ENSG00000234396'] | genes of interest present: 0/24
+  var[genes] head: ['TNFRSF4', 'TNFRSF18', 'ATAD3B', 'ENSG00000260179.1', 'ENSG00000234396.3'] | genes of interest present: 24/24
+  gene names taken from: <index>
+prepared var: n=61541; same gene order as the original (by the Ensembl-like var column)?  {'<index>': False, 'ENSEMBLE GENE': True, 'genes': False}
+cells: 424528 | prepared IDs == 'GSE263468:' + original IDs, same order: True
+
+matrix X: {'encoding': 'csr_matrix', 'shape': (424528, 61541), 'nnz': 866586242, 'data_dtype': 'float32', 'indices_dtype': 'int32', 'indptr_dtype': 'int32'}
+
+matrix layers/counts: {'encoding': 'csr_matrix', 'shape': (424528, 61541), 'nnz': 866586242, 'data_dtype': 'float32', 'indices_dtype': 'int32', 'indptr_dtype': 'int32'}
+
+matrix layers/normalized: {'encoding': 'csr_matrix', 'shape': (424528, 61541), 'nnz': 866586242, 'data_dtype': 'float32', 'indices_dtype': 'int32', 'indptr_dtype': 'int32'}
+
+matrix layers/spliced: {'encoding': 'csr_matrix', 'shape': (424528, 61541), 'nnz': 294911471, 'data_dtype': 'float32', 'indices_dtype': 'int32', 'indptr_dtype': 'int32'}
+
+matrix layers/unspliced: {'encoding': 'csr_matrix', 'shape': (424528, 61541), 'nnz': 657672407, 'data_dtype': 'float32', 'indices_dtype': 'int32', 'indptr_dtype': 'int32'}
+
+matrix PREPARED X: {'encoding': 'csr_matrix', 'shape': (424528, 61541), 'nnz': 866586242, 'data_dtype': 'float32', 'indices_dtype': 'int32', 'indptr_dtype': 'int32'}
+
+per matrix and window: value type, depth, and fraction of cells in which each gene is detected
+                           0              1              2              3              4              5                  6                  7                  8               9               10              11                12                13                14          15             16             17
+matrix                      X              X              X  layers/counts  layers/counts  layers/counts  layers/normalized  layers/normalized  layers/normalized  layers/spliced  layers/spliced  layers/spliced  layers/unspliced  layers/unspliced  layers/unspliced  PREPARED X     PREPARED X     PREPARED X
+window                 0-5000  212264-217264  419528-424528         0-5000  212264-217264  419528-424528             0-5000      212264-217264      419528-424528          0-5000   212264-217264   419528-424528            0-5000     212264-217264     419528-424528      0-5000  212264-217264  419528-424528
+nnz_per_cell           1709.0         1278.8         1574.7         1709.0         1278.8         1574.7             1709.0             1278.8             1574.7           515.3           485.2           534.6            1331.3             870.2            1163.6      1709.0         1278.8         1574.7
+all_integer             False          False          False           True           True           True              False              False              False            True            True            True              True              True              True        True           True           True
+min                     0.235          0.473          0.231            1.0            1.0            1.0              0.235              0.473              0.231             1.0             1.0             1.0               1.0               1.0               1.0         1.0            1.0            1.0
+max                       7.8          7.803           7.52          769.0          974.0          729.0                7.8              7.803               7.52           769.0           974.0           729.0             512.0             216.0             507.0       769.0          974.0          729.0
+median_sum_per_cell  2689.436       2400.955       2490.065         2619.0         1916.0         2033.0           2689.436           2400.955           2490.065           652.0           617.0           576.0            1921.0            1268.0            1367.0      2619.0         1916.0         2033.0
+SNAP25                  0.009          0.034           0.03          0.009          0.034           0.03              0.009              0.034               0.03           0.009           0.034            0.03               0.0               0.0               0.0       0.009          0.034           0.03
+RBFOX3                  0.042          0.561          0.653          0.042          0.561          0.653              0.042              0.561              0.653           0.011           0.191           0.212             0.032             0.466             0.571       0.042          0.561          0.653
+SLC17A7                 0.031           0.31          0.024          0.031           0.31          0.024              0.031               0.31              0.024            0.03           0.279           0.024             0.002             0.057               0.0       0.031           0.31          0.024
+GAD1                    0.054          0.005          0.494          0.054          0.005          0.494              0.054              0.005              0.494           0.014           0.005           0.343             0.043               0.0             0.298       0.054          0.005          0.494
+AQP4                    0.019            0.0            0.0          0.019            0.0            0.0              0.019                0.0                0.0           0.019             0.0             0.0               0.0               0.0               0.0       0.019            0.0            0.0
+GFAP                    0.271          0.002          0.002          0.271          0.002          0.002              0.271              0.002              0.002           0.039             0.0           0.001             0.255             0.001             0.001       0.271          0.002          0.002
+MBP                     0.015          0.104          0.253          0.015          0.104          0.253              0.015              0.104              0.253           0.002           0.011           0.016             0.014             0.094             0.245       0.015          0.104          0.253
+PLP1                    0.005            0.0          0.001          0.005            0.0          0.001              0.005                0.0              0.001           0.005             0.0           0.001               0.0               0.0               0.0       0.005            0.0          0.001
+MOG                     0.004          0.004          0.004          0.004          0.004          0.004              0.004              0.004              0.004           0.002           0.001           0.003             0.002             0.003             0.002       0.004          0.004          0.004
+CSF1R                   0.016          0.007           0.01          0.016          0.007           0.01              0.016              0.007               0.01           0.001           0.001             0.0             0.015             0.006              0.01       0.016          0.007           0.01
+P2RY12                  0.015          0.001          0.002          0.015          0.001          0.002              0.015              0.001              0.002             0.0             0.0             0.0             0.015             0.001             0.002       0.015          0.001          0.002
+CLDN5                   0.004            0.0            0.0          0.004            0.0            0.0              0.004                0.0                0.0           0.004             0.0             0.0               0.0               0.0               0.0       0.004            0.0            0.0
+MALAT1                    1.0            1.0          0.997            1.0            1.0          0.997                1.0                1.0              0.997             1.0             1.0           0.997               0.0               0.0               0.0         1.0            1.0          0.997
+MT-CO1                  0.388          0.482           0.59          0.388          0.482           0.59              0.388              0.482               0.59           0.388           0.482            0.59               0.0               0.0               0.0       0.388          0.482           0.59
+MT-CO3                  0.502          0.483           0.64          0.502          0.483           0.64              0.502              0.483               0.64           0.502           0.483            0.64               0.0               0.0               0.0       0.502          0.483           0.64
+MT-ND3                  0.344          0.237          0.425          0.344          0.237          0.425              0.344              0.237              0.425           0.344           0.237           0.425               0.0               0.0               0.0       0.344          0.237          0.425
+JUN                     0.092          0.027          0.024          0.092          0.027          0.024              0.092              0.027              0.024            0.09           0.025           0.023             0.003             0.002               0.0       0.092          0.027          0.024
+FOS                     0.054          0.006          0.059          0.054          0.006          0.059              0.054              0.006              0.059           0.054           0.006           0.059             0.002               0.0               0.0       0.054          0.006          0.059
+CADM2                   0.976          0.971          0.856          0.976          0.971          0.856              0.976              0.971              0.856           0.208           0.236            0.19             0.974             0.967              0.84       0.976          0.971          0.856
+DLG2                    0.858          0.977           0.91          0.858          0.977           0.91              0.858              0.977               0.91           0.049           0.141           0.129             0.856             0.977             0.904       0.858          0.977           0.91
+ACTB                    0.331          0.362          0.326          0.331          0.362          0.326              0.331              0.362              0.326           0.325           0.357           0.323              0.01             0.007             0.006       0.331          0.362          0.326
+GAPDH                   0.224          0.157          0.183          0.224          0.157          0.183              0.224              0.157              0.183           0.221           0.156           0.182             0.005               0.0             0.001       0.224          0.157          0.183
+CALM1                   0.391          0.662          0.552          0.391          0.662          0.552              0.391              0.662              0.552           0.349           0.651            0.53             0.081             0.042             0.075       0.391          0.662          0.552
+TMSB4X                  0.105          0.109          0.221          0.105          0.109          0.221              0.105              0.109              0.221           0.105           0.109           0.221               0.0             0.001             0.002       0.105          0.109          0.221
+
+prepared X versus each original matrix, per window (same shape required):
+  X window 0: identical=False | entries differing 8,544,864 | sum original 13601190 vs prepared 19096692
+  X window 1: identical=False | entries differing 6,394,078 | sum original 12206517 vs prepared 11812572
+  X window 2: identical=False | entries differing 7,873,640 | sum original 12946154 vs prepared 17305016
+  layers/counts window 0: identical=True | entries differing 0 | sum original 19096692 vs prepared 19096692
+  layers/counts window 1: identical=True | entries differing 0 | sum original 11812572 vs prepared 11812572
+  layers/counts window 2: identical=True | entries differing 0 | sum original 17305016 vs prepared 17305016
+  layers/normalized window 0: identical=False | entries differing 8,544,864 | sum original 13601190 vs prepared 19096692
+  layers/normalized window 1: identical=False | entries differing 6,394,078 | sum original 12206517 vs prepared 11812572
+  layers/normalized window 2: identical=False | entries differing 7,873,640 | sum original 12946154 vs prepared 17305016
+  layers/spliced window 0: identical=False | entries differing 6,656,512 | sum original 3875012 vs prepared 19096692
+  layers/spliced window 1: identical=False | entries differing 4,351,044 | sum original 3909750 vs prepared 11812572
+  layers/spliced window 2: identical=False | entries differing 5,818,176 | sum original 3869141 vs prepared 17305016
+  layers/unspliced window 0: identical=False | entries differing 2,576,400 | sum original 15221679 vs prepared 19096692
+  layers/unspliced window 1: identical=False | entries differing 2,425,970 | sum original 7902822 vs prepared 11812572
+  layers/unspliced window 2: identical=False | entries differing 2,672,855 | sum original 13435875 vs prepared 17305016
+  window 0: spliced sum 3875012 | unspliced sum 15221679 | prepared X sum 19096692 | prepared == unspliced: False | prepared == spliced: False | prepared == spliced+unspliced: True
+  window 1: spliced sum 3909750 | unspliced sum 7902822 | prepared X sum 11812572 | prepared == unspliced: False | prepared == spliced: False | prepared == spliced+unspliced: True
+  window 2: spliced sum 3869141 | unspliced sum 13435875 | prepared X sum 17305016 | prepared == unspliced: False | prepared == spliced: False | prepared == spliced+unspliced: True
+LAYER_CHECK_DONE
+2026-11-13T10:09:01Z
+STEP_DONE

@@ -75,8 +75,12 @@ REFINED = ["azimuth_broad", "azimuth_medium", "azimuth_fine"]
 LEVELS = [f"level_{i}_labels" for i in range(1, MAX_DEPTH + 1)]
 LABEL_COLS = REFINED + ["final_level_labels"] + LEVELS
 # [PRIOR-KNOWLEDGE] canonical adult-cortex markers; used only to check predictions, never to make them
-MARKERS = ["SNAP25", "RBFOX3", "SLC17A7", "GAD1", "GAD2", "AQP4", "GFAP", "MBP", "PLP1", "MOG",
-           "PDGFRA", "VCAN", "CSF1R", "P2RY12", "CLDN5", "FLT1", "PDGFRB"]
+MARKERS_CLASS = ["SNAP25", "RBFOX3", "SLC17A7", "GAD1", "GAD2", "AQP4", "GFAP", "MBP", "PLP1", "MOG",
+                 "PDGFRA", "VCAN", "CSF1R", "P2RY12", "CLDN5", "FLT1", "PDGFRB"]
+# added after the pilot, which labelled ~13% of nuclei from frontal cortex as medium spiny neurons:
+# striatal projection-neuron markers and cortical interneuron lineage / subclass markers
+MARKERS_NEURON_SUBTYPE = ["PPP1R1B", "DRD1", "DRD2", "PENK", "TAC1", "LHX6", "ADARB2", "LAMP5", "SST", "PVALB", "VIP"]
+MARKERS = MARKERS_CLASS + MARKERS_NEURON_SUBTYPE
 PKG_KW = dict(feature_names_col="gene_symbol", model_version=MODEL_VERSION, eval_batch_size=8192,
               normalization_override=False, norm_check_batch_size=100, output_mode="detailed", refine=True)
 
@@ -115,6 +119,34 @@ def jsonable(o):
     return str(o)
 
 
+NO_LABEL_SENTINEL = "__no_label_returned_by_panhumanpy__"
+CL_FALLBACK = Counter()  # label column -> cells whose label was None when the crosswalk fallback was used
+
+
+def add_cell_ontology(az, col):
+    """The package's built-in crosswalk for one label column.
+
+    panhumanpy 1.0.0 can return None as a refined label, and its crosswalk then raises TypeError while
+    sorting the unmapped names for a warning (ANNotate_tools._map_labels), although it has already
+    mapped None to 'unmapped'. When that happens the same built-in crosswalk is applied to the list of
+    labels with None replaced, for the lookup only, by a sentinel that is in no crosswalk; the result
+    is what the method would have returned ('unmapped'). The label column itself is not touched.
+    """
+    try:
+        az.map_to_cell_ontology(col, include_cl_id=True)
+        return
+    except TypeError:
+        pass
+    df = az.cells_meta
+    labels = df[col].tolist()
+    none = [(v is None) or (isinstance(v, float) and v != v) for v in labels]
+    safe = [NO_LABEL_SENTINEL if n else v for v, n in zip(labels, none)]
+    cl, clid = ANNotate_tools.map_to_cell_ontology(safe, model_version=MODEL_VERSION, include_cl_id=True)
+    df[f"{col}_CL"] = cl
+    df[f"{col}_CL_ID"] = clid
+    CL_FALLBACK[col] += int(sum(none))
+
+
 def run_panhumanpy(X, cell_ids, var_df):
     """One call of the package's high-level interface on (a chunk of) the raw counts."""
     adata = ad.AnnData(X=X, obs=pd.DataFrame(index=pd.Index(cell_ids, dtype=object)), var=var_df)
@@ -124,7 +156,7 @@ def run_panhumanpy(X, cell_ids, var_df):
         with contextlib.redirect_stdout(buf):
             az = ph.AzimuthNN(adata, **PKG_KW)
             for col in LABEL_COLS:
-                az.map_to_cell_ontology(col, include_cl_id=True)
+                add_cell_ontology(az, col)
     meta = az.cells_meta.copy()
     txt = buf.getvalue()
     msgs = sorted({f"{w.category.__name__}: {str(w.message)[:400]}" for w in wlist})
@@ -211,8 +243,9 @@ for ci, s in enumerate(range(0, n_cells, args.chunk_size)):
     meta, txt, msgs = run_panhumanpy(X, ids[s:e], var_df)
     del X
     if first_txt is None:
-        first_txt = txt
-        log("panhumanpy output for the first chunk:\n" + txt.strip())
+        # drop the keras progress bars, keep the package's own messages
+        first_txt = "\n".join(ln for ln in txt.splitlines() if "\x1b[" not in ln and "\u2501" not in ln and ln.strip())
+        log("panhumanpy output for the first chunk:\n" + first_txt)
     p_int, p_norm, p_ov = parse_pkg(txt)
     if p_int != "True" or p_norm != "True":
         raise SystemExit(f"chunk {ci}: panhumanpy reported integer counts={p_int}, normalised={p_norm}; "
@@ -230,6 +263,8 @@ for ci, s in enumerate(range(0, n_cells, args.chunk_size)):
 for m in sorted(pkg_warnings):
     log("package warning:", m)
 t_infer = time.time() - T_START
+cl_fallback_main = dict(CL_FALLBACK)
+log("crosswalk fallback used (label column -> cells with a None label):", cl_fallback_main)
 
 # ---------------------------------------------------------------------------------------------
 res = pd.concat(frames, axis=0)
@@ -250,16 +285,45 @@ res = res[cols + other]
 res["final_level_confidence"] = res["final_level_confidence"].astype(np.float64)
 res["full_consistent_hierarchy"] = res["full_consistent_hierarchy"].astype(bool)
 
-# say in the row when the tool did not label a cell; label values themselves are left as returned
+# say in the row when the tool did not label a cell; label values themselves are left as returned.
+# label_status is about the cell's own (final-level) label; levels_without_label names every refined
+# level at which the package returned None or the string "False" for that cell.
 NO_LABEL = {"False", "None", "nan", "NaN", "<NA>", ""}
 gaps = pd.Series("", index=res.index)
+gap_mask = {}
 for c in REFINED + ["final_level_labels"]:
-    miss = res[c].isna() | res[c].astype(str).isin(NO_LABEL)
-    gaps = gaps.where(~miss, gaps + c + ";")
-unassigned = res["final_level_labels"].astype(str).eq("Unassigned") | res["azimuth_broad"].astype(str).eq("Unassigned")
-status = np.where(unassigned, "model_unassigned", np.where(gaps.ne(""), "no_label_at_some_level", "labelled"))
+    gap_mask[c] = (res[c].isna() | res[c].astype(str).isin(NO_LABEL)).to_numpy()
+    gaps = gaps.where(~gap_mask[c], gaps + c + ";")
+unassigned = (res["final_level_labels"].astype(str).eq("Unassigned") | res["azimuth_broad"].astype(str).eq("Unassigned")).to_numpy()
+inconsistent = ~res["full_consistent_hierarchy"].to_numpy()
+status = np.where(gap_mask["final_level_labels"], "no_final_label",
+                  np.where(unassigned, "model_unassigned",
+                           np.where(inconsistent, "labelled_inconsistent_hierarchy", "labelled")))
 res["label_status"] = status
+log("refined label returned as 'False'/None versus hierarchy consistency (rows: consistent hierarchy):\n"
+    + pd.crosstab(res["full_consistent_hierarchy"],
+                  [pd.Series(gap_mask["azimuth_broad"], name="broad_missing"),
+                   pd.Series(gap_mask["azimuth_medium"], name="medium_missing"),
+                   pd.Series(gap_mask["azimuth_fine"], name="fine_missing")]).to_string())
 res["levels_without_label"] = gaps.str.rstrip(";")
+grow = []
+for c in REFINED + ["final_level_labels"]:
+    if gap_mask[c].any():
+        sub = res.loc[gap_mask[c], [c, "final_level_labels", "full_hierarchical_labels", "full_consistent_hierarchy"]].copy()
+        sub[c] = sub[c].astype(str)
+        g = sub.groupby([c, "final_level_labels", "full_hierarchical_labels", "full_consistent_hierarchy"], dropna=False).size().reset_index(name="n")
+        g.insert(0, "level_without_label", c)
+        g = g.rename(columns={c: "value_returned"})
+        grow.append(g)
+gap_table = (pd.concat(grow, ignore_index=True).sort_values(["level_without_label", "n"], ascending=[True, False])
+             if grow else pd.DataFrame(columns=["level_without_label", "value_returned", "final_level_labels",
+                                                "full_hierarchical_labels", "full_consistent_hierarchy", "n"]))
+gap_table.insert(0, "study", STUDY)
+gap_table.to_csv(os.path.join(CHK_DIR, "levels_without_label.csv"), index=False)
+gap_counts = {c: int(gap_mask[c].sum()) for c in gap_mask}
+log("cells for which the package returned no label, by level:", gap_counts)
+if len(gap_table):
+    log("levels without a label, by the cell's final-level label (top 25):\n" + gap_table.head(25).to_string(index=False))
 res["n_counts"] = n_counts
 res["n_genes_detected"] = n_genes
 
@@ -283,11 +347,13 @@ if not (roundtrip["csv_ids_identical_to_input_in_order"] and roundtrip["parquet_
 
 # ---------------------------------------------------------------------------------------------
 # checks (descriptive only; nothing here feeds back into the labels)
-w = res[["azimuth_broad", "azimuth_medium", "azimuth_fine", "final_level_labels", "final_level_confidence",
-         "full_consistent_hierarchy", "label_status", "n_counts", "n_genes_detected"]].copy()
+CHECK_LEVELS = ["azimuth_broad", "azimuth_medium", "azimuth_fine", "level_1_labels", "level_2_labels",
+                "level_3_labels", "final_level_labels"]
+w = res[CHECK_LEVELS + ["final_level_confidence", "full_consistent_hierarchy", "label_status", "n_counts",
+                        "n_genes_detected"]].copy()
 for c, v in groups.items():
     w[c] = v
-for c in REFINED + ["final_level_labels"]:
+for c in CHECK_LEVELS:
     w[c] = w[c].astype(str)
 
 rows = []
@@ -334,10 +400,13 @@ for scope, frame in (("all_cells", w), ("excluding_model_unassigned", w[w["label
     parts.append(conf_stats(frame, "all", scope))
     for c in [g for g in groups if g != "sample_id"]:
         parts.append(conf_stats(frame, c, scope))
-    for c in ["azimuth_broad", "azimuth_medium", "final_level_labels", "label_status"]:
+    for c in ["azimuth_broad", "azimuth_medium", "level_1_labels", "level_3_labels", "final_level_labels", "label_status"]:
         parts.append(conf_stats(frame, c, scope))
     if "technology" in groups and len(set(groups["technology"])) > 1:
-        parts.append(conf_stats(frame, ["technology", "azimuth_medium"], scope))
+        parts.append(conf_stats(frame, ["technology", "level_3_labels"], scope))
+        parts.append(conf_stats(frame, ["technology", "label_status"], scope))
+        if "sort_fraction" in groups:
+            parts.append(conf_stats(frame, ["technology", "sort_fraction"], scope))
 conf = pd.concat(parts, ignore_index=True)
 conf.to_csv(os.path.join(CHK_DIR, "confidence_summary.csv"), index=False, float_format="%.5g")
 if "sample_id" in groups:
@@ -355,7 +424,7 @@ pd.DataFrame(hrows, columns=["study", "grouping", "group", "bin_lo", "bin_hi", "
 
 xrows = []
 for c in [g for g in groups if g != "sample_id"]:
-    for lvl in ("azimuth_medium", "final_level_labels"):
+    for lvl in ("level_1_labels", "level_3_labels", "final_level_labels", "label_status"):
         ct = w.groupby([c, lvl]).size().reset_index(name="n")
         tot = w.groupby(c).size()
         for gv, lab, n in ct.itertuples(index=False):
@@ -370,7 +439,7 @@ rng = np.random.default_rng(args.seed)
 sub_idx = np.sort(rng.choice(n_cells, size=min(n_cells, args.marker_subsample), replace=False))
 mrows = []
 for scope, idx in (("random_subsample", sub_idx), ("all_cells", np.arange(n_cells))):
-    for lvl in ("azimuth_broad", "azimuth_medium", "final_level_labels"):
+    for lvl in ("azimuth_broad", "azimuth_medium", "level_1_labels", "level_3_labels", "final_level_labels"):
         labs = w[lvl].to_numpy()[idx]
         for lab in pd.unique(labs):
             sel = idx[labs == lab]
@@ -381,15 +450,22 @@ mk_df = pd.DataFrame(mrows, columns=["study", "scope", "level", "label", "n_cell
                                      "frac_cells_expressing", "mean_log1p_cp10k"])
 mk_df.to_csv(os.path.join(CHK_DIR, "marker_by_predicted_label.csv"), index=False, float_format="%.5g")
 pd.set_option("display.width", 250, "display.max_columns", 40, "display.max_rows", 200)
-for lvl in ("azimuth_medium", "final_level_labels"):
+for lvl, panel_name, panel_genes in (("level_3_labels", "class markers", MARKERS_CLASS),
+                                     ("final_level_labels", "class markers", MARKERS_CLASS),
+                                     ("final_level_labels", "neuron subtype markers", MARKERS_NEURON_SUBTYPE)):
     v = mk_df[(mk_df["scope"] == "random_subsample") & (mk_df["level"] == lvl) & (mk_df["n_cells"] >= 20)]
-    wide = v.pivot(index=["label", "n_cells"], columns="marker", values="frac_cells_expressing")[MARKERS]
-    log(f"marker check, random subsample n={len(sub_idx)} seed={args.seed}, fraction of cells expressing, by {lvl}:\n"
-        + wide.sort_index(level="n_cells", ascending=False).round(2).to_string())
+    wide = v.pivot(index=["label", "n_cells"], columns="marker", values="frac_cells_expressing")[panel_genes]
+    log(f"marker check ({panel_name}), random subsample n={len(sub_idx)} seed={args.seed}, fraction of cells "
+        f"expressing, by {lvl}:\n" + wide.sort_index(level="n_cells", ascending=False).round(2).to_string())
 
-log("label mix, azimuth_broad:\n" + w["azimuth_broad"].value_counts().to_string())
-log("label mix, azimuth_medium:\n" + w["azimuth_medium"].value_counts().to_string())
-log("label mix, final_level_labels:\n" + w["final_level_labels"].value_counts().to_string())
+for lvl in ("azimuth_broad", "level_1_labels", "azimuth_medium", "level_3_labels"):
+    log(f"label mix, {lvl}:\n" + w[lvl].value_counts().to_string())
+vc_final = w["final_level_labels"].value_counts()
+log(f"label mix, final_level_labels ({len(vc_final)} distinct; showing those with >= 20 nuclei, "
+    f"the rest sum to {int(vc_final[vc_final < 20].sum())}):\n" + vc_final[vc_final >= 20].to_string())
+for c in [g for g in groups if g not in ("sample_id",) and len(set(groups[g])) > 1]:
+    log(f"level_3_labels by {c} (fraction of each group; labels >= 1% in any group):\n"
+        + pd.crosstab(w["level_3_labels"], w[c], normalize="columns").pipe(lambda t: t[(t >= 0.01).any(axis=1)]).round(3).to_string())
 log("label_status:\n" + res["label_status"].value_counts().to_string())
 log("confidence (all cells):\n" + conf[(conf["scope"] == "all_cells") & conf["grouping"].isin(["all", "technology"])]
     .drop(columns=["study", "scope"]).round(3).to_string(index=False))
@@ -429,6 +505,13 @@ manifest = {
     "cell_ids": {"unique": True, "unchanged_and_in_input_order": True, "roundtrip_of_written_files": roundtrip},
     "filtering": "none: no QC, no cells dropped",
     "label_status_counts": res["label_status"].value_counts().to_dict(),
+    "cells_without_a_label_by_level": gap_counts,
+    "crosswalk": {
+        "source": "panhumanpy built-in: AzimuthNN.map_to_cell_ontology(col, include_cl_id=True)",
+        "fallback_cells_with_None_label_by_column": cl_fallback_main,
+        "fallback_note": "panhumanpy 1.0.0 raises TypeError in ANNotate_tools._map_labels when a label column "
+                         "contains None; for those columns the same built-in crosswalk was applied to the label "
+                         "list with None swapped for a sentinel during the lookup. Labels unchanged; CL = 'unmapped'."},
     "counts_check": {"all_values_integer_and_non_negative": True, "values_checked": int(sum(c["nnz"] for c in chunk_log)),
                      "cells_with_zero_total_counts": int((n_counts == 0).sum()),
                      "median_n_counts": float(np.median(n_counts)), "median_n_genes_detected": float(np.median(n_genes))},

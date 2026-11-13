@@ -1,0 +1,784 @@
+study,full_hierarchical_labels,n
+GSE303823,Glial cell|Glial cell of brain|Oligodendrocyte,26907
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,7498
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|D2 medium spiny neuron,5672
+GSE303823,Glial cell|Glial cell of brain|Astrocyte|Fibrous astrocyte,5145
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron,4289
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|D1 medium spiny neuron,4267
+GSE303823,Immune cell|Myeloid cell|Macrophage|Tissue resident macrophage|Microglia,2266
+GSE303823,Glial cell|Glial cell of brain|Astrocyte|Protoplasmic astrocyte,2055
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron,2020
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L4 excitatory neuron,1910
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|TSHZ2 L4/5 excitatory neuron,1830
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|PVALB inhibitory neuron,1697
+GSE303823,Glial cell|Glial cell of brain|Oligodendrocyte|Oligodendrocyte progenitor cell,1617
+GSE303823,Neuron|Glial cell of brain|Oligodendrocyte|Oligodendrocyte progenitor cell,1494
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|Splatter neuron,1480
+GSE303823,Neuron|Glial cell of brain|Oligodendrocyte,1238
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|MGE-derived inhibitory neuron|SST inhibitory neuron,1176
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|CXCL14 inhibitory neuron,1105
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|Eccentric medium spiny neuron,1052
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron|SV2C inhibitory neuron,978
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L5/6 excitatory neuron,972
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L6 excitatory neuron,616
+GSE303823,Epithelial cell|Epithelial cell of eye|Ciliary body cell,507
+GSE303823,Epithelial cell|Epithelial cell of eye|Eye melanocyte,465
+GSE303823,Epithelial cell|Epithelial cell of eye|Ciliary body cell|Fibrous astrocyte,357
+GSE303823,Neuron|Neuron of brain|Oligodendrocyte,343
+GSE303823,Glial cell|Glial cell of brain|Astrocyte,331
+GSE303823,Neuron|Neuron of brain|Oligodendrocyte|Oligodendrocyte progenitor cell,331
+GSE303823,Epithelial cell|Glial cell of brain|Astrocyte|Fibrous astrocyte,324
+GSE303823,Endothelial cell,304
+GSE303823,Immune cell|Myeloid cell|Macrophage,288
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L5b excitatory neuron,268
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L2/3 excitatory neuron,236
+GSE303823,Epithelial cell|Epithelial cell of kidney|Renal epithelial cell - proximal tubules,219
+GSE303823,Epithelial cell|Glial cell of brain|Ciliary body cell|Fibrous astrocyte,215
+GSE303823,Perivascular cell|Pericyte,179
+GSE303823,Endothelial cell|Arterial EC,142
+GSE303823,Epithelial cell|Epithelial cell of kidney|Ciliary body cell,130
+GSE303823,Immune cell|Myeloid cell|Macrophage|cDC,127
+GSE303823,Epithelial cell|Epithelial cell of kidney|Renal epithelial cell - proximal tubules|Fibrous astrocyte,118
+GSE303823,Neuron|Glial cell of brain|Oligodendrocyte|Splatter neuron,117
+GSE303823,Neuron|Glial cell of brain|Miscellaneous neuron|Splatter neuron,116
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron,115
+GSE303823,Glial cell|Glial cell of brain|Ciliary body cell,109
+GSE303823,Fibroblast|CFD+MGP+ fibroblast,103
+GSE303823,Epithelial cell|Epithelial cell of breast|Mammary basal cell|CCSER1 mammary basal cell,98
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|Oligodendrocyte progenitor cell,97
+GSE303823,Glial cell|Glial cell of brain|Eye melanocyte,96
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L5 excitatory neuron,94
+GSE303823,Neuron|Glial cell of brain|Astrocyte,93
+GSE303823,Glial cell|Glial cell of brain|Ciliary body cell|Fibrous astrocyte,88
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Thalamic excitatory neuron,84
+GSE303823,Epithelial cell|Glial cell of brain|Oligodendrocyte,82
+GSE303823,Perivascular cell|Vascular smooth muscle cell,79
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Splatter neuron,78
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Red blood cell,77
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,75
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron,72
+GSE303823,Epithelial cell|Epithelial cell of ovary|Luminal cell,69
+GSE303823,Glial cell|Epithelial cell of eye|Eye melanocyte,69
+GSE303823,Immune cell|Myeloid cell|Macrophage|LYVE1 macrophage,66
+GSE303823,Neuron|Neuron of retina|Oligodendrocyte,66
+GSE303823,Epithelial cell|Epithelial cell of eye|Oligodendrocyte,66
+GSE303823,Immune cell|Myeloid cell|Macrophage|Tissue resident macrophage,64
+GSE303823,Epithelial cell|Glial cell of brain|Ciliary body cell,61
+GSE303823,Glial cell|Epithelial cell of eye|Oligodendrocyte,60
+GSE303823,Epithelial cell|Epithelial cell of testis|Luminal cell,60
+GSE303823,Epithelial cell|Epithelial cell of kidney|Ciliary body cell|Fibrous astrocyte,59
+GSE303823,Immune cell|Myeloid cell|Dendritic cell|cDC,59
+GSE303823,Neuron|Neuron of retina|Amacrine cell,57
+GSE303823,Neuron|Glial cell of brain|Miscellaneous neuron,49
+GSE303823,Glial cell|Epithelial cell of eye|Ciliary body cell,49
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|Red blood cell,49
+GSE303823,Neuron,45
+GSE303823,Neuron|Neuron of brain|Oligodendrocyte|Splatter neuron,42
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron,42
+GSE303823,Epithelial cell|Epithelial cell of eye|Astrocyte|Fibrous astrocyte,39
+GSE303823,Epithelial cell|Epithelial cell of breast|Eye melanocyte,39
+GSE303823,Epithelial cell|Epithelial cell of kidney|Luminal cell,39
+GSE303823,Glial cell|Neuron of brain|Oligodendrocyte,36
+GSE303823,Epithelial cell|Neuron of retina|Eye melanocyte,35
+GSE303823,Fibroblast|SCN7A fibroblast,34
+GSE303823,Neuron|Glial cell of brain|Eye melanocyte,33
+GSE303823,Neuron|Neuron of retina|Eye melanocyte,31
+GSE303823,Glial cell|Glial cell of brain|Astrocyte|Tissue resident macrophage|Microglia,31
+GSE303823,Neuron|Epithelial cell of eye|Eye melanocyte,28
+GSE303823,Neuron|Glial cell of brain|Miscellaneous neuron|Oligodendrocyte progenitor cell,27
+GSE303823,Epithelial cell|Epithelial cell of breast|Mammary basal cell|KRT6B mammary basal cell,27
+GSE303823,Epithelial cell|Epithelial cell of testis|Ciliary body cell,26
+GSE303823,Epithelial cell|Skeletal muscle cell|Skeletal muscle myoblast,26
+GSE303823,Glial cell|Glial cell of brain|Oligodendrocyte|Splatter neuron,26
+GSE303823,Endothelial cell|Pericyte,26
+GSE303823,Epithelial cell|Epithelial cell of testis|Ciliary body cell|Fibrous astrocyte,25
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Oligodendrocyte progenitor cell,24
+GSE303823,Epithelial cell|Epithelial cell of breast|Mammary basal cell,23
+GSE303823,Epithelial cell|Epithelial cell of ovary|Renal epithelial cell - proximal tubules,23
+GSE303823,Immune cell|Myeloid cell|Macrophage|DIAPH3+ macrophage,23
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Red blood cell|Erythroblast,22
+GSE303823,Neuron|Neuron of brain|Excitatory neuron,22
+GSE303823,Neuron|Neuron of retina|Miscellaneous neuron,21
+GSE303823,Epithelial cell|Epithelial cell of skin|Merkel cell carcinoma enriched epithelial cell,21
+GSE303823,Immune cell|Lymphoid cell|T/NK cell|T cell,21
+GSE303823,Epithelial cell|Epithelial cell of kidney|Renal intercalated cell|Podocyte,20
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Splatter neuron,20
+GSE303823,Glial cell|Glial cell of brain|Macrophage|Tissue resident macrophage|Microglia,19
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Amygdala excitatory neuron,19
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Red blood cell|CCSER1 mammary basal cell,18
+GSE303823,Neuron|Glial cell of brain|Astrocyte|Fibrous astrocyte,18
+GSE303823,Muscle cell|Skeletal muscle cell|Skeletal muscle myoblast,17
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron,17
+GSE303823,Epithelial cell|Epithelial cell of testis|Renal epithelial cell - proximal tubules|Fibrous astrocyte,17
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|Red blood cell|Erythroblast,16
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron,16
+GSE303823,Epithelial cell|Mesothelial cell,15
+GSE303823,Immune cell|Myeloid cell|Macrophage|M1 macrophage,15
+GSE303823,Neuron|Glial cell of brain|Astrocyte|Tissue resident macrophage|Microglia,15
+GSE303823,Neuron|Myeloid cell|Macrophage|Tissue resident macrophage|Microglia,15
+GSE303823,Neuron|Neuron of brain|Amacrine cell,14
+GSE303823,Neuron|Glial cell of brain|Amacrine cell,14
+GSE303823,Neuron|Neuron of brain|Oligodendrocyte|PVALB inhibitory neuron,14
+GSE303823,Neuron|Glial cell of brain|Ciliary body cell,14
+GSE303823,Immune cell|Myeloid cell|Macrophage|cDC|Microglia,14
+GSE303823,Glial cell|Glial cell of brain|Oligodendrocyte|Tissue resident macrophage|Microglia,14
+GSE303823,Glial cell|Myeloid cell|Macrophage|Tissue resident macrophage|Microglia,13
+GSE303823,Epithelial cell|Epithelial cell of breast|Red blood cell|CCSER1 mammary basal cell,13
+GSE303823,Epithelial cell|Epithelial cell of eye|Red blood cell,13
+GSE303823,Endothelial cell|Venous EC,13
+GSE303823,Epithelial cell|Epithelial cell of lung|Luminal cell,13
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Midbrain-derived inhibitory neuron,13
+GSE303823,Neuron|Neuron of retina,12
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons,12
+GSE303823,Epithelial cell|Epithelial cell of testis|Supporting-like PAX8+ cell,12
+GSE303823,Neuron|Glial cell of brain,12
+GSE303823,Immune cell|Myeloid cell|Macrophage|cDC|cDC2,11
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Upper-layer excitatory neuron,11
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron|Deep-layer excitatory neuron|TSHZ2 L4/5 excitatory neuron,11
+GSE303823,Neuron|Glial cell of brain|Oligodendrocyte|CGE-derived inhibitory neuron|VIP inhibitory neuron,11
+GSE303823,Neuron|Neuron of retina|Miscellaneous neuron|Splatter neuron,11
+GSE303823,Epithelial cell|Neuron of retina|Mammary basal cell|CCSER1 mammary basal cell,11
+GSE303823,Glial cell|Epithelial cell of eye|Ciliary body cell|Fibrous astrocyte,10
+GSE303823,Epithelial cell|Epithelial cell of ovary|CLDN3+ epithelial cell,10
+GSE303823,Neuron|Glial cell of brain|Astrocyte|Protoplasmic astrocyte,10
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|CXCL14 inhibitory neuron|VIP inhibitory neuron,10
+GSE303823,Epithelial cell|Epithelial cell of kidney|Astrocyte|Fibrous astrocyte,10
+GSE303823,Epithelial cell|Epithelial cell of testis|Renal intercalated cell|Podocyte,10
+GSE303823,Epithelial cell|Epithelial cell of testis|Astrocyte|Fibrous astrocyte,9
+GSE303823,Unassigned,9
+GSE303823,Glial cell|Neuron of retina|Oligodendrocyte,9
+GSE303823,Epithelial cell|Epithelial cell of testis|Renal epithelial cell - proximal tubules,9
+GSE303823,Epithelial cell|Epithelial cell of kidney|Ciliary body cell|Podocyte,9
+GSE303823,Epithelial cell|Epithelial cell of eye|Red blood cell|CCSER1 mammary basal cell,9
+GSE303823,Neuron|Neuron of retina|Merkel cell carcinoma enriched epithelial cell,9
+GSE303823,Epithelial cell|Epithelial cell of kidney|Luminal cell|Fibrous astrocyte,9
+GSE303823,Neuron|Glial cell of brain|Oligodendrocyte|PVALB inhibitory neuron,8
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Hippocampal CA1-3 neuron,8
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Hippocampal dentate gyrus neuron,8
+GSE303823,Epithelial cell|Epithelial cell of eye|Mammary basal cell|CCSER1 mammary basal cell,8
+GSE303823,Neuron|Neuron of retina|Oligodendrocyte|Splatter neuron,8
+GSE303823,Epithelial cell|Epithelial cell of breast|Skeletal muscle myoblast,8
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|Upper rhombic lip-derived neuron,8
+GSE303823,Glial cell,8
+GSE303823,Neuron|Neuron of brain|Oligodendrocyte|CGE-derived inhibitory neuron|VIP inhibitory neuron,8
+GSE303823,Neuron|Epithelial cell of breast|Mammary basal cell|CCSER1 mammary basal cell,8
+GSE303823,Epithelial cell|Glial cell of brain|Astrocyte,7
+GSE303823,Epithelial cell|Epithelial cell of testis|Supporting-like PAX8+ cell|Fibrous astrocyte,7
+GSE303823,Immune cell|Erythrocyte/Megakaryocyte|Red blood cell,7
+GSE303823,Glial cell|Glial cell of brain|Oligodendrocyte|Fibrous astrocyte,7
+GSE303823,Neuron|Neuron of retina|Ganglion cell,7
+GSE303823,Immune cell|Lymphoid cell|B cell,7
+GSE303823,Endothelial cell|Capillary EC,7
+GSE303823,Epithelial cell|Epithelial cell of kidney|Luminal cell|Podocyte,7
+GSE303823,Immune cell|Lymphoid cell|B cell|Plasma cell,7
+GSE303823,Epithelial cell|Skeletal muscle cell|Eye melanocyte,7
+GSE303823,Neuron|Neuron of brain,7
+GSE303823,Epithelial cell|Epithelial cell of breast|Merkel cell carcinoma enriched epithelial cell,7
+GSE303823,Immune cell|Lymphoid cell|T/NK cell|NK cell,7
+GSE303823,Fibroblast|CFD+MGP+ fibroblast|Eye melanocyte,7
+GSE303823,Epithelial cell|Epithelial cell of breast|Red blood cell,7
+GSE303823,Perivascular cell,7
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron,7
+GSE303823,Epithelial cell|Glial cell of brain|Eye melanocyte,6
+GSE303823,Neuron|Epithelial cell of eye|Oligodendrocyte,6
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Renal epithelial cell - proximal tubules,6
+GSE303823,Neuron|Epithelial cell of skin|Merkel cell carcinoma enriched epithelial cell,6
+GSE303823,Immune cell|Myeloid cell|Macrophage|Cycling macrophage,6
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|Eye melanocyte,6
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Splatter neuron|SST inhibitory neuron,6
+GSE303823,Neuron|Glial cell of brain|Astrocyte|Oligodendrocyte progenitor cell,6
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Oligodendrocyte progenitor cell,6
+GSE303823,Glial cell|Glial cell of brain,6
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|Hippocampal excitatory neurons|Hippocampal dentate gyrus neuron,6
+GSE303823,Epithelial cell|Neuron of retina|Red blood cell|CCSER1 mammary basal cell,6
+GSE303823,Neuron|Glial cell of brain|Macrophage|Tissue resident macrophage|Microglia,6
+GSE303823,Epithelial cell|Epithelial cell of eye|Eye melanocyte|CCSER1 mammary basal cell,6
+GSE303823,Epithelial cell|Epithelial cell of eye|Melanocyte,6
+GSE303823,Epithelial cell|Epithelial cell of ovary|Renal epithelial cell - proximal tubules|Fibrous astrocyte,6
+GSE303823,Neuron|Neuron of retina|Red blood cell,6
+GSE303823,Neuron|Skeletal muscle cell|Skeletal muscle myoblast,5
+GSE303823,Neuron|Neuron of retina|Oligodendrocyte|Oligodendrocyte progenitor cell,5
+GSE303823,Epithelial cell|Epithelial cell of eye,5
+GSE303823,Immune cell|Myeloid cell|Macrophage|DIAPH3+ macrophage|Microglia,5
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|Cerebellar inhibitory neuron,5
+GSE303823,Epithelial cell|Epithelial cell of kidney|Renal epithelial cell - proximal tubules|Podocyte,5
+GSE303823,Neuron|Neuron of retina|Red blood cell|Erythroblast,5
+GSE303823,Epithelial cell|Epithelial cell of breast|Mammary basal cell|Erythroblast,5
+GSE303823,Epithelial cell|Epithelial cell of testis|Leydig cell|IL1RAPL1+ Leyding cell,5
+GSE303823,Neuron|Neuron of retina|Horizontal cell,5
+GSE303823,Neuron|Epithelial cell of eye|Ciliary body cell,5
+GSE303823,Epithelial cell|Epithelial cell of testis|Luminal cell|Podocyte,5
+GSE303823,Epithelial cell|Epithelial cell of kidney|Renal intercalated cell,5
+GSE303823,Epithelial cell,5
+GSE303823,Fibroblast|Erythrocyte/Megakaryocyte|Red blood cell,5
+GSE303823,Epithelial cell|Neuron of retina|Horizontal cell,5
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Eye melanocyte,5
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Red blood cell|Erythroblast|Late hemoglobin+ erythroblast,5
+GSE303823,Neuron|Glial cell of brain|Astrocyte|Splatter neuron,5
+GSE303823,Epithelial cell|Neuron of retina|Amacrine cell,5
+GSE303823,Neuron|Erythrocyte/Megakaryocyte,5
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte,5
+GSE303823,Neuron|Neuron of retina|Ciliary body cell,5
+GSE303823,Epithelial cell|Epithelial cell of breast,5
+GSE303823,Glial cell|Glial cell of brain|Oligodendrocyte|Hippocampal excitatory neurons,4
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Cerebellar inhibitory neuron|PAX2 inhibitory neuron,4
+GSE303823,Fibroblast|NR4A3 fibroblast,4
+GSE303823,Glial cell|Neuron of brain|Oligodendrocyte|Oligodendrocyte progenitor cell,4
+GSE303823,Neuron|Neuron of retina|Mammary basal cell|CCSER1 mammary basal cell,4
+GSE303823,Epithelial cell|Epithelial cell of lung|Renal epithelial cell - proximal tubules,4
+GSE303823,Fibroblast|Epithelial cell of eye|Eye melanocyte,4
+GSE303823,Epithelial cell|Mesothelial cell|Astrocyte|Fibrous astrocyte,4
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Hippocampal CA1-3 neuron,4
+GSE303823,Neuron|Neuron of retina|Bipolar cell,4
+GSE303823,Epithelial cell|Epithelial cell of ovary|AFP+ epithelial cell,4
+GSE303823,Epithelial cell|Neuron of retina|Red blood cell,4
+GSE303823,Epithelial cell|Endocrine cell|Astrocyte|Fibrous astrocyte,4
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|Lower rhombic lip-derived neuron,4
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|Red blood cell|CCSER1 mammary basal cell,4
+GSE303823,Immune cell|Myeloid cell|Macrophage|LYVE1 macrophage|Microglia,4
+GSE303823,Neuron|Neuron of brain|Oligodendrocyte|Cerebellar inhibitory neuron,4
+GSE303823,Epithelial cell|Epithelial cell of testis|Luminal cell|Fibrous astrocyte,4
+GSE303823,Epithelial cell|Glial cell of brain|Oligodendrocyte|PVALB inhibitory neuron,4
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|Red blood cell|Splatter neuron,4
+GSE303823,Neuron|Neuron of retina|Red blood cell|CCSER1 mammary basal cell,4
+GSE303823,Epithelial cell|Neuron of retina|Merkel cell carcinoma enriched epithelial cell,3
+GSE303823,Glial cell|Epithelial cell of breast,3
+GSE303823,Epithelial cell|Epithelial cell of ovary|Multiciliated cell,3
+GSE303823,Neuron|Glial cell of brain|Excitatory neuron,3
+GSE303823,Epithelial cell|Arterial EC,3
+GSE303823,Glial cell|Epithelial cell of eye|Astrocyte|Fibrous astrocyte,3
+GSE303823,Endothelial cell|CFD+MGP+ fibroblast,3
+GSE303823,Fibroblast,3
+GSE303823,Neuron|Glial cell of brain|Inhibitory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron,3
+GSE303823,Epithelial cell|Skeletal muscle cell|Red blood cell,3
+GSE303823,Neuron|Neuron of retina|Bipolar cell|PCP4L1+ bipolar cell,3
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|Merkel cell carcinoma enriched epithelial cell,3
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|Red blood cell|Erythroblast|Late hemoglobin+ erythroblast,3
+GSE303823,Immune cell|Lymphoid cell|T/NK cell|T cell|CD4 T cell|Memory CD4 T cell,3
+GSE303823,Neuron|Neuron of brain|Astrocyte|Splatter neuron,3
+GSE303823,Glial cell|Glial cell of brain|Eye melanocyte|Tissue resident macrophage|Microglia,3
+GSE303823,Neuron|Epithelial cell of breast|Mammary basal cell|Erythroblast,3
+GSE303823,Epithelial cell|Epithelial cell of kidney|Renal intercalated cell|IL1RAPL1+ Leyding cell,3
+GSE303823,Epithelial cell|Epithelial cell of breast|Red blood cell|Erythroblast,3
+GSE303823,Immune cell,3
+GSE303823,Immune cell|Epithelial cell of eye|Eye melanocyte,3
+GSE303823,Epithelial cell|Epithelial cell of gingiva|Melanocyte,3
+GSE303823,Epithelial cell|Epithelial cell of eye|Skeletal muscle myoblast,3
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Hippocampal CA4 neuron,3
+GSE303823,Immune cell|Myeloid cell|Dendritic cell|cDC|cDC2,3
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Splatter neuron|D2 medium spiny neuron,3
+GSE303823,Epithelial cell|Lymphoid cell|B cell,3
+GSE303823,Epithelial cell|Neuron of brain|Oligodendrocyte,3
+GSE303823,Epithelial cell|Neuron of retina|Eye melanocyte|CCSER1 mammary basal cell,3
+GSE303823,Neuron|Neuron of retina|Amacrine cell|Cerebellar inhibitory neuron,3
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|Cerebellar inhibitory neuron|PAX2 inhibitory neuron,3
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron,3
+GSE303823,Immune cell|Myeloid cell|B cell|Plasma cell,2
+GSE303823,Immune cell|Myeloid cell,2
+GSE303823,Immune cell|Lymphoid cell|T/NK cell|T cell|CD4 T cell|Naive CD4 T cell,2
+GSE303823,Immune cell|Glial cell of brain|Eye melanocyte,2
+GSE303823,Embryonic cell|Epithelial cell of eye|Eye melanocyte,2
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|Hippocampal excitatory neurons|Hippocampal CA4 neuron,2
+GSE303823,Epithelial cell|Mesothelial cell|Ciliary body cell,2
+GSE303823,Immune cell|Lymphoid cell|B cell|B cell precursor|ProB cell,2
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|VIP inhibitory neuron,2
+GSE303823,Epithelial cell|Mesothelial cell|Eye melanocyte,2
+GSE303823,Immune cell|Glial cell of brain|Macrophage|Tissue resident macrophage|Microglia,2
+GSE303823,Immune cell|Myeloid cell|B cell|cDC,2
+GSE303823,Epithelial cell|Epithelial cell of eye|Merkel cell carcinoma enriched epithelial cell,2
+GSE303823,Immune cell|Lymphoid cell|T/NK cell,2
+GSE303823,Epithelial cell|Epithelial cell of eye|Astrocyte,2
+GSE303823,Immune cell|Erythrocyte/Megakaryocyte|Red blood cell|Erythroblast|Late hemoglobin+ erythroblast,2
+GSE303823,Epithelial cell|Epithelial cell of kidney|Renal intercalated cell|Plasma cell,2
+GSE303823,Neuron|Neuron of brain|Oligodendrocyte|Hippocampal excitatory neurons,2
+GSE303823,Glial cell|Muller glia|Ciliary body cell,2
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Pyramidal neuron|VIP inhibitory neuron,2
+GSE303823,Epithelial cell|Epithelial cell of kidney|Renal epithelial cell - distal tubules|Splatter neuron,2
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Pyramidal neuron,2
+GSE303823,Glial cell|Neuron of retina|Eye melanocyte,2
+GSE303823,Epithelial cell|Mesothelial cell|Skeletal muscle myoblast,2
+GSE303823,Epithelial cell|Mesothelial cell|Red blood cell,2
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|PVALB inhibitory neuron,2
+GSE303823,Epithelial cell|Epithelial cell of kidney|Oligodendrocyte,2
+GSE303823,Immune cell|Erythrocyte/Megakaryocyte|Melanocyte,2
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron|Deep-layer excitatory neuron|L4 excitatory neuron,2
+GSE303823,Immune cell|Erythrocyte/Megakaryocyte|Red blood cell|Erythroblast,2
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron|Deep-layer excitatory neuron,2
+GSE303823,Neuron|Neuron of retina|Melanocyte,2
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|Midbrain-derived inhibitory neuron,2
+GSE303823,Neuron|Neuron of retina|Inhibitory neuron,2
+GSE303823,Neuron|Skeletal muscle cell|Red blood cell,2
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|Thalamic excitatory neuron,2
+GSE303823,Epithelial cell|Epithelial cell of testis|Supporting-like PAX8+ cell|Podocyte,2
+GSE303823,Neuron|Lymphoid cell|B cell|B cell precursor|ProB cell,2
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Astrocyte|Fibrous astrocyte,2
+GSE303823,Neuron|Glial cell of brain|Amacrine cell|Splatter neuron,2
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Ciliary body cell,2
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Red blood cell|IL1RAPL1+ Leyding cell,2
+GSE303823,Neuron|Glial cell of brain|Excitatory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron,2
+GSE303823,Neuron|Glial cell of brain|Oligodendrocyte|Hippocampal excitatory neurons,2
+GSE303823,Neuron|Glial cell of brain|Oligodendrocyte|Cerebellar inhibitory neuron,2
+GSE303823,Neuron|Glial cell of brain|Eye melanocyte|Tissue resident macrophage|Microglia,2
+GSE303823,Neuron|Neuron of brain|Oligodendrocyte|Hippocampal excitatory neurons|Hippocampal dentate gyrus neuron,2
+GSE303823,Neuron|Glial cell of brain|Inhibitory neuron,2
+GSE303823,Neuron|Neuron of brain|Oligodendrocyte|Cerebellar inhibitory neuron|PAX2 inhibitory neuron,2
+GSE303823,Embryonic cell|Erythrocyte/Megakaryocyte|Red blood cell,2
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|Splatter neuron|VIP inhibitory neuron,2
+GSE303823,Neuron|Neuron of brain|Amacrine cell|Splatter neuron,2
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|PVALB inhibitory neuron,2
+GSE303823,Neuron|Neuron of brain|Astrocyte|Fibrous astrocyte,2
+GSE303823,Epithelial cell|Epithelial cell of breast|Red blood cell|Erythroblast|Late hemoglobin+ erythroblast,2
+GSE303823,Epithelial cell|Glial cell of brain|Oligodendrocyte|Oligodendrocyte progenitor cell,2
+GSE303823,Epithelial cell|Glial cell of brain|Oligodendrocyte|IL1RAPL1+ Leyding cell,2
+GSE303823,Epithelial cell|Epithelial cell of testis|Leydig cell,2
+GSE303823,Immune cell|Myeloid cell|Macrophage|T cell|Microglia,2
+GSE303823,Epithelial cell|Epithelial cell of breast|Mammary luminal cell|KRT6B mammary basal cell,2
+GSE303823,Epithelial cell|Epithelial cell of breast|Mammary basal cell|MT2A+ granulosa cell,2
+GSE303823,Neuron|CFD+MGP+ fibroblast,2
+GSE303823,Neuron|CFD+MGP+ fibroblast|Eye melanocyte,2
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Amygdala excitatory neuron|VIP inhibitory neuron,2
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Amygdala excitatory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,2
+GSE303823,Epithelial cell|Epithelial cell of breast|Mammary basal cell|Erythroblast|Late hemoglobin+ erythroblast,2
+GSE303823,Neuron|Neuron of brain|Oligodendrocyte|Thalamic excitatory neuron,2
+GSE303823,Neuron|Epithelial cell of breast|Mammary basal cell,2
+GSE303823,Epithelial cell|Epithelial cell of testis|Luminal cell|IL1RAPL1+ Leyding cell,2
+GSE303823,Epithelial cell|Epithelial cell of kidney|Supporting-like PAX8+ cell,2
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Merkel cell carcinoma enriched epithelial cell,2
+GSE303823,Neuron|Neuron of retina|B cell|B cell precursor|ProB cell,2
+GSE303823,Epithelial cell|Epithelial cell of skin|Astrocyte|Fibrous astrocyte,2
+GSE303823,Neuron|Neuron of retina|Bipolar cell|CCSER1 mammary basal cell,2
+GSE303823,Fibroblast|SCN7A fibroblast|Eye melanocyte,2
+GSE303823,Epithelial cell|Epithelial cell of ovary|Luminal cell|Fibrous astrocyte,2
+GSE303823,Fibroblast|Pericyte,2
+GSE303823,Neuron|Neuron of retina|Amacrine cell|MT2A+ granulosa cell,2
+GSE303823,Neuron|Neuron of retina|Bipolar cell|B cell precursor|ProB cell,2
+GSE303823,Glial cell|Epithelial cell of eye|Astrocyte,2
+GSE303823,Epithelial cell|Neuron of retina|Mammary basal cell,2
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Cerebellar inhibitory neuron,2
+GSE303823,Fibroblast|GREB1+ fibroblast|Red blood cell|Erythroblast,2
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Cerebellar inhibitory neuron|SCGN inhibitory neuron,2
+GSE303823,Epithelial cell|Epithelial cell of ovary|Astrocyte|Fibrous astrocyte,2
+GSE303823,Epithelial cell|Neuron of brain|Supporting-like PAX8+ cell,2
+GSE303823,Glial cell|Glial cell of brain|Astrocyte|Oligodendrocyte progenitor cell,2
+GSE303823,Fibroblast|Skeletal muscle cell|Skeletal muscle myoblast,2
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Upper rhombic lip-derived neuron,2
+GSE303823,Fibroblast|Epithelial cell of breast,2
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Tissue resident macrophage|Microglia,2
+GSE303823,Neuron|Neuron of retina|Amacrine cell|Splatter neuron,2
+GSE303823,Neuron|Neuron of retina|Astrocyte,2
+GSE303823,Epithelial cell|Neuron of brain|Oligodendrocyte|PVALB inhibitory neuron,2
+GSE303823,Neuron|Neuron of brain|Astrocyte|Protoplasmic astrocyte,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Hippocampal excitatory neurons|VIP inhibitory neuron,1
+GSE303823,Neuron|Neuron of brain|Amacrine cell|CGE-derived inhibitory neuron|VIP inhibitory neuron,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|ILC|SLAMF1+XCL- ILC,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|IL1RAPL1+ Leyding cell,1
+GSE303823,Neuron|Skeletal muscle cell|Skeletal muscle myoblast|Cortical excitatory neuron,1
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|Splatter neuron|PAX2 inhibitory neuron,1
+GSE303823,Neuron|Vascular smooth muscle cell,1
+GSE303823,Neuron|Myeloid cell|Macrophage|Tissue resident macrophage,1
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|Splatter neuron|SST inhibitory neuron,1
+GSE303823,Neuron|Myeloid cell|Macrophage|Cortical excitatory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Amygdala excitatory neuron|Hippocampal CA1-3 neuron,1
+GSE303823,Neuron|Skeletal muscle cell|Merkel cell carcinoma enriched epithelial cell,1
+GSE303823,Neuron|Neuron of brain|Oligodendrocyte|Oligodendrocyte progenitor cell|VIP inhibitory neuron,1
+GSE303823,Neuron|Neuron of brain|Amacrine cell|PVALB inhibitory neuron,1
+GSE303823,Neuron|Neuron of brain|Astrocyte|Medium spiny neurons,1
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|Splatter neuron|D2 medium spiny neuron,1
+GSE303823,Neuron|Skeletal muscle cell|Oligodendrocyte|PVALB inhibitory neuron,1
+GSE303823,Neuron|Neuron of brain|Ciliary body cell,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|PCP4L1+ bipolar cell,1
+GSE303823,Neuron|Neuron of brain|Astrocyte,1
+GSE303823,Neuron|Myeloid cell|Macrophage,1
+GSE303823,Neuron|Skeletal muscle cell|Oligodendrocyte|Oligodendrocyte progenitor cell,1
+GSE303823,Neuron|Neuron of brain|B cell|Plasma cell,1
+GSE303823,Neuron|Neuron of brain|Astrocyte|Cortical excitatory neuron|Deep-layer excitatory neuron|L6 excitatory neuron,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|ILC|ProB cell,1
+GSE303823,Neuron|Skeletal muscle cell|Metallothionein+ smooth muscle cell,1
+GSE303823,Neuron|Neuron of retina|Bipolar cell|B cell precursor,1
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|Splatter neuron|Hippocampal dentate gyrus neuron,1
+GSE303823,Neuron|Neuron of retina|Inhibitory neuron|CGE-derived inhibitory neuron,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Lower rhombic lip-derived neuron|ProB cell,1
+GSE303823,Neuron|Mesothelial cell,1
+GSE303823,Unassigned|Epithelial cell of eye|Eye melanocyte,1
+GSE303823,Unassigned|Glial cell of brain|Astrocyte,1
+GSE303823,Neuron|Glial cell of brain|Oligodendrocyte|Oligodendrocyte progenitor cell|Deep-layer excitatory neuron|L5b excitatory neuron,1
+GSE303823,Unassigned|Glial cell of brain|Oligodendrocyte,1
+GSE303823,Neuron|Glial cell of brain|Oligodendrocyte|Midbrain-derived inhibitory neuron,1
+GSE303823,Neuron|Neuron of brain|Oligodendrocyte|IL1RAPL1+ Leyding cell,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons,1
+GSE303823,Neuron|Neuron of retina|B cell,1
+GSE303823,Unassigned|Neuron of retina,1
+GSE303823,Neuron|Neuron of retina|Astrocyte|Protoplasmic astrocyte,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Medium spiny neurons|Deep-layer excitatory neuron,1
+GSE303823,Neuron|Glial cell of brain|Oligodendrocyte|CGE-derived inhibitory neuron|Microglia,1
+GSE303823,Neuron|Glial cell of brain|Oligodendrocyte|CGE-derived inhibitory neuron,1
+GSE303823,Unassigned|Skeletal muscle cell,1
+GSE303823,Unassigned|Skeletal muscle cell|Eye melanocyte,1
+GSE303823,Neuron|Neuron of retina|Amacrine cell|Thalamic excitatory neuron,1
+GSE303823,Unassigned|Erythrocyte/Megakaryocyte,1
+GSE303823,Perivascular cell|Vascular smooth muscle cell|CREB+MT1A+ vascular smooth muscle cell,1
+GSE303823,Neuron|Vascular smooth muscle cell|Amacrine cell,1
+GSE303823,Perivascular cell|Pericyte|Eye melanocyte,1
+GSE303823,Neuron|Mesodermal cell,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Lower rhombic lip-derived neuron,1
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|T cell,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Fibrous astrocyte,1
+GSE303823,Neuron|Lymphoid cell|Eye melanocyte|Plasma cell,1
+GSE303823,Neuron|Lymphoid cell|B cell|Plasma cell,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|MGE-derived inhibitory neuron,1
+GSE303823,Neuron|Lymphoid cell,1
+GSE303823,Perivascular cell|CFD+MGP+ fibroblast,1
+GSE303823,Perivascular cell|Erythrocyte/Megakaryocyte|Red blood cell,1
+GSE303823,Neuron|Glial cell of brain|Oligodendrocyte|Tissue resident macrophage,1
+GSE303823,Neuron|Neuron of retina|B cell|Plasma cell,1
+GSE303823,Neuron|Neuron of brain|Oligodendrocyte|CGE-derived inhibitory neuron,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|MGE-derived inhibitory neuron|SST inhibitory neuron|L5b excitatory neuron,1
+GSE303823,Neuron|Glial cell of brain|Oligodendrocyte|Pyramidal neuron,1
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Amygdala excitatory neuron|Hippocampal dentate gyrus neuron,1
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron|L6 excitatory neuron,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|Upper-layer excitatory neuron|L5b excitatory neuron,1
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|PLCH1 L4/5 excitatory neuron|Upper-layer excitatory neuron,1
+GSE303823,Neuron|Neuron of retina|Mammary luminal cell|Secretoglobin mammary luminal cell,1
+GSE303823,Neuron|Neuron of brain|HSC,1
+GSE303823,Neuron|Neuron of retina|Excitatory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron,1
+GSE303823,Neuron|Neuron of retina|Excitatory neuron,1
+GSE303823,Neuron|Neuron of retina|Cycling glial cell,1
+GSE303823,Neuron|Neuron of retina|Ciliary body cell|CCSER1 mammary basal cell,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Tissue resident macrophage|Eccentric medium spiny neuron,1
+GSE303823,Neuron|Neuron of retina|Bipolar cell|Secretoglobin mammary luminal cell,1
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Medium spiny neurons|SST inhibitory neuron|L5/6 excitatory neuron,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Splatter neuron|VIP inhibitory neuron,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron|Eccentric medium spiny neuron,1
+GSE303823,Neuron|Neuron of retina|Merkel cell carcinoma enriched epithelial cell|CCSER1 mammary basal cell,1
+GSE303823,Neuron|Neuron of retina|Merkel cell carcinoma enriched epithelial cell|PCP4L1+ bipolar cell,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron|PAX2 inhibitory neuron,1
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Hippocampal excitatory neurons|Hippocampal CA1-3 neuron|L2/3 excitatory neuron,1
+GSE303823,Neuron|Neuron of retina|Excitatory neuron|Erythroblast,1
+GSE303823,Neuron|Neuron of retina|Mammary luminal cell|B cell precursor|ProB cell,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|Upper-layer excitatory neuron|L2/3 excitatory neuron,1
+GSE303823,Neuron|Neuron of brain|Eye melanocyte,1
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Thalamic excitatory neuron|Deep-layer excitatory neuron|L6 excitatory neuron,1
+GSE303823,Neuron|Neuron of retina|Macrophage|Tissue resident macrophage|Microglia,1
+GSE303823,Neuron|Neuron of brain|Macrophage|Cortical excitatory neuron,1
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Splatter neuron|VIP inhibitory neuron,1
+GSE303823,Neuron|Neuron of retina|Horizontal cell|mregDC,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Upper rhombic lip-derived neuron,1
+GSE303823,Neuron|Neuron of brain|Macrophage|Tissue resident macrophage|Microglia,1
+GSE303823,Neuron|Neuron of retina|Eye melanocyte|Plasma cell,1
+GSE303823,Neuron|Neuron of brain|Merkel cell carcinoma enriched epithelial cell,1
+GSE303823,Neuron|Neuron of retina|Eye melanocyte|PCP4L1+ bipolar cell,1
+GSE303823,Neuron|Neuron of retina|Amacrine cell|CCSER1 mammary basal cell,1
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Podocyte,1
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|PVALB inhibitory neuron|VIP inhibitory neuron,1
+GSE303823,Neuron|Neuron of retina|Eye melanocyte|MT2A+ granulosa cell,1
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|PVALB inhibitory neuron|Deep-layer excitatory neuron|L5b excitatory neuron,1
+GSE303823,Neuron|Neuron of retina|Miscellaneous neuron|Cerebellar inhibitory neuron|PAX2 inhibitory neuron,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Midbrain-derived inhibitory neuron|PAX2 inhibitory neuron,1
+GSE303823,Neuron|Neuron of retina|Miscellaneous neuron|PCP4L1+ bipolar cell,1
+GSE303823,Neuron|Neuron of retina|Amacrine cell|Cerebellar inhibitory neuron|PAX2 inhibitory neuron,1
+GSE303823,Neuron|Neuron of retina|Red blood cell|Fetal MHC- Collagen+ arterial EC,1
+GSE303823,Neuron|Neuron of retina|Amacrine cell|Fetal MHC- Collagen+ arterial EC,1
+GSE303823,Neuron|Neuron of retina|Red blood cell|Splatter neuron,1
+GSE303823,Neuron|Neuron of retina|Tuft cell,1
+GSE303823,Neuron|Pericyte,1
+GSE303823,Neuron|Pericyte|Amacrine cell|Midbrain-derived inhibitory neuron,1
+GSE303823,Neuron|Pericyte|Eye melanocyte,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron,1
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Cerebellar inhibitory neuron,1
+GSE303823,Neuron|Neuron of brain|Leydig cell|IL1RAPL1+ Leyding cell,1
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron|L2/3 excitatory neuron,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|TSHZ2 L4/5 excitatory neuron,1
+GSE303823,Neuron|SCN7A fibroblast,1
+GSE303823,Neuron|Skeletal muscle cell|Eye melanocyte,1
+GSE303823,Neuron|Neuron of retina|Amacrine cell|IL1RAPL1+ Leyding cell,1
+GSE303823,Neuron|Neuron of retina|Red blood cell|Erythroblast|Late hemoglobin+ erythroblast,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Cortical excitatory neuron,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|PVALB inhibitory neuron|SV2C inhibitory neuron,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Splatter neuron|D1 medium spiny neuron,1
+GSE303823,Neuron|Neuron of brain|Tuft cell,1
+GSE303823,Neuron|Neuron of retina|Bipolar cell|Cone-ON-bipolar cell,1
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Fibrous astrocyte,1
+GSE303823,Neuron|Neuron of retina|Miscellaneous neuron|Upper rhombic lip-derived neuron,1
+GSE303823,Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|SST inhibitory neuron|L5/6 excitatory neuron,1
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|Hippocampal excitatory neurons,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|CXCL14 inhibitory neuron|SV2C inhibitory neuron,1
+GSE303823,Neuron|Neuron of brain|Red blood cell|PVALB inhibitory neuron,1
+GSE303823,Neuron|Neuron of retina|Oligodendrocyte|CGE-derived inhibitory neuron|VIP inhibitory neuron,1
+GSE303823,Neuron|Neuron of brain|Supporting-like PAX8+ cell|Splatter neuron,1
+GSE303823,Neuron|Neuron of retina|Oligodendrocyte|Cerebellar inhibitory neuron,1
+GSE303823,Neuron|Neuron of retina|Amacrine cell|Erythroblast,1
+GSE303823,Neuron|Neuron of brain|Miscellaneous neuron|Mammillary body neuron|VIP inhibitory neuron,1
+GSE303823,Neuron|Neuron of retina|Oligodendrocyte|Upper rhombic lip-derived neuron,1
+GSE303823,Neuron|Neuron of brain|Inhibitory neuron|Midbrain-derived inhibitory neuron|D2 medium spiny neuron,1
+GSE303823,Adipocyte,1
+GSE303823,Neuron|Glial cell of brain|Macrophage|M1 macrophage,1
+GSE303823,Epithelial cell|Epithelial cell of skin|Mammary luminal cell|Secretoglobin mammary luminal cell,1
+GSE303823,Epithelial cell|Epithelial cell of testis|Leydig cell|Splatter neuron,1
+GSE303823,Epithelial cell|Epithelial cell of testis|Leydig cell|Fibrous astrocyte,1
+GSE303823,Epithelial cell|Epithelial cell of testis|Ciliary body cell|T cell|CD4 T cell|Memory CD4 T cell,1
+GSE303823,Epithelial cell|Epithelial cell of testis|Ciliary body cell|Podocyte,1
+GSE303823,Epithelial cell|Epithelial cell of testis|Astrocyte|IL1RAPL1+ Leyding cell,1
+GSE303823,Epithelial cell|Epithelial cell of testis|Astrocyte,1
+GSE303823,Epithelial cell|Epithelial cell of testis,1
+GSE303823,Epithelial cell|Epithelial cell of skin|Renal epithelial cell - proximal tubules,1
+GSE303823,Epithelial cell|Epithelial cell of skin|Red blood cell|KRT6B mammary basal cell,1
+GSE303823,Epithelial cell|Epithelial cell of skin|Red blood cell|Erythroblast|Late hemoglobin+ erythroblast,1
+GSE303823,Epithelial cell|Epithelial cell of skin|Red blood cell|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|Epithelial cell of skin|Red blood cell,1
+GSE303823,Epithelial cell|Epithelial cell of skin|Merkel cell carcinoma enriched epithelial cell|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|Epithelial cell of skin|Melanocyte,1
+GSE303823,Epithelial cell|Epithelial cell of skin|Keratinocyte|CGE-derived inhibitory neuron|VIP inhibitory neuron,1
+GSE303823,Epithelial cell|Epithelial cell of testis|Supporting-like PAX8+ cell|IL1RAPL1+ Leyding cell,1
+GSE303823,Epithelial cell|Epithelial cell of skin|Eye melanocyte,1
+GSE303823,Epithelial cell|Epithelial cell of skin|Excitatory neuron,1
+GSE303823,Epithelial cell|Epithelial cell of skin|Ciliary body cell,1
+GSE303823,Epithelial cell|Epithelial cell of skin,1
+GSE303823,Epithelial cell|Epithelial cell of ovary|Supporting-like PAX8+ cell|Fibrous astrocyte,1
+GSE303823,Epithelial cell|Epithelial cell of ovary|Skeletal muscle myoblast,1
+GSE303823,Epithelial cell|Epithelial cell of ovary|Renal epithelial cell - proximal tubules|Podocyte,1
+GSE303823,Epithelial cell|Epithelial cell of ovary|Red blood cell,1
+GSE303823,Epithelial cell|Epithelial cell of ovary|Melanocyte,1
+GSE303823,Epithelial cell|Epithelial cell of ovary|Luminal cell|Podocyte,1
+GSE303823,Epithelial cell|Epithelial cell of ovary|Granulosa cell|MT2A+ granulosa cell,1
+GSE303823,Epithelial cell|Epithelial cell of ovary|Eye melanocyte,1
+GSE303823,Epithelial cell|Epithelial cell of ovary|Club cell,1
+GSE303823,Epithelial cell|Epithelial cell of ovary|Ciliary body cell|Podocyte,1
+GSE303823,Epithelial cell|Epithelial cell of testis|Renal intercalated cell|IL1RAPL1+ Leyding cell,1
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Ganglion cell,1
+GSE303823,Epithelial cell|Epithelial cell of ovary|Ciliary body cell,1
+GSE303823,Epithelial cell|Glial cell of brain|Miscellaneous neuron|Splatter neuron,1
+GSE303823,Epithelial cell|Neuron of brain|Excitatory neuron|Cerebellar inhibitory neuron,1
+GSE303823,Epithelial cell|Myeloid cell|Melanocyte,1
+GSE303823,Epithelial cell|Muller glia|Ciliary body cell,1
+GSE303823,Epithelial cell|Mesothelial cell|Leydig cell|IL1RAPL1+ Leyding cell,1
+GSE303823,Epithelial cell|Mesothelial cell|Granulosa cell|MT2A+ granulosa cell,1
+GSE303823,Epithelial cell|Mesodermal cell|Eye melanocyte,1
+GSE303823,Epithelial cell|Mesodermal cell|B cell,1
+GSE303823,Epithelial cell|Lymphoid cell|Red blood cell|Erythroblast|Late hemoglobin+ erythroblast,1
+GSE303823,Epithelial cell|Lymphoid cell|B cell|Plasma cell,1
+GSE303823,Epithelial cell|Hematopoietic precursor cell|Astrocyte|Fibrous astrocyte,1
+GSE303823,Epithelial cell|Glial cell of brain|Renal epithelial cell - proximal tubules|Fibrous astrocyte,1
+GSE303823,Epithelial cell|Glial cell of brain|Renal epithelial cell - proximal tubules,1
+GSE303823,Epithelial cell|Glial cell of brain|Oligodendrocyte|Splatter neuron,1
+GSE303823,Epithelial cell|Glial cell of brain|Oligodendrocyte|ROBO2+ fetal Sertoli cell,1
+GSE303823,Epithelial cell|Glial cell of brain|Granulosa cell|MT2A+ granulosa cell,1
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Granulosa cell|MT2A+ granulosa cell,1
+GSE303823,Epithelial cell|Glial cell of brain|Astrocyte|Fibrous astrocyte|CD4 T cell|Memory CD4 T cell,1
+GSE303823,Epithelial cell|GREB1+ fibroblast|Red blood cell|Erythroblast,1
+GSE303823,Epithelial cell|GREB1+ fibroblast|Red blood cell|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|GREB1+ fibroblast|Red blood cell,1
+GSE303823,Epithelial cell|GREB1+ fibroblast|Merkel cell carcinoma enriched epithelial cell,1
+GSE303823,Epithelial cell|GREB1+ fibroblast|Mammary basal cell|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|GREB1+ fibroblast|Mammary basal cell,1
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Renal epithelial cell - proximal tubules|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Red blood cell|Splatter neuron,1
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Red blood cell|MT2A+ granulosa cell,1
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Oligodendrocyte|Oligodendrocyte progenitor cell,1
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Oligodendrocyte|MT2A+ granulosa cell,1
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Oligodendrocyte,1
+GSE303823,Epithelial cell|Erythrocyte/Megakaryocyte|Mammary basal cell|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|Epithelial cell of ovary|Ciliary body cell|Fibrous astrocyte,1
+GSE303823,Epithelial cell|Epithelial cell of ovary|Astrocyte|Immature medullary thymic epithelial cell,1
+GSE303823,Epithelial cell|Neuron of brain|Inhibitory neuron|PVALB inhibitory neuron,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Amacrine cell,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Mammary luminal progenitor,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Mammary luminal cell|PIP mammary luminal cell|PreB cell,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Mammary luminal cell|PIP mammary luminal cell,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Mammary luminal cell|M1 macrophage,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Mammary basal cell|KRT6B mammary basal cell|PreB cell,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Mammary basal cell|KRT6B mammary basal cell|Late hemoglobin+ erythroblast,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Granulosa cell|MT2A+ granulosa cell,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Eye melanocyte|KRT6B mammary basal cell,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Eye melanocyte|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Bipolar cell|KRT6B mammary basal cell,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Bipolar cell,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Basal cell of bladder|DKK1+MMP1+ basal cell of bladder,1
+GSE303823,Epithelial cell|Epithelial cell of breast|B cell|B cell precursor,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Amacrine cell|ROBO2+ fetal Sertoli cell,1
+GSE303823,Epithelial cell|Endocrine cell|Renal epithelial cell - proximal tubules|Fibrous astrocyte,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Merkel cell carcinoma enriched epithelial cell|KRT6B mammary basal cell,1
+GSE303823,Epithelial cell|Endocrine cell|Renal epithelial cell - proximal tubules,1
+GSE303823,Epithelial cell|Endocrine cell|Ciliary body cell,1
+GSE303823,Epithelial cell|Arterial EC|Eye melanocyte,1
+GSE303823,Endothelial cell|Lymphoid cell,1
+GSE303823,Endothelial cell|Lymphatic EC,1
+GSE303823,Endothelial cell|Glial cell of brain|Eye melanocyte,1
+GSE303823,Endothelial cell|Glial cell of brain|Astrocyte,1
+GSE303823,Endothelial cell|Glial cell of brain,1
+GSE303823,Endothelial cell|Epithelial cell of eye|Eye melanocyte,1
+GSE303823,Endothelial cell|Epithelial cell of eye|Ciliary body cell,1
+GSE303823,Endothelial cell|Endocardial cell,1
+GSE303823,Endothelial cell|Capillary EC|Club cell,1
+GSE303823,Endothelial cell|Arterial EC|Oligodendrocyte,1
+GSE303823,Endothelial cell|Arterial EC|Miscellaneous neuron|Splatter neuron,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Melanocyte,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Oligodendrocyte,1
+GSE303823,Epithelial cell|Epithelial cell of ovary|Amacrine cell|MT2A+ granulosa cell,1
+GSE303823,Epithelial cell|Epithelial cell of eye|Skeletal muscle myoblast|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|Epithelial cell of ovary,1
+GSE303823,Epithelial cell|Epithelial cell of lung|Supporting-like PAX8+ cell,1
+GSE303823,Epithelial cell|Epithelial cell of lung|Renal epithelial cell - proximal tubules|Fibrous astrocyte,1
+GSE303823,Epithelial cell|Epithelial cell of lung|MPP,1
+GSE303823,Epithelial cell|Epithelial cell of lung|Enteroendocrine cell,1
+GSE303823,Epithelial cell|Epithelial cell of lung|CLDN3+ epithelial cell,1
+GSE303823,Epithelial cell|Epithelial cell of lung|Bipolar cell|AT1,1
+GSE303823,Epithelial cell|Epithelial cell of liver|cholangiocyte|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|Epithelial cell of kidney|Supporting-like PAX8+ cell|Fibrous astrocyte,1
+GSE303823,Epithelial cell|Epithelial cell of kidney|Renal intercalated cell|Type B intercalated cell,1
+GSE303823,Epithelial cell|Epithelial cell of kidney|Renal epithelial cell - Loop of Henle,1
+GSE303823,Epithelial cell|Epithelial cell of kidney|Oligodendrocyte|IL1RAPL1+ Leyding cell,1
+GSE303823,Epithelial cell|Epithelial cell of kidney|Horizontal cell|Podocyte,1
+GSE303823,Epithelial cell|Epithelial cell of kidney|AFP+ epithelial cell,1
+GSE303823,Epithelial cell|Epithelial cell of eye|Sertoli cell|ROBO2+ fetal Sertoli cell,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Oligodendrocyte|Oligodendrocyte progenitor cell,1
+GSE303823,Epithelial cell|Epithelial cell of eye|Renal intercalated cell,1
+GSE303823,Epithelial cell|Epithelial cell of eye|Oligodendrocyte|PVALB inhibitory neuron,1
+GSE303823,Epithelial cell|Epithelial cell of eye|Oligodendrocyte|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|Epithelial cell of eye|Merkel cell carcinoma enriched epithelial cell|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|Epithelial cell of eye|Mammary basal cell,1
+GSE303823,Epithelial cell|Epithelial cell of eye|HSC,1
+GSE303823,Epithelial cell|Epithelial cell of eye|Eye melanocyte|Erythroblast|Late hemoglobin+ erythroblast,1
+GSE303823,Epithelial cell|Epithelial cell of eye|Ciliary body cell|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|Epithelial cell of eye|Bipolar cell,1
+GSE303823,Epithelial cell|Epithelial cell of eye|B cell,1
+GSE303823,Epithelial cell|Epithelial cell of eye|Amacrine cell,1
+GSE303823,Epithelial cell|Epithelial cell of breast|cholangiocyte|SPINK1+SGMS2+ cholangiocyte,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Renal intercalated cell|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|Epithelial cell of breast|Red blood cell|B cell precursor|Late hemoglobin+ erythroblast,1
+GSE303823,Epithelial cell|Neuron of brain|Inhibitory neuron|CGE-derived inhibitory neuron|VIP inhibitory neuron,1
+GSE303823,Epithelial cell|Neuron of brain|Miscellaneous neuron|Splatter neuron,1
+GSE303823,Neuron|Glial cell of brain|Inhibitory neuron|Splatter neuron,1
+GSE303823,Immune cell|Myeloid cell|Macrophage|Plasma cell|Microglia,1
+GSE303823,Neuron|Epithelial cell of breast|Mammary basal cell|MT2A+ granulosa cell,1
+GSE303823,Neuron|Epithelial cell of breast|Mammary basal cell|Erythroblast|Late hemoglobin+ erythroblast,1
+GSE303823,Neuron|Epithelial cell of breast|Eye melanocyte,1
+GSE303823,Neuron|Epithelial cell of breast|Excitatory neuron|SCGB3A1 mammary luminal progenitor,1
+GSE303823,Neuron|Epithelial cell of breast|Bipolar cell|CCSER1 mammary basal cell,1
+GSE303823,Neuron|Epithelial cell of breast,1
+GSE303823,Neuron|Endocrine cell|Ciliary body cell,1
+GSE303823,Neuron|Endocrine cell,1
+GSE303823,Neuron|Arterial EC,1
+GSE303823,Muscle cell|Skeletal muscle cell|Red blood cell,1
+GSE303823,Muscle cell|Skeletal muscle cell|Eye melanocyte,1
+GSE303823,Immune cell|Skeletal muscle cell|Skeletal muscle myoblast,1
+GSE303823,Immune cell|Myeloid cell|Monocyte|CD16 monocyte,1
+GSE303823,Immune cell|Myeloid cell|Macrophage|T cell,1
+GSE303823,Immune cell|Myeloid cell|Macrophage|Plasma cell,1
+GSE303823,Neuron|Epithelial cell of breast|Red blood cell|CCSER1 mammary basal cell,1
+GSE303823,Immune cell|Myeloid cell|Macrophage|M1 macrophage|ProB cell,1
+GSE303823,Immune cell|Myeloid cell|Macrophage|M1 macrophage|Microglia,1
+GSE303823,Immune cell|Myeloid cell|Macrophage|ILC|SLAMF1+XCL- ILC,1
+GSE303823,Immune cell|Myeloid cell|Eye melanocyte,1
+GSE303823,Immune cell|Myeloid cell|B cell|T cell,1
+GSE303823,Immune cell|Myeloid cell|B cell|B cell precursor|ProB cell,1
+GSE303823,Immune cell|Myeloid cell|B cell,1
+GSE303823,Immune cell|Myeloid cell|Astrocyte|Tissue resident macrophage|Microglia,1
+GSE303823,Immune cell|Myeloid cell|Astrocyte,1
+GSE303823,Immune cell|Mesodermal cell|B cell|B cell precursor|ProB cell,1
+GSE303823,Immune cell|Lymphoid cell|T/NK cell|T cell|CD4 T cell,1
+GSE303823,Immune cell|Lymphoid cell|Macrophage,1
+GSE303823,Immune cell|Lymphoid cell|Eye melanocyte,1
+GSE303823,Immune cell|Lymphoid cell|B cell|cDC|Microglia,1
+GSE303823,Neuron|Epithelial cell of breast|Red blood cell,1
+GSE303823,Neuron|Epithelial cell of breast|Red blood cell|Erythroblast,1
+GSE303823,Immune cell|Lymphoid cell|B cell|B cell precursor|Late hemoglobin+ erythroblast,1
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|T/NK cell,1
+GSE303823,Neuron|Glial cell of brain|Inhibitory neuron|Oligodendrocyte progenitor cell,1
+GSE303823,Neuron|Glial cell of brain|Inhibitory neuron|Midbrain-derived inhibitory neuron,1
+GSE303823,Neuron|Glial cell of brain|Inhibitory neuron|Fibrous astrocyte,1
+GSE303823,Neuron|Glial cell of brain|Ganglion cell,1
+GSE303823,Neuron|Glial cell of brain|Excitatory neuron|Protoplasmic astrocyte,1
+GSE303823,Neuron|Glial cell of brain|Excitatory neuron|Hippocampal excitatory neurons,1
+GSE303823,Neuron|Glial cell of brain|Cytotrophoblast,1
+GSE303823,Neuron|Glial cell of brain|Ciliary body cell|Splatter neuron,1
+GSE303823,Neuron|Glial cell of brain|Ciliary body cell|Fibrous astrocyte,1
+GSE303823,Neuron|Glial cell of brain|Astrocyte|Midbrain-derived inhibitory neuron,1
+GSE303823,Neuron|Glial cell of brain|Astrocyte|Hippocampal excitatory neurons,1
+GSE303823,Neuron|Glial cell of brain|Amacrine cell|Oligodendrocyte progenitor cell,1
+GSE303823,Neuron|Glial cell of brain|Amacrine cell|Midbrain-derived inhibitory neuron,1
+GSE303823,Neuron|GREB1+ fibroblast|Red blood cell|Erythroblast,1
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|Red blood cell|PVALB inhibitory neuron,1
+GSE303823,Neuron|Epithelial cell of eye|Eye melanocyte|Plasma cell,1
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|Red blood cell|Oligodendrocyte progenitor cell,1
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|Red blood cell|B cell precursor|Late hemoglobin+ erythroblast,1
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|Oligodendrocyte|Splatter neuron,1
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|Oligodendrocyte|Oligodendrocyte progenitor cell,1
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|Miscellaneous neuron|Splatter neuron,1
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|Mammary basal cell|CCSER1 mammary basal cell,1
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|Granulosa cell,1
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|B cell|B cell precursor|ProB cell,1
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|B cell|B cell precursor,1
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|B cell,1
+GSE303823,Neuron|Erythrocyte/Megakaryocyte|Amacrine cell,1
+GSE303823,Neuron|Epithelial cell of skin,1
+GSE303823,Neuron|Epithelial cell of kidney|Renal epithelial cell - distal tubules|Podocyte,1
+GSE303823,Neuron|Epithelial cell of eye|Mammary basal cell|CCSER1 mammary basal cell,1
+GSE303823,Immune cell|Lymphoid cell|B cell|Erythroblast|Late hemoglobin+ erythroblast,1
+GSE303823,Immune cell|Lymphoid cell,1
+GSE303823,Epithelial cell|Neuron of retina|B cell,1
+GSE303823,Epithelial cell|Neuron of retina|Red blood cell|Erythroblast,1
+GSE303823,Fibroblast|Epithelial cell of eye|Skeletal muscle myoblast,1
+GSE303823,Fibroblast|Epithelial cell of breast|Red blood cell,1
+GSE303823,Fibroblast|Epithelial cell of breast|Mammary basal cell|Erythroblast,1
+GSE303823,Fibroblast|Epithelial cell of breast|Eye melanocyte,1
+GSE303823,Fibroblast|CFD+MGP+ fibroblast|Skeletal muscle myoblast,1
+GSE303823,Fibroblast|CFD+MGP+ fibroblast|Red blood cell,1
+GSE303823,Fibroblast|ANGPTL7+NRP2+ fibroblast|Red blood cell|Erythroblast,1
+GSE303823,Epithelial cell|Trophoblast|Cytotrophoblast|Villous cytotrophoblast,1
+GSE303823,Epithelial cell|Trophoblast|Cytotrophoblast|SLC13A4+ Syncytiotrophoblast,1
+GSE303823,Epithelial cell|Spermatocyte|Spermatogonial stem cell,1
+GSE303823,Epithelial cell|Skeletal muscle cell|Skeletal muscle myoblast|Erythroblast,1
+GSE303823,Epithelial cell|Skeletal muscle cell|Red blood cell|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|Skeletal muscle cell|Oligodendrocyte|Oligodendrocyte progenitor cell,1
+GSE303823,Epithelial cell|Pericyte|Mammary basal cell|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|Neuron of retina|Oligodendrocyte,1
+GSE303823,Fibroblast|Erythrocyte/Megakaryocyte|Red blood cell|Erythroblast,1
+GSE303823,Epithelial cell|Neuron of retina|Miscellaneous neuron|Splatter neuron,1
+GSE303823,Epithelial cell|Neuron of retina|Merkel cell carcinoma enriched epithelial cell|PCP4L1+ bipolar cell,1
+GSE303823,Epithelial cell|Neuron of retina|Merkel cell carcinoma enriched epithelial cell|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|Neuron of retina|Melanocyte,1
+GSE303823,Epithelial cell|Neuron of retina|Mammary basal cell|KRT6B mammary basal cell,1
+GSE303823,Epithelial cell|Neuron of retina|Horizontal cell|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|Neuron of retina|Ganglion cell,1
+GSE303823,Epithelial cell|Neuron of retina|Eye melanocyte|B cell precursor|PreB cell,1
+GSE303823,Epithelial cell|Neuron of retina|Excitatory neuron|CGE-derived inhibitory neuron,1
+GSE303823,Epithelial cell|Neuron of retina|Ciliary body cell|CCSER1 mammary basal cell,1
+GSE303823,Epithelial cell|Neuron of retina|Bipolar cell|PIP mammary luminal cell,1
+GSE303823,Epithelial cell|Neuron of retina|Bipolar cell|PCP4L1+ bipolar cell,1
+GSE303823,Epithelial cell|Neuron of retina|Bipolar cell|Oligodendrocyte progenitor cell,1
+GSE303823,Epithelial cell|Neuron of retina|Bipolar cell|CCSER1 mammary basal cell,1
+GSE303823,Fibroblast|Epithelial cell of skin|Merkel cell carcinoma enriched epithelial cell,1
+GSE303823,Fibroblast|Erythrocyte/Megakaryocyte|T/NK cell|T cell|abT (entry) cell,1
+GSE303823,Immune cell|Glial cell of brain|Eye melanocyte|Tissue resident macrophage|Microglia,1
+GSE303823,Glial cell|Glial cell of brain|Oligodendrocyte|PVALB inhibitory neuron,1
+GSE303823,Immune cell|Erythrocyte/Megakaryocyte|Red blood cell|Mast cell,1
+GSE303823,Immune cell|Erythrocyte/Megakaryocyte|Red blood cell|Erythroblast|Early SOX4+ erythroblast,1
+GSE303823,Immune cell|Erythrocyte/Megakaryocyte|Red blood cell|B cell precursor|ProB cell,1
+GSE303823,Immune cell|Erythrocyte/Megakaryocyte|HSC,1
+GSE303823,Immune cell|Erythrocyte/Megakaryocyte|Eye melanocyte,1
+GSE303823,Immune cell|Epithelial cell of skin|Merkel cell carcinoma enriched epithelial cell|T cell|Agonist T cell,1
+GSE303823,Immune cell|Epithelial cell of eye|Macrophage|Tissue resident macrophage|Microglia,1
+GSE303823,Immune cell|Capillary EC|Red blood cell,1
+GSE303823,Glial cell|Skeletal muscle cell|Skeletal muscle myoblast,1
+GSE303823,Glial cell|Skeletal muscle cell,1
+GSE303823,Glial cell|Neuron of retina|Ciliary body cell,1
+GSE303823,Glial cell|Neuron of brain|Miscellaneous neuron,1
+GSE303823,Glial cell|Muller glia|Astrocyte|Fibrous astrocyte,1
+GSE303823,Glial cell|Muller glia,1
+GSE303823,Glial cell|Glial cell of brain|Miscellaneous neuron,1
+GSE303823,Fibroblast|Glial cell of brain|Astrocyte,1
+GSE303823,Glial cell|Glial cell of brain|Mammary basal cell|CCSER1 mammary basal cell,1
+GSE303823,Glial cell|Glial cell of brain|Excitatory neuron,1
+GSE303823,Glial cell|Glial cell of brain|Astrocyte|Fibrous astrocyte|CD4 T cell|Memory CD4 T cell,1
+GSE303823,Glial cell|Erythrocyte/Megakaryocyte,1
+GSE303823,Glial cell|Epithelial cell of skin|Merkel cell carcinoma enriched epithelial cell|CCSER1 mammary basal cell,1
+GSE303823,Glial cell|Epithelial cell of skin|Mammary basal cell|CCSER1 mammary basal cell,1
+GSE303823,Glial cell|Epithelial cell of breast|Mammary basal cell|CCSER1 mammary basal cell,1
+GSE303823,Glial cell|Epithelial cell of breast|Mammary basal cell,1
+GSE303823,Glial cell|Epithelial cell of breast|Eye melanocyte,1
+GSE303823,Glial cell|Endocrine cell,1
+GSE303823,Fibroblast|Vascular smooth muscle cell,1
+GSE303823,Fibroblast|Pericyte|Red blood cell,1
+GSE303823,Fibroblast|Lymphoid cell|B cell|Plasma cell,1
+GSE303823,Fibroblast|IGFBP6+APOD+ fibroblast,1
+GSE303823,Unassigned|Skeletal muscle cell|Red blood cell|Erythroblast,1

@@ -1,0 +1,31 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn083
+2026-11-13T09:14:24Z
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+Using Python 3.12.3 environment at: env/venv
+Resolved 143 packages in 3.01s
+Downloading pyarrow (38.0MiB)
+ Downloaded pyarrow
+Prepared 1 package in 509ms
+Uninstalled 1 package in 2.04s
+Installed 1 package in 1.52s
+ - pyarrow==26.0.1
+ + pyarrow==17.0.0
+Using Python 3.12.3 environment at: env/venv
+--- diff of the frozen environment, before -> after (expected: pyarrow only)
+97c97
+< pyarrow==26.0.1
+---
+> pyarrow==17.0.0
+--- end diff
+2026-11-13 09:14:38.952376: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:485] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-11-13 09:14:39.064491: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:8454] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-11-13 09:14:39.169941: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1452] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-11-13 09:14:44.807403: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+numpy 1.26.4 | pandas 2.2.3 | pyarrow 17.0.0 | tensorflow 2.17.0 | keras 3.9.0 | scikit-learn 1.6.0 | scipy 1.15.2 | anndata 0.11.3 | h5py 3.13.0 | panhumanpy 1.0.0
+parquet round trip OK
+2026-11-13T09:14:58Z
+STEP_DONE

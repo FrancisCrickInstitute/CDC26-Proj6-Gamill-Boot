@@ -54,3 +54,7 @@ OKay looks, good go
 ## 2026-11-13T09:39Z (message 1154)
 
 go
+
+## 2026-11-13T11:17Z (message 1796)
+
+Once youre done dispatch a swarm with 20 subagents to plan and implement and then run the pool of the tier 1 and tier 2 studies on NEMO asap

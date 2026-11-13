@@ -1,0 +1,687 @@
+level,label,CL_label,CL_ID,n_GSE263468,n_GSE284141,n_GSE243292,n_GSE303823,n_total,kind,placeholder_meaning,crosswalk_match_type
+azimuth_broad,Neuron,neuron,CL:0000540,323164,70529,47903,36804,478400,label,,skos:exactMatch
+azimuth_broad,Glial cell,glial cell,CL:0000125,24185,44527,48800,34616,152128,label,,skos:exactMatch
+azimuth_broad,False,unmapped,unmapped,68288,48281,22196,11346,150111,placeholder,refinement found no curated path for this cell (package returns the string 'False'),
+azimuth_broad,Immune cell,leukocyte,CL:0000738,4125,7793,2712,2656,17286,label,,skos:exactMatch
+azimuth_broad,Epithelial cell,epithelial cell,CL:0000066,4644,913,388,1225,7170,label,,skos:exactMatch
+azimuth_broad,Endothelial cell,endothelial cell,CL:0000115,57,2388,326,435,3206,label,,skos:exactMatch
+azimuth_broad,Perivascular cell,perivascular cell,CL:4033054,38,1775,177,236,2226,label,,skos:exactMatch
+azimuth_broad,Unassigned,unmapped,unmapped,10,2015,20,9,2054,placeholder,model's own class for low-quality / ambient profiles,
+azimuth_broad,Fibroblast,fibroblast,CL:0000057,16,171,82,129,398,label,,skos:exactMatch
+azimuth_broad,Muscle cell,muscle cell,CL:0000187,1,2,0,13,16,label,,skos:exactMatch
+azimuth_broad,Adipocyte,adipocyte,CL:0000136,0,12,2,1,15,label,,skos:exactMatch
+azimuth_medium,Excitatory neuron,neuron:excitatory,CL:0000540,242975,46343,35834,17477,342629,label,,skos:narrowMatch
+azimuth_medium,False,unmapped,unmapped,79487,61610,37825,19832,198754,placeholder,refinement found no curated path for this cell (package returns the string 'False'),
+azimuth_medium,Inhibitory neuron,neuron:inhibitory,CL:0000540,71660,19850,10934,17909,120353,label,,skos:narrowMatch
+azimuth_medium,None,unmapped,unmapped,12994,31219,33172,26133,103518,placeholder,package returned no label (None),
+azimuth_medium,Macrophage,macrophage,CL:0000235,3951,6307,2640,2555,15453,label,,skos:exactMatch
+azimuth_medium,Miscellaneous neuron,neuron:miscellaneous,CL:0000540,7978,3166,941,1353,13438,label,,skos:narrowMatch
+azimuth_medium,Epithelial cell of eye,epithelial cell:liver,CL:0000066,4619,857,380,923,6779,label,,skos:narrowMatch
+azimuth_medium,Endothelial cell,endothelial cell,CL:0000115,57,2388,326,435,3206,label,,skos:exactMatch
+azimuth_medium,Unassigned,unmapped,unmapped,10,2015,20,9,2054,placeholder,model's own class for low-quality / ambient profiles,
+azimuth_medium,Pericyte,pericyte,CL:0000669,34,1485,152,169,1840,label,,skos:exactMatch
+azimuth_medium,Amacrine cell,amacrine cell,CL:0000561,438,652,110,49,1249,label,,skos:exactMatch
+azimuth_medium,B cell,B cell,CL:0000236,38,958,6,6,1008,label,,skos:exactMatch
+azimuth_medium,Ganglion cell,retinal ganglion cell,CL:0000740,51,408,52,6,517,label,,skos:exactMatch
+azimuth_medium,Fibroblast,fibroblast,CL:0000057,16,171,82,129,398,label,,skos:exactMatch
+azimuth_medium,Vascular smooth muscle cell,vascular associated smooth muscle cell,CL:0000359,4,290,25,67,386,label,,skos:exactMatch
+azimuth_medium,Dendritic cell,dendritic cell,CL:0000451,113,65,53,61,292,label,,skos:exactMatch
+azimuth_medium,T cell,T cell,CL:0000084,8,205,1,24,238,label,,skos:exactMatch
+azimuth_medium,Red blood cell,erythrocyte,CL:0000232,5,200,10,1,216,label,,skos:exactMatch
+azimuth_medium,Horizontal cell,retina horizontal cell,CL:0000745,59,72,27,8,166,label,,skos:exactMatch
+azimuth_medium,Renal epithelial cell - proximal tubules,epithelial cell of proximal tubule,CL:0002306,1,2,0,138,141,label,,skos:exactMatch
+azimuth_medium,Epithelial cell of breast,mammary gland epithelial cell,CL:0002327,0,0,0,79,79,label,,skos:exactMatch
+azimuth_medium,Epithelial cell of testis,epithelial cell:testis,CL:0000066,1,3,1,41,46,label,,skos:narrowMatch
+azimuth_medium,Mesothelial cell,mesothelial cell,CL:0000077,8,9,2,14,33,label,,skos:exactMatch
+azimuth_medium,NK cell,natural killer cell,CL:0000623,0,24,0,6,30,label,,skos:exactMatch
+azimuth_medium,Cone-OFF-bipolar cell,OFF-bipolar cell:cone,CL:0000750,2,24,1,0,27,label,,skos:narrowMatch
+azimuth_medium,Monocyte,monocyte,CL:0000576,6,11,2,1,20,label,,skos:exactMatch
+azimuth_medium,Glial cell,glial cell,CL:0000125,0,10,1,7,18,label,,skos:exactMatch
+azimuth_medium,Epithelial cell of skin,epithelial cell:skin,CL:0000066,1,0,0,15,16,label,,skos:narrowMatch
+azimuth_medium,Renal epithelial cell - distal tubules,epithelial cell of distal tubule,CL:0002305,8,7,1,0,16,label,,skos:exactMatch
+azimuth_medium,Skeletal muscle cell,cell of skeletal muscle,CL:0000188,1,2,0,13,16,label,,skos:exactMatch
+azimuth_medium,Adipocyte,adipocyte,CL:0000136,0,12,2,1,15,label,,skos:exactMatch
+azimuth_medium,PCP4L1+ bipolar cell,retinal bipolar neuron:PCP4L1+,CL:0000748,1,7,3,2,13,label,,skos:narrowMatch
+azimuth_medium,Epithelial cell of bladder,epithelial cell:bladder,CL:0000066,0,11,0,0,11,label,,skos:narrowMatch
+azimuth_medium,Cycling T/NK cell,lymphocyte:cycling T/NK,CL:0000542,2,4,0,0,6,label,,skos:narrowMatch
+azimuth_medium,Granulocyte,granulocyte,CL:0000094,0,6,0,0,6,label,,skos:exactMatch
+azimuth_medium,Cone cell,retinal cone cell,CL:0000573,0,5,0,0,5,label,,skos:exactMatch
+azimuth_medium,Epithelial cell of lung,epithelial cell of lung,CL:0000082,0,4,1,0,5,label,,skos:exactMatch
+azimuth_medium,Cone-ON-bipolar cell,ON-bipolar cell:cone,CL:0000749,0,2,1,0,3,label,,skos:narrowMatch
+azimuth_medium,Epithelial cell of gingiva,gingival epithelial cell,CL:0002621,0,0,0,3,3,label,,skos:exactMatch
+azimuth_medium,Late hemoglobin+ erythroblast,erythroblast:late hemoglobin+,CL:0000765,0,2,0,1,3,label,,skos:narrowMatch
+azimuth_medium,Epithelial cell of ovary,epithelial cell:ovary,CL:0000066,0,0,0,2,2,label,,skos:narrowMatch
+azimuth_medium,Early SOX4+ erythroblast,erythroblast:early SOX4+,CL:0000765,0,0,0,1,1,label,,skos:narrowMatch
+azimuth_medium,Endocrine cell,endocrine cell,CL:0000163,0,0,1,0,1,label,,skos:exactMatch
+azimuth_fine,False,unmapped,unmapped,68288,48281,22196,11346,150111,placeholder,refinement found no curated path for this cell (package returns the string 'False'),
+azimuth_fine,L2/3 excitatory neuron,neuron:L2/3 excitatory,CL:0000540,86138,14290,12251,7444,120123,label,,skos:narrowMatch
+azimuth_fine,Oligodendrocyte,oligodendrocyte:brain,CL:0000128,13712,32620,34946,27493,108771,label,,skos:narrowMatch
+azimuth_fine,PLCH1 L4/5 excitatory neuron,neuron:PLCH1 L4/5 excitatory,CL:0000540,50427,8769,5851,4289,69336,label,,skos:narrowMatch
+azimuth_fine,TSHZ2 L4/5 excitatory neuron,neuron:TSHZ2 L4/5 excitatory,CL:0000540,31405,6824,6656,1817,46702,label,,skos:narrowMatch
+azimuth_fine,Astrocyte,astrocyte:brain,CL:0000127,10473,11904,13853,7120,43350,label,,skos:narrowMatch
+azimuth_fine,L4 excitatory neuron,neuron:L4 excitatory,CL:0000540,29160,5170,3555,1907,39792,label,,skos:narrowMatch
+azimuth_fine,PVALB inhibitory neuron,neuron:PVALB inhibitory,CL:0000540,26016,5741,3693,1692,37142,label,,skos:narrowMatch
+azimuth_fine,L5/6 excitatory neuron,neuron:l5/6 excitatory,CL:0000540,20800,3067,3373,964,28204,label,,skos:narrowMatch
+azimuth_fine,VIP inhibitory neuron,VIP GABAergic cortical interneuron,CL:4023016,13171,4941,2682,1995,22789,label,,skos:exactMatch
+azimuth_fine,SST inhibitory neuron,sst GABAergic cortical interneuron,CL:4023017,12419,3867,1540,1169,18995,label,,skos:exactMatch
+azimuth_fine,SV2C inhibitory neuron,caudal ganglionic eminence derived cortical interneuron:SV2C,CL:4023064,10954,2371,1652,976,15953,label,,skos:narrowMatch
+azimuth_fine,Microglia,microglial cell,CL:0000129,3479,6005,2551,2371,14406,label,,skos:exactMatch
+azimuth_fine,CXCL14 inhibitory neuron,neuron:CXCL14 inhibitory,CL:0000540,8653,2623,1287,1105,13668,label,,skos:narrowMatch
+azimuth_fine,L6 excitatory neuron,neuron:L6 excitatory,CL:0000540,8041,2057,1595,587,12280,label,,skos:narrowMatch
+azimuth_fine,Splatter neuron,neuron:splatter,CL:0000540,6120,2936,797,1344,11197,label,,skos:narrowMatch
+azimuth_fine,L5b excitatory neuron,neuron:L5b excitatory,CL:0000540,5883,1105,1028,268,8284,label,,skos:narrowMatch
+azimuth_fine,L5 excitatory neuron,neuron:L5 excitatory,CL:0000540,5188,610,1194,87,7079,label,,skos:narrowMatch
+azimuth_fine,D2 medium spiny neuron,indirect pathway medium spiny neuron,CL:4023029,45,33,3,5661,5742,label,,skos:exactMatch
+azimuth_fine,Pyramidal neuron,pyramidal neuron,CL:0000598,1276,3587,168,3,5034,label,,skos:exactMatch
+azimuth_fine,D1 medium spiny neuron,direct pathway medium spiny neuron,CL:4023026,43,14,1,4245,4303,label,,skos:exactMatch
+azimuth_fine,Ciliary body cell,epithelial cell:ciliary body,CL:0000066,2504,522,138,495,3659,label,,skos:narrowMatch
+azimuth_fine,Eye melanocyte,melanocyte:eye,CL:0000148,2115,334,242,428,3119,label,,skos:narrowMatch
+azimuth_fine,Amygdala excitatory neuron,amygdala excitatory neuron,CL:4023039,1837,286,21,19,2163,label,,skos:exactMatch
+azimuth_fine,Arterial EC,endothelial cell of artery,CL:1000413,29,1548,164,317,2058,label,,skos:exactMatch
+azimuth_fine,Unassigned,unmapped,unmapped,10,2015,20,9,2054,placeholder,model's own class for low-quality / ambient profiles,
+azimuth_fine,Pericyte,pericyte,CL:0000669,34,1485,152,169,1840,label,,skos:exactMatch
+azimuth_fine,Amacrine cell,amacrine cell,CL:0000561,650,840,122,50,1662,label,,skos:exactMatch
+azimuth_fine,Upper rhombic lip-derived neuron,neuron:upper rhombic lip-derived,CL:0000540,1390,114,120,6,1630,label,,skos:narrowMatch
+azimuth_fine,Thalamic excitatory neuron,thalamic excitatory neuron,CL:4023068,1112,128,67,80,1387,label,,skos:exactMatch
+azimuth_fine,Eccentric medium spiny neuron,eccentric medium spiny neuron,CL:4030057,82,29,7,1051,1169,label,,skos:exactMatch
+azimuth_fine,Plasma cell,plasma cell,CL:0000786,38,949,6,6,999,label,,skos:exactMatch
+azimuth_fine,Hippocampal CA1-3 neuron,neuron:hippocampal CA1-3 excitatory,CL:0000540,803,134,28,5,970,label,,skos:narrowMatch
+azimuth_fine,LYVE1 macrophage,macrophage:LYVE1,CL:0000235,361,234,58,97,750,label,,skos:narrowMatch
+azimuth_fine,Ganglion cell,retinal ganglion cell,CL:0000740,72,493,55,6,626,label,,skos:exactMatch
+azimuth_fine,Hippocampal CA4 neuron,neuron:hippocampal CA4 excitatory,CL:0000540,440,49,13,0,502,label,,skos:narrowMatch
+azimuth_fine,Lower rhombic lip-derived neuron,neuron:lower rhombic lip-derived,CL:0000540,407,49,16,2,474,label,,skos:narrowMatch
+azimuth_fine,Hippocampal dentate gyrus neuron,neuron:hippocampal dentate gyrus excitatory,CL:0000540,316,53,24,6,399,label,,skos:narrowMatch
+azimuth_fine,Vascular smooth muscle cell,vascular associated smooth muscle cell,CL:0000359,4,290,25,67,386,label,,skos:exactMatch
+azimuth_fine,Capillary EC,capillary endothelial cell,CL:0002144,14,278,52,36,380,label,,skos:exactMatch
+azimuth_fine,CFD+MGP+ fibroblast,fibroblast:CFD+MGP+,CL:0000057,11,149,48,97,305,label,,skos:narrowMatch
+azimuth_fine,cDC2,CD1c-positive myeloid dendritic cell,CL:0002399,108,62,48,61,279,label,,skos:exactMatch
+azimuth_fine,Midbrain-derived inhibitory neuron,midbrain-derived inhibitory neuron,CL:4023079,124,99,42,9,274,label,,skos:exactMatch
+azimuth_fine,Venous EC,vein endothelial cell,CL:0002543,0,179,51,20,250,label,,skos:exactMatch
+azimuth_fine,Endothelial‑mesenchymal transition EC,endothelial cell:endothelial-mesenchymal transition,CL:0000115,10,192,16,18,236,label,,skos:narrowMatch
+azimuth_fine,Lymphatic EC,endothelial cell of lymphatic vessel,CL:0002138,3,127,31,34,195,label,,skos:exactMatch
+azimuth_fine,M1 macrophage,inflammatory macrophage,CL:0000863,75,45,22,53,195,label,,skos:exactMatch
+azimuth_fine,Horizontal cell,retina horizontal cell,CL:0000745,59,74,26,8,167,label,,skos:exactMatch
+azimuth_fine,Mammillary body neuron,mammillary body neuron,CL:4023074,24,99,21,3,147,label,,skos:exactMatch
+azimuth_fine,Renal epithelial cell - proximal tubules,epithelial cell of proximal tubule,CL:0002306,1,2,0,138,141,label,,skos:exactMatch
+azimuth_fine,PAX2 inhibitory neuron,neuron:PAX2 cerebellar inhibitory,CL:0000540,93,23,9,4,129,label,,skos:narrowMatch
+azimuth_fine,Late hemoglobin+ erythroblast,erythroblast:late hemoglobin+,CL:0000765,4,116,6,1,127,label,,skos:narrowMatch
+azimuth_fine,Fetal HBG+ erythrocyte,erythrocyte:fetal,CL:0000232,1,81,4,0,86,label,,skos:narrowMatch
+azimuth_fine,SCN7A fibroblast,fibroblast:SCN7A,CL:0000057,5,21,24,32,82,label,,skos:narrowMatch
+azimuth_fine,Mammary basal cell,basal-myoepithelial cell of mammary gland,CL:0002324,0,0,0,79,79,label,,skos:exactMatch
+azimuth_fine,Tip EC,endothelial tip cell,CL:0000704,1,40,11,9,61,label,,skos:exactMatch
+azimuth_fine,Memory T cell,memory T cell,CL:0000813,0,50,0,8,58,label,,skos:exactMatch
+azimuth_fine,Hofbauer cell,Hofbauer cell,CL:3000001,28,18,3,5,54,label,,skos:exactMatch
+azimuth_fine,Naive CD4 T cell,"naive thymus-derived CD4-positive, alpha-beta T cell",CL:0000895,1,43,0,2,46,label,,skos:exactMatch
+azimuth_fine,Luminal cell,epithelial cell:testis luminal,CL:0000066,0,0,0,39,39,label,,skos:narrowMatch
+azimuth_fine,Cone-OFF-bipolar cell,OFF-bipolar cell:cone,CL:0000750,3,29,2,0,34,label,,skos:narrowMatch
+azimuth_fine,DIAPH3+ macrophage,macrophage:DIAPH3+,CL:0000235,2,5,5,21,33,label,,skos:narrowMatch
+azimuth_fine,CD16 NK cell,"CD16-positive, CD56-dim natural killer cell, human",CL:0000939,0,20,0,6,26,label,,skos:exactMatch
+azimuth_fine,Endocardial cell,endocardial cell,CL:0002350,0,24,1,1,26,label,,skos:exactMatch
+azimuth_fine,GATA4+ mesothelial cell,mesothelial cell:GATA4+,CL:0000077,6,7,2,10,25,label,,skos:narrowMatch
+azimuth_fine,Memory CD4 T cell,"CD4-positive, alpha-beta memory T cell",CL:0000897,1,19,0,5,25,label,,skos:exactMatch
+azimuth_fine,GZMB CD8 T cell,"CD8-positive, alpha-beta memory T cell:GZMB",CL:0000909,4,18,0,2,24,label,,skos:narrowMatch
+azimuth_fine,Podocyte,podocyte,CL:0000653,3,12,0,9,24,label,,skos:exactMatch
+azimuth_fine,GZMK CD8 T cell,granzyme K-associated CD8 T cell,CL:4052021,1,14,0,5,20,label,,skos:exactMatch
+azimuth_fine,abT (entry) cell,alpha-beta T cell,CL:0000789,0,17,1,0,18,label,,skos:exactMatch
+azimuth_fine,Treg cell,"CD4-positive, CD25-positive, alpha-beta regulatory T cell",CL:0000792,1,15,0,1,17,label,,skos:exactMatch
+azimuth_fine,Merkel cell carcinoma enriched epithelial cell,Merkel cell,CL:0000242,1,0,0,15,16,label,,skos:narrowMatch
+azimuth_fine,PCP4L1+ bipolar cell,retinal bipolar neuron:PCP4L1+,CL:0000748,2,9,3,2,16,label,,skos:narrowMatch
+azimuth_fine,Renal epithelial cell - distal tubules,epithelial cell of distal tubule,CL:0002305,8,7,1,0,16,label,,skos:exactMatch
+azimuth_fine,SCGN inhibitory neuron,neuron:SCGN cerebellar inhibitory,CL:0000540,11,5,0,0,16,label,,skos:narrowMatch
+azimuth_fine,Skeletal muscle cell,cell of skeletal muscle,CL:0000188,1,2,0,13,16,label,,skos:exactMatch
+azimuth_fine,Adipocyte,adipocyte,CL:0000136,0,12,2,1,15,label,,skos:exactMatch
+azimuth_fine,ProB cell,pro-B cell,CL:0000826,2,13,0,0,15,label,,skos:exactMatch
+azimuth_fine,Type B intercalated cell,renal beta-intercalated cell,CL:0002201,3,8,2,1,14,label,,skos:exactMatch
+azimuth_fine,cDC1,CD141-positive myeloid dendritic cell,CL:0002394,5,3,5,0,13,label,,skos:exactMatch
+azimuth_fine,Basal cell of bladder,basal cell:bladder,CL:0000646,0,11,0,0,11,label,,skos:narrowMatch
+azimuth_fine,KLRB1 cytotoxic CD4 T,"CD4-positive, alpha-beta cytotoxic T cell:KLRB1",CL:0000934,0,11,0,0,11,label,,skos:narrowMatch
+azimuth_fine,CD16 monocyte,monocyte:CD16,CL:0000576,5,3,1,1,10,label,,skos:narrowMatch
+azimuth_fine,Naive T cell,naive T cell,CL:0000898,0,9,0,1,10,label,,skos:exactMatch
+azimuth_fine,Cone cell,retinal cone cell,CL:0000573,0,9,0,0,9,label,,skos:exactMatch
+azimuth_fine,Cycling macrophage,cycling macrophage,CL:4033076,0,0,1,8,9,label,,skos:exactMatch
+azimuth_fine,CRABP1+ mesothelial cell,mesothelial cell:CRABP1+,CL:0000077,2,2,0,4,8,label,,skos:narrowMatch
+azimuth_fine,CD14 monocyte,CD14-positive monocyte,CL:0001054,1,5,1,0,7,label,,skos:exactMatch
+azimuth_fine,Early SOX4+ erythroblast,erythroblast:early SOX4+,CL:0000765,0,5,0,2,7,label,,skos:narrowMatch
+azimuth_fine,KLRB1 CD8 T cell,"CD8-positive, alpha-beta memory T cell:KLRB1",CL:0000909,0,7,0,0,7,label,,skos:narrowMatch
+azimuth_fine,Alveolar macrophage,alveolar macrophage,CL:0000583,6,0,0,0,6,label,,skos:exactMatch
+azimuth_fine,Cycling T/NK cell,lymphocyte:cycling T/NK,CL:0000542,2,4,0,0,6,label,,skos:narrowMatch
+azimuth_fine,Leydig cell,Leydig cell,CL:0000178,1,3,1,1,6,label,,skos:exactMatch
+azimuth_fine,Muller glia,Mueller cell,CL:0000636,0,2,1,2,5,label,,skos:exactMatch
+azimuth_fine,PCOLCE2 fibroblast,fibroblast:PCOLCE2,CL:0000057,0,0,5,0,5,label,,skos:narrowMatch
+azimuth_fine,Aerocyte,alveolar capillary type 2 endothelial cell,CL:4028003,0,3,1,0,4,label,,skos:exactMatch
+azimuth_fine,CD56 NK cell,"CD16-negative, CD56-bright natural killer cell, human",CL:0000938,0,4,0,0,4,label,,skos:exactMatch
+azimuth_fine,Memory B cell,memory B cell,CL:0000787,0,4,0,0,4,label,,skos:exactMatch
+azimuth_fine,Cone-ON-bipolar cell,ON-bipolar cell:cone,CL:0000749,0,2,1,0,3,label,,skos:narrowMatch
+azimuth_fine,Mast cell,mast cell,CL:0000097,0,3,0,0,3,label,,skos:exactMatch
+azimuth_fine,Melanocyte,melanocyte:gingiva,CL:0000148,0,0,0,3,3,label,,skos:narrowMatch
+azimuth_fine,Naive B cell,naive B cell,CL:0000788,0,3,0,0,3,label,,skos:exactMatch
+azimuth_fine,Neutrophil,neutrophil,CL:0000775,0,3,0,0,3,label,,skos:exactMatch
+azimuth_fine,Adipose ITLN1 fibroblast,fibroblast:Adipose ITLN1,CL:0000057,0,1,1,0,2,label,,skos:narrowMatch
+azimuth_fine,CLDN3+ epithelial cell,epithelial cell:CLDN3+ ovary,CL:0000066,0,0,0,2,2,label,,skos:narrowMatch
+azimuth_fine,Glial cell of intestine,glial cell:intestine,CL:0000125,0,1,0,1,2,label,,skos:narrowMatch
+azimuth_fine,NR4A3 fibroblast,fibroblast:NR4A3,CL:0000057,0,0,2,0,2,label,,skos:narrowMatch
+azimuth_fine,CD14/CD16 monocyte,monocyte:CD14orCD16,CL:0000576,0,1,0,0,1,label,,skos:narrowMatch
+azimuth_fine,Club cell,club cell:lung,CL:0000158,0,1,0,0,1,label,,skos:narrowMatch
+azimuth_fine,Endocrine cell,endocrine cell,CL:0000163,0,0,1,0,1,label,,skos:exactMatch
+azimuth_fine,Epithelial cell of conjunctiva,conjunctival epithelial cell,CL:1000432,0,1,0,0,1,label,,skos:exactMatch
+azimuth_fine,GZMK cytotoxic CD4 T cell,"CD4-positive, alpha-beta cytotoxic T cell:GZMK",CL:0000934,0,1,0,0,1,label,,skos:narrowMatch
+azimuth_fine,Metallothionein+ fibroblast,fibroblast:Metallothionein-positive,CL:0000057,0,0,1,0,1,label,,skos:narrowMatch
+azimuth_fine,Monocyte/DC,monocyte-derived dendritic cell,CL:0011031,0,1,0,0,1,label,,skos:exactMatch
+azimuth_fine,POSTN fibroblast,fibroblast:POSTN,CL:0000057,0,0,1,0,1,label,,skos:narrowMatch
+azimuth_fine,Placenta CAMP+ monocyte,monocyte:placenta CAMP+,CL:0000576,0,1,0,0,1,label,,skos:narrowMatch
+azimuth_fine,Supporting-like PAX8+ cell,epithelial cell:testis supporting-like PAX8+ cell,CL:0000066,0,0,0,1,1,label,,skos:narrowMatch
+azimuth_fine,Tfh cell,T follicular helper cell,CL:0002038,0,1,0,0,1,label,,skos:exactMatch
+final_level_labels,L2/3 excitatory neuron,neuron:L2/3 excitatory,CL:0000540,95125,15819,13694,7815,132453,label,,skos:narrowMatch
+final_level_labels,Oligodendrocyte,oligodendrocyte:brain,CL:0000128,24236,39914,38736,28823,131709,label,,skos:narrowMatch
+final_level_labels,PLCH1 L4/5 excitatory neuron,neuron:PLCH1 L4/5 excitatory,CL:0000540,51477,8847,5900,4289,70513,label,,skos:narrowMatch
+final_level_labels,TSHZ2 L4/5 excitatory neuron,neuron:TSHZ2 L4/5 excitatory,CL:0000540,33122,7060,6937,1842,48961,label,,skos:narrowMatch
+final_level_labels,L4 excitatory neuron,neuron:L4 excitatory,CL:0000540,29970,5246,3729,1912,40857,label,,skos:narrowMatch
+final_level_labels,PVALB inhibitory neuron,neuron:PVALB inhibitory,CL:0000540,27205,6197,3863,1736,39001,label,,skos:narrowMatch
+final_level_labels,Fibrous astrocyte,fibrous astrocyte:brain,CL:4042008,8829,9415,8437,6501,33182,label,,skos:narrowMatch
+final_level_labels,L5/6 excitatory neuron,neuron:l5/6 excitatory,CL:0000540,21833,3244,3532,974,29583,label,,skos:narrowMatch
+final_level_labels,VIP inhibitory neuron,VIP GABAergic cortical interneuron,CL:4023016,14278,6639,3149,2093,26159,label,,skos:exactMatch
+final_level_labels,Oligodendrocyte progenitor cell,oligodendrocyte precursor cell,CL:0002453,3804,8041,6715,3624,22184,label,,skos:exactMatch
+final_level_labels,Splatter neuron,neuron:splatter,CL:0000540,10260,6640,1561,1931,20392,label,,skos:narrowMatch
+final_level_labels,SST inhibitory neuron,sst GABAergic cortical interneuron,CL:4023017,13200,4099,1668,1183,20150,label,,skos:exactMatch
+final_level_labels,Protoplasmic astrocyte,protoplasmic astrocyte:brain,CL:4042007,4227,4179,5973,2068,16447,label,,skos:narrowMatch
+final_level_labels,SV2C inhibitory neuron,caudal ganglionic eminence derived cortical interneuron:SV2C,CL:4023064,11177,2480,1709,980,16346,label,,skos:narrowMatch
+final_level_labels,Microglia,microglial cell,CL:0000129,3038,6629,2880,2422,14969,label,,skos:exactMatch
+final_level_labels,L6 excitatory neuron,neuron:L6 excitatory,CL:0000540,9512,2622,1826,619,14579,label,,skos:narrowMatch
+final_level_labels,CXCL14 inhibitory neuron,neuron:CXCL14 inhibitory,CL:0000540,8794,2676,1312,1105,13887,label,,skos:narrowMatch
+final_level_labels,L5 excitatory neuron,neuron:L5 excitatory,CL:0000540,7158,808,1467,94,9527,label,,skos:narrowMatch
+final_level_labels,L5b excitatory neuron,neuron:L5b excitatory,CL:0000540,6143,1294,1120,272,8829,label,,skos:narrowMatch
+final_level_labels,Eye melanocyte,melanocyte:eye,CL:0000148,4397,1477,981,865,7720,label,,skos:narrowMatch
+final_level_labels,Ciliary body cell,epithelial cell:ciliary body,CL:0000066,4465,1433,348,920,7166,label,,skos:narrowMatch
+final_level_labels,Astrocyte,astrocyte:brain,CL:0000127,721,2783,2120,443,6067,label,,skos:narrowMatch
+final_level_labels,D2 medium spiny neuron,indirect pathway medium spiny neuron,CL:4023029,107,73,8,5677,5865,label,,skos:exactMatch
+final_level_labels,Pyramidal neuron,pyramidal neuron,CL:0000598,1527,4021,231,3,5782,label,,skos:exactMatch
+final_level_labels,D1 medium spiny neuron,direct pathway medium spiny neuron,CL:4023026,117,17,9,4268,4411,label,,skos:exactMatch
+final_level_labels,Cortical excitatory neuron,neuron:cortical excitatory,CL:0000540,3190,428,375,75,4068,label,,skos:narrowMatch
+final_level_labels,Deep-layer excitatory neuron,neuron:deep-layer excitatory,CL:0000540,2997,598,424,20,4039,label,,skos:narrowMatch
+final_level_labels,Neuron,neuron,CL:0000540,883,2686,175,45,3789,label,,skos:exactMatch
+final_level_labels,Plasma cell,plasma cell,CL:0000786,333,2748,44,20,3145,label,,skos:exactMatch
+final_level_labels,Excitatory neuron,neuron:excitatory,CL:0000540,2070,783,229,28,3110,label,,skos:narrowMatch
+final_level_labels,Amygdala excitatory neuron,amygdala excitatory neuron,CL:4023039,2396,381,30,19,2826,label,,skos:exactMatch
+final_level_labels,Upper rhombic lip-derived neuron,neuron:upper rhombic lip-derived,CL:0000540,2244,277,228,13,2762,label,,skos:narrowMatch
+final_level_labels,Miscellaneous neuron,neuron:miscellaneous,CL:0000540,1243,909,240,187,2579,label,,skos:narrowMatch
+final_level_labels,Inhibitory neuron,neuron:inhibitory,CL:0000540,980,962,279,46,2267,label,,skos:narrowMatch
+final_level_labels,Amacrine cell,amacrine cell,CL:0000561,927,998,194,94,2213,label,,skos:exactMatch
+final_level_labels,Neuron of brain,neuron:brain,CL:0000540,1281,814,80,7,2182,label,,skos:narrowMatch
+final_level_labels,Pericyte,pericyte,CL:0000669,38,1735,175,208,2156,label,,skos:exactMatch
+final_level_labels,Unassigned,unmapped,unmapped,10,2075,21,9,2115,placeholder,model's own class for low-quality / ambient profiles,
+final_level_labels,Macrophage,macrophage,CL:0000235,1072,556,173,290,2091,label,,skos:exactMatch
+final_level_labels,Thalamic excitatory neuron,thalamic excitatory neuron,CL:4023068,1638,194,97,89,2018,label,,skos:exactMatch
+final_level_labels,Endothelial cell,endothelial cell,CL:0000115,33,1283,220,304,1840,label,,skos:exactMatch
+final_level_labels,Eccentric medium spiny neuron,eccentric medium spiny neuron,CL:4030057,395,63,21,1054,1533,label,,skos:exactMatch
+final_level_labels,Hippocampal CA1-3 neuron,neuron:hippocampal CA1-3 excitatory,CL:0000540,1115,239,50,13,1417,label,,skos:narrowMatch
+final_level_labels,Arterial EC,endothelial cell of artery,CL:1000413,21,1161,87,146,1415,label,,skos:exactMatch
+final_level_labels,Hippocampal CA4 neuron,neuron:hippocampal CA4 excitatory,CL:0000540,1142,136,33,5,1316,label,,skos:narrowMatch
+final_level_labels,Red blood cell,erythrocyte,CL:0000232,101,957,63,187,1308,label,,skos:exactMatch
+final_level_labels,Hippocampal dentate gyrus neuron,neuron:hippocampal dentate gyrus excitatory,CL:0000540,611,228,100,18,957,label,,skos:narrowMatch
+final_level_labels,Hippocampal excitatory neurons,neuron:hippocampal excitatory,CL:0000540,562,205,93,23,883,label,,skos:narrowMatch
+final_level_labels,Lower rhombic lip-derived neuron,neuron:lower rhombic lip-derived,CL:0000540,688,130,49,5,872,label,,skos:narrowMatch
+final_level_labels,CGE-derived inhibitory neuron,caudal ganglionic eminence derived cortical interneuron,CL:4023064,261,374,107,11,753,label,,skos:exactMatch
+final_level_labels,PAX2 inhibitory neuron,neuron:PAX2 cerebellar inhibitory,CL:0000540,523,144,45,14,726,label,,skos:narrowMatch
+final_level_labels,cDC,conventional dendritic cell,CL:0000990,196,156,139,188,679,label,,skos:exactMatch
+final_level_labels,B cell,B cell,CL:0000236,109,401,15,16,541,label,,skos:exactMatch
+final_level_labels,Vascular smooth muscle cell,vascular associated smooth muscle cell,CL:0000359,5,407,38,81,531,label,,skos:exactMatch
+final_level_labels,Midbrain-derived inhibitory neuron,midbrain-derived inhibitory neuron,CL:4023079,256,179,75,20,530,label,,skos:exactMatch
+final_level_labels,Lymphoid cell,lymphocyte,CL:0000542,102,382,13,3,500,label,,skos:exactMatch
+final_level_labels,CFD+MGP+ fibroblast,fibroblast:CFD+MGP+,CL:0000057,26,259,64,109,458,label,,skos:narrowMatch
+final_level_labels,LYVE1 macrophage,macrophage:LYVE1,CL:0000235,183,149,36,66,434,label,,skos:narrowMatch
+final_level_labels,Ganglion cell,retinal ganglion cell,CL:0000740,81,256,65,10,412,label,,skos:exactMatch
+final_level_labels,Glial cell of brain,glial cell:brain,CL:0000125,31,255,87,19,392,label,,skos:narrowMatch
+final_level_labels,Cerebellar inhibitory neuron,neuron:cerebellar inhibitory,CL:0000540,228,68,27,19,342,label,,skos:narrowMatch
+final_level_labels,cDC2,CD1c-positive myeloid dendritic cell,CL:0002399,208,88,12,14,322,label,,skos:exactMatch
+final_level_labels,Tissue resident macrophage,tissue-resident macrophage,CL:0000864,155,80,20,66,321,label,,skos:exactMatch
+final_level_labels,Upper-layer excitatory neuron,neuron:upper-layer excitatory,CL:0000540,205,41,34,12,292,label,,skos:narrowMatch
+final_level_labels,ProB cell,pro-B cell,CL:0000826,133,133,8,16,290,label,,skos:exactMatch
+final_level_labels,Renal epithelial cell - proximal tubules,epithelial cell of proximal tubule,CL:0002306,2,6,0,264,272,label,,skos:exactMatch
+final_level_labels,Neuron of retina,retinal cell:neuron,CL:0009004,61,185,12,13,271,label,,skos:narrowMatch
+final_level_labels,T cell,T cell,CL:0000084,19,214,5,24,262,label,,skos:exactMatch
+final_level_labels,CCSER1 mammary basal cell,basal-myoepithelial cell of mammary gland:CCSER1,CL:0002324,5,4,2,224,235,label,,skos:narrowMatch
+final_level_labels,Capillary EC,capillary endothelial cell,CL:0002144,4,210,13,7,234,label,,skos:exactMatch
+final_level_labels,Venous EC,vein endothelial cell,CL:0002543,0,155,42,13,210,label,,skos:exactMatch
+final_level_labels,Medium spiny neurons,medium spiny neuron,CL:1001474,135,53,7,2,197,label,,skos:exactMatch
+final_level_labels,Podocyte,podocyte,CL:0000653,42,76,2,65,185,label,,skos:exactMatch
+final_level_labels,Luminal cell,epithelial cell:testis luminal,CL:0000066,0,0,0,181,181,label,,skos:narrowMatch
+final_level_labels,SLAMF1-XCL+ ILC,innate lymphoid cell:SLAMF1- XCL+,CL:0001065,147,15,3,0,165,label,,skos:narrowMatch
+final_level_labels,Horizontal cell,retina horizontal cell,CL:0000745,66,32,29,10,137,label,,skos:exactMatch
+final_level_labels,B cell precursor,precursor B cell,CL:0000817,51,56,3,3,113,label,,skos:exactMatch
+final_level_labels,Mammillary body neuron,mammillary body neuron,CL:4023074,29,80,4,0,113,label,,skos:exactMatch
+final_level_labels,MGE-derived inhibitory neuron,medial ganglionic eminence derived GABAergic cortical interneuron,CL:4023069,77,23,9,1,110,label,,skos:exactMatch
+final_level_labels,Immune cell,leukocyte,CL:0000738,3,96,5,3,107,label,,skos:exactMatch
+final_level_labels,IL1RAPL1+ Leyding cell,Leydig cell:IL1RAPL1+,CL:0000178,21,43,17,23,104,label,,skos:narrowMatch
+final_level_labels,SCN7A fibroblast,fibroblast:SCN7A,CL:0000057,6,31,26,35,98,label,,skos:narrowMatch
+final_level_labels,T/NK cell,lymphocyte:T/NK,CL:0000542,15,78,0,3,96,label,,skos:narrowMatch
+final_level_labels,ROBO2+ fetal Sertoli cell,Sertoli cell:ROBO2+ fetal,CL:0000216,62,6,23,3,94,label,,skos:narrowMatch
+final_level_labels,Renal epithelial cell - distal tubules,epithelial cell of distal tubule,CL:0002305,48,34,10,0,92,label,,skos:exactMatch
+final_level_labels,SCGN inhibitory neuron,neuron:SCGN cerebellar inhibitory,CL:0000540,54,30,6,2,92,label,,skos:narrowMatch
+final_level_labels,Perivascular cell,perivascular cell,CL:4033054,0,41,42,7,90,label,,skos:exactMatch
+final_level_labels,Erythroblast,erythroblast,CL:0000765,1,17,2,69,89,label,,skos:exactMatch
+final_level_labels,Skeletal muscle myoblast,skeletal muscle myoblast,CL:0000515,4,16,1,68,89,label,,skos:exactMatch
+final_level_labels,Mesothelial cell,mesothelial cell,CL:0000077,22,43,6,16,87,label,,skos:exactMatch
+final_level_labels,PCP4L1+ bipolar cell,retinal bipolar neuron:PCP4L1+,CL:0000748,14,48,8,9,79,label,,skos:narrowMatch
+final_level_labels,Cone-OFF-bipolar cell,OFF-bipolar cell:cone,CL:0000750,12,52,12,0,76,label,,skos:narrowMatch
+final_level_labels,Late hemoglobin+ erythroblast,erythroblast:late hemoglobin+,CL:0000765,0,50,1,24,75,label,,skos:narrowMatch
+final_level_labels,Endothelial‑mesenchymal transition EC,endothelial cell:endothelial-mesenchymal transition,CL:0000115,3,66,3,0,72,label,,skos:narrowMatch
+final_level_labels,Erythrocyte/Megakaryocyte,myeloid cell:erythrocyte/megakaryocyte,CL:0000763,8,52,0,12,72,label,,skos:narrowMatch
+final_level_labels,M1 macrophage,inflammatory macrophage,CL:0000863,21,21,11,17,70,label,,skos:exactMatch
+final_level_labels,CD4 T cell,"CD4-positive, alpha-beta T cell",CL:0000624,3,61,2,1,67,label,,skos:exactMatch
+final_level_labels,Bipolar cell,retinal bipolar neuron,CL:0000748,18,25,16,6,65,label,,skos:exactMatch
+final_level_labels,Epithelial cell,epithelial cell,CL:0000066,2,52,3,5,62,label,,skos:exactMatch
+final_level_labels,Merkel cell carcinoma enriched epithelial cell,Merkel cell,CL:0000242,1,2,2,57,62,label,,skos:narrowMatch
+final_level_labels,Type B intercalated cell,renal beta-intercalated cell,CL:0002201,11,44,6,1,62,label,,skos:exactMatch
+final_level_labels,MT2A+ granulosa cell,granulosa cell:MT2A+,CL:0000501,2,38,2,14,56,label,,skos:narrowMatch
+final_level_labels,DIAPH3+ macrophage,macrophage:DIAPH3+,CL:0000235,6,9,6,23,44,label,,skos:narrowMatch
+final_level_labels,Endocardial cell,endocardial cell,CL:0002350,1,38,3,1,43,label,,skos:exactMatch
+final_level_labels,Glial cell,glial cell,CL:0000125,0,30,5,8,43,label,,skos:exactMatch
+final_level_labels,DKK1+MMP1+ basal cell of bladder,basal cell:DKK1+MMP1+ bladder,CL:0000646,2,38,0,1,41,label,,skos:narrowMatch
+final_level_labels,Aerocyte,alveolar capillary type 2 endothelial cell,CL:4028003,1,36,2,0,39,label,,skos:exactMatch
+final_level_labels,abT (entry) cell,alpha-beta T cell,CL:0000789,0,33,3,1,37,label,,skos:exactMatch
+final_level_labels,Double positive T cell,"double-positive, alpha-beta thymocyte",CL:0000809,14,20,1,0,35,label,,skos:exactMatch
+final_level_labels,SLAMF1+XCL- ILC,innate lymphoid cell:SLAMF1+ XCL-,CL:0001065,4,28,1,2,35,label,,skos:narrowMatch
+final_level_labels,Epithelial cell of eye,epithelial cell:liver,CL:0000066,2,24,3,5,34,label,,skos:narrowMatch
+final_level_labels,KRT6B mammary basal cell,basal-myoepithelial cell of mammary gland:KRT6B,CL:0002324,0,0,0,34,34,label,,skos:narrowMatch
+final_level_labels,Myeloid cell,myeloid cell,CL:0000763,2,27,3,2,34,label,,skos:exactMatch
+final_level_labels,Melanocyte,melanocyte:gingiva,CL:0000148,2,9,4,18,33,label,,skos:narrowMatch
+final_level_labels,Memory CD4 T cell,"CD4-positive, alpha-beta memory T cell",CL:0000897,6,19,1,6,32,label,,skos:exactMatch
+final_level_labels,NK cell,natural killer cell,CL:0000623,1,24,0,7,32,label,,skos:exactMatch
+final_level_labels,Naive CD4 T cell,"naive thymus-derived CD4-positive, alpha-beta T cell",CL:0000895,0,29,0,2,31,label,,skos:exactMatch
+final_level_labels,Mammary basal cell,basal-myoepithelial cell of mammary gland,CL:0002324,0,0,0,30,30,label,,skos:exactMatch
+final_level_labels,Renal intercalated cell,renal intercalated cell,CL:0005010,16,8,0,6,30,label,,skos:exactMatch
+final_level_labels,Tuft cell,intestinal tuft cell,CL:0019032,10,16,1,2,29,label,,skos:exactMatch
+final_level_labels,ILC,innate lymphoid cell,CL:0001065,9,16,2,0,27,label,,skos:exactMatch
+final_level_labels,GZMK NK cell,natural killer cell:GZMK,CL:0000623,14,11,1,0,26,label,,skos:narrowMatch
+final_level_labels,Treg cell,"CD4-positive, CD25-positive, alpha-beta regulatory T cell",CL:0000792,8,18,0,0,26,label,,skos:exactMatch
+final_level_labels,Monocyte,monocyte,CL:0000576,1,14,4,0,19,label,,skos:exactMatch
+final_level_labels,Mast cell,mast cell,CL:0000097,0,17,0,1,18,label,,skos:exactMatch
+final_level_labels,Supporting-like PAX8+ cell,epithelial cell:testis supporting-like PAX8+ cell,CL:0000066,0,0,0,17,17,label,,skos:narrowMatch
+final_level_labels,Adipocyte,adipocyte,CL:0000136,0,13,2,1,16,label,,skos:exactMatch
+final_level_labels,Lymphatic EC,endothelial cell of lymphatic vessel,CL:0002138,0,14,1,1,16,label,,skos:exactMatch
+final_level_labels,Cone-ON-bipolar cell,ON-bipolar cell:cone,CL:0000749,4,5,5,1,15,label,,skos:narrowMatch
+final_level_labels,Cycling T/NK cell,lymphocyte:cycling T/NK,CL:0000542,4,11,0,0,15,label,,skos:narrowMatch
+final_level_labels,GZMB CD8 T cell,"CD8-positive, alpha-beta memory T cell:GZMB",CL:0000909,2,13,0,0,15,label,,skos:narrowMatch
+final_level_labels,Adipose ITLN1 fibroblast,fibroblast:Adipose ITLN1,CL:0000057,0,9,4,0,13,label,,skos:narrowMatch
+final_level_labels,Epithelial cell of kidney,kidney epithelial cell,CL:0002518,1,12,0,0,13,label,,skos:exactMatch
+final_level_labels,Fetal MHC- capillary EC,capillary endothelial cell:MHC- fetal,CL:0002144,0,13,0,0,13,label,,skos:narrowMatch
+final_level_labels,NR4A3 fibroblast,fibroblast:NR4A3,CL:0000057,0,4,5,4,13,label,,skos:narrowMatch
+final_level_labels,CLDN3+ epithelial cell,epithelial cell:CLDN3+ ovary,CL:0000066,0,1,0,11,12,label,,skos:narrowMatch
+final_level_labels,Fibroblast,fibroblast,CL:0000057,0,4,5,3,12,label,,skos:exactMatch
+final_level_labels,GZMK CD8 T cell,granzyme K-associated CD8 T cell,CL:4052021,0,12,0,0,12,label,,skos:exactMatch
+final_level_labels,HSC,hematopoietic stem cell,CL:0000037,3,6,0,3,12,label,,skos:exactMatch
+final_level_labels,Enteroendocrine cell,enteroendocrine cell:intestinal,CL:0000164,4,6,0,1,11,label,,skos:narrowMatch
+final_level_labels,Epithelial cell of breast,mammary gland epithelial cell,CL:0002327,0,0,0,11,11,label,,skos:exactMatch
+final_level_labels,Epithelial cell of lung,epithelial cell of lung,CL:0000082,2,9,0,0,11,label,,skos:exactMatch
+final_level_labels,PIP mammary luminal cell,luminal hormone-sensing cell of mammary gland:PIP,CL:4033058,2,7,0,2,11,label,,skos:narrowMatch
+final_level_labels,PreB cell,precursor B cell:preB,CL:0000817,2,5,1,3,11,label,,skos:narrowMatch
+final_level_labels,CD16 monocyte,monocyte:CD16,CL:0000576,5,3,1,1,10,label,,skos:narrowMatch
+final_level_labels,PCOLCE2 fibroblast,fibroblast:PCOLCE2,CL:0000057,0,0,10,0,10,label,,skos:narrowMatch
+final_level_labels,Megakaryocyte,megakaryocyte,CL:0000556,0,6,3,0,9,label,,skos:exactMatch
+final_level_labels,Memory CD8 T cell,"CD8-positive, alpha-beta memory T cell",CL:0000909,2,7,0,0,9,label,,skos:exactMatch
+final_level_labels,Cycling late hemoglobin+ erythroblast,erythroblast:cycling late hemoglobin+,CL:0000765,2,4,2,0,8,label,,skos:narrowMatch
+final_level_labels,Hofbauer cell,Hofbauer cell,CL:3000001,0,5,3,0,8,label,,skos:exactMatch
+final_level_labels,Leydig cell,Leydig cell,CL:0000178,2,4,0,2,8,label,,skos:exactMatch
+final_level_labels,Neuroendocrine cell,pulmonary neuroendocrine cell,CL:1000223,3,5,0,0,8,label,,skos:exactMatch
+final_level_labels,PP cell,pancreatic PP cell,CL:0002275,6,1,1,0,8,label,,skos:exactMatch
+final_level_labels,cDC1,CD141-positive myeloid dendritic cell,CL:0002394,4,4,0,0,8,label,,skos:exactMatch
+final_level_labels,Basal cell of bladder,basal cell:bladder,CL:0000646,0,7,0,0,7,label,,skos:narrowMatch
+final_level_labels,CD16 NK cell,"CD16-positive, CD56-dim natural killer cell, human",CL:0000939,0,7,0,0,7,label,,skos:exactMatch
+final_level_labels,CD8 T cell,T cell:CD8,CL:0000084,0,6,1,0,7,label,,skos:narrowMatch
+final_level_labels,Club cell,club cell:lung,CL:0000158,0,5,0,2,7,label,,skos:narrowMatch
+final_level_labels,GZMK cytotoxic CD4 T cell,"CD4-positive, alpha-beta cytotoxic T cell:GZMK",CL:0000934,1,6,0,0,7,label,,skos:narrowMatch
+final_level_labels,Cycling macrophage,cycling macrophage,CL:4033076,0,0,0,6,6,label,,skos:exactMatch
+final_level_labels,Endocrine cell,endocrine cell,CL:0000163,1,1,2,2,6,label,,skos:exactMatch
+final_level_labels,Granulosa cell,granulosa cell,CL:0000501,0,3,2,1,6,label,,skos:exactMatch
+final_level_labels,KLRB1 cytotoxic CD4 T,"CD4-positive, alpha-beta cytotoxic T cell:KLRB1",CL:0000934,0,6,0,0,6,label,,skos:narrowMatch
+final_level_labels,Neutrophil,neutrophil,CL:0000775,0,5,1,0,6,label,,skos:exactMatch
+final_level_labels,Skeletal muscle cell,cell of skeletal muscle,CL:0000188,0,4,0,2,6,label,,skos:exactMatch
+final_level_labels,AFP+ epithelial cell,epithelial cell:AFP+ ovary,CL:0000066,0,0,0,5,5,label,,skos:narrowMatch
+final_level_labels,Dendritic cell,dendritic cell,CL:0000451,4,1,0,0,5,label,,skos:exactMatch
+final_level_labels,Epithelial cell of adrenal gland,adrenal gland glandular cell,CL:1001601,0,5,0,0,5,label,,skos:exactMatch
+final_level_labels,Metallothionein+ fibroblast,fibroblast:Metallothionein-positive,CL:0000057,0,0,5,0,5,label,,skos:narrowMatch
+final_level_labels,Muller glia,Mueller cell,CL:0000636,1,2,1,1,5,label,,skos:exactMatch
+final_level_labels,PCP4+ vascular smooth muscle cell,vascular associated smooth muscle cell:PCP4+,CL:0000359,0,5,0,0,5,label,,skos:narrowMatch
+final_level_labels,Steroidogenic cell,adrenal gland glandular cell:steroidogenic,CL:1001601,1,4,0,0,5,label,,skos:narrowMatch
+final_level_labels,ACTA2+ arterial EC,endothelial cell of artery:ACTA2+,CL:1000413,0,4,0,0,4,label,,skos:narrowMatch
+final_level_labels,Atrial cardiomyocyte,regular atrial cardiac myocyte,CL:0002129,1,2,1,0,4,label,,skos:exactMatch
+final_level_labels,CREB+MT1A+ vascular smooth muscle cell,vascular associated smooth muscle cell:CREB+MT1A+,CL:0000359,0,3,0,1,4,label,,skos:narrowMatch
+final_level_labels,Chromaffin cell,chromaffin cell of adrenal gland,CL:1000426,0,3,1,0,4,label,,skos:exactMatch
+final_level_labels,Secretoglobin mammary luminal cell,luminal hormone-sensing cell of mammary gland:Secretoglobin,CL:4033058,0,1,0,3,4,label,,skos:narrowMatch
+final_level_labels,AT1,pulmonary alveolar type 1 cell,CL:0002062,0,2,0,1,3,label,,skos:exactMatch
+final_level_labels,AT2,pulmonary alveolar type 2 cell,CL:0002063,2,1,0,0,3,label,,skos:exactMatch
+final_level_labels,Agonist T cell,T cell:agonist,CL:0000084,1,1,0,1,3,label,,skos:narrowMatch
+final_level_labels,KLRB1 CD8 T cell,"CD8-positive, alpha-beta memory T cell:KLRB1",CL:0000909,0,3,0,0,3,label,,skos:narrowMatch
+final_level_labels,Multiciliated cell,lung multiciliated epithelial cell,CL:1000271,0,0,0,3,3,label,,skos:exactMatch
+final_level_labels,Renal epithelial cell - Loop of Henle,kidney loop of Henle epithelial cell,CL:1000909,0,2,0,1,3,label,,skos:exactMatch
+final_level_labels,Secretory cell,keratinocyte:secretory,CL:0000312,1,1,1,0,3,label,,skos:narrowMatch
+final_level_labels,Ventricular cardiomyocyte,ventricular cardiac muscle cell,CL:2000046,1,2,0,0,3,label,,skos:exactMatch
+final_level_labels,mregDC,dendritic cell:mature dendritic cell enriched in immunoregulatory molecules,CL:0000451,0,2,0,1,3,label,,skos:narrowMatch
+final_level_labels,CD56 NK cell,"CD16-negative, CD56-bright natural killer cell, human",CL:0000938,0,2,0,0,2,label,,skos:exactMatch
+final_level_labels,Cycling glial cell,cycling glial cell:intestine,CL:4047002,0,1,0,1,2,label,,skos:narrowMatch
+final_level_labels,Epithelial cell of bladder,epithelial cell:bladder,CL:0000066,0,2,0,0,2,label,,skos:narrowMatch
+final_level_labels,Epithelial cell of conjunctiva,conjunctival epithelial cell,CL:1000432,0,2,0,0,2,label,,skos:exactMatch
+final_level_labels,Epithelial cell of intestine,intestinal epithelial cell,CL:0002563,0,2,0,0,2,label,,skos:exactMatch
+final_level_labels,Epithelial cell of skin,epithelial cell:skin,CL:0000066,0,0,0,2,2,label,,skos:narrowMatch
+final_level_labels,Fetal MHC- Collagen+ arterial EC,fetal artery endothelial cell:MHC- collagen+,CL:4047006,0,0,0,2,2,label,,skos:narrowMatch
+final_level_labels,IGFBP6+APOD+ fibroblast,fibroblast:IGFBP6+APOD+,CL:0000057,0,1,0,1,2,label,,skos:narrowMatch
+final_level_labels,Metallothionein+ smooth muscle cell,vascular associated smooth muscle cell:Metallothionein+,CL:0000359,0,1,0,1,2,label,,skos:narrowMatch
+final_level_labels,Muscle cell,muscle cell,CL:0000187,0,2,0,0,2,label,,skos:exactMatch
+final_level_labels,Sympathoblast,adrenal gland glandular cell:sympathoblast,CL:1001601,1,1,0,0,2,label,,skos:narrowMatch
+final_level_labels,Tissue-resident NK cell,natural killer cell:tissue-resident,CL:0000623,1,1,0,0,2,label,,skos:narrowMatch
+final_level_labels,ANGPTL7+NRP2+ fibroblast,fibroblast:ANGPTL7+NRP2+,CL:0000057,0,1,0,0,1,label,,skos:narrowMatch
+final_level_labels,CD8aa+ T cell,T cell:CD8aa+,CL:0000084,0,0,1,0,1,label,,skos:narrowMatch
+final_level_labels,CXCL14+POSTN+ fibroblast,fibroblast:CXCL14+ POSTN+,CL:0000057,1,0,0,0,1,label,,skos:narrowMatch
+final_level_labels,CXCL2/3+ surface mucous cell,mucous cell of stomach:CXCL2/3+ surface,CL:0002180,0,1,0,0,1,label,,skos:narrowMatch
+final_level_labels,Capsular cell,adrenal gland glandular cell:capsular,CL:1001601,0,1,0,0,1,label,,skos:narrowMatch
+final_level_labels,Cytotrophoblast,trophoblast cell:cytotrophoblast,CL:0000351,0,0,0,1,1,label,,skos:narrowMatch
+final_level_labels,Delta cell,type D cell of stomach,CL:0002267,0,1,0,0,1,label,,skos:exactMatch
+final_level_labels,Early SOX4+ erythroblast,erythroblast:early SOX4+,CL:0000765,0,0,0,1,1,label,,skos:narrowMatch
+final_level_labels,Epithelial cell of ovary,epithelial cell:ovary,CL:0000066,0,0,0,1,1,label,,skos:narrowMatch
+final_level_labels,Epithelial cell of testis,epithelial cell:testis,CL:0000066,0,0,0,1,1,label,,skos:narrowMatch
+final_level_labels,FOS+ basal cell of bladder,basal cell:FOS+ bladder,CL:0000646,0,1,0,0,1,label,,skos:narrowMatch
+final_level_labels,Fetal HBG+ erythrocyte,erythrocyte:fetal,CL:0000232,0,1,0,0,1,label,,skos:narrowMatch
+final_level_labels,G0S2+PPP1R14A+ fibroblast,fibroblast:G0S2+PPP1R14A+,CL:0000057,0,1,0,0,1,label,,skos:narrowMatch
+final_level_labels,Granular keratinocyte,granular cell of epidermis,CL:0002189,0,1,0,0,1,label,,skos:exactMatch
+final_level_labels,Granulocyte,granulocyte,CL:0000094,0,1,0,0,1,label,,skos:exactMatch
+final_level_labels,Hematopoietic precursor cell,hematopoietic precursor cell,CL:0008001,0,1,0,0,1,label,,skos:exactMatch
+final_level_labels,INF-activated T cell,T cell:IFN-activated,CL:0000084,0,1,0,0,1,label,,skos:narrowMatch
+final_level_labels,Immature medullary thymic epithelial cell,medullary thymic epithelial cell:immature,CL:0002365,0,0,0,1,1,label,,skos:narrowMatch
+final_level_labels,Intermediate EPCAM+ erythroblast,erythroblast:intermediate EPCAM+,CL:0000765,0,1,0,0,1,label,,skos:narrowMatch
+final_level_labels,MHCII low CD14 monocyte,CD14-positive monocyte:MHCII low,CL:0001054,0,1,0,0,1,label,,skos:narrowMatch
+final_level_labels,MMP7+ basal cell of bladder,basal cell:MMP7+ bladder,CL:0000646,0,1,0,0,1,label,,skos:narrowMatch
+final_level_labels,MPP,hematopoietic multipotent progenitor cell,CL:0000837,0,0,0,1,1,label,,skos:exactMatch
+final_level_labels,MYOM1+ skeletal muscle cell,cell of skeletal muscle:MYOM1+,CL:0000188,0,1,0,0,1,label,,skos:narrowMatch
+final_level_labels,Mammary luminal progenitor,luminal adaptive secretory precursor cell of mammary gland,CL:4033057,0,0,0,1,1,label,,skos:exactMatch
+final_level_labels,Mesodermal cell,mesodermal cell,CL:0000222,0,0,0,1,1,label,,skos:exactMatch
+final_level_labels,Myofibroblast,myofibroblast cell,CL:0000186,0,1,0,0,1,label,,skos:exactMatch
+final_level_labels,Naive B cell,naive B cell,CL:0000788,0,1,0,0,1,label,,skos:exactMatch
+final_level_labels,Naive CD8 T cell,"naive thymus-derived CD8-positive, alpha-beta T cell",CL:0000900,0,1,0,0,1,label,,skos:exactMatch
+final_level_labels,POSTN fibroblast,fibroblast:POSTN,CL:0000057,0,0,1,0,1,label,,skos:narrowMatch
+final_level_labels,Peritubular myoid cell progenitor,peritubular myoid cell:progenitor,CL:0002481,0,0,1,0,1,label,,skos:narrowMatch
+final_level_labels,Pulmonary ionocyte,pulmonary ionocyte,CL:0017000,0,1,0,0,1,label,,skos:narrowMatch
+final_level_labels,Rod cell,retinal rod cell,CL:0000604,0,1,0,0,1,label,,skos:exactMatch
+final_level_labels,Round spermatid,spermatid:round,CL:0000018,0,1,0,0,1,label,,skos:narrowMatch
+final_level_labels,SCGB3A1 mammary luminal progenitor,luminal adaptive secretory precursor cell of mammary gland:SCGB3A1,CL:4033057,0,0,0,1,1,label,,skos:narrowMatch
+final_level_labels,SLC13A4+ Syncytiotrophoblast,syncytiotrophoblast cell:SLC13A4+,CL:0000525,0,0,0,1,1,label,,skos:narrowMatch
+final_level_labels,SPINK1+SGMS2+ cholangiocyte,cholangiocyte:SPINK1+SGMS2+,CL:1000488,0,0,0,1,1,label,,skos:narrowMatch
+final_level_labels,SRGN+ arterial EC,endothelial cell of artery:SRGN+,CL:1000413,0,1,0,0,1,label,,skos:narrowMatch
+final_level_labels,Spermatogonial stem cell,spermatogonium,CL:0000020,0,0,0,1,1,label,,skos:exactMatch
+final_level_labels,Thymic myoid cell,epithelial cell of thymus:myoid,CL:0002293,1,0,0,0,1,label,,skos:narrowMatch
+final_level_labels,Tip EC,endothelial tip cell,CL:0000704,0,1,0,0,1,label,,skos:exactMatch
+final_level_labels,Type A intercalated cell,renal alpha-intercalated cell,CL:0005011,0,1,0,0,1,label,,skos:exactMatch
+final_level_labels,Villous cytotrophoblast,placental villous trophoblast:cytotrophoblast,CL:2000060,0,0,0,1,1,label,,skos:narrowMatch
+level_1_labels,Neuron,neuron,CL:0000540,376638,105943,63455,42772,588808,label,,skos:exactMatch
+level_1_labels,Glial cell,glial cell,CL:0000125,30313,51049,53535,36748,171645,label,,skos:exactMatch
+level_1_labels,Epithelial cell,epithelial cell,CL:0000066,12376,3485,1792,3885,21538,label,,skos:exactMatch
+level_1_labels,Immune cell,leukocyte,CL:0000738,5049,9767,3019,3064,20899,label,,skos:exactMatch
+level_1_labels,Endothelial cell,endothelial cell,CL:0000115,63,3243,382,506,4194,label,,skos:exactMatch
+level_1_labels,Unassigned,unmapped,unmapped,20,2590,39,17,2666,placeholder,model's own class for low-quality / ambient profiles,
+level_1_labels,Perivascular cell,perivascular cell,CL:4033054,40,2024,246,269,2579,label,,skos:exactMatch
+level_1_labels,Fibroblast,fibroblast,CL:0000057,26,279,132,185,622,label,,skos:exactMatch
+level_1_labels,Muscle cell,muscle cell,CL:0000187,3,10,4,19,36,label,,skos:exactMatch
+level_1_labels,Adipocyte,adipocyte,CL:0000136,0,16,2,1,19,label,,skos:exactMatch
+level_1_labels,Embryonic cell,embryonic cell (metazoa),CL:0002321,0,0,0,4,4,label,,skos:exactMatch
+level_2_labels,Neuron of brain,neuron:brain,CL:0000540,367230,86722,55759,38909,548620,label,,skos:narrowMatch
+level_2_labels,Glial cell of brain,glial cell:brain,CL:0000125,35826,63394,60687,40511,200418,label,,skos:narrowMatch
+level_2_labels,Myeloid cell,myeloid cell,CL:0000763,4927,7328,3046,3004,18305,label,,skos:exactMatch
+level_2_labels,Epithelial cell of eye,epithelial cell:liver,CL:0000066,11624,2412,937,1749,16722,label,,skos:narrowMatch
+level_2_labels,NA,unmapped,unmapped,931,6282,478,385,8076,placeholder,the cell's predicted hierarchy does not reach this depth,
+level_2_labels,Neuron of retina,retinal cell:neuron,CL:0009004,3073,2410,977,423,6883,label,,skos:narrowMatch
+level_2_labels,Lymphoid cell,lymphocyte,CL:0000542,421,4072,77,70,4640,label,,skos:exactMatch
+level_2_labels,Pericyte,pericyte,CL:0000669,38,1779,181,213,2211,label,,skos:exactMatch
+level_2_labels,Arterial EC,endothelial cell of artery,CL:1000413,24,1243,88,149,1504,label,,skos:exactMatch
+level_2_labels,Erythrocyte/Megakaryocyte,myeloid cell:erythrocyte/megakaryocyte,CL:0000763,87,847,50,288,1272,label,,skos:narrowMatch
+level_2_labels,Epithelial cell of kidney,kidney epithelial cell,CL:0002518,178,268,50,648,1144,label,,skos:exactMatch
+level_2_labels,Vascular smooth muscle cell,vascular associated smooth muscle cell,CL:0000359,5,446,39,83,573,label,,skos:exactMatch
+level_2_labels,CFD+MGP+ fibroblast,fibroblast:CFD+MGP+,CL:0000057,33,338,71,120,562,label,,skos:narrowMatch
+level_2_labels,Epithelial cell of breast,mammary gland epithelial cell,CL:0002327,0,0,0,298,298,label,,skos:exactMatch
+level_2_labels,Capillary EC,capillary endothelial cell,CL:0002144,4,249,15,9,277,label,,skos:exactMatch
+level_2_labels,Epithelial cell of testis,epithelial cell:testis,CL:0000066,10,10,11,204,235,label,,skos:narrowMatch
+level_2_labels,Venous EC,vein endothelial cell,CL:0002543,0,168,42,13,223,label,,skos:exactMatch
+level_2_labels,Epithelial cell of ovary,epithelial cell:ovary,CL:0000066,0,6,0,134,140,label,,skos:narrowMatch
+level_2_labels,Mesothelial cell,mesothelial cell,CL:0000077,37,52,10,30,129,label,,skos:exactMatch
+level_2_labels,Skeletal muscle cell,cell of skeletal muscle,CL:0000188,2,27,4,79,112,label,,skos:exactMatch
+level_2_labels,SCN7A fibroblast,fibroblast:SCN7A,CL:0000057,7,32,27,37,103,label,,skos:narrowMatch
+level_2_labels,Epithelial cell of lung,epithelial cell of lung,CL:0000082,8,50,2,23,83,label,,skos:exactMatch
+level_2_labels,Endothelial‑mesenchymal transition EC,endothelial cell:endothelial-mesenchymal transition,CL:0000115,4,69,3,0,76,label,,skos:narrowMatch
+level_2_labels,Endocardial cell,endocardial cell,CL:0002350,1,52,4,1,58,label,,skos:exactMatch
+level_2_labels,Muller glia,Mueller cell,CL:0000636,22,14,11,5,52,label,,skos:exactMatch
+level_2_labels,Epithelial cell of skin,epithelial cell:skin,CL:0000066,2,0,0,47,49,label,,skos:narrowMatch
+level_2_labels,Cardiomyocyte,cardiac muscle cell,CL:0000746,24,14,1,0,39,label,,skos:exactMatch
+level_2_labels,Epithelial cell of bladder,epithelial cell:bladder,CL:0000066,1,37,0,0,38,label,,skos:narrowMatch
+level_2_labels,Epithelial cell of adrenal gland,adrenal gland glandular cell,CL:1001601,2,18,3,0,23,label,,skos:exactMatch
+level_2_labels,Epithelial cell of intestine,intestinal epithelial cell,CL:0002563,4,16,0,0,20,label,,skos:exactMatch
+level_2_labels,Lymphatic EC,endothelial cell of lymphatic vessel,CL:0002138,0,15,2,1,18,label,,skos:exactMatch
+level_2_labels,NR4A3 fibroblast,fibroblast:NR4A3,CL:0000057,0,6,7,4,17,label,,skos:narrowMatch
+level_2_labels,Adipose ITLN1 fibroblast,fibroblast:Adipose ITLN1,CL:0000057,0,12,4,0,16,label,,skos:narrowMatch
+level_2_labels,Endocrine cell,endocrine cell,CL:0000163,1,1,3,10,15,label,,skos:exactMatch
+level_2_labels,PCOLCE2 fibroblast,fibroblast:PCOLCE2,CL:0000057,0,0,10,0,10,label,,skos:narrowMatch
+level_2_labels,GREB1+ fibroblast,fibroblast:GREB1+,CL:0000057,0,0,0,9,9,label,,skos:narrowMatch
+level_2_labels,Hematopoietic precursor cell,hematopoietic precursor cell,CL:0008001,0,5,0,1,6,label,,skos:exactMatch
+level_2_labels,Epithelial cell of gingiva,gingival epithelial cell,CL:0002621,0,2,0,3,5,label,,skos:exactMatch
+level_2_labels,Metallothionein+ fibroblast,fibroblast:Metallothionein-positive,CL:0000057,0,0,5,0,5,label,,skos:narrowMatch
+level_2_labels,Mesodermal cell,mesodermal cell,CL:0000222,0,0,0,4,4,label,,skos:exactMatch
+level_2_labels,ANGPTL7+NRP2+ fibroblast,fibroblast:ANGPTL7+NRP2+,CL:0000057,0,2,0,1,3,label,,skos:narrowMatch
+level_2_labels,Myofibroblast,myofibroblast cell,CL:0000186,1,2,0,0,3,label,,skos:exactMatch
+level_2_labels,Epithelial cell of stomach,epithelial cell of stomach,CL:0002178,0,2,0,0,2,label,,skos:exactMatch
+level_2_labels,IGFBP6+APOD+ fibroblast,fibroblast:IGFBP6+APOD+,CL:0000057,0,1,0,1,2,label,,skos:narrowMatch
+level_2_labels,Trophoblast,trophoblast cell,CL:0000351,0,0,0,2,2,label,,skos:exactMatch
+level_2_labels,Epithelial cell of liver,epithelial cell:liver,CL:0000066,0,0,0,1,1,label,,skos:narrowMatch
+level_2_labels,Epithelial cell of pancreas,epithelial cell of pancreas,CL:0000083,0,0,1,0,1,label,,skos:exactMatch
+level_2_labels,Epithelial cell of thymus,epithelial cell of thymus,CL:0002293,1,0,0,0,1,label,,skos:exactMatch
+level_2_labels,G0S2+PPP1R14A+ fibroblast,fibroblast:G0S2+PPP1R14A+,CL:0000057,0,1,0,0,1,label,,skos:narrowMatch
+level_2_labels,Glial cell of intestine,glial cell:intestine,CL:0000125,0,1,0,0,1,label,,skos:narrowMatch
+level_2_labels,POSTN fibroblast,fibroblast:POSTN,CL:0000057,0,0,1,0,1,label,,skos:narrowMatch
+level_2_labels,Spermatocyte,spermatocyte,CL:0000017,0,0,0,1,1,label,,skos:exactMatch
+level_2_labels,Tip EC,endothelial tip cell,CL:0000704,0,1,0,0,1,label,,skos:exactMatch
+level_3_labels,Excitatory neuron,neuron:excitatory,CL:0000540,271757,53018,39883,18151,382809,label,,skos:narrowMatch
+level_3_labels,Oligodendrocyte,oligodendrocyte:brain,CL:0000128,28192,48530,45599,32585,154906,label,,skos:narrowMatch
+level_3_labels,Inhibitory neuron,neuron:inhibitory,CL:0000540,77858,24577,12458,18199,133092,label,,skos:narrowMatch
+level_3_labels,Astrocyte,astrocyte:brain,CL:0000127,13138,16442,16526,8147,54253,label,,skos:narrowMatch
+level_3_labels,Miscellaneous neuron,neuron:miscellaneous,CL:0000540,14557,6118,1856,1972,24503,label,,skos:narrowMatch
+level_3_labels,Macrophage,macrophage,CL:0000235,4746,7225,3022,2961,17954,label,,skos:exactMatch
+level_3_labels,NA,unmapped,unmapped,2549,12196,1162,1089,16996,placeholder,the cell's predicted hierarchy does not reach this depth,
+level_3_labels,Ciliary body cell,epithelial cell:ciliary body,CL:0000066,5171,1806,509,1692,9178,label,,skos:narrowMatch
+level_3_labels,Eye melanocyte,melanocyte:eye,CL:0000148,4416,1531,994,889,7830,label,,skos:narrowMatch
+level_3_labels,B cell,B cell,CL:0000236,415,3121,58,47,3641,label,,skos:exactMatch
+level_3_labels,Amacrine cell,amacrine cell,CL:0000561,1038,1132,222,118,2510,label,,skos:exactMatch
+level_3_labels,Red blood cell,erythrocyte,CL:0000232,106,1120,70,336,1632,label,,skos:exactMatch
+level_3_labels,T/NK cell,lymphocyte:T/NK,CL:0000542,58,573,12,38,681,label,,skos:narrowMatch
+level_3_labels,Ganglion cell,retinal ganglion cell,CL:0000740,84,312,66,10,472,label,,skos:exactMatch
+level_3_labels,Renal epithelial cell - proximal tubules,epithelial cell of proximal tubule,CL:0002306,2,10,0,415,427,label,,skos:exactMatch
+level_3_labels,Dendritic cell,dendritic cell,CL:0000451,135,79,55,62,331,label,,skos:exactMatch
+level_3_labels,Mammary basal cell,basal-myoepithelial cell of mammary gland,CL:0002324,0,2,0,212,214,label,,skos:exactMatch
+level_3_labels,Luminal cell,epithelial cell:testis luminal,CL:0000066,0,0,0,211,211,label,,skos:narrowMatch
+level_3_labels,Bipolar cell,retinal bipolar neuron,CL:0000748,38,98,32,23,191,label,,skos:exactMatch
+level_3_labels,Renal intercalated cell,renal intercalated cell,CL:0005010,52,86,6,44,188,label,,skos:exactMatch
+level_3_labels,Renal epithelial cell - distal tubules,epithelial cell of distal tubule,CL:0002305,73,63,12,3,151,label,,skos:exactMatch
+level_3_labels,Horizontal cell,retina horizontal cell,CL:0000745,68,33,29,13,143,label,,skos:exactMatch
+level_3_labels,Skeletal muscle myoblast,skeletal muscle myoblast,CL:0000515,4,19,2,71,96,label,,skos:exactMatch
+level_3_labels,Merkel cell carcinoma enriched epithelial cell,Merkel cell,CL:0000242,2,2,2,66,72,label,,skos:narrowMatch
+level_3_labels,Basal cell of bladder,basal cell:bladder,CL:0000646,2,51,0,1,54,label,,skos:narrowMatch
+level_3_labels,Leydig cell,Leydig cell,CL:0000178,8,28,5,11,52,label,,skos:exactMatch
+level_3_labels,Aerocyte,alveolar capillary type 2 endothelial cell,CL:4028003,1,37,2,0,40,label,,skos:exactMatch
+level_3_labels,Tuft cell,intestinal tuft cell,CL:0019032,13,23,1,2,39,label,,skos:exactMatch
+level_3_labels,Monocyte,monocyte,CL:0000576,7,23,7,1,38,label,,skos:exactMatch
+level_3_labels,Melanocyte,melanocyte:gingiva,CL:0000148,2,9,4,18,33,label,,skos:narrowMatch
+level_3_labels,Supporting-like PAX8+ cell,epithelial cell:testis supporting-like PAX8+ cell,CL:0000066,0,1,0,30,31,label,,skos:narrowMatch
+level_3_labels,Granulosa cell,granulosa cell,CL:0000501,1,16,2,6,25,label,,skos:exactMatch
+level_3_labels,Granulocyte,granulocyte,CL:0000094,0,18,0,0,18,label,,skos:exactMatch
+level_3_labels,Fetal MHC- capillary EC,capillary endothelial cell:MHC- fetal,CL:0002144,0,14,0,0,14,label,,skos:narrowMatch
+level_3_labels,HSC,hematopoietic stem cell,CL:0000037,5,6,0,3,14,label,,skos:exactMatch
+level_3_labels,CLDN3+ epithelial cell,epithelial cell:CLDN3+ ovary,CL:0000066,0,2,0,11,13,label,,skos:narrowMatch
+level_3_labels,Mammary luminal cell,luminal hormone-sensing cell of mammary gland,CL:4033058,1,3,0,8,12,label,,skos:exactMatch
+level_3_labels,Megakaryocyte,megakaryocyte,CL:0000556,0,9,3,0,12,label,,skos:exactMatch
+level_3_labels,Enteroendocrine cell,enteroendocrine cell:intestinal,CL:0000164,4,6,0,1,11,label,,skos:narrowMatch
+level_3_labels,PP cell,pancreatic PP cell,CL:0002275,8,1,1,0,10,label,,skos:exactMatch
+level_3_labels,Sertoli cell,Sertoli cell,CL:0000216,6,1,2,1,10,label,,skos:exactMatch
+level_3_labels,Atrial cardiomyocyte,regular atrial cardiac myocyte,CL:0002129,1,7,1,0,9,label,,skos:exactMatch
+level_3_labels,Club cell,club cell:lung,CL:0000158,0,7,0,2,9,label,,skos:narrowMatch
+level_3_labels,Neuroendocrine cell,pulmonary neuroendocrine cell,CL:1000223,4,5,0,0,9,label,,skos:exactMatch
+level_3_labels,Chromaffin cell,chromaffin cell of adrenal gland,CL:1000426,0,5,1,0,6,label,,skos:exactMatch
+level_3_labels,Steroidogenic cell,adrenal gland glandular cell:steroidogenic,CL:1001601,1,5,0,0,6,label,,skos:narrowMatch
+level_3_labels,Ventricular cardiomyocyte,ventricular cardiac muscle cell,CL:2000046,2,4,0,0,6,label,,skos:exactMatch
+level_3_labels,AFP+ epithelial cell,epithelial cell:AFP+ ovary,CL:0000066,0,0,0,5,5,label,,skos:narrowMatch
+level_3_labels,PCP4+ vascular smooth muscle cell,vascular associated smooth muscle cell:PCP4+,CL:0000359,0,5,0,0,5,label,,skos:narrowMatch
+level_3_labels,Renal epithelial cell - Loop of Henle,kidney loop of Henle epithelial cell,CL:1000909,0,4,0,1,5,label,,skos:exactMatch
+level_3_labels,ACTA2+ arterial EC,endothelial cell of artery:ACTA2+,CL:1000413,0,4,0,0,4,label,,skos:narrowMatch
+level_3_labels,CREB+MT1A+ vascular smooth muscle cell,vascular associated smooth muscle cell:CREB+MT1A+,CL:0000359,0,3,0,1,4,label,,skos:narrowMatch
+level_3_labels,Alveolar epithelial cell,pulmonary alveolar epithelial cell,CL:0000322,1,2,0,0,3,label,,skos:exactMatch
+level_3_labels,Cytotrophoblast,trophoblast cell:cytotrophoblast,CL:0000351,0,0,0,3,3,label,,skos:narrowMatch
+level_3_labels,Multiciliated cell,lung multiciliated epithelial cell,CL:1000271,0,0,0,3,3,label,,skos:exactMatch
+level_3_labels,Cycling glial cell,cycling glial cell:intestine,CL:4047002,0,1,0,1,2,label,,skos:narrowMatch
+level_3_labels,Epithelial cell of conjunctiva,conjunctival epithelial cell,CL:1000432,0,2,0,0,2,label,,skos:exactMatch
+level_3_labels,Metallothionein+ smooth muscle cell,vascular associated smooth muscle cell:Metallothionein+,CL:0000359,0,1,0,1,2,label,,skos:narrowMatch
+level_3_labels,Sympathoblast,adrenal gland glandular cell:sympathoblast,CL:1001601,1,1,0,0,2,label,,skos:narrowMatch
+level_3_labels,cholangiocyte,cholangiocyte,CL:1000488,0,0,0,2,2,label,,skos:exactMatch
+level_3_labels,Capsular cell,adrenal gland glandular cell:capsular,CL:1001601,0,1,0,0,1,label,,skos:narrowMatch
+level_3_labels,Cone cell,retinal cone cell,CL:0000573,0,1,0,0,1,label,,skos:exactMatch
+level_3_labels,Delta cell,type D cell of stomach,CL:0002267,0,1,0,0,1,label,,skos:exactMatch
+level_3_labels,EoBaMa Progenitor,granulocytopoietic cell:eosinophil-basophil-mast cell precursor,CL:0002191,0,1,0,0,1,label,,skos:narrowMatch
+level_3_labels,Fetal MHC- venous EC,fetal vein endothelial cell:MHC-,CL:4047011,0,0,1,0,1,label,,skos:narrowMatch
+level_3_labels,Keratinocyte,keratinocyte,CL:0000312,0,0,0,1,1,label,,skos:exactMatch
+level_3_labels,MPP,hematopoietic multipotent progenitor cell,CL:0000837,0,0,0,1,1,label,,skos:exactMatch
+level_3_labels,MYOM1+ skeletal muscle cell,cell of skeletal muscle:MYOM1+,CL:0000188,0,1,0,0,1,label,,skos:narrowMatch
+level_3_labels,Mammary luminal progenitor,luminal adaptive secretory precursor cell of mammary gland,CL:4033057,0,0,0,1,1,label,,skos:exactMatch
+level_3_labels,Peritubular myoid cell,peritubular myoid cell,CL:0002481,0,0,1,0,1,label,,skos:exactMatch
+level_3_labels,Pulmonary ionocyte,pulmonary ionocyte,CL:0017000,0,1,0,0,1,label,,skos:narrowMatch
+level_3_labels,Rod cell,retinal rod cell,CL:0000604,0,1,0,0,1,label,,skos:exactMatch
+level_3_labels,SRGN+ arterial EC,endothelial cell of artery:SRGN+,CL:1000413,0,1,0,0,1,label,,skos:narrowMatch
+level_3_labels,Spermatogonial stem cell,spermatogonium,CL:0000020,0,0,0,1,1,label,,skos:exactMatch
+level_3_labels,Surface mucous cell,mucous cell of stomach:surface,CL:0002180,0,1,0,0,1,label,,skos:narrowMatch
+level_3_labels,Thymic myoid cell,epithelial cell of thymus:myoid,CL:0002293,1,0,0,0,1,label,,skos:narrowMatch
+level_4_labels,Cortical excitatory neuron,neuron:cortical excitatory,CL:0000540,204786,36275,32641,13537,287239,label,,skos:narrowMatch
+level_4_labels,NA,unmapped,unmapped,43162,63996,44682,33696,185536,placeholder,the cell's predicted hierarchy does not reach this depth,
+level_4_labels,PLCH1 L4/5 excitatory neuron,neuron:PLCH1 L4/5 excitatory,CL:0000540,53479,9216,6140,4380,73215,label,,skos:narrowMatch
+level_4_labels,CGE-derived inhibitory neuron,caudal ganglionic eminence derived cortical interneuron,CL:4023064,25232,9069,4848,3063,42212,label,,skos:exactMatch
+level_4_labels,PVALB inhibitory neuron,neuron:PVALB inhibitory,CL:0000540,27332,6285,3906,1739,39262,label,,skos:narrowMatch
+level_4_labels,Fibrous astrocyte,fibrous astrocyte:brain,CL:4042008,8839,9464,8459,6503,33265,label,,skos:narrowMatch
+level_4_labels,Oligodendrocyte progenitor cell,oligodendrocyte precursor cell,CL:0002453,3823,8137,6736,3626,22322,label,,skos:exactMatch
+level_4_labels,Splatter neuron,neuron:splatter,CL:0000540,10889,6898,1627,1949,21363,label,,skos:narrowMatch
+level_4_labels,MGE-derived inhibitory neuron,medial ganglionic eminence derived GABAergic cortical interneuron,CL:4023069,13212,4076,1661,1178,20127,label,,skos:exactMatch
+level_4_labels,Protoplasmic astrocyte,protoplasmic astrocyte:brain,CL:4042007,4227,4193,5976,2068,16464,label,,skos:narrowMatch
+level_4_labels,Tissue resident macrophage,tissue-resident macrophage,CL:0000864,3163,6600,2869,2460,15092,label,,skos:exactMatch
+level_4_labels,CXCL14 inhibitory neuron,neuron:CXCL14 inhibitory,CL:0000540,8905,2751,1345,1116,14117,label,,skos:narrowMatch
+level_4_labels,Medium spiny neurons,medium spiny neuron,CL:1001474,822,236,58,10995,12111,label,,skos:exactMatch
+level_4_labels,Pyramidal neuron,pyramidal neuron,CL:0000598,2006,4140,275,5,6426,label,,skos:exactMatch
+level_4_labels,Hippocampal excitatory neurons,neuron:hippocampal excitatory,CL:0000540,3636,865,313,56,4870,label,,skos:narrowMatch
+level_4_labels,Amygdala excitatory neuron,amygdala excitatory neuron,CL:4023039,2838,439,35,25,3337,label,,skos:exactMatch
+level_4_labels,Upper rhombic lip-derived neuron,neuron:upper rhombic lip-derived,CL:0000540,2704,304,275,13,3296,label,,skos:narrowMatch
+level_4_labels,Plasma cell,plasma cell,CL:0000786,365,2818,51,21,3255,label,,skos:exactMatch
+level_4_labels,Thalamic excitatory neuron,thalamic excitatory neuron,CL:4023068,1848,232,133,90,2303,label,,skos:exactMatch
+level_4_labels,cDC,conventional dendritic cell,CL:0000990,409,285,162,217,1073,label,,skos:exactMatch
+level_4_labels,Cerebellar inhibitory neuron,neuron:cerebellar inhibitory,CL:0000540,759,205,63,32,1059,label,,skos:narrowMatch
+level_4_labels,Lower rhombic lip-derived neuron,neuron:lower rhombic lip-derived,CL:0000540,797,144,55,6,1002,label,,skos:narrowMatch
+level_4_labels,Midbrain-derived inhibitory neuron,midbrain-derived inhibitory neuron,CL:4023079,360,223,89,22,694,label,,skos:exactMatch
+level_4_labels,T cell,T cell,CL:0000084,53,446,19,35,553,label,,skos:exactMatch
+level_4_labels,B cell precursor,precursor B cell,CL:0000817,262,200,11,20,493,label,,skos:exactMatch
+level_4_labels,LYVE1 macrophage,macrophage:LYVE1,CL:0000235,195,158,45,70,468,label,,skos:narrowMatch
+level_4_labels,ILC,innate lymphoid cell,CL:0001065,148,75,12,3,238,label,,skos:exactMatch
+level_4_labels,CCSER1 mammary basal cell,basal-myoepithelial cell of mammary gland:CCSER1,CL:0002324,5,4,2,224,235,label,,skos:narrowMatch
+level_4_labels,Podocyte,podocyte,CL:0000653,43,76,2,65,186,label,,skos:exactMatch
+level_4_labels,Erythroblast,erythroblast,CL:0000765,3,52,4,90,149,label,,skos:exactMatch
+level_4_labels,Mammillary body neuron,mammillary body neuron,CL:4023074,35,103,7,1,146,label,,skos:exactMatch
+level_4_labels,IL1RAPL1+ Leyding cell,Leydig cell:IL1RAPL1+,CL:0000178,26,45,17,23,111,label,,skos:narrowMatch
+level_4_labels,ROBO2+ fetal Sertoli cell,Sertoli cell:ROBO2+ fetal,CL:0000216,62,7,23,3,95,label,,skos:narrowMatch
+level_4_labels,M1 macrophage,inflammatory macrophage,CL:0000863,26,30,13,19,88,label,,skos:exactMatch
+level_4_labels,PCP4L1+ bipolar cell,retinal bipolar neuron:PCP4L1+,CL:0000748,17,51,9,9,86,label,,skos:narrowMatch
+level_4_labels,Cone-OFF-bipolar cell,OFF-bipolar cell:cone,CL:0000750,16,53,16,0,85,label,,skos:narrowMatch
+level_4_labels,Type B intercalated cell,renal beta-intercalated cell,CL:0002201,11,45,6,1,63,label,,skos:exactMatch
+level_4_labels,DIAPH3+ macrophage,macrophage:DIAPH3+,CL:0000235,8,16,7,28,59,label,,skos:narrowMatch
+level_4_labels,MT2A+ granulosa cell,granulosa cell:MT2A+,CL:0000501,2,40,2,14,58,label,,skos:narrowMatch
+level_4_labels,NK cell,natural killer cell,CL:0000623,1,39,1,7,48,label,,skos:exactMatch
+level_4_labels,DKK1+MMP1+ basal cell of bladder,basal cell:DKK1+MMP1+ bladder,CL:0000646,2,42,0,1,45,label,,skos:narrowMatch
+level_4_labels,KRT6B mammary basal cell,basal-myoepithelial cell of mammary gland:KRT6B,CL:0002324,0,0,0,36,36,label,,skos:narrowMatch
+level_4_labels,Mast cell,mast cell,CL:0000097,0,18,0,1,19,label,,skos:exactMatch
+level_4_labels,Cycling T/NK cell,lymphocyte:cycling T/NK,CL:0000542,4,12,0,0,16,label,,skos:narrowMatch
+level_4_labels,Cone-ON-bipolar cell,ON-bipolar cell:cone,CL:0000749,4,5,5,1,15,label,,skos:narrowMatch
+level_4_labels,PIP mammary luminal cell,luminal hormone-sensing cell of mammary gland:PIP,CL:4033058,2,9,0,3,14,label,,skos:narrowMatch
+level_4_labels,CD16 monocyte,monocyte:CD16,CL:0000576,5,3,1,1,10,label,,skos:narrowMatch
+level_4_labels,Cycling macrophage,cycling macrophage,CL:4033076,0,0,0,6,6,label,,skos:exactMatch
+level_4_labels,Neutrophil,neutrophil,CL:0000775,0,5,1,0,6,label,,skos:exactMatch
+level_4_labels,mregDC,dendritic cell:mature dendritic cell enriched in immunoregulatory molecules,CL:0000451,0,4,0,1,5,label,,skos:narrowMatch
+level_4_labels,Secretoglobin mammary luminal cell,luminal hormone-sensing cell of mammary gland:Secretoglobin,CL:4033058,0,1,0,3,4,label,,skos:narrowMatch
+level_4_labels,AT1,pulmonary alveolar type 1 cell,CL:0002062,0,2,0,1,3,label,,skos:exactMatch
+level_4_labels,AT2,pulmonary alveolar type 2 cell,CL:0002063,2,1,0,0,3,label,,skos:exactMatch
+level_4_labels,Secretory cell,keratinocyte:secretory,CL:0000312,1,1,1,0,3,label,,skos:narrowMatch
+level_4_labels,Fetal MHC- Collagen+ arterial EC,fetal artery endothelial cell:MHC- collagen+,CL:4047006,0,0,0,2,2,label,,skos:narrowMatch
+level_4_labels,Naive B cell,naive B cell,CL:0000788,0,1,1,0,2,label,,skos:exactMatch
+level_4_labels,CD14 monocyte,CD14-positive monocyte,CL:0001054,0,1,0,0,1,label,,skos:exactMatch
+level_4_labels,CXCL14+POSTN+ fibroblast,fibroblast:CXCL14+ POSTN+,CL:0000057,1,0,0,0,1,label,,skos:narrowMatch
+level_4_labels,CXCL2/3+ surface mucous cell,mucous cell of stomach:CXCL2/3+ surface,CL:0002180,0,1,0,0,1,label,,skos:narrowMatch
+level_4_labels,Cycling B,cycling B cell,CL:4033068,0,1,0,0,1,label,,skos:exactMatch
+level_4_labels,FOS+ basal cell of bladder,basal cell:FOS+ bladder,CL:0000646,0,1,0,0,1,label,,skos:narrowMatch
+level_4_labels,Fetal HBG+ erythrocyte,erythrocyte:fetal,CL:0000232,0,1,0,0,1,label,,skos:narrowMatch
+level_4_labels,Fetal MHC- Collagen+ venous EC,fetal vein endothelial cell:MHC- collagen-,CL:4047011,0,0,1,0,1,label,,skos:narrowMatch
+level_4_labels,Germinal center B cell,germinal center B cell,CL:0000844,1,0,0,0,1,label,,skos:exactMatch
+level_4_labels,Granular keratinocyte,granular cell of epidermis,CL:0002189,0,1,0,0,1,label,,skos:exactMatch
+level_4_labels,INSL3+ Leydig cell,Leydig cell:INSL3+,CL:0000178,0,1,0,0,1,label,,skos:narrowMatch
+level_4_labels,Immature medullary thymic epithelial cell,medullary thymic epithelial cell:immature,CL:0002365,0,0,0,1,1,label,,skos:narrowMatch
+level_4_labels,MMP7+ basal cell of bladder,basal cell:MMP7+ bladder,CL:0000646,0,1,0,0,1,label,,skos:narrowMatch
+level_4_labels,PAX8+ granulosa cell,granulosa cell,CL:0000501,0,1,0,0,1,label,,skos:narrowMatch
+level_4_labels,Peritubular myoid cell progenitor,peritubular myoid cell:progenitor,CL:0002481,0,0,1,0,1,label,,skos:narrowMatch
+level_4_labels,Round spermatid,spermatid:round,CL:0000018,0,1,0,0,1,label,,skos:narrowMatch
+level_4_labels,SCGB3A1 mammary luminal progenitor,luminal adaptive secretory precursor cell of mammary gland:SCGB3A1,CL:4033057,0,0,0,1,1,label,,skos:narrowMatch
+level_4_labels,SLC13A4+ Syncytiotrophoblast,syncytiotrophoblast cell:SLC13A4+,CL:0000525,0,0,0,1,1,label,,skos:narrowMatch
+level_4_labels,SPINK1+SGMS2+ cholangiocyte,cholangiocyte:SPINK1+SGMS2+,CL:1000488,0,0,0,1,1,label,,skos:narrowMatch
+level_4_labels,Type A intercalated cell,renal alpha-intercalated cell,CL:0005011,0,1,0,0,1,label,,skos:exactMatch
+level_4_labels,Villous cytotrophoblast,placental villous trophoblast:cytotrophoblast,CL:2000060,0,0,0,1,1,label,,skos:narrowMatch
+level_5_labels,NA,unmapped,unmapped,172154,120306,80124,56110,428694,placeholder,the cell's predicted hierarchy does not reach this depth,
+level_5_labels,Deep-layer excitatory neuron,neuron:deep-layer excitatory,CL:0000540,113277,21347,19787,5964,160375,label,,skos:narrowMatch
+level_5_labels,Upper-layer excitatory neuron,neuron:upper-layer excitatory,CL:0000540,91983,15171,12887,7590,127631,label,,skos:narrowMatch
+level_5_labels,VIP inhibitory neuron,VIP GABAergic cortical interneuron,CL:4023016,14323,6704,3167,2095,26289,label,,skos:exactMatch
+level_5_labels,SST inhibitory neuron,sst GABAergic cortical interneuron,CL:4023017,13368,4134,1703,1186,20391,label,,skos:exactMatch
+level_5_labels,SV2C inhibitory neuron,caudal ganglionic eminence derived cortical interneuron:SV2C,CL:4023064,11179,2481,1709,980,16349,label,,skos:narrowMatch
+level_5_labels,Microglia,microglial cell,CL:0000129,3038,6631,2881,2422,14972,label,,skos:exactMatch
+level_5_labels,D2 medium spiny neuron,indirect pathway medium spiny neuron,CL:4023029,154,111,10,5677,5952,label,,skos:exactMatch
+level_5_labels,D1 medium spiny neuron,direct pathway medium spiny neuron,CL:4023026,164,22,14,4268,4468,label,,skos:exactMatch
+level_5_labels,Hippocampal CA1-3 neuron,neuron:hippocampal CA1-3 excitatory,CL:0000540,1321,277,63,14,1675,label,,skos:narrowMatch
+level_5_labels,Eccentric medium spiny neuron,eccentric medium spiny neuron,CL:4030057,445,67,27,1054,1593,label,,skos:exactMatch
+level_5_labels,Hippocampal CA4 neuron,neuron:hippocampal CA4 excitatory,CL:0000540,1246,142,40,5,1433,label,,skos:narrowMatch
+level_5_labels,Hippocampal dentate gyrus neuron,neuron:hippocampal dentate gyrus excitatory,CL:0000540,676,229,100,18,1023,label,,skos:narrowMatch
+level_5_labels,PAX2 inhibitory neuron,neuron:PAX2 cerebellar inhibitory,CL:0000540,529,144,45,14,732,label,,skos:narrowMatch
+level_5_labels,cDC2,CD1c-positive myeloid dendritic cell,CL:0002399,210,90,12,14,326,label,,skos:exactMatch
+level_5_labels,ProB cell,pro-B cell,CL:0000826,159,142,8,16,325,label,,skos:exactMatch
+level_5_labels,SLAMF1-XCL+ ILC,innate lymphoid cell:SLAMF1- XCL+,CL:0001065,176,21,4,0,201,label,,skos:narrowMatch
+level_5_labels,CD4 T cell,"CD4-positive, alpha-beta T cell",CL:0000624,17,142,4,9,172,label,,skos:exactMatch
+level_5_labels,SCGN inhibitory neuron,neuron:SCGN cerebellar inhibitory,CL:0000540,56,30,6,2,94,label,,skos:narrowMatch
+level_5_labels,Late hemoglobin+ erythroblast,erythroblast:late hemoglobin+,CL:0000765,3,54,2,24,83,label,,skos:narrowMatch
+level_5_labels,CD8 T cell,T cell:CD8,CL:0000084,6,34,2,0,42,label,,skos:narrowMatch
+level_5_labels,Double positive T cell,"double-positive, alpha-beta thymocyte",CL:0000809,19,22,1,0,42,label,,skos:exactMatch
+level_5_labels,abT (entry) cell,alpha-beta T cell,CL:0000789,0,36,3,1,40,label,,skos:exactMatch
+level_5_labels,SLAMF1+XCL- ILC,innate lymphoid cell:SLAMF1+ XCL-,CL:0001065,4,30,1,2,37,label,,skos:narrowMatch
+level_5_labels,CD56 NK cell,"CD16-negative, CD56-bright natural killer cell, human",CL:0000938,8,9,0,0,17,label,,skos:exactMatch
+level_5_labels,PreB cell,precursor B cell:preB,CL:0000817,3,8,1,3,15,label,,skos:narrowMatch
+level_5_labels,Tissue-resident NK cell,natural killer cell:tissue-resident,CL:0000623,5,2,2,0,9,label,,skos:narrowMatch
+level_5_labels,Hofbauer cell,Hofbauer cell,CL:3000001,0,5,3,0,8,label,,skos:exactMatch
+level_5_labels,cDC1,CD141-positive myeloid dendritic cell,CL:0002394,4,4,0,0,8,label,,skos:exactMatch
+level_5_labels,CD16 NK cell,"CD16-positive, CD56-dim natural killer cell, human",CL:0000939,0,7,0,0,7,label,,skos:exactMatch
+level_5_labels,Agonist T cell,T cell:agonist,CL:0000084,1,1,0,1,3,label,,skos:narrowMatch
+level_5_labels,Early SOX4+ erythroblast,erythroblast:early SOX4+,CL:0000765,0,0,0,1,1,label,,skos:narrowMatch
+level_5_labels,INF-activated T cell,T cell:IFN-activated,CL:0000084,0,1,0,0,1,label,,skos:narrowMatch
+level_5_labels,Intermediate EPCAM+ erythroblast,erythroblast:intermediate EPCAM+,CL:0000765,0,1,0,0,1,label,,skos:narrowMatch
+level_5_labels,MHCII low CD14 monocyte,CD14-positive monocyte:MHCII low,CL:0001054,0,1,0,0,1,label,,skos:narrowMatch
+level_6_labels,NA,unmapped,unmapped,221630,142184,90296,73934,528044,placeholder,the cell's predicted hierarchy does not reach this depth,
+level_6_labels,L2/3 excitatory neuron,neuron:L2/3 excitatory,CL:0000540,95125,15819,13694,7815,132453,label,,skos:narrowMatch
+level_6_labels,TSHZ2 L4/5 excitatory neuron,neuron:TSHZ2 L4/5 excitatory,CL:0000540,33122,7060,6937,1842,48961,label,,skos:narrowMatch
+level_6_labels,L4 excitatory neuron,neuron:L4 excitatory,CL:0000540,29970,5246,3729,1912,40857,label,,skos:narrowMatch
+level_6_labels,L5/6 excitatory neuron,neuron:l5/6 excitatory,CL:0000540,21833,3244,3532,974,29583,label,,skos:narrowMatch
+level_6_labels,L6 excitatory neuron,neuron:L6 excitatory,CL:0000540,9512,2622,1826,619,14579,label,,skos:narrowMatch
+level_6_labels,L5 excitatory neuron,neuron:L5 excitatory,CL:0000540,7158,808,1467,94,9527,label,,skos:narrowMatch
+level_6_labels,L5b excitatory neuron,neuron:L5b excitatory,CL:0000540,6143,1294,1120,272,8829,label,,skos:narrowMatch
+level_6_labels,Memory CD8 T cell,"CD8-positive, alpha-beta memory T cell",CL:0000909,4,34,0,0,38,label,,skos:exactMatch
+level_6_labels,Memory CD4 T cell,"CD4-positive, alpha-beta memory T cell",CL:0000897,6,19,1,6,32,label,,skos:exactMatch
+level_6_labels,Naive CD4 T cell,"naive thymus-derived CD4-positive, alpha-beta T cell",CL:0000895,0,29,0,2,31,label,,skos:exactMatch
+level_6_labels,GZMK NK cell,natural killer cell:GZMK,CL:0000623,14,11,1,0,26,label,,skos:narrowMatch
+level_6_labels,Treg cell,"CD4-positive, CD25-positive, alpha-beta regulatory T cell",CL:0000792,8,18,0,0,26,label,,skos:exactMatch
+level_6_labels,Cycling late hemoglobin+ erythroblast,erythroblast:cycling late hemoglobin+,CL:0000765,2,4,2,0,8,label,,skos:narrowMatch
+level_6_labels,GZMK cytotoxic CD4 T cell,"CD4-positive, alpha-beta cytotoxic T cell:GZMK",CL:0000934,1,6,0,0,7,label,,skos:narrowMatch
+level_6_labels,KLRB1 cytotoxic CD4 T,"CD4-positive, alpha-beta cytotoxic T cell:KLRB1",CL:0000934,0,7,0,0,7,label,,skos:narrowMatch
+level_6_labels,CD8aa+ T cell,T cell:CD8aa+,CL:0000084,0,0,1,0,1,label,,skos:narrowMatch
+level_6_labels,Naive CD8 T cell,"naive thymus-derived CD8-positive, alpha-beta T cell",CL:0000900,0,1,0,0,1,label,,skos:exactMatch
+level_7_labels,NA,unmapped,unmapped,424526,178378,122606,87470,812980,placeholder,the cell's predicted hierarchy does not reach this depth,
+level_7_labels,GZMB CD8 T cell,"CD8-positive, alpha-beta memory T cell:GZMB",CL:0000909,2,13,0,0,15,label,,skos:narrowMatch
+level_7_labels,GZMK CD8 T cell,granzyme K-associated CD8 T cell,CL:4052021,0,12,0,0,12,label,,skos:exactMatch
+level_7_labels,KLRB1 CD8 T cell,"CD8-positive, alpha-beta memory T cell:KLRB1",CL:0000909,0,3,0,0,3,label,,skos:narrowMatch
+level_8_labels,NA,unmapped,unmapped,424528,178406,122606,87470,813010,placeholder,the cell's predicted hierarchy does not reach this depth,
