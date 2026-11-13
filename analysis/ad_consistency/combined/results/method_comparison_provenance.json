@@ -1,0 +1,36 @@
+{
+  "inputs": {
+    "meta": {
+      "path": "expanded/results/meta_sensitivity.csv",
+      "sha256": "9674d94d5ceb83d47acf7a427dd4f568f067febb45f05f1e0940a66594fb550e"
+    },
+    "claims": {
+      "path": "added_claims/claims.csv",
+      "sha256": "9ad61ba833129363022c44832bab8eba4fa9d879760613fecbaf178e9a8a27ca"
+    },
+    "AD_EOAD_preclinical": {
+      "path": "completion/results/results/AD_EOAD_preclinical/joint_effects.csv",
+      "sha256": "75c2b45e5a32a3843c1ea0b3dc561d68c21d1e53ec38b68124be5f239fb54970"
+    },
+    "AD_DSAD_preclinical": {
+      "path": "completion/results/results/AD_DSAD_preclinical/joint_effects.csv",
+      "sha256": "036e262c8a32fa0e051284584b6fbdd926383b0b821f60e9f192fd549434d877"
+    },
+    "script": {
+      "path": "combined/report.py",
+      "sha256": "31faf2165a3a3b9300f7fd3c4edfb1a811b0c5b06f52f74c775a52b0e3a1e513"
+    },
+    "style": {
+      "path": "plot_style.py",
+      "sha256": "fcca1d507fc330610340fdcfeaabf40741536309e12de319a84a597e46818475"
+    },
+    "scoring": {
+      "path": "added_claims/scoring.py",
+      "sha256": "5f190c8c6aff3cda1fd15eee2a761bfcf46689171062f1b510ff301e22a6d681"
+    }
+  },
+  "models_fitted": 0,
+  "pages": 2,
+  "claims_per_page": 11,
+  "registered_claims": 42
+}

@@ -1,6 +1,8 @@
 # Combined AD effects: two analyses
 
-Both analyses are complete and use only the approved final Fable
+**Updated comparison plot:** [ad_meta_vs_joint.pdf](results/ad_meta_vs_joint.pdf) now has two pages, each with 11 comparable claims: AD + EOAD + preclinical/control, then AD + DSAD + preclinical/control. It uses matching scenario definitions for meta and joint models, shared axes, 95% intervals and nominal-P support colours. [Plot details and coverage](results/METHOD_COMPARISON.md). The clinical AD/control results below remain a separate reference.
+
+Both primary analyses are complete and use only the approved final Fable
 `TIER1_TIER2_nobig` data. Diagnoses are exactly AD and Control. No clustering,
 reintegration, downsampling or gene-set scoring was needed.
 
