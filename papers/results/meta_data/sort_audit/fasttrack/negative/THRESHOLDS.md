@@ -70,6 +70,23 @@ Sources: spec sections 6.2, 6.5, 6.6 item 2, 6.7, 6.8 (`docs/spec/2026-11-13-sor
 - Sorted fraction, denominator `all`. For each ordered pair (A, B): of the cells A calls off-target and B has labelled (B's category not `not_in_object`), the share B calls off-target and the share B calls the same class, with Korn-Graubard intervals over donors. Cells A calls off-target that B has not labelled are counted beside it. The pair `az` and `cus_mmc` (and `az` with `f2_mmc`) gets its own line.
 - Consensus candidates: cells called the same off-target class by both blind labellings; by at least two labellings of any kind; by every labelling that labelled the cell. Per class, with donors.
 
+## 10. Per-cell statuses from F7's marker evidence (spec 6.4), added 2026-11-13 11:50 UTC
+
+Added on Mrinal's instruction that F7 is computing per-cell marker evidence (`fasttrack/evidence/evidence.tsv.gz`). Written before that file existed and before any of it was read.
+
+- **Statuses**, rules applied in order, first fit decides (spec 6.4): (1) the primary labelling's category is `unplaced`, `outside_vocabulary` or `empty_label` → **unresolved**; `not_in_object` → **unlabelled**, its own status, never merged into another; (2) class in the target set → **on-target**; (3) off-target call, off-target markers in range, on-target markers not above range → **confirmed** off-target single nucleus; (4) off-target call, off-target markers in range, on-target markers above range → **hybrid**; (5) off-target call, off-target markers below range, on-target markers present → **unsupported** call; (6) any other off-target call → **unresolved**.
+- **Off-target markers in range**: the cell's marker fraction for the class it was called ≥ the **5th** percentile of that fraction among reference cells of that class.
+- **On-target markers above range**: the largest of the cell's marker fractions for the target classes > the **95th** percentile of the same quantity among reference cells of the called class.
+- **On-target markers present**: that largest target-class marker fraction ≥ the **5th** percentile of the same quantity among reference on-target cells.
+- **Reference cells of a class**: unsorted nuclei that both blind classifiers place in that class (`az` under the primary unplaced rule, and `f2_mmc` if complete, else `cus_mmc`). **Primary reference**: the unsorted fraction of GSE263468, same `chemistry` value; when fewer than **50** reference cells of a class exist at that level, the chemistry family, then all chemistries of the fraction; the level used is recorded per class. **Second reference**: the unsorted studies (GSE243292, GSE303823, GSE284141, and GSE138852 and GSE287652 if they carry both labels), same rule; flagged as resting on another study, and flagged again where F7's README shows the pruned panel differs between studies.
+- **GSE327289** has no internal control, so its statuses use the second reference only, and the primary labelling must be one that labels GSE327289 (Azimuth was not run on it).
+- **Each labelling is taken as primary in turn** (spec 6.5). Flags beside the status, not changing it: the other blind classifier disagrees on broad class; an on-target cell carries off-target markers in range for some class (largest such class recorded).
+- **Sensitivity**: quantiles at 1st/99th and 10th/90th (spec 6.4, 6.8).
+- **Dataset purity** (spec 6.5): lower bound confirmed / all; upper bound (confirmed + hybrid + unresolved) / all; unsupported and unresolved also separately. Unlabelled cells counted beside, in neither bound.
+- **Floor, status version** (spec 6.6 item 2 as written): among unsorted nuclei the authors labelled as neurons, per donor, the share the procedure ends up calling **confirmed** for each off-target class; 95th percentile across donors, as in section 6 above.
+- **Detection, status version** (spec 6.7): rule 1 confirmed share > status floor; rule 2 confirmed count ≥ 30, ≥ 50 to quote; rule 4 the other blind classifier agrees on broad class for more than half of the confirmed cells; rule 3, **evidence part only** (my convention, since clustering and differential expression are not run): passes when (a) at least half of the labelling's class-k calls in the sorted fraction are confirmed or hybrid, and (b) the area under the ROC curve of the class-k marker fraction, class-k calls (any status) against on-target cells of the same stratum, is at least **0.90**.
+- The doublet score is recorded and described (hybrid against confirmed against on-target), never used as a filter (spec 6.2).
+
 ## Changes after results were seen
 
 None yet.
