@@ -1,0 +1,110 @@
+level	stratum	label	freq_present_sorted	freq_present_unsorted	n_sorted	n_unsorted	call
+supertype	10x	Chandelier_1	0.0	1.0	344.0	497.0	absent from sorted
+supertype	10x	Chandelier_2	0.0	0.0	255.0	128.0	neither
+supertype	10x	L2/3 IT_1	1.0	1.0	13181.0	5844.0	both
+supertype	10x	L2/3 IT_10	1.0	1.0	4721.0	1959.0	both
+supertype	10x	L2/3 IT_12	1.0	1.0	2963.0	1284.0	both
+supertype	10x	L2/3 IT_13	1.0	1.0	5368.0	2412.0	both
+supertype	10x	L2/3 IT_2	1.0	1.0	931.0	402.0	both
+supertype	10x	L2/3 IT_3	1.0	1.0	2958.0	1576.0	both
+supertype	10x	L2/3 IT_5	1.0	1.0	6180.0	2655.0	both
+supertype	10x	L2/3 IT_6	1.0	1.0	2043.0	904.0	both
+supertype	10x	L2/3 IT_7	1.0	1.0	2211.0	1028.0	both
+supertype	10x	L2/3 IT_8	1.0	1.0	2021.0	870.0	both
+supertype	10x	L4 IT_1	1.0	1.0	3282.0	1491.0	both
+supertype	10x	L4 IT_2	1.0	1.0	7852.0	3445.0	both
+supertype	10x	L4 IT_3	1.0	1.0	3664.0	1590.0	both
+supertype	10x	L4 IT_4	1.0	1.0	2772.0	1175.0	both
+supertype	10x	L5 ET_1	0.0	0.0	89.0	40.0	neither
+supertype	10x	L5 ET_2	0.01	0.0	410.0	155.0	neither
+supertype	10x	L5 IT_1	1.0	1.0	1912.0	791.0	both
+supertype	10x	L5 IT_2	1.0	1.0	5405.0	2367.0	both
+supertype	10x	L5 IT_3	1.0	1.0	1123.0	522.0	both
+supertype	10x	L5 IT_5	1.0	1.0	2877.0	1212.0	both
+supertype	10x	L5 IT_6	1.0	1.0	1221.0	537.0	both
+supertype	10x	L5 IT_7	0.98	0.91	959.0	404.0	both
+supertype	10x	L5/6 NP_1	0.24	0.1	756.0	318.0	neither
+supertype	10x	L5/6 NP_2	0.52	0.05	795.0	281.0	sorted only
+supertype	10x	L5/6 NP_3	0.0	0.0	160.0	58.0	neither
+supertype	10x	L5/6 NP_4	0.0	0.0	457.0	203.0	neither
+supertype	10x	L5/6 NP_6	0.0	0.0	186.0	71.0	neither
+supertype	10x	L6 CT_1	1.0	0.88	1055.0	404.0	both
+supertype	10x	L6 CT_2	1.0	1.0	2409.0	1003.0	both
+supertype	10x	L6 CT_3	0.18	0.01	482.0	207.0	neither
+supertype	10x	L6 CT_4	0.0	0.0	178.0	81.0	neither
+supertype	10x	L6 IT Car3_1	0.01	0.0	512.0	206.0	neither
+supertype	10x	L6 IT Car3_2	0.0	0.0	130.0	68.0	neither
+supertype	10x	L6 IT Car3_3	1.0	1.0	1694.0	686.0	both
+supertype	10x	L6 IT_1	1.0	0.78	924.0	384.0	both
+supertype	10x	L6 IT_2	1.0	1.0	7074.0	2769.0	both
+supertype	10x	L6b_1	0.0	0.0	246.0	96.0	neither
+supertype	10x	L6b_2	0.05	0.0	407.0	194.0	neither
+supertype	10x	L6b_3	0.0	0.0	105.0	43.0	neither
+supertype	10x	L6b_4	0.0	0.0	173.0	71.0	neither
+supertype	10x	L6b_5	0.0	0.0	267.0	103.0	neither
+supertype	10x	L6b_6	1.0	1.0	2781.0	1177.0	both
+supertype	10x	Lamp5_1	0.54	0.19	700.0	303.0	sorted only
+supertype	10x	Lamp5_2	1.0	1.0	1658.0	708.0	both
+supertype	10x	Lamp5_3	0.0	0.0	431.0	227.0	neither
+supertype	10x	Lamp5_4	0.0	0.0	169.0	78.0	neither
+supertype	10x	Lamp5_5	0.0	0.02	412.0	231.0	neither
+supertype	10x	Lamp5_6	0.0	0.0	155.0	103.0	neither
+supertype	10x	Lamp5_Lhx6_1	1.0	1.0	1621.0	717.0	both
+supertype	10x	Pax6_1	0.0	0.0	301.0	173.0	neither
+supertype	10x	Pax6_2	0.0	0.0	102.0	61.0	neither
+supertype	10x	Pax6_3	0.0	0.0	111.0	41.0	neither
+supertype	10x	Pax6_4	0.0	0.0	157.0	71.0	neither
+supertype	10x	Pvalb_1	0.33	0.0	666.0	263.0	neither
+supertype	10x	Pvalb_10	0.0	0.02	437.0	233.0	neither
+supertype	10x	Pvalb_12	0.0	0.06	419.0	227.0	neither
+supertype	10x	Pvalb_13	0.0	0.0	200.0	83.0	neither
+supertype	10x	Pvalb_14	0.0	0.0	320.0	153.0	neither
+supertype	10x	Pvalb_15	1.0	1.0	2942.0	1354.0	both
+supertype	10x	Pvalb_2	1.0	1.0	1990.0	882.0	both
+supertype	10x	Pvalb_3	0.0	0.0	408.0	197.0	neither
+supertype	10x	Pvalb_5	0.0	0.0	398.0	186.0	neither
+supertype	10x	Pvalb_6	0.06	0.39	607.0	303.0	neither
+supertype	10x	Pvalb_7	0.0	0.0	229.0	106.0	neither
+supertype	10x	Pvalb_8	0.0	0.0	140.0	69.0	neither
+supertype	10x	Pvalb_9	0.0	0.0	402.0	203.0	neither
+supertype	10x	Sncg_1	0.0	0.0	197.0	100.0	neither
+supertype	10x	Sncg_2	0.0	0.0	148.0	63.0	neither
+supertype	10x	Sncg_3	0.0	0.0	160.0	88.0	neither
+supertype	10x	Sncg_4	0.0	0.0	356.0	181.0	neither
+supertype	10x	Sncg_5	0.0	0.0	126.0	63.0	neither
+supertype	10x	Sncg_6	0.0	0.0	136.0	61.0	neither
+supertype	10x	Sncg_8	0.0	0.0	193.0	105.0	neither
+supertype	10x	Sst Chodl_1	0.0	0.0	100.0	48.0	neither
+supertype	10x	Sst Chodl_2	0.0	0.0	73.0	36.0	neither
+supertype	10x	Sst_1	0.0	0.0	261.0	77.0	neither
+supertype	10x	Sst_10	0.0	0.0	291.0	170.0	neither
+supertype	10x	Sst_11	0.0	0.0	108.0	93.0	neither
+supertype	10x	Sst_12	0.0	0.0	300.0	155.0	neither
+supertype	10x	Sst_13	0.02	0.4	521.0	301.0	neither
+supertype	10x	Sst_19	0.81	1.0	796.0	506.0	both
+supertype	10x	Sst_2	0.0	0.0	364.0	229.0	neither
+supertype	10x	Sst_20	0.0	0.0	138.0	88.0	neither
+supertype	10x	Sst_22	0.0	0.0	37.0	39.0	neither
+supertype	10x	Sst_23	0.0	0.0	161.0	96.0	neither
+supertype	10x	Sst_25	0.21	0.13	386.0	262.0	neither
+supertype	10x	Sst_3	0.64	1.0	760.0	542.0	both
+supertype	10x	Sst_4	0.0	0.0	261.0	116.0	neither
+supertype	10x	Sst_5	0.0	0.0	294.0	130.0	neither
+supertype	10x	Sst_7	0.0	0.0	177.0	65.0	neither
+supertype	10x	Sst_9	0.0	0.0	269.0	144.0	neither
+supertype	10x	Vip_1	0.0	0.0	320.0	204.0	neither
+supertype	10x	Vip_11	0.08	0.27	621.0	300.0	neither
+supertype	10x	Vip_12	0.0	0.0	328.0	214.0	neither
+supertype	10x	Vip_13	0.2	0.89	578.0	321.0	not assessable
+supertype	10x	Vip_14	0.0	0.0	124.0	55.0	neither
+supertype	10x	Vip_15	0.0	0.0	431.0	211.0	neither
+supertype	10x	Vip_16	0.0	0.0	173.0	78.0	neither
+supertype	10x	Vip_18	0.0	0.03	435.0	252.0	neither
+supertype	10x	Vip_19	0.06	0.24	609.0	334.0	neither
+supertype	10x	Vip_2	0.0	0.0	435.0	265.0	neither
+supertype	10x	Vip_21	0.0	0.0	233.0	147.0	neither
+supertype	10x	Vip_23	0.15	0.4	640.0	312.0	neither
+supertype	10x	Vip_4	0.06	1.0	660.0	406.0	not assessable
+supertype	10x	Vip_5	0.0	0.0	175.0	87.0	neither
+supertype	10x	Vip_6	0.0	0.0	291.0	108.0	neither
+supertype	10x	Vip_9	0.0	0.0	475.0	196.0	neither

@@ -87,6 +87,15 @@ Added on Mrinal's instruction that F7 is computing per-cell marker evidence (`fa
 - **Detection, status version** (spec 6.7): rule 1 confirmed share > status floor; rule 2 confirmed count ≥ 30, ≥ 50 to quote; rule 4 the other blind classifier agrees on broad class for more than half of the confirmed cells; rule 3, **evidence part only** (my convention, since clustering and differential expression are not run): passes when (a) at least half of the labelling's class-k calls in the sorted fraction are confirmed or hybrid, and (b) the area under the ROC curve of the class-k marker fraction, class-k calls (any status) against on-target cells of the same stratum, is at least **0.90**.
 - The doublet score is recorded and described (hybrid against confirmed against on-target), never used as a filter (spec 6.2).
 
+## 11. Teams' labels lead (Mrinal's decision), added 2026-11-13 12:57 UTC
+
+Added after the first real run of `f3_negative.py` (job 63971824, 12:05 UTC) had finished but **before any of its output was opened**. Nothing in sections 1 to 10 is changed.
+
+- **Order of reporting.** For the NeuN-sorted fraction of GSE263468 the report leads with the teams' labellings, each separately: custom team curated (`cus`), custom team per-cell MapMyCells (`cus_mmc`), fable5.1 (`fab`), clawbio (`cla`); then where they agree; then our Azimuth (`az`) and F2's MapMyCells (`f2_mmc`), as the only labellings made without metadata and as the labels for the sorted nuclei a team's QC dropped. The authors' labels are a comparator. For GSE327289 only the teams' labellings (and the authors' as comparator); no new cell typing.
+- **Where the teams agree.** Per off-target class k, sorted fraction: (a) `curated_all3`: `cus`, `fab` and `cla` all label the nucleus and all call it k; (b) `curated_ge2`: at least two of `cus`, `fab`, `cla` call it k; (c) `teams4_all_that_labelled`: of `cus`, `cus_mmc`, `fab`, `cla`, at least two label the nucleus and every one that does calls it k. Each with the Korn-Graubard interval over donors and "k of D donors", as in section 9.
+- **Every sorted nucleus accounted for.** Composite labellings `<team>+f2` = the team's category where the nucleus is in its object, otherwise F2's MapMyCells category; and `<team>+az` = the same with our Azimuth (primary unplaced rule) filling in. For `cus`, `cus_mmc`, `fab`, `cla`. They go through every analysis of sections 4 to 7 on the `all` and `qc` denominators (`final` would equal the team's own). F2's MapMyCells is the primary filler because it labels every nucleus and cannot abstain; Azimuth is shown beside it. Rule 4 for a composite does not count agreement with its own two parts.
+- **What the dropped nuclei are.** For each team (custom: `cus_in_final`; fable5.1; clawbio), the sorted nuclei absent from its object, labelled by `f2_mmc` and by `az`: number, share of the sorted fraction, composition and off-target share with Korn-Graubard intervals; the same among the nuclei it kept, beside it.
+
 ## Changes after results were seen
 
 None yet.

@@ -44,3 +44,26 @@ Caches and HOME of the jobs: $OUT/.home. Nothing is written outside $OUT.
            fable5.1's author_cell_type in 100% of shared cells. Fraction consistent with all three teams' sort
            fields. pathology_group identical to the custom team's ad_path_stage. 0 unmapped vocabulary values.
   Installed: cp -p build1/{cells.tsv.gz, vocab_to_class.tsv, match_counts.tsv, ...} $OUT/ (md5 equal).
+
+[2026-11-13T12:03Z] STEP 5 - version 2: add the finest labels and the teams' per-cell CellTypist labels (SLURM job 63971750)
+  Why    : Mrinal wants, for every cell, what the paper says and what each cell typing says, at the level of the
+           actual labels. Version 1 lacked the custom team's cell_state, GSE138852's authors' subclusters, and the
+           CellTypist labels (Adult_Human_MTG, Adult_Human_PrefrontalCortex) each team had stored per cell.
+  Script : scripts/01_build_table.py (extra columns, a stated-QC-rule check on dropped cells, read-back check),
+           scripts/vocab.py (ct_mtg, ct_pfc rules). Output build2/.
+  Result : COMPLETED; [FAILURE of a check] 6 PFC-model values unmapped ('COP GPR17 SOX4', 'RB HBA1 HBB' in each
+           team). Not installed.
+  Fix    : vocab.ct_pfc: COP -> oligodendrocyte_precursor (committed oligodendrocyte precursor, ambiguous),
+           RB -> outside_vocabulary (red blood cell). No other rule changed.
+
+[2026-11-13T12:51Z] STEP 6 - version 2 rebuilt (SLURM job 63972913; 4 CPU, 96G, 1h). Output build3/.
+  Result : COMPLETED 12:53. 891,195 x 65. 0 unmapped; all boolean checks pass; the file read back with
+           dtype=str, keep_default_na=False is identical to what was meant to be written. Match counts identical
+           to version 1. Custom team's stated QC rule on our counts: 100% of absent and 0% of kept cells fail it
+           in six studies; GSE263468 68.5% of absent (the rest is the team's all-MT-gene mitochondrial cap).
+
+[2026-11-13T12:55Z] STEP 7 - compare version 2 with version 1 (SLURM job 63972938; 1 CPU, 8G)
+  Script : scripts/03_compare_versions.py build1/cells.tsv.gz build3/cells.tsv.gz
+  Result : UNCHANGED: same rows in the same order; the 45 version-1 columns are a prefix of version 2 and equal
+           in every cell; 20 columns added.
+  Installed build3 outputs into $OUT with cp -p; README.md updated; READY rewritten (version 2).

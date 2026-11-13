@@ -140,6 +140,49 @@ authors	GSE327289:MajorCellType	Pericytes	5161	mural	pericyte
 authors	GSE327289:MajorCellType	Fibroblasts	3751	fibroblast	fibroblast
 authors	GSE327289:MajorCellType	Unknown	2515	outside_vocabulary	authors' 'Unknown'
 authors	GSE327289:MajorCellType	SMC	946	mural	smooth muscle cell
+authors	GSE138852:oupSample.subclustID	o2	2025	oligodendrocyte	class of oupSample.cellType for every cell with this value (oligo)
+authors	GSE138852:oupSample.subclustID	o6	1902	oligodendrocyte	class of oupSample.cellType for every cell with this value (oligo)
+authors	GSE138852:oupSample.subclustID	o1	1881	oligodendrocyte	class of oupSample.cellType for every cell with this value (oligo)
+authors	GSE138852:oupSample.subclustID	o5	827	oligodendrocyte	class of oupSample.cellType for every cell with this value (oligo)
+authors	GSE138852:oupSample.subclustID	o3	638	oligodendrocyte	class of oupSample.cellType for every cell with this value (oligo)
+authors	GSE138852:oupSample.subclustID	a5	600	astrocyte	class of oupSample.cellType for every cell with this value (astro)
+authors	GSE138852:oupSample.subclustID	a7	447	astrocyte	class of oupSample.cellType for every cell with this value (astro)
+authors	GSE138852:oupSample.subclustID	O4	415	oligodendrocyte_precursor	class of oupSample.cellType for every cell with this value (OPC)
+authors	GSE138852:oupSample.subclustID	a3	262	astrocyte	class of oupSample.cellType for every cell with this value (astro)
+authors	GSE138852:oupSample.subclustID	u7	256	outside_vocabulary	class of oupSample.cellType for every cell with this value (unID)
+authors	GSE138852:oupSample.subclustID	O2	254	oligodendrocyte_precursor	class of oupSample.cellType for every cell with this value (OPC)
+authors	GSE138852:oupSample.subclustID	O3	238	oligodendrocyte_precursor	class of oupSample.cellType for every cell with this value (OPC)
+authors	GSE138852:oupSample.subclustID	a1	222	astrocyte	class of oupSample.cellType for every cell with this value (astro)
+authors	GSE138852:oupSample.subclustID	a2	219	astrocyte	class of oupSample.cellType for every cell with this value (astro)
+authors	GSE138852:oupSample.subclustID	a8	207	astrocyte	class of oupSample.cellType for every cell with this value (astro)
+authors	GSE138852:oupSample.subclustID	n5	192	outside_vocabulary	class of oupSample.cellType for every cell with this value (neuron)
+authors	GSE138852:oupSample.subclustID	u4	187	outside_vocabulary	class of oupSample.cellType for every cell with this value (unID)
+authors	GSE138852:oupSample.subclustID	O1	171	oligodendrocyte_precursor	class of oupSample.cellType for every cell with this value (OPC)
+authors	GSE138852:oupSample.subclustID	m3	163	microglia	class of oupSample.cellType for every cell with this value (mg)
+authors	GSE138852:oupSample.subclustID	o4	159	oligodendrocyte	class of oupSample.cellType for every cell with this value (oligo)
+authors	GSE138852:oupSample.subclustID	u3	148	outside_vocabulary	class of oupSample.cellType for every cell with this value (unID)
+authors	GSE138852:oupSample.subclustID	a4	146	astrocyte	class of oupSample.cellType for every cell with this value (astro)
+authors	GSE138852:oupSample.subclustID	n3	127	outside_vocabulary	class of oupSample.cellType for every cell with this value (neuron)
+authors	GSE138852:oupSample.subclustID	u6	121	outside_vocabulary	class of oupSample.cellType for every cell with this value (unID)
+authors	GSE138852:oupSample.subclustID	d2	118	outside_vocabulary	class of oupSample.cellType for every cell with this value (doublet)
+authors	GSE138852:oupSample.subclustID	m2	104	microglia	class of oupSample.cellType for every cell with this value (mg)
+authors	GSE138852:oupSample.subclustID	n1	103	outside_vocabulary	class of oupSample.cellType for every cell with this value (neuron)
+authors	GSE138852:oupSample.subclustID	d4	94	outside_vocabulary	class of oupSample.cellType for every cell with this value (doublet)
+authors	GSE138852:oupSample.subclustID	d1	93	outside_vocabulary	class of oupSample.cellType for every cell with this value (doublet)
+authors	GSE138852:oupSample.subclustID	n4	90	outside_vocabulary	class of oupSample.cellType for every cell with this value (neuron)
+authors	GSE138852:oupSample.subclustID	n6	82	outside_vocabulary	class of oupSample.cellType for every cell with this value (neuron)
+authors	GSE138852:oupSample.subclustID	u2	79	outside_vocabulary	class of oupSample.cellType for every cell with this value (unID)
+authors	GSE138852:oupSample.subclustID	m1	78	microglia	class of oupSample.cellType for every cell with this value (mg)
+authors	GSE138852:oupSample.subclustID	u1	75	outside_vocabulary	class of oupSample.cellType for every cell with this value (unID)
+authors	GSE138852:oupSample.subclustID	a6	68	astrocyte	class of oupSample.cellType for every cell with this value (astro)
+authors	GSE138852:oupSample.subclustID	m5	66	microglia	class of oupSample.cellType for every cell with this value (mg)
+authors	GSE138852:oupSample.subclustID	d3	64	outside_vocabulary	class of oupSample.cellType for every cell with this value (doublet)
+authors	GSE138852:oupSample.subclustID	n2	62	outside_vocabulary	class of oupSample.cellType for every cell with this value (neuron)
+authors	GSE138852:oupSample.subclustID	u5	59	outside_vocabulary	class of oupSample.cellType for every cell with this value (unID)
+authors	GSE138852:oupSample.subclustID	e1	55	endothelial	class of oupSample.cellType for every cell with this value (endo)
+authors	GSE138852:oupSample.subclustID	e2	43	endothelial	class of oupSample.cellType for every cell with this value (endo)
+authors	GSE138852:oupSample.subclustID	m4	38	microglia	class of oupSample.cellType for every cell with this value (mg)
+authors	GSE138852:oupSample.subclustID	d5	36	outside_vocabulary	class of oupSample.cellType for every cell with this value (doublet)
 authors	GSE138852:oupSample.cellType	oligo	7432	oligodendrocyte	oligodendrocyte
 authors	GSE138852:oupSample.cellType	astro	2171	astrocyte	astrocyte
 authors	GSE138852:oupSample.cellType	OPC	1078	oligodendrocyte_precursor	OPC
@@ -382,6 +425,283 @@ custom	mmc_supertype	L6b_3	588	excitatory_neuron	from its subclass 'L6b': SEA-AD
 custom	mmc_supertype	Pax6_3	549	inhibitory_neuron	from its subclass 'Pax6': SEA-AD GABAergic subclass
 custom	mmc_supertype	Micro-PVM_2_1-SEAAD	435	microglia	from its subclass 'Microglia-PVM': SEA-AD subclass lumps microglia with perivascular macrophages and holds the Lymphocyte and Monocyte supertypes; mapped to microglia, the supertype decides where it names another class
 custom	mmc_supertype	Sst_22	405	inhibitory_neuron	from its subclass 'Sst': SEA-AD GABAergic subclass
+custom	cell_state	Oligodendrocyte (low depth)	86773	oligodendrocyte	class of cell_type for every cell with this value (Oligodendrocyte)
+custom	cell_state	Oligodendrocyte	84389	oligodendrocyte	class of cell_type for every cell with this value (Oligodendrocyte)
+custom	cell_state	L2/3 IT	72693	excitatory_neuron	class of cell_type for every cell with this value (L2/3 IT)
+custom	cell_state	L2/3 IT (SEA-AD supertype L2/3 IT_5)	56785	excitatory_neuron	class of cell_type for every cell with this value (L2/3 IT)
+custom	cell_state	Astrocyte	55011	astrocyte	class of cell_type for every cell with this value (Astrocyte)
+custom	cell_state	L4 IT	48209	excitatory_neuron	class of cell_type for every cell with this value (L4 IT)
+custom	cell_state	L5 IT	44056	excitatory_neuron	class of cell_type for every cell with this value (L5 IT)
+custom	cell_state	Vip	38208	inhibitory_neuron	class of cell_type for every cell with this value (Vip)
+custom	cell_state	Pvalb	31961	inhibitory_neuron	class of cell_type for every cell with this value (Pvalb)
+custom	cell_state	Low-complexity IT neurons (mixed IT subclasses, 861 genes)	31276	excitatory_neuron	class of cell_type for every cell with this value (L2/3 IT)
+custom	cell_state	Microglia	29726	microglia	class of cell_type for every cell with this value (Microglia-PVM)
+custom	cell_state	L6 IT	28847	excitatory_neuron	class of cell_type for every cell with this value (L6 IT)
+custom	cell_state	OPC	26114	oligodendrocyte_precursor	class of cell_type for every cell with this value (OPC)
+custom	cell_state	L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	24533	excitatory_neuron	class of cell_type for every cell with this value (L2/3 IT)
+custom	cell_state	Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	22917	outside_vocabulary	class of cell_type for every cell with this value (Low-quality / mixed)
+custom	cell_state	Sst	22092	inhibitory_neuron	class of cell_type for every cell with this value (Sst)
+custom	cell_state	Lamp5	16566	inhibitory_neuron	class of cell_type for every cell with this value (Lamp5)
+custom	cell_state	Endothelial	15506	endothelial	class of cell_type for every cell with this value (Endothelial)
+custom	cell_state	L6 CT	14812	excitatory_neuron	class of cell_type for every cell with this value (L6 CT)
+custom	cell_state	L6b	14350	excitatory_neuron	class of cell_type for every cell with this value (L6b)
+custom	cell_state	Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	10131	mural	class of cell_type for every cell with this value (Pericyte)
+custom	cell_state	100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	8803	outside_vocabulary	class of cell_type for every cell with this value (Neuron, unresolved (study-specific))
+custom	cell_state	L5/6 NP	8068	excitatory_neuron	class of cell_type for every cell with this value (L5/6 NP)
+custom	cell_state	L6 IT Car3	7856	excitatory_neuron	class of cell_type for every cell with this value (L6 IT Car3)
+custom	cell_state	T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	6372	lymphoid	class of cell_type for every cell with this value (Lymphocyte (T/NK))
+custom	cell_state	Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	4965	outside_vocabulary	class of cell_type for every cell with this value (Doublet (neuron-glia))
+custom	cell_state	Chandelier	3538	inhibitory_neuron	class of cell_type for every cell with this value (Chandelier)
+custom	cell_state	Astro+oligo programmes, high Scrublet score (cluster flag)	3450	outside_vocabulary	class of cell_type for every cell with this value (Doublet (astro-oligo))
+custom	cell_state	VLMC / fibroblast-like	3223	fibroblast	class of cell_type for every cell with this value (VLMC)
+custom	cell_state	L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	3104	excitatory_neuron	class of cell_type for every cell with this value (L2/3 IT)
+custom	cell_state	96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	2877	outside_vocabulary	class of cell_type for every cell with this value (Neuron, unresolved (study-specific))
+custom	cell_state	Smooth muscle cell (SEA-AD supertype SMC; astrocyte signal mixed in; 99% GSE327289)	1865	mural	class of cell_type for every cell with this value (SMC)
+custom	cell_state	GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	1169	ependymal	class of cell_type for every cell with this value (Ependymal-like)
+custom	cell_state	Pvalb (GSE263468 10x v3, 5 samples)	555	inhibitory_neuron	class of cell_type for every cell with this value (Pvalb)
+custom	cell_state	L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	421	excitatory_neuron	class of cell_type for every cell with this value (L2/3 IT)
+custom	cell_state	Perivascular macrophage (F13A1/COLEC12; 100% GSE327289)	154	microglia	class of cell_type for every cell with this value (Microglia-PVM)
+custom	cell_state	Oligodendrocyte (minor, 99% GSE303823)	130	oligodendrocyte	class of cell_type for every cell with this value (Oligodendrocyte)
+custom	celltypist_Adult_Human_MTG_label	Oligo_2	94244	oligodendrocyte	oligodendrocyte
+custom	celltypist_Adult_Human_MTG_label	L2/3 IT_1	75442	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Oligo_4	69122	oligodendrocyte	oligodendrocyte
+custom	celltypist_Adult_Human_MTG_label	Astro_2	41691	astrocyte	astrocyte
+custom	celltypist_Adult_Human_MTG_label	Micro-PVM_2	38357	microglia	SEA-AD Micro-PVM supertype: microglia with perivascular macrophages lumped
+custom	celltypist_Adult_Human_MTG_label	L4 IT_2	36501	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	L2/3 IT_5	28675	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	OPC_2	27973	oligodendrocyte_precursor	OPC
+custom	celltypist_Adult_Human_MTG_label	L6 IT_2	27070	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	L5 IT_2	20536	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Pvalb_15	19975	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Oligo_1	17719	oligodendrocyte	oligodendrocyte
+custom	celltypist_Adult_Human_MTG_label	L2/3 IT_13	17135	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Pvalb_2	15233	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	L2/3 IT_10	14760	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Endo_2	12473	endothelial	endothelial
+custom	celltypist_Adult_Human_MTG_label	L4 IT_4	12392	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	L2/3 IT_6	11701	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	L4 IT_1	11449	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	L6b_6	10409	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Astro_3	9669	astrocyte	astrocyte
+custom	celltypist_Adult_Human_MTG_label	L5 IT_5	8704	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Lamp5_2	8482	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	L5 IT_1	8441	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	VLMC_2	8041	fibroblast	vascular leptomeningeal cell, fibroblast-like
+custom	celltypist_Adult_Human_MTG_label	L5 IT_7	7865	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	L6 CT_2	7544	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	L6 IT Car3_3	7282	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Lamp5_Lhx6_1	6812	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	L6 CT_1	6465	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	L5 IT_6	6322	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sst_3	5669	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sst_13	5543	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sst_19	5462	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Micro-PVM_1	5188	microglia	SEA-AD Micro-PVM supertype: microglia with perivascular macrophages lumped
+custom	celltypist_Adult_Human_MTG_label	L2/3 IT_3	5064	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Vip_1	4892	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	VLMC_1	4713	fibroblast	vascular leptomeningeal cell, fibroblast-like
+custom	celltypist_Adult_Human_MTG_label	Vip_4	4438	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	L4 IT_3	4306	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Vip_19	3725	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	L5/6 NP_2	3411	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	L5 IT_3	3131	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	L2/3 IT_7	3013	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	L2/3 IT_12	2900	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Chandelier_1	2651	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Vip_11	2624	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Vip_23	2620	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	L6 IT_1	2567	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Vip_12	2263	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	L5/6 NP_1	2260	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Pvalb_9	2156	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sst_25	2150	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Vip_15	2138	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Vip_13	2104	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Vip_2	2032	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Vip_9	2026	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sst_2	1982	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	L2/3 IT_8	1887	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	L6 IT Car3_2	1745	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Pvalb_3	1644	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	L5/6 NP_4	1553	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Lamp5_5	1507	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	L6b_2	1504	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sst_10	1499	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	L6b_4	1497	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Pvalb_6	1426	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Pvalb_12	1420	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sst_5	1394	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Pvalb_1	1345	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Pax6_1	1324	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sncg_4	1252	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	L5 ET_2	1230	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Pvalb_5	1217	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Lamp5_1	1195	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Lamp5_3	1172	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sncg_8	1115	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Pvalb_10	1029	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sst_12	997	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sst_9	963	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sst_4	952	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Astro_5	947	astrocyte	astrocyte
+custom	celltypist_Adult_Human_MTG_label	Sst_23	895	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sst_11	886	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sncg_1	876	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Chandelier_2	827	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sst_1	804	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Vip_18	794	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sst_20	778	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Astro_4	772	astrocyte	astrocyte
+custom	celltypist_Adult_Human_MTG_label	Pvalb_7	766	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sst_7	738	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Vip_6	640	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Astro_1	605	astrocyte	astrocyte
+custom	celltypist_Adult_Human_MTG_label	Lamp5_6	603	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Pvalb_13	594	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Pax6_4	552	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	L6 CT_3	523	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sncg_5	522	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Vip_5	515	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Vip_21	511	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sncg_6	510	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	L6 IT Car3_1	492	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Pvalb_14	492	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Oligo_3	476	oligodendrocyte	oligodendrocyte
+custom	celltypist_Adult_Human_MTG_label	L2/3 IT_2	448	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Vip_16	399	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sncg_3	388	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Lamp5_4	383	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Pax6_2	382	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sst Chodl_1	381	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Vip_14	367	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	OPC_1	283	oligodendrocyte_precursor	OPC
+custom	celltypist_Adult_Human_MTG_label	Pvalb_8	275	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Pax6_3	275	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	L6b_5	270	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	L6b_1	208	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sncg_2	149	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sst Chodl_2	142	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	Sst_22	132	inhibitory_neuron	SEA-AD GABAergic supertype
+custom	celltypist_Adult_Human_MTG_label	L5/6 NP_3	107	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	L5/6 NP_6	93	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	L6b_3	74	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	L6 CT_4	73	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_MTG_label	Endo_1	72	endothelial	endothelial
+custom	celltypist_Adult_Human_MTG_label	Endo_3	62	endothelial	endothelial
+custom	celltypist_Adult_Human_MTG_label	L5 ET_1	45	excitatory_neuron	SEA-AD glutamatergic supertype
+custom	celltypist_Adult_Human_PrefrontalCortex_label	Oligo MOG OPALIN	189715	oligodendrocyte	oligodendrocyte
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L2-3 CUX2 ACVR1C THSD7A	65794	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L2-3 CUX2 NTNG1 PALMD	44391	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	Astro AQP4 SLC1A2	33245	astrocyte	astrocyte
+custom	celltypist_Adult_Human_PrefrontalCortex_label	Endo CLDN5 SLC7A5	29682	endothelial	endothelial
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L6 OPRK1 THEMIS RGS6	29414	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	OPC PDGFRA PCDH15	27714	oligodendrocyte_precursor	OPC
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L2-3 CUX2 NTNG1 COL5A2	18535	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L3-5 RORB MKX GRIN3A	16978	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L2-4 CUX2 RORB CLMN	16423	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L3-5 RORB MKX DCC	16222	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	Micro P2RY12 APBB1IP	15955	microglia	microglia
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L3-5 RORB GABRG1 PTPRO	14425	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L2-3 CUX2 NTNG1 PLCH1	13433	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L3-5 RORB GABRG1 KCNH7	12479	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	Astro GFAP AQP1	11949	astrocyte	astrocyte
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN PVALB ANOS1	10409	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	Macro F13A1 COLEC12	9804	other_myeloid	macrophage (F13A1/COLEC12: perivascular / border-associated)
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN PVALB HPSE	8859	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	PC P2RY14 GRM8	8783	mural	pericyte
+custom	celltypist_Adult_Human_PrefrontalCortex_label	Oligo MOG GSN	8554	oligodendrocyte	oligodendrocyte
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L6 FEZF2 SYT6 PTPRT	8219	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	Astro AQP4 OSMR	8036	astrocyte	astrocyte
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L3-5 RORB GABRG1 PLCH1	7663	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	T SKAP1 CD247	7629	lymphoid	T cell
+custom	celltypist_Adult_Human_PrefrontalCortex_label	Astro GFAP FABP7	7460	astrocyte	astrocyte
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L3-5 RORB MKX GALR1	6172	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN LAMP5 BMP7	6137	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN PVALB PIEZO2	6136	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L5-6 FEZF2 NXPH2 CDH8	5922	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN VIP HS3ST3B1	5362	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN SST FREM1	5333	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L3-5 RORB PCBP3 IL1RAPL2	5163	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L6 FEZF2 SYT6 CDH9	4879	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L2-3 CUX2 ACVR1C INHBA	4671	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L6 FEZF2 NPFFR2 TPD52L1	4507	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN VIP EXPH5	4469	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L3-5 RORB TNNT2 TSHZ2	4366	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	Micro P2RY12 GLDN	4225	microglia	microglia
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN VIP CLSTN2	4103	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L6 FEZF2 NPFFR2 KCNK2	4043	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L3-5 RORB MKX SCN5A	3849	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN PVALB SYT2	3744	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	Oligo MOG FRY	3602	oligodendrocyte	oligodendrocyte
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN VIP ADAM12	3574	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	Endo CLDN5 IL1R1	3478	endothelial	endothelial
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN VIP SCML4	3383	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN SST HTR2C	3201	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L3-5 RORB PCBP3 LINGO2	3135	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN PVALB PDE3A	3099	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN SST TRPC7	2958	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	VLMC COL1A2 VLMCA8	2945	fibroblast	vascular leptomeningeal cell, fibroblast-like
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN SST STK32A	2910	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN LAMP5 ADAMTS20	2895	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN LAMP5 LHX6 TAC1	2846	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN SST THSD7B	2681	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L6 OPRK1 SMYD1 SNTB1	2663	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN LAMP5 LHX6 PROX1	2572	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN VIP MEGF11 LHFP	2559	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN ADARB2 COL5A2	2493	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN LAMP5 RELN	2441	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L3-5 RORB PCBP3 ARHGAP15	2420	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L6 OPRK1 SMYD1 KCND2	2391	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN ADARB2 FAM19A1	2297	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN SST PLPP4	2119	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L3-5 RORB TNNT2 PRRX1	2093	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L6 FEZF2 DCBLD1 MITF	2060	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L6 FEZF2 SYT6 ERBB4	2038	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN SST ADAMTSL1	1962	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN VIP FREM2	1877	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	SMC ACTA2 CNN1	1831	mural	smooth muscle cell
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN VIP EGF	1678	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L6 FEZF2 AMOTL1 CDH6	1608	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L6 OPRK1 SMYD1 ADAMTS17	1601	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN SST HS3ST5	1573	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	VLMC COL1A2 SLC13A3	1553	fibroblast	vascular leptomeningeal cell, fibroblast-like
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L6 OPRK1 SMYD1 TSHZ2	1426	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN PVALB SNTB1	1274	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN ADARB2 SFRP2	1245	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L5 FEZF2 BCL11B POU3F1	1243	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN PVALB PRKCH	1227	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN PVALB GRIN2C	1206	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L5-6 FEZF2 NXPH2 SORCS3	1188	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN SST KLHL14	1122	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L5-6 FEZF2 NXPH2 GRIK1	1072	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN LAMP5 MEIS2	1070	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L5-6 FEZF2 NXPH2 GPC5	1000	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN ADARB2 PALMD	983	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN ADARB2 RGS10	977	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN LHX6 HGF STON2	723	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	Micro P2RY12 CCL3	660	microglia	microglia
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN SST HGF GABRQ	625	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	Endo CLDN5 DKK2	611	endothelial	endothelial
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN VIP PENK	602	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN SST NPY	568	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L2-3 CUX2 PLCXD3	546	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	Myeloid LSP1 LYZ	460	other_myeloid	non-microglial myeloid cell
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN ADARB2 CADPS2	423	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN SST ADRA1D	399	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	VLMC SLC47A1 SLC4A4	357	fibroblast	vascular leptomeningeal cell, fibroblast-like
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L2-3 CUX2 ARHGAP18	355	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN VIP MDGA1	349	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L6 FEZF2 HCRTR2 THSD7B	344	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN SST ANKRD33B	341	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L6 FEZF2 SYT6 SULF1	341	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	SMC ACTA2 CRISPLD2	334	mural	smooth muscle cell
+custom	celltypist_Adult_Human_PrefrontalCortex_label	InN ADARB2 CALCR	314	inhibitory_neuron	inhibitory neuron
+custom	celltypist_Adult_Human_PrefrontalCortex_label	COP GPR17 SOX4	294	oligodendrocyte_precursor	committed oligodendrocyte precursor (GPR17): a precursor stage, so oligodendrocyte_precursor; between OPC and oligodendrocyte, ambiguous
+custom	celltypist_Adult_Human_PrefrontalCortex_label	SMC ACTA2 CYP1B1	187	mural	smooth muscle cell
+custom	celltypist_Adult_Human_PrefrontalCortex_label	RB HBA1 HBB	124	outside_vocabulary	red blood cell (HBA1, HBB)
+custom	celltypist_Adult_Human_PrefrontalCortex_label	B EBF1 IGKC	115	lymphoid	B cell
+custom	celltypist_Adult_Human_PrefrontalCortex_label	L6 FEZF2 EYA1	12	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+custom	celltypist_Adult_Human_PrefrontalCortex_label	Oligo MOG CDH7	1	oligodendrocyte	oligodendrocyte
 fable	cell_type_coarse	Excitatory neuron	344381	excitatory_neuron	excitatory neuron
 fable	cell_type_coarse	Oligodendrocyte	173843	oligodendrocyte	oligodendrocyte
 fable	cell_type_coarse	Inhibitory neuron	108601	inhibitory_neuron	inhibitory neuron
@@ -458,6 +778,246 @@ fable	cell_type_fine	Vascular-oligodendrocyte doublet/mixed	293	outside_vocabula
 fable	cell_type_fine	Ambient/mixed (oligodendrocyte-astrocyte)	109	outside_vocabulary	ambient / mixed
 fable	cell_type_fine	Inhibitory neuron (subclass unassigned)	64	inhibitory_neuron	inhibitory neuron
 fable	cell_type_fine	Excitatory neuron (subclass unassigned)	3	excitatory_neuron	excitatory neuron
+fable	ct_Adult_Human_MTG	Oligo_2	88903	oligodendrocyte	oligodendrocyte
+fable	ct_Adult_Human_MTG	L2/3 IT_1	74186	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Oligo_4	67261	oligodendrocyte	oligodendrocyte
+fable	ct_Adult_Human_MTG	Micro-PVM_2	40625	microglia	SEA-AD Micro-PVM supertype: microglia with perivascular macrophages lumped
+fable	ct_Adult_Human_MTG	Astro_2	36866	astrocyte	astrocyte
+fable	ct_Adult_Human_MTG	L4 IT_2	34445	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	L2/3 IT_5	27297	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	L6 IT_2	25769	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	OPC_2	25015	oligodendrocyte_precursor	OPC
+fable	ct_Adult_Human_MTG	Pvalb_15	20355	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	L5 IT_2	20307	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Oligo_1	17105	oligodendrocyte	oligodendrocyte
+fable	ct_Adult_Human_MTG	L2/3 IT_13	16318	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Pvalb_2	14757	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	L2/3 IT_10	14134	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	L2/3 IT_6	12159	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Endo_2	11985	endothelial	endothelial
+fable	ct_Adult_Human_MTG	L4 IT_4	11600	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	L4 IT_1	11488	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	L6b_6	9844	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	L5 IT_5	8647	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	L5 IT_1	8361	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Astro_3	8205	astrocyte	astrocyte
+fable	ct_Adult_Human_MTG	Lamp5_2	8162	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	L6 CT_2	7301	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	L5 IT_7	7115	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	VLMC_2	7103	fibroblast	vascular leptomeningeal cell, fibroblast-like
+fable	ct_Adult_Human_MTG	L6 IT Car3_3	6855	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Lamp5_Lhx6_1	6502	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	L6 CT_1	6181	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	L5 IT_6	6007	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Sst_3	5399	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Vip_1	5370	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sst_19	5272	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Micro-PVM_1	5040	microglia	SEA-AD Micro-PVM supertype: microglia with perivascular macrophages lumped
+fable	ct_Adult_Human_MTG	L2/3 IT_3	4864	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Sst_13	4673	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	VLMC_1	4538	fibroblast	vascular leptomeningeal cell, fibroblast-like
+fable	ct_Adult_Human_MTG	L4 IT_3	4463	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Vip_4	4402	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Vip_19	3646	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	L5/6 NP_2	3319	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	L5 IT_3	2917	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	L2/3 IT_7	2747	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Vip_23	2475	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	L2/3 IT_12	2464	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Vip_11	2450	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	L6 IT_1	2235	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Chandelier_1	2199	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	L5/6 NP_1	2154	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Vip_12	2138	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Pvalb_9	2106	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sst_2	2081	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sst_25	2042	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Vip_15	2025	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Vip_2	1965	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Vip_13	1952	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Vip_9	1950	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	L2/3 IT_8	1763	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	L6 IT Car3_2	1706	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Pvalb_3	1601	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sst_10	1455	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Lamp5_5	1446	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	L6b_4	1433	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	L5/6 NP_4	1417	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Pvalb_12	1408	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	L6b_2	1408	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Pvalb_6	1379	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sst_5	1276	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Pax6_1	1230	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Lamp5_1	1226	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sncg_4	1200	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Pvalb_5	1175	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Pvalb_1	1153	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Lamp5_3	1126	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sncg_8	1114	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Pvalb_10	960	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sst_12	959	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sst_4	886	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Astro_5	882	astrocyte	astrocyte
+fable	ct_Adult_Human_MTG	Sst_9	870	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sst_23	851	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sst_11	849	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	L5 ET_2	843	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Sncg_1	817	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sst_20	812	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Vip_18	740	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Chandelier_2	721	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sst_1	718	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sst_7	714	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Astro_4	688	astrocyte	astrocyte
+fable	ct_Adult_Human_MTG	Pvalb_7	675	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Vip_6	613	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Lamp5_6	559	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Pvalb_13	531	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Pax6_4	519	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Astro_1	513	astrocyte	astrocyte
+fable	ct_Adult_Human_MTG	Sncg_6	503	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Vip_5	502	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sncg_5	493	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	L6 CT_3	487	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Vip_21	478	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	L6 IT Car3_1	452	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Pvalb_14	439	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Oligo_3	430	oligodendrocyte	oligodendrocyte
+fable	ct_Adult_Human_MTG	L2/3 IT_2	381	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Vip_16	371	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Lamp5_4	364	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sncg_3	339	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Vip_14	338	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Pax6_2	314	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	L6b_5	258	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Sst Chodl_1	250	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Pvalb_8	248	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Pax6_3	221	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	L6b_1	193	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	OPC_1	139	oligodendrocyte_precursor	OPC
+fable	ct_Adult_Human_MTG	Sncg_2	135	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sst_22	123	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	Sst Chodl_2	107	inhibitory_neuron	SEA-AD GABAergic supertype
+fable	ct_Adult_Human_MTG	L5/6 NP_3	98	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	L5/6 NP_6	81	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	L6b_3	70	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Endo_1	62	endothelial	endothelial
+fable	ct_Adult_Human_MTG	L6 CT_4	55	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_MTG	Endo_3	44	endothelial	endothelial
+fable	ct_Adult_Human_MTG	L5 ET_1	26	excitatory_neuron	SEA-AD glutamatergic supertype
+fable	ct_Adult_Human_PrefrontalCortex	Oligo MOG OPALIN	182831	oligodendrocyte	oligodendrocyte
+fable	ct_Adult_Human_PrefrontalCortex	L2-3 CUX2 ACVR1C THSD7A	63192	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	L2-3 CUX2 NTNG1 PALMD	43289	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	Endo CLDN5 SLC7A5	35081	endothelial	endothelial
+fable	ct_Adult_Human_PrefrontalCortex	Astro AQP4 SLC1A2	29891	astrocyte	astrocyte
+fable	ct_Adult_Human_PrefrontalCortex	L6 OPRK1 THEMIS RGS6	27446	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	OPC PDGFRA PCDH15	24820	oligodendrocyte_precursor	OPC
+fable	ct_Adult_Human_PrefrontalCortex	L2-3 CUX2 NTNG1 COL5A2	17534	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	Micro P2RY12 APBB1IP	16640	microglia	microglia
+fable	ct_Adult_Human_PrefrontalCortex	L3-5 RORB MKX GRIN3A	16119	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	L2-4 CUX2 RORB CLMN	15858	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	L3-5 RORB MKX DCC	15740	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	L3-5 RORB GABRG1 PTPRO	14275	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	L2-3 CUX2 NTNG1 PLCH1	12207	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	L3-5 RORB GABRG1 KCNH7	12078	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	Astro GFAP AQP1	10807	astrocyte	astrocyte
+fable	ct_Adult_Human_PrefrontalCortex	InN PVALB ANOS1	9977	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	Macro F13A1 COLEC12	9457	other_myeloid	macrophage (F13A1/COLEC12: perivascular / border-associated)
+fable	ct_Adult_Human_PrefrontalCortex	InN PVALB HPSE	8588	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	PC P2RY14 GRM8	8055	mural	pericyte
+fable	ct_Adult_Human_PrefrontalCortex	Oligo MOG GSN	7997	oligodendrocyte	oligodendrocyte
+fable	ct_Adult_Human_PrefrontalCortex	L6 FEZF2 SYT6 PTPRT	7911	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	T SKAP1 CD247	7504	lymphoid	T cell
+fable	ct_Adult_Human_PrefrontalCortex	L3-5 RORB GABRG1 PLCH1	7271	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	Astro GFAP FABP7	6698	astrocyte	astrocyte
+fable	ct_Adult_Human_PrefrontalCortex	Astro AQP4 OSMR	6558	astrocyte	astrocyte
+fable	ct_Adult_Human_PrefrontalCortex	L3-5 RORB MKX GALR1	6087	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	InN LAMP5 BMP7	5936	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN PVALB PIEZO2	5792	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	L5-6 FEZF2 NXPH2 CDH8	5699	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	InN VIP HS3ST3B1	5108	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN SST FREM1	5015	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	L3-5 RORB PCBP3 IL1RAPL2	4972	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	L6 FEZF2 SYT6 CDH9	4696	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	L2-3 CUX2 ACVR1C INHBA	4350	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	L6 FEZF2 NPFFR2 TPD52L1	4329	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	InN VIP EXPH5	4226	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	L3-5 RORB TNNT2 TSHZ2	4187	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	Micro P2RY12 GLDN	4018	microglia	microglia
+fable	ct_Adult_Human_PrefrontalCortex	InN VIP CLSTN2	3902	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	L6 FEZF2 NPFFR2 KCNK2	3810	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	L3-5 RORB MKX SCN5A	3762	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	InN PVALB SYT2	3661	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN VIP ADAM12	3441	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	Endo CLDN5 IL1R1	3287	endothelial	endothelial
+fable	ct_Adult_Human_PrefrontalCortex	Oligo MOG FRY	3266	oligodendrocyte	oligodendrocyte
+fable	ct_Adult_Human_PrefrontalCortex	InN VIP SCML4	3187	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN SST HTR2C	2960	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	L3-5 RORB PCBP3 LINGO2	2955	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	VLMC COL1A2 VLMCA8	2879	fibroblast	vascular leptomeningeal cell, fibroblast-like
+fable	ct_Adult_Human_PrefrontalCortex	InN SST TRPC7	2813	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN SST STK32A	2795	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN LAMP5 ADAMTS20	2791	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN LAMP5 LHX6 TAC1	2740	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN PVALB PDE3A	2694	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN LAMP5 LHX6 PROX1	2474	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	L6 OPRK1 SMYD1 SNTB1	2465	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	InN ADARB2 COL5A2	2431	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN SST THSD7B	2429	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN VIP MEGF11 LHFP	2407	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN LAMP5 RELN	2280	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	L6 OPRK1 SMYD1 KCND2	2238	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	L3-5 RORB PCBP3 ARHGAP15	2180	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	InN ADARB2 FAM19A1	2163	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	L6 FEZF2 SYT6 ERBB4	2023	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	InN SST PLPP4	1961	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	L6 FEZF2 DCBLD1 MITF	1928	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	L3-5 RORB TNNT2 PRRX1	1918	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	InN SST ADAMTSL1	1808	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN VIP FREM2	1783	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN VIP EGF	1577	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	L6 FEZF2 AMOTL1 CDH6	1517	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	SMC ACTA2 CNN1	1510	mural	smooth muscle cell
+fable	ct_Adult_Human_PrefrontalCortex	L6 OPRK1 SMYD1 ADAMTS17	1510	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	VLMC COL1A2 SLC13A3	1500	fibroblast	vascular leptomeningeal cell, fibroblast-like
+fable	ct_Adult_Human_PrefrontalCortex	InN SST HS3ST5	1441	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	L6 OPRK1 SMYD1 TSHZ2	1308	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	InN PVALB SNTB1	1189	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN ADARB2 SFRP2	1149	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN PVALB PRKCH	1144	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	L5-6 FEZF2 NXPH2 SORCS3	1114	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	InN SST KLHL14	1042	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN LAMP5 MEIS2	1020	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN PVALB GRIN2C	1009	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	L5-6 FEZF2 NXPH2 GPC5	968	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	L5-6 FEZF2 NXPH2 GRIK1	959	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	InN ADARB2 RGS10	874	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN ADARB2 PALMD	838	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	L5 FEZF2 BCL11B POU3F1	834	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	InN LHX6 HGF STON2	608	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	Micro P2RY12 CCL3	606	microglia	microglia
+fable	ct_Adult_Human_PrefrontalCortex	Endo CLDN5 DKK2	558	endothelial	endothelial
+fable	ct_Adult_Human_PrefrontalCortex	InN SST HGF GABRQ	558	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN VIP PENK	548	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	L2-3 CUX2 PLCXD3	457	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	Myeloid LSP1 LYZ	415	other_myeloid	non-microglial myeloid cell
+fable	ct_Adult_Human_PrefrontalCortex	InN SST NPY	387	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN ADARB2 CADPS2	377	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN SST ADRA1D	356	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	L6 FEZF2 SYT6 SULF1	325	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	L2-3 CUX2 ARHGAP18	319	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	InN VIP MDGA1	315	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	L6 FEZF2 HCRTR2 THSD7B	312	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	SMC ACTA2 CRISPLD2	302	mural	smooth muscle cell
+fable	ct_Adult_Human_PrefrontalCortex	InN SST ANKRD33B	297	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	InN ADARB2 CALCR	274	inhibitory_neuron	inhibitory neuron
+fable	ct_Adult_Human_PrefrontalCortex	VLMC SLC47A1 SLC4A4	242	fibroblast	vascular leptomeningeal cell, fibroblast-like
+fable	ct_Adult_Human_PrefrontalCortex	COP GPR17 SOX4	153	oligodendrocyte_precursor	committed oligodendrocyte precursor (GPR17): a precursor stage, so oligodendrocyte_precursor; between OPC and oligodendrocyte, ambiguous
+fable	ct_Adult_Human_PrefrontalCortex	SMC ACTA2 CYP1B1	148	mural	smooth muscle cell
+fable	ct_Adult_Human_PrefrontalCortex	RB HBA1 HBB	127	outside_vocabulary	red blood cell (HBA1, HBB)
+fable	ct_Adult_Human_PrefrontalCortex	B EBF1 IGKC	110	lymphoid	B cell
+fable	ct_Adult_Human_PrefrontalCortex	L6 FEZF2 EYA1	12	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+fable	ct_Adult_Human_PrefrontalCortex	Oligo MOG CDH7	2	oligodendrocyte	oligodendrocyte
 clawbio	major_celltype	Exc	350764	excitatory_neuron	excitatory
 clawbio	major_celltype	Oligo	167217	oligodendrocyte	oligodendrocyte
 clawbio	major_celltype	Inh	107356	inhibitory_neuron	inhibitory
@@ -592,6 +1152,246 @@ clawbio	fine_celltype	SMC ACTA2 CRISPLD2	31	mural	cla_class comes from cla_major
 clawbio	fine_celltype	PVM_unresolved	20	other_myeloid	cla_class comes from cla_major; every cell with this fine label has major 'PVM'
 clawbio	fine_celltype	L6 FEZF2 EYA1	8	excitatory_neuron	cla_class comes from cla_major; every cell with this fine label has major 'Exc'
 clawbio	fine_celltype	SMC ACTA2 CYP1B1	2	mural	cla_class comes from cla_major; every cell with this fine label has major 'SMC'
+clawbio	ct_mtg_label	Oligo_2	87769	oligodendrocyte	oligodendrocyte
+clawbio	ct_mtg_label	L2/3 IT_1	66969	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Oligo_4	64530	oligodendrocyte	oligodendrocyte
+clawbio	ct_mtg_label	Astro_2	36692	astrocyte	astrocyte
+clawbio	ct_mtg_label	L4 IT_2	35178	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Micro-PVM_2	30339	microglia	SEA-AD Micro-PVM supertype: microglia with perivascular macrophages lumped
+clawbio	ct_mtg_label	L2/3 IT_5	26707	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	L6 IT_2	25563	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	OPC_2	23849	oligodendrocyte_precursor	OPC
+clawbio	ct_mtg_label	L5 IT_2	21077	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Pvalb_15	18077	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Oligo_1	17508	oligodendrocyte	oligodendrocyte
+clawbio	ct_mtg_label	L2/3 IT_13	17050	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Pvalb_2	14768	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	L4 IT_4	11536	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	L4 IT_1	11240	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	L2/3 IT_10	10926	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	L2/3 IT_6	9773	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	L6b_6	9359	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Endo_2	8913	endothelial	endothelial
+clawbio	ct_mtg_label	L5 IT_1	8129	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Lamp5_2	7743	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	L6 CT_2	7584	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Astro_3	7260	astrocyte	astrocyte
+clawbio	ct_mtg_label	L6 IT Car3_3	7251	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Lamp5_Lhx6_1	6205	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	L5 IT_5	6184	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	L6 CT_1	5663	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	L5 IT_7	5585	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	L5 IT_6	5504	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Sst_3	5267	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	L2/3 IT_3	5077	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Sst_19	5032	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Vip_1	4803	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Vip_4	4363	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	VLMC_2	3968	fibroblast	vascular leptomeningeal cell, fibroblast-like
+clawbio	ct_mtg_label	L4 IT_3	3875	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Vip_19	3726	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sst_13	3697	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	L2/3 IT_7	3666	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	L5/6 NP_2	3314	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	L5 IT_3	2898	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	L2/3 IT_12	2562	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Vip_23	2426	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sst_25	2406	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	L5/6 NP_1	2398	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Micro-PVM_1	2379	microglia	SEA-AD Micro-PVM supertype: microglia with perivascular macrophages lumped
+clawbio	ct_mtg_label	Chandelier_1	2308	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Vip_9	2131	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Vip_11	2129	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	L6 IT_1	2118	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Vip_13	2090	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Vip_15	2002	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Pvalb_9	2001	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	VLMC_1	2001	fibroblast	vascular leptomeningeal cell, fibroblast-like
+clawbio	ct_mtg_label	Vip_2	2000	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sst_2	1937	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Pvalb_6	1845	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	L6b_4	1584	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Lamp5_5	1530	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sst_5	1481	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	L6 IT Car3_2	1433	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	L5/6 NP_4	1432	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	L6b_2	1383	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Sst_10	1362	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	L2/3 IT_8	1325	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Pvalb_3	1324	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Pvalb_12	1308	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Pax6_1	1296	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	L5 ET_2	1277	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Lamp5_1	1273	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Lamp5_3	1262	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sncg_8	1167	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Pvalb_5	1166	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sncg_4	1162	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Pvalb_1	1092	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Pvalb_10	1008	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sst_9	988	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sst_12	977	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sst_11	966	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sst_4	901	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sncg_1	872	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sst_20	871	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sst_23	858	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Vip_12	852	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Chandelier_2	765	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Astro_5	764	astrocyte	astrocyte
+clawbio	ct_mtg_label	Sst_1	738	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Pvalb_7	737	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Vip_18	708	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Astro_4	670	astrocyte	astrocyte
+clawbio	ct_mtg_label	Sst_7	665	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Pvalb_13	635	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Vip_6	596	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	L6 IT Car3_1	586	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Lamp5_6	575	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sncg_6	528	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	L6 CT_3	521	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Pax6_4	507	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Vip_21	498	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Astro_1	488	astrocyte	astrocyte
+clawbio	ct_mtg_label	Vip_5	472	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sncg_5	467	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	L2/3 IT_2	451	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Oligo_3	445	oligodendrocyte	oligodendrocyte
+clawbio	ct_mtg_label	Pvalb_14	414	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Lamp5_4	409	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Vip_16	386	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sncg_3	376	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Pax6_2	364	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Vip_14	361	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sst Chodl_1	271	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Pvalb_8	255	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Pax6_3	242	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	L6b_5	210	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	OPC_1	202	oligodendrocyte_precursor	OPC
+clawbio	ct_mtg_label	Sncg_2	147	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	L6b_1	135	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Sst Chodl_2	128	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	Sst_22	102	inhibitory_neuron	SEA-AD GABAergic supertype
+clawbio	ct_mtg_label	L5/6 NP_3	89	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	L5/6 NP_6	87	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	L6b_3	71	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Endo_1	51	endothelial	endothelial
+clawbio	ct_mtg_label	L6 CT_4	46	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	L5 ET_1	45	excitatory_neuron	SEA-AD glutamatergic supertype
+clawbio	ct_mtg_label	Endo_3	39	endothelial	endothelial
+clawbio	ct_pfc_label	Oligo MOG OPALIN	176208	oligodendrocyte	oligodendrocyte
+clawbio	ct_pfc_label	L2-3 CUX2 ACVR1C THSD7A	63588	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	L2-3 CUX2 NTNG1 PALMD	40251	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	Astro AQP4 SLC1A2	29625	astrocyte	astrocyte
+clawbio	ct_pfc_label	L6 OPRK1 THEMIS RGS6	27890	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	OPC PDGFRA PCDH15	23743	oligodendrocyte_precursor	OPC
+clawbio	ct_pfc_label	Endo CLDN5 SLC7A5	22616	endothelial	endothelial
+clawbio	ct_pfc_label	L2-3 CUX2 NTNG1 COL5A2	18227	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	L3-5 RORB MKX GRIN3A	16656	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	L3-5 RORB MKX DCC	15778	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	L2-4 CUX2 RORB CLMN	15431	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	Micro P2RY12 APBB1IP	15202	microglia	microglia
+clawbio	ct_pfc_label	L2-3 CUX2 NTNG1 PLCH1	13773	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	L3-5 RORB GABRG1 PTPRO	13527	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	L3-5 RORB GABRG1 KCNH7	11900	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN PVALB ANOS1	9121	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	Astro GFAP AQP1	9115	astrocyte	astrocyte
+clawbio	ct_pfc_label	InN PVALB HPSE	8101	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	Oligo MOG GSN	7626	oligodendrocyte	oligodendrocyte
+clawbio	ct_pfc_label	L3-5 RORB GABRG1 PLCH1	7421	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	Astro AQP4 OSMR	6617	astrocyte	astrocyte
+clawbio	ct_pfc_label	L6 FEZF2 SYT6 PTPRT	6395	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	L3-5 RORB MKX GALR1	6126	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN LAMP5 BMP7	6023	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN PVALB PIEZO2	5819	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	Astro GFAP FABP7	5395	astrocyte	astrocyte
+clawbio	ct_pfc_label	Macro F13A1 COLEC12	4940	other_myeloid	macrophage (F13A1/COLEC12: perivascular / border-associated)
+clawbio	ct_pfc_label	L6 FEZF2 SYT6 CDH9	4871	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN VIP HS3ST3B1	4870	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN SST FREM1	4840	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	L3-5 RORB PCBP3 IL1RAPL2	4737	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	PC P2RY14 GRM8	4542	mural	pericyte
+clawbio	ct_pfc_label	L6 FEZF2 NPFFR2 TPD52L1	4488	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN VIP EXPH5	4192	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	L3-5 RORB TNNT2 TSHZ2	4072	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	L2-3 CUX2 ACVR1C INHBA	4018	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN VIP CLSTN2	3883	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	L6 FEZF2 NPFFR2 KCNK2	3807	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	T SKAP1 CD247	3787	lymphoid	T cell
+clawbio	ct_pfc_label	L3-5 RORB MKX SCN5A	3683	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN PVALB SYT2	3631	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	Micro P2RY12 GLDN	3613	microglia	microglia
+clawbio	ct_pfc_label	InN VIP ADAM12	3593	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	L5-6 FEZF2 NXPH2 CDH8	3457	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN VIP SCML4	3287	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	Oligo MOG FRY	3251	oligodendrocyte	oligodendrocyte
+clawbio	ct_pfc_label	L3-5 RORB PCBP3 LINGO2	2978	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN SST HTR2C	2786	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN LAMP5 LHX6 TAC1	2766	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN SST STK32A	2762	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN SST TRPC7	2734	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN LAMP5 ADAMTS20	2648	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN PVALB PDE3A	2575	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	Endo CLDN5 IL1R1	2569	endothelial	endothelial
+clawbio	ct_pfc_label	InN SST THSD7B	2532	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN LAMP5 LHX6 PROX1	2467	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN ADARB2 COL5A2	2437	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN VIP MEGF11 LHFP	2369	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	L6 OPRK1 SMYD1 SNTB1	2340	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	L6 OPRK1 SMYD1 KCND2	2318	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN LAMP5 RELN	2299	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN ADARB2 FAM19A1	2189	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	L3-5 RORB PCBP3 ARHGAP15	2045	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	L3-5 RORB TNNT2 PRRX1	2014	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN SST PLPP4	1984	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	L6 FEZF2 DCBLD1 MITF	1938	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN VIP FREM2	1767	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	L6 FEZF2 SYT6 ERBB4	1750	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	L6 OPRK1 SMYD1 ADAMTS17	1612	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN VIP EGF	1512	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN SST ADAMTSL1	1509	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	L6 FEZF2 AMOTL1 CDH6	1448	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	L5 FEZF2 BCL11B POU3F1	1318	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN SST HS3ST5	1303	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	VLMC COL1A2 VLMCA8	1271	fibroblast	vascular leptomeningeal cell, fibroblast-like
+clawbio	ct_pfc_label	L5-6 FEZF2 NXPH2 SORCS3	1217	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN PVALB SNTB1	1198	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN PVALB PRKCH	1193	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN ADARB2 SFRP2	1187	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	SMC ACTA2 CNN1	1156	mural	smooth muscle cell
+clawbio	ct_pfc_label	L6 OPRK1 SMYD1 TSHZ2	1152	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN PVALB GRIN2C	1095	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	L5-6 FEZF2 NXPH2 GPC5	1058	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN SST KLHL14	1036	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	L5-6 FEZF2 NXPH2 GRIK1	1010	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN LAMP5 MEIS2	990	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN ADARB2 RGS10	898	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN LHX6 HGF STON2	683	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	VLMC COL1A2 SLC13A3	661	fibroblast	vascular leptomeningeal cell, fibroblast-like
+clawbio	ct_pfc_label	InN SST HGF GABRQ	579	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN VIP PENK	574	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	Micro P2RY12 CCL3	556	microglia	microglia
+clawbio	ct_pfc_label	L2-3 CUX2 PLCXD3	545	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN ADARB2 PALMD	428	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN ADARB2 CADPS2	404	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN SST ADRA1D	394	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	InN SST NPY	379	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	Endo CLDN5 DKK2	378	endothelial	endothelial
+clawbio	ct_pfc_label	InN SST ANKRD33B	352	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	L6 FEZF2 HCRTR2 THSD7B	314	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN VIP MDGA1	312	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	L6 FEZF2 SYT6 SULF1	309	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	InN ADARB2 CALCR	298	inhibitory_neuron	inhibitory neuron
+clawbio	ct_pfc_label	L2-3 CUX2 ARHGAP18	282	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	Myeloid LSP1 LYZ	279	other_myeloid	non-microglial myeloid cell
+clawbio	ct_pfc_label	COP GPR17 SOX4	216	oligodendrocyte_precursor	committed oligodendrocyte precursor (GPR17): a precursor stage, so oligodendrocyte_precursor; between OPC and oligodendrocyte, ambiguous
+clawbio	ct_pfc_label	SMC ACTA2 CRISPLD2	205	mural	smooth muscle cell
+clawbio	ct_pfc_label	SMC ACTA2 CYP1B1	179	mural	smooth muscle cell
+clawbio	ct_pfc_label	VLMC SLC47A1 SLC4A4	119	fibroblast	vascular leptomeningeal cell, fibroblast-like
+clawbio	ct_pfc_label	RB HBA1 HBB	106	outside_vocabulary	red blood cell (HBA1, HBB)
+clawbio	ct_pfc_label	B EBF1 IGKC	19	lymphoid	B cell
+clawbio	ct_pfc_label	L6 FEZF2 EYA1	8	excitatory_neuron	layer-named excitatory neuron type of the PFC model
+clawbio	ct_pfc_label	Oligo MOG CDH7	1	oligodendrocyte	oligodendrocyte
 azimuth	level_1_labels	Neuron	588808		names no single class (neuron or glia of unspecified class, or a lineage root); another level decides
 azimuth	level_1_labels	Glial cell	171645		names no single class (neuron or glia of unspecified class, or a lineage root); another level decides
 azimuth	level_1_labels	Epithelial cell	21538		names no single class (neuron or glia of unspecified class, or a lineage root); another level decides

@@ -56,6 +56,7 @@ def main():
     ap.add_argument("--out-classmap", required=True)
     ap.add_argument("--harvest", default=None)
     ap.add_argument("--vocab", default=None)
+    ap.add_argument("--classmap-in", default=None, help="use this group -> broad_class table as is (00b output)")
     args = ap.parse_args()
     libs, groups = [], []
     for f in sorted(glob.glob(f"{args.pbdir}/*/cells.tsv.gz")):
@@ -107,6 +108,12 @@ def main():
         L = L.drop(columns=["lib_bare"])
     L[["sample_id", "study", "donor", "fraction", "chemistry", "chem_family", "region", "region_group", "n_cells",
        "source_of_metadata"]].to_csv(args.out_libraries, sep="\t", index=False)
+    if args.classmap_in:
+        G = pd.read_csv(args.classmap_in, sep="\t", keep_default_na=False, dtype=str)
+        G.to_csv(args.out_classmap, sep="\t", index=False)
+        report["classmap"] = f"copied from {args.classmap_in}"
+        finish(L, report, args)
+        return
     G = pd.concat(groups).groupby(["group", "mmc_class"]).n_cells.sum().reset_index()
     G["broad_class"] = ""
     G.loc[G.mmc_class == "Neuronal: Glutamatergic", "broad_class"] = "excitatory_neuron"
@@ -126,6 +133,10 @@ def main():
     # one class per group: a subclass seen under two mmc_class values is an error
     assert G.group.is_unique, G[G.group.duplicated(keep=False)]
     G[["group", "mmc_class", "broad_class", "n_cells", "basis"]].to_csv(args.out_classmap, sep="\t", index=False)
+    finish(L, report, args)
+
+
+def finish(L, report, args):
     report["n_libraries"] = int(len(L))
     report["libraries_by_study_fraction_chem_region"] = (
         L.groupby(["study", "fraction", "chem_family", "region_group"]).size().rename("n").reset_index().to_dict("records"))

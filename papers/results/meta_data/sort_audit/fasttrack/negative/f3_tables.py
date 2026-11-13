@@ -88,7 +88,8 @@ def main() -> None:
             if x.empty:
                 continue
             row = {"Labelling": lab, "Denominator": den}
-            for s in ("all", "10x", "dropseq", "chem:10x_v2", "chem:10x_v3", "chem:dropseq"):
+            chem_strata = sorted(s for s in set(x.stratum) if s.startswith("chem:"))
+            for s in ["all", "10x", "dropseq"] + chem_strata:
                 y = x[x.stratum == s]
                 if not y.empty:
                     r = y.iloc[0]

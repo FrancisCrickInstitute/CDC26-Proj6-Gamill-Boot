@@ -94,6 +94,7 @@ def main() -> None:
 
     cats = {name: fio.categorise(df, name, warnings) for name in fio.LABELLINGS}
     vocab = fio.vocab_classes(a.vocab, df, cats, warnings)
+    cats = fio.add_composites(cats)  # THRESHOLDS 11
 
     # Coverage of every labelling by study and fraction
     coverage = []
@@ -107,7 +108,7 @@ def main() -> None:
     pd.DataFrame(coverage).to_csv(os.path.join(a.outdir, "coverage.tsv"), sep="\t", index=False)
 
     comp_rows, ratio_rows, floor_rows, det_rows, r4_rows = [], [], [], [], []
-    agree_rows, cons_rows, depth_rows, donor_rows = [], [], [], []
+    agree_rows, cons_rows, depth_rows, donor_rows, drop_rows = [], [], [], [], []
 
     # ------------------------------------------------------------------ GSE263468
     s263 = (df["study"] == "GSE263468").to_numpy()
@@ -209,10 +210,10 @@ def main() -> None:
                                 floors[(name, den, sname, k)] = fl
 
         # rule 4 pairs and detection (THRESHOLDS 7)
-        b_list = [b for b in present if not (fio.LABELLINGS[b]["source"] == "az" and b != "az")]
+        b_list = [b for b in present if not fio.is_composite(b)
+                  and not (fio.LABELLINGS[b]["source"] == "az" and b != "az")]
         for name in present:
             cc = ccodes[name]
-            src_a = fio.LABELLINGS[name]["source"]
             dens = fio.denominator_masks(d, name, "GSE263468")
             for den, dm in dens.items():
                 for sname, sm in strata.items():
@@ -225,7 +226,7 @@ def main() -> None:
                         n_k = int(a_k.sum())
                         r4 = {}
                         for b in b_list:
-                            if fio.LABELLINGS[b]["source"] == src_a:
+                            if fio.same_source(name, b):
                                 continue
                             cb = ccodes[b]
                             lab = a_k & (cb != CAT_INDEX["not_in_object"])
@@ -278,7 +279,8 @@ def main() -> None:
                                          "protocol_level_claim": protocol, "call": call})
 
         # agreement on off-target cells (THRESHOLDS 9)
-        a_list = [x for x in present if not (fio.LABELLINGS[x]["source"] == "az" and x not in ("az", "az_raw"))]
+        a_list = [x for x in present if not fio.is_composite(x)
+                  and not (fio.LABELLINGS[x]["source"] == "az" and x not in ("az", "az_raw"))]
         for sname in HEADLINE_STRATA:
             if sname not in strata:
                 continue
@@ -287,7 +289,7 @@ def main() -> None:
                 ca = ccodes[A]
                 a_off = sm & np.isin(ca, off_idx)
                 for B in b_list:
-                    if fio.LABELLINGS[B]["source"] == fio.LABELLINGS[A]["source"]:
+                    if fio.same_source(A, B):
                         continue
                     cb = ccodes[B]
                     blab = cb != CAT_INDEX["not_in_object"]
@@ -340,12 +342,44 @@ def main() -> None:
                     sets["blind_az_and_f2_mmc"] = pair("az", "f2_mmc")
                 if "cus_mmc" in present and "f2_mmc" in present:
                     sets["blind_all_three"] = pair("az", "cus_mmc") & pair("az", "f2_mmc") if "az" in present else pair("cus_mmc", "f2_mmc")
+                # where the teams agree (THRESHOLDS 11)
+                kk = off_idx if k == "off_target" else [CAT_INDEX[k]]
+                calls = {t: np.isin(ccodes[t], kk) for t in fio.TEAMS if t in present}
+                labs = {t: ccodes[t] != CAT_INDEX["not_in_object"] for t in calls}
+                cur = [t for t in ("cus", "fab", "cla") if t in calls]
+                if len(cur) == 3:
+                    sets["curated_all3"] = calls["cus"] & calls["fab"] & calls["cla"]
+                if len(cur) >= 2:
+                    sets["curated_ge2"] = np.sum([calls[t] for t in cur], axis=0) >= 2
+                if len(calls) >= 2:
+                    nl = np.sum([labs[t] for t in calls], axis=0)
+                    nc = np.sum([calls[t] for t in calls], axis=0)
+                    sets["teams4_all_that_labelled"] = (nl >= 2) & (nc == nl)
                 for sn, sv in sets.items():
                     y = np.bincount(dcode[sm & sv], minlength=nd)
                     r = st.clustered_proportion(y, m_all)
                     cons_rows.append({"study": "GSE263468", "stratum": sname, "class": k, "set": sn,
                                       "labellings": ";".join(srcs), "k_donors": int((y > 0).sum()),
                                       "D_donors": int((m_all > 0).sum()), **r})
+
+        # nuclei a team's QC dropped, labelled by the blind labellings (THRESHOLDS 11)
+        for t, flag in (("cus", "cus_in_final"), ("fab", "fab_in_final"), ("cla", "cla_in_final")):
+            if t not in present:
+                continue
+            kept = d[flag].astype(str).str.lower().eq("true").to_numpy()
+            for sname in HEADLINE_STRATA:
+                if sname not in strata:
+                    continue
+                sm = strata[sname] & is_s
+                for side, sv in (("dropped", sm & ~kept), ("kept", sm & kept)):
+                    for b in ("f2_mmc", "az"):
+                        if b not in present:
+                            continue
+                        T = donor_table(dcode, nd, ccodes[b], sv)
+                        for row in composition_rows(T, {"study": "GSE263468", "team": t, "side": side,
+                                                         "labelled_by": b, "stratum": sname}, target, None):
+                            row["share_of_sorted"] = float(sv.sum() / sm.sum()) if sm.sum() else np.nan
+                            drop_rows.append(row)
 
         # depth description (THRESHOLDS 8)
         have_counts = d["n_counts"].notna().any()
@@ -394,7 +428,7 @@ def main() -> None:
     if s327.any():
         d = df.loc[s327].reset_index(drop=True)
         c327 = {k: v.loc[s327].reset_index(drop=True) for k, v in cats.items()}
-        present = fio.present_labellings(d, c327, "GSE327289")
+        present = [x for x in fio.present_labellings(d, c327, "GSE327289") if not fio.is_composite(x)]
         print("GSE327289 labellings present:", present, flush=True)
         donors = d["donor"].astype(str).astype("category")
         dcode, nd = donors.cat.codes.to_numpy().astype(np.int64), len(donors.cat.categories)
@@ -444,7 +478,7 @@ def main() -> None:
 
     out = {"composition": comp_rows, "ratio": ratio_rows, "floor": floor_rows, "detection": det_rows,
            "rule4_pairs": r4_rows, "agreement": agree_rows, "consensus": cons_rows, "depth": depth_rows,
-           "donor_offtarget": donor_rows}
+           "donor_offtarget": donor_rows, "dropped": drop_rows}
     for fname, rows in out.items():
         pd.DataFrame(rows).to_csv(os.path.join(a.outdir, f"{fname}.tsv"), sep="\t", index=False,
                                   float_format="%.6g")

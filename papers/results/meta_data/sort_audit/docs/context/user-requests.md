@@ -114,3 +114,15 @@ Can you please also submit PRs for all the skills already made and stuff to main
 ## 2026-11-13T11:58Z (message 2373)
 
 Again, make sure that the idea is that we're coming up with a mapping, right? So so it should be definitely cell A from the paper, what does that what does paper say it is? And cell A from the paper, what does our cell W say it is? So it's like a proper mapping and then we can do the distributions and jack card analyses. on top of that
+
+## 2026-11-13T12:06Z (message 2609)
+
+No dont, use the teams labels wherever possible
+
+## 2026-11-13T12:50Z (message 2620)
+
+go
+
+## 2026-11-13T12:51Z (message 2641)
+
+make sure no subagents are stalled

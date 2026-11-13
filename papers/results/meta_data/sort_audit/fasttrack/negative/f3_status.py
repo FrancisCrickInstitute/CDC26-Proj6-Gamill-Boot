@@ -41,7 +41,7 @@ def resolve_panels(columns: list[str], override: dict | None = None) -> dict:
         return {k: v for k, v in override.items() if v in columns}
     out = {}
     for c in fio.BROAD:
-        pats = [f"mf_{c}", f"marker_frac_{c}", f"marker_fraction_{c}", f"{c}_marker_fraction",
+        pats = [f"marker_frac__{c}", f"mf_{c}", f"marker_frac_{c}", f"marker_fraction_{c}", f"{c}_marker_fraction",
                 f"{c}_marker_frac", f"frac_{c}", f"panel_{c}", f"{c}_frac", f"mf.{c}"]
         hit = [p for p in pats if p in columns]
         if not hit:
@@ -184,6 +184,7 @@ def main() -> None:
         dbl[matched] = ev_df[a.doublet_col].to_numpy(dtype=float)[pos[matched]]
     cats = {name: fio.categorise(df, name, warnings) for name in fio.LABELLINGS}
     vocab = fio.vocab_classes(a.vocab, df, cats, warnings)
+    cats = fio.add_composites(cats)  # THRESHOLDS 11
     study = df["study"].astype(str).to_numpy()
     frac = df["fraction"].astype(str).to_numpy()
     chem = df["chemistry"].astype(str).to_numpy()
@@ -210,7 +211,8 @@ def main() -> None:
     if present263:
         jobs.append(("GSE263468", fio.TARGET["GSE263468"], "internal_GSE263468", present263))
         jobs.append(("GSE263468", fio.TARGET["GSE263468"], "pool_unsorted_studies", present263))
-    present327 = fio.present_labellings(df, cats, "GSE327289") if (study == "GSE327289").any() else []
+    present327 = [x for x in fio.present_labellings(df, cats, "GSE327289") if not fio.is_composite(x)] \
+        if (study == "GSE327289").any() else []
     if present327:
         jobs.append(("GSE327289", fio.TARGET["GSE327289"], "pool_unsorted_studies", present327))
         jobs.append(("GSE327289", fio.TARGET_SECONDARY["GSE327289"], "pool_unsorted_studies", present327))
@@ -235,7 +237,9 @@ def main() -> None:
             for A in present:
                 if fio.LABELLINGS[A]["source"] == "az" and A not in ("az", "az_raw"):
                     continue
-                if qname != "q05_95" and A not in ("az", "cus_mmc", "f2_mmc", "author"):
+                if fio.is_composite(A) and not A.endswith("+f2"):
+                    continue
+                if qname != "q05_95" and A not in ("cus", "cus_mmc", "fab", "cla", "az", "f2_mmc"):
                     continue
                 cat = cats[A].astype(str).to_numpy()[sub]
                 status, flag = assign_status(cat, chem[sub], evs, target, thr)

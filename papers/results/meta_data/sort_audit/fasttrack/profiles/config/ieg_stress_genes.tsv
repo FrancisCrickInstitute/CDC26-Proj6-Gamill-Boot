@@ -1,0 +1,39 @@
+symbol	kind	source
+FOS	immediate_early	Tyssowski 2018 Neuron (rapid primary response genes); van den Brink 2017 Nat Methods (dissociation-induced)
+FOSB	immediate_early	Tyssowski 2018; van den Brink 2017
+JUN	immediate_early	van den Brink 2017
+JUNB	immediate_early	Tyssowski 2018; van den Brink 2017
+JUND	immediate_early	van den Brink 2017
+ATF3	immediate_early	van den Brink 2017
+EGR1	immediate_early	Tyssowski 2018; van den Brink 2017
+EGR2	immediate_early	Tyssowski 2018; van den Brink 2017
+EGR3	immediate_early	Tyssowski 2018
+EGR4	immediate_early	Tyssowski 2018
+ARC	immediate_early	Tyssowski 2018
+NPAS4	immediate_early	Tyssowski 2018
+NR4A1	immediate_early	Tyssowski 2018; van den Brink 2017
+NR4A2	immediate_early	van den Brink 2017
+NR4A3	immediate_early	van den Brink 2017
+IER2	immediate_early	van den Brink 2017
+IER3	immediate_early	van den Brink 2017
+IER5	immediate_early	van den Brink 2017
+DUSP1	immediate_early	van den Brink 2017
+BTG2	immediate_early	van den Brink 2017
+ZFP36	immediate_early	van den Brink 2017
+KLF2	immediate_early	van den Brink 2017
+KLF4	immediate_early	van den Brink 2017
+KLF6	immediate_early	van den Brink 2017
+CCN1	immediate_early	van den Brink 2017 (as CYR61)
+SOCS3	immediate_early	van den Brink 2017
+PPP1R15A	stress	van den Brink 2017
+GADD45B	stress	van den Brink 2017
+GADD45G	stress	van den Brink 2017
+MYC	immediate_early	van den Brink 2017
+HSPA1A	heat_shock	van den Brink 2017
+HSPA1B	heat_shock	van den Brink 2017
+HSPA8	heat_shock	van den Brink 2017
+HSPB1	heat_shock	van den Brink 2017
+HSP90AA1	heat_shock	van den Brink 2017
+HSPH1	heat_shock	van den Brink 2017
+DNAJB1	heat_shock	van den Brink 2017
+DNAJA1	heat_shock	van den Brink 2017

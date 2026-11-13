@@ -518,13 +518,15 @@ def main():
                 verdict = "does not match"
             elif not np.isfinite(row.get("normal_min", np.nan)):
                 verdict = "matches (no unsorted range to compare)"
-            elif r.rho_same >= row["normal_min"]:
-                verdict = "matches"
             else:
-                verdict = "matches with a shift"
+                hi = row.get("ci_high", np.nan)
+                below = bool(np.isfinite(hi) and hi < row["normal_min"])
+                verdict = "matches with a shift" if below else "matches"
             row["verdict"] = verdict
+            nm = row.get("normal_min", np.nan)
+            row["point_below_normal_range"] = bool(np.isfinite(nm) and r.rho_same < nm)
             hi = row.get("ci_high", np.nan)
-            row["interval_below_normal_range"] = bool(np.isfinite(hi) and np.isfinite(row.get("normal_min", np.nan)) and hi < row["normal_min"])
+            row["interval_below_normal_range"] = bool(np.isfinite(hi) and np.isfinite(nm) and hi < nm)
             match_rows.append(row)
         # groups of B with no counterpart in A
         for g in res["gB"]:

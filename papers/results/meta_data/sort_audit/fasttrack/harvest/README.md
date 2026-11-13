@@ -8,13 +8,26 @@ NEMO folder: `results/sort_audit/fasttrack/harvest/`. Scripts: `scripts/` there,
 `pct_mito` and the fable5.1 and clawbio columns. Nothing is still to come from F1. F2's own MapMyCells labels
 for GSE263468 are a separate file (`mmc_gse263468/labels.tsv.gz`), as the plan says.
 
+Versions (see `READY`):
+
+- **1** (READY 12:02 UTC): the 41 contract columns plus 4 extras; 45 columns.
+- **2** (current): the same 45 columns, unchanged cell for cell, plus 20 more at the end: the finest labels
+  each source has (`author_subcluster`, `cus_cell_state`) and the per-cell CellTypist labels the three teams
+  had already stored, with confidence and broad class. 65 columns. Added so that every cell carries every
+  label already made for it, at the level each source gives it.
+
 ## The table
 
 `cells.tsv.gz`: 891,195 rows (every cell of the seven deposits as loaded by the custom team's per-study
-prepared objects), 45 columns, tab-separated, header row. Read with
+prepared objects), 65 columns, tab-separated, header row. Read with
 `pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False)`. Booleans are `true` and `false`. Empty means
-"none" or "not in that object". The first 41 columns are the contract of plan section 3, in its order; four extra
-columns follow (`diagnosis`, `pathology_basis`, `author_in_object`, `author_cluster`).
+"none" or "not in that object". The first 41 columns are the contract of plan section 3, in its order; extras
+follow. The build reads the written file back this way and checks it is identical to what it meant to write.
+
+Every label is kept exactly as its source gives it, at every level the source has, beside its broad class:
+the authors' fine and major labels (and GSE138852's subclusters), the custom team's class, type and state, its
+MapMyCells class/subclass/supertype, fable5.1's three levels and ontology ID, clawbio's major and fine, the
+CellTypist labels of each team, and Azimuth's deepest label and full path.
 
 ### Join key
 
@@ -68,7 +81,16 @@ Team totals: custom 831,505, fable5.1 795,981, clawbio 747,746, equal to the siz
 
 **Who the absent cells are** (`dropped_cells_profile.tsv`, from our counts; medians absent vs present):
 
-- custom, the team's QC (at least 300 genes and 500 counts, at most 5% mitochondrial counted on all `MT-`
+- custom, the stated rule applied to our counts (column `frac_fail_custom_stated_rule`: under the gene or
+  count floor, over 5% mitochondrial on the 13 protein-coding genes, or above its library's 99.5th percentile of
+  counts or genes): **100% of the absent cells fail it, and 0% of the kept cells, in six of the seven studies.**
+  In GSE263468, 68.5% of the 30,179 absent fail it and 0% of the kept. The rest is the mitochondrial cap: the team
+  counted every `MT-` gene, which is stricter than our 13. On the 13 genes, 17,548 GSE263468 nuclei are over
+  5%, all of them absent; the clawbio `TIER1` log reports the same 17,548 on 13 genes and 27,112 on all 37
+  `MT-` genes; that difference of 9,564 is consistent with the 9,502 absent nuclei our rule does not explain
+  (not checked cell by cell).
+  In detail, the team's QC (at least 300 genes and 500 counts, at most 5% mitochondrial counted on all `MT-`
+  genes, below the per-sample 99.5th percentile; 200 genes and 400 counts for GSE138852): (at least 300 genes and 500 counts, at most 5% mitochondrial counted on all `MT-`
   genes, below the per-sample 99.5th percentile; 200 genes and 400 counts for GSE138852):
   GSE263468: 58% of the 30,179 absent nuclei are above 5% mitochondrial even on the 13 protein-coding genes
   (none of the kept ones are). GSE284141: 79% of the 26,125 absent have under 500 counts (0% of kept).
@@ -109,6 +131,21 @@ looking at a result.
 | `pathology_basis` | which rule gave `pathology_group` |
 | `author_in_object` | GSE284141: `false` for the 88,757 barcodes that are not in the authors' own object (the deposit is the Cell Ranger matrix before their QC); `true` elsewhere |
 | `author_cluster` | the authors' Seurat cluster number, for the two studies whose deposit has numbers only (GSE284141, GSE287652) |
+| `author_subcluster` | GSE138852 only: the authors' `oupSample.subclustID` (43 codes such as `o3`, `a5`, `m2`), finer than `author_label` |
+| `cus_cell_state` | custom team's `cell_state` (37 values), its finest curated label, with notes such as "(low depth)" |
+| `{cus,fab,cla}_ct_mtg`, `_conf`, `_class` | each team's per-cell CellTypist label with model `Adult_Human_MTG` (SEA-AD supertype names), its confidence (4 decimals) and broad class. Columns read: custom `celltypist_Adult_Human_MTG_label`/`_conf`; fable5.1 `ct_Adult_Human_MTG`/`_conf`; clawbio `ct_mtg_label`/`ct_mtg_conf` |
+| `{cus,fab,cla}_ct_pfc`, `_conf`, `_class` | the same for model `Adult_Human_PrefrontalCortex`. Columns read: custom `celltypist_Adult_Human_PrefrontalCortex_label`/`_conf`; fable5.1 `ct_Adult_Human_PrefrontalCortex`/`_conf`; clawbio `ct_pfc_label`/`ct_pfc_conf` |
+
+The CellTypist labels are per cell and use no metadata, but they exist only for cells that passed each team's
+QC, and each team ran them on its own normalisation. The custom team's majority-voted versions (`*_mv`), its
+pre-curation `cell_type_auto`, and the teams' coarse roll-ups of CellTypist labels were not harvested (all
+derived from labels that are here). Their broad classes: MTG labels by the SEA-AD supertype rule below; PFC
+labels by their first word (`L<n>…` excitatory, `InN` inhibitory, `Astro`, `Oligo`, `OPC`, `COP` (committed
+oligodendrocyte precursor) `oligodendrocyte_precursor`, `Micro` microglia, `Macro` and `Myeloid`
+`other_myeloid`, `Endo`, `PC` and `SMC` mural, `VLMC` fibroblast, `T` and `B` lymphoid, `RB` (red blood cell)
+`outside_vocabulary`). The `Adult_Human_MTG` model has no pericyte, smooth muscle or lymphocyte type, so in
+the `*_ct_mtg_class` columns those cells fall under VLMC (`fibroblast`) or Micro-PVM (`microglia`), and no
+cell is `mural` or `lymphoid`: a property of the model, not of the cells.
 
 ### Authors' labels
 
@@ -139,7 +176,7 @@ or `author_label_major` in 100% of cells for each of the five studies where fabl
 The twelve: `excitatory_neuron`, `inhibitory_neuron`, `astrocyte`, `oligodendrocyte`,
 `oligodendrocyte_precursor`, `microglia`, `other_myeloid`, `lymphoid`, `endothelial`, `mural`, `fibroblast`,
 `ependymal`; plus `outside_vocabulary`. Every value of every vocabulary is in `vocab_to_class.tsv` (`source`,
-`column`, `value`, `n_cells`, `broad_class`, `basis`), 4,169 rows, none unmapped. The code is `vocab.py`.
+`column`, `value`, `n_cells`, `broad_class`, `basis`), 4,969 rows, none unmapped. The code is `vocab.py`.
 Mapped from what the label means. A label naming a parent of several classes (Azimuth "Neuron", "Glial cell";
 the authors' "Vascular"; GSE327289's "Immune") has an empty `broad_class` in the vocabulary table, and the
 cell's class comes from another level of the same labelling. QC labels, doublets, "unassigned", "Unknown",
@@ -216,4 +253,5 @@ Judgements a reader may want to revisit:
 | `counts/<GSE>_counts.tsv.gz`, `counts/<GSE>_counts.json` | the per-study count columns and their checks |
 | `build_summary.json` | the build's checks, class counts per column and its log |
 | `actions_reasons_log.txt` | every step, command and job |
+| `build1/`, `build2/`, `build3/` | the builds as written by each job: version 1, a failed-check version 2 (not installed), version 2 (installed) |
 | `READY` | written last, with the time; rewritten whenever the table changes |

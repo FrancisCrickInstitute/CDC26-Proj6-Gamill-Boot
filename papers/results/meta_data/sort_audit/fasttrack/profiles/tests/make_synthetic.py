@@ -35,6 +35,7 @@ def main():
     os.makedirs(args.outdir, exist_ok=True)
     rng = np.random.default_rng(args.seed)
     gene_rng = np.random.default_rng(42)  # biology fixed across runs
+    perturb_rng = np.random.default_rng(7)
 
     sym = [f"G{i}" for i in range(NG)]
     special = {0: "RBFOX3", 1: "MT-CO1", 2: "MT-ND1", 3: "RPL13", 4: "RPS6", 5: "XIST", 6: "FOS", 7: "SNAP25"}
@@ -99,7 +100,7 @@ def main():
             p /= p.sum()
             x = rng.poisson(L[c] * p)
             if args.perturb_sorted and frac == "NeuN+ (FANS)":
-                x = rng.permutation(x)
+                x = perturb_rng.permutation(x)  # own stream: unsorted cells stay identical
             rows.append(x)
         X = sp.csr_matrix(np.array(rows), dtype=np.float32)
         obs_lab = lab.copy()

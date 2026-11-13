@@ -3,6 +3,11 @@
 Inputs : --cells   harvest/cells.tsv.gz (F1)
          --source  cus  -> the custom team's per-cell MapMyCells labels (cus_mmc_*), cells in its final object
                    f2   -> F2's per-cell MapMyCells labels for GSE263468 (--f2-labels mmc_gse263468/labels.tsv.gz)
+                   fab  -> fable5.1's curated labels: target set from fab_class, subclass = fab_fine (check only)
+                   cla  -> clawbio's curated labels: target set from cla_class, subclass = the first two words of
+                           cla_fine ("InN LAMP5 LHX6" kept whole, the SEA-AD Lamp5 Lhx6 analogue), supertype =
+                           cla_fine (check only). For fab and cla, labels that say the subtype is unresolved or
+                           unassigned are left out of the subtype compositions; they stay in the target-set total.
 Output : --out     long table, one row per (qc, library, level, label):
                    qc, study, library, donor, region, region_group, chemistry, chemistry_family, fraction,
                    pathology_group, level, label, n, sum_prob, n_lowprob
@@ -27,7 +32,7 @@ META = ["study", "library", "donor", "region", "region_group", "chemistry", "che
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cells", required=True)
-    ap.add_argument("--source", choices=["cus", "f2"], required=True)
+    ap.add_argument("--source", choices=["cus", "f2", "fab", "cla"], required=True)
     ap.add_argument("--f2-labels")
     ap.add_argument("--out", required=True)
     ap.add_argument("--qc-out", required=True)
@@ -40,6 +45,25 @@ def main():
         df = pd.read_csv(a.cells, sep="\t", usecols=cols, keep_default_na=False, dtype=str)
         print(f"read {len(df):,} cells", flush=True)
         df["has_label"] = (df["cus_in_final"] == "true") & (df[lab["subclass"]] != "")
+    elif a.source in ("fab", "cla"):
+        pre = a.source
+        sub = "fab_fine" if pre == "fab" else "cla_fine"
+        cols = ["cell_key"] + META + ["n_genes", "pct_mito", f"{pre}_in_final", f"{pre}_class", sub]
+        df = pd.read_csv(a.cells, sep="\t", usecols=cols, keep_default_na=False, dtype=str)
+        print(f"read {len(df):,} cells", flush=True)
+        df["has_label"] = (df[f"{pre}_in_final"] == "true") & (df[f"{pre}_class"] != "")
+        unres = df[sub].str.contains("unresolved|unassigned", case=False)
+        fine = df[sub].where(~unres, "")
+        if pre == "fab":
+            df["t_sub"], df["t_sup"] = fine, ""
+        else:
+            words = fine.str.split()
+            grp = words.str[:2].str.join(" ")
+            grp = grp.where(~fine.str.startswith("InN LAMP5 LHX6"), "InN LAMP5 LHX6")
+            df["t_sub"], df["t_sup"] = grp.fillna(""), fine
+        df["t_p1"], df["t_p2"] = "", ""
+        lab = {"broad": f"{pre}_class", "subclass": "t_sub", "supertype": "t_sup", "sub_prob": "t_p1",
+               "sup_prob": "t_p2"}
     else:
         lab = {"broad": "mmc_broad", "subclass": "mmc_subclass", "supertype": "mmc_supertype",
                "sub_prob": "mmc_subclass_prob", "sup_prob": "mmc_supertype_prob"}
@@ -74,8 +98,9 @@ def main():
     df["sub_prob"] = sub_prob
     df["sup_prob"] = sup_prob
     qcs = {"g300": (ng >= 300) & mito_ok,
-           "g500": (ng >= 500) & mito_ok,
-           "g300_p50": (ng >= 300) & mito_ok & (sub_prob >= 0.5)}
+           "g500": (ng >= 500) & mito_ok}
+    if sub_prob.notna().any():
+        qcs["g300_p50"] = (ng >= 300) & mito_ok & (sub_prob >= 0.5)
 
     # accounting
     acc = []
@@ -95,7 +120,7 @@ def main():
         levels = {"broad": (d, broad, d["sub_prob"])}
         t = d[broad.isin(NEURON)]
         levels["class"] = (t, t[lab["broad"]], t["sub_prob"])
-        levels["subclass"] = (t, t[lab["subclass"]], t["sub_prob"])
+        levels["subclass"] = (t, t[lab["subclass"]].replace("", "unlabelled"), t["sub_prob"])
         levels["supertype"] = (t, t[lab["supertype"]].replace("", "unlabelled"), t["sup_prob"])
         for lev, (dd, labels, prob) in levels.items():
             x = dd[META].copy()

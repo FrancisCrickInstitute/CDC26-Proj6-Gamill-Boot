@@ -189,7 +189,9 @@ def ct_pfc(v):
          "Mast": (MYE, "mast cell"), "Endo": (END, "endothelial"), "PC": (MUR, "pericyte"),
          "SMC": (MUR, "smooth muscle cell"), "VLMC": (FIB, "vascular leptomeningeal cell, fibroblast-like"),
          "T": (LYM, "T cell"), "B": (LYM, "B cell"), "NK": (LYM, "NK cell"),
-         "Plasma": (LYM, "plasma cell"), "RBC": (OUT, "erythrocyte"), "Ery": (OUT, "erythrocyte")}
+         "Plasma": (LYM, "plasma cell"), "RBC": (OUT, "erythrocyte"), "Ery": (OUT, "erythrocyte"),
+         "RB": (OUT, "red blood cell (HBA1, HBB)"),
+         "COP": (OPC, "committed oligodendrocyte precursor (GPR17): a precursor stage, so oligodendrocyte_precursor; between OPC and oligodendrocyte, ambiguous")}
     return m.get(first, ("UNMAPPED", "no rule"))
 
 

@@ -83,6 +83,10 @@ Kept by the orchestrating agent. Times are given only where they were observed. 
     - `main` needs one approving review from someone other than Mrinal; none of the three can be merged by him alone.
 25. **Mrinal's emphasis on the mapping.** The core result is a cell-by-cell mapping: for each cell of a paper, what the paper says it is and what our cell typing says it is, with the relation between the two. Distributions, transition tables and Jaccard analyses are built on top of it. F4 was told to write `cell_mapping.tsv.gz` first, at the level of the actual labels, and to derive everything else from it.
 
+26. **Mrinal's instruction: use the teams' labels wherever possible; no new cell typing for the Tier 2 studies.** F3, F4 and F5 were told to lead with the teams' labellings and to use ours (Azimuth, F2's MapMyCells) mainly for cells a team's quality control dropped.
+27. **About 12:50 UTC: a second rate limit.** Six agents on `claude-opus-5-5` (F3, F4, F5, F6, F7 and the label-to-class redo) were stuck retrying an Anthropic rate limit on Mrinal's account (thirteen agents across both sessions were drawing on it). Mrinal reported the limit reset; the six were interrupted and resumed in their own sessions, with their context, at about 12:55. All six were active within seconds. Claude Opus 5.5 through the GitHub Copilot provider was offered as a way round a future limit and not used.
+28. **F2 finished.** Per-cell MapMyCells labels (SEA-AD, the custom team's settings) for all 424,528 nuclei of GSE263468, both fractions, in about five minutes each. Splitting the study into two files changed no more labels than a different random seed does (subclass agreement 99.2% against 99.1%). The bootstrap probability is the more informative quality measure; the average correlation mostly tracks sequencing depth. Report: `fasttrack/mmc_gse263468/REPORT.md`.
+
 ## What the Azimuth run changes in the spec
 
 Applied in the second draft, together with the independent reviewer's findings.

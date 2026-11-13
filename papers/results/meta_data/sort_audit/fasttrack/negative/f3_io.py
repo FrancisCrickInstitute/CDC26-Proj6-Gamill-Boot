@@ -167,6 +167,43 @@ def categorise(df: pd.DataFrame, name: str, warnings: list) -> pd.Series:
     return pd.Series(pd.Categorical(out, categories=CATEGORIES), index=df.index, name=name)
 
 
+TEAMS = ["cus", "cus_mmc", "fab", "cla"]
+FILLERS = {"f2": "f2_mmc", "az": "az"}
+
+
+def parts(name: str) -> tuple:
+    spec = LABELLINGS[name]
+    return spec.get("parts", (spec["source"],))
+
+
+def same_source(a: str, b: str) -> bool:
+    """True when two labellings share a source (variants of one labelling, or a composite and its parts)."""
+    return bool(set(parts(a)) & set(parts(b)))
+
+
+def is_composite(name: str) -> bool:
+    return bool(LABELLINGS[name].get("composite", False))
+
+
+def add_composites(cats: dict) -> dict:
+    """THRESHOLDS.md section 11: <team>+f2 and <team>+az, the team's category where the nucleus is in its object,
+    else the filler's. Registers each in LABELLINGS (not blind; no `final` denominator)."""
+    for t in TEAMS:
+        if t not in cats:
+            continue
+        for tag, filler in FILLERS.items():
+            if filler not in cats:
+                continue
+            name = f"{t}+{tag}"
+            tv = cats[t].astype(str).to_numpy()
+            fv = cats[filler].astype(str).to_numpy()
+            v = np.where(tv != "not_in_object", tv, fv)
+            cats[name] = pd.Series(pd.Categorical(v, categories=CATEGORIES), index=cats[t].index, name=name)
+            LABELLINGS[name] = dict(source=name, blind=False, cls=None, final=None, composite=True,
+                                    parts=(LABELLINGS[t]["source"], LABELLINGS[filler]["source"]))
+    return cats
+
+
 def present_labellings(df: pd.DataFrame, cats: dict, study: str) -> list[str]:
     """Labellings that label at least one cell of `study` with something other than not_in_object."""
     m = (df["study"] == study).to_numpy()
