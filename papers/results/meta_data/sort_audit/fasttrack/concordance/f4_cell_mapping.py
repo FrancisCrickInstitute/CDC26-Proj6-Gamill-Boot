@@ -134,6 +134,100 @@ def relation(a_lab, a_cls, a_lvl, a_reason, s_lab, s_cls, s_lvl, s_reason) -> tu
     return "not_comparable", f"both_subtypes_of_{a_cls}_no_crosswalk"
 
 
+def c8_read(levels_deepest_first: list[tuple[str, str]], lookup: dict) -> tuple[str, int]:
+    """Contract C8: the deepest label that maps to one of the twelve classes wins; a label mapped
+    outside the vocabulary is not a veto (move up to its parent). Returns (class, n values not in the
+    table). '' when every level is empty; 'outside_vocabulary' when no level maps to a class."""
+    unknown, seen = 0, False
+    for key, value in levels_deepest_first:
+        if value == "":
+            continue
+        seen = True
+        cls = lookup.get((key, value))
+        if cls is None:
+            unknown += 1
+            continue
+        if cls in CLASSES:
+            return cls, unknown
+    return ("outside_vocabulary" if seen else ""), unknown
+
+
+def apply_c8(df: pd.DataFrame, cols: list[tuple[str, str]], lookup: dict) -> tuple[np.ndarray, int, int]:
+    """C8 class for every cell from its label columns [(level key, column)], deepest first."""
+    present = [(k, c) for k, c in cols if c in df.columns]
+    frame = df[[c for _, c in present]].astype(str)
+    uniq = frame.drop_duplicates()
+    res = [c8_read([(k, v) for (k, _), v in zip(present, row)], lookup) for row in uniq.itertuples(index=False)]
+    uniq = uniq.assign(_cls=[r[0] for r in res], _unk=[r[1] for r in res])
+    merged = frame.merge(uniq, on=list(frame.columns), how="left")
+    unknown_cells = int((merged["_unk"] > 0).sum())
+    unknown_values = int(sum(r[1] > 0 for r in res))
+    return merged["_cls"].to_numpy().astype(object), unknown_cells, unknown_values
+
+
+def a13_classes(df: pd.DataFrame, ddir: Path, info: dict) -> None:
+    """Replace F1's provisional class columns with A13's definitive tables, read by contract C8.
+
+    The provisional columns are kept as <column>_f1. clawbio has no A13 table and keeps F1's class.
+    """
+    lt = ddir / "label_to_class"
+    az = read_table(lt / "panhuman_azimuth" / "label_to_class.tsv")
+    se = read_table(lt / "seaad_mtg" / "label_to_class.tsv")
+    tm = read_table(lt / "team_labels" / "label_to_class.tsv")
+    au = read_table(ddir / "author_labels" / "author_labels.tsv")
+    lut = {"azimuth": {(r.level, r.label): r.broad_class for r in az.itertuples()},
+           "seaad": {(r.level, r.label): r.broad_class for r in se.itertuples()},
+           "custom": {(r.level, r.label): r.broad_class for r in tm[tm["classifier"] == "team_custom"].itertuples()},
+           "fable": {(r.level, r.label): r.broad_class for r in tm[tm["classifier"] == "team_fable5.1"].itertuples()}}
+    out: dict = {"tables": {p: str(ddir / p) for p in (
+        "label_to_class/panhuman_azimuth/label_to_class.tsv", "label_to_class/seaad_mtg/label_to_class.tsv",
+        "label_to_class/team_labels/label_to_class.tsv", "author_labels/author_labels.tsv")}}
+    # Azimuth: the path's segments are levels 1..8
+    path = df["az_path"].astype(str)
+    maxlev = int(path.str.count(r"\|").max()) + 1 if (path != "").any() else 0
+    seg = path.str.split("|", expand=True).fillna("") if maxlev else pd.DataFrame(index=df.index)
+    for i in range(maxlev):
+        df[f"_az_l{i + 1}"] = seg[i] if i in seg.columns else ""
+    plan = {
+        "az_class": ("azimuth", [(f"level_{i}", f"_az_l{i}") for i in range(maxlev, 0, -1)]),
+        "cus_mmc_broad": ("seaad", [("level_3", "cus_mmc_supertype"), ("level_2", "cus_mmc_subclass"),
+                                    ("level_1", "cus_mmc_class")]),
+        "cus_class": ("custom", [("level_3", "cus_cell_state"), ("level_2", "cus_cell_type"),
+                                 ("level_1", "cus_cell_class")]),
+        "fab_class": ("fable", [("level_3", "fab_fine"), ("level_2", "fab_type"), ("level_1", "fab_coarse")]),
+    }
+    if "mmc_supertype" in df.columns and df["_in_f2"].any():
+        plan["mmc_broad_f1rule"] = ("seaad", [("level_3", "mmc_supertype"), ("level_2", "mmc_subclass"),
+                                              ("level_1", "mmc_class")])
+    if "cus_cell_state" not in df.columns:
+        out["warning"] = "cus_cell_state absent: custom curated read from cell_type"
+    for col, (table, cols) in plan.items():
+        new, unk_cells, unk_values = apply_c8(df, cols, lut[table])
+        df[f"{col}_f1"] = df[col]
+        df[col] = new
+        out[col] = {"table": table, "levels": [c for _, c in cols],
+                    "cells_with_a_value_not_in_the_table": unk_cells, "distinct_combinations_with_unknown": unk_values,
+                    "cells_class_differs_from_f1": int((df[col] != df[f"{col}_f1"]).sum())}
+    # Authors: A13 says no class differs from F1; check it (C8: fine label, then major), keep F1's column.
+    fine_cols = {"author_annotation", "final_celltype", "cell.type", "CellTypeFinalAll", "oupSample.cellType",
+                 "cluster_name"}
+    major_cols = {"Major_celltypes", "MajorCellType", "major_class_name"}
+    fine = {(r.accession, r.author_label): r.broad_class for r in au.itertuples() if r.column in fine_cols}
+    major = {(r.accession, r.author_label): r.broad_class for r in au.itertuples() if r.column in major_cols}
+    groups = df.groupby(["study", "author_label", "author_label_major"])["author_class"].agg(["unique", "size"])
+    diff_cells = 0
+    for (study, lab, maj), row in groups.iterrows():
+        c, _ = c8_read([("f", lab), ("m", maj)],
+                       {**{("f", k[1]): v for k, v in fine.items() if k[0] == study},
+                        **{("m", k[1]): v for k, v in major.items() if k[0] == study}})
+        f1v = set(row["unique"])
+        same = (f1v == {c}) or (c in ("", "outside_vocabulary") and f1v <= {"", "outside_vocabulary"})
+        if not same:
+            diff_cells += int(row["size"])
+    out["authors"] = {"kept": "F1's author_class", "cells_where_A13_C8_class_differs": diff_cells}
+    info["a13"] = out
+
+
 def f1_rule_for_f2(df: pd.DataFrame, f2_dir: Path, info: dict) -> None:
     """F2's broad class by F1's rule, for consistency with every other source.
 
@@ -169,7 +263,8 @@ def f1_rule_for_f2(df: pd.DataFrame, f2_dir: Path, info: dict) -> None:
                              "cells_where_f1_rule_differs_from_f2_mmc_broad": int(differ.sum()), **alt}
 
 
-def build(cells_path: str, f2_dir: str | None) -> tuple[pd.DataFrame, dict]:
+def build(cells_path: str, f2_dir: str | None, classes: str = "f1",
+          decisions: str | None = None) -> tuple[pd.DataFrame, dict]:
     t0 = time.time()
     header = pd.read_csv(cells_path, sep="\t", nrows=0).columns
     df = read_table(cells_path, usecols=[c for c in header])
@@ -182,7 +277,7 @@ def build(cells_path: str, f2_dir: str | None) -> tuple[pd.DataFrame, dict]:
         if f2.index.duplicated().any():
             raise SystemExit("duplicated cell_key in F2's labels")
         hit = df["cell_key"].isin(f2.index)
-        for col in ("mmc_broad", "mmc_supertype", "mmc_subclass", "mmc_supertype_prob"):
+        for col in ("mmc_broad", "mmc_class", "mmc_supertype", "mmc_subclass", "mmc_supertype_prob"):
             df[col] = df["cell_key"].map(f2[col]).fillna("") if col in f2.columns else ""
         df["_in_f2"] = hit
         info["f2"] = {"labels": str(Path(f2_dir) / "labels.tsv.gz"), "matched": int(hit.sum()),
@@ -191,6 +286,11 @@ def build(cells_path: str, f2_dir: str | None) -> tuple[pd.DataFrame, dict]:
     else:
         info["f2"] = f"not used: {f2_dir}/READY absent" if f2_dir else "not used"
         df["_in_f2"] = False
+    info["classes"] = classes
+    if classes == "a13":
+        if not decisions:
+            raise SystemExit("--classes a13 needs --decisions")
+        a13_classes(df, Path(decisions), info)
 
     out = df[META].copy()
     # authors
@@ -229,6 +329,15 @@ def build(cells_path: str, f2_dir: str | None) -> tuple[pd.DataFrame, dict]:
             s_reason[unplaced] = "unplaced"
             info["azimuth_unplaced_with_class"] = int((unplaced & (s_cls != "")).sum())
             s_cls = np.where(s_reason == "", s_cls, "")
+        if f"{ccol}_f1" in df.columns:
+            c1, r1 = side(df, f"{ccol}_f1", fcol, present, absent_reason)
+            if name == "azimuth" and "az_unplaced" in df.columns:
+                r1[is_true(df["az_unplaced"]) & present & (r1 == "")] = "unplaced"
+                c1 = np.where(r1 == "", c1, "")
+            st_f1 = np.where(c1 != "", c1, pd.Series(r1).map(lambda v: f"[{v}]").to_numpy())
+            st_new = np.where(s_cls != "", s_cls, pd.Series(s_reason).map(lambda v: f"[{v}]").to_numpy())
+            out[f"{name}_state_f1"] = st_f1
+            info.setdefault("analysis_state_changed_vs_f1", {})[name] = int((st_f1 != st_new).sum())
         out[f"{name}_label"] = df[fcol] if fcol in df.columns else ""
         out[f"{name}_label_coarse"] = df[ccol2] if ccol2 and ccol2 in df.columns else ""
         out[f"{name}_class"] = s_cls
@@ -409,10 +518,13 @@ def main(argv=None) -> int:
     p.add_argument("--cells", required=True)
     p.add_argument("--f2-dir", default=None)
     p.add_argument("--out", required=True)
+    p.add_argument("--classes", choices=("f1", "a13"), default="f1",
+                   help="f1: F1's provisional class columns; a13: A13's definitive tables read by contract C8")
+    p.add_argument("--decisions", default=None, help="folder holding label_to_class/ and author_labels/ (A13)")
     args = p.parse_args(argv)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    m, info = build(args.cells, args.f2_dir)
+    m, info = build(args.cells, args.f2_dir, args.classes, args.decisions)
     m.to_csv(out / "cell_mapping.tsv.gz", sep="\t", index=False, compression={"method": "gzip", "compresslevel": 6})
     (out / "cell_mapping_README.md").write_text(readme(m, info))
     (out / "cell_mapping_info.json").write_text(json.dumps(info, indent=2))

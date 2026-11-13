@@ -179,6 +179,13 @@ LEAF_NOTES = {
 
 PRIMARY_CLASS_TERM = {c: a for c, (a, _) in CLASSES.items()}
 
+# Reading rule for sort gates (accepted by Mrinal Joshi, 2026-11-13): a placed cell whose C8 class is
+# outside_vocabulary and whose path contains one of these labels counts as on-target for a NeuN gate.
+NEURON_NO_TRANSMITTER = {
+    "Neuron", "Neuron of brain", "Miscellaneous neuron", "Lower rhombic lip-derived neuron",
+    "Upper rhombic lip-derived neuron", "Splatter neuron", "Mammillary body neuron",
+}
+
 # The Cell Ontology term on each row stands for the label itself (F4 compares terms to decide
 # same / subtype / different), so it must not be broader than the label's class. Where the package's
 # own term is broader than the class anchor (it gives plain CL:0000540 'neuron' to most brain
@@ -328,6 +335,7 @@ def main() -> None:
                 "package_cl_label": pkg_label,
                 "package_cl_match": p.get("CL_Match", ""),
                 "cl_graph_reaches_anchor": "" if graph_ok is None else ("true" if graph_ok else "false"),
+                "neuron_no_transmitter": "true" if name in NEURON_NO_TRANSMITTER else "false",
             }
         )
     # Placeholders the package writes where a path does not reach a level.
@@ -339,13 +347,14 @@ def main() -> None:
                 "basis": "Placeholder the package writes when a cell's path does not reach this level; not a label. Readers that write empty instead never look it up.",
                 "cl_predicate": "sssom:NoTermFound", "reason": "not_cell_type", "rule_from": "", "level_index": lvl, "parent_label": "", "path": "",
                 "package_cl_id": "", "package_cl_label": "", "package_cl_match": "", "cl_graph_reaches_anchor": "",
+                "neuron_no_transmitter": "false",
             }
         )
     if problems:
         raise SystemExit("CL problems:\n" + "\n".join(problems))
     header = C8_COLUMNS + [
         "cl_predicate", "reason", "rule_from", "level_index", "parent_label", "path",
-        "package_cl_id", "package_cl_label", "package_cl_match", "cl_graph_reaches_anchor",
+        "package_cl_id", "package_cl_label", "package_cl_match", "cl_graph_reaches_anchor", "neuron_no_transmitter",
     ]
     out = HERE.parent
     write_tsv(out / "label_to_class.tsv", header, rows)

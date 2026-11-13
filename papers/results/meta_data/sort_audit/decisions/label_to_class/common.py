@@ -105,6 +105,21 @@ def class_of(levels: list[str], table: dict[tuple[str, str], str]) -> str:
     return OUTSIDE
 
 
+def neun_gate_on_target(levels: list[str], table: dict[tuple[str, str], str], flags: dict[tuple[str, str], bool]) -> bool:
+    """Reading rule for a NeuN gate (accepted by Mrinal Joshi, 2026-11-13).
+
+    On-target if the C8 class is a neuronal class, or if the class is outside_vocabulary and a label on
+    the path is flagged neuron_no_transmitter. The caller must already have sent unplaced cells to
+    'unresolved'; this rule does not apply to them.
+    """
+    c = class_of(levels, table)
+    if c in ("excitatory_neuron", "inhibitory_neuron"):
+        return True
+    if c != OUTSIDE:
+        return False
+    return any(flags.get((f"level_{i + 1}", lab), False) for i, lab in enumerate(levels) if lab)
+
+
 def write_tsv(path: Path, header: list[str], rows: list[dict]) -> None:
     with open(path, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=header, delimiter="\t", lineterminator="\n", extrasaction="ignore")

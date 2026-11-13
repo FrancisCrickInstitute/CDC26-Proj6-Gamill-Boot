@@ -52,6 +52,11 @@ def main() -> None:
         },
         "files_sha256": files,
     }
+    old = folder / "provenance.json"
+    if old.exists():
+        prev = json.loads(old.read_text())
+        prov["made_at"] = prev.get("made_at", prov["made_at"])
+        prov["updated_at"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     prov.update(extra)
     (folder / "provenance.json").write_text(json.dumps(prov, indent=2) + "\n")
     print(f"wrote {folder / 'provenance.json'} ({len(files)} files hashed)")

@@ -43,6 +43,15 @@ def C(cl, pred, basis, reason="class"):
     return (cl, pred, reason, basis)
 
 
+# Reading rule for sort gates (accepted by Mrinal Joshi, 2026-11-13): neurons the team left without a
+# transmitter count as on-target for a NeuN gate; their class stays outside_vocabulary.
+NEURON_NO_TRANSMITTER = {
+    ("team_custom", "Neuron (unresolved)"), ("team_custom", "Neuron, unresolved (study-specific)"),
+    ("team_custom", "100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)"),
+    ("team_custom", "96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)"),
+    ("team_fable5.1", "Neuron (unresolved)"), ("team_fable5.1", "Neuron FOXP2+/PDE10A+ (GSE303823-specific)"),
+}
+
 GEN = lambda cl, basis: (cl, "skos:broadMatch", "general", basis)  # noqa: E731
 NOT = lambda basis: ("", "sssom:NoTermFound", "not_cell_type", basis)  # noqa: E731
 
@@ -130,7 +139,8 @@ def main():
         else:
             bc = OUTSIDE
         rows.append({"classifier": team, "level": lvl, "label": label, "broad_class": bc, "cl_id": cl, "cl_label": cl_label,
-                     "basis": basis, "column": col, "cl_predicate": pred, "reason": reason, "team_cl_id": team_cl})
+                     "basis": basis, "column": col, "cl_predicate": pred, "reason": reason, "team_cl_id": team_cl,
+                     "neuron_no_transmitter": "true" if (team, label) in NEURON_NO_TRANSMITTER else "false"})
 
     # custom: vocabulary from F1's harvest (values present in the team object)
     cols = {"cell_class": "level_1", "cell_type": "level_2", "cell_state": "level_3"}
@@ -242,7 +252,7 @@ def main():
             problems.append(f"fable {r['column']} {r['value']} not covered")
     if problems:
         raise SystemExit("problems:\n" + "\n".join(problems))
-    header = C8_COLUMNS + ["column", "cl_predicate", "reason", "team_cl_id"]
+    header = C8_COLUMNS + ["column", "cl_predicate", "reason", "team_cl_id", "neuron_no_transmitter"]
     write_tsv(HERE.parent / "label_to_class.tsv", header, out)
     write_tsv(HERE.parent / "decision.tsv", header, out)
     from collections import Counter

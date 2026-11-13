@@ -30,7 +30,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cells", required=True)
     ap.add_argument("--outdir", required=True)
+    ap.add_argument("--a13", default=None)
     a = ap.parse_args()
+    if a.a13:
+        fio.load_a13(a.a13)
     os.makedirs(a.outdir, exist_ok=True)
     warnings: list[str] = []
     df, _ = fio.load_cells(a.cells, studies=["GSE327289"], mito_scale="percent")

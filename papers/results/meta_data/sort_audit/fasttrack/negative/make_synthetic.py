@@ -41,11 +41,16 @@ def relabel(rng, true: np.ndarray, err: float, pool=("astrocyte", "oligodendrocy
     return out
 
 
+SUP: dict = {}
+
+
 def main() -> None:
+    global SUP
     ap = argparse.ArgumentParser()
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--scale", type=float, default=0.1, help="fraction of the real cell numbers")
+    ap.add_argument("--a13", default=None, help="add raw labels from A13 tables")
     a = ap.parse_args()
     rng = np.random.default_rng(a.seed)
     os.makedirs(a.outdir, exist_ok=True)
@@ -136,6 +141,31 @@ def main() -> None:
               "cus_mmc_supertype_prob", "fab_coarse", "fab_type", "fab_fine", "fab_cl_id", "cla_major",
               "cla_fine", "az_path"]:
         df[c] = ""
+    if a.a13:
+        # raw labels from A13's tables, one example per class, so the C8 readers can be tested
+        rd = lambda s: pd.read_csv(os.path.join(a.a13, s, "label_to_class.tsv"), sep="\t", dtype=str,  # noqa: E731
+                                   keep_default_na=False)
+        az_t, se_t, tm_t = rd("panhuman_azimuth"), rd("seaad_mtg"), rd("team_labels")
+        azp = {c: az_t[az_t.broad_class == c].path.iloc[0] for c in BROAD if (az_t.broad_class == c).any()}
+        azp["outside_vocabulary"] = "Epithelial cell"
+        sup = {c: se_t[(se_t.level == "level_3") & (se_t.broad_class == c)].label.iloc[0] for c in BROAD
+               if ((se_t.level == "level_3") & (se_t.broad_class == c)).any()}
+        cty = {c: tm_t[(tm_t.classifier == "team_custom") & (tm_t.column == "cell_type") & (tm_t.broad_class == c)].label.iloc[0]
+               for c in BROAD if ((tm_t.classifier == "team_custom") & (tm_t.column == "cell_type") & (tm_t.broad_class == c)).any()}
+        fty = {c: tm_t[(tm_t.classifier == "team_fable5.1") & (tm_t.column == "cell_type") & (tm_t.broad_class == c)].label.iloc[0]
+               for c in BROAD if ((tm_t.classifier == "team_fable5.1") & (tm_t.column == "cell_type") & (tm_t.broad_class == c)).any()}
+        gen = rng.random(n) < 0.01  # unspecified neurons
+        df["az_path"] = np.where(df["az_final"] != "", [azp.get(c, "Epithelial cell") for c in df["az_class"]], "")
+        df.loc[gen & (df["az_final"] != "").to_numpy() & np.isin(true, BROAD[:2]), "az_path"] = \
+            "Neuron|Neuron of brain|Miscellaneous neuron"
+        df["cus_mmc_supertype"] = [sup.get(c, "") for c in df["cus_mmc_broad"]]
+        df["cus_cell_type"] = [cty.get(c, "") for c in df["cus_class"]]
+        df.loc[gen & cus_in & np.isin(true, BROAD[:2]), "cus_cell_type"] = "Neuron, unresolved (study-specific)"
+        df["cus_cell_state"] = ""
+        df["fab_type"] = [fty.get(c, "") for c in df["fab_class"]]
+        for t in ("cus", "fab", "cla"):
+            df[f"{t}_ct_mtg"] = [sup.get(c, "") for c in df[f"{t}_ct_mtg_class"]]
+    SUP = sup if a.a13 else {}
     out = df.drop(columns=["true"])
     out.to_csv(os.path.join(a.outdir, "cells.tsv.gz"), sep="\t", index=False)
     # vocabulary
@@ -156,7 +186,8 @@ def main() -> None:
     s = df["study"] == "GSE263468"
     f2 = relabel(rng, true[s.to_numpy()], 0.004)
     f2 = np.where(np.isin(f2, ["lymphoid", "mural", "other_myeloid"]), "outside_vocabulary", f2)
-    pd.DataFrame({"cell_key": df.loc[s, "cell_key"], "mmc_class": "", "mmc_subclass": f2, "mmc_supertype": "",
+    pd.DataFrame({"cell_key": df.loc[s, "cell_key"], "mmc_class": "", "mmc_subclass": f2,
+                  "mmc_supertype": [SUP.get(c, "") for c in f2],
                   "mmc_subclass_prob": 0.9, "mmc_broad": f2}).to_csv(
         os.path.join(a.outdir, "f2_labels.tsv.gz"), sep="\t", index=False)
     # evidence (assumed F7 format)

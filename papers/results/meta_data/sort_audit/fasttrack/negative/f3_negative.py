@@ -55,7 +55,7 @@ def agg_columns(target: list[str]) -> dict:
     off = [c for c in fio.BROAD if c not in target]
     return {"on_target": [CAT_INDEX[c] for c in target],
             "off_target": [CAT_INDEX[c] for c in off],
-            "not_placed": [CAT_INDEX[c] for c in NOT_PLACED],
+            "not_placed": [CAT_INDEX[c] for c in NOT_PLACED + ([] if fio.NEURON_UNSPEC in target else [fio.NEURON_UNSPEC])],
             "not_in_object": [CAT_INDEX["not_in_object"]]}
 
 
@@ -81,11 +81,14 @@ def main() -> None:
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--mito-scale", default="auto", choices=["auto", "percent", "fraction"])
     ap.add_argument("--no-md5", action="store_true")
+    ap.add_argument("--a13", default=None, help="decisions/label_to_class directory (THRESHOLDS.md section 14)")
     a = ap.parse_args()
     t0 = time.time()
     os.makedirs(a.outdir, exist_ok=True)
     warnings: list[str] = []
 
+    if a.a13:
+        fio.load_a13(a.a13)
     df, absent = fio.load_cells(a.cells, studies=None, mito_scale=a.mito_scale)
     if absent:
         warnings.append(f"columns absent from the cells table: {absent}")
@@ -489,6 +492,8 @@ def main() -> None:
                    "vocab": a.vocab, "vocab_md5": md5(a.vocab) if a.vocab and os.path.exists(a.vocab) else None,
                    "f2": f2info},
         "mito_scale": df.attrs.get("mito_scale"), "n_rows": int(len(df)), "vocab_classes": vocab,
+        "class_tables": ("A13 " + a.a13) if a.a13 else "F1 provisional vocab_to_class.tsv",
+        "a13_stats": fio.A13_STATS,
         "warnings": warnings, "versions": {"numpy": np.__version__, "pandas": pd.__version__,
                                            "python": sys.version.split()[0]},
     }

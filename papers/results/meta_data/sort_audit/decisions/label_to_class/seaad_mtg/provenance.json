@@ -31,8 +31,9 @@
     "response/test_output.txt": "64b8a4d596bc17042f1832b5b0a4575439d6f9cc6ba7b5b4035c97f6c9743cf7",
     "decision.tsv": "36c316e684b8c6a7149c074cf52eb283d35eec18d0f8a68354f9b2a8c5e85f6e",
     "label_to_class.tsv": "36c316e684b8c6a7149c074cf52eb283d35eec18d0f8a68354f9b2a8c5e85f6e",
-    "DECISION.md": "1520987d90fd9721aa4d57b4980e8b1a6ecd9ef3e799fb9279782ea79d3077d0"
+    "DECISION.md": "daee3e074e32580bcfcfcb297d1c525368d7d8af52ab83723ecfaeb20c79d005"
   },
+  "updated_at": "2026-11-13T13:24Z",
   "classifier": {
     "name": "MapMyCells (cell_type_mapper)",
     "taxonomy": "SEA-AD MTG CCN20230505",
@@ -40,5 +41,13 @@
     "reference_md5": "60ee2e7e19b34d40ff91841777b34c9d"
   },
   "vocabulary_source": "taxonomy tree of the reference file (extracted by F2 job 63971513), checked equal to the Allen Institute published supertype table",
-  "data_used": "none"
+  "data_used": "none",
+  "accepted_parts": [
+    {
+      "part": "Call 2: Micro-PVM_1 -> other_myeloid",
+      "accepted_by": "Mrinal Joshi (relayed by the orchestrating agent)",
+      "accepted_at": "2026-11-13",
+      "options_offered": "other_myeloid / outside_vocabulary"
+    }
+  ]
 }

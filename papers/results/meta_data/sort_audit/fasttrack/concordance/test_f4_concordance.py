@@ -378,6 +378,61 @@ def test_trajectories_match_the_mapping():
     assert {k: int(v) for k, v in want.items()} == {k: int(v) for k, v in got.items()}
 
 
+def test_c8_reader():
+    lut = {("level_3", "Leaf-other-organ"): "outside_vocabulary", ("level_2", "Endo"): "endothelial",
+           ("level_1", "Vascular"): "outside_vocabulary", ("level_3", "Micro-PVM_1"): "other_myeloid",
+           ("level_2", "Microglia-PVM"): "outside_vocabulary"}
+    # a deep outside label is not a veto: the parent decides
+    assert fm.c8_read([("level_3", "Leaf-other-organ"), ("level_2", "Endo"), ("level_1", "Vascular")], lut) \
+        == ("endothelial", 0)
+    # the supertype decides even though its subclass spans classes
+    assert fm.c8_read([("level_3", "Micro-PVM_1"), ("level_2", "Microglia-PVM")], lut) == ("other_myeloid", 0)
+    # nothing maps: outside; nothing given: empty; unknown values are counted
+    assert fm.c8_read([("level_2", "Microglia-PVM"), ("level_1", "Vascular")], lut) == ("outside_vocabulary", 0)
+    assert fm.c8_read([("level_2", ""), ("level_1", "")], lut) == ("", 0)
+    assert fm.c8_read([("level_3", "nope"), ("level_2", "Endo")], lut) == ("endothelial", 1)
+
+
+def test_a13_mode_end_to_end():
+    r = run_once()
+    df, tmp = r["df"].copy(), r["tmp"]
+    d = tmp / "decisions"
+    for sub in ("label_to_class/panhuman_azimuth", "label_to_class/seaad_mtg", "label_to_class/team_labels",
+                "author_labels"):
+        (d / sub).mkdir(parents=True, exist_ok=True)
+    cls = syn.CLASSES
+    az = pd.DataFrame({"classifier": "panhuman_azimuth", "level": "level_1", "label": [f"AZ_{c}" for c in cls],
+                       "broad_class": cls})
+    az.to_csv(d / "label_to_class/panhuman_azimuth/label_to_class.tsv", sep="\t", index=False)
+    rows = []
+    for c in cls:  # supertype 'microglia' becomes other_myeloid; subclass spans classes for microglia
+        rows += [("level_3", c, "other_myeloid" if c == "microglia" else c), ("level_2", c,
+                 "outside_vocabulary" if c == "microglia" else c), ("level_1", c, c)]
+    pd.DataFrame(rows, columns=["level", "label", "broad_class"]).assign(classifier="mapmycells_seaad_mtg") \
+        .to_csv(d / "label_to_class/seaad_mtg/label_to_class.tsv", sep="\t", index=False)
+    rows = []
+    for c in cls:  # fable: fine and type 'microglia' map outside, coarse decides (no change)
+        rows += [("team_fable5.1", "level_3", c, "outside_vocabulary" if c == "microglia" else c),
+                 ("team_fable5.1", "level_2", c, "outside_vocabulary" if c == "microglia" else c),
+                 ("team_fable5.1", "level_1", c, c),
+                 ("team_custom", "level_2", c, c), ("team_custom", "level_1", c, c)]
+    pd.DataFrame(rows, columns=["classifier", "level", "label", "broad_class"]) \
+        .to_csv(d / "label_to_class/team_labels/label_to_class.tsv", sep="\t", index=False)
+    pd.DataFrame(columns=["accession", "author_label", "broad_class", "column"]) \
+        .to_csv(d / "author_labels/author_labels.tsv", sep="\t", index=False)
+    df.to_csv(tmp / "a13_cells.tsv.gz", sep="\t", index=False)
+    assert fm.main(["--cells", str(tmp / "a13_cells.tsv.gz"), "--out", str(tmp / "a13"), "--classes", "a13",
+                    "--decisions", str(d)]) == 0
+    m = pd.read_csv(tmp / "a13" / "cell_mapping.tsv.gz", sep="\t", dtype=str, keep_default_na=False)
+    mic = m["custom_mmc_label"] == "microglia"
+    assert mic.any() and (m.loc[mic, "custom_mmc_class"] == "other_myeloid").all()
+    assert (m.loc[mic, "custom_mmc_state_f1"] == "microglia").all()
+    fmic = m["fable_label"] == "microglia"
+    assert (m.loc[fmic, "fable_class"] == "microglia").all()
+    same = ~mic & (m["custom_mmc_class"] != "")
+    assert (m.loc[same, "custom_mmc_class"] == m.loc[same, "custom_mmc_state_f1"]).all()
+
+
 if __name__ == "__main__":
     failed = 0
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]

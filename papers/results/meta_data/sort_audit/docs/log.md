@@ -107,6 +107,12 @@ Kept by the orchestrating agent. Times are given only where they were observed. 
     - GSE263468 sorted against unsorted by class, `rbfox3_sorted_vs_unsorted.tsv`.
     It will also write a per-cell RBFOX3 file, which F3 will cross-tabulate against its statuses.
 
+39. **A13 recorded Mrinal's decisions**, 125 tests passing and all `provenance.json` hashes checked.
+    - **Accepted parts:** each record lists them under `accepted_parts`, with who decided, the date and the options offered; the rest stays proposed.
+    - **The NeuN-gate rule:** written as `neun_gate_on_target` in `common.py`, with a `neuron_no_transmitter` column in the Azimuth and team tables.
+    - **`decision.tsv`:** kept, because contract C16 requires one in every record; a test checks it stays byte-identical to `label_to_class.tsv`.
+    - **A consequence to confirm with Mrinal:** because the parent decides, an Azimuth retinal-neuron path (for example `Neuron|Neuron of retina|Amacrine cell`) counts as on-target under a NeuN gate, through `Neuron`.
+
 ## What the Azimuth run changes in the spec
 
 Applied in the second draft, together with the independent reviewer's findings.

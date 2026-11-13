@@ -115,4 +115,19 @@ The simulation of spec 6.6 (`sim_intervals.py`, job 63971681, no data; `out/sim/
 
 ## Changes after results were seen
 
-None yet.
+### 14. A13's label-to-class tables and the NeuN-gate rule for unspecified neurons (2026-11-13, about 13:25 UTC)
+
+Instructed by Mrinal after the label results of run 3 (job 63973191) had been seen. Neither change is mine and neither was chosen by looking at a result; both results are kept: run 3 under F1's provisional mapping in `f1_provisional/`, the rerun under these rules as the current one.
+
+- **Class tables.** `decisions/label_to_class/` (A13; `panhuman_azimuth`, `seaad_mtg`, `team_labels`), read by contract C8: the deepest label that maps to one of the twelve classes wins; `outside_vocabulary` at a deep level is not a veto, the reader moves up to the parent. Readers:
+  - Azimuth: the levels of `az_path`, deepest first. Unplaced stays as in section 1 (from `az_unplaced` and confidence).
+  - SEA-AD MapMyCells (custom team's and F2's): supertype first (`cus_mmc_supertype`, F2's `mmc_supertype`), then subclass, then class. `Micro-PVM_1` maps to `other_myeloid` (Mrinal's decision, as in A13's table).
+  - Custom team curated: `cus_cell_state`, then `cus_cell_type`, then `cus_cell_class`.
+  - fable5.1 curated: `fab_fine`, then `fab_type`, then `fab_coarse`.
+  - Teams' CellTypist MTG labels: by the SEA-AD supertype table, since they are SEA-AD supertype names; the one name absent from the taxonomy (`VLMC_2`) keeps F1's class.
+  - Not covered by A13, F1's class kept: clawbio, the teams' CellTypist PFC labels, and the authors' labels (A13 found no class differing from F1 for the authors).
+- **Unspecified neurons are on-target in the NeuN-sorted fraction** (Mrinal's rule). A new category `neuron_unspecified`:
+  - Which nuclei: a nucleus whose C8 class is `outside_vocabulary` but which is labelled as a neuron. For Azimuth, a placed path under `Neuron`; that includes `Neuron of retina`, which is counted and reported separately. For custom and fable5.1, a label carrying the term neuron (CL:0000540): custom's `Neuron, unresolved (study-specific)` and its states, and `Neuron (unresolved)`; fable5.1's `Neuron (unresolved)` and `Neuron FOXP2+/PDE10A+ (GSE303823-specific)`.
+  - In GSE263468 it is on-target: in `on_target`, never in `off_target` or `not_placed`. In GSE327289 it is reported apart, in `not_placed`; it is neither on- nor off-target there.
+  - The number of sorted nuclei the rule affects is reported per labelling.
+- Rule 4's vocabularies come from the same tables. SEA-AD now reaches mural, fibroblast, lymphoid and other myeloid at supertype level.

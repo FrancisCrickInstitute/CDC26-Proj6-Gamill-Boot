@@ -11,10 +11,12 @@ All records `status: proposed`. Finished 2026-11-13, about 14:05 UTC.
 | (d) Training-data check | `decisions/training_data/decision.tsv` | **done**: 14 rows |
 | Differences from F1 and F2 | `decisions/label_to_class/differences_summary.md` (+ `.tsv`) | **done** |
 
-Tests: `<mapper venv python> -B -m pytest -q -p no:cacheprovider decisions/label_to_class/tests` (109 pass).
+Tests: `<mapper venv python> -B -m pytest -q -p no:cacheprovider decisions/label_to_class/tests` (125 pass).
 
 Readers:
 - C8: the deepest label that maps to one of the twelve wins. `outside_vocabulary` on a deep label is not a veto; the reader moves to the parent.
 - SEA-AD: read through the supertype. Subclasses `VLMC` and `Microglia-PVM` map outside because they span classes.
-- custom team: read through `cell_state`. Its `cell_type` `Microglia-PVM` maps outside because it holds microglia and perivascular macrophages. F1's harvest lacks `cus_cell_state`.
+- custom team: read through `cell_state`. Its `cell_type` `Microglia-PVM` maps outside because it holds microglia and perivascular macrophages. F1's harvest version 2 carries `cus_cell_state` (column 47).
+- NeuN gate: neurons with no transmitter label count as on-target (`neuron_no_transmitter` column in the Azimuth and team tables). Accepted by Mrinal Joshi, 2026-11-13, together with `Micro-PVM_1` → other_myeloid and "no veto" for other-tissue labels. Every other part stays proposed.
+- `decision.tsv` (required by C16 in every record) is a byte-identical copy of the table readers use; `tests/test_records.py` checks it.
 - `cl_id` stands for the label (for F4), with `cl_predicate` in SSSOM terms (`broadMatch`: the CL term is broader than the label; `relatedMatch`: do not read as equivalent or broader).

@@ -32,7 +32,7 @@ STATUSES = ["on_target", "confirmed", "hybrid", "unsupported", "unresolved", "un
 QUANTILE_SETS = {"q05_95": (0.05, 0.95), "q01_99": (0.01, 0.99), "q10_90": (0.10, 0.90)}
 MIN_REF = 50
 UNSORTED_STUDIES = ["GSE243292", "GSE303823", "GSE284141", "GSE138852", "GSE287652"]
-NOT_PLACED = {"outside_vocabulary", "unplaced", "empty_label"}
+NOT_PLACED = {"outside_vocabulary", "unplaced", "empty_label", fio.NEURON_UNSPEC}  # target cats override below
 
 
 def resolve_panels(columns: list[str], override: dict | None = None) -> dict:
@@ -151,6 +151,7 @@ def main() -> None:
     ap.add_argument("--vocab", default=None)
     ap.add_argument("--panel-map", default=None, help="JSON {broad_class: evidence column}; default: resolve")
     ap.add_argument("--doublet-col", default="doublet_score")
+    ap.add_argument("--a13", default=None, help="decisions/label_to_class directory (THRESHOLDS.md section 14)")
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--primary-only", action="store_true",
                     help="only the primary configuration: quantiles 5/95; GSE263468 internal reference; GSE327289 pool")
@@ -159,6 +160,8 @@ def main() -> None:
     os.makedirs(a.outdir, exist_ok=True)
     warnings: list[str] = []
 
+    if a.a13:
+        fio.load_a13(a.a13)
     df, absent = fio.load_cells(a.cells)
     df, f2info = fio.attach_f2(df, a.f2)
     ev_cols = fio.read_header(a.evidence)
@@ -377,6 +380,7 @@ def main() -> None:
     summary = {"script": os.path.abspath(__file__), "elapsed_s": round(time.time() - t0, 1),
                "inputs": {"cells": a.cells, "evidence": a.evidence, "f2": f2info, "vocab": a.vocab},
                "panels": panels, "evidence_matched": int(matched.sum()), "n_rows": int(len(df)),
+               "class_tables": ("A13 " + a.a13) if a.a13 else "F1 provisional vocab_to_class.tsv",
                "mmc_for_reference": mmc_ref, "min_reference_cells": MIN_REF, "quantile_sets": QUANTILE_SETS,
                "warnings": warnings}
     with open(os.path.join(a.outdir, "status_summary.json"), "w") as fh:
