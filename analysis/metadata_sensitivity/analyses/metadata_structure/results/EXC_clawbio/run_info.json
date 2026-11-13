@@ -1,0 +1,34 @@
+{
+ "tag": "EXC_clawbio",
+ "choice": {
+  "primary": "X_scvi",
+  "others": [
+   "X_pca_unintegrated"
+  ],
+  "cluster": "atlas_leiden",
+  "label": "cell_type",
+  "layout": "X_umap",
+  "qc": {
+   "n_genes": "n_genes_by_counts",
+   "total_counts": "total_counts",
+   "pct_mt": "pct_counts_mt",
+   "doublet": "doublet_score"
+  }
+ },
+ "classes": [
+  "Astro",
+  "Endo",
+  "Exc",
+  "Fibro_VLMC",
+  "Inh",
+  "Micro_PVM",
+  "Mural",
+  "OPC",
+  "Oligo",
+  "T_NK"
+ ],
+ "n_clusters": 35,
+ "n_perm": 999,
+ "seed": 0,
+ "seconds": 77.56049585342407
+}

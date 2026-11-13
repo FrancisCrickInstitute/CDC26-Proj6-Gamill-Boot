@@ -119,6 +119,24 @@ tests["cluster"] = tests["cluster"].astype(str)
 LEVEL_ORDER = {"donor": 0, "library": 0, "study": 1, "chemistry": 2, "region": 2, "sort": 2, "batch_within_study": 2,
                "condition": 3, "sex": 3, "apoe4": 3, "age_flag": 3, "pmi_flag": 3}
 DON = pd.read_csv(os.path.join(TAB, "donor_flags.tsv"), sep="\t", dtype=str, keep_default_na=False)
+LIB = pd.read_csv(os.path.join(TAB, "library_flags.tsv"), sep="\t", dtype=str, keep_default_na=False)
+# A team label that is itself study- or donor-specific ("Neuron, unresolved (study-specific)", QC classes, ependymal
+# nuclei from one donor) would make the expected share circular. For those classes the expectation is taken over the
+# parent group instead: all neuronal clusters for unresolved neurons, all nuclei for QC and ependymal classes.
+PARENT = {"Neuron_unresolved": {"Exc", "Inh", "Neuron_unresolved"}, "QC_unresolved": None, "Ependymal": None}
+lg_maj = lg.merge(comp[["object", "cluster", "majority_class", "n_cells"]].rename(columns={"n_cells": "k_cells"}),
+                  on=["object", "cluster"], how="left")
+
+
+def parent_expected(obj, maj, cov, val):
+    grp = PARENT[maj]
+    sub = lg_maj[(lg_maj["object"] == obj) & (lg_maj["covariate"] == cov)]
+    if grp is not None:
+        sub = sub[sub["majority_class"].isin(grp)]
+    tot = sub.groupby("cluster")["n_cells"].sum().sum()
+    return float(sub.loc[sub["value"] == val, "n_cells"].sum() / tot) if tot else np.nan
+
+
 rows, comp_expl = [], []
 for _, r in comp.iterrows():
     q = []
@@ -127,16 +145,20 @@ for _, r in comp.iterrows():
             continue
         cover = cov_n.get((r["object"], r["cluster"], c), 0) / r["n_cells"]
         sh, exp = r[f"{c}_top_share"], r[f"{c}_expected_share"]
+        if r["majority_class"] in PARENT:
+            exp = parent_expected(r["object"], r["majority_class"], c, r[f"{c}_top"])
         if sh >= THRESH and cover >= MIN_COVERAGE:
             (q if exp < COMPOSITION_EXP else comp_expl).append(
                 (c, r[f"{c}_top"], sh, exp, cover) if exp < COMPOSITION_EXP else
                 dict(object=r["object"], cluster=r["cluster"], n_cells=r["n_cells"], team_label=r["team_label"], covariate=c,
                      value=r[f"{c}_top"], share=sh, expected_share_from_class=exp, coverage=round(cover, 3)))
     don_defined = (r["donor_top_share"] >= THRESH) or (r["donor_n_for_90pct"] <= 2)
+    d_exp = parent_expected(r["object"], r["majority_class"], "donor", r["donor_top"]) if r["majority_class"] in PARENT \
+        else r["donor_expected_share"]
     if not q and not don_defined:
         continue
     if don_defined and not any(c in ("donor", "library") for c, *_ in q):
-        q.append(("donor", r["donor_top"], r["donor_top_share"], r["donor_expected_share"], 1.0))
+        q.append(("donor", r["donor_top"], r["donor_top_share"], d_exp, 1.0))
     q.sort(key=lambda z: (LEVEL_ORDER[z[0]], -z[2]))
     c0, v0, sh0, exp0, cov0 = q[0]
     lvl = LEVEL_ORDER[c0]
@@ -160,6 +182,12 @@ for _, r in comp.iterrows():
         kind = "study"
         st = r["study_top"]
         for c, v, sh, *_ in q[1:]:
+            if c in ("region", "chemistry", "sort"):
+                lcol = {"region": "region_flag", "chemistry": "chemistry_flag", "sort": "sort_flag"}[c]
+                ll = LIB[LIB["study"] == st]
+                if ll[lcol].nunique() > 1:
+                    reading += (f"; inside {st} {c} varies between libraries of the same donor, and this cluster holds "
+                                f"{c}={v} nuclei ({sh:.0%}): separable from study there, a {c} split")
             if c in ("condition", "sex", "apoe4", "age_flag", "pmi_flag"):
                 dcol = {"condition": "condition", "sex": "sex_flag", "apoe4": "apoe4_flag",
                         "age_flag": f"age_flag_{'ALL' if r['pool'] == 'ALL' else 'excGSE263468'}",

@@ -1,0 +1,235 @@
+object	cluster	n_cells	team_label	covariate	value	share	expected_share_from_class	coverage
+EXC_custom	0	12955	Excitatory neuron	region	frontal	0.9734	0.9547	1.0
+EXC_custom	0	12955	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_custom	1	3208	Low quality/stress	sort	unsorted	0.9585	0.9080686069288916	1.0
+EXC_custom	2	22962	Excitatory neuron	region	frontal	0.9382	0.9547	1.0
+EXC_custom	2	22962	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_custom	3	20309	Excitatory neuron	region	frontal	0.9664	0.9547	1.0
+EXC_custom	3	20309	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_custom	4	13861	Doublet/ambient	sort	unsorted	0.999	0.9080686069288916	1.0
+EXC_custom	4	13861	Doublet/ambient	age_flag	lt_median	0.9984	0.838673436185822	0.6
+EXC_custom	5	11451	Inhibitory neuron	region	frontal	0.9441	0.947	1.0
+EXC_custom	5	11451	Inhibitory neuron	sort	unsorted	0.9978	0.9994	1.0
+EXC_custom	6	7258	Inhibitory neuron	region	frontal	0.947	0.947	1.0
+EXC_custom	6	7258	Inhibitory neuron	sort	unsorted	0.9997	0.9994	1.0
+EXC_custom	6	7258	Inhibitory neuron	age_flag	lt_median	0.9997	0.9984	0.511
+EXC_custom	7	28758	Astrocyte	sort	unsorted	0.9882	0.9853	1.0
+EXC_custom	8	11877	Astrocyte	sort	unsorted	0.9779	0.9853	1.0
+EXC_custom	9	12283	Excitatory neuron	region	frontal	0.9639	0.9547	1.0
+EXC_custom	9	12283	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_custom	10	8104	Excitatory neuron	region	frontal	0.9716	0.9547	1.0
+EXC_custom	10	8104	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_custom	11	7699	Excitatory neuron	region	frontal	0.9271	0.9547	1.0
+EXC_custom	11	7699	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_custom	12	19132	OPC	sort	unsorted	0.9999	0.9999	1.0
+EXC_custom	13	41264	Oligodendrocyte	region	frontal	0.9104	0.8915	1.0
+EXC_custom	13	41264	Oligodendrocyte	sort	unsorted	0.9999	0.9999	1.0
+EXC_custom	14	17760	Oligodendrocyte	sort	unsorted	0.9998	0.9999	1.0
+EXC_custom	16	47187	Oligodendrocyte	sort	unsorted	1.0	0.9999	1.0
+EXC_custom	17	11827	Oligodendrocyte	sort	unsorted	0.9998	0.9999	1.0
+EXC_custom	18	14512	Inhibitory neuron	region	frontal	0.9154	0.947	1.0
+EXC_custom	18	14512	Inhibitory neuron	sort	unsorted	0.9997	0.9994	1.0
+EXC_custom	19	4769	VLMC/Fibroblast	chemistry	10x_v3	0.9314	0.9314	1.0
+EXC_custom	20	5056	Excitatory neuron	region	frontal	0.9852	0.9547	1.0
+EXC_custom	20	5056	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_custom	21	2463	Excitatory neuron	region	frontal	0.972	0.9547	1.0
+EXC_custom	21	2463	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_custom	22	5389	Inhibitory neuron	region	frontal	0.9276	0.947	1.0
+EXC_custom	22	5389	Inhibitory neuron	sort	unsorted	1.0	0.9994	1.0
+EXC_custom	23	2296	Excitatory neuron	region	frontal	0.9503	0.9547	1.0
+EXC_custom	23	2296	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_custom	24	2582	Inhibitory neuron	chemistry	10x_v3	0.993	0.7589	1.0
+EXC_custom	24	2582	Inhibitory neuron	region	frontal	0.9961	0.947	1.0
+EXC_custom	24	2582	Inhibitory neuron	sort	unsorted	0.9996	0.9994	1.0
+EXC_custom	25	8197	Pericyte/SMC	chemistry	10x_v3	0.9578	0.9578	1.0
+EXC_custom	26	14122	Endothelial	chemistry	10x_v3	0.97	0.97	1.0
+EXC_custom	27	437	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_custom	28	1230	Oligodendrocyte	sort	unsorted	1.0	0.9999	1.0
+EXC_custom	29	2215	Oligodendrocyte	region	frontal	0.9977	0.8915	1.0
+EXC_custom	29	2215	Oligodendrocyte	sort	unsorted	1.0	0.9999	1.0
+EXC_custom	29	2215	Oligodendrocyte	age_flag	lt_median	1.0	0.9999	0.986
+EXC_custom	30	727	Excitatory neuron	region	frontal	1.0	0.9547	1.0
+EXC_custom	30	727	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_custom	30	727	Excitatory neuron	age_flag	lt_median	1.0	1.0	0.992
+EXC_custom	31	195	Doublet/ambient	region	frontal	1.0	0.8250378950984028	1.0
+EXC_custom	31	195	Doublet/ambient	sort	unsorted	1.0	0.9080686069288916	1.0
+EXC_custom	32	7533	T/NK lymphocyte	study	GSE327289	0.9748	0.9748	1.0
+EXC_custom	32	7533	T/NK lymphocyte	chemistry	10x_v3	0.9992	0.9992	1.0
+EXC_custom	32	7533	T/NK lymphocyte	region	other	0.98	0.98	1.0
+EXC_custom	32	7533	T/NK lymphocyte	sort	sorted	0.9748	0.9748	1.0
+EXC_custom	33	1164	Ependymal	region	frontal	0.9527	0.8250378950984028	1.0
+EXC_custom	33	1164	Ependymal	sort	unsorted	0.9682	0.9080686069288916	1.0
+EXC_custom	34	8803	Inhibitory neuron	chemistry	10x_v3	1.0	0.7589	1.0
+EXC_custom	34	8803	Inhibitory neuron	region	frontal	1.0	0.947	1.0
+EXC_custom	34	8803	Inhibitory neuron	sort	unsorted	1.0	0.9994	1.0
+EXC_custom	35	303	Astrocyte	region	frontal	0.9901	0.8764	1.0
+EXC_custom	35	303	Astrocyte	sort	unsorted	1.0	0.9853	1.0
+EXC_custom	36	167	Microglia/PVM	chemistry	10x_v3	1.0	0.7986	1.0
+EXC_custom	37	1094	Excitatory neuron	region	frontal	0.9963	0.9547	1.0
+EXC_custom	37	1094	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_custom	37	1094	Excitatory neuron	age_flag	lt_median	1.0	1.0	0.996
+EXC_fable	0	12678	Excitatory neuron	region	frontal	0.9333	0.9479	1.0
+EXC_fable	0	12678	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_fable	1	4707	Excitatory neuron	region	frontal	0.9802	0.9479	1.0
+EXC_fable	1	4707	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_fable	2	8114	Excitatory neuron	region	frontal	0.9689	0.9479	1.0
+EXC_fable	2	8114	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_fable	3	217	Excitatory neuron	region	frontal	1.0	0.9479	1.0
+EXC_fable	3	217	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_fable	5	11569	Neuron (unresolved)	region	frontal	0.9613	0.9423715403851316	1.0
+EXC_fable	5	11569	Neuron (unresolved)	sort	unsorted	1.0	0.9998869753182351	1.0
+EXC_fable	6	23779	Excitatory neuron	region	frontal	0.9602	0.9479	1.0
+EXC_fable	6	23779	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_fable	7	17312	Excitatory neuron	region	frontal	0.9646	0.9479	1.0
+EXC_fable	7	17312	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_fable	8	1301	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_fable	9	10340	Inhibitory neuron	region	frontal	0.9418	0.9225	1.0
+EXC_fable	9	10340	Inhibitory neuron	sort	unsorted	0.9995	0.9996	1.0
+EXC_fable	10	23916	Astrocyte	sort	unsorted	0.9846	0.9781	1.0
+EXC_fable	11	13799	Astrocyte	sort	unsorted	0.9656	0.9781	1.0
+EXC_fable	13	8520	Mural cell	chemistry	10x_v3	0.9696	0.9696	1.0
+EXC_fable	14	204	Astrocyte	region	frontal	0.9755	0.8563	1.0
+EXC_fable	14	204	Astrocyte	sort	unsorted	1.0	0.9781	1.0
+EXC_fable	14	204	Astrocyte	age_flag	lt_median	1.0	0.9595	0.975
+EXC_fable	15	7076	Excitatory neuron	region	frontal	0.9163	0.9479	1.0
+EXC_fable	15	7076	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_fable	16	12138	Excitatory neuron	region	frontal	0.9493	0.9479	1.0
+EXC_fable	16	12138	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_fable	17	18216	OPC	sort	unsorted	0.9997	0.9997	1.0
+EXC_fable	20	21518	Oligodendrocyte	region	frontal	0.9064	0.8915	1.0
+EXC_fable	20	21518	Oligodendrocyte	sort	unsorted	0.9999	0.9999	1.0
+EXC_fable	20	21518	Oligodendrocyte	age_flag	lt_median	0.9998	0.9999	0.565
+EXC_fable	21	36878	Oligodendrocyte	sort	unsorted	1.0	0.9999	1.0
+EXC_fable	22	14392	Oligodendrocyte	sort	unsorted	0.9997	0.9999	1.0
+EXC_fable	23	23584	Oligodendrocyte	sort	unsorted	1.0	0.9999	1.0
+EXC_fable	24	39805	Oligodendrocyte	region	frontal	0.9099	0.8915	1.0
+EXC_fable	24	39805	Oligodendrocyte	sort	unsorted	1.0	0.9999	1.0
+EXC_fable	25	14420	Inhibitory neuron	region	frontal	0.9022	0.9225	1.0
+EXC_fable	25	14420	Inhibitory neuron	sort	unsorted	0.9997	0.9996	1.0
+EXC_fable	26	6388	Inhibitory neuron	region	frontal	0.9186	0.9225	1.0
+EXC_fable	26	6388	Inhibitory neuron	sort	unsorted	0.9997	0.9996	1.0
+EXC_fable	27	5246	Fibroblast	chemistry	10x_v3	0.9482	0.9482	1.0
+EXC_fable	28	6951	Inhibitory neuron	region	frontal	0.9396	0.9225	1.0
+EXC_fable	28	6951	Inhibitory neuron	sort	unsorted	0.9994	0.9996	1.0
+EXC_fable	28	6951	Inhibitory neuron	age_flag	lt_median	0.9997	0.9996	0.516
+EXC_fable	29	1982	Excitatory neuron	region	frontal	0.9738	0.9479	1.0
+EXC_fable	29	1982	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_fable	30	16455	Endothelial	chemistry	10x_v3	0.9764	0.9764	1.0
+EXC_fable	31	1933	Excitatory neuron	region	frontal	0.9519	0.9479	1.0
+EXC_fable	31	1933	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_fable	33	561	Neuron (unresolved)	region	frontal	0.9982	0.9423715403851316	1.0
+EXC_fable	33	561	Neuron (unresolved)	sort	unsorted	1.0	0.9998869753182351	1.0
+EXC_fable	34	7445	T/NK cell	study	GSE327289	0.9511	0.9511	1.0
+EXC_fable	34	7445	T/NK cell	chemistry	10x_v3	0.9991	0.9991	1.0
+EXC_fable	34	7445	T/NK cell	region	other	0.9566	0.9566	1.0
+EXC_fable	34	7445	T/NK cell	sort	sorted	0.9511	0.9511	1.0
+EXC_fable	35	1175	Ependymal	region	frontal	0.96	0.8278801639861243	1.0
+EXC_fable	35	1175	Ependymal	sort	unsorted	0.9736	0.9108546199936929	1.0
+EXC_fable	36	96	Excitatory neuron	region	frontal	1.0	0.9479	1.0
+EXC_fable	36	96	Excitatory neuron	sort	unsorted	1.0	1.0	1.0
+EXC_fable	37	702	Astrocyte	region	frontal	0.9957	0.8563	1.0
+EXC_fable	37	702	Astrocyte	sort	unsorted	0.9957	0.9781	1.0
+EXC_clawbio	0	35720	Oligo	region	frontal	0.9567	0.8881	1.0
+EXC_clawbio	0	35720	Oligo	sort	unsorted	1.0	0.9985	1.0
+EXC_clawbio	0	35720	Oligo	age_flag	lt_median	1.0	0.9984	0.698
+EXC_clawbio	1	34239	Oligo	sort	unsorted	1.0	0.9993	1.0
+EXC_clawbio	2	30865	Oligo	sort	unsorted	1.0	0.9998	1.0
+EXC_clawbio	3	30677	Astro	sort	unsorted	0.9947	0.9755	1.0
+EXC_clawbio	4	30430	Oligo	region	frontal	0.9432	0.8891	1.0
+EXC_clawbio	4	30430	Oligo	sort	unsorted	1.0	0.9996	1.0
+EXC_clawbio	5	21477	Exc	region	frontal	0.9721	0.9522	1.0
+EXC_clawbio	5	21477	Exc	sort	unsorted	1.0	0.9996	1.0
+EXC_clawbio	6	20811	Exc	region	frontal	0.9666	0.9523	1.0
+EXC_clawbio	6	20811	Exc	sort	unsorted	1.0	0.9997	1.0
+EXC_clawbio	7	17224	OPC	sort	unsorted	0.9999	0.9997	1.0
+EXC_clawbio	9	16163	Endo	chemistry	10x_v3	0.9258	0.9339	1.0
+EXC_clawbio	10	12187	Exc	region	frontal	0.975	0.9519	1.0
+EXC_clawbio	10	12187	Exc	sort	unsorted	1.0	0.9993	1.0
+EXC_clawbio	11	12102	Exc	region	frontal	0.9666	0.9522	1.0
+EXC_clawbio	11	12102	Exc	sort	unsorted	1.0	0.9995	1.0
+EXC_clawbio	12	10122	Inh	region	frontal	0.9215	0.9282	1.0
+EXC_clawbio	12	10122	Inh	sort	unsorted	1.0	0.9995	1.0
+EXC_clawbio	13	8648	Inh	region	frontal	0.9517	0.9286	1.0
+EXC_clawbio	13	8648	Inh	sort	unsorted	1.0	0.9998	1.0
+EXC_clawbio	14	7302	Exc	region	frontal	0.9788	0.952	1.0
+EXC_clawbio	14	7302	Exc	sort	unsorted	1.0	0.9994	1.0
+EXC_clawbio	15	6763	Inh	region	frontal	0.9475	0.9277	1.0
+EXC_clawbio	15	6763	Inh	sort	unsorted	1.0	0.9991	1.0
+EXC_clawbio	15	6763	Inh	age_flag	lt_median	1.0	0.9989	0.536
+EXC_clawbio	16	5116	Inh	region	frontal	0.9306	0.928	1.0
+EXC_clawbio	16	5116	Inh	sort	unsorted	1.0	0.9994	1.0
+EXC_clawbio	17	4663	Exc	region	frontal	0.9897	0.9525	1.0
+EXC_clawbio	17	4663	Exc	sort	unsorted	1.0	0.9999	1.0
+EXC_clawbio	18	4101	Inh	sort	unsorted	0.9998	0.9996	1.0
+EXC_clawbio	19	3664	T_NK	study	GSE327289	0.9187	0.9007	1.0
+EXC_clawbio	19	3664	T_NK	chemistry	10x_v3	0.9989	0.9975	1.0
+EXC_clawbio	19	3664	T_NK	region	other	0.9279	0.9164	1.0
+EXC_clawbio	19	3664	T_NK	sort	sorted	0.9187	0.9007	1.0
+EXC_clawbio	20	3412	Exc	region	frontal	0.9502	0.9522	1.0
+EXC_clawbio	20	3412	Exc	sort	unsorted	1.0	0.9997	1.0
+EXC_clawbio	21	3336	Exc	region	frontal	0.9221	0.9524	1.0
+EXC_clawbio	21	3336	Exc	sort	unsorted	1.0	0.9998	1.0
+EXC_clawbio	22	3211	Pericyte	chemistry	10x_v3	0.9324	0.8992	1.0
+EXC_clawbio	24	2067	Exc	region	frontal	0.9627	0.952	1.0
+EXC_clawbio	24	2067	Exc	sort	unsorted	1.0	0.9995	1.0
+EXC_clawbio	25	2040	Exc	region	frontal	0.9814	0.9527	1.0
+EXC_clawbio	25	2040	Exc	sort	unsorted	1.0	1.0	1.0
+EXC_clawbio	25	2040	Exc	age_flag	lt_median	1.0	1.0	0.501
+EXC_clawbio	26	1902	Astro	sort	unsorted	1.0	0.9755	1.0
+EXC_clawbio	27	1894	Astro	region	frontal	0.9873	0.8492	1.0
+EXC_clawbio	27	1894	Astro	sort	unsorted	0.9931	0.9767	1.0
+EXC_clawbio	27	1894	Astro	age_flag	lt_median	0.9961	0.9557	0.546
+EXC_clawbio	28	1792	Astro	region	frontal	0.995	0.8493	1.0
+EXC_clawbio	28	1792	Astro	sort	unsorted	0.9994	0.9768	1.0
+EXC_clawbio	29	1605	Micro	region	frontal	0.957	0.7519	1.0
+EXC_clawbio	29	1605	Micro	sort	unsorted	0.9994	0.8575	1.0
+EXC_clawbio	30	1363	Inh	region	frontal	0.9523	0.928	1.0
+EXC_clawbio	30	1363	Inh	sort	unsorted	1.0	0.9992	1.0
+EXC_clawbio	31	1052	Exc	sort	unsorted	1.0	0.9975	1.0
+EXC_clawbio	32	287	Exc	sort	unsorted	1.0	1.0	1.0
+EXC_clawbio	33	229	PVM	chemistry	10x_v3	0.9913	0.8012	1.0
+EXC_clawbio	34	198	Exc	sort	unsorted	1.0	1.0	1.0
+ALL_custom	0	15506	Endothelial	chemistry	10x_v3	0.9692	0.9692	1.0
+ALL_custom	1	55011	Astrocyte	sort	unsorted	0.9725	0.9725	1.0
+ALL_custom	2	3223	VLMC	chemistry	10x_v3	0.9953	0.9953	1.0
+ALL_custom	3	1865	SMC	chemistry	10x_v3	0.9995	0.9379	1.0
+ALL_custom	5	3450	Doublet (astro-oligo)	region	frontal	0.9487	0.7559617801456395	1.0
+ALL_custom	6	84389	Oligodendrocyte	sort	unsorted	0.9951	0.995	1.0
+ALL_custom	7	130	Oligodendrocyte	region	frontal	1.0	0.8694	1.0
+ALL_custom	7	130	Oligodendrocyte	sort	unsorted	1.0	0.995	1.0
+ALL_custom	11	6372	Lymphocyte (T/NK)	study	GSE327289	0.954	0.954	1.0
+ALL_custom	11	6372	Lymphocyte (T/NK)	chemistry	10x_v3	0.9983	0.9983	1.0
+ALL_custom	11	6372	Lymphocyte (T/NK)	region	other	0.9603	0.9603	1.0
+ALL_custom	11	6372	Lymphocyte (T/NK)	sort	sorted	0.954	0.954	1.0
+ALL_custom	12	1169	Ependymal-like	region	frontal	0.9512	0.7559617801456395	1.0
+ALL_custom	18	154	Microglia-PVM	chemistry	10x_v3	1.0	0.8099	1.0
+ALL_custom	19	86773	Oligodendrocyte	sort	unsorted	0.9949	0.995	1.0
+ALL_custom	20	10131	Pericyte	chemistry	10x_v3	0.9266	0.9379	1.0
+ALL_custom	21	26114	OPC	sort	unsorted	0.9942	0.9942	1.0
+ALL_custom	30	2877	Neuron, unresolved (study-specific)	region	frontal	0.9917	0.7557619732699485	1.0
+ALL_custom	37	8803	Neuron, unresolved (study-specific)	region	frontal	1.0	0.7557619732699485	1.0
+ALL_fable	0	16285	Endothelial cell	chemistry	10x_v3	0.9679	0.9609	1.0
+ALL_fable	2	9587	Pericyte	chemistry	10x_v3	0.9391	0.9222	1.0
+ALL_fable	14	24	Neuron (unresolved)	region	frontal	1.0	0.7517259303425216	1.0
+ALL_fable	15	55456	Oligodendrocyte	sort	unsorted	0.9942	0.9949	1.0
+ALL_fable	16	70677	Oligodendrocyte	sort	unsorted	0.9967	0.9949	1.0
+ALL_fable	17	45695	Oligodendrocyte	sort	unsorted	0.994	0.9949	1.0
+ALL_fable	18	902	Oligodendrocyte	region	frontal	0.9224	0.8668	1.0
+ALL_fable	18	902	Oligodendrocyte	sort	unsorted	0.949	0.9949	1.0
+ALL_fable	19	53072	Astrocyte	sort	unsorted	0.9606	0.9606	1.0
+ALL_fable	20	1111	Ependymal cell	region	frontal	0.9838	0.7551876238251918	1.0
+ALL_fable	22	4837	Neuron (unresolved)	region	frontal	0.9783	0.7517259303425216	1.0
+ALL_fable	23	26	Neuron (unresolved)	region	frontal	1.0	0.7517259303425216	1.0
+ALL_fable	27	23497	OPC	sort	unsorted	0.9947	0.9947	1.0
+ALL_fable	29	6838	T cell	study	GSE327289	0.9457	0.9443	1.0
+ALL_fable	29	6838	T cell	chemistry	10x_v3	0.9961	0.9954	1.0
+ALL_fable	29	6838	T cell	region	other	0.9522	0.9509	1.0
+ALL_fable	29	6838	T cell	sort	sorted	0.9457	0.9443	1.0
+ALL_fable	31	2671	Perivascular macrophage	chemistry	10x_v3	1.0	0.8277	1.0
+ALL_fable	32	1113	Oligodendrocyte	sort	unsorted	0.9955	0.9949	1.0
+ALL_fable	34	2487	Fibroblast/VLMC	study	GSE327289	0.9883	0.7711	1.0
+ALL_fable	34	2487	Fibroblast/VLMC	chemistry	10x_v3	0.998	0.9469	1.0
+ALL_fable	34	2487	Fibroblast/VLMC	region	other	0.9883	0.8066	1.0
+ALL_fable	34	2487	Fibroblast/VLMC	sort	sorted	0.9883	0.7711	1.0
+ALL_fable	35	679	Astrocyte	region	frontal	0.9602	0.8231	1.0
+ALL_fable	35	679	Astrocyte	sort	unsorted	0.9602	0.9606	1.0

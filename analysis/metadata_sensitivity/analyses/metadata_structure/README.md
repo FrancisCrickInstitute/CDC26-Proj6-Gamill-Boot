@@ -34,6 +34,11 @@ Written 2026-11-13 12:04 UTC; checked complete at 13:01 UTC. B2, B3, B4 and B5 c
 - **`age_flag_<pool>`, `pmi_flag_<pool>`**: at or above / below the donor median of that pool (ALL: age 73 y over 133 donors, PMI 15.5 h over 61 donors; excGSE263468: age 72 y over 87 donors, PMI 26.5 h over **16 donors, all GSE284141**). The excGSE263468 PMI split is GSE284141 against nothing: it cannot test anything across studies.
 - **`study`**: leave-one-study-out rows are in `flag_donor_counts.tsv`.
 
-## Still to come (steps 2–5)
+## Steps 2–5: done (13:40 UTC)
 
-`methods.md` (sources and choices), `report.md` (ranking of covariates, clusters defined by one metadata value, where the teams disagree), `figures/`, and the tables behind them. `actions_reasons_log.txt` records each step.
+- `report.md`: the ranking of covariates, the clusters defined by one metadata value with a reading of each, where the teams disagree, and what it means for B2–B5.
+- `methods.md`: the sources read and why each method was chosen or not.
+- `figures/`: `fig1` ranking, `fig2` integration effect, `fig3_layout_<object>` UMAPs (pictures only), `fig4_cluster_composition_<object>`.
+- `tables/`: `covariate_ranking.tsv` (+ `_wide`), `integration_effect.tsv`, `clusters_defined_by_metadata.tsv`, `clusters_dominated_by_composition.tsv`, `cluster_composition_all.tsv`, `cluster_donor_level_tests_all.tsv`, `cross_team_agreement.tsv`, `cross_team_cluster_match.tsv`, `pr542_cross_check.tsv`, `hvg_sex_genes.tsv`, `sex_gene_detection_by_library.tsv`.
+- `results/<object>/`: the per-object outputs of step 02 (the layout subsamples stay on NEMO).
+- `scripts/`: 00 extract → 01 inventory (01b chemistry from barcodes) → 02 metrics (one job per object) → 03 summary → 04 cross-team → 05 figures; 06 and 07 check sex genes.

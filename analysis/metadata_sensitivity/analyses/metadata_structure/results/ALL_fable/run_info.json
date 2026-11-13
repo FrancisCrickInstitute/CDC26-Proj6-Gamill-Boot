@@ -1,0 +1,40 @@
+{
+ "tag": "ALL_fable",
+ "choice": {
+  "primary": "X_pca_harmony",
+  "others": [
+   "X_pca",
+   "X_scVI"
+  ],
+  "cluster": "leiden_r1.0",
+  "label": "cell_type_coarse",
+  "layout": "X_umap",
+  "qc": {
+   "n_genes": "n_genes_by_counts",
+   "total_counts": "total_counts",
+   "pct_mt": "pct_counts_mt",
+   "doublet": "doublet_score",
+   "s_score": "S_score",
+   "g2m_score": "G2M_score"
+  }
+ },
+ "classes": [
+  "Astro",
+  "Endo",
+  "Ependymal",
+  "Exc",
+  "Fibro_VLMC",
+  "Inh",
+  "Micro_PVM",
+  "Mural",
+  "Neuron_unresolved",
+  "OPC",
+  "Oligo",
+  "QC_unresolved",
+  "T_NK"
+ ],
+ "n_clusters": 36,
+ "n_perm": 999,
+ "seed": 0,
+ "seconds": 371.2541060447693
+}

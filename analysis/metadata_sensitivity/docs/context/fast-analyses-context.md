@@ -55,7 +55,7 @@ ClawBio (public skill library, `/Users/mj/Documents/ClawBio`): `celltype-concord
 ## Shared definitions, so that the five agents agree
 
 - **Donor** is the unit of replication everywhere. Cells are never treated as independent replicates. In GSE138852 each library pools two donors and the library is the unit.
-- **Condition.** The primary contrast is Alzheimer's against control, using the harmonised per-cell field the custom team wrote (`ad_pathology_stage`: `High (AD)` against `Control/low`). Donors marked `Intermediate` or `Non-AD dementia` are left out of that contrast and kept for descriptive analyses. Check the field exists and is per donor before relying on it; if a pooled object lacks it, take it from `sample_metadata_harmonised.csv`.
+- **Condition.** The primary contrast is Alzheimer's against control, using the harmonised per-cell field the custom team wrote (`High (AD)` against `Control/low`). **Correction, 13:50 UTC: in the custom team's objects that field is `ad_path_stage`; `ad_pathology_stage` is the fable5.1 team's field, with other values.** B1's `donor_flags.tsv` uses the right one. Donors marked `Intermediate` or `Non-AD dementia` are left out of that contrast and kept for descriptive analyses. Check the field exists and is per donor before relying on it; if a pooled object lacks it, take it from `sample_metadata_harmonised.csv`.
 - **Broad cell classes** are the thirteen names of the team's `cell_type_names.json`, reached through its spelling table.
 - **Metadata flags for the sensitivity analysis**, each a split of donors (or libraries) into two groups. Use these definitions, check each exists, and drop any that does not:
   - `sex`: female, male.

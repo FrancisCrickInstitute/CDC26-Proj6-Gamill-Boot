@@ -27,9 +27,9 @@
   "folder": "metadata_sensitivity_composition",
   "section": "5",
   "question": "Does cell-type composition, AD against control, hold in each half of each flag?",
-  "included": false,
-  "included_utc": "",
-  "note": ""
+  "included": true,
+  "included_utc": "2026-11-13",
+  "note": "Handed back about 13:30 UTC."
  },
  "B2": {
   "folder": "metadata_sensitivity_de",
@@ -43,8 +43,8 @@
   "folder": "metadata_sensitivity_claims",
   "section": "7",
   "question": "Do the 59 published claims hold in each half of each flag?",
-  "included": false,
-  "included_utc": "",
-  "note": ""
+  "included": true,
+  "included_utc": "2026-11-13",
+  "note": "Handed back about 13:25 UTC."
  }
 }

@@ -329,7 +329,7 @@ def f_p(p) -> str:
         return "NA"
     if p < 0.001:
         return "< 0.001"
-    if p < 0.01:
+    if p < 0.1:
         return f"{p:.3f}"
     return f"{p:.2f}"
 
