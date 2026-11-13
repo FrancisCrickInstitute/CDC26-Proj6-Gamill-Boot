@@ -1,0 +1,9 @@
+{
+  "paper": "chia2025",
+  "study": "GSE303823",
+  "primary_method": "deseq2_sex",
+  "primary_unavailable_reason": null,
+  "interpretation": "Paper-method reconstruction on six-study retained nuclei; not an independent replication.",
+  "claim_count": 6,
+  "seed": 20261113
+}

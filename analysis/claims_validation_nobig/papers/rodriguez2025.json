@@ -1,0 +1,9 @@
+{
+  "paper": "rodriguez2025",
+  "study": "GSE287652",
+  "primary_method": "deseq2",
+  "primary_unavailable_reason": null,
+  "interpretation": "Paper-method reconstruction on six-study retained nuclei; not an independent replication.",
+  "claim_count": 11,
+  "seed": 20261113
+}
