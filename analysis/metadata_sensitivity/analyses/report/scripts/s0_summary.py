@@ -287,12 +287,17 @@ def main():
     struct = m[(m["analysis"] == "B1") & (m["category"] == "matters")]
     waiting = sorted(set(m[m["category"] == "awaiting result"]["analysis"]) |
                      set(m[m["detail"].fillna("").str.contains("awaiting")]["analysis"]))
+    withdrawn = sens[(sens["category"] != "matters") & (sens["review_note"] != "") &
+                     sens["detail"].fillna("").str.contains("rule: matters|interim 'changes'", regex=True)]
     if len(robust) == 0:
         lead = ("- **Across the analyses in, no metadata flag robustly changes a finding.** No flag-by-analysis cell of "
                 "the four sensitivity analyses (cell populations, composition, differential expression, published "
                 "claims) is 'matters' without a qualification")
         lead += (f"; the {len(qualified)} 'matters' verdicts that remain each carry one (†), tracing to study, "
-                 f"technology or cell-type differences, or to instability on rerun" if len(qualified) else "")
+                 f"technology or cell-type differences, or to instability on rerun" if len(qualified) else
+                 (f"; the {len(withdrawn)} cells that had been 'matters' by an analysis's own rule were withdrawn on "
+                  f"review, as cell-type mismatches, uncalibrated tests or instability on rerun (marked †)"
+                  if len(withdrawn) else ""))
         lead += (". Each analysis could detect only large effects, so this means that no flag changes a finding "
                  "by much, not that none changes it at all.")
         if len(struct):

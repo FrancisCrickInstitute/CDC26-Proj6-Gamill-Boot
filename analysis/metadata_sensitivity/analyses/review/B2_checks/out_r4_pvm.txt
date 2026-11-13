@@ -1,0 +1,31 @@
+B2 PVM genes:
+       gene logFC   FDR logFC_edgeR FDR_edgeR
+     <char> <num> <num>       <num>     <num>
+1:       C3 -1.69 0.047       -1.10      0.24
+2:     LMO2 -1.22 0.047       -0.81      0.30
+3:    LYVE1  1.14 0.047        1.18      0.13
+4:    ABCC4 -1.08 0.047       -1.13      0.12
+5:     NAV3 -1.36 0.049       -1.13      0.17
+6: RASGEF1C -2.09 0.049       -1.09      0.40
+
+(1) reproduce, custom class: FDR<0.05 = 6 
+(2) microglia score by condition (mean log2CPM of SALL1 CX3CR1 P2RY12 P2RY13 TMEM119 ): 4.55 3.71  t-test P = 0.12 
+    correlation of each PVM gene with the microglia score across the 23 donors:
+      C3     LMO2    LYVE1    ABCC4     NAV3 RASGEF1C 
+    0.52     0.40    -0.32     0.64     0.49     0.63 
+    adjusted for the microglia score: FDR<0.05 = 9 ; the 6 genes' logFC: -1.14 -0.89 1.09 -0.75 -1.14 -0.84  FDR: 0.2 0.24 0.073 0.12 0.098 0.62 
+
+(3) authors' PVM label: donors AD/Control = 16 7 ; median nuclei 55 
+    FDR<0.05 = 12 
+    microglia score in authors' PVM by condition: 4.92 4.13 
+    r(logFC custom class, authors' PVM) over 4859 genes: 0.93 
+Key: <gene>
+       gene lfc_custom lfc_author FDR_author
+     <char>      <num>      <num>      <num>
+1:    ABCC4      -1.08      -1.21      0.070
+2:       C3      -1.69      -1.45      0.086
+3:     LMO2      -1.22      -1.15      0.070
+4:    LYVE1       1.14       1.16      0.048
+5:     NAV3      -1.36      -1.42      0.062
+6: RASGEF1C      -2.09      -1.86      0.070
+    authors' PVM genes at FDR<0.05: OLR1 CDYL2 TXK TSHZ2 MIR222HG CGNL1 ETS1 LYVE1 CX3CR1 PDE8B SPATA13 DNAJB1 

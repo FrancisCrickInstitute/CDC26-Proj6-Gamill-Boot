@@ -1,0 +1,4 @@
+exc study rows with a null: 30 | expected false 'matters' (LOO): 0.9 | B2's 0.05 x rows: 1.5
+   per-row rate: median 0.03 max 0.04
+all study rows with a null: 35 | expected false 'matters' (LOO): 1.2 | B2's 0.05 x rows: 1.75
+   per-row rate: median 0.04 max 0.04

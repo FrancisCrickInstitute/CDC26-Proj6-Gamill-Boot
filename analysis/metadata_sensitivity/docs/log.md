@@ -196,6 +196,8 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
     - **New rules:** replication is now half against half; study rows are judged by the interaction against pseudo-studies (post hoc); SAM-style FDR; expected chance calls stated per pool.
     - **Next:** RS6 to adapt to the renamed columns; BS2 follow-up check; B3 to note that GSE327289's "microglia" are perivascular macrophages.
 
+48. **Third simultaneous stall.** At Mrinal's request, B4, BR, BS2 and RS6 were interrupted and resumed with their queues restated. Each had a reply with no content pending for 1–4 minutes. The idle agents had simply finished. BR was told to render now with what is staged, and again when RS6 has adapted section 6 to B2's final tables.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

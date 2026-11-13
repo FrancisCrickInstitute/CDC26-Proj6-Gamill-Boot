@@ -1,0 +1,47 @@
+
+== exc : GSE138852 x AD genes FDR<0.05 = 5 : APC -1.08; CNDP2 2.69; PDZD4 2.75; STX17 -1.69; ZMIZ2 2.63 
+   GSE138852 OPC units (pooled libraries):
+            donor_id condition nuclei   UMIs
+              <char>    <char>  <int>  <int>
+1: GSE138852_AD1_AD2        AD    194 197640
+2: GSE138852_AD3_AD4        AD     67  95219
+3: GSE138852_AD5_AD6        AD     97  98255
+4: GSE138852_Ct1_Ct2   Control     89 107439
+5: GSE138852_Ct3_Ct4   Control    442 683524
+6: GSE138852_Ct5_Ct6   Control    424 486276
+   median OPC nuclei per unit, other studies: 391 
+   log2CPM of these genes in GSE138852's units:
+      GSE138852_AD1_AD2 GSE138852_AD3_AD4 GSE138852_AD5_AD6 GSE138852_Ct1_Ct2
+APC                 6.6               6.9               7.1               7.9
+CNDP2               6.7               6.8               5.9               0.3
+PDZD4               6.8               4.9               6.1               3.4
+STX17               3.9               4.4               5.3               6.4
+ZMIZ2               7.2               5.9               6.3               0.3
+      GSE138852_Ct3_Ct4 GSE138852_Ct5_Ct6
+APC                 8.0               7.7
+CNDP2               4.6               4.9
+PDZD4               2.1               4.5
+STX17               6.1               6.3
+ZMIZ2               5.0               5.0
+   leave one GSE138852 unit out -> genes: GSE138852_AD1_AD2: 0; GSE138852_AD3_AD4: 51; GSE138852_AD5_AD6: 16; GSE138852_Ct1_Ct2: 0; GSE138852_Ct3_Ct4: 2; GSE138852_Ct5_Ct6: 4 
+
+== all : GSE138852 x AD genes FDR<0.05 = 2 : CNDP2 2.41; LINGO1 2.58 
+   GSE138852 OPC units (pooled libraries):
+            donor_id condition nuclei   UMIs
+              <char>    <char>  <int>  <int>
+1: GSE138852_AD1_AD2        AD    203 202487
+2: GSE138852_AD3_AD4        AD     64  90233
+3: GSE138852_AD5_AD6        AD    107 102863
+4: GSE138852_Ct1_Ct2   Control     91 106429
+5: GSE138852_Ct3_Ct4   Control    427 655353
+6: GSE138852_Ct5_Ct6   Control    406 459230
+   median OPC nuclei per unit, other studies: 233 
+   log2CPM of these genes in GSE138852's units:
+       GSE138852_AD1_AD2 GSE138852_AD3_AD4 GSE138852_AD5_AD6 GSE138852_Ct1_Ct2
+CNDP2                6.8               6.7               5.9               0.8
+LINGO1              13.0               9.8              11.8              10.1
+       GSE138852_Ct3_Ct4 GSE138852_Ct5_Ct6
+CNDP2                4.7               4.9
+LINGO1               8.6               8.9
+   leave one GSE138852 unit out -> genes: GSE138852_AD1_AD2: 0; GSE138852_AD3_AD4: 5; GSE138852_AD5_AD6: 1; GSE138852_Ct1_Ct2: 1; GSE138852_Ct3_Ct4: 0; GSE138852_Ct5_Ct6: 0 
+There were 14 warnings (use warnings() to see them)

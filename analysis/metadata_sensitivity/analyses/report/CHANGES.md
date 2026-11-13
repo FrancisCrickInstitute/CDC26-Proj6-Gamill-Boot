@@ -2,6 +2,14 @@
 
 One entry per build that brought something in. Times UTC, 2026-11-13.
 
+## 15:40: B4 and B2 reviews in (interim analyses)
+
+- **Built:** `report.html` (2.3 MB), `report.pdf` (81 pages); all checks passed (HTML alone and offline, 22 of 22 figures loaded, no external reference; PDF every caption, numbering, contents, no margin overflow, no blank figure page; 732 plotted values against their sources).
+- **B2** pinned to the interim tables the review addressed (`superseded/v1_interim_1450/tables`); section 6 is RS6's with the review. B2's verdicts as RS6 now gives them: both study leave-outs "no detectable effect" (†/§), ALL chemistry "not assessable" (‡ technology). The three B2 notes in `review_notes.tsv` replaced with the agreed wording; no B2 override held.
+- **B4:** age in excGSE263468 now "no detectable effect" from RS4's own verdicts; the report's override removed, a short † note kept (no doubled text). Overrides now apply only when they differ from the analysis's verdict.
+- **Synthesis lead** generated from the matrix: across the analyses in, no flag robustly changes a finding; it counts the cells withdrawn on review and states the power limit, B1's library-design structure, and what is still running. It would list any unqualified "matters" instead.
+- B2 and B4 summary lines carry their reviews (`scripts/summary_notes.tsv`); limitations list all five reviews.
+
 ## 15:05: B2 in, interim; first render with all five analyses
 
 - **Built:** `report.html` (2.3 MB), `report.pdf` (77 pages); all checks passed, 732 plotted values compared with their source tables (B3, B5 and RS6's B2 check).

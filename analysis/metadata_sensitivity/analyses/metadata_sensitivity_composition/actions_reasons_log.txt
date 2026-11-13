@@ -288,3 +288,10 @@ Labels used here are the teams' labels, made by pipelines that could see the met
   - CHECK of an explanation I first wrote: "B1's GSE263468-alone +2.3 includes the sorted nuclei". Refit with sorted
     kept gives +1.4 (p 0.34), so that explanation is NOT supported; report says the difference is unexplained.
   - report.md: Addendum B, an "In short" bullet, a section 5 bullet, hand-back item 6. methods.md: steps 18-20.
+[15:50Z] B2 REVIEW POINT (relayed by the user): GSE327289's immune nuclei are perivascular macrophages (authors' label
+  "PVM", 7,172 nuclei; no microglia), with macrophage markers 2-8 log2 higher and microglial markers 1-5 log2 lower in
+  pseudobulk than in the other studies. Checked locally what B3 can check: all three labellings put them in "microglial
+  cell (incl. PVM)"; custom's 7,655 GSE327289 nuclei in that class are all cell_type "Microglia-PVM" (MapMyCells
+  Microglia-PVM 7,601), a class that does not separate the two. Author labels and marker figures not re-derived here
+  (from B2's review). Wording added beside section 2.1's result, in "In short" and in the hand-back: the reversed
+  microglia/astrocyte AD effect plausibly compares PVM with microglia; still not separable from study. No refit.

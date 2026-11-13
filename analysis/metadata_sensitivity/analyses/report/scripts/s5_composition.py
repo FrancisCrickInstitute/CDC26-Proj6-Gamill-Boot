@@ -20,7 +20,7 @@ import pandas as pd
 from matplotlib.lines import Line2D
 
 import rstyle as S
-from rcommon import (MIN_DONORS, Values, analysis_dir, build_root, f_ci, f_num, f_p, f_range, fig_block,
+from rcommon import (ANALYSES, MIN_DONORS, Values, analysis_dir, build_root, f_ci, f_num, f_p, f_range, fig_block,
                      figures_dir, file_stem, frag, included, pending_block, read_tsv, table_block, tables_of,
                      words_list)
 
@@ -641,6 +641,40 @@ def lamp5(V):
         V["lamp5_g263_share"] = m.group(1) if m else "not stated"
 
 
+def g327_pvm(V):
+    """GSE327289's immune nuclei. Which labels the three teams give them and which class B3 puts them in come from
+    B3's label_to_class.tsv. The authors' label count and the marker difference are stated only in prose (B3's report,
+    section 2.1, from B2's review), so they are read from both texts and used only if the two agree."""
+    import re
+    lt = read_tsv(T / "label_to_class.tsv") if (T / "label_to_class.tsv").exists() else \
+        pd.DataFrame(columns=["source", "value", "b3_class"])
+    pvm = lt[lt["value"].astype(str).str.contains(r"PVM|[Pp]erivascular", regex=True)]
+    teams = [TEAM_OF[t] for t in TEAM_OF if pvm["source"].str.startswith(t + "_").any()]
+    if len(teams) == len(TEAM_OF) and pvm["b3_class"].eq("microglial cell").all():
+        V["g327_pvm_labellings"] = "all three labellings"
+    else:
+        print("WARN s5: not every labelling puts its PVM label in the microglial class; check label_to_class.tsv")
+        ok = sorted({TEAM_OF[s.split("_")[0]] for s in pvm[pvm["b3_class"] == "microglial cell"]["source"]})
+        V["g327_pvm_labellings"] = f"the {words_list(ok)} labels"
+    b3 = (D / "report.md").read_text() if (D / "report.md").exists() else ""
+    rv = ANALYSES / "review" / "B2_de_review.md"
+    rv = rv.read_text() if rv.exists() else ""
+    n3 = re.search(r'"PVM" \(([\d,]+) nuclei\)', b3)
+    n2 = re.search(r"PVM \(([\d,]+) nuclei\)", rv)
+    m3 = re.search(r"macrophage markers (?:are )?(\d+[–-]\d+) log2 higher", b3)
+    m2 = re.search(r"PVM markers are (\d+[–-]\d+) log2 higher", rv)
+    if n3 and n2 and n3.group(1) == n2.group(1):
+        V["g327_pvm_n"] = f', but {n3.group(1)} nuclei as "PVM"'
+    else:
+        print("WARN s5: GSE327289 PVM nuclei count not found in, or not the same in, B3's report and B2's review")
+        V["g327_pvm_n"] = ""
+    if m3 and m2 and m3.group(1).replace("-", "–") == m2.group(1).replace("-", "–"):
+        V["g327_pvm_markers"] = m3.group(1).replace("-", "–") + " log2"
+    else:
+        print("WARN s5: GSE327289 macrophage-marker range not found in, or not the same in, B3's report and B2's review")
+        V["g327_pvm_markers"] = "much"
+
+
 def astro(V):
     a = read_tsv(P["astro_models"])
     a = a[(a["analysis"] == "full") & a["source"].isin(["cus_exc", "fab_exc"])].copy()
@@ -774,6 +808,7 @@ def main():
     fig_sort(V)
     table_labelling(V)
     table_units(V)
+    g327_pvm(V)
     astro(V)
     astro_checks(V)
     lamp5(V)

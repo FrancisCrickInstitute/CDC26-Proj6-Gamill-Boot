@@ -1,7 +1,7 @@
 ---
 title: "Track B: what metadata shapes the pooled data, and how sensitive the findings are to it"
 subtitle: "Crick Data Challenge 2026, Project 6 (Gamill-Boot) · sort audit, Track B · for Mrinal Joshi"
-date: "Provisional version, built 2026-11-13 15:16 UTC · Track B repository commit 510d068 (branch metadata-sensitivity)"
+date: "Provisional version, built 2026-11-13 15:20 UTC · Track B repository commit a300f80 (branch metadata-sensitivity)"
 ---
 
 ::: {.caveat}
@@ -238,7 +238,7 @@ A flag is separable from study only where it varies inside a study that holds bo
 | B1-flags | The metadata inventory and the per-donor flags (B1, step 1). | analyses/metadata_structure/ | 1 | in this report | 2026-11-13 | 867cf172a765 | 0cba75d4e950 |
 | B1 | Which metadata structures each team's embedding and clustering, and which clusters one metadata value defines? | analyses/metadata_structure/ | 3 | in this report | 2026-11-13 | 867cf172a765 | 0cba75d4e950 |
 | B4 | Do the cell populations (embedding and clustering) hold in each half of each flag? | analyses/metadata_sensitivity_clustering/ | 4 | in this report, interim | 2026-11-13 | 00cbd9bf2c30 | 8de7f6d5cc1f |
-| B3 | Does cell-type composition, AD against control, hold in each half of each flag? | analyses/metadata_sensitivity_composition/ | 5 | in this report | 2026-11-13 | 27029c3e0674 | 9c7224240f05 |
+| B3 | Does cell-type composition, AD against control, hold in each half of each flag? | analyses/metadata_sensitivity_composition/ | 5 | in this report | 2026-11-13 | 3c188e534006 | 9c7224240f05 |
 | B2 | Does cell-type differential expression, AD against control, hold in each half of each flag? | analyses/metadata_sensitivity_de/ | 6 | in this report, interim | 2026-11-13 | e04cd6076dd4 | 37e5e9ec8d00 |
 | B5 | Do the 59 published claims hold in each half of each flag? | analyses/metadata_sensitivity_claims/ | 7 | in this report | 2026-11-13 | d43ec1a09091 | 6f4f1e9f246b |
 
@@ -648,7 +648,7 @@ A result that loses q < 0.05 when one donor is left out rests on that donor. B3'
 
 **Sorted material, corrected** (Figure 5.5). B3 withdraws the first version's sort shifts: they were the log-ratio turning absent classes into "effects", or came from a few donors with only NeuN+ libraries.
 
-- **GSE327289** (NeuN−/OLIG2− selected) is now compared only on what it contains, log2(microglia/astrocyte). Its AD effect there runs opposite to the unsorted studies: the difference is −1.9 to −0.5 log2 (p 0.003 to 0.437; p < 0.05 in 4 of 6 labelling-by-pool fits; weakest fable5.1 in ALL (−0.5, p 0.44)). It is one study of another region and cohort, so it is not separable from study. It also depends on whose labels are used: GSE327289's own AD effect ranges from −1.40 to −0.19 log2 on the same donors (review addendum).
+- **GSE327289** (NeuN−/OLIG2− selected) is now compared only on what it contains, log2(microglia/astrocyte). Its AD effect there runs opposite to the unsorted studies: the difference is −1.9 to −0.5 log2 (p 0.003 to 0.437; p < 0.05 in 4 of 6 labelling-by-pool fits; weakest fable5.1 in ALL (−0.5, p 0.44)). It is one study of another region and cohort, so it is not separable from study. It also depends on whose labels are used: GSE327289's own AD effect ranges from −1.40 to −0.19 log2 on the same donors (review addendum). Its "microglia" are plausibly perivascular macrophages: the authors label no microglia there, but 7,172 nuclei as "PVM", macrophage markers are 2–8 log2 higher than in the other studies, and all three labellings put these nuclei in "microglial cell (incl. PVM)"; so the opposite effect may reflect which cells are counted rather than a different AD response, and it stays not separable from study (B2's review, `analyses/review/B2_de_review.md`; B3 `report.md`, section 2.1 and "In short").
 - **GSE263468's NeuN+ fraction**, compared with the all-nuclei fraction within donor and region, changes the AD effect of no class (q ≥ 0.77), nor log2(glutamatergic/GABAergic) (difference +0.14 to +0.15, p 0.15 to 0.20).
 
 ![**Figure 5.5.** Sorted material, corrected. (a) GSE327289's NeuN−/OLIG2− selected nuclei, compared only on what they contain, log2(microglia/astrocyte): AD effect in GSE327289 alone, in the unsorted studies, in both together, and the difference (GSE327289 minus the unsorted studies); 95% t intervals. One study, so not separable from study. (b) GSE263468's NeuN+ fraction against its all-nuclei fraction, paired within donor and region (50 pairs; 17 AD and 12 control donors): the difference in the AD effect, for log2(glutamatergic/GABAergic) and each core class; 95% t intervals. Source: B3 `corr_gse327289.tsv`, `neun_paired.tsv`, version 2.](figures/fig5-5_comp-sort.png){#fig-comp-sort width=100%}
@@ -1073,7 +1073,7 @@ Half: case/control donors (state claims: donors), verdict in the half, share of 
 
 With every analysis in (two of them on interim results) and every one reviewed, the flag-by-finding matrix (Figure 0.1, Table 0.1) reads as follows.
 
-- **Across the analyses in, no metadata flag robustly changes a finding.** No flag-by-analysis cell of the four sensitivity analyses (cell populations, composition, differential expression, published claims) is 'matters' without a qualification. Each analysis could detect only large effects, so this means that no flag changes a finding by much, not that none changes it at all. For the embedding itself (B1), chemistry and region structure nuclei of the same donors inside GSE263468 in ALL: a property of the library design, not a change in a finding. Still to come: B2's unfinished pool or cell types and B4's unfinished pool or cell types.
+- **Across the analyses in, no metadata flag robustly changes a finding.** No flag-by-analysis cell of the four sensitivity analyses (cell populations, composition, differential expression, published claims) is 'matters' without a qualification; the 3 cells that had been 'matters' by an analysis's own rule were withdrawn on review, as cell-type mismatches, uncalibrated tests or instability on rerun (marked †). Each analysis could detect only large effects, so this means that no flag changes a finding by much, not that none changes it at all. For the embedding itself (B1), chemistry and region structure nuclei of the same donors inside GSE263468 in ALL: a property of the library design, not a change in a finding. Still to come: B2's unfinished pool or cell types and B4's unfinished pool or cell types.
 
 - **Which metadata matters.** For the embedding, donor and library dominate, and region and chemistry structure nuclei of the same donor inside GSE263468. Whether disease, sex, APOE, age or PMI structure it depends on the test and on how the library design is held: sex explains no variance in any object but is a local neighbourhood signal in one; AD explains variance beyond the null in one object only, where it cannot be separated from age, and shows in neighbourhoods only with custom's lighter integration (section 3). For composition, no flag robustly modifies the finding, at a power that sees only large modifications (section 5). For the published claims, the question cannot be answered (section 7).
 - **What is robust so far.** The lower GABAergic share in AD holds with every team's labels, in both pools and under every model B3 tried except study treated as random. The higher microglial share has the same direction everywhere but is weaker. No metadata-defined cluster carries AD, sex, APOE or age, though by chance few would be expected to.
@@ -1097,7 +1097,7 @@ With every analysis in (two of them on interim results) and every one reviewed, 
 
 ## A. Build and provenance
 
-This report was built on 2026-11-13 15:16 UTC by `analyses/report/scripts/build_report.sh`, from the analyses' tables at the versions identified by checksum in the table below. Track B's repository was at commit 510d068 on branch `metadata-sensitivity` (2026-11-13 15:05); the report folder may hold changes not yet pushed there. Every number in the text, figures and tables is produced by a script from those tables; none is typed by hand. The log of Track B is `docs/log-track-b.md`, and each analysis keeps an `actions_reasons_log.txt` of every step and job.
+This report was built on 2026-11-13 15:20 UTC by `analyses/report/scripts/build_report.sh`, from the analyses' tables at the versions identified by checksum in the table below. Track B's repository was at commit a300f80 on branch `metadata-sensitivity` (2026-11-13 15:16); the report folder may hold changes not yet pushed there. Every number in the text, figures and tables is produced by a script from those tables; none is typed by hand. The log of Track B is `docs/log-track-b.md`, and each analysis keeps an `actions_reasons_log.txt` of every step and job.
 
 []{#tbl-software}
 
@@ -1126,11 +1126,11 @@ Table file: `analyses/report/tables/tabA-1_software.tsv`.
 
 | Used in | Input table | SHA-256 (12) | Modified (UTC) | GitHub (branch:path) | NEMO |
 |--------------|--------------------------------------------------|---------|-----------|--------------------------------------------------|----------------------------------------|
-| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B1.tsv` | 8c7fc7b9dc0c | 2026-11-13 15:16 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B1.tsv` |  |
-| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B2.tsv` | d9c71132877b | 2026-11-13 15:16 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B2.tsv` |  |
-| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B3.tsv` | 947baa71fa21 | 2026-11-13 15:16 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B3.tsv` |  |
-| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B4.tsv` | 428346de9e88 | 2026-11-13 15:16 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B4.tsv` |  |
-| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B5.tsv` | aa237aacbe99 | 2026-11-13 15:16 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B5.tsv` |  |
+| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B1.tsv` | 8c7fc7b9dc0c | 2026-11-13 15:20 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B1.tsv` |  |
+| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B2.tsv` | d9c71132877b | 2026-11-13 15:20 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B2.tsv` |  |
+| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B3.tsv` | 947baa71fa21 | 2026-11-13 15:20 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B3.tsv` |  |
+| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B4.tsv` | 428346de9e88 | 2026-11-13 15:20 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B4.tsv` |  |
+| Figure 0.1, Table 0.1 | `analyses/report/build/verdicts/B5.tsv` | aa237aacbe99 | 2026-11-13 15:20 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B5.tsv` |  |
 | Figure 0.1, Table 0.1 | `analyses/report/scripts/review_notes.tsv` | e100bf33d294 | 2026-11-13 15:15 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/scripts/review_notes.tsv` |  |
 | Table 1.1, Figure 1.1, Table 1.2, Table 1.3, Figure 1.2, Table 1.4, Figure 1.3, Table 1.5, Figure 3.1, Figure 3.2 | `analyses/metadata_structure/tables/donor_flags.tsv` | 2dfa51fd3b8c | 2026-11-13 14:10 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/donor_flags.tsv` | `…/analyses/metadata_structure/tables/donor_flags.tsv` |
 | Table 1.1 | `analyses/metadata_structure/tables/object_keys.tsv` | e421bca48dde | 2026-11-13 14:10 | `metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/object_keys.tsv` | `…/analyses/metadata_structure/tables/object_keys.tsv` |
