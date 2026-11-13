@@ -1,4 +1,4 @@
-"""Resolve a `session_log` or `artifacts` source to the `Evidence` record graders receive.
+"""Resolve a `session_log`, `artifacts` or launched `agent_run` source to the `Evidence` record graders receive.
 
 Scripts are read by syntax tree, so a library call is listed with its arguments without running
 anything. Session logs are Claude Code transcripts (`*.jsonl`).
@@ -303,11 +303,12 @@ def _tokens(transcript: _Transcript) -> dict[str, dict[str, int]]:
 
 
 def _logs(source: Source, path: Path) -> list[Path]:
-    if source.type != "session_log":
+    # A launched agent's run directory holds its transcript as a stored session does.
+    if source.type not in ("session_log", "agent_run"):
         return []
     logs = [path] if path.is_file() else sorted((path / "logs").glob("*.jsonl"))
     if not logs:
-        raise HarnessError(f"session_log source {path} holds no logs/*.jsonl transcript")
+        raise HarnessError(f"{source.type} source {path} holds no logs/*.jsonl transcript")
     return logs
 
 

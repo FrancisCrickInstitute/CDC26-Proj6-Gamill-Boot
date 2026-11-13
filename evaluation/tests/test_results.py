@@ -136,18 +136,3 @@ def test_score_regrades_one_trial_from_its_trial_json_and_refreshes_the_summary(
     row = read_summary(out)[metric]
     assert int(row["n_trials"]) == 2
     assert (float(row["mean"]), float(row["sd"])) == pytest.approx((0.5, statistics.stdev([0.75, 0.25])), abs=1e-3)
-
-
-def test_score_leaves_an_agent_run_sibling_skipped_and_unscored(tmp_path):
-    suite = new_suite(tmp_path)
-    add_case(suite, "c1", [baseline(), {"id": "live", "source": {"type": "agent_run"}}])
-    out = tmp_path / "out"
-    assert run(suite, out) == 0
-    live = trial_dir(out, "c1", "live", 1)
-    live_before = snapshot(live)
-
-    assert main(["score", str(trial_dir(out, "c1", "baseline", 1))]) == 0
-
-    assert snapshot(live) == live_before
-    assert read_json(live / "trial.json")["status"] == "skipped"
-    assert not (live / "reward.json").exists()

@@ -52,6 +52,9 @@ class Variant:
     settings: Path | None = None
     rubric: Path | None = None
     analysis_dir: str | None = None
+    max_turns: int | None = None
+    # Seconds the agent may run before it is stopped.
+    timeout: float | None = None
 
 
 @dataclass(frozen=True)

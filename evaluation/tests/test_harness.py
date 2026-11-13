@@ -143,19 +143,6 @@ def test_grader_exception_marks_only_that_trial_error_and_exits_non_zero(tmp_pat
     assert int(read_summary(out)[("c1", "baseline", "flaky")]["n_trials"]) == 2
 
 
-def test_agent_run_variant_is_recorded_skipped_without_scores(tmp_path):
-    suite = new_suite(tmp_path)
-    add_case(suite, "c1", [baseline(), {"id": "live", "source": {"type": "agent_run"}}])
-    out = tmp_path / "out"
-
-    assert run(suite, out) == 0
-    live = trial_dir(out, "c1", "live", 1)
-    assert read_json(live / "trial.json")["status"] == "skipped"
-    assert not (live / "scores.jsonl").exists()
-    assert not (live / "reward.json").exists()
-    assert read_json(trial_dir(out, "c1", "baseline", 1) / "trial.json")["status"] == "finished"
-
-
 def test_three_variants_with_two_repeats_expand_to_six_trials(tmp_path):
     out = tmp_path / "out"
 

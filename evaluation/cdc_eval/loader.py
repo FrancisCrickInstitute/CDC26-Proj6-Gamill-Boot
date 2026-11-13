@@ -26,6 +26,8 @@ VARIANT_FIELDS = {
     "repeats",
     "source",
     "graders",
+    "max_turns",
+    "timeout",
 }
 # Ids become directory names under the job directory.
 SLUG = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9._-]*")
@@ -49,7 +51,7 @@ def _source(raw: Any, case_dir: Path, variant_id: str) -> Source:
     if not isinstance(raw, dict) or raw.get("type") not in SOURCE_TYPES:
         raise HarnessError(f"{where}: source.type must be one of {', '.join(SOURCE_TYPES)}")
     if raw["type"] == "agent_run":
-        return Source("agent_run")
+        return Source("agent_run", split_by=_split_by(raw.get("split_by", "dataset"), where))
     if not isinstance(raw.get("path"), str) or not raw["path"]:
         raise HarnessError(f"{where}: a {raw['type']} source needs a path string")
     path = (case_dir / raw["path"]).resolve()
@@ -97,6 +99,19 @@ def _grader_names(raw: Any, where: str) -> tuple[str, ...]:
     return tuple(raw)
 
 
+def _is_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _limits(fields: dict, where: str) -> tuple[int | None, float | None]:
+    max_turns, timeout = fields.get("max_turns"), fields.get("timeout")
+    if max_turns is not None and not (isinstance(max_turns, int) and _is_number(max_turns) and max_turns > 0):
+        raise HarnessError(f"{where}: max_turns must be a positive integer")
+    if timeout is not None and not (_is_number(timeout) and 0 < timeout < float("inf")):
+        raise HarnessError(f"{where}: timeout must be a positive number of seconds")
+    return max_turns, timeout
+
+
 def _variant(raw: dict, baseline: dict, case_dir: Path, suite_dir: Path) -> Variant:
     inherited = {k: v for k, v in baseline.items() if k not in NOT_INHERITED}
     fields = {**inherited, **raw}
@@ -104,6 +119,7 @@ def _variant(raw: dict, baseline: dict, case_dir: Path, suite_dir: Path) -> Vari
     repeats = fields.get("repeats", 1)
     if not isinstance(repeats, int) or repeats < 1:
         raise HarnessError(f"{case_dir.name}/{raw['id']}: repeats must be a positive integer")
+    max_turns, timeout = _limits(fields, f"{case_dir.name}/{raw['id']}")
     return Variant(
         id=raw["id"],
         source=_source(fields.get("source"), case_dir, raw["id"]),
@@ -115,6 +131,8 @@ def _variant(raw: dict, baseline: dict, case_dir: Path, suite_dir: Path) -> Vari
         settings=paths.get("settings"),
         rubric=paths.get("rubric"),
         analysis_dir=fields.get("analysis_dir"),
+        max_turns=max_turns,
+        timeout=timeout,
     )
 
 
@@ -178,19 +196,29 @@ def _allowed_paths(config: dict, suite_file: Path) -> tuple[str, ...]:
     return tuple(raw)
 
 
+def _below(path: str, allowed: tuple[str, ...]) -> bool:
+    return any(PurePosixPath(path).is_relative_to(root) for root in allowed)
+
+
+def _check_analysis_dir(variant: Variant, where: str, allowed: tuple[str, ...], suite_file: Path) -> None:
+    raw = variant.analysis_dir
+    if raw is None:
+        return
+    # The path reaches the guard's registration and the agent's prompt, so it holds only plain characters.
+    if not isinstance(raw, str) or not REMOTE_PATH.fullmatch(raw) or ".." in raw.split("/"):
+        raise HarnessError(f"{where}: analysis_dir {raw!r} must be an absolute cluster path of plain characters")
+    if not _below(raw, allowed):
+        raise HarnessError(f"{where}: analysis_dir {raw} is outside nemo_allowed_paths in {suite_file}")
+
+
 def _check_remotes(cases: tuple[Case, ...], allowed: tuple[str, ...], suite_file: Path) -> None:
-    roots = [PurePosixPath(path) for path in allowed]
     for case in cases:
         for variant in case.variants:
-            outside = [
-                i.remote
-                for i in variant.source.fetch
-                if not any(PurePosixPath(i.remote).is_relative_to(r) for r in roots)
-            ]
+            where = f"{case.id}/{variant.id}"
+            outside = [i.remote for i in variant.source.fetch if not _below(i.remote, allowed)]
             if outside:
-                raise HarnessError(
-                    f"{case.id}/{variant.id}: fetch remote {outside[0]} is outside nemo_allowed_paths in {suite_file}"
-                )
+                raise HarnessError(f"{where}: fetch remote {outside[0]} is outside nemo_allowed_paths in {suite_file}")
+            _check_analysis_dir(variant, where, allowed, suite_file)
 
 
 def load_suite(suite_dir: Path) -> Suite:

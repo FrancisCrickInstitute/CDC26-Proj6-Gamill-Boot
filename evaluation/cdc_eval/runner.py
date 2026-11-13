@@ -12,8 +12,21 @@ from pathlib import Path
 
 from cdc_eval.evidence import check_source, resolve
 from cdc_eval.graders import lookup
+from cdc_eval.launch import Launch, launch, prepare
 from cdc_eval.loader import load_suite
-from cdc_eval.model import ERROR, FINISHED, SKIPPED, Case, FetchItem, HarnessError, ScoreItem, Source, Trial, Variant
+from cdc_eval.model import (
+    ERROR,
+    FINISHED,
+    SKIPPED,
+    Case,
+    FetchItem,
+    HarnessError,
+    ScoreItem,
+    Source,
+    Suite,
+    Trial,
+    Variant,
+)
 from cdc_eval.results import Scores, write_json, write_summary, write_trial_scores
 from cdc_eval.subcases import Split, split_by_dataset
 
@@ -65,7 +78,18 @@ def _source_from_record(record: dict) -> Source:
     return Source(record["type"], path, fetch, record.get("split_by", "dataset"))
 
 
-def _trial_record(suite_dir: Path, variant: Variant, trial: Trial, outcome: Outcome) -> dict:
+def _launch_record(variant: Variant, launched: Launch | None) -> dict:
+    return {
+        "session_id": launched.session_id if launched else None,
+        "cluster_dir": launched.cluster_dir if launched else None,
+        "max_turns": variant.max_turns,
+        "timeout": variant.timeout,
+    }
+
+
+def _trial_record(
+    suite_dir: Path, variant: Variant, trial: Trial, source: Source, outcome: Outcome, launched: Launch | None
+) -> dict:
     return {
         "suite_dir": str(suite_dir),
         "case_id": trial.case_id,
@@ -77,8 +101,9 @@ def _trial_record(suite_dir: Path, variant: Variant, trial: Trial, outcome: Outc
         "settings": str(trial.settings) if trial.settings else None,
         "rubric": str(variant.rubric) if variant.rubric else None,
         "analysis_dir": variant.analysis_dir,
-        "source": _source_record(variant.source),
+        "source": _source_record(source),
         "graders": list(variant.graders),
+        **_launch_record(variant, launched),
         **outcome.record(),
     }
 
@@ -134,10 +159,20 @@ def _planned(cases: tuple[Case, ...]) -> Iterator[tuple[Case, Variant, int]]:
                 yield case, variant, repeat
 
 
-def _run_trial(case: Case, variant: Variant, trial: Trial) -> Outcome:
-    if variant.source.type == "agent_run":
-        return Outcome(SKIPPED, "agent runs are not launched by this version")
-    return _grade(case, list(variant.graders), variant.source, trial)
+def _run_agent(
+    suite: Suite, case: Case, variant: Variant, trial: Trial, job_id: str
+) -> tuple[Trial, Source, Outcome, Launch]:
+    """Launch the agent, then grade its run directory; the trial's prompt becomes the one the agent was sent."""
+    launched = launch(suite, case, variant, trial, job_id)
+    trial = replace(trial, prompt=launched.prompt)
+    source = Source("agent_run", launched.run_dir, split_by=variant.source.split_by)
+    if launched.error:
+        note = "; ".join(n for n in (launched.note, launched.error) if n)
+        return trial, source, Outcome(ERROR, note), launched
+    outcome = _grade(case, list(variant.graders), source, trial)
+    # Why the agent stopped early is part of the result even when grading went well.
+    note = "; ".join(n for n in (launched.note, outcome.note) if n)
+    return trial, source, replace(outcome, note=note), launched
 
 
 def run_suite(suite_dir: Path, out_dir: Path | None = None, job_id: str | None = None) -> bool:
@@ -150,6 +185,7 @@ def run_suite(suite_dir: Path, out_dir: Path | None = None, job_id: str | None =
     for _, variant, _ in _planned(suite.cases):
         if variant.source.type != "agent_run":
             check_source(variant.source)
+    prepare(suite, job_dir.name)
     ok = True
     for case, variant, repeat in _planned(suite.cases):
         trial_dir = job_dir / case.id / variant.id / f"{repeat:02d}"
@@ -165,12 +201,16 @@ def run_suite(suite_dir: Path, out_dir: Path | None = None, job_id: str | None =
             trial_dir,
             variant.rubric,
         )
-        outcome = _run_trial(case, variant, trial)
+        source, launched = variant.source, None
+        if variant.source.type == "agent_run":
+            trial, source, outcome, launched = _run_agent(suite, case, variant, trial, job_dir.name)
+        else:
+            outcome = _grade(case, list(variant.graders), source, trial)
         ok = ok and outcome.status != ERROR
         # A finished trial carries a note only when it scored nothing, which exit status 0 would hide.
         if outcome.note and outcome.status != SKIPPED:
             print(f"{case.id}/{variant.id}/{repeat:02d}: {outcome.note}", file=sys.stderr)
-        write_json(trial_dir / "trial.json", _trial_record(suite.dir, variant, trial, outcome))
+        write_json(trial_dir / "trial.json", _trial_record(suite.dir, variant, trial, source, outcome, launched))
     write_summary(job_dir)
     print(job_dir)
     return ok

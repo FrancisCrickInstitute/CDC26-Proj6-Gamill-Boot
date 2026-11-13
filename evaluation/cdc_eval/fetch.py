@@ -15,7 +15,8 @@ from cdc_eval.loader import load_suite
 from cdc_eval.model import HarnessError, Suite
 
 
-def _helper(suite: Suite) -> Path:
+def nemo_helper(suite: Suite) -> Path:
+    """The nemo-guardrails SSH helper the suite names, checked to exist and to be usable as rsync's transport."""
     helper = suite.nemo_helper
     if helper is None:
         raise HarnessError("no SSH helper: set NEMO_SSH_HELPER or nemo_helper in suite.json to nemo_ssh.sh")
@@ -68,7 +69,7 @@ def fetch_suite(suite_dir: Path) -> bool:
     if not wanted:
         print("nothing to fetch")
         return True
-    helper = _helper(suite)
+    helper = nemo_helper(suite)
     failed = []
     for local, remote in sorted(wanted):
         reason = _copy(helper, suite.nemo_host, remote, local)
