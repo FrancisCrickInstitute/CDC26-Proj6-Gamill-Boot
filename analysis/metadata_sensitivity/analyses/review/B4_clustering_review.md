@@ -303,3 +303,115 @@ The report's explanation ("the cell types it holds are a small, fine-grained par
 | "4 of 156 … no more than chance (up to about 8)"; "Arm U … also at chance level"; "no population depends on a flag" | About 3.9 expected per arm. Arm H 4 (chance); arm U 10, partly from comparing a half holding few of a cluster's cells with draws holding many. The Sst merge does not recur in reruns. "No population was detectably lost" |
 | "The sex halves sit inside that range" (fable5.1 ceiling) | Female AMI H and both kNN H values are below all 10 cell-subsample runs; that baseline is not the right comparison |
 | "Structure holds" (headline) | Add what it can detect. AMI cannot see the loss of any one population (≤ 1.7 null SDs for any single merge), and its null spread is mostly seed noise. State the expected number of chance "changes" |
+
+---
+
+## Addendum: follow-up check of version 3 (2026-11-13, about 16:55–17:15 UTC)
+
+I read `report.md` version 3 in full, including section 9, `methods.md` §1.8 and §4, and the new or changed scripts (`02b_design_libmatch.py`, `07_null_covariates.py`, the Clopper–Pearson code in `05_aggregate.py`, `compare_within` in `b4lib.py`). I checked the new tables against the report: `tables/ALL_custom/headline_libmatch.tsv`, `null_covariates.tsv`, `adjusted_percentiles.tsv`, `run_covariates.tsv`, `cluster_recovery_libmatch.tsv`, and `tables/EXC_custom/headline.tsv`. §1.8 predates the ALL library-flag results: the superseded copy that contains it is timestamped 15:06, and the library-matched job was submitted after it.
+
+I ran one small NEMO job (63979122, `ncpu`, 5 min, B4's current `b4lib.py`, writing only to `review/b4/share_matched/`). It reran the two ALL "changes" halves with each study's share of the 50,000 nuclei set to the median of their draws, 3 seeds each. Scripts: `B4_checks/c8_share_matched_summary.py`, `c9_libmatch_details.py` and `nemo/share_matched/`.
+
+### Verdict on version 3
+
+**Sound, with small corrections.** Every finding is addressed, the nuclei-matched null being a stated and costed limitation. The two ALL library-level departures are real departures from their null. They also survive matching each study's share of the sample, which version 3 could not test.
+**Three statements still need changing.** Region "other"'s neighbourhood shortfall does not disappear when shares are matched; its T-cell "loss" is a study-weighting artefact; and age ≥ 72 y is only partly a cell-number effect. That last overstatement was mine. Chemistry is technical, but chemistry and donor set are not separated.
+
+### 1. Status of each finding
+
+| Finding | Status | Where in version 3 |
+|---|---|---|
+| 1. age < 72 y "changes" | **Addressed** | §2. "holds (unresolved), not a result"; the tauopathy reading is withdrawn |
+| 2. One run per half; AMI blind to single populations | **Addressed** | §1 header and §8. The ALL library halves have 5 seeds; the excGSE263468 halves keep one run (stated) |
+| 3. Null not matched on nuclei or cell mix | **Partly** | The covariate percentiles and post-hoc adjustment are added; the nuclei-matched null was not run (§6: stated and costed). Two corrections are below (point 4) |
+| 4. p resolution; multiplicity | **Addressed** | Clopper–Pearson intervals, the "unresolved" label and the chance count (about 0.3 per arm). One property of the label is unstated (point 4) |
+| 5. Arm U for age and APOE; batch facts | **Addressed** | §5 |
+| 6. Per-cluster screen | **Addressed** | §3. Arm U's flags are not rerun (stated) |
+| 7. The female half's neighbourhoods | **Addressed** | §2 |
+| 8. Smaller statements | **Addressed** | §4 and §5 |
+| S1. Library flags "change" by construction | **Addressed** in advance | §1.8. The draws are stratified by the other two library attributes; sort is judged within neurons; the sorted half is relabelled |
+| S2. Donor draws do not hold library mix | **Addressed** | Covariate percentiles are given beside each donor-level ALL verdict |
+| S3. The female shortfall and the custom integration | Noted as untested | §2 |
+
+### 2. Is the library-type-stratified null sound?
+
+**In principle, yes.** Libraries are drawn within study × condition × the two *other* library attributes, so only the flag's own attribute varies between half and draws. Under the null, libraries are exchangeable within those strata, and the permutation logic holds. Three properties stay free.
+
+1. **Library size.** Every library-level half sits at the 0th or 100th percentile of its draws on nuclei and on each study's share of the 50,000 (`null_covariates.tsv`). For chemistry "other", GSE263468 makes up 0.58 of the sample, against 0.67–0.72 in every draw. **My share-matched reruns remove this difference, and the departures remain** (`c8`):
+
+   | Half | Measure (arm H) | Draws: median (SD) | B4's 5 reruns | Share-matched, 3 seeds | Percentile among draws | Gap closed |
+   |---|---|---|---|---|---|---|
+   | chemistry "other" | AMI | 0.852 (0.010) | 0.813–0.827 | 0.804–0.821 | 0, 0, 0 | none |
+   | | kNN | 0.406 (0.006) | 0.316–0.321 | 0.309–0.311 | 0, 0, 0 | none |
+   | | kNN within neurons | 0.602 (0.007) | 0.526–0.530 | 0.504–0.513 | 0, 0, 0 | none |
+   | region "other" | AMI | 0.827 (0.009) | 0.775–0.797 | 0.784–0.792 | 0, 0, 0 | 9% |
+   | | kNN | 0.455 (0.010) | 0.417–0.423 | 0.426–0.432 | 0, 0, 0 | 27% |
+   | | AMI within neurons | 0.803 (0.016) | 0.713–0.739 | 0.729–0.745 | 0, 0, 0 | 16% |
+
+   Arm U behaves the same way: all share-matched runs are at the 0th percentile, z −2.3 to −19. One exception is chemistry's within-neuron AMI: one share-matched run sits at the 12th percentile. Library size, through study weighting, is not what makes these halves depart.
+
+2. **Donors.** In GSE263468, 28 of 46 donors were profiled with a single chemistry. So the chemistry "other" half holds fewer effective donors than every one of its draws (36 against more; 0th percentile). Region "other" is matched on this (44th).
+
+3. **How far the draws are from the half.** The chemistry draws share 83% (80–86%) of the half's 198 GSE263468 libraries; region draws share 48% (`c9`). The chemistry null is therefore "the half with about a sixth of its GSE263468 libraries swapped for 10x v3 ones", and the half is the end point of that continuum. That is a valid test. But the null's spread reflects small perturbations, so very large z values (−13 to −19 on kNN) say little about the size of the effect next to other flags.
+
+**Fix.** Keep the design. State the two unmatched properties beside the verdicts, donors as well as size. The share-matched result can be quoted from here.
+
+### 3. The two ALL "changes": is chemistry technical and region biological?
+
+**Both are robust departures** over 8 runs (B4's five reruns and my three share-matched ones):
+
+| Half | Measure | Draws at or below each run |
+|---|---|---|
+| region "other" | Every measure, both arms, whole and within neurons | None, in all 8 runs |
+| chemistry "other" | kNN, whole and within neurons, both arms | None, in all 8 runs |
+| chemistry "other" | Whole-structure AMI | At most 1 of 50 |
+| chemistry "other" | Within-neuron AMI | 0–6 of 50 |
+
+"Unresolved" reflects only R = 50 (point 4), and the report should say so beside the label. For example: "below every draw, or all but one or two, in all 8 runs; unresolved only because R = 50".
+
+**Chemistry "other": technical. I agree.** Nothing biological follows chemistry. But two things remain open:
+
+- **Chemistry is not separated from donor set.** The half has fewer effective donors than every draw, so chemistry or depth and the donor set are not separated. "Chemistry together with depth and the donors run on each" is the right wording.
+- **"The deeper 10x v3 libraries shape the pooled clustering more than the rest" is not shown.** The share-matched runs show it is not about how many nuclei those libraries contribute; it is about which libraries they are.
+
+The Chandelier "loss" depends on the seed. In the share-matched runs the best Jaccard is 0.08, 0.08 and 0.90, against a draws' median of 0.96. So "not resolved without 10x v3" should read "lost in most runs".
+
+**Region "other": biological, in the sense of cortical area. I agree, with two corrections.**
+
+- **The neuron losses persist with shares matched:**
+
+  | Cluster | Share-matched J | Draws' median |
+  |---|---|---|
+  | H31 L4 IT | 0.10, 0.11, 0.29 | 0.70 |
+  | H26 L6b | 0.29–0.33 | 0.89 |
+  | H11 L2/3 IT | 0.21–0.52 | 0.69 |
+
+  These are B1's area-defined populations.
+- **Correction 1: the T-cell loss is study weighting.** H37 T cells (95% GSE327289, a study identical in half and draws) go from J 0.29 in B4's half to 0.82–0.83 with shares matched, equal to the draws' median. The report calls this "unexplained". It is an artefact of GSE327289's larger share in the half, and should be listed with the count artefacts.
+- **Correction 2: the kNN shortfall does not disappear.** §1.3 and §2 say region "other"'s kNN shortfall "disappears after the post-hoc covariate adjustment (86th–94th)". With shares actually matched, kNN stays below every draw (z −2.6 in H, −2.3 in U). The adjustment extrapolated beyond the draws' range and got the wrong answer. Delete that sentence and the 86th–94th figure.
+- **What the verdict means.** Like sort, region changes which neurons are present by design: BA7 and BA17 hold area-specific types. So "structure changes" for region is the expected consequence of different neuron content, consistent with B1. It does not show that the clustering is unstable. Say that beside the verdict.
+
+### 4. The post-hoc adjustment and the Clopper–Pearson labels
+
+**`07_null_covariates.py` is implemented correctly.**
+
+- **The model.** OLS within the null, with the half's residual placed among leave-one-out residuals. Only the half's first run (`halflib` rep 0) is used, and covariates constant in the null are dropped. It is the same model as my `c2`/`c2b`, with study shares added to the technical set.
+- **Where it can be trusted.** In ALL it uses up to 9–11 covariates on 50 draws, so its percentiles are noisy. For the library-level halves it extrapolates. §1.3 says so, but §2 then uses it, and the direct test contradicts it (point 3). Use it only for donor-level halves, where the half lies inside the draws' covariate range.
+
+**age ≥ 72 y: I overstated finding 3.** I wrote "One case is clear: … a cell-number artefact". B4's adjustment puts the half at the 3rd percentile (technical covariates) or the 10th (with class mix). My comparison among the 12 draws with as many cells gave the 17th. The right wording is "partly cell number; still low after allowing for it (3rd to 17th percentile), below the threshold either way". The report's "the kNN borderline is about cell number" took my wording and should change with it.
+
+**The Clopper–Pearson computation is correct.** It uses beta quantiles; for 0 of 50 the upper end is 0.071.
+
+**One property of the label is not stated for excGSE263468.**
+
+- **Why it cannot say "changes".** "Changes" needs the upper end at or below 0.025. With no draw below the half, that requires R ≥ 146, since 1 − 0.025^(1/R) ≤ 0.025 only from R = 146. At R = 100, 0 of 100 gives an upper end of 0.036. So in excGSE263468 too, every half can only be "holds" or "unresolved"; §1.3 states this for ALL only.
+- **Make the table consistent.** The age < 72 y arm U entry ("changes by the rule; not a result") should show its label, "unresolved", as `headline.tsv` does.
+- **What the interval measures.** It covers only Monte Carlo error in the p. For the library halves the larger questions are what the null leaves unmatched (point 2) and the seed (answered by the reruns).
+
+### What still changes a conclusion
+
+1. **region "other".** The neighbourhood shortfall stands with shares matched. Delete "disappears after adjustment". The T-cell loss is a study-weighting artefact, not an unexplained region effect. The verdict reflects area-specific neuron content by design.
+2. **chemistry "other".** Technical, but not separated from donor set. The v3-depth mechanism is a hypothesis. The Chandelier loss is seed-dependent.
+3. **age ≥ 72 y.** "Partly cell number", not "about cell number". The error was mine in the first review.
+
+The rest is wording: state that the Clopper–Pearson label cannot return "changes" below R = 146, and describe the two ALL departures as "below every draw, or all but one or two, in all 8 runs".

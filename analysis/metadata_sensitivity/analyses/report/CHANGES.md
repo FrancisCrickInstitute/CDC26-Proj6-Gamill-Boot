@@ -4,6 +4,12 @@ One entry per build that brought something in. Times UTC, 2026-11-13.
 
 Times from 15:17 on are file times of the build. Earlier headers were estimated when written and some are out of order; the order of the entries (newest first) is right.
 
+## 17:06: two one-line fixes
+
+- **Built:** `report.html` (2.6 MB), `report.pdf` (92 pages, 4.6 MB); all checks passed (as at 17:04; 680 plotted values against their sources). No section script failed.
+- Section 4: "The answer so far." renamed "The answer." (`s4_clustering.py`, with RS4's agreement).
+- Figure 0.1: "awaiting result" appears in the legend only when a cell uses it.
+
 ## 17:04: final build, all five analyses final
 
 - **Built:** `report.html` (2.6 MB), `report.pdf` (92 pages, 4.6 MB, under the 5 MB push limit); all checks passed (HTML alone and offline, 22 of 22 figures loaded, no external reference; PDF every caption, numbering, contents, no margin overflow, no blank figure page; 680 plotted values against their sources). No section script failed.

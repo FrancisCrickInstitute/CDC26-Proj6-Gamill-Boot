@@ -1942,7 +1942,7 @@ def body(V, made: dict) -> str:
             f"neighbourhoods. The version with Harmony, the team's own, is the primary, fixed in advance; the same "
             f"protocol without integration is shown beside it. Objects: {v('objects_desc')}.", ""]
     if "exc_n_tested" in d:
-        ans = (f"**The answer so far.** In the custom team's excGSE263468 object, {v('exc_n_hold_H')} of "
+        ans = (f"**The answer.** In the custom team's excGSE263468 object, {v('exc_n_hold_H')} of "
                f"{v('exc_n_tested')} testable halves ({v('exc_tested_flags')}) show no detectable change in the "
                f"overall partition or neighbourhoods{v('exc_override_note')}, and the structure changes "
                f"{v('exc_changes_clause_H')}. By chance alone about {v('exc_expected_chance')} \"changes\" are "

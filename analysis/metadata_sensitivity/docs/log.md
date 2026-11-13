@@ -260,6 +260,8 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
     - **Slide check:** the snapshot used for the slide matches the final verdict files and review notes exactly.
     - **Still open:** two wording leftovers, sent back to BR.
 
+60. **Last report render** (17:06 UTC): two wording leftovers fixed; verdicts and synthesis unchanged; all checks pass. Still waiting for BS4's follow-up on B4 version 3.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

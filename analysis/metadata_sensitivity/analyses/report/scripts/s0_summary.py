@@ -333,7 +333,8 @@ def main():
         ax.tick_params(length=0)
         ax.spines[:].set_visible(False)
         ax.set_title(S.POOL_LABELS[pool], fontsize=7.2)
-    cats = ["matters", "candidate", "no detectable effect", "not separable", "not assessable", "awaiting result"]
+    cats = ["matters", "candidate", "no detectable effect", "not separable", "not assessable"]
+    cats += ["awaiting result"] if (m["category"] == "awaiting result").any() else []
     handles = [S.verdict_patch(c) for c in cats]
     handles.append(plt.Line2D([], [], marker="$†$", color="black", linestyle="", markersize=6,
                               label="a caveat qualifies this cell (review or analysis)"))
