@@ -186,6 +186,16 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
     - **Single-study support.** The endothelial, pericyte, fibroblast and T-cell AD genes rest mostly on one sorted study.
     - **So no B2 "matters" verdict stands.** Sent to B2 to correct, and to RS6 and BR to carry. BR is to make "no flag robustly changes a finding; every 'matters' traces to study, technology or cell type" the synthesis lead, if the tables bear it out.
 
+47. **B2 version 2, final**: all jobs done; review applied; no disagreement.
+    - **Microglia:** GSE327289 taken out of the class; its perivascular macrophages are analysed separately (6 AD genes). No microglia study row matters.
+    - **GABAergic without GSE263468:** not assessable.
+    - **Not separable:** chemistry in ALL (Drop-seq against 10x v2), and now region in ALL as well (paired controls' frontal units hold less Drop-seq material).
+    - **Endothelial, pericyte and fibroblast cells without GSE327289:** not assessable.
+    - **OPC without GSE138852:** matters under the new rule, but that is chance level (1 such call against about 1.5 expected).
+    - **Sex, APOE ε4, age, PMI and sort:** no detectable effect where testable.
+    - **New rules:** replication is now half against half; study rows are judged by the interaction against pseudo-studies (post hoc); SAM-style FDR; expected chance calls stated per pool.
+    - **Next:** RS6 to adapt to the renamed columns; BS2 follow-up check; B3 to note that GSE327289's "microglia" are perivascular macrophages.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

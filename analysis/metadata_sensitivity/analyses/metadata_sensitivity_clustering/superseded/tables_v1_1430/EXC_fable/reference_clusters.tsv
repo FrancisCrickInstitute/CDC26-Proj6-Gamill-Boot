@@ -1,0 +1,85 @@
+arm	ref_cluster	n_cells	n_donors	team_cell_type_majority	team_cell_type_frac	team_cell_type_coarse_majority	team_cell_type_coarse_frac	top_study	top_study_frac	n_studies_ge5pct	top_donor	top_donor_frac	donors_for_90pct	one_or_two_donor_cluster	defining_donors	team_cluster_best	team_cluster_jaccard	name	b1_defined_by
+H	0	12821	58	Exc L4-5 IT (RORB)	0.985	Excitatory neuron	0.998	GSE284141	0.406	4	GSE284141_D13	0.054	32	False		0	0.971	H0 Exc L4-5 IT (RORB)	
+H	1	5267	51	Exc L4-5 IT (RORB)	0.885	Excitatory neuron	1.0	GSE284141	0.416	3	GSE303823_CTRL_4	0.061	31	False		1	0.861	H1 Exc L4-5 IT (RORB)	
+H	2	16337	60	Exc L2-3 IT (CUX2)	0.995	Excitatory neuron	0.998	GSE284141	0.378	3	GSE303823_ADD_4	0.085	29	False		7	0.813	H2 Exc L2-3 IT (CUX2)	
+H	3	11806	59	Exc L5 IT (RORB)	0.994	Excitatory neuron	0.998	GSE284141	0.412	3	GSE284141_D08	0.057	32	False		16	0.961	H3 Exc L5 IT (RORB)	
+H	4	24867	59	Exc L2-3 IT (CUX2)	0.998	Excitatory neuron	0.999	GSE243292	0.365	4	GSE303823_CTRL_6	0.067	32	False		6	0.858	H4 Exc L2-3 IT (CUX2)	
+H	5	12157	62	Neuron unresolved subtype	0.923	Neuron (unresolved)	0.923	GSE303823	0.827	2	GSE303823_DLB_7	0.217	9	False		5	0.896	H5 Neuron unresolved subtype	design: chemistry=10x_v3
+H	6	27	2	Neuron unresolved subtype	1.0	Neuron (unresolved)	1.0	GSE303823	1.0	1	GSE303823_PDD_4	0.963	1	True	GSE303823_PDD_4	5	0.002	H6 Neuron unresolved subtype	
+H	7	8067	54	Exc L6 IT (THEMIS)	0.982	Excitatory neuron	0.999	GSE284141	0.428	3	GSE243292_D8	0.054	32	False		2	0.959	H7 Exc L6 IT (THEMIS)	
+H	8	10387	69	Inh PVALB	0.981	Inhibitory neuron	0.999	GSE284141	0.444	4	GSE284141_D03	0.054	35	False		9	0.967	H8 Inh PVALB	
+H	9	7078	70	Inh SST	0.976	Inhibitory neuron	0.999	GSE284141	0.517	4	GSE284141_D09	0.082	33	False		28	0.97	H9 Inh SST	
+H	10	15	1	Neuron unresolved subtype	0.8	Neuron (unresolved)	0.8	GSE303823	1.0	1	GSE303823_PDD_7	1.0	1	True	GSE303823_PDD_7	33	0.021	H10 Neuron unresolved subtype	
+H	11	28986	100	Astrocyte (protoplasmic-like)	0.824	Astrocyte	1.0	GSE243292	0.335	5	GSE303823_ADD_4	0.058	42	False		10	0.823	H11 Astrocyte (protoplasmic-like)	
+H	12	34	21	Astrocyte (GFAP-high)	0.971	Astrocyte	1.0	GSE327289	0.941	2	GSE327289_D2097	0.176	18	False		11	0.002	H12 Astrocyte (GFAP-high)	
+H	13	9032	99	Astrocyte (GFAP-high)	0.944	Astrocyte	0.985	GSE284141	0.421	4	GSE284141_D03	0.075	42	False		11	0.596	H13 Astrocyte (GFAP-high)	
+H	14	244	2	Astrocyte (GFAP-high; stress/IEG-high)	0.996	Astrocyte	1.0	GSE303823	1.0	1	GSE303823_DLB_6	0.988	1	True	GSE303823_DLB_6	37	0.346	H14 Astrocyte (GFAP-high; stress/IEG-high)	
+H	15	207	5	Astrocyte (protoplasmic-like)	1.0	Astrocyte	1.0	GSE284141	0.976	1	GSE284141_D03	0.957	1	True	GSE284141_D03	14	0.976	H15 Astrocyte (protoplasmic-like)	donor: donor=GSE284141_D03
+H	16	7108	58	Exc L6 CT/L6b (FEZF2)	0.991	Excitatory neuron	0.998	GSE243292	0.427	4	GSE243292_D8	0.059	34	False		15	0.987	H16 Exc L6 CT/L6b (FEZF2)	
+H	17	18333	72	OPC	0.993	OPC	0.993	GSE284141	0.349	5	GSE284141_D13	0.037	44	False		17	0.992	H17 OPC	
+H	18	23026	138	Microglia/perivascular macrophage	0.996	Microglia/PVM	0.996	GSE284141	0.346	5	GSE284141_D09	0.04	86	False		18	0.995	H18 Microglia/perivascular macrophage	
+H	19	26325	67	Oligodendrocyte	0.998	Oligodendrocyte	0.998	GSE284141	0.509	3	GSE284141_D06	0.063	37	False		20	0.651	H19 Oligodendrocyte	
+H	20	28616	68	Oligodendrocyte	1.0	Oligodendrocyte	1.0	GSE243292	0.51	5	GSE243292_D2	0.061	37	False		21	0.398	H20 Oligodendrocyte	
+H	21	21442	67	Oligodendrocyte	1.0	Oligodendrocyte	1.0	GSE284141	0.506	4	GSE284141_D14	0.075	39	False		24	0.426	H21 Oligodendrocyte	
+H	22	15666	70	Oligodendrocyte	1.0	Oligodendrocyte	1.0	GSE303823	0.32	4	GSE303823_ADD_7	0.097	38	False		22	0.544	H22 Oligodendrocyte	
+H	23	43147	68	Oligodendrocyte	1.0	Oligodendrocyte	1.0	GSE284141	0.352	5	GSE284141_D06	0.05	39	False		23	0.418	H23 Oligodendrocyte	
+H	24	13933	70	Inh VIP/ADARB2	0.994	Inhibitory neuron	1.0	GSE284141	0.411	4	GSE303823_CTRL_6	0.058	39	False		25	0.955	H24 Inh VIP/ADARB2	
+H	25	6346	68	Inh LAMP5	0.989	Inhibitory neuron	0.999	GSE284141	0.445	4	GSE284141_D03	0.063	37	False		26	0.971	H25 Inh LAMP5	
+H	26	5734	136	Fibroblast/VLMC	0.908	Fibroblast	0.908	GSE327289	0.694	3	GSE327289_D2350	0.041	83	False		27	0.901	H26 Fibroblast/VLMC	
+H	27	464	24	Oligodendrocyte	0.998	Oligodendrocyte	0.998	GSE303823	0.83	2	GSE303823_DLB_8	0.78	4	False		20	0.017	H27 Oligodendrocyte	
+H	28	809	19	Neuron unresolved subtype	0.93	Neuron (unresolved)	0.93	GSE303823	0.954	1	GSE303823_DLB_7	0.53	4	False		33	0.657	H28 Neuron unresolved subtype	study: study=GSE303823
+H	29	1919	47	Exc L5-6 NP	0.993	Excitatory neuron	0.999	GSE243292	0.433	3	GSE243292_D6	0.061	29	False		31	0.978	H29 Exc L5-6 NP	
+H	30	2115	49	Exc L6 IT Car3	0.933	Excitatory neuron	1.0	GSE284141	0.444	3	GSE284141_D08	0.048	31	False		29	0.929	H30 Exc L6 IT Car3	
+H	31	8749	136	Mural cell (pericyte/SMC)	0.96	Mural cell	0.96	GSE327289	0.629	3	GSE284141_D12	0.047	81	False		13	0.947	H31 Mural cell (pericyte/SMC)	
+H	32	16322	135	Endothelial	0.988	Endothelial	0.988	GSE327289	0.648	2	GSE284141_D12	0.049	70	False		30	0.968	H32 Endothelial	
+H	33	7468	112	T cell	0.996	T/NK cell	0.996	GSE327289	0.948	1	GSE327289_D1821	0.104	55	False		34	0.994	H33 T cell	
+H	34	1208	34	Ependymal cell	0.968	Ependymal	0.968	GSE303823	0.946	1	GSE303823_DLB_6	0.802	2	True	GSE303823_DLB_6,GSE303823_DLB_2	35	0.963	H34 Ependymal cell	donor: donor=GSE303823_DLB_6
+H	35	96	3	Exc L6 CT/L6b (FEZF2)	1.0	Excitatory neuron	1.0	GSE303823	1.0	1	GSE303823_PDD_5	0.812	2	True	GSE303823_PDD_5,GSE303823_DLB_6	36	1.0	H35 Exc L6 CT/L6b (FEZF2)	donor: donor=GSE303823_PDD_5
+H	36	217	2	Exc L6 IT (THEMIS)	1.0	Excitatory neuron	1.0	GSE303823	1.0	1	GSE303823_PDD_5	0.991	1	True	GSE303823_PDD_5	3	1.0	H36 Exc L6 IT (THEMIS)	donor: donor=GSE303823_PDD_5
+U	0	7220	32	Exc L4-5 IT (RORB)	0.92	Excitatory neuron	0.998	GSE243292	0.985	1	GSE243292_D5	0.12	12	False		0	0.338	U0 Exc L4-5 IT (RORB)	
+U	1	14113	40	Exc L2-3 IT (CUX2)	0.992	Excitatory neuron	0.993	GSE243292	0.99	1	GSE243292_D3	0.167	11	False		6	0.311	U1 Exc L2-3 IT (CUX2)	
+U	2	4585	31	Exc L5 IT (RORB)	0.977	Excitatory neuron	0.997	GSE243292	0.987	1	GSE243292_D5	0.133	11	False		16	0.366	U2 Exc L5 IT (RORB)	
+U	3	10812	65	Exc L2-3 IT (CUX2)	0.15	Excitatory neuron	0.333	GSE284141	0.749	2	GSE284141_D03	0.429	9	False		5	0.066	U3 Exc L2-3 IT (CUX2)	
+U	4	4404	40	Exc L6 IT (THEMIS)	0.985	Excitatory neuron	0.999	GSE284141	0.724	2	GSE284141_D09	0.082	21	False		2	0.511	U4 Exc L6 IT (THEMIS)	
+U	5	6666	65	Inh SST	0.973	Inhibitory neuron	0.999	GSE284141	0.497	4	GSE284141_D09	0.087	32	False		28	0.909	U5 Inh SST	
+U	6	10234	34	Exc L2-3 IT (CUX2)	0.963	Excitatory neuron	0.998	GSE303823	0.977	1	GSE303823_ADD_4	0.311	5	False		7	0.196	U6 Exc L2-3 IT (CUX2)	
+U	7	3336	42	Inh PVALB	0.988	Inhibitory neuron	1.0	GSE243292	0.973	1	GSE243292_D5	0.141	11	False		9	0.318	U7 Inh PVALB	
+U	8	16846	66	Astrocyte (protoplasmic-like)	0.553	Astrocyte	0.995	GSE243292	0.715	3	GSE243292_D3	0.104	24	False		11	0.32	U8 Astrocyte (protoplasmic-like)	
+U	9	42010	61	Oligodendrocyte	1.0	Oligodendrocyte	1.0	GSE243292	0.873	2	GSE243292_D2	0.118	14	False		21	0.29	U9 Oligodendrocyte	
+U	10	3705	79	Astrocyte (protoplasmic-like)	0.58	Astrocyte	0.972	GSE284141	0.436	4	GSE284141_D04	0.261	20	False		11	0.091	U10 Astrocyte (protoplasmic-like)	
+U	11	16906	79	Astrocyte (protoplasmic-like)	0.737	Astrocyte	0.998	GSE284141	0.501	3	GSE303823_ADD_4	0.105	23	False		10	0.439	U11 Astrocyte (protoplasmic-like)	
+U	12	6365	135	Mural cell (pericyte/SMC)	0.981	Mural cell	0.981	GSE327289	0.78	2	GSE327289_D2018	0.038	77	False		13	0.722	U12 Mural cell (pericyte/SMC)	
+U	13	3084	33	Exc L6 CT/L6b (FEZF2)	0.995	Excitatory neuron	1.0	GSE243292	0.981	1	GSE243292_D8	0.137	12	False		15	0.433	U13 Exc L6 CT/L6b (FEZF2)	
+U	14	3637	45	Exc L6 CT/L6b (FEZF2)	0.999	Excitatory neuron	1.0	GSE284141	0.63	3	GSE303823_ADD_6	0.073	25	False		15	0.493	U14 Exc L6 CT/L6b (FEZF2)	
+U	15	7005	51	OPC	0.999	OPC	0.999	GSE243292	0.8	2	GSE243292_D3	0.086	17	False		17	0.384	U15 OPC	
+U	16	11016	64	OPC	0.996	OPC	0.996	GSE284141	0.543	3	GSE284141_D13	0.062	30	False		17	0.601	U16 OPC	
+U	17	16582	130	Microglia/perivascular macrophage	0.999	Microglia/PVM	0.999	GSE284141	0.451	5	GSE284141_D09	0.054	58	False		18	0.721	U17 Microglia/perivascular macrophage	
+U	18	71	2	Microglia/perivascular macrophage	1.0	Microglia/PVM	1.0	GSE138852	0.986	1	GSE138852_AD1_AD2	0.986	1	True	GSE138852_AD1_AD2	18	0.003	U18 Microglia/perivascular macrophage	
+U	19	5625	117	Microglia/perivascular macrophage	0.994	Microglia/PVM	0.994	GSE327289	0.962	1	GSE327289_D1669	0.058	51	False		18	0.243	U19 Microglia/perivascular macrophage	
+U	20	6164	26	Oligodendrocyte	1.0	Oligodendrocyte	1.0	GSE243292	0.618	2	GSE138852_AD1_AD2	0.298	8	False		21	0.122	U20 Oligodendrocyte	
+U	21	27937	57	Oligodendrocyte	0.998	Oligodendrocyte	0.998	GSE284141	0.901	2	GSE284141_D09	0.191	14	False		20	0.322	U21 Oligodendrocyte	
+U	22	27616	55	Oligodendrocyte	1.0	Oligodendrocyte	1.0	GSE284141	0.736	3	GSE284141_D14	0.179	21	False		24	0.253	U22 Oligodendrocyte	
+U	23	15157	57	Oligodendrocyte	1.0	Oligodendrocyte	1.0	GSE303823	0.748	3	GSE303823_ADD_7	0.388	17	False		22	0.236	U23 Oligodendrocyte	
+U	24	14566	47	Oligodendrocyte	0.999	Oligodendrocyte	0.999	GSE303823	0.976	1	GSE303823_ADD_6	0.39	8	False		24	0.154	U24 Oligodendrocyte	
+U	25	12555	67	Inh VIP/ADARB2	0.982	Inhibitory neuron	1.0	GSE284141	0.381	4	GSE303823_CTRL_6	0.064	35	False		25	0.841	U25 Inh VIP/ADARB2	
+U	26	682	14	Oligodendrocyte	0.393	Astrocyte	0.459	GSE138852	0.981	1	GSE138852_AD1_AD2	0.606	2	True	GSE138852_AD1_AD2,GSE138852_Ct1_Ct2	11	0.012	U26 Oligodendrocyte	
+U	27	5713	64	Inh LAMP5	0.996	Inhibitory neuron	1.0	GSE284141	0.427	4	GSE284141_D09	0.054	35	False		26	0.888	U27 Inh LAMP5	
+U	28	5277	134	Fibroblast/VLMC	0.975	Fibroblast	0.975	GSE327289	0.753	2	GSE327289_D2350	0.045	79	False		27	0.957	U28 Fibroblast/VLMC	
+U	29	5068	45	Inh PVALB	0.996	Inhibitory neuron	1.0	GSE284141	0.67	3	GSE284141_D09	0.088	21	False		9	0.488	U29 Inh PVALB	
+U	30	4112	30	Exc L6 IT (THEMIS)	0.792	Excitatory neuron	0.999	GSE243292	0.989	1	GSE243292_D8	0.131	11	False		2	0.363	U30 Exc L6 IT (THEMIS)	
+U	31	5916	126	Endothelial	0.628	Endothelial	0.628	GSE284141	0.76	3	GSE284141_D12	0.161	42	False		30	0.199	U31 Endothelial	
+U	32	1895	48	Exc L5-6 NP	0.979	Excitatory neuron	0.999	GSE243292	0.443	3	GSE243292_D6	0.063	29	False		31	0.94	U32 Exc L5-6 NP	
+U	33	2658	21	Neuron unresolved subtype	0.733	Neuron (unresolved)	0.733	GSE303823	0.996	1	GSE303823_DLB_6	0.512	5	False		33	0.205	U33 Neuron unresolved subtype	
+U	34	57	5	Exc L2-3 IT (CUX2)	0.982	Excitatory neuron	0.982	GSE287652	0.912	2	GSE287652_C1	0.526	3	False		7	0.003	U34 Exc L2-3 IT (CUX2)	
+U	35	12292	131	Endothelial	0.997	Endothelial	0.997	GSE327289	0.848	2	GSE327289_D2223	0.054	65	False		30	0.742	U35 Endothelial	
+U	36	1386	35	Exc L6 IT Car3	0.857	Excitatory neuron	1.0	GSE284141	0.669	2	GSE284141_D08	0.074	22	False		29	0.545	U36 Exc L6 IT Car3	
+U	37	16233	42	Exc L2-3 IT (CUX2)	0.983	Excitatory neuron	0.998	GSE284141	0.858	2	GSE284141_D13	0.108	17	False		6	0.259	U37 Exc L2-3 IT (CUX2)	
+U	38	9255	44	Exc L4-5 IT (RORB)	0.991	Excitatory neuron	1.0	GSE284141	0.721	2	GSE284141_D13	0.094	19	False		0	0.442	U38 Exc L4-5 IT (RORB)	
+U	39	1396	23	Oligodendrocyte	0.756	Oligodendrocyte	0.756	GSE303823	0.986	1	GSE303823_DLB_8	0.961	1	True	GSE303823_DLB_8	20	0.028	U39 Oligodendrocyte	
+U	40	1082	44	Inh PVALB	0.94	Inhibitory neuron	1.0	GSE284141	0.471	3	GSE303823_DLB_2	0.109	26	False		9	0.098	U40 Inh PVALB	
+U	41	6982	39	Exc L5 IT (RORB)	0.982	Excitatory neuron	0.997	GSE284141	0.661	3	GSE284141_D08	0.097	21	False		16	0.559	U41 Exc L5 IT (RORB)	
+U	42	7555	109	T cell	0.983	T/NK cell	0.983	GSE327289	0.953	1	GSE327289_D1821	0.103	54	False		34	0.982	U42 T cell	
+U	43	1176	22	Ependymal cell	0.981	Ependymal	0.981	GSE303823	0.963	1	GSE303823_DLB_6	0.822	2	True	GSE303823_DLB_6,GSE303823_DLB_2	35	0.964	U43 Ependymal cell	donor: donor=GSE303823_DLB_6
+U	44	8813	11	Neuron unresolved subtype	0.974	Neuron (unresolved)	0.974	GSE303823	1.0	1	GSE303823_DLB_7	0.3	5	False		5	0.728	U44 Neuron unresolved subtype	design: chemistry=10x_v3
+U	45	165	5	Microglia/perivascular macrophage	1.0	Microglia/PVM	1.0	GSE303823	0.982	1	GSE303823_DLB_8	0.976	1	True	GSE303823_DLB_8	18	0.007	U45 Microglia/perivascular macrophage	
+U	46	445	7	Exc L4-5 IT (RORB)	0.89	Excitatory neuron	0.987	GSE287652	0.989	1	GSE287652_AD4	0.609	3	False		0	0.031	U46 Exc L4-5 IT (RORB)	

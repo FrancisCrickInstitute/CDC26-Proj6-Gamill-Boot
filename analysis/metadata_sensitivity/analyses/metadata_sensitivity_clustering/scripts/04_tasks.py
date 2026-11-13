@@ -82,6 +82,16 @@ def run_task(t):
             rec[f"{k}_{arm}"] = v
         cl.insert(0, "arm", arm)
         allrows.append(cl)
+    if t.get("within"):
+        from b4lib import compare_within
+        neu = G["cells"]["team_cell_class"].astype(str).str.startswith("Neuron").to_numpy()[rows]
+        for arm in ("H", "U"):
+            ref_cl, ref_emb = G["ref"][arm]
+            w = compare_within(ref_cl[rows], res[arm]["clusters"], np.asarray(ref_emb[rows]), res[arm]["emb"], neu,
+                               5000, P["k"], t["seed"], G["threads"])
+            rec["n_neu_available"], rec["n_neu_used"] = w.pop("n_neu_available"), w.pop("n_neu_used")
+            for k, v in w.items():
+                rec[f"{k}_{arm}_neu"] = v
     pd.concat(allrows).assign(task_id=t["task_id"]).to_parquet(out + "_clusters.parquet")
     if t["kind"] == "half":
         np.savez_compressed(out + "_umap.npz", rows=rows.astype(np.int32), umap_H=res["H"]["umap"],
@@ -105,6 +115,9 @@ def main():
     ap.add_argument("--max-rep", type=int, default=0, help="run matched/size replicates 1..max_rep only")
     ap.add_argument("--reverse", action="store_true", help="take tasks from the end (a helper job beside a forward one)")
     ap.add_argument("--then-aggregate", default="", help="comma-separated tags to aggregate (05_aggregate.py) at the end")
+    ap.add_argument("--tasks-file", default="design/tasks.json", help="relative to work/<tag>/")
+    ap.add_argument("--lib-match-max-rep", type=int, default=0,
+                    help="cap the study x condition draws of the library-flag halves (methods 1.8)")
     a = ap.parse_args()
     try:
         _run(a)
@@ -113,18 +126,22 @@ def main():
             import subprocess
             for tg in a.then_aggregate.split(","):
                 print("aggregating", tg, flush=True)
-                subprocess.run([sys.executable, "-u", os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                                                   "05_aggregate.py"), "--tag", tg], check=False)
+                for s in ("05_aggregate.py", "07_null_covariates.py"):
+                    subprocess.run([sys.executable, "-u", os.path.join(os.path.dirname(os.path.abspath(__file__)), s),
+                                    "--tag", tg], check=False)
 
 
 def _run(a):
     from b4lib import OUT, log
     W = f"{OUT}/work/{a.tag}"
     os.makedirs(f"{W}/results", exist_ok=True)
-    tasks = json.load(open(f"{W}/design/tasks.json"))
-    kinds = set(a.kinds.split(","))
+    tasks = json.load(open(f"{W}/{a.tasks_file}"))
+    kinds = set(a.kinds.split(",")) | {"halflib", "matchlib"}
     if a.max_rep:
         tasks = [t for t in tasks if t["kind"] not in ("match", "size") or t["rep"] <= a.max_rep]
+    if a.lib_match_max_rep:
+        tasks = [t for t in tasks if not (t["kind"] == "match" and t["half_id"].split("=")[0] in
+                                          ("chemistry", "region", "sort") and t["rep"] > a.lib_match_max_rep)]
     tasks = [t for i, t in enumerate(tasks) if i % a.nchunks == a.chunk and t["kind"] in kinds]
     tasks = [t for t in tasks if not os.path.exists(f"{W}/results/{t['task_id']}.json")]
     if a.reverse:

@@ -1,0 +1,37 @@
+class	flag	condition	paired_donors	mean_dropseq_share_A_minus_B	median_depth_ratio_A_over_B	min_depth_ratio	max_depth_ratio
+GABAergic interneuron	region	AD	11	0.008	1.01	0.16	26.85
+GABAergic interneuron	region	Control	6	-0.295	1.79	0.14	9.62
+GABAergic interneuron	sort	AD	17	-0.022	1.61	0.32	28.84
+GABAergic interneuron	sort	Control	12	-0.021	1.89	0.62	3.04
+GABAergic interneuron	chemistry	AD	5	-1.0	7.11	1.21	9.24
+GABAergic interneuron	chemistry	Control	3	-0.443	1.44	0.33	329.34
+astrocyte	region	AD	11	0.001	2.16	0.19	42.61
+astrocyte	region	Control	5	-0.385	3.73	0.77	7.21
+astrocyte	sort	AD	11	-0.006	0.08	0.01	0.42
+astrocyte	sort	Control	7	-0.099	0.05	0.01	0.65
+astrocyte	chemistry	AD	4	-1.0	11.17	4.33	27.4
+astrocyte	chemistry	Control	2	-0.117	0.7	0.11	1.29
+glutamatergic neuron	region	AD	11	0.003	0.8	0.08	23.85
+glutamatergic neuron	region	Control	6	-0.28	1.24	0.12	7.94
+glutamatergic neuron	sort	AD	17	-0.028	1.85	0.59	40.2
+glutamatergic neuron	sort	Control	13	-0.027	2.13	0.94	2.82
+glutamatergic neuron	chemistry	AD	5	-1.0	7.7	3.06	9.94
+glutamatergic neuron	chemistry	Control	3	-0.478	1.26	0.56	263.64
+microglial cell	region	AD	7	-0.017	0.95	0.07	43.74
+microglial cell	region	Control	4	-0.442	3.82	0.64	11.8
+microglial cell	sort	AD	4	-0.069	0.08	0.06	0.09
+microglial cell	sort	Control	1	0.0	0.18	0.18	0.18
+microglial cell	chemistry	AD	4	-1.0	15.95	7.45	41.39
+microglial cell	chemistry	Control	1	-0.568	0.56	0.56	0.56
+oligodendrocyte	region	AD	11	-0.011	1.6	0.04	109.13
+oligodendrocyte	region	Control	5	-0.409	7.39	1.79	21.53
+oligodendrocyte	sort	AD	9	-0.117	0.02	0.0	0.27
+oligodendrocyte	sort	Control	4	0.0	0.02	0.01	0.08
+oligodendrocyte	chemistry	AD	5	-1.0	10.97	0.25	69.32
+oligodendrocyte	chemistry	Control	2	-0.095	0.29	0.12	0.45
+oligodendrocyte precursor cell	region	AD	11	-0.011	1.78	0.06	73.03
+oligodendrocyte precursor cell	region	Control	5	-0.424	1.46	0.3	12.02
+oligodendrocyte precursor cell	sort	AD	1	0.012	0.03	0.03	0.03
+oligodendrocyte precursor cell	sort	Control	1	-0.283	0.03	0.03	0.03
+oligodendrocyte precursor cell	chemistry	AD	4	-1.0	22.05	6.25	41.8
+oligodendrocyte precursor cell	chemistry	Control	2	-0.153	1.89	0.46	3.32

@@ -224,8 +224,9 @@ date: "Provisional version, built {{v:build.date_utc}} UTC · Track B repository
 
 # 8. Synthesis (provisional)
 
-With three of five analyses in, and two of them corrected after review, the flag-by-finding matrix ({{fig:summary-matrix}}, {{tab:summary-matrix}}) reads as follows.
+With every analysis in (two of them on interim results) and every one reviewed, the flag-by-finding matrix ({{fig:summary-matrix}}, {{tab:summary-matrix}}) reads as follows.
 
+{{insert:frag:synthesis_lead}}
 - **Which metadata matters.** For the embedding, donor and library dominate, and region and chemistry structure nuclei of the same donor inside GSE263468. Whether disease, sex, APOE, age or PMI structure it depends on the test and on how the library design is held: sex explains no variance in any object but is a local neighbourhood signal in one; AD explains variance beyond the null in one object only, where it cannot be separated from age, and shows in neighbourhoods only with custom's lighter integration (section 3). For composition, no flag robustly modifies the finding, at a power that sees only large modifications (section 5). For the published claims, the question cannot be answered (section 7).
 - **What is robust so far.** The lower GABAergic share in AD holds with every team's labels, in both pools and under every model B3 tried except study treated as random. The higher microglial share has the same direction everywhere but is weaker. No metadata-defined cluster carries AD, sex, APOE or age, though by chance few would be expected to.
 - **Where the teams' pipelines disagree.** Integration strength decides how much donor and disease structure remains in an embedding (section 3); labels change composition effect sizes in the smaller pool and GSE327289's microglia/astrocyte effect, but not the direction of the finding (section 5).
@@ -241,7 +242,7 @@ With three of five analyses in, and two of them corrected after review, the flag
 - **Confounding with study.** Chemistry, region and sort are not separable from study in excGSE263468, and are separable in ALL only through GSE263468, where region, chemistry and age are themselves entangled with condition. In GSE327289 condition is entangled with sequencing batch (section 1).
 - **The condition definition** mixes pathological and clinical criteria across studies, and "control" includes low-pathology donors without a control diagnosis.
 - **Decisions made after results.** B3's revised rule and core-class threshold, B5's sensitivity analyses and B3's astrocyte test were set after earlier results were known; each section says which.
-- **Independent review.** B4: sound with corrections, every "holds" stands; B4 is applying the corrections (`analyses/review/B4_clustering_review.md`). B3 and B5: sound after correction (reviews `analyses/review/B3_composition_review.md`, `B5_claims_review.md`, with addenda). B1: corrected in versions 2 and 3 after its review and the follow-up (`analyses/review/B1_structure_review.md`, with addendum). B2 not yet reviewed.
+- **Independent review.** B2: sound with corrections, three of them major; no "matters" verdict stands, and B2 is correcting (`analyses/review/B2_de_review.md`). B4: sound with corrections, every "holds" stands; B4 is applying the corrections (`analyses/review/B4_clustering_review.md`). B3 and B5: sound after correction (reviews `analyses/review/B3_composition_review.md`, `B5_claims_review.md`, with addenda). B1: corrected in versions 2 and 3 after its review and the follow-up (`analyses/review/B1_structure_review.md`, with addendum).
 - **What the design cannot see.** Anything below the broad cell classes for composition; any effect the teams' quality control removed; anything in the ClawBio ALL object, which did not exist.
 
 # Appendix

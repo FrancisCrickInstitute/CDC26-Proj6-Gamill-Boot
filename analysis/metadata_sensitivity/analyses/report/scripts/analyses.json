@@ -43,7 +43,8 @@
   "included": true,
   "included_utc": "2026-11-13",
   "note": "interim, 14:50 UTC; ALL glutamatergic, oligodendrocyte and OPC pending",
-  "interim": true
+  "interim": true,
+  "tables": "superseded/v1_interim_1450/tables"
  },
  "B5": {
   "folder": "metadata_sensitivity_claims",

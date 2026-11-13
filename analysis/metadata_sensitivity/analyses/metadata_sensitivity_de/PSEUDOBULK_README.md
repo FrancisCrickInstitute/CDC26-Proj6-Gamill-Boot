@@ -18,6 +18,7 @@ Checks: `validation.tsv` in each folder (every column sum equals the group's lib
 - GSE138852: each library pools two donors; the library is the unit (B1's convention: `donor_id` = library).
 - **GSE327289 batch (added 14:50 UTC):** every AD donor was sequenced in the AD-progression batch; the five two-library donors above are controls whose second library (`15MG`, `107MG`, `59MG`, `7MG`, `33MG`) is in the tauopathy batch. For AD against control, B2 leaves those five libraries out (list: `ref/exclude_gse327289_tauopathy_batch_controls.txt`, matched on `sample_id_harmonised`), so that AD and control are compared within one batch; no donor is lost. Summing them in moved endothelial, microglial and pericyte results substantially (`tables/batch_restriction_effect.tsv` in B2's local folder).
 - GSE138852's pooled libraries have a sex since B1's 13:18 tables (the `pb_groups_*.tsv` were rebuilt then).
+- **GSE327289's "microglial cell" columns are perivascular macrophages (added 15:45 UTC, after the review of B2):** the custom label is Microglia/PVM; GSE327289's authors label no microglia (7,172 PVM); PVM markers are 2-8 log2 higher and microglial markers 1-5 log2 lower than in the other studies. B2 leaves GSE327289 out of microglia and analyses it apart (`ref/exclude_all_gse327289.txt`, `ref/exclude_all_but_gse327289_shared_batch.txt`).
 
 ## Files
 

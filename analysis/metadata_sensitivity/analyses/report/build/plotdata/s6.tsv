@@ -114,7 +114,7 @@ de-verdicts	exc	endothelial cell	study:GSE284141		verdict	no detectable effect	S
 de-verdicts	exc	pericyte	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Pericyte
 de-verdicts	exc	fibroblast	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Fibroblast
 de-verdicts	exc	astrocyte	study:GSE327289		verdict	no detectable effect	Study left out: GSE327289	Astrocyte
-de-verdicts	exc	microglial cell	study:GSE327289		verdict	matters	Study left out: GSE327289	Microglia (+PVM)
+de-verdicts	exc	microglial cell	study:GSE327289		verdict	matters; shown as not assessable † after the review	Study left out: GSE327289	Microglia (+PVM)
 de-verdicts	exc	endothelial cell	study:GSE327289		verdict	no detectable effect (a only)	Study left out: GSE327289	Endothelial
 de-verdicts	exc	pericyte	study:GSE327289		verdict	no detectable effect (a only)	Study left out: GSE327289	Pericyte
 de-verdicts	exc	fibroblast	study:GSE327289		verdict	no detectable effect (a only)	Study left out: GSE327289	Fibroblast
@@ -133,7 +133,7 @@ de-verdicts	all	pericyte	sex		verdict	no detectable effect	Sex	Pericyte
 de-verdicts	all	fibroblast	sex		verdict	not assessable	Sex	Fibroblast
 de-verdicts	all	T cell	sex		verdict	no detectable effect	Sex	T cell (+NK)
 de-verdicts	all	smooth muscle cell	sex		verdict	not assessable	Sex	Smooth muscle
-de-verdicts	all	GABAergic interneuron	chemistry		verdict	no detectable effect (b only)	Chemistry	GABAergic
+de-verdicts	all	GABAergic interneuron	chemistry		verdict	no detectable effect; shown as not assessable ‡ after the review	Chemistry	GABAergic
 de-verdicts	all	astrocyte	chemistry		verdict	not assessable	Chemistry	Astrocyte
 de-verdicts	all	microglial cell	chemistry		verdict	not assessable	Chemistry	Microglia (+PVM)
 de-verdicts	all	endothelial cell	chemistry		verdict	not assessable	Chemistry	Endothelial
@@ -181,7 +181,7 @@ de-verdicts	all	pericyte	pmi		verdict	not assessable	PMI	Pericyte
 de-verdicts	all	fibroblast	pmi		verdict	not assessable	PMI	Fibroblast
 de-verdicts	all	T cell	pmi		verdict	not assessable	PMI	T cell (+NK)
 de-verdicts	all	smooth muscle cell	pmi		verdict	not assessable	PMI	Smooth muscle
-de-verdicts	all	GABAergic interneuron	study:GSE263468		verdict	matters	Study left out: GSE263468	GABAergic
+de-verdicts	all	GABAergic interneuron	study:GSE263468		verdict	matters; shown as not assessable § after the review	Study left out: GSE263468	GABAergic
 de-verdicts	all	astrocyte	study:GSE263468		verdict	no detectable effect	Study left out: GSE263468	Astrocyte
 de-verdicts	all	microglial cell	study:GSE263468		verdict	no detectable effect	Study left out: GSE263468	Microglia (+PVM)
 de-verdicts	all	GABAergic interneuron	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	GABAergic
@@ -201,7 +201,7 @@ de-verdicts	all	endothelial cell	study:GSE284141		verdict	no detectable effect	S
 de-verdicts	all	pericyte	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Pericyte
 de-verdicts	all	T cell	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	T cell (+NK)
 de-verdicts	all	astrocyte	study:GSE327289		verdict	no detectable effect	Study left out: GSE327289	Astrocyte
-de-verdicts	all	microglial cell	study:GSE327289		verdict	matters	Study left out: GSE327289	Microglia (+PVM)
+de-verdicts	all	microglial cell	study:GSE327289		verdict	matters; shown as not assessable † after the review	Study left out: GSE327289	Microglia (+PVM)
 de-verdicts	all	endothelial cell	study:GSE327289		verdict	no detectable effect (a only)	Study left out: GSE327289	Endothelial
 de-verdicts	all	pericyte	study:GSE327289		verdict	no detectable effect (a only)	Study left out: GSE327289	Pericyte
 de-verdicts	all	fibroblast	study:GSE327289		verdict	not assessable	Study left out: GSE327289	Fibroblast
@@ -370,7 +370,7 @@ de-interaction	all	microglial cell	sex		int_nsig	0.0	Sex · Microglia (+PVM)
 de-interaction	all	endothelial cell	sex		int_nsig	0.0	Sex · Endothelial	
 de-interaction	all	pericyte	sex		int_nsig	0.0	Sex · Pericyte	
 de-interaction	all	T cell	sex		int_nsig	1.0	Sex · T cell (+NK)	
-de-interaction	all	GABAergic interneuron	chemistry		int_nsig	174.0	Chemistry · GABAergic	
+de-interaction	all	GABAergic interneuron	chemistry		int_nsig	174.0	‡ Chemistry · GABAergic	
 de-interaction	all	GABAergic interneuron	region		int_nsig	0.0	Region · GABAergic	
 de-interaction	all	astrocyte	region		int_nsig	2.0	Region · Astrocyte	
 de-interaction	all	microglial cell	region		int_nsig	0.0	Region · Microglia (+PVM)	
@@ -389,10 +389,10 @@ de-interaction	all	astrocyte	pmi		int_nsig	1.0	PMI · Astrocyte
 de-interaction	all	microglial cell	pmi		int_nsig	0.0	PMI · Microglia (+PVM)	
 de-interaction	exc	glutamatergic neuron	study:GSE243292		int_nsig	1.0	GSE243292 vs rest · Glutamatergic	
 de-interaction	exc	glutamatergic neuron	study:GSE303823		int_nsig	1.0	GSE303823 vs rest · Glutamatergic	
-de-interaction	exc	microglial cell	study:GSE327289		int_nsig	11.0	GSE327289 vs rest · Microglia (+PVM)	
+de-interaction	exc	microglial cell	study:GSE327289		int_nsig	11.0	† GSE327289 vs rest · Microglia (+PVM)	
 de-interaction	exc	oligodendrocyte precursor cell	study:GSE138852		int_nsig	5.0	GSE138852 vs rest · OPC	
-de-interaction	all	GABAergic interneuron	study:GSE263468		int_nsig	2.0	GSE263468 vs rest · GABAergic	
-de-interaction	all	microglial cell	study:GSE327289		int_nsig	25.0	GSE327289 vs rest · Microglia (+PVM)	
+de-interaction	all	GABAergic interneuron	study:GSE263468		int_nsig	2.0	§ GSE263468 vs rest · GABAergic	
+de-interaction	all	microglial cell	study:GSE327289		int_nsig	25.0	† GSE327289 vs rest · Microglia (+PVM)	
 de-interaction	all	pericyte	study:GSE138852		int_nsig	1.0	GSE138852 vs rest · Pericyte	
 de-interaction	exc	glutamatergic neuron	sex		int_pi1_ref	0.0307234886025768	Sex · Glutamatergic	
 de-interaction	exc	GABAergic interneuron	sex		int_pi1_ref	0.2	Sex · GABAergic	
@@ -414,7 +414,7 @@ de-interaction	all	microglial cell	sex		int_pi1_ref	0.0439882697947214	Sex · Mi
 de-interaction	all	endothelial cell	sex		int_pi1_ref	0.0	Sex · Endothelial	
 de-interaction	all	pericyte	sex		int_pi1_ref	0.0344827586206896	Sex · Pericyte	
 de-interaction	all	T cell	sex		int_pi1_ref	0.0	Sex · T cell (+NK)	
-de-interaction	all	GABAergic interneuron	chemistry		int_pi1_ref	0.309037900874636	Chemistry · GABAergic	
+de-interaction	all	GABAergic interneuron	chemistry		int_pi1_ref	0.309037900874636	‡ Chemistry · GABAergic	
 de-interaction	all	GABAergic interneuron	region		int_pi1_ref	0.0	Region · GABAergic	
 de-interaction	all	astrocyte	region		int_pi1_ref	0.0085146641438032	Region · Astrocyte	
 de-interaction	all	microglial cell	region		int_pi1_ref	0.0470588235294118	Region · Microglia (+PVM)	
@@ -433,8 +433,8 @@ de-interaction	all	astrocyte	pmi		int_pi1_ref	0.0	PMI · Astrocyte
 de-interaction	all	microglial cell	pmi		int_pi1_ref	0.0941176470588235	PMI · Microglia (+PVM)	
 de-interaction	exc	glutamatergic neuron	study:GSE243292		int_pi1_ref	0.0	GSE243292 vs rest · Glutamatergic	
 de-interaction	exc	glutamatergic neuron	study:GSE303823		int_pi1_ref	0.0	GSE303823 vs rest · Glutamatergic	
-de-interaction	exc	microglial cell	study:GSE327289		int_pi1_ref	0.189189189189189	GSE327289 vs rest · Microglia (+PVM)	
+de-interaction	exc	microglial cell	study:GSE327289		int_pi1_ref	0.189189189189189	† GSE327289 vs rest · Microglia (+PVM)	
 de-interaction	exc	oligodendrocyte precursor cell	study:GSE138852		int_pi1_ref	0.0476190476190477	GSE138852 vs rest · OPC	
-de-interaction	all	GABAergic interneuron	study:GSE263468		int_pi1_ref	0.274362818590705	GSE263468 vs rest · GABAergic	
-de-interaction	all	microglial cell	study:GSE327289		int_pi1_ref	0.230769230769231	GSE327289 vs rest · Microglia (+PVM)	
+de-interaction	all	GABAergic interneuron	study:GSE263468		int_pi1_ref	0.274362818590705	§ GSE263468 vs rest · GABAergic	
+de-interaction	all	microglial cell	study:GSE327289		int_pi1_ref	0.230769230769231	† GSE327289 vs rest · Microglia (+PVM)	
 de-interaction	all	pericyte	study:GSE138852		int_pi1_ref	0.0	GSE138852 vs rest · Pericyte	

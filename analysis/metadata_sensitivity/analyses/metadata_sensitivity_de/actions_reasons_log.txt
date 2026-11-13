@@ -133,3 +133,28 @@ All times UTC, 2026-11-13. Jobs are named b2_* (the Slurm user ext-joshim is sha
   05_summarise.py: --set primary|unrestricted; study rows now carry the pseudo-study null (int_perm_q95, int_p_nsig,
   int_null); new column paired_donors (ALL library flags).
 14:50  Interim report.md and tables/README.md written; tables/*_exc.tsv final, tables/*_all.tsv partial (8 of 11 classes).
+
+15:05  Independent statistical review received (analyses/review/B2_de_review.md, checks in B2_checks/): sound with
+  corrections, three major. Read in full. Version 1 (report, methods, PSEUDOBULK_README, tables, figures, 05 script)
+  copied to superseded/v1_interim_1450/ (unrestricted tables moved there too).
+15:04  de_all3A 63973893 COMPLETED (55 min): ALL glutamatergic neuron, oligodendrocyte, OPC final.
+  Glutamatergic chemistry x AD: 518 genes (null mean 16.3, 95th 9) -> read with review finding 2: technical confound.
+15:10  Small re-runs for review finding 1 (microglia class in GSE327289 = perivascular macrophages):
+  mic_exc 63974923 (results/exc3_mic_no327289, --exclude ref/exclude_all_gse327289.txt, microglia only) COMPLETED 2 min
+  mic_all 63974924 (results/all3_mic_no327289) COMPLETED 4.5 min
+  pvm_exc 63974925 (results/exc3_pvm_gse327289, --exclude ref/exclude_all_but_gse327289_shared_batch.txt,
+    microglia class of GSE327289 alone, sex/apoe4/age) COMPLETED 1.4 min
+  sn_mic 63974926, sn_mic_all 63974940 (06_study_null.R with new --classes option) COMPLETED
+  Results: microglia without GSE327289 194 genes (exc; 97 shared with the 297 with it), 170 (ALL); PVM 6 genes
+    (C3, LMO2, ABCC4, NAV3, RASGEF1C down; LYVE1 up).
+15:20  B2 check prompted by finding 2 (scripts/08_paired_composition_check.py -> tables/paired_composition_check_all.tsv):
+  region pairs in GSE263468 controls differ in Drop-seq share by 28-44% between levels, AD donors by 0-2% -> region in
+  ALL also marked not separable. Sort pairs balanced (<= 0.12).
+15:30  05_summarise.py version 2 (rule in methods.md 6b): criterion (a) = halves against each other (r_AB) vs
+  within-study relabelling; study rows decided by the pseudo-study null (post hoc) or not assessable; SAM-style FDR;
+  ALL chemistry and region not separable; microglia without GSE327289; PVM class; study shares of counts; per-row
+  false-"matters" rate from the permutations (expected false "matters": exc 0.23 two-level + 1.50 study;
+  ALL 0.51 + 1.75). Verdicts: exc 1 matters (OPC x leave out GSE138852, P 0.04, SAM FDR 0.57), ALL 1 matters (same,
+  P 0.03): at chance level. No two-level flag matters in either pool.
+15:45  report.md version 2 (final), methods.md 6b, tables/README.md v2, PSEUDOBULK_README note on PVM; tables and
+  figures copied locally from the v2 summariser.

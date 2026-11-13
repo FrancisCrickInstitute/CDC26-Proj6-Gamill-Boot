@@ -117,3 +117,28 @@ Labels used here are the teams' (not blind in the sense of the full pipeline). T
   flag": 4 of 156 eligible pairs in arm H, 10 of 170 in U (chance level for a 5 % screen).
 [14:40] WROTE report.md (interim: EXC_custom 8 testable halves with 51-61 of 100 null draws; EXC_fable sex final; the
   rest pending). Copied tables/EXC_custom and tables/EXC_fable and figures/ to the local folder.
+[14:50] JOB 63974221 b4_seeds_EXC COMPLETED: EXC_custom seeds 1-5 and EXC_fable seeds 1-2 (each ~2-3 min, no UMAP).
+[15:03] REVIEW received: analyses/review/B4_clustering_review.md ("sound with corrections"). Read in full, with
+  B4_checks/README.md and c2/c2b scripts. Orchestrator's order: (a) fix how ALL library-flag halves are judged, before
+  reading any ALL result; (b) apply findings 1-6 to report and methods; (c) estimate nuclei-matched subsets, do not start.
+[15:04] SAVED version 1 under superseded/: report_v1_1440.md and methods_v1_1440.md (the copies on NEMO from 14:40,
+  identical to what was handed back), tables_v1_1430/.
+[~15:05] (a) WROTE methods.md section 1.8 (how the ALL library-level flag halves are judged), before any ALL subset
+  result was read (only counts of finished runs had been looked at). Summary: the study x condition library draws are
+  cut at R = 20 and declared uninformative by construction; a library-type-matched null (draws within study x
+  condition x the other two raw library attributes, R = 50) and 5 seeded reruns of each half; measures also within
+  neurons on exactly 5,000 neurons per run; sort judged within neurons, chemistry and region on the whole structure;
+  sort=sorted relabelled (GSE263468 NeuN+ + all of GSE327289, NeuN-/OLIG2-); Clopper-Pearson intervals and an
+  "unresolved" label prospectively for ALL; covariate percentiles beside every donor-level ALL verdict.
+  Copy of methods at that point: superseded/methods_v1b_1512_with_s1.8.md (file name carries my local clock).
+[15:06] CODE for 1.8: b4lib.compare_within (measures on a fixed-size sample of a cell subset); 04_tasks.py runs it for
+  tasks marked `within`, takes --tasks-file and --lib-match-max-rep; 02b_design_libmatch.py writes
+  design/tasks_libmatch.json; 05_aggregate.py adds Clopper-Pearson tail intervals and `cp_label_<arm>` to headline.tsv
+  and writes headline_libmatch.tsv; 04_all_libmatch.sh chains design, runs and aggregation.
+[15:08] CANCELLED my job 63974237 (b4_finish_ALL; 268 ALL runs kept) and SUBMITTED:
+  63974952 b4_ALL_main (16 CPU, 96G, 4 h): remaining ALL tasks of tasks.json, --max-rep 50 --lib-match-max-rep 20,
+    then aggregates EXC_custom, EXC_fable and ALL_custom.
+  63974953 b4_ALL_libmatch (16 CPU, 96G, 4 h): 02b_design_libmatch.py, then the 6 x (5 + 50) library-matched tasks
+    with within-neuron measures, then aggregates ALL_custom.
+  Running EXC jobs unaffected (their workers import the new 04_tasks.py/b4lib.py on restart; EXC tasks carry no
+  `within` key, and nothing else in run_task changed).

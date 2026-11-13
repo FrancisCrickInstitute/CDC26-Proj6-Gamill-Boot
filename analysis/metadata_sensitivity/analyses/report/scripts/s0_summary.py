@@ -44,8 +44,8 @@ def cell(v, notes, key, pool, flag):
     n = notes[(notes["analysis"] == key) & (notes["pool"].isin([pool, "*"])) & (notes["flag"].isin([flag, "*"]))]
     if "category_override" in n.columns:
         ov = n[n["category_override"].fillna("") != ""]
-        if len(ov):
-            r["detail"] = f"{r['category']} in the analysis's interim table; {ov['category_override'].iloc[0]} per the review"
+        if len(ov) and ov["category_override"].iloc[0] != r["category"]:
+            r["detail"] = f"{r['category']} in the analysis's table; {ov['category_override'].iloc[0]} per the review"
             r["category"] = ov["category_override"].iloc[0]
     specific = n[(n["pool"] != "*") | (n["flag"] != "*")]
     note = "; ".join(specific["note"]) if len(specific) else ""
@@ -279,6 +279,34 @@ def main():
                       "has not handed back.", widths=[12, 12, 30, 30, 34, 30, 34])
     if included("B1"):
         b1_values(V)
+    # the synthesis's lead, only as far as the matrix bears it out
+    from rcommon import frag as _frag, words_list as _wl
+    sens = m[m["analysis"].isin(["B2", "B3", "B4", "B5"])]
+    robust = sens[(sens["category"] == "matters") & (sens["review_note"] == "")]
+    qualified = sens[(sens["category"] == "matters") & (sens["review_note"] != "")]
+    struct = m[(m["analysis"] == "B1") & (m["category"] == "matters")]
+    waiting = sorted(set(m[m["category"] == "awaiting result"]["analysis"]) |
+                     set(m[m["detail"].fillna("").str.contains("awaiting")]["analysis"]))
+    if len(robust) == 0:
+        lead = ("- **Across the analyses in, no metadata flag robustly changes a finding.** No flag-by-analysis cell of "
+                "the four sensitivity analyses (cell populations, composition, differential expression, published "
+                "claims) is 'matters' without a qualification")
+        lead += (f"; the {len(qualified)} 'matters' verdicts that remain each carry one (†), tracing to study, "
+                 f"technology or cell-type differences, or to instability on rerun" if len(qualified) else "")
+        lead += (". Each analysis could detect only large effects, so this means that no flag changes a finding "
+                 "by much, not that none changes it at all.")
+        if len(struct):
+            lead += (" For the embedding itself (B1), " + _wl(sorted({S.FLAG_LABELS[f].lower() for f in struct['flag']})) +
+                     " structure nuclei of the same donors inside GSE263468 in ALL: a property of the library "
+                     "design, not a change in a finding.")
+        if waiting:
+            lead += " Still to come: " + _wl([f"{k}'s unfinished pool or cell types" for k in waiting]) + "."
+    else:
+        lead = ("- **Some flags change a finding without qualification:** " + "; ".join(
+            f"{S.FLAG_LABELS[r.flag]} in {r.pool} ({r.finding}: {r.detail})" for r in robust.itertuples()) + ".")
+    _frag("synthesis_lead", lead)
+    V["n_robust_matters"] = str(len(robust))
+    V["n_qualified_matters"] = str(len(qualified))
     # generated summary bullets for the analyses whose prose is written by section agents (B4, B2)
     from rcommon import frag, words_list
     names = {"B4": "Cell populations (embedding and clustering)", "B2": "Differential expression"}

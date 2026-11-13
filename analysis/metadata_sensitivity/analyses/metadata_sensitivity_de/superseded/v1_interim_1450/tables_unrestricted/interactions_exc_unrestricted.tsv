@@ -1,0 +1,108 @@
+class	flag	contrast	estimable	n_units	n_donors	repeated_donors	n_AD_A	n_C_A	n_AD_B	n_C_B	assessable	r_AB	sign_AB	dup_cor	n_sig_int	n_sig_int_fdr10	pi1_int_all	pi1_int_ref	perm_n_sig_q95	p_perm_n_sig	perm_pi1_ref_q95	p_perm_pi1_ref	perm_r_AB_q05	p_perm_r_AB	n_perm	status
+astrocyte	apoe4	e4_carrier vs no_e4 x AD	False	24	24.0	False	9.0	0.0	7.0	8.0	False															not separable (flag does not vary within any study holding both conditions)
+astrocyte	age	ge_median vs lt_median x AD	True	30	30.0	False	6.0	5.0	14.0	5.0	True	0.565466203515779	0.856382978723404		3.0	3.0	0.0	0.0141843971631206	2.0	0.0396039603960396	0.263829787234043	0.554455445544555	0.453939516072712	0.297029702970297	100.0	tested
+astrocyte	pmi	ge_median vs lt_median x AD	True	16	16.0	False	7.0	1.0	5.0	3.0	False				0.0	0.0	0.0	0.0	0.0	1.0	0.0567137809187279	1.0			100.0	tested
+astrocyte	chemistry	10x_v3 vs other x AD	False	54	54.0	False	24.0	14.0	11.0	5.0	True	0.857435908317846	0.985585585585586													not separable (flag does not vary within any study holding both conditions)
+astrocyte	region	frontal vs other x AD	False	54	54.0	False	24.0	10.0	11.0	9.0	True	0.792612329823962	0.976950354609929													not separable (flag does not vary within any study holding both conditions)
+astrocyte	sort	sorted vs unsorted x AD	False	54	54.0	False	8.0	6.0	27.0	13.0	True	0.673041330038021	0.886524822695036													not separable (flag does not vary within any study holding both conditions)
+astrocyte	study	GSE138852 vs rest	True	54											0.0	0.0	0.018679119412942	0.273486430062631								
+astrocyte	study	GSE243292 vs rest	True	54											0.0	0.0	0.067964765878535	0.0990990990990991								
+astrocyte	study	GSE284141 vs rest	True	54											0.0	0.0	0.0	0.0								
+astrocyte	study	GSE303823 vs rest	True	54											0.0	0.0	0.0	0.0								
+astrocyte	study	GSE327289 vs rest	True	54											0.0	4.0	0.161996022419092	0.166666666666667								
+endothelial cell	apoe4	e4_carrier vs no_e4 x AD	False	33	33.0	False	13.0	0.0	11.0	9.0	False															not separable (flag does not vary within any study holding both conditions)
+endothelial cell	age	ge_median vs lt_median x AD	True	39	39.0	False	14.0	6.0	14.0	5.0	True	0.824353256544339	0.987179487179487		4.0	6.0	0.030254522170642	0.0	6.14999999999999	0.099009900990099	0.601602564102564	1.0	0.582910501751839	0.683168316831683	100.0	tested
+endothelial cell	pmi	ge_median vs lt_median x AD	True	16	16.0	False	7.0	1.0	5.0	3.0	False				0.0	0.0	0.0	0.157051282051282	0.0	1.0	0.109294871794872	0.0198019801980198			100.0	tested
+endothelial cell	chemistry	10x_v3 vs other x AD	False	55	55.0	False	31.0	14.0	8.0	2.0	False															not separable (flag does not vary within any study holding both conditions)
+endothelial cell	region	frontal vs other x AD	False	55	55.0	False	23.0	9.0	16.0	7.0	True	0.803376747837464	0.96474358974359													not separable (flag does not vary within any study holding both conditions)
+endothelial cell	sort	sorted vs unsorted x AD	False	55	55.0	False	16.0	7.0	23.0	9.0	True	0.803376747837464	0.96474358974359													not separable (flag does not vary within any study holding both conditions)
+endothelial cell	study	GSE243292 vs rest	True	55											0.0	0.0	0.0	0.0								
+endothelial cell	study	GSE284141 vs rest	True	55											0.0	0.0	0.0948138720967229	0.182692307692308								
+endothelial cell	study	GSE303823 vs rest	True	55											0.0	0.0	0.00401735497348543	0.0								
+endothelial cell	study	GSE327289 vs rest	True	55											0.0	0.0	0.0683528093484873	0.0961538461538461								
+fibroblast	apoe4	e4_carrier vs no_e4 x AD	False	25	25.0	False	10.0	0.0	8.0	7.0	False															not separable (flag does not vary within any study holding both conditions)
+fibroblast	age	ge_median vs lt_median x AD	False	30	30.0	False	12.0	6.0	10.0	2.0	False															not separable (flag does not vary within any study holding both conditions)
+fibroblast	pmi	ge_median vs lt_median x AD	False	10	10.0	False	4.0	0.0	4.0	2.0	False															not separable (flag does not vary within any study holding both conditions)
+fibroblast	chemistry	10x_v3 vs other x AD	False	38	38.0	False	22.0	8.0	5.0	3.0	True	0.575386460505493	0.848484848484848													not separable (flag does not vary within any study holding both conditions)
+fibroblast	region	frontal vs other x AD	False	38	38.0	False	12.0	3.0	15.0	8.0	True	0.665144286334854	0.84													not separable (flag does not vary within any study holding both conditions)
+fibroblast	sort	sorted vs unsorted x AD	False	38	38.0	False	14.0	6.0	13.0	5.0	True	0.720107599816536	0.91													not separable (flag does not vary within any study holding both conditions)
+fibroblast	study	GSE138852 vs rest	True	38											0.0	0.0	0.0	0.0								
+fibroblast	study	GSE243292 vs rest	True	38											0.0	0.0	0.0	0.0								
+fibroblast	study	GSE284141 vs rest	True	38											0.0	5.0	0.120630231413097	0.0								
+fibroblast	study	GSE327289 vs rest	True	38											0.0	0.0	0.0550481362626512	0.0								
+GABAergic interneuron	apoe4	e4_carrier vs no_e4 x AD	False	10	10.0	False	6.0	0.0	2.0	2.0	False															not separable (flag does not vary within any study holding both conditions)
+GABAergic interneuron	age	ge_median vs lt_median x AD	False	16	16.0	False	0.0	0.0	12.0	4.0	False															not separable (flag does not vary within any study holding both conditions)
+GABAergic interneuron	pmi	ge_median vs lt_median x AD	True	16	16.0	False	7.0	1.0	5.0	3.0	False				0.0	0.0	0.0	0.0	0.0	1.0	0.466666666666667	1.0			100.0	tested
+GABAergic interneuron	chemistry	10x_v3 vs other x AD	False	39	39.0	False	16.0	8.0	10.0	5.0	True	0.935633070021591	1.0													not separable (flag does not vary within any study holding both conditions)
+GABAergic interneuron	region	frontal vs other x AD	False	39	39.0	False	24.0	10.0	2.0	3.0	False															not separable (flag does not vary within any study holding both conditions)
+GABAergic interneuron	sort	sorted vs unsorted x AD	False	39	39.0	False	0.0	0.0	26.0	13.0	False															not separable (flag does not vary within any study holding both conditions)
+GABAergic interneuron	study	GSE138852 vs rest	True	39											0.0	0.0	0.0	0.0								
+GABAergic interneuron	study	GSE243292 vs rest	True	39											0.0	0.0	0.0291292463881296	0.0344827586206896								
+GABAergic interneuron	study	GSE284141 vs rest	True	39											0.0	0.0	0.0	0.241379310344828								
+GABAergic interneuron	study	GSE303823 vs rest	True	39											0.0	0.0	0.0	0.172413793103448								
+glutamatergic neuron	apoe4	e4_carrier vs no_e4 x AD	False	10	10.0	False	6.0	0.0	2.0	2.0	False															not separable (flag does not vary within any study holding both conditions)
+glutamatergic neuron	age	ge_median vs lt_median x AD	False	16	16.0	False	0.0	0.0	12.0	4.0	False															not separable (flag does not vary within any study holding both conditions)
+glutamatergic neuron	pmi	ge_median vs lt_median x AD	True	16	16.0	False	7.0	1.0	5.0	3.0	False				0.0	1.0	0.0	0.0	1.0	1.0	0.285528942115768	1.0			100.0	tested
+glutamatergic neuron	chemistry	10x_v3 vs other x AD	False	34	34.0	False	16.0	8.0	8.0	2.0	False															not separable (flag does not vary within any study holding both conditions)
+glutamatergic neuron	region	frontal vs other x AD	False	34	34.0	False	24.0	10.0	0.0	0.0	False															not separable (flag does not vary within any study holding both conditions)
+glutamatergic neuron	sort	sorted vs unsorted x AD	False	34	34.0	False	0.0	0.0	24.0	10.0	False															not separable (flag does not vary within any study holding both conditions)
+glutamatergic neuron	study	GSE243292 vs rest	True	34											1.0	2.0	0.0	0.0								
+glutamatergic neuron	study	GSE284141 vs rest	True	34											0.0	0.0	0.0	0.0								
+glutamatergic neuron	study	GSE303823 vs rest	True	34											1.0	1.0	0.0	0.0								
+microglial cell	apoe4	e4_carrier vs no_e4 x AD	False	33	33.0	False	13.0	0.0	11.0	9.0	False															not separable (flag does not vary within any study holding both conditions)
+microglial cell	age	ge_median vs lt_median x AD	True	39	39.0	False	14.0	6.0	14.0	5.0	True	0.749712697017094	0.962216624685139		1.0	1.0	0.0	0.0	3.0	0.207920792079208	0.31007556675063	1.0	0.684750727475132	0.544554455445545	100.0	tested
+microglial cell	pmi	ge_median vs lt_median x AD	True	16	16.0	False	7.0	1.0	5.0	3.0	False				0.0	0.0	0.0	0.0	1.05	1.0	0.0634760705289672	1.0			100.0	tested
+microglial cell	chemistry	10x_v3 vs other x AD	False	63	63.0	False	32.0	15.0	11.0	5.0	True	0.750094860750724	0.912371134020619													not separable (flag does not vary within any study holding both conditions)
+microglial cell	region	frontal vs other x AD	False	63	63.0	False	24.0	10.0	19.0	10.0	True	0.698133821941064	0.954659949622166													not separable (flag does not vary within any study holding both conditions)
+microglial cell	sort	sorted vs unsorted x AD	False	63	63.0	False	16.0	7.0	27.0	13.0	True	0.698240665141401	0.972292191435768													not separable (flag does not vary within any study holding both conditions)
+microglial cell	study	GSE138852 vs rest	True	63											0.0	0.0	0.0	0.0								
+microglial cell	study	GSE243292 vs rest	True	63											0.0	0.0	0.0	0.0								
+microglial cell	study	GSE284141 vs rest	True	63											0.0	0.0	0.0894039735099338	0.128463476070529								
+microglial cell	study	GSE303823 vs rest	True	63											0.0	0.0	0.108590492076731	0.169230769230769								
+microglial cell	study	GSE327289 vs rest	True	63											107.0	245.0	0.319389110225764	0.380352644836272								
+oligodendrocyte	apoe4	e4_carrier vs no_e4 x AD	False	10	10.0	False	6.0	0.0	2.0	2.0	False															not separable (flag does not vary within any study holding both conditions)
+oligodendrocyte	age	ge_median vs lt_median x AD	False	16	16.0	False	0.0	0.0	12.0	4.0	False															not separable (flag does not vary within any study holding both conditions)
+oligodendrocyte	pmi	ge_median vs lt_median x AD	True	16	16.0	False	7.0	1.0	5.0	3.0	False				0.0	1.0	0.0	0.0	0.0	1.0	0.372727272727273	1.0			100.0	tested
+oligodendrocyte	chemistry	10x_v3 vs other x AD	False	40	40.0	False	16.0	8.0	11.0	5.0	True	0.873337282348485	1.0													not separable (flag does not vary within any study holding both conditions)
+oligodendrocyte	region	frontal vs other x AD	False	40	40.0	False	24.0	10.0	3.0	3.0	True	0.860336931681087	0.95													not separable (flag does not vary within any study holding both conditions)
+oligodendrocyte	sort	sorted vs unsorted x AD	False	40	40.0	False	0.0	0.0	27.0	13.0	False															not separable (flag does not vary within any study holding both conditions)
+oligodendrocyte	study	GSE138852 vs rest	True	40											0.0	0.0	0.0	0.0								
+oligodendrocyte	study	GSE243292 vs rest	True	40											0.0	0.0	0.0	0.0252100840336135								
+oligodendrocyte	study	GSE284141 vs rest	True	40											0.0	0.0	0.0	0.0								
+oligodendrocyte	study	GSE303823 vs rest	True	40											0.0	0.0	0.0	0.0833333333333334								
+oligodendrocyte precursor cell	apoe4	e4_carrier vs no_e4 x AD	False	10	10.0	False	6.0	0.0	2.0	2.0	False															not separable (flag does not vary within any study holding both conditions)
+oligodendrocyte precursor cell	age	ge_median vs lt_median x AD	False	16	16.0	False	0.0	0.0	12.0	4.0	False															not separable (flag does not vary within any study holding both conditions)
+oligodendrocyte precursor cell	pmi	ge_median vs lt_median x AD	True	16	16.0	False	7.0	1.0	5.0	3.0	False				0.0	0.0	0.0	0.0	0.0	1.0	0.395652173913043	1.0			100.0	tested
+oligodendrocyte precursor cell	chemistry	10x_v3 vs other x AD	False	40	40.0	False	16.0	8.0	11.0	5.0	True	0.770813879757077	0.909090909090909													not separable (flag does not vary within any study holding both conditions)
+oligodendrocyte precursor cell	region	frontal vs other x AD	False	40	40.0	False	24.0	10.0	3.0	3.0	True	0.814495439872869	0.952380952380952													not separable (flag does not vary within any study holding both conditions)
+oligodendrocyte precursor cell	sort	sorted vs unsorted x AD	False	40	40.0	False	0.0	0.0	27.0	13.0	False															not separable (flag does not vary within any study holding both conditions)
+oligodendrocyte precursor cell	study	GSE138852 vs rest	True	40											5.0	15.0	0.17363571934798	0.0476190476190477								
+oligodendrocyte precursor cell	study	GSE243292 vs rest	True	40											0.0	0.0	0.0214964861513022	0.0								
+oligodendrocyte precursor cell	study	GSE284141 vs rest	True	40											0.0	0.0	0.0	0.0								
+oligodendrocyte precursor cell	study	GSE303823 vs rest	True	40											0.0	0.0	0.0	0.0								
+pericyte	apoe4	e4_carrier vs no_e4 x AD	False	32	32.0	False	13.0	0.0	11.0	8.0	False															not separable (flag does not vary within any study holding both conditions)
+pericyte	age	ge_median vs lt_median x AD	True	39	39.0	False	14.0	6.0	14.0	5.0	True	0.83418677761939	0.981132075471698		1.0	1.0	0.0	0.283018867924528	6.05	0.217821782178218	0.624528301886792	0.346534653465347	0.676872470895964	0.534653465346535	100.0	tested
+pericyte	pmi	ge_median vs lt_median x AD	True	16	16.0	False	7.0	1.0	5.0	3.0	False				0.0	0.0	0.126851602477781	0.0943396226415094	0.0	1.0	0.284905660377358	0.366336633663366			100.0	tested
+pericyte	chemistry	10x_v3 vs other x AD	False	54	54.0	False	31.0	14.0	8.0	1.0	False															not separable (flag does not vary within any study holding both conditions)
+pericyte	region	frontal vs other x AD	False	54	54.0	False	23.0	8.0	16.0	7.0	True	0.842782115176723	0.981132075471698													not separable (flag does not vary within any study holding both conditions)
+pericyte	sort	sorted vs unsorted x AD	False	54	54.0	False	16.0	7.0	23.0	8.0	True	0.842782115176723	0.981132075471698													not separable (flag does not vary within any study holding both conditions)
+pericyte	study	GSE243292 vs rest	True	54											0.0	0.0	0.0	0.0								
+pericyte	study	GSE284141 vs rest	True	54											0.0	0.0	0.0315109076218691	0.132075471698113								
+pericyte	study	GSE303823 vs rest	True	54											0.0	0.0	0.0	0.0								
+pericyte	study	GSE327289 vs rest	True	54											0.0	0.0	0.0960238030835813	0.245283018867924								
+T cell	apoe4	e4_carrier vs no_e4 x AD	False	22	22.0	False	6.0	0.0	9.0	7.0	False															not separable (flag does not vary within any study holding both conditions)
+T cell	age	ge_median vs lt_median x AD	True	22	22.0	False	13.0	6.0	2.0	1.0	False				0.0	0.0	0.0	0.0	1.0	1.0	0.322	1.0			100.0	tested
+T cell	pmi	ge_median vs lt_median x AD	False	0	0.0	False	0.0	0.0	0.0	0.0	False															not separable (flag does not vary within any study holding both conditions)
+T cell	chemistry	10x_v3 vs other x AD	False	22	22.0	False	15.0	7.0	0.0	0.0	False															not separable (flag does not vary within any study holding both conditions)
+T cell	region	frontal vs other x AD	False	22	22.0	False	0.0	0.0	15.0	7.0	False															not separable (flag does not vary within any study holding both conditions)
+T cell	sort	sorted vs unsorted x AD	False	22	22.0	False	15.0	7.0	0.0	0.0	False															not separable (flag does not vary within any study holding both conditions)
+astrocyte	sex	female vs male x AD	True	54	54.0	False	16.0	8.0	19.0	11.0	True	0.869030243605649	0.99469964664311		0.0	0.0	0.0195200573065902	0.0353356890459364	1.0	1.0	0.229151943462897	0.396039603960396	0.832764424064361	0.336633663366337	100.0	tested
+endothelial cell	sex	female vs male x AD	True	55	55.0	False	19.0	7.0	20.0	9.0	True	0.853962964005178	0.998397435897436		0.0	0.0	0.0141471944047051	0.0	5.19999999999999	1.0	0.542307692307692	1.0	0.809911378245326	0.247524752475248	100.0	tested
+fibroblast	sex	female vs male x AD	True	38	38.0	False	12.0	4.0	15.0	7.0	True	0.834717783675255	1.0		0.0	0.0	0.0	0.0	1.0	1.0	0.282	1.0	0.788588364138265	0.336633663366337	100.0	tested
+GABAergic interneuron	sex	female vs male x AD	True	39	39.0	False	11.0	4.0	15.0	9.0	True	0.803174386145689	0.966666666666667		0.0	0.0	0.0	0.2	1.14999999999999	1.0	0.403333333333333	0.356435643564356	0.823156693171942	0.0396039603960396	100.0	tested
+glutamatergic neuron	sex	female vs male x AD	True	34	34.0	False	10.0	3.0	14.0	7.0	True	0.793117531187899	0.98810703666997		0.0	0.0	0.0	0.0307234886025768	3.05	1.0	0.369772051536174	0.574257425742574	0.79122908668796	0.0693069306930693	100.0	tested
+microglial cell	sex	female vs male x AD	True	63	63.0	False	21.0	8.0	22.0	12.0	True	0.788825860896897	0.987437185929648		0.0	0.0	0.050511720039617	0.110552763819096	1.05	1.0	0.226381909547739	0.257425742574257	0.774761605513283	0.099009900990099	100.0	tested
+oligodendrocyte	sex	female vs male x AD	True	40	40.0	False	11.0	4.0	16.0	9.0	True	0.848429207959919	0.983471074380165		0.0	0.0	0.0	0.0	0.0	1.0	0.291735537190083	1.0	0.822015198608813	0.168316831683168	100.0	tested
+oligodendrocyte precursor cell	sex	female vs male x AD	True	40	40.0	False	11.0	4.0	16.0	9.0	True	0.743243065084869	0.956521739130435		0.0	0.0	0.00924623115577894	0.304347826086957	1.09999999999999	1.0	0.391304347826087	0.138613861386139	0.839192521257529	0.0198019801980198	100.0	tested
+pericyte	sex	female vs male x AD	True	54	54.0	False	19.0	6.0	20.0	9.0	True	0.934427903078056	1.0		0.0	1.0	0.0357815442561206	0.0188679245283019	22.75	1.0	0.69811320754717	0.673267326732673	0.79869890464325	0.98019801980198	100.0	tested
+T cell	sex	female vs male x AD	True	22	22.0	False	9.0	4.0	6.0	3.0	True	0.846866997417245	1.0		2.0	2.0	0.0	0.0	2.09999999999999	0.118811881188119	0.421	1.0	0.77362457539783	0.396039603960396	100.0	tested

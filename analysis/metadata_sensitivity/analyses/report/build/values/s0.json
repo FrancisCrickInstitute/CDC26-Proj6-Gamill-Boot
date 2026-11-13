@@ -33,6 +33,8 @@
  "b1_pmi_flag_sig": "ALL custom (p 0.009, q 0.017)",
  "b1_pmi_flag_sig_pools": "ALL",
  "b1_pmi_numeric": "within its null in every object",
+ "n_robust_matters": "0",
+ "n_qualified_matters": "0",
  "included_B1": "yes",
  "interim_B1": "no",
  "included_B4": "yes",
@@ -43,6 +45,6 @@
  "interim_B2": "yes",
  "included_B5": "yes",
  "interim_B5": "no",
- "n_matters_cells": "4",
- "matters_cells": "Study left out in excGSE263468 for differential expression (for Microglia (+PVM) without GSE327289; provisional); Chemistry in ALL for embedding structure (beyond the null (design held fixed, B1; q < 0.05) in custom (p 0.001, q 0.005); fable5.1 (p 0.001, q 0.005); neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.002, q 0.005; both statistics); fable5.1 (p 0.002, q 0.009; both statistics)); Region in ALL for embedding structure (beyond the null (design held fixed, B1; q < 0.05) in custom (p 0.001, q 0.005); fable5.1 (p 0.001, q 0.005); neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.002, q 0.005; both statistics); fable5.1 (p 0.002, q 0.009; both statistics)); Study left out in ALL for differential expression (for GABAergic without GSE263468 and Microglia (+PVM) without GSE327289; provisional; 3 classes awaiting)"
+ "n_matters_cells": "2",
+ "matters_cells": "Chemistry in ALL for embedding structure (beyond the null (design held fixed, B1; q < 0.05) in custom (p 0.001, q 0.005); fable5.1 (p 0.001, q 0.005); neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.002, q 0.005; both statistics); fable5.1 (p 0.002, q 0.009; both statistics)); Region in ALL for embedding structure (beyond the null (design held fixed, B1; q < 0.05) in custom (p 0.001, q 0.005); fable5.1 (p 0.001, q 0.005); neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.002, q 0.005; both statistics); fable5.1 (p 0.002, q 0.009; both statistics))"
 }

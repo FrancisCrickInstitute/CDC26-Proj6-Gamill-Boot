@@ -1,21 +1,48 @@
-# B2 tables: state at 14:45 UTC, 2026-11-13
+# B2 tables, version 2 (15:45 UTC, 2026-11-13): final
 
-Written by `scripts/05_summarise.py` (verdicts and merged summaries) and `scripts/07_compare_batch.py` from the NEMO runs in `results/sort_audit/analyses/metadata_sensitivity_de/results/`.
+These tables were written by `scripts/05_summarise.py` (version 2, after the independent review), `scripts/07_compare_batch.py` and `scripts/08_paired_composition_check.py`. Their source is the NEMO runs in `results/sort_audit/analyses/metadata_sensitivity_de/results/`. All are **final**; nothing is pending. Version 1 (the 14:50 interim tables, including the `*_unrestricted` ones) is in `../superseded/v1_interim_1450/`.
 
-**Primary** = GSE327289 restricted to its shared sequencing batch (five tauopathy-batch control libraries left out; no donor lost), with B1's 13:18 flag tables. **Unrestricted** (`*_unrestricted.*`) = the first runs, in which the five GSE327289 controls with two libraries had both summed. They are kept only to show what the restriction changed.
+Every table is the primary analysis:
 
-| File | Pool | State | Runs merged |
-|---|---|---|---|
-| `verdicts_exc.tsv`, `interactions_exc.tsv`, `full_de_exc.tsv`, `subsets_exc.tsv`, `crosstabs_exc.tsv`, `headline_exc.md` | excGSE263468 | **final** (10 classes; ependymal not testable) | `exc3` (job 63973892) + study null `exc3_studynull` (63974217) |
-| `verdicts_all.tsv`, `interactions_all.tsv`, `full_de_all.tsv`, `subsets_all.tsv`, `crosstabs_all.tsv`, `headline_all.md` | ALL | **partial**: 8 classes final (GABAergic interneuron, astrocyte, microglial cell, endothelial cell, pericyte, fibroblast, T cell, smooth muscle cell); **glutamatergic neuron, oligodendrocyte and OPC pending** | `all3_B` (63973927, done) + `all3_A` (63973893, running; expected about 15:10 UTC) + study null `all3_studynull` (63974218) |
-| `*_exc_unrestricted.*` | excGSE263468 | final (superseded by primary) | `exc2` + `exc_sex` + `exc_studynull` |
-| `*_all_unrestricted.*` | ALL | partial, superseded; not to be used for results | `all2_A` (cancelled; 3 classes) + `all2_B` + `all_sex` + `all_lib_A/B` |
-| `batch_restriction_effect.tsv` | both | exc final; ALL lacks the three pending classes | full fits, primary against unrestricted |
-| `flag_by_study_by_condition_donors.tsv` | both | final | donors per flag level × study × condition (AD, Control) |
+- GSE327289 is restricted to its shared sequencing batch: its 5 tauopathy-batch control libraries are left out, and no donor is lost.
+- B1's 13:18 flag tables are used.
+- ALL's library flags are tested by a paired within-donor test.
+- The microglia class **excludes GSE327289**. Its microglia-class nuclei are perivascular macrophages and appear as their own class, `perivascular macrophage (GSE327289)`, in the excGSE263468 pool only.
 
-Column notes for `verdicts_<pool>.tsv`, compared with the version of `05_summarise.py` at 14:05 UTC:
+| File | Pool | Runs merged |
+|---|---|---|
+| `verdicts_exc.tsv`, `interactions_exc.tsv`, `full_de_exc.tsv`, `subsets_exc.tsv`, `crosstabs_exc.tsv`, `headline_exc.md` | excGSE263468: 10 classes, plus PVM (GSE327289) | `exc3`; microglia from `exc3_mic_no327289`; PVM from `exc3_pvm_gse327289`; pseudo-study nulls `exc3_studynull`, `exc3_mic_no327289_studynull`; permutation files from each run's `null/` |
+| `verdicts_all.tsv` … `headline_all.md` | ALL: 11 classes | `all3_A`, `all3_B`; microglia from `all3_mic_no327289`; pseudo-study nulls `all3_studynull`, `all3_mic_no327289_studynull` |
+| `batch_restriction_effect.tsv` | both | Full fits, batch-restricted against unrestricted. The ALL rows lack glutamatergic neurons, oligodendrocytes and OPCs, whose unrestricted run was cancelled |
+| `paired_composition_check_all.tsv` | ALL | Drop-seq share and depth of the paired GSE263468 units, by class, flag and condition. It is the basis for "not separable" on ALL chemistry and region |
+| `flag_by_study_by_condition_donors.tsv` | both | Donors per flag level × study × condition |
 
-- **New:** `paired_donors` (ALL library flags: AD/Control donors with both levels, used by the paired interaction test) and `int_null` ("pseudo-study" on study rows when the pseudo-study null exists).
-- **Changed meaning on study rows:** `int_perm_q95` and `int_p_nsig` now hold the pseudo-study null (95th percentile and empirical P). They are empty where none could be drawn: the study is larger than the donors left outside it (GSE263468, GSE327289 in some classes).
-- `null_used` says which null criterion (a) used: size-matched, or study-matched (within-donor swap) for ALL's library flags.
-- `p_A`/`p_B` are the criterion-(a) P values; `p_size_*` and `p_study_*` give both nulls.
+## Columns of `verdicts_<pool>.tsv`, version 2
+
+Version 2 changes the columns relative to the 14:05 and 14:50 versions.
+
+**Renamed or replaced**
+
+- `r_A`/`r_B` are now `r_full_A`/`r_full_B` (subset against full; description only).
+- `p_A`/`p_B` are replaced by `p_size_*` and `p_study_*` (description only).
+- `null_used` is gone.
+- `int_perm_q95` is now `int_null_q95`, and `int_p_nsig` is now `int_p` (relabelling null for two-level flags, pseudo-study null for study rows).
+- `r_AB_perm_q05` is now `r_AB_null_q05`.
+
+**New**
+
+- `p_r_AB`: criterion (a) of version 2.
+- `int_null_mean`, `int_null_p_ge1`.
+- `sam_fdr`: mean null count ÷ observed.
+- `null_false_matters`: the chance of a false "matters" for that row, estimated from its own permutations.
+- `int_method`, `paired_donors`.
+- `reason`: why a row is not assessable or not separable.
+- Study rows: `study_share_of_counts`, `other_studies_nsig`, `int_null` (says that the null was added after the first results).
+
+**Unchanged**
+
+`pool`, `class`, `flag`, `contrast`, `AD_A`, `C_A`, `AD_B`, `C_B`, `r_AB`, `int_nsig`, `int_pi1_ref`, `int_p_pi1`, `crit_a`, `crit_b`, `verdict`, `note`.
+
+`full_de_<pool>.tsv` gains `largest_study` and `largest_study_share`: the largest study's share of the class's counts over AD and control units.
+
+The verdict rule is in `../methods.md`, section 6b.

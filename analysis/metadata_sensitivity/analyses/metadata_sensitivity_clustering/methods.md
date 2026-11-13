@@ -122,10 +122,73 @@ UMAPs are drawn for the reference and each half, coloured by the reference clust
   R = 100 this means at most one matched random subset is as low as the half. Otherwise **structure holds**. The same is
   computed for arm U and reported; disagreements between arms are stated.
 * Multiplicity across halves is not corrected; the report states how many "changes" would be expected by chance.
+* **Added after the review (post hoc for excGSE263468; see section 4):** each p is given with the Clopper–Pearson
+  95 % interval of its tail probability, and a half whose interval straddles 0.025 on AMI or kNN preservation is also
+  labelled *unresolved*. The rule's real size moves with R (b = 0 is required for R ≤ 78, b ≤ 1 from R = 79), so a
+  verdict at the margin can flip as draws arrive; verdicts are read at the final R only. "Holds" means **no detectable
+  change in the overall partition or in neighbourhoods**: AMI's null spread is mostly seed noise and no single
+  population's loss moves AMI by 2 null SDs (review, finding 2), so AMI cannot see one population; kNN preservation is
+  the more informative of the two. Arm H stays the primary arm; arm U is reported beside it, never instead of it.
 * **A reference cluster depends on a flag** in a half if it is assessable there, its best Jaccard is ≤ 0.5, that value
   is below the 5th percentile of its best Jaccards across the matched random subsets (at least 10 assessable runs),
   and the null median is > 0.5. If the null median is ≤ 0.5 the cluster is **lost with size**, not with the flag.
   A cluster with fewer than 30 cells in a half is **absent** there: a matter of composition, not of structure.
+* **Added after the review:** this screen is read against its own false-positive count, estimated by applying the
+  rule to each matched draw against the others (the review's check `c3`: about 3.9 expected flags per arm in
+  EXC_custom), not against 5 % of the pairs. A flagged pair where the half holds far fewer of the cluster's nuclei than
+  its draws (outside their 10th–90th percentile) is marked as a count artefact. The conclusion is worded "no
+  population was detectably lost", never "no population depends on the flag".
+
+### 1.8 ALL pool: how the library-level flag halves are judged
+
+Written at about 15:05 UTC on 2026-11-13 (NEMO clock), after the independent review (`analyses/review/B4_clustering_review.md`, suspected
+findings S1 and S2) and **before any ALL subset result was read**. The ALL runs had been going since 14:00; only the
+number of finished runs had been looked at.
+
+**The problem.** In ALL, `chemistry`, `region` and `sort` split GSE263468's libraries, and those libraries hold
+different cells by design. NeuN+ libraries hold only neurons; BA17 and BA7 libraries hold different neuron subtypes
+from BA9; Drop-seq, 10x v2 and 10x v3 differ in depth. The design of section 1.5 draws libraries within study ×
+condition, so its random subsets mix library types. A half therefore differs from its draws in cell content by
+construction, and a "changes" verdict would show only that.
+
+**Labels.** `sort = sorted` is not one kind of sort: it is GSE263468's NeuN+ libraries plus every GSE327289 library
+(NeuN−/OLIG2− sorted, the opposite selection). It is labelled "sorted: GSE263468 NeuN+ libraries + all of GSE327289
+(NeuN−/OLIG2−)"; its complement "unsorted: GSE263468 All-nuclei libraries + the five other studies".
+
+**Judgement, fixed now.**
+
+1. The study × condition library draws already running are cut at R = 20 per library-flag half. Their verdicts are
+   declared **uninformative by construction** and are reported only as a description of what the libraries contain.
+2. A **library-type-matched null** replaces them (task kind `matchlib`, R = 50 per half): units are libraries, drawn
+   without replacement within study × condition × the raw values of the two *other* library attributes
+   (for `chemistry`: region and sort fraction; for `region`: chemistry and sort fraction; for `sort`: chemistry and
+   region). Studies other than GSE263468 have one library type each, so for them nothing changes.
+3. Each library-flag half is rerun with 5 seeds (task kind `halflib`). The verdict uses rep 0, as fixed in section 1.7;
+   reps 1–4 are reported as the half's own seed spread (review, finding 2).
+4. Every `halflib` and `matchlib` run also computes the measures **within neurons**: on a random sample of exactly
+   M = 5,000 nuclei of the run whose team label `cell_class` begins with "Neuron" (all of them if fewer, recorded),
+   AMI and ARI between the subset's clusters and the reference clusters, kNN preservation with neighbours searched
+   among those 5,000 only, and the mean best Jaccard over reference clusters with ≥ 30 of those nuclei. The fixed M
+   equalises the evaluation between halves and draws. (The team label is used only to pick neurons; it is not blind.)
+5. **Primary measures.** `sort`: the within-neuron measures, because the whole-structure measures compare different
+   cell contents by design. `chemistry` and `region`: the whole-structure measures against the library-type-matched
+   draws, with within-neuron measures beside them. Arm H is primary, arm U reported beside it, the verdict rule is
+   that of section 1.7.
+6. **Remaining limitation, stated in advance.** Even with library-type matching, the sort half feeds the clustering
+   more neurons than its draws do (NeuN+ libraries are all neurons). The within-neuron evaluation at fixed M
+   equalises what is measured, not what is clustered.
+7. If the `matchlib` runs cannot finish before 18:00 UTC, the ALL library-flag verdicts are declared uninformative by
+   construction and nothing else is claimed for them.
+
+**Donor-level ALL halves** (`sex`, `apoe4`, `age`, `pmi`): judged as in section 1.7 (study × condition donor draws,
+R = 50). A donor draw keeps all of a donor's libraries, so GSE263468's library types are held only on average.
+Beside each verdict the report gives the half's percentile among its draws on nuclei available, effective number of
+donors, study shares and broad-class mix (the review's check `c2`), so a half that differs from its draws on these is
+visible before its verdict is read.
+
+**Prospectively for ALL (review, finding 4):** each p is given with its Clopper–Pearson 95 % interval. A half whose
+interval straddles 0.025 on the measure that decides it is labelled **unresolved** rather than "changes" or "holds".
+The expected number of chance "changes" for the pool is stated.
 
 ## 2. Sources read
 
@@ -149,6 +212,22 @@ scikit-misc 0.5.3, scipy 1.16.3, numpy 2.3.5, scikit-learn 1.9.1, faiss-cpu 1.16
 versions except scipy, held below 1.17 because scipy 1.17 broke two scanpy 1.11.5 functions in that team's run.
 
 ## 4. Changes to section 1, with times
+
+* **About 15:05–15:40, after the independent review** (`analyses/review/B4_clustering_review.md`, "sound with
+  corrections"). Version 1 of this file and of the report is in `superseded/`.
+  * Section 1.8 added (ALL library-level flags), before any ALL subset result was read.
+  * Section 1.7: Clopper–Pearson intervals and the *unresolved* label, the meaning of "holds", and arm H as the only
+    primary arm. The interim report (version 1) had directed readers to arm U for the age and APOE halves after arm H
+    gave "changes"; that was a post hoc switch, and it rested on wrong batch facts (finding 5). It is withdrawn.
+  * Section 1.7, per-cluster screen: read against the null's own false-positive count; count artefacts marked.
+  * New, post hoc for excGSE263468: `07_null_covariates.py` (adapted from the review's `c2`/`c2b`) gives each half's
+    percentile among its draws on nuclei available, nuclei used, effective donors, study shares and class mix, and the
+    half's percentile after adjusting for them (technical covariates; and with class mix). It is used only to read
+    borderline cases and is labelled post hoc wherever it appears.
+  * Batch facts corrected: GSE327289's `ADprogression` batch holds all 16 AD donors and all 7 control donors; its
+    `Tauopathy` batch holds the 48 tauopathy donors and a second library of 5 of the 7 controls. The "12 controls" in
+    version 1 were 12 libraries from 7 donors. Harmony on `batch` removes mostly tauopathy against AD-plus-control; it
+    does not remove AD against control, nor any within-condition flag contrast.
 
 * 13:20. R (matched random subsets per half) raised from 50 (EXC_custom) and 40 (ALL_custom, EXC_fable) to 100; the
   size-only null to 20 for both pools; the cell-subsample baseline to 20 seeds (10 for EXC_fable). Reason: the code

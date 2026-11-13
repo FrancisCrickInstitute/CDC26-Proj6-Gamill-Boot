@@ -1,0 +1,483 @@
+class	flag	study	condition	level	units	donors
+astrocyte	sex	GSE138852	AD	male	2.0	2.0
+astrocyte	sex	GSE138852	AD	female	1.0	1.0
+astrocyte	sex	GSE138852	Control	female	1.0	1.0
+astrocyte	sex	GSE138852	Control	male	2.0	2.0
+astrocyte	sex	GSE243292	Control	male	2.0	2.0
+astrocyte	sex	GSE243292	AD	male	8.0	8.0
+astrocyte	sex	GSE284141	AD	male	5.0	5.0
+astrocyte	sex	GSE284141	AD	female	7.0	7.0
+astrocyte	sex	GSE284141	Control	male	3.0	3.0
+astrocyte	sex	GSE284141	Control	female	1.0	1.0
+astrocyte	sex	GSE303823	AD	female	3.0	3.0
+astrocyte	sex	GSE303823	AD	male	1.0	1.0
+astrocyte	sex	GSE303823	Control	female	2.0	2.0
+astrocyte	sex	GSE303823	Control	male	2.0	2.0
+astrocyte	sex	GSE327289	AD	female	5.0	5.0
+astrocyte	sex	GSE327289	Control	male	2.0	2.0
+astrocyte	sex	GSE327289	Control	female	4.0	4.0
+astrocyte	sex	GSE327289	AD	male	3.0	3.0
+astrocyte	apoe4	GSE243292	Control	no_e4	2.0	2.0
+astrocyte	apoe4	GSE243292	AD	e4_carrier	6.0	6.0
+astrocyte	apoe4	GSE243292	AD	no_e4	2.0	2.0
+astrocyte	apoe4	GSE327289	AD	no_e4	5.0	5.0
+astrocyte	apoe4	GSE327289	Control	no_e4	6.0	6.0
+astrocyte	apoe4	GSE327289	AD	e4_carrier	3.0	3.0
+astrocyte	age	GSE284141	AD	lt_median	12.0	12.0
+astrocyte	age	GSE284141	Control	lt_median	4.0	4.0
+astrocyte	age	GSE327289	AD	lt_median	2.0	2.0
+astrocyte	age	GSE327289	Control	ge_median	5.0	5.0
+astrocyte	age	GSE327289	Control	lt_median	1.0	1.0
+astrocyte	age	GSE327289	AD	ge_median	6.0	6.0
+astrocyte	pmi	GSE284141	AD	ge_median	7.0	7.0
+astrocyte	pmi	GSE284141	AD	lt_median	5.0	5.0
+astrocyte	pmi	GSE284141	Control	lt_median	3.0	3.0
+astrocyte	pmi	GSE284141	Control	ge_median	1.0	1.0
+astrocyte	chemistry	GSE138852	AD	other	3.0	3.0
+astrocyte	chemistry	GSE138852	Control	other	3.0	3.0
+astrocyte	chemistry	GSE243292	Control	other	2.0	2.0
+astrocyte	chemistry	GSE243292	AD	other	8.0	8.0
+astrocyte	chemistry	GSE284141	AD	10x_v3	12.0	12.0
+astrocyte	chemistry	GSE284141	Control	10x_v3	4.0	4.0
+astrocyte	chemistry	GSE303823	AD	10x_v3	4.0	4.0
+astrocyte	chemistry	GSE303823	Control	10x_v3	4.0	4.0
+astrocyte	chemistry	GSE327289	AD	10x_v3	8.0	8.0
+astrocyte	chemistry	GSE327289	Control	10x_v3	6.0	6.0
+astrocyte	region	GSE138852	AD	other	3.0	3.0
+astrocyte	region	GSE138852	Control	other	3.0	3.0
+astrocyte	region	GSE243292	Control	frontal	2.0	2.0
+astrocyte	region	GSE243292	AD	frontal	8.0	8.0
+astrocyte	region	GSE284141	AD	frontal	12.0	12.0
+astrocyte	region	GSE284141	Control	frontal	4.0	4.0
+astrocyte	region	GSE303823	AD	frontal	4.0	4.0
+astrocyte	region	GSE303823	Control	frontal	4.0	4.0
+astrocyte	region	GSE327289	AD	other	8.0	8.0
+astrocyte	region	GSE327289	Control	other	6.0	6.0
+astrocyte	sort	GSE138852	AD	unsorted	3.0	3.0
+astrocyte	sort	GSE138852	Control	unsorted	3.0	3.0
+astrocyte	sort	GSE243292	Control	unsorted	2.0	2.0
+astrocyte	sort	GSE243292	AD	unsorted	8.0	8.0
+astrocyte	sort	GSE284141	AD	unsorted	12.0	12.0
+astrocyte	sort	GSE284141	Control	unsorted	4.0	4.0
+astrocyte	sort	GSE303823	AD	unsorted	4.0	4.0
+astrocyte	sort	GSE303823	Control	unsorted	4.0	4.0
+astrocyte	sort	GSE327289	AD	sorted	8.0	8.0
+astrocyte	sort	GSE327289	Control	sorted	6.0	6.0
+endothelial cell	sex	GSE243292	Control	male	2.0	2.0
+endothelial cell	sex	GSE243292	AD	male	8.0	8.0
+endothelial cell	sex	GSE284141	AD	male	5.0	5.0
+endothelial cell	sex	GSE284141	AD	female	7.0	7.0
+endothelial cell	sex	GSE284141	Control	male	3.0	3.0
+endothelial cell	sex	GSE284141	Control	female	1.0	1.0
+endothelial cell	sex	GSE303823	AD	female	2.0	2.0
+endothelial cell	sex	GSE303823	AD	male	1.0	1.0
+endothelial cell	sex	GSE303823	Control	female	2.0	2.0
+endothelial cell	sex	GSE303823	Control	male	1.0	1.0
+endothelial cell	sex	GSE327289	AD	female	10.0	10.0
+endothelial cell	sex	GSE327289	AD	male	6.0	6.0
+endothelial cell	sex	GSE327289	Control	male	3.0	3.0
+endothelial cell	sex	GSE327289	Control	female	4.0	4.0
+endothelial cell	apoe4	GSE243292	Control	no_e4	2.0	2.0
+endothelial cell	apoe4	GSE243292	AD	e4_carrier	6.0	6.0
+endothelial cell	apoe4	GSE243292	AD	no_e4	2.0	2.0
+endothelial cell	apoe4	GSE327289	AD	no_e4	9.0	9.0
+endothelial cell	apoe4	GSE327289	Control	no_e4	7.0	7.0
+endothelial cell	apoe4	GSE327289	AD	e4_carrier	7.0	7.0
+endothelial cell	age	GSE284141	AD	lt_median	12.0	12.0
+endothelial cell	age	GSE284141	Control	lt_median	4.0	4.0
+endothelial cell	age	GSE327289	AD	lt_median	2.0	2.0
+endothelial cell	age	GSE327289	AD	ge_median	14.0	14.0
+endothelial cell	age	GSE327289	Control	ge_median	6.0	6.0
+endothelial cell	age	GSE327289	Control	lt_median	1.0	1.0
+endothelial cell	pmi	GSE284141	AD	ge_median	7.0	7.0
+endothelial cell	pmi	GSE284141	AD	lt_median	5.0	5.0
+endothelial cell	pmi	GSE284141	Control	lt_median	3.0	3.0
+endothelial cell	pmi	GSE284141	Control	ge_median	1.0	1.0
+endothelial cell	chemistry	GSE243292	Control	other	2.0	2.0
+endothelial cell	chemistry	GSE243292	AD	other	8.0	8.0
+endothelial cell	chemistry	GSE284141	AD	10x_v3	12.0	12.0
+endothelial cell	chemistry	GSE284141	Control	10x_v3	4.0	4.0
+endothelial cell	chemistry	GSE303823	AD	10x_v3	3.0	3.0
+endothelial cell	chemistry	GSE303823	Control	10x_v3	3.0	3.0
+endothelial cell	chemistry	GSE327289	AD	10x_v3	16.0	16.0
+endothelial cell	chemistry	GSE327289	Control	10x_v3	7.0	7.0
+endothelial cell	region	GSE243292	Control	frontal	2.0	2.0
+endothelial cell	region	GSE243292	AD	frontal	8.0	8.0
+endothelial cell	region	GSE284141	AD	frontal	12.0	12.0
+endothelial cell	region	GSE284141	Control	frontal	4.0	4.0
+endothelial cell	region	GSE303823	AD	frontal	3.0	3.0
+endothelial cell	region	GSE303823	Control	frontal	3.0	3.0
+endothelial cell	region	GSE327289	AD	other	16.0	16.0
+endothelial cell	region	GSE327289	Control	other	7.0	7.0
+endothelial cell	sort	GSE243292	Control	unsorted	2.0	2.0
+endothelial cell	sort	GSE243292	AD	unsorted	8.0	8.0
+endothelial cell	sort	GSE284141	AD	unsorted	12.0	12.0
+endothelial cell	sort	GSE284141	Control	unsorted	4.0	4.0
+endothelial cell	sort	GSE303823	AD	unsorted	3.0	3.0
+endothelial cell	sort	GSE303823	Control	unsorted	3.0	3.0
+endothelial cell	sort	GSE327289	AD	sorted	16.0	16.0
+endothelial cell	sort	GSE327289	Control	sorted	7.0	7.0
+fibroblast	sex	GSE138852	AD	male	1.0	1.0
+fibroblast	sex	GSE138852	Control	male	2.0	2.0
+fibroblast	sex	GSE243292	Control	male	1.0	1.0
+fibroblast	sex	GSE243292	AD	male	4.0	4.0
+fibroblast	sex	GSE284141	AD	male	4.0	4.0
+fibroblast	sex	GSE284141	Control	male	1.0	1.0
+fibroblast	sex	GSE284141	AD	female	4.0	4.0
+fibroblast	sex	GSE284141	Control	female	1.0	1.0
+fibroblast	sex	GSE327289	AD	female	8.0	8.0
+fibroblast	sex	GSE327289	AD	male	6.0	6.0
+fibroblast	sex	GSE327289	Control	male	3.0	3.0
+fibroblast	sex	GSE327289	Control	female	2.0	2.0
+fibroblast	apoe4	GSE243292	Control	no_e4	1.0	1.0
+fibroblast	apoe4	GSE243292	AD	e4_carrier	3.0	3.0
+fibroblast	apoe4	GSE243292	AD	no_e4	1.0	1.0
+fibroblast	apoe4	GSE327289	AD	no_e4	7.0	7.0
+fibroblast	apoe4	GSE327289	Control	no_e4	5.0	5.0
+fibroblast	apoe4	GSE327289	AD	e4_carrier	7.0	7.0
+fibroblast	age	GSE284141	AD	lt_median	8.0	8.0
+fibroblast	age	GSE284141	Control	lt_median	2.0	2.0
+fibroblast	age	GSE327289	AD	lt_median	2.0	2.0
+fibroblast	age	GSE327289	AD	ge_median	12.0	12.0
+fibroblast	age	GSE327289	Control	ge_median	5.0	5.0
+fibroblast	pmi	GSE284141	AD	ge_median	4.0	4.0
+fibroblast	pmi	GSE284141	Control	lt_median	2.0	2.0
+fibroblast	pmi	GSE284141	AD	lt_median	4.0	4.0
+fibroblast	chemistry	GSE138852	AD	other	1.0	1.0
+fibroblast	chemistry	GSE138852	Control	other	2.0	2.0
+fibroblast	chemistry	GSE243292	Control	other	1.0	1.0
+fibroblast	chemistry	GSE243292	AD	other	4.0	4.0
+fibroblast	chemistry	GSE284141	AD	10x_v3	8.0	8.0
+fibroblast	chemistry	GSE284141	Control	10x_v3	2.0	2.0
+fibroblast	chemistry	GSE327289	AD	10x_v3	14.0	14.0
+fibroblast	chemistry	GSE327289	Control	10x_v3	5.0	5.0
+fibroblast	region	GSE138852	AD	other	1.0	1.0
+fibroblast	region	GSE138852	Control	other	2.0	2.0
+fibroblast	region	GSE243292	Control	frontal	1.0	1.0
+fibroblast	region	GSE243292	AD	frontal	4.0	4.0
+fibroblast	region	GSE284141	AD	frontal	8.0	8.0
+fibroblast	region	GSE284141	Control	frontal	2.0	2.0
+fibroblast	region	GSE327289	AD	other	14.0	14.0
+fibroblast	region	GSE327289	Control	other	5.0	5.0
+fibroblast	sort	GSE138852	AD	unsorted	1.0	1.0
+fibroblast	sort	GSE138852	Control	unsorted	2.0	2.0
+fibroblast	sort	GSE243292	Control	unsorted	1.0	1.0
+fibroblast	sort	GSE243292	AD	unsorted	4.0	4.0
+fibroblast	sort	GSE284141	AD	unsorted	8.0	8.0
+fibroblast	sort	GSE284141	Control	unsorted	2.0	2.0
+fibroblast	sort	GSE327289	AD	sorted	14.0	14.0
+fibroblast	sort	GSE327289	Control	sorted	5.0	5.0
+GABAergic interneuron	sex	GSE138852	AD	male	1.0	1.0
+GABAergic interneuron	sex	GSE138852	AD	female	1.0	1.0
+GABAergic interneuron	sex	GSE138852	Control	female	1.0	1.0
+GABAergic interneuron	sex	GSE138852	Control	male	2.0	2.0
+GABAergic interneuron	sex	GSE243292	Control	male	2.0	2.0
+GABAergic interneuron	sex	GSE243292	AD	male	8.0	8.0
+GABAergic interneuron	sex	GSE284141	AD	male	5.0	5.0
+GABAergic interneuron	sex	GSE284141	AD	female	7.0	7.0
+GABAergic interneuron	sex	GSE284141	Control	male	3.0	3.0
+GABAergic interneuron	sex	GSE284141	Control	female	1.0	1.0
+GABAergic interneuron	sex	GSE303823	AD	female	3.0	3.0
+GABAergic interneuron	sex	GSE303823	AD	male	1.0	1.0
+GABAergic interneuron	sex	GSE303823	Control	female	2.0	2.0
+GABAergic interneuron	sex	GSE303823	Control	male	2.0	2.0
+GABAergic interneuron	apoe4	GSE243292	Control	no_e4	2.0	2.0
+GABAergic interneuron	apoe4	GSE243292	AD	e4_carrier	6.0	6.0
+GABAergic interneuron	apoe4	GSE243292	AD	no_e4	2.0	2.0
+GABAergic interneuron	age	GSE284141	AD	lt_median	12.0	12.0
+GABAergic interneuron	age	GSE284141	Control	lt_median	4.0	4.0
+GABAergic interneuron	pmi	GSE284141	AD	ge_median	7.0	7.0
+GABAergic interneuron	pmi	GSE284141	AD	lt_median	5.0	5.0
+GABAergic interneuron	pmi	GSE284141	Control	lt_median	3.0	3.0
+GABAergic interneuron	pmi	GSE284141	Control	ge_median	1.0	1.0
+GABAergic interneuron	chemistry	GSE138852	AD	other	2.0	2.0
+GABAergic interneuron	chemistry	GSE138852	Control	other	3.0	3.0
+GABAergic interneuron	chemistry	GSE243292	Control	other	2.0	2.0
+GABAergic interneuron	chemistry	GSE243292	AD	other	8.0	8.0
+GABAergic interneuron	chemistry	GSE284141	AD	10x_v3	12.0	12.0
+GABAergic interneuron	chemistry	GSE284141	Control	10x_v3	4.0	4.0
+GABAergic interneuron	chemistry	GSE303823	AD	10x_v3	4.0	4.0
+GABAergic interneuron	chemistry	GSE303823	Control	10x_v3	4.0	4.0
+GABAergic interneuron	region	GSE138852	AD	other	2.0	2.0
+GABAergic interneuron	region	GSE138852	Control	other	3.0	3.0
+GABAergic interneuron	region	GSE243292	Control	frontal	2.0	2.0
+GABAergic interneuron	region	GSE243292	AD	frontal	8.0	8.0
+GABAergic interneuron	region	GSE284141	AD	frontal	12.0	12.0
+GABAergic interneuron	region	GSE284141	Control	frontal	4.0	4.0
+GABAergic interneuron	region	GSE303823	AD	frontal	4.0	4.0
+GABAergic interneuron	region	GSE303823	Control	frontal	4.0	4.0
+GABAergic interneuron	sort	GSE138852	AD	unsorted	2.0	2.0
+GABAergic interneuron	sort	GSE138852	Control	unsorted	3.0	3.0
+GABAergic interneuron	sort	GSE243292	Control	unsorted	2.0	2.0
+GABAergic interneuron	sort	GSE243292	AD	unsorted	8.0	8.0
+GABAergic interneuron	sort	GSE284141	AD	unsorted	12.0	12.0
+GABAergic interneuron	sort	GSE284141	Control	unsorted	4.0	4.0
+GABAergic interneuron	sort	GSE303823	AD	unsorted	4.0	4.0
+GABAergic interneuron	sort	GSE303823	Control	unsorted	4.0	4.0
+glutamatergic neuron	sex	GSE243292	Control	male	2.0	2.0
+glutamatergic neuron	sex	GSE243292	AD	male	8.0	8.0
+glutamatergic neuron	sex	GSE284141	AD	male	5.0	5.0
+glutamatergic neuron	sex	GSE284141	AD	female	7.0	7.0
+glutamatergic neuron	sex	GSE284141	Control	male	3.0	3.0
+glutamatergic neuron	sex	GSE284141	Control	female	1.0	1.0
+glutamatergic neuron	sex	GSE303823	AD	female	3.0	3.0
+glutamatergic neuron	sex	GSE303823	AD	male	1.0	1.0
+glutamatergic neuron	sex	GSE303823	Control	female	2.0	2.0
+glutamatergic neuron	sex	GSE303823	Control	male	2.0	2.0
+glutamatergic neuron	apoe4	GSE243292	Control	no_e4	2.0	2.0
+glutamatergic neuron	apoe4	GSE243292	AD	e4_carrier	6.0	6.0
+glutamatergic neuron	apoe4	GSE243292	AD	no_e4	2.0	2.0
+glutamatergic neuron	age	GSE284141	AD	lt_median	12.0	12.0
+glutamatergic neuron	age	GSE284141	Control	lt_median	4.0	4.0
+glutamatergic neuron	pmi	GSE284141	AD	ge_median	7.0	7.0
+glutamatergic neuron	pmi	GSE284141	AD	lt_median	5.0	5.0
+glutamatergic neuron	pmi	GSE284141	Control	lt_median	3.0	3.0
+glutamatergic neuron	pmi	GSE284141	Control	ge_median	1.0	1.0
+glutamatergic neuron	chemistry	GSE243292	Control	other	2.0	2.0
+glutamatergic neuron	chemistry	GSE243292	AD	other	8.0	8.0
+glutamatergic neuron	chemistry	GSE284141	AD	10x_v3	12.0	12.0
+glutamatergic neuron	chemistry	GSE284141	Control	10x_v3	4.0	4.0
+glutamatergic neuron	chemistry	GSE303823	AD	10x_v3	4.0	4.0
+glutamatergic neuron	chemistry	GSE303823	Control	10x_v3	4.0	4.0
+glutamatergic neuron	region	GSE243292	Control	frontal	2.0	2.0
+glutamatergic neuron	region	GSE243292	AD	frontal	8.0	8.0
+glutamatergic neuron	region	GSE284141	AD	frontal	12.0	12.0
+glutamatergic neuron	region	GSE284141	Control	frontal	4.0	4.0
+glutamatergic neuron	region	GSE303823	AD	frontal	4.0	4.0
+glutamatergic neuron	region	GSE303823	Control	frontal	4.0	4.0
+glutamatergic neuron	sort	GSE243292	Control	unsorted	2.0	2.0
+glutamatergic neuron	sort	GSE243292	AD	unsorted	8.0	8.0
+glutamatergic neuron	sort	GSE284141	AD	unsorted	12.0	12.0
+glutamatergic neuron	sort	GSE284141	Control	unsorted	4.0	4.0
+glutamatergic neuron	sort	GSE303823	AD	unsorted	4.0	4.0
+glutamatergic neuron	sort	GSE303823	Control	unsorted	4.0	4.0
+microglial cell	sex	GSE138852	AD	male	2.0	2.0
+microglial cell	sex	GSE138852	AD	female	1.0	1.0
+microglial cell	sex	GSE138852	Control	female	1.0	1.0
+microglial cell	sex	GSE138852	Control	male	2.0	2.0
+microglial cell	sex	GSE243292	Control	male	2.0	2.0
+microglial cell	sex	GSE243292	AD	male	8.0	8.0
+microglial cell	sex	GSE284141	AD	male	5.0	5.0
+microglial cell	sex	GSE284141	AD	female	7.0	7.0
+microglial cell	sex	GSE284141	Control	male	3.0	3.0
+microglial cell	sex	GSE284141	Control	female	1.0	1.0
+microglial cell	sex	GSE303823	AD	female	3.0	3.0
+microglial cell	sex	GSE303823	AD	male	1.0	1.0
+microglial cell	sex	GSE303823	Control	female	2.0	2.0
+microglial cell	sex	GSE303823	Control	male	2.0	2.0
+microglial cell	sex	GSE327289	AD	female	10.0	10.0
+microglial cell	sex	GSE327289	AD	male	6.0	6.0
+microglial cell	sex	GSE327289	Control	male	3.0	3.0
+microglial cell	sex	GSE327289	Control	female	4.0	4.0
+microglial cell	apoe4	GSE243292	Control	no_e4	2.0	2.0
+microglial cell	apoe4	GSE243292	AD	e4_carrier	6.0	6.0
+microglial cell	apoe4	GSE243292	AD	no_e4	2.0	2.0
+microglial cell	apoe4	GSE327289	AD	no_e4	9.0	9.0
+microglial cell	apoe4	GSE327289	Control	no_e4	7.0	7.0
+microglial cell	apoe4	GSE327289	AD	e4_carrier	7.0	7.0
+microglial cell	age	GSE284141	AD	lt_median	12.0	12.0
+microglial cell	age	GSE284141	Control	lt_median	4.0	4.0
+microglial cell	age	GSE327289	AD	lt_median	2.0	2.0
+microglial cell	age	GSE327289	AD	ge_median	14.0	14.0
+microglial cell	age	GSE327289	Control	ge_median	6.0	6.0
+microglial cell	age	GSE327289	Control	lt_median	1.0	1.0
+microglial cell	pmi	GSE284141	AD	ge_median	7.0	7.0
+microglial cell	pmi	GSE284141	AD	lt_median	5.0	5.0
+microglial cell	pmi	GSE284141	Control	lt_median	3.0	3.0
+microglial cell	pmi	GSE284141	Control	ge_median	1.0	1.0
+microglial cell	chemistry	GSE138852	AD	other	3.0	3.0
+microglial cell	chemistry	GSE138852	Control	other	3.0	3.0
+microglial cell	chemistry	GSE243292	Control	other	2.0	2.0
+microglial cell	chemistry	GSE243292	AD	other	8.0	8.0
+microglial cell	chemistry	GSE284141	AD	10x_v3	12.0	12.0
+microglial cell	chemistry	GSE284141	Control	10x_v3	4.0	4.0
+microglial cell	chemistry	GSE303823	AD	10x_v3	4.0	4.0
+microglial cell	chemistry	GSE303823	Control	10x_v3	4.0	4.0
+microglial cell	chemistry	GSE327289	AD	10x_v3	16.0	16.0
+microglial cell	chemistry	GSE327289	Control	10x_v3	7.0	7.0
+microglial cell	region	GSE138852	AD	other	3.0	3.0
+microglial cell	region	GSE138852	Control	other	3.0	3.0
+microglial cell	region	GSE243292	Control	frontal	2.0	2.0
+microglial cell	region	GSE243292	AD	frontal	8.0	8.0
+microglial cell	region	GSE284141	AD	frontal	12.0	12.0
+microglial cell	region	GSE284141	Control	frontal	4.0	4.0
+microglial cell	region	GSE303823	AD	frontal	4.0	4.0
+microglial cell	region	GSE303823	Control	frontal	4.0	4.0
+microglial cell	region	GSE327289	AD	other	16.0	16.0
+microglial cell	region	GSE327289	Control	other	7.0	7.0
+microglial cell	sort	GSE138852	AD	unsorted	3.0	3.0
+microglial cell	sort	GSE138852	Control	unsorted	3.0	3.0
+microglial cell	sort	GSE243292	Control	unsorted	2.0	2.0
+microglial cell	sort	GSE243292	AD	unsorted	8.0	8.0
+microglial cell	sort	GSE284141	AD	unsorted	12.0	12.0
+microglial cell	sort	GSE284141	Control	unsorted	4.0	4.0
+microglial cell	sort	GSE303823	AD	unsorted	4.0	4.0
+microglial cell	sort	GSE303823	Control	unsorted	4.0	4.0
+microglial cell	sort	GSE327289	AD	sorted	16.0	16.0
+microglial cell	sort	GSE327289	Control	sorted	7.0	7.0
+oligodendrocyte	sex	GSE138852	AD	male	2.0	2.0
+oligodendrocyte	sex	GSE138852	AD	female	1.0	1.0
+oligodendrocyte	sex	GSE138852	Control	female	1.0	1.0
+oligodendrocyte	sex	GSE138852	Control	male	2.0	2.0
+oligodendrocyte	sex	GSE243292	Control	male	2.0	2.0
+oligodendrocyte	sex	GSE243292	AD	male	8.0	8.0
+oligodendrocyte	sex	GSE284141	AD	male	5.0	5.0
+oligodendrocyte	sex	GSE284141	AD	female	7.0	7.0
+oligodendrocyte	sex	GSE284141	Control	male	3.0	3.0
+oligodendrocyte	sex	GSE284141	Control	female	1.0	1.0
+oligodendrocyte	sex	GSE303823	AD	female	3.0	3.0
+oligodendrocyte	sex	GSE303823	AD	male	1.0	1.0
+oligodendrocyte	sex	GSE303823	Control	female	2.0	2.0
+oligodendrocyte	sex	GSE303823	Control	male	2.0	2.0
+oligodendrocyte	apoe4	GSE243292	Control	no_e4	2.0	2.0
+oligodendrocyte	apoe4	GSE243292	AD	e4_carrier	6.0	6.0
+oligodendrocyte	apoe4	GSE243292	AD	no_e4	2.0	2.0
+oligodendrocyte	age	GSE284141	AD	lt_median	12.0	12.0
+oligodendrocyte	age	GSE284141	Control	lt_median	4.0	4.0
+oligodendrocyte	pmi	GSE284141	AD	ge_median	7.0	7.0
+oligodendrocyte	pmi	GSE284141	AD	lt_median	5.0	5.0
+oligodendrocyte	pmi	GSE284141	Control	lt_median	3.0	3.0
+oligodendrocyte	pmi	GSE284141	Control	ge_median	1.0	1.0
+oligodendrocyte	chemistry	GSE138852	AD	other	3.0	3.0
+oligodendrocyte	chemistry	GSE138852	Control	other	3.0	3.0
+oligodendrocyte	chemistry	GSE243292	Control	other	2.0	2.0
+oligodendrocyte	chemistry	GSE243292	AD	other	8.0	8.0
+oligodendrocyte	chemistry	GSE284141	AD	10x_v3	12.0	12.0
+oligodendrocyte	chemistry	GSE284141	Control	10x_v3	4.0	4.0
+oligodendrocyte	chemistry	GSE303823	AD	10x_v3	4.0	4.0
+oligodendrocyte	chemistry	GSE303823	Control	10x_v3	4.0	4.0
+oligodendrocyte	region	GSE138852	AD	other	3.0	3.0
+oligodendrocyte	region	GSE138852	Control	other	3.0	3.0
+oligodendrocyte	region	GSE243292	Control	frontal	2.0	2.0
+oligodendrocyte	region	GSE243292	AD	frontal	8.0	8.0
+oligodendrocyte	region	GSE284141	AD	frontal	12.0	12.0
+oligodendrocyte	region	GSE284141	Control	frontal	4.0	4.0
+oligodendrocyte	region	GSE303823	AD	frontal	4.0	4.0
+oligodendrocyte	region	GSE303823	Control	frontal	4.0	4.0
+oligodendrocyte	sort	GSE138852	AD	unsorted	3.0	3.0
+oligodendrocyte	sort	GSE138852	Control	unsorted	3.0	3.0
+oligodendrocyte	sort	GSE243292	Control	unsorted	2.0	2.0
+oligodendrocyte	sort	GSE243292	AD	unsorted	8.0	8.0
+oligodendrocyte	sort	GSE284141	AD	unsorted	12.0	12.0
+oligodendrocyte	sort	GSE284141	Control	unsorted	4.0	4.0
+oligodendrocyte	sort	GSE303823	AD	unsorted	4.0	4.0
+oligodendrocyte	sort	GSE303823	Control	unsorted	4.0	4.0
+oligodendrocyte precursor cell	sex	GSE138852	AD	male	2.0	2.0
+oligodendrocyte precursor cell	sex	GSE138852	AD	female	1.0	1.0
+oligodendrocyte precursor cell	sex	GSE138852	Control	female	1.0	1.0
+oligodendrocyte precursor cell	sex	GSE138852	Control	male	2.0	2.0
+oligodendrocyte precursor cell	sex	GSE243292	Control	male	2.0	2.0
+oligodendrocyte precursor cell	sex	GSE243292	AD	male	8.0	8.0
+oligodendrocyte precursor cell	sex	GSE284141	AD	male	5.0	5.0
+oligodendrocyte precursor cell	sex	GSE284141	AD	female	7.0	7.0
+oligodendrocyte precursor cell	sex	GSE284141	Control	male	3.0	3.0
+oligodendrocyte precursor cell	sex	GSE284141	Control	female	1.0	1.0
+oligodendrocyte precursor cell	sex	GSE303823	AD	female	3.0	3.0
+oligodendrocyte precursor cell	sex	GSE303823	AD	male	1.0	1.0
+oligodendrocyte precursor cell	sex	GSE303823	Control	female	2.0	2.0
+oligodendrocyte precursor cell	sex	GSE303823	Control	male	2.0	2.0
+oligodendrocyte precursor cell	apoe4	GSE243292	Control	no_e4	2.0	2.0
+oligodendrocyte precursor cell	apoe4	GSE243292	AD	e4_carrier	6.0	6.0
+oligodendrocyte precursor cell	apoe4	GSE243292	AD	no_e4	2.0	2.0
+oligodendrocyte precursor cell	age	GSE284141	AD	lt_median	12.0	12.0
+oligodendrocyte precursor cell	age	GSE284141	Control	lt_median	4.0	4.0
+oligodendrocyte precursor cell	pmi	GSE284141	AD	ge_median	7.0	7.0
+oligodendrocyte precursor cell	pmi	GSE284141	AD	lt_median	5.0	5.0
+oligodendrocyte precursor cell	pmi	GSE284141	Control	lt_median	3.0	3.0
+oligodendrocyte precursor cell	pmi	GSE284141	Control	ge_median	1.0	1.0
+oligodendrocyte precursor cell	chemistry	GSE138852	AD	other	3.0	3.0
+oligodendrocyte precursor cell	chemistry	GSE138852	Control	other	3.0	3.0
+oligodendrocyte precursor cell	chemistry	GSE243292	Control	other	2.0	2.0
+oligodendrocyte precursor cell	chemistry	GSE243292	AD	other	8.0	8.0
+oligodendrocyte precursor cell	chemistry	GSE284141	AD	10x_v3	12.0	12.0
+oligodendrocyte precursor cell	chemistry	GSE284141	Control	10x_v3	4.0	4.0
+oligodendrocyte precursor cell	chemistry	GSE303823	AD	10x_v3	4.0	4.0
+oligodendrocyte precursor cell	chemistry	GSE303823	Control	10x_v3	4.0	4.0
+oligodendrocyte precursor cell	region	GSE138852	AD	other	3.0	3.0
+oligodendrocyte precursor cell	region	GSE138852	Control	other	3.0	3.0
+oligodendrocyte precursor cell	region	GSE243292	Control	frontal	2.0	2.0
+oligodendrocyte precursor cell	region	GSE243292	AD	frontal	8.0	8.0
+oligodendrocyte precursor cell	region	GSE284141	AD	frontal	12.0	12.0
+oligodendrocyte precursor cell	region	GSE284141	Control	frontal	4.0	4.0
+oligodendrocyte precursor cell	region	GSE303823	AD	frontal	4.0	4.0
+oligodendrocyte precursor cell	region	GSE303823	Control	frontal	4.0	4.0
+oligodendrocyte precursor cell	sort	GSE138852	AD	unsorted	3.0	3.0
+oligodendrocyte precursor cell	sort	GSE138852	Control	unsorted	3.0	3.0
+oligodendrocyte precursor cell	sort	GSE243292	Control	unsorted	2.0	2.0
+oligodendrocyte precursor cell	sort	GSE243292	AD	unsorted	8.0	8.0
+oligodendrocyte precursor cell	sort	GSE284141	AD	unsorted	12.0	12.0
+oligodendrocyte precursor cell	sort	GSE284141	Control	unsorted	4.0	4.0
+oligodendrocyte precursor cell	sort	GSE303823	AD	unsorted	4.0	4.0
+oligodendrocyte precursor cell	sort	GSE303823	Control	unsorted	4.0	4.0
+pericyte	sex	GSE243292	Control	male	1.0	1.0
+pericyte	sex	GSE243292	AD	male	8.0	8.0
+pericyte	sex	GSE284141	AD	male	5.0	5.0
+pericyte	sex	GSE284141	AD	female	7.0	7.0
+pericyte	sex	GSE284141	Control	male	3.0	3.0
+pericyte	sex	GSE284141	Control	female	1.0	1.0
+pericyte	sex	GSE303823	AD	female	2.0	2.0
+pericyte	sex	GSE303823	AD	male	1.0	1.0
+pericyte	sex	GSE303823	Control	female	1.0	1.0
+pericyte	sex	GSE303823	Control	male	2.0	2.0
+pericyte	sex	GSE327289	AD	female	10.0	10.0
+pericyte	sex	GSE327289	AD	male	6.0	6.0
+pericyte	sex	GSE327289	Control	male	3.0	3.0
+pericyte	sex	GSE327289	Control	female	4.0	4.0
+pericyte	apoe4	GSE243292	Control	no_e4	1.0	1.0
+pericyte	apoe4	GSE243292	AD	e4_carrier	6.0	6.0
+pericyte	apoe4	GSE243292	AD	no_e4	2.0	2.0
+pericyte	apoe4	GSE327289	AD	no_e4	9.0	9.0
+pericyte	apoe4	GSE327289	Control	no_e4	7.0	7.0
+pericyte	apoe4	GSE327289	AD	e4_carrier	7.0	7.0
+pericyte	age	GSE284141	AD	lt_median	12.0	12.0
+pericyte	age	GSE284141	Control	lt_median	4.0	4.0
+pericyte	age	GSE327289	AD	lt_median	2.0	2.0
+pericyte	age	GSE327289	AD	ge_median	14.0	14.0
+pericyte	age	GSE327289	Control	ge_median	6.0	6.0
+pericyte	age	GSE327289	Control	lt_median	1.0	1.0
+pericyte	pmi	GSE284141	AD	ge_median	7.0	7.0
+pericyte	pmi	GSE284141	AD	lt_median	5.0	5.0
+pericyte	pmi	GSE284141	Control	lt_median	3.0	3.0
+pericyte	pmi	GSE284141	Control	ge_median	1.0	1.0
+pericyte	chemistry	GSE243292	Control	other	1.0	1.0
+pericyte	chemistry	GSE243292	AD	other	8.0	8.0
+pericyte	chemistry	GSE284141	AD	10x_v3	12.0	12.0
+pericyte	chemistry	GSE284141	Control	10x_v3	4.0	4.0
+pericyte	chemistry	GSE303823	AD	10x_v3	3.0	3.0
+pericyte	chemistry	GSE303823	Control	10x_v3	3.0	3.0
+pericyte	chemistry	GSE327289	AD	10x_v3	16.0	16.0
+pericyte	chemistry	GSE327289	Control	10x_v3	7.0	7.0
+pericyte	region	GSE243292	Control	frontal	1.0	1.0
+pericyte	region	GSE243292	AD	frontal	8.0	8.0
+pericyte	region	GSE284141	AD	frontal	12.0	12.0
+pericyte	region	GSE284141	Control	frontal	4.0	4.0
+pericyte	region	GSE303823	AD	frontal	3.0	3.0
+pericyte	region	GSE303823	Control	frontal	3.0	3.0
+pericyte	region	GSE327289	AD	other	16.0	16.0
+pericyte	region	GSE327289	Control	other	7.0	7.0
+pericyte	sort	GSE243292	Control	unsorted	1.0	1.0
+pericyte	sort	GSE243292	AD	unsorted	8.0	8.0
+pericyte	sort	GSE284141	AD	unsorted	12.0	12.0
+pericyte	sort	GSE284141	Control	unsorted	4.0	4.0
+pericyte	sort	GSE303823	AD	unsorted	3.0	3.0
+pericyte	sort	GSE303823	Control	unsorted	3.0	3.0
+pericyte	sort	GSE327289	AD	sorted	16.0	16.0
+pericyte	sort	GSE327289	Control	sorted	7.0	7.0
+T cell	sex	GSE327289	AD	female	9.0	9.0
+T cell	sex	GSE327289	AD	male	6.0	6.0
+T cell	sex	GSE327289	Control	male	3.0	3.0
+T cell	sex	GSE327289	Control	female	4.0	4.0
+T cell	apoe4	GSE327289	AD	no_e4	9.0	9.0
+T cell	apoe4	GSE327289	Control	no_e4	7.0	7.0
+T cell	apoe4	GSE327289	AD	e4_carrier	6.0	6.0
+T cell	age	GSE327289	AD	lt_median	2.0	2.0
+T cell	age	GSE327289	AD	ge_median	13.0	13.0
+T cell	age	GSE327289	Control	ge_median	6.0	6.0
+T cell	age	GSE327289	Control	lt_median	1.0	1.0
+T cell	pmi					
+T cell	chemistry	GSE327289	AD	10x_v3	15.0	15.0
+T cell	chemistry	GSE327289	Control	10x_v3	7.0	7.0
+T cell	region	GSE327289	AD	other	15.0	15.0
+T cell	region	GSE327289	Control	other	7.0	7.0
+T cell	sort	GSE327289	AD	sorted	15.0	15.0
+T cell	sort	GSE327289	Control	sorted	7.0	7.0

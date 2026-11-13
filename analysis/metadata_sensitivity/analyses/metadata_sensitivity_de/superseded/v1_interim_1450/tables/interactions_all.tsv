@@ -1,0 +1,85 @@
+class	flag	contrast	estimable	int_method	n_pair_AD	n_pair_C	n_units	n_donors	repeated_donors	n_AD_A	n_C_A	n_AD_B	n_C_B	assessable	r_AB	sign_AB	n_sig_int	n_sig_int_fdr10	pi1_int_all	pi1_int_ref	perm_n_sig_q95	p_perm_n_sig	perm_pi1_ref_q95	p_perm_pi1_ref	perm_r_AB_q05	p_perm_r_AB	n_perm	status
+astrocyte	sex	female vs male x AD	True	within-study model, all donors			76	76.0	False	26.0	10.0	22.0	18.0	True	0.874050289531832	0.99718045112782	0.0	0.0	0.0	0.0	6.09999999999999	1.0	0.198026315789474	1.0	0.820931541699859	0.544554455445545	100.0	tested
+astrocyte	apoe4	e4_carrier vs no_e4 x AD	True	within-study model, all donors			46	46.0	False	17.0	3.0	12.0	14.0	True	0.726346752402507	0.933837429111531	0.0	0.0	0.0	0.0207939508506616	2.05	1.0	0.199149338374291	0.455445544554456	0.453020246867593	0.673267326732673	100.0	tested
+astrocyte	age	ge_median vs lt_median x AD	True	within-study model, all donors			52	52.0	False	17.0	5.0	16.0	14.0	True	0.631810068982585	0.865475070555033	0.0	0.0	0.0	0.0189035916824196	38.25	1.0	0.211814744801512	0.584158415841584	0.517598698347296	0.188118811881188	100.0	tested
+astrocyte	pmi	ge_median vs lt_median x AD	True	within-study model, all donors			47	47.0	False	15.0	11.0	14.0	7.0	True	0.756038604446491	0.950850661625709	1.0	2.0	0.153178381405769	0.0	29.15	0.148514851485149	0.211909262759924	1.0	0.621853029731388	0.306930693069307	100.0	tested
+astrocyte	chemistry	10x_v3 vs other x AD	False	paired within-donor differences	4.0	2.0	82	76.0	True	27.0	16.0	25.0	14.0	True	0.816176685480542	0.985902255639098												not assessable (fewer than 3 AD or 3 control donors with both levels)
+astrocyte	region	frontal vs other x AD	True	paired within-donor differences	11.0	5.0	92	76.0	True	38.0	23.0	21.0	10.0	True	0.808863684724089	0.952963311382879	2.0	3.0	0.0043953988590667	0.0085146641438032	4.05	0.0693069306930693	0.152412488174078	0.306930693069307	0.751447169569216	0.237623762376238	100.0	tested
+astrocyte	sort	sorted vs unsorted x AD	True	paired within-donor differences	11.0	7.0	94	76.0	True	15.0	10.0	44.0	25.0	True	0.702414009277828	0.857681432610745	0.0	0.0	0.0	0.0	0.0	1.0	0.0796786389413988	1.0	0.73782270198338	0.0297029702970297	100.0	tested
+astrocyte	study	GSE138852 vs rest	True				76										0.0	0.0	0.0132963348363973	0.106078665077473								
+astrocyte	study	GSE243292 vs rest	True				76										0.0	0.0	0.0	0.0								
+astrocyte	study	GSE263468 vs rest	True				76										0.0	2.0	0.0785815602836879	0.0685714285714286								
+astrocyte	study	GSE284141 vs rest	True				76										0.0	0.0	0.0	0.00190114068441061								
+astrocyte	study	GSE303823 vs rest	True				76										0.0	0.0	0.0	0.0								
+astrocyte	study	GSE327289 vs rest	True				76										0.0	0.0	0.0469746762033636	0.0674486803519062								
+GABAergic interneuron	sex	female vs male x AD	True	within-study model, all donors			74	74.0	False	23.0	10.0	21.0	20.0	True	0.759360033970473	0.986171761280931	0.0	0.0	0.0	0.0596797671033479	1.0	1.0	0.221251819505095	0.366336633663366	0.737541526878203	0.0693069306930693	100.0	tested
+GABAergic interneuron	apoe4	e4_carrier vs no_e4 x AD	True	within-study model, all donors			44	44.0	False	17.0	3.0	9.0	15.0	True	0.827686453760309	0.977405247813411	0.0	0.0	0.134192999858297	0.295918367346939	19.8499999999998	1.0	0.318075801749271	0.108910891089109	0.177903674892498	0.603960396039604	100.0	tested
+GABAergic interneuron	age	ge_median vs lt_median x AD	True	within-study model, all donors			51	51.0	False	16.0	5.0	14.0	16.0	True	0.824893660526648	0.96865889212828	0.0	0.0	0.0375513674365878	0.0932944606413995	2.05	1.0	0.299198250728863	0.356435643564356	0.594445510042832	0.801980198019802	100.0	tested
+GABAergic interneuron	pmi	ge_median vs lt_median x AD	True	within-study model, all donors			51	51.0	False	15.0	12.0	15.0	9.0	True	0.83695943849754	0.991253644314869	0.0	0.0	0.146096074819328	0.147230320699708	4.09999999999999	1.0	0.332434402332362	0.267326732673267	0.678067338980902	0.346534653465347	100.0	tested
+GABAergic interneuron	chemistry	10x_v3 vs other x AD	True	paired within-donor differences	5.0	3.0	82	74.0	True	24.0	16.0	25.0	17.0	True	0.757218922544485	0.981077147016012	174.0	410.0	0.23558648111332	0.309037900874636	110.0	0.0396039603960396	0.309037900874636	0.0693069306930693	0.570096041774026	0.267326732673267	100.0	tested
+GABAergic interneuron	region	frontal vs other x AD	True	paired within-donor differences	11.0	6.0	91	74.0	True	39.0	26.0	16.0	10.0	True	0.84103994402092	0.951237263464338	0.0	0.0	0.0	0.0	0.0	1.0	0.334402332361516	1.0	0.743737232668614	0.504950495049505	100.0	tested
+GABAergic interneuron	sort	sorted vs unsorted x AD	True	paired within-donor differences	17.0	12.0	103	74.0	True	18.0	17.0	43.0	25.0	True	0.946114665270474	1.0	0.0	0.0	0.0	0.0	0.0	1.0	0.0	1.0	0.917946296008522	0.930693069306931	100.0	tested
+GABAergic interneuron	study	GSE138852 vs rest	True				74										0.0	0.0	0.0	0.0								
+GABAergic interneuron	study	GSE243292 vs rest	True				74										0.0	0.0	0.0	0.0								
+GABAergic interneuron	study	GSE263468 vs rest	True				74										2.0	4.0	0.100218181818182	0.274362818590705								
+GABAergic interneuron	study	GSE284141 vs rest	True				74										0.0	0.0	0.0	0.0983358547655068								
+GABAergic interneuron	study	GSE303823 vs rest	True				74										0.0	0.0	0.0	0.0								
+endothelial cell	sex	female vs male x AD	True	within-study model, all donors			55	55.0	False	19.0	7.0	20.0	9.0	True	0.875461809869205	1.0	0.0	0.0	0.0342697455508163	0.0	2.0	1.0	0.488461538461538	1.0	0.85713186174856	0.217821782178218	100.0	tested
+endothelial cell	apoe4	e4_carrier vs no_e4 x AD	False	within-study model, all donors			33	33.0	False	13.0	0.0	11.0	9.0	False														not separable (flag does not vary within any study holding both conditions)
+endothelial cell	age	ge_median vs lt_median x AD	True	within-study model, all donors			39	39.0	False	13.0	6.0	15.0	5.0	True	0.884317392938079	1.0	7.0	8.0	0.111868424951845	0.166666666666667	7.05	0.0891089108910891	0.487179487179487	0.326732673267327	0.772887648894176	0.702970297029703	100.0	tested
+endothelial cell	pmi	ge_median vs lt_median x AD	False	within-study model, all donors			16	16.0	False	8.0	4.0	4.0	0.0	False														not separable (flag does not vary within any study holding both conditions)
+endothelial cell	chemistry	10x_v3 vs other x AD	False	within-study model, all donors			55	55.0	False	31.0	14.0	8.0	2.0	False														not separable (flag does not vary within any study holding both conditions)
+endothelial cell	region	frontal vs other x AD	False	within-study model, all donors			55	55.0	False	23.0	9.0	16.0	7.0	True	0.855150833350053	0.993589743589744												not separable (flag does not vary within any study holding both conditions)
+endothelial cell	sort	sorted vs unsorted x AD	False	within-study model, all donors			55	55.0	False	16.0	7.0	23.0	9.0	True	0.855150833350053	0.993589743589744												not separable (flag does not vary within any study holding both conditions)
+endothelial cell	study	GSE243292 vs rest	True				55										0.0	0.0	0.0	0.0								
+endothelial cell	study	GSE284141 vs rest	True				55										0.0	0.0	0.0189789613064587	0.0								
+endothelial cell	study	GSE303823 vs rest	True				55										0.0	0.0	0.0456641380336159	0.0								
+endothelial cell	study	GSE327289 vs rest	True				55										0.0	0.0	0.0271151281671359	0.0								
+fibroblast	sex	female vs male x AD	True	within-study model, all donors			19	19.0	False	8.0	2.0	6.0	3.0	False			0.0	0.0	0.0	0.12	0.0	1.0	0.32	0.336633663366337			100.0	tested
+fibroblast	apoe4	e4_carrier vs no_e4 x AD	False	within-study model, all donors			19	19.0	False	7.0	0.0	7.0	5.0	False														not separable (flag does not vary within any study holding both conditions)
+fibroblast	age	ge_median vs lt_median x AD	False	within-study model, all donors			19	19.0	False	11.0	5.0	3.0	0.0	False														not separable (flag does not vary within any study holding both conditions)
+fibroblast	pmi	ge_median vs lt_median x AD	False	within-study model, all donors			0	0.0	False	0.0	0.0	0.0	0.0	False														not separable (flag does not vary within any study holding both conditions)
+fibroblast	chemistry	10x_v3 vs other x AD	False	within-study model, all donors			19	19.0	False	14.0	5.0	0.0	0.0	False														not separable (flag does not vary within any study holding both conditions)
+fibroblast	region	frontal vs other x AD	False	within-study model, all donors			19	19.0	False	0.0	0.0	14.0	5.0	False														not separable (flag does not vary within any study holding both conditions)
+fibroblast	sort	sorted vs unsorted x AD	False	within-study model, all donors			19	19.0	False	14.0	5.0	0.0	0.0	False														not separable (flag does not vary within any study holding both conditions)
+microglial cell	sex	female vs male x AD	True	within-study model, all donors			90	90.0	False	32.0	10.0	28.0	20.0	True	0.83930357879497	0.994134897360704	0.0	0.0	0.0520311149524633	0.0439882697947214	1.0	1.0	0.231964809384164	0.346534653465347	0.767802698088119	0.405940594059406	100.0	tested
+microglial cell	apoe4	e4_carrier vs no_e4 x AD	True	within-study model, all donors			60	60.0	False	23.0	2.0	18.0	17.0	False			0.0	0.0	0.0	0.2	47.1	1.0	0.347352941176471	0.297029702970297			100.0	tested
+microglial cell	age	ge_median vs lt_median x AD	True	within-study model, all donors			66	66.0	False	28.0	8.0	17.0	13.0	True	0.744609539862724	0.970674486803519	0.0	0.0	0.0558340535868626	0.126099706744868	1.0	1.0	0.258944281524927	0.277227722772277	0.692942930491379	0.267326732673267	100.0	tested
+microglial cell	pmi	ge_median vs lt_median x AD	True	within-study model, all donors			43	43.0	False	15.0	8.0	14.0	6.0	True	0.753969636919361	0.9	0.0	0.0	0.186305179005909	0.0941176470588235	4.0	1.0	0.347058823529412	0.594059405940594	0.64724285440182	0.435643564356436	100.0	tested
+microglial cell	chemistry	10x_v3 vs other x AD	False	paired within-donor differences	4.0	1.0	95	90.0	True	39.0	19.0	25.0	12.0	True	0.805589211239003	0.932551319648094												not assessable (fewer than 3 AD or 3 control donors with both levels)
+microglial cell	region	frontal vs other x AD	True	paired within-donor differences	7.0	4.0	101	90.0	True	36.0	19.0	31.0	15.0	True	0.773630382931716	0.988269794721408	0.0	0.0	0.0	0.0470588235294118	1.0	1.0	0.282352941176471	0.475247524752475	0.763932935915561	0.217821782178218	100.0	tested
+microglial cell	sort	sorted vs unsorted x AD	False	paired within-donor differences	4.0	1.0	95	90.0	True	20.0	8.0	44.0	23.0	True	0.742507422252531	0.988269794721408												not assessable (fewer than 3 AD or 3 control donors with both levels)
+microglial cell	study	GSE138852 vs rest	True				90										0.0	0.0	0.0	0.0140845070422535								
+microglial cell	study	GSE243292 vs rest	True				90										0.0	0.0	0.0	0.0								
+microglial cell	study	GSE263468 vs rest	True				90										0.0	0.0	0.0905607802159526	0.152941176470588								
+microglial cell	study	GSE284141 vs rest	True				90										0.0	0.0	0.0	0.0967741935483871								
+microglial cell	study	GSE303823 vs rest	True				90										0.0	0.0	0.0346274921301154	0.152238805970149								
+microglial cell	study	GSE327289 vs rest	True				90										25.0	45.0	0.114742698191933	0.230769230769231								
+pericyte	sex	female vs male x AD	True	within-study model, all donors			61	61.0	False	19.0	8.0	22.0	12.0	True	0.908701377032098	1.0	0.0	0.0	0.0472187886279357	0.0344827586206896	6.24999999999999	1.0	0.517241379310345	0.653465346534654	0.8345098704501	0.465346534653465	100.0	tested
+pericyte	apoe4	e4_carrier vs no_e4 x AD	False	within-study model, all donors			33	33.0	False	13.0	0.0	11.0	9.0	False														not separable (flag does not vary within any study holding both conditions)
+pericyte	age	ge_median vs lt_median x AD	True	within-study model, all donors			39	39.0	False	13.0	6.0	15.0	5.0	True	0.87309540007736	1.0	2.0	8.0	0.0389674857284686	0.241379310344828	6.0	0.178217821782178	0.586206896551724	0.326732673267327	0.76515576535708	0.762376237623762	100.0	tested
+pericyte	pmi	ge_median vs lt_median x AD	False	within-study model, all donors			16	16.0	False	8.0	4.0	4.0	0.0	False														not separable (flag does not vary within any study holding both conditions)
+pericyte	chemistry	10x_v3 vs other x AD	False	within-study model, all donors			61	61.0	False	31.0	15.0	10.0	5.0	True	0.826392021482751	0.931034482758621												not separable (flag does not vary within any study holding both conditions)
+pericyte	region	frontal vs other x AD	False	within-study model, all donors			61	61.0	False	23.0	10.0	18.0	10.0	True	0.87953180076958	1.0												not separable (flag does not vary within any study holding both conditions)
+pericyte	sort	sorted vs unsorted x AD	False	within-study model, all donors			61	61.0	False	16.0	7.0	25.0	13.0	True	0.919596999771743	1.0												not separable (flag does not vary within any study holding both conditions)
+pericyte	study	GSE138852 vs rest	True				61										1.0	1.0	0.0	0.0								
+pericyte	study	GSE243292 vs rest	True				61										0.0	0.0	0.0	0.0								
+pericyte	study	GSE284141 vs rest	True				61										0.0	0.0	0.0126143952510512	0.103448275862069								
+pericyte	study	GSE303823 vs rest	True				61										0.0	0.0	0.0	0.0								
+pericyte	study	GSE327289 vs rest	True				61										0.0	0.0	0.0459171010176223	0.103448275862069								
+smooth muscle cell	sex	female vs male x AD	True	within-study model, all donors			22	22.0	False	10.0	4.0	6.0	2.0	False			0.0	0.0	0.0	0.0	10.25	1.0	0.38	1.0			100.0	tested
+smooth muscle cell	apoe4	e4_carrier vs no_e4 x AD	False	within-study model, all donors			22	22.0	False	7.0	0.0	9.0	6.0	False														not separable (flag does not vary within any study holding both conditions)
+smooth muscle cell	age	ge_median vs lt_median x AD	True	within-study model, all donors			22	22.0	False	13.0	5.0	3.0	1.0	False			0.0	2.0	0.0747474747474748	0.14	9.24999999999999	1.0	0.3	0.336633663366337			100.0	tested
+smooth muscle cell	pmi	ge_median vs lt_median x AD	False	within-study model, all donors			0	0.0	False	0.0	0.0	0.0	0.0	False														not separable (flag does not vary within any study holding both conditions)
+smooth muscle cell	chemistry	10x_v3 vs other x AD	False	within-study model, all donors			22	22.0	False	16.0	6.0	0.0	0.0	False														not separable (flag does not vary within any study holding both conditions)
+smooth muscle cell	region	frontal vs other x AD	False	within-study model, all donors			22	22.0	False	0.0	0.0	16.0	6.0	False														not separable (flag does not vary within any study holding both conditions)
+smooth muscle cell	sort	sorted vs unsorted x AD	False	within-study model, all donors			22	22.0	False	16.0	6.0	0.0	0.0	False														not separable (flag does not vary within any study holding both conditions)
+T cell	sex	female vs male x AD	True	within-study model, all donors			30	30.0	False	12.0	5.0	8.0	5.0	True	0.855826811910943	1.0	1.0	1.0	0.0	0.0	1.05	0.118811881188119	0.5	1.0	0.758441196779726	0.643564356435644	100.0	tested
+T cell	apoe4	e4_carrier vs no_e4 x AD	False	within-study model, all donors			22	22.0	False	6.0	0.0	9.0	7.0	False														not separable (flag does not vary within any study holding both conditions)
+T cell	age	ge_median vs lt_median x AD	True	within-study model, all donors			30	30.0	False	12.0	6.0	8.0	4.0	True	0.784349292409426	0.95	0.0	0.0	0.0958474797597284	0.18	1.0	1.0	0.42	0.267326732673267	0.57210257788848	0.613861386138614	100.0	tested
+T cell	pmi	ge_median vs lt_median x AD	False	within-study model, all donors			8	8.0	False	2.0	3.0	3.0	0.0	False														not separable (flag does not vary within any study holding both conditions)
+T cell	chemistry	10x_v3 vs other x AD	False	within-study model, all donors			30	30.0	False	20.0	10.0	0.0	0.0	False														not separable (flag does not vary within any study holding both conditions)
+T cell	region	frontal vs other x AD	False	within-study model, all donors			30	30.0	False	5.0	3.0	15.0	7.0	True	0.513915329017433	0.72												not separable (flag does not vary within any study holding both conditions)
+T cell	sort	sorted vs unsorted x AD	False	within-study model, all donors			30	30.0	False	15.0	7.0	5.0	3.0	True	0.513915329017433	0.72												not separable (flag does not vary within any study holding both conditions)
+T cell	study	GSE284141 vs rest	True				30										0.0	0.0	0.0	0.0								
+T cell	study	GSE327289 vs rest	True				30										0.0	0.0	0.0	0.0								

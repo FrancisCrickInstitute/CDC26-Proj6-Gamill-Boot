@@ -291,6 +291,22 @@ def compare(ref_cl: np.ndarray, sub_cl: np.ndarray, ref_emb: np.ndarray | None, 
     return summ, rows
 
 
+def compare_within(ref_cl, sub_cl, ref_emb, sub_emb, mask, M, k, seed, threads=4):
+    """The measures of compare() restricted to the run's cells in `mask` (e.g. neurons), on a random sample of exactly
+    M of them (all if fewer), so that halves and draws are evaluated on the same number of cells (methods 1.8)."""
+    idx = np.flatnonzero(mask)
+    n_av = int(len(idx))
+    if n_av > M:
+        idx = np.sort(np.random.default_rng([int(seed), 11]).choice(idx, M, replace=False))
+    out = {"n_neu_available": n_av, "n_neu_used": int(len(idx))}
+    if len(idx) < max(k + 1, 50):
+        return out
+    s, _ = compare(ref_cl[idx], sub_cl[idx], ref_emb[idx], sub_emb[idx], k, threads)
+    for key in ("ami", "ari", "knn_pres", "mean_best_jaccard", "n_dissolved", "n_ref_assessable"):
+        out[key] = s.get(key)
+    return out
+
+
 def recovery_class(bestJ, contain, prec):
     """Descriptive class of a reference cluster's fate in a subset run (Hennig 2007 cut-offs on the Jaccard)."""
     if bestJ > 0.75:

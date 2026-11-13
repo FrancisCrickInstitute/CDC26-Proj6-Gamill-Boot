@@ -9,7 +9,7 @@ suppressPackageStartupMessages({
   library(limma); library(edgeR); library(data.table); library(parallel)
 })
 args <- commandArgs(trailingOnly = TRUE)
-opt <- list(pool = "exc", out = NULL, exclude = "", ndraw = 100L, seed = 20261113L, ncores = as.integer(Sys.getenv("NCORES", "4")),
+opt <- list(pool = "exc", out = NULL, exclude = "", classes = "", ndraw = 100L, seed = 20261113L, ncores = as.integer(Sys.getenv("NCORES", "4")),
             min_cells = 10L, fdr = 0.05)
 for (i in seq(1, length(args), by = 2)) {
   k <- sub("^--", "", args[i]); v <- args[i + 1]
@@ -63,7 +63,9 @@ nsig_fit <- function(M, X, coef, study) {
 
 RNGkind("L'Ecuyer-CMRG")
 rows <- list()
-for (cl in sort(unique(grp$cell_type_label))) {
+classes <- sort(unique(grp$cell_type_label))
+if (nzchar(opt$classes)) classes <- classes[safe(classes) %in% strsplit(opt$classes, ",")[[1]]]
+for (cl in classes) {
   m <- read_class(cl); g <- grp[cell_type_label == cl]
   U <- make_units(m, g)
   inf <- U$meta[, .(nA = sum(condition == "AD"), nC = sum(condition == "Control")), by = study][nA > 0 & nC > 0, study]

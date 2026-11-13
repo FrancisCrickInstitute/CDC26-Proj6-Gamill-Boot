@@ -99,6 +99,27 @@ def pct_p(x, null):
     return 100.0 * (below + 0.5 * ties) / len(null), (1 + (null <= x).sum()) / (len(null) + 1), len(null)
 
 
+def tail_ci(x, null):
+    """Clopper-Pearson 95 % interval for the tail probability P(null <= x) (review, finding 4)."""
+    from scipy.stats import beta
+    null = np.asarray(null, float)
+    null = null[~np.isnan(null)]
+    R_, b = len(null), int((null <= x).sum())
+    lo = 0.0 if b == 0 else float(beta.ppf(0.025, b, R_ - b + 1))
+    hi = 1.0 if b == R_ else float(beta.ppf(0.975, b + 1, R_ - b))
+    return lo, hi
+
+
+def cp_label(cis):
+    """'changes' if a decisive measure's interval lies wholly at or below 0.025, 'unresolved' if one straddles it,
+    else 'holds' (methods 1.8; applied post hoc to excGSE263468)."""
+    if any(hi <= 0.025 for lo, hi in cis):
+        return "changes"
+    if any(lo < 0.025 for lo, hi in cis):
+        return "unresolved"
+    return "holds"
+
+
 MEAS = [("ami", "AMI"), ("knn_pres", "kNN preservation"), ("mean_best_jaccard", "mean best Jaccard"), ("ari", "ARI")]
 rows = []
 for _, h in halves.iterrows():
@@ -140,17 +161,74 @@ for _, h in halves.iterrows():
                 row[f"{m}_{arm}_z"] = round((x - float(np.mean(nv))) / sd, 2) if sd and sd > 0 else np.nan
                 if m in ("ami", "knn_pres"):
                     ps.append(p)
+                    lo, hi = tail_ci(x, nv)
+                    row[f"{m}_{arm}_tail_ci"] = f"[{lo:.3f}, {hi:.3f}]"
         if h["status"] == "testable":
             if len(nl) < 10:
                 v = "not run (null incomplete)"
             else:
                 v = "structure changes" if min(ps) <= 0.025 else "structure holds"
+                cis_ = [tail_ci(float(hr[f"{m}_{arm}"]), nl[f"{m}_{arm}"].astype(float).to_numpy())
+                        for m in ("ami", "knn_pres")]
+                row[f"cp_label_{arm}"] = cp_label(cis_)
         else:
             v = h["status"]
         row[f"verdict_{arm}"] = v
     rows.append(row)
 HT = pd.DataFrame(rows)
 HT.to_csv(f"{T}/headline.tsv", sep="\t", index=False)
+
+# ---------------------------------------------------------------- ALL library flags: library-type-matched null (1.8)
+if len(R) and (R["kind"] == "halflib").any():
+    HLm = pd.read_csv(f"{W}/design/halves_libmatch.tsv", sep="\t", keep_default_na=False)
+    lrows = []
+    for _, h in HLm.iterrows():
+        hid = h["half_id"]
+        hs = R[(R["kind"] == "halflib") & (R["half_id"] == hid)].sort_values("rep")
+        nl = R[(R["kind"] == "matchlib") & (R["half_id"] == hid)]
+        row = {"half_id": hid, "label": h["label"], "n_units": h["n_units"], "n_cells": h["n_cells"],
+               "log10_distinct_draws": h["log10_distinct_draws"], "n_half_reps": len(hs), "n_null": len(nl),
+               "primary": "within neurons" if hid.startswith("sort=") else "whole structure"}
+        if hs.empty or (hs["rep"] == 0).sum() == 0:
+            row["verdict_H"] = "not run"
+            lrows.append(row)
+            continue
+        h0 = hs[hs["rep"] == 0].iloc[0]
+        row["n_neu_used_half"] = h0.get("n_neu_used")
+        if len(nl):
+            row["n_neu_used_null_median"] = float(nl["n_neu_used"].median())
+        for arm in ("H", "U"):
+            ps, cis = [], []
+            for suf in ("", "_neu"):
+                for m in ("ami", "knn_pres", "mean_best_jaccard"):
+                    col = f"{m}_{arm}{suf}"
+                    if col not in hs.columns or pd.isna(h0.get(col)):
+                        continue
+                    x = float(h0[col])
+                    row[col] = round(x, 4)
+                    row[f"{col}_half_reps"] = ", ".join(f"{v:.3f}" for v in hs[col].astype(float))
+                    if len(nl):
+                        nv = nl[col].astype(float).dropna().to_numpy()
+                        if len(nv) == 0:
+                            continue
+                        pc, p, n = pct_p(x, nv)
+                        row[f"{col}_null_median"] = round(float(np.median(nv)), 4)
+                        row[f"{col}_pct"] = round(pc, 1)
+                        row[f"{col}_p"] = round(p, 4)
+                        lo, hi = tail_ci(x, nv)
+                        row[f"{col}_tail_ci"] = f"[{lo:.3f}, {hi:.3f}]"
+                        decisive = (suf == "_neu") == hid.startswith("sort=")
+                        if decisive and m in ("ami", "knn_pres"):
+                            ps.append(p)
+                            cis.append((lo, hi))
+            if len(nl) >= 10 and ps:
+                row[f"verdict_{arm}"] = "structure changes" if min(ps) <= 0.025 else "structure holds"
+                row[f"cp_label_{arm}"] = cp_label(cis)
+            else:
+                row[f"verdict_{arm}"] = "not run (null incomplete)"
+        lrows.append(row)
+    pd.DataFrame(lrows).to_csv(f"{T}/headline_libmatch.tsv", sep="\t", index=False)
+    log("library-matched headline written", len(lrows))
 log("headline\n" + HT[[c for c in ("half_id", "status", "n_null", "ami_H", "ami_H_pct", "knn_pres_H", "knn_pres_H_pct",
                                    "verdict_H", "verdict_U") if c in HT.columns]].to_string())
 
