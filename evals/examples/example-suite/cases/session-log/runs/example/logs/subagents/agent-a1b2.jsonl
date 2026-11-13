@@ -1,0 +1,2 @@
+{"type": "user", "timestamp": "2026-11-12T10:00:10.000Z", "uuid": "su1", "isSidechain": true, "agentId": "a1b2", "message": {"content": "Check the data files."}}
+{"type": "assistant", "timestamp": "2026-11-12T10:00:11.000Z", "uuid": "sa1", "isSidechain": true, "agentId": "a1b2", "message": {"id": "sm1", "model": "claude-opus", "usage": {"input_tokens": 4, "output_tokens": 2}, "content": [{"type": "tool_use", "id": "s1", "name": "Bash", "input": {"command": "head -1 /data/obs.csv"}}]}}
