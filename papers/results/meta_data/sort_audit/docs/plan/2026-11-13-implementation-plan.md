@@ -6,16 +6,11 @@ Every agent reads sections 1 to 4 of this plan, then its own work package in sec
 
 ## 1. The goal of this round
 
-Run the Tier 1 and Tier 2 studies through the pipeline on NEMO, in two runs. Mrinal's instruction (2026-11-13, late morning) is to use the set the team calls `TIER1+TIER2_excGSE263468` first: it is the one set all three team pipelines have finished.
-
-- **Run 1: the six studies of `TIER1+TIER2_excGSE263468`.** Every row of the table below except the first.
-- **Run 2: GSE263468.** It follows as soon as run 1 is through the freeze. It is the only dataset with sorted and unsorted nuclei from the same donors, so the NeuN tests need it.
-
-Every package that prepares inputs (A12, A13, A14) covers all seven studies and delivers the six of run 1 first.
+Run all seven Tier 1 and Tier 2 studies through the pipeline on NEMO, in one run. This is Mrinal's instruction of 2026-11-13, about midday, and it replaces an instruction half an hour earlier to start with the six studies that leave out GSE263468. If you read an earlier version of this section that spoke of "run 1" and "run 2", there is now one run and no order of priority among the studies.
 
 | Study | Nuclei | Prepared object on NEMO | Sorted material |
 |---|---|---|---|
-| GSE263468 (run 2) | 424,528 | yes | 128 NeuN-sorted libraries, 115 unsorted |
+| GSE263468 | 424,528 | yes | 128 NeuN-sorted libraries, 115 unsorted |
 | GSE243292 | 122,606 | yes | none |
 | GSE303823 | 87,470 | yes | none |
 | GSE284141 | 178,406 | yes | none |
@@ -25,7 +20,7 @@ Every package that prepares inputs (A12, A13, A14) covers all seven studies and 
 
 Prepared objects: `/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1n2/data_prep/<GSE>/<GSE>_prepared.h5ad`. They are another team's files: read them, never change them.
 
-Run 1 ends with: the blind stage and the freeze for the six; then, after Mrinal approves unblinding, calibration on the five unsorted studies, the comparison of our labels with the authors' for every study that has them, and the negative test for GSE327289. Run 2 adds the negative test and the positive test for GSE263468, with the five unsorted studies of run 1 as its pool.
+The round ends with: the blind stage and the freeze for all seven; then, after Mrinal approves unblinding, calibration on the unsorted material, the comparison of our labels with the authors' for every study that has them, the negative test for GSE263468 and GSE327289, and the positive test for GSE263468.
 
 ## 2. Where things live
 
@@ -140,5 +135,5 @@ Wave 1 starts now and its fourteen packages run in parallel. Waves 2 and 3 are s
 
 | ID | Package | Makes | Needs |
 |---|---|---|---|
-| A19 | Run 1 to the freeze | On NEMO, in `run1/`: stripped copies, both classifiers and the evidence for the six studies of run 1; locks 1 and 2; the leak scan. Stops and reports. Then the same for GSE263468 in `run2/` | A12 to A15, review findings fixed |
-| A20 | Calibration and scoring | Lock 3; the comparison with the authors' labels; the negative test for GSE327289 (run 1) and GSE263468 (run 2); the positive test for GSE263468; the reports | A19 and Mrinal's approval |
+| A19 | The run, to the freeze | On NEMO, in `run1/`: stripped copies, both classifiers and the evidence for all seven studies; locks 1 and 2; the leak scan. Stops and reports | A12 to A15, review findings fixed |
+| A20 | Calibration and scoring | Lock 3; the comparison with the authors' labels; the negative test for GSE263468 and GSE327289; the positive test for GSE263468; the reports | A19 and Mrinal's approval |

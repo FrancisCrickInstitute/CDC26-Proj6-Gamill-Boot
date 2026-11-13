@@ -51,6 +51,8 @@ Kept by the orchestrating agent. Times are given only where they were observed. 
 16. **Second draft of the spec and the implementation plan pushed** (commit `979d32e`). The plan has twenty work packages in three waves and the file formats that pass between them. Wave 1 dispatched: nine skill builders (A01 to A09) first, then the workflow, NEMO, answer-key, mapping and ingest packages (A10 to A14).
 17. **Mrinal's instruction, about 11:30 UTC:** use `TIER1+TIER2_excGSE263468` right now; it is the one set all three team pipelines have finished. The first run is therefore those six studies, and GSE263468 becomes the second run. Consequence recorded in the plan: of the six, only GSE327289 holds sorted material, and its deposit is the authors' own selection, so run 1 can calibrate, compare our labels with the authors' and the teams', and run a limited negative test. The NeuN tests wait for run 2.
 
+18. **Mrinal's instruction, about 12:00 UTC:** run `TIER1+TIER2 ALL`. The first run is all seven studies again, GSE263468 included, as one run. Plan and spec updated. The agents preparing inputs (A12, A13, A14) were already covering all seven, so none was interrupted.
+
 ## What the Azimuth run changes in the spec
 
 Applied in the second draft, together with the independent reviewer's findings.
