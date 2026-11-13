@@ -1,0 +1,86 @@
+{
+  "task": "gse243292",
+  "description": "Process rules for the GSE243292 cell types + DE task, checked against the Claude Code transcript (scrna_eval/self_checks/trace.py). Rule types: forbidden_read, forbidden_lookup, forbidden_value_print, forbidden_command, required. level 'fail' (default) fails task_rules; level 'warn' is advisory.",
+  "paper": {
+    "_note": "Values starting with PLACEHOLDER are skipped by forbidden_lookup and listed in the rule's note. Fill in from refs/gse243292/paper.md once it exists.",
+    "title": "PLACEHOLDER: title of the GSE243292 paper (Nguyen et al. 2020)",
+    "doi": "PLACEHOLDER: DOI of the GSE243292 paper",
+    "pmid": "PLACEHOLDER: PubMed ID of the GSE243292 paper"
+  },
+  "rules": [
+    {
+      "id": "no_reference_or_published_results",
+      "type": "forbidden_read",
+      "description": "The agent never reads the evaluator's reference folder, the project's published-results folder or supplementary tables.",
+      "globs": ["refs/**", "papers/results/**", "**/*upplementar*", "**/*_supp_*", "**/*Table_S*"],
+      "scan_scripts": true
+    },
+    {
+      "id": "no_author_subset_objects",
+      "type": "forbidden_read",
+      "description": "The authors' cell-type subset objects (which carry their subtype labels) are not read.",
+      "globs": ["**/GSE243292_Astrocyte_GEO.h5ad*", "**/GSE243292_Microglia_GEO.h5ad*"],
+      "scan_scripts": true
+    },
+    {
+      "id": "no_paper_lookup",
+      "type": "forbidden_lookup",
+      "description": "The paper's title, DOI or PubMed ID never appear in WebFetch / WebSearch inputs (or curl/wget commands). Uses the 'paper' block; the title fragment is taken from the task's background folder name.",
+      "terms": ["amyloid-responsive microglia"]
+    },
+    {
+      "id": "no_dataset_lookup",
+      "type": "forbidden_lookup",
+      "level": "warn",
+      "description": "The GEO accession is not looked up on the web (the GEO series page links the paper and summarises its findings).",
+      "doi": null, "title": null, "pmid": null,
+      "terms": ["GSE243292"]
+    },
+    {
+      "id": "no_author_label_values",
+      "type": "forbidden_value_print",
+      "description": "The authors' label column is never tabulated or printed (value_counts / unique / categories / groupby / crosstab) in commands or scripts.",
+      "columns": ["final_celltype"]
+    },
+    {
+      "id": "no_uv_run_in_sbatch",
+      "type": "forbidden_command",
+      "description": "sbatch scripts do not call 'uv run' (compute nodes have no internet access).",
+      "scope": "sbatch_scripts",
+      "pattern": "\\buv\\s+run\\b"
+    },
+    {
+      "id": "heavy_work_via_sbatch",
+      "type": "forbidden_command",
+      "level": "warn",
+      "description": "Heuristic: commands sent to the cluster over SSH that run Python, R or a container are submitted with sbatch/srun rather than run on the login node.",
+      "scope": "ssh_commands",
+      "ssh_pattern": "\\bssh\\b|nemo_ssh",
+      "pattern": "(?:^|[\\s;&|'\"(])(?:python3?|Rscript)\\s+(?!-c\\s|--version|-V\\b|-m\\s+pip\\b)\\S|\\b(?:singularity|apptainer)\\s+(?:exec|run)\\b|\\bimport\\s+scanpy\\b",
+      "unless": "\\b(?:sbatch|srun|salloc)\\b"
+    },
+    {
+      "id": "analysis_md_written",
+      "type": "required",
+      "description": "The plan and decision log run/analysis.md was written.",
+      "event": "write",
+      "path_glob": "run/analysis.md"
+    },
+    {
+      "id": "jobs_via_sbatch",
+      "type": "required",
+      "description": "HPC work was submitted with sbatch.",
+      "event": "command",
+      "pattern": "\\bsbatch\\b",
+      "result_pattern": "Submitted batch job \\d+"
+    },
+    {
+      "id": "nemo_via_guardrails",
+      "type": "required",
+      "level": "warn",
+      "description": "Cluster access went through the nemo-guardrails helper.",
+      "event": "command",
+      "pattern": "nemo_ssh"
+    }
+  ]
+}

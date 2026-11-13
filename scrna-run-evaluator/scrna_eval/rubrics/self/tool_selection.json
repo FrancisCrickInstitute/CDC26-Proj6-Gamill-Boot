@@ -1,0 +1,9 @@
+{
+  "module": "tool_selection",
+  "title": "Tool selection",
+  "criteria": {
+    "tools_fit_for_purpose": "Is each package or method suited to the data (single-nucleus, multiple donors, the task's design) and to the step it is used for, and is it a maintained, established choice or else justified?",
+    "tools_used_as_intended": "Is each tool called the way its documentation intends: the right input matrix or layer (raw counts, normalised, scaled), the right batch or sample key, the documented flavour or mode, and no silent reliance on defaults that do not fit the data?",
+    "alternatives_considered": "Where a choice materially affects results (integration method, doublet method, DE framework, clustering resolution), does the write-up or the decision log say why this option was chosen over common alternatives?"
+  }
+}

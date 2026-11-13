@@ -1,0 +1,7 @@
+{
+  "module": "clustering",
+  "title": "Clustering",
+  "criteria": {
+    "clustering_choices": "Are neighbour-graph construction, clustering algorithm and resolution stated, and is the resolution justified (e.g. marker separation, stability, sub-clustering of ambiguous groups) rather than arbitrary?"
+  }
+}

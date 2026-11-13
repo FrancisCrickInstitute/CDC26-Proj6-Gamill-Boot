@@ -1,0 +1,7 @@
+{
+  "module": "qc",
+  "title": "Quality control",
+  "criteria": {
+    "qc_thresholds_justified": "Are QC filters (counts, detected genes, mitochondrial/ribosomal fraction, ambient RNA where relevant) stated, chosen after inspecting the data (per sample where appropriate) rather than copied defaults, and is the number of nuclei or cells removed at each step reported?"
+  }
+}

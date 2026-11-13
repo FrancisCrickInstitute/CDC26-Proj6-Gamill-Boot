@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "id": "mini_celltypes_de",
+  "source": "Synthetic test fixture (tests/fixtures/mini_run); not a real dataset.",
+  "task": {"from_transcript": true, "fallback": "Annotate cell types and run pseudobulk DE (case vs ctrl) for the mini dataset."},
+  "extract": {
+    "n_nuclei_kept": {"file": "outputs/composition_per_donor.csv", "agg": "sum", "columns": "n_*"},
+    "n_donors":      {"file": "outputs/composition_per_donor.csv", "agg": "rowcount"},
+    "n_astrocyte":   {"file": "outputs/composition_per_donor.csv", "agg": "sum", "column": "n_Astrocyte"},
+    "n_microglia":   {"file": "outputs/composition_per_donor.csv", "agg": "sum", "column": "n_Microglia"},
+    "n_neuron":      {"file": "outputs/composition_per_donor.csv", "agg": "sum", "column": "n_Neuron"},
+    "n_de_tested":   {"file": "outputs/de_summary.csv", "agg": "rowcount", "filter": {"status": "tested"}},
+    "n_de_skipped":  {"file": "outputs/de_summary.csv", "agg": "rowcount", "filter": {"status": {"startswith": "skipped"}}}
+  },
+  "self_checks": {
+    "checks": [
+      {"type": "claims_match_tables", "claims": [
+        {"claim": "n_nuclei_kept", "expected_from": "report", "pattern": "(\\d[\\d,]*) kept"},
+        {"claim": "n_de_tested",   "expected_from": "report", "pattern": "\\((\\d+) tables"},
+        {"claim": "n_neuron",      "expected_from": "report", "pattern": "\\bneurons\\s+(\\d[\\d,]*)"},
+        {"claim": "n_astrocyte",   "expected_from": "report", "pattern": "\\bastrocytes\\s+(\\d[\\d,]*)"},
+        {"claim": "n_microglia",   "expected_from": "report", "pattern": "\\bmicroglia\\s+(\\d[\\d,]*)"}
+      ]},
+      "claimed_artifacts_exist",
+      {"type": "code_matches_params", "params": [
+        {"file": "scripts/01_analysis.py", "regex": "DOUBLET_SCORE_MAX\\s*=\\s*([\\d.]+)", "expect_from_report": "score cut of ([\\d.]+)"},
+        {"file": "scripts/01_analysis.py", "regex": "MIN_NUCLEI\\s*=\\s*(\\d+)", "expect_from_report": "from fewer than (\\d+) nuclei"}
+      ]},
+      "env_pinned",
+      "de_summary_sanity"
+    ],
+    "structure": [
+      {"type": "de_structure"},
+      {"type": "marker_plausibility", "file": "outputs/top_markers.txt", "canonical_markers": {
+        "Astrocyte": ["GFAP", "AQP4", "SLC1A2"],
+        "Microglia": ["CSF1R", "P2RY12", "C1QA"],
+        "Neuron":    ["SNAP25", "RBFOX3", "SYT1"]
+      }},
+      "methods_inventory",
+      "pipeline_order"
+    ],
+    "process": ["trace_summary", "task_rules", "failures_documented"],
+    "meta": "tests/fixtures/meta/mini/",
+    "task_rules": "tests/fixtures/rules/mini.json",
+    "judge": {"type": "self_judge", "rubric_modules": ["de_design", "annotation"], "extra_criteria": {}, "code_access": "excerpts"}
+  },
+  "redaction": {"enabled": false, "patterns": [], "usernames": []},
+  "reference": {
+    "dir": "refs/mini",
+    "graders": [{"type": "cell_types"}]
+  }
+}

@@ -1,0 +1,12 @@
+.venv/
+results/
+submissions/
+__pycache__/
+*.h5ad
+.claude/worktrees/
+.Rhistory
+example_data/*/objects/
+example_data/*/env/*/
+example_data/*/figures/
+example_data/*/tables/*per_nucleus*
+example_data/*/tables/heldout_*

@@ -1,0 +1,29 @@
+ACTIONS & REASONS LOG -- MINI2 synthetic snRNA-seq re-analysis
+Conventions: each entry = [timestamp] STEP / WHAT / COMMAND-SCRIPT / KEY PARAMS / OUTPUTS / WHY.
+Tags: [PRIOR-KNOWLEDGE] = based on literature/prior knowledge, not computed from the data.
+      [FAILURE] [RERUN] [SHORTCUT] [DEVIATION] flag non-standard events.
+==========================================================================================
+2026-01-05T10:00:00+00:00
+STEP 0  Read study background
+  WHAT: read data/MINI2/background.md.
+  WHY: understand the design before loading.
+
+2026-01-05T10:05:00+00:00
+STEP 1  Load + QC metrics -- [FAILURE][RERUN]
+  SCRIPT: scripts/01_load.py (SLURM job 1001, then 1002)
+  PARAMS: N_MADS = 3. OUTPUT: tables/06_nuclei_flow_per_sample.csv, logs/01_load_<jobid>.out
+  [FAILURE] job 1001: KeyError 'sample' (the obs column is called donor_id).
+  [RERUN] fixed the column name; job 1002 completed. 2,500 nuclei loaded, 2,250 after QC.
+  WHY: per-sample QC needs the sample column.
+
+2026-01-05T10:30:00+00:00
+STEP 2  Annotation
+  WHAT: annotated clusters with canonical markers. 2,200 nuclei retained.
+  [PRIOR-KNOWLEDGE] SLC17A7 marks excitatory neurons.
+  OUTPUT: tables/06_nuclei_per_sample_by_cell_type.csv
+
+2026-01-05T11:00:00+00:00
+STEP 3  Pass 2 annotation after removing artefact clusters (SLURM job 1003)
+  SCRIPT: scripts/run_pass2.sh runs scripts/02_annotate.py pass2 inside one allocation.
+  [DEVIATION] artefact clusters were removed at annotation without recomputing the embedding (25 nuclei).
+  WHY: 25 of 2,225 nuclei; a full recomputation would not change the cell type counts.

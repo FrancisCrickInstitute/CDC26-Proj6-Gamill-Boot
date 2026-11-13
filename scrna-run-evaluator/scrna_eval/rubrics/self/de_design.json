@@ -1,0 +1,7 @@
+{
+  "module": "de_design",
+  "title": "Differential expression design",
+  "criteria": {
+    "replicate_level_de": "Does differential expression treat donors (not cells) as the unit of replication, e.g. pseudobulk with a stated design formula, minimum cells/donors per test, multiple-testing correction, and documented handling of contrasts or cell types that could not be tested?"
+  }
+}

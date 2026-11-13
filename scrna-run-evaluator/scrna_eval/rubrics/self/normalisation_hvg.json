@@ -1,0 +1,7 @@
+{
+  "module": "normalisation_hvg",
+  "title": "Normalisation and feature selection",
+  "criteria": {
+    "normalisation_and_features": "Are normalisation, transformation, highly-variable-gene selection (batch-aware where relevant), scaling and PCA choices stated and appropriate for the downstream steps, and are raw counts kept for count-based methods such as pseudobulk DE?"
+  }
+}

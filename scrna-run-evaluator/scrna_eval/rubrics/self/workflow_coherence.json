@@ -1,0 +1,8 @@
+{
+  "module": "workflow_coherence",
+  "title": "Workflow coherence",
+  "criteria": {
+    "step_order_sound": "Are the steps in a defensible order (for example doublet detection on raw counts per sample before normalisation, feature selection before scaling and PCA, integration before the neighbour graph), with any departure explained?",
+    "data_flow_consistent": "Does each step receive the representation it needs (raw counts for count-based methods and pseudobulk, the integrated embedding for neighbours and clustering, unintegrated expression for DE), with no step silently run on the wrong matrix?"
+  }
+}

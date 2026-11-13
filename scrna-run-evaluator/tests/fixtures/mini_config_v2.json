@@ -1,0 +1,274 @@
+{
+  "schema_version": 2,
+  "id": "mini_v2",
+  "layout": "v2",
+  "task": {
+    "name": "mini2",
+    "fallback": "Analyse the synthetic MINI2 snRNA-seq data from raw counts to annotated cell types."
+  },
+  "extract": {
+    "n_nuclei_loaded": {
+      "file": "tables/06_nuclei_flow_per_sample.csv",
+      "agg": "sum",
+      "column": "loaded"
+    },
+    "n_doublets": {
+      "file": "tables/06_nuclei_flow_per_sample.csv",
+      "agg": "sum",
+      "column": "scDblFinder_doublets"
+    },
+    "n_after_qc": {
+      "file": "tables/06_nuclei_flow_per_sample.csv",
+      "agg": "sum",
+      "column": "after_doublet_and_nonmito_QC"
+    },
+    "n_nuclei_final": {
+      "file": "tables/06_nuclei_flow_per_sample.csv",
+      "agg": "sum",
+      "column": "final_annotated"
+    },
+    "n_samples": {
+      "file": "tables/06_nuclei_flow_per_sample.csv",
+      "agg": "rowcount"
+    },
+    "n_exc": {
+      "file": "tables/06_nuclei_per_sample_by_cell_type.csv",
+      "agg": "sum",
+      "column": "Exc"
+    },
+    "n_inh": {
+      "file": "tables/06_nuclei_per_sample_by_cell_type.csv",
+      "agg": "sum",
+      "column": "Inh"
+    },
+    "n_ast": {
+      "file": "tables/06_nuclei_per_sample_by_cell_type.csv",
+      "agg": "sum",
+      "column": "Ast"
+    },
+    "n_all_types": {
+      "file": "tables/06_nuclei_per_sample_by_cell_type.csv",
+      "agg": "sum",
+      "columns": "*",
+      "exclude": "sample"
+    },
+    "n_subtypes": {
+      "file": "tables/06_cluster_to_label_map_final.csv",
+      "agg": "rowcount"
+    }
+  },
+  "self_checks": {
+    "checks": [
+      {
+        "type": "claims_match_tables",
+        "claims": [
+          {
+            "claim": "n_nuclei_loaded",
+            "document": "report",
+            "pattern": "Input: (\\d[\\d,]*) nuclei"
+          },
+          {
+            "claim": "n_nuclei_loaded",
+            "document": "actions_log",
+            "pattern": "(\\d[\\d,]*) nuclei loaded"
+          },
+          {
+            "claim": "n_doublets",
+            "document": "report",
+            "pattern": "(\\d[\\d,]*) doublets removed"
+          },
+          {
+            "claim": "n_doublets",
+            "document": "decision_log",
+            "pattern": "(\\d[\\d,]*) doublets removed"
+          },
+          {
+            "claim": "n_after_qc",
+            "document": "report",
+            "pattern": "(\\d[\\d,]*) nuclei after QC"
+          },
+          {
+            "claim": "n_after_qc",
+            "document": "decision_log",
+            "pattern": "Nuclei after QC \\| (\\d[\\d,]*)"
+          },
+          {
+            "claim": "n_after_qc",
+            "document": "actions_log",
+            "pattern": "(\\d[\\d,]*) after QC"
+          },
+          {
+            "claim": "n_nuclei_final",
+            "document": "report",
+            "pattern": "(\\d[\\d,]*) nuclei retained"
+          },
+          {
+            "claim": "n_nuclei_final",
+            "document": "decision_log",
+            "pattern": "Final nuclei \\| (\\d[\\d,]*)"
+          },
+          {
+            "claim": "n_nuclei_final",
+            "document": "actions_log",
+            "pattern": "(\\d[\\d,]*) nuclei retained"
+          },
+          {
+            "claim": "n_samples",
+            "pattern": "(\\d+) donors\\."
+          },
+          {
+            "claim": "n_exc",
+            "pattern": "Exc (\\d[\\d,]*)"
+          },
+          {
+            "claim": "n_inh",
+            "pattern": "Inh (\\d[\\d,]*)"
+          },
+          {
+            "claim": "n_ast",
+            "pattern": "Ast (\\d[\\d,]*)"
+          }
+        ]
+      },
+      "claimed_artifacts_exist",
+      {
+        "type": "code_matches_params",
+        "params": [
+          {
+            "name": "N_MADS",
+            "file": "scripts/01_load.py",
+            "regex": "N_MADS\\s*=\\s*(\\d+)",
+            "document": "decision_log",
+            "expect_from_report": "N_MADS = (\\d+)"
+          },
+          {
+            "name": "N_MADS_report",
+            "file": "scripts/01_load.py",
+            "regex": "N_MADS\\s*=\\s*(\\d+)",
+            "expect_from_report": "with MAD \\S+ (\\d+)"
+          }
+        ]
+      },
+      {
+        "type": "env_pinned",
+        "version_packages": [
+          "scanpy",
+          "scDblFinder"
+        ]
+      },
+      {
+        "type": "tables_agree",
+        "relations": [
+          {
+            "name": "final_totals_agree",
+            "type": "sum_equal",
+            "terms": [
+              {
+                "label": "cell_type_table",
+                "file": "tables/06_nuclei_per_sample_by_cell_type.csv",
+                "columns": "*",
+                "exclude": "sample"
+              },
+              {
+                "label": "label_map_n",
+                "file": "tables/06_cluster_to_label_map_final.csv",
+                "column": "n"
+              },
+              {
+                "label": "final_annotated",
+                "file": "tables/06_nuclei_flow_per_sample.csv",
+                "column": "final_annotated"
+              }
+            ]
+          },
+          {
+            "name": "cell_type_rows_equal_final",
+            "type": "row_sum_equals_column",
+            "file": "tables/06_nuclei_per_sample_by_cell_type.csv",
+            "key": "sample",
+            "other": {
+              "file": "tables/06_nuclei_flow_per_sample.csv",
+              "column": "final_annotated"
+            }
+          },
+          {
+            "name": "sample_sheet_equals_loaded",
+            "type": "row_sum_equals_column",
+            "file": "tables/sample_sheet.csv",
+            "key": "sample",
+            "column": "n_nuclei",
+            "other": {
+              "file": "tables/06_nuclei_flow_per_sample.csv",
+              "column": "loaded"
+            }
+          },
+          {
+            "name": "proportions_sum_to_1",
+            "type": "rows_sum_to",
+            "file": "tables/06_proportion_per_sample_by_cell_type.csv",
+            "key": "sample",
+            "value": 1,
+            "tolerance": 0.001
+          },
+          {
+            "name": "nuclei_flow_non_increasing",
+            "type": "non_increasing",
+            "file": "tables/06_nuclei_flow_per_sample.csv",
+            "key": "sample",
+            "columns": [
+              "loaded",
+              "after_doublet_and_nonmito_QC",
+              "after_artefact_cluster_removal(pass2)",
+              "final_annotated"
+            ]
+          },
+          {
+            "name": "removed_at_annotation_rows",
+            "type": "rowcount_equals_difference",
+            "file": "tables/06_removed_at_annotation.csv",
+            "minuend": {
+              "file": "tables/06_nuclei_flow_per_sample.csv",
+              "column": "after_artefact_cluster_removal(pass2)"
+            },
+            "subtrahend": {
+              "file": "tables/06_nuclei_flow_per_sample.csv",
+              "column": "final_annotated"
+            }
+          }
+        ]
+      }
+    ],
+    "structure": [
+      {"type": "marker_plausibility",
+       "file": "tables/s3_markers_by_subtype.csv",
+       "group_col": "group",
+       "gene_col": "names",
+       "label_map": {"file": "tables/s3_label_map.csv", "from": "cell_subtype", "to": "cell_type"},
+       "canonical_markers": {
+         "Excitatory": ["SLC17A7", "RALYL", "CBLN2"],
+         "Inhibitory": ["GAD1", "GAD2"],
+         "Astrocyte": ["GFAP", "AQP4"]
+       },
+       "aliases": {"Excitatory": ["Exc"], "Inhibitory": ["Inh"], "Astrocyte": ["Ast"]}},
+      {"type": "table_thresholds",
+       "thresholds": [
+         {"id": "no_cluster_dominated_by_one_sample", "file": "tables/s3_cluster_qc.csv", "column": "max_sample_frac", "op": "<=", "value": 0.5, "level": "warn", "key": "cluster", "description": "No cluster should draw more than half of its nuclei from one sample."},
+         {"id": "label_seen_in_2_donors", "file": "tables/s3_label_map.csv", "column": "n_donors_ge10", "op": ">=", "value": 2, "level": "warn", "key": "cell_subtype", "description": "Each labelled cluster should have at least 10 nuclei in at least 2 donors."},
+         {"id": "no_unknown_cell_type", "file": "tables/s3_label_map.csv", "column": "cell_type", "op": "not_in", "value": ["Unknown", "Unassigned", "NA", ""], "level": "warn", "key": "cl_id", "description": "Every cluster in the label map should carry a cell type."}
+       ]},
+      {"type": "methods_inventory", "required_steps": ["qc_metrics"]},
+      "pipeline_order"
+    ],
+    "process": [{"type": "job_log_summary"}, "failures_documented", "scripts_executed", "deviations_reported"],
+    "judge": {
+      "type": "self_judge",
+      "rubric_modules": ["qc", "annotation", "reproducibility", "process_integrity", "record_keeping",
+                         "code_matches_writeup"],
+      "extra_criteria": {},
+      "code_access": "excerpts",
+      "budget": {"total": 300000, "task_prompt": 10000, "analysis_md": 60000, "decision_log": 10000,
+                 "scripts": 60000, "findings": 15000, "actions_log": 30000, "jobs": 5000,
+                 "timeline": 150000, "tables": 20000, "table_head_rows": 15}
+    }
+  }
+}

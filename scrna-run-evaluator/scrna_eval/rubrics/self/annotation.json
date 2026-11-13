@@ -1,0 +1,7 @@
+{
+  "module": "annotation",
+  "title": "Cell-type annotation",
+  "criteria": {
+    "annotation_evidence": "Is each cell-type label supported by marker evidence produced in this run (named markers and their specificity), are ambiguous, mixed or low-quality clusters handled explicitly, and was annotation done without withheld labels or published results?"
+  }
+}

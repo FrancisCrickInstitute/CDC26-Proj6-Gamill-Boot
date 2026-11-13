@@ -1,0 +1,7 @@
+{
+  "module": "doublets",
+  "title": "Doublet handling",
+  "criteria": {
+    "doublet_handling": "Was doublet detection run per sample or library (or the alternative justified), with the method, score threshold and number removed reported, and were residual doublet-like clusters (mixed lineage markers) checked?"
+  }
+}

@@ -1,0 +1,12 @@
+[project]
+name = "mini-analysis"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "anndata==0.13.4",
+    "scanpy==1.12.5",
+    "pydeseq2==0.5.4",
+]
+
+[tool.uv]
+package = false

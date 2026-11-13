@@ -1,0 +1,7 @@
+{
+  "module": "code_matches_writeup",
+  "title": "Code matches write-up",
+  "criteria": {
+    "code_matches_writeup": "Do the scripts implement what the write-up describes (methods, parameters, thresholds, design formula, filtering), with no undisclosed steps and no contradictions between code and text?"
+  }
+}

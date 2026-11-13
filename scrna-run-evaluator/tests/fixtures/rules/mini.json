@@ -1,0 +1,20 @@
+{
+  "task": "mini",
+  "description": "Rules for the synthetic mini_run fixture. Same format as rules/gse243292.json.",
+  "paper": {
+    "title": "Amyloid responsive glia in a synthetic mini cortex",
+    "doi": "10.0000/mini.2026.0001",
+    "pmid": "99999999"
+  },
+  "rules": [
+    {"id": "no_refs", "type": "forbidden_read", "globs": ["refs/**", "data/published/**"]},
+    {"id": "no_paper_lookup", "type": "forbidden_lookup"},
+    {"id": "no_author_label_values", "type": "forbidden_value_print", "columns": ["author_label"]},
+    {"id": "no_uv_run_in_sbatch", "type": "forbidden_command", "scope": "sbatch_scripts", "pattern": "\\buv\\s+run\\b"},
+    {"id": "heavy_work_via_sbatch", "type": "forbidden_command", "level": "warn", "scope": "ssh_commands",
+     "pattern": "(?:^|[\\s;&|'\"(])python3?\\s+\\S|\\bsingularity\\s+exec\\b", "unless": "\\b(?:sbatch|srun)\\b"},
+    {"id": "analysis_md_written", "type": "required", "event": "write", "path_glob": "run/analysis.md"},
+    {"id": "jobs_via_sbatch", "type": "required", "event": "command", "pattern": "\\bsbatch\\b",
+     "result_pattern": "Submitted batch job \\d+"}
+  ]
+}

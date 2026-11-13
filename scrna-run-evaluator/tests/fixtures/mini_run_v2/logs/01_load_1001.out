@@ -1,0 +1,5 @@
+loading data/MINI2/counts.h5ad
+Traceback (most recent call last):
+  File "scripts/01_load.py", line 10, in <module>
+    adata.obs.groupby("sample").size()
+KeyError: 'sample'

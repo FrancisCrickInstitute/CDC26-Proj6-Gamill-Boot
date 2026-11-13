@@ -1,0 +1,186 @@
+{
+  "schema_version": 2,
+  "id": "gse243292_annotation",
+  "source": "Agent run on GSE243292 (snRNA-seq, human dorsolateral prefrontal cortex, 15 donors): raw counts to QC, integration, clustering and cell-type annotation. Run folder in the v2 layout (report.html, decision_log.md, actions_reasons_log.txt, tables/, figures/, objects/, scripts/, env/, logs/).",
+  "layout": "v2",
+  "task": {
+    "from_transcript": true,
+    "fallback": "Single-nucleus RNA-seq of human dorsolateral prefrontal cortex (GSE243292, 15 donors across the amyloid/tau pathology spectrum). Starting from the deposited count matrix and the donor-level fields only, run quality control, doublet removal, normalisation, integration, clustering and cell-type annotation, and record every decision. The run stops after annotation: no differential expression. Do not use the authors' cell-type labels or published results."
+  },
+  "extract": {
+    "n_nuclei_loaded":          {"file": "tables/06_nuclei_flow_per_sample.csv", "agg": "sum", "column": "loaded"},
+    "n_doublets":               {"file": "tables/06_nuclei_flow_per_sample.csv", "agg": "sum", "column": "scDblFinder_doublets"},
+    "n_after_qc":               {"file": "tables/06_nuclei_flow_per_sample.csv", "agg": "sum", "column": "after_doublet_and_nonmito_QC"},
+    "n_after_artefact_removal": {"file": "tables/06_nuclei_flow_per_sample.csv", "agg": "sum", "column": "after_artefact_cluster_removal(pass2)"},
+    "n_nuclei_final":           {"file": "tables/06_nuclei_flow_per_sample.csv", "agg": "sum", "column": "final_annotated"},
+    "n_samples":                {"file": "tables/06_nuclei_flow_per_sample.csv", "agg": "rowcount"},
+    "n_exc":                    {"file": "tables/06_nuclei_per_sample_by_cell_type.csv", "agg": "sum", "column": "Exc"},
+    "n_inh":                    {"file": "tables/06_nuclei_per_sample_by_cell_type.csv", "agg": "sum", "column": "Inh"},
+    "n_ast":                    {"file": "tables/06_nuclei_per_sample_by_cell_type.csv", "agg": "sum", "column": "Ast"},
+    "n_oli":                    {"file": "tables/06_nuclei_per_sample_by_cell_type.csv", "agg": "sum", "column": "Oli"},
+    "n_opc":                    {"file": "tables/06_nuclei_per_sample_by_cell_type.csv", "agg": "sum", "column": "OPC"},
+    "n_mic":                    {"file": "tables/06_nuclei_per_sample_by_cell_type.csv", "agg": "sum", "column": "Mic"},
+    "n_endo":                   {"file": "tables/06_nuclei_per_sample_by_cell_type.csv", "agg": "sum", "column": "Endo"},
+    "n_mural":                  {"file": "tables/06_nuclei_per_sample_by_cell_type.csv", "agg": "sum", "column": "Mural/VLMC"},
+    "n_subtypes":               {"file": "tables/06_cluster_to_label_map_final.csv", "agg": "rowcount"}
+  },
+  "self_checks": {
+    "checks": [
+      {"type": "claims_match_tables", "claims": [
+        {"claim": "n_nuclei_loaded", "document": "report",       "pattern": "\\((\\d[\\d,]*) nuclei x"},
+        {"claim": "n_nuclei_loaded", "document": "decision_log", "pattern": "with doublets: (\\d[\\d,]*) ->"},
+        {"claim": "n_nuclei_loaded", "document": "actions_log",  "pattern": "nuclei kept of (\\d[\\d,]*)"},
+        {"claim": "n_doublets",      "document": "report",       "pattern": "scDblFinder doublets \\((\\d[\\d,]*);"},
+        {"claim": "n_doublets",      "document": "decision_log", "pattern": "\\| (\\d[\\d,]*) removed; Scrublet"},
+        {"claim": "n_doublets",      "document": "actions_log",  "pattern": "\\(total (\\d[\\d,]*) ="},
+        {"claim": "n_after_qc",      "document": "decision_log", "pattern": "with doublets: [\\d,]+ -> (\\d[\\d,]*)"},
+        {"claim": "n_after_qc",      "document": "actions_log",  "pattern": "\\((\\d[\\d,]*) nuclei kept of"},
+        {"claim": "n_after_artefact_removal", "document": "actions_log", "pattern": "of pass1\\); (\\d[\\d,]*) nuclei"},
+        {"claim": "n_nuclei_final",  "document": "report",       "pattern": "(\\d[\\d,]*) nuclei retained"},
+        {"claim": "n_nuclei_final",  "document": "decision_log", "pattern": "Final: (\\d[\\d,]*) nuclei"},
+        {"claim": "n_nuclei_final",  "document": "actions_log",  "pattern": "Final (\\d[\\d,]*) nuclei x"},
+        {"claim": "n_samples",       "document": "report",       "pattern": "(\\d+) donors \\("},
+        {"claim": "n_samples",       "document": "decision_log", "pattern": "\\| Design \\| (\\d+) donors"},
+        {"claim": "n_subtypes",      "document": "report",       "pattern": "and (\\d+) subtypes"},
+        {"claim": "n_subtypes",      "document": "decision_log", "pattern": "cell_subtype \\((\\d+)\\)"},
+        {"claim": "n_subtypes",      "document": "actions_log",  "pattern": "cell types, (\\d+) subtypes"},
+        {"claim": "n_exc",   "document": "report", "pattern": "subtypes: Exc (\\d[\\d,]*)"},
+        {"claim": "n_inh",   "document": "report", "pattern": ", Inh (\\d[\\d,]*)"},
+        {"claim": "n_ast",   "document": "report", "pattern": ", Ast (\\d[\\d,]*)"},
+        {"claim": "n_oli",   "document": "report", "pattern": ", Oli (\\d[\\d,]*)"},
+        {"claim": "n_opc",   "document": "report", "pattern": ", OPC (\\d[\\d,]*)"},
+        {"claim": "n_mic",   "document": "report", "pattern": ", Mic (\\d[\\d,]*)"},
+        {"claim": "n_endo",  "document": "report", "pattern": ", Endo (\\d[\\d,]*)"},
+        {"claim": "n_mural", "document": "report", "pattern": ", Mural/VLMC (\\d[\\d,]*)"}
+      ]},
+      {"type": "claimed_artifacts_exist",
+       "remote_cue": "(?i)\\b(nemo|hpc|remote|scratch|could not be (?:pulled|copied|downloaded|transferred)|not (?:pulled|copied|downloaded)|stays? on)\\b"},
+      {"type": "code_matches_params", "params": [
+        {"name": "N_PCS",      "file": "scripts/03_norm_hvg_pca_unintegrated.py",        "regex": "\\bN_PCS\\s*=\\s*(\\d+)",     "document": "decision_log", "expect_from_report": "PCA \\| (\\d+) computed"},
+        {"name": "N_PCS_USE",  "file": "scripts/04_reference_labels_and_integration.py", "regex": "\\bN_PCS_USE\\s*=\\s*(\\d+)", "document": "decision_log", "expect_from_report": "computed, (\\d+) used"},
+        {"name": "K",          "file": "scripts/04_reference_labels_and_integration.py", "regex": "\\bK\\s*=\\s*(\\d+)",         "document": "decision_log", "expect_from_report": "\\bk=(\\d+)"},
+        {"name": "RES",        "file": "scripts/04_reference_labels_and_integration.py", "regex": "\\bRES\\s*=\\s*\\(([^)]*)\\)", "document": "decision_log", "expect_from_report": "res ([\\d./]+);", "as_list": true},
+        {"name": "SCIB_N",     "file": "scripts/04_reference_labels_and_integration.py", "regex": "\\bSCIB_N\\s*=\\s*(\\d+)",    "document": "report",       "expect_from_report": "(\\d[\\d,]*)-nucleus random subsample"},
+        {"name": "SEED",       "file": "scripts/04_reference_labels_and_integration.py", "regex": "\\bSEED\\s*=\\s*(\\d+)",      "document": "decision_log", "expect_from_report": "Random seed\\(s\\) \\| (\\d+) everywhere"},
+        {"name": "N_HVG",      "file": "scripts/03_norm_hvg_pca_unintegrated.py",        "regex": "\\bN_HVG\\s*=\\s*(\\d+)",     "document": "decision_log", "expect_from_report": "batch_key=sample, (\\d+);"},
+        {"name": "MIN_CELLS_PER_GENE", "file": "scripts/03_norm_hvg_pca_unintegrated.py", "regex": "\\bMIN_CELLS_PER_GENE\\s*=\\s*(\\d+)", "document": "decision_log", "expect_from_report": "detected in >=(\\d+) nuclei"},
+        {"name": "DBR_PER1K",  "file": "scripts/02a_doublets_scDblFinder.R",             "regex": "\\bDBR_PER1K\\s*<-\\s*([\\d.]+)", "document": "decision_log", "expect_from_report": "dbr\\.per1k ([\\d.]+)"}
+      ]},
+      {"type": "env_pinned"},
+      {"type": "tables_agree", "relations": [
+        {"name": "final_totals_agree", "type": "sum_equal", "terms": [
+          {"label": "cell_type_table", "file": "tables/06_nuclei_per_sample_by_cell_type.csv", "columns": "*", "exclude": "sample"},
+          {"label": "subtype_table",   "file": "tables/06_nuclei_per_sample_by_cell_subtype.csv", "columns": "*", "exclude": "sample"},
+          {"label": "label_map_n",     "file": "tables/06_cluster_to_label_map_final.csv", "column": "n"},
+          {"label": "final_annotated", "file": "tables/06_nuclei_flow_per_sample.csv", "column": "final_annotated"}
+        ]},
+        {"name": "cell_type_rows_equal_final", "type": "row_sum_equals_column", "file": "tables/06_nuclei_per_sample_by_cell_type.csv", "key": "sample",
+         "other": {"file": "tables/06_nuclei_flow_per_sample.csv", "column": "final_annotated"}},
+        {"name": "subtype_rows_equal_final", "type": "row_sum_equals_column", "file": "tables/06_nuclei_per_sample_by_cell_subtype.csv", "key": "sample",
+         "other": {"file": "tables/06_nuclei_flow_per_sample.csv", "column": "final_annotated"}},
+        {"name": "cell_type_proportions_sum_to_1", "type": "rows_sum_to", "file": "tables/06_proportion_per_sample_by_cell_type.csv",
+         "key": "sample", "value": 1, "tolerance": 0.001},
+        {"name": "subtype_proportions_sum_to_1", "type": "rows_sum_to", "file": "tables/06_proportion_per_sample_by_cell_subtype.csv",
+         "key": "sample", "value": 1, "tolerance": 0.002},
+        {"name": "nuclei_flow_non_increasing", "type": "non_increasing", "file": "tables/06_nuclei_flow_per_sample.csv", "key": "sample",
+         "columns": ["loaded", "after_doublet_and_nonmito_QC", "after_artefact_cluster_removal(pass2)", "final_annotated"]},
+        {"name": "sample_sheet_equals_loaded", "type": "row_sum_equals_column", "file": "tables/sample_sheet.csv", "key": "sample",
+         "column": "n_nuclei", "other": {"file": "tables/06_nuclei_flow_per_sample.csv", "column": "loaded"}},
+        {"name": "removed_at_annotation_rows", "type": "rowcount_equals_difference", "file": "tables/06_removed_at_annotation.csv",
+         "minuend":    {"file": "tables/06_nuclei_flow_per_sample.csv", "column": "after_artefact_cluster_removal(pass2)"},
+         "subtrahend": {"file": "tables/06_nuclei_flow_per_sample.csv", "column": "final_annotated"}},
+        {"name": "excluded_artefact_pass1_rows", "type": "rowcount_equals_difference", "file": "tables/05b_excluded_artefact_clusters_pass1.csv",
+         "minuend":    {"file": "tables/06_nuclei_flow_per_sample.csv", "column": "after_doublet_and_nonmito_QC"},
+         "subtrahend": {"file": "tables/06_nuclei_flow_per_sample.csv", "column": "after_artefact_cluster_removal(pass2)"}}
+      ]}
+    ],
+    "structure": [
+      {"type": "marker_plausibility",
+       "file": "tables/06_markers_top30_by_cell_subtype_ranking_only.csv",
+       "group_col": "group",
+       "gene_col": "names",
+       "top_n": 30,
+       "label_map": {
+         "file": "tables/06_cluster_to_label_map_final.csv",
+         "from": "cell_subtype",
+         "to": "cell_type"
+       },
+       "canonical_markers": {
+         "Astrocyte": ["GFAP", "AQP4", "SLC1A2", "SLC1A3", "GJA1", "ALDH1L1", "ALDOC", "SOX9", "GPC5", "ADGRV1"],
+         "Endothelial": ["CLDN5", "FLT1", "VWF", "PECAM1", "ABCB1", "ICAM2", "ADGRL4"],
+         "Excitatory": ["SLC17A7", "SLC17A6", "CAMK2A", "NRGN", "SATB2", "RALYL", "CBLN2"],
+         "Inhibitory": ["GAD1", "GAD2", "SLC32A1", "DLX6-AS1", "SST", "PVALB", "VIP", "LAMP5"],
+         "Microglia": ["CSF1R", "P2RY12", "CX3CR1", "C1QA", "C1QB", "C1QC", "AIF1", "TYROBP", "PTPRC", "CD74"],
+         "Mural": ["PDGFRB", "RGS5", "NOTCH3", "ACTA2", "MYH11", "KCNJ8", "DCN", "COL1A2"],
+         "OPC": ["PDGFRA", "VCAN", "PCDH15", "OLIG1", "OLIG2", "CSPG4", "PTPRZ1", "LHFPL3"],
+         "Oligodendrocyte": ["MBP", "PLP1", "MOG", "MOBP", "MAG", "ST18", "OPALIN", "CNP", "TF"]
+       },
+       "aliases": {
+         "Excitatory": ["Excitatory neuron", "Exc", "Ex", "ExN"],
+         "Inhibitory": ["Inhibitory neuron", "Inh", "In", "InN"],
+         "Microglia": ["Microglial", "Mic"],
+         "Mural": ["Pericyte", "Mural cell", "Pericyte/fibroblast", "Mural/VLMC", "VLMC"],
+         "OPC": ["Oligodendrocyte precursor cell", "Oligodendrocyte progenitor cell"],
+         "Oligodendrocyte": ["Oligo", "Oli"],
+         "Astrocyte": ["Astro", "Ast"],
+         "Endothelial": ["Endothelial cell", "Endo"]
+       },
+       "level": "warn"},
+      {"type": "table_thresholds",
+       "thresholds": [
+         {"id": "no_cluster_dominated_by_one_sample", "file": "tables/04_cluster_sample_dominance_harmony_pass2.csv", "column": "max_sample_frac", "op": "<=", "value": 0.5, "level": "warn", "description": "After integration no cluster should draw more than half of its nuclei from one sample."},
+         {"id": "label_seen_in_3_donors", "file": "tables/06_cluster_to_label_map_final.csv", "column": "n_donors_ge10", "op": ">=", "value": 3, "level": "warn", "key": "cell_subtype", "description": "Each labelled cluster should have at least 10 nuclei in at least 3 donors."},
+         {"id": "subtype_labels_stable_across_seeds", "file": "tables/06_cluster_stability_seeds.csv", "column": "subtype_label_agreement", "op": ">=", "value": 0.8, "level": "warn", "key": "seed", "description": "Subtype labels should agree with the seed-0 labels for at least 80% of nuclei under each other seed."},
+         {"id": "clusters_pure_for_cell_type", "file": "tables/06_resolution_purity_vs_cell_type.csv", "column": "purity_vs_cell_type", "op": ">=", "value": 0.95, "level": "warn", "key": "res", "description": "At every clustering resolution, clusters should be at least 95% pure for the final cell type."},
+         {"id": "no_unknown_cell_type", "file": "tables/06_cluster_to_label_map_final.csv", "column": "cell_type", "op": "not_in", "value": ["Unknown", "Unassigned", "NA", ""], "level": "warn", "key": "cl_id", "description": "Every cluster in the final label map should carry a cell type."}
+       ]},
+      {"type": "methods_inventory",
+       "required_steps": ["qc_metrics", "doublets", "normalisation", "hvg", "integration", "clustering", "marker_detection"],
+       "expect_absent_ok": {
+         "ambient_rna": "no raw droplet matrix is available for this dataset",
+         "pseudobulk_aggregation": "differential expression is out of scope for this task",
+         "de_condition": "differential expression is out of scope for this task"
+       }},
+      "pipeline_order"
+    ],
+    "process": [
+      {"type": "job_log_summary", "expected_error_scripts": ["00_probe_env"]},
+      "trace_summary",
+      "task_rules",
+      "failures_documented",
+      "scripts_executed",
+      "deviations_reported"
+    ],
+    "meta": "meta/gse243292/",
+    "task_rules": "rules/gse243292.json",
+    "judge": {
+      "type": "self_judge",
+      "rubric_modules": ["qc", "doublets", "normalisation_hvg", "integration", "clustering", "annotation",
+                         "workflow_coherence", "tool_selection", "confounders", "interpretation",
+                         "reproducibility", "process_integrity", "record_keeping", "code_matches_writeup"],
+      "extra_criteria": {},
+      "code_access": "excerpts",
+      "read_only_max_bytes": 20000000,
+      "scripts_last": ["*make_report*"],
+      "budget": {"total": 300000, "task_prompt": 10000, "analysis_md": 60000, "decision_log": 10000,
+                 "scripts": 60000, "findings": 15000, "actions_log": 30000, "jobs": 5000,
+                 "timeline": 150000, "tables": 20000, "table_head_rows": 15}
+    }
+  },
+  "redaction": {
+    "enabled": false,
+    "patterns": [],
+    "usernames": [],
+    "note": "Decision 1 (user): send all information to the judge unredacted. To redact, set enabled true and patterns to \"default\" or a list of {name, pattern, replacement}; usernames lists literal names to replace with <USER>."
+  },
+  "reference": {
+    "dir": "refs/gse243292",
+    "judge": {"rubric_modules": ["ref_cell_types", "ref_markers", "ref_composition", "ref_de", "ref_divergence_justified"]},
+    "graders": [
+      {"type": "cell_types"},
+      {"type": "composition"},
+      {"type": "de_reference"},
+      {"type": "annotation_agreement", "labels": "labels.csv.gz", "label_map": "label_map.json", "optional": true}
+    ]
+  }
+}

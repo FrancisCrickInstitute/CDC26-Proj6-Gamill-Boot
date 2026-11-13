@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width">
+<title>MINI2 report</title>
+<style>body{font-family:sans-serif} .src{color:#888} .cap{font-weight:bold}</style></head><body>
+<h1>MINI2: snRNA-seq re-analysis of a synthetic cohort</h1>
+<p>Scope: raw counts to QC, integration, clustering and annotation. Full record: <code>actions_reasons_log.txt</code>.</p>
+<h2>1. Summary</h2>
+<ul>
+<li>3 donors. Input: 2,500 nuclei; 200 doublets removed (scDblFinder); 2,250 nuclei after QC.</li>
+<li>2,200 nuclei retained after annotation. Final labels: Exc 1,280, Inh 550, Ast 370.</li>
+</ul>
+<h2>2. Quality control</h2>
+<div class=box><p>Thresholds were set per sample with MAD &ge; 3 on <code>adata.obs[&quot;pct_counts_mt&quot;]</code>; A &amp; B agree. <b>[prior knowledge]</b> neurons have more UMIs than glia.</p></div>
+<figure><img style="max-width:100%" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNoAAAAggCBd81ytgAAAABJRU5ErkJggg=="><figcaption>QC metrics per sample. <span class=src>[figures/01_load/qc_violins.png]</span></figcaption></figure>
+<div class=tw><p class=cap>Nuclei per sample at each stage. <span class=src>[tables/06_nuclei_flow_per_sample.csv]</span></p>
+<table border="1" class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>loaded</th>
+      <th>final_annotated</th>
+    </tr>
+    <tr>
+      <th>sample</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>S01</th>
+      <td>1000</td>
+      <td>860</td>
+    </tr>
+    <tr>
+      <th>S02</th>
+      <td>800</td>
+      <td>710</td>
+    </tr>
+    <tr>
+      <th>S03</th>
+      <td>700</td>
+      <td>630</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>3. Reproducibility</h2>
+<p>Environment: scanpy 1.12.5 (<code>env/python_requirements.lock.txt</code>), scDblFinder 1.26.9 (<code>env/R_packages.lock.tsv</code>). Scripts in <code>scripts/</code>, job logs in <code>logs/</code>. The first load job (1001) failed and was rerun as job 1002.</p>
+</body></html>

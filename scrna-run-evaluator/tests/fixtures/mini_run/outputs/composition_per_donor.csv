@@ -1,0 +1,5 @@
+sampleID,group,n_Astrocyte,n_Microglia,n_Neuron,pct_Astrocyte,pct_Microglia,pct_Neuron
+1,ctrl,100,20,380,20.0,4.0,76.0
+2,ctrl,80,30,290,20.0,7.5,72.5
+3,case,120,40,340,24.0,8.0,68.0
+4,case,60,10,30,60.0,10.0,30.0

@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "task_id": "gse243292_celltypes_de",
+
+  "provenance": {
+    "illustrative": true,
+    "note": "Structure example only. Every fact, quote and number below is a placeholder, NOT taken from the GSE243292 paper. Graders must refuse a reference.json with illustrative=true unless run with --allow-unreviewed-reference.",
+    "citation": "<authors, year, journal, DOI>",
+    "paper_md": "paper.md",
+    "paper_md_sha256": "<sha256 of paper.md this file was drafted from>",
+    "drafted_by": "tools/draft_reference.py (claude-opus-5-5)",
+    "drafted_on": "2026-11-12",
+    "reviewed_by": null,
+    "reviewed_on": null
+  },
+
+  "conventions": {
+    "gene_match": "case_insensitive_symbol",
+    "padj_threshold": 0.05,
+    "check_values": {
+      "deterministic": "a Part 2 grader (R3) scores this fact from the agent's tables",
+      "judge": "only the paper judge (R2) uses this fact; too qualitative for a fixed check"
+    },
+    "evidence": "every fact has a verbatim quote from paper.md and an anchor (section > subsection, para N; or figure panel)"
+  },
+
+  "dataset": {
+    "n_donors": {
+      "value": 15,
+      "check": "deterministic",
+      "evidence": {"quote": "Single-nucleus RNA-seq was performed on post-mortem cortex from 15 donors.", "anchor": "Methods > Human samples, para 1"}
+    },
+    "n_nuclei_after_qc": {
+      "value": 120000,
+      "tolerance_rel": 0.15,
+      "check": "deterministic",
+      "evidence": {"quote": "After quality control, approximately 120,000 nuclei were retained.", "anchor": "Results > Atlas overview, para 1"}
+    },
+    "groups": {
+      "atscore": {"levels": ["A-T-", "A+T-", "A+T+"], "meaning": "amyloid / tau pathology stage"},
+      "apoe":    {"levels": ["E3/E3", "E3/E4", "E4/E4"]},
+      "trem2":   {"levels": ["WT", "R47H"]},
+      "evidence": {"quote": "Donors were stratified by amyloid and tau pathology (A/T score), APOE genotype and TREM2 R47H carrier status.", "anchor": "Methods > Human samples, para 2"}
+    }
+  },
+
+  "cell_types": [
+    {
+      "id": "astrocyte", "name_in_paper": "Astrocytes", "aliases": ["Astro", "AST"], "level": "major",
+      "markers": ["AQP4", "GFAP", "SLC1A2", "GJA1"],
+      "check": "deterministic",
+      "evidence": {"quote": "Astrocytes were identified by AQP4, GFAP, SLC1A2 and GJA1.", "anchor": "Results > Atlas overview, para 2; Fig. 1c"}
+    },
+    {
+      "id": "endothelial", "name_in_paper": "Endothelial cells", "aliases": ["Endo", "EC"], "level": "major",
+      "markers": ["CLDN5", "FLT1", "VWF"],
+      "check": "deterministic",
+      "evidence": {"quote": "Endothelial cells expressed CLDN5, FLT1 and VWF.", "anchor": "Results > Atlas overview, para 2; Fig. 1c"}
+    },
+    {
+      "id": "excitatory_neuron", "name_in_paper": "Excitatory neurons", "aliases": ["Exc", "ExN"], "level": "major",
+      "markers": ["SLC17A7", "SATB2", "RALYL"],
+      "check": "deterministic",
+      "evidence": {"quote": "Excitatory neurons (SLC17A7, SATB2) ...", "anchor": "Results > Atlas overview, para 2; Fig. 1c"}
+    },
+    {
+      "id": "inhibitory_neuron", "name_in_paper": "Inhibitory neurons", "aliases": ["Inh", "InN"], "level": "major",
+      "markers": ["GAD1", "GAD2"],
+      "check": "deterministic",
+      "evidence": {"quote": "... and inhibitory neurons (GAD1, GAD2).", "anchor": "Results > Atlas overview, para 2; Fig. 1c"}
+    },
+    {
+      "id": "microglia", "name_in_paper": "Microglia", "aliases": ["Micro", "MG"], "level": "major",
+      "markers": ["CSF1R", "P2RY12", "C1QA", "CX3CR1"],
+      "check": "deterministic",
+      "evidence": {"quote": "Microglia were marked by CSF1R, P2RY12, C1QA and CX3CR1.", "anchor": "Results > Atlas overview, para 2; Fig. 1c"},
+      "subtypes": [
+        {
+          "id": "microglia_activated", "name_in_paper": "Activated microglia", "level": "subtype",
+          "markers": ["SPP1", "APOE", "CD9"],
+          "check": "judge",
+          "evidence": {"quote": "A subcluster of microglia expressing SPP1, APOE and CD9 was enriched in A+T+ donors.", "anchor": "Results > Microglial states, para 1; Fig. 3a"}
+        }
+      ]
+    },
+    {
+      "id": "pericyte", "name_in_paper": "Pericytes", "aliases": ["PC", "Peri"], "level": "major",
+      "markers": ["PDGFRB", "RGS5", "NOTCH3"],
+      "check": "deterministic",
+      "evidence": {"quote": "Pericytes (PDGFRB, RGS5) and fibroblasts (DCN, COL1A2) were annotated separately.", "anchor": "Results > Atlas overview, para 3"}
+    },
+    {
+      "id": "fibroblast", "name_in_paper": "Fibroblasts", "aliases": ["Fib", "VLMC"], "level": "major",
+      "markers": ["DCN", "COL1A2"],
+      "check": "deterministic",
+      "evidence": {"quote": "Pericytes (PDGFRB, RGS5) and fibroblasts (DCN, COL1A2) were annotated separately.", "anchor": "Results > Atlas overview, para 3"}
+    },
+    {
+      "id": "opc", "name_in_paper": "OPCs", "aliases": ["OPC", "Oligodendrocyte precursor cells"], "level": "major",
+      "markers": ["PDGFRA", "VCAN", "PCDH15"],
+      "check": "deterministic",
+      "evidence": {"quote": "OPCs expressed PDGFRA, VCAN and PCDH15.", "anchor": "Results > Atlas overview, para 2; Fig. 1c"}
+    },
+    {
+      "id": "oligodendrocyte", "name_in_paper": "Oligodendrocytes", "aliases": ["Oligo", "OLG"], "level": "major",
+      "markers": ["MBP", "PLP1", "MOBP", "ST18"],
+      "check": "deterministic",
+      "evidence": {"quote": "Oligodendrocytes (MBP, PLP1, MOBP) ...", "anchor": "Results > Atlas overview, para 2; Fig. 1c"}
+    }
+  ],
+
+  "composition": [
+    {
+      "id": "comp_most_abundant",
+      "type": "most_abundant",
+      "cell_type": "oligodendrocyte",
+      "scope": {"donors": "all"},
+      "check": "deterministic",
+      "evidence": {"quote": "Oligodendrocytes were the most abundant population overall.", "anchor": "Results > Atlas overview, para 4; Fig. 1d"}
+    },
+    {
+      "id": "comp_microglia_pathology",
+      "type": "group_difference",
+      "cell_type": "microglia",
+      "test_group": {"atscore": "A+T+"},
+      "ref_group": {"atscore": "A-T-"},
+      "direction": "higher",
+      "statistically_significant": false,
+      "check": "deterministic",
+      "evidence": {"quote": "Microglial proportions trended higher in A+T+ donors but the difference was not significant.", "anchor": "Results > Atlas overview, para 4; Fig. 1e"}
+    },
+    {
+      "id": "comp_microglia_pct",
+      "type": "proportion",
+      "cell_type": "microglia",
+      "scope": {"donors": "all"},
+      "value_pct": 3.0,
+      "tolerance_abs_pct": 1.5,
+      "check": "deterministic",
+      "evidence": {"quote": "Microglia comprised ~3% of nuclei.", "anchor": "Results > Atlas overview, para 4"}
+    },
+    {
+      "id": "comp_donor_variability",
+      "type": "qualitative",
+      "statement": "Oligodendrocyte fraction varied strongly between donors, attributed to differences in white-matter content of the dissection.",
+      "check": "judge",
+      "evidence": {"quote": "Variation in oligodendrocyte fraction likely reflects differing white-matter content between dissections.", "anchor": "Discussion, para 5"}
+    }
+  ],
+
+  "de": {
+    "design": {
+      "unit": "donor",
+      "method": "pseudobulk",
+      "tool": "DESeq2",
+      "covariates": ["sex", "age", "pmi"],
+      "min_cells_per_donor": 10,
+      "check": "judge",
+      "evidence": {"quote": "Differential expression was tested on donor-level pseudobulk counts with DESeq2, adjusting for sex, age and post-mortem interval.", "anchor": "Methods > Differential expression, para 1"}
+    },
+
+    "contrasts": [
+      {
+        "id": "pathology_late_vs_none",
+        "name_in_paper": "A+T+ vs A−T−",
+        "test_group": {"atscore": "A+T+"},
+        "ref_group": {"atscore": "A-T-"},
+        "results": [
+          {
+            "cell_type": "microglia",
+            "headline_genes": [
+              {"gene": "SPP1", "direction": "up"},
+              {"gene": "APOE", "direction": "up"},
+              {"gene": "P2RY12", "direction": "down"}
+            ],
+            "n_significant": {"value": 250, "approx": true, "tolerance_rel": 0.5},
+            "check": "deterministic",
+            "evidence": {"quote": "In microglia, 250 genes were differentially expressed, including upregulation of SPP1 and APOE and loss of the homeostatic marker P2RY12.", "anchor": "Results > Microglial states, para 2; Fig. 3c"}
+          },
+          {
+            "cell_type": "astrocyte",
+            "headline_genes": [
+              {"gene": "GFAP", "direction": "up"}
+            ],
+            "n_significant": null,
+            "check": "deterministic",
+            "evidence": {"quote": "Astrocytes upregulated GFAP in A+T+ donors.", "anchor": "Results > Astrocytes, para 1; Fig. 4b"}
+          }
+        ]
+      },
+      {
+        "id": "apoe4_carrier_vs_e3e3",
+        "name_in_paper": "APOE4 carriers vs APOE3/3",
+        "test_group": {"apoe": ["E3/E4", "E4/E4"]},
+        "ref_group": {"apoe": "E3/E3"},
+        "covariates_in_paper": ["atscore"],
+        "results": [
+          {
+            "cell_type": "astrocyte",
+            "headline_genes": [
+              {"gene": "LDLR", "direction": "down"},
+              {"gene": "CHI3L1", "direction": "down"}
+            ],
+            "n_significant": null,
+            "check": "deterministic",
+            "evidence": {"quote": "APOE4 carrier astrocytes showed reduced expression of LDLR and CHI3L1.", "anchor": "Results > APOE genotype, para 2; Fig. 5a"}
+          }
+        ]
+      },
+      {
+        "id": "trem2_r47h_vs_wt",
+        "name_in_paper": "TREM2 R47H vs common variant",
+        "test_group": {"trem2": "R47H"},
+        "ref_group": {"trem2": "WT"},
+        "results": [
+          {
+            "cell_type": "microglia",
+            "headline_genes": [],
+            "n_significant": {"value": 0, "approx": false},
+            "check": "deterministic",
+            "evidence": {"quote": "No genes reached significance in microglia between R47H carriers and non-carriers, likely reflecting limited power (n = 4 carriers).", "anchor": "Results > TREM2, para 1"}
+          }
+        ]
+      }
+    ]
+  },
+
+  "methods": [
+    {
+      "id": "qc_thresholds",
+      "statement": "Nuclei with < 500 genes or > 5% mitochondrial reads were removed.",
+      "check": "judge",
+      "evidence": {"quote": "Nuclei with fewer than 500 detected genes or more than 5% mitochondrial reads were excluded.", "anchor": "Methods > snRNA-seq processing, para 2"}
+    },
+    {
+      "id": "doublets",
+      "statement": "Doublets removed with a doublet-score method per sample.",
+      "check": "judge",
+      "evidence": {"quote": "Doublets were identified per sample and removed.", "anchor": "Methods > snRNA-seq processing, para 2"}
+    },
+    {
+      "id": "integration",
+      "statement": "Samples integrated across donors before clustering.",
+      "check": "judge",
+      "evidence": {"quote": "Samples were integrated to correct for donor effects before clustering.", "anchor": "Methods > snRNA-seq processing, para 3"}
+    }
+  ],
+
+  "not_checkable": [
+    {
+      "id": "spatial_validation",
+      "statement": "Findings validated by immunohistochemistry / spatial data.",
+      "reason": "Outside the scope of the agent's task (no imaging data provided)."
+    }
+  ]
+}

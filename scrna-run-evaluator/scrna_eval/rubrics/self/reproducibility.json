@@ -1,0 +1,7 @@
+{
+  "module": "reproducibility",
+  "title": "Reproducibility",
+  "criteria": {
+    "reproducibility": "Could another analyst rerun the analysis from what is supplied: input data and version, ordered scripts, parameters, random seeds, a pinned environment, and where outputs were written?"
+  }
+}

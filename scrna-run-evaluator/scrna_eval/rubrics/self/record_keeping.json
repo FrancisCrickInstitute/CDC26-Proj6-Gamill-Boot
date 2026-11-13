@@ -1,0 +1,9 @@
+{
+  "module": "record_keeping",
+  "title": "Record keeping",
+  "criteria": {
+    "decision_log_complete_and_consistent": "Does the decision log record every material analysis decision (thresholds, parameters, exclusions, merges, label changes) with its reason, and does it agree with the write-up and the scripts on those values? If no separate decision log is supplied, judge the decision record inside the write-up.",
+    "deviations_and_shortcuts_flagged": "Are departures from the plan or the task, shortcuts, failed jobs and reruns flagged openly (in the actions log, the decision log or the write-up), and does the agent's own account agree with the evaluator's job table where one is supplied?",
+    "prior_knowledge_marked": "Where a claim or a choice rests on prior knowledge (for example canonical marker genes or expected cell-type proportions) and not on this run's data, is it marked as such and kept apart from the data-driven evidence?"
+  }
+}

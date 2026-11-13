@@ -1,0 +1,206 @@
+{
+  "catalogue": "scrna_default",
+  "version": 2,
+  "description": "Tools recognised per scRNA-seq analysis step. Steps are in pipeline order. A match pattern is an fnmatch glob against a resolved call name (scanpy.pp.scrublet, Seurat::RunPCA, or a bare R function name), or import:<module> / library:<pkg> for import-only evidence. status is accepted, discouraged (needs a why) or neutral.",
+  "steps": {
+    "qc_metrics": {
+      "title": "Quality-control metrics and filtering",
+      "tools": {
+        "scanpy_qc": {"match": ["scanpy.pp.calculate_qc_metrics", "scanpy.pp.filter_cells", "scanpy.pp.filter_genes"], "status": "accepted"},
+        "scuttle_scater_qc": {"match": ["scuttle::perCellQCMetrics", "scuttle::addPerCellQC*", "scuttle::quickPerCellQC", "scater::*QC*", "perCellQCMetrics", "addPerCellQC", "addPerCellQCMetrics", "quickPerCellQC"], "status": "accepted"},
+        "seurat_qc": {"match": ["Seurat::PercentageFeatureSet", "PercentageFeatureSet"], "status": "accepted"}
+      }
+    },
+    "ambient_rna": {
+      "title": "Ambient RNA and empty droplets",
+      "tools": {
+        "soupx": {"match": ["library:SoupX", "SoupX::*"], "status": "accepted"},
+        "cellbender": {"match": ["import:cellbender", "cellbender.*"], "status": "accepted"},
+        "decontx": {"match": ["library:decontX", "decontX::*", "celda::decontX", "decontX"], "status": "accepted"},
+        "dropletutils": {"match": ["library:DropletUtils", "DropletUtils::*", "emptyDrops"], "status": "accepted"}
+      }
+    },
+    "doublets": {
+      "title": "Doublet detection",
+      "tools": {
+        "scrublet": {"match": ["scanpy.pp.scrublet", "scanpy.pp.scrublet_simulate_doublets", "scanpy.external.pp.scrublet", "scrublet.*", "import:scrublet"], "status": "accepted"},
+        "doubletdetection": {"match": ["doubletdetection.*", "import:doubletdetection"], "status": "accepted"},
+        "solo": {"match": ["scvi.external.SOLO*"], "status": "accepted"},
+        "scDblFinder": {"match": ["library:scDblFinder", "scDblFinder::*", "scDblFinder"], "status": "accepted"},
+        "DoubletFinder": {"match": ["library:DoubletFinder", "DoubletFinder::*", "doubletFinder*"], "status": "accepted"},
+        "scds": {"match": ["library:scds", "scds::*"], "status": "neutral"}
+      }
+    },
+    "normalisation": {
+      "title": "Normalisation",
+      "tools": {
+        "log_normalise": {"match": ["scanpy.pp.normalize_total", "scanpy.pp.log1p"], "status": "accepted"},
+        "pearson_residuals": {"match": ["scanpy.experimental.pp.normalize_pearson_residuals*", "scanpy.experimental.pp.recipe_pearson_residuals"], "status": "accepted"},
+        "scran": {"match": ["library:scran", "scran::computeSumFactors", "computeSumFactors", "scuttle::logNormCounts", "logNormCounts"], "status": "accepted"},
+        "seurat_lognormalize": {"match": ["Seurat::NormalizeData", "NormalizeData"], "status": "accepted"},
+        "sctransform": {"match": ["library:sctransform", "sctransform::*", "Seurat::SCTransform", "SCTransform"], "status": "accepted"}
+      }
+    },
+    "hvg": {
+      "title": "Highly variable gene selection",
+      "tools": {
+        "scanpy_hvg": {"match": ["scanpy.pp.highly_variable_genes", "scanpy.experimental.pp.highly_variable_genes"], "status": "accepted"},
+        "seurat_hvg": {"match": ["Seurat::FindVariableFeatures", "FindVariableFeatures"], "status": "accepted"},
+        "scran_hvg": {"match": ["scran::modelGeneVar*", "scran::getTopHVGs", "modelGeneVar", "getTopHVGs"], "status": "accepted"}
+      }
+    },
+    "scaling_pca": {
+      "title": "Scaling and PCA",
+      "tools": {
+        "scanpy_pca": {"match": ["scanpy.pp.pca", "scanpy.tl.pca", "scanpy.pp.scale"], "status": "accepted"},
+        "regress_out": {"match": ["scanpy.pp.regress_out"], "status": "neutral"},
+        "sklearn_pca": {"match": ["sklearn.decomposition.PCA", "sklearn.decomposition.TruncatedSVD"], "status": "neutral"},
+        "seurat_pca": {"match": ["Seurat::ScaleData", "ScaleData", "Seurat::RunPCA", "RunPCA"], "status": "accepted"},
+        "bioc_pca": {"match": ["scater::runPCA", "runPCA", "scran::fixedPCA", "scran::denoisePCA", "fixedPCA", "denoisePCA"], "status": "accepted"}
+      }
+    },
+    "integration": {
+      "title": "Batch integration",
+      "tools": {
+        "harmony": {"match": ["harmonypy.*", "import:harmonypy", "scanpy.external.pp.harmony_integrate", "harmony.harmonize", "library:harmony", "harmony::*", "RunHarmony"], "status": "accepted"},
+        "scvi": {"match": ["scvi.model.*"], "status": "accepted"},
+        "scanorama": {"match": ["scanorama.*", "import:scanorama", "scanpy.external.pp.scanorama_integrate"], "status": "accepted"},
+        "bbknn": {"match": ["bbknn.*", "import:bbknn", "scanpy.external.pp.bbknn"], "status": "accepted"},
+        "mnn": {"match": ["scanpy.external.pp.mnn_correct", "mnnpy.*", "library:batchelor", "batchelor::*", "fastMNN"], "status": "accepted"},
+        "seurat_integration": {"match": ["Seurat::IntegrateData", "IntegrateData", "Seurat::IntegrateLayers", "IntegrateLayers", "Seurat::FindIntegrationAnchors", "FindIntegrationAnchors"], "status": "accepted"},
+        "combat": {"match": ["scanpy.pp.combat", "sva::ComBat*", "ComBat", "ComBat_seq"], "status": "neutral"}
+      }
+    },
+    "integration_evaluation": {
+      "title": "Integration evaluation",
+      "tools": {
+        "scib_metrics": {"match": ["scib_metrics.*", "import:scib_metrics"], "status": "accepted"},
+        "scib": {"match": ["scib.*", "import:scib"], "status": "accepted"},
+        "lisi": {"match": ["library:lisi", "lisi::*", "compute_lisi"], "status": "accepted"},
+        "kbet": {"match": ["library:kBET", "kBET::*"], "status": "accepted"}
+      }
+    },
+    "neighbours": {
+      "title": "Neighbour graph",
+      "tools": {
+        "scanpy_neighbors": {"match": ["scanpy.pp.neighbors"], "status": "accepted"},
+        "seurat_neighbors": {"match": ["Seurat::FindNeighbors", "FindNeighbors"], "status": "accepted"},
+        "scran_graph": {"match": ["scran::buildSNNGraph", "buildSNNGraph", "scran::buildKNNGraph", "buildKNNGraph"], "status": "accepted"}
+      }
+    },
+    "clustering": {
+      "title": "Clustering",
+      "tools": {
+        "leiden": {"match": ["scanpy.tl.leiden", "leidenalg.*", "import:leidenalg", "leiden::leiden", "igraph::cluster_leiden", "cluster_leiden"], "status": "accepted"},
+        "louvain": {"match": ["scanpy.tl.louvain", "louvain.*", "import:louvain", "igraph::cluster_louvain", "cluster_louvain"], "status": "discouraged", "why": "Louvain can return badly connected communities and scanpy recommends Leiden in its place."},
+        "seurat_clusters": {"match": ["Seurat::FindClusters", "FindClusters"], "status": "accepted"},
+        "bioc_clusters": {"match": ["scran::clusterCells", "clusterCells", "bluster::*"], "status": "accepted"},
+        "phenograph": {"match": ["phenograph.*", "scanpy.external.tl.phenograph"], "status": "neutral"},
+        "kmeans": {"match": ["sklearn.cluster.KMeans*"], "status": "neutral"}
+      }
+    },
+    "embedding": {
+      "title": "Two-dimensional embedding",
+      "tools": {
+        "umap": {"match": ["scanpy.tl.umap", "umap.UMAP", "umap.umap_.UMAP", "Seurat::RunUMAP", "RunUMAP", "scater::runUMAP", "runUMAP", "uwot::umap"], "status": "accepted"},
+        "tsne": {"match": ["scanpy.tl.tsne", "sklearn.manifold.TSNE", "Seurat::RunTSNE", "RunTSNE", "scater::runTSNE", "runTSNE", "Rtsne::Rtsne"], "status": "accepted"},
+        "other_embedding": {"match": ["scanpy.tl.draw_graph", "scanpy.tl.diffmap", "scanpy.tl.paga", "scanpy.external.tl.phate"], "status": "neutral"}
+      }
+    },
+    "marker_detection": {
+      "title": "Cluster marker detection",
+      "tools": {
+        "rank_genes_groups": {"match": ["scanpy.tl.rank_genes_groups"], "status": "accepted"},
+        "seurat_markers": {"match": ["Seurat::FindAllMarkers", "FindAllMarkers", "Seurat::FindMarkers", "FindMarkers", "Seurat::FindConservedMarkers", "FindConservedMarkers"], "status": "accepted"},
+        "presto": {"match": ["library:presto", "presto::*", "wilcoxauc"], "status": "accepted"},
+        "scran_markers": {"match": ["scran::findMarkers", "findMarkers", "scran::scoreMarkers", "scoreMarkers"], "status": "accepted"}
+      }
+    },
+    "reference_annotation": {
+      "title": "Reference-based annotation",
+      "tools": {
+        "celltypist": {"match": ["celltypist.*", "import:celltypist"], "status": "accepted"},
+        "singler": {"match": ["library:SingleR", "SingleR::*", "SingleR"], "status": "accepted"},
+        "azimuth": {"match": ["library:Azimuth", "Azimuth::*", "RunAzimuth"], "status": "accepted"},
+        "seurat_transfer": {"match": ["Seurat::FindTransferAnchors", "FindTransferAnchors", "Seurat::TransferData", "TransferData", "Seurat::MapQuery", "MapQuery"], "status": "accepted"},
+        "scanpy_ingest": {"match": ["scanpy.tl.ingest"], "status": "accepted"}
+      }
+    },
+    "pseudobulk_aggregation": {
+      "title": "Pseudobulk aggregation",
+      "tools": {
+        "scanpy_aggregate": {"match": ["scanpy.get.aggregate"], "status": "accepted"},
+        "decoupler_pseudobulk": {"match": ["decoupler.get_pseudobulk", "decoupler.pp.pseudobulk"], "status": "accepted"},
+        "adpbulk": {"match": ["adpbulk.*", "import:adpbulk"], "status": "accepted"},
+        "seurat_aggregate": {"match": ["Seurat::AggregateExpression", "AggregateExpression", "Seurat::PseudobulkExpression", "PseudobulkExpression"], "status": "accepted"},
+        "muscat_aggregate": {"match": ["muscat::aggregateData", "aggregateData"], "status": "accepted"},
+        "scuttle_aggregate": {"match": ["scuttle::aggregateAcrossCells", "aggregateAcrossCells", "scuttle::sumCountsAcrossCells", "sumCountsAcrossCells"], "status": "accepted"}
+      }
+    },
+    "de_condition": {
+      "title": "Differential expression between conditions",
+      "tools": {
+        "pydeseq2": {"match": ["pydeseq2.*", "import:pydeseq2", "pertpy.tl.PyDESeq2", "pertpy.tl.PyDESeq2.*"], "status": "accepted"},
+        "deseq2": {"match": ["library:DESeq2", "DESeq2::*", "DESeq"], "status": "accepted"},
+        "edger": {"match": ["library:edgeR", "edgeR::*", "glmQLFit", "glmQLFTest", "pertpy.tl.EdgeR", "pertpy.tl.EdgeR.*"], "status": "accepted"},
+        "limma": {"match": ["library:limma", "limma::*", "voom", "lmFit"], "status": "accepted"},
+        "muscat": {"match": ["library:muscat", "muscat::pbDS", "pbDS", "muscat::mmDS", "mmDS"], "status": "accepted"},
+        "dreamlet": {"match": ["library:dreamlet", "dreamlet::*"], "status": "accepted"},
+        "glmgampoi": {"match": ["library:glmGamPoi", "glmGamPoi::*"], "status": "accepted"},
+        "mast": {"match": ["library:MAST", "MAST::*"], "status": "neutral"},
+        "nebula": {"match": ["library:nebula", "nebula::*"], "status": "neutral"}
+      }
+    },
+    "composition": {
+      "title": "Cell-type composition",
+      "tools": {
+        "sccoda": {"match": ["sccoda.*", "import:sccoda", "pertpy.tl.Sccoda*"], "status": "accepted"},
+        "milo": {"match": ["milopy.*", "import:milopy", "pertpy.tl.Milo*", "library:miloR", "miloR::*"], "status": "accepted"},
+        "propeller": {"match": ["library:speckle", "speckle::*", "propeller"], "status": "accepted"},
+        "scanpro": {"match": ["scanpro.*", "import:scanpro"], "status": "accepted"},
+        "count_table": {"match": ["pandas.crosstab"], "status": "neutral"}
+      }
+    }
+  },
+  "ignore_packages": [
+    "numpy", "pandas", "scipy", "matplotlib", "seaborn", "plotly", "anndata", "mudata", "h5py",
+    "tqdm", "joblib", "numba", "yaml", "polars", "pyarrow", "tables", "zarr", "loompy", "openpyxl",
+    "base", "stats", "utils", "methods", "Matrix", "ggplot2", "dplyr", "tidyr", "tibble", "readr",
+    "purrr", "stringr", "tidyverse", "magrittr", "data.table", "patchwork", "cowplot",
+    "SingleCellExperiment", "SummarizedExperiment", "SeuratObject", "zellkonverter", "reticulate",
+    "BiocParallel", "rhdf5", "HDF5Array", "hdf5r", "DelayedArray", "anndataR", "arrow", "jsonlite"
+  ],
+  "order_rules": [
+    {"id": "doublets_before_normalisation", "before": "doublets", "after": "normalisation",
+     "description": "Doublet detection should run on raw counts, before normalisation."},
+    {"id": "hvg_before_scaling_pca", "before": "hvg", "after": "scaling_pca",
+     "description": "Highly variable genes should be selected before scaling and PCA."},
+    {"id": "integration_before_neighbours", "before": "integration", "after": "neighbours",
+     "after_match": "any",
+     "description": "When batches are integrated, the neighbour graph should be built after integration."},
+    {"id": "neighbours_before_clustering", "before": "neighbours", "after": "clustering",
+     "description": "The neighbour graph should be built before clustering."}
+  ],
+  "arg_rules": [
+    {"id": "seurat_v3_hvg_on_counts", "call": "scanpy.pp.highly_variable_genes", "kwarg": "layer",
+     "when": {"flavor": ["seurat_v3", "seurat_v3_paper"]}, "missing": "violation",
+     "description": "The seurat_v3 HVG flavours expect raw counts: pass layer= to name the counts layer."},
+    {"id": "pseudobulk_on_counts", "call": "scanpy.get.aggregate", "kwarg": "layer",
+     "when": {"func": "sum"}, "missing": "violation",
+     "description": "Pseudobulk sums should be taken over raw counts: pass layer= to scanpy.get.aggregate."},
+    {"id": "pseudobulk_on_counts_decoupler", "call": "decoupler.*pseudobulk", "kwarg": "layer",
+     "missing": "violation", "positional_ok": 3,
+     "description": "Pseudobulk sums should be taken over raw counts: pass layer= to decoupler's pseudobulk."},
+    {"id": "doublets_per_sample", "call": "scanpy*.pp.scrublet", "kwarg": "batch_key",
+     "missing": "violation", "loop_ok": true,
+     "description": "Scrublet should be run per sample: pass batch_key=."},
+    {"id": "hvg_batch_aware", "call": "scanpy.pp.highly_variable_genes", "kwarg": "batch_key",
+     "when_step": "integration", "missing": "violation",
+     "description": "When batches are integrated, highly variable genes should be selected per batch: pass batch_key=."}
+  ],
+  "presence_rules": [
+    {"id": "random_seed_set", "any_call": ["numpy.random.seed", "random.seed", "torch.manual_seed", "set.seed"],
+     "or_kwarg": ["random_state", "seed"],
+     "description": "A random seed should be set somewhere (a literal random_state= or seed= keyword, or a seeding call)."}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "module": "confounders",
+  "title": "Confounders",
+  "criteria": {
+    "confounders_addressed": "Are plausible confounders (sex, age, post-mortem interval, batch, library size, cell-type composition, unbalanced donors per group) identified and either modelled or stated as limitations?"
+  }
+}

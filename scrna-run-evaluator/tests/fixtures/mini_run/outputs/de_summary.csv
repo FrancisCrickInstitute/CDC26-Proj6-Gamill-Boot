@@ -1,0 +1,5 @@
+cell_type,contrast,status,design,donors_test,donors_ref,genes_tested,up_padj05,down_padj05,top_up,top_down
+Astrocyte,case_vs_ctrl,tested,~group,"3,4","1,2",5000,3,2,GFAP;AQP4;CD44,SLC1A2;GJA1
+Microglia,case_vs_ctrl,tested,~group,"3,4","1,2",3000,1,0,CD74,
+Neuron,case_vs_ctrl,tested,~group,"3,4","1,2",8000,0,4,,SNAP25;SYT1;GRIN2B;NRGN
+Neuron,late_vs_ctrl,skipped: fewer than 2 donors on a side,,,,,,,,

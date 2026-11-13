@@ -1,0 +1,7 @@
+{
+  "module": "integration",
+  "title": "Batch structure and integration",
+  "criteria": {
+    "batch_and_integration": "Was donor, sample or batch structure assessed before deciding on integration, is the integration method (or the decision not to integrate) justified, and is there a check that biological signal was not removed along with batch effects?"
+  }
+}
