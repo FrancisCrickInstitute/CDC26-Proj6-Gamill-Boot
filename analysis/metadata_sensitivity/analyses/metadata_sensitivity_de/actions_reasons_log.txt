@@ -123,3 +123,13 @@ All times UTC, 2026-11-13. Jobs are named b2_* (the Slurm user ext-joshim is sha
   de_allA 63973355 cancelled (my job; it was in the invalid duplicateCorrelation permutations of the ALL library flags,
   which the paired re-run supersedes; its last two classes had not been written).
   Submitted: de_exc3 63973892 (results/exc3), de_all3A 63973893 (results/all3_A), both with --exclude.
+14:25-14:45  Primary (batch-restricted) results: de_exc3 63973892 COMPLETED 32 min; de_all3B 63973927 COMPLETED 12 min;
+  sn_exc3 63974217 COMPLETED 6 min; sn_all3 63974218 COMPLETED 9 min; de_all_libA 63973807 COMPLETED 25 min (unrestricted).
+  de_all3A 63973893 still running (glutamatergic neuron, oligodendrocyte, OPC left).
+  What the restriction changed (07_compare_batch.py -> tables/batch_restriction_effect.tsv): exc endothelial 624 -> 201
+  genes, microglia 398 -> 297, pericyte 53 -> 11, fibroblast 6 -> 0, T cell 9 -> 21; classes without GSE327289 nuclei in
+  the dropped libraries unchanged; logFC of the union r >= 0.99. Microglia leave-out-GSE327289 interaction 107 -> 11 genes
+  (pseudo-study 95th percentile 1, P = 0.02): verdict still "matters".
+  05_summarise.py: --set primary|unrestricted; study rows now carry the pseudo-study null (int_perm_q95, int_p_nsig,
+  int_null); new column paired_donors (ALL library flags).
+14:50  Interim report.md and tables/README.md written; tables/*_exc.tsv final, tables/*_all.tsv partial (8 of 11 classes).

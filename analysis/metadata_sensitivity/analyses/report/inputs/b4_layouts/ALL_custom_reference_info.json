@@ -1,0 +1,16 @@
+{
+ "n_cells": 831505,
+ "n_candidate_genes": 9620,
+ "n_hvg_batches": 11,
+ "hvg_small_pooled": 0,
+ "hvg_fallback": "",
+ "t_pca": 194.1,
+ "t_H": 1013.3,
+ "n_clusters_H": 43,
+ "t_U": 1777.6,
+ "n_clusters_U": 62,
+ "seconds": 1784.3,
+ "seed": 0,
+ "ami_H_vs_team_cluster": 0.9060596550074516,
+ "ami_U_vs_team_cluster": 0.7367490698290714
+}

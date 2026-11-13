@@ -152,6 +152,18 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 
 41. **Fifth report render** (BR, 57 pages). Lamp5 now reads "not supported as a gain; relative sparing at most, label-dependent" in the summary and synthesis, with a new Table 5.6. The selection-adjusted p is 0.33 (unrounded). All checks pass.
 
+42. **B2 interim.** excGSE263468 is final; ALL is final for 8 of 11 classes (glutamatergic, oligodendrocyte and OPC pending, job 63973893).
+    - **Sex:** does not matter detectably in any class.
+    - **Age:** testable only inside GSE327289, where it does not matter detectably.
+    - **APOE4 and PMI:** not assessable in excGSE263468. Chemistry, region and sort are not separable there; in ALL, a paired within-donor test inside GSE263468 shows none matters so far.
+    - **Chemistry:** 174 interaction genes in GABAergic neurons (null 110), and 518 in glutamatergic (null 9, pending).
+    - **"Matters":**
+      - Microglia without GSE327289: 11 genes against a pseudo-study null of 1, including C3, SPP1, NRP1 and TNS3 weaker there and LYVE1 stronger.
+      - Inhibitory neurons without GSE263468: provisional and uncalibratable.
+    - **GSE327289:** restricted to its shared batch. Endothelial AD genes fell from 624 to 201.
+    - **Post hoc:** the pseudo-study null was added after the first results.
+    - **Next steps:** RS6 is to build section 6 as interim. Independent reviewer BS2 (`ses_e2aa0278bffeb8PKnBvi77K502`) started.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |
@@ -163,6 +175,7 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 | B5 | `ses_e2b373f7cffecM5ZPvEq0IbbAi` | Sensitivity of the 59 published claims | `analyses/metadata_sensitivity_claims/` |
 | BR | `ses_e2af83c6effeUa4WnCvTOCILUX` | The analysis report: figures, graphs, tables | `analyses/report/` |
 | BS4 | `ses_e2aa80c12ffeX4uWykMjgqPVKT` | Independent statistical review of B4 | `analyses/review/` |
+| BS2 | `ses_e2aa0278bffeb8PKnBvi77K502` | Independent statistical review of B2 | `analyses/review/` |
 | BS | `ses_e2af287dfffe06ABumOZGAlfWL` | Independent statistical review of each analysis | `analyses/review/` |
 | F1, F2 | `ses_e2b4313f3ffe4FFD0IP92OTS21`, `ses_e2b42d03dffebvFCHKtD00QZ7Q` | Track A; stopped at Mrinal's request | `analyses/concordance_existing_labels/`, `analyses/neun_sort_existing_labels/` |
 

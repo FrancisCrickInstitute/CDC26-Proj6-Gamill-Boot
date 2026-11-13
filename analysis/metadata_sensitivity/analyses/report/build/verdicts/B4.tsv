@@ -1,0 +1,17 @@
+analysis	pool	flag	flag_detail	category	detail	partial
+B4	excGSE263468	sex	sex	no detectable effect	2 of 2 halves hold against matched subsets (interim: 51–60 of 100 subsets); 3 cluster(s) lost with the flag (screen at chance level); fable5.1 check: holds	3
+B4	excGSE263468	chemistry	chemistry	not separable	takes whole studies	0
+B4	excGSE263468	region	region	not separable	takes whole studies	0
+B4	excGSE263468	sort	sort	not separable	takes whole studies	0
+B4	excGSE263468	apoe4	apoe4	no detectable effect	2 of 2 halves hold against matched subsets (interim: 52–60 of 100 subsets); Harmony removes condition structure in GSE327289: read without integration; 1 cluster(s) lost with the flag (screen at chance level)	1
+B4	excGSE263468	age	age	matters	structure changes in < 72 y, with Harmony only (interim: 52–61 of 100 subsets); within GSE327289 only; Harmony removes condition structure in GSE327289: read without integration	0
+B4	excGSE263468	pmi	pmi	no detectable effect	2 of 2 halves hold against matched subsets (interim: 52–60 of 100 subsets); within GSE284141 only	0
+B4	excGSE263468	study	study	not separable	each study left out	0
+B4	ALL	sex	sex	awaiting result	running (expected about 17:30 UTC)	0
+B4	ALL	chemistry	chemistry	awaiting result	running (expected about 17:30 UTC)	0
+B4	ALL	region	region	awaiting result	running (expected about 17:30 UTC)	0
+B4	ALL	sort	sort	awaiting result	running (expected about 17:30 UTC)	0
+B4	ALL	apoe4	apoe4	awaiting result	running (expected about 17:30 UTC)	0
+B4	ALL	age	age	awaiting result	running (expected about 17:30 UTC)	0
+B4	ALL	pmi	pmi	awaiting result	running (expected about 17:30 UTC)	0
+B4	ALL	study	study	awaiting result	running (expected about 17:30 UTC)	0
