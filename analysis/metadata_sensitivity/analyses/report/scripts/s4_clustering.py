@@ -679,10 +679,27 @@ def fig_umap(H, paths_extra):
 
 
 # ------------------------------------------------------------------------------------------------ values and text
-def values(H, CR, R, V):
-    V["n_objects"] = str(H["tag"].nunique())
-    V["objects"] = words_list([OBJ_LABEL[t] for t in OBJECTS if t in set(H["tag"])])
-    missing = [OBJ_LABEL[t] for t in OBJECTS if t not in set(H["tag"])]
+def changes_clause(h, arm) -> str:
+    ch = h[h[f"cat_{arm}"] == "matters"]
+    if not len(ch):
+        return "in none"
+    items = [f"{half_label(r['flag'], r['group'])} (AMI {ordinal(r.get(f'ami_{arm}_pct'))} percentile, p "
+             f"{f_p(r.get(f'ami_{arm}_p'))}; neighbourhood preservation {ordinal(r.get(f'knn_pres_{arm}_pct'))}, "
+             f"p {f_p(r.get(f'knn_pres_{arm}_p'))})" for _, r in ch.iterrows()]
+    return f"in {len(ch)}: {words_list(items)}"
+
+
+def values(H, CR, RC, V):
+    tags = [t for t in OBJECTS if t in set(H["tag"])]
+    cus = [OBJ_POOL[t] for t in ("EXC_custom", "ALL_custom") if t in tags]
+    desc = []
+    if cus:
+        desc.append(f"the custom team's {' and '.join(cus)} object{'s' if len(cus) > 1 else ''}")
+    if "EXC_fable" in tags:
+        fl = words_list([FLAG_WORD.get(f, f) for f in S.FLAG_ORDER if f in set(H[H["tag"] == "EXC_fable"]["flag"])])
+        desc.append(f"the fable5.1 team's excGSE263468 object ({fl} only, with that team's own protocol)")
+    V["objects_desc"] = words_list(desc)
+    missing = [OBJ_LABEL[t] for t in OBJECTS if t not in tags]
     V["objects_missing"] = words_list(missing) if missing else "none"
     m = H[H["null_kind"] == "match"]
     V["r_match"] = med_range(m["n_null"], 0) if len(m) else "–"
@@ -692,35 +709,35 @@ def values(H, CR, R, V):
     V["n_null_short"] = str(int(pd.to_numeric(H.get("null_cells_short", pd.Series(dtype=float))).fillna(0).sum()))
     fb = H[H["hvg_fallback"] != ""]
     V["n_hvg_fallback"] = str(len(fb))
-    V["hvg_fallback_halves"] = words_list([f"{half_label(r.flag, r.group)} ({OBJ_LABEL[r.tag]})"
-                                           for r in fb.itertuples()]) if len(fb) else "none"
+    V["hvg_fallback_clause"] = (
+        f"In {len(fb)} half run{'s' if len(fb) > 1 else ''} the per-batch selection of variable genes failed and "
+        f"fell back to study as the batch, as the fixed protocol provides "
+        f"({words_list([f'{half_label(r.flag, r.group)}, {OBJ_LABEL[r.tag]}' for r in fb.itertuples()])})."
+        if len(fb) else "The per-batch selection of variable genes never needed its fallback in a half run.")
     for tag in OBJECTS:
         o = OBJ_SHORT[tag]
         h = H[H["tag"] == tag]
         if not len(h):
-            for k in ("n_halves", "n_testable", "n_ns", "n_na", "n_notrun", "n_changes_H", "n_changes_U", "n_hold_H"):
-                V[f"{o}_{k}"] = "–"
             continue
         te = h[h["status"] == "testable"]
         V[f"{o}_n_halves"] = str(len(h))
         V[f"{o}_n_testable"] = str(len(te))
         V[f"{o}_n_ns"] = str(int((h["cat_H"] == "not separable").sum()))
         V[f"{o}_n_na"] = str(int((h["cat_H"] == "not assessable").sum()))
-        V[f"{o}_n_notrun"] = str(int((h["cat_H"] == "awaiting result").sum()))
-        V[f"{o}_notrun_list"] = words_list([half_label(r.flag, r.group) for r in h.itertuples()
-                                            if r.cat_H == "awaiting result"]) or "none"
+        nr = h[h["cat_H"] == "awaiting result"]
+        V[f"{o}_n_notrun"] = str(len(nr))
+        V[f"{o}_notrun_clause"] = (f" ({words_list([half_label(r.flag, r.group) for r in nr.itertuples()])} "
+                                   f"{'was' if len(nr) == 1 else 'were'} not run)") if len(nr) else ""
         V[f"{o}_expected_chance"] = f_num(0.05 * len(te), 1)
-        V[f"{o}_testable_flags"] = words_list([S.FLAG_LABELS.get(f, f) for f in S.FLAG_ORDER
-                                               if f in set(te["flag"])])
-        V[f"{o}_ns_flags"] = words_list([S.FLAG_LABELS.get(f, f) for f in S.FLAG_ORDER
-                                         if f in set(h[h["cat_H"] == "not separable"]["flag"])])
+        V[f"{o}_testable_flags"] = words_list([FLAG_WORD.get(f, f) for f in S.FLAG_ORDER if f in set(te["flag"])])
+        nsf = [FLAG_WORD.get(f, f) for f in S.FLAG_ORDER if f != "study" and
+               f in set(h[h["cat_H"] == "not separable"]["flag"])]
+        V[f"{o}_ns_flags"] = words_list(nsf) if nsf else "no flag"
+        V[f"{o}_ns_flags_cap"] = V[f"{o}_ns_flags"][:1].upper() + V[f"{o}_ns_flags"][1:]
+        V[f"{o}_n_ns_flags"] = str(len(nsf))
         for arm in ("H", "U"):
-            ch = h[h[f"cat_{arm}"] == "matters"]
-            V[f"{o}_n_changes_{arm}"] = str(len(ch))
-            V[f"{o}_changes_{arm}"] = words_list([
-                f"{half_label(r['flag'], r['group'])} (AMI {ordinal(r.get(f'ami_{arm}_pct'))} percentile, p "
-                f"{f_p(r.get(f'ami_{arm}_p'))}; kNN preservation {ordinal(r.get(f'knn_pres_{arm}_pct'))}, p "
-                f"{f_p(r.get(f'knn_pres_{arm}_p'))})" for _, r in ch.iterrows()]) if len(ch) else "none"
+            V[f"{o}_n_changes_{arm}"] = str(int((h[f"cat_{arm}"] == "matters").sum()))
+            V[f"{o}_changes_clause_{arm}"] = changes_clause(h, arm)
             V[f"{o}_n_hold_{arm}"] = str(int((h[f"cat_{arm}"] == "no detectable effect").sum()))
             tt = h[h[f"cat_{arm}"].isin(["matters", "no detectable effect"])]
             for mm in ("ami", "knn_pres", "mean_best_jaccard"):
@@ -736,157 +753,179 @@ def values(H, CR, R, V):
         V[f"{o}_n_arm_disagree"] = str(len(dis))
         V[f"{o}_arm_disagree"] = words_list([f"{half_label(r.flag, r.group)} ({r.verdict_H.replace('structure ', '')}"
                                              f" with Harmony, {r.verdict_U.replace('structure ', '')} without)"
-                                             for r in dis.itertuples()]) if len(dis) else "none"
+                                             for r in dis.itertuples()]) if len(dis) else "no half"
         part = te[[len(r["studies_whole"]) > 0 for _, r in te.iterrows()]]
         V[f"{o}_partial_split"] = words_list([f"{half_label(r.flag, r.group)} (whole: "
                                               f"{r.studies_whole.replace(',', ', ')})" for r in part.itertuples()]) \
             if len(part) else "none"
         one = te[[len([x for x in r["studies_split"].split(",") if x]) == 1 for _, r in te.iterrows()]]
-        V[f"{o}_one_study_split"] = words_list(sorted({f"{S.FLAG_LABELS.get(r.flag, r.flag)} (within "
-                                                       f"{r.studies_split})" for r in one.itertuples()})) \
-            if len(one) else "none"
-        # sizes
+        V[f"{o}_one_study_split"] = words_list(sorted({f"{FLAG_WORD.get(r.flag, r.flag)} within {r.studies_split}"
+                                                       for r in one.itertuples()})) if len(one) else "none"
         V[f"{o}_units_range"] = f_range(te["n_units"], 0) if len(te) else "–"
-        # clusters
         if CR is not None:
             c = CR[(CR["tag"] == tag) & (CR["arm"] == "H")]
             fate = c["fate"].map(s)
+            V[f"{o}_n_ref_clusters_seen"] = str(c["ref_cluster"].nunique())
             lf = c[fate == "lost with the flag"]
             V[f"{o}_n_lost_flag"] = str(len(lf))
-            V[f"{o}_lost_flag"] = words_list([f"{r.name} in {half_label(r.flag, r.group)} (Jaccard {f_num(r.best_J, 2)}"
-                                              f"; random subsets median {f_num(r.null_median_J, 2)})"
-                                              for r in lf.itertuples()]) if len(lf) else "none"
+            V[f"{o}_lost_flag_clause"] = (
+                f"{len(lf)}: " + words_list([f"{r.name} in {half_label(r.flag, r.group)} (best Jaccard "
+                                             f"{f_num(r.best_J, 2)}; matched subsets' median {f_num(r.null_median_J, 2)})"
+                                             for r in lf.itertuples()])) if len(lf) else "none"
             ls_ = c[fate == "lost with size"]
-            V[f"{o}_n_lost_size_cells"] = str(len(ls_))
-            V[f"{o}_lost_size_clusters"] = words_list(sorted(set(ls_["name"].map(s)))) if len(ls_) else "none"
             V[f"{o}_n_lost_size_clusters"] = str(ls_["ref_cluster"].nunique())
-            ab = c[fate.str.startswith("absent")]
-            ab_te = ab[ab["status"] == "testable"]
-            V[f"{o}_n_absent"] = str(len(ab))
+            V[f"{o}_lost_size_clause"] = (
+                f"{ls_['ref_cluster'].nunique()} cluster{'s' if ls_['ref_cluster'].nunique() > 1 else ''} "
+                f"({words_list(sorted(set(ls_['name'].map(s))))}) dissolve{'' if ls_['ref_cluster'].nunique() > 1 else 's'}"
+                f" in most matched random subsets too, in {len(ls_)} cluster-and-half pair{'s' if len(ls_) > 1 else ''}"
+                f": lost with size, not with the flag") if len(ls_) else \
+                "No cluster dissolves in a half because the matched random subsets lose it too"
+            dr = c[fate == "dissolved, within the null range"]
+            V[f"{o}_n_dissolved_in_range"] = str(len(dr))
+            ab_te = c[fate.str.startswith("absent") & (c["status"] == "testable")]
             V[f"{o}_n_absent_testable"] = str(len(ab_te))
             V[f"{o}_absent_testable"] = words_list([f"{r.name} in {half_label(r.flag, r.group)}"
                                                     for r in ab_te.itertuples()]) if len(ab_te) else "none"
             held = c[(c["status"] == "testable") & (fate == "held")]
             ass = c[(c["status"] == "testable") & ~fate.str.startswith("absent")]
             V[f"{o}_n_held"] = str(len(held))
-            V[f"{o}_n_assessable_cells"] = str(len(ass))
+            V[f"{o}_n_assessable_pairs"] = str(len(ass))
             V[f"{o}_share_held"] = f"{100 * len(held) / len(ass):.0f}%" if len(ass) else "–"
             dn = c[(c["status"] != "testable") & fate.str.startswith("dissolved")]
             V[f"{o}_n_dissolved_ns"] = str(len(dn))
-            V[f"{o}_dissolved_ns"] = words_list([f"{r.name} in {half_label(r.flag, r.group)}"
-                                                 for r in dn.itertuples()][:12]) + \
-                (f" and {len(dn) - 12} more" if len(dn) > 12 else "") if len(dn) else "none"
-            V[f"{o}_n_ref_clusters_seen"] = str(c["ref_cluster"].nunique())
+            if RC is not None:
+                rc = RC[(RC["tag"] == tag) & (RC["arm"] == "H")]
+                if "top_study_frac" in rc.columns:
+                    one_st = rc[pd.to_numeric(rc["top_study_frac"], errors="coerce") >= 0.9]
+                    V[f"{o}_n_one_study_clusters"] = str(len(one_st))
+                    V[f"{o}_one_study_clusters"] = words_list([f"{r.name} ({r.top_study})"
+                                                               for r in one_st.itertuples()]) if len(one_st) else "none"
+    # the team check: fable5.1's sex halves against the custom team's
+    fx, cx = H[(H["tag"] == "EXC_fable")], H[(H["tag"] == "EXC_custom")]
+    if len(fx) and len(cx):
+        pairs = []
+        for _, r in fx.iterrows():
+            q = cx[cx["half_id"] == r["half_id"]]
+            pairs.append((half_name(r["flag"], r["group"]), r["cat_H"], q["cat_H"].iloc[0] if len(q) else ""))
+        same = all(a == b for _, a, b in pairs)
+        word = {"matters": "changes", "no detectable effect": "holds", "not separable": "not separable",
+                "not assessable": "not assessable", "awaiting result": "not run"}
+        V["fable_clause"] = (
+            "On the fable5.1 team's own object, with that team's own protocol, the " +
+            words_list([f"{n} half {word[a]}" for n, a, _ in pairs]) +
+            (": the same verdicts as on the custom team's object, so the answer does not depend on the team's "
+             "processing." if same else
+             ": not the same verdicts as on the custom team's object (" +
+             words_list([f"{n} {word[b]}" for n, _, b in pairs]) + "), so the answer depends on the team's "
+                                                                   "processing."))
+    else:
+        V["fable_clause"] = ""
 
 
 def body(V, made_umap: str) -> str:
     """The section text. Every number is a {{v:s4.*}} placeholder filled by assemble.py from values/s4.json."""
+    d = V.d
+
     def v(k):
         return "{{v:s4." + k + "}}"
 
-    def fig(i):
-        return "{{fig:" + i + "}}"
-
-    def tab(i):
-        return "{{tab:" + i + "}}"
-
-    has_all = V.d.get("all_n_halves", "–") != "–"
-    has_fable = V.d.get("fable_n_halves", "–") != "–"
-    out = []
-    out.append(
-        f"The most basic finding of the pooled data is its cell populations: the clusters a fixed embedding and "
-        f"clustering find. B4 asked whether they come back when the data are cut by a flag. It reran one fixed protocol "
-        f"(the custom team's own: genes, normalisation, PCA, Harmony by batch, a 20-neighbour graph, Leiden at "
-        f"resolution 1; methods fixed before any result) on every nucleus of an object, which gives the *reference* "
-        f"clusters, and then on each half of each flag, and compared each half with the reference restricted to the "
-        f"same nuclei. Because a smaller dataset clusters differently whatever the flag, each half was judged against "
-        f"random subsets with the same number of donors (libraries, for chemistry, region and sort) from each study "
-        f"and condition: {v('r_match')} per half, every run at most {v('n_target_max')} nuclei. A flag changes the "
-        f"structure only if its half does worse than these matched subsets (p ≤ 0.025 for the agreement of the whole "
-        f"partition, AMI, or for the preservation of each nucleus's neighbours). Objects: {v('objects')}.")
-    out.append("")
-    ans = (f"**The answer.** In the custom team's excGSE263468 object, {v('exc_n_hold_H')} of {v('exc_n_testable')} "
-           f"testable halves ({v('exc_testable_flags')}) keep the structure as well as matched random subsets do; "
-           f"the structure changes in {v('exc_n_changes_H')}: {v('exc_changes_H')}. About {v('exc_expected_chance')} "
-           f"would be expected by chance alone, since the rule allows a 5% false-positive rate per half and nothing "
-           f"is corrected across halves. The halves sit between the {v('exc_ami_pct_range_H')} percentiles of their "
-           f"random subsets for AMI and the {v('exc_knn_pres_pct_range_H')} for neighbourhood preservation. "
-           f"{v('exc_ns_flags')} cannot be tested in this pool: each takes whole studies, so a half differs from the "
-           f"full data in study as much as in the flag (not separable from study; measured against size-only random "
-           f"subsets and shown, but given no verdict).")
+    has_exc = "exc_n_halves" in d
+    has_all = "all_n_halves" in d
+    out = [
+        f"The most basic finding of the pooled data is its cell populations: the clusters that an embedding and "
+        f"clustering find. B4 asked whether they come back when the data are cut by a flag. It ran one fixed "
+        f"protocol, the team's own (variable genes, normalisation, PCA, Harmony by batch, a nearest-neighbour graph, "
+        f"Leiden at the team's resolution; fixed before any result), on every nucleus of an object, which gives the "
+        f"*reference* clusters; then on each half of each flag; and compared each half with the reference "
+        f"restricted to the same nuclei. A smaller dataset clusters differently whatever the flag, so each half was "
+        f"judged against random subsets with the same number of donors (libraries, for chemistry, region and sort) "
+        f"from each study and condition: {v('r_match')} per half, every run on at most {v('n_target_max')} nuclei. A "
+        f"flag changes the structure only if its half does worse than these matched subsets: p ≤ 0.025 for the "
+        f"agreement of the whole partition (adjusted mutual information, AMI) or for the share of each nucleus's "
+        f"neighbours that it keeps. Objects: {v('objects_desc')}.", ""]
+    if not has_exc:
+        out += [f"B4's tables for the custom team's excGSE263468 object are not yet in; objects missing: "
+                f"{v('objects_missing')}.", ""]
+    ans = ["**The answer.**"]
+    if has_exc:
+        ans.append(
+            f"In the custom team's excGSE263468 object, {v('exc_n_hold_H')} of {v('exc_n_testable')} testable halves "
+            f"({v('exc_testable_flags')}) keep the structure as well as matched random subsets do, and the structure "
+            f"changes {v('exc_changes_clause_H')}{v('exc_notrun_clause')}. About {v('exc_expected_chance')} "
+            f"would be expected by chance alone: the rule allows a 5% false-positive rate per half and nothing is "
+            f"corrected across halves. The testable halves sit between the {v('exc_ami_pct_range_H')} percentiles of "
+            f"their random subsets for AMI, and between the {v('exc_knn_pres_pct_range_H')} for neighbourhood "
+            f"preservation. {v('exc_ns_flags_cap')} take whole studies in this pool, so a half differs from the full "
+            f"data in study as much as in the flag: not separable from study (measured against size-only random "
+            f"subsets and shown, but given no verdict), as is leaving out a study.")
     if has_all:
-        ans += (f" In ALL, where GSE263468's libraries split chemistry, region and sort within that one study, "
-                f"{v('all_n_hold_H')} of {v('all_n_testable')} testable halves hold and {v('all_n_changes_H')} "
-                f"change: {v('all_changes_H')}.")
-    if has_fable:
-        ans += (f" On the fable5.1 team's own object and protocol, the sex halves give the same kind of answer "
-                f"({v('fable_n_hold_H')} of {v('fable_n_testable')} hold), so it does not depend on the team.")
-    out.append(ans)
-    out.append("")
-    out.append("{{insert:tab:clustering-headline}}")
-    out.append("")
-    out.append("{{insert:fig:clustering-calibration}}")
-    out.append("")
-    out.append(
-        f"**With and without integration.** Without Harmony, {v('exc_n_changes_U')} of the excGSE263468 halves "
-        f"change ({v('exc_changes_U')})"
-        + (f", and {v('all_n_changes_U')} in ALL ({v('all_changes_U')})" if has_all else "")
-        + f". The two arms disagree on {v('exc_arm_disagree')} in excGSE263468"
-        + (f" and on {v('all_arm_disagree')} in ALL" if has_all else "")
-        + ". Integration across batches is part of the team's protocol, so arm H carries the verdict.")
-    out.append("")
-    out.append(
-        f"**Which populations.** Of the {v('exc_n_ref_clusters_seen')} reference clusters of the excGSE263468 object, "
-        f"{v('exc_share_held')} of the cluster-and-half pairs that can be assessed in the testable halves hold "
-        f"(best Jaccard above 0.5, or within the random range). By B4's rule a cluster is lost with a flag when its "
-        f"best Jaccard in the half is 0.5 or less, below the 5th percentile of the same cluster in the matched random "
-        f"subsets, whose median is above 0.5: {v('exc_n_lost_flag')} such case(s) in excGSE263468 "
-        f"({v('exc_lost_flag')})"
-        + (f" and {v('all_n_lost_flag')} in ALL ({v('all_lost_flag')})" if has_all else "")
-        + f". With about 40 clusters per half and no correction across them, a few such cases are expected by "
-          f"chance. {v('exc_n_lost_size_clusters')} cluster(s) dissolve in the matched random subsets as well "
-          f"({v('exc_lost_size_clusters')}): they are lost with size, not with the flag. A cluster with fewer than "
-          f"30 nuclei in a half is absent there, a matter of composition rather than structure: "
-          f"{v('exc_n_absent_testable')} case(s) in the testable halves of excGSE263468. Clusters made by one study "
-          f"(marked in the figure) or one donor (B1 found about twenty such clusters across the teams' objects) "
-          f"disappear from every half that lacks them, and their loss says nothing about the flag.")
-    out.append("")
-    out.append("{{insert:fig:clustering-recovery}}")
-    out.append("")
-    out.append(
-        f"**The ceiling.** The clustering is not perfectly reproducible even on the same data. Rerun on every "
-        f"nucleus with other seeds, the excGSE263468 reference agrees with itself at an AMI of {v('exc_seed_ami_H')} "
-        f"(median, range); on 50,000 random nuclei from all donors, the size every half is run at, at "
-        f"{v('exc_cellsub_ami_H')}. That is the most a half can be expected to reach; the testable halves reach "
-        f"{v('exc_ami_range_H')}."
-        + (f" B4's reference reproduces the team's own clustering at an AMI of {v('exc_ref_vs_team_H')}."
-           if "exc_ref_vs_team_H" in V.d else ""))
-    out.append("")
-    out.append("{{insert:tab:clustering-ceiling}}")
-    out.append("")
+        ans.append(
+            f"In ALL, where GSE263468's libraries divide chemistry, region and sort inside that one study, "
+            f"{v('all_n_hold_H')} of {v('all_n_testable')} testable halves hold and the structure changes "
+            f"{v('all_changes_clause_H')}{v('all_notrun_clause')}; about {v('all_expected_chance')} would be expected "
+            f"by chance.")
+    if d.get("fable_clause"):
+        ans.append(v("fable_clause"))
+    out += [" ".join(ans), "", "{{insert:tab:clustering-headline}}", "", "{{insert:fig:clustering-calibration}}", ""]
+    if has_exc:
+        out += [f"**With and without integration.** Without Harmony the structure changes "
+                f"{v('exc_changes_clause_U')} in excGSE263468"
+                + (f", and {v('all_changes_clause_U')} in ALL" if has_all else "")
+                + f". The two versions of the protocol disagree on {v('exc_arm_disagree')} in excGSE263468"
+                + (f" and on {v('all_arm_disagree')} in ALL" if has_all else "")
+                + ". Integration across batches is part of the team's protocol, so the version with Harmony carries "
+                  "the verdict.", ""]
+    if "exc_n_ref_clusters_seen" in d:
+        txt = (f"**Which populations.** In the testable halves of the excGSE263468 object, "
+               f"{v('exc_share_held')} of the {v('exc_n_assessable_pairs')} pairs of a reference cluster "
+               f"({v('exc_n_ref_clusters_seen')} clusters) and a half in which it has at least 30 nuclei keep a best "
+               f"Jaccard above 0.5. By B4's rule a cluster is lost with a flag when its best Jaccard in the half is "
+               f"0.5 or less, below the 5th percentile of the same cluster in the matched random subsets, whose median "
+               f"is above 0.5. Cases in excGSE263468: {v('exc_lost_flag_clause')}")
+        if "all_n_lost_flag" in d:
+            txt += f"; in ALL: {v('all_lost_flag_clause')}"
+        txt += (f". With about {v('exc_n_ref_clusters_seen')} clusters per half and no correction across them, a few "
+                f"such cases are expected by chance; each needs reading against what makes the cluster. "
+                f"{v('exc_lost_size_clause')}. A cluster with fewer than 30 nuclei in a half is absent there, a "
+                f"matter of composition rather than structure ({v('exc_n_absent_testable')} pairs in the testable "
+                f"halves). Clusters made by one study (◆ in the figure"
+                + (f"; {v('exc_n_one_study_clusters')} in excGSE263468" if "exc_n_one_study_clusters" in d else "")
+                + ") or by one donor (section 3) vanish from every half that lacks them, and their loss says nothing "
+                  "about the flag.")
+        out += [txt, "", "{{insert:fig:clustering-recovery}}", ""]
+    if "exc_seed_ami_H" in d or "exc_cellsub_ami_H" in d:
+        txt = "**The ceiling.** The clustering is not exactly reproducible even on the same data."
+        if "exc_seed_ami_H" in d:
+            txt += (f" Rerun on every nucleus of the excGSE263468 object with {v('exc_seed_n_H')} other seeds, the "
+                    f"reference agrees with itself at an AMI of {v('exc_seed_ami_H')} (median and range).")
+        if "exc_cellsub_ami_H" in d:
+            txt += (f" On {v('n_target_max')} random nuclei from all donors, the size every half is run at, the AMI "
+                    f"is {v('exc_cellsub_ami_H')} over {v('exc_cellsub_n_H')} seeds: the most a half can be "
+                    f"expected to reach. The testable halves reach {v('exc_ami_range_H')}.")
+        if "exc_ref_vs_team_H" in d:
+            txt += (f" B4's reference agrees with the clustering the custom team deposited at an AMI of "
+                    f"{v('exc_ref_vs_team_H')}, so the protocol was reproduced.")
+        out += [txt, "", "{{insert:tab:clustering-ceiling}}", ""]
     if made_umap:
-        out.append("{{insert:fig:clustering-umap}}")
+        out += ["{{insert:fig:clustering-umap}}", ""]
     else:
-        out.append(f"{num('fig', 'clustering-umap')} (the UMAPs, a picture only) is not yet available: B4's UMAP "
-                   f"coordinates have not been copied.")
-    out.append("")
+        out += [f"{num('fig', 'clustering-umap')}, the UMAPs (a picture only), awaits B4's UMAP coordinates.", ""]
     cav = ["**Caveats specific to this analysis.**", "",
            "- The labels that name the clusters are the teams' own, not made blind, and every object is after its "
            "team's quality control.",
-           f"- Chemistry, region and sort take whole studies in excGSE263468 and cannot be separated from study "
-           f"there. In ALL they are tested only within the one study they divide ({v('all_one_study_split')})." if
-           has_all else "- Chemistry, region and sort take whole studies in excGSE263468 and cannot be separated "
-                        "from study there.",
+           "- Chemistry, region and sort take whole studies in excGSE263468 and cannot be separated from study there"
+           + (f"; in ALL they are tested only inside the one study they divide ({v('all_one_study_split')})."
+              if has_all else "."),
            f"- Where a flag divides some studies and takes others whole, the test speaks for the divided studies only "
-           f"(the whole ones are identical in the half and in every random subset): {v('exc_partial_split')}.",
-           "- Every run uses at most 50,000 nuclei (a compute limit fixed before any run); the ceiling at that size "
-           "is in the ceiling table.",
-           "- One run per half: the half's own seed-to-seed variation is not in its value, but the random subsets "
-           "each have their own seed, so their spread includes it.",
-           f"- In {v('n_hvg_fallback')} half run(s) the per-batch gene selection failed and fell back to study as "
-           f"the batch ({v('hvg_fallback_halves')}).",
-           "- UMAPs are pictures; every conclusion here rests on the three measures."]
-    out += cav
+           f"(the whole ones are identical in the half and in every random subset): {v('exc_partial_split')}."
+           if has_exc else "",
+           f"- Every run uses at most {v('n_target_max')} nuclei, a compute limit fixed before any run; the ceiling "
+           f"at that size is in the ceiling table.",
+           "- Each half is run once, with its own seed; each random subset has its own seed too, so their spread "
+           "includes the seed-to-seed variation.",
+           f"- {v('hvg_fallback_clause')}",
+           "- The UMAPs are pictures; every conclusion here rests on the three measures."]
+    out += [c for c in cav if c]
     return "\n".join(out) + "\n"
 
 
@@ -914,7 +953,10 @@ def write_verdicts(H, CR):
                 det = "structure changes in " + ", ".join(half_name(r.flag, r.group) for r in g.itertuples()
                                                           if r.cat_H == "matters")
             elif cat == "no detectable effect":
-                det = f"{len(te)} halves hold against matched subsets"
+                det = f"{len(te)} of {len(g)} halves hold against matched subsets"
+                nr = int((g["cat_H"] == "awaiting result").sum())
+                if nr:
+                    det += f", {nr} not run"
             elif cat == "not separable":
                 det = "each study left out" if flag == "study" else "takes whole studies"
             elif cat == "not assessable":
@@ -1020,7 +1062,7 @@ def main():
     if C is not None:
         table_ceiling(C, RC, ref, cp + cpcp + refp + rcp, V)
     made_umap = fig_umap(H, hp)
-    values(H, CR, R, V)
+    values(H, CR, RC, V)
     V["umap_source"] = made_umap or "none"
     write_verdicts(H, CR)
     frag("s4_body", body(V, made_umap))

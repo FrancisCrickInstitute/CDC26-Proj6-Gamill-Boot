@@ -36,6 +36,8 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 
 18. **Key-findings slide delivered**: `analyses/slides/trackB_key_findings_2026-11-13.pptx` and `.pdf`, built by `build_key_findings.js` from snapshot inputs in `analyses/slides/inputs/` (B1's ranking; B3's and B5's first-version tables, which those agents were moving under `superseded/` while applying their reviews; md5s in `inputs/SOURCES.md`). Its text carries the reviews' main corrections: the microglia rise is weaker than GABAergic, the claim count depends on the rule, and the design detects only large flag effects. Rendered with LibreOffice, installed for this with Homebrew (with poppler) because PowerPoint refused automation; checked visually. `tools/push_track_b.sh` now also copies `analyses/slides/`.
 
+19. **About 15:10. Second simultaneous stall.** Eight agents (B3, B4, B5, BR, RS3, RS4, RS6, BS1) had each been waiting 5–6 minutes on a model reply with no content; B2 was working. At Mrinal's request all eight were interrupted through the local server's interrupt endpoint and resumed with a message restating their queue. NEMO jobs were unaffected (B2: `b2_de_allA`, `b2_de_all_sex`, `b2_test_lib`; B4: `b4_tasks_EXC0`, `b4_tasks_EXC1`, `b4_tasks_FAB`).
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

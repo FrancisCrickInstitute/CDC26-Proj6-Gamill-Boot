@@ -668,7 +668,9 @@ def build_text(c, w, d, covs, donors, V, vt) -> str:
         groups = {}
         for o in objs:
             groups.setdefault(donors[o], []).append(OBJ_TEAM[o])
-        return ", ".join(f"{words_list(t)} {n}" + (" each" if len(t) > 1 else "") for n, t in groups.items())
+        parts = [f"{words_list(t)} {n}" + (" donors" if k == 0 else "") + (" each" if len(t) > 1 else "")
+                 for k, (n, t) in enumerate(groups.items())]
+        return ", ".join(parts)
 
     flags_q = {pool: [r.flag for r in vt.itertuples() if r.pool == pool and r.category == "matters"]
                for pool in ("excGSE263468", "ALL")}
@@ -688,8 +690,8 @@ def build_text(c, w, d, covs, donors, V, vt) -> str:
     L.append(
         f"B1 asked which metadata variables structure each team's embedding and clustering, how strongly, and which "
         f"clusters a single metadata value defines. It worked on the teams' own objects: the excGSE263468 pool from "
-        f"all three teams ({pool_donors(EXC)} donors) and the ALL pool from custom and fable5.1 "
-        f"({pool_donors(ALL)} donors). "
+        f"all three teams ({pool_donors(EXC)}) and the ALL pool from custom and fable5.1 "
+        f"({pool_donors(ALL)}). "
         f"The ClawBio ALL object did not exist when B1 ran, and is not covered. Everything here uses the teams' "
         f"embeddings, clusters and labels, which were made with knowledge of the design: these are not blind "
         f"analyses. Methods in brief are in section 2; B1's `methods.md` has the detail.")
@@ -709,7 +711,9 @@ def build_text(c, w, d, covs, donors, V, vt) -> str:
           f"numeric PMI stays within its null everywhere. Sex, APOE ε4 and age stay within their null in every "
           f"object. The NeuN sort does not move nuclei of the same class within a donor.",
         f"AD against control exceeds the null in the custom objects only ({V['ad_sig_objects']}; BH q < 0.05 in "
-        f"{V['ad_q_sig_objects']}); not in fable5.1, and ClawBio is borderline.",
+        f"{V['ad_q_sig_objects']}); not in "
+        + words_list([f"{OBJ_TXT[o]} ({pv(r2('AD_vs_Control', o, 'p_r2'))})" for o in OBJECTS if o not in ad_sig])
+        + ".",
         f"{n_def} clusters are defined by one metadata value under B1's rule: {int(by.get('donor', 0))} by one or two "
         f"donors, {int(by.get('study', 0))} by a study, {nw(by.get('design', 0))} by a design variable (chemistry, "
         f"region or sort) and {nw(by.get('donor-level covariate', 0))} by a donor-level covariate (the PMI split, in "
@@ -1037,7 +1041,8 @@ def write_verdicts(c):
                     det = "p < 0.05 but q ≥ 0.05 in " + teams_of(nom)
                     partial = len(nom)
                 else:
-                    cat, det = "no detectable effect", f"within the null in all {len(perm)} objects"
+                    cat, det = "no detectable effect", ("within the null in both objects" if len(perm) == 2 else
+                                                        f"within the null in all {nw(len(perm))} objects")
                 if len(mix) and cat != "matters":
                     det += "; mixing test below its null (p < 0.05) in " + teams_of(mix)
                     partial += len(mix)

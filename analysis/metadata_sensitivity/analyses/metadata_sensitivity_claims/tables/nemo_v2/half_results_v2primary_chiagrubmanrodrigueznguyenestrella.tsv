@@ -1,0 +1,183 @@
+unit	flag	half	split	n_case	n_control	n_missing	assessable	claim_id	logFC	PValue	FDR	p_used	verdict	n_random	random_enumerated	random_share_reproduced	random_share_same_direction	random_median_logFC	half_stat	random_p_lower
+chia_Mic_AD_vs_Control	sex	female	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_AD_vs_Control	sex	male	split	1	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_AD_vs_Control	apoe4	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_AD_vs_Control	age	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_AD_vs_Control	pmi	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_AD_vs_Control	chemistry	10x_v3	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_AD_vs_Control	region	frontal	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_AD_vs_Control	sort	unsorted	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_AD_vs_Control	sex	female	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_AD_vs_Control	sex	male	split	1	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_AD_vs_Control	apoe4	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_AD_vs_Control	age	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_AD_vs_Control	pmi	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_AD_vs_Control	chemistry	10x_v3	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_AD_vs_Control	region	frontal	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_AD_vs_Control	sort	unsorted	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_DLB_vs_Control	sex	female	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_DLB_vs_Control	sex	male	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_DLB_vs_Control	apoe4	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_DLB_vs_Control	age	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_DLB_vs_Control	pmi	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_DLB_vs_Control	chemistry	10x_v3	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_DLB_vs_Control	region	frontal	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_DLB_vs_Control	sort	unsorted	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_DLB_vs_Control	sex	female	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_DLB_vs_Control	sex	male	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_DLB_vs_Control	apoe4	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_DLB_vs_Control	age	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_DLB_vs_Control	pmi	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_DLB_vs_Control	chemistry	10x_v3	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_DLB_vs_Control	region	frontal	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_DLB_vs_Control	sort	unsorted	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_PDD_vs_Control	sex	female	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_PDD_vs_Control	sex	male	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_PDD_vs_Control	apoe4	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_PDD_vs_Control	age	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_PDD_vs_Control	pmi	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_PDD_vs_Control	chemistry	10x_v3	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_PDD_vs_Control	region	frontal	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_PDD_vs_Control	sort	unsorted	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_PDD_vs_Control	sex	female	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_PDD_vs_Control	sex	male	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_PDD_vs_Control	apoe4	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_PDD_vs_Control	age	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_PDD_vs_Control	pmi	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_PDD_vs_Control	chemistry	10x_v3	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_PDD_vs_Control	region	frontal	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_PDD_vs_Control	sort	unsorted	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+estrella_CapEC_AD_vs_Control	sex	female	split	10	4	0	TRUE	estrella2026_C01	3.5339720044368	0.00574407703396109	0.188113448589227	0.188113448589227	direction_only	200	FALSE	0.005	1	2.47116255707115	2.24077974439252	0.945273631840796
+estrella_CapEC_AD_vs_Control	sex	female	split	10	4	0	TRUE	estrella2026_C02	3.49377283032255	0.0067120899602188	0.192314336309833	0.192314336309833	direction_only	200	FALSE	0	1	2.38297079089791	2.17314223141583	0.985074626865672
+estrella_CapEC_AD_vs_Control	sex	female	split	10	4	0	TRUE	estrella2026_C03	2.52565430324362	0.00954879142440191	0.210209498625551	0.210209498625551	direction_only	200	FALSE	0.03	1	2.22948692344135	2.02005159291136	0.766169154228856
+estrella_CapEC_AD_vs_Control	sex	female	split	10	4	0	TRUE	estrella2026_C04	2.36408039002637	0.00413542119527146	0.17673846239689	0.17673846239689	direction_only	200	FALSE	0.03	1	1.8707913405299	2.38348025069028	0.850746268656716
+estrella_CapEC_AD_vs_Control	sex	female	split	10	4	0	TRUE	estrella2026_C05	0.638400630636793	0.0320088161580663	0.278696032069723	0.278696032069723	direction_only	200	FALSE	0.03	1	0.726790947364471	1.4947303878842	0.402985074626866
+estrella_CapEC_AD_vs_Control	sex	female	split	10	4	0	TRUE	estrella2026_C06	0.665416014739957	0.0889192880882404	0.387410192733885	0.387410192733885	direction_only	200	FALSE	0.01	1	0.738111738005811	1.05100402303767	0.407960199004975
+estrella_CapEC_AD_vs_Control	sex	female	split	10	4	0	TRUE	estrella2026_C07	1.04421552784213	0.0149794720869162	0.225739426506568	0.225739426506568	direction_only	200	FALSE	0.015	1	1.04065860631531	1.82450349196227	0.686567164179104
+estrella_CapEC_AD_vs_Control	sex	female	split	10	4	0	TRUE	estrella2026_C08	0.658583263582988	0.0817375520096564	0.378242455498937	0.378242455498937	direction_only	200	FALSE	0.01	1	0.68909515265278	1.08757837328724	0.522388059701492
+estrella_CapEC_AD_vs_Control	sex	female	split	10	4	0	TRUE	estrella2026_C09	0.304146830837135	0.428936003738301	0.718401727482129	0.718401727482129	direction_only	200	FALSE	0	0.995	0.391503908571507	0.367607498716343	0.323383084577114
+estrella_CapEC_AD_vs_Control	sex	female	split	10	4	0	TRUE	estrella2026_C10	0.793288362330872	0.0516819979693777	0.322117523322255	0.322117523322255	direction_only	200	FALSE	0.015	1	0.848758176676058	1.28666070533992	0.348258706467662
+estrella_CapEC_AD_vs_Control	sex	female	split	10	4	0	TRUE	estrella2026_C11	0.807114037122686	0.0542788260579017	0.329225235539681	0.329225235539681	direction_only	200	FALSE	0.015	1	0.808421274300466	1.26536955382897	0.432835820895522
+estrella_CapEC_AD_vs_Control	sex	female	split	10	4	0	TRUE	estrella2026_C12	0.854824257640639	0.0750209045614113	0.368447218327898	0.368447218327898	direction_only	200	FALSE	0.005	1	0.797130175854478	1.12481770366622	0.696517412935323
+estrella_CapEC_AD_vs_Control	sex	female	split	10	4	0	TRUE	estrella2026_C13	0.534882246994542	0.15522031191222	0.476085930181117	0.476085930181117	direction_only	200	FALSE	0	0.995	0.539577286752509	0.80905144819256	0.54228855721393
+estrella_CapEC_AD_vs_Control	sex	female	split	10	4	0	TRUE	estrella2026_C14	0.663122896703414	0.0401228530943098	0.296196241365456	0.296196241365456	direction_only	200	FALSE	0.015	1	0.495002968493557	1.39660819232512	0.73134328358209
+estrella_CapEC_AD_vs_Control	sex	male	split	6	3	0	TRUE	estrella2026_C01	1.37745225461327	0.117131984979407	0.633549592921894	0.633549592921894	direction_only	200	FALSE	0.005	0.995	2.59729883494225	0.931324496872055	0.213930348258706
+estrella_CapEC_AD_vs_Control	sex	male	split	6	3	0	TRUE	estrella2026_C02	1.16087628247313	0.196242733435178	0.691798671046161	0.691798671046161	direction_only	200	FALSE	0.005	0.985	2.44988789471964	0.707206415537774	0.134328358208955
+estrella_CapEC_AD_vs_Control	sex	male	split	6	3	0	TRUE	estrella2026_C03	1.94730786120232	0.0332513813663501	0.55775577961469	0.55775577961469	direction_only	200	FALSE	0.01	1	2.29859985023317	1.47819030803541	0.482587064676617
+estrella_CapEC_AD_vs_Control	sex	male	split	6	3	0	TRUE	estrella2026_C04	1.24301503541929	0.0695315908406681	0.591258522372828	0.591258522372828	direction_only	200	FALSE	0.01	1	1.94678966930677	1.15781783410611	0.149253731343284
+estrella_CapEC_AD_vs_Control	sex	male	split	6	3	0	TRUE	estrella2026_C05	0.885866552934366	0.0408140960850811	0.573349416198727	0.573349416198727	direction_only	200	FALSE	0.025	1	0.749383196723679	1.38918981743256	0.537313432835821
+estrella_CapEC_AD_vs_Control	sex	male	split	6	3	0	TRUE	estrella2026_C06	0.870327992675655	0.0878634190928938	0.601350951020807	0.601350951020807	direction_only	200	FALSE	0.02	0.99	0.77257346570051	1.056191900726	0.527363184079602
+estrella_CapEC_AD_vs_Control	sex	male	split	6	3	0	TRUE	estrella2026_C07	1.13093609025537	0.0721547561462683	0.593905164189236	0.593905164189236	direction_only	200	FALSE	0.03	0.995	1.06528233177963	1.14173503671184	0.328358208955224
+estrella_CapEC_AD_vs_Control	sex	male	split	6	3	0	TRUE	estrella2026_C08	0.793318731938918	0.149189279401988	0.653901258996239	0.653901258996239	direction_only	200	FALSE	0.02	0.98	0.704720746511759	0.826262383725545	0.447761194029851
+estrella_CapEC_AD_vs_Control	sex	male	split	6	3	0	TRUE	estrella2026_C09	0.537132364333418	0.244337223257476	0.725770457241933	0.725770457241933	direction_only	200	FALSE	0.005	0.88	0.365544215181298	0.612010365921063	0.631840796019901
+estrella_CapEC_AD_vs_Control	sex	male	split	6	3	0	TRUE	estrella2026_C10	0.955011243720397	0.042091925964697	0.575292134595177	0.575292134595177	direction_only	200	FALSE	0.025	1	0.877199170082368	1.37580120215162	0.577114427860697
+estrella_CapEC_AD_vs_Control	sex	male	split	6	3	0	TRUE	estrella2026_C11	0.864250527243991	0.0644485504450611	0.591258522372828	0.591258522372828	direction_only	200	FALSE	0.02	0.99	0.837667737175528	1.19078684620493	0.492537313432836
+estrella_CapEC_AD_vs_Control	sex	male	split	6	3	0	TRUE	estrella2026_C12	0.828781032968793	0.230804169916909	0.718562368898833	0.718562368898833	direction_only	200	FALSE	0.025	0.98	0.832776132395899	0.636756349088472	0.358208955223881
+estrella_CapEC_AD_vs_Control	sex	male	split	6	3	0	TRUE	estrella2026_C13	0.607075560626191	0.258953126503595	0.734168274623273	0.734168274623273	direction_only	200	FALSE	0	0.955	0.526214200626259	0.586778841104624	0.512437810945274
+estrella_CapEC_AD_vs_Control	sex	male	split	6	3	0	TRUE	estrella2026_C14	0.309895310723112	0.385762457263537	0.796719250601031	0.796719250601031	direction_only	200	FALSE	0.025	0.98	0.515549458691742	0.413680040550726	0.253731343283582
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	split	7	0	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+estrella_CapEC_AD_vs_Control	apoe4	no_e4	split	9	7	0	TRUE	estrella2026_C01	2.57740884387033	0.00207210046379262	0.0727059697546529	0.0727059697546529	direction_only	200	FALSE	0.085	1	2.60773047195506	2.68358919206722	0.761194029850746
+estrella_CapEC_AD_vs_Control	apoe4	no_e4	split	9	7	0	TRUE	estrella2026_C02	2.61669582131718	0.00336842963038806	0.0832143572042225	0.0832143572042225	direction_only	200	FALSE	0.05	1	2.38278905284225	2.47257252103013	0.805970149253731
+estrella_CapEC_AD_vs_Control	apoe4	no_e4	split	9	7	0	TRUE	estrella2026_C03	2.55056799041424	0.000506857502844434	0.0526520797190327	0.0526520797190327	direction_only	200	FALSE	0.14	1	2.29754307187284	3.29511412040387	0.860696517412935
+estrella_CapEC_AD_vs_Control	apoe4	no_e4	split	9	7	0	TRUE	estrella2026_C04	2.08892080958236	0.000473964360732926	0.0510414477046435	0.0510414477046435	direction_only	200	FALSE	0.135	1	1.90188721932047	3.32425431342916	0.890547263681592
+estrella_CapEC_AD_vs_Control	apoe4	no_e4	split	9	7	0	TRUE	estrella2026_C05	0.734011053240121	0.0103706529550497	0.12081859202052	0.12081859202052	direction_only	200	FALSE	0.04	1	0.746098136965659	1.98419389878477	0.422885572139304
+estrella_CapEC_AD_vs_Control	apoe4	no_e4	split	9	7	0	TRUE	estrella2026_C06	0.598643196900294	0.0979038669360958	0.314449063591912	0.314449063591912	direction_only	200	FALSE	0.015	1	0.737649166497236	1.00920015440889	0.129353233830846
+estrella_CapEC_AD_vs_Control	apoe4	no_e4	split	9	7	0	TRUE	estrella2026_C07	0.932494161854074	0.019916203376031	0.157898313531618	0.157898313531618	direction_only	200	FALSE	0.055	1	1.07566423756805	1.70079344753832	0.189054726368159
+estrella_CapEC_AD_vs_Control	apoe4	no_e4	split	9	7	0	TRUE	estrella2026_C08	0.613691977970122	0.0921415050025478	0.306663743286625	0.306663743286625	direction_only	200	FALSE	0	1	0.726363340436419	1.03554469843277	0.233830845771144
+estrella_CapEC_AD_vs_Control	apoe4	no_e4	split	9	7	0	TRUE	estrella2026_C09	0.367273454901679	0.319371463719829	0.567478739110111	0.567478739110111	direction_only	200	FALSE	0	0.98	0.412698106948364	0.495703891274142	0.308457711442786
+estrella_CapEC_AD_vs_Control	apoe4	no_e4	split	9	7	0	TRUE	estrella2026_C10	0.739359410977857	0.0382069862275589	0.20560404367311	0.20560404367311	direction_only	200	FALSE	0.045	1	0.866143334994676	1.4178572181703	0.174129353233831
+estrella_CapEC_AD_vs_Control	apoe4	no_e4	split	9	7	0	TRUE	estrella2026_C11	0.708474058207072	0.0454808933929692	0.223092112656503	0.223092112656503	direction_only	200	FALSE	0.04	1	0.839069857259034	1.34217101294152	0.169154228855721
+estrella_CapEC_AD_vs_Control	apoe4	no_e4	split	9	7	0	TRUE	estrella2026_C12	0.666717327157096	0.14880818277946	0.386067092539215	0.386067092539215	direction_only	200	FALSE	0	1	0.834198847352979	0.827373186812609	0.18407960199005
+estrella_CapEC_AD_vs_Control	apoe4	no_e4	split	9	7	0	TRUE	estrella2026_C13	0.502180442649718	0.185528988494587	0.432914407376535	0.432914407376535	direction_only	200	FALSE	0	1	0.557265760404497	0.731588223193719	0.258706467661692
+estrella_CapEC_AD_vs_Control	apoe4	no_e4	split	9	7	0	TRUE	estrella2026_C14	0.555230643542795	0.0549282129854592	0.241673450713261	0.241673450713261	direction_only	200	FALSE	0	1	0.537701993685094	1.26020452992782	0.487562189054726
+estrella_CapEC_AD_vs_Control	age	ge_median	split	14	6	0	TRUE	estrella2026_C01	2.29893432191518	0.0148508089060679	0.191221844200037	0.191221844200037	direction_only	200	FALSE	0.005	1	2.5257717507443	1.82824989019364	0.383084577114428
+estrella_CapEC_AD_vs_Control	age	ge_median	split	14	6	0	TRUE	estrella2026_C02	1.9985010167612	0.0277584905922465	0.226044780667203	0.226044780667203	direction_only	200	FALSE	0	1	2.33810503285108	1.55660415296072	0.368159203980099
+estrella_CapEC_AD_vs_Control	age	ge_median	split	14	6	0	TRUE	estrella2026_C03	2.08593305779176	0.00599506327305002	0.148224912018773	0.148224912018773	direction_only	200	FALSE	0.04	1	2.28920975616776	2.22220622891351	0.477611940298507
+estrella_CapEC_AD_vs_Control	age	ge_median	split	14	6	0	TRUE	estrella2026_C04	1.767350369427	0.005666472670434	0.147644207310909	0.147644207310909	direction_only	200	FALSE	0.085	1	1.93195435474263	2.24668720150648	0.308457711442786
+estrella_CapEC_AD_vs_Control	age	ge_median	split	14	6	0	TRUE	estrella2026_C05	0.739655749638523	0.00826691222294584	0.158234665754316	0.158234665754316	direction_only	200	FALSE	0.05	1	0.756115570077117	2.08265667363298	0.333333333333333
+estrella_CapEC_AD_vs_Control	age	ge_median	split	14	6	0	TRUE	estrella2026_C06	0.702322050883333	0.0410105077500758	0.256525740480316	0.256525740480316	direction_only	200	FALSE	0	1	0.775931627878411	1.38710485369006	0.338308457711443
+estrella_CapEC_AD_vs_Control	age	ge_median	split	14	6	0	TRUE	estrella2026_C07	1.02184977372881	0.0144727029810077	0.189184614657813	0.189184614657813	direction_only	200	FALSE	0.04	1	1.08785624899277	1.83945035069788	0.208955223880597
+estrella_CapEC_AD_vs_Control	age	ge_median	split	14	6	0	TRUE	estrella2026_C08	0.672036626426143	0.0609468187055438	0.289652104529926	0.289652104529926	direction_only	200	FALSE	0	1	0.715880934943544	1.21504895870328	0.353233830845771
+estrella_CapEC_AD_vs_Control	age	ge_median	split	14	6	0	TRUE	estrella2026_C09	0.373767727216253	0.252556731794122	0.541258358174721	0.541258358174721	direction_only	200	FALSE	0	1	0.411843388441651	0.597641051059466	0.378109452736318
+estrella_CapEC_AD_vs_Control	age	ge_median	split	14	6	0	TRUE	estrella2026_C10	0.834913607733039	0.0150678894675957	0.191927258803455	0.191927258803455	direction_only	200	FALSE	0.02	1	0.878046534518117	1.82194757427905	0.368159203980099
+estrella_CapEC_AD_vs_Control	age	ge_median	split	14	6	0	TRUE	estrella2026_C11	0.760504745043811	0.0234598768831365	0.211086149487987	0.211086149487987	direction_only	200	FALSE	0.005	1	0.835041239363215	1.62967427138139	0.338308457711443
+estrella_CapEC_AD_vs_Control	age	ge_median	split	14	6	0	TRUE	estrella2026_C12	0.701999714489811	0.126734398865354	0.393121714474504	0.393121714474504	direction_only	200	FALSE	0	1	0.843255561933409	0.897105490800983	0.213930348258706
+estrella_CapEC_AD_vs_Control	age	ge_median	split	14	6	0	TRUE	estrella2026_C13	0.564847996472464	0.111324834443161	0.368770820150533	0.368770820150533	direction_only	200	FALSE	0	1	0.570261206366649	0.953407942057734	0.472636815920398
+estrella_CapEC_AD_vs_Control	age	ge_median	split	14	6	0	TRUE	estrella2026_C14	0.412463587871179	0.0779000488060568	0.31929236115224	0.31929236115224	direction_only	200	FALSE	0.005	1	0.531059369710053	1.10846227023251	0.208955223880597
+estrella_CapEC_AD_vs_Control	age	lt_median	split	2	1	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+estrella_CapEC_AD_vs_Control	pmi	NA	not recorded	NA	NA	23	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+estrella_CapEC_AD_vs_Control	chemistry	10x_v3	no split (one value in this study)	16	7	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+estrella_CapEC_AD_vs_Control	region	other	no split (one value in this study)	16	7	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+estrella_CapEC_AD_vs_Control	sort	sorted	no split (one value in this study)	16	7	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_mg_AD_vs_Control	sex	female	split	1	1	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_mg_AD_vs_Control	sex	male	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_mg_AD_vs_Control	apoe4	NA	not recorded	NA	NA	6	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_mg_AD_vs_Control	age	NA	not recorded	NA	NA	6	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_mg_AD_vs_Control	pmi	NA	not recorded	NA	NA	6	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_mg_AD_vs_Control	chemistry	other	no split (one value in this study)	3	3	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_mg_AD_vs_Control	region	other	no split (one value in this study)	3	3	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_mg_AD_vs_Control	sort	unsorted	no split (one value in this study)	3	3	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_astro_AD_vs_Control	sex	female	split	1	1	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_astro_AD_vs_Control	sex	male	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_astro_AD_vs_Control	apoe4	NA	not recorded	NA	NA	6	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_astro_AD_vs_Control	age	NA	not recorded	NA	NA	6	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_astro_AD_vs_Control	pmi	NA	not recorded	NA	NA	6	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_astro_AD_vs_Control	chemistry	other	no split (one value in this study)	3	3	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_astro_AD_vs_Control	region	other	no split (one value in this study)	3	3	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_astro_AD_vs_Control	sort	unsorted	no split (one value in this study)	3	3	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_OPC_AD_vs_Control	sex	female	split	1	1	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_OPC_AD_vs_Control	sex	male	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_OPC_AD_vs_Control	apoe4	NA	not recorded	NA	NA	6	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_OPC_AD_vs_Control	age	NA	not recorded	NA	NA	6	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_OPC_AD_vs_Control	pmi	NA	not recorded	NA	NA	6	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_OPC_AD_vs_Control	chemistry	other	no split (one value in this study)	3	3	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_OPC_AD_vs_Control	region	other	no split (one value in this study)	3	3	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_OPC_AD_vs_Control	sort	unsorted	no split (one value in this study)	3	3	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Oligo_PreclinicalAD_vs_Control	sex	female	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Oligo_PreclinicalAD_vs_Control	sex	male	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Oligo_PreclinicalAD_vs_Control	apoe4	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Oligo_PreclinicalAD_vs_Control	age	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Oligo_PreclinicalAD_vs_Control	pmi	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Oligo_PreclinicalAD_vs_Control	chemistry	10x_v3	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Oligo_PreclinicalAD_vs_Control	region	other	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Oligo_PreclinicalAD_vs_Control	sort	unsorted	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_PreclinicalAD_vs_Control	sex	female	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_PreclinicalAD_vs_Control	sex	male	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_PreclinicalAD_vs_Control	apoe4	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_PreclinicalAD_vs_Control	age	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_PreclinicalAD_vs_Control	pmi	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_PreclinicalAD_vs_Control	chemistry	10x_v3	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_PreclinicalAD_vs_Control	region	other	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_PreclinicalAD_vs_Control	sort	unsorted	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Exc_PreclinicalAD_vs_Control	sex	female	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Exc_PreclinicalAD_vs_Control	sex	male	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Exc_PreclinicalAD_vs_Control	apoe4	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Exc_PreclinicalAD_vs_Control	age	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Exc_PreclinicalAD_vs_Control	pmi	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Exc_PreclinicalAD_vs_Control	chemistry	10x_v3	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Exc_PreclinicalAD_vs_Control	region	other	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Exc_PreclinicalAD_vs_Control	sort	unsorted	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Astro_s2_PreclinicalAD_vs_Control	sex	female	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Astro_s2_PreclinicalAD_vs_Control	sex	male	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Astro_s2_PreclinicalAD_vs_Control	apoe4	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Astro_s2_PreclinicalAD_vs_Control	age	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Astro_s2_PreclinicalAD_vs_Control	pmi	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Astro_s2_PreclinicalAD_vs_Control	chemistry	10x_v3	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Astro_s2_PreclinicalAD_vs_Control	region	other	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Astro_s2_PreclinicalAD_vs_Control	sort	unsorted	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s0_PreclinicalAD_vs_Control	sex	female	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s0_PreclinicalAD_vs_Control	sex	male	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s0_PreclinicalAD_vs_Control	apoe4	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s0_PreclinicalAD_vs_Control	age	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s0_PreclinicalAD_vs_Control	pmi	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s0_PreclinicalAD_vs_Control	chemistry	10x_v3	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s0_PreclinicalAD_vs_Control	region	other	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s0_PreclinicalAD_vs_Control	sort	unsorted	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s1_PreclinicalAD_vs_Control	sex	female	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s1_PreclinicalAD_vs_Control	sex	male	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s1_PreclinicalAD_vs_Control	apoe4	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s1_PreclinicalAD_vs_Control	age	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s1_PreclinicalAD_vs_Control	pmi	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s1_PreclinicalAD_vs_Control	chemistry	10x_v3	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s1_PreclinicalAD_vs_Control	region	other	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s1_PreclinicalAD_vs_Control	sort	unsorted	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

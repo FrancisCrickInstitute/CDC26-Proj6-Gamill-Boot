@@ -1,0 +1,15 @@
+unit	flag	level_ref	level_other	cell_counts	min_cell	claim_id	interaction_log2FC	interaction_PValue	residual_df	interaction_assessable	note
+nguyen_ARM_vs_Homeostatic	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:4	3	nguyen2020_C01	2.6507066986285	0.280098673337427	5	TRUE	
+nguyen_Motile_vs_Homeostatic	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:4	3	nguyen2020_C02	0.154759100262422	0.811543016310672	5	TRUE	
+nguyen_Motile_vs_Homeostatic	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:4	3	nguyen2020_C03	0.490701593746592	0.26258804517482	5	TRUE	
+nguyen_Motile_vs_Homeostatic	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:4	3	nguyen2020_C04	-0.583206156628885	0.417208256144044	5	TRUE	
+nguyen_Motile_vs_Homeostatic	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:4	3	nguyen2020_C05	-1.15484958765809	0.265344744155659	5	TRUE	
+nguyen_Motile_vs_Homeostatic	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:4	3	nguyen2020_C06	0.610999741664375	0.405386933906137	5	TRUE	
+nguyen_Motile_vs_Homeostatic	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:4	3	nguyen2020_C07	0.540686166482799	0.482602886061911	5	TRUE	
+nguyen_Motile_vs_Homeostatic	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:4	3	nguyen2020_C08	-0.445227044285289	0.545238936829198	5	TRUE	
+nguyen_Motile_vs_Homeostatic	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:4	3	nguyen2020_C09	0.516786366733892	0.591213180935316	5	TRUE	
+nguyen_Dystrophic_vs_Homeostatic	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:1	1	nguyen2020_C10	1.72866791469677	0.00532918393174614	2	FALSE	not assessable: a flag x group cell has < 3 donors
+nguyen_Dystrophic_vs_Homeostatic	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:1	1	nguyen2020_C11	0.0786045411107461	0.907906912859669	2	FALSE	not assessable: a flag x group cell has < 3 donors
+grubman_endo_AD_vs_Control	sex	female	male	female:case:1;male:case:2;female:control:1;male:control:2	1	grubman2019_C01	2.10802196443672	0.999606791981522	2	FALSE	not assessable: a flag x group cell has < 3 donors
+grubman_endo_AD_vs_Control	sex	female	male	female:case:1;male:case:2;female:control:1;male:control:2	1	grubman2019_C02	1.19115475447136	0.663016742723252	2	FALSE	not assessable: a flag x group cell has < 3 donors
+grubman_endo_AD_vs_Control	sex	female	male	female:case:1;male:case:2;female:control:1;male:control:2	1	grubman2019_C03	-2.67126607138908	0.496447936323187	2	FALSE	not assessable: a flag x group cell has < 3 donors

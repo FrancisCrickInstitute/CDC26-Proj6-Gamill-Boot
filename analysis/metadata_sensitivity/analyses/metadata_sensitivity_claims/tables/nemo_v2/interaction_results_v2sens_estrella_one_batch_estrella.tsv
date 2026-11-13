@@ -1,0 +1,43 @@
+unit	flag	level_ref	level_other	cell_counts	min_cell	claim_id	interaction_log2FC	interaction_PValue	residual_df	interaction_assessable	note
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C01	-2.02904423638449	0.162089389814234	19	TRUE	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C02	-2.50985616296671	0.106421734437175	19	TRUE	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C03	-0.65435621524824	0.598257874317469	19	TRUE	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C04	-1.06195604233078	0.286035920866817	19	TRUE	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C05	0.262354511239491	0.540321682151808	19	TRUE	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C06	0.347091005973949	0.55313457952573	19	TRUE	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C07	0.240790568661231	0.717248042109343	19	TRUE	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C08	0.245409560781597	0.684499955381478	19	TRUE	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C09	0.241692487736256	0.680814807573385	19	TRUE	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C10	0.283345824532538	0.633464728521213	19	TRUE	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C11	0.134938345059824	0.82522613057952	19	TRUE	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C12	0.203135211327252	0.795220145400071	19	TRUE	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C13	0.191127372825313	0.752688187366781	19	TRUE	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C14	-0.297539632774284	0.496500760553343	19	TRUE	
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C01	NA	NA	NA	FALSE	not estimable: a flag x group cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C02	NA	NA	NA	FALSE	not estimable: a flag x group cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C03	NA	NA	NA	FALSE	not estimable: a flag x group cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C04	NA	NA	NA	FALSE	not estimable: a flag x group cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C05	NA	NA	NA	FALSE	not estimable: a flag x group cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C06	NA	NA	NA	FALSE	not estimable: a flag x group cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C07	NA	NA	NA	FALSE	not estimable: a flag x group cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C08	NA	NA	NA	FALSE	not estimable: a flag x group cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C09	NA	NA	NA	FALSE	not estimable: a flag x group cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C10	NA	NA	NA	FALSE	not estimable: a flag x group cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C11	NA	NA	NA	FALSE	not estimable: a flag x group cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C12	NA	NA	NA	FALSE	not estimable: a flag x group cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C13	NA	NA	NA	FALSE	not estimable: a flag x group cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C14	NA	NA	NA	FALSE	not estimable: a flag x group cell has no donor
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C01	2.9996012071442	0.279315885432191	19	FALSE	not assessable: a flag x group cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C02	3.35172515967747	0.260498085060135	19	FALSE	not assessable: a flag x group cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C03	1.4745898691527	0.481679507012189	19	FALSE	not assessable: a flag x group cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C04	1.21068626648637	0.457683832344201	19	FALSE	not assessable: a flag x group cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C05	0.31897898036826	0.602819578103655	19	FALSE	not assessable: a flag x group cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C06	0.692767943590997	0.410014159289298	19	FALSE	not assessable: a flag x group cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C07	0.73048634468183	0.452810975620233	19	FALSE	not assessable: a flag x group cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C08	0.588929645565404	0.500696642978638	19	FALSE	not assessable: a flag x group cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C09	0.396260364924949	0.641070255556673	19	FALSE	not assessable: a flag x group cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C10	0.495070262256556	0.562400402666306	19	FALSE	not assessable: a flag x group cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C11	0.772864698297403	0.380941956793253	19	FALSE	not assessable: a flag x group cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C12	1.55119532150347	0.201784603632867	19	FALSE	not assessable: a flag x group cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C13	0.286858206480778	0.734642252149613	19	FALSE	not assessable: a flag x group cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C14	1.01613066847826	0.101123302849953	19	FALSE	not assessable: a flag x group cell has < 3 donors

@@ -42,3 +42,11 @@ Parallelize quicker, find more pace
 ## 2026-11-13T13:40Z (message 2812)
 
 Start work on a slide of key findings/figures that I can send to the team now, give me a pptx/pdf one slide only
+
+## 2026-11-13T13:57Z (message 3228)
+
+go go
+
+## 2026-11-13T13:59Z (message 3239)
+
+kick stalled subagents back off

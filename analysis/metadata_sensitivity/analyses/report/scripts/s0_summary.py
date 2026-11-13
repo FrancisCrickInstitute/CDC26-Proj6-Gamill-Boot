@@ -78,8 +78,8 @@ def main():
                             color="black" if cat not in ("no detectable effect", "not separable") else "white")
         ax.set_xlim(-0.5, len(FINDINGS) - 0.5)
         ax.set_ylim(len(S.FLAG_ORDER) - 0.5, -0.5)
-        ax.set_xticks(range(len(FINDINGS)), [f"{n}\n({k})" for k, n in FINDINGS], rotation=35, ha="right",
-                      rotation_mode="anchor", fontsize=6.3)
+        short = {"B1": "Embed-\nding", "B4": "Clusters", "B3": "Compo-\nsition", "B2": "DE", "B5": "Claims"}
+        ax.set_xticks(range(len(FINDINGS)), [f"{short[k]}\n({k})" for k, _ in FINDINGS], fontsize=6.3)
         ax.set_yticks(range(len(S.FLAG_ORDER)), [S.FLAG_LABELS[f] for f in S.FLAG_ORDER] if pool == POOLS[0]
                       else [""] * len(S.FLAG_ORDER))
         ax.tick_params(length=0)
@@ -89,7 +89,7 @@ def main():
     handles = [S.verdict_patch(c) for c in cats]
     handles.append(plt.Line2D([], [], marker="$†$", color="black", linestyle="", markersize=6,
                               label="independent review qualifies this cell"))
-    fig.legend(handles=handles, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), fontsize=6.4)
+    fig.legend(handles=handles, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.02), fontsize=6.4)
     stem = S.save(fig, figures_dir() / file_stem("fig", "summary-matrix"))
     fig_block("summary-matrix", stem,
               "Which metadata matters for which finding, so far. Rows: the eight flags; columns: the five kinds of "

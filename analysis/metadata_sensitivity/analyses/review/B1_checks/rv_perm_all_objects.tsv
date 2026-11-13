@@ -1,0 +1,212 @@
+object	covariate	variant	r2	null_mean	null_q95	p	n_informative_blocks	share_of_within_level_ss
+ALL_custom	AD_vs_Control	B1: strata study; donors within study	0.02023461320415886	0.011674842986090577	0.015875087687860605	0.004		
+ALL_custom	AD_vs_Control	strata study x design cell; donors within study	0.03190422089090286	0.021204250341555354	0.02830790587820468	0.011		
+ALL_custom	AD_vs_Control	strata study x design cell; donors within study x batch	0.03190422089090286	0.02165871305105275	0.028354366922320476	0.007		
+ALL_custom	condition	B1: strata study; donors within study	0.022975041294621235	0.014336270000640111	0.0179231649691407	0.001		
+ALL_custom	condition	strata study x design cell; donors within study	0.035246846647205524	0.026383888788386583	0.031942850638820054	0.005		
+ALL_custom	condition	strata study x design cell; donors within study x batch	0.035246846647205524	0.026572971870653266	0.03206805088033801	0.006		
+ALL_custom	sex	B1: strata study; donors within study	0.010015717216810969	0.008672643628683672	0.011232073576814574	0.179		
+ALL_custom	sex	strata study x design cell; donors within study	0.01939774400576073	0.016756265734101314	0.020643337774767952	0.113		
+ALL_custom	sex	strata study x design cell; donors within study x batch	0.01939774400576073	0.016619178806442717	0.020343455734434857	0.111		
+ALL_custom	apoe4	B1: strata study; donors within study	0.006405060118591126	0.00563520627169843	0.007960894258907442	0.27		
+ALL_custom	apoe4	strata study x design cell; donors within study	0.013598522708969428	0.0136881205994139	0.018323283488682233	0.482		
+ALL_custom	apoe4	strata study x design cell; donors within study x batch	0.013598522708969428	0.0136881205994139	0.018323283488682233	0.482		
+ALL_custom	age_flag	B1: strata study; donors within study	0.004163470770773758	0.0027930051308481473	0.004522343469053491	0.08		
+ALL_custom	age_flag	strata study x design cell; donors within study	0.013163469310018976	0.00965407380415394	0.013378969462411168	0.067		
+ALL_custom	age_flag	strata study x design cell; donors within study x batch	0.013163469310018976	0.00968302274714092	0.014017862710532047	0.087		
+ALL_custom	pmi_flag	B1: strata study; donors within study	0.0121194734889317	0.006175320547520397	0.009863384915805953	0.009		
+ALL_custom	pmi_flag	strata study x design cell; donors within study	0.025337282826748877	0.017170441285262208	0.023498656196225313	0.024		
+ALL_custom	pmi_flag	strata study x design cell; donors within study x batch	0.025337282826748877	0.017680654906622628	0.024153881577886505	0.025		
+ALL_custom	age	B1: strata study; donors within study	0.007172676357075749	0.006027766371471254	0.008972898890292885	0.213		
+ALL_custom	age	strata study x design cell; donors within study	0.022322727175553125	0.016568990277620658	0.02180403261245573	0.034		
+ALL_custom	age	strata study x design cell; donors within study x batch	0.022322727175553125	0.01638276961009292	0.02167067158835783	0.035		
+ALL_custom	pmi	B1: strata study; donors within study	0.009204645433995169	0.006235790539317568	0.010021017908593033	0.078		
+ALL_custom	pmi	strata study x design cell; donors within study	0.021569079874201584	0.018010186146565774	0.023942273833670397	0.147		
+ALL_custom	pmi	strata study x design cell; donors within study x batch	0.021569079874201584	0.017772718638561752	0.02371106429494953	0.143		
+ALL_custom	AD_vs_Control	share of SSB from GSE138852 (B1 strata)	0.0012426048740071614					
+ALL_custom	AD_vs_Control	share of SSB from GSE243292 (B1 strata)	0.004238910786009031					
+ALL_custom	AD_vs_Control	share of SSB from GSE263468 (B1 strata)	0.00574105458381241					
+ALL_custom	AD_vs_Control	share of SSB from GSE284141 (B1 strata)	0.005163402853425394					
+ALL_custom	AD_vs_Control	share of SSB from GSE287652 (B1 strata)	0.0					
+ALL_custom	AD_vs_Control	share of SSB from GSE303823 (B1 strata)	0.0028454668568518343					
+ALL_custom	AD_vs_Control	share of SSB from GSE327289 (B1 strata)	0.0010031732500528627					
+ALL_custom	AD_vs_Control	share of SSB from GSE138852 (design strata)	0.0012673683997726894					
+ALL_custom	AD_vs_Control	share of SSB from GSE243292 (design strata)	0.0043233868561282475					
+ALL_custom	AD_vs_Control	share of SSB from GSE263468 (design strata)	0.014166566560993613					
+ALL_custom	AD_vs_Control	share of SSB from GSE284141 (design strata)	0.008201082961977142					
+ALL_custom	AD_vs_Control	share of SSB from GSE287652 (design strata)	0.0					
+ALL_custom	AD_vs_Control	share of SSB from GSE303823 (design strata)	0.0029021733717694647					
+ALL_custom	AD_vs_Control	share of SSB from GSE327289 (design strata)	0.0010436427402618544					
+ALL_custom	chemistry	B1: strata donor; libraries within donor	0.01629720839590834	0.005791588801865548	0.007707611083061071	0.001		
+ALL_custom	chemistry	strata and blocks donor x region x sort	0.00820937488638036	0.005643496552076605	0.006632198560943656	0.001	31.0	
+ALL_custom	region	B1: strata donor; libraries within donor	0.017832308657049194	0.006736029294294674	0.009031764506888737	0.001		
+ALL_custom	region	strata and blocks donor x chemistry x sort	0.009897564746918608	0.007424721302082589	0.008128999812252843	0.001	41.0	
+ALL_custom	sort	B1: strata donor; libraries within donor	0.0033161832561146272	0.01002818536097173	0.012758128892367097	1.0		
+ALL_custom	sort	strata and blocks donor x chemistry x region	0.0036900967093867177	0.005486933624451805	0.0075834649868333805	1.0	74.0	
+ALL_custom	qc_n_genes (log)	slope within class	0.13006669319267486					0.13006669319296227
+ALL_custom	qc_n_genes (log)	slope within class x study	0.13645864523185716					0.13974786968123612
+ALL_custom	qc_n_genes (log)	slope within class x library	0.12251184525982269					0.15132259667680303
+ALL_fable	AD_vs_Control	B1: strata study; donors within study	0.001674331415841637	0.001651602293547479	0.0026595023165430025	0.399		
+ALL_fable	AD_vs_Control	strata study x design cell; donors within study	0.0022966924713985963	0.0025885794633547956	0.0036200008700880853	0.657		
+ALL_fable	AD_vs_Control	strata study x design cell; donors within study x batch	0.0022966924713985963	0.0026284135505399687	0.0036474677837500104	0.678		
+ALL_fable	condition	B1: strata study; donors within study	0.006712513518153677	0.003261778324737429	0.0047249531433785725	0.003		
+ALL_fable	condition	strata study x design cell; donors within study	0.004520623687287811	0.004456590026801984	0.006073462907522444	0.435		
+ALL_fable	condition	strata study x design cell; donors within study x batch	0.004520623687287811	0.004414744043608945	0.006188713141173483	0.381		
+ALL_fable	sex	B1: strata study; donors within study	0.0016714348768236745	0.0019200640712551042	0.0029232631328535204	0.646		
+ALL_fable	sex	strata study x design cell; donors within study	0.0021929760609137286	0.002672527312960383	0.0036098880168380296	0.832		
+ALL_fable	sex	strata study x design cell; donors within study x batch	0.0021929760609137286	0.0026888034257787456	0.0036146776567338337	0.845		
+ALL_fable	apoe4	B1: strata study; donors within study	0.0006572908537571661	0.0010461238979358324	0.0021534048937844946	0.788		
+ALL_fable	apoe4	strata study x design cell; donors within study	0.0014154007558888218	0.00193069329587839	0.002943179000541316	0.825		
+ALL_fable	apoe4	strata study x design cell; donors within study x batch	0.0014154007558888218	0.00193069329587839	0.002943179000541316	0.825		
+ALL_fable	age_flag	B1: strata study; donors within study	0.00042378398685086123	0.0007299680154034175	0.0017991177951468614	0.68		
+ALL_fable	age_flag	strata study x design cell; donors within study	0.0016241851071490973	0.0014215062957502352	0.002373380897351818	0.267		
+ALL_fable	age_flag	strata study x design cell; donors within study x batch	0.0016241851071490973	0.001389956822291556	0.0022554371523039953	0.247		
+ALL_fable	pmi_flag	B1: strata study; donors within study	0.00099964242954842	0.0005272362624975694	0.0009243485247798311	0.031		
+ALL_fable	pmi_flag	strata study x design cell; donors within study	0.0019343442837376267	0.0013231235899378788	0.0018252086626565295	0.03		
+ALL_fable	pmi_flag	strata study x design cell; donors within study x batch	0.0019343442837376267	0.0013443154122429633	0.001764506379681297	0.015		
+ALL_fable	age	B1: strata study; donors within study	0.0010723626856123049	0.0009926617290644838	0.002056621777657772	0.32		
+ALL_fable	age	strata study x design cell; donors within study	0.0019925678301378	0.0019723810094786865	0.0029271689678029506	0.393		
+ALL_fable	age	strata study x design cell; donors within study x batch	0.0019925678301378	0.0019504070296496756	0.0028694403611783013	0.388		
+ALL_fable	pmi	B1: strata study; donors within study	0.0006530274338801034	0.0005266431367000892	0.000886290640018822	0.2		
+ALL_fable	pmi	strata study x design cell; donors within study	0.0016875103606672473	0.0013705451462663937	0.0018009833952030137	0.108		
+ALL_fable	pmi	strata study x design cell; donors within study x batch	0.0016875103606672473	0.0013592675859745264	0.0018095992149567794	0.109		
+ALL_fable	AD_vs_Control	share of SSB from GSE138852 (B1 strata)	7.350741984947853e-05					
+ALL_fable	AD_vs_Control	share of SSB from GSE243292 (B1 strata)	0.0003022209803296655					
+ALL_fable	AD_vs_Control	share of SSB from GSE263468 (B1 strata)	0.00033273229262479074					
+ALL_fable	AD_vs_Control	share of SSB from GSE284141 (B1 strata)	0.0003518742072876563					
+ALL_fable	AD_vs_Control	share of SSB from GSE287652 (B1 strata)	0.0					
+ALL_fable	AD_vs_Control	share of SSB from GSE303823 (B1 strata)	0.00022988950242879022					
+ALL_fable	AD_vs_Control	share of SSB from GSE327289 (B1 strata)	0.00038410701332148905					
+ALL_fable	AD_vs_Control	share of SSB from GSE138852 (design strata)	7.394499489329177e-05					
+ALL_fable	AD_vs_Control	share of SSB from GSE243292 (design strata)	0.00030402004168945517					
+ALL_fable	AD_vs_Control	share of SSB from GSE263468 (design strata)	0.0007579738213712425					
+ALL_fable	AD_vs_Control	share of SSB from GSE284141 (design strata)	0.0005412269084464044					
+ALL_fable	AD_vs_Control	share of SSB from GSE287652 (design strata)	0.0					
+ALL_fable	AD_vs_Control	share of SSB from GSE303823 (design strata)	0.00023125798889319705					
+ALL_fable	AD_vs_Control	share of SSB from GSE327289 (design strata)	0.0003882687161050562					
+ALL_fable	chemistry	B1: strata donor; libraries within donor	0.002171172254313489	0.0008625798508294333	0.0010645393297473496	0.001		
+ALL_fable	chemistry	strata and blocks donor x region x sort	0.0012450614827969645	0.0008927250137524164	0.0010210935006801105	0.001	31.0	
+ALL_fable	region	B1: strata donor; libraries within donor	0.0018651302449284588	0.0008792698096322812	0.001086972549043002	0.001		
+ALL_fable	region	strata and blocks donor x chemistry x sort	0.0009624152830309952	0.0007286024287439313	0.000806388082281856	0.001	41.0	
+ALL_fable	sort	B1: strata donor; libraries within donor	0.0011710761902662841	0.0013940392552153845	0.0016111197225888124	0.951		
+ALL_fable	sort	strata and blocks donor x chemistry x region	0.0013914173583922222	0.0013191377251061608	0.0014409868354504282	0.164	74.0	
+ALL_fable	qc_n_genes (log)	slope within class	0.07511312830874849					0.07511312830888776
+ALL_fable	qc_n_genes (log)	slope within class x study	0.08556000150240646					0.08827429146277549
+ALL_fable	qc_n_genes (log)	slope within class x library	0.11146539305541914					0.12031255851417687
+EXC_custom	AD_vs_Control	B1: strata study; donors within study	0.02674776565529685	0.01839321811903943	0.025045240146979647	0.03		
+EXC_custom	AD_vs_Control	strata study x design cell; donors within study	0.032969685493649446	0.023950286058275053	0.033153772026605674	0.052		
+EXC_custom	AD_vs_Control	strata study x design cell; donors within study x batch	0.032969685493649446	0.0245034859362888	0.03321368960905028	0.058		
+EXC_custom	condition	B1: strata study; donors within study	0.05295416663921436	0.027117413686446695	0.03651279860592021	0.001		
+EXC_custom	condition	strata study x design cell; donors within study	0.05744089134372186	0.03181528961613962	0.041589521210008175	0.001		
+EXC_custom	condition	strata study x design cell; donors within study x batch	0.05744089134372186	0.03240880932300969	0.04302423720757673	0.001		
+EXC_custom	sex	B1: strata study; donors within study	0.016038348724192266	0.015906065351446796	0.024106902685239545	0.396		
+EXC_custom	sex	strata study x design cell; donors within study	0.021029709449252858	0.02105880703941822	0.029391492345196665	0.432		
+EXC_custom	sex	strata study x design cell; donors within study x batch	0.021029709449252858	0.02116773496770067	0.030420259994830338	0.425		
+EXC_custom	apoe4	B1: strata study; donors within study	0.01782063314588384	0.012870881395190454	0.02075314283543075	0.107		
+EXC_custom	apoe4	strata study x design cell; donors within study	0.018089167009721907	0.01355318958301523	0.02145060034807948	0.132		
+EXC_custom	apoe4	strata study x design cell; donors within study x batch	0.018089167009721907	0.01355318958301523	0.02145060034807948	0.132		
+EXC_custom	age_flag	B1: strata study; donors within study	0.002338716496342851	0.0018146839218835123	0.003318638887209171	0.197		
+EXC_custom	age_flag	strata study x design cell; donors within study	0.004142325906415515	0.0030925255615715133	0.004860720963058068	0.139		
+EXC_custom	age_flag	strata study x design cell; donors within study x batch	0.004142325906415515	0.0031103357439534875	0.004924020620213802	0.146		
+EXC_custom	pmi_flag	B1: strata study; donors within study	0.02711337843379093	0.013642255569445394	0.022808241880566342	0.014		
+EXC_custom	pmi_flag	strata study x design cell; donors within study	0.033867010839023985	0.02711869467558275	0.03852767403344078	0.16		
+EXC_custom	pmi_flag	strata study x design cell; donors within study x batch	0.033867010839023985	0.027636509145173835	0.037486895317361914	0.141		
+EXC_custom	age	B1: strata study; donors within study	0.012877530777464343	0.011613056501495814	0.019376198450970782	0.316		
+EXC_custom	age	strata study x design cell; donors within study	0.02888089768126581	0.022990164988215336	0.03386270337871667	0.157		
+EXC_custom	age	strata study x design cell; donors within study x batch	0.02888089768126581	0.022550393168157382	0.033135220352548414	0.144		
+EXC_custom	pmi	B1: strata study; donors within study	0.02106275455024085	0.013651406573353399	0.023840645259174082	0.107		
+EXC_custom	pmi	strata study x design cell; donors within study	0.03651984016151949	0.026992056080190865	0.04207062356066373	0.125		
+EXC_custom	pmi	strata study x design cell; donors within study x batch	0.03651984016151949	0.0266398150973877	0.04311154756197299	0.124		
+EXC_custom	AD_vs_Control	share of SSB from GSE138852 (B1 strata)	0.002061027890675003					
+EXC_custom	AD_vs_Control	share of SSB from GSE243292 (B1 strata)	0.009094990079455592					
+EXC_custom	AD_vs_Control	share of SSB from GSE284141 (B1 strata)	0.008644828346951553					
+EXC_custom	AD_vs_Control	share of SSB from GSE287652 (B1 strata)	0.0					
+EXC_custom	AD_vs_Control	share of SSB from GSE303823 (B1 strata)	0.00483983719330723					
+EXC_custom	AD_vs_Control	share of SSB from GSE327289 (B1 strata)	0.0021070821449074464					
+EXC_custom	AD_vs_Control	share of SSB from GSE138852 (design strata)	0.002065237901826626					
+EXC_custom	AD_vs_Control	share of SSB from GSE243292 (design strata)	0.00911356819275122					
+EXC_custom	AD_vs_Control	share of SSB from GSE284141 (design strata)	0.014922310559895945					
+EXC_custom	AD_vs_Control	share of SSB from GSE287652 (design strata)	0.0					
+EXC_custom	AD_vs_Control	share of SSB from GSE303823 (design strata)	0.0048497234101061645					
+EXC_custom	AD_vs_Control	share of SSB from GSE327289 (design strata)	0.0020188454290692762					
+EXC_custom	qc_n_genes (log)	slope within class	0.07663479977589988					0.07663479977593897
+EXC_custom	qc_n_genes (log)	slope within class x study	0.0833869136230153					0.08697634489349398
+EXC_custom	qc_n_genes (log)	slope within class x library	0.06729136403086812					0.08788881148476309
+EXC_fable	AD_vs_Control	B1: strata study; donors within study	0.0015667686795641455	0.0012486592013446509	0.0016709182753521874	0.102		
+EXC_fable	AD_vs_Control	strata study x design cell; donors within study	0.0018830681412811147	0.0016322135120461847	0.0021915857139417367	0.217		
+EXC_fable	AD_vs_Control	strata study x design cell; donors within study x batch	0.0018830681412811147	0.0016469510334547798	0.002173800689302506	0.21		
+EXC_fable	condition	B1: strata study; donors within study	0.005033640625077558	0.003779837423954335	0.007918591401311669	0.201		
+EXC_fable	condition	strata study x design cell; donors within study	0.004803889637381165	0.004126419799956581	0.008178445948538792	0.24		
+EXC_fable	condition	strata study x design cell; donors within study x batch	0.004803889637381165	0.004235823399951986	0.008165056622330594	0.274		
+EXC_fable	sex	B1: strata study; donors within study	0.0018284663747175577	0.0023506776404827938	0.0037579992002744838	0.783		
+EXC_fable	sex	strata study x design cell; donors within study	0.0021390415754723733	0.002726068524029525	0.004143341662133772	0.825		
+EXC_fable	sex	strata study x design cell; donors within study x batch	0.0021390415754723733	0.0026899689883362284	0.004135795245270211	0.809		
+EXC_fable	apoe4	B1: strata study; donors within study	0.000917260856239329	0.0008778613795527781	0.0013684377796118307	0.394		
+EXC_fable	apoe4	strata study x design cell; donors within study	0.0009850585214410156	0.0008668409424868743	0.0013534517528729602	0.295		
+EXC_fable	apoe4	strata study x design cell; donors within study x batch	0.0009850585214410156	0.0008668409424868743	0.0013534517528729602	0.295		
+EXC_fable	age_flag	B1: strata study; donors within study	0.00016660986200625692	0.00012039991539688397	0.00019354705858514834	0.112		
+EXC_fable	age_flag	strata study x design cell; donors within study	0.000214804226219934	0.0001887142869407789	0.0002795403967545859	0.255		
+EXC_fable	age_flag	strata study x design cell; donors within study x batch	0.000214804226219934	0.00019017589719766406	0.0002724237432793289	0.267		
+EXC_fable	pmi_flag	B1: strata study; donors within study	0.0013499884032695906	0.0007947789240583656	0.0013528374968250182	0.053		
+EXC_fable	pmi_flag	strata study x design cell; donors within study	0.002188431640503423	0.0016297745374188888	0.0024162768081704704	0.111		
+EXC_fable	pmi_flag	strata study x design cell; donors within study x batch	0.002188431640503423	0.001669123553512507	0.002479084631087637	0.123		
+EXC_fable	age	B1: strata study; donors within study	0.000969386577670895	0.0007735649217402744	0.0012188302259571817	0.213		
+EXC_fable	age	strata study x design cell; donors within study	0.0018283193267089892	0.0015638122101966892	0.0022592158931593973	0.224		
+EXC_fable	age	strata study x design cell; donors within study x batch	0.0018283193267089892	0.0015335756541674946	0.0021845531373985904	0.204		
+EXC_fable	pmi	B1: strata study; donors within study	0.0008820629728512494	0.0008146630206465829	0.0014173854924811279	0.344		
+EXC_fable	pmi	strata study x design cell; donors within study	0.002213469328282925	0.0016470012621733745	0.0025159931573887286	0.127		
+EXC_fable	pmi	strata study x design cell; donors within study x batch	0.002213469328282925	0.0016411538358522904	0.002513434181064285	0.131		
+EXC_fable	AD_vs_Control	share of SSB from GSE138852 (B1 strata)	0.00020078043642476431					
+EXC_fable	AD_vs_Control	share of SSB from GSE243292 (B1 strata)	0.000365042578515356					
+EXC_fable	AD_vs_Control	share of SSB from GSE284141 (B1 strata)	0.0005939406316978991					
+EXC_fable	AD_vs_Control	share of SSB from GSE287652 (B1 strata)	0.0					
+EXC_fable	AD_vs_Control	share of SSB from GSE303823 (B1 strata)	0.0003533054878365965					
+EXC_fable	AD_vs_Control	share of SSB from GSE327289 (B1 strata)	5.3699545089412553e-05					
+EXC_fable	AD_vs_Control	share of SSB from GSE138852 (design strata)	0.0002009023557090731					
+EXC_fable	AD_vs_Control	share of SSB from GSE243292 (design strata)	0.00036526424219289016					
+EXC_fable	AD_vs_Control	share of SSB from GSE284141 (design strata)	0.0008903443428267466					
+EXC_fable	AD_vs_Control	share of SSB from GSE287652 (design strata)	0.0					
+EXC_fable	AD_vs_Control	share of SSB from GSE303823 (design strata)	0.00035352002443680725					
+EXC_fable	AD_vs_Control	share of SSB from GSE327289 (design strata)	7.303717611538211e-05					
+EXC_fable	qc_n_genes (log)	slope within class	0.0909398919720795					0.09093989197218807
+EXC_fable	qc_n_genes (log)	slope within class x study	0.12310250948773571					0.12473582657635764
+EXC_fable	qc_n_genes (log)	slope within class x library	0.14059120942819076					0.14648170411206693
+EXC_clawbio	AD_vs_Control	B1: strata study; donors within study	0.01615391441537005	0.012337477544053574	0.0161605272952086	0.055		
+EXC_clawbio	AD_vs_Control	strata study x design cell; donors within study	0.01957163404025497	0.015941005305924072	0.020895816857414193	0.12		
+EXC_clawbio	AD_vs_Control	strata study x design cell; donors within study x batch	0.01957163404025497	0.015857025411396074	0.020484235568694376	0.105		
+EXC_clawbio	condition	B1: strata study; donors within study	0.017557972342647356	0.01371870138066407	0.017198163957466425	0.035		
+EXC_clawbio	condition	strata study x design cell; donors within study	0.020633295004238657	0.016914114887387373	0.02189048371420689	0.11		
+EXC_clawbio	condition	strata study x design cell; donors within study x batch	0.020633295004238657	0.01703225179949211	0.02188920151942687	0.135		
+EXC_clawbio	sex	B1: strata study; donors within study	0.01220614455837471	0.011349307518345024	0.01453946751919384	0.305		
+EXC_clawbio	sex	strata study x design cell; donors within study	0.015722672449220886	0.014927250995132112	0.018322378261007025	0.355		
+EXC_clawbio	sex	strata study x design cell; donors within study x batch	0.015722672449220886	0.014640439171237155	0.01804350850679788	0.33		
+EXC_clawbio	apoe4	B1: strata study; donors within study	0.012409321300070624	0.009905404700356793	0.014238560791749276	0.15		
+EXC_clawbio	apoe4	strata study x design cell; donors within study	0.012324388543276922	0.010664252263814547	0.015078005824634177	0.245		
+EXC_clawbio	apoe4	strata study x design cell; donors within study x batch	0.012324388543276922	0.010664252263814547	0.015078005824634177	0.245		
+EXC_clawbio	age_flag	B1: strata study; donors within study	0.002215193365984634	0.0014733774172547118	0.0027538754024769526	0.13		
+EXC_clawbio	age_flag	strata study x design cell; donors within study	0.0020781122893184837	0.0016629429204042673	0.002896781046611195	0.27		
+EXC_clawbio	age_flag	strata study x design cell; donors within study x batch	0.0020781122893184837	0.0016004224277812958	0.002736722560253597	0.2		
+EXC_clawbio	pmi_flag	B1: strata study; donors within study	0.017220113634704996	0.008872825566975944	0.015392501026005851	0.03		
+EXC_clawbio	pmi_flag	strata study x design cell; donors within study	0.02163189238788151	0.017391695408614995	0.026029175142700825	0.14		
+EXC_clawbio	pmi_flag	strata study x design cell; donors within study x batch	0.02163189238788151	0.017357280315183722	0.023829513220812188	0.1		
+EXC_clawbio	age	B1: strata study; donors within study	0.009020226046446391	0.00888882582914337	0.01417834639772273	0.395		
+EXC_clawbio	age	strata study x design cell; donors within study	0.022444470821234484	0.01678362356779605	0.024094336265540257	0.115		
+EXC_clawbio	age	strata study x design cell; donors within study x batch	0.022444470821234484	0.016083274228372583	0.023825646890841178	0.09		
+EXC_clawbio	pmi	B1: strata study; donors within study	0.013162334271938357	0.008765249960162681	0.01649676026134047	0.11		
+EXC_clawbio	pmi	strata study x design cell; donors within study	0.02244064283305931	0.01675712163260701	0.026067604695156503	0.13		
+EXC_clawbio	pmi	strata study x design cell; donors within study x batch	0.02244064283305931	0.016075030149551403	0.02412475419271965	0.13		
+EXC_clawbio	AD_vs_Control	share of SSB from GSE138852 (B1 strata)	0.0018954486173011949					
+EXC_clawbio	AD_vs_Control	share of SSB from GSE243292 (B1 strata)	0.002685615020022253					
+EXC_clawbio	AD_vs_Control	share of SSB from GSE284141 (B1 strata)	0.005037640821052083					
+EXC_clawbio	AD_vs_Control	share of SSB from GSE287652 (B1 strata)	0.0					
+EXC_clawbio	AD_vs_Control	share of SSB from GSE303823 (B1 strata)	0.004946464737652013					
+EXC_clawbio	AD_vs_Control	share of SSB from GSE327289 (B1 strata)	0.0015887452193425267					
+EXC_clawbio	AD_vs_Control	share of SSB from GSE138852 (design strata)	0.0019048849905932883					
+EXC_clawbio	AD_vs_Control	share of SSB from GSE243292 (design strata)	0.0026989851877052295					
+EXC_clawbio	AD_vs_Control	share of SSB from GSE284141 (design strata)	0.008671681811381752					
+EXC_clawbio	AD_vs_Control	share of SSB from GSE287652 (design strata)	0.0					
+EXC_clawbio	AD_vs_Control	share of SSB from GSE303823 (design strata)	0.004971090405324883					
+EXC_clawbio	AD_vs_Control	share of SSB from GSE327289 (design strata)	0.0013249916452498615					
+EXC_clawbio	qc_n_genes (log)	slope within class	0.08301379989416274					0.08301379989416428
+EXC_clawbio	qc_n_genes (log)	slope within class x study	0.04460176830989939					0.04861927897574786
+EXC_clawbio	qc_n_genes (log)	slope within class x library	0.038202573926715194					0.04698060359997297

@@ -1,0 +1,21 @@
+object	covariate	clusters	observed_pass_before_nesting	null_mean_before_nesting	null_q95_before	observed_pass_after_nesting	null_mean_after_nesting	null_q95_after	p_any_after_nesting_under_null
+EXC_custom	sex	39	7	6.875	8.049999999999983	0	0.115	1.0	0.115
+EXC_custom	condition	39	10	7.6	9.0	0	0.0	0.0	0.0
+EXC_custom	apoe4	39	1	0.025	0.0	0	0.0	0.0	0.0
+EXC_custom	(cluster sizes)	39	8	7699.0		0			
+EXC_fable	sex	34	3	3.555	4.0	0	0.06	1.0	0.06
+EXC_fable	condition	34	4	3.505	4.0	0	0.07	1.0	0.07
+EXC_fable	apoe4	34	0	0.0	0.0	0	0.0	0.0	0.0
+EXC_fable	(cluster sizes)	34	5	9430.0		1			
+EXC_clawbio	sex	35	2	2.245	4.0	0	0.415	1.0	0.38
+EXC_clawbio	condition	35	4	3.535	4.0	0	0.015	0.0	0.015
+EXC_clawbio	apoe4	35	2	1.185	2.0	1	0.19	1.0	0.19
+EXC_clawbio	(cluster sizes)	35	2	4663.0		0			
+ALL_custom	sex	38	3	2.24	3.0	0	0.0	0.0	0.0
+ALL_custom	condition	38	3	2.89	4.0	0	0.0	0.0	0.0
+ALL_custom	apoe4	38	3	2.025	2.0	0	0.0	0.0	0.0
+ALL_custom	(cluster sizes)	38	4	14581.0		0			
+ALL_fable	sex	36	3	2.28	3.0	0	0.135	1.0	0.135
+ALL_fable	condition	36	1	2.265	3.0	0	0.075	1.0	0.075
+ALL_fable	apoe4	36	0	0.02	0.0	0	0.0	0.0	0.0
+ALL_fable	(cluster sizes)	36	4	18122.0		2			

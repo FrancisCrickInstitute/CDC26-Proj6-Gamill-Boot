@@ -1,0 +1,35 @@
+object	analysis	diff	p	n_AD	n_Control	note
+EXC_custom	B1 statistic, donors permuted within study	0.2336157190400796	0.0272	30.0	26.0	
+EXC_custom	study x batch as stratum and block (GSE327289 split by batch)	0.2336157190400796	0.0228			
+EXC_custom	per study GSE138852	0.5846708601597459		3.0	3.0	
+EXC_custom	per study GSE243292	-0.13364978007772788		8.0	2.0	
+EXC_custom	per study GSE284141	0.2969428514522998		12.0	4.0	
+EXC_custom	per study GSE287652			0.0	10.0	
+EXC_custom	per study GSE303823	0.40948222826520037		4.0	4.0	
+EXC_custom	per study GSE327289	-0.08683250014519367		3.0	3.0	
+EXC_custom	leave out GSE138852	0.16860550772162286	0.113			
+EXC_custom	leave out GSE243292	0.30706881886364107	0.0085			
+EXC_custom	leave out GSE284141	0.20483065885270677	0.1165			
+EXC_custom	leave out GSE287652	0.2336157190400796	0.0245			
+EXC_custom	leave out GSE303823	0.1873350587176794	0.0975			
+EXC_custom	leave out GSE327289	0.29295798185216726	0.0055			
+EXC_custom	OLS prop ~ study + AD	0.23361571904007955	0.016278571946525697			
+EXC_custom	OLS prop ~ study + AD + oligo_frac	0.15606347572846474	0.0809439974460363			oligo_frac coef 0.888 p 0.00103
+EXC_custom	OLS oligo_frac ~ study + AD	0.08735624228826921	0.07279768521676253			
+EXC_fable	B1 statistic, donors permuted within study	0.13360914876101823	0.0018	35.0	29.0	
+EXC_fable	study x batch as stratum and block (GSE327289 split by batch)	0.13360914876101823	0.002			
+EXC_fable	per study GSE138852	0.16735573304775098		3.0	3.0	
+EXC_fable	per study GSE243292	-0.059734383188828566		8.0	2.0	
+EXC_fable	per study GSE284141	0.17782842276253047		12.0	4.0	
+EXC_fable	per study GSE287652			0.0	10.0	
+EXC_fable	per study GSE303823	0.26442689403626385		4.0	4.0	
+EXC_fable	per study GSE327289	0.09406978355028472		8.0	6.0	
+EXC_fable	leave out GSE138852	0.1285615827352249	0.0095			
+EXC_fable	leave out GSE243292	0.1647666675788353	0.001			
+EXC_fable	leave out GSE284141	0.11805463026802399	0.017			
+EXC_fable	leave out GSE287652	0.13360914876101823	0.002			
+EXC_fable	leave out GSE303823	0.10615115125197119	0.0115			
+EXC_fable	leave out GSE327289	0.15034538800365677	0.003			
+EXC_fable	OLS prop ~ study + AD	0.13360914876101818	0.0017083169775693118			
+EXC_fable	OLS prop ~ study + AD + oligo_frac	0.10693390947012257	0.0060139881801284725			oligo_frac coef 0.452 p 0.000526
+EXC_fable	OLS oligo_frac ~ study + AD	0.05895185441097155	0.14181824467866203			

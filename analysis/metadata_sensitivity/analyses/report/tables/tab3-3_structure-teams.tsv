@@ -1,5 +1,0 @@
-Pool	Pair	Shared nuclei	ARI of clusters	NMI of clusters	Broad class agreement
-excGSE263468	custom vs fable5.1	354,512	0.53	0.78	96.5%
-excGSE263468	custom vs ClawBio	318,599	0.49	0.77	99.3%
-excGSE263468	fable5.1 vs ClawBio	331,679	0.49	0.77	99.3%
-ALL	custom vs fable5.1	764,186	0.56	0.77	98.3%

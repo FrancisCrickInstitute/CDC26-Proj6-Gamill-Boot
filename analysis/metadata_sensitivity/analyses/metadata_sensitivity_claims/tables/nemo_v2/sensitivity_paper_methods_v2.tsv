@@ -1,0 +1,18 @@
+claim_id	analysis	n_case	n_control	sexes	logFC	PValue	FDR	p_used	verdict
+chia2025_C01	Chia with sex (edgeR QL, ~ sex + condition)	4	4	case F3/M1, control F2/M2	1.31540345156557	0.0297323891247703	0.803009174333569	0.0297323891247703	reproduced
+chia2025_C02	Chia with sex (edgeR QL, ~ sex + condition)	4	4	case F3/M1, control F2/M2	0.890814733583957	0.262945073832112	0.987943666107842	0.262945073832112	direction_only
+chia2025_C03	Chia with sex (edgeR QL, ~ sex + condition)	6	4	case F3/M3, control F2/M2	0.846719652358072	0.3078098035747	0.995886040146343	0.3078098035747	direction_only
+chia2025_C04	Chia with sex (edgeR QL, ~ sex + condition)	6	4	case F3/M3, control F2/M2	2.76130688832093	0.00224313689215667	0.268312901137663	0.00224313689215667	reproduced
+chia2025_C05	Chia with sex (edgeR QL, ~ sex + condition)	6	4	case F3/M3, control F2/M2	1.47074197165885	0.00943508497163658	0.252523739177178	0.00943508497163658	reproduced
+chia2025_C06	Chia with sex (edgeR QL, ~ sex + condition)	6	4	case F3/M3, control F2/M2	2.20997787035315	0.0223417926315046	0.209751032853743	0.0223417926315046	reproduced
+rodriguez2025_C01	Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)	4	4		0.679275638778923	9.25296161707197e-05	0.00387075933115798	0.00387075933115798	reproduced
+rodriguez2025_C02	Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)	4	4		1.44402483219151	1.12468940332312e-08	1.430604921027e-05	1.430604921027e-05	reproduced
+rodriguez2025_C03	Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)	4	4		-1.01020142990088	0.00241620087362152	0.0526305555809289	0.00241620087362152	reproduced
+rodriguez2025_C04	Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)	4	4		-1.64436465039023	4.35256041548403e-05	0.0038738215621094	0.0038738215621094	reproduced
+rodriguez2025_C05	Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)	4	4		-1.10726410807697	0.000353962735503127	0.0150393519686005	0.0150393519686005	reproduced
+rodriguez2025_C07	Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)	4	4		2.22359907061172	2.59887438731094e-06	0.000686912877020159	0.000686912877020159	reproduced
+rodriguez2025_C06	Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)	4	4		-4.34810621868353	7.9281442164356e-06	0.000829131553883913	0.000829131553883913	reproduced
+rodriguez2025_C08	Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)	4	4		2.63889081792004	1.12734134114724e-07	4.73661364546232e-05	4.73661364546232e-05	reproduced
+rodriguez2025_C09	Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)	4	4		1.28619382148464	6.04305844234539e-10	4.21201173431474e-06	4.21201173431474e-06	reproduced
+rodriguez2025_C10	Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)	4	4		1.44435043668202	2.41723360443584e-06	0.00271064857580505	0.00271064857580505	reproduced
+rodriguez2025_C11	Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)	4	4		-2.04197026989137	5.78470633508615e-06	0.00108513859963297	0.00108513859963297	reproduced
