@@ -422,3 +422,140 @@ The report's readings are the better ones, but a reader of the table gets differ
 | GSE243292 has no XIST counts; male call on chrY alone | XIST is measured (41 nuclei) and male-like; chrY agrees |
 | GSE327289: AD vs Control is clean | AD donors only in AD Progression; 5 of the 7 controls also in Tauopathy (corrected in the addendum); contrast within the AD Progression batch |
 | The condition field is `ad_path_stage` | Only in ALL custom (and the sample tables). EXC custom: `ad_stage`; ALL fable5.1: `disease_group`; use `donor_flags.tsv` |
+
+---
+
+## Addendum: follow-up on report version 2 (2026-11-13, about 14:40 UTC)
+
+**Material reviewed**
+
+- `report.md` version 2 (§0 changes, §8 reply).
+- `scripts/08_mixing_design_null.py` and `09_cluster_ad_design.py`.
+- `tables/design_null_neighbours.tsv`, `design_null_r2.tsv`, `cluster_ad_design_check_ALL_custom.tsv`, `cluster_donor_level_tests_all.tsv`.
+- The new columns of `donor_flags.tsv` and `library_flags.tsv`.
+
+Everything was checked from the code and tables. Nothing was rerun on NEMO.
+
+### Verdict on version 2
+
+**Sound, with two corrections still to make.** Every finding of the review is addressed, and the corrected tests are the right ones. Two things still change a conclusion:
+
+- **The "both neighbour statistics" rule** decides which team shows disease in neighbourhoods, and whether sex does. A valid combination of the two statistics reverses both answers.
+- **The Lamp5 reading.** "A Lamp5 gain" is not separable from a loss of Vip and Sst interneurons. Its strength after selection is moderate (family-wise p ≈ 0.02 within the object, ≈ 0.1 across objects), not "the best-supported association" without qualification.
+
+**A correction to my own review.** GSE327289 has **7** controls, not 12.
+
+- All 7 are in the AD Progression batch, and 5 of them also have Tauopathy libraries. No control is in Tauopathy alone. B1's version-2 wording (§4) is right; findings 1 and 7 above now carry a correction note.
+- My "batch blocks" never split GSE327289, because those 5 donors span both batches. Batch there was handled by the design strata (which include batch per library), not by the blocks. The same holds for the astrocyte batch check, which therefore changed nothing by construction.
+- No result in the table of finding 1 changes. GSE327289 contributes about 0.1–0.2% of the AD sum of squares.
+
+### 1. Is each finding addressed?
+
+| Review finding | Version 2 | Status |
+|---|---|---|
+| 1. Null ignores batch and library design | Adopts the design-fixed R² as the corrected result. Condition 2 of 5 objects; AD vs Control ALL custom only, not separable from age; PMI split in both ALL objects | Addressed. Donor-weighted R² not run, as stated |
+| 2. Astrocyte shift | Downgraded to "a weak candidate; not replicated", with all the review's numbers. ClawBio's four astrocyte clusters stated | Addressed |
+| 3. Neighbour statistics | Rerun with the design fixed (step 08); enrichment used for comparisons; "agree with the ranking" withdrawn | Addressed, but the new decision rule is a problem (point 2 below) |
+| 4. Library-level overlap; sort wording | Partial effects reported; sort mixes at 0.84 / 0.95 of chance | Addressed |
+| 5. Ranking by nesting; depth | Presented by level, with excess over the null; depth within library | Addressed. Fig 1 still carries version-1 stars, with a caption saying so; acceptable |
+| 6. Cluster rule | Chance expectation stated; thresholds declared tuned; EXC custom 4 called a two-donor QC artefact; ClawBio 27/28 exception; new table columns | Addressed |
+| 7. Metadata facts | XIST, 5′ caveat, GSE327289 batch, field names per object, all in README and `donor_flags.tsv` | Addressed (and more accurately than my finding 7 on GSE327289) |
+| 8. Omitted AD associations | Both checked with the design fixed: cluster 4 vanishes, cluster 25 (Lamp5) holds | Addressed; the reading is point 3 below |
+
+### 2. The new neighbour nulls and the "both must exceed" rule
+
+**The nulls are sound.** Step 08 uses the same design units and permutation blocks as the review's R² rerun (the construction is copied). Every library-level and donor-level test is computed at that design. Expectations are recomputed for each permutation. Each statistic is therefore an exact permutation test of the same null.
+
+**The rule is valid but not well chosen.**
+
+- **The two statistics are one quantity.** Mixing is (1 − o)/(1 − e) and enrichment is o/e. Both are functions of the same observed same-value fraction o and its expectation e. They differ only because e changes from permutation to permutation.
+  - Mixing weighs most heavily the design cells where the expected same-value share is high (few donors, unbalanced values).
+  - Enrichment weighs most heavily the cells where it is low.
+  - That B1 finds 12 disagreements, all "mixing alone" (verified: 12 mixing-only, 6 both, 0 enrichment-only among the 30 donor-level tests), says where the signal sits. It does not say one statistic is wrong.
+- **What "both" amounts to.** Requiring both is an intersection test. It keeps the error rate below 5%, but it is conservative by an unknown amount. It was also chosen after the disagreement was seen.
+- **The standard valid combination** of two tests of one null is the smaller p doubled (Bonferroni), or a min-p permutation test. Under the doubled smaller p, 12 donor-level tests exceed the null against B1's 6. Those that change:
+  - **Sex, ALL custom: p = 0.004**, so beyond the null, not "unresolved".
+  - **AD vs Control: beyond the null in EXC custom (0.006) and ALL custom (0.002); not in ClawBio (0.072).** Version 2's §1 and §3 say the reverse: "neighbourhoods: only in ClawBio".
+  - Also beyond the null: condition in EXC and ALL custom, the age split in both custom objects (0.032 each), and the PMI split in EXC custom (0.016).
+  - APOE ε4 stays beyond the null in custom and ClawBio, but drops out in fable5.1 (0.056).
+  - Condition and the PMI split in ALL fable5.1 are unchanged.
+
+**Fix.**
+
+- Pick one neighbour statistic before looking. The excess same-value fraction o − e is the natural one, as it carries no normalisation. Or use the doubled smaller p.
+- Report it beside R², which stays primary.
+- With either choice, the disease reading of §3 becomes "variance: ALL custom; neighbourhoods: both custom objects". That is one consistent picture: custom's lighter integration retains a small AD signal, and fable5.1's and ClawBio's do not.
+
+### 3. The Lamp5 candidate (ALL custom cluster 25)
+
+**What holds.**
+
+- The design-fixed test (step 09) is correct: per donor and design cell, strata of study × design, donor labels permuted within blocks.
+- The effect is +3.9 pp of AD donors' inhibitory neurons, p 0.0006 (3 exceedances in 4,999 permutations).
+- Leaving out any one study keeps p ≤ 0.006.
+
+**Strength after multiplicity and selection.**
+
+- **How it was picked.** It was selected under the version-1 scheme as one of the two smallest AD p-values among about 340 cluster tests. Of those, 171 are AD vs Control: 35 in ALL custom, 31–38 in each other object. Only the two selected clusters were retested with the design fixed, so a design-fixed BH across clusters cannot be computed.
+- **Adjustment within ALL custom.** A Bonferroni bound over its 35 AD tests is valid despite the selection, because the selected cluster's p is at least the family minimum. It gives **≈ 0.02**. With Monte Carlo uncertainty on 3 / 4,999 (true p plausibly 0.0002–0.002), that is 0.007 to 0.06.
+- **Adjustment across objects.** Across all 171 AD tests: ≈ 0.10. That is conservative, because the five objects re-cluster the same donors and the same Lamp5 population appears in each (as B1 says, that agreement is not replication).
+- **"Positive in all five studies".**
+  - A sign test gives p 0.06 (two-sided), and that consistency is partly implied by selecting on the pooled sign.
+  - The largest contributor, GSE263468 (28 donors, 65% of the cluster's nuclei), shows the smallest effect: +2.3 pp, p 0.073.
+  - The others: GSE284141 +3.4 pp (p 0.039); GSE138852 +29.5 pp (3 vs 3, p 0.10); GSE243292 +5.6 pp; GSE303823 +6.1 pp (p 0.28–0.37).
+- **Reading.** A credible candidate at about the 0.02–0.1 level after selection. "The best-supported AD association in these data" is fair only relative to the alternatives.
+
+**The composition reading needs changing.**
+
+- The statistic is each donor's share of their inhibitory neurons, and the shares sum to one.
+- In the same object and scheme (version-1 p-values, `cluster_donor_level_tests_all.tsv`), the other inhibitory clusters move in compensating directions:
+
+  | Cluster | Type | AD − Control (pp) | p |
+  |---|---|---|---|
+  | 25 | Lamp5 | **+4.5** | 0.003 |
+  | 16 | Pvalb | +3.4 | 0.07 |
+  | 24 | Vip | **−4.2** | 0.07 |
+  | 27 | Sst | **−3.1** | 0.05 |
+  | 33 | Chandelier | ≈ 0 | |
+
+- So the result is a reshuffle within the inhibitory class, which the closed share cannot attribute to a gain of one type or a loss of others.
+- Two observations favour **relative sparing of Lamp5 (and Pvalb) against loss of Sst and Vip** over "a Lamp5 gain":
+  - B3 finds fewer GABAergic neurons overall in AD.
+  - Sst loss is the most replicated interneuron change in AD.
+- Lamp5 rising while Vip falls also argues against a simple dissection-depth explanation, since both are upper-layer types derived from the caudal ganglionic eminence. *Suspected, not tested.*
+
+**Fix.**
+
+- Report the inhibitory composition as a whole, as log-ratios (Lamp5 against each other type, with the design fixed) or through B3's compositional model.
+- Word it as "Lamp5's share of inhibitory neurons is higher in AD (Sst and Vip lower)".
+- Leave gain against sparing open.
+- Give the family-wise figure.
+
+### 4. B1's three disagreements
+
+**PMI is not on the disease axis.** *B1 is right; I withdraw my wording.*
+
+- In GSE263468, 7 of 18 AD and 8 of 17 controls are above the PMI median (verified from `donor_flags.tsv`).
+- PMI is also balanced against age: 9 of 15 high-PMI and 12 of 20 low-PMI donors are at or above the age median.
+- Chemistry, which B3's review found aligned with PMI among GSE263468 controls, is held fixed by the design strata.
+- So the PMI split's excess is not the AD/age axis. Two qualifications remain:
+  - It rests on two studies.
+  - It is q 0.055 on R² in both ALL objects and null on every neighbour and cluster statistic in ALL custom (mixing 0.23, enrichment 0.32, cNMI 0.15).
+- §5's "in the ALL pool, the PMI split is a real axis of the embedding" should read "a candidate axis (two studies, q 0.055; supported by neighbours and clusters in fable5.1 only)".
+
+**Sex in ALL custom is unresolved.** *Partly agree.*
+
+- Sex explains no variance beyond the null (R² p 0.11).
+- Its neighbour signal is beyond the null under any valid combined test (doubled smaller p = 0.004). It is "unresolved" only under the both-statistics rule.
+- The accurate statement is "a local neighbourhood sex signal in ALL custom, not a variance axis", plausibly from chrY genes among the highly variable genes. This is descriptive and changes no downstream analysis.
+
+**The neighbour rule.** *Disagree, for the reasons in point 2.* Both statistics are valid. Requiring both is a conservative rule chosen after the results were seen. It reverses the team attribution of the disease neighbourhood signal. Choose one statistic, or combine them validly.
+
+### What still changes a conclusion in version 2
+
+| Version 2 says | Should say |
+|---|---|
+| AD vs Control in neighbourhoods: "ClawBio only"; "one statistic only" in custom | Beyond the null in EXC custom (p 0.006) and ALL custom (0.002) by a valid combination of the two statistics; not ClawBio (0.072). Consistent with R² |
+| Sex in ALL custom: unresolved | A local neighbourhood signal (combined p 0.004), not a variance axis |
+| Lamp5: "the best-supported AD association" | A candidate at family-wise p ≈ 0.02 within ALL custom (≈ 0.1 across objects). Lamp5's share of inhibitory neurons is higher in AD while Sst and Vip are lower; gain and relative sparing cannot be told apart from shares |
+| PMI split "a real axis" in ALL | A candidate axis: two studies, q 0.055; neighbour and cluster support in fable5.1 only |

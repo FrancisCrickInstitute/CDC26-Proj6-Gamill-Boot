@@ -324,6 +324,8 @@ def fig_ranking(c, covs, donors, dt=None, dlabel="", dsrc_fig=None):
         txt, side = status_text(c, cv)
         if not txt and cv not in done:
             txt, side = "not retested with the design fixed", "left"
+        elif txt.startswith("exc:") and cv not in done and dt is not None:
+            txt += "; ALL: not retested"
         if txt:
             ax.text(hi * 0.9 if side == "right" else lo * 1.15, ys[cv], txt, ha=side, va="center", fontsize=5.5,
                     color="#555555", style="italic")
@@ -598,7 +600,7 @@ def fig_umaps(donors):
 
 
 # ------------------------------------------------------------------------------------------------ tables
-def table_ranking(c, covs, V, dt=None, dlabel_tab=""):
+def table_ranking(c, covs, V, dt=None, dlabel_tab="", dsrc_tab=None):
     def dlook(o, cv, col):
         if dt is None:
             return np.nan
@@ -626,9 +628,12 @@ def table_ranking(c, covs, V, dt=None, dlabel_tab=""):
                 p = g.loc[o, "p_r2"]
                 pdz = dlook(o, cv, "p")
                 if np.isfinite(pdz):
+                    qdz = dlook(o, cv, "q")
                     cell += f" (p {f_p(p)} → {f_p(pdz)})"
-                    if pdz < ALPHA:
+                    if pdz <= ALPHA and np.isfinite(qdz) and qdz < ALPHA:
                         cell = f"**{cell}**"
+                    elif pdz <= ALPHA:
+                        cell += " †"
                 else:
                     cell += f" (p {f_p(p)})"
                     if p < ALPHA and dt is None:
@@ -660,16 +665,16 @@ def table_ranking(c, covs, V, dt=None, dlabel_tab=""):
                              "mixing_null_mean": x["mixing_null_mean"], "p_mixing": x["p_mixing"],
                              "q_mixing": x["q_mixing"], "b1_verdict": x["verdict"]})
     t = pd.DataFrame(rows)
-    design_note = (f" 'p a → b': a under B1's null, b with the design held fixed (strata study × batch × chemistry × "
+    design_note = (f" 'p a → b': a under B1's version-1 null (superseded), b with the design held fixed (strata study × batch × chemistry × "
                    f"region × sort, donors permuted within study × batch; chemistry, region and sort each with the "
-                   f"other two held fixed), from {dlabel_tab}; bold: b < 0.05. The review ran ClawBio with 199 "
+                   f"other two held fixed), from {dlabel_tab}; bold: b ≤ 0.05 and BH q < 0.05 within object; †: b ≤ 0.05 but q ≥ 0.05. The review ran ClawBio with 199 "
                    f"permutations (smallest p 0.005). Rank: B1's, by the mean over objects; the independent review "
                    f"notes that it mostly orders nested quantities (library ⊇ donor ⊇ study), not strength."
                    if dt is not None else " Bold: p < 0.05. Rank: B1's (mean over the five objects).")
     table_block("structure-ranking", t, "Covariates ranked by the share of within-class embedding variance they "
                 "explain (%), with the p-values of the restricted permutation tests where one exists.",
                 [P["covariate_ranking"], P["covariate_ranking_wide"]]
-                + ([RP["rv_perm_all_objects"]] if dt is not None and RP["rv_perm_all_objects"].exists() else []),
+                + ([dsrc_tab] if dt is not None and dsrc_tab else []),
                 landscape=True, tsv=pd.DataFrame(full),
                 notes="Columns: the five pooled objects (team, pool). Statistic: cell-type-adjusted principal "
                       "component regression (scIB definition) on each team's graph representation, as % of the "
@@ -703,9 +708,31 @@ def short_reading(r) -> str:
     return s.split(";")[0]
 
 
+V2_ORDER = ["donor", "donor (2 donors)", "study", "study x condition (below threshold)", "region inside GSE263468",
+            "design", "QC artefact, two donors", "donor-level covariate"]
+V2_LABEL = {"donor": "one donor (or two)", "donor (2 donors)": "one donor (or two)", "study": "one study",
+            "study x condition (below threshold)": "study × condition (just under the threshold)",
+            "region inside GSE263468": "region inside GSE263468 donors", "design": "design variable",
+            "QC artefact, two donors": "two-donor QC artefact", "donor-level covariate": "donor-level covariate"}
+
+
+def v2_class(d: pd.DataFrame) -> pd.Series:
+    """B1 version 2's classification of each defined cluster (`defined_by_v2`), or v1's if the column is absent."""
+    if "defined_by_v2" in d.columns:
+        return d["defined_by_v2"].fillna(d["defined_by"]).astype(str)
+    return d["defined_by"].astype(str)
+
+
 def table_defined(d):
     d = d.copy()
     d["reading_short"] = d.apply(short_reading, axis=1)
+    d["class_v2"] = v2_class(d)
+    if "reading_v2" in d.columns:
+        d["reading_show"] = np.where(d["reading_v2"].notna(), "B1 v2: " + d["reading_v2"].astype(str),
+                                     d["reading_short"])
+    else:
+        d["reading_show"] = d["reading_short"]
+    changed = d[d["class_v2"] != d["defined_by"].astype(str)]
 
     def others(s):
         parts = []
@@ -713,37 +740,61 @@ def table_defined(d):
             parts.append(f"{OBJ_TEAM.get(x['object'], x['object'])} {x['cluster']}: J {x['jaccard']:.2f}")
         return "; ".join(parts) if parts else "–"
 
+    def defined_txt(r):
+        rule = (f"{COV_TXT.get(r['covariate'], r['covariate'])} = {r['value']} ({r['share'] * 100:.0f}%; "
+                f"{r['expected_share_from_class'] * 100:.0f}%)")
+        if r["class_v2"] != str(r["defined_by"]):
+            return f"**{V2_LABEL.get(r['class_v2'], r['class_v2'])}** (v1 table: {rule}) ‡"
+        return rule
+
     d["other_teams_short"] = d["in_other_teams"].map(others)
-    order = {"donor": 0, "study": 1, "design": 2, "donor-level covariate": 3}
-    d["_o"] = d["defined_by"].map(order)
+    d["_o"] = d["class_v2"].map({k: i for i, k in enumerate(V2_ORDER)}).fillna(99)
     d["_obj"] = d["object"].map({o: i for i, o in enumerate(OBJECTS)})
     d = d.sort_values(["_o", "covariate", "_obj", "cluster"]).drop(columns=["_o", "_obj"])
+    flags = []
+    for r in d.itertuples():
+        f = []
+        if getattr(r, "passed_via_parent_group_exception", False) is True or \
+                str(getattr(r, "passed_via_parent_group_exception", "")).lower() == "true":
+            f.append("§")
+        if str(getattr(r, "below_100_nuclei", "")).lower() == "true":
+            f.append("<100")
+        flags.append(" ".join(f))
     show = pd.DataFrame({
         "Object": d["object"].map(OBJ_LABEL),
-        "Cluster (team label)": d["cluster"].astype(str) + " (" + d["team_label"].astype(str) + ")",
+        "Cluster (team label)": d["cluster"].astype(str) + " (" + d["team_label"].astype(str) + ")"
+        + pd.Series(flags, index=d.index).map(lambda x: f" {x}" if x else ""),
         "Nuclei": d["n_cells"].map(lambda x: f"{int(x):,}"),
-        "Defined by (share; expected)": d.apply(
-            lambda r: f"{COV_TXT.get(r['covariate'], r['covariate'])} = {r['value']} ({r['share'] * 100:.0f}%; "
-                      f"{r['expected_share_from_class'] * 100:.0f}%)", axis=1),
+        "Defined by (share; expected)": d.apply(defined_txt, axis=1),
         "Donors for 90%": d["donors_for_90pct"].map(lambda x: str(int(x)) if np.isfinite(x) else "–"),
         "Top study (share)": d["top_study"] + " (" + (d["top_study_share"] * 100).round(0).astype(int).astype(str)
         + "%)",
         "Best match in other teams (Jaccard)": d["other_teams_short"],
-        "Reading by B1's rule (inferred, not measured)": d["reading_short"]})
-    table_block("structure-defined", show, "The clusters one metadata value defines, by B1's rule, with the donors "
-                "and studies behind them and B1's reading of each.", [P["clusters_defined_by_metadata"]],
-                landscape=True, small=True, tsv=d.drop(columns=["reading_short"]),
+        "B1's reading (inferred, not measured)": d["reading_show"]})
+    ch_txt = words_list([f"{OBJ_LABEL[r.object]} cluster {r.cluster} (v1: {r.defined_by}"
+                         + (f", {COV_TXT.get(r.covariate, r.covariate)}" if r.defined_by != r.covariate else "")
+                         + f"; v2: {V2_LABEL.get(r.class_v2, r.class_v2)})" for r in changed.itertuples()])
+    table_block("structure-defined", show, "The clusters one metadata value defines, by B1's rule, as B1's "
+                "version 2 classifies them, with the donors and studies behind them and B1's reading of each.",
+                [P["clusters_defined_by_metadata"]], landscape=True, small=True,
+                tsv=d.drop(columns=["reading_short"]),
                 notes="Rule (B1): at least 90% of the cluster's nuclei with a recorded value carry one value, the "
                       "share expected from the cluster's own cell classes is below 75%, and the value is recorded "
-                      "for at least half its nuclei; or one donor holds 90%, or two donors do. Each cluster gets one "
-                      "explanation, following the nesting of the design: donor, then study, then design variables "
-                      "that vary between libraries, then donor-level covariates. 'Expected': the share of that value "
-                      "predicted from the cluster's class make-up. Best match: the other team's cluster holding most "
-                      "of these nuclei (shared nuclei matched by study and barcode), with the Jaccard index. The "
-                      "reading is the interpretation B1's rule attaches (artefact or a donor's own state, not "
-                      "separable from study, technical or regional, candidate biology); it is inferred, not "
-                      "measured. B1's full reading, its QC flags and its donor-level tests are in the table file.",
-                widths=[12, 22, 7, 28, 6, 15, 26, 44])
+                      "for at least half its nuclei; or one donor holds 90%, or two donors do. The thresholds were "
+                      "tuned on these data (B1 version 2). Each cluster gets one explanation, following the nesting "
+                      "of the design: donor, then study, then design variables that vary between libraries, then "
+                      "donor-level covariates. 'Expected': the share predicted from the cluster's class make-up. "
+                      "‡: B1's version 2 reclassifies the cluster; the `defined_by` column of "
+                      "`clusters_defined_by_metadata.tsv` still holds version 1's label, and its `defined_by_v2` "
+                      f"column the new one: {ch_txt}. In particular, custom excGSE263468 cluster 4 is listed by "
+                      "version 1 as defined by the PMI median split; it is a doublet/ambient cluster, 60% GSE284141, "
+                      "most of that from two short-PMI donors, and passed the rule only through the parent-group "
+                      "exception added after the results were seen, so it is shown here as a two-donor "
+                      "quality-control artefact. §: passed only through that exception. <100: fewer than 100 nuclei "
+                      "(the rule has no minimum size). Best match: the other team's cluster holding most of these "
+                      "nuclei, with the Jaccard index. Readings are B1's interpretation, not measurements.",
+                widths=[12, 24, 7, 30, 6, 15, 24, 46])
+    return changed
 
 
 def table_teams():
@@ -1613,8 +1664,8 @@ def main():
     fig_mixing(c, covs, donors, nb, nb_src)
     fig_dominance(d)
     V["umap_made"] = "yes" if fig_umaps(donors) else "no"
-    table_ranking(c, covs, V, dt, dlabel)
-    table_defined(d)
+    table_ranking(c, covs, V, dt, dlabel, dsrc)
+    v2_changed = table_defined(d)
     if ("tab", "structure-teams") in NUMBERS:
         table_teams()
     vt = write_verdicts(c, dt, dlabel, nb)

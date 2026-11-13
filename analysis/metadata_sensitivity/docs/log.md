@@ -113,6 +113,15 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
     - **Summary.** Its B1 bullet reads B1 version 2's tables directly. Lamp5 is labelled post hoc: 349 donor-level cluster tests.
     - **Open items.** B1's `clusters_defined_by_metadata.tsv` still lists cluster 4 as PMI-defined, and B1's figures are still version 1's. Both are noted for RS3 and the B1 follow-up review.
 
+35. **Reviewer's follow-up on B1 version 2: sound, with two corrections.**
+    - **Neighbour rule.** B1 counted a neighbour result only when both statistics exceeded the null, a rule chosen after the results. It is valid but conservative. The reviewer recommends twice the smaller p, which reverses two readings:
+      - AD vs Control in neighbourhoods exceeds the null in custom excGSE263468 and custom ALL, not ClawBio.
+      - Sex in custom ALL exceeds the null (p 0.004), as a local neighbourhood signal.
+    - **Lamp5.** Selection-adjusted p is about 0.02 within custom ALL and about 0.1 across objects. The effect is weakest in GSE263468, which holds most of the data. Relative sparing amid Sst and Vip loss is as likely as a gain.
+    - **PMI.** The reviewer accepts B1's point that PMI is not on the disease axis.
+    - **GSE327289.** The reviewer corrected its own control count to 7; no numbers change.
+    - **Sent on.** B1 to adopt the combined p and add the Lamp5 qualifications. B3 to use them in the Lamp5 addendum.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |
