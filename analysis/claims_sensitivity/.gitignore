@@ -1,0 +1,13 @@
+__pycache__/
+# Local copy of the NEMO run directory's small outputs. Only the summary tables and figures are tracked.
+results/*
+!results/deliverables/
+results/deliverables/*.gz
+!results/design/
+results/design/*
+!results/design/study_factor_matrix.csv
+!results/design/aliasing_between_study.csv
+!results/design/metadata_discrepancies.csv
+!results/design/metadata_discrepancy_summary.csv
+!results/design/pool_arm_cell_overlap.csv
+!results/design/cells_and_donors_per_study.csv
