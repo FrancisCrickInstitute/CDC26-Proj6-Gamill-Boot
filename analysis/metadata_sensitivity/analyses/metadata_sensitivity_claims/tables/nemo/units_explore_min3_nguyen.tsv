@@ -1,0 +1,4 @@
+unit	study	type	group	ref_group	case	control	n_case	n_control	donors	cells	testable
+nguyen_ARM_vs_Homeostatic_explore_min3	GSE243292	paired	state:ARM	state:Homeostatic	ARM	Homeostatic	6	NA	GSE243292_D1;GSE243292_D10;GSE243292_D15;GSE243292_D6;GSE243292_D8;GSE243292_D9	9;98;5;127;46;43	TRUE
+nguyen_Motile_vs_Homeostatic_explore_min3	GSE243292	paired	state:Motile	state:Homeostatic	Motile	Homeostatic	6	NA	GSE243292_D1;GSE243292_D10;GSE243292_D15;GSE243292_D6;GSE243292_D8;GSE243292_D9	6;320;201;47;111;14	TRUE
+nguyen_Dystrophic_vs_Homeostatic_explore_min3	GSE243292	paired	state:Dystrophic	state:Homeostatic	Dystrophic	Homeostatic	4	NA	GSE243292_D10;GSE243292_D4;GSE243292_D6;GSE243292_D8	52;10;11;5	TRUE

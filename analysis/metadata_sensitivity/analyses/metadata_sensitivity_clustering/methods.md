@@ -68,7 +68,7 @@ Seeds. Each run has one seed, used by PCA, Harmony, the kNN search and Leiden. E
 The reference is the protocol on every cell of the object, seed 0, arms H and U. The ceiling is the same run with
 other seeds (EXC_custom: seeds 1 to 5; ALL_custom: 1 to 3; EXC_fable: 1 and 2), compared with seed 0 by the same
 measures (the neighbourhood measure on a fixed random sample of 50,000 cells). A *cell-subsample baseline* (all
-donors, 50,000 random cells, 10 seeds) gives the ceiling at the size every subset is run at. My reference is also
+donors, 50,000 random cells, 20 seeds; 10 for EXC_fable) gives the ceiling at the size every subset is run at. My reference is also
 compared with the team's own clustering (`cluster` in the custom objects, `leiden_int_r1.0` in fable5.1) as a check
 that the protocol was reproduced.
 
@@ -80,15 +80,15 @@ that the protocol was reproduced.
 * **Matched random subsets (the null).** For a half with *k* units in the stratum (study, condition), draw *k* units
   at random, without replacement, from all units of that stratum in the object, for every stratum. Condition is B1's
   `condition` (AD, Control, Intermediate, Non-AD dementia). The draw keeps the number of donors (or libraries) per
-  study and per condition, and so removes size and study composition and leaves the flag. R = 50 for EXC_custom,
-  40 for ALL_custom and EXC_fable.
+  study and per condition, and so removes size and study composition and leaves the flag. R = 100 for every object
+  (raised from 50/40 before any result; section 4).
 * **Cells.** Every subset is subsampled uniformly to *N* = min(50,000, cells in the half) cells; the half and its
   random subsets use the same *N* (a random subset with fewer cells uses all of them; recorded). 50,000 is a compute
   limit (the job limits allow about 1,500 subset runs in the time available), chosen before any run.
 * **Status of a half.**
   * *not separable from study*: the flag splits no study (every study is wholly in or wholly out), so the matched
     null has one member, the half itself; and every `study` half. For these halves the measures are still reported,
-    with a *size-only* null (same number of units per condition, any study; R = 20 for EXC_custom, 10 for ALL_custom),
+    with a *size-only* null (same number of units per condition, any study; R = 20),
     but the verdict is "not separable from study".
   * *not assessable*: fewer than 3 units, fewer than 2,000 cells, or fewer than 20 distinct matched draws possible.
   * *testable*: otherwise. When a flag splits some studies and leaves others whole, the test is valid for the
@@ -119,7 +119,7 @@ UMAPs are drawn for the reference and each half, coloured by the reference clust
 * For each testable half and each of the two global measures (AMI, kNN preservation): one-sided empirical
   *p* = (1 + number of matched random subsets with a value ≤ the half's) / (R + 1), and the half's percentile in the
   null. **Structure changes** if *p* ≤ 0.025 for either measure (Bonferroni over the two measures at 0.05). With
-  R = 50 or 40 this means the half is below every matched random subset. Otherwise **structure holds**. The same is
+  R = 100 this means at most one matched random subset is as low as the half. Otherwise **structure holds**. The same is
   computed for arm U and reported; disagreements between arms are stated.
 * Multiplicity across halves is not corrected; the report states how many "changes" would be expected by chance.
 * **A reference cluster depends on a flag** in a half if it is assessable there, its best Jaccard is ≤ 0.5, that value
@@ -148,6 +148,12 @@ anndata 0.12.19, harmonypy 2.1.0, igraph 1.0.0, leidenalg 0.12.0, pynndescent 0.
 scikit-misc 0.5.3, scipy 1.16.3, numpy 2.3.5, scikit-learn 1.9.1, faiss-cpu 1.16.0. These are the custom team's
 versions except scipy, held below 1.17 because scipy 1.17 broke two scanpy 1.11.5 functions in that team's run.
 
-## 4. Changes after results appeared
+## 4. Changes to section 1, with times
 
-(none yet)
+* 13:20. R (matched random subsets per half) raised from 50 (EXC_custom) and 40 (ALL_custom, EXC_fable) to 100; the
+  size-only null to 20 for both pools; the cell-subsample baseline to 20 seeds (10 for EXC_fable). Reason: the code
+  smoke test (two runs on 20,000 random cells, not a result) showed a run takes about 10 s once compiled, so more
+  replicates cost little and give a finer null (with R = 100 the verdict no longer requires the half to be below
+  every random subset). No subset result existed at the time.
+* 13:16. scanpy 1.11.5 calls `getnnz()` on scipy sparse arrays, which scipy 1.16 no longer has; restored with its
+  original meaning (`b4lib.py`, top), as the custom team did in `compat_run.py`. No effect on results.

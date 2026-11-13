@@ -34,3 +34,19 @@ Labels used here are the teams' (not blind in the sense of the full pipeline). T
   ALL_custom, EXC_fable. Extracts obs keys and covariates, var gene-universe columns and raw counts (layers/counts) in
   100M-entry chunks to work/<tag>/ (compact npy), maps cells to B1's harmonised libraries and donors and their flags,
   and checks that log1p(counts/total*target) reproduces the team's stored normalised values on 60 random cells.
+[13:13] JOBS 63973278 / 63973279 b4_smoke (8 CPU): scripts/00_smoke.py (two protocol runs on 20,000 random cells and the
+  comparison; a code test, not a result). FAILED in sc.pp.neighbors: scanpy 1.11.5 calls getnnz() on csr_array, absent
+  in scipy 1.16. FIX: b4lib.py restores getnnz with its original meaning (the custom team's compat_run.py did the same).
+[13:15] RERUN smoke 63973315 / 63973316: COMPLETED. Run time 64 s first run (numba compilation), 8 s second run, both
+  arms, 20,000 cells, 8 threads; measures 1 s. HVG universe 9,617 genes (custom) / 9,523 (fable); fable's per-sample
+  HVG batches: 36 with the small-batch pooling rule active. Seed-to-seed on the same 20k cells (arm H): AMI 0.87.
+[13:15] JOB 63973317 b4_design (first version, R = 50/40). Superseded before use by 63973336.
+[13:20] DECISION (before any subset result): R raised to 100 matched random subsets per half for every object, size-only
+  null 20, cell-subsample baseline 20 (fable 10). Why: runs take ~10 s, so a finer null costs little. methods.md s.4.
+[13:20] JOB 63973336 b4_design (2 CPU): scripts/02_design_all.sh -> work/<tag>/design/{halves.tsv, tasks.json}.
+  EXC_custom: 8 testable halves (sex x2, apoe4 x2, age x2, pmi x2); 12 not separable from study (chemistry, region and
+  sort are wholly study-level in this pool, and 6 study leave-outs; sort=unsorted duplicates leave-out GSE327289).
+  ALL_custom: 14 testable (the 4 donor flags, and chemistry, region, sort, which split libraries within GSE263468),
+  7 study leave-outs. EXC_fable: sex only (2 testable).
+[13:21] JOBS 63973337 (EXC_custom), 63973338 (ALL_custom), 63973339 (EXC_fable) b4_ref_<tag> (16 CPU, 120-128G):
+  scripts/03_reference.py --seeds 0: the protocol on every cell, arms H and U, UMAPs; the reference for all comparisons.

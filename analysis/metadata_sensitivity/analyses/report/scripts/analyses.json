@@ -1,0 +1,50 @@
+{
+ "B1-flags": {
+  "folder": "metadata_structure",
+  "section": "1",
+  "question": "The metadata inventory and the per-donor flags (B1, step 1).",
+  "included": true,
+  "included_utc": "2026-11-13",
+  "note": "B1 published its inventory and flags in tables/ at 12:04 UTC, before the rest of its analysis."
+ },
+ "B1": {
+  "folder": "metadata_structure",
+  "section": "3",
+  "question": "Which metadata structures each team's embedding and clustering, and which clusters one metadata value defines?",
+  "included": false,
+  "included_utc": "",
+  "note": ""
+ },
+ "B4": {
+  "folder": "metadata_sensitivity_clustering",
+  "section": "4",
+  "question": "Do the cell populations (embedding and clustering) hold in each half of each flag?",
+  "included": false,
+  "included_utc": "",
+  "note": ""
+ },
+ "B3": {
+  "folder": "metadata_sensitivity_composition",
+  "section": "5",
+  "question": "Does cell-type composition, AD against control, hold in each half of each flag?",
+  "included": false,
+  "included_utc": "",
+  "note": ""
+ },
+ "B2": {
+  "folder": "metadata_sensitivity_de",
+  "section": "6",
+  "question": "Does cell-type differential expression, AD against control, hold in each half of each flag?",
+  "included": false,
+  "included_utc": "",
+  "note": ""
+ },
+ "B5": {
+  "folder": "metadata_sensitivity_claims",
+  "section": "7",
+  "question": "Do the 59 published claims hold in each half of each flag?",
+  "included": false,
+  "included_utc": "",
+  "note": ""
+ }
+}

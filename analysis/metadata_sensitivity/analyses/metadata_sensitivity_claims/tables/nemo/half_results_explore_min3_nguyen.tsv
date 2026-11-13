@@ -1,0 +1,40 @@
+unit	flag	half	split	n_case	n_control	n_missing	assessable	claim_id	logFC	PValue	FDR	p_used	verdict	n_random	random_enumerated	random_share_reproduced	random_share_same_direction	random_median_logFC	half_stat	random_p_lower
+nguyen_ARM_vs_Homeostatic_explore_min3	sex	male	no split (one value in this study)	6	NA	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_ARM_vs_Homeostatic_explore_min3	apoe4	e4_carrier	split	3	NA	0	TRUE	nguyen2020_C01	2.55599308183853	0.0496594015156138	0.31450954293222	0.31450954293222	direction_only	20	TRUE	0.25	1	5.63944171182021	1.30399851877325	0.380952380952381
+nguyen_ARM_vs_Homeostatic_explore_min3	apoe4	no_e4	split	3	NA	0	TRUE	nguyen2020_C01	6.09210279595868	4.59431836579028e-06	0.00107047617922914	0.00107047617922914	reproduced	20	TRUE	0.25	1	5.63944171182021	5.33777891342587	0.857142857142857
+nguyen_ARM_vs_Homeostatic_explore_min3	age	NA	not recorded	NA	NA	6	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_ARM_vs_Homeostatic_explore_min3	pmi	NA	not recorded	NA	NA	6	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_ARM_vs_Homeostatic_explore_min3	chemistry	other	no split (one value in this study)	6	NA	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_ARM_vs_Homeostatic_explore_min3	region	frontal	no split (one value in this study)	6	NA	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_ARM_vs_Homeostatic_explore_min3	sort	unsorted	no split (one value in this study)	6	NA	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_Motile_vs_Homeostatic_explore_min3	sex	male	no split (one value in this study)	6	NA	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	e4_carrier	split	3	NA	0	TRUE	nguyen2020_C02	0.616113545111767	0.199550027782535	0.770484829493677	0.770484829493677	direction_only	20	TRUE	0	1	0.655972561359855	0.699948207414907	0.428571428571429
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	e4_carrier	split	3	NA	0	TRUE	nguyen2020_C03	0.370585392134791	0.283633894417366	0.838832155830082	0.838832155830082	direction_only	20	TRUE	0.05	1	0.480951715382867	0.547241871941508	0.380952380952381
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	e4_carrier	split	3	NA	0	TRUE	nguyen2020_C04	1.03996660646268	0.054979011940567	0.545348375794756	0.545348375794756	direction_only	20	TRUE	0	1	0.607022643011157	1.25980306937824	0.952380952380952
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	e4_carrier	split	3	NA	0	TRUE	nguyen2020_C05	1.986045667479	0.00767634960559401	0.194002290032285	0.194002290032285	direction_only	20	TRUE	0	1	1.0645694940351	2.11484525432182	0.904761904761905
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	e4_carrier	split	3	NA	0	TRUE	nguyen2020_C06	-0.136011104739149	0.781231143089164	0.967806881851604	0.967806881851604	not_reproduced	20	TRUE	0	0.65	0.216287554387094	-0.10722045227335	0.285714285714286
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	e4_carrier	split	3	NA	0	TRUE	nguyen2020_C07	-0.0406778440699757	0.935520285122036	0.991246734318172	0.991246734318172	not_reproduced	20	TRUE	0	0.9	0.244150338843192	-0.0289467911452083	0.142857142857143
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	e4_carrier	split	3	NA	0	TRUE	nguyen2020_C08	0.830744854819703	0.130313516558836	0.670873288951046	0.670873288951046	direction_only	20	TRUE	0	0.8	0.462043223092901	0.885010535458025	0.80952380952381
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	e4_carrier	split	3	NA	0	TRUE	nguyen2020_C09	0.384489009596238	0.547894842756828	0.900444615521634	0.900444615521634	direction_only	20	TRUE	0	0.95	0.722312973752252	0.261302787487891	0.238095238095238
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	no_e4	split	3	NA	0	TRUE	nguyen2020_C02	0.695831577607943	0.0556109783975647	0.374447254543602	0.374447254543602	direction_only	20	TRUE	0	1	0.655972561359855	1.25483946405049	0.80952380952381
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	no_e4	split	3	NA	0	TRUE	nguyen2020_C03	0.673607294906069	0.00267218060086617	0.0674725601718708	0.0674725601718708	direction_only	20	TRUE	0.05	1	0.480951715382867	2.57313419316167	0.952380952380952
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	no_e4	split	3	NA	0	TRUE	nguyen2020_C04	0.108142793204004	0.768339294194763	0.882500925446826	0.882500925446826	direction_only	20	TRUE	0	1	0.607022643011157	0.114446955676185	0.19047619047619
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	no_e4	split	3	NA	0	TRUE	nguyen2020_C05	0.669187254654837	0.130205763487892	0.499326481050314	0.499326481050314	direction_only	20	TRUE	0	1	1.0645694940351	0.885369791531352	0.428571428571429
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	no_e4	split	3	NA	0	TRUE	nguyen2020_C06	0.595856840759127	0.170469587135275	0.573914276688761	0.573914276688761	direction_only	20	TRUE	0	0.65	0.216287554387094	0.768353090674222	0.952380952380952
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	no_e4	split	3	NA	0	TRUE	nguyen2020_C07	0.557826026635579	0.211088509585471	0.646058771761594	0.646058771761594	direction_only	20	TRUE	0	0.9	0.244150338843192	0.675535406481265	1
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	no_e4	split	3	NA	0	TRUE	nguyen2020_C08	0.294906414384579	0.413922481388356	0.766235122309214	0.766235122309214	direction_only	20	TRUE	0	0.8	0.462043223092901	0.383080985105015	0.523809523809524
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	no_e4	split	3	NA	0	TRUE	nguyen2020_C09	0.949497636334444	0.0420755622780276	0.374447254543602	0.374447254543602	direction_only	20	TRUE	0	0.95	0.722312973752252	1.37597007160614	0.952380952380952
+nguyen_Motile_vs_Homeostatic_explore_min3	age	NA	not recorded	NA	NA	6	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_Motile_vs_Homeostatic_explore_min3	pmi	NA	not recorded	NA	NA	6	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_Motile_vs_Homeostatic_explore_min3	chemistry	other	no split (one value in this study)	6	NA	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_Motile_vs_Homeostatic_explore_min3	region	frontal	no split (one value in this study)	6	NA	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_Motile_vs_Homeostatic_explore_min3	sort	unsorted	no split (one value in this study)	6	NA	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_Dystrophic_vs_Homeostatic_explore_min3	sex	male	no split (one value in this study)	4	NA	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_Dystrophic_vs_Homeostatic_explore_min3	apoe4	e4_carrier	split	3	NA	0	TRUE	nguyen2020_C10	1.74701609805972	0.000317353691048033	0.00507765905676853	0.00507765905676853	reproduced	4	TRUE	1	1	2.3510652137032	3.49845644616846	0.6
+nguyen_Dystrophic_vs_Homeostatic_explore_min3	apoe4	e4_carrier	split	3	NA	0	TRUE	nguyen2020_C11	1.81610418144149	0.000534939683671168	0.00570602329249246	0.00570602329249246	reproduced	4	TRUE	0.75	1	2.02825449438079	3.27169518344703	0.6
+nguyen_Dystrophic_vs_Homeostatic_explore_min3	apoe4	no_e4	split	1	NA	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_Dystrophic_vs_Homeostatic_explore_min3	age	NA	not recorded	NA	NA	4	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_Dystrophic_vs_Homeostatic_explore_min3	pmi	NA	not recorded	NA	NA	4	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_Dystrophic_vs_Homeostatic_explore_min3	chemistry	other	no split (one value in this study)	4	NA	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_Dystrophic_vs_Homeostatic_explore_min3	region	frontal	no split (one value in this study)	4	NA	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+nguyen_Dystrophic_vs_Homeostatic_explore_min3	sort	unsorted	no split (one value in this study)	4	NA	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

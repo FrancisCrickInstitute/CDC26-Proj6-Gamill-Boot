@@ -1,0 +1,66 @@
+claim_id	flag	study	verdict_full	n_assessable_halves	halves	random_share	random_p_lower	interaction_log2FC	interaction_PValue	interaction_note	category
+chia2025_C01	sex	GSE303823	reproduced	0				2.20390074952279	0.0272777222371505	weak: a flag x condition cell has < 3 donors	no assessable half
+chia2025_C02	sex	GSE303823	reproduced	0				-3.56648681064989	0.00151039062653851	weak: a flag x condition cell has < 3 donors	no assessable half
+chia2025_C03	sex	GSE303823	direction_only	0				-3.07974450417164	0.0190317626164288	weak: a flag x condition cell has < 3 donors	no assessable half
+chia2025_C04	sex	GSE303823	reproduced	0				-0.822504057294466	0.528903311536666	weak: a flag x condition cell has < 3 donors	no assessable half
+chia2025_C05	sex	GSE303823	reproduced	0				1.89361513069304	0.036607574444433	weak: a flag x condition cell has < 3 donors	no assessable half
+chia2025_C06	sex	GSE303823	reproduced	0				-2.25383650532931	0.136426687167755	weak: a flag x condition cell has < 3 donors	no assessable half
+estrella2026_C01	age	GSE327289	direction_only	1	ge_median:direction_only	ge_median:0.01	ge_median:0.383	2.82922656666786	0.312396656524554	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+estrella2026_C01	apoe4	GSE327289	direction_only	1	no_e4:direction_only	no_e4:0.09	no_e4:0.761			not estimable: a flag x condition cell has no donor	not reproduced in full data (direction_only)
+estrella2026_C01	sex	GSE327289	direction_only	2	female:direction_only;male:direction_only	female:0.01;male:0.01	female:0.945;male:0.214	-2.11990628985342	0.147109049222247		not reproduced in full data (direction_only)
+estrella2026_C02	age	GSE327289	direction_only	1	ge_median:direction_only	ge_median:0.00	ge_median:0.368	3.02965231907357	0.2974590937778	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+estrella2026_C02	apoe4	GSE327289	direction_only	1	no_e4:direction_only	no_e4:0.05	no_e4:0.806			not estimable: a flag x condition cell has no donor	not reproduced in full data (direction_only)
+estrella2026_C02	sex	GSE327289	direction_only	2	female:direction_only;male:direction_only	female:0.00;male:0.01	female:0.985;male:0.134	-2.27913144767412	0.132541693023905		not reproduced in full data (direction_only)
+estrella2026_C03	age	GSE327289	direction_only	1	ge_median:direction_only	ge_median:0.04	ge_median:0.478	1.46810368398132	0.486578984439582	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+estrella2026_C03	apoe4	GSE327289	direction_only	1	no_e4:direction_only	no_e4:0.14	no_e4:0.861			not estimable: a flag x condition cell has no donor	not reproduced in full data (direction_only)
+estrella2026_C03	sex	GSE327289	direction_only	2	female:direction_only;male:direction_only	female:0.03;male:0.01	female:0.766;male:0.483	-0.547173071490203	0.658297343649924		not reproduced in full data (direction_only)
+estrella2026_C04	age	GSE327289	direction_only	1	ge_median:direction_only	ge_median:0.09	ge_median:0.308	1.06247522308887	0.520683998893345	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+estrella2026_C04	apoe4	GSE327289	direction_only	1	no_e4:direction_only	no_e4:0.14	no_e4:0.891			not estimable: a flag x condition cell has no donor	not reproduced in full data (direction_only)
+estrella2026_C04	sex	GSE327289	direction_only	2	female:direction_only;male:direction_only	female:0.03;male:0.01	female:0.851;male:0.149	-1.08731867139702	0.283139296884031		not reproduced in full data (direction_only)
+estrella2026_C05	age	GSE327289	direction_only	1	ge_median:direction_only	ge_median:0.05	ge_median:0.333	0.0425403554165401	0.949102124851707	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+estrella2026_C05	apoe4	GSE327289	direction_only	1	no_e4:direction_only	no_e4:0.04	no_e4:0.423			not estimable: a flag x condition cell has no donor	not reproduced in full data (direction_only)
+estrella2026_C05	sex	GSE327289	direction_only	2	female:direction_only;male:direction_only	female:0.03;male:0.03	female:0.403;male:0.537	0.292122792593782	0.534556959895059		not reproduced in full data (direction_only)
+estrella2026_C06	age	GSE327289	direction_only	1	ge_median:direction_only	ge_median:0.00	ge_median:0.338	0.414813089944589	0.642354348134034	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+estrella2026_C06	apoe4	GSE327289	direction_only	1	no_e4:direction_only	no_e4:0.01	no_e4:0.129			not estimable: a flag x condition cell has no donor	not reproduced in full data (direction_only)
+estrella2026_C06	sex	GSE327289	direction_only	2	female:direction_only;male:direction_only	female:0.01;male:0.02	female:0.408;male:0.527	0.245989021925557	0.689282320222104		not reproduced in full data (direction_only)
+estrella2026_C07	age	GSE327289	direction_only	1	ge_median:direction_only	ge_median:0.04	ge_median:0.209	0.511616627653247	0.61230874975729	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+estrella2026_C07	apoe4	GSE327289	direction_only	1	no_e4:direction_only	no_e4:0.06	no_e4:0.189			not estimable: a flag x condition cell has no donor	not reproduced in full data (direction_only)
+estrella2026_C07	sex	GSE327289	direction_only	2	female:direction_only;male:direction_only	female:0.01;male:0.03	female:0.687;male:0.328	0.126908652331076	0.853095444462308		not reproduced in full data (direction_only)
+estrella2026_C08	age	GSE327289	direction_only	1	ge_median:direction_only	ge_median:0.00	ge_median:0.353	0.33807943924131	0.711174372717635	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+estrella2026_C08	apoe4	GSE327289	direction_only	1	no_e4:direction_only	no_e4:0.00	no_e4:0.234			not estimable: a flag x condition cell has no donor	not reproduced in full data (direction_only)
+estrella2026_C08	sex	GSE327289	direction_only	2	female:direction_only;male:direction_only	female:0.01;male:0.02	female:0.522;male:0.448	0.174705406388294	0.781760304949167		not reproduced in full data (direction_only)
+estrella2026_C09	age	GSE327289	direction_only	1	ge_median:direction_only	ge_median:0.00	ge_median:0.378	0.21989692698112	0.802492480738169	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+estrella2026_C09	apoe4	GSE327289	direction_only	1	no_e4:direction_only	no_e4:0.00	no_e4:0.308			not estimable: a flag x condition cell has no donor	not reproduced in full data (direction_only)
+estrella2026_C09	sex	GSE327289	direction_only	2	female:direction_only;male:direction_only	female:0.00;male:0.01	female:0.323;male:0.632	0.273633845334307	0.654379192737421		not reproduced in full data (direction_only)
+estrella2026_C10	age	GSE327289	direction_only	1	ge_median:direction_only	ge_median:0.02	ge_median:0.368	0.225288174239864	0.792041865702764	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+estrella2026_C10	apoe4	GSE327289	direction_only	1	no_e4:direction_only	no_e4:0.04	no_e4:0.174			not estimable: a flag x condition cell has no donor	not reproduced in full data (direction_only)
+estrella2026_C10	sex	GSE327289	direction_only	2	female:direction_only;male:direction_only	female:0.01;male:0.03	female:0.348;male:0.577	0.205815746608143	0.728837578803694		not reproduced in full data (direction_only)
+estrella2026_C11	age	GSE327289	direction_only	1	ge_median:direction_only	ge_median:0.01	ge_median:0.338	0.607791776897145	0.489994735627884	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+estrella2026_C11	apoe4	GSE327289	direction_only	1	no_e4:direction_only	no_e4:0.04	no_e4:0.169			not estimable: a flag x condition cell has no donor	not reproduced in full data (direction_only)
+estrella2026_C11	sex	GSE327289	direction_only	2	female:direction_only;male:direction_only	female:0.01;male:0.02	female:0.433;male:0.493	0.107160598616109	0.859337979878487		not reproduced in full data (direction_only)
+estrella2026_C12	age	GSE327289	direction_only	1	ge_median:direction_only	ge_median:0.00	ge_median:0.214	1.34424670746809	0.286092686925239	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+estrella2026_C12	apoe4	GSE327289	direction_only	1	no_e4:direction_only	no_e4:0.00	no_e4:0.184			not estimable: a flag x condition cell has no donor	not reproduced in full data (direction_only)
+estrella2026_C12	sex	GSE327289	direction_only	2	female:direction_only;male:direction_only	female:0.01;male:0.03	female:0.697;male:0.358	0.00977360587211832	0.990383790089882		not reproduced in full data (direction_only)
+estrella2026_C13	age	GSE327289	direction_only	1	ge_median:direction_only	ge_median:0.00	ge_median:0.473	0.0516709506892522	0.953165826246279	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+estrella2026_C13	apoe4	GSE327289	direction_only	1	no_e4:direction_only	no_e4:0.00	no_e4:0.259			not estimable: a flag x condition cell has no donor	not reproduced in full data (direction_only)
+estrella2026_C13	sex	GSE327289	direction_only	2	female:direction_only;male:direction_only	female:0.00;male:0.00	female:0.542;male:0.512	0.119897238492147	0.849789087655646		not reproduced in full data (direction_only)
+estrella2026_C14	age	GSE327289	direction_only	1	ge_median:direction_only	ge_median:0.01	ge_median:0.209	0.8161309750063	0.208518231670903	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+estrella2026_C14	apoe4	GSE327289	direction_only	1	no_e4:direction_only	no_e4:0.00	no_e4:0.488			not estimable: a flag x condition cell has no donor	not reproduced in full data (direction_only)
+estrella2026_C14	sex	GSE327289	direction_only	2	female:direction_only;male:direction_only	female:0.01;male:0.03	female:0.731;male:0.254	-0.310665207726208	0.502956494426949		not reproduced in full data (direction_only)
+farrell2025_C03	pmi	GSE284141	direction_only	1	ge_median:not_reproduced	ge_median:0.00	ge_median:0.080	1.63541011653687	0.100784007140452	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+farrell2025_C03	sex	GSE284141	direction_only	1	female:direction_only	female:0.00	female:0.363	0.190227554801636	0.821107190064125	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+farrell2025_C04	pmi	GSE284141	direction_only	1	ge_median:direction_only	ge_median:0.00	ge_median:0.692	0.394808578275683	0.547827915081324	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+farrell2025_C04	sex	GSE284141	direction_only	1	female:direction_only	female:0.00	female:0.473	0.213981532395286	0.776828468781389	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+farrell2025_C05	pmi	GSE284141	direction_only	1	lt_median:direction_only	lt_median:0.00	lt_median:0.627	-0.551968517160663	0.454463697235631	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+farrell2025_C05	sex	GSE284141	direction_only	1	male:direction_only	male:0.00	male:0.905	1.70166071507151	0.0322035415097217	weak: a flag x condition cell has < 3 donors	not reproduced in full data (direction_only)
+rodriguez2025_C01	sex	GSE287652	reproduced	0				-0.0858504858108432	0.800553124540297	weak: a flag x condition cell has < 3 donors	no assessable half
+rodriguez2025_C02	sex	GSE287652	direction_only	0				-0.0582903926521401	0.907585042019458	weak: a flag x condition cell has < 3 donors	no assessable half
+rodriguez2025_C03	sex	GSE287652	reproduced	0				0.744111668173309	0.26920597107918	weak: a flag x condition cell has < 3 donors	no assessable half
+rodriguez2025_C04	sex	GSE287652	direction_only	0				0.127671688616845	0.872171123682489	weak: a flag x condition cell has < 3 donors	no assessable half
+rodriguez2025_C05	sex	GSE287652	direction_only	0				-0.998947129967506	0.0729928488781674	weak: a flag x condition cell has < 3 donors	no assessable half
+rodriguez2025_C06	sex	GSE287652	direction_only	0				0.427908814274315	0.825294517530656	weak: a flag x condition cell has < 3 donors	no assessable half
+rodriguez2025_C07	sex	GSE287652	direction_only	0				-0.189142933102043	0.864985316039884	weak: a flag x condition cell has < 3 donors	no assessable half
+rodriguez2025_C08	sex	GSE287652	direction_only	0				-0.172149857240128	0.861475394033456	weak: a flag x condition cell has < 3 donors	no assessable half
+rodriguez2025_C09	sex	GSE287652	reproduced	0				0.355183664866631	0.436082021881245	weak: a flag x condition cell has < 3 donors	no assessable half
+rodriguez2025_C10	sex	GSE287652	direction_only	0				-0.997406768154851	0.0720650470557014	weak: a flag x condition cell has < 3 donors	no assessable half
+rodriguez2025_C11	sex	GSE287652	reproduced	0				-0.405057806569521	0.593083676260964	weak: a flag x condition cell has < 3 donors	no assessable half

@@ -1,0 +1,15 @@
+pool	flag	unit	studies_recorded	studies_both_halves_both_conditions	studies_list_1	studies_both_halves_3each	studies_list_3	cramers_v	reading
+ALL	sex	donor	7	5	GSE138852,GSE263468,GSE284141,GSE303823,GSE327289	2	GSE263468,GSE327289	0.3386669544553117	separable within GSE263468 and GSE327289
+ALL	chemistry	library	7	1	GSE263468	1	GSE263468	0.7326092204178635	separable within GSE263468
+ALL	region	library	7	1	GSE263468	1	GSE263468	0.5693840384224799	separable within GSE263468
+ALL	sort	library	7	1	GSE263468	1	GSE263468	0.5651839385390977	separable within GSE263468
+ALL	apoe4	donor	3	1	GSE263468	1	GSE263468	0.1952548774760201	separable within GSE263468
+ALL	age	donor	3	2	GSE263468,GSE327289	0		0.6026157814488025	separable only within GSE263468 and GSE327289, with fewer than 3 donors of a condition in a half there
+ALL	pmi	donor	2	1	GSE263468	1	GSE263468	0.29880715233359845	separable within GSE263468
+excGSE263468	sex	donor	6	4	GSE138852,GSE284141,GSE303823,GSE327289	1	GSE327289	0.4070204216345663	separable within GSE327289
+excGSE263468	chemistry	library	6	0		0		1.0	not separable from study
+excGSE263468	region	library	6	0		0		1.0	not separable from study
+excGSE263468	sort	library	6	0		0		1.0	not separable from study
+excGSE263468	apoe4	donor	2	0		0		0.27807267883724046	not separable from study
+excGSE263468	age	donor	2	1	GSE327289	0		0.8557250996811161	separable only within GSE327289, with fewer than 3 donors of a condition in a half there
+excGSE263468	pmi	donor	1	1	GSE284141	0			separable only within GSE284141, with fewer than 3 donors of a condition in a half there

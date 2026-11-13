@@ -1,0 +1,28 @@
+unit	flag	half	split	n_case	n_control	n_missing	assessable	claim_id	logFC	PValue	FDR	p_used	verdict	n_random	random_enumerated	random_share_reproduced	random_share_same_direction	random_median_logFC	half_stat	random_p_lower
+farrell_Ast_DSAD_vs_EOAD	sex	female	split	4	3	0	TRUE	farrell2025_C03	0.0995686348632678	0.816757278209335	0.982654779761157	0.982654779761157	direction_only	200	FALSE	0	0.705	0.238867741236349	0.087906986791835	0.36318407960199
+farrell_Ast_DSAD_vs_EOAD	sex	male	split	4	1	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Ast_DSAD_vs_EOAD	apoe4	NA	not recorded	NA	NA	12	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Ast_DSAD_vs_EOAD	age	lt_median	no split (one value in this study)	8	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Ast_DSAD_vs_EOAD	pmi	ge_median	split	4	3	0	TRUE	farrell2025_C03	-0.307694566672128	0.455222571444109	0.9093507426949	0.9093507426949	not_reproduced	200	FALSE	0	0.705	0.217623675315003	-0.341776212319055	0.0796019900497512
+farrell_Ast_DSAD_vs_EOAD	pmi	lt_median	split	4	1	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Ast_DSAD_vs_EOAD	chemistry	10x_v3	no split (one value in this study)	8	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Ast_DSAD_vs_EOAD	region	frontal	no split (one value in this study)	8	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Ast_DSAD_vs_EOAD	sort	unsorted	no split (one value in this study)	8	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Mic_DSAD_vs_EOAD	sex	female	split	4	3	0	TRUE	farrell2025_C04	-0.258711449141826	0.556661242005346	0.889454200946696	0.889454200946696	direction_only	200	FALSE	0	0.835	-0.233357707254971	0.254409015749247	0.472636815920398
+farrell_Mic_DSAD_vs_EOAD	sex	male	split	4	1	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Mic_DSAD_vs_EOAD	apoe4	NA	not recorded	NA	NA	12	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Mic_DSAD_vs_EOAD	age	lt_median	no split (one value in this study)	8	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Mic_DSAD_vs_EOAD	pmi	ge_median	split	4	3	0	TRUE	farrell2025_C04	-0.212237598458613	0.354555269098368	0.798436153062347	0.798436153062347	direction_only	200	FALSE	0	0.805	-0.213270797989947	0.450316056126866	0.691542288557214
+farrell_Mic_DSAD_vs_EOAD	pmi	lt_median	split	4	1	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Mic_DSAD_vs_EOAD	chemistry	10x_v3	no split (one value in this study)	8	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Mic_DSAD_vs_EOAD	region	frontal	no split (one value in this study)	8	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Mic_DSAD_vs_EOAD	sort	unsorted	no split (one value in this study)	8	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Ast_DSAD_vs_Control	sex	female	split	4	1	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Ast_DSAD_vs_Control	sex	male	split	4	3	0	TRUE	farrell2025_C05	0.69977585044618	0.164318206721829	0.710282851676706	0.710282851676706	direction_only	200	FALSE	0	0.535	0.0304621699487471	0.784314313371091	0.90547263681592
+farrell_Ast_DSAD_vs_Control	apoe4	NA	not recorded	NA	NA	12	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Ast_DSAD_vs_Control	age	lt_median	no split (one value in this study)	8	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Ast_DSAD_vs_Control	pmi	ge_median	split	4	1	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Ast_DSAD_vs_Control	pmi	lt_median	split	4	3	0	TRUE	farrell2025_C05	0.123671545876049	0.774426443660332	0.981127752735891	0.981127752735891	direction_only	200	FALSE	0	0.51	0.00516831413515837	0.111019825973826	0.626865671641791
+farrell_Ast_DSAD_vs_Control	chemistry	10x_v3	no split (one value in this study)	8	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Ast_DSAD_vs_Control	region	frontal	no split (one value in this study)	8	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+farrell_Ast_DSAD_vs_Control	sort	unsorted	no split (one value in this study)	8	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

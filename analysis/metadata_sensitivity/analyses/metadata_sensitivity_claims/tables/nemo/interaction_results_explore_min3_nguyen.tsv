@@ -1,0 +1,12 @@
+unit	flag	level_ref	level_other	cell_counts	min_cell	claim_id	interaction_log2FC	interaction_PValue	residual_df	note
+nguyen_ARM_vs_Homeostatic_explore_min3	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:3	3	nguyen2020_C01	3.72321479520535	0.101399863746249	4	
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:3	3	nguyen2020_C02	0.118833839880608	0.844953864883067	4	
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:3	3	nguyen2020_C03	0.307472152398913	0.482268921673377	4	
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:3	3	nguyen2020_C04	-0.840514842714099	0.214668990052628	4	
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:3	3	nguyen2020_C05	-1.33021967042538	0.170953659010254	4	
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:3	3	nguyen2020_C06	0.735188506516497	0.277683617883615	4	
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:3	3	nguyen2020_C07	0.65484544703723	0.34918377302724	4	
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:3	3	nguyen2020_C08	-0.62760199425115	0.38714531717384	4	
+nguyen_Motile_vs_Homeostatic_explore_min3	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:3	3	nguyen2020_C09	0.631903473968852	0.461345605860036	4	
+nguyen_Dystrophic_vs_Homeostatic_explore_min3	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:1	1	nguyen2020_C10	1.72866791469677	0.00532918393174614	2	weak: a flag x condition cell has < 3 donors
+nguyen_Dystrophic_vs_Homeostatic_explore_min3	apoe4	e4_carrier	no_e4	e4_carrier:3;no_e4:1	1	nguyen2020_C11	0.0786045411107461	0.907906912859669	2	weak: a flag x condition cell has < 3 donors

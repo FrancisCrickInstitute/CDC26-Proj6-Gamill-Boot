@@ -56,16 +56,36 @@ def verdict(r):
         return "no null"
     unit = "study" if r["permutation"] in ("donors within study", "libraries within study") else "donor"
     if p <= 0.05:
-        return f"exceeds the {r['permutation']} null (p={p:.3f})"
+        return f"exceeds the {r['permutation']} null (p={p:.3f}, BH q={r['q_r2']:.3f})"
     return f"within the {r['permutation']} null (p={p:.2f})"
 
 
+def bh(p):
+    p = np.asarray(p, float)
+    out = np.full(len(p), np.nan)
+    ok = ~np.isnan(p)
+    if ok.sum():
+        pp = p[ok]
+        o = np.argsort(pp)
+        q = pp[o] * ok.sum() / np.arange(1, ok.sum() + 1)
+        q = np.minimum.accumulate(q[::-1])[::-1]
+        r = np.empty_like(q)
+        r[o] = np.minimum(q, 1)
+        out[ok] = r
+    return out
+
+
+for col in ["p_r2", "p_mixing", "p_cnmi"]:
+    if col in g.columns:
+        g[col.replace("p_", "q_")] = np.nan
+        for o_, idx in g.groupby("object").groups.items():
+            g.loc[idx, col.replace("p_", "q_")] = bh(g.loc[idx, col])
 g["verdict"] = g.apply(verdict, axis=1)
 g["r2_within_unit_display"] = g["r2_within_unit"]
 cols = ["object", "pool", "team", "embedding", "covariate", "effective_level", "n_levels", "n_cells", "r2_global",
         "r2_within_class", "r2_beyond_study", "r2_beyond_donor", "permutation", "r2_within_unit", "r2_null_mean",
-        "r2_null_q95", "p_r2", "mixing", "mixing_within_unit", "mixing_null_mean", "p_mixing", "nmi", "ari", "cnmi_class",
-        "cnmi_within_unit", "cnmi_null_mean", "p_cnmi", "verdict"]
+        "r2_null_q95", "p_r2", "q_r2", "mixing", "mixing_within_unit", "mixing_null_mean", "p_mixing", "q_mixing", "nmi", "ari", "cnmi_class",
+        "cnmi_within_unit", "cnmi_null_mean", "p_cnmi", "q_cnmi", "verdict"]
 g = g[[c for c in cols if c in g.columns]].sort_values(["object", "r2_within_class"], ascending=[True, False])
 g.to_csv(os.path.join(TAB, "covariate_ranking.tsv"), sep="\t", index=False)
 w = g.pivot_table(index="covariate", columns="object", values="r2_within_class")
@@ -98,6 +118,7 @@ comp["cluster"] = comp["cluster"].astype(str)
 tests["cluster"] = tests["cluster"].astype(str)
 LEVEL_ORDER = {"donor": 0, "library": 0, "study": 1, "chemistry": 2, "region": 2, "sort": 2, "batch_within_study": 2,
                "condition": 3, "sex": 3, "apoe4": 3, "age_flag": 3, "pmi_flag": 3}
+DON = pd.read_csv(os.path.join(TAB, "donor_flags.tsv"), sep="\t", dtype=str, keep_default_na=False)
 rows, comp_expl = [], []
 for _, r in comp.iterrows():
     q = []
@@ -123,10 +144,8 @@ for _, r in comp.iterrows():
     qc_note = []
     if pd.notna(r.get("median_n_genes")) and pd.notna(r.get("class_median_n_genes")) and r["class_median_n_genes"] > 0:
         ratio = r["median_n_genes"] / r["class_median_n_genes"]
-        if ratio < 0.6:
-            qc_note.append(f"median genes {ratio:.0%} of its class")
-        if ratio > 1.6:
-            qc_note.append(f"median genes {ratio:.0%} of its class (doublet-like)")
+        if ratio < 0.6 or ratio > 1.6:
+            qc_note.append(f"median genes per nucleus {ratio:.0%} of the pool median for its class (depth differs by study)")
     if pd.notna(r.get("median_doublet")) and pd.notna(r.get("class_median_doublet")) and r["median_doublet"] > max(2 * r["class_median_doublet"], 0.2):
         qc_note.append("doublet score high")
     if pd.notna(r.get("median_pct_mt")) and pd.notna(r.get("class_median_pct_mt")) and r["median_pct_mt"] > max(2 * r["class_median_pct_mt"], 1):
@@ -139,6 +158,18 @@ for _, r in comp.iterrows():
         reading = ("one study: a study-specific split of a class the other studies share; not separable from study "
                    "(lab, protocol, chemistry, region, cohort)")
         kind = "study"
+        st = r["study_top"]
+        for c, v, sh, *_ in q[1:]:
+            if c in ("condition", "sex", "apoe4", "age_flag", "pmi_flag"):
+                dcol = {"condition": "condition", "sex": "sex_flag", "apoe4": "apoe4_flag",
+                        "age_flag": f"age_flag_{'ALL' if r['pool'] == 'ALL' else 'excGSE263468'}",
+                        "pmi_flag": f"pmi_flag_{'ALL' if r['pool'] == 'ALL' else 'excGSE263468'}"}[c]
+                dd = DON[(DON["study"] == st) & (DON[dcol] != "")]
+                frac = float((dd[dcol] == v).mean()) if len(dd) else np.nan
+                if pd.notna(frac) and frac < THRESH:
+                    reading += (f"; and inside {st} it holds only {c}={v} donors ({sh:.0%} of nuclei; {frac:.0%} of "
+                                f"{st}'s donors have that value): a within-study {c} split, confounded with whatever else "
+                                f"differs between those donors' samples")
     elif lvl == 2:
         reading = ("a design variable that varies between libraries (chemistry / region / sort / batch) and spans "
                    f"{int(r['study_n_ge5pct'])} studies: technical or regional")

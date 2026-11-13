@@ -1,0 +1,136 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn081
+2026-11-13T13:16:04Z
+threads=8 job=none
+edgeR 4.10.7 cores 8 n_random 200 min_cells 10 mapping inputs/claim_mapping.tsv 
+
+######## unit nguyen_ARM_vs_Homeostatic ( 1 claims )
+eligible donors: 2 case 2 control 0 
+
+######## unit nguyen_Motile_vs_Homeostatic ( 8 claims )
+eligible donors: 2 case 2 control 0 
+
+######## unit nguyen_Dystrophic_vs_Homeostatic ( 2 claims )
+eligible donors: 1 case 1 control 0 
+
+######## unit chia_Mic_AD_vs_Control ( 1 claims )
+eligible donors: 8 case 4 control 4 
+      claim_id    logFC     PValue       FDR     p_used    verdict n_case
+1 chia2025_C01 1.399211 0.03474938 0.8212831 0.03474938 reproduced      4
+  n_control reason n_genes_tested
+1         4                  6332
+
+######## unit chia_Oli_AD_vs_Control ( 1 claims )
+eligible donors: 8 case 4 control 4 
+      claim_id    logFC     PValue       FDR     p_used    verdict n_case
+1 chia2025_C02 1.882785 0.03684675 0.8294319 0.03684675 reproduced      4
+  n_control reason n_genes_tested
+1         4                 13061
+
+######## unit chia_Mic_DLB_vs_Control ( 1 claims )
+eligible donors: 10 case 6 control 4 
+      claim_id    logFC     PValue       FDR     p_used        verdict n_case
+1 chia2025_C03 1.721807 0.08701653 0.9435535 0.08701653 direction_only      6
+  n_control reason n_genes_tested
+1         4                  5667
+
+######## unit chia_Oli_DLB_vs_Control ( 1 claims )
+eligible donors: 10 case 6 control 4 
+      claim_id    logFC      PValue       FDR      p_used    verdict n_case
+1 chia2025_C04 2.948516 0.003467786 0.3217949 0.003467786 reproduced      6
+  n_control reason n_genes_tested
+1         4                 12406
+
+######## unit chia_Mic_PDD_vs_Control ( 1 claims )
+eligible donors: 10 case 6 control 4 
+      claim_id   logFC      PValue       FDR      p_used    verdict n_case
+1 chia2025_C05 1.76266 0.006354655 0.2419779 0.006354655 reproduced      6
+  n_control reason n_genes_tested
+1         4                  4202
+
+######## unit chia_Oli_PDD_vs_Control ( 1 claims )
+eligible donors: 10 case 6 control 4 
+      claim_id    logFC     PValue       FDR     p_used    verdict n_case
+1 chia2025_C06 2.901811 0.01736848 0.2261888 0.01736848 reproduced      6
+  n_control reason n_genes_tested
+1         4                 12017
+
+######## unit grubman_endo_AD_vs_Control ( 3 claims )
+eligible donors: 4 case 1 control 3 
+
+######## unit grubman_mg_AD_vs_Control ( 7 claims )
+eligible donors: 6 case 3 control 3 
+         claim_id     logFC       PValue        FDR     p_used        verdict
+1 grubman2019_C04 -2.445305 0.0001879247 0.02647053 0.02647053 direction_only
+2 grubman2019_C05 -1.691794 0.0030810576 0.10126409 0.10126409 direction_only
+3 grubman2019_C06 -2.638069 0.0008043946 0.04957082 0.04957082 direction_only
+4 grubman2019_C07 -1.588634 0.0205672657 0.28562428 0.28562428 direction_only
+5 grubman2019_C08 -4.121830 0.0004552612 0.03697563 0.03697563 direction_only
+6 grubman2019_C09 -1.631894 0.0006049571 0.04260626 0.04260626 direction_only
+7 grubman2019_C10 -1.911725 0.0119921531 0.24194001 0.24194001 direction_only
+  n_case n_control reason n_genes_tested
+1      3         3                   986
+2      3         3                   986
+3      3         3                   986
+4      3         3                   986
+5      3         3                   986
+6      3         3                   986
+7      3         3                   986
+
+######## unit rodriguez_Oligo_PreclinicalAD_vs_Control ( 1 claims )
+eligible donors: 8 case 4 control 4 
+           claim_id  logFC      PValue        FDR     p_used    verdict n_case
+1 rodriguez2025_C01 0.6668 0.001097504 0.02925894 0.02925894 reproduced      4
+  n_control reason n_genes_tested
+1         4                 14956
+
+######## unit rodriguez_Inh_PreclinicalAD_vs_Control ( 5 claims )
+eligible donors: 8 case 4 control 4 
+           claim_id     logFC       PValue        FDR      p_used
+1 rodriguez2025_C02  1.387351 7.974435e-05 0.05934500 0.059344998
+2 rodriguez2025_C03 -1.048547 7.526656e-03 0.13129642 0.007526656
+3 rodriguez2025_C04 -1.690119 1.390621e-03 0.07414580 0.074145800
+4 rodriguez2025_C05 -1.183574 1.275845e-03 0.07380537 0.073805370
+5 rodriguez2025_C07  2.201876 7.044876e-04 0.06620575 0.066205753
+         verdict n_case n_control reason n_genes_tested
+1 direction_only      4         4                 15569
+2     reproduced      4         4                 15569
+3 direction_only      4         4                 15569
+4 direction_only      4         4                 15569
+5 direction_only      4         4                 15569
+
+######## unit rodriguez_Exc_PreclinicalAD_vs_Control ( 2 claims )
+eligible donors: 8 case 4 control 4 
+           claim_id     logFC       PValue        FDR     p_used        verdict
+1 rodriguez2025_C06 -4.431050 0.0010389443 0.06494068 0.06494068 direction_only
+2 rodriguez2025_C08  2.487698 0.0003632959 0.05539768 0.05539768 direction_only
+  n_case n_control reason n_genes_tested
+1      4         4                 19502
+2      4         4                 19502
+
+######## unit rodriguez_Astro_s2_PreclinicalAD_vs_Control ( 1 claims )
+eligible donors: 8 case 4 control 4 
+           claim_id   logFC       PValue        FDR     p_used    verdict
+1 rodriguez2025_C09 1.27617 5.369402e-05 0.01861894 0.01861894 reproduced
+  n_case n_control reason n_genes_tested
+1      4         4                  8669
+
+######## unit rodriguez_Inh_s0_PreclinicalAD_vs_Control ( 1 claims )
+eligible donors: 8 case 4 control 4 
+           claim_id    logFC       PValue       FDR    p_used        verdict
+1 rodriguez2025_C10 1.418144 0.0002072591 0.1888846 0.1888846 direction_only
+  n_case n_control reason n_genes_tested
+1      4         4                 10630
+
+######## unit rodriguez_Inh_s1_PreclinicalAD_vs_Control ( 1 claims )
+eligible donors: 8 case 4 control 4 
+           claim_id     logFC       PValue        FDR     p_used    verdict
+1 rodriguez2025_C11 -2.114372 2.794013e-05 0.00855841 0.00855841 reproduced
+  n_case n_control reason n_genes_tested
+1      4         4                  9802
+DONE
+2026-11-13T13:16:20Z
+STEP_DONE

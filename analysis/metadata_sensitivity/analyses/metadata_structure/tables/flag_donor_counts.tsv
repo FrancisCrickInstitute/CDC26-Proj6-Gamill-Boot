@@ -1,7 +1,6 @@
 pool	scope	flag	group	unit	n_AD	n_Control	n_Intermediate	n_Non-AD dementia	n_donors	testable_AD_vs_Control
-ALL	deposited	sex	(not recorded)	donor	3	3	0	0	6	
-ALL	deposited	sex	female	donor	32	17	7	27	83	yes
-ALL	deposited	sex	male	donor	26	27	9	33	95	yes
+ALL	deposited	sex	female	donor	33	18	7	27	85	yes
+ALL	deposited	sex	male	donor	28	29	9	33	99	yes
 ALL	deposited	apoe4	(not recorded)	donor	19	22	0	60	101	
 ALL	deposited	apoe4	e4_carrier	donor	24	3	11	0	38	yes
 ALL	deposited	apoe4	no_e4	donor	18	22	5	0	45	yes
@@ -24,9 +23,8 @@ ALL	deposited	study	leave out GSE284141	donor	49	43	16	60	168	yes
 ALL	deposited	study	leave out GSE287652	donor	61	37	16	60	174	yes
 ALL	deposited	study	leave out GSE303823	donor	57	43	16	48	164	yes
 ALL	deposited	study	leave out GSE327289	donor	45	40	16	12	113	yes
-ALL	ALL_custom	sex	(not recorded)	donor	3	3	0	0	6	
-ALL	ALL_custom	sex	female	donor	32	17	7	27	83	yes
-ALL	ALL_custom	sex	male	donor	26	27	9	33	95	yes
+ALL	ALL_custom	sex	female	donor	33	18	7	27	85	yes
+ALL	ALL_custom	sex	male	donor	28	29	9	33	99	yes
 ALL	ALL_custom	apoe4	(not recorded)	donor	19	22	0	60	101	
 ALL	ALL_custom	apoe4	e4_carrier	donor	24	3	11	0	38	yes
 ALL	ALL_custom	apoe4	no_e4	donor	18	22	5	0	45	yes
@@ -49,9 +47,8 @@ ALL	ALL_custom	study	leave out GSE284141	donor	49	43	16	60	168	yes
 ALL	ALL_custom	study	leave out GSE287652	donor	61	37	16	60	174	yes
 ALL	ALL_custom	study	leave out GSE303823	donor	57	43	16	48	164	yes
 ALL	ALL_custom	study	leave out GSE327289	donor	45	40	16	12	113	yes
-ALL	ALL_fable	sex	(not recorded)	donor	3	3	0	0	6	
-ALL	ALL_fable	sex	female	donor	32	17	7	27	83	yes
-ALL	ALL_fable	sex	male	donor	26	27	9	33	95	yes
+ALL	ALL_fable	sex	female	donor	33	18	7	27	85	yes
+ALL	ALL_fable	sex	male	donor	28	29	9	33	99	yes
 ALL	ALL_fable	apoe4	(not recorded)	donor	19	22	0	60	101	
 ALL	ALL_fable	apoe4	e4_carrier	donor	24	3	11	0	38	yes
 ALL	ALL_fable	apoe4	no_e4	donor	18	22	5	0	45	yes
@@ -74,9 +71,8 @@ ALL	ALL_fable	study	leave out GSE284141	donor	49	43	16	60	168	yes
 ALL	ALL_fable	study	leave out GSE287652	donor	61	37	16	60	174	yes
 ALL	ALL_fable	study	leave out GSE303823	donor	57	43	16	48	164	yes
 ALL	ALL_fable	study	leave out GSE327289	donor	45	40	16	12	113	yes
-excGSE263468	deposited	sex	(not recorded)	donor	3	3	0	0	6	
-excGSE263468	deposited	sex	female	donor	20	11	0	27	58	yes
-excGSE263468	deposited	sex	male	donor	20	16	5	33	74	yes
+excGSE263468	deposited	sex	female	donor	21	12	0	27	60	yes
+excGSE263468	deposited	sex	male	donor	22	18	5	33	78	yes
 excGSE263468	deposited	apoe4	(not recorded)	donor	19	21	0	60	100	
 excGSE263468	deposited	apoe4	e4_carrier	donor	13	0	4	0	17	no
 excGSE263468	deposited	apoe4	no_e4	donor	11	9	1	0	21	yes
@@ -98,9 +94,8 @@ excGSE263468	deposited	study	leave out GSE284141	donor	31	26	5	60	122	yes
 excGSE263468	deposited	study	leave out GSE287652	donor	43	20	5	60	128	yes
 excGSE263468	deposited	study	leave out GSE303823	donor	39	26	5	48	118	yes
 excGSE263468	deposited	study	leave out GSE327289	donor	27	23	5	12	67	yes
-excGSE263468	EXC_custom	sex	(not recorded)	donor	3	3	0	0	6	
-excGSE263468	EXC_custom	sex	female	donor	20	11	0	27	58	yes
-excGSE263468	EXC_custom	sex	male	donor	20	16	5	33	74	yes
+excGSE263468	EXC_custom	sex	female	donor	21	12	0	27	60	yes
+excGSE263468	EXC_custom	sex	male	donor	22	18	5	33	78	yes
 excGSE263468	EXC_custom	apoe4	(not recorded)	donor	19	21	0	60	100	
 excGSE263468	EXC_custom	apoe4	e4_carrier	donor	13	0	4	0	17	no
 excGSE263468	EXC_custom	apoe4	no_e4	donor	11	9	1	0	21	yes
@@ -122,9 +117,8 @@ excGSE263468	EXC_custom	study	leave out GSE284141	donor	31	26	5	60	122	yes
 excGSE263468	EXC_custom	study	leave out GSE287652	donor	43	20	5	60	128	yes
 excGSE263468	EXC_custom	study	leave out GSE303823	donor	39	26	5	48	118	yes
 excGSE263468	EXC_custom	study	leave out GSE327289	donor	27	23	5	12	67	yes
-excGSE263468	EXC_fable	sex	(not recorded)	donor	3	3	0	0	6	
-excGSE263468	EXC_fable	sex	female	donor	20	11	0	27	58	yes
-excGSE263468	EXC_fable	sex	male	donor	20	16	5	33	74	yes
+excGSE263468	EXC_fable	sex	female	donor	21	12	0	27	60	yes
+excGSE263468	EXC_fable	sex	male	donor	22	18	5	33	78	yes
 excGSE263468	EXC_fable	apoe4	(not recorded)	donor	19	21	0	60	100	
 excGSE263468	EXC_fable	apoe4	e4_carrier	donor	13	0	4	0	17	no
 excGSE263468	EXC_fable	apoe4	no_e4	donor	11	9	1	0	21	yes
@@ -146,9 +140,8 @@ excGSE263468	EXC_fable	study	leave out GSE284141	donor	31	26	5	60	122	yes
 excGSE263468	EXC_fable	study	leave out GSE287652	donor	43	20	5	60	128	yes
 excGSE263468	EXC_fable	study	leave out GSE303823	donor	39	26	5	48	118	yes
 excGSE263468	EXC_fable	study	leave out GSE327289	donor	27	23	5	12	67	yes
-excGSE263468	EXC_clawbio	sex	(not recorded)	donor	3	3	0	0	6	
-excGSE263468	EXC_clawbio	sex	female	donor	20	11	0	0	31	yes
-excGSE263468	EXC_clawbio	sex	male	donor	20	16	5	0	41	yes
+excGSE263468	EXC_clawbio	sex	female	donor	21	12	0	0	33	yes
+excGSE263468	EXC_clawbio	sex	male	donor	22	18	5	0	45	yes
 excGSE263468	EXC_clawbio	apoe4	(not recorded)	donor	19	21	0	0	40	
 excGSE263468	EXC_clawbio	apoe4	e4_carrier	donor	13	0	4	0	17	no
 excGSE263468	EXC_clawbio	apoe4	no_e4	donor	11	9	1	0	21	yes

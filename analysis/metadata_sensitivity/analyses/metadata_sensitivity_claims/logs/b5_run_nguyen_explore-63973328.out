@@ -1,0 +1,53 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn078
+2026-11-13T13:16:04Z
+threads=8 job=none
+edgeR 4.10.7 cores 8 n_random 200 min_cells 3 mapping inputs/claim_mapping_exploratory.tsv 
+
+######## unit nguyen_ARM_vs_Homeostatic_explore_min3 ( 1 claims )
+eligible donors: 6 case 6 control 0 
+        claim_id   logFC       PValue          FDR       p_used    verdict
+1 nguyen2020_C01 5.63958 3.171177e-10 2.663789e-08 2.663789e-08 reproduced
+  n_case n_control reason n_genes_tested
+1      6        NA                    84
+  apoe4=e4_carrier: case 3 control 0, 20 random sets (all)
+  apoe4=no_e4: case 3 control 0, 20 random sets (all)
+
+######## unit nguyen_Motile_vs_Homeostatic_explore_min3 ( 8 claims )
+eligible donors: 6 case 6 control 0 
+        claim_id     logFC      PValue       FDR    p_used        verdict
+1 nguyen2020_C02 0.6455324 0.027073061 0.3371636 0.3371636 direction_only
+2 nguyen2020_C03 0.5055343 0.010689821 0.1710371 0.1710371 direction_only
+3 nguyen2020_C04 0.4693352 0.116159641 0.6319333 0.6319333 direction_only
+4 nguyen2020_C05 1.0707983 0.004785881 0.1148611 0.1148611 direction_only
+5 nguyen2020_C06 0.2261348 0.486164871 0.8091800 0.8091800 direction_only
+6 nguyen2020_C07 0.2511394 0.447465557 0.7889924 0.7889924 direction_only
+7 nguyen2020_C08 0.4808772 0.131728151 0.6322951 0.6322951 direction_only
+8 nguyen2020_C09 0.7472960 0.049267271 0.3941382 0.3941382 direction_only
+  n_case n_control reason n_genes_tested
+1      6        NA                    96
+2      6        NA                    96
+3      6        NA                    96
+4      6        NA                    96
+5      6        NA                    96
+6      6        NA                    96
+7      6        NA                    96
+8      6        NA                    96
+  apoe4=e4_carrier: case 3 control 0, 20 random sets (all)
+  apoe4=no_e4: case 3 control 0, 20 random sets (all)
+
+######## unit nguyen_Dystrophic_vs_Homeostatic_explore_min3 ( 2 claims )
+eligible donors: 4 case 4 control 0 
+        claim_id    logFC       PValue          FDR       p_used    verdict
+1 nguyen2020_C10 2.353570 6.039781e-08 1.751537e-06 1.751537e-06 reproduced
+2 nguyen2020_C11 1.962354 7.708881e-06 7.451918e-05 7.451918e-05 reproduced
+  n_case n_control reason n_genes_tested
+1      4        NA                    29
+2      4        NA                    29
+  apoe4=e4_carrier: case 3 control 0, 4 random sets (all)
+DONE
+2026-11-13T13:16:08Z
+STEP_DONE

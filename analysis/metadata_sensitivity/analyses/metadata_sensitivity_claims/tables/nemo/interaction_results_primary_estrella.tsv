@@ -1,0 +1,43 @@
+unit	flag	level_ref	level_other	cell_counts	min_cell	claim_id	interaction_log2FC	interaction_PValue	residual_df	note
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C01	-2.11990628985342	0.147109049222247	19	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C02	-2.27913144767412	0.132541693023905	19	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C03	-0.547173071490203	0.658297343649924	19	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C04	-1.08731867139702	0.283139296884031	19	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C05	0.292122792593782	0.534556959895059	19	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C06	0.245989021925557	0.689282320222104	19	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C07	0.126908652331076	0.853095444462308	19	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C08	0.174705406388294	0.781760304949167	19	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C09	0.273633845334307	0.654379192737421	19	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C10	0.205815746608143	0.728837578803694	19	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C11	0.107160598616109	0.859337979878487	19	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C12	0.00977360587211832	0.990383790089882	19	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C13	0.119897238492147	0.849789087655646	19	
+estrella_CapEC_AD_vs_Control	sex	female	male	female:case:10;male:case:6;female:control:4;male:control:3	3	estrella2026_C14	-0.310665207726208	0.502956494426949	19	
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C01	NA	NA	NA	not estimable: a flag x condition cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C02	NA	NA	NA	not estimable: a flag x condition cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C03	NA	NA	NA	not estimable: a flag x condition cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C04	NA	NA	NA	not estimable: a flag x condition cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C05	NA	NA	NA	not estimable: a flag x condition cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C06	NA	NA	NA	not estimable: a flag x condition cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C07	NA	NA	NA	not estimable: a flag x condition cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C08	NA	NA	NA	not estimable: a flag x condition cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C09	NA	NA	NA	not estimable: a flag x condition cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C10	NA	NA	NA	not estimable: a flag x condition cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C11	NA	NA	NA	not estimable: a flag x condition cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C12	NA	NA	NA	not estimable: a flag x condition cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C13	NA	NA	NA	not estimable: a flag x condition cell has no donor
+estrella_CapEC_AD_vs_Control	apoe4	e4_carrier	no_e4	e4_carrier:case:7;no_e4:case:9;e4_carrier:control:0;no_e4:control:7	0	estrella2026_C14	NA	NA	NA	not estimable: a flag x condition cell has no donor
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C01	2.82922656666786	0.312396656524554	19	weak: a flag x condition cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C02	3.02965231907357	0.2974590937778	19	weak: a flag x condition cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C03	1.46810368398132	0.486578984439582	19	weak: a flag x condition cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C04	1.06247522308887	0.520683998893345	19	weak: a flag x condition cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C05	0.0425403554165401	0.949102124851707	19	weak: a flag x condition cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C06	0.414813089944589	0.642354348134034	19	weak: a flag x condition cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C07	0.511616627653247	0.61230874975729	19	weak: a flag x condition cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C08	0.33807943924131	0.711174372717635	19	weak: a flag x condition cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C09	0.21989692698112	0.802492480738169	19	weak: a flag x condition cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C10	0.225288174239864	0.792041865702764	19	weak: a flag x condition cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C11	0.607791776897145	0.489994735627884	19	weak: a flag x condition cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C12	1.34424670746809	0.286092686925239	19	weak: a flag x condition cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C13	0.0516709506892522	0.953165826246279	19	weak: a flag x condition cell has < 3 donors
+estrella_CapEC_AD_vs_Control	age	ge_median	lt_median	ge_median:case:14;lt_median:case:2;ge_median:control:6;lt_median:control:1	1	estrella2026_C14	0.8161309750063	0.208518231670903	19	weak: a flag x condition cell has < 3 donors

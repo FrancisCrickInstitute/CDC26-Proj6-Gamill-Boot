@@ -1,0 +1,104 @@
+unit	flag	half	split	n_case	n_control	n_missing	assessable	claim_id	logFC	PValue	FDR	p_used	verdict	n_random	random_enumerated	random_share_reproduced	random_share_same_direction	random_median_logFC	half_stat	random_p_lower
+chia_Mic_AD_vs_Control	sex	female	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_AD_vs_Control	sex	male	split	1	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_AD_vs_Control	apoe4	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_AD_vs_Control	age	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_AD_vs_Control	pmi	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_AD_vs_Control	chemistry	10x_v3	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_AD_vs_Control	region	frontal	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_AD_vs_Control	sort	unsorted	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_AD_vs_Control	sex	female	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_AD_vs_Control	sex	male	split	1	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_AD_vs_Control	apoe4	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_AD_vs_Control	age	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_AD_vs_Control	pmi	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_AD_vs_Control	chemistry	10x_v3	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_AD_vs_Control	region	frontal	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_AD_vs_Control	sort	unsorted	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_DLB_vs_Control	sex	female	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_DLB_vs_Control	sex	male	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_DLB_vs_Control	apoe4	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_DLB_vs_Control	age	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_DLB_vs_Control	pmi	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_DLB_vs_Control	chemistry	10x_v3	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_DLB_vs_Control	region	frontal	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_DLB_vs_Control	sort	unsorted	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_DLB_vs_Control	sex	female	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_DLB_vs_Control	sex	male	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_DLB_vs_Control	apoe4	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_DLB_vs_Control	age	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_DLB_vs_Control	pmi	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_DLB_vs_Control	chemistry	10x_v3	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_DLB_vs_Control	region	frontal	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_DLB_vs_Control	sort	unsorted	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_PDD_vs_Control	sex	female	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_PDD_vs_Control	sex	male	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_PDD_vs_Control	apoe4	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_PDD_vs_Control	age	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_PDD_vs_Control	pmi	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_PDD_vs_Control	chemistry	10x_v3	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_PDD_vs_Control	region	frontal	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Mic_PDD_vs_Control	sort	unsorted	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_PDD_vs_Control	sex	female	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_PDD_vs_Control	sex	male	split	3	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_PDD_vs_Control	apoe4	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_PDD_vs_Control	age	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_PDD_vs_Control	pmi	NA	not recorded	NA	NA	10	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_PDD_vs_Control	chemistry	10x_v3	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_PDD_vs_Control	region	frontal	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+chia_Oli_PDD_vs_Control	sort	unsorted	no split (one value in this study)	6	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_mg_AD_vs_Control	sex	NA	not recorded	NA	NA	6	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_mg_AD_vs_Control	apoe4	NA	not recorded	NA	NA	6	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_mg_AD_vs_Control	age	NA	not recorded	NA	NA	6	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_mg_AD_vs_Control	pmi	NA	not recorded	NA	NA	6	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_mg_AD_vs_Control	chemistry	other	no split (one value in this study)	3	3	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_mg_AD_vs_Control	region	other	no split (one value in this study)	3	3	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+grubman_mg_AD_vs_Control	sort	unsorted	no split (one value in this study)	3	3	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Oligo_PreclinicalAD_vs_Control	sex	female	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Oligo_PreclinicalAD_vs_Control	sex	male	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Oligo_PreclinicalAD_vs_Control	apoe4	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Oligo_PreclinicalAD_vs_Control	age	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Oligo_PreclinicalAD_vs_Control	pmi	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Oligo_PreclinicalAD_vs_Control	chemistry	10x_v3	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Oligo_PreclinicalAD_vs_Control	region	other	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Oligo_PreclinicalAD_vs_Control	sort	unsorted	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_PreclinicalAD_vs_Control	sex	female	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_PreclinicalAD_vs_Control	sex	male	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_PreclinicalAD_vs_Control	apoe4	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_PreclinicalAD_vs_Control	age	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_PreclinicalAD_vs_Control	pmi	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_PreclinicalAD_vs_Control	chemistry	10x_v3	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_PreclinicalAD_vs_Control	region	other	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_PreclinicalAD_vs_Control	sort	unsorted	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Exc_PreclinicalAD_vs_Control	sex	female	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Exc_PreclinicalAD_vs_Control	sex	male	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Exc_PreclinicalAD_vs_Control	apoe4	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Exc_PreclinicalAD_vs_Control	age	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Exc_PreclinicalAD_vs_Control	pmi	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Exc_PreclinicalAD_vs_Control	chemistry	10x_v3	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Exc_PreclinicalAD_vs_Control	region	other	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Exc_PreclinicalAD_vs_Control	sort	unsorted	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Astro_s2_PreclinicalAD_vs_Control	sex	female	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Astro_s2_PreclinicalAD_vs_Control	sex	male	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Astro_s2_PreclinicalAD_vs_Control	apoe4	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Astro_s2_PreclinicalAD_vs_Control	age	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Astro_s2_PreclinicalAD_vs_Control	pmi	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Astro_s2_PreclinicalAD_vs_Control	chemistry	10x_v3	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Astro_s2_PreclinicalAD_vs_Control	region	other	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Astro_s2_PreclinicalAD_vs_Control	sort	unsorted	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s0_PreclinicalAD_vs_Control	sex	female	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s0_PreclinicalAD_vs_Control	sex	male	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s0_PreclinicalAD_vs_Control	apoe4	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s0_PreclinicalAD_vs_Control	age	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s0_PreclinicalAD_vs_Control	pmi	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s0_PreclinicalAD_vs_Control	chemistry	10x_v3	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s0_PreclinicalAD_vs_Control	region	other	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s0_PreclinicalAD_vs_Control	sort	unsorted	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s1_PreclinicalAD_vs_Control	sex	female	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s1_PreclinicalAD_vs_Control	sex	male	split	2	2	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s1_PreclinicalAD_vs_Control	apoe4	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s1_PreclinicalAD_vs_Control	age	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s1_PreclinicalAD_vs_Control	pmi	NA	not recorded	NA	NA	8	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s1_PreclinicalAD_vs_Control	chemistry	10x_v3	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s1_PreclinicalAD_vs_Control	region	other	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+rodriguez_Inh_s1_PreclinicalAD_vs_Control	sort	unsorted	no split (one value in this study)	4	4	0	FALSE	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

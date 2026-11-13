@@ -98,7 +98,7 @@ design_main <- function(meta) {
 # within-study interaction: study intercepts, study-specific AD effects, flag, flag x AD (the test)
 design_int <- function(meta, fA) {
   st <- factor(meta$study)
-  X <- model.matrix(~ 0 + st)
+  X <- if (nlevels(st) > 1) model.matrix(~ 0 + st) else matrix(1, nrow(meta), 1, dimnames = list(NULL, paste0("st", levels(st))))
   ad <- as.numeric(meta$condition == "AD")
   SC <- X * ad; colnames(SC) <- paste0(colnames(X), ":AD")
   X <- cbind(X, SC, flagA = fA, flagAxAD = fA * ad)
@@ -108,6 +108,7 @@ design_int <- function(meta, fA) {
 # design for a single-study-flag test (study left out vs the rest): ~ study + condition + (study==s):condition
 design_study_int <- function(meta, s) {
   st <- factor(meta$study)
+  if (nlevels(st) < 2) return(NULL)
   X <- model.matrix(~ st)
   ad <- as.numeric(meta$condition == "AD")
   X <- cbind(X, condAD = ad, sxAD = as.numeric(meta$study == s) * ad)

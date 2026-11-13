@@ -53,7 +53,7 @@ Not blind: the authors' own labels and the authors' published claims are used th
    - Claim genes all present in their studies (SPRY4-AS1 present as such in GSE287652; alias LOC101926941 not needed).
   B2's PSEUDOBULK_README.md still absent; its broad-class matrices would not carry the authors' subtypes anyway.
 
-13:15  STEP 3 claim-to-data mapping and pre-registration (local)
+13:12  STEP 3 claim-to-data mapping and pre-registration (local)
   cmd: .venv/bin/python scripts/00_map_claims.py -> tables/claim_mapping.tsv, claim_mapping_exploratory.tsv, donors.tsv, sample_exclusions.tsv
   methods.md sections 1-6 written BEFORE any half or random subset was run (fixed method, thresholds, categories).
   Status after mapping: 52 testable on the authors' labels, 3 adapted (Farrell, non-author labels), 4 untestable
@@ -61,5 +61,32 @@ Not blind: the authors' own labels and the authors' published claims are used th
   Searched and read (abstracts / full text) for the methods: Gelman & Stern 2006; Wang et al. 2007 NEJM; Garcia-Sifuentes &
   Maney 2021 eLife; Squair et al. 2021; Murphy, Fancy & Skene 2023 eLife; Schurch et al. 2016 RNA.
 
-13:17  STEP 4 smoke test of 04_test_claims.R (3 random subsets, three units)
+13:14  STEP 4 smoke test of 04_test_claims.R (3 random subsets, three units)
   cmd: bash scripts/submit.sh test04 4 16G 00:20:00 -- scripts/04_test_claims.R inputs/claim_mapping.tsv test 3 10 "^(farrell_Ast_DSAD_vs_EOAD|chia_Mic_DLB|nguyen_ARM)"   job 63973305
+  OUT: worked; three units exercised (paired untestable path, condition path, halves + random + interaction). Output tagged _test_, not used.
+
+13:16  STEP 5 primary and exploratory runs (seed 20261113, 200 matched random subsets per assessable half)
+  cmd: bash scripts/submit.sh run_estrella 16 48G 02:00:00 -- scripts/04_test_claims.R inputs/claim_mapping.tsv primary 200 10 "^estrella"   job 63973325  COMPLETED
+       bash scripts/submit.sh run_farrell 8 32G 02:00:00 -- scripts/04_test_claims.R inputs/claim_mapping.tsv primary 200 10 "^farrell"     job 63973326  COMPLETED
+       bash scripts/submit.sh run_rest 8 32G 01:30:00 -- scripts/04_test_claims.R inputs/claim_mapping.tsv primary 200 10 "^(chia|grubman|rodriguez|nguyen)"   job 63973327  COMPLETED
+       bash scripts/submit.sh run_nguyen_explore 8 32G 01:30:00 -- scripts/04_test_claims.R inputs/claim_mapping_exploratory.tsv explore_min3 200 3 "^nguyen"   job 63973328  COMPLETED
+  OUT (NEMO tables/, copied to tables/nemo/): units_*, full_results_*, half_results_*, interaction_results_*, random_draws_*.tsv.gz, sessionInfo_04_*.
+       Full gene tables of every full-data fit: work/de/<unit>__<tag>__full.tsv.gz (NEMO only).
+  FOUND (ran):
+   - 41 claims tested, 18 untestable (Nguyen 11: < 3 donors with >= 10 nuclei in both states; Grubman C01-C03: 1 AD library with
+     >= 10 endothelial nuclei; Grubman C11, C12 and Farrell C01, C02 by mapping).
+   - Full data: 9 reproduced (Chia C01, C02, C04, C05, C06 at the registered nominal P; Rodriguez C01, C03 [nominal], C09, C11),
+     32 direction only, 0 not reproduced, 0 contradicted.
+   - Assessable halves exist only for Estrella (sex both halves, APOE4 none, age >= 72) and the adapted Farrell claims (sex, PMI):
+     62 claim-halves, 61 in the claimed direction, none reproduced; matched random subsets reproduce these claims in 0-14% of draws;
+     smallest random_p_lower 0.08. None of the 9 reproduced claims has an assessable half.
+   - Interactions: 51 estimable, 5 nominal p < 0.05 (Chia C01, C02, C03, C05; Farrell C05; all weak), none BH < 0.05 (min 0.077).
+   - Exploratory Nguyen (3-nucleus floor, post hoc): CD163/ARM, FTL and FTH1/Dystrophic reproduced; 8 Motile markers direction only.
+
+13:22  STEP 6 report (local)
+  cmd: .venv/bin/python scripts/05_report.py ; .venv/bin/python scripts/06_write_report.py
+  OUT: tables/claims_full_data.tsv, claims_by_half.tsv, claims_interactions.tsv, claim_flag_categories.tsv, summary_by_study.tsv,
+       summary_by_flag.tsv, report_fragments.md; report.md (from scripts/report_template.md). methods.md section 7 updated
+       (post-run reporting additions; no rule changed).
+  Then everything except the local venv was copied to NEMO results/sort_audit/analyses/metadata_sensitivity_claims/ (rsync).
+  Nothing pushed to GitHub. No other agent's folder written. META_DATA.xlsx never touched.

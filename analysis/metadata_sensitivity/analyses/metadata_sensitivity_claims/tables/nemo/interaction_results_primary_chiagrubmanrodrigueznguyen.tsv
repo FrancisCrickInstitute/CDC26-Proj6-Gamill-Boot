@@ -1,0 +1,18 @@
+unit	flag	level_ref	level_other	cell_counts	min_cell	claim_id	interaction_log2FC	interaction_PValue	residual_df	note
+chia_Mic_AD_vs_Control	sex	female	male	female:case:3;male:case:1;female:control:2;male:control:2	1	chia2025_C01	2.20390074952279	0.0272777222371505	4	weak: a flag x condition cell has < 3 donors
+chia_Oli_AD_vs_Control	sex	female	male	female:case:3;male:case:1;female:control:2;male:control:2	1	chia2025_C02	-3.56648681064989	0.00151039062653851	4	weak: a flag x condition cell has < 3 donors
+chia_Mic_DLB_vs_Control	sex	female	male	female:case:3;male:case:3;female:control:2;male:control:2	2	chia2025_C03	-3.07974450417164	0.0190317626164288	6	weak: a flag x condition cell has < 3 donors
+chia_Oli_DLB_vs_Control	sex	female	male	female:case:3;male:case:3;female:control:2;male:control:2	2	chia2025_C04	-0.822504057294466	0.528903311536666	6	weak: a flag x condition cell has < 3 donors
+chia_Mic_PDD_vs_Control	sex	female	male	female:case:3;male:case:3;female:control:2;male:control:2	2	chia2025_C05	1.89361513069304	0.036607574444433	6	weak: a flag x condition cell has < 3 donors
+chia_Oli_PDD_vs_Control	sex	female	male	female:case:3;male:case:3;female:control:2;male:control:2	2	chia2025_C06	-2.25383650532931	0.136426687167755	6	weak: a flag x condition cell has < 3 donors
+rodriguez_Oligo_PreclinicalAD_vs_Control	sex	female	male	female:case:2;male:case:2;female:control:2;male:control:2	2	rodriguez2025_C01	-0.0858504858108432	0.800553124540297	4	weak: a flag x condition cell has < 3 donors
+rodriguez_Inh_PreclinicalAD_vs_Control	sex	female	male	female:case:2;male:case:2;female:control:2;male:control:2	2	rodriguez2025_C02	-0.0582903926521401	0.907585042019458	4	weak: a flag x condition cell has < 3 donors
+rodriguez_Inh_PreclinicalAD_vs_Control	sex	female	male	female:case:2;male:case:2;female:control:2;male:control:2	2	rodriguez2025_C03	0.744111668173309	0.26920597107918	4	weak: a flag x condition cell has < 3 donors
+rodriguez_Inh_PreclinicalAD_vs_Control	sex	female	male	female:case:2;male:case:2;female:control:2;male:control:2	2	rodriguez2025_C04	0.127671688616845	0.872171123682489	4	weak: a flag x condition cell has < 3 donors
+rodriguez_Inh_PreclinicalAD_vs_Control	sex	female	male	female:case:2;male:case:2;female:control:2;male:control:2	2	rodriguez2025_C05	-0.998947129967506	0.0729928488781674	4	weak: a flag x condition cell has < 3 donors
+rodriguez_Inh_PreclinicalAD_vs_Control	sex	female	male	female:case:2;male:case:2;female:control:2;male:control:2	2	rodriguez2025_C07	-0.189142933102043	0.864985316039884	4	weak: a flag x condition cell has < 3 donors
+rodriguez_Exc_PreclinicalAD_vs_Control	sex	female	male	female:case:2;male:case:2;female:control:2;male:control:2	2	rodriguez2025_C06	0.427908814274315	0.825294517530656	4	weak: a flag x condition cell has < 3 donors
+rodriguez_Exc_PreclinicalAD_vs_Control	sex	female	male	female:case:2;male:case:2;female:control:2;male:control:2	2	rodriguez2025_C08	-0.172149857240128	0.861475394033456	4	weak: a flag x condition cell has < 3 donors
+rodriguez_Astro_s2_PreclinicalAD_vs_Control	sex	female	male	female:case:2;male:case:2;female:control:2;male:control:2	2	rodriguez2025_C09	0.355183664866631	0.436082021881245	4	weak: a flag x condition cell has < 3 donors
+rodriguez_Inh_s0_PreclinicalAD_vs_Control	sex	female	male	female:case:2;male:case:2;female:control:2;male:control:2	2	rodriguez2025_C10	-0.997406768154851	0.0720650470557014	4	weak: a flag x condition cell has < 3 donors
+rodriguez_Inh_s1_PreclinicalAD_vs_Control	sex	female	male	female:case:2;male:case:2;female:control:2;male:control:2	2	rodriguez2025_C11	-0.405057806569521	0.593083676260964	4	weak: a flag x condition cell has < 3 donors

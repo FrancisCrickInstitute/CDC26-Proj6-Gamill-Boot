@@ -1,0 +1,48 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn085
+2026-11-13T13:16:04Z
+threads=16 job=none
+edgeR 4.10.7 cores 16 n_random 200 min_cells 10 mapping inputs/claim_mapping.tsv 
+
+######## unit estrella_CapEC_AD_vs_Control ( 14 claims )
+eligible donors: 23 case 16 control 7 
+           claim_id     logFC      PValue        FDR     p_used        verdict
+1  estrella2026_C01 2.5311831 0.007265681 0.09972253 0.09972253 direction_only
+2  estrella2026_C02 2.3508938 0.013296986 0.12527977 0.12527977 direction_only
+3  estrella2026_C03 2.2757261 0.002860736 0.07608099 0.07608099 direction_only
+4  estrella2026_C04 1.9138058 0.001905228 0.06457142 0.06457142 direction_only
+5  estrella2026_C05 0.7375418 0.003385728 0.08001448 0.08001448 direction_only
+6  estrella2026_C06 0.7488166 0.019995497 0.14788546 0.14788546 direction_only
+7  estrella2026_C07 1.0743207 0.004472105 0.08517701 0.08517701 direction_only
+8  estrella2026_C08 0.7101981 0.030395687 0.17924291 0.17924291 direction_only
+9  estrella2026_C09 0.3976333 0.193680357 0.43457725 0.43457725 direction_only
+10 estrella2026_C10 0.8590085 0.006943206 0.09906204 0.09906204 direction_only
+11 estrella2026_C11 0.8296923 0.010036856 0.11158117 0.11158117 direction_only
+12 estrella2026_C12 0.8364190 0.051785447 0.22434784 0.22434784 direction_only
+13 estrella2026_C13 0.5575535 0.083852679 0.27855943 0.27855943 direction_only
+14 estrella2026_C14 0.5272317 0.027040228 0.17025732 0.17025732 direction_only
+   n_case n_control reason n_genes_tested
+1      16         7                  9388
+2      16         7                  9388
+3      16         7                  9388
+4      16         7                  9388
+5      16         7                  9388
+6      16         7                  9388
+7      16         7                  9388
+8      16         7                  9388
+9      16         7                  9388
+10     16         7                  9388
+11     16         7                  9388
+12     16         7                  9388
+13     16         7                  9388
+14     16         7                  9388
+  sex=female: case 10 control 4, 200 random sets (sampled)
+  sex=male: case 6 control 3, 200 random sets (sampled)
+  apoe4=no_e4: case 9 control 7, 200 random sets (sampled)
+  age=ge_median: case 14 control 6, 200 random sets (sampled)
+DONE
+2026-11-13T13:16:48Z
+STEP_DONE

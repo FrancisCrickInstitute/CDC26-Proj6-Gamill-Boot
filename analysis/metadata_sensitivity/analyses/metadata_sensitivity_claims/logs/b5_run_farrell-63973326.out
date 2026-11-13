@@ -1,0 +1,38 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn088
+2026-11-13T13:16:04Z
+threads=8 job=none
+edgeR 4.10.7 cores 8 n_random 200 min_cells 10 mapping inputs/claim_mapping.tsv 
+
+######## unit farrell_Ast_DSAD_vs_EOAD ( 1 claims )
+eligible donors: 12 case 8 control 4 
+         claim_id     logFC    PValue       FDR    p_used        verdict n_case
+1 farrell2025_C03 0.2296599 0.5486359 0.8558833 0.8558833 direction_only      8
+  n_control reason n_genes_tested
+1         4                 12021
+  sex=female: case 4 control 3, 200 random sets (sampled)
+  pmi=ge_median: case 4 control 3, 200 random sets (sampled)
+
+######## unit farrell_Mic_DSAD_vs_EOAD ( 1 claims )
+eligible donors: 12 case 8 control 4 
+         claim_id      logFC    PValue       FDR    p_used        verdict
+1 farrell2025_C04 -0.2160384 0.4742595 0.7461261 0.7461261 direction_only
+  n_case n_control reason n_genes_tested
+1      8         4                  7659
+  sex=female: case 4 control 3, 200 random sets (sampled)
+  pmi=ge_median: case 4 control 3, 200 random sets (sampled)
+
+######## unit farrell_Ast_DSAD_vs_Control ( 1 claims )
+eligible donors: 12 case 8 control 4 
+         claim_id      logFC    PValue       FDR    p_used        verdict
+1 farrell2025_C05 0.02453209 0.9506677 0.9909027 0.9909027 direction_only
+  n_case n_control reason n_genes_tested
+1      8         4                 11914
+  sex=male: case 4 control 3, 200 random sets (sampled)
+  pmi=lt_median: case 4 control 3, 200 random sets (sampled)
+DONE
+2026-11-13T13:17:34Z
+STEP_DONE

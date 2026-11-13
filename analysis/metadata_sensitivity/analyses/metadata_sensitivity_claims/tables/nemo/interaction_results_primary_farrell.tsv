@@ -1,0 +1,7 @@
+unit	flag	level_ref	level_other	cell_counts	min_cell	claim_id	interaction_log2FC	interaction_PValue	residual_df	note
+farrell_Ast_DSAD_vs_EOAD	sex	female	male	female:case:4;male:case:4;female:control:3;male:control:1	1	farrell2025_C03	0.190227554801636	0.821107190064125	8	weak: a flag x condition cell has < 3 donors
+farrell_Ast_DSAD_vs_EOAD	pmi	ge_median	lt_median	ge_median:case:4;lt_median:case:4;ge_median:control:3;lt_median:control:1	1	farrell2025_C03	1.63541011653687	0.100784007140452	8	weak: a flag x condition cell has < 3 donors
+farrell_Mic_DSAD_vs_EOAD	sex	female	male	female:case:4;male:case:4;female:control:3;male:control:1	1	farrell2025_C04	0.213981532395286	0.776828468781389	8	weak: a flag x condition cell has < 3 donors
+farrell_Mic_DSAD_vs_EOAD	pmi	ge_median	lt_median	ge_median:case:4;lt_median:case:4;ge_median:control:3;lt_median:control:1	1	farrell2025_C04	0.394808578275683	0.547827915081324	8	weak: a flag x condition cell has < 3 donors
+farrell_Ast_DSAD_vs_Control	sex	female	male	female:case:4;male:case:4;female:control:1;male:control:3	1	farrell2025_C05	1.70166071507151	0.0322035415097217	8	weak: a flag x condition cell has < 3 donors
+farrell_Ast_DSAD_vs_Control	pmi	ge_median	lt_median	ge_median:case:4;lt_median:case:4;ge_median:control:1;lt_median:control:3	1	farrell2025_C05	-0.551968517160663	0.454463697235631	8	weak: a flag x condition cell has < 3 donors

@@ -1,0 +1,61 @@
+pool	flag	half	AD	Control	Intermediate	Non-AD dementia	testable
+ALL	sex	female	33	18	7	27	yes
+ALL	sex	male	28	29	9	33	yes
+ALL	chemistry	10x_v3	40	33	5	60	yes
+ALL	chemistry	other	26	17	15	0	yes
+ALL	region	frontal	39	26	16	12	yes
+ALL	region	other	33	27	7	48	yes
+ALL	sort	sorted	34	24	11	48	yes
+ALL	sort	unsorted	44	36	16	12	yes
+ALL	apoe4	e4_carrier	24	3	11	0	yes
+ALL	apoe4	no_e4	18	22	5	0	yes
+ALL	apoe4	(not recorded)	19	22	0	60	
+ALL	age	ge_median	29	11	8	21	yes
+ALL	age	lt_median	17	17	3	27	yes
+ALL	age	(not recorded)	15	19	5	12	
+ALL	pmi	ge_median	15	12	4	0	yes
+ALL	pmi	lt_median	15	9	6	0	yes
+ALL	pmi	(not recorded)	31	26	6	60	
+ALL	study	without GSE138852	58	44	16	60	yes
+ALL	study	GSE138852 alone	3	3	0	0	yes
+ALL	study	without GSE243292	53	45	11	60	yes
+ALL	study	GSE243292 alone	8	2	5	0	not assessable
+ALL	study	without GSE263468	43	30	5	60	yes
+ALL	study	GSE263468 alone	18	17	11	0	yes
+ALL	study	without GSE284141	49	43	16	60	yes
+ALL	study	GSE284141 alone	12	4	0	0	yes
+ALL	study	without GSE287652	61	37	16	60	yes
+ALL	study	GSE287652 alone	0	10	0	0	not assessable
+ALL	study	without GSE303823	57	43	16	48	yes
+ALL	study	GSE303823 alone	4	4	0	12	yes
+ALL	study	without GSE327289	45	40	16	12	yes
+ALL	study	GSE327289 alone	16	7	0	48	yes
+excGSE263468	sex	female	21	12	0	27	yes
+excGSE263468	sex	male	22	18	5	33	yes
+excGSE263468	chemistry	10x_v3	32	25	0	60	yes
+excGSE263468	chemistry	other	11	5	5	0	yes
+excGSE263468	region	frontal	24	10	5	12	yes
+excGSE263468	region	other	19	20	0	48	yes
+excGSE263468	sort	sorted	16	7	0	48	yes
+excGSE263468	sort	unsorted	27	23	5	12	yes
+excGSE263468	apoe4	e4_carrier	13	0	4	0	not assessable
+excGSE263468	apoe4	no_e4	11	9	1	0	yes
+excGSE263468	apoe4	(not recorded)	19	21	0	60	
+excGSE263468	age	ge_median	14	6	0	24	yes
+excGSE263468	age	lt_median	14	5	0	24	yes
+excGSE263468	age	(not recorded)	15	19	5	12	
+excGSE263468	pmi	ge_median	7	1	0	0	not assessable
+excGSE263468	pmi	lt_median	5	3	0	0	yes
+excGSE263468	pmi	(not recorded)	31	26	5	60	
+excGSE263468	study	without GSE138852	40	27	5	60	yes
+excGSE263468	study	GSE138852 alone	3	3	0	0	yes
+excGSE263468	study	without GSE243292	35	28	0	60	yes
+excGSE263468	study	GSE243292 alone	8	2	5	0	not assessable
+excGSE263468	study	without GSE284141	31	26	5	60	yes
+excGSE263468	study	GSE284141 alone	12	4	0	0	yes
+excGSE263468	study	without GSE287652	43	20	5	60	yes
+excGSE263468	study	GSE287652 alone	0	10	0	0	not assessable
+excGSE263468	study	without GSE303823	39	26	5	48	yes
+excGSE263468	study	GSE303823 alone	4	4	0	12	yes
+excGSE263468	study	without GSE327289	27	23	5	12	yes
+excGSE263468	study	GSE327289 alone	16	7	0	48	yes

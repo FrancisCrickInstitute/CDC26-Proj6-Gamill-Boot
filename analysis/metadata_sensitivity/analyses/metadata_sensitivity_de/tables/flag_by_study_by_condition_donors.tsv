@@ -1,0 +1,116 @@
+pool	flag	study	level	AD	Control	unit
+exc	sex	GSE138852	not recorded	3	3	donor
+exc	sex	GSE243292	male	8	2	donor
+exc	sex	GSE284141	female	7	1	donor
+exc	sex	GSE284141	male	5	3	donor
+exc	sex	GSE287652	female	0	4	donor
+exc	sex	GSE287652	male	0	6	donor
+exc	sex	GSE303823	female	3	2	donor
+exc	sex	GSE303823	male	1	2	donor
+exc	sex	GSE327289	female	10	4	donor
+exc	sex	GSE327289	male	6	3	donor
+exc	apoe4	GSE138852	not recorded	3	3	donor
+exc	apoe4	GSE243292	e4_carrier	6	0	donor
+exc	apoe4	GSE243292	no_e4	2	2	donor
+exc	apoe4	GSE284141	not recorded	12	4	donor
+exc	apoe4	GSE287652	not recorded	0	10	donor
+exc	apoe4	GSE303823	not recorded	4	4	donor
+exc	apoe4	GSE327289	e4_carrier	7	0	donor
+exc	apoe4	GSE327289	no_e4	9	7	donor
+exc	age	GSE138852	not recorded	3	3	donor
+exc	age	GSE243292	not recorded	8	2	donor
+exc	age	GSE284141	lt_median	12	4	donor
+exc	age	GSE287652	not recorded	0	10	donor
+exc	age	GSE303823	not recorded	4	4	donor
+exc	age	GSE327289	ge_median	14	6	donor
+exc	age	GSE327289	lt_median	2	1	donor
+exc	pmi	GSE138852	not recorded	3	3	donor
+exc	pmi	GSE243292	not recorded	8	2	donor
+exc	pmi	GSE284141	ge_median	7	1	donor
+exc	pmi	GSE284141	lt_median	5	3	donor
+exc	pmi	GSE287652	not recorded	0	10	donor
+exc	pmi	GSE303823	not recorded	4	4	donor
+exc	pmi	GSE327289	not recorded	16	7	donor
+exc	chemistry	GSE138852	other	3	3	donor with a sample at this level
+exc	chemistry	GSE243292	other	8	2	donor with a sample at this level
+exc	chemistry	GSE284141	10x_v3	12	4	donor with a sample at this level
+exc	chemistry	GSE287652	10x_v3	0	10	donor with a sample at this level
+exc	chemistry	GSE303823	10x_v3	4	4	donor with a sample at this level
+exc	chemistry	GSE327289	10x_v3	16	7	donor with a sample at this level
+exc	region	GSE138852	other	3	3	donor with a sample at this level
+exc	region	GSE243292	frontal	8	2	donor with a sample at this level
+exc	region	GSE284141	frontal	12	4	donor with a sample at this level
+exc	region	GSE287652	other	0	10	donor with a sample at this level
+exc	region	GSE303823	frontal	4	4	donor with a sample at this level
+exc	region	GSE327289	other	16	7	donor with a sample at this level
+exc	sort	GSE138852	unsorted	3	3	donor with a sample at this level
+exc	sort	GSE243292	unsorted	8	2	donor with a sample at this level
+exc	sort	GSE284141	unsorted	12	4	donor with a sample at this level
+exc	sort	GSE287652	unsorted	0	10	donor with a sample at this level
+exc	sort	GSE303823	unsorted	4	4	donor with a sample at this level
+exc	sort	GSE327289	sorted	16	7	donor with a sample at this level
+all	sex	GSE138852	not recorded	3	3	donor
+all	sex	GSE243292	male	8	2	donor
+all	sex	GSE263468	female	12	6	donor
+all	sex	GSE263468	male	6	11	donor
+all	sex	GSE284141	female	7	1	donor
+all	sex	GSE284141	male	5	3	donor
+all	sex	GSE287652	female	0	4	donor
+all	sex	GSE287652	male	0	6	donor
+all	sex	GSE303823	female	3	2	donor
+all	sex	GSE303823	male	1	2	donor
+all	sex	GSE327289	female	10	4	donor
+all	sex	GSE327289	male	6	3	donor
+all	apoe4	GSE138852	not recorded	3	3	donor
+all	apoe4	GSE243292	e4_carrier	6	0	donor
+all	apoe4	GSE243292	no_e4	2	2	donor
+all	apoe4	GSE263468	e4_carrier	11	3	donor
+all	apoe4	GSE263468	no_e4	7	13	donor
+all	apoe4	GSE263468	not recorded	0	1	donor
+all	apoe4	GSE284141	not recorded	12	4	donor
+all	apoe4	GSE287652	not recorded	0	10	donor
+all	apoe4	GSE303823	not recorded	4	4	donor
+all	apoe4	GSE327289	e4_carrier	7	0	donor
+all	apoe4	GSE327289	no_e4	9	7	donor
+all	age	GSE138852	not recorded	3	3	donor
+all	age	GSE243292	not recorded	8	2	donor
+all	age	GSE263468	ge_median	16	5	donor
+all	age	GSE263468	lt_median	2	12	donor
+all	age	GSE284141	lt_median	12	4	donor
+all	age	GSE287652	not recorded	0	10	donor
+all	age	GSE303823	not recorded	4	4	donor
+all	age	GSE327289	ge_median	13	6	donor
+all	age	GSE327289	lt_median	3	1	donor
+all	pmi	GSE138852	not recorded	3	3	donor
+all	pmi	GSE243292	not recorded	8	2	donor
+all	pmi	GSE263468	ge_median	7	8	donor
+all	pmi	GSE263468	lt_median	11	9	donor
+all	pmi	GSE284141	ge_median	8	4	donor
+all	pmi	GSE284141	lt_median	4	0	donor
+all	pmi	GSE287652	not recorded	0	10	donor
+all	pmi	GSE303823	not recorded	4	4	donor
+all	pmi	GSE327289	not recorded	16	7	donor
+all	chemistry	GSE138852	other	3	3	donor with a sample at this level
+all	chemistry	GSE243292	other	8	2	donor with a sample at this level
+all	chemistry	GSE263468	10x_v3	8	8	donor with a sample at this level
+all	chemistry	GSE263468	other	15	12	donor with a sample at this level
+all	chemistry	GSE284141	10x_v3	12	4	donor with a sample at this level
+all	chemistry	GSE287652	10x_v3	0	10	donor with a sample at this level
+all	chemistry	GSE303823	10x_v3	4	4	donor with a sample at this level
+all	chemistry	GSE327289	10x_v3	16	7	donor with a sample at this level
+all	region	GSE138852	other	3	3	donor with a sample at this level
+all	region	GSE243292	frontal	8	2	donor with a sample at this level
+all	region	GSE263468	frontal	15	16	donor with a sample at this level
+all	region	GSE263468	other	14	7	donor with a sample at this level
+all	region	GSE284141	frontal	12	4	donor with a sample at this level
+all	region	GSE287652	other	0	10	donor with a sample at this level
+all	region	GSE303823	frontal	4	4	donor with a sample at this level
+all	region	GSE327289	other	16	7	donor with a sample at this level
+all	sort	GSE138852	unsorted	3	3	donor with a sample at this level
+all	sort	GSE243292	unsorted	8	2	donor with a sample at this level
+all	sort	GSE263468	sorted	18	17	donor with a sample at this level
+all	sort	GSE263468	unsorted	17	13	donor with a sample at this level
+all	sort	GSE284141	unsorted	12	4	donor with a sample at this level
+all	sort	GSE287652	unsorted	0	10	donor with a sample at this level
+all	sort	GSE303823	unsorted	4	4	donor with a sample at this level
+all	sort	GSE327289	sorted	16	7	donor with a sample at this level

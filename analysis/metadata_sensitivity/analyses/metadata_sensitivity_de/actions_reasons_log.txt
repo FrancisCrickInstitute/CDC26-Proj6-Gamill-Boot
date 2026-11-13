@@ -78,3 +78,11 @@ All times UTC, 2026-11-13. Jobs are named b2_* (the Slurm user ext-joshim is sha
   bash scripts/submit.sh de_allA 16 96G 04:00:00 -- ... --pool all --out results/all_A --classes <6 neural/glial>   job 63973303
   bash scripts/submit.sh de_allB 16 96G 04:00:00 -- ... --pool all --out results/all_B --classes <6 other>          job 63973304
   Free space before: 3.5T.
+13:20  FAILED: de_exc (63973302) and de_allB (63973304) stopped in design_int when a flag's known values come from a
+  single study (pmi in exc: only GSE284141): model.matrix(~ 0 + study) needs two levels. Fixed (one-study intercept;
+  study-against-rest test skipped when one study). de_allA (63973303) cancelled by me (my job) so all three run the same
+  code. Partial outputs kept, copied to results/failed_1314/ (no deletion).
+  Seen in the partial log, not yet interpreted: the permutation null of the interaction can be wide (ALL astrocytes,
+  age: 95th percentile 44 genes at FDR<0.05 under relabelling within study x condition), i.e. limma's nominal FDR for
+  flag:AD is not reliable here on its own; this is why the verdict uses permutation P values.
+13:21  Resubmitted: de_exc 63973354 (results/exc2), de_allA 63973355 (results/all2_A), de_allB 63973356 (results/all2_B).

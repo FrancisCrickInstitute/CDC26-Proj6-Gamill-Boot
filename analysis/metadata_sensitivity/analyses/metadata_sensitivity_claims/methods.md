@@ -145,6 +145,13 @@ Recorded here as they happen; none changes a verdict rule.
   (the Homeostatic state has 229 nuclei, 173 of them in one donor), so all 11 Nguyen claims are untestable under the
   fixed rule. A **post hoc, exploratory** run of the same paired test with a 3-nucleus floor is reported separately
   (`*_explore_min3` tables) and is not counted in any verdict total.
+- After the run (reporting only, no verdict or category affected): `random_p_upper`, the share of matched random
+  subsets whose evidence is as strong as the half's or stronger, was added from the stored draws as a descriptive
+  twin of `random_p_lower`; the BH adjustment of interactions is over the 51 claim-by-flag interaction tests that were
+  estimable in the primary run (the exploratory Nguyen interactions are not included).
+- Because none of the 9 claims reproduced in the full data has an assessable half, the section-6 categories are all
+  empty. The report therefore also describes, as stated there, the half verdicts and direction of the 32 claims that
+  are direction-only in the full data; that description is not a pre-registered category.
 
 ## References (read for this work)
 
