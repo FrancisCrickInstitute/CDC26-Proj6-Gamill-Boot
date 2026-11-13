@@ -297,6 +297,22 @@ for d, r in don.iterrows():
 don["sex_flag"] = sex_flag
 don["sex_source"] = sex_src
 don["sex_inferred_check"] = sex_agree
+# step 07 (XIST / chrY detection per library in the raw deposits), where it has run
+sg_p = os.path.join(OUTD, "sex_gene_detection_by_library.tsv")
+don["sex_gene_detection"] = ""
+if os.path.exists(sg_p):
+    sg = pd.read_csv(sg_p, sep="\t")
+    sg["donor_id"] = sg["sample_id"].map(lib2donor)
+    for d, sub in sg.groupby("donor_id"):
+        x, y = sub["frac_XIST"].mean(), sub["frac_any_chrY"].mean()
+        don.loc[d, "sex_gene_detection"] = f"XIST in {x:.1%} of nuclei, chrY (5 genes) in {y:.1%}"
+        call = "female" if (x > 0.2 and y < 0.02) else ("male" if (x < 0.02 and y > 0.1) else "")
+        if don.loc[d, "donor_pooled"] == "True" and call:
+            # both donors of the library are of one sex (no nucleus expresses the other sex's genes at scale)
+            don.loc[d, "sex_flag"] = call
+            don.loc[d, "sex_source"] = "pooled library, single-sex by XIST/chrY detection (B1 step 07)"
+        elif don.loc[d, "sex_flag"] and call and call != don.loc[d, "sex_flag"]:
+            don.loc[d, "sex_inferred_check"] = f"DISAGREES with XIST/chrY detection ({call})"
 
 
 def apoe4(a):
@@ -323,6 +339,7 @@ for tag in OBJECTS:
 don = don.reset_index()
 cols = ["donor_id", "study", "donor_pooled", "n_libraries", "condition", "control_strict", "diagnosis", "disease_category",
         "ad_path_stage", "ad_path_stage_source", "braak_stage", "sex_flag", "sex_source", "sex_recorded", "sex_inferred_check",
+        "sex_gene_detection",
         "chemistry", "chemistry_from_barcodes", "chemistry_flag", "region", "region_flag", "sort_flag", "apoe", "apoe4_flag", "age",
         "age_flag_ALL", "age_flag_excGSE263468", "pmi_h", "pmi_flag_ALL", "pmi_flag_excGSE263468", "in_ALL", "in_excGSE263468"] + \
        [c for c in don.columns if c.startswith("cells_")]

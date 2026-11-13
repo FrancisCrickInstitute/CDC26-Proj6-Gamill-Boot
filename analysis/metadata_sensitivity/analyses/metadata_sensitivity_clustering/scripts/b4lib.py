@@ -16,6 +16,12 @@ import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 
+# scanpy 1.11.5 calls getnnz() on sparse *arrays*, which recent scipy no longer provides. Restore it with its original
+# meaning (stored entries, overall or per axis), as the custom team's compat_run.py did.
+for _cls in (sp.csr_array, sp.csc_array, sp.coo_array):
+    if not hasattr(_cls, "getnnz"):
+        _cls.getnnz = lambda self, axis=None: self._getnnz(axis=axis)
+
 PROJ = "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot"
 RES = f"{PROJ}/results"
 OUT = f"{RES}/sort_audit/analyses/metadata_sensitivity_clustering"
@@ -149,14 +155,19 @@ def run_protocol(counts: sp.csr_matrix, obs: pd.DataFrame, genes: pd.DataFrame, 
     info["hvg_genes"] = list(genes.index[hv_idx].astype(str))
     del tmp, sub
     target = P["target_sum"] if P["target_sum"] else float(np.median(total[total > 0]))
-    Xh = counts[:, hv_idx].toarray().astype(np.float64)
-    Xh *= (target / np.maximum(total, 1.0))[:, None]
+    Xh = counts[:, hv_idx].toarray().astype(np.float32)
+    Xh *= (target / np.maximum(total, 1.0)).astype(np.float32)[:, None]
     np.log1p(Xh, out=Xh)
     if P["regress"]:
+        # ordinary least squares with an intercept, gene by gene (as scanpy regress_out), via the normal equations
         R = np.column_stack([np.ones(len(obs))] + [obs[c].astype(float).to_numpy() for c in P["regress"]])
-        beta, *_ = np.linalg.lstsq(R, Xh, rcond=None)
-        Xh -= R @ beta
-    hvad = ad.AnnData(X=Xh.astype(np.float32))
+        RtX = np.zeros((R.shape[1], Xh.shape[1]))
+        for s in range(0, Xh.shape[0], 100000):
+            RtX += R[s:s + 100000].T @ Xh[s:s + 100000].astype(np.float64)
+        beta = np.linalg.solve(R.T @ R, RtX)
+        for s in range(0, Xh.shape[0], 100000):
+            Xh[s:s + 100000] -= (R[s:s + 100000] @ beta).astype(np.float32)
+    hvad = ad.AnnData(X=Xh)
     del Xh
     sc.pp.scale(hvad, max_value=P["scale_max"])
     sc.pp.pca(hvad, n_comps=P["n_pcs"], svd_solver="arpack", random_state=seed)

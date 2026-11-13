@@ -24,3 +24,42 @@ Not blind: the authors' own labels and the authors' published claims are used th
 12:05-13:00  session stalled (model connection hung, all Track B agents). No job had been submitted. Files written before the stall
   checked complete on resume (13:01): only downloads under ref/ and inputs_local/, and scripts/nemo.sh. squeue: no b5_* job.
   B2's PSEUDOBULK_README.md not present at 13:01 -> building my own pseudobulk from the per-study objects, as the brief allows.
+
+13:05  STEP 1 R library + inspection + the authors' GSE287652 labels
+  cmd: bash scripts/submit.sh rinstall 4 16G 01:00:00 -- scripts/00_install_r.R                     job 63973198  COMPLETED
+       -> env/Rlib: limma 3.68.5, edgeR 4.10.7, statmod 1.5.2, SeuratObject 5.4.0 (container lacks them; B2's library not used, to stay independent)
+       bash scripts/submit.sh inspect 2 32G 00:30:00 -- scripts/01_inspect.py                       job 63973199  COMPLETED
+       -> logs/b5_inspect-63973199.out: per-study objects hold raw integer counts in X (CSR), obs donor_id/sample_id/orig_barcode,
+          var.symbol. Deposited GSE243292 microglia object decompressed to work/ (legacy anndata categoricals; read with anndata).
+       bash scripts/submit.sh labels_rod 2 64G 01:00:00 --dependency=afterok:63973198 -- scripts/02_labels_rodriguez.R   job 63973200  COMPLETED
+       -> work/labels/GSE287652_author_subsets.csv.gz: 23,546 this-study nuclei (Leng cells dropped by `set`) with major class
+          (subset object) and subcluster <Type>_s<seurat_clusters>. No nucleus in two subsets.
+  WHY: the GSE287652 sidecar has only the general clusters; the authors' classes and subclusters exist only as their deposited
+       subset objects. GSE243292's microglial states exist only in the deposited microglia object.
+
+13:08  STEP 2 pseudobulk (sample x author cell group, raw counts)
+  cmd: bash scripts/submit.sh pb5 2 48G 01:00:00 -- scripts/03_pseudobulk.py GSE243292 GSE303823 GSE327289 GSE138852 GSE284141   job 63973225  COMPLETED
+       bash scripts/submit.sh pb_rod 2 16G 00:30:00 -- scripts/03_pseudobulk.py GSE287652                                         job 63973227  COMPLETED
+  OUT: work/pb/<GSE>_{counts.tsv.gz,coldata.tsv,record.json}; copies of coldata/record in work_local/pb/.
+  FOUND:
+   - GSE243292: all 3,982 deposited microglia join the prepared object; sampleID <-> donor one-to-one. Homeostatic microglia: 229
+     nuclei, 173 in donor D1; only D1, D6, D8 have >= 10. -> the Nguyen paired claims cannot reach 3 donors at a 10-nucleus floor.
+   - GSE284141: author clusters named by Azimuth majority (70% floor fixed in the script before running): astrocyte 4, 11, 22, 28;
+     microglia 10; endothelial (cluster 7, 61%) and pericyte (cluster 24, 62%) below the floor -> Farrell C01, C02 untestable.
+   - GSE327289: the 5 controls with two libraries share 0 barcodes between them -> two real libraries, not duplicate uploads;
+     summed per donor (no sample excluded).
+   - GSE138852: a2 is 213 nuclei from AD3_AD4 + 3 from AD5_AD6 + 3 from controls -> AD vs control within a2 impossible.
+     Endothelial nuclei per library 2-32 -> only one AD library reaches 10.
+   - Claim genes all present in their studies (SPRY4-AS1 present as such in GSE287652; alias LOC101926941 not needed).
+  B2's PSEUDOBULK_README.md still absent; its broad-class matrices would not carry the authors' subtypes anyway.
+
+13:15  STEP 3 claim-to-data mapping and pre-registration (local)
+  cmd: .venv/bin/python scripts/00_map_claims.py -> tables/claim_mapping.tsv, claim_mapping_exploratory.tsv, donors.tsv, sample_exclusions.tsv
+  methods.md sections 1-6 written BEFORE any half or random subset was run (fixed method, thresholds, categories).
+  Status after mapping: 52 testable on the authors' labels, 3 adapted (Farrell, non-author labels), 4 untestable
+  (Grubman C11, C12; Farrell C01, C02). The 10-nucleus / 3-donor floors then decide testability in the run itself.
+  Searched and read (abstracts / full text) for the methods: Gelman & Stern 2006; Wang et al. 2007 NEJM; Garcia-Sifuentes &
+  Maney 2021 eLife; Squair et al. 2021; Murphy, Fancy & Skene 2023 eLife; Schurch et al. 2016 RNA.
+
+13:17  STEP 4 smoke test of 04_test_claims.R (3 random subsets, three units)
+  cmd: bash scripts/submit.sh test04 4 16G 00:20:00 -- scripts/04_test_claims.R inputs/claim_mapping.tsv test 3 10 "^(farrell_Ast_DSAD_vs_EOAD|chia_Mic_DLB|nguyen_ARM)"   job 63973305

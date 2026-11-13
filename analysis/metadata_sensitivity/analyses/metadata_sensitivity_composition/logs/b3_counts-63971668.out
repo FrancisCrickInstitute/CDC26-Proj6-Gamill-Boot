@@ -1,0 +1,25 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn083
+2026-11-13T12:00:28Z
+threads=4 job=none
+prep GSE263468: 424528 cells; index barcode != orig_barcode for 0
+prep GSE243292: 122606 cells; index barcode != orig_barcode for 0
+prep GSE303823: 87470 cells; index barcode != orig_barcode for 0
+prep GSE284141: 178406 cells; index barcode != orig_barcode for 0
+prep GSE327289: 37265 cells; index barcode != orig_barcode for 0
+prep GSE138852: 13214 cells; index barcode != orig_barcode for 0
+prep GSE287652: 27706 cells; index barcode != orig_barcode for 0
+sample-level columns with more than one value inside a sample: []
+cus_exc: 401767 cells, matched 401767
+fab_exc: 396375 cells, matched 396375
+cla_exc: 355586 cells, matched 355586
+cus_all: 831505 cells, matched 831505
+fab_all: 795981 cells, matched 795981
+cla_all: keep_final False for 23727 cells (dropped; labels: {'Doublet': 11883, 'LowQuality': 11844})
+cla_all: 747746 cells, matched 747746
+DONE
+2026-11-13T12:01:23Z
+STEP_DONE

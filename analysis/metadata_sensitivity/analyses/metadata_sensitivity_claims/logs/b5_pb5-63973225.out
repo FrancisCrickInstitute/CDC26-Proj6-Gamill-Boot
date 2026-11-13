@@ -1,0 +1,170 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn086
+2026-11-13T13:08:47Z
+threads=2 job=none
+== GSE243292: 122606 cells, 26423 genes
+col_0  GSE243292_D1  GSE243292_D10  GSE243292_D11  GSE243292_D12  GSE243292_D13  GSE243292_D14  GSE243292_D15  GSE243292_D2  GSE243292_D3  GSE243292_D4  GSE243292_D5  GSE243292_D6  GSE243292_D7  GSE243292_D8  GSE243292_D9
+row_0                                                                                                                                                                                                                        
+1               289              0              0              0              0              0              0             0             0             0             0             0             0             0             0
+10                0            688              0              0              0              0              0             0             0             0             0             0             0             0             0
+11                0              0            110              0              0              0              0             0             0             0             0             0             0             0             0
+12                0              0              0            183              0              0              0             0             0             0             0             0             0             0             0
+13                0              0              0              0            263              0              0             0             0             0             0             0             0             0             0
+14                0              0              0              0              0             64              0             0             0             0             0             0             0             0             0
+15                0              0              0              0              0              0            335             0             0             0             0             0             0             0             0
+2                 0              0              0              0              0              0              0            26             0             0             0             0             0             0             0
+3                 0              0              0              0              0              0              0             0           552             0             0             0             0             0             0
+4                 0              0              0              0              0              0              0             0             0            71             0             0             0             0             0
+5                 0              0              0              0              0              0              0             0             0             0           336             0             0             0             0
+6                 0              0              0              0              0              0              0             0             0             0             0           260             0             0             0
+7                 0              0              0              0              0              0              0             0             0             0             0             0           222             0             0
+8                 0              0              0              0              0              0              0             0             0             0             0             0             0           357             0
+9                 0              0              0              0              0              0              0             0             0             0             0             0             0             0           226
+                     count       mean         std  min    25%   50%    75%    max
+group                                                                            
+state:ARM             15.0  74.600000  104.611390  1.0   8.50  30.0   97.0  362.0
+state:Ast_microglia   15.0   8.466667    6.300416  1.0   3.50   7.0   12.5   21.0
+state:Dystrophic      11.0  25.272727   31.950245  4.0   7.50  13.0   24.5  112.0
+state:Ex_microglia    13.0  30.153846   22.839462  6.0  13.00  20.0   47.0   78.0
+state:Homeostatic      9.0  25.444444   55.962289  1.0   3.00   3.0   10.0  173.0
+state:Motile          14.0  81.928571   92.132400  2.0   8.75  46.0  117.0  320.0
+state:Oli_microglia   15.0  46.000000   44.636628  8.0  10.50  24.0   81.5  134.0
+claim genes missing: ['LOC101926941']
+== GSE303823: 87470 cells, 33492 genes
+                 count     mean          std   min     25%     50%      75%     max
+group                                                                              
+Microglia         20.0   181.00   158.704625  12.0   39.75   167.5   248.75   585.0
+Oligodendrocyte   20.0  1601.05  1768.769226  94.0  395.25  1034.0  2055.75  6335.0
+claim genes missing: ['LOC101926941']
+== GSE327289: 37265 cells, 17176 genes
+{
+ "GSE327289_D1669": {
+  "samples": [
+   "GSE327289_H85",
+   "GSE327289_15MG"
+  ],
+  "n": [
+   750,
+   893
+  ],
+  "shared_barcodes": 1,
+  "share_of_smaller": 0.0013333333333333333
+ },
+ "GSE327289_D1703": {
+  "samples": [
+   "GSE327289_H117",
+   "GSE327289_107MG"
+  ],
+  "n": [
+   520,
+   661
+  ],
+  "shared_barcodes": 0,
+  "share_of_smaller": 0.0
+ },
+ "GSE327289_D2018": {
+  "samples": [
+   "GSE327289_H257",
+   "GSE327289_59MG"
+  ],
+  "n": [
+   1017,
+   290
+  ],
+  "shared_barcodes": 0,
+  "share_of_smaller": 0.0
+ },
+ "GSE327289_D2068": {
+  "samples": [
+   "GSE327289_H77",
+   "GSE327289_7MG"
+  ],
+  "n": [
+   799,
+   466
+  ],
+  "shared_barcodes": 0,
+  "share_of_smaller": 0.0
+ },
+ "GSE327289_D2097": {
+  "samples": [
+   "GSE327289_H299",
+   "GSE327289_33MG"
+  ],
+  "n": [
+   855,
+   132
+  ],
+  "shared_barcodes": 0,
+  "share_of_smaller": 0.0
+ }
+}
+              count        mean         std  min   25%   50%     75%    max
+group                                                                      
+Capillary EC   76.0  113.868421  118.285231  1.0  37.0  72.0  153.75  557.0
+claim genes missing: ['LOC101926941']
+== GSE138852: 13214 cells, 10850 genes
+            count        mean         std   min     25%    50%     75%    max
+group                                                                        
+sub:O1        6.0   28.500000   30.690389   1.0    4.25   20.0   44.75   78.0
+sub:O2        5.0   50.800000   62.579549   5.0    7.00   41.0   43.00  158.0
+sub:O3        4.0   59.500000   93.699875   3.0    6.00   18.0   71.50  199.0
+sub:O4        5.0   83.000000   97.642204   1.0    4.00   32.0  182.00  196.0
+sub:a2        4.0   54.750000  105.503160   1.0    1.75    2.5   55.50  213.0
+type:OPC      6.0  179.666667  176.760478  32.0   64.75   89.0  310.50  427.0
+type:astro    6.0  361.833333  321.355514  96.0  147.25  200.5  568.75  853.0
+type:endo     6.0   16.333333   12.628011   2.0    6.50   14.5   27.00   32.0
+type:mg       6.0   74.833333   40.365414  21.0   56.50   72.5   85.50  142.0
+claim genes missing: ['RPL9', 'SPRY4-AS1', 'LOC101926941', 'SNX31']
+== GSE284141: 178406 cells, 36601 genes
+GSE284141 author cluster -> Azimuth majority class
+                    n                        majority  share                           named
+seurat_clusters                                                                             
+28               1055                       astrocyte  0.991                       astrocyte
+11               3401                       astrocyte  0.819                       astrocyte
+22               1887                       astrocyte  1.000                       astrocyte
+4                4230                       astrocyte  0.949                       astrocyte
+10               3483                 microglial cell  0.875                 microglial cell
+9                3509                          neuron  0.980                          neuron
+3                4246                          neuron  0.999                          neuron
+33                680                          neuron  0.999                          neuron
+19               2343                          neuron  0.999                          neuron
+36                265                          neuron  1.000                          neuron
+26               1388                          neuron  0.992                          neuron
+16               2584                          neuron  1.000                          neuron
+15               2656                          neuron  0.998                          neuron
+13               3025                          neuron  0.706                          neuron
+12               3131                          neuron  0.998                          neuron
+27               1321                          neuron  0.998                          neuron
+35                343                 oligodendrocyte  0.746                 oligodendrocyte
+29                990                 oligodendrocyte  0.817                 oligodendrocyte
+6                3901                 oligodendrocyte  0.917                 oligodendrocyte
+37                244                 oligodendrocyte  1.000                 oligodendrocyte
+25               1422                 oligodendrocyte  0.798                 oligodendrocyte
+23               1781                 oligodendrocyte  0.947                 oligodendrocyte
+1                5103                 oligodendrocyte  0.776                 oligodendrocyte
+14               2706                 oligodendrocyte  0.880                 oligodendrocyte
+20               1989                 oligodendrocyte  0.755                 oligodendrocyte
+17               2439                 oligodendrocyte  0.942                 oligodendrocyte
+5                4034  oligodendrocyte precursor cell  0.731  oligodendrocyte precursor cell
+18               2364  oligodendrocyte precursor cell  0.788  oligodendrocyte precursor cell
+24               1500                        pericyte  0.623                      unassigned
+7                3831                endothelial cell  0.607                      unassigned
+2                4247                 microglial cell  0.603                      unassigned
+34                384                          T cell  0.523                      unassigned
+32                692                      fibroblast  0.377                      unassigned
+31                701                          neuron  0.381                      unassigned
+30                830              smooth muscle cell  0.377                      unassigned
+21               1893                          neuron  0.592                      unassigned
+8                3577                 oligodendrocyte  0.544                      unassigned
+0                5474                          neuron  0.640                      unassigned
+                     count      mean         std   min     25%    50%     75%     max
+group                                                                                
+cls:astrocyte         16.0  660.8125  378.169489  62.0  439.25  608.0  831.25  1525.0
+cls:microglial cell   16.0  217.6875  213.503074  21.0   79.50  190.0  270.75   877.0
+claim genes missing: ['LOC101926941']
+2026-11-13T13:09:35Z
+STEP_DONE

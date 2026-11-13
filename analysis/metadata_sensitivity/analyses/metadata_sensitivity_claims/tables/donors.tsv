@@ -1,0 +1,139 @@
+study	donor_id	diag	flag_sex	flag_apoe4	flag_age	flag_pmi	flag_chemistry	flag_region	flag_sort	sex_source	age	pmi_h	apoe
+GSE138852	GSE138852_AD1_AD2	AD					other	other	unsorted	pooled library of two donors: not assigned			
+GSE138852	GSE138852_AD3_AD4	AD					other	other	unsorted	pooled library of two donors: not assigned			
+GSE138852	GSE138852_AD5_AD6	AD					other	other	unsorted	pooled library of two donors: not assigned			
+GSE138852	GSE138852_Ct1_Ct2	Control					other	other	unsorted	pooled library of two donors: not assigned			
+GSE138852	GSE138852_Ct3_Ct4	Control					other	other	unsorted	pooled library of two donors: not assigned			
+GSE138852	GSE138852_Ct5_Ct6	Control					other	other	unsorted	pooled library of two donors: not assigned			
+GSE243292	GSE243292_D1	Control	male	no_e4			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E3/E3
+GSE243292	GSE243292_D10	AD	male	e4_carrier			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E3/E4
+GSE243292	GSE243292_D11	AD	male	e4_carrier			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E3/E4
+GSE243292	GSE243292_D12	AD	male	e4_carrier			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E3/E4
+GSE243292	GSE243292_D13	AD	male	e4_carrier			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E3/E4
+GSE243292	GSE243292_D14	AD	male	e4_carrier			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E4/E4
+GSE243292	GSE243292_D15	AD	male	e4_carrier			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E4/E4
+GSE243292	GSE243292_D2	Control	male	no_e4			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E3/E3
+GSE243292	GSE243292_D3	Pathological aging (A+T-)	male	no_e4			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E3/E3
+GSE243292	GSE243292_D4	Pathological aging (A+T-)	male	e4_carrier			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E3/E4
+GSE243292	GSE243292_D5	Pathological aging (A+T-)	male	e4_carrier			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E3/E4
+GSE243292	GSE243292_D6	Pathological aging (A+T-)	male	e4_carrier			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E3/E4
+GSE243292	GSE243292_D7	Pathological aging (A+T-)	male	e4_carrier			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E3/E4
+GSE243292	GSE243292_D8	AD	male	no_e4			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E3/E3
+GSE243292	GSE243292_D9	AD	male	no_e4			other	frontal	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			E3/E3
+GSE284141	GSE284141_D01	DSAD	male		lt_median	ge_median	10x_v3	frontal	unsorted	recorded	55.0	77.0	
+GSE284141	GSE284141_D02	EOAD	male		lt_median	ge_median	10x_v3	frontal	unsorted	recorded	59.0	44.0	
+GSE284141	GSE284141_D03	DSAD	female		lt_median	lt_median	10x_v3	frontal	unsorted	recorded	60.0	13.0	
+GSE284141	GSE284141_D04	DSAD	male		lt_median	ge_median	10x_v3	frontal	unsorted	recorded	53.0	84.0	
+GSE284141	GSE284141_D05	Control	male		lt_median	lt_median	10x_v3	frontal	unsorted	recorded	53.0	19.0	
+GSE284141	GSE284141_D06	DSAD	female		lt_median	lt_median	10x_v3	frontal	unsorted	recorded	45.0	9.0	
+GSE284141	GSE284141_D07	Control	male		lt_median	lt_median	10x_v3	frontal	unsorted	recorded	46.0	24.0	
+GSE284141	GSE284141_D08	EOAD	female		lt_median	ge_median	10x_v3	frontal	unsorted	recorded	67.0	47.0	
+GSE284141	GSE284141_D09	DSAD	male		lt_median	lt_median	10x_v3	frontal	unsorted	recorded	67.0	4.0	
+GSE284141	GSE284141_D10	EOAD	female		lt_median	ge_median	10x_v3	frontal	unsorted	recorded	58.0	70.0	
+GSE284141	GSE284141_D11	DSAD	male		lt_median	ge_median	10x_v3	frontal	unsorted	recorded	63.0	40.0	
+GSE284141	GSE284141_D12	DSAD	female		lt_median	lt_median	10x_v3	frontal	unsorted	recorded	48.0	24.0	
+GSE284141	GSE284141_D13	Control	male		lt_median	ge_median	10x_v3	frontal	unsorted	recorded	47.0	29.0	
+GSE284141	GSE284141_D14	DSAD	female		lt_median	ge_median	10x_v3	frontal	unsorted	recorded	58.0	48.0	
+GSE284141	GSE284141_D15	Control	female		lt_median	lt_median	10x_v3	frontal	unsorted	recorded	59.0	19.0	
+GSE284141	GSE284141_D16	EOAD	female		lt_median	lt_median	10x_v3	frontal	unsorted	recorded	63.0	11.0	
+GSE287652	GSE287652_AD1	excluded (Asymptomatic, tau only (CERAD 0, Braak II))	male				10x_v3	other	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			
+GSE287652	GSE287652_AD2b	Preclinical AD	female				10x_v3	other	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			
+GSE287652	GSE287652_AD3b	Preclinical AD	male				10x_v3	other	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			
+GSE287652	GSE287652_AD4	Preclinical AD	male				10x_v3	other	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			
+GSE287652	GSE287652_AD5	Preclinical AD	female				10x_v3	other	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			
+GSE287652	GSE287652_C1	Control	male				10x_v3	other	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			
+GSE287652	GSE287652_C2	Control	female				10x_v3	other	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			
+GSE287652	GSE287652_C3	Control	female				10x_v3	other	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			
+GSE287652	GSE287652_C4	Control	male				10x_v3	other	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			
+GSE287652	GSE287652_C5	excluded (Asymptomatic, amyloid only (CERAD B, Braak 0))	male				10x_v3	other	unsorted	inferred from XIST/chrY expression (custom team's sex_inferred, a donor-level call)			
+GSE303823	GSE303823_ADD_4	AD	female				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_ADD_5	AD	male				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_ADD_6	AD	female				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_ADD_7	AD	female				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_CTRL_4	Control	female				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_CTRL_5	Control	male				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_CTRL_6	Control	male				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_CTRL_7	Control	female				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_DLB_2	DLB	male				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_DLB_4	DLB	female				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_DLB_5	DLB	male				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_DLB_6	DLB	female				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_DLB_7	DLB	male				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_DLB_8	DLB	female				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_PDD_1	PDD	female				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_PDD_2	PDD	male				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_PDD_4	PDD	female				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_PDD_5	PDD	male				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_PDD_7	PDD	female				10x_v3	frontal	unsorted	recorded			
+GSE303823	GSE303823_PDD_9	PDD	male				10x_v3	frontal	unsorted	recorded			
+GSE327289	GSE327289_D1020	PSP	female		lt_median		10x_v3	other	sorted	recorded	63.0		
+GSE327289	GSE327289_D1152	CBD	male		lt_median		10x_v3	other	sorted	recorded	58.0		
+GSE327289	GSE327289_D1162	PSP	female		ge_median		10x_v3	other	sorted	recorded	72.0		
+GSE327289	GSE327289_D1289	PiD	female		lt_median		10x_v3	other	sorted	recorded	71.0		
+GSE327289	GSE327289_D1375	PSP	female		ge_median		10x_v3	other	sorted	recorded	72.0		
+GSE327289	GSE327289_D1382	PiD	female		ge_median		10x_v3	other	sorted	recorded	90.0		
+GSE327289	GSE327289_D1628	AD	female	no_e4	lt_median		10x_v3	other	sorted	recorded	60.0		E3/E3
+GSE327289	GSE327289_D1636	AD	male	no_e4	ge_median		10x_v3	other	sorted	recorded	86.0		E3/E3
+GSE327289	GSE327289_D1663	PSP	male		ge_median		10x_v3	other	sorted	recorded	78.0		
+GSE327289	GSE327289_D1668	PSP	male		lt_median		10x_v3	other	sorted	recorded	69.0		
+GSE327289	GSE327289_D1669	Control	male	no_e4	ge_median		10x_v3	other	sorted	recorded	86.0		E3/E3
+GSE327289	GSE327289_D1691	PiD	male		lt_median		10x_v3	other	sorted	recorded	33.0		
+GSE327289	GSE327289_D1703	Control	female	no_e4	ge_median		10x_v3	other	sorted	recorded	73.0		E3/E3
+GSE327289	GSE327289_D1789	PSP	female		lt_median		10x_v3	other	sorted	recorded	63.0		
+GSE327289	GSE327289_D1821	Control	male	no_e4	ge_median		10x_v3	other	sorted	recorded	92.0		E3/E3
+GSE327289	GSE327289_D1845	AD	female	e4_carrier	ge_median		10x_v3	other	sorted	recorded	93.0		E3/E4
+GSE327289	GSE327289_D1886	Control	female	no_e4	lt_median		10x_v3	other	sorted	recorded	58.0		E3/E3
+GSE327289	GSE327289_D1895	PSP	female		ge_median		10x_v3	other	sorted	recorded	81.0		
+GSE327289	GSE327289_D19	PSP	male		lt_median		10x_v3	other	sorted	recorded	64.0		
+GSE327289	GSE327289_D1926	AD	female	no_e4	ge_median		10x_v3	other	sorted	recorded	82.0		E2/E3
+GSE327289	GSE327289_D1988	PSP	female		ge_median		10x_v3	other	sorted	recorded	77.0		
+GSE327289	GSE327289_D1991	PSP	male		ge_median		10x_v3	other	sorted	recorded	78.0		
+GSE327289	GSE327289_D2013	CBD	male		lt_median		10x_v3	other	sorted	recorded	64.0		
+GSE327289	GSE327289_D2018	Control	female	no_e4	ge_median		10x_v3	other	sorted	recorded	93.0		E3/E3
+GSE327289	GSE327289_D2019	AD	female	no_e4	ge_median		10x_v3	other	sorted	recorded	84.0		E3/E3
+GSE327289	GSE327289_D2021	AD	female	e4_carrier	ge_median		10x_v3	other	sorted	recorded	85.0		E3/E4
+GSE327289	GSE327289_D2034	PSP	male		lt_median		10x_v3	other	sorted	recorded	69.0		
+GSE327289	GSE327289_D2041	PiD	female		ge_median		10x_v3	other	sorted	recorded	73.0		
+GSE327289	GSE327289_D2043	PSP	male		ge_median		10x_v3	other	sorted	recorded	73.0		
+GSE327289	GSE327289_D2045	PSP	female		lt_median		10x_v3	other	sorted	recorded	61.0		
+GSE327289	GSE327289_D2047	PSP	female		lt_median		10x_v3	other	sorted	recorded	63.0		
+GSE327289	GSE327289_D2057	AD	male	no_e4	ge_median		10x_v3	other	sorted	recorded	85.0		E3/E3
+GSE327289	GSE327289_D2068	Control	female	no_e4	ge_median		10x_v3	other	sorted	recorded	79.0		E3/E3
+GSE327289	GSE327289_D2086	PSP	male		lt_median		10x_v3	other	sorted	recorded	65.0		
+GSE327289	GSE327289_D2097	Control	male	no_e4	ge_median		10x_v3	other	sorted	recorded	93.0		E3/E3
+GSE327289	GSE327289_D2112	AD	male	no_e4	ge_median		10x_v3	other	sorted	recorded	78.0		E3/E3
+GSE327289	GSE327289_D2122	AD	male	e4_carrier	ge_median		10x_v3	other	sorted	recorded	85.0		E3/E4
+GSE327289	GSE327289_D2132	AD	female	no_e4	ge_median		10x_v3	other	sorted	recorded	93.0		E3/E3
+GSE327289	GSE327289_D2152	PSP	female		ge_median		10x_v3	other	sorted	recorded	80.0		
+GSE327289	GSE327289_D2183	PSP	male		lt_median		10x_v3	other	sorted	recorded	69.0		
+GSE327289	GSE327289_D2196	PSP	male		ge_median		10x_v3	other	sorted	recorded	90.0		
+GSE327289	GSE327289_D2203	AD	female	e4_carrier	ge_median		10x_v3	other	sorted	recorded	75.0		E3/E4
+GSE327289	GSE327289_D2219	AD	male	e4_carrier	ge_median		10x_v3	other	sorted	recorded	82.0		E4/E4
+GSE327289	GSE327289_D2223	AD	male	e4_carrier	ge_median		10x_v3	other	sorted	recorded	93.0		E3/E4
+GSE327289	GSE327289_D2225	AD	female	e4_carrier	ge_median		10x_v3	other	sorted	recorded	93.0		E3/E4
+GSE327289	GSE327289_D2232	AD	female	no_e4	lt_median		10x_v3	other	sorted	recorded	65.0		E3/E3
+GSE327289	GSE327289_D2233	AD	female	no_e4	ge_median		10x_v3	other	sorted	recorded	72.0		E3/E3
+GSE327289	GSE327289_D2296	PSP	female		ge_median		10x_v3	other	sorted	recorded	78.0		
+GSE327289	GSE327289_D2320	PSP	female		lt_median		10x_v3	other	sorted	recorded	71.0		
+GSE327289	GSE327289_D2325	PSP	female		lt_median		10x_v3	other	sorted	recorded	70.0		
+GSE327289	GSE327289_D2326	CBD	male		lt_median		10x_v3	other	sorted	recorded	61.0		
+GSE327289	GSE327289_D2346	PiD	male		lt_median		10x_v3	other	sorted	recorded	69.0		
+GSE327289	GSE327289_D2350	PiD	male		lt_median		10x_v3	other	sorted	recorded	62.0		
+GSE327289	GSE327289_D2355	PiD	male		ge_median		10x_v3	other	sorted	recorded	72.0		
+GSE327289	GSE327289_D2384	CBD	male		lt_median		10x_v3	other	sorted	recorded	64.0		
+GSE327289	GSE327289_D2396	PSP	male		ge_median		10x_v3	other	sorted	recorded	75.0		
+GSE327289	GSE327289_D2423	PSP	female		ge_median		10x_v3	other	sorted	recorded	77.0		
+GSE327289	GSE327289_D2462	CBD	female		lt_median		10x_v3	other	sorted	recorded	70.0		
+GSE327289	GSE327289_D281	CBD	female		ge_median		10x_v3	other	sorted	recorded	76.0		
+GSE327289	GSE327289_D325	PSP	male		lt_median		10x_v3	other	sorted	recorded	70.0		
+GSE327289	GSE327289_D501	PSP	male		ge_median		10x_v3	other	sorted	recorded	75.0		
+GSE327289	GSE327289_D520	PSP	male		lt_median		10x_v3	other	sorted	recorded	68.0		
+GSE327289	GSE327289_D557	PSP	female		lt_median		10x_v3	other	sorted	recorded	58.0		
+GSE327289	GSE327289_D626	PSP	female		ge_median		10x_v3	other	sorted	recorded	81.0		
+GSE327289	GSE327289_D628	PSP	female		ge_median		10x_v3	other	sorted	recorded	81.0		
+GSE327289	GSE327289_D669	PSP	male		ge_median		10x_v3	other	sorted	recorded	75.0		
+GSE327289	GSE327289_D709	CBD	male		ge_median		10x_v3	other	sorted	recorded	73.0		
+GSE327289	GSE327289_D731	PSP	male		ge_median		10x_v3	other	sorted	recorded	80.0		
+GSE327289	GSE327289_D749	PSP	male		ge_median		10x_v3	other	sorted	recorded	74.0		
+GSE327289	GSE327289_D903	PSP	male		ge_median		10x_v3	other	sorted	recorded	76.0		
+GSE327289	GSE327289_D933	PiD	male		lt_median		10x_v3	other	sorted	recorded	53.0		

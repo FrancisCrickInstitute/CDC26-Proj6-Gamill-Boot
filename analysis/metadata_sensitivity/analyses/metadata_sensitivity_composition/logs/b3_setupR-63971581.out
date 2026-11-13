@@ -1,0 +1,397 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn080
+2026-11-13T11:57:10Z
+threads=2 job=none
+R: R version 4.6.0 (2026-04-24) 
+libPaths: /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_composition/env/Rlib | /usr/local/lib/R/site-library | /usr/local/lib/R/library 
+already available: BiocManager 
+'getOption("repos")' replaces Bioconductor standard repositories, see
+'help("repositories", package = "BiocManager")' for details.
+Replacement repositories:
+    CRAN: https://cloud.r-project.org
+Bioconductor version 3.23 (BiocManager 1.30.27), R 4.6.0 (2026-04-24)
+Installing package(s) 'limma', 'speckle'
+also installing the dependencies ‘abind’, ‘XVector’, ‘dotCall64’, ‘tidyselect’, ‘plyr’, ‘BH’, ‘sitmo’, ‘MatrixGenerics’, ‘Biobase’, ‘IRanges’, ‘Seqinfo’, ‘S4Arrays’, ‘SparseArray’, ‘sp’, ‘spam’, ‘data.table’, ‘stringr’, ‘globals’, ‘listenv’, ‘farver’, ‘labeling’, ‘viridisLite’, ‘dplyr’, ‘reshape2’, ‘gridExtra’, ‘RcppArmadillo’, ‘FNN’, ‘dqrng’, ‘locfit’, ‘SummarizedExperiment’, ‘S4Vectors’, ‘BiocGenerics’, ‘GenomicRanges’, ‘DelayedArray’, ‘SeuratObject’, ‘cowplot’, ‘fastDummies’, ‘future’, ‘future.apply’, ‘generics’, ‘ggrepel’, ‘ggridges’, ‘httr’, ‘ica’, ‘igraph’, ‘irlba’, ‘matrixStats’, ‘parallelly’, ‘patchwork’, ‘pbapply’, ‘pls’, ‘png’, ‘progressr’, ‘RANN’, ‘RColorBrewer’, ‘RcppAnnoy’, ‘RcppHNSW’, ‘RSpectra’, ‘Rtsne’, ‘scales’, ‘scattermore’, ‘sctransform’, ‘uwot’, ‘RcppEigen’, ‘RcppProgress’, ‘RcppThread’, ‘gtable’, ‘isoband’, ‘S7’, ‘statmod’, ‘edgeR’, ‘SingleCellExperiment’, ‘Seurat’, ‘ggplot2’
+
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/abind_1.4-8_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/XVector_0.52.0_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/dotCall64_1.2_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/tidyselect_1.2.1_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/plyr_1.8.9_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/BH_1.90.0-1_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/sitmo_2.0.2_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/MatrixGenerics_1.24.0_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/Biobase_2.72.0_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/IRanges_2.46.0_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/Seqinfo_1.2.0_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/bioc/src/contrib/S4Arrays_1.12.1.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/bioc/src/contrib/SparseArray_1.12.3.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/sp_2.2-4.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/spam_2.11-4.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/data.table_1.18.6.1.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/stringr_1.6.0_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/globals_0.20.0.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/listenv_1.1.0.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/farver_2.1.2_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/labeling_0.4.3_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/viridisLite_0.4.3_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/dplyr_1.2.1_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/reshape2_1.4.5_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/gridExtra_2.3.1.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/RcppArmadillo_15.6.2-1.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/FNN_1.1.4.1_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/dqrng_0.4.1_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/locfit_1.5-9.12_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/SummarizedExperiment_1.42.0_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/bioc/src/contrib/S4Vectors_0.50.3.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/bioc/src/contrib/BiocGenerics_0.58.1.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/GenomicRanges_1.64.0_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/bioc/src/contrib/DelayedArray_0.38.2.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/SeuratObject_5.4.0_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/cowplot_1.2.0_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/fastDummies_1.7.6_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/future_1.82.0.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/future.apply_1.21.0.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/generics_0.1.4_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/ggrepel_0.9.8_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/ggridges_0.5.7_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/httr_1.4.9.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/ica_1.0-3_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/igraph_2.3.4.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/irlba_2.4.1.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/matrixStats_1.5.0_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/parallelly_1.50.0.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/patchwork_1.3.2_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/pbapply_1.7-5.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/pls_2.9-0_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/png_0.1-9_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/progressr_1.1.0.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/RANN_2.6.3.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/RColorBrewer_1.1-3_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/RcppAnnoy_0.0.23_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/RcppHNSW_0.7.0.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/RSpectra_0.16-2_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/Rtsne_0.17_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/scales_1.4.0_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/scattermore_1.2_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/sctransform_0.4.3_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/uwot_0.2.5.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/RcppEigen_0.3.4.0.2_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/RcppProgress_0.4.2_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/RcppThread_2.4.0.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/gtable_0.3.6_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/isoband_0.3.0_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/S7_0.2.2_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/statmod_1.5.2.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/bioc/src/contrib/edgeR_4.10.7.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/SingleCellExperiment_1.34.0_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://cloud.r-project.org/src/contrib/Seurat_6.0.0.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/container-binaries/bioconductor_docker_devel-amd64/src/contrib/ggplot2_4.0.3_R_x86_64-pc-linux-gnu.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/bioc/src/contrib/limma_3.68.5.tar.gz'
+trying URL 'https://bioconductor.org/packages/3.23/bioc/src/contrib/speckle_1.12.0.tar.gz'
+* installing *binary* package ‘abind’ ...
+* package ‘abind’ successfully unpacked and SHA256 sums checked
+* DONE (abind)
+* installing *binary* package ‘dotCall64’ ...
+* package ‘dotCall64’ successfully unpacked and SHA256 sums checked
+* DONE (dotCall64)
+* installing *binary* package ‘tidyselect’ ...
+* package ‘tidyselect’ successfully unpacked and SHA256 sums checked
+* DONE (tidyselect)
+* installing *binary* package ‘plyr’ ...
+* package ‘plyr’ successfully unpacked and SHA256 sums checked
+* DONE (plyr)
+* installing *binary* package ‘BH’ ...
+* package ‘BH’ successfully unpacked and SHA256 sums checked
+* DONE (BH)
+* installing *binary* package ‘sitmo’ ...
+* package ‘sitmo’ successfully unpacked and SHA256 sums checked
+* DONE (sitmo)
+* installing *source* package ‘sp’ ...
+** this is package ‘sp’ version ‘2.2-4’
+** package ‘sp’ successfully unpacked and MD5 sums checked
+** using staged installation
+** libs
+using C compiler: ‘gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0’
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c Rcentroid.c -o Rcentroid.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c gcdist.c -o gcdist.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c init.c -o init.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c pip.c -o pip.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c pip2.c -o pip2.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c sp_xports.c -o sp_xports.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c surfaceArea.c -o surfaceArea.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c zerodist.c -o zerodist.o
+gcc -std=gnu2x -shared -L/usr/local/lib/R/lib -L/usr/local/lib -o sp.so Rcentroid.o gcdist.o init.o pip.o pip2.o sp_xports.o surfaceArea.o zerodist.o -L/usr/local/lib/R/lib -lR
+installing to /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_composition/env/Rlib/00LOCK-sp/00new/sp/libs
+** R
+** data
+** demo
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** checking absolute paths in shared objects and dynamic libraries
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (sp)
+* installing *source* package ‘data.table’ ...
+** this is package ‘data.table’ version ‘1.18.6.1’
+** package ‘data.table’ successfully unpacked and MD5 sums checked
+** using staged installation
+gcc -std=gnu2x 13.3.0
+zlib 1.3 is available ok
+* checking if R installation supports OpenMP without any extra hints... yes
+** libs
+using C compiler: ‘gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0’
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c assign.c -o assign.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c between.c -o between.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c bmerge.c -o bmerge.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c chmatch.c -o chmatch.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c cj.c -o cj.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c coalesce.c -o coalesce.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c deleterows.c -o deleterows.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c dogroups.c -o dogroups.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c fastmean.c -o fastmean.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c fcast.c -o fcast.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c fifelse.c -o fifelse.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c fmelt.c -o fmelt.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c forder.c -o forder.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c frank.c -o frank.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c fread.c -o fread.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c freadR.c -o freadR.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c froll.c -o froll.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c frollR.c -o frollR.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c frolladaptive.c -o frolladaptive.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c frollapply.c -o frollapply.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c fsort.c -o fsort.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c fwrite.c -o fwrite.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c fwriteR.c -o fwriteR.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c gsumm.c -o gsumm.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c hash.c -o hash.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c idatetime.c -o idatetime.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c ijoin.c -o ijoin.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c init.c -o init.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c inrange.c -o inrange.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c mergelist.c -o mergelist.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c nafill.c -o nafill.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c negate.c -o negate.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c nqrecreateindices.c -o nqrecreateindices.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c openmp-utils.c -o openmp-utils.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c programming.c -o programming.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c quickselect.c -o quickselect.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c rbindlist.c -o rbindlist.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c reorder.c -o reorder.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c shellsort.c -o shellsort.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c shift.c -o shift.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c snprintf.c -o snprintf.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c subset.c -o subset.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c transpose.c -o transpose.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c types.c -o types.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c uniqlist.c -o uniqlist.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c utils.c -o utils.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vecseq.c -o vecseq.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include   -fvisibility=hidden  -fopenmp  -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c wrappers.c -o wrappers.o
+gcc -std=gnu2x -shared -L/usr/local/lib/R/lib -L/usr/local/lib -o data.table.so assign.o between.o bmerge.o chmatch.o cj.o coalesce.o deleterows.o dogroups.o fastmean.o fcast.o fifelse.o fmelt.o forder.o frank.o fread.o freadR.o froll.o frollR.o frolladaptive.o frollapply.o fsort.o fwrite.o fwriteR.o gsumm.o hash.o idatetime.o ijoin.o init.o inrange.o mergelist.o nafill.o negate.o nqrecreateindices.o openmp-utils.o programming.o quickselect.o rbindlist.o reorder.o shellsort.o shift.o snprintf.o subset.o transpose.o types.o uniqlist.o utils.o vecseq.o wrappers.o -fvisibility=hidden -fopenmp -lz -L/usr/local/lib/R/lib -lR
+PKG_CFLAGS = -fvisibility=hidden -fopenmp
+PKG_LIBS = -fvisibility=hidden -fopenmp -lz
+if [ "data.table.so" != "data_table.so" ]; then mv data.table.so data_table.so; fi
+if [ "" != "Windows_NT" ] && [ `uname -s` = 'Darwin' ]; then install_name_tool -id data_table.so data_table.so; fi
+installing to /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_composition/env/Rlib/00LOCK-data.table/00new/data.table/libs
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** checking absolute paths in shared objects and dynamic libraries
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (data.table)
+* installing *binary* package ‘stringr’ ...
+* package ‘stringr’ successfully unpacked and SHA256 sums checked
+* DONE (stringr)
+* installing *source* package ‘globals’ ...
+** this is package ‘globals’ version ‘0.20.0’
+** package ‘globals’ successfully unpacked and MD5 sums checked
+** using staged installation
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** testing if installed package can be loaded from temporary location
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (globals)
+* installing *source* package ‘listenv’ ...
+** this is package ‘listenv’ version ‘1.1.0’
+** package ‘listenv’ successfully unpacked and MD5 sums checked
+** using staged installation
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (listenv)
+* installing *binary* package ‘farver’ ...
+* package ‘farver’ successfully unpacked and SHA256 sums checked
+* DONE (farver)
+* installing *binary* package ‘labeling’ ...
+* package ‘labeling’ successfully unpacked and SHA256 sums checked
+* DONE (labeling)
+* installing *binary* package ‘viridisLite’ ...
+* package ‘viridisLite’ successfully unpacked and SHA256 sums checked
+* DONE (viridisLite)
+* installing *source* package ‘RcppArmadillo’ ...
+** this is package ‘RcppArmadillo’ version ‘15.6.2-1’
+** package ‘RcppArmadillo’ successfully unpacked and MD5 sums checked
+** using staged installation
+checking whether the C++ compiler works... yes
+checking for C++ compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether the compiler supports GNU C++... yes
+checking whether g++ -std=gnu++20 accepts -g... yes
+checking for g++ -std=gnu++20 option to enable C++11 features... -std=gnu++11
+checking how to run the C++ preprocessor... g++ -std=gnu++20 -std=gnu++11 -E
+checking whether the compiler supports GNU C++... (cached) yes
+checking whether g++ -std=gnu++20 -std=gnu++11 accepts -g... (cached) yes
+checking for g++ -std=gnu++20 -std=gnu++11 option to enable C++11 features... (cached) -std=gnu++11
+checking what system we are on... running Linux on x86_64
+checking whether we have a suitable tempdir... /tmp
+checking whether on Linux... yes
+checking whether R CMD SHLIB can already compile OpenMP programs... yes
+checking whether on macOS... no
+checking for OpenMP... found and suitable
+configure: creating ./config.status
+config.status: creating inst/include/RcppArmadillo/config/RcppArmadilloConfigGenerated.h
+config.status: creating src/Makevars
+** libs
+using C++ compiler: ‘g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0’
+g++ -std=gnu++20 -I"/usr/local/lib/R/include" -DNDEBUG -I../inst/include -DARMA_USE_CURRENT -I'/usr/local/lib/R/site-library/Rcpp/include' -I/usr/local/include   -fopenmp -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g   -c RcppArmadillo.cpp -o RcppArmadillo.o
+g++ -std=gnu++20 -I"/usr/local/lib/R/include" -DNDEBUG -I../inst/include -DARMA_USE_CURRENT -I'/usr/local/lib/R/site-library/Rcpp/include' -I/usr/local/include   -fopenmp -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g   -c RcppExports.cpp -o RcppExports.o
+g++ -std=gnu++20 -I"/usr/local/lib/R/include" -DNDEBUG -I../inst/include -DARMA_USE_CURRENT -I'/usr/local/lib/R/site-library/Rcpp/include' -I/usr/local/include   -fopenmp -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g   -c fastLm.cpp -o fastLm.o
+g++ -std=gnu++20 -shared -L/usr/local/lib/R/lib -L/usr/local/lib -o RcppArmadillo.so RcppArmadillo.o RcppExports.o fastLm.o -fopenmp -llapack -lblas -lgfortran -lm -lquadmath -L/usr/local/lib/R/lib -lR
+installing to /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_composition/env/Rlib/00LOCK-RcppArmadillo/00new/RcppArmadillo/libs
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** checking absolute paths in shared objects and dynamic libraries
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (RcppArmadillo)
+* installing *binary* package ‘FNN’ ...
+* package ‘FNN’ successfully unpacked and SHA256 sums checked
+* DONE (FNN)
+* installing *binary* package ‘locfit’ ...
+* package ‘locfit’ successfully unpacked and SHA256 sums checked
+* DONE (locfit)
+* installing *binary* package ‘generics’ ...
+* package ‘generics’ successfully unpacked and SHA256 sums checked
+* DONE (generics)
+* installing *source* package ‘httr’ ...
+** this is package ‘httr’ version ‘1.4.9’
+** package ‘httr’ successfully unpacked and MD5 sums checked
+** using staged installation
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (httr)
+* installing *binary* package ‘ica’ ...
+* package ‘ica’ successfully unpacked and SHA256 sums checked
+* DONE (ica)
+* installing *source* package ‘igraph’ ...
+** this is package ‘igraph’ version ‘2.3.4’
+** package ‘igraph’ successfully unpacked and MD5 sums checked
+** using staged installation
+libxml2 include directories: -I/usr/include/libxml2
+libxml2 library link flags: -lxml2
+Using installed GLPK
+** libs
+using C compiler: ‘gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0’
+using C++ compiler: ‘g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0’
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dgetv0.f -o vendor/arpack/dgetv0.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dlaqrb.f -o vendor/arpack/dlaqrb.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dmout.f -o vendor/arpack/dmout.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dnaitr.f -o vendor/arpack/dnaitr.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dnapps.f -o vendor/arpack/dnapps.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dnaup2.f -o vendor/arpack/dnaup2.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dnaupd.f -o vendor/arpack/dnaupd.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dnconv.f -o vendor/arpack/dnconv.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dneigh.f -o vendor/arpack/dneigh.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dneupd.f -o vendor/arpack/dneupd.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dngets.f -o vendor/arpack/dngets.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dsaitr.f -o vendor/arpack/dsaitr.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dsapps.f -o vendor/arpack/dsapps.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dsaup2.f -o vendor/arpack/dsaup2.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dsaupd.f -o vendor/arpack/dsaupd.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dsconv.f -o vendor/arpack/dsconv.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dseigt.f -o vendor/arpack/dseigt.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dsesrt.f -o vendor/arpack/dsesrt.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dseupd.f -o vendor/arpack/dseupd.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dsgets.f -o vendor/arpack/dsgets.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dsortc.f -o vendor/arpack/dsortc.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dsortr.f -o vendor/arpack/dsortr.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dstatn.f -o vendor/arpack/dstatn.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dstats.f -o vendor/arpack/dstats.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dstqrb.f -o vendor/arpack/dstqrb.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/dvout.f -o vendor/arpack/dvout.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/ivout.f -o vendor/arpack/ivout.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/second.f -o vendor/arpack/second.o
+gfortran -fvisibility=hidden -fpic  -g -O2  -c vendor/arpack/wrap.f -o vendor/arpack/wrap.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vendor/cigraph/src/centrality/betweenness.c -o vendor/cigraph/src/centrality/betweenness.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vendor/cigraph/src/centrality/centrality_other.c -o vendor/cigraph/src/centrality/centrality_other.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vendor/cigraph/src/centrality/centralization.c -o vendor/cigraph/src/centrality/centralization.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vendor/cigraph/src/centrality/closeness.c -o vendor/cigraph/src/centrality/closeness.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vendor/cigraph/src/centrality/coreness.c -o vendor/cigraph/src/centrality/coreness.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vendor/cigraph/src/centrality/eigenvector.c -o vendor/cigraph/src/centrality/eigenvector.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vendor/cigraph/src/centrality/hub_authority.c -o vendor/cigraph/src/centrality/hub_authority.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vendor/cigraph/src/centrality/pagerank.c -o vendor/cigraph/src/centrality/pagerank.o
+g++ -std=gnu++20 -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g   -c vendor/cigraph/src/centrality/prpack.cpp -o vendor/cigraph/src/centrality/prpack.o
+g++ -std=gnu++20 -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g   -c vendor/cigraph/src/centrality/prpack/prpack_base_graph.cpp -o vendor/cigraph/src/centrality/prpack/prpack_base_graph.o
+g++ -std=gnu++20 -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g   -c vendor/cigraph/src/centrality/prpack/prpack_igraph_graph.cpp -o vendor/cigraph/src/centrality/prpack/prpack_igraph_graph.o
+g++ -std=gnu++20 -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g   -c vendor/cigraph/src/centrality/prpack/prpack_preprocessed_ge_graph.cpp -o vendor/cigraph/src/centrality/prpack/prpack_preprocessed_ge_graph.o
+g++ -std=gnu++20 -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g   -c vendor/cigraph/src/centrality/prpack/prpack_preprocessed_gs_graph.cpp -o vendor/cigraph/src/centrality/prpack/prpack_preprocessed_gs_graph.o
+g++ -std=gnu++20 -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g   -c vendor/cigraph/src/centrality/prpack/prpack_preprocessed_scc_graph.cpp -o vendor/cigraph/src/centrality/prpack/prpack_preprocessed_scc_graph.o
+g++ -std=gnu++20 -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g   -c vendor/cigraph/src/centrality/prpack/prpack_preprocessed_schur_graph.cpp -o vendor/cigraph/src/centrality/prpack/prpack_preprocessed_schur_graph.o
+g++ -std=gnu++20 -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g   -c vendor/cigraph/src/centrality/prpack/prpack_result.cpp -o vendor/cigraph/src/centrality/prpack/prpack_result.o
+g++ -std=gnu++20 -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g   -c vendor/cigraph/src/centrality/prpack/prpack_solver.cpp -o vendor/cigraph/src/centrality/prpack/prpack_solver.o
+g++ -std=gnu++20 -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g   -c vendor/cigraph/src/centrality/prpack/prpack_utils.cpp -o vendor/cigraph/src/centrality/prpack/prpack_utils.o
+g++ -std=gnu++20 -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g   -c vendor/cigraph/src/centrality/truss.cpp -o vendor/cigraph/src/centrality/truss.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vendor/cigraph/src/cliques/cliquer/cliquer.c -o vendor/cigraph/src/cliques/cliquer/cliquer.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vendor/cigraph/src/cliques/cliquer/cliquer_graph.c -o vendor/cigraph/src/cliques/cliquer/cliquer_graph.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vendor/cigraph/src/cliques/cliquer/reorder.c -o vendor/cigraph/src/cliques/cliquer/reorder.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vendor/cigraph/src/cliques/cliquer_wrapper.c -o vendor/cigraph/src/cliques/cliquer_wrapper.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vendor/cigraph/src/cliques/cliques.c -o vendor/cigraph/src/cliques/cliques.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vendor/cigraph/src/cliques/glet.c -o vendor/cigraph/src/cliques/glet.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vendor/cigraph/src/cliques/maximal_cliques.c -o vendor/cigraph/src/cliques/maximal_cliques.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vendor/cigraph/src/community/community_misc.c -o vendor/cigraph/src/community/community_misc.o
+gcc -std=gnu2x -I"/usr/local/lib/R/include" -DNDEBUG -DUSING_R -I. -Ivendor -Ivendor/cigraph/src -Ivendor/cigraph/include -Ivendor/cigraph/vendor -Ivendor/io/parsers  -I/usr/include/libxml2 -DHAVE_LIBXML -DNDEBUG -DIGRAPH_THREAD_LOCAL= -DPRPACK_IGRAPH_SUPPORT -DHAVE_GFORTRAN=1 -D_GNU_SOURCE=1 -I'/usr/local/lib/R/site-library/cpp11/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c vendor/cigraph/src/community/edge_betweenness.c -o vendor/cigraph/src/community/edge_betweenness.o
+[2026-11-13T12:03:13.855] error: *** JOB 63971581 ON cn080 CANCELLED AT 2026-11-13T12:03:13 DUE to SIGNAL Terminated ***

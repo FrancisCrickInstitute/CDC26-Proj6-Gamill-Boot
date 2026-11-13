@@ -20,6 +20,9 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 
 8. **About 13:10. Mrinal: as results come in, build the analysis report with figures, graphs and tables.** Wrote `analyses/report/REPORT_PLAN.md` (audience, structure, expected figures, conventions). Dispatched the report agent BR: build the skeleton now, write the data-and-design section from B1's published tables, write and test the figure scripts for the other sections against tables of the expected shape, render to HTML and PDF, then stop; it is re-messaged each time an analysis finishes, and brings that analysis in.
 
+9. **About 13:30. Mrinal: the report must also exist as a standalone HTML file and a PDF, with every figure, table and the relevant information embedded.** Added to `REPORT_PLAN.md` and sent to BR: one self-contained HTML file (figures embedded, nothing fetched), a PDF legible on A4, both carrying summary, methods, provenance, caveats, versions and build commit; one build command.
+10. **B3 (composition) finished, the first Track B result.** Its rule: a flag matters only if the flag-by-condition interaction has q < 0.05 and a half departs from the full data more than 1,000 matched random subsets do. No flag meets it, in either pool, for any class, with any team's labels. The finding it tested: AD donors have a lower GABAergic interneuron share and a higher microglia share. Including sorted material changes the finding most, but in the excGSE263468 pool that is one study (GSE327289) and cannot be separated from it. Power is low outside GSE263468. The three teams' labels give the same verdicts. Sent to BR to bring into the report. **Dispatched BS**, an independent statistical reviewer, starting with B3; the other analyses follow as they finish.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |
@@ -30,6 +33,7 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 | B4 | `ses_e2b377c25ffeiJaJBk3QSq3XDf` | Sensitivity of the embedding and clustering | `analyses/metadata_sensitivity_clustering/` |
 | B5 | `ses_e2b373f7cffecM5ZPvEq0IbbAi` | Sensitivity of the 59 published claims | `analyses/metadata_sensitivity_claims/` |
 | BR | `ses_e2af83c6effeUa4WnCvTOCILUX` | The analysis report: figures, graphs, tables | `analyses/report/` |
+| BS | `ses_e2af287dfffe06ABumOZGAlfWL` | Independent statistical review of each analysis | `analyses/review/` |
 | F1, F2 | `ses_e2b4313f3ffe4FFD0IP92OTS21`, `ses_e2b42d03dffebvFCHKtD00QZ7Q` | Track A; stopped at Mrinal's request | `analyses/concordance_existing_labels/`, `analyses/neun_sort_existing_labels/` |
 
 On NEMO every Track B agent writes under `results/sort_audit/analyses/<folder>/`.

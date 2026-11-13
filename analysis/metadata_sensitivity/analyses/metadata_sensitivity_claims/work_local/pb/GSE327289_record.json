@@ -1,0 +1,118 @@
+{
+ "cells_per_group": {
+  "Capillary EC": 8654
+ },
+ "donors_with_two_samples": {
+  "GSE327289_D1669": {
+   "samples": [
+    "GSE327289_H85",
+    "GSE327289_15MG"
+   ],
+   "n": [
+    750,
+    893
+   ],
+   "shared_barcodes": 1,
+   "share_of_smaller": 0.0013333333333333333
+  },
+  "GSE327289_D1703": {
+   "samples": [
+    "GSE327289_H117",
+    "GSE327289_107MG"
+   ],
+   "n": [
+    520,
+    661
+   ],
+   "shared_barcodes": 0,
+   "share_of_smaller": 0.0
+  },
+  "GSE327289_D2018": {
+   "samples": [
+    "GSE327289_H257",
+    "GSE327289_59MG"
+   ],
+   "n": [
+    1017,
+    290
+   ],
+   "shared_barcodes": 0,
+   "share_of_smaller": 0.0
+  },
+  "GSE327289_D2068": {
+   "samples": [
+    "GSE327289_H77",
+    "GSE327289_7MG"
+   ],
+   "n": [
+    799,
+    466
+   ],
+   "shared_barcodes": 0,
+   "share_of_smaller": 0.0
+  },
+  "GSE327289_D2097": {
+   "samples": [
+    "GSE327289_H299",
+    "GSE327289_33MG"
+   ],
+   "n": [
+    855,
+    132
+   ],
+   "shared_barcodes": 0,
+   "share_of_smaller": 0.0
+  }
+ },
+ "genes_after_symbol_merge": 17176,
+ "claim_genes_present": {
+  "CD163": true,
+  "ARHGAP15": true,
+  "ARHGAP24": true,
+  "BMP2K": true,
+  "CSGALNACT1": true,
+  "FGD4": true,
+  "FOXP1": true,
+  "N4BP2L2": true,
+  "USP39": true,
+  "FTL": true,
+  "FTH1": true,
+  "MSR1": true,
+  "HSPA1A": true,
+  "APOE": true,
+  "HSPA1B": true,
+  "HSPH1": true,
+  "HSP90AA1": true,
+  "RPS11": true,
+  "RPS13": true,
+  "RPS27": true,
+  "RPS27A": true,
+  "RPL3": true,
+  "RPL9": true,
+  "RPL23A": true,
+  "RPL41": true,
+  "HLA-B": true,
+  "CLDN5": true,
+  "HLA-E": true,
+  "MEF2C": true,
+  "NFKBIA": true,
+  "CX3CR1": true,
+  "P2RY12": true,
+  "P2RY13": true,
+  "CD86": true,
+  "CD83": true,
+  "LPAR6": true,
+  "GPR183": true,
+  "C3": true,
+  "BIN1": true,
+  "FBN2": true,
+  "RELN": true,
+  "SPRY4-AS1": true,
+  "LOC101926941": false,
+  "FGF1": true,
+  "SNX31": true,
+  "AQP4": true,
+  "ENC1": true
+ },
+ "columns": 76
+}

@@ -553,6 +553,10 @@ for qn, col in CHOICE["qc"].items():
     if qn in ("n_genes", "total_counts"):
         q = np.log1p(q)
     ok = np.isfinite(q)
+    if ok.sum() < 10 or np.nanstd(q[ok]) == 0:
+        qc_rows.append(dict(object=TAG, pool=POOL, team=TEAM, embedding=CHOICE["primary"], is_graph_embedding=True,
+                            covariate=f"qc_{qn}", kind="num (per cell)", varies_at="cell", effective_level="constant in object"))
+        continue
     num_g = den_g = num_c = den_c = 0.0
     for c in range(C):
         m = ok & (cls_idx == c)
@@ -588,6 +592,10 @@ cell_cov = {}
 for name in ["study", "donor", "library", "chemistry", "region", "sort", "batch_within_study", "condition", "sex", "apoe4", "age_flag", "pmi_flag"]:
     cell_cov[name] = COV[name][0][lib_idx]
 qcv = {qn: pd.to_numeric(obs[col], errors="coerce").to_numpy(dtype=float) for qn, col in CHOICE["qc"].items() if col in obs.columns}
+PV = {}
+for name, vals in cell_cov.items():
+    ok = vals != ""
+    PV[name] = pd.crosstab(cls_cell[ok], vals[ok], normalize="index")
 comp_rows, long_rows = [], []
 for k in range(K):
     m = clus_idx == k
@@ -605,10 +613,8 @@ for k in range(K):
         top, ts = sh.index[0], float(sh.iloc[0])
         ent = float(-(sh * np.log(sh)).sum() / np.log(len(set(vals) - {""}))) if len(set(vals) - {""}) > 1 else 0.0
         # expected share of `top` given the cluster's class make-up: sum_c p(c|k) p(top|c) over the whole object
-        exp = 0.0
-        for c, pc in cls_k.items():
-            mc = (cls_cell == c) & (vals != "")
-            exp += pc * float((vals[mc] == top).mean()) if mc.any() else 0.0
+        pvc = PV[name]
+        exp = float(sum(pc * (pvc.loc[c, top] if (c in pvc.index and top in pvc.columns) else 0.0) for c, pc in cls_k.items()))
         row[f"{name}_top"] = top
         row[f"{name}_top_share"] = round(ts, 4)
         row[f"{name}_expected_share"] = round(exp, 4)

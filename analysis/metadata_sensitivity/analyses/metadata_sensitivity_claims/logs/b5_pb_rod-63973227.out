@@ -1,0 +1,20 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn080
+2026-11-13T13:09:01Z
+threads=2 job=none
+== GSE287652: 27706 cells, 36601 genes
+              count   mean         std    min     25%    50%      75%     max
+group                                                                        
+major:Astro    10.0  258.6  198.440699  113.0  137.75  176.5   246.50   711.0
+major:Exc      10.0  881.4  670.116109  208.0  335.50  924.5  1060.50  2398.0
+major:Inh      10.0  225.8  115.015748   67.0  140.75  214.0   286.00   460.0
+major:Oligo    10.0  720.9  422.726455  269.0  369.50  712.5   925.00  1627.0
+sub:Astro_s2   10.0   61.6   51.040724   24.0   30.00   41.0    76.25   193.0
+sub:Inh_s0     10.0   59.2   32.120606   18.0   29.25   63.0    81.50   112.0
+sub:Inh_s1     10.0   39.1   24.333105   10.0   23.00   28.0    55.75    90.0
+claim genes missing: ['LOC101926941']
+2026-11-13T13:09:10Z
+STEP_DONE

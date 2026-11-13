@@ -54,7 +54,7 @@ flag_names <- if (nzchar(opt$flags)) strsplit(opt$flags, ",")[[1]] else c(names(
 
 # ---------------------------------------------------------------- helpers
 read_class <- function(cl) {
-  dt <- fread(file.path(pb_dir, paste0("pb_class13__", safe(cl), ".tsv.gz")))
+  dt <- fread(cmd = paste("zcat", shQuote(file.path(pb_dir, paste0("pb_class13__", safe(cl), ".tsv.gz")))))
   m <- as.matrix(dt[, -1, with = FALSE]); storage.mode(m) <- "double"
   rowsum(m, dt$gene)                                    # duplicate symbols summed
 }
@@ -123,7 +123,7 @@ study_mask <- function(M, study) {          # genes x units: 0 where the unit's 
 # missing (not zero), so that unmeasured genes (outer gene joins) neither shrink effects nor deflate variances.
 fit_lv <- function(M, X, coef, study, block = NULL, cor = NULL) {
   nz <- rowSums(M) > 0
-  dge <- calcNormFactors(DGEList(M[nz, , drop = FALSE]))
+  dge <- normLibSizes(DGEList(M[nz, , drop = FALSE]))
   v <- voom(dge, X)
   v$E[study_mask(dge$counts, study) == 0] <- NA
   if (!is.null(block)) {
@@ -206,7 +206,7 @@ for (cl in classes) {
   X <- design_main(meta)
   F <- fit_lv(M, X, "condAD", meta$study)$tt
   # edgeR QL on the same data, as a robustness check of the full fit
-  y <- calcNormFactors(DGEList(M)); y <- estimateDisp(y, X); qf <- glmQLFTest(glmQLFit(y, X, robust = TRUE), coef = "condAD")
+  y <- normLibSizes(DGEList(M)); y <- estimateDisp(y, X); qf <- glmQLFTest(glmQLFit(y, X, robust = TRUE), coef = "condAD")
   qt <- topTags(qf, n = Inf, sort.by = "none")$table
   F$logFC_edgeR <- qt[F$gene, "logFC"]; F$FDR_edgeR <- qt[F$gene, "FDR"]
   fwrite(F, file.path(opt$out, "full", paste0(safe(cl), ".tsv.gz")), sep = "\t")
@@ -215,7 +215,7 @@ for (cl in classes) {
   ref_kind <- if (length(sigF) >= opt$ref_min) "FDR<0.05" else sprintf("top %d by P (fewer than %d at FDR<0.05)", opt$ref_top, opt$ref_min)
   summ_full[[cl]] <- data.table(class = cl, n_AD = nc[1], n_Control = nc[2], n_studies = length(inf),
                                 studies = paste(inf, collapse = ","), n_genes = nrow(F), n_sig = length(sigF),
-                                n_up = sum(F$adj.P.Val < opt$fdr & F$logFC > 0), n_down = sum(F$adj.P.Val < opt$fdr & F$logFC < 0),
+                                n_up = sum(F$adj.P.Val < opt$fdr & F$logFC > 0, na.rm = TRUE), n_down = sum(F$adj.P.Val < opt$fdr & F$logFC < 0, na.rm = TRUE),
                                 n_sig_edgeR = sum(F$FDR_edgeR < opt$fdr, na.rm = TRUE),
                                 r_logFC_limma_edgeR = cor(F$logFC, F$logFC_edgeR, use = "complete"),
                                 jaccard_limma_edgeR = { a <- sigF; b <- F$gene[which(F$FDR_edgeR < opt$fdr)]; if (length(union(a, b))) length(intersect(a, b)) / length(union(a, b)) else NA },
@@ -268,7 +268,7 @@ for (cl in classes) {
           I <- fit_lv(M, Xi, "sxAD", meta$study)$tt
           fwrite(I, file.path(opt$out, "flags", sprintf("%s__study_int_%s.tsv.gz", safe(cl), s)), sep = "\t")
           summ_int[[length(summ_int) + 1]] <- data.table(class = cl, flag = "study", contrast = paste(s, "vs rest"),
-            estimable = TRUE, n_units = nrow(meta), n_sig_int = sum(I$adj.P.Val < opt$fdr), n_sig_int_fdr10 = sum(I$adj.P.Val < 0.1),
+            estimable = TRUE, n_units = nrow(meta), n_sig_int = sum(I$adj.P.Val < opt$fdr, na.rm = TRUE), n_sig_int_fdr10 = sum(I$adj.P.Val < 0.1, na.rm = TRUE),
             pi1_int_all = pi1(I$P.Value), pi1_int_ref = pi1(I[ref, "P.Value"]))
         }
       }
@@ -324,8 +324,8 @@ for (cl in classes) {
     fi <- fit_lv(M2, Xi, "flagAxAD", m2$study, block = block)
     I <- fi$tt
     fwrite(I, file.path(opt$out, "flags", sprintf("%s__%s_interaction.tsv.gz", safe(cl), fn)), sep = "\t")
-    int_row[, `:=`(dup_cor = if (is.null(fi$cor)) NA_real_ else fi$cor, n_sig_int = sum(I$adj.P.Val < opt$fdr),
-                   n_sig_int_fdr10 = sum(I$adj.P.Val < 0.1), pi1_int_all = pi1(I$P.Value), pi1_int_ref = pi1(I[ref, "P.Value"]))]
+    int_row[, `:=`(dup_cor = if (is.null(fi$cor)) NA_real_ else fi$cor, n_sig_int = sum(I$adj.P.Val < opt$fdr, na.rm = TRUE),
+                   n_sig_int_fdr10 = sum(I$adj.P.Val < 0.1, na.rm = TRUE), pi1_int_all = pi1(I$P.Value), pi1_int_ref = pi1(I[ref, "P.Value"]))]
     # study-matched permutation null: interaction + both halves
     perm <- mclapply(seq_len(opt$nperm), function(p) {
       set.seed(opt$seed + 7919 * p + nchar(fn))
@@ -335,7 +335,7 @@ for (cl in classes) {
       out <- c(n_sig_int = NA, pi1_int_all = NA, pi1_int_ref = NA)
       if (!is.null(Xp)) {
         Ip <- fit_lv(M2, Xp, "flagAxAD", m2$study, block = block, cor = fi$cor)$tt
-        out <- c(n_sig_int = sum(Ip$adj.P.Val < opt$fdr), pi1_int_all = pi1(Ip$P.Value), pi1_int_ref = pi1(Ip[ref, "P.Value"]))
+        out <- c(n_sig_int = sum(Ip$adj.P.Val < opt$fdr, na.rm = TRUE), pi1_int_all = pi1(Ip$P.Value), pi1_int_ref = pi1(Ip[ref, "P.Value"]))
       }
       hs <- list()
       for (L in lev) {

@@ -59,3 +59,27 @@ Labels used here are the teams' labels, made by pipelines that could see the met
     AND leaving S out moves the effect more than random subsets with the same donors per condition do
     (calibration p < 0.05). Not assessable if S has < 3 AD or < 3 control units.
   - the sort flag is judged in the with_sorted data (its "full data" includes the sorted libraries).
+[2026-11-13T13:04Z] STEP 5 calibration and bootstrap. scripts/05_calibrate.py, job 63973163 (2 CPU, 16G), COMPLETED in
+  1 min 31 s. R = B = 1000, seed 20261113. The separability rule was corrected before this run (it was code-tested at
+  13:02Z on a 30-draw run, whose results were not used): a study counts only if it holds both levels AND both
+  conditions, because a control-only study (GSE287652) cannot inform a condition x flag interaction once study is a
+  covariate. Out: tables/effects.tsv, calibration.tsv, flag_design.tsv.
+[2026-11-13T13:08Z] STEP 6 assemble. scripts/06_assemble.py, job 63973220, COMPLETED 17 s. Verdicts by the 13:10Z rules
+  (the rules were written into this log before the outputs of steps 4-5 were read, while step 6 was being written).
+  Added beside the brief: paired-bootstrap labelling comparison on shared donors; the sort contrast (paired bootstrap
+  of the shift when sorted libraries are included); a DerSimonian-Laird meta-analysis of per-study estimates as a
+  check of "study as covariate"; global rates of calibration and interaction hits against 5%.
+  Out: tables/verdicts.tsv, verdicts_consensus.tsv, headline_exc.md, headline_all.md, labelling_comparison.tsv,
+  labelling_summary.tsv, sort_contrast.tsv, meta_analysis.tsv, global_checks.tsv.
+[2026-11-13T13:09Z] STEP 7 figures. Job 63973226 FAILED (5 s): no matplotlib in the Azimuth venv. Job 63973246 built
+  env/py with uv (pandas 2.2.3, numpy 2.1.3, scipy 1.14.1, matplotlib 3.9.2; downloads went to the launcher's shared
+  uv cache; no private cache left in this folder), 25 s. Job 63973247 (after 63973246) COMPLETED 10 s: figures/fig1-5.
+  Figure 3 shows only assessable, separable flags: for the others the matched random subsets are nearly the same donors.
+[2026-11-13T13:20Z] REPORT. scripts/08_report_tables.py (formatting only) run locally on copies of the NEMO tables to
+  make the markdown tables spliced into report.md. Wrote report.md and methods.md. Statements in the report were
+  checked against the tables before writing (which GSE263468 donors drop out of the primary analysis and why; which
+  half carries the sort calibration hits; how many calibration hits are the sort flag's).
+  RESULT, in short: under the rules no flag matters detectably in either pool, for any class, with any labelling;
+  in excGSE263468 most flags are not separable or not assessable; the sort contrast moves the finding most
+  (GSE327289: microglia shift -0.72 to -0.80 log2, all three labellings) but is not separable from study there;
+  the verdicts are identical across the three labellings, effect sizes differ by up to 0.47 log2.

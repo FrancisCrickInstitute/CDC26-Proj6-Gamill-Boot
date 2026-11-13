@@ -48,4 +48,11 @@ Mrinal and his team (computational biologists and statisticians on a Crick data 
 
 ## Output
 
-`analyses/report/report.md` (with figures in `analyses/report/figures/` and tables in `analyses/report/tables/`), rendered to `report.html` and `report.pdf` once complete. Each update records in `analyses/report/CHANGES.md` which analysis it brought in.
+`analyses/report/report.md` (with figures in `analyses/report/figures/` and tables in `analyses/report/tables/`), rendered at every update to two complete, standalone versions:
+
+- **`report.html`**: one self-contained file. Every figure embedded in the file itself (not linked), every table inline, the styling inline, a table of contents, and nothing fetched from the internet when it is opened. It must open correctly when emailed or copied on its own, with no folder beside it.
+- **`report.pdf`**: the same content, every figure and table in it, page numbers, a table of contents, figures sized to be legible on A4, wide tables fitted (landscape pages or split) rather than cut off.
+
+Both carry everything a reader needs without the rest of the package: the summary, the methods in brief, the data provenance (which pooled object, which team, which date), the caveats, the software versions, and the date and commit of the build. The appendix lists every table behind every figure with its path on GitHub and on NEMO.
+
+Each update records in `analyses/report/CHANGES.md` which analysis it brought in.

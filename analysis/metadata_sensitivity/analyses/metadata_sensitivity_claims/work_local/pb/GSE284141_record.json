@@ -1,0 +1,289 @@
+{
+ "cluster_naming": {
+  "0": {
+   "named": "unassigned",
+   "majority": "neuron",
+   "share": 0.6399342345633906,
+   "n": 5474
+  },
+  "1": {
+   "named": "oligodendrocyte",
+   "majority": "oligodendrocyte",
+   "share": 0.7760141093474426,
+   "n": 5103
+  },
+  "10": {
+   "named": "microglial cell",
+   "majority": "microglial cell",
+   "share": 0.8745334481768591,
+   "n": 3483
+  },
+  "11": {
+   "named": "astrocyte",
+   "majority": "astrocyte",
+   "share": 0.8194648632755072,
+   "n": 3401
+  },
+  "12": {
+   "named": "neuron",
+   "majority": "neuron",
+   "share": 0.998403066113063,
+   "n": 3131
+  },
+  "13": {
+   "named": "neuron",
+   "majority": "neuron",
+   "share": 0.7057851239669422,
+   "n": 3025
+  },
+  "14": {
+   "named": "oligodendrocyte",
+   "majority": "oligodendrocyte",
+   "share": 0.8795269770879527,
+   "n": 2706
+  },
+  "15": {
+   "named": "neuron",
+   "majority": "neuron",
+   "share": 0.9984939759036144,
+   "n": 2656
+  },
+  "16": {
+   "named": "neuron",
+   "majority": "neuron",
+   "share": 1.0,
+   "n": 2584
+  },
+  "17": {
+   "named": "oligodendrocyte",
+   "majority": "oligodendrocyte",
+   "share": 0.942189421894219,
+   "n": 2439
+  },
+  "18": {
+   "named": "oligodendrocyte precursor cell",
+   "majority": "oligodendrocyte precursor cell",
+   "share": 0.7884940778341794,
+   "n": 2364
+  },
+  "19": {
+   "named": "neuron",
+   "majority": "neuron",
+   "share": 0.9991463935125907,
+   "n": 2343
+  },
+  "2": {
+   "named": "unassigned",
+   "majority": "microglial cell",
+   "share": 0.6025429715093007,
+   "n": 4247
+  },
+  "20": {
+   "named": "oligodendrocyte",
+   "majority": "oligodendrocyte",
+   "share": 0.7546505781799899,
+   "n": 1989
+  },
+  "21": {
+   "named": "unassigned",
+   "majority": "neuron",
+   "share": 0.5916534601162177,
+   "n": 1893
+  },
+  "22": {
+   "named": "astrocyte",
+   "majority": "astrocyte",
+   "share": 1.0,
+   "n": 1887
+  },
+  "23": {
+   "named": "oligodendrocyte",
+   "majority": "oligodendrocyte",
+   "share": 0.9466591802358225,
+   "n": 1781
+  },
+  "24": {
+   "named": "unassigned",
+   "majority": "pericyte",
+   "share": 0.6226666666666667,
+   "n": 1500
+  },
+  "25": {
+   "named": "oligodendrocyte",
+   "majority": "oligodendrocyte",
+   "share": 0.7981715893108298,
+   "n": 1422
+  },
+  "26": {
+   "named": "neuron",
+   "majority": "neuron",
+   "share": 0.9920749279538905,
+   "n": 1388
+  },
+  "27": {
+   "named": "neuron",
+   "majority": "neuron",
+   "share": 0.9984859954579863,
+   "n": 1321
+  },
+  "28": {
+   "named": "astrocyte",
+   "majority": "astrocyte",
+   "share": 0.9914691943127962,
+   "n": 1055
+  },
+  "29": {
+   "named": "oligodendrocyte",
+   "majority": "oligodendrocyte",
+   "share": 0.8171717171717172,
+   "n": 990
+  },
+  "3": {
+   "named": "neuron",
+   "majority": "neuron",
+   "share": 0.9992934526613283,
+   "n": 4246
+  },
+  "30": {
+   "named": "unassigned",
+   "majority": "smooth muscle cell",
+   "share": 0.37710843373493974,
+   "n": 830
+  },
+  "31": {
+   "named": "unassigned",
+   "majority": "neuron",
+   "share": 0.38088445078459343,
+   "n": 701
+  },
+  "32": {
+   "named": "unassigned",
+   "majority": "fibroblast",
+   "share": 0.37716763005780346,
+   "n": 692
+  },
+  "33": {
+   "named": "neuron",
+   "majority": "neuron",
+   "share": 0.9985294117647059,
+   "n": 680
+  },
+  "34": {
+   "named": "unassigned",
+   "majority": "T cell",
+   "share": 0.5234375,
+   "n": 384
+  },
+  "35": {
+   "named": "oligodendrocyte",
+   "majority": "oligodendrocyte",
+   "share": 0.7463556851311953,
+   "n": 343
+  },
+  "36": {
+   "named": "neuron",
+   "majority": "neuron",
+   "share": 1.0,
+   "n": 265
+  },
+  "37": {
+   "named": "oligodendrocyte",
+   "majority": "oligodendrocyte",
+   "share": 1.0,
+   "n": 244
+  },
+  "4": {
+   "named": "astrocyte",
+   "majority": "astrocyte",
+   "share": 0.948936170212766,
+   "n": 4230
+  },
+  "5": {
+   "named": "oligodendrocyte precursor cell",
+   "majority": "oligodendrocyte precursor cell",
+   "share": 0.7307882994546356,
+   "n": 4034
+  },
+  "6": {
+   "named": "oligodendrocyte",
+   "majority": "oligodendrocyte",
+   "share": 0.9172007177646757,
+   "n": 3901
+  },
+  "7": {
+   "named": "unassigned",
+   "majority": "endothelial cell",
+   "share": 0.6074132080396764,
+   "n": 3831
+  },
+  "8": {
+   "named": "unassigned",
+   "majority": "oligodendrocyte",
+   "share": 0.5437517472742521,
+   "n": 3577
+  },
+  "9": {
+   "named": "neuron",
+   "majority": "neuron",
+   "share": 0.9797663151895126,
+   "n": 3509
+  }
+ },
+ "cells_per_group": {
+  "cls:astrocyte": 10573,
+  "cls:endothelial cell": 0,
+  "cls:pericyte": 0,
+  "cls:microglial cell": 3483
+ },
+ "genes_after_symbol_merge": 36591,
+ "claim_genes_present": {
+  "CD163": true,
+  "ARHGAP15": true,
+  "ARHGAP24": true,
+  "BMP2K": true,
+  "CSGALNACT1": true,
+  "FGD4": true,
+  "FOXP1": true,
+  "N4BP2L2": true,
+  "USP39": true,
+  "FTL": true,
+  "FTH1": true,
+  "MSR1": true,
+  "HSPA1A": true,
+  "APOE": true,
+  "HSPA1B": true,
+  "HSPH1": true,
+  "HSP90AA1": true,
+  "RPS11": true,
+  "RPS13": true,
+  "RPS27": true,
+  "RPS27A": true,
+  "RPL3": true,
+  "RPL9": true,
+  "RPL23A": true,
+  "RPL41": true,
+  "HLA-B": true,
+  "CLDN5": true,
+  "HLA-E": true,
+  "MEF2C": true,
+  "NFKBIA": true,
+  "CX3CR1": true,
+  "P2RY12": true,
+  "P2RY13": true,
+  "CD86": true,
+  "CD83": true,
+  "LPAR6": true,
+  "GPR183": true,
+  "C3": true,
+  "BIN1": true,
+  "FBN2": true,
+  "RELN": true,
+  "SPRY4-AS1": true,
+  "LOC101926941": false,
+  "FGF1": true,
+  "SNX31": true,
+  "AQP4": true,
+  "ENC1": true
+ },
+ "columns": 32
+}

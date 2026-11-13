@@ -1,0 +1,11 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn080
+2026-11-13T13:08:54Z
+threads=2 job=none
+Traceback (most recent call last):
+  File "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_composition/scripts/07_figures.py", line 11, in <module>
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'

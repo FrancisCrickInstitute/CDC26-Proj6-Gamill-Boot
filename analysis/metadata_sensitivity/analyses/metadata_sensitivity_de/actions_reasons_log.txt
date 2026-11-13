@@ -63,3 +63,18 @@ All times UTC, 2026-11-13. Jobs are named b2_* (the Slurm user ext-joshim is sha
   (8-52 per class) -> summed in the DE step.
 13:04  PSEUDOBULK_README.md written on NEMO and beside report.md, for B5 (claims moved to B5 by the orchestrator at ~12:20;
   B2 does not do the claims part).
+
+13:05  STEP 4 DE + sensitivity script (scripts/04_de_sensitivity.R; limma-voom TMM, robust eBayes; design in methods.md)
+  Test runs (4 draws / 4 permutations): exc astrocyte + microglia with sex, apoe4, chemistry, study (job 63973257,
+    COMPLETED 1.4 min); ALL oligodendrocyte with region, sex (job 63973258, COMPLETED 1.2 min).
+  Fixes after the tests, none touching a result: fread of .gz needs R.utils (not installed) -> fread(cmd = "zcat ...");
+    counts of significant genes now ignore NA P values (genes not estimable in a fit); calcNormFactors -> normLibSizes.
+  Seen in the tests: apoe4 has no e4-carrier control in any study (exc) -> not assessable; chemistry is study-level in
+    exc -> not separable (flag:AD aliased with study:AD, as designed); limma vs edgeR QL full fits agree (r 0.94-0.96).
+  Amendment to the decision rule written into methods.md section 6 before the full runs: for ALL's library flags the
+    size-matched null is not depth-matched, so criterion (a) uses the study-matched (within-donor swap) null there.
+13:22  Full runs, 100 size-matched draws and 100 permutations per flag x class:
+  bash scripts/submit.sh de_exc 16 64G 04:00:00 -- scripts/04_de_sensitivity.R --pool exc --out results/exc ...      job 63973302
+  bash scripts/submit.sh de_allA 16 96G 04:00:00 -- ... --pool all --out results/all_A --classes <6 neural/glial>   job 63973303
+  bash scripts/submit.sh de_allB 16 96G 04:00:00 -- ... --pool all --out results/all_B --classes <6 other>          job 63973304
+  Free space before: 3.5T.
