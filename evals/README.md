@@ -16,7 +16,7 @@
 
 ## Installing and running
 
-From `evaluation/`:
+From `evals/`:
 
 ```bash
 uv sync
@@ -340,7 +340,7 @@ A trial that ends in error keeps no `scores.jsonl` or `reward.json`, and is left
 ## Tests
 
 ```bash
-cd evaluation
+cd evals
 uv run pytest
 ```
 

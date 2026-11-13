@@ -146,7 +146,7 @@ def _rubric(spec: GraderSpec, path: Path, kinds: list[str] | None) -> tuple[list
     """
     toml_path = path.with_suffix(".toml") if path.suffix == ".md" else path
     if not toml_path.is_file():
-        raise HarnessError(f"{spec.where}: no {toml_path}; generate it with evaluation/rubric_to_toml.py")
+        raise HarnessError(f"{spec.where}: no {toml_path}; generate it with evals/rubric_to_toml.py")
     try:
         rubric = load_paper_rubric(toml_path)
     except ValueError as error:
