@@ -51,3 +51,44 @@ Tags         : [DECISION] [FIXED] threshold fixed before its result was seen; [F
            --labels custom --outdir work/pb/<GSE>
   Jobs   : 63971722 GSE263468 (4 CPU, 96G); 63971723 GSE243292; 63971724 GSE303823; 63971725 GSE284141;
            63971726 GSE138852 (after 723); 63971727 GSE287652 (after 724)
+  Result : all six COMPLETED (GSE263468 2 min 41 s; others 10-41 s). Outputs work/pb/<GSE>/. Labels in
+           this pass: custom object mmc_subclass for every cell (non-neurons at subclass level).
+
+[2026-11-13T12:02Z] F1 wrote harvest/READY (table v1, 891,195 rows, 45 columns, md5 d78803b5...). Read its
+  README: cus_mmc_broad uses the SEA-AD supertype inside VLMC (Pericyte/SMC -> mural) and Microglia-PVM
+  (Lymphocyte -> lymphoid, Monocyte -> other_myeloid). Our first pass grouped non-neurons by subclass.
+  [DECISION] Re-run the pseudobulk pass with labels from F1's table (the brief's source of labels):
+           group = cus_mmc_subclass for neurons, cus_mmc_broad otherwise; excl = cus_cell_class
+           'Exclude (QC)'. The first pass (work/pb/) is kept and every cell is compared with F1's table.
+
+[2026-11-13T12:00Z] Reference download (kept in ref/, git-ignored):
+  https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt
+  fetched 2026-11-13 12:00 UTC, sha256 86cc190fcae1abcd77a13ddba9a34327150477f4e3c6bcadd7f445b26dd31246.
+  [PRIOR-KNOWLEDGE] config/ieg_stress_genes.tsv: 38 immediate-early / stress / heat-shock genes written
+  from memory of Tyssowski 2018 (Neuron) and van den Brink 2017 (Nat Methods); not downloaded.
+
+[2026-11-13T13:00Z] Synthetic tests (tests/make_synthetic.py, Mac only), planted answers:
+  - label swap of L5 IT / L6 IT in the sorted fraction -> both 'does not match', each the reciprocal best
+    match of the other label: FOUND
+  - 30 genes under-counted 30-fold in GSE263468 -> D2 floor drops exactly those 30 there: FOUND
+  - glial ambient in unsorted, neuronal in sorted -> glial markers excluded from the similarity genes and
+    flagged as 'non_neuronal_ambient' in the genes-that-differ table: FOUND
+  - study-wide bias in GSE303823 -> centring kept (median margin 0.34 centred vs 0.19 uncentred)
+  - 4x shift in 20 genes of sorted Sst -> 18 of 20 genes flagged in step 8 with no false 'other' genes for
+    Sst; the similarity point estimate falls below the unsorted range but its jackknife interval does not,
+    so the verdict stays 'matches'. Recorded as a limit: a shift in 20 of ~200 genes does not move a rank
+    correlation much.
+  - leakage: sorted-fraction counts scrambled (own random stream; unsorted files byte-identical) ->
+    gene universe and every discriminating gene set byte-identical: PASS.
+  [DECISION, before real data] Verdict 'matches with a shift' requires the whole 95% jackknife interval below
+  the unsorted range (the synthetic run showed point estimates alone call noise a shift); a column
+  point_below_normal_range shows where the point alone is below.
+  [FIX] 'mutual' now means reciprocal best match (A's g -> B's j and B's j -> A's g), whatever the names.
+
+[2026-11-13T13:05Z] STEP 02 - pass 2 and analyses
+  Command: bash scripts/submit.sh pass2 4 96G 02:00:00 -- scripts/run_pass2.sh
+           (00b_harvest_labels -> 01_pseudobulk x 6 with --labels-tsv -> 00c_library_table --harvest
+            -> 00d_gene_categories)
+           bash scripts/submit.sh analyses 4 64G 03:00:00 --dependency=afterok:<pass2> -- scripts/run_analyses.sh
+           (02_profiles: main, dropseq, entorhinal, main_500genes)
+  Jobs   : 63973082 (pass2), 63973083 (analyses)

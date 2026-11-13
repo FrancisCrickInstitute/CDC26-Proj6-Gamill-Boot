@@ -41,3 +41,26 @@ No cell-type label of any kind was read to make these files. Read every table wi
 - **What the pruning rule cannot tell apart.** It drops a gene detected in fewer than a tenth as many nuclei as the median of the rest of its panel. That catches a quantification gap (GSE263468, spec 4.4), but would drop a gene expressed by only a small subset of the class in the same way. `panel_detection_by_library` lets either reading be checked.
 - **Panels.** No gene is in two panels. Pan-neuronal genes (SNAP25, SYT1) and RBFOX3 (the NeuN sort marker) are in no panel; for "any neuron" take the larger of the two neuron fractions. CSF1R, C3 and DOCK8 in the microglia panel are shared with other myeloid cells. The other-myeloid panel and the non-T genes of the lymphoid panel come from the literature, not from the team's sources. Details: `scripts/PANELS_AND_RULES.md`, `scripts/panel_excluded.tsv`.
 - **Nothing is filtered.** Every deposited nucleus has a row, including those with zero counts.
+
+## This run (2026-11-13, panels SHA-256 `e36daadf…`)
+
+All seven studies are in `evidence.tsv.gz`: 891,195 nuclei, keys unique, studies in the order above (`verify_evidence.tsv`). `n_counts`, `n_genes` and `pct_mito` equal F1's independent computation for every nucleus (`check_against_f1.tsv`). No matrix had non-integer or negative counts, and no nucleus had zero counts.
+
+Panel genes pruned by the rule (detection rate against the median of the rest of the panel), and genes absent from the matrix:
+
+| Study | Pruned | Absent from the matrix |
+|---|---|---|
+| GSE263468 | AQP4 (0.07% vs 4.3%), PLP1 (0.41% vs 9.4%), PDGFRA (0.91% vs 14.1%), TMEM119, CLDN5, ACTA2, NKG7, LUM, COL1A2, FOXJ1 | none |
+| GSE327289 | CBLN2, TMEM119 | 16: SLC32A1, SST, PVALB, VIP, LHX6, FCN1, S100A8, S100A9, CD3E, NKG7, MS4A1, KCNJ8, CNN1, LUM, COL1A1, FOXJ1 |
+| GSE243292 | FCN1, LUM, FOXJ1 | none |
+| GSE303823 | FCN1, S100A9, MS4A1, LUM, FOXJ1 | none |
+| GSE284141 | TMEM119, MS4A1, CNN1, LUM, FOXJ1 | none |
+| GSE138852 | none | 21, leaving the lymphoid panel with CD247 alone |
+| GSE287652 | LUM, FOXJ1 | none |
+
+Things a reader of these numbers needs:
+
+- **GSE263468.** The three gaps of spec 4.4 that sit in these panels (AQP4, PLP1; SNAP25 is in no panel) were caught; PDGFRA, CLDN5 and ACTA2 fell by the same rule, so the OPC, endothelial and mural fractions here rest on 3, 5 and 6 genes. GFAP (1.1% detected) was kept: it is above a tenth of the astrocyte median. One library of 57 nuclei was too small for Scrublet.
+- **GSE327289**: no mitochondrial genes, so `pct_mito` is empty; its inhibitory panel is GAD1, GAD2, ADARB2 only.
+- **GSE138852**: `pct_mito` is on 11 genes (MT-ATP8 and MT-ND6 are not in its matrix), so it is not quite the same quantity as in the other studies. Its filtered gene set removes most immune and vascular panel genes.
+- **Doublet flags are not comparable between studies.** Share of nuclei flagged at Scrublet's automatic threshold: GSE263468 0.23%, GSE327289 0.29%, GSE243292 4.4%, GSE303823 0.08%, GSE284141 2.5%, GSE138852 1.2%, GSE287652 0.23%. The threshold is placed per library from the shape of the simulated scores, and it lands very differently in different studies.

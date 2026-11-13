@@ -30,3 +30,23 @@ Times are UTC.
        Code and synthetic data updated; new test for it. Locally 12 passed.
 12:07  Job 63971657: tests again (t2). Job 63971658: dry run on F1's draft build1 table, a format and timing
        check only (05_dryrun_draft.sh build1 8 ...; 8 CPUs, 64 GB, 1 h). Its numbers are not reported.
+12:08  Mrinal (via orchestrator): the cell-by-cell mapping is the core deliverable; distributions and Jaccard are
+       built on it. Rule: never read, list, open or copy the project root's META_DATA.xlsx (never touched; the
+       project root has not been listed by F4).
+12:10  Job 63971658 (dry run on build1) FAILED in 4 s: /usr/bin/time is not in the container. Not re-run: F1's
+       harvest/READY appeared meanwhile, so the real run replaces it.
+12:10-12:55  Paused (provider rate limit).
+12:55  Mrinal: teams' labels primary, ours secondary (fill cells no team labels; mark which source supplied
+       each cell's label); verdict threshold stays 0.75; CL-hierarchy-only disagreements counted separately.
+       F2 READY (12:06). F2's labels.tsv.gz mmc_broad already follows F1's rule (supertype decides for
+       Pericyte/SMC/Monocyte/Lymphocyte); F2's vocab_to_class.tsv has the subclass-only alternative.
+       F1's vocabulary maps every label by meaning; only 2 rows mention the ontology (fable's GSE303823
+       'Neuron FOXP2+/PDE10A+', 4,887 cells, outside_vocabulary because the team gave the generic CL 'neuron').
+13:00  New: f4_cell_mapping.py (the mapping, README), f4_trajectories.py (author label <-> every source's
+       labels, full distributions), f4_concordance.py now reads only the mapping (+ --az-unplaced keep for the
+       pre-planned sensitivity analysis). ANALYSIS_PLAN.md addendum 13:05 records the decisions.
+       Locally 16 tests passed (brute-force cell-level checks, sklearn checks, relation rules, best-available
+       precedence, team agreement, trajectories against the mapping).
+13:12  Jobs: 63973156 tests3 (00_tests.sh t3 4; 4 CPUs, 16 GB, 30 min);
+       63973157 real (10_concordance.sh r1 16; 16 CPUs, 96 GB, 2 h): mapping -> trajectories -> statistics ->
+       sensitivity (Azimuth unplaced kept) -> report tables; mapping and README copied to the folder top.

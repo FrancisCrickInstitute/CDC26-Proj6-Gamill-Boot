@@ -14,3 +14,7 @@ Track A is already going in a diffent session, kill agents in this session worki
 ## 2026-11-13T11:58Z (message 2169)
 
 Flag it in a clear place to the other agents in the other session if important and then kill
+
+## 2026-11-13T12:58Z (message 2371)
+
+Go go, interrupt and restart any stalled subagents

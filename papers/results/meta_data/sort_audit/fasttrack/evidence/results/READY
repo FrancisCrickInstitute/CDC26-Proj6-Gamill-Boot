@@ -1,0 +1,16 @@
+F7 evidence READY, updated 2026-11-13T13:00:29Z
+
+evidence.tsv.gz holds 891195 nuclei from 7 studies, in this order:
+  GSE263468	424528 rows	appended 2026-11-13T13:00:20Z
+  GSE327289	37265 rows	appended 2026-11-13T13:00:20Z
+  GSE243292	122606 rows	appended 2026-11-13T13:00:26Z
+  GSE303823	87470 rows	appended 2026-11-13T13:00:27Z
+  GSE284141	178406 rows	appended 2026-11-13T13:00:28Z
+  GSE138852	13214 rows	appended 2026-11-13T13:00:28Z
+  GSE287652	27706 rows	appended 2026-11-13T13:00:29Z
+
+Still to come: none, all seven studies are in.
+
+evidence.tsv.gz sha256 33b268cb78ebc7f2eca6fb558471866a5e570868dc352d4398a473c4697b830f
+Columns and caveats: README.md. Panel genes kept or pruned per study: panel_used.tsv.
+Read with keep_default_na=False: empty means not measured or not scored.

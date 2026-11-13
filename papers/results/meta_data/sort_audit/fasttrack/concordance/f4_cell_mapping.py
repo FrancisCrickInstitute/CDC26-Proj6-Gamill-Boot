@@ -107,9 +107,9 @@ def levels(labels: pd.Series, classes: pd.Series, scope: pd.Series) -> pd.Series
     frame = frame[frame["cls"] != ""]
     uniq = frame.drop_duplicates()
     sole = uniq.groupby(["scope", "cls"])["label"].transform("size") == 1
-    uniq = uniq.assign(level=np.where(
-        sole | uniq["label"].str.lower().str.contains("unresolved")
-        | [norm(lb) in SYNONYMS.get(c, ()) for lb, c in zip(uniq["label"], uniq["cls"])], "class", "subtype"))
+    named = np.array([norm(lb) in SYNONYMS.get(c, ()) for lb, c in zip(uniq["label"], uniq["cls"])], dtype=bool)
+    unresolved = uniq["label"].str.lower().str.contains("unresolved").to_numpy()
+    uniq = uniq.assign(level=np.where(sole.to_numpy() | unresolved | named, "class", "subtype"))
     key = pd.MultiIndex.from_frame(pd.DataFrame({"label": labels.to_numpy(), "cls": classes.to_numpy(),
                                                  "scope": scope.to_numpy()}))
     lut = uniq.set_index(["label", "cls", "scope"])["level"]
@@ -286,7 +286,7 @@ def build(cells_path: str, f2_dir: str | None) -> tuple[pd.DataFrame, dict]:
 
 
 def readme(m: pd.DataFrame, info: dict) -> str:
-    srcs = [s for s in SOURCE_NAMES if f"{s}_relation" in m.columns]
+    srcs = [s for s in SOURCE_NAMES + ["mapped"] if f"{s}_relation" in m.columns]
     lines = ["# `cell_mapping.tsv.gz`: what each source called every deposited cell", "",
              f"Written by `f4_cell_mapping.py` (agent F4, fast track) from `{info['cells']}`"
              f"{'' if not isinstance(info['f2'], dict) else ' and ' + info['f2']['labels']}. "

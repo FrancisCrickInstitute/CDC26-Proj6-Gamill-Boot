@@ -15,8 +15,11 @@ sha256sum *.py > "$RUN/code_sha256.txt"
 RC=${PIPESTATUS[0]}
 echo "tests exit code: $RC"
 "$PY" -u make_synthetic.py --out "$RUN/synthetic" --seed 1
-"$PY" -u f4_concordance.py --cells "$RUN/synthetic/cells.tsv.gz" --f2-labels "$RUN/synthetic/f2_labels.tsv.gz" \
-  --out "$RUN/demo" --workers "$WORKERS" > "$RUN/demo.log" 2>&1
+mkdir -p "$RUN/synthetic/f2" && mv "$RUN/synthetic/f2_labels.tsv.gz" "$RUN/synthetic/f2/labels.tsv.gz" && echo ok > "$RUN/synthetic/f2/READY"
+{ "$PY" -u f4_cell_mapping.py --cells "$RUN/synthetic/cells.tsv.gz" --f2-dir "$RUN/synthetic/f2" --out "$RUN/demo" \
+  && "$PY" -u f4_trajectories.py --mapping "$RUN/demo/cell_mapping.tsv.gz" --out "$RUN/demo/trajectories" \
+  && "$PY" -u f4_concordance.py --mapping "$RUN/demo/cell_mapping.tsv.gz" --out "$RUN/demo" --workers "$WORKERS"; } \
+  > "$RUN/demo.log" 2>&1
 RC2=$?
 tail -5 "$RUN/demo.log"
 if [ -f "$CODE/f4_report.py" ]; then

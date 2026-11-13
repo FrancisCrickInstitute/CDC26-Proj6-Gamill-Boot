@@ -29,3 +29,14 @@ Source of each rule: **spec** = `docs/spec/2026-11-13-sort-audit-design.md`; **R
 | 21 | Marker (spec 7.8) | Not computed here: it needs expression, and F6 computes per-subtype profiles | brief |
 
 What the authors' labels already show (R1: inhibitory neurons 21.2% of neurons sorted against 23.7% unsorted) is known in advance and is not a result of this test.
+
+## Addendum, 2026-11-13 13:00 UTC: other teams' labels as a check (Mrinal's decision)
+
+Written before either team's labels were tabulated by fraction. Mrinal decided that the teams' labels are used wherever possible: the custom team's per-cell MapMyCells subclasses stay primary; a second team's labels that resolve neuronal subtypes repeat the paired comparison as a check; F2's labels become a secondary check, mainly for the nuclei the custom team's QC dropped.
+
+| # | Rule | Value |
+|---|---|---|
+| 22 | fable5.1 | Cells in fable5.1's object (`fab_in_final`). Target set from `fab_class`. Subtype = `fab_fine` (13 SEA-AD-like neuronal subclasses; it has no Chandelier, Sncg, Pax6, Lamp5 Lhx6 or Sst Chodl). "subclass unassigned" (67 cells) left out of the subtype composition, kept in the target-set total. No probability, so no `g300_p50` variant. Paired comparison only (all rules 4 to 17 as above) |
+| 23 | clawbio | Cells in clawbio's combined object (`cla_in_final`). Target set from `cla_class`. Subclass = the first two words of `cla_fine` (for example "InN PVALB", "L2-3 CUX2"), except that "InN LAMP5 LHX6 *" stays "InN LAMP5 LHX6"; supertype = `cla_fine`. `Exc_unresolved` and `Inh_unresolved` left out of the subtype composition, kept in the target-set total. Paired comparison only |
+| 24 | F2 | As the first pass, on every GSE263468 nucleus; F2's subclass bootstrap probability for the `g300_p50` variant, as F2's report recommends at subclass level |
+| 25 | What counts as agreement | A check agrees with the primary result for a subtype that both label sets resolve under the same name when the two verdicts are the same; differences are listed, not resolved. These labels are curated per cluster and were made by pipelines that could see the sort column (fable5.1, clawbio), so they are a check on the classifier, not a blind result |

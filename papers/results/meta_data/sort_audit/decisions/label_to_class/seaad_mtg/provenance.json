@@ -1,0 +1,44 @@
+{
+  "status": "proposed",
+  "record": "decisions/label_to_class/seaad_mtg",
+  "made_by": {
+    "agent": "A13 (label-to-class tables)",
+    "model": "Claude Opus 5.5 (anthropic/claude-opus-5-5)",
+    "harness": "OpenCode",
+    "orchestrating_session": "ses_e2fcd48cbffePcRb3ZwQo0Jd83"
+  },
+  "made_at": "2026-11-13T13:01Z",
+  "accepted_by": null,
+  "accepted_at": null,
+  "brief": {
+    "path": "docs/prompts/dispatched/1957-a13-label-to-class-tables.md",
+    "sha256": "18f973fedb34d22ac7d347ae0892462dd6b04c29ad33f178c152abb4921c7446"
+  },
+  "cell_ontology": {
+    "release": "cl/releases/2026-06-08",
+    "file": "cl-basic.obo",
+    "url": "http://purl.obolibrary.org/obo/cl/releases/2026-06-08/cl-basic.obo",
+    "sha256": "73996c6349283e7a8cbd8183367a1cb810d0077e9c291ae0c72bd31e869f8c1c",
+    "parser": "celltype-ontology-mapper 0.2.2 (worktree commit 09e2c611), load_ontology, imported read-only"
+  },
+  "files_sha256": {
+    "request/README.md": "f576f1965d540574453be2519313dd166d3a74e5b1ac760b602cef861832736b",
+    "request/build_table.py": "94bbffec9b04c3248e13a91e114286db3b5d32de6defe26af2095adcae200afe",
+    "request/f2_precheck.json": "b34d46aa29461a44837276c1c2a952f74957995bf1ab763fb4999c82addf5c66",
+    "request/published_supertype_page.html": "403ce674c0178587284ac5e831005fc9f7d1a89cb38c37409a20b871f7a5b8ce",
+    "request/taxonomy_sea_ad_mtg.tsv": "8a2f4635864926c7c480267f7263fe33bbdb3867d663c133a93b9eec1fe92a14",
+    "response/build_output.txt": "b313015a1a530a3e7e44d5ff47474b828d7b4913b2673b2908f7c4fc7d808c8c",
+    "response/test_output.txt": "64b8a4d596bc17042f1832b5b0a4575439d6f9cc6ba7b5b4035c97f6c9743cf7",
+    "decision.tsv": "36c316e684b8c6a7149c074cf52eb283d35eec18d0f8a68354f9b2a8c5e85f6e",
+    "label_to_class.tsv": "36c316e684b8c6a7149c074cf52eb283d35eec18d0f8a68354f9b2a8c5e85f6e",
+    "DECISION.md": "1520987d90fd9721aa4d57b4980e8b1a6ecd9ef3e799fb9279782ea79d3077d0"
+  },
+  "classifier": {
+    "name": "MapMyCells (cell_type_mapper)",
+    "taxonomy": "SEA-AD MTG CCN20230505",
+    "reference_file": "precomputed_stats.20231120.sea_ad.MTG.h5",
+    "reference_md5": "60ee2e7e19b34d40ff91841777b34c9d"
+  },
+  "vocabulary_source": "taxonomy tree of the reference file (extracted by F2 job 63971513), checked equal to the Allen Institute published supertype table",
+  "data_used": "none"
+}

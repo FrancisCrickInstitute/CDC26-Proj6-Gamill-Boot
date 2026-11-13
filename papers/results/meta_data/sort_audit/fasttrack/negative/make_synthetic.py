@@ -117,8 +117,14 @@ def main() -> None:
     fab_in = rng.random(n) < 0.93
     df["fab_in_final"] = np.where(fab_in, "true", "false")
     df["fab_class"] = np.where(fab_in, relabel(rng, true, 0.002), "")
-    df["cla_in_final"] = ""
-    df["cla_class"] = ""
+    cla_in = rng.random(n) < 0.92
+    df["cla_in_final"] = np.where(cla_in, "true", "false")
+    df["cla_class"] = np.where(cla_in, relabel(rng, true, 0.002), "")
+    for t, inn in (("cus", cus_in), ("fab", fab_in), ("cla", cla_in)):
+        mtg = relabel(rng, true, 0.003)
+        mtg = np.where(mtg == "mural", "fibroblast", np.where(mtg == "lymphoid", "microglia", mtg))
+        df[f"{t}_ct_mtg_class"] = np.where(inn, mtg, "")
+        df[f"{t}_ct_pfc_class"] = np.where(inn, relabel(rng, true, 0.003), "")
     az = relabel(rng, true, 0.006)
     conf = np.clip(rng.beta(np.where(df["chemistry_family"] == "dropseq", 2.5, 12), 1.0), 0, 1).round(4)
     unpl = rng.random(n) < 0.01
@@ -144,7 +150,7 @@ def main() -> None:
     vrows += [{"source": "authors", "column": "GSE263468:Major_celltypes", "value": c, "n_cells": 1,
                "broad_class": c, "basis": "synthetic"} for c in BROAD]
     vrows += [{"source": "clawbio", "column": "major_celltype", "value": "x", "n_cells": 1,
-               "broad_class": "UNMAPPED", "basis": "synthetic"}]
+               "broad_class": "astrocyte", "basis": "synthetic"}]
     pd.DataFrame(vrows).to_csv(os.path.join(a.outdir, "vocab_to_class.tsv"), sep="\t", index=False)
     # F2 labels
     s = df["study"] == "GSE263468"

@@ -32,3 +32,30 @@ run inside the project container through env/R-4.6.0 with BABS_CMD=bash, partiti
 [2026-11-13T12:02Z] f3_io.py updated after reading F1's 01_build_table.py (read-only): vocab_to_class.tsv
   is keyed by (source, column); pct_mito is 100 x counts on the 13 genes / n_counts (percent).
   Real runs pass --mito-scale percent.
+  63971630 (f3smoke-status) COMPLETED 00:02:35, MaxRSS 0.36 GB. Both smoke outputs as on the Mac.
+[2026-11-13T12:03Z] SIMULATION of interval coverage (sim_intervals.py; no data; spec 6.6 "interval simulation").
+  Command: as above with --cpus-per-task=2 --mem=4G --time=01:00:00 --job-name=f3sim
+           scripts/run_step.sh scripts/sim_intervals.py --out out/sim/interval_coverage.tsv --reps 2000
+  Job 63971681 COMPLETED 00:02:27. Output out/sim/interval_coverage.tsv.
+[2026-11-13T12:04Z] harvest/READY seen (version 1, 12:02Z, md5 d78803b5...). F2 labels.tsv.gz complete
+  (checks.json all_passed, 424,528 rows). F7 evidence not yet READY.
+[2026-11-13T12:05Z] RUN 1, label analysis. Job 63971824 (f3labels): f3_negative.py on harvest v1 -> out/labels.
+  COMPLETED 00:00:40, MaxRSS 1.0 GB, 0 warnings. 10 labellings present for GSE263468, 5 for GSE327289.
+  Output NOT OPENED: superseded (see below).
+[~12:10-12:55Z] Paused by a provider rate limit.
+[2026-11-13T12:57Z] Mrinal's decision: teams' labels lead. THRESHOLDS.md section 11 written (team agreement sets,
+  composites <team>+f2 / <team>+az filling the nuclei a team's QC dropped, dropped-nuclei table), before any
+  output was opened. Code changed: f3_io.py, f3_negative.py, f3_status.py, f3_tables.py; tested on synthetic data.
+[2026-11-13T12:59Z] harvest/READY now version 2 (12:56Z, 65 columns, md5 ec285d08...): F1's log says the 45
+  version-1 columns are unchanged cell for cell; 20 columns added (teams' per-cell CellTypist labels, finest labels).
+  RUN 2: job 63973095 (f3labels2) on v2 -> out/labels_v2, COMPLETED 00:00:54. Output NOT OPENED: superseded.
+[2026-11-13T13:02Z] THRESHOLDS.md section 12: the teams' per-cell CellTypist labels added as labellings (not used
+  as the "other labelling" of anyone's rule 4). Code changed and tested on synthetic data.
+[2026-11-13T13:05Z] RUN 3 (definitive), label analysis. Job 63973191 (f3labels3):
+  scripts/run_step.sh scripts/f3_negative.py --cells $FT/harvest/cells.tsv.gz --vocab $FT/harvest/vocab_to_class.tsv
+  --f2 $FT/mmc_gse263468/labels.tsv.gz --outdir out/labels_v3 --mito-scale percent   (4 CPU, 48G, 2h)
+  Inputs: cells.tsv.gz md5 ec285d089894e2fc8028f80a2db5169d; F2 labels.tsv.gz md5 d7278f61aba0b7084568b4a2321171dc.
+[2026-11-13T13:06Z] evidence/READY seen (13:00:29Z, all seven studies, sha256 33b268cb...).
+  STATUS RUN (spec 6.4). Job 63973193 (f3status):
+  scripts/run_step.sh scripts/f3_status.py --cells $FT/harvest/cells.tsv.gz --evidence $FT/evidence/evidence.tsv.gz
+  --vocab $FT/harvest/vocab_to_class.tsv --f2 $FT/mmc_gse263468/labels.tsv.gz --outdir out/status (4 CPU, 64G, 3h)

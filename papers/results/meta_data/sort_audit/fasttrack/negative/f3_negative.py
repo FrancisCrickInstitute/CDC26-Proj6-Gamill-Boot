@@ -210,7 +210,7 @@ def main() -> None:
                                 floors[(name, den, sname, k)] = fl
 
         # rule 4 pairs and detection (THRESHOLDS 7)
-        b_list = [b for b in present if not fio.is_composite(b)
+        b_list = [b for b in present if not fio.is_composite(b) and not fio.is_ct(b)
                   and not (fio.LABELLINGS[b]["source"] == "az" and b != "az")]
         for name in present:
             cc = ccodes[name]
@@ -453,13 +453,13 @@ def main() -> None:
                                                  "rule2_ge30": bool(y.sum() >= 30), "rule2_ge50": bool(y.sum() >= 50),
                                                  "call": "no floor (no unsorted control in this study); rules 1 and 4 not applied"})
         # agreement on the cells outside the target set
-        b_list = present
+        b_list = [b for b in present if not fio.is_ct(b)]
         for A in present:
             ca = c327[A].cat.codes.to_numpy().astype(np.int64)
             off_idx = [CAT_INDEX[c] for c in fio.BROAD if c not in target]
             a_off = np.isin(ca, off_idx)
             for B in b_list:
-                if B == A or fio.LABELLINGS[B]["source"] == fio.LABELLINGS[A]["source"]:
+                if B == A or fio.same_source(A, B):
                     continue
                 cb = c327[B].cat.codes.to_numpy().astype(np.int64)
                 denom = a_off & (cb != CAT_INDEX["not_in_object"])

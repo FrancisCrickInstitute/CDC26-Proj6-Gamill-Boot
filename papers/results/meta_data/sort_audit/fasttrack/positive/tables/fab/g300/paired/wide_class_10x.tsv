@@ -1,0 +1,53 @@
+donor	region	chemistry	fraction	target_total	excitatory_neuron	inhibitory_neuron
+GSE263468_D103	Precuneus (BA7)	10x_3p_v3	neun_sorted	1465.0	1061.0	404.0
+GSE263468_D103	Precuneus (BA7)	10x_3p_v3	unsorted	2484.0	1890.0	594.0
+GSE263468_D103	Prefrontal cortex (BA9)	10x_3p_v2	neun_sorted	3725.0	2899.0	826.0
+GSE263468_D103	Prefrontal cortex (BA9)	10x_3p_v2	unsorted	1433.0	1090.0	343.0
+GSE263468_D112	Prefrontal cortex (BA9)	10x_3p_v3	neun_sorted	6222.0	4585.0	1637.0
+GSE263468_D112	Prefrontal cortex (BA9)	10x_3p_v3	unsorted	1901.0	1217.0	684.0
+GSE263468_D114	Prefrontal cortex (BA9)	10x_3p_v3	neun_sorted	7970.0	6116.0	1854.0
+GSE263468_D114	Prefrontal cortex (BA9)	10x_3p_v3	unsorted	4985.0	3501.0	1484.0
+GSE263468_D124	Prefrontal cortex (BA9)	10x_3p_v3	neun_sorted	10739.0	7977.0	2762.0
+GSE263468_D124	Prefrontal cortex (BA9)	10x_3p_v3	unsorted	4989.0	3498.0	1491.0
+GSE263468_D137	Precuneus (BA7)	10x_3p_v3	neun_sorted	5076.0	3538.0	1538.0
+GSE263468_D137	Precuneus (BA7)	10x_3p_v3	unsorted	1960.0	1293.0	667.0
+GSE263468_D137	Prefrontal cortex (BA9)	10x_3p_v3	neun_sorted	4738.0	3393.0	1345.0
+GSE263468_D137	Prefrontal cortex (BA9)	10x_3p_v3	unsorted	1771.0	1143.0	628.0
+GSE263468_D140	Precuneus (BA7)	10x_3p_v3	neun_sorted	4615.0	3796.0	819.0
+GSE263468_D140	Precuneus (BA7)	10x_3p_v3	unsorted	1722.0	1342.0	380.0
+GSE263468_D145	Precuneus (BA7)	10x_3p_v3	neun_sorted	4466.0	3257.0	1209.0
+GSE263468_D145	Precuneus (BA7)	10x_3p_v3	unsorted	1323.0	778.0	545.0
+GSE263468_D145	Primary visual cortex (BA17)	10x_3p_v3	neun_sorted	1403.0	1287.0	116.0
+GSE263468_D145	Primary visual cortex (BA17)	10x_3p_v3	unsorted	1426.0	1267.0	159.0
+GSE263468_D146	Precuneus (BA7)	10x_3p_v3	neun_sorted	3916.0	3331.0	585.0
+GSE263468_D146	Precuneus (BA7)	10x_3p_v3	unsorted	1621.0	1335.0	286.0
+GSE263468_D146	Primary visual cortex (BA17)	10x_3p_v3	neun_sorted	2875.0	2413.0	462.0
+GSE263468_D146	Primary visual cortex (BA17)	10x_3p_v3	unsorted	1791.0	1445.0	346.0
+GSE263468_D18	Prefrontal cortex (BA9)	10x_3p_v3	neun_sorted	6898.0	5542.0	1356.0
+GSE263468_D18	Prefrontal cortex (BA9)	10x_3p_v3	unsorted	2759.0	1992.0	767.0
+GSE263468_D19	Prefrontal cortex (BA9)	10x_3p_v3	neun_sorted	5694.0	4358.0	1336.0
+GSE263468_D19	Prefrontal cortex (BA9)	10x_3p_v3	unsorted	2667.0	2098.0	569.0
+GSE263468_D30	Prefrontal cortex (BA9)	10x_3p_v2	neun_sorted	4010.0	3050.0	960.0
+GSE263468_D30	Prefrontal cortex (BA9)	10x_3p_v2	unsorted	2833.0	2112.0	721.0
+GSE263468_D32	Precuneus (BA7)	10x_3p_v3	neun_sorted	3587.0	3040.0	547.0
+GSE263468_D32	Precuneus (BA7)	10x_3p_v3	unsorted	990.0	753.0	237.0
+GSE263468_D35	Prefrontal cortex (BA9)	10x_3p_v3	neun_sorted	6231.0	4810.0	1421.0
+GSE263468_D35	Prefrontal cortex (BA9)	10x_3p_v3	unsorted	3555.0	2600.0	955.0
+GSE263468_D44	Precuneus (BA7)	10x_3p_v3	neun_sorted	4117.0	3312.0	805.0
+GSE263468_D44	Precuneus (BA7)	10x_3p_v3	unsorted	3555.0	2865.0	690.0
+GSE263468_D45	Prefrontal cortex (BA9)	10x_3p_v2	neun_sorted	4370.0	3404.0	966.0
+GSE263468_D45	Prefrontal cortex (BA9)	10x_3p_v2	unsorted	1752.0	1298.0	454.0
+GSE263468_D49	Prefrontal cortex (BA9)	10x_3p_v2	neun_sorted	7646.0	5848.0	1798.0
+GSE263468_D49	Prefrontal cortex (BA9)	10x_3p_v2	unsorted	2533.0	1774.0	759.0
+GSE263468_D50	Prefrontal cortex (BA9)	10x_3p_v2	neun_sorted	5378.0	3744.0	1634.0
+GSE263468_D50	Prefrontal cortex (BA9)	10x_3p_v2	unsorted	1235.0	784.0	451.0
+GSE263468_D50	Primary visual cortex (BA17)	10x_3p_v3	neun_sorted	3101.0	2686.0	415.0
+GSE263468_D50	Primary visual cortex (BA17)	10x_3p_v3	unsorted	929.0	766.0	163.0
+GSE263468_D60	Prefrontal cortex (BA9)	10x_3p_v2	neun_sorted	957.0	748.0	209.0
+GSE263468_D60	Prefrontal cortex (BA9)	10x_3p_v2	unsorted	539.0	376.0	163.0
+GSE263468_D75	Prefrontal cortex (BA9)	10x_3p_v3	neun_sorted	2111.0	1675.0	436.0
+GSE263468_D75	Prefrontal cortex (BA9)	10x_3p_v3	unsorted	689.0	546.0	143.0
+GSE263468_D76	Primary visual cortex (BA17)	10x_3p_v3	neun_sorted	1864.0	1666.0	198.0
+GSE263468_D76	Primary visual cortex (BA17)	10x_3p_v3	unsorted	1091.0	917.0	174.0
+GSE263468_D91	Prefrontal cortex (BA9)	10x_3p_v3	neun_sorted	3154.0	2279.0	875.0
+GSE263468_D91	Prefrontal cortex (BA9)	10x_3p_v3	unsorted	883.0	595.0	288.0

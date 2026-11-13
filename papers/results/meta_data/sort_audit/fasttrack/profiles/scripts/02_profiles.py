@@ -491,7 +491,10 @@ def main():
                     pm = tf + (jA["pseudo_mean"] - tf) + (jB["pseudo_mean"] - tf)
                 se, lo, hi = fc.jk_interval(r.rho_same, var, df)
                 row.update({"rho_same_deterministic": tf, "jk_se": se, "ci_low": lo, "ci_high": hi, "jk_df": df,
-                            "jk_pseudo_mean_deterministic": pm, "loo_min": lo_loo, "loo_max": hi_loo,
+                            "jk_pseudo_mean_deterministic": pm,
+                            "loo_min_deterministic": lo_loo, "loo_max_deterministic": hi_loo,
+                            # leave-one-donor-out range moved onto the thinned scale of rho_same
+                            "loo_min": r.rho_same + (lo_loo - tf), "loo_max": r.rho_same + (hi_loo - tf),
                             "n_donors_A": len(A.donors), "n_donors_B": len(B.donors)})
             if g in normal.index:
                 nr = normal.loc[g]

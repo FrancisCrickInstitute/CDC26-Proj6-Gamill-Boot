@@ -47,3 +47,47 @@ project container through env/R-4.6.0 with BABS_CMD=bash, partition ncpu, accoun
 
 [2026-11-13T12:04Z] SMOKE TEST on NEMO with the synthetic table (SLURM job 63971680)
   Command: cd $OUT && bash scripts/submit_bash.sh smoke 2 16G 00:30:00 -- scripts/run_smoke.sh
+  Result : COMPLETED 35 s (MaxRSS 0.8 GB). numpy/pandas/scipy load in the container; all four scripts ran on the
+           synthetic table; F2 path ran.
+
+[2026-11-13T12:02Z] harvest/READY seen (F1, 12:02:14Z; cells.tsv.gz md5 d78803b5648e90ac4e249bbe2638910b).
+  Read harvest/README.md and the custom rows of vocab_to_class.tsv: pct_mito is a percentage on the 13 protein-coding
+  genes; cus_mmc_broad maps Microglia-PVM to microglia (Lymphocyte/Monocyte supertypes elsewhere).
+
+[2026-11-13T12:02Z] STEP 1-3, custom team's labels (SLURM job 63971712)
+  Command: cd $OUT && bash scripts/submit_bash.sh cus 4 32G 01:30:00 -- scripts/run_cus.sh
+  Result : COMPLETED 53 s, MaxRSS 0.85 GB. tables/cus/{counts.tsv.gz, qc_accounting.tsv, <qc>/paired, <qc>/pool}.
+           Positive control read first: 10x passes (oligodendrocyte 156x, OPC 62x, microglia 54x, astrocyte 37x;
+           every upper limit beyond tenfold). Drop-seq: OPC only 7.5x (fails its own line; stratum is secondary).
+           Paired 10x subclass: Chandelier 0.34 (0.26-0.44) depleted; 16 subclasses captured; Sst Chodl not assessable.
+
+[2026-11-13T12:20-12:55Z] Paused by a provider rate limit (orchestrator's note). On resuming, checked every job
+  (all COMPLETED) and the files on both sides before using them.
+
+[2026-11-13T12:55Z] Mrinal's decision via the orchestrator: teams' labels wherever possible; custom MapMyCells stays
+  primary; fable5.1 / clawbio subtype labels repeat the paired comparison as a check; F2 as secondary check.
+  F2's READY seen (12:06Z; labels.tsv.gz md5 d7278f61aba0b7084568b4a2321171dc). Read F2's REPORT.md: bootstrap
+  probability recommended at subclass level, which is what rule 2's sensitivity uses.
+  RULES.md addendum (rules 22-25) written before the team labels were tabulated by fraction.
+  01_counts.py extended with sources fab and cla (rules 22, 23).
+
+[2026-11-13T12:58Z] STEP 1-2, fable5.1 and clawbio labels (SLURM job 63972993)
+  Command: cd $OUT && bash scripts/submit_bash.sh teams 4 32G 01:00:00 -- scripts/run_teams.sh
+  Result : COMPLETED 58 s. tables/fab/, tables/cla/. Positive control passes in both strata for both.
+           No Chandelier/Sncg/Pax6 label in either; Vip, Sst, Lamp5 agree with the primary; Pvalb 0.85 / 0.87.
+
+[2026-11-13T12:58Z] STEP 1-2, F2's labels (SLURM job 63972994)
+  Command: cd $OUT && bash scripts/submit_bash.sh f2 4 32G 01:00:00 -- scripts/run_f2.sh
+  Result : COMPLETED 46 s. tables/f2/. 0 GSE263468 nuclei without an F2 label. Chandelier 0.35 (0.27-0.45)
+           depleted; every verdict as in the primary; Sst Chodl assessable (0.74, captured). Drop-seq OPC 5.7x.
+
+[2026-11-13T13:05Z] STEP 5, cross-tabulation of custom MapMyCells interneurons against fab_fine, cla_fine and F2
+  (SLURM job 63973093). Command: cd $OUT && bash scripts/submit.sh xtab 2 16G 00:20:00 -- scripts/05_crosstab.py
+  --cells ../harvest/cells.tsv.gz --f2-labels ../mmc_gse263468/labels.tsv.gz --out tables/crosstab_interneurons.tsv
+  Why    : the curated labellings have no Chandelier class, so the check has to go through what they call those cells.
+  Result : COMPLETED 11 s. Chandelier -> fable5.1 Pvalb 80% sorted / 92% unsorted; clawbio InN PVALB 83% / 92%;
+           F2 Chandelier 99.5% / 100%. Predicted merged Pvalb+Chandelier capture 0.87; fable5.1 0.85, clawbio 0.87.
+
+[2026-11-13T13:10-13:25Z] STEP 4, report. scripts/04_report_tables.py -> report_tables.md;
+  headline_paired_subclass.tsv; REPORT.md written by hand from the tables. Copied to NEMO with rsync.
+  No threshold was changed after a result was seen. Nothing written outside this folder. META_DATA.xlsx not touched.

@@ -43,6 +43,13 @@ LABELLINGS = {
     "cla": dict(source="cla", blind=False, cls="cla_class", final="cla_in_final"),
     "author": dict(source="author", blind=False, cls="author_class", final=None),
 }
+# The teams' per-cell CellTypist labels (THRESHOLDS.md section 12): analysed as labellings, never used as the
+# "other labelling" of rule 4 or of the agreement table; their own team's labels are excluded from their rule 4.
+_TEAM_PARTS = {"cus": ("cus", "cus_mmc"), "fab": ("fab",), "cla": ("cla",)}
+for _t, _p in _TEAM_PARTS.items():
+    for _m in ("mtg", "pfc"):
+        LABELLINGS[f"{_t}_ct_{_m}"] = dict(source=f"{_t}_ct_{_m}", blind=True, ct=True, cls=f"{_t}_ct_{_m}_class",
+                                          final=f"{_t}_in_final", parts=_p + (f"{_t}_ct_{_m}",))
 # Rows of vocab_to_class.tsv that hold each labelling's vocabulary, as F1's 01_build_table.py writes them:
 # (source, list of `column` values; None = every row of that source). F2 uses the same SEA-AD taxonomy as the
 # custom team's MapMyCells run, so its vocabulary is read from the custom team's mmc_subclass rows.
@@ -60,7 +67,9 @@ BASE_COLS = ["cell_key", "study", "library", "donor", "region", "region_group", 
              "chemistry_family", "fraction", "n_counts", "n_genes", "pct_mito"]
 LABEL_COLS = ["author_label", "author_class", "cus_in_final", "cus_class", "cus_mmc_broad",
               "cus_mmc_subclass", "cus_mmc_subclass_prob", "fab_in_final", "fab_class", "cla_in_final",
-              "cla_class", "az_final", "az_confidence", "az_unplaced", "az_class"]
+              "cla_class", "az_final", "az_confidence", "az_unplaced", "az_class",
+              "cus_ct_mtg_class", "cus_ct_pfc_class", "fab_ct_mtg_class", "fab_ct_pfc_class", "cla_ct_mtg_class",
+              "cla_ct_pfc_class"]
 
 
 def read_header(path: str) -> list[str]:
@@ -185,6 +194,10 @@ def is_composite(name: str) -> bool:
     return bool(LABELLINGS[name].get("composite", False))
 
 
+def is_ct(name: str) -> bool:
+    return bool(LABELLINGS[name].get("ct", False))
+
+
 def add_composites(cats: dict) -> dict:
     """THRESHOLDS.md section 11: <team>+f2 and <team>+az, the team's category where the nucleus is in its object,
     else the filler's. Registers each in LABELLINGS (not blind; no `final` denominator)."""
@@ -233,7 +246,7 @@ def vocab_classes(vocab_path: str | None, df: pd.DataFrame, cats: dict, warnings
         if got is None:
             s = cats.get(name)
             got = set(s.astype(str).unique()) & set(BROAD) if s is not None else set()
-            if s is not None and (s.astype(str) != "not_in_object").any():
+            if s is not None and not spec.get("ct") and (s.astype(str) != "not_in_object").any():
                 warnings.append(f"vocabulary of {name}: not matched in vocab_to_class.tsv; using the "
                                 f"classes it produces in the loaded studies ({len(got)} classes)")
         out[name] = sorted(got)

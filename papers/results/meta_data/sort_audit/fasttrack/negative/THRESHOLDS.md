@@ -96,6 +96,16 @@ Added after the first real run of `f3_negative.py` (job 63971824, 12:05 UTC) had
 - **Every sorted nucleus accounted for.** Composite labellings `<team>+f2` = the team's category where the nucleus is in its object, otherwise F2's MapMyCells category; and `<team>+az` = the same with our Azimuth (primary unplaced rule) filling in. For `cus`, `cus_mmc`, `fab`, `cla`. They go through every analysis of sections 4 to 7 on the `all` and `qc` denominators (`final` would equal the team's own). F2's MapMyCells is the primary filler because it labels every nucleus and cannot abstain; Azimuth is shown beside it. Rule 4 for a composite does not count agreement with its own two parts.
 - **What the dropped nuclei are.** For each team (custom: `cus_in_final`; fable5.1; clawbio), the sorted nuclei absent from its object, labelled by `f2_mmc` and by `az`: number, share of the sorted fraction, composition and off-target share with Korn-Graubard intervals; the same among the nuclei it kept, beside it.
 
+## 12. The teams' per-cell CellTypist labels, added 2026-11-13 13:02 UTC
+
+F1's table version 2 (READY 12:56 UTC) adds the per-cell CellTypist labels each team stored (models `Adult_Human_MTG` and `Adult_Human_PrefrontalCortex`), with F1's broad class. Added here, still before any output of this analysis was opened, under Mrinal's "use the teams' labels wherever possible".
+
+- Six labellings: `cus_ct_mtg`, `cus_ct_pfc`, `fab_ct_mtg`, `fab_ct_pfc`, `cla_ct_mtg`, `cla_ct_pfc` (`*_class` columns), present only for cells in that team's object (`*_in_final`). Per cell and made without metadata, but on each team's own normalisation and only after its QC.
+- No confidence threshold (best-match labels; the confidence is not used).
+- They are analysed as labellings in their own right (sections 4 to 7, 10). They are **not** added to the set of "other labellings" B used by rule 4 or by the agreement table for the other labellings, so every rule fixed in sections 1 to 11 keeps its meaning. Their own rule 4 is judged against the same B set as everyone else's (excluding their own team's labels).
+- The MTG model has no pericyte, smooth-muscle or lymphocyte type (F1's README): its `mural` and `lymphoid` are empty by construction.
+- The first two runs (jobs 63971824 on table version 1 and 63973095 on version 2) did not include these; their outputs are superseded and were not opened.
+
 ## Changes after results were seen
 
 None yet.

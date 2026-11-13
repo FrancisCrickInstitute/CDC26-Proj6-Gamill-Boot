@@ -134,7 +134,7 @@ def best_matches(R, gA, gB, candidates_B=None):
         back = int(np.argmax(R[:, j]))
         rows.append({"group": g, "best_match": gB[j], "rho_best": R[i, j],
                      "second_match": gB[cand[order[1]]] if len(order) > 1 else "",
-                     "gap_to_second": R[i, j] - second, "mutual": gA[back] == gB[j],
+                     "gap_to_second": R[i, j] - second, "mutual": gA[back] == g,
                      "rho_same": R[i, gB.index(g)] if g in gB else np.nan})
     return pd.DataFrame(rows)
 

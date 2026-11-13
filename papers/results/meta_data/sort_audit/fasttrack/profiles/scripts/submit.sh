@@ -9,7 +9,9 @@ extra=()
 while [[ $# -gt 0 && $1 != "--" ]]; do extra+=("$1"); shift; done
 shift  # the --
 cd $OUT
+# a .sh target is a multi-step driver run as is; a .py target goes through run_step.sh
+if [[ $1 == *.sh ]]; then runner=(); else runner=(scripts/run_step.sh); fi
 BABS_DOTENV=$PROJ/env/.env BABS_PROJECT_ROOT=$PROJ BABS_CMD=bash \
   sbatch --parsable --partition=ncpu --account=u_datachallenge --job-name=f6_$name \
   --cpus-per-task=$cpus --mem=$mem --time=$time --output=$OUT/logs/%x-%j.out "${extra[@]}" \
-  $PROJ/env/R-4.6.0 scripts/run_step.sh "$@"
+  $PROJ/env/R-4.6.0 "${runner[@]}" "$@"

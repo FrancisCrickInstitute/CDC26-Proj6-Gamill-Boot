@@ -1,0 +1,86 @@
+level	stratum	label	freq_present_sorted	freq_present_unsorted	n_sorted	n_unsorted	call
+supertype	dropseq	InN ADARB2 CADPS2	0.0	0.0	31.0	12.0	neither
+supertype	dropseq	InN ADARB2 CALCR	0.0	0.0	15.0	9.0	neither
+supertype	dropseq	InN ADARB2 COL5A2	0.0	0.0	223.0	112.0	neither
+supertype	dropseq	InN ADARB2 FAM19A1	0.0	0.0	185.0	101.0	neither
+supertype	dropseq	InN ADARB2 PALMD	0.0	0.0	49.0	18.0	neither
+supertype	dropseq	InN ADARB2 RGS10	0.0	0.0	73.0	42.0	neither
+supertype	dropseq	InN ADARB2 SFRP2	0.0	0.0	98.0	49.0	neither
+supertype	dropseq	InN LAMP5 ADAMTS20	0.0	0.0	288.0	132.0	neither
+supertype	dropseq	InN LAMP5 BMP7	0.0	0.0	453.0	245.0	neither
+supertype	dropseq	InN LAMP5 LHX6 PROX1	0.0	0.0	243.0	92.0	neither
+supertype	dropseq	InN LAMP5 LHX6 TAC1	0.0	0.0	360.0	174.0	neither
+supertype	dropseq	InN LAMP5 MEIS2	0.0	0.0	173.0	75.0	neither
+supertype	dropseq	InN LAMP5 RELN	0.0	0.0	208.0	127.0	neither
+supertype	dropseq	InN LHX6 HGF STON2	0.0	0.0	57.0	17.0	neither
+supertype	dropseq	InN PVALB ANOS1	0.36	0.4	918.0	430.0	neither
+supertype	dropseq	InN PVALB GRIN2C	0.0	0.0	89.0	37.0	neither
+supertype	dropseq	InN PVALB HPSE	0.75	1.0	1067.0	605.0	both
+supertype	dropseq	InN PVALB PDE3A	0.0	0.0	201.0	171.0	neither
+supertype	dropseq	InN PVALB PIEZO2	0.0	0.0	615.0	247.0	neither
+supertype	dropseq	InN PVALB PRKCH	0.0	0.0	137.0	42.0	neither
+supertype	dropseq	InN PVALB SNTB1	0.0	0.0	66.0	26.0	neither
+supertype	dropseq	InN PVALB SYT2	0.0	0.0	407.0	221.0	neither
+supertype	dropseq	InN SST ADAMTSL1	0.0	0.0	119.0	68.0	neither
+supertype	dropseq	InN SST ADRA1D	0.0	0.0	22.0	18.0	neither
+supertype	dropseq	InN SST ANKRD33B	0.0	0.0	43.0	22.0	neither
+supertype	dropseq	InN SST FREM1	0.0	0.01	504.0	264.0	neither
+supertype	dropseq	InN SST HGF GABRQ	0.0	0.0	39.0	19.0	neither
+supertype	dropseq	InN SST HS3ST5	0.0	0.0	125.0	64.0	neither
+supertype	dropseq	InN SST HTR2C	0.0	0.0	328.0	185.0	neither
+supertype	dropseq	InN SST KLHL14	0.0	0.0	115.0	55.0	neither
+supertype	dropseq	InN SST NPY	0.0	0.0	37.0	26.0	neither
+supertype	dropseq	InN SST PLPP4	0.0	0.0	216.0	93.0	neither
+supertype	dropseq	InN SST STK32A	0.0	0.0	237.0	141.0	neither
+supertype	dropseq	InN SST THSD7B	0.0	0.0	258.0	103.0	neither
+supertype	dropseq	InN SST TRPC7	0.0	0.0	241.0	147.0	neither
+supertype	dropseq	InN VIP ADAM12	0.0	0.0	256.0	144.0	neither
+supertype	dropseq	InN VIP CLSTN2	0.0	0.0	221.0	148.0	neither
+supertype	dropseq	InN VIP EGF	0.0	0.0	153.0	46.0	neither
+supertype	dropseq	InN VIP EXPH5	0.0	0.0	381.0	213.0	neither
+supertype	dropseq	InN VIP FREM2	0.0	0.0	128.0	77.0	neither
+supertype	dropseq	InN VIP HS3ST3B1	0.0	0.0	343.0	231.0	neither
+supertype	dropseq	InN VIP MDGA1	0.0	0.0	24.0	16.0	neither
+supertype	dropseq	InN VIP MEGF11 LHFP	0.0	0.0	189.0	135.0	neither
+supertype	dropseq	InN VIP PENK	0.0	0.0	76.0	19.0	neither
+supertype	dropseq	InN VIP SCML4	0.0	0.0	328.0	165.0	neither
+supertype	dropseq	L2-3 CUX2 ACVR1C INHBA	0.01	0.0	703.0	292.0	neither
+supertype	dropseq	L2-3 CUX2 ACVR1C THSD7A	1.0	1.0	6545.0	2785.0	both
+supertype	dropseq	L2-3 CUX2 ARHGAP18	0.0	0.0	30.0	10.0	neither
+supertype	dropseq	L2-3 CUX2 NTNG1 COL5A2	1.0	1.0	1302.0	573.0	both
+supertype	dropseq	L2-3 CUX2 NTNG1 PALMD	1.0	1.0	10099.0	3791.0	both
+supertype	dropseq	L2-3 CUX2 NTNG1 PLCH1	1.0	1.0	1738.0	778.0	both
+supertype	dropseq	L2-3 CUX2 PLCXD3	0.0	0.0	79.0	46.0	neither
+supertype	dropseq	L2-4 CUX2 RORB CLMN	1.0	1.0	2716.0	1405.0	both
+supertype	dropseq	L3-5 RORB GABRG1 KCNH7	1.0	1.0	1353.0	547.0	both
+supertype	dropseq	L3-5 RORB GABRG1 PLCH1	1.0	1.0	1344.0	602.0	both
+supertype	dropseq	L3-5 RORB GABRG1 PTPRO	1.0	1.0	1881.0	921.0	both
+supertype	dropseq	L3-5 RORB MKX DCC	1.0	1.0	1804.0	760.0	both
+supertype	dropseq	L3-5 RORB MKX GALR1	0.84	0.42	1040.0	462.0	sorted only
+supertype	dropseq	L3-5 RORB MKX GRIN3A	1.0	1.0	1909.0	723.0	both
+supertype	dropseq	L3-5 RORB MKX SCN5A	0.0	0.0	499.0	252.0	neither
+supertype	dropseq	L3-5 RORB PCBP3 ARHGAP15	0.0	0.0	146.0	64.0	neither
+supertype	dropseq	L3-5 RORB PCBP3 IL1RAPL2	0.0	0.0	501.0	199.0	neither
+supertype	dropseq	L3-5 RORB PCBP3 LINGO2	0.0	0.0	343.0	140.0	neither
+supertype	dropseq	L3-5 RORB TNNT2 PRRX1	0.0	0.0	187.0	88.0	neither
+supertype	dropseq	L3-5 RORB TNNT2 TSHZ2	0.0	0.0	275.0	118.0	neither
+supertype	dropseq	L5 FEZF2 BCL11B POU3F1	0.0	0.0	190.0	66.0	neither
+supertype	dropseq	L5-6 FEZF2 NXPH2 CDH8	0.0	0.0	322.0	120.0	neither
+supertype	dropseq	L5-6 FEZF2 NXPH2 GPC5	0.0	0.0	104.0	37.0	neither
+supertype	dropseq	L5-6 FEZF2 NXPH2 GRIK1	0.0	0.0	114.0	50.0	neither
+supertype	dropseq	L5-6 FEZF2 NXPH2 SORCS3	0.0	0.0	227.0	108.0	neither
+supertype	dropseq	L6 FEZF2 AMOTL1 CDH6	0.0	0.0	148.0	63.0	neither
+supertype	dropseq	L6 FEZF2 DCBLD1 MITF	0.0	0.0	287.0	125.0	neither
+supertype	dropseq	L6 FEZF2 EYA1	0.0	0.0	2.0	1.0	neither
+supertype	dropseq	L6 FEZF2 HCRTR2 THSD7B	0.0	0.0	26.0	4.0	neither
+supertype	dropseq	L6 FEZF2 NPFFR2 KCNK2	0.0	0.0	356.0	148.0	neither
+supertype	dropseq	L6 FEZF2 NPFFR2 TPD52L1	0.08	0.03	751.0	336.0	neither
+supertype	dropseq	L6 FEZF2 SYT6 CDH9	0.64	0.17	948.0	405.0	sorted only
+supertype	dropseq	L6 FEZF2 SYT6 ERBB4	0.0	0.0	319.0	127.0	neither
+supertype	dropseq	L6 FEZF2 SYT6 PTPRT	0.14	0.05	835.0	327.0	neither
+supertype	dropseq	L6 FEZF2 SYT6 SULF1	0.0	0.0	39.0	23.0	neither
+supertype	dropseq	L6 OPRK1 SMYD1 ADAMTS17	0.0	0.0	191.0	74.0	neither
+supertype	dropseq	L6 OPRK1 SMYD1 KCND2	0.0	0.0	450.0	170.0	neither
+supertype	dropseq	L6 OPRK1 SMYD1 SNTB1	0.0	0.0	254.0	119.0	neither
+supertype	dropseq	L6 OPRK1 SMYD1 TSHZ2	0.0	0.0	151.0	60.0	neither
+supertype	dropseq	L6 OPRK1 THEMIS RGS6	1.0	1.0	3906.0	1610.0	both

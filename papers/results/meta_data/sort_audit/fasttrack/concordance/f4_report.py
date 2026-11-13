@@ -13,11 +13,14 @@ from pathlib import Path
 
 import pandas as pd
 
-ORDER = ["authors", "azimuth", "f2_mmc", "custom_mmc", "custom_curated", "fable", "clawbio"]
-BLIND = {"azimuth", "f2_mmc", "custom_mmc"}
-LABEL = {"authors": "Authors", "azimuth": "Azimuth (ours, blind)", "f2_mmc": "MapMyCells F2 (ours, blind)",
-         "custom_mmc": "custom MapMyCells (per cell, blind)", "custom_curated": "custom curated",
-         "fable": "fable5.1 curated", "clawbio": "clawbio curated"}
+ORDER = ["authors", "custom_curated", "custom_mmc", "fable", "clawbio", "mapped", "azimuth", "f2_mmc"]
+TEAMS = {"custom_curated", "custom_mmc", "fable", "clawbio"}
+OURS = {"azimuth", "f2_mmc"}
+LABEL = {"authors": "Authors", "custom_curated": "custom curated (team)",
+         "custom_mmc": "custom MapMyCells per cell (team)", "fable": "fable5.1 curated (team)",
+         "clawbio": "clawbio curated (team)", "mapped": "best available (teams first, ours for the rest)",
+         "azimuth": "Azimuth (ours, no metadata)", "f2_mmc": "F2 MapMyCells (ours, no metadata)"}
+RANK = {k: i for i, k in enumerate(ORDER)}
 CLASSES = ["excitatory_neuron", "inhibitory_neuron", "astrocyte", "oligodendrocyte", "oligodendrocyte_precursor",
            "microglia", "other_myeloid", "lymphoid", "endothelial", "mural", "fibroblast", "ependymal"]
 SHORT = {"excitatory_neuron": "Exc", "inhibitory_neuron": "Inh", "astrocyte": "Ast", "oligodendrocyte": "Oli",
@@ -63,8 +66,8 @@ def main(argv=None):
                                                  "contrasts_vs_authors.tsv", "source_coverage.tsv"))
     info = json.loads((t / "run_info.json").read_text())
     L = [f"# F4 concordance: tables from run `{t.name}`", "",
-         f"Generated from the tables in this folder. Input `{info['cells']}` (sha256 {info['cells_sha256'][:12]}…), "
-         f"F2 labels: `{info.get('f2_labels')}`. {info['n_cells']:,} cells; sources {', '.join(info['sources'])}; "
+         f"Generated from the tables in this folder, all computed from `{info['mapping']}` "
+         f"(sha256 {info['mapping_sha256'][:12]}…). {info['n_cells']:,} cells; sources {', '.join(info['sources'])}; "
          f"{info['n_comparisons']} comparisons. Threshold {info['threshold']} (secondary {info['threshold2']}); "
          f"per-class values suppressed below a union of {info['min_union']} cells.", "",
          "Intervals: `jk` delete-one-donor jackknife (t on Satterthwaite df); `W` Wilson on the effective sample "
@@ -94,13 +97,14 @@ def main(argv=None):
             pj, ka = get("both_labelled", "pooled_jaccard"), get("both_labelled", "kappa")
             pja, aga = get("all_cells", "pooled_jaccard"), get("all_cells", "agreement")
             other = b if a == "authors" else f"{a} vs {b}"
+            rank = RANK.get(b, 99) if a == "authors" else RANK.get(a, 99) * 10 + RANK.get(b, 99)
             rows.append([study, subset, LABEL.get(other, other),
                          f"{f(pj['estimate'])} jk{ci(pj['jk_lo'], pj['jk_hi'])} W{ci(pj['wilson_lo'], pj['wilson_hi'])}",
                          f"{f(ka['estimate'])} jk{ci(ka['jk_lo'], ka['jk_hi'])}",
                          f"{f(get('both_labelled', 'ami')['estimate'])}",
                          f"{f(pja['estimate'])} jk{ci(pja['jk_lo'], pja['jk_hi'])}",
-                         f"{f(aga['estimate'])}", n(pj["n_cells"]), n(aga["n_cells"]), n(pj["n_donors"])])
-        return rows
+                         f"{f(aga['estimate'])}", n(pj["n_cells"]), n(aga["n_cells"]), n(pj["n_donors"]), rank])
+        return sorted(rows, key=lambda r: (r[0], r[1], r[-1]))
 
     head = ["Study", "Subset", "Labelling", "Pooled J, both labelled", "Kappa, both labelled", "AMI",
             "Pooled J, all cells", "Agreement, all cells", "Cells compared", "Cells deposited", "Donors"]
@@ -109,7 +113,7 @@ def main(argv=None):
           "a missing label counted as disagreement. Intervals of different labellings on one study share cells "
           "and donors, so compare labellings with section 3, not by overlapping intervals.", ""]
     subs_main = ["all", "fraction=neun_sorted", "fraction=unsorted"]
-    L += [table(head, summary_rows(lambda a, b: a == "authors", subs_main)), ""]
+    L += [table(head, [r[:-1] for r in summary_rows(lambda a, b: a == "authors", subs_main)]), ""]
 
     # contrasts
     L += ["## 3. Which labelling agrees best with the authors (paired, same cells)", "",
@@ -155,14 +159,15 @@ def main(argv=None):
         L += [f"### {study}, {subset}", "", table(["Class"] + [LABEL.get(s, s) for s in srcs], rows), ""]
 
     # most discordant classes for blind labellings, with transitions
-    L += ["## 5. Where blind labels and the authors' disagree most", "",
-          "Classes with the lowest Jaccard (both labelled, not suppressed) for our blind labellings against the "
-          "authors, with where the authors' cells of that class went and what our cells of that class were "
+    L += ["## 5. Where each labelling and the authors disagree most", "",
+          "Classes with the lowest Jaccard (both labelled, not suppressed) against the authors, teams first, then "
+          "ours: where the authors' cells of that class went, and what that labelling's cells of the class were "
           "according to the authors (shares of all deposited cells of the class, including cells one side did "
           "not label).", ""]
-    sel = pc[(pc["source_a"] == "authors") & pc["source_b"].isin(BLIND) & (pc["denominator"] == "both_labelled")
-             & pc["in_shared_set"] & ~pc["suppressed"].astype(bool) & pc["subset"].isin(subs_main)]
-    sel = sel.sort_values("jaccard").head(25)
+    base = pc[(pc["source_a"] == "authors") & (pc["denominator"] == "both_labelled") & pc["in_shared_set"]
+              & ~pc["suppressed"].astype(bool) & pc["subset"].isin(["all"])]
+    sel = pd.concat([base[base["source_b"].isin(TEAMS)].sort_values("jaccard").head(30),
+                     base[base["source_b"].isin(OURS)].sort_values("jaccard").head(15)])
     rows = []
     for _, r in sel.iterrows():
         tt = tr[(tr["study"] == r["study"]) & (tr["subset"] == r["subset"]) & (tr["source_a"] == "authors")
@@ -173,13 +178,15 @@ def main(argv=None):
                      f"{f(r['jaccard'])} {ci(r['wilson_lo'], r['wilson_hi'], 2)}", n(r["n_a"]), n(r["n_b"]),
                      "; ".join(f"{SHORT[x.state_b]} {x.share_of_a:.1%} ({x.n_cells:,})" for x in went.itertuples()),
                      "; ".join(f"{SHORT[x.state_a]} {x.share_of_b:.1%} ({x.n_cells:,})" for x in came.itertuples())])
-    L += [table(["Study", "Subset", "Labelling", "Class", "J [W]", "Authors' cells", "Our cells",
-                 "Authors' cells went to", "Our cells were, by the authors"], rows), ""]
+    L += [table(["Study", "Subset", "Labelling", "Class", "J [W]", "Authors' cells", "Its cells",
+                 "Authors' cells went to", "Its cells were, by the authors"], rows), ""]
 
     # accounting
     L += ["## 6. Cell accounting against the authors (whole study)", ""]
     rows = []
-    for (study, b), g in acc[(acc["source_a"] == "authors") & (acc["subset"] == "all")].groupby(["study", "source_b"]):
+    accs = acc[(acc["source_a"] == "authors") & (acc["subset"] == "all")].copy()
+    accs["rank"] = accs["source_b"].map(RANK)
+    for (study, _, b), g in accs.groupby(["study", "rank", "source_b"]):
         tot = g["n_subset_cells"].iloc[0]
         parts = "; ".join(f"{r.status} {r.n_cells:,} ({r.share:.1%})" for r in g.itertuples())
         rows.append([study, LABEL.get(b, b), n(tot), parts])
@@ -189,10 +196,10 @@ def main(argv=None):
     other_subsets = sorted(set(sm["subset"]) - set(subs_main))
     if other_subsets:
         L += ["## 7. By fraction and chemistry", ""]
-        L += [table(head, summary_rows(lambda a, b: a == "authors", other_subsets)), ""]
+        L += [table(head, [r[:-1] for r in summary_rows(lambda a, b: a == "authors", other_subsets)]), ""]
 
     L += ["## 8. Agreement between the other labellings (whole study)", ""]
-    L += [table(head, summary_rows(lambda a, b: a != "authors", ["all"])), ""]
+    L += [table(head, [r[:-1] for r in summary_rows(lambda a, b: a != "authors", ["all"])]), ""]
     Path(args.out).write_text("\n".join(L))
     print("wrote", args.out)
 

@@ -1,0 +1,7 @@
+# Request: what the SEA-AD table was made from
+
+- **The brief**: `docs/prompts/dispatched/1957-a13-label-to-class-tables.md` (hash in `../provenance.json`), with the orchestrator's follow-ups of 2026-11-13: take the vocabulary from the published taxonomy or the reference file; settle F2's and F1's disagreement on the rare types inside VLMC and Microglia-PVM from the definitions; give a Cell Ontology term for every label.
+- **The vocabulary**: `taxonomy_sea_ad_mtg.tsv`, copied from `fasttrack/mmc_gse263468/precheck/` (agent F2). F2's precheck job 63971513 read it from the taxonomy tree in `results/skills_custom/TIER1/env/references/mapmycells/precomputed_stats.20231120.sea_ad.MTG.h5` (md5 `60ee2e7e19b34d40ff91841777b34c9d`, recorded in `f2_precheck.json`). Not re-extracted by A13.
+- **Check against the publisher**: `published_supertype_page.html`, the Allen Institute ABC atlas SEA-AD taxonomy supertype table (release 20250331, fetched 2026-11-13 from `https://barionleg.github.io/abc_atlas_access/_static/SEAAD-taxonomy/20250331/supertype.html`, a mirror of the Allen `abc_atlas_access` documentation). `build_table.py` asserts that its 139 class/subclass/supertype paths equal the reference file's.
+- **Definitions used**: Cell Ontology 2026-06-08 (read with the `celltype-ontology-mapper` parser); spec 6.2; for Micro-PVM_1, Genome Biology 2025 doi:10.1186/s13059-025-03638-y (F13A1+ rare state) and, against it, the HuBMAP ASCT+B brain table (Micro-PVM_1 → microglial cell).
+- **Not used**: any label assigned to any dataset, or any count.

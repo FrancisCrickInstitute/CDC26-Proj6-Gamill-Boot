@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """F4 concordance: how far two labellings of the same cells agree, per broad class and overall.
 
-Input: F1's harvested per-cell table (one row per deposited cell, every source's labels and broad
-class) and, optionally, F2's MapMyCells labels for GSE263468. Output: per-cell calls, cell
-accounting, transition tables, per-class Jaccard with donor-level intervals, summary measures
-(agreement, pooled and mean Jaccard, kappa, ARI, AMI) with delete-one-donor jackknife intervals,
-and paired contrasts of each labelling's agreement with the authors.
+Input: `cell_mapping.tsv.gz` (f4_cell_mapping.py) and nothing else. Output: cell accounting, transition
+tables, per-class Jaccard with donor-level intervals, summary measures (agreement, pooled and mean
+Jaccard, kappa, ARI, AMI) with delete-one-donor jackknife intervals, and paired contrasts of each
+labelling's agreement with the authors.
 
-Every statistic is computed from a donor x state(A) x state(B) count table. The rules are fixed in
-ANALYSIS_PLAN.md beside this file. The interval code is the celltype-concordance skill's statistics
-module, copied unchanged (celltype_concordance_stats.py).
+Every statistic is computed from a donor x state(A) x state(B) count table built from the mapping's
+`<source>_class` and `<source>_reason` columns. The rules are fixed in ANALYSIS_PLAN.md beside this file.
+The interval code is the celltype-concordance skill's statistics module, copied unchanged
+(celltype_concordance_stats.py).
 
-    python f4_concordance.py --cells cells.tsv.gz [--f2-labels labels.tsv.gz] --out DIR [--workers N]
+    python f4_concordance.py --mapping cell_mapping.tsv.gz --out DIR [--workers N] [--az-unplaced keep]
 """
 
 from __future__ import annotations
@@ -20,7 +20,6 @@ import argparse
 import hashlib
 import json
 import math
-import os
 import platform
 import sys
 import time
@@ -42,18 +41,11 @@ STATES = CLASSES + ["outside_vocabulary", "no_label", "absent"]
 NS = len(STATES)
 STATE_INDEX = {s: i for i, s in enumerate(STATES)}
 
-# name, broad-class column, raw-label column, presence rule
-SOURCES = [
-    ("authors", "author_class", "author_label", "author_in_object"),
-    ("azimuth", "az_class", "az_final", "azimuth"),
-    ("custom_curated", "cus_class", "cus_cell_type", "cus_in_final"),
-    ("custom_mmc", "cus_mmc_broad", "cus_mmc_subclass", "cus_in_final"),
-    ("fable", "fab_class", "fab_type", "fab_in_final"),
-    ("clawbio", "cla_class", "cla_major", "cla_in_final"),
-    ("f2_mmc", "mmc_broad", "mmc_subclass", "f2"),
-]
-SOURCE_ORDER = [s[0] for s in SOURCES]
+# Teams first (primary), then ours (the only labels made without metadata), then the best-available label.
+SOURCE_ORDER = ["authors", "custom_curated", "custom_mmc", "fable", "clawbio", "azimuth", "f2_mmc", "mapped"]
 META = ["cell_key", "study", "library", "donor", "fraction", "chemistry_family", "chemistry", "region_group"]
+ABSENT_REASONS = ("dropped_by_qc", "not_in_object", "no_source_gives_a_class")
+OUTSIDE_REASONS = ("outside_vocabulary", "unplaced")
 NAN = float("nan")
 
 
@@ -64,121 +56,52 @@ def read_table(path: str | Path, usecols=None) -> pd.DataFrame:
     return pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False, na_filter=False, usecols=usecols)
 
 
-def is_true(col: pd.Series) -> np.ndarray:
-    return col.str.strip().str.lower().isin(("true", "1", "yes")).to_numpy()
-
-
-def source_states(df: pd.DataFrame, name: str, class_col: str, rule: str | None,
-                  checks: list[dict]) -> np.ndarray | None:
-    """One state code per cell for one source, or None when the source is not in the table."""
-    if class_col not in df.columns:
-        checks.append({"check": "source_missing", "source": name, "value": class_col, "n_cells": 0,
-                       "action": "source skipped: column not in the input"})
-        return None
-    values = df[class_col].str.strip()
-    codes = values.map(STATE_INDEX).astype("float")
-    codes[values == ""] = NO_LABEL
-    # A value that is neither a class nor a known state is counted outside the vocabulary, and listed.
-    bad = codes.isna() | values.isin(("no_label", "absent"))
+def states_from_mapping(m: pd.DataFrame, name: str, az_unplaced: str = "missing") -> np.ndarray:
+    """One state per cell from the mapping: the class when the source gives one, otherwise what its
+    reason says (absent: dropped by QC or never in the object; outside the vocabulary; no label)."""
+    cls = m[f"{name}_class"].to_numpy()
+    reason = m[f"{name}_reason"].to_numpy()
+    if name == "azimuth" and az_unplaced == "keep":
+        keep = (reason == "unplaced") & np.isin(m["azimuth_class_if_placed"].to_numpy(), CLASSES)
+        cls = np.where(keep, m["azimuth_class_if_placed"].to_numpy(), cls)
+    code = np.full(len(m), NO_LABEL, dtype=np.int8)
+    code[np.isin(reason, ABSENT_REASONS)] = ABSENT
+    code[np.isin(reason, OUTSIDE_REASONS)] = OUTSIDE
+    has = cls != ""
+    bad = has & ~np.isin(cls, CLASSES)
     if bad.any():
-        for v, n in values[bad].value_counts().items():
-            checks.append({"check": "unexpected_class_value", "source": name, "value": v, "n_cells": int(n),
-                           "action": "counted as outside_vocabulary"})
-        codes[bad] = OUTSIDE
-    codes = codes.to_numpy().astype(np.int8)
-    if rule == "azimuth":
-        present = ((df["az_final"].str.strip() != "") if "az_final" in df.columns else values != "")
-        present = present.to_numpy() | (values != "").to_numpy()
-        if "az_unplaced" in df.columns:
-            unplaced = is_true(df["az_unplaced"]) & present
-            moved = int((unplaced & (codes < NC)).sum())
-            checks.append({"check": "azimuth_unplaced", "source": name, "value": "az_unplaced=true",
-                           "n_cells": int(unplaced.sum()),
-                           "action": f"set to outside_vocabulary ({moved} of them carried a class)"})
-            codes[unplaced] = OUTSIDE
-    elif rule == "f2":
-        present = df["_in_f2"].to_numpy()
-    elif rule == "author_in_object":
-        # F1's column: 'false' only where the deposit holds cells the authors' own object does not
-        # (GSE284141, before the authors' QC). Without the column every cell counts as in the object.
-        if rule in df.columns:
-            present = df[rule].str.strip().str.lower() != "false"
-            present = present.to_numpy()
-        else:
-            present = np.ones(len(df), bool)
-    elif rule is not None:
-        if rule not in df.columns:
-            checks.append({"check": "presence_column_missing", "source": name, "value": rule, "n_cells": 0,
-                           "action": "source skipped"})
-            return None
-        present = is_true(df[rule])
-        labelled_absent = int(((~present) & (values != "").to_numpy()).sum())
-        if labelled_absent:
-            checks.append({"check": "label_on_cell_not_in_object", "source": name, "value": rule,
-                           "n_cells": labelled_absent, "action": "treated as absent (presence column wins)"})
-    else:
-        present = np.ones(len(df), bool)
-    codes[~present] = ABSENT
-    if not (codes < NC).any():
-        checks.append({"check": "source_without_labels", "source": name, "value": class_col, "n_cells": 0,
-                       "action": "source skipped: no cell carries one of the twelve classes"})
-        return None
-    return codes
+        raise SystemExit(f"{name}_class holds values outside the twelve classes: {sorted(set(cls[bad]))[:5]}")
+    code[has] = pd.Series(cls[has]).map(STATE_INDEX).to_numpy().astype(np.int8)
+    return code
 
 
-def load(cells_path: str, f2_path: str | None, studies: list[str] | None = None):
+def load(mapping_path: str, studies: list[str] | None = None, az_unplaced: str = "missing"):
     checks: list[dict] = []
-    header = pd.read_csv(cells_path, sep="\t", nrows=0).columns
-    wanted = set(META)
-    for _, ccol, rcol, rule in SOURCES:
-        wanted |= {ccol, rcol}
-        if rule not in (None, "azimuth", "f2"):
-            wanted.add(rule)
-    wanted.add("author_cluster")
-    wanted |= {"az_unplaced", "az_final", "author_label_major"}
-    use = [c for c in header if c in wanted]
-    for c in META:
-        if c not in header:
-            raise SystemExit(f"input lacks required column {c}")
-    df = read_table(cells_path, usecols=use)
-    checks.append({"check": "rows_read", "source": "cells", "value": cells_path, "n_cells": len(df), "action": ""})
+    header = pd.read_csv(mapping_path, sep="\t", nrows=0).columns
+    names = [n for n in SOURCE_ORDER if f"{n}_class" in header and f"{n}_reason" in header]
+    use = META + [f"{n}_{c}" for n in names for c in ("class", "reason")]
+    if "azimuth" in names:
+        use.append("azimuth_class_if_placed")
+    m = read_table(mapping_path, usecols=use)
+    checks.append({"check": "rows_read", "source": "mapping", "value": mapping_path, "n_cells": len(m), "action": ""})
     if studies:
-        df = df[df["study"].isin(studies)].reset_index(drop=True)
-    dup = int(df["cell_key"].duplicated().sum())
-    if dup:
-        raise SystemExit(f"{dup} duplicated cell_key values in the input")
-    empty_donor = df["donor"].str.strip() == ""
-    if empty_donor.any():
-        for s, n in df.loc[empty_donor, "study"].value_counts().items():
-            checks.append({"check": "empty_donor", "source": "cells", "value": s, "n_cells": int(n),
-                           "action": "donor set to 'library:<library>'"})
-        df.loc[empty_donor, "donor"] = "library:" + df.loc[empty_donor, "library"]
-    df["_in_f2"] = False
-    if f2_path and Path(f2_path).exists():
-        f2 = read_table(f2_path)
-        dup2 = int(f2["cell_key"].duplicated().sum())
-        if dup2:
-            raise SystemExit(f"{dup2} duplicated cell_key values in F2's labels")
-        f2 = f2.set_index("cell_key")
-        hit = df["cell_key"].isin(f2.index)
-        checks.append({"check": "f2_join", "source": "f2_mmc", "value": f2_path, "n_cells": int(hit.sum()),
-                       "action": f"{len(f2) - int(hit.sum())} F2 cells not in the harvested table"})
-        for col in ("mmc_broad", "mmc_subclass"):
-            if col in f2.columns:
-                df[col] = df["cell_key"].map(f2[col]).fillna("")
-        df["_in_f2"] = hit.to_numpy()
-    else:
-        checks.append({"check": "f2_missing", "source": "f2_mmc", "value": str(f2_path), "n_cells": 0,
-                       "action": "F2 labels not available: source skipped"})
+        m = m[m["study"].isin(studies)].reset_index(drop=True)
+    if m["cell_key"].duplicated().any():
+        raise SystemExit("duplicated cell_key in the mapping")
     states = {}
-    for name, ccol, _, rule in SOURCES:
-        if name == "f2_mmc" and not df["_in_f2"].any():
-            continue
-        codes = source_states(df, name, ccol, rule, checks)
-        if codes is not None:
-            states[name] = codes
-    return df, states, checks
-
+    for n in names:
+        code = states_from_mapping(m, n, az_unplaced)
+        if (code < NC).any():
+            states[n] = code
+        else:
+            checks.append({"check": "source_without_classes", "source": n, "value": "", "n_cells": 0,
+                           "action": "skipped"})
+    if az_unplaced == "keep" and "azimuth" in states:
+        checks.append({"check": "azimuth_unplaced_kept", "source": "azimuth", "value": "--az-unplaced keep",
+                       "n_cells": int(((m["azimuth_reason"] == "unplaced")
+                                       & m["azimuth_class_if_placed"].isin(CLASSES)).sum()),
+                       "action": "sensitivity: unplaced cells take Azimuth's own class"})
+    return m, states, checks
 
 # --------------------------------------------------------------------------- count tables
 
@@ -526,9 +449,11 @@ def prepare(df: pd.DataFrame, states: dict, args) -> list:
                      "subsets": dict(subs), "donors": list(donors), "covering": covering}
         for name, _ in subs:
             for a, b in combinations(covering, 2):
+                if "mapped" in (a, b) and a != "authors":
+                    continue  # the best-available label is built from the others: compare it with the authors only
                 jobs.append((study, name, a, b))
             if "authors" in covering and (name == "all" or name.startswith("fraction=") and "&" not in name):
-                others = [n for n in covering if n != "authors"]
+                others = [n for n in covering if n not in ("authors", "mapped")]
                 for x, y in combinations(others, 2):
                     cjobs.append((study, name, x, y))
     return jobs, cjobs
@@ -547,34 +472,16 @@ def write_tsv(frame: pd.DataFrame, path: Path) -> None:
     frame.to_csv(path, sep="\t", index=False, float_format="%.10g", na_rep="NA")
 
 
-def per_cell_outputs(df: pd.DataFrame, states: dict, out: Path, write_cells: bool) -> dict:
-    cols = {n: np.array(STATES, dtype=object)[c] for n, c in states.items()}
-    calls = df[META].copy()
-    for name, ccol, rcol, _ in SOURCES:
-        if name in cols:
-            calls[f"{name}_state"] = cols[name]
-            calls[f"{name}_label"] = df[rcol] if rcol in df.columns else ""
-    if write_cells:
-        calls.to_csv(out / "per_cell_calls.tsv.gz", sep="\t", index=False, compression={"method": "gzip",
-                                                                                         "compresslevel": 6})
-    state_cols = [f"{n}_state" for n in SOURCE_ORDER if n in cols]
-    patterns = calls.groupby(["study", *state_cols], sort=False).size().reset_index(name="n_cells")
+def label_patterns(df: pd.DataFrame, states: dict, out: Path) -> dict:
+    """How many cells share each combination of broad-class states across all sources, per study."""
+    calls = df[["study"]].copy()
+    for n in SOURCE_ORDER:
+        if n in states and n != "mapped":
+            calls[n] = np.array(STATES, dtype=object)[states[n]]
+    cols = [c for c in calls.columns if c != "study"]
+    patterns = calls.groupby(["study", *cols], sort=False).size().reset_index(name="n_cells")
     patterns = patterns.sort_values(["study", "n_cells"], ascending=[True, False])
     write_tsv(patterns, out / "label_patterns.tsv")
-    rows = []
-    for name in cols:
-        if name == "authors":
-            continue
-        g = calls.groupby(["study", "authors_label", "authors_state", f"{name}_state"]).size().reset_index(
-            name="n_cells")
-        g = g.rename(columns={"authors_label": "author_label", "authors_state": "author_class",
-                              f"{name}_state": "state"})
-        g.insert(3, "source", name)
-        tot = g.groupby(["study", "author_label"])["n_cells"].transform("sum")
-        g["share_of_author_label"] = g["n_cells"] / tot
-        rows.append(g)
-    if rows:
-        write_tsv(pd.concat(rows, ignore_index=True), out / "author_label_to_class.tsv")
     return {"n_patterns": len(patterns)}
 
 
@@ -588,20 +495,20 @@ def sha256(path: str) -> str:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--cells", required=True)
-    p.add_argument("--f2-labels", default=None)
+    p.add_argument("--mapping", required=True, help="cell_mapping.tsv.gz from f4_cell_mapping.py")
     p.add_argument("--out", required=True)
+    p.add_argument("--az-unplaced", choices=("missing", "keep"), default="missing",
+                   help="missing (pre-registered) or keep: sensitivity analysis giving unplaced cells Azimuth's class")
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--threshold", type=float, default=0.75)
     p.add_argument("--threshold2", type=float, default=0.85)
     p.add_argument("--min-union", type=int, default=30)
     p.add_argument("--studies", nargs="*", default=None)
-    p.add_argument("--no-per-cell", action="store_true", help="skip per_cell_calls.tsv.gz")
     args = p.parse_args(argv)
     t0 = time.time()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    df, states, checks = load(args.cells, args.f2_labels, args.studies)
+    df, states, checks = load(args.mapping, args.studies, args.az_unplaced)
     print(f"read {len(df)} cells, sources {list(states)} ({time.time() - t0:.0f} s)", flush=True)
     _G["args"] = args
     jobs, cjobs = prepare(df, states, args)
@@ -620,7 +527,7 @@ def main(argv=None) -> int:
         if "study" in frame.columns:
             for study, sub in frame.groupby("study"):
                 write_tsv(sub, out / "per_study" / study / f"{names[k]}.tsv")
-    info = per_cell_outputs(df, states, out, not args.no_per_cell)
+    info = label_patterns(df, states, out)
     coverage = []
     for study, g in _G.items():
         if study == "args":
@@ -635,8 +542,7 @@ def main(argv=None) -> int:
                              "n_donors": g["n_donors"]})
     write_tsv(pd.DataFrame(coverage), out / "source_coverage.tsv")
     write_tsv(pd.DataFrame(checks), out / "input_checks.tsv")
-    run_info = {"cells": args.cells, "cells_sha256": sha256(args.cells), "f2_labels": args.f2_labels,
-                "f2_labels_sha256": sha256(args.f2_labels) if args.f2_labels and Path(args.f2_labels).exists() else None,
+    run_info = {"mapping": args.mapping, "mapping_sha256": sha256(args.mapping), "az_unplaced": args.az_unplaced,
                 "stats_module_sha256": sha256(str(HERE / "celltype_concordance_stats.py")),
                 "script_sha256": sha256(__file__), "threshold": args.threshold, "threshold2": args.threshold2,
                 "min_union": args.min_union, "alpha": st.ALPHA, "n_cells": len(df), "sources": list(states),

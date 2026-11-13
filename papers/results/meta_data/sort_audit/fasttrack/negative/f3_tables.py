@@ -11,11 +11,19 @@ import os
 import numpy as np
 import pandas as pd
 
-ORDER = ["az", "az_raw", "az_c0.3", "az_c0.7", "cus_mmc", "f2_mmc", "cus", "fab", "cla", "author"]
-NAMES = {"az": "Azimuth (ours, conf ≥ 0.5)", "az_raw": "Azimuth (ours, raw calls)", "az_c0.3": "Azimuth conf ≥ 0.3",
-         "az_c0.7": "Azimuth conf ≥ 0.7", "cus_mmc": "MapMyCells per cell (custom team)",
-         "f2_mmc": "MapMyCells per cell (F2)", "cus": "Custom team curated", "fab": "fable5.1 curated",
-         "cla": "clawbio curated", "author": "Authors"}
+ORDER = ["cus", "cus_mmc", "fab", "cla", "cus_ct_mtg", "cus_ct_pfc", "fab_ct_mtg", "fab_ct_pfc", "cla_ct_mtg",
+         "cla_ct_pfc", "cus+f2", "cus_mmc+f2", "fab+f2", "cla+f2", "cus+az", "cus_mmc+az",
+         "fab+az", "cla+az", "az", "f2_mmc", "az_raw", "az_c0.3", "az_c0.7", "author"]
+NAMES = {"az": "Azimuth (ours, blind, conf ≥ 0.5)", "az_raw": "Azimuth (ours, raw calls)", "az_c0.3": "Azimuth conf ≥ 0.3",
+         "az_c0.7": "Azimuth conf ≥ 0.7", "cus_mmc": "Custom team, MapMyCells per cell",
+         "f2_mmc": "F2 MapMyCells per cell (blind)", "cus": "Custom team, curated", "fab": "fable5.1, curated",
+         "cla": "clawbio, curated", "author": "Authors (comparator)",
+         "cus+f2": "Custom curated, QC-dropped filled by F2", "cus_mmc+f2": "Custom MapMyCells, QC-dropped filled by F2",
+         "fab+f2": "fable5.1, QC-dropped filled by F2", "cla+f2": "clawbio, QC-dropped filled by F2",
+         "cus+az": "Custom curated + Azimuth fill", "cus_mmc+az": "Custom MapMyCells + Azimuth fill",
+         "fab+az": "fable5.1 + Azimuth fill", "cla+az": "clawbio + Azimuth fill",
+         **{f"{t}_ct_{m}": f"{n}, CellTypist {M} per cell" for t, n in (("cus", "Custom team"), ("fab", "fable5.1"),
+            ("cla", "clawbio")) for m, M in (("mtg", "MTG"), ("pfc", "PFC"))}}
 SHORT = {"excitatory_neuron": "exc", "inhibitory_neuron": "inh", "astrocyte": "astro", "oligodendrocyte": "oligo",
          "oligodendrocyte_precursor": "OPC", "microglia": "micro", "other_myeloid": "oth.myel",
          "lymphoid": "lymph", "endothelial": "endo", "mural": "mural", "fibroblast": "fibro", "ependymal": "epend"}
@@ -79,6 +87,38 @@ def main() -> None:
                      "Tenfold control": rr.positive_control, "Detected (rules 1, 2, 4)": detected or "none"})
     print(md(pd.DataFrame(rows)))
     print("\n† pooled interval suppressed (top donor > 50% of off-target cells). * detected, not quantified (30–49 cells).\n")
+
+    print("## T1b. Where the teams agree: NeuN-sorted nuclei called the same off-target class (share of all sorted "
+          "nuclei, KG 95%)\n")
+    tsets = ["curated_all3", "curated_ge2", "teams4_all_that_labelled", "blind_az_and_f2_mmc", "blind_az_and_cus_mmc"]
+    c = cons[(cons.stratum == "all") & cons.set.isin(tsets)]
+    rows = []
+    for k in ["off_target"] + [x for x in SHORT if x not in ("excitatory_neuron", "inhibitory_neuron")]:
+        row = {"Class": SHORT.get(k, "any off-target")}
+        for s_ in tsets:
+            y = c[(c["class"] == k) & (c.set == s_)]
+            if not y.empty:
+                r = y.iloc[0]
+                row[s_] = f"{int(r.n_events)}: {ci(r, d=3)}; {int(r.k_donors)}/{int(r.D_donors)} donors"
+        rows.append(row)
+    print(md(pd.DataFrame(rows)))
+    if os.path.exists(os.path.join(a.outdir, "dropped.tsv")):
+        dr = R("dropped.tsv")
+        print("\n## T1c. NeuN-sorted nuclei each team's QC dropped, labelled by the blind labellings "
+              "(stratum all; off-target %, KG 95%)\n")
+        rows = []
+        for (t, b), y in dr[dr.stratum == "all"].groupby(["team", "labelled_by"], sort=False):
+            y = y.set_index(["side", "category"])
+            rows.append({"Team": t, "Labelled by": b,
+                         "Dropped n (% of sorted)": f"{int(y.loc[('dropped', 'off_target'), 'n_cells']):,} "
+                                                     f"({pct(y.loc[('dropped', 'off_target'), 'share_of_sorted'], 1)})",
+                         "Off-target among dropped": ci(y.loc[("dropped", "off_target")]),
+                         "Off-target among kept": ci(y.loc[("kept", "off_target")]),
+                         "Not placed among dropped %": pct(y.loc[("dropped", "not_placed"), "estimate"], 1),
+                         "Dropped: astro/oligo/OPC/micro %": "/".join(
+                             pct(y.loc[("dropped", c_), "estimate"], 2) for c_ in
+                             ("astrocyte", "oligodendrocyte", "oligodendrocyte_precursor", "microglia"))})
+        print(md(pd.DataFrame(rows)))
 
     print("## T2. By chemistry and denominator: off-target % (KG 95%)\n")
     rows = []

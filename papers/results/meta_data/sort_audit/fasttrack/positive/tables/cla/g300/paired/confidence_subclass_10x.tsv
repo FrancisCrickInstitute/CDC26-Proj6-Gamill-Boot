@@ -1,0 +1,15 @@
+level	stratum	label	n_donors	mean_prob_sorted	mean_prob_unsorted	diff	diff_lo	diff_hi	lowprob_frac_sorted	lowprob_frac_unsorted	lowprob_diff	lowprob_diff_lo	lowprob_diff_hi
+subclass	10x	InN ADARB2	19	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x	InN LAMP5	21	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x	InN LAMP5 LHX6	21	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x	InN LHX6	5	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x	InN PVALB	21	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x	InN SST	21	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x	InN VIP	21	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x	L2-3 CUX2	21	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x	L2-4 CUX2	21	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x	L3-5 RORB	21	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x	L5 FEZF2	12	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x	L5-6 FEZF2	20	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x	L6 FEZF2	21	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x	L6 OPRK1	21	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0

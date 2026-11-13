@@ -1,0 +1,3 @@
+level	stratum	label	n_donors	mean_prob_sorted	mean_prob_unsorted	diff	diff_lo	diff_hi	lowprob_frac_sorted	lowprob_frac_unsorted	lowprob_diff	lowprob_diff_lo	lowprob_diff_hi
+class	dropseq	excitatory_neuron	32	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+class	dropseq	inhibitory_neuron	32	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0

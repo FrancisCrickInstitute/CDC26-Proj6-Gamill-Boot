@@ -1,0 +1,82 @@
+{
+  "cells": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/harvest/cells.tsv.gz",
+  "n_cells": 891195,
+  "f2": {
+    "labels": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/labels.tsv.gz",
+    "matched": 424528,
+    "unmatched_f2_rows": 0
+  },
+  "f2_class_rule": {
+    "rule": "F1's (as in harvest cus_mmc_broad: subclass, with the supertype deciding where it names another class)",
+    "f2_pairs_not_seen_in_custom_kept_f2_class": 0,
+    "cells_where_f1_rule_differs_from_f2_mmc_broad": 0,
+    "cells_whose_class_changes_under_f2_subclass_only_rule": 702,
+    "by_supertype": {
+      "SMC-SEAAD": 397,
+      "Pericyte_1": 106,
+      "Monocyte": 74,
+      "Pericyte_2-SEAAD": 70,
+      "Lymphocyte": 55
+    }
+  },
+  "sources": {
+    "custom_curated": {
+      "kind": "team",
+      "class_column": "cus_class",
+      "label": "cus_cell_type",
+      "label_coarse": "cus_cell_class",
+      "presence": "cus_in_final",
+      "n_with_class": 788493
+    },
+    "custom_mmc": {
+      "kind": "team",
+      "class_column": "cus_mmc_broad",
+      "label": "cus_mmc_supertype",
+      "label_coarse": "cus_mmc_subclass",
+      "presence": "cus_in_final",
+      "n_with_class": 831505
+    },
+    "fable": {
+      "kind": "team",
+      "class_column": "fab_class",
+      "label": "fab_fine",
+      "label_coarse": "fab_type",
+      "presence": "fab_in_final",
+      "n_with_class": 767481
+    },
+    "clawbio": {
+      "kind": "team",
+      "class_column": "cla_class",
+      "label": "cla_fine",
+      "label_coarse": "cla_major",
+      "presence": "cla_in_final",
+      "n_with_class": 747746
+    },
+    "azimuth": {
+      "kind": "ours",
+      "class_column": "az_class",
+      "label": "az_final",
+      "label_coarse": null,
+      "presence": "azimuth",
+      "n_with_class": 636399
+    },
+    "f2_mmc": {
+      "kind": "ours",
+      "class_column": "mmc_broad_f1rule",
+      "label": "mmc_supertype",
+      "label_coarse": "mmc_subclass",
+      "presence": "f2",
+      "n_with_class": 424528
+    }
+  },
+  "azimuth_unplaced_with_class": 125974,
+  "mapped_order": [
+    "custom_curated",
+    "fable",
+    "clawbio",
+    "custom_mmc",
+    "f2_mmc",
+    "azimuth"
+  ],
+  "seconds": 26.8
+}

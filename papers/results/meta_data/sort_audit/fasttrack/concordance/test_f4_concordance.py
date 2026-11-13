@@ -20,10 +20,29 @@ from sklearn.metrics import adjusted_mutual_info_score, adjusted_rand_score, coh
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import f4_cell_mapping as fm  # noqa: E402
 import f4_concordance as f4  # noqa: E402
+import f4_trajectories as ft  # noqa: E402
 import make_synthetic as syn  # noqa: E402
 
 _CACHE: dict = {}
+
+
+def build_and_run(df: pd.DataFrame, f2: pd.DataFrame | None, tmp: Path, tag: str, extra=()) -> Path:
+    """F1-format table -> cell mapping -> statistics, as the real run does."""
+    df.to_csv(tmp / f"{tag}_cells.tsv.gz", sep="\t", index=False)
+    f2dir = None
+    if f2 is not None:
+        f2dir = tmp / f"{tag}_f2"
+        f2dir.mkdir(exist_ok=True)
+        f2.to_csv(f2dir / "labels.tsv.gz", sep="\t", index=False)
+        (f2dir / "READY").write_text("ok")
+    args = ["--cells", str(tmp / f"{tag}_cells.tsv.gz"), "--out", str(tmp / tag)]
+    if f2dir:
+        args += ["--f2-dir", str(f2dir)]
+    assert fm.main(args) == 0
+    assert f4.main(["--mapping", str(tmp / tag / "cell_mapping.tsv.gz"), "--out", str(tmp / tag), *extra]) == 0
+    return tmp / tag
 
 
 def run_once():
@@ -32,18 +51,22 @@ def run_once():
         return _CACHE
     tmp = Path(tempfile.mkdtemp(prefix="f4test_"))
     df, f2, truth = syn.make(seed=7, scale=0.6)
-    df.to_csv(tmp / "cells.tsv.gz", sep="\t", index=False)
-    f2.to_csv(tmp / "f2.tsv.gz", sep="\t", index=False)
-    assert f4.main(["--cells", str(tmp / "cells.tsv.gz"), "--f2-labels", str(tmp / "f2.tsv.gz"),
-                    "--out", str(tmp / "out"), "--workers", "1"]) == 0
-    out = tmp / "out"
-    _CACHE.update(tmp=tmp, out=out, df=df, f2=f2,
-                  calls=pd.read_csv(out / "per_cell_calls.tsv.gz", sep="\t", dtype=str, keep_default_na=False),
+    out = build_and_run(df, f2, tmp, "main")
+    assert ft.main(["--mapping", str(out / "cell_mapping.tsv.gz"), "--out", str(out)]) == 0
+    m = pd.read_csv(out / "cell_mapping.tsv.gz", sep="\t", dtype=str, keep_default_na=False)
+    calls = m[f4.META].copy()
+    for n in f4.SOURCE_ORDER:
+        if f"{n}_class" in m.columns:
+            calls[f"{n}_state"] = np.array(f4.STATES, dtype=object)[f4.states_from_mapping(m, n)]
+    calls["authors_label"] = m["authors_label"]
+    _CACHE.update(tmp=tmp, out=out, df=df, f2=f2, mapping=m, calls=calls,
                   per_class=pd.read_csv(out / "per_class_jaccard.tsv", sep="\t"),
                   summary=pd.read_csv(out / "summary_metrics.tsv", sep="\t"),
                   accounting=pd.read_csv(out / "cell_accounting.tsv", sep="\t"),
                   transitions=pd.read_csv(out / "transitions.tsv", sep="\t"),
-                  contrasts=pd.read_csv(out / "contrasts_vs_authors.tsv", sep="\t"))
+                  contrasts=pd.read_csv(out / "contrasts_vs_authors.tsv", sep="\t"),
+                  fwd=pd.read_csv(out / "trajectories_authors_to_source.tsv.gz", sep="\t", dtype={"author_label": str},
+                                  keep_default_na=False))
     return _CACHE
 
 
@@ -217,9 +240,9 @@ def test_identical_labellings_agree_perfectly():
     r = run_once()
     df = r["df"].copy()
     df["fab_class"], df["fab_in_final"] = df["author_class"], "true"
+    df["fab_fine"] = df["author_label"]
+    build_and_run(df, None, r["tmp"], "ident")
     tmp = r["tmp"]
-    df.to_csv(tmp / "ident.tsv.gz", sep="\t", index=False)
-    f4.main(["--cells", str(tmp / "ident.tsv.gz"), "--out", str(tmp / "ident"), "--no-per-cell"])
     pc = pd.read_csv(tmp / "ident" / "per_class_jaccard.tsv", sep="\t")
     sel = pc.query("source_a == 'authors' and source_b == 'fable' and in_shared_set and not suppressed")
     assert len(sel) and (sel["jaccard"] == 1).all()
@@ -248,9 +271,7 @@ def test_invariant_to_row_and_donor_order():
     names = {d: f"zz{i:03d}" for i, d in enumerate(sorted(df["donor"].unique(), reverse=True))}
     df["donor"] = df["donor"].map(names)
     tmp = r["tmp"]
-    df.to_csv(tmp / "shuffled.tsv.gz", sep="\t", index=False)
-    f4.main(["--cells", str(tmp / "shuffled.tsv.gz"), "--f2-labels", str(tmp / "f2.tsv.gz"),
-             "--out", str(tmp / "shuffled"), "--no-per-cell"])
+    build_and_run(df, r["f2"], tmp, "shuffled")
     for name in ("per_class_jaccard", "summary_metrics"):
         a = pd.read_csv(r["out"] / f"{name}.tsv", sep="\t")
         b = pd.read_csv(tmp / "shuffled" / f"{name}.tsv", sep="\t")
@@ -264,20 +285,20 @@ def test_invariant_to_row_and_donor_order():
 def test_contrasts_are_paired_differences():
     r = run_once()
     cr = r["contrasts"]
-    row = cr.query("study == 'SYN263468' and subset == 'all' and source_x == 'azimuth' and source_y == 'fable' "
+    row = cr.query("study == 'SYN263468' and subset == 'all' and source_x == 'fable' and source_y == 'azimuth' "
                    "and denominator == 'common_cells' and metric == 'pooled_jaccard'").iloc[0]
     c = r["calls"][r["calls"]["study"] == "SYN263468"]
     s3 = shared_set(r["calls"], "SYN263468", "authors", "azimuth") & shared_set(r["calls"], "SYN263468",
                                                                                  "authors", "fable")
     keep = c["authors_state"].isin(s3) & c["azimuth_state"].isin(s3) & c["fable_state"].isin(s3)
     cc = c[keep]
-    ax = (cc["authors_state"] == cc["azimuth_state"]).mean()
-    ay = (cc["authors_state"] == cc["fable_state"]).mean()
+    ax = (cc["authors_state"] == cc["fable_state"]).mean()
+    ay = (cc["authors_state"] == cc["azimuth_state"]).mean()
     assert abs(row["x_estimate"] - ax / (2 - ax)) < 1e-9 and abs(row["y_estimate"] - ay / (2 - ay)) < 1e-9
     assert abs(row["difference"] - (row["x_estimate"] - row["y_estimate"])) < 1e-9
     assert row["n_cells"] == len(cc)
     # planted: Azimuth swaps ~5% of cells, fable ~2%, so fable agrees better with the authors
-    assert row["difference"] < 0
+    assert row["difference"] > 0
 
 
 def test_planted_rates_recovered():
@@ -288,6 +309,73 @@ def test_planted_rates_recovered():
     assert sm.loc["fable", "estimate"] > sm.loc["azimuth", "estimate"]
     for src, err in (("azimuth", 0.05), ("f2_mmc", 0.04), ("fable", 0.02), ("clawbio", 0.025)):
         assert abs((1 - sm.loc[src, "estimate"]) - err) < 0.02, (src, sm.loc[src, "estimate"])
+
+
+def test_relation_rules():
+    rel = fm.relation
+    assert rel("Ast", "astrocyte", "class", "", "Astrocytes", "astrocyte", "class", "") == ("same", "both_class_level")
+    assert rel("Astrocyte", "astrocyte", "class", "", "Astrocytes", "astrocyte", "class", "") == ("same", "")
+    assert rel("Ex", "excitatory_neuron", "class", "", "L2/3 IT", "excitatory_neuron", "subtype", "") == ("finer", "")
+    assert rel("Ex1:[CUX2]", "excitatory_neuron", "subtype", "", "Excitatory", "excitatory_neuron", "class", "") \
+        == ("coarser", "")
+    r2 = rel("Ex1:[CUX2]", "excitatory_neuron", "subtype", "", "L2/3 IT", "excitatory_neuron", "subtype", "")
+    assert r2[0] == "not_comparable" and "no_crosswalk" in r2[1]
+    assert rel("Ast", "astrocyte", "class", "", "Oligo", "oligodendrocyte", "class", "")[0] == "different"
+    assert rel("Ast", "astrocyte", "class", "", "", "", "", "dropped_by_qc") == ("missing", "dropped_by_qc")
+    assert rel("7", "", "", "no_class", "Astro", "astrocyte", "class", "") == ("not_comparable", "authors_no_class")
+    lv = fm.levels(pd.Series(["Astrocyte", "Fibrous astro", "Protoplasmic astro", "VLMC", "Oligo_unresolved",
+                              "Oli A", "Oli B"]),
+                   pd.Series(["astrocyte"] * 3 + ["fibroblast", "oligodendrocyte", "oligodendrocyte",
+                                                  "oligodendrocyte"]), pd.Series(["x"] * 7))
+    assert list(lv) == ["class", "subtype", "subtype", "class", "class", "subtype", "subtype"]
+
+
+def test_mapping_has_every_cell_and_valid_relations():
+    r = run_once()
+    m, df = r["mapping"], r["df"]
+    assert len(m) == len(df) and (m["cell_key"].to_numpy() == df["cell_key"].to_numpy()).all()
+    for s in ("custom_curated", "custom_mmc", "fable", "clawbio", "azimuth", "f2_mmc", "mapped"):
+        assert set(m[f"{s}_relation"]) <= set(fm.RELATIONS), s
+        miss = m[f"{s}_relation"] == "missing"
+        assert (m.loc[miss, f"{s}_class"] == "").all() and (m.loc[~miss, f"{s}_class"] != "").all()
+        assert (m.loc[miss, f"{s}_reason"] != "").all()
+    # clawbio did not load SYN138852 at all: not_in_object, not dropped_by_qc
+    c = m[m["study"] == "SYN138852"]
+    assert (c["clawbio_reason"] == "not_in_object").all()
+    # Azimuth is not run on the Tier-2-like study
+    assert (c["azimuth_reason"] == "not_in_object").all()
+
+
+def test_mapped_source_precedence_and_team_agreement():
+    r = run_once()
+    m = r["mapping"]
+    order = fm.MAPPED_ORDER
+    for _, row in m.sample(400, random_state=1).iterrows():
+        first = next((s for s in order if row.get(f"{s}_class", "") != ""), "")
+        assert row["mapped_source"] == first
+        if first:
+            assert row["mapped_class"] == row[f"{first}_class"] and row["mapped_label"] == row[f"{first}_label"]
+        teams = [row[f"{t}_class"] for t in fm.TEAMS if row[f"{t}_class"] != ""]
+        want = "no_team" if not teams else "one_team" if len(teams) == 1 else \
+            "all_agree" if len(set(teams)) == 1 else "disagree"
+        assert row["teams_agree"] == want
+    # every cell any source labels gets a mapped label
+    any_cls = np.zeros(len(m), bool)
+    for s in order:
+        any_cls |= (m[f"{s}_class"] != "").to_numpy()
+    assert ((m["mapped_source"] != "").to_numpy() == any_cls).all()
+
+
+def test_trajectories_match_the_mapping():
+    r = run_once()
+    fwd, m = r["fwd"], r["mapping"]
+    sums = fwd.groupby(["study", "author_label", "source", "source_level"])["share"].sum()
+    assert np.allclose(sums.to_numpy(), 1, atol=1e-5)
+    g = fwd[(fwd["study"] == "SYN263468") & (fwd["source"] == "fable") & (fwd["source_level"] == "class")]
+    mm = m[m["study"] == "SYN263468"]
+    want = mm[mm["fable_class"] != ""].groupby(["authors_label", "fable_class"]).size()
+    got = g[~g["value"].str.startswith("[")].set_index(["author_label", "value"])["n_cells"]
+    assert {k: int(v) for k, v in want.items()} == {k: int(v) for k, v in got.items()}
 
 
 if __name__ == "__main__":
