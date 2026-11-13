@@ -51,11 +51,8 @@ def write_json(path: Path, record: dict) -> None:
 def write_evidence(trial_dir: Path, evidence: Evidence) -> None:
     """Keep what the run did beside its scores, so a report can show it after the source is gone."""
     record = {
-        "source_type": evidence.source_type,
-        "prompts": list(evidence.prompts),
         "tool_calls": [asdict(call) for call in evidence.tool_calls],
         "tokens": evidence.tokens,
-        "cost_usd": evidence.cost_usd,
         "wall_time_s": evidence.wall_time_s,
     }
     write_json(trial_dir / EVIDENCE_FILE, record)
@@ -76,22 +73,26 @@ def spread(series: list[float]) -> Spread:
     return Spread(len(series), statistics.fmean(series), sd, min(series), max(series))
 
 
-def _load(path: Path) -> dict:
+def load_json(path: Path) -> dict:
+    """A result file's JSON object; a file that does not parse to one is a `HarnessError`."""
     try:
-        return json.loads(path.read_text())
+        record = json.loads(path.read_text())
     except json.JSONDecodeError as error:
         raise HarnessError(f"{path} is not valid JSON: {error}") from error
+    if not isinstance(record, dict):
+        raise HarnessError(f"{path} does not hold a JSON object")
+    return record
 
 
 def reward_series(job_dir: Path) -> dict[tuple[str, str, str], list[float]]:
     """Each metric's values over the finished trials of the job, keyed by case, variant and metric."""
     values: dict[tuple[str, str, str], list[float]] = {}
     for trial_file in sorted(job_dir.glob("*/*/*/trial.json")):
-        trial = _load(trial_file)
+        trial = load_json(trial_file)
         reward_file = trial_file.with_name("reward.json")
         if trial["status"] != FINISHED or not reward_file.is_file():
             continue
-        for metric, value in _load(reward_file).items():
+        for metric, value in load_json(reward_file).items():
             values.setdefault((trial["case_id"], trial["variant_id"], metric), []).append(value)
     return values
 

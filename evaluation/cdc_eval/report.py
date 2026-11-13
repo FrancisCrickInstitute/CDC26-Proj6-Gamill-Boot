@@ -16,7 +16,7 @@ from typing import Any
 from urllib.parse import quote
 
 from cdc_eval.model import HarnessError
-from cdc_eval.results import EVIDENCE_FILE, Spread, reward_series, spread
+from cdc_eval.results import EVIDENCE_FILE, Spread, load_json, reward_series, spread
 
 STYLE = (Path(__file__).parent / "report.css").read_text()
 SCRIPT = (Path(__file__).parent / "report.js").read_text()
@@ -34,11 +34,8 @@ class TrialView:
     evidence: dict
 
 
-def _read(path: Path, default: Any) -> Any:
-    try:
-        return json.loads(path.read_text())
-    except (OSError, json.JSONDecodeError):
-        return default
+def _optional(path: Path) -> dict:
+    return load_json(path) if path.is_file() else {}
 
 
 def _scores(trial_dir: Path) -> list[dict]:
@@ -55,15 +52,13 @@ def _read_job(job_dir: Path) -> dict[str, list[TrialView]]:
     cases: dict[str, list[TrialView]] = {}
     for record_file in sorted(job_dir.glob("*/*/*/trial.json")):
         trial_dir = record_file.parent
-        record = _read(record_file, None)
-        if not isinstance(record, dict):
-            raise HarnessError(f"{record_file} is not a trial record")
+        record = load_json(record_file)
         view = TrialView(
             variant_id=trial_dir.parent.name,
             record=record,
             scores=_scores(trial_dir),
-            reward=_read(trial_dir / "reward.json", {}),
-            evidence=_read(trial_dir / EVIDENCE_FILE, {}),
+            reward=_optional(trial_dir / "reward.json"),
+            evidence=_optional(trial_dir / EVIDENCE_FILE),
         )
         cases.setdefault(trial_dir.parents[1].name, []).append(view)
     return cases
@@ -75,12 +70,17 @@ def _num(value: Any) -> str:
 
 def _style(prefix: str, value: str) -> str:
     """A class name for styling a verdict or status; text from a grader is kept out of the class list."""
-    return prefix + re.sub(r"[^a-z0-9_]", "", value.lower())
+    return prefix + re.sub(r"[^a-z0-9]+", "_", value.lower()).strip("_")
 
 
 def _verdict(score: dict) -> str:
     """The verdict as text: `ScoreItem.verdict` is not checked, so a grader may have written a number."""
-    return str(score.get("verdict") or NO_VERDICT)
+    verdict = score.get("verdict")
+    return NO_VERDICT if verdict is None or verdict == "" else str(verdict)
+
+
+def _grader(score: dict) -> str:
+    return str(score.get("grader") or "")
 
 
 def _text(value: Any) -> str:
@@ -117,7 +117,7 @@ def _score_rows(scores: list[dict]) -> str:
         verdict = _verdict(score)
         value = _num(score.get("value")) + ("" if score.get("scorable", True) else ' <span class="tag">metric</span>')
         cells = [
-            _text(score.get("grader")),
+            escape(_grader(score)),
             _text(score.get("item")),
             value,
             _num(score.get("weight")),
@@ -125,14 +125,14 @@ def _score_rows(scores: list[dict]) -> str:
             f"<pre>{_text(score.get('evidence'))}</pre>",
             f"<pre>{_text(score.get('rationale'))}</pre>",
         ]
-        rows.append(_row(cells, f' data-grader="{_text(score.get("grader"))}" data-verdict="{escape(verdict)}"'))
+        rows.append(_row(cells, f' data-grader="{escape(_grader(score))}" data-verdict="{escape(verdict)}"'))
     return _table(["Grader", "Item", "Value", "Weight", "Verdict", "Evidence", "Rationale"], rows)
 
 
 def _means(trial: TrialView, scores: list[dict], subcase: str) -> str:
     """Each grader's mean for one subcase, from `reward.json`, which also holds raw metrics under other keys."""
     prefix = f"{subcase}/" if subcase else ""
-    graders = sorted({str(score.get("grader")) for score in scores})
+    graders = sorted({_grader(score) for score in scores})
     found = [(g, trial.reward[prefix + g]) for g in graders if prefix + g in trial.reward]
     return " · ".join(f"{_text(g)} {_num(v)}" for g, v in found)
 
@@ -265,7 +265,7 @@ def _variant_stats(stats: dict[tuple[str, str, str], Spread], case_id: str, vari
 
 def _case_page(job_id: str, case_id: str, trials: list[TrialView], stats: dict[tuple[str, str, str], Spread]) -> str:
     variants = _by_variant(trials)
-    graders = sorted({str(s.get("grader")) for t in trials for s in t.scores})
+    graders = sorted({_grader(s) for t in trials for s in t.scores})
     verdicts = sorted({_verdict(s) for t in trials for s in t.scores})
     filters = (
         _options("variant", "Variant", list(variants))

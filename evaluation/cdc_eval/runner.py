@@ -111,16 +111,16 @@ def _grade(case: Case, graders: list[str], source: Source, trial: Trial) -> Outc
     scores: Scores = {}
     split = Split(())
     try:
-        # Removed first, so a source that can no longer be read leaves no record of an earlier run's calls.
+        # Removed first, so a re-grade whose source fails to resolve keeps no tool calls from an earlier grading.
         (trial.dir / EVIDENCE_FILE).unlink(missing_ok=True)
         evidence = resolve(source)
         write_evidence(trial.dir, evidence)
         split = split_by_dataset(evidence, case.dir, trial.dir, source.split_by)
         write_json(trial.dir / "columns.json", split.columns)
-        for evidence in split.evidences:
+        for subcase in split.evidences:
             for name in graders:
-                items = _check_items(lookup(case.id, name)(trial, evidence))
-                scores[(evidence.subcase, name)] = [replace(item, subcase=evidence.subcase) for item in items]
+                items = _check_items(lookup(case.id, name)(trial, subcase))
+                scores[(subcase.subcase, name)] = [replace(item, subcase=subcase.subcase) for item in items]
         write_trial_scores(trial.dir, scores)
     except Exception as error:  # noqa: BLE001 - a grader is case-supplied code and may raise anything
         # Scores of an earlier grading would otherwise outlive the failure.
