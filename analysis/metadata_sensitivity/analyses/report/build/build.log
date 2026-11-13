@@ -13,7 +13,7 @@ Traceback (most recent call last):
   File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/scripts/s4_clustering.py", line 82, in load_table
     frames.append(read_tsv(p).assign(tag=tag))
                   ^^^^^^^^^^^
-  File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/scripts/rcommon.py", line 380, in read_tsv
+  File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/scripts/rcommon.py", line 385, in read_tsv
     return pd.read_csv(path, sep="\t", keep_default_na=False, na_values=["", "NA", "nan", "NaN"], **kw)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/.venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1866, in read_csv
@@ -37,7 +37,7 @@ WARNING: s4_clustering.py failed; B4 is not included yet, so its section stays a
 == s5_composition
 == s6_de
 == s7_claims
-wrote analyses/report/report.md (1107 lines)
+wrote analyses/report/report.md (1108 lines)
 wrote report.html
 wrote report.pdf
 {
@@ -47,7 +47,7 @@ wrote report.pdf
   "ok": true
  },
  "html": {
-  "bytes": 3539008,
+  "bytes": 3539197,
   "external_refs": [],
   "n_img": 15,
   "n_figure": 15,
@@ -58,12 +58,12 @@ wrote report.pdf
   "images_total": 15,
   "toc_entries": 18,
   "requests_blocked": [],
-  "opened_from": "/private/var/folders/bz/mcd91b7943dgjb_pkmry9wtc0000gn/T/opencode/report_html_alone_rs4zjjof/report.html",
+  "opened_from": "/private/var/folders/bz/mcd91b7943dgjb_pkmry9wtc0000gn/T/opencode/report_html_alone_vcy_wvxg/report.html",
   "ok": true
  },
  "pdf": {
   "pages": 55,
-  "bytes": 3894135,
+  "bytes": 3894702,
   "outline_entries": 18,
   "captions_expected": 38,
   "captions_missing": [],

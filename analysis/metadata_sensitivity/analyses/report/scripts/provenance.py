@@ -13,8 +13,8 @@ import matplotlib
 import numpy as np
 import pandas as pd
 
-from rcommon import (ANALYSES_META, REPORT, SCRIPTS, Values, analysis_dir, frag, included, source_record,
-                     table_block)
+from rcommon import (ANALYSES_META, REPORT, SCRIPTS, Values, analysis_dir, frag, included, interim,
+                     source_record, table_block)
 
 TRACKB_CLONE = "/Users/mj/Documents/CDC26-Proj6-Gamill-Boot-trackB"
 
@@ -58,7 +58,7 @@ def main():
     for key, m in ANALYSES_META.items():
         rep = analysis_dir(m["folder"]) / "report.md"
         meth = analysis_dir(m["folder"]) / "methods.md"
-        st = "in this report" if included(key) else "awaiting result"
+        st = ("in this report, interim" if interim(key) else "in this report") if included(key) else "awaiting result"
         rows.append({"Analysis": key, "Question": m["question"], "Folder": f"analyses/{m['folder']}/",
                      "Report section": m["section"], "Status": st,
                      "Brought in": m["included_utc"] if included(key) else "",
@@ -75,7 +75,8 @@ def main():
     n_in = sum(1 for k in ANALYSES_META if included(k) and k != "B1-flags")
     V["n_included"] = str(n_in)
     V["n_analyses"] = str(sum(1 for k in ANALYSES_META if k != "B1-flags"))
-    V["included_list"] = ", ".join(k for k in ANALYSES_META if included(k) and k != "B1-flags") or "none"
+    V["included_list"] = ", ".join(k + (" (interim)" if interim(k) else "") for k in ANALYSES_META
+                                   if included(k) and k != "B1-flags") or "none"
     V["awaiting_list"] = ", ".join(k for k in ANALYSES_META if not included(k)) or "none"
     # software
     import pypandoc

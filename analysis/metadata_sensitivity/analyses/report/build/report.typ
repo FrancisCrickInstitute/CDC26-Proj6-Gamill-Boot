@@ -8,7 +8,7 @@
     if counter(page).get().first() > 1 [
       #set text(7pt, fill: luma(110))
       Track B report: what metadata shapes the pooled data, and how sensitive the findings are to it
-      #h(1fr) Provisional version, built 2026-11-13 14:37 UTC · Track B repository commit a696c84 (branch metadata-sensitivity)
+      #h(1fr) Provisional version, built 2026-11-13 14:39 UTC · Track B repository commit d52fc1c (branch metadata-sensitivity)
     ]
   },
   footer: context [
@@ -45,7 +45,7 @@
   #v(0.2em)
   #text(10.5pt, fill: luma(70))[Crick Data Challenge 2026, Project 6 (Gamill-Boot) · sort audit, Track B · for Mrinal Joshi]
   #v(0.1em)
-  #text(8.5pt, fill: luma(90))[Provisional version, built 2026-11-13 14:37 UTC · Track B repository commit a696c84 (branch metadata-sensitivity)]
+  #text(8.5pt, fill: luma(90))[Provisional version, built 2026-11-13 14:39 UTC · Track B repository commit d52fc1c (branch metadata-sensitivity)]
 ]
 
 #block(above: 0.8em, below: 0.6em, text(12pt, weight: "bold", fill: accent)[Contents])
@@ -69,7 +69,7 @@
 
 #figure(image("../figures/fig0-1_summary-matrix.svg", width: 100.0%),
   caption: [
-    #strong[Figure 0.1.] Which metadata matters for which finding, so far. Rows: the eight flags; columns: the five kinds of finding, one per analysis; one panel per pool. Colour: the analysis's verdict for that flag over all the cell classes, clusters or claims it tested (any 'matters' makes the cell 'matters'). 'Matters' for the embedding (B1) means the flag explains more within-study variance than a restricted permutation of donors gives; for the other analyses it means the flag changes the AD-against-control finding by the analysis's own rule. 'Candidate': the rule is met only in part, in one labelling, or not robustly (B3: a 'matters' in one labelling or lost when one donor is left out). 'Not separable': the flag splits along study lines. 'Not assessable': too few donors of a condition in a half, or not testable. Dashed: analysis still running. †: the independent statistical review qualifies the cell (table below and section 9). Verdicts, no intervals; donors and intervals are in each section. Source: each section's verdict table (`build/verdicts/`), from the analyses' own tables.
+    #strong[Figure 0.1.] Which metadata matters for which finding, so far. Rows: the eight flags; columns: the five kinds of finding, one per analysis; one panel per pool. Colour: the analysis's verdict for that flag over all the cell classes, clusters or claims it tested (any 'matters' makes the cell 'matters'). 'Matters' for the embedding (B1) means the flag explains more within-study variance than a restricted permutation of donors gives; for the other analyses it means the flag changes the AD-against-control finding by the analysis's own rule. 'Candidate': the rule is met only in part, in one labelling, or not robustly (B3: a 'matters' in one labelling or lost when one donor is left out). 'Not separable': the flag splits along study lines. 'Not assessable': too few donors of a condition in a half, or not testable. Dashed: analysis (or, for an interim analysis, that pool) still running; i: interim result. †: the independent statistical review qualifies the cell (table below and section 9). Verdicts, no intervals; donors and intervals are in each section. Source: each section's verdict table (`build/verdicts/`), from the analyses' own tables.
   ]
 )
 <fig-summary-matrix>
@@ -329,7 +329,7 @@ A flag is separable from study only where it varies inside a study that holds bo
     [B1-flags], [The metadata inventory and the per-donor flags (B1, step 1).], [analyses/metadata\_structure/], [1], [in this report], [2026-11-13], [867cf172a765], [0cba75d4e950],
     [B1], [Which metadata structures each team's embedding and clustering, and which clusters one metadata value defines?], [analyses/metadata\_structure/], [3], [in this report], [2026-11-13], [867cf172a765], [0cba75d4e950],
     [B4], [Do the cell populations (embedding and clustering) hold in each half of each flag?], [analyses/metadata\_sensitivity\_clustering/], [4], [awaiting result], [], [], [],
-    [B3], [Does cell-type composition, AD against control, hold in each half of each flag?], [analyses/metadata\_sensitivity\_composition/], [5], [in this report], [2026-11-13], [63c65889953d], [c21685f53f33],
+    [B3], [Does cell-type composition, AD against control, hold in each half of each flag?], [analyses/metadata\_sensitivity\_composition/], [5], [in this report], [2026-11-13], [27029c3e0674], [9c7224240f05],
     [B2], [Does cell-type differential expression, AD against control, hold in each half of each flag?], [analyses/metadata\_sensitivity\_de/], [6], [awaiting result], [], [], [],
     [B5], [Do the 59 published claims hold in each half of each flag?], [analyses/metadata\_sensitivity\_claims/], [7], [in this report], [2026-11-13], [d43ec1a09091], [6f4f1e9f246b],
   )]
@@ -1100,7 +1100,8 @@ With three of five analyses in, and two of them corrected after review, the flag
 - #strong[What is robust so far.] The lower GABAergic share in AD holds with every team's labels, in both pools and under every model B3 tried except study treated as random. The higher microglial share has the same direction everywhere but is weaker. No metadata-defined cluster carries AD, sex, APOE or age, though by chance few would be expected to.
 - #strong[Where the teams' pipelines disagree.] Integration strength decides how much donor and disease structure remains in an embedding (section 3); labels change composition effect sizes in the smaller pool and GSE327289's microglia/astrocyte effect, but not the direction of the finding (section 5).
 - #strong[Candidates, not findings.] The Lamp5 share of inhibitory neurons (B1, post hoc; credible, possibly sparing rather than gain); the GFAP-high astrocyte shift (B1, B3 addendum), weak and unreplicated; the PMI-by-condition interaction for microglia (B3); GSE327289's opposite microglia/astrocyte effect (one study).
-- #strong[What cannot be said yet.] Whether the cell populations themselves (B4) and differential expression (B2) hold; both are running.
+- #strong[Not yet in: the cell populations themselves (B4).] Running.
+- #strong[Not yet in: differential expression (B2).] Running.
 
 = 9. Limitations
 <limitations>
@@ -1116,7 +1117,7 @@ With three of five analyses in, and two of them corrected after review, the flag
 <appendix>
 == A. Build and provenance
 <a.-build-and-provenance>
-This report was built on 2026-11-13 14:37 UTC by `analyses/report/scripts/build_report.sh`, from the analyses' tables at the versions identified by checksum in the table below. Track B's repository was at commit a696c84 on branch `metadata-sensitivity` (2026-11-13 14:30); the report folder may hold changes not yet pushed there. Every number in the text, figures and tables is produced by a script from those tables; none is typed by hand. The log of Track B is `docs/log-track-b.md`, and each analysis keeps an `actions_reasons_log.txt` of every step and job.
+This report was built on 2026-11-13 14:39 UTC by `analyses/report/scripts/build_report.sh`, from the analyses' tables at the versions identified by checksum in the table below. Track B's repository was at commit d52fc1c on branch `metadata-sensitivity` (2026-11-13 14:38); the report folder may hold changes not yet pushed there. Every number in the text, figures and tables is produced by a script from those tables; none is typed by hand. The log of Track B is `docs/log-track-b.md`, and each analysis keeps an `actions_reasons_log.txt` of every step and job.
 
 #figure(
   align(center)[#table(
@@ -1154,9 +1155,9 @@ Table file: `analyses/report/tables/tabA-1_software.tsv`.
     align: (auto,auto,auto,auto,auto,auto,),
     table.header([Used in], [Input table], [SHA-256 (12)], [Modified (UTC)], [GitHub (branch:path)], [NEMO],),
     table.hline(),
-    [Figure 0.1, Table 0.1], [`analyses/report/build/verdicts/B1.tsv`], [8c7fc7b9dc0c], [2026-11-13 14:37], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B1.tsv`], [],
-    [Figure 0.1, Table 0.1], [`analyses/report/build/verdicts/B3.tsv`], [947baa71fa21], [2026-11-13 14:37], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B3.tsv`], [],
-    [Figure 0.1, Table 0.1], [`analyses/report/build/verdicts/B5.tsv`], [aa237aacbe99], [2026-11-13 14:37], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B5.tsv`], [],
+    [Figure 0.1, Table 0.1], [`analyses/report/build/verdicts/B1.tsv`], [8c7fc7b9dc0c], [2026-11-13 14:39], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B1.tsv`], [],
+    [Figure 0.1, Table 0.1], [`analyses/report/build/verdicts/B3.tsv`], [947baa71fa21], [2026-11-13 14:39], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B3.tsv`], [],
+    [Figure 0.1, Table 0.1], [`analyses/report/build/verdicts/B5.tsv`], [aa237aacbe99], [2026-11-13 14:39], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B5.tsv`], [],
     [Figure 0.1, Table 0.1], [`analyses/report/scripts/review_notes.tsv`], [6acca0c14963], [2026-11-13 14:36], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/scripts/review_notes.tsv`], [],
     [Table 1.1, Figure 1.1, Table 1.2, Table 1.3, Figure 1.2, Table 1.4, Figure 1.3, Table 1.5, Figure 3.1, Figure 3.2], [`analyses/metadata_structure/tables/donor_flags.tsv`], [2dfa51fd3b8c], [2026-11-13 14:10], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/donor_flags.tsv`], [`…/analyses/metadata_structure/tables/donor_flags.tsv`],
     [Table 1.1], [`analyses/metadata_structure/tables/object_keys.tsv`], [e421bca48dde], [2026-11-13 14:10], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/object_keys.tsv`], [`…/analyses/metadata_structure/tables/object_keys.tsv`],
@@ -1165,7 +1166,7 @@ Table file: `analyses/report/tables/tabA-1_software.tsv`.
     [Table 1.2], [`analyses/metadata_structure/tables/metadata_inventory.tsv`], [c88ceb72294c], [2026-11-13 14:10], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/metadata_inventory.tsv`], [`…/analyses/metadata_structure/tables/metadata_inventory.tsv`],
     [Table 1.3], [`analyses/metadata_structure/tables/flag_medians.json`], [58e10a53c192], [2026-11-13 14:10], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/flag_medians.json`], [`…/analyses/metadata_structure/tables/flag_medians.json`],
     [Figure 1.2, Table 1.4], [`analyses/metadata_structure/tables/flag_donor_counts.tsv`], [2c419b4eb178], [2026-11-13 14:10], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/flag_donor_counts.tsv`], [`…/analyses/metadata_structure/tables/flag_donor_counts.tsv`],
-    [Table 2.1], [`analyses/report/scripts/analyses.json`], [b99b262a3c4f], [2026-11-13 14:15], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/scripts/analyses.json`], [],
+    [Table 2.1], [`analyses/report/scripts/analyses.json`], [d86bf4d66255], [2026-11-13 14:38], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/scripts/analyses.json`], [],
     [Figure 3.1, Table 3.1], [`analyses/metadata_structure/tables/covariate_ranking.tsv`], [15a68b47ba36], [2026-11-13 13:31], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/covariate_ranking.tsv`], [`…/analyses/metadata_structure/tables/covariate_ranking.tsv`],
     [Figure 3.1, Table 3.1], [`analyses/metadata_structure/tables/covariate_ranking_wide.tsv`], [28410d636e72], [2026-11-13 13:31], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/covariate_ranking_wide.tsv`], [`…/analyses/metadata_structure/tables/covariate_ranking_wide.tsv`],
     [Figure 3.1, Table 3.1], [`analyses/metadata_structure/tables/design_null_r2.tsv`], [353487ecb0f7], [2026-11-13 14:28], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/design_null_r2.tsv`], [`…/analyses/metadata_structure/tables/design_null_r2.tsv`],

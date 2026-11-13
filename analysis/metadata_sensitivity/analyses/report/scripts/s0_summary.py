@@ -9,7 +9,7 @@ import pandas as pd
 
 import rstyle as S
 from rcommon import (ANALYSES_META, SCRIPTS, Values, build_root, fig_block, figures_dir, file_stem, included,
-                     read_tsv, table_block)
+                     interim, read_tsv, table_block)
 
 FINDINGS = [("B1", "Embedding structure"), ("B4", "Cell populations (clustering)"), ("B3", "Composition"),
             ("B2", "Differential expression"), ("B5", "Published claims")]
@@ -37,6 +37,8 @@ def cell(v, notes, key, pool, flag):
     if not len(x):
         if key == "B5" and pool == "ALL":
             return "not assessable", "claims are from the six excGSE263468 studies", ""
+        if interim(key) and not len(v[(v["analysis"] == key) & (v["pool"] == pool)]):
+            return "awaiting result", "interim: this pool still running", ""
         return "not assessable", "not tested", ""
     r = x.iloc[0]
     n = notes[(notes["analysis"] == key) & (notes["pool"].isin([pool, "*"])) & (notes["flag"].isin([flag, "*"]))]
@@ -209,13 +211,17 @@ def main():
                                            linestyle="--" if cat == "awaiting result" else "-",
                                            linewidth=0.6 if cat == "awaiting result" else 1.0,
                                            hatch=S.VERDICT_HATCH.get(cat, "")))
+                if interim(key) and cat != "awaiting result":
+                    ax.text(j - 0.38, i - 0.3, "i", fontsize=6.5, ha="center", va="center", fontweight="bold",
+                            color="black" if cat not in ("no detectable effect", "not separable") else "white")
                 if r["review_note"]:
                     ax.text(j + 0.38, i - 0.3, "†", fontsize=8, ha="center", va="center", fontweight="bold",
                             color="black" if cat not in ("no detectable effect", "not separable") else "white")
         ax.set_xlim(-0.5, len(FINDINGS) - 0.5)
         ax.set_ylim(len(S.FLAG_ORDER) - 0.5, -0.5)
         short = {"B1": "Embed-\nding", "B4": "Clusters", "B3": "Compo-\nsition", "B2": "DE", "B5": "Claims"}
-        ax.set_xticks(range(len(FINDINGS)), [f"{short[k]}\n({k})" for k, _ in FINDINGS], fontsize=6.3)
+        ax.set_xticks(range(len(FINDINGS)), [f"{short[k]}\n({k}{', interim' if interim(k) else ''})"
+                                             for k, _ in FINDINGS], fontsize=6.3)
         ax.set_yticks(range(len(S.FLAG_ORDER)), [S.FLAG_LABELS[f] for f in S.FLAG_ORDER] if pool == POOLS[0]
                       else [""] * len(S.FLAG_ORDER))
         ax.tick_params(length=0)
@@ -225,6 +231,9 @@ def main():
     handles = [S.verdict_patch(c) for c in cats]
     handles.append(plt.Line2D([], [], marker="$†$", color="black", linestyle="", markersize=6,
                               label="independent review qualifies this cell"))
+    if any(interim(k) for k, _ in FINDINGS):
+        handles.append(plt.Line2D([], [], marker="$i$", color="black", linestyle="", markersize=6,
+                                  label="interim result: may change when the analysis finishes"))
     fig.legend(handles=handles, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.02), fontsize=6.4)
     stem = S.save(fig, figures_dir() / file_stem("fig", "summary-matrix"))
     fig_block("summary-matrix", stem,
@@ -236,7 +245,8 @@ def main():
               "finding by the analysis's own rule. 'Candidate': the rule is met only in part, in one labelling, or "
               "not robustly (B3: a 'matters' in one labelling or lost when one donor is left out). 'Not separable': the flag "
               "splits along study lines. 'Not assessable': too few donors of a condition in a half, or not testable. "
-              "Dashed: analysis still running. †: the independent statistical review qualifies the cell (table "
+              "Dashed: analysis (or, for an interim analysis, that pool) still running; i: interim result. †: the "
+              "independent statistical review qualifies the cell (table "
               "below and section 9). Verdicts, no intervals; donors and intervals are in each section. Source: each "
               "section's verdict table (`build/verdicts/`), from the analyses' own tables.",
               [build_root() / "verdicts" / f"{k}.tsv" for k, _ in FINDINGS if (build_root() / "verdicts" /
@@ -245,7 +255,8 @@ def main():
     # table
     t = m.copy()
     t["Verdict"] = t["category"] + t["detail"].map(lambda s: f" ({s})" if s else "") + \
-        t["review_note"].map(lambda s: f" † {s}" if s else "")
+        t["review_note"].map(lambda s: f" † {s}" if s else "") + \
+        [(" [interim]" if interim(a) and c != "awaiting result" else "") for a, c in zip(t["analysis"], t["category"])]
     wide = t.pivot_table(index=["pool", "flag"], columns="finding", values="Verdict", aggfunc="first").reset_index()
     wide["_p"] = wide["pool"].map({p: i for i, p in enumerate(POOLS)})
     wide["_f"] = wide["flag"].map({f: i for i, f in enumerate(S.FLAG_ORDER)})
@@ -266,6 +277,7 @@ def main():
     # values
     for key, _ in FINDINGS:
         V[f"included_{key}"] = "yes" if included(key) else "no"
+        V[f"interim_{key}"] = "yes" if interim(key) else "no"
     mt = m[(m["category"] == "matters")]
     V["n_matters_cells"] = str(len(mt))
     V["matters_cells"] = "; ".join(f"{S.FLAG_LABELS[r.flag]} in {r.pool} for {r.finding.lower()} ({r.detail})"

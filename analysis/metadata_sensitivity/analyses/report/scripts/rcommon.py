@@ -87,6 +87,11 @@ def tables_of(key: str) -> Path:
         analysis_dir(m["folder"]) / "tables"
 
 
+def interim(key: str) -> bool:
+    """Whether an included analysis is in on interim results (analyses.json, key 'interim')."""
+    return bool(ANALYSES_META.get(key, {}).get("interim", False)) and not test_mode()
+
+
 def included(key: str) -> bool:
     """Whether an analysis has been brought into the report (set by hand in analyses.json when it finishes)."""
     if test_mode():

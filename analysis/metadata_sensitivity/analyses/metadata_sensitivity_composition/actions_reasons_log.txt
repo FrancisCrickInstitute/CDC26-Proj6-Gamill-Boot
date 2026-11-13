@@ -269,3 +269,22 @@ Labels used here are the teams' labels, made by pipelines that could see the met
     other subtypes stay flat; "relative sparing" if Lamp5 is flat against those references while Pvalb/Sst/Vip fall;
     otherwise "cannot tell". All references are themselves compositional (no absolute counts), so this is a reading of
     ratios, not of cell numbers.
+[15:10-15:40Z] ADDENDUM B run, all local (no NEMO jobs):
+  - scripts/18_lamp5_units.py rerun with the B1-basis variant (analysis full_withsorted, custom clusters only); primary
+    units unchanged (cus_all 73, cus_all_mmc 78, fab_all 73, cla_all 74 full units).
+  - scripts/19_lamp5_models.R (base R + nlme). First run failed: inside transform() `flag` resolved to the units' own
+    column; fixed (plain assignment). Outputs tables/lamp5_{full,studies,loso,flags,artefacts}.tsv, md_lamp5_*.md.
+  - scripts/20_lamp5_label_crosstab.py: nucleus-level custom vs ClawBio (619,760 joined): custom Lamp5 -> ClawBio LAMP5
+    90.7%; ClawBio LAMP5 -> custom Lamp5 84.9% (rest mostly custom Vip). tables/lamp5_label_crosstab.tsv.
+  - RESULTS: Lamp5 share of GABAergic, AD - control: custom clusters +3.8 pp [1.0, 6.6] p 0.010 (B1 basis +3.7, p 0.004);
+    MapMyCells +2.3 p 0.096; fable5.1 +2.7 p 0.074; ClawBio +0.3 p 0.81. custom holds in every leave-out (p <= 0.045);
+    MMC/fable only without GSE263468; ClawBio never. Against references outside GABAergic neurons Lamp5 is flat
+    (-0.42 to +0.06 log2, none positive at p < 0.05; ClawBio negative vs six-class nuclei); Sst falls in every frame
+    (-0.27 to -0.78, p < 0.05 in 11/14); Vip falls vs six-class/ten-part (p <= 0.012), weaker vs neurons; Pvalb holds.
+    Reading rule (15:05Z) -> RELATIVE SPARING, not a gain. No flag matters; candidate GSE263468 x condition (smaller
+    there). Artefacts: GABAergic count, median genes, % mt do not predict the share; within donor V1 has a LOWER Lamp5
+    share than BA9 (-3.3 to -5.9 pp) and AD material is more V1 (20% vs 7% of GABAergic nuclei), so region pulls
+    GSE263468's AD effect down, not up; BA9-only custom +3.8 p 0.10.
+  - CHECK of an explanation I first wrote: "B1's GSE263468-alone +2.3 includes the sorted nuclei". Refit with sorted
+    kept gives +1.4 (p 0.34), so that explanation is NOT supported; report says the difference is unexplained.
+  - report.md: Addendum B, an "In short" bullet, a section 5 bullet, hand-back item 6. methods.md: steps 18-20.

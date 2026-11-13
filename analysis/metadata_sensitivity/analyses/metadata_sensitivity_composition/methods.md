@@ -102,6 +102,40 @@ The matched-random-subset calibration is no longer part of the verdict.
 - **Response.** log((GFAP-high + 0.5)/(other + 0.5)), OLS `~ study + condition`, t test. Cross-checks: quasi-binomial GLM, and OLS on the share in percentage points.
 - **Flags.** Version 1's rule as pre-specified, and the corrected within-study interaction.
 
+**Lamp5 follow-up, Addendum B** (fixed in the log at 14:30 UTC, with additions at 15:05 UTC prompted by B1's reviewer, all before any Lamp5 model was fitted). B1 selected this post hoc from about 340 cluster tests. It is a donor-level re-estimate of a signal selected in these data, not a confirmation. It was run locally (steps 18–20), with no NEMO jobs.
+
+- **Labellings.** Lamp5 is taken from four labellings:
+  - custom `cell_type` "Lamp5" (= B1's cluster 25);
+  - custom MapMyCells `mmc_subclass` Lamp5 + Lamp5 Lhx6, with its own GABAergic class;
+  - fable5.1 `cell_type_fine` "Lamp5";
+  - ClawBio `fine_celltype` containing "LAMP5".
+- **Subtypes.** The other GABAergic nuclei are Pvalb, Sst, Vip or other.
+- **Data and unit.** The ALL pool, unsorted primary data, without GSE327289. The unit is a donor with at least 50 GABAergic nuclei.
+- **Responses.** OLS `~ study + condition` on:
+  - the Lamp5 share of GABAergic nuclei, in percentage points;
+  - log((Lamp5 + 0.5)/(other GABAergic + 0.5));
+  - with a quasi-binomial GLM as a cross-check.
+- **Compositional reading.** Each subtype is placed in six frames:
+  - share of GABAergic;
+  - CLR within GABAergic ("other" is a part only where its median per unit is at least 20);
+  - log ratio to glutamatergic neurons;
+  - share of all neurons;
+  - share of the six-class nuclei;
+  - a ten-part CLR (the six classes with GABAergic split into subtypes).
+
+  The glutamatergic-referenced frames follow section 1e's study-level rule (a study's median glutamatergic count per unit at least 20). Reading rule, fixed in advance:
+  - "gain" if Lamp5 rises against the references outside GABAergic neurons;
+  - "relative sparing" if it is flat there while the other subtypes fall;
+  - otherwise "cannot tell".
+- **Sensitivity.**
+  - Leave one study out.
+  - The corrected within-study interaction for sex, APOE4, chemistry and region (nlme `lme` with a donor random intercept where a donor has units at both levels), age and PMI continuous, and study × condition, each with the minimum detectable size.
+- **Artefact checks.**
+  - log2 GABAergic count as a covariate, and units with at least 200 GABAergic nuclei.
+  - Donor median genes and median mitochondrial percentage, from custom's pre-QC per-library table, weighted by nuclei.
+  - GSE263468 as donor × region × chemistry units, with region and chemistry terms and a donor random intercept; and BA9 only.
+- **Reconciliation with B1.** custom's clusters with GSE263468's sorted libraries kept.
+
 **Not used.**
 
 - sccomp and scCODA: Hamiltonian Monte Carlo fits are too slow for this many fits, and neither is installed in the container.
@@ -133,4 +167,7 @@ The matched-random-subset calibration is no longer part of the verdict.
 | 15 | `15_robustness.R` | leave-one-donor-out for every q < 0.05 interaction | current |
 | 16 | `16_astro_checks.R` | astrocyte checks after B1's review: leave one study out, oligodendrocyte-share covariate, three whole-donor AD donors left out (run locally, base R) | current |
 | 17 | `17_mincount_compare.py` | version 2 against the post hoc study-level minimum count (steps 12 and 15 with argument 20) | current |
+| 18 | `18_lamp5_units.py` | Lamp5 follow-up: donor, flag-level and GSE263468 region × chemistry units of the GABAergic subtypes, four labellings, plus B1's basis (run locally) | current |
+| 19 | `19_lamp5_models.R` | Lamp5 follow-up: full data in six frames, per study, leave one study out, within-study flags with power, artefact checks (run locally, base R + nlme) | current |
+| 20 | `20_lamp5_label_crosstab.py` | Lamp5 follow-up: nucleus-level agreement of custom's and ClawBio's Lamp5 labels (run locally) | current |
 | – | `supersede_v1.sh` | moved version 1's outputs to `superseded/` | run once |

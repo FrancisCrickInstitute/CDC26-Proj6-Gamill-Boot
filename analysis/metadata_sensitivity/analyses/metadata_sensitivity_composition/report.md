@@ -805,7 +805,7 @@ All three teams' labels resolve Lamp5:
   - On B1's basis, with GSE263468's sorted nuclei kept, the estimate is +3.7, p = 0.004.
 - **The other labellings give smaller shifts.** MapMyCells gives +2.3 and fable5.1 +2.7 (p 0.10 and 0.07), and ClawBio +0.3.
   - The count model (quasi-binomial), which weights large donors more, reaches p < 0.05 for MapMyCells and fable5.1, but not for ClawBio.
-- **It is the same population** (`tables/lamp5_label_crosstab.tsv`, step 20). Of custom's cluster-25 nuclei, 91% are ClawBio LAMP5; of ClawBio's LAMP5 nuclei, 85% are custom Lamp5 (most of the rest custom Vip). Only the boundary of the population differs between the two labellings. That a 10–15% boundary difference on the same nuclei removes the shift shows how fragile it is.
+- **It is the same population** (`tables/lamp5_label_crosstab.tsv`, step 20; the 619,760 nuclei both teams keep). Of custom's cluster-25 nuclei, 91% are ClawBio LAMP5; of ClawBio's LAMP5 nuclei, 85% are custom Lamp5 (most of the rest custom Vip). Only the boundary of the population differs between the two labellings. That a 10–15% boundary difference on the same nuclei removes the shift shows how fragile it is.
 
 **Per study** (AD − control in the Lamp5 share, percentage points; p where both groups have at least 2 donors; `tables/md_lamp5_studies.md`):
 
@@ -821,9 +821,10 @@ All three teams' labels resolve Lamp5:
 
 - **"GSE263468 holds 65% of the cluster's nuclei" (B1's reviewer)** is true only with its NeuN+ sorted libraries: 7,687 of GSE263468's 10,818 cluster-25 nuclei are sorted.
   - In the unsorted primary data, GSE263468 holds 28% and GSE284141 38%. GSE263468 is still the largest study by donors (28 of 73).
-  - In the unsorted data, GSE263468 alone gives +1.0 (p 0.61). B1's +2.3 (p 0.07) includes the sorted nuclei.
+  - In the unsorted data, GSE263468 alone gives +1.0 (p 0.61). With its sorted nuclei kept it gives +1.4 (p 0.34; 18 AD, 15 controls).
+  - B1's +2.3 (p 0.07) is on B1's own units and permutation test. I have not reproduced it, and I do not know what accounts for the difference.
 - **Five positive studies out of five** holds for custom's clusters and MapMyCells. The two-sided sign-test p is 0.06, as the reviewer says, and with custom's clusters GSE138852 contributes one AD donor. fable5.1 gives 4 of 5, ClawBio 2 of 5.
-- **GSE284141 is the only study where the shift reaches p < 0.05 on its own** (12 AD, 4 controls): +2.0 to +3.4, p 0.009–0.05, in all four labellings.
+- **GSE284141 is the only study where the shift reaches p ≤ 0.05 on its own** (12 AD, 4 controls): +2.0 to +3.4, p 0.009–0.050, in all four labellings.
 
 ### B.2 A Lamp5 gain, or a loss of the other inhibitory types?
 
@@ -870,11 +871,12 @@ Frames 3 to 6 are in log2. Frames 3 and 4 leave out GSE138852 where its median g
 - **Against references outside GABAergic neurons, Lamp5 does not rise in any labelling.**
   - With custom's clusters it is +0.02 against glutamatergic neurons, +0.06 as a share of all neurons, −0.17 as a share of the six-class nuclei, and −0.01 in the ten-part basis.
   - Across labellings the range is −0.42 to +0.06 log2. No labelling gives a positive value with p < 0.05.
-  - A gain as large as the within-GABAergic shift (+0.37 log2 with custom's clusters) lies outside custom's 95% intervals against the six-class nuclei (upper bound +0.19) and in the ten-part basis (+0.25). Against all neurons it sits at the edge (+0.41).
-- **Sst falls in every labelling and frame:** −0.27 to −0.78 log2, with p < 0.05 in 11 of 14 fits.
+  - With ClawBio, Lamp5 even falls against the six-class nuclei (−0.42, p 0.007) and in the ten-part basis (−0.26, p 0.034).
+  - A gain as large as the within-GABAergic shift (+0.37 log2 with custom's clusters) lies outside custom's 95% intervals against the six-class nuclei (upper bound +0.19) and in the ten-part basis (+0.25). Against all neurons and against glutamatergic neurons, the intervals just include it (upper bounds +0.41 and +0.44).
+- **Sst falls in every labelling and every frame:** within GABAergic neurons and against every reference outside them. Outside them it falls by −0.27 to −0.78 log2, with p < 0.05 in 11 of 14 fits.
 - **Vip falls clearly against the six-class nuclei and in the ten-part basis:** −0.28 to −0.64, p ≤ 0.012, with all three teams' labels. Against all neurons the fall is weaker: −0.17 to −0.33, p 0.04–0.20.
-- **Pvalb holds:** −0.02 to −0.26 against all neurons, none with p < 0.05.
-- **All GABAergic neurons together** fall by −0.16 to −0.17 against all neurons (p 0.13–0.14), and by −0.35 to −0.47 against the six-class nuclei (p ≤ 0.005). The latter is smaller than section 1's −0.58 to −0.62, because here units need at least 50 GABAergic nuclei and the fit is OLS, not limma.
+- **Pvalb holds against neurons:** −0.02 to −0.26 against glutamatergic and all neurons, none with p < 0.05. Against the six-class nuclei, only ClawBio's falls (−0.39, p 0.026).
+- **All GABAergic neurons together** fall by −0.09 to −0.17 against all neurons (p 0.13–0.30), and by −0.35 to −0.47 against the six-class nuclei (p ≤ 0.005). The latter is smaller than section 1's −0.58 to −0.62, because here units need at least 50 GABAergic nuclei and the fit is OLS, not limma.
 - **Under the rule fixed at 15:05 UTC, the reading is relative sparing.** Lamp5 is flat against references outside GABAergic neurons while Sst and Vip fall. More precisely, Lamp5 and Pvalb hold while Sst and Vip lose ground. A Lamp5 gain is not supported.
 - **Limits of this reading.**
   - Every reference here is itself compositional, and there are no absolute cell counts. "Flat against glutamatergic neurons and against the six-class nuclei" is the best anchor these data offer. It does not show that Lamp5 cell numbers are unchanged.
@@ -910,7 +912,7 @@ Frames 3 to 6 are in log2. Frames 3 and 4 leave out GSE138852 where its median g
 | study:GSE303823: AD effect in GSE303823 minus in the others | GSE303823 (in study: AD=4, Control=4) | +2.8 [−5.3, +10.8], p=0.498 | 11.5 | none · none; none · none; none · none; none · none |
 
 - **No flag "matters" with any labelling.**
-- **The one candidate is GSE263468 × condition.** The AD effect is 5–6 percentage points smaller in GSE263468 than in the other studies. It is a candidate with fable5.1 on both the share and the log-ratio (p 0.027 and 0.014), and with custom's clusters on the log-ratio only (p 0.036). This is the weakness B1's reviewer pointed to.
+- **The one candidate is GSE263468 × condition.** With custom's clusters and fable5.1, the AD effect is 5–6 percentage points smaller in GSE263468 than in the other studies. It is 4.2 smaller with MapMyCells and 2.6 with ClawBio. It is a candidate with fable5.1 on both the share and the log-ratio (p 0.027 and 0.014), and with custom's clusters on the log-ratio only (p 0.036). This is the weakness B1's reviewer pointed to.
 - **Power.**
   - **Categorical flags and study leave-outs** detect only modifications of 8–15 percentage points, two to four times the effect, so their nulls exclude only reversals.
   - **Age and PMI, continuous,** detect about 4–5 percentage points per 10 years or per doubling, about the size of the effect. They are informative only where the variable spreads within study: through GSE263468, where age is nearly collinear with condition (section 4.4), and through GSE284141, which has 4 controls.
@@ -941,7 +943,7 @@ AD − control in the Lamp5 share, percentage points, p (AD/control units); `tab
   - The donor's GABAergic count does not predict its Lamp5 share: −0.7 to −1.2 percentage points per doubling, p ≥ 0.05.
   - Adjusting for it leaves the AD effect in place.
   - Units with at least 200 GABAergic nuclei give custom +4.0 (p < 0.001) and fable5.1 +2.8 (p 0.033).
-- **Library quality: no.** Donor median genes per nucleus and median mitochondrial percentage do not predict the share (p ≥ 0.10), and adjusting for them leaves the AD effect in place.
+- **Library quality: no.** Donor median genes per nucleus and median mitochondrial percentage do not predict the share (p ≥ 0.10). Adjusting for them moves the AD estimate by at most 0.5 percentage points.
 - **Region (BA9 against BA17): no, it works the other way.**
   - **Within donor, V1 (BA17) has a lower Lamp5 share than BA9** in every labelling: −3.3 to −5.9 percentage points, p 0.003–0.055.
   - **AD donors' GSE263468 material is more often V1:** 20% of their GABAergic nuclei, against 7% for controls.
@@ -997,3 +999,9 @@ I accept findings 1a, 1b, 1c, 1d, 2, 3, 4, 5, 6, 7 and 8, and the corrections ab
    - In ALL, the three labellings agree.
    - In excGSE263468, the custom labels make the two main effects 0.2–0.35 log2 stronger than the other two teams'.
 5. **New, a candidate: the GFAP-high astrocyte share is higher in AD** with custom's and fable5.1's clusters (+29 and +15 percentage points, p ≈ 0.004). This is a donor-level re-estimate of a signal selected in the same data B1 used; its p-values are not confirmatory, and the two teams' versions are the same donors, not independent evidence. custom's version does not survive removing three whole-donor AD donors together with adjusting for oligodendrocyte share (+11, p = 0.15). fable5.1's survives every check (+11 to +20) but tracks white-matter content. It was not seen in GSE263468's independent donors.
+6. **New, Addendum B: B1's post hoc Lamp5 candidate is relative sparing, not a gain; not a finding.** It was selected from about 340 tests; this is a donor-level re-estimate of a signal selected in these data, not a confirmation.
+   - **The re-estimate.** With custom's clusters, the Lamp5 share of AD donors' GABAergic neurons is +3.8 percentage points (p 0.010).
+     - It is robust to leaving out a study, to the GABAergic count, to library quality and to region.
+     - Region works against it: V1 has a lower Lamp5 share, and AD donors contribute more V1 material.
+   - **It depends on the labelling.** MapMyCells and fable5.1 give +2.3 to +2.7 (p 0.07–0.10), and ClawBio +0.3, on 85–91% the same nuclei.
+   - **The reading.** Against glutamatergic neurons, all neurons and the six-class nuclei, Lamp5 is flat, while Sst (in every labelling) and Vip lose ground. The data favour relative sparing of Lamp5 and Pvalb as Sst and Vip decline, within the limit that every reference is compositional.

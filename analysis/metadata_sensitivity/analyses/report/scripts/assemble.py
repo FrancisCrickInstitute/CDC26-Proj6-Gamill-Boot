@@ -31,6 +31,10 @@ def main():
         key = m.group(1)
         keep = included(key) and not (status / f"{key}.pending").exists()
         text = text.replace(m.group(0), m.group(2) if keep else "")
+    for m in list(re.finditer(r"\{\{ifnot:(\w+)\}\}(.*?)\{\{endifnot:\1\}\}", text, flags=re.S)):
+        key = m.group(1)
+        built = included(key) and not (status / f"{key}.pending").exists()
+        text = text.replace(m.group(0), "" if built else m.group(2))
     errors = []
     used_frags = set()
 

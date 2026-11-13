@@ -141,6 +141,8 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
     - **B1's `work/`:** B4 no longer needs it.
     - **Review:** independent reviewer BS4 (`ses_e2aa80c12ffeX4uWykMjgqPVKT`) started on B4.
 
+39. **Fourth report render** (BR): with B1 version 3; 55 pages; every check passes. The report now accepts interim analyses: an `interim` flag sits in `analyses.json`, interim cells in the matrix are marked "i", and pools still running show "awaiting result". Section 4 is waiting on RS4's guard fix.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

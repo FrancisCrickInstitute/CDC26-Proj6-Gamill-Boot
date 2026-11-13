@@ -2,6 +2,12 @@
 
 One entry per build that brought something in. Times UTC, 2026-11-13.
 
+## 15:00: B1 version 3 rendered; interim support for B4 and B2
+
+- **Built:** `report.html` (3.5 MB), `report.pdf` (55 pages); all checks passed. Section 3 is RS3's for B1 version 3; the summary's B1 bullet is computed from B1 version 3's tables (design-fixed variance and combined neighbour tests, Lamp5 with Bonferroni over the AD tests of its object and of all five objects). Sex is now "no variance, but a local neighbourhood signal in ALL custom"; AD shows in neighbourhoods with custom's integration only.
+- **Interim analyses:** `analyses.json` has an `interim` flag. An interim analysis is marked "interim" in the status table, the status box and the summary matrix (column label and an "i" in each cell), and a pool it has not finished shows as "awaiting result". Section 2's method line and the synthesis switch automatically when B4 or B2 comes in (`{{if:KEY}}` / `{{ifnot:KEY}}` in the template).
+- RS4's script still fails while B4 is not included (`EmptyDataError`); the build keeps section 4 as the placeholder.
+
 ## 14:45: B1 version 2 (summary, section 1, synthesis); section 3 by RS3
 
 - **Built:** `report.html` (3.5 MB), `report.pdf` (54 pages); all checks passed.
