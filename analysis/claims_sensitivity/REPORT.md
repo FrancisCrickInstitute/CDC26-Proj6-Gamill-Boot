@@ -44,7 +44,8 @@ chemistries, in three regions. With donor fixed effects, for the nine claimed ge
 pairs testable there, 10x v3 versus Drop-seq shifts expression by a median 0.55 log2 units (up to
 2.2 for RELN in excitatory neurons; 5 of 9 significant), visual versus prefrontal cortex by 0.59
 (4 of 9), and NeuN sorting by 0.08 in neurons (none significant). Removing this dataset removes
-the only place those questions can be asked (`technical_effects_GSE263468.csv`, fig. 5).
+the only place those questions can be asked (fig. 5; table `technical_effects_GSE263468.csv` in the
+NEMO run directory).
 
 ## Paper by paper
 

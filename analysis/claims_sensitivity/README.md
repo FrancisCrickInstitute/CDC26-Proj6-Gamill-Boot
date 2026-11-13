@@ -39,8 +39,8 @@ Each paper panel must return the team's verified estimates before any other row 
 | Paper | Deposited data | Cells kept by the canonical run |
 |---|---|---|
 | Nguyen 2020 | 11 of 11 claims identical | 11 of 11 identical |
-| Grubman 2019 | 12 of 12 identical | checked, see `baseline_check.csv` |
-| Chia 2025 | 6 of 6 identical | checked, see `baseline_check.csv` |
+| Grubman 2019 | 12 of 12 identical | 10 of 10 testable identical |
+| Chia 2025 | 6 of 6 identical | 6 of 6 identical (largest difference 3.5e-6) |
 
 A panel whose deposited-data baseline differs writes `BASELINE_MISMATCH.txt` and no receipt.
 The second column also shows that restricting the deposited counts to the cell IDs a run kept
@@ -93,5 +93,7 @@ Tests: `python -m unittest discover -s tests -v` (pure logic; the R model is stu
 - Rodriguez remains held pending the team's diagnosis and subtype review; its rows are
   provisional.
 - No pooled cross-study model is fitted. Study-level factors are described, not tested.
+- `technical_effects_GSE263468.csv` (2 MB) and the full donor-level table are kept in the NEMO run
+  directory under `deliverables/`, not in git.
 - The colour palette in the figures is the documented validated subset of the dataviz reference
   palette; the validator script itself could not be run locally (no Node).
