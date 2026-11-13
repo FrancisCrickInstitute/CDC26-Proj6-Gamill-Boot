@@ -1,0 +1,18 @@
+chemistry=other: 198 GSE263468 libraries; a draw shares 0.83 of them on average (0.80-0.86)
+chemistry=10x_v3: 45 GSE263468 libraries; a draw shares 0.24 of them on average (0.13-0.33)
+region=other: 107 GSE263468 libraries; a draw shares 0.48 of them on average (0.39-0.54)
+region=frontal: 136 GSE263468 libraries; a draw shares 0.59 of them on average (0.55-0.67)
+chemistry=other H18 H18 Chandelier: B4 half J 0.08, draws' median 0.96; share-matched J 0.08, 0.08, 0.90 (n 220)
+chemistry=other H15 H15 L2/3 IT: B4 half J 0.31, draws' median 0.63; share-matched J 0.32, 0.49, 0.59 (n 5169)
+region=other H31 H31 L4 IT: B4 half J 0.10, draws' median 0.70; share-matched J 0.10, 0.11, 0.29 (n 243)
+region=other H11 H11 L2/3 IT (SEA-AD supertype L2/3 IT_5): B4 half J 0.16, draws' median 0.69; share-matched J 0.21, 0.46, 0.52 (n 1587)
+region=other H26 H26 L6b: B4 half J 0.28, draws' median 0.89; share-matched J 0.29, 0.30, 0.33 (n 573)
+region=other H37 H37 T cells (CD247/SKAP1); SEA-AD subcla: B4 half J 0.29, draws' median 0.83; share-matched J 0.82, 0.82, 0.83 (n 1308)
+GSE263468: 243 libraries, 46 donors; donors by number of chemistries {1: 28, 2: 16, 3: 2} ; by number of regions {1: 20, 2: 17, 3: 9}
+region     Precuneus (BA7)  ...  Primary visual cortex (BA17)
+chemistry                   ...                              
+10x_3p_v2                0  ...                             0
+10x_3p_v3               14  ...                             8
+dropseq                 26  ...                            59
+
+[3 rows x 3 columns]

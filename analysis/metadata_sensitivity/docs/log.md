@@ -254,6 +254,12 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
     - **Follow-ups:** RS4 brought section 4 up to date. BS4's follow-up review of version 3 has started.
 58. **Final slide** (`analyses/slides/trackB_findings_final.pptx`/`.pdf`, snapshot 17:02 UTC): every analysis is final and the matrix complete. The B4 panel shows both pools; ALL chemistry and region read "yes †". The matrix key lists only the codes in use. BR is running the final report build.
 
+59. **Final report build** (BR, 17:04 UTC): `report.html` 2.6 MB, `report.pdf` 92 pages, 4.6 MB.
+    - **Status:** all five analyses are in their final versions; every check passes (680 plotted values match).
+    - **Synthesis lead:** "No metadata flag robustly changes an AD finding". It explains the two B4 "matters †" cells (region: region-specific neurons; chemistry: technology) and the chance-level B2 study calls.
+    - **Slide check:** the snapshot used for the slide matches the final verdict files and review notes exactly.
+    - **Still open:** two wording leftovers, sent back to BR.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

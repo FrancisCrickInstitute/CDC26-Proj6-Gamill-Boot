@@ -4,6 +4,15 @@ One entry per build that brought something in. Times UTC, 2026-11-13.
 
 Times from 15:17 on are file times of the build. Earlier headers were estimated when written and some are out of order; the order of the entries (newest first) is right.
 
+## 17:04: final build, all five analyses final
+
+- **Built:** `report.html` (2.6 MB), `report.pdf` (92 pages, 4.6 MB, under the 5 MB push limit); all checks passed (HTML alone and offline, 22 of 22 figures loaded, no external reference; PDF every caption, numbering, contents, no margin overflow, no blank figure page; 680 plotted values against their sources). No section script failed.
+- **B4** final (version 3, 16:35 UTC), `interim: false`; section 4 is RS4's (script finished 17:01). Matrix: B4 ALL chemistry and region "matters †" (`review_notes.tsv`: technical; biological, region-specific neuron populations as B1 found; both unresolved by the interval rule).
+- **Summary:** B4 line hand-written, values read by `s0_summary.py` from B4's `headline.tsv`, `headline_libmatch.tsv` and `cluster_recovery_libmatch.tsv`. Opening note now "Final", with each analysis's version (`analyses.json`, key `version`); "provisional", "so far" and "still to come" removed.
+- **Synthesis lead:** "No metadata flag robustly changes an AD finding", with B4's two library halves in ALL explained (region: region-specific neurons, expected biology, matching B1; chemistry: technology) and B2's chance-level study calls; B4 synthesis line and "which metadata matters" updated for B4 and B2.
+- **Limitations:** a "Not done" list per analysis, from each report; B4's ALL pool noted as not reviewed.
+- 16:59: a build during RS4's last edit failed in section 4 (concurrent write); superseded by this one.
+
 ## 16:14: B4 excGSE263468 final (version 2)
 
 - **Built:** `report.html` (2.3 MB), `report.pdf` (86 pages, 4.3 MB); all checks passed (HTML alone and offline, 22 of 22 figures loaded, no external reference; PDF every caption, numbering, contents, no margin overflow, no blank figure page; 680 plotted values against their sources).

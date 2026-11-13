@@ -14,4 +14,12 @@ These scripts back `../B4_clustering_review.md`. They read copies of B4's NEMO w
 | `c7_rerun_summary.py` | The reruns below, placed in B4's null | 1, 2, 6, 7 |
 | `nemo/rv_rerun_halves.py`, `nemo/rv_run.sh` | NEMO job 63974315 (`ncpu`, 16 CPU, 64 GB, 6 min, through the project launcher): three halves (`sex=female`, `age=lt_median`, `age=ge_median`), six new seeds each, with B4's own protocol and comparison code (an identical copy of `b4lib.py`, md5 `e49fb2ed509ec1433c94ae40ce66bbd0`). B4's work folder is read only; every output and cache is under `results/sort_audit/analyses/review/b4/` | 1, 2, 6, 7 |
 
+**Addendum checks (version 3, about 17:00 UTC).** These read B4's local `tables/ALL_custom/` and copies of its `design/tasks_libmatch.json` and `halves_libmatch.tsv` (in `nemo_copy/`).
+
+| Script | What it checks | Addendum point |
+|---|---|---|
+| `nemo/share_matched/rv_share_matched.py`, `rv_run2.sh`, `share_targets.json` | NEMO job 63979122 (`ncpu`, 16 CPU, 96 GB, 5 min). The two ALL "changes" halves (`chemistry=other`, `region=other`), 3 seeds each. Each half's own libraries are used, but each study's share of the 50,000 nuclei is set to the median share in that half's library-type-matched draws. The code is B4's current `b4lib.py` (md5 `67c66f2fa4ad45cbc86a1cc87999a6bc`), including `compare_within` for 5,000 neurons. Outputs are in `nemo/share_matched/out/` | 2, 3 |
+| `c8_share_matched_summary.py` | The share-matched runs placed among B4's draws, beside B4's five unmatched reruns | 2, 3 |
+| `c9_libmatch_details.py` | How many libraries each draw shares with the half; per-cluster Jaccard in the share-matched runs; GSE263468 donors by chemistry and region | 2, 3 |
+
 `out/` holds each script's printed output (`*.txt`) and tables (`*.tsv`); `nemo/out/` holds the 18 rerun records and `nemo/bs4_rerun-63974315.out` the job log.

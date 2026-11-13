@@ -343,7 +343,7 @@ def main():
     fig.legend(handles=handles, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.02), fontsize=6.4)
     stem = S.save(fig, figures_dir() / file_stem("fig", "summary-matrix"))
     fig_block("summary-matrix", stem,
-              "Which metadata matters for which finding, so far. Rows: the eight flags; columns: the five kinds of "
+              "Which metadata matters for which finding. Rows: the eight flags; columns: the five kinds of "
               "finding, one per analysis; one panel per pool. Colour: the analysis's verdict for that flag over all "
               "the cell classes, clusters or claims it tested (any 'matters' makes the cell 'matters'). "
               "'Matters' for the embedding (B1) means the flag explains more within-study variance than a restricted "
