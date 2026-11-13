@@ -1,0 +1,9 @@
+{
+  "paper": "chia2025",
+  "study": "GSE303823",
+  "primary_method": "deseq2_sex",
+  "primary_unavailable_reason": null,
+  "interpretation": "Paper-method reconstruction on the frozen input; input mode and population are recorded separately.",
+  "claim_count": 6,
+  "seed": 20261113
+}

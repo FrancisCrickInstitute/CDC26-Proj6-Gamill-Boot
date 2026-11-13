@@ -1,0 +1,26 @@
+{
+  "names": {
+    "glutamatergic neuron": ["Ex", "Exc", "Excit", "ExN", "EN", "Excitatory", "Excitatory neuron", "Excitatory neurons", "Glutamatergic", "Glutamatergic neuron"],
+    "GABAergic interneuron": ["In", "Inh", "Inhib", "InN", "IN", "Inhibitory", "Inhibitory neuron", "Inhibitory neurons", "GABAergic", "GABAergic neuron", "GABAergic interneuron"],
+    "astrocyte": ["Ast", "Astro", "Astrocyte", "Astrocytes"],
+    "oligodendrocyte": ["Oli", "Oligo", "Oligodendrocyte", "Oligodendrocytes", "ODC"],
+    "oligodendrocyte precursor cell": ["OPC", "OPCs", "Oligodendrocyte precursor cell", "Oligodendrocyte precursor cells", "Oligodendrocyte progenitor cell", "Oligodendrocyte progenitor cells"],
+    "microglial cell": ["Mic", "Micro", "Microglia", "Microglial cell"],
+    "endothelial cell": ["End", "Endo", "Endothelial", "Endothelial cell", "Endothelial cells"],
+    "pericyte": ["Peri", "Pericyte", "Pericytes"],
+    "smooth muscle cell": ["SMC", "Smooth muscle", "Smooth muscle cell", "Smooth.musc"],
+    "fibroblast": ["Fib", "Fibro", "Fibroblast", "Fibroblasts"],
+    "brain vascular cell": ["Vascular", "Mural", "VLMC", "Mural/VLMC", "Vascular (Endothelial/VLMC/Pericyte)"],
+    "T cell": ["T cell", "T cells", "T.cells", "T_cell"],
+    "ependymal cell": ["Ependymal", "Ependymal cell", "Ependymal cells"]
+  },
+
+  "parents": {
+    "endothelial cell": "brain vascular cell",
+    "pericyte": "brain vascular cell",
+    "smooth muscle cell": "brain vascular cell",
+    "fibroblast": "brain vascular cell"
+  },
+
+  "exclude": ["LowQuality", "Low quality", "Doublet", "Doublets", "Unassigned", "Unknown", "NONE", "NA", "nan", ""]
+}

@@ -1,0 +1,288 @@
+{
+  "remote_run": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z",
+  "host": "ext-moorej@login.nemo.thecrick.org",
+  "scope": "six approved studies; no GSE263468",
+  "jobs": {
+    "audit_inputs": {
+      "id": "63971149",
+      "script": "scripts/audit_inputs.py",
+      "args": [
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z"
+      ],
+      "dependency": null,
+      "submitted_utc": "2026-11-13T11:41:06.358451+00:00"
+    },
+    "prepare_nguyen": {
+      "id": "63971210",
+      "script": "scripts/prepare_nguyen.py",
+      "args": [
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z"
+      ],
+      "dependency": null,
+      "submitted_utc": "2026-11-13T11:41:54.490823+00:00"
+    },
+    "nguyen_original": {
+      "id": "63971211",
+      "script": "code/papers/nguyen2020.py",
+      "args": [
+        "--lock",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/original_nguyen/lock.json",
+        "--out",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/original_nguyen/nguyen2020"
+      ],
+      "dependency": "63971210",
+      "submitted_utc": "2026-11-13T11:41:56.242955+00:00"
+    },
+    "prepare_integrated": {
+      "id": "63971355",
+      "script": "scripts/prepare_integrated.py",
+      "args": [
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z"
+      ],
+      "dependency": null,
+      "submitted_utc": "2026-11-13T11:44:36.398828+00:00"
+    },
+    "nguyen2020_retained": {
+      "id": "63971356",
+      "script": "code_integrated/papers/nguyen2020.py",
+      "args": [
+        "--lock",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/lock.json",
+        "--out",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/nguyen2020"
+      ],
+      "dependency": "63971355",
+      "submitted_utc": "2026-11-13T11:44:37.610774+00:00"
+    },
+    "chia2025_retained": {
+      "id": "63971357",
+      "script": "code_integrated/papers/chia2025.py",
+      "args": [
+        "--lock",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/lock.json",
+        "--out",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/chia2025"
+      ],
+      "dependency": "63971355",
+      "submitted_utc": "2026-11-13T11:44:39.171722+00:00"
+    },
+    "grubman2019_retained": {
+      "id": "63971358",
+      "script": "code_integrated/papers/grubman2019.py",
+      "args": [
+        "--lock",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/lock.json",
+        "--out",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/grubman2019"
+      ],
+      "dependency": "63971355",
+      "submitted_utc": "2026-11-13T11:44:40.123638+00:00"
+    },
+    "prepare_grubman": {
+      "id": "63971366",
+      "script": "scripts/prepare_grubman.py",
+      "args": [
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z"
+      ],
+      "dependency": null,
+      "submitted_utc": "2026-11-13T11:45:04.050526+00:00"
+    },
+    "grubman_original": {
+      "id": "63971367",
+      "script": "code/papers/grubman2019.py",
+      "args": [
+        "--lock",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/original_grubman/lock.json",
+        "--out",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/original_grubman/grubman2019"
+      ],
+      "dependency": "63971366",
+      "submitted_utc": "2026-11-13T11:45:04.796643+00:00"
+    },
+    "verify_nguyen_original": {
+      "id": "63971368",
+      "script": "code/verify_receipts.py",
+      "args": [
+        "--lock",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/original_nguyen/lock.json",
+        "--run-root",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/original_nguyen"
+      ],
+      "dependency": null,
+      "submitted_utc": "2026-11-13T11:45:05.830685+00:00"
+    },
+    "prepare_chia": {
+      "id": "63971398",
+      "script": "scripts/prepare_chia.py",
+      "args": [
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z"
+      ],
+      "dependency": null,
+      "submitted_utc": "2026-11-13T11:46:58.744175+00:00"
+    },
+    "chia_original": {
+      "id": "63971399",
+      "script": "code/papers/chia2025.py",
+      "args": [
+        "--lock",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/original_chia/lock.json",
+        "--out",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/original_chia/chia2025"
+      ],
+      "dependency": "63971398",
+      "submitted_utc": "2026-11-13T11:46:59.937471+00:00"
+    },
+    "verify_nguyen2020_original_nguyen": {
+      "id": "63971432",
+      "script": "scripts/verify_one.py",
+      "args": [
+        "--code",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/code",
+        "--lock",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/original_nguyen/lock.json",
+        "--output",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/original_nguyen/nguyen2020",
+        "--receipt",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/verification/nguyen2020_original_nguyen.json"
+      ],
+      "dependency": null,
+      "submitted_utc": "2026-11-13T11:49:10.631473+00:00"
+    },
+    "verify_grubman2019_original_grubman": {
+      "id": "63971434",
+      "script": "scripts/verify_one.py",
+      "args": [
+        "--code",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/code",
+        "--lock",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/original_grubman/lock.json",
+        "--output",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/original_grubman/grubman2019",
+        "--receipt",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/verification/grubman2019_original_grubman.json"
+      ],
+      "dependency": null,
+      "submitted_utc": "2026-11-13T11:49:11.701543+00:00"
+    },
+    "verify_nguyen2020_retained": {
+      "id": "63971435",
+      "script": "scripts/verify_one.py",
+      "args": [
+        "--code",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/code_integrated",
+        "--lock",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/lock.json",
+        "--output",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/nguyen2020",
+        "--receipt",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/verification/nguyen2020_retained.json"
+      ],
+      "dependency": null,
+      "submitted_utc": "2026-11-13T11:49:12.920963+00:00"
+    },
+    "verify_grubman2019_retained": {
+      "id": "63971436",
+      "script": "scripts/verify_one.py",
+      "args": [
+        "--code",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/code_integrated",
+        "--lock",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/lock.json",
+        "--output",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/grubman2019",
+        "--receipt",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/verification/grubman2019_retained.json"
+      ],
+      "dependency": null,
+      "submitted_utc": "2026-11-13T11:49:14.209160+00:00"
+    },
+    "verify_chia2025_retained": {
+      "id": "63971490",
+      "script": "scripts/verify_one.py",
+      "args": [
+        "--code",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/code_integrated",
+        "--lock",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/lock.json",
+        "--output",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/chia2025",
+        "--receipt",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/verification/chia2025_retained.json"
+      ],
+      "dependency": null,
+      "submitted_utc": "2026-11-13T11:51:03.139049+00:00"
+    },
+    "farrell2025_retained": {
+      "id": "63971491",
+      "script": "code_integrated/papers/farrell2025.py",
+      "args": [
+        "--lock",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/lock.json",
+        "--out",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/farrell2025"
+      ],
+      "dependency": null,
+      "submitted_utc": "2026-11-13T11:51:06.630463+00:00"
+    },
+    "verify_farrell2025_retained": {
+      "id": "63971493",
+      "script": "scripts/verify_one.py",
+      "args": [
+        "--code",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/code_integrated",
+        "--lock",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/lock.json",
+        "--output",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/farrell2025",
+        "--receipt",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/verification/farrell2025_retained.json"
+      ],
+      "dependency": "63971491",
+      "submitted_utc": "2026-11-13T11:51:08.242325+00:00"
+    },
+    "estrella2026_retained": {
+      "id": "63971494",
+      "script": "code_integrated/papers/estrella2026.py",
+      "args": [
+        "--lock",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/lock.json",
+        "--out",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/estrella2026"
+      ],
+      "dependency": null,
+      "submitted_utc": "2026-11-13T11:51:09.435268+00:00"
+    },
+    "verify_estrella2026_retained": {
+      "id": "63971495",
+      "script": "scripts/verify_one.py",
+      "args": [
+        "--code",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/code_integrated",
+        "--lock",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/lock.json",
+        "--output",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/retained/estrella2026",
+        "--receipt",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/verification/estrella2026_retained.json"
+      ],
+      "dependency": "63971494",
+      "submitted_utc": "2026-11-13T11:51:13.942591+00:00"
+    },
+    "verify_chia2025_original_chia": {
+      "id": "63971506",
+      "script": "scripts/verify_one.py",
+      "args": [
+        "--code",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/code",
+        "--lock",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/original_chia/lock.json",
+        "--output",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/original_chia/chia2025",
+        "--receipt",
+        "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/verification/chia2025_original_chia.json"
+      ],
+      "dependency": null,
+      "submitted_utc": "2026-11-13T11:52:09.580464+00:00"
+    }
+  }
+}

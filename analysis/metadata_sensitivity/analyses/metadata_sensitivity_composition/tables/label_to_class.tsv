@@ -1,0 +1,94 @@
+source	column	value	n_cells	b3_class	basis
+cus_exc	cell_type	Oligodendrocyte	121483	oligodendrocyte	spelling table
+cus_exc	cell_type	Excitatory neuron	96385	glutamatergic neuron	spelling table
+cus_exc	cell_type	Inhibitory neuron	49995	GABAergic interneuron	spelling table
+cus_exc	cell_type	Astrocyte	40938	astrocyte	spelling table
+cus_exc	cell_type	Microglia/PVM	20636	microglial cell	B3 table: microglia and perivascular macrophages lumped by the team; PVM counted with microglia
+cus_exc	cell_type	OPC	19132	oligodendrocyte precursor cell	spelling table
+cus_exc	cell_type	Doublet/ambient	14205	EXCLUDED	B3 table: QC label
+cus_exc	cell_type	Endothelial	14122	endothelial cell	spelling table
+cus_exc	cell_type	Pericyte/SMC	8197	brain vascular cell (mural/fibroblast)	B3 table: pericyte or smooth muscle cell; both roll up to brain vascular cell
+cus_exc	cell_type	T/NK lymphocyte	7533	T cell	B3 table: T and NK cells not separated by the team; counted as T cell
+cus_exc	cell_type	VLMC/Fibroblast	4769	brain vascular cell (mural/fibroblast)	B3 table: fibroblast/VLMC; rolls up to brain vascular cell
+cus_exc	cell_type	Low quality/stress	3208	EXCLUDED	B3 table: QC label
+cus_exc	cell_type	Ependymal	1164	ependymal cell	spelling table
+fab_exc	cell_type_coarse	Oligodendrocyte	136177	oligodendrocyte	spelling table
+fab_exc	cell_type_coarse	Excitatory neuron	91333	glutamatergic neuron	spelling table
+fab_exc	cell_type_coarse	Astrocyte	38621	astrocyte	spelling table
+fab_exc	cell_type_coarse	Inhibitory neuron	38099	GABAergic interneuron	spelling table
+fab_exc	cell_type_coarse	Microglia/PVM	22958	microglial cell	B3 table: microglia and perivascular macrophages lumped by the team; PVM counted with microglia
+fab_exc	cell_type_coarse	OPC	18216	oligodendrocyte precursor cell	spelling table
+fab_exc	cell_type_coarse	Endothelial	16455	endothelial cell	spelling table
+fab_exc	cell_type_coarse	Neuron (unresolved)	12130	EXCLUDED	B3 table: neuron of unresolved type: neither class can be assigned
+fab_exc	cell_type_coarse	Mural cell	8520	brain vascular cell (mural/fibroblast)	B3 table: mural cell (pericyte/SMC); rolls up to brain vascular cell
+fab_exc	cell_type_coarse	T/NK cell	7445	T cell	B3 table: T and NK cells not separated by the team; counted as T cell
+fab_exc	cell_type_coarse	Fibroblast	5246	brain vascular cell (mural/fibroblast)	spelling table: fibroblast, reported under brain vascular cell
+fab_exc	cell_type_coarse	Ependymal	1175	ependymal cell	spelling table
+cla_exc	cell_type	Oligo	131336	oligodendrocyte	spelling table
+cla_exc	cell_type	Exc	91062	glutamatergic neuron	spelling table
+cla_exc	cell_type	Astro	37131	astrocyte	spelling table
+cla_exc	cell_type	Inh	36262	GABAergic interneuron	spelling table
+cla_exc	cell_type	OPC	17269	oligodendrocyte precursor cell	spelling table
+cla_exc	cell_type	Micro	15884	microglial cell	B3 table: abbreviation of microglia
+cla_exc	cell_type	Endo	13652	endothelial cell	spelling table
+cla_exc	cell_type	Pericyte	4475	brain vascular cell (mural/fibroblast)	spelling table: pericyte, reported under brain vascular cell
+cla_exc	cell_type	T_NK	3690	T cell	B3 table: T and NK cells not separated by the team; counted as T cell
+cla_exc	cell_type	PVM	2353	microglial cell	B3 table: perivascular macrophage; counted with microglia so all teams agree
+cla_exc	cell_type	Fibro	2204	brain vascular cell (mural/fibroblast)	spelling table: fibroblast, reported under brain vascular cell
+cla_exc	cell_type	SMC	268	brain vascular cell (mural/fibroblast)	spelling table: smooth muscle cell, reported under brain vascular cell
+cus_all	cell_type	L2/3 IT	188812	glutamatergic neuron	SEA-AD subclass of the glutamatergic class
+cus_all	cell_type	Oligodendrocyte	171292	oligodendrocyte	spelling table
+cus_all	cell_type	Astrocyte	55011	astrocyte	spelling table
+cus_all	cell_type	L4 IT	48209	glutamatergic neuron	SEA-AD subclass of the glutamatergic class
+cus_all	cell_type	L5 IT	44056	glutamatergic neuron	SEA-AD subclass of the glutamatergic class
+cus_all	cell_type	Vip	38208	GABAergic interneuron	SEA-AD subclass of the GABAergic class
+cus_all	cell_type	Pvalb	32516	GABAergic interneuron	SEA-AD subclass of the GABAergic class
+cus_all	cell_type	Microglia-PVM	29880	microglial cell	B3 table: SEA-AD subclass Microglia-PVM; PVM counted with microglia
+cus_all	cell_type	L6 IT	28847	glutamatergic neuron	SEA-AD subclass of the glutamatergic class
+cus_all	cell_type	OPC	26114	oligodendrocyte precursor cell	spelling table
+cus_all	cell_type	Low-quality / mixed	22917	EXCLUDED	B3 table: QC label
+cus_all	cell_type	Sst	22092	GABAergic interneuron	SEA-AD subclass of the GABAergic class
+cus_all	cell_type	Lamp5	16566	GABAergic interneuron	SEA-AD subclass of the GABAergic class
+cus_all	cell_type	Endothelial	15506	endothelial cell	spelling table
+cus_all	cell_type	L6 CT	14812	glutamatergic neuron	SEA-AD subclass of the glutamatergic class
+cus_all	cell_type	L6b	14350	glutamatergic neuron	SEA-AD subclass of the glutamatergic class
+cus_all	cell_type	Neuron, unresolved (study-specific)	11680	EXCLUDED	B3 table: neuron of unresolved type: neither class can be assigned
+cus_all	cell_type	Pericyte	10131	brain vascular cell (mural/fibroblast)	spelling table: pericyte, reported under brain vascular cell
+cus_all	cell_type	L5/6 NP	8068	glutamatergic neuron	SEA-AD subclass of the glutamatergic class
+cus_all	cell_type	L6 IT Car3	7856	glutamatergic neuron	SEA-AD subclass of the glutamatergic class
+cus_all	cell_type	Lymphocyte (T/NK)	6372	T cell	B3 table: T and NK cells not separated by the team; counted as T cell
+cus_all	cell_type	Doublet (neuron-glia)	4965	EXCLUDED	B3 table: QC label
+cus_all	cell_type	Chandelier	3538	GABAergic interneuron	SEA-AD subclass of the GABAergic class
+cus_all	cell_type	Doublet (astro-oligo)	3450	EXCLUDED	B3 table: QC label
+cus_all	cell_type	VLMC	3223	brain vascular cell (mural/fibroblast)	spelling table: brain vascular cell, reported under brain vascular cell
+cus_all	cell_type	SMC	1865	brain vascular cell (mural/fibroblast)	spelling table: smooth muscle cell, reported under brain vascular cell
+cus_all	cell_type	Ependymal-like	1169	ependymal cell	B3 table: team's ependymal-like population
+fab_all	cell_type_coarse	Excitatory neuron	344381	glutamatergic neuron	spelling table
+fab_all	cell_type_coarse	Oligodendrocyte	173843	oligodendrocyte	spelling table
+fab_all	cell_type_coarse	Inhibitory neuron	108601	GABAergic interneuron	spelling table
+fab_all	cell_type_coarse	Astrocyte	53751	astrocyte	spelling table
+fab_all	cell_type_coarse	OPC	23497	oligodendrocyte precursor cell	spelling table
+fab_all	cell_type_coarse	Microglia	22882	microglial cell	spelling table
+fab_all	cell_type_coarse	Low quality	21071	EXCLUDED	B3 table: QC label
+fab_all	cell_type_coarse	Endothelial cell	15952	endothelial cell	B3 table: spelling of endothelial cell
+fab_all	cell_type_coarse	T cell	6879	T cell	spelling table
+fab_all	cell_type_coarse	Pericyte	5226	brain vascular cell (mural/fibroblast)	spelling table: pericyte, reported under brain vascular cell
+fab_all	cell_type_coarse	Neuron (unresolved)	4887	EXCLUDED	B3 table: neuron of unresolved type: neither class can be assigned
+fab_all	cell_type_coarse	Perivascular macrophage	4768	microglial cell	B3 table: perivascular macrophage; counted with microglia so all teams agree
+fab_all	cell_type_coarse	Fibroblast/VLMC	3748	brain vascular cell (mural/fibroblast)	B3 table: fibroblast/VLMC; rolls up to brain vascular cell
+fab_all	cell_type_coarse	Unresolved	2542	EXCLUDED	B3 table: no class assigned by the team
+fab_all	cell_type_coarse	Mural cell	2329	brain vascular cell (mural/fibroblast)	B3 table: mural cell (pericyte/SMC); rolls up to brain vascular cell
+fab_all	cell_type_coarse	Ependymal cell	1111	ependymal cell	spelling table
+fab_all	cell_type_coarse	Smooth muscle cell	513	brain vascular cell (mural/fibroblast)	B3 table: smooth muscle cell; rolls up to brain vascular cell
+cla_all	major_celltype	Exc	350764	glutamatergic neuron	spelling table
+cla_all	major_celltype	Oligo	167217	oligodendrocyte	spelling table
+cla_all	major_celltype	Inh	107356	GABAergic interneuron	spelling table
+cla_all	major_celltype	Astro	51285	astrocyte	spelling table
+cla_all	major_celltype	OPC	22998	oligodendrocyte precursor cell	spelling table
+cla_all	major_celltype	Micro	20837	microglial cell	B3 table: abbreviation of microglia
+cla_all	major_celltype	Endo	14107	endothelial cell	spelling table
+cla_all	major_celltype	T_NK	3690	T cell	B3 table: T and NK cells not separated by the team; counted as T cell
+cla_all	major_celltype	Pericyte	3597	brain vascular cell (mural/fibroblast)	spelling table: pericyte, reported under brain vascular cell
+cla_all	major_celltype	Fibro	2512	brain vascular cell (mural/fibroblast)	spelling table: fibroblast, reported under brain vascular cell
+cla_all	major_celltype	PVM	2353	microglial cell	B3 table: perivascular macrophage; counted with microglia so all teams agree
+cla_all	major_celltype	SMC	1030	brain vascular cell (mural/fibroblast)	spelling table: smooth muscle cell, reported under brain vascular cell

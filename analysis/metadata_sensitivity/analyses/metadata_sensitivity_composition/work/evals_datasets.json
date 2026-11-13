@@ -1,0 +1,38 @@
+{
+  "GSE243292": {
+    "answer_key": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/data/GSE243292/GSE243292_ADsnRNAseq_GEO.h5ad.gz",
+    "label_column": ["final_celltype"],
+    "extra_names": {}
+  },
+  "GSE263468": {
+    "answer_key": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/data/GSE263468/GSE263468_processed_data.h5ad",
+    "label_column": ["Major_celltypes"],
+    "extra_names": {}
+  },
+  "GSE138852": {
+    "answer_key": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/data/GSE138852/GSE138852_covariates.csv.gz",
+    "label_column": ["oupSample.cellType", "cellType", "cell.type", "cell_type", "celltype"],
+    "barcode_column": ["", "barcode", "cell", "cell_id"],
+    "extra_names": {}
+  },
+  "GSE303823": {
+    "answer_key": null,
+    "label_column": ["cell_type"],
+    "extra_names": {}
+  },
+  "GSE284141": {
+    "answer_key": null,
+    "label_column": ["seurat_clusters"],
+    "extra_names": {}
+  },
+  "GSE287652": {
+    "answer_key": null,
+    "label_column": ["cell_type"],
+    "extra_names": {}
+  },
+  "GSE327289": {
+    "answer_key": null,
+    "label_column": ["cell_type"],
+    "extra_names": {}
+  }
+}

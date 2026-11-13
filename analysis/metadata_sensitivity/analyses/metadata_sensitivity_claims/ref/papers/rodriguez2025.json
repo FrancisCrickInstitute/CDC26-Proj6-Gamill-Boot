@@ -1,0 +1,9 @@
+{
+  "paper": "rodriguez2025",
+  "study": "GSE287652",
+  "primary_method": "deseq2",
+  "primary_unavailable_reason": null,
+  "interpretation": "Paper-method reconstruction on the frozen input; input mode and population are recorded separately.",
+  "claim_count": 11,
+  "seed": 20261113
+}

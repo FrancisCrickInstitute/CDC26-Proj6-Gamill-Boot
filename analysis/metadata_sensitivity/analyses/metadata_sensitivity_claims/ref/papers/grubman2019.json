@@ -1,0 +1,9 @@
+{
+  "paper": "grubman2019",
+  "study": "GSE138852",
+  "primary_method": "edger",
+  "primary_unavailable_reason": null,
+  "interpretation": "Paper-method reconstruction on the frozen input; input mode and population are recorded separately.",
+  "claim_count": 12,
+  "seed": 20261113
+}

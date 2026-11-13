@@ -1,0 +1,40 @@
+B2 - metadata sensitivity of differential expression (AD against control) and of the 59 published claims
+Agent: B2 sub-agent (claude-opus-5-5), for Mrinal Joshi. Brief: docs/prompts/dispatched (B2). Context read first:
+docs/context/project-context.md, docs/context/fast-analyses-context.md, docs/context/nemo-facts.md, R4 section 3, R5 sections 1-6.
+NEMO folder: results/sort_audit/analyses/metadata_sensitivity_de/   Local: analyses/metadata_sensitivity_de/
+All times UTC, 2026-11-13. Jobs are named b2_* (the Slurm user ext-joshim is shared with the other agents).
+
+11:50  STEP 0 inputs located (read-only)
+  - claims: gh api ... analysis/claims_validation_nobig/{claims.csv,README.md,VALIDATION_CONTRACT.md,papers/*.json}
+    @ jay/claims-reproducibility-20261113 -> 59 claims, 6 papers. README: paper scripts not approved to run -> not run, not copied.
+  - skill: ad-sc-claim-reproducer @ claims-test: SKILL.md, references/de-methods.md, scripts/score_claims.py.
+    score_claims.py copied verbatim to ref/score_claims_ad-sc-claim-reproducer.py; its verdict rules are re-used unchanged.
+  - names: technical_evals/cell_type_names.json @ evals-technical -> ref/cell_type_names.json (13 common names).
+  - objects (sizes from R5; structure from B1's structure.json dumps, read-only):
+    excGSE263468 = skills_custom/TIER1n2excGSE263468/final/TIER1n2excGSE263468_annotated.h5ad
+                   401,767 x 35,707; layers/counts CSR float32 (raw counts); 151 obs columns incl. author labels.
+    ALL          = skills_custom/TIER1n2/final/TIER1n2_annotated.h5ad
+                   831,505 x 45,019; layers/counts CSR float32; 104 obs columns; no qc_recommended_keep column.
+  - small tables copied to the Mac's temp folder: both pools' sample_metadata_harmonised.csv, ALL's donor_metadata_harmonised.csv,
+    harmonisation dictionaries, final cell-type x study counts.
+  WHY the custom team's objects: brief says custom team's labels; raw counts in layers/counts; per-sample metadata in obs.
+  FOUND: excGSE263468 object has no ad_pathology_stage; it has ad_stage (AD / Control / Early AD pathology /
+    Other neurodegeneration). ALL has ad_path_stage (High / Intermediate / Low) + disease_category. Condition is
+    therefore taken per donor from the metadata tables (context file rule), see STEP 2.
+  FOUND: age only for GSE284141, GSE327289 (+GSE263468 in ALL); PMI only for GSE284141 (+GSE263468 in ALL);
+    APOE only for GSE243292, GSE327289 (+GSE263468). GSE243292 is all male (inferred sex).
+  FOUND: GSE327289 has 76 samples from 71 donors (5 donors with two samples, one per sub-study batch);
+    the claims README warns of duplicate uploads -> checked in STEP 1 by barcode overlap.
+
+11:58  STEP 1 sample-level pseudobulk (raw counts, summed per sample x class, in 20,000-row chunks via h5py)
+  cmd: bash scripts/submit.sh pb_exc 4 96G 02:30:00 -- scripts/01_pseudobulk.py --pool exc ...   job 63971604
+       bash scripts/submit.sh pb_all 6 160G 04:00:00 -- scripts/01_pseudobulk.py --pool all ...   job 63971605
+       bash scripts/submit.sh rcheck 2 8G 00:20:00 -- scripts/00_check_r.R                        job 63971603
+  WHY sample level and not donor level: GSE263468 has 1-17 samples per donor (region x sort fraction x assay);
+    keeping samples lets the region / sort / chemistry flags be applied inside a donor. Donor pseudobulk = sum of a
+    donor's samples, made in the DE step.
+  Classes: custom cell_type -> 13 common names (spelling table + explicit overrides in 01_pseudobulk.py: Microglia/PVM ->
+    microglial cell, Pericyte/SMC -> pericyte, VLMC(/Fibroblast) -> fibroblast, T/NK -> T cell, Ependymal-like ->
+    ependymal cell; QC labels, doublets and unresolved neurons left out).
+  Cell filter: exc qc_recommended_keep == true; ALL predicted_doublet != true (no keep column). Authors' label groupings
+    (exc only): every nucleus carrying the label.
