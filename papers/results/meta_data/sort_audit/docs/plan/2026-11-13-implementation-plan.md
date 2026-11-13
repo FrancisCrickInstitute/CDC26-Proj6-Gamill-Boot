@@ -6,11 +6,16 @@ Every agent reads sections 1 to 4 of this plan, then its own work package in sec
 
 ## 1. The goal of this round
 
-Run the seven Tier 1 and Tier 2 studies through the pipeline on NEMO:
+Run the Tier 1 and Tier 2 studies through the pipeline on NEMO, in two runs. Mrinal's instruction (2026-11-13, late morning) is to use the set the team calls `TIER1+TIER2_excGSE263468` first: it is the one set all three team pipelines have finished.
+
+- **Run 1: the six studies of `TIER1+TIER2_excGSE263468`.** Every row of the table below except the first.
+- **Run 2: GSE263468.** It follows as soon as run 1 is through the freeze. It is the only dataset with sorted and unsorted nuclei from the same donors, so the NeuN tests need it.
+
+Every package that prepares inputs (A12, A13, A14) covers all seven studies and delivers the six of run 1 first.
 
 | Study | Nuclei | Prepared object on NEMO | Sorted material |
 |---|---|---|---|
-| GSE263468 | 424,528 | yes | 128 NeuN-sorted libraries, 115 unsorted |
+| GSE263468 (run 2) | 424,528 | yes | 128 NeuN-sorted libraries, 115 unsorted |
 | GSE243292 | 122,606 | yes | none |
 | GSE303823 | 87,470 | yes | none |
 | GSE284141 | 178,406 | yes | none |
@@ -20,7 +25,7 @@ Run the seven Tier 1 and Tier 2 studies through the pipeline on NEMO:
 
 Prepared objects: `/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1n2/data_prep/<GSE>/<GSE>_prepared.h5ad`. They are another team's files: read them, never change them.
 
-The round ends with: the blind stage and the freeze for all seven; then, after Mrinal approves unblinding, calibration, the negative test and the comparison with the authors' labels for GSE263468 and GSE327289, and the positive test for GSE263468.
+Run 1 ends with: the blind stage and the freeze for the six; then, after Mrinal approves unblinding, calibration on the five unsorted studies, the comparison of our labels with the authors' for every study that has them, and the negative test for GSE327289. Run 2 adds the negative test and the positive test for GSE263468, with the five unsorted studies of run 1 as its pool.
 
 ## 2. Where things live
 
@@ -93,6 +98,12 @@ Column names are exact. Extra columns are allowed and ignored by readers.
 
 **C13. Launching.** A workflow rule runs a skill as `workflow/scripts/launch.sh --root <folder the container may see> --threads <n> --receipt <file> -- <command and arguments>`. `launch_local.sh` has the same interface and uses no container. A11 writes the first, A10 the second.
 
+**C14. Source description** (A14 writes one per study; `dataset-blinder` reads). `source.yaml` with keys: `path`; `counts` (`X` or `layers/<name>`); `gene_id` (`index` or `var/<column>`); `symbol` (`index` or `var/<column>`); `cell_id` (`index`); `library` (`obs/<column>`); `donor` (`obs/<column>`).
+
+**C15. Snakemake.** Version 9.27.1 with `snakemake-executor-plugin-slurm` 2.8.0, pinned in `controller/` (already created, with its lock file). A10 uses it on the Mac; A11 builds the same lock on NEMO.
+
+**C16. Decision records** follow spec 9.4: a folder `decisions/<step>/<scope>/` holding `decision.tsv` (the table a rule reads), `DECISION.md` (what was decided and why, with `status: proposed`), `request/` (what the decision was made from), `response/`, and `provenance.json`. Only Mrinal changes a status to `accepted`.
+
 ## 5. Work packages
 
 Wave 1 starts now and its fourteen packages run in parallel. Waves 2 and 3 are started by the orchestrating agent as their inputs arrive.
@@ -129,5 +140,5 @@ Wave 1 starts now and its fourteen packages run in parallel. Waves 2 and 3 are s
 
 | ID | Package | Makes | Needs |
 |---|---|---|---|
-| A19 | First run to the freeze | On NEMO, in `run1/`: stripped copies, both classifiers and the evidence for all seven studies; locks 1 and 2; the leak scan. Stops and reports | A12 to A15, review findings fixed |
-| A20 | Calibration and scoring | Lock 3; the negative test and the comparison with the authors' labels for GSE263468 and GSE327289; the positive test for GSE263468; the reports | A19 and Mrinal's approval |
+| A19 | Run 1 to the freeze | On NEMO, in `run1/`: stripped copies, both classifiers and the evidence for the six studies of run 1; locks 1 and 2; the leak scan. Stops and reports. Then the same for GSE263468 in `run2/` | A12 to A15, review findings fixed |
+| A20 | Calibration and scoring | Lock 3; the comparison with the authors' labels; the negative test for GSE327289 (run 1) and GSE263468 (run 2); the positive test for GSE263468; the reports | A19 and Mrinal's approval |

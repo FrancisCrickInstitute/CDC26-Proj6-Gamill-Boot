@@ -149,7 +149,7 @@ One Snakemake workflow definition, run in three invocations with a person betwee
 
 The three invocations: build the decision requests and stop; run to the freeze and stop; calibrate and score. Each lock writes a record holding the hash of the one before (10.2).
 
-**The first run** holds the seven Tier 1 and Tier 2 studies, as Mrinal instructed on 2026-11-13: GSE263468 (both fractions, as one coded dataset), GSE243292, GSE303823, GSE284141, GSE327289, GSE138852 and GSE287652. All seven have prepared objects on NEMO. Two of them hold sorted material (GSE263468 and GSE327289); the unsorted reference for calibration and for the positive test is cut from the seven by the answer key (3.2). Later runs add the three datasets that still have to be loaded. The rules of lock 1 are not changed between runs except by a new version with its reason recorded, and every result states the version it was scored under.
+**The first run** holds the six studies the team calls `TIER1+TIER2_excGSE263468`, as Mrinal instructed on 2026-11-13: GSE243292, GSE303823, GSE284141, GSE327289, GSE138852 and GSE287652. It is the one set that all three team pipelines have finished, so our labels can be set beside theirs. One of the six holds sorted material (GSE327289); the other five are the unsorted reference for calibration and the pool for the positive test, cut out by the answer key (3.2). **The second run** is GSE263468, both fractions as one coded dataset: the only dataset with sorted and unsorted nuclei from the same donors, and so the one the NeuN tests need. Later runs add the three datasets that still have to be loaded. The rules of lock 1 are not changed between runs except by a new version with its reason recorded, and every result states the version it was scored under.
 
 Four points about this shape:
 
@@ -601,7 +601,7 @@ After Mrinal approves this spec, an implementation plan is written (one task per
 | 2 | One | The label-to-class tables for both classifiers and the training-data checks, as decision records | The classifiers' vocabularies, from the wave 1 skills |
 | 2 | One | The interval simulation for fractions near zero (6.6) | The statistics module of `sort-purity-audit` |
 | 2 | One | Connect the skills into the workflow. Whole graph on synthetic data, on a laptop and then on NEMO, where the time and memory of each rule are measured | Waves 0 and 1 |
-| 3 | One | The first run, to the freeze: lock 1, the blind stage and the freeze for the seven Tier 1 and Tier 2 studies. Stops for approval | Wave 2 |
+| 3 | One | The first run, to the freeze: lock 1, the blind stage and the freeze for the six studies of `TIER1+TIER2_excGSE263468`. Stops for approval. GSE263468 follows as the second run | Wave 2 |
 | 3 | One per skill | `expression-profile-correlator`, `neighbourhood-abundance`, `sort-completeness-audit` | Nothing; built against synthetic data |
 | 4 | One | Calibration, then the negative test and the comparison with the authors' labels for GSE263468 and GSE327289; the report | Approval to unblind |
 | 5 | One | The positive test for GSE263468: the measurements of 7.12, then the paired comparison | Wave 4 and the wave 3 skills |
@@ -624,7 +624,7 @@ Each has a default, which is what the spec above assumes. The first eight change
 |---|---|---|
 | 1 | **The positive test answers "was capture uneven across subtypes", not "did the sort capture every neuron"** (7.1). The second cannot be answered from sequencing data. Is the first what you need? | Yes |
 | 2 | **The primary positive analysis is GSE263468's own paired fractions.** The comparison with a pool of other studies is secondary and descriptive, because one sorted study against three to eight unsorted ones cannot support a significance claim (7.6). You described the pool as the main route | Paired first, pool second |
-| 3 | **"The pool."** You have said to run the Tier 1 and Tier 2 studies, and the first run holds those seven. No object on NEMO is a pool of unsorted studies: the six-study objects teammates finished overnight include a sorted dataset (GSE327289) and leave out GSE263468. So this pipeline starts from the seven per-study objects and cuts the unsorted reference out of them with the answer key, with "unsorted" meaning no selection for a cell type (3.2) | As stated |
+| 3 | **"The pool."** You have said to use `TIER1+TIER2_excGSE263468` first, and the first run holds those six studies, with GSE263468 as the second run. No object on NEMO is a pool of unsorted studies: the six-study objects teammates finished overnight include a sorted dataset (GSE327289) and leave out GSE263468. So this pipeline starts from the per-study objects and cuts the unsorted reference out of them with the answer key, with "unsorted" meaning no selection for a cell type (3.2) | As stated |
 | 4 | **No normalised pool comes first** (section 5) | As stated |
 | 5 | **No agent does the cell typing.** You described an agent typing each dataset without being told what is in it. The spec uses fixed classifiers on stripped copies instead, because an agent can see that a dataset is mostly neurons however little it is told (section 5) | No agent in the blind stage |
 | 6 | **The expression-profile comparison is a check that a label means the same on both sides, not a test of completeness** (7.9). A perfect sort still shifts profiles | As stated |

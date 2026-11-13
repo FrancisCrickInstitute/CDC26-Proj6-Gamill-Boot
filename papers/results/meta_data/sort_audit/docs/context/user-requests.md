@@ -58,3 +58,23 @@ go
 ## 2026-11-13T11:17Z (message 1796)
 
 Once youre done dispatch a swarm with 20 subagents to plan and implement and then run the pool of the tier 1 and tier 2 studies on NEMO asap
+
+## 2026-11-13T11:25Z (message 1947)
+
+My final dataset finished running - TIER1 only
+[9:51 AM]Dataset
+fable5.1 skills
+custom skills
+clawbio skills
+GSE243292 only:white_check_mark:
+:dotted_line_face:
+:white_check_mark:
+TIER1 ALL:white_check_mark:
+:white_check_mark:
+:hourglass_flowing_sand:
+TIER1+TIER2 ALL:white_check_mark:
+:white_check_mark:
+:hourglass_flowing_sand:
+TIER1+TIER2_excGSE263468:white_check_mark:
+:white_check_mark:
+:white_check_mark: This is the status of the datasets, I think we should use TIER1+TIER2_excGSE263468 right now.
