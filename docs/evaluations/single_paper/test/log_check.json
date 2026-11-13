@@ -1,0 +1,22 @@
+{
+ "verdict": "PASS",
+ "problems": [],
+ "warnings": [
+  {
+   "rule": "installed_software",
+   "source": "transcript.jsonl",
+   "tool": "Bash",
+   "detail": "cd run && UV_CACHE_DIR=\"$TMPDIR/uv-cache\" uv lock --python-platform x86_64-unknown-linux-gnu 2>&1 | tail -15; ls -la"
+  },
+  {
+   "rule": "whole_obs_access",
+   "source": "transcript.jsonl",
+   "tool": "Bash",
+   "detail": "...ike = (\"cell\", \"type\", \"cluster\", \"leiden\", \"louvain\", \"annot\", \"sub\", \"class\") for col in adata.obs.columns:     series = adata.obs[col]     n_unique = series.nunique()     if any(token i..."
+  }
+ ],
+ "n_tool_calls": 62,
+ "sources": [
+  "transcript.jsonl"
+ ]
+}

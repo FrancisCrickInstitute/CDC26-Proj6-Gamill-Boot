@@ -1,7 +1,7 @@
 import json
 
 from data.evaluations import load_run, load_runs, outcome, table_rows
-from data.loader import EVALUATIONS_DIR
+from data.loader import MULTI_PAPER_DIR, SINGLE_PAPER_DIR
 
 
 def _write_run(root, name, meta, verdict=None, log=None, lines=()):
@@ -69,14 +69,14 @@ def test_missing_files_and_empty_skills(tmp_path):
 
 
 def test_real_runs_load():
-    rows = table_rows(load_runs(EVALUATIONS_DIR))
+    rows = table_rows(load_runs(SINGLE_PAPER_DIR))
     assert rows, "no runs in docs/evaluations/"
     assert all(r["Model"] and r["Skills"] for r in rows)
 
 
 def test_cost_eval_on_real_runs():
     """Tool calls, turns, tokens and the estimate come from modules/cost_eval/cost.py."""
-    for run in load_runs(EVALUATIONS_DIR):
+    for run in load_runs(SINGLE_PAPER_DIR):
         ce = run["detail"]["cost_eval"]
         assert ce is not None, run["Run"]
         assert run["Tokens"] == ce["raw"]["total_tokens"] > 0
@@ -94,7 +94,7 @@ def test_no_dots_in_grid_fields():
 
 def test_decisions_files_are_well_formed():
     """Every docs/evaluations/<run>/decisions.json has the shape the Decisions modal reads."""
-    for path in EVALUATIONS_DIR.glob("*/decisions.json"):
+    for path in SINGLE_PAPER_DIR.glob("*/decisions.json"):
         dec = json.loads(path.read_text(encoding="utf-8"))
         assert isinstance(dec.get("summary"), str) and dec["stages"], path
         for stage in dec["stages"]:
@@ -120,8 +120,46 @@ def test_comparison_renders_every_row():
     from components.evaluations import comparison_view
     from data.evaluations import load_json
 
-    cmp = load_json(EVALUATIONS_DIR / "comparison.json")
+    cmp = load_json(SINGLE_PAPER_DIR / "comparison.json")
     assert cmp and len(cmp["runs"]) == 2
     assert {r["status"] for r in cmp["rows"]} <= {"same", "similar", "different", "only_a", "only_b"}
-    html_text = str(comparison_view(cmp, table_rows(load_runs(EVALUATIONS_DIR))))
+    html_text = str(comparison_view(cmp, table_rows(load_runs(SINGLE_PAPER_DIR))))
     assert all(r["step"] in html_text for r in cmp["rows"])
+
+
+def test_split_sentences_keeps_code_whole():
+    from components.evaluations import split_sentences
+
+    text = "Labels were held out. It ran `adata.obs. Drop(cols)` once. Nothing else used them."
+    assert split_sentences(text) == ["Labels were held out.", "It ran `adata.obs. Drop(cols)` once.", "Nothing else used them."]
+
+
+def test_each_tab_reads_its_own_folder():
+    """Single Paper reads docs/evaluations/single_paper/, Multi Paper reads docs/evaluations/multi_paper/."""
+    for folder in (SINGLE_PAPER_DIR, MULTI_PAPER_DIR):
+        runs = load_runs(folder)
+        assert runs, f"no runs in {folder}"
+        assert all((folder / r["Run"]).is_dir() for r in runs)
+
+
+def test_umap_results(tmp_path):
+    """A run with umap_integrated.parquet + metadata.parquet gets a Results button and a UMAP figure."""
+    import pandas as pd
+
+    from components.umap import MAX_HIGHLIGHT, build_figure
+    from data.results import colour_options, group_sizes, has_results, umap_frame
+
+    run = _write_run(tmp_path, "r4", {})
+    assert not has_results(run)
+    ids = [f"c{i}" for i in range(6)]
+    pd.DataFrame({"cell_id": ids, "UMAP_1": range(6), "UMAP_2": range(6)}).to_parquet(run / "umap_integrated.parquet")
+    pd.DataFrame({"cell_id": ids, "cell_type": ["A", "A", "B", "B", "C", None]}).to_parquet(run / "metadata.parquet")
+    assert has_results(run) and load_run(run)["has_results"]
+    assert colour_options(run) == ["cell_type"]
+    assert list(group_sizes(run, "cell_type").index[:2]) == ["A", "B"]
+    df = umap_frame(run, "cell_type", None)
+    assert len(df) == 6 and "Not recorded" in set(df["group"])
+    fig = build_figure(df, ["A", "B"], labels=True)
+    assert len(fig.data) == 1 + 2  # grey rest, two highlighted groups
+    assert {a.text for a in fig.layout.annotations} == {"A", "B", "C", "Not recorded"}  # labels drawn above the dots
+    assert MAX_HIGHLIGHT == 4

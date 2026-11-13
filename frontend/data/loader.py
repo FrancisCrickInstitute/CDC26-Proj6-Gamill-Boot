@@ -14,7 +14,11 @@ import pandas as pd
 DOCS_DIR = Path(os.environ.get("ADSCAPE_DOCS_DIR", Path(__file__).resolve().parents[2] / "docs"))
 STUDIES_FILE = DOCS_DIR / "datasets_studies.csv"
 DATASETS_DIR = DOCS_DIR / "datasets_backgrounds"
-EVALUATIONS_DIR = DOCS_DIR / "evaluations"  # one folder per run; read by data/evaluations.py
+EVALUATIONS_DIR = DOCS_DIR / "evaluations"
+# One folder per tab, each holding one folder per run (read by data/evaluations.py),
+# plus an optional comparison.json for the Comparison diagram.
+SINGLE_PAPER_DIR = EVALUATIONS_DIR / "single_paper"
+MULTI_PAPER_DIR = EVALUATIONS_DIR / "multi_paper"
 MODULES_DIR = Path(os.environ.get("ADSCAPE_MODULES_DIR", DOCS_DIR.parent / "modules"))
 JUDGE_PROMPT_FILE = MODULES_DIR / "judgement" / "judge_prompt.md"
 

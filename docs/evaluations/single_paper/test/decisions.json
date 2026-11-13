@@ -1,0 +1,289 @@
+{
+  "run": "claude-1",
+  "summary": "The agent ran a scanpy-based pipeline on the NEMO HPC cluster (Singularity image plus a uv venv) using the all-nuclei GSE243292 object, after dropping the authors' cell-type columns before any computation. It kept the authors' pre-filtered nuclei, removed doublets (Scrublet, a 0.30 score cut and three mixed-lineage clusters), clustered on a Harmony-on-donor embedding (Leiden, resolution 1.0) and hand-annotated 28 clusters into 8 cell types from a marker panel, keeping 115,624 nuclei. It then produced per-donor composition tables, Wilcoxon marker tables and 37 PyDESeq2 pseudobulk DE tables (pathology, APOE4 and TREM2 R47H contrasts), and wrote up the results with explicit limits (tissue-sampling differences between donors, ambient RNA, two A-T- reference donors, no microglia subclustering).",
+  "stages": [
+    {
+      "stage": "Setup",
+      "decisions": [
+        {
+          "title": "Python/scanpy stack pinned with uv",
+          "what": "Python 3.12 project with scanpy 1.12.5, anndata 0.13.4, harmonypy 2.1.0, pydeseq2 0.5.4, scikit-misc, leidenalg; direct dependencies pinned to the versions resolved by uv lock.",
+          "why": "The lock file (115 kB) was too large to send through the NEMO helper, so the direct dependencies were pinned in pyproject.toml instead.",
+          "evidence": "# Versions are the ones resolved in uv.lock on 2026-11-12. The lock stays local (115 kB is too large to send through the NEMO helper)",
+          "line": 121
+        },
+        {
+          "title": "Paused when NEMO was unreachable",
+          "what": "SSH to NEMO failed on DNS, so the agent prepared pyproject.toml, env.def, the inspect job and an analysis.md plan locally and stopped until the user connected the VPN.",
+          "why": "The data exists only on NEMO, so every step from inspection onward needed the connection.",
+          "evidence": "Hard stop: NEMO is unreachable, so no analysis has run and nothing has been written on the cluster.",
+          "line": 158
+        },
+        {
+          "title": "Wrote an upfront analysis plan",
+          "what": "Wrote run/analysis.md with constraints (no author labels, no published results), a 7-step plan (inspect, QC, embedding, cell types, pseudobulk DE, outputs) and known design limits; parameters marked 'from data' to be set after inspection.",
+          "why": null,
+          "evidence": "Parameters marked \"from data\" are set after the step before them has been inspected, and recorded in the notes section.",
+          "line": 148
+        },
+        {
+          "title": "Image built from base, not env.def",
+          "what": "Definition-file builds were refused (no fakeroot/subuid, no proot), so the agent pulled the uv base image as env.sif and ran uv sync inside it once on the login node into a venv on project storage; jobs run that venv's python via singularity exec.",
+          "why": "Definition-file builds need root or fakeroot on NEMO, and neither was available.",
+          "evidence": "Definition-file builds need root or fakeroot here, neither available. Switching to: pull the uv base image as a SIF, then install the venv onto project storage",
+          "line": 224
+        },
+        {
+          "title": "All compute as SLURM jobs on NEMO",
+          "what": "Inspection, clustering and annotation/DE ran as sbatch jobs (ncpu partition, 8 CPUs, 96 GB for clustering), with only small summary tables relayed back locally.",
+          "why": "Under the sandbox only the SSH helper reached NEMO and files could not be pulled with scp/rsync.",
+          "evidence": "#SBATCH --partition=ncpu\n#SBATCH --cpus-per-task=8\n#SBATCH --mem=96G",
+          "line": 275
+        }
+      ]
+    },
+    {
+      "stage": "Data loading",
+      "decisions": [
+        {
+          "title": "Used only the all-nuclei object",
+          "what": "Decompressed and used GSE243292_ADsnRNAseq_GEO.h5ad.gz (122,606 nuclei x 26,423 genes, integer counts); the microglia and astrocyte subset objects were not used.",
+          "why": "The plan excluded the two author subset objects as input or check.",
+          "evidence": "s#^IN=.*#IN=\"$D/GSE243292_ADsnRNAseq_GEO.h5ad.gz\"#",
+          "line": 186
+        },
+        {
+          "title": "Inspection masked author label values",
+          "what": "The inspection script printed label-like obs columns (cellname, final_celltype) by name and number of levels only, and printed donor fields, count quantiles and mito content.",
+          "why": "To report the object's structure without seeing the authors' label values.",
+          "evidence": "[final_celltype] author label column, 7 levels, values not printed",
+          "line": 252
+        },
+        {
+          "title": "Author labels dropped before computation",
+          "what": "obs was reduced to sampleID, atscore, apoe and trem2 immediately after loading, so final_celltype and cellname were never used.",
+          "why": null,
+          "evidence": "# Author labels are dropped before anything else is computed.\nadata.obs = adata.obs[[\"sampleID\", \"atscore\", \"apoe\", \"trem2\"]].copy()",
+          "line": 257
+        },
+        {
+          "title": "Donor covariates joined from background",
+          "what": "Checked that the A/T, APOE and TREM2 fields for all 15 sampleIDs matched the background sample table, then hard-coded age and PMI per donor from that table and joined them by sampleID.",
+          "why": "The 2023 correction swapped some sample numbers, so the fields were checked before joining age and PMI by donor number.",
+          "evidence": "# Donor covariates from the sample table in background.md, joined by sampleID after the per-donor A/T, APOE and TREM2 fields in the deposit were found to match the table.",
+          "line": 356
+        }
+      ]
+    },
+    {
+      "stage": "Quality control",
+      "decisions": [
+        {
+          "title": "No extra count/gene/mito filters",
+          "what": "Accepted the authors' pre-filtering visible in the data (UMI >= 480, genes 274-3,999, mito < 5%) and applied no further thresholds; only QC metrics were computed.",
+          "why": "The tails were already cut, and a tighter floor would remove glia (the microglia cluster median was 832 UMI).",
+          "evidence": "No further count, gene or mitochondrial filter is applied, because the tails are already cut and a tighter floor would remove glia (microglia cluster median 832 UMI).",
+          "line": 371
+        },
+        {
+          "title": "Scrublet doublet scoring per donor",
+          "what": "Ran sc.pp.scrublet with batch_key=sampleID (random_state=0) before normalisation.",
+          "why": "Each donor is its own library.",
+          "evidence": "sc.pp.scrublet(adata, batch_key=\"sampleID\", random_state=0)",
+          "line": 257
+        },
+        {
+          "title": "Three-rule doublet removal",
+          "what": "Removed nuclei in three mixed-lineage clusters (5, 14, 25), Scrublet-called doublets, and any nucleus with doublet score > 0.30: 2,906 + 4,076 removed, 115,624 of 122,606 kept.",
+          "why": "Scrublet's automatic threshold called 0-3 doublets in some donors and 3.5-9.3% in others, so a common score cut (between the 95th and 99th percentiles) was added.",
+          "evidence": "flagged = adata.obs[\"predicted_doublet\"].astype(bool) | (adata.obs[\"doublet_score\"] > DOUBLET_SCORE_MAX) ... DOUBLET_SCORE_MAX = 0.30",
+          "line": 356
+        }
+      ]
+    },
+    {
+      "stage": "Normalisation & features",
+      "decisions": [
+        {
+          "title": "Library-size normalisation and log1p",
+          "what": "Raw counts kept in a 'counts' layer; normalize_total to 1e4 and log1p for embedding and markers.",
+          "why": null,
+          "evidence": "adata.layers[\"counts\"] = adata.X.copy()\nsc.pp.normalize_total(adata, target_sum=1e4)\nsc.pp.log1p(adata)",
+          "line": 257
+        },
+        {
+          "title": "3,000 HVGs, seurat_v3, per donor",
+          "what": "Selected 3,000 highly variable genes with flavor seurat_v3 on raw counts, batch_key=sampleID; scaled (max 10) and ran PCA with 50 components.",
+          "why": null,
+          "evidence": "sc.pp.highly_variable_genes(adata, flavor=\"seurat_v3\", layer=\"counts\", n_top_genes=3000, batch_key=\"sampleID\")",
+          "line": 257
+        }
+      ]
+    },
+    {
+      "stage": "Integration",
+      "decisions": [
+        {
+          "title": "Compared uncorrected vs Harmony embeddings",
+          "what": "Clustered both the raw PCA and a Harmony-corrected PCA (key sampleID) and scored each cluster by normalised donor entropy and maximum single-donor fraction.",
+          "why": "The plan was to apply Harmony only if clusters in the uncorrected embedding split by donor.",
+          "evidence": "ho = hm.run_harmony(adata.obsm[\"X_pca\"], adata.obs, \"sampleID\", random_state=0)",
+          "line": 257
+        },
+        {
+          "title": "Chose Harmony on donor for clustering",
+          "what": "Used the Harmony embedding (28 clusters, size-weighted donor entropy 0.933, every cluster > 0.85) rather than uncorrected (30 clusters, entropy 0.860); counts themselves were never corrected and DE used raw counts.",
+          "why": "Without correction one astrocyte cluster was 95% one donor and three oligodendrocyte clusters had entropy 0.63-0.75.",
+          "evidence": "===== raw: 30 clusters; size-weighted mean donor entropy 0.860\n===== harmony: 28 clusters; size-weighted mean donor entropy 0.933",
+          "line": 318
+        }
+      ]
+    },
+    {
+      "stage": "Clustering",
+      "decisions": [
+        {
+          "title": "kNN on 30 PCs, Leiden 1.0",
+          "what": "Neighbours on 30 PCs with k=15, Leiden (igraph flavor, resolution 1.0, 2 iterations), UMAP; random_state 0 throughout.",
+          "why": null,
+          "evidence": "sc.pp.neighbors(adata, use_rep=rep, n_pcs=30, n_neighbors=15, ...) sc.tl.leiden(adata, resolution=1.0, ... flavor=\"igraph\", n_iterations=2",
+          "line": 257
+        },
+        {
+          "title": "Re-ran clustering after a library bug",
+          "what": "Clustering job 63888671 failed at the neighbour graph; the agent added a shim copying kNN arrays to C-contiguous arrays and resubmitted (job 63889618).",
+          "why": "umap-learn 0.6.0 rejects the non-contiguous arrays that scanpy 1.12.5 passes; results are unaffected.",
+          "evidence": "Job failed at the neighbour graph (umap-learn 0.6.0 rejects non-contiguous arrays from scanpy). Patching and resubmitting.",
+          "line": 303
+        }
+      ]
+    },
+    {
+      "stage": "Cell-type annotation",
+      "decisions": [
+        {
+          "title": "Manual marker-panel annotation of clusters",
+          "what": "Annotated each Harmony cluster by hand from the percent of nuclei expressing a 31-gene panel (e.g. SLC17A7, GAD1/2, GFAP, AQP4, MBP, PLP1, PDGFRA, VCAN, CSF1R, P2RY12, CLDN5, PDGFRB) and its 12 top-enriched genes; no reference or CellTypist model was used.",
+          "why": null,
+          "evidence": "PANEL = [\"SLC17A7\", \"GRIN1\", \"GRIN2B\", \"SNAP25\", \"RBFOX3\", \"GAD1\", \"GAD2\", \"GFAP\", ...",
+          "line": 257
+        },
+        {
+          "title": "Eight cell types from 28 clusters",
+          "what": "Mapped clusters to Excitatory (12 clusters), Inhibitory (4), Astrocyte (2), Oligodendrocyte (3), OPC (10), Microglia (6), Endothelial (27) and Mural (22).",
+          "why": null,
+          "evidence": "**{c: \"Inhibitory\" for c in [\"7\", \"9\", \"20\", \"21\"]}, ... \"10\": \"OPC\", \"6\": \"Microglia\", \"27\": \"Endothelial\", \"22\": \"Mural\",",
+          "line": 356
+        },
+        {
+          "title": "Mixed-lineage clusters labelled doublets",
+          "what": "Clusters 5 (neuronal + MBP/PLP1), 14 (astrocyte + oligodendrocyte) and 25 (neuronal + astrocyte) were labelled Doublet and removed; Scrublet called 52-72% of each.",
+          "why": "Each expressed markers of two lineages and had high Scrublet call rates.",
+          "evidence": "\"5\": \"Doublet\",\n    \"14\": \"Doublet\",\n    \"25\": \"Doublet\",",
+          "line": 356
+        },
+        {
+          "title": "Microglia cluster kept whole",
+          "what": "Cluster 6 (CSF1R, P2RY12, TYROBP, PTPRC 43%) was labelled microglia without splitting possible other immune cells; small single-donor cluster 26 was kept as excitatory.",
+          "why": null,
+          "evidence": "Cluster 6 may include a few non-microglial immune cells (*PTPRC* 43 %); it is not split.",
+          "line": 371
+        },
+        {
+          "title": "Labels checked with Wilcoxon markers",
+          "what": "Ran rank_genes_groups (Wilcoxon, one type vs rest) and listed top 15 markers per type (padj < 0.05, expressed in > 25% of the type), e.g. C1QA/B/C, CSF1R, PTPRC for microglia.",
+          "why": null,
+          "evidence": "sc.tl.rank_genes_groups(adata, \"cell_type\", method=\"wilcoxon\", pts=True)",
+          "line": 356
+        }
+      ]
+    },
+    {
+      "stage": "Downstream analysis",
+      "decisions": [
+        {
+          "title": "Descriptive composition per donor and group",
+          "what": "Tabulated cell-type counts and percentages per donor and mean percentages by A/T score, APOE and TREM2 group; no statistical composition test was run.",
+          "why": null,
+          "evidence": "counts = pd.crosstab(adata.obs[\"sampleID\"], adata.obs[\"cell_type\"]).loc[donor_meta.index]",
+          "line": 356
+        },
+        {
+          "title": "Pseudobulk by donor with PyDESeq2",
+          "what": "Summed raw counts per cell type x donor and tested with PyDESeq2 Wald tests, with significance at padj < 0.05.",
+          "why": "The donor is the replicate; a per-nucleus test would treat nuclei from one library as independent.",
+          "evidence": "pb = sc.get.aggregate(adata, by=[\"cell_type\", \"sampleID\"], func=\"sum\", layer=\"counts\")",
+          "line": 356
+        },
+        {
+          "title": "Pseudobulk inclusion and gene filters",
+          "what": "Dropped donor-cell-type pseudobulks with < 20 nuclei, skipped a model if a tested factor level had < 2 donors, and kept genes with >= 10 counts in >= 3 pseudobulks.",
+          "why": null,
+          "evidence": "MIN_NUCLEI = 20 ... cts = cts.loc[:, (cts >= 10).sum(axis=0) >= 3]",
+          "line": 356
+        },
+        {
+          "title": "Pathology contrasts on all donors",
+          "what": "Design ~path on all 15 donors with contrasts A+T- vs A-T-, A+T+ vs A-T- and A+T+ vs A+T-; mural pathology contrasts were skipped (only one A-T- donor with >= 20 mural nuclei).",
+          "why": null,
+          "evidence": "(\"pathology\", lambda m: m[\"path\"].notna(), \"~path\", [(\"ApTn_vs_AnTn\", ...), (\"ApTp_vs_AnTn\", ...), (\"ApTp_vs_ApTn\", ...)",
+          "line": 356
+        },
+        {
+          "title": "Genotype contrasts within A+ donors",
+          "what": "Design ~path + apoe4 + trem2g on the 13 A+ donors only, testing APOE E4 carriers (E3/E4 + E4/E4) vs E3/E3 and TREM2 R47H vs WT.",
+          "why": "Both A-T- donors are E3/E3 wild type and would only add the pathology effect to the genotype contrast.",
+          "evidence": "(\"genotype_in_Apos\", lambda m: m[\"path\"] != \"AnTn\", \"~path + apoe4 + trem2g\", [(\"APOE4carrier_vs_E3E3\", ...), (\"TREM2_R47H_vs_WT\", ...)",
+          "line": 356
+        },
+        {
+          "title": "Age and PMI left out of models",
+          "what": "Age and post-mortem interval were not included as covariates and were reported as unadjusted confounders.",
+          "why": "With 2 reference donors and 13-15 pseudobulks, extra terms would leave too few residual degrees of freedom.",
+          "evidence": "Age and PMI are not in the models: with 2 reference donors and 13 to 15 pseudobulks the extra terms leave too few residual degrees of freedom.",
+          "line": 371
+        },
+        {
+          "title": "No ambient RNA correction",
+          "what": "Found that oligodendrocyte genes (MBP, PLP1, MAL, TF) and neuronal genes drive some DE results, tracking donor tissue composition, but did not correct for ambient RNA.",
+          "why": "The deposit holds no empty droplets to estimate the ambient profile from.",
+          "evidence": "No ambient-RNA correction was run, because the deposit holds no empty droplets to estimate the profile from.",
+          "line": 421
+        },
+        {
+          "title": "Microglia not subclustered",
+          "what": "No microglia sub-analysis; microglia (3,602 nuclei, ~830 median UMI) showed almost no pseudobulk DE at the cell-type level.",
+          "why": "The agent judged subclustering of cluster 6 to be outside the request.",
+          "evidence": "Microglial subpopulations were not resolved here; that needs subclustering of cluster 6, which is outside this request.",
+          "line": 421
+        }
+      ]
+    },
+    {
+      "stage": "Reporting",
+      "decisions": [
+        {
+          "title": "Results and limits in analysis.md",
+          "what": "Appended results (cell-type counts, composition, DE counts per contrast) and interpretation limits to run/analysis.md, flagging donors 3-5 with 9-10% oligodendrocytes as a tissue-sampling confound and shared CIRBP/MAP1LC3A changes as a donor-level effect.",
+          "why": null,
+          "evidence": "Donors 3, 4 and 5 (all A+T-) have 9 to 10 % oligodendrocytes against 37 to 58 % in every other donor, which indicates different grey-to-white-matter content",
+          "line": 421
+        },
+        {
+          "title": "Full tables on NEMO, summaries local",
+          "what": "Full outputs (annotated.h5ad, 37 DE tables, marker tables, pseudobulk counts, UMAP) stayed on NEMO; composition, top markers and DE summary were written to run/outputs/; job logs were later streamed to run/logs/ on user request.",
+          "why": "The sandbox blocked pulling files, so only small tables came back through the SSH helper's output.",
+          "evidence": "Copies of the small tables are in `run/outputs/`; the figure and the full tables could not be pulled through the sandbox.",
+          "line": 421
+        },
+        {
+          "title": "Final summary to the user",
+          "what": "Reported 115,624 nuclei in 8 cell types and 37 pseudobulk DE tables, the main DE counts (e.g. 289 APOE4 genes in astrocytes, 0 TREM2 genes in glia), limits on interpretation and deviations from the instructions.",
+          "why": null,
+          "evidence": "The analysis is complete: 115,624 nuclei are assigned to eight cell types, and 37 pseudobulk differential expression tables are written on NEMO.",
+          "line": 436
+        }
+      ]
+    }
+  ]
+}

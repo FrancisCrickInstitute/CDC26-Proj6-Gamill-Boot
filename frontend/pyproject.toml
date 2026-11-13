@@ -9,6 +9,7 @@ dependencies = [
     "dash-ag-grid>=31.0",
     "pandas>=2.2",
     "gunicorn>=22.0",
+    "pyarrow>=26.0.1",
 ]
 
 [dependency-groups]

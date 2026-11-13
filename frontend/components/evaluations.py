@@ -1,8 +1,9 @@
-"""Evaluation runs table for the Single Paper Analysis tab (Dash port of modules/judgement/make_report.py).
+"""Evaluation runs tables for the Single and Multi Paper Analysis tabs (Dash port of modules/judgement/make_report.py).
 
-Rows are read from docs/evaluations/<run>/ each time the tab is opened, so new runs
-show up without rebuilding anything. The Decisions and Transcript icons open a modal
-with the log check, judge verdict, session numbers and the full transcript.
+Each tab is built by make_section() from its own folder: docs/evaluations/single_paper/
+and docs/evaluations/multi_paper/, one subfolder per run plus an optional comparison.json.
+Rows are re-read each time the tab is opened, so new runs show up without rebuilding anything.
+Clicking a verdict, the cost or an icon opens a modal with that run's details.
 """
 
 import dash_ag_grid as dag
@@ -10,7 +11,8 @@ import dash_bootstrap_components as dbc
 from dash import Input, Output, callback, html, no_update
 
 from data.evaluations import fmt_time, load_json, load_run, load_runs, table_rows
-from data.loader import EVALUATIONS_DIR
+from components import umap
+from data.loader import MULTI_PAPER_DIR, SINGLE_PAPER_DIR
 
 # Column sizing (see fitThenFill in assets/dashAgGridFunctions.js): each column is first
 # sized to its content, then all are stretched to fill the page width without going below
@@ -75,63 +77,58 @@ RUN_COLUMNS = [
     _num("Time", "fmtDuration"),
     _icon_column("Decisions", "decisions", enabled_field="has_decisions"),  # only runs with a decisions.json
     _icon_column("Transcript", "transcript"),
-    _icon_column("Results", "results", disabled=True),
+    _icon_column("Results", "results", enabled_field="has_results"),  # only runs with UMAP parquet files
 ]
 
-_runs_grid = dag.AgGrid(
-    id="evaluations-grid",
-    rowData=[],
-    columnDefs=RUN_COLUMNS,
-    defaultColDef={
-        "sortable": True,
-        "resizable": True,
-        "filter": False,
-        "suppressMovable": False,
-        # Headers wrap onto two lines when a column is squeezed to fit the page.
-        "wrapHeaderText": True,
-        "autoHeaderHeight": True,
-        "minWidth": 60,
-    },
-    dashGridOptions={
-        "animateRows": True,
-        "enableCellTextSelection": True,
-        "ensureDomOrder": True,
-        "domLayout": "autoHeight",
-        "getRowId": "params.data.Run",
-        "suppressColumnVirtualisation": True,  # so off-screen columns are sized too
-        # Drag a header to reorder columns; dragging one out of the grid does not hide it.
-        "suppressDragLeaveHidesColumns": True,
-        # Columns with a fixed width are not content-sized by fitThenFill.
-        "context": {"fixedCols": [c.get("colId") or c["field"] for c in RUN_COLUMNS if "width" in c]},
-    },
-    eventListeners={
-        "firstDataRendered": ["fitThenFill(params)"],
-        "rowDataUpdated": ["fitThenFill(params)"],
-        "gridSizeChanged": ["refillWidth(params)"],
-    },
-    className="ag-theme-alpine studies-grid eval-grid",
-    style={"height": None},
-)
+
+def _runs_grid(grid_id: str) -> dag.AgGrid:
+    return dag.AgGrid(
+        id=grid_id,
+        rowData=[],
+        columnDefs=RUN_COLUMNS,
+        defaultColDef={
+            "sortable": True,
+            "resizable": True,
+            "filter": False,
+            "suppressMovable": False,
+            # Headers wrap onto two lines when a column is squeezed to fit the page.
+            "wrapHeaderText": True,
+            "autoHeaderHeight": True,
+            "minWidth": 60,
+        },
+        dashGridOptions={
+            "animateRows": True,
+            "enableCellTextSelection": True,
+            "ensureDomOrder": True,
+            "domLayout": "autoHeight",
+            "getRowId": "params.data.Run",
+            "suppressColumnVirtualisation": True,  # so off-screen columns are sized too
+            # Drag a header to reorder columns; dragging one out of the grid does not hide it.
+            "suppressDragLeaveHidesColumns": True,
+            # Columns with a fixed width are not content-sized by fitThenFill.
+            "context": {"fixedCols": [c.get("colId") or c["field"] for c in RUN_COLUMNS if "width" in c]},
+        },
+        eventListeners={
+            "firstDataRendered": ["fitThenFill(params)"],
+            "rowDataUpdated": ["fitThenFill(params)"],
+            "gridSizeChanged": ["refillWidth(params)"],
+        },
+        className="ag-theme-alpine studies-grid eval-grid",
+        style={"height": None},
+    )
 
 
-_run_modal = dbc.Modal(
-    [
-        dbc.ModalHeader(dbc.ModalTitle(id="run-modal-title", className="fs-5"), className="run-modal-header"),
-        dbc.ModalBody(id="run-modal-body"),
-    ],
-    id="run-modal",
-    is_open=False,
-    size="xl",
-    scrollable=True,
-)
-
-layout = html.Div(
-    [
-        _run_modal,
-        _runs_grid,
-        html.Div(id="evaluations-comparison"),
-    ]
-)
+def _run_modal(prefix: str) -> dbc.Modal:
+    return dbc.Modal(
+        [
+            dbc.ModalHeader(dbc.ModalTitle(id=f"{prefix}-run-modal-title", className="fs-5"), className="run-modal-header"),
+            dbc.ModalBody(id=f"{prefix}-run-modal-body"),
+        ],
+        id=f"{prefix}-run-modal",
+        is_open=False,
+        size="xl",
+        scrollable=True,
+    )
 
 
 # ---------- run detail ----------
@@ -212,6 +209,36 @@ def log_view(run: dict) -> html.Div:
     )
 
 
+def split_sentences(text: str) -> list[str]:
+    """Split prose into sentences, never inside `backtick code` (which often contains full stops).
+
+    A sentence ends at . ! or ? followed by a space and a capital letter, quote or bracket.
+    """
+    out, buf, in_code = [], "", False
+    for i, ch in enumerate(text):
+        buf += ch
+        if ch == "`":
+            in_code = not in_code
+        nxt = text[i + 1 : i + 3]
+        if not in_code and ch in ".!?" and len(nxt) == 2 and nxt[0] == " " and (nxt[1].isupper() or nxt[1] in "'\"(`"):
+            out.append(buf.strip())
+            buf = ""
+    if buf.strip():
+        out.append(buf.strip())
+    return out
+
+
+def _inline_code(sentence: str) -> list:
+    """Text with `backtick` spans shown as inline code."""
+    parts = sentence.split("`")
+    return [html.Code(part, className="judge-code") if i % 2 else part for i, part in enumerate(parts) if part]
+
+
+def _readable(text: str, cls: str = "judge-sentence") -> list:
+    """One block per sentence, with inline code, so long judge text reads as short lines."""
+    return [html.P(_inline_code(sent), className=cls) for sent in split_sentences(str(text))]
+
+
 def judge_view(run: dict) -> html.Div:
     """Everything in verdict.json: verdict, evidence and the judge's warnings."""
     judge, judge_warn = run["detail"]["judge"], run["detail"]["judge_warnings"]
@@ -229,7 +256,7 @@ def judge_view(run: dict) -> html.Div:
                             _muted(f"source: {judge.get('source', '—')} · judged {run['Judged'] or '—'} · model {judge.get('model', '—')}"),
                         ],
                         html.H5("Evidence"),
-                        html.P(str(judge.get("evidence", "")) or "none"),
+                        html.Div(_readable(judge.get("evidence") or "none"), className="judge-text"),
                         wide=True,
                     ),
                 ]
@@ -239,7 +266,7 @@ def judge_view(run: dict) -> html.Div:
                         _card(
                             ["Warnings ", _count_badge(len(judge_warn))],
                             html.P(_WARN_NOTE, className="eval-muted"),
-                            html.Ul([html.Li(w) for w in judge_warn]),
+                            html.Ol([html.Li(_readable(w), className="judge-warning") for w in judge_warn], className="judge-warnings"),
                             wide=True,
                         )
                     ]
@@ -483,48 +510,65 @@ def comparison_view(cmp: dict | None, rows: list[dict]) -> html.Div | None:
                 className="cmp-row",
             )
         )
+    content = [
+        legend,
+        html.Div(body, className="cmp-grid"),
+        # The note from comparison.json sits at the bottom; "{a}" / "{b}" become the runs' names.
+        (html.P("Note: " + cmp["note"].replace("{a}", name[a]).replace("{b}", name[b]), className="source-note") if cmp.get("note") else None),
+    ]
+    # Closed by default: click the "Comparison" header to open it.
     return html.Div(
-        [
-            html.H3("Comparison", className="cmp-title"),
-            legend,
-            html.Div(body, className="cmp-grid"),
-            # The note from comparison.json sits at the bottom; "{a}" / "{b}" become the runs' names.
-            (html.P("Note: " + cmp["note"].replace("{a}", name[a]).replace("{b}", name[b]), className="source-note") if cmp.get("note") else None),
-        ],
+        dbc.Accordion(
+            dbc.AccordionItem(content, title="Comparison", item_id="comparison"),
+            start_collapsed=True,
+            className="cmp-accordion",
+        ),
         className="cmp-section",
     )
 
 
-# ---------- callbacks ----------
+# ---------- sections ----------
 
 
-@callback(
-    Output("evaluations-grid", "rowData"),
-    Output("evaluations-comparison", "children"),
-    Input("studies-tabs", "active_tab"),
-)
-def load_tables(active_tab: str):
-    """Re-read docs/evaluations/ whenever the tab is shown (cached on file times, so this is cheap)."""
-    if active_tab != "single-paper":
-        return no_update, no_update
-    rows = table_rows(load_runs(EVALUATIONS_DIR))
-    return rows, comparison_view(load_json(EVALUATIONS_DIR / "comparison.json"), rows)
+def make_section(prefix: str, folder, tab_id: str) -> html.Div:
+    """Runs table, run modal and Comparison for the runs in `folder`, shown on tab `tab_id`.
+
+    Component ids start with `prefix`, so several sections can live on one page.
+    """
+    grid_id, cmp_id, modal_id = f"{prefix}-grid", f"{prefix}-comparison", f"{prefix}-run-modal"
+
+    @callback(Output(grid_id, "rowData"), Output(cmp_id, "children"), Input("studies-tabs", "active_tab"))
+    def load_tables(active_tab: str):
+        """Re-read the folder whenever this tab is shown (cached on file times, so this is cheap)."""
+        if active_tab != tab_id:
+            return no_update, no_update
+        rows = table_rows(load_runs(folder))
+        return rows, comparison_view(load_json(folder / "comparison.json"), rows)
+
+    @callback(
+        Output(modal_id, "is_open"),
+        Output(f"{modal_id}-title", "children"),
+        Output(f"{modal_id}-body", "children"),
+        Input(grid_id, "cellRendererData"),
+        prevent_initial_call=True,
+    )
+    def show_run(data: dict | None):
+        """Open the clicked verdict, cost or icon for that run."""
+        data = data or {}
+        name, view = data.get("rowId"), data.get("value")
+        # Only accept names of real run folders (rowId comes from the browser).
+        known = {p.name for p in folder.iterdir() if p.is_dir()} if folder.is_dir() else set()
+        if name in known and view == "results":
+            run = load_run(folder / name)
+            return True, "Results", umap.results_view(prefix, folder / name, run_label(run))
+        if name not in known or view not in _VIEWS:
+            return no_update, no_update, no_update
+        title, render = _VIEWS[view]
+        return True, title, render(load_run(folder / name))
+
+    umap.register(prefix, folder)
+    return html.Div([_run_modal(prefix), _runs_grid(grid_id), html.Div(id=cmp_id)])
 
 
-@callback(
-    Output("run-modal", "is_open"),
-    Output("run-modal-title", "children"),
-    Output("run-modal-body", "children"),
-    Input("evaluations-grid", "cellRendererData"),
-    prevent_initial_call=True,
-)
-def show_run(data: dict | None):
-    """Open the clicked Log check verdict, Judge verdict or Transcript icon for that run."""
-    data = data or {}
-    name, view = data.get("rowId"), data.get("value")
-    # Only accept names of real run folders (rowId comes from the browser).
-    known = {p.name for p in EVALUATIONS_DIR.iterdir() if p.is_dir()} if EVALUATIONS_DIR.is_dir() else set()
-    if name not in known or view not in _VIEWS:
-        return no_update, no_update, no_update
-    title, render = _VIEWS[view]
-    return True, title, render(load_run(EVALUATIONS_DIR / name))
+single_paper_layout = make_section("single", SINGLE_PAPER_DIR, "single-paper")
+multi_paper_layout = make_section("multi", MULTI_PAPER_DIR, "multi-paper")

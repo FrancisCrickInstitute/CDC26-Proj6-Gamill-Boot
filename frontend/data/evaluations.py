@@ -25,6 +25,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from data.costs import evaluate_logs
+from data.results import has_results
 
 MAX_OUTPUT = 3000  # characters of each transcript block to keep
 TRANSCRIPT_NAMES = ("transcript.json", "transcript.jsonl")
@@ -268,6 +269,7 @@ def load_run(run: Path) -> dict:
         "Tokens": cost_raw["total_tokens"] if has_usage else None,
         "est_cost": estimate["total_usd"] if estimate else None,
         "has_decisions": decisions is not None,
+        "has_results": has_results(run),  # umap_integrated.parquet + metadata.parquet in the run folder
         "Cost": st["cost"],
         "Time": st["secs"],
         "Analysis began": fmt_dt(st["start"]),

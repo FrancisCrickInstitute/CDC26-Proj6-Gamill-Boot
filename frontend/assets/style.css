@@ -800,3 +800,38 @@ a { color: var(--crick-blue); }
 
 /* "Only <model + skills>" pills can be long: let them wrap inside the link column. */
 .cmp-pill-only_a, .cmp-pill-only_b { white-space: normal; text-align: center; line-height: 1.25; max-width: 100%; }
+
+/* Judgement modal: one sentence per line, quoted code inline. */
+.judge-text, .judge-warning { font-size: 0.88rem; line-height: 1.5; }
+.judge-sentence { margin: 0 0 0.45rem; }
+.judge-sentence:last-child { margin-bottom: 0; }
+.judge-warnings { padding-left: 1.2rem; margin: 0; }
+.judge-warning { margin-bottom: 0.75rem; }
+.judge-warning::marker { font-weight: 700; color: var(--crick-grey); }
+.eval-card code.judge-code {
+    background: #E8EEF8;
+    color: #1f2328;
+    padding: 0.05rem 0.3rem;
+    border-radius: 3px;
+    font-size: 0.78rem;
+}
+
+/* Comparison accordion header styled like a section title. */
+.cmp-accordion .accordion-button { font-size: 1.05rem; font-weight: 700; }
+.cmp-accordion .accordion-button:not(.collapsed) { background: var(--crick-purple-20); color: inherit; box-shadow: none; }
+
+/* Intro as a white card matching the grids (same radius and shadow). */
+.intro-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.05);
+    padding: 1rem 1.25rem;
+    margin-top: 0.5rem;
+}
+/* The card supplies the padding, so drop the side margins the text had on the plain page. */
+.intro-card .section-title { margin: 0 0 0.25rem; }
+.intro-card .section-citation { margin: 0 0 0.75rem; }
+.intro-card .page-lede { margin: 0; }
+
+/* UMAP results modal controls. */
+.umap-label { font-size: 0.8rem; font-weight: 600; color: #52514e; margin-bottom: 0.2rem; }

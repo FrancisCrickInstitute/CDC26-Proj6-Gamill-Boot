@@ -104,6 +104,21 @@ _single_paper_intro = html.Div(
             className="page-lede",
         ),
     ],
+    className="section-intro intro-card",  # white rounded card, like the tables
+)
+
+_multi_paper_intro = html.Div(
+    [
+        html.P(
+            [
+                "Each row is one run by an agent set-up (a model, with or without skills) across several datasets. "
+                "A rule-based log check and an LLM judge check that it used the data alone, not the authors' labels or results; "
+                "Outcome is “Cleared” when both agree with the expected verdict (“Caught” for a planted cheat). "
+                "Click a verdict for details, or Transcript for the full session.",
+            ],
+            className="page-lede",
+        ),
+    ],
     className="section-intro",
 )
 
@@ -140,12 +155,20 @@ layout = html.Div(
                 dbc.Tab(
                     [
                         _single_paper_intro,
-                        evaluations.layout,
+                        evaluations.single_paper_layout,  # runs in docs/evaluations/single_paper/
                     ],
                     label="Single Paper Analysis",
                     tab_id="single-paper",
                 ),
-                dbc.Tab(_placeholder("Multi paper analysis coming soon."), label="Multi Paper Analysis", tab_id="multi-paper"),
+                dbc.Tab(
+                    [
+                        _multi_paper_intro,
+                        evaluations.multi_paper_layout,  # runs in docs/evaluations/multi_paper/
+                    ],
+                    label="Multi Paper Analysis",
+                    tab_id="multi-paper",
+                ),
+                dbc.Tab(_placeholder("Skill comparison coming soon."), label="Skill Comparison", tab_id="skill-comparison"),
             ],
             id="studies-tabs",
             active_tab="overview",
