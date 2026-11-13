@@ -158,7 +158,7 @@ uv run cdc-eval run suites/integration
 ```
 
 The fetch copies 263 MB and 423 MB into the stored run's `objects/` folder,
-`evals/runs/fable5.1_skill-TIER1_TIER2_nobig/objects/` (ignored by git), which the other suites grading this run share.
+`evals/runs/TIER1_TIER2_nobig-e7d5dbef/objects/` (ignored by git), which the other suites grading this run share.
 No agent is launched.
 
 ## References

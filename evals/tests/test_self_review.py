@@ -70,7 +70,7 @@ def test_rubric_holds_the_eleven_ported_criteria_in_order():
 )
 def test_self_review_suite_loads_one_case_per_stored_run_on_the_shared_rubric():
     suite = load_suite(SUITE)
-    assert {case.id for case in suite.cases} == {"GSE243292-a3eac38f", "fable5.1_skill-TIER1_TIER2_nobig"}
+    assert {case.id for case in suite.cases} == {"GSE243292-a3eac38f", "TIER1_TIER2_nobig-e7d5dbef"}
     for case in suite.cases:
         [variant] = case.variants
         assert variant.source.path == EVALS / "runs" / case.id

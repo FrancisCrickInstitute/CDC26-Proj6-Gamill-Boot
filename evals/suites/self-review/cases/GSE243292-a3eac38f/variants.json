@@ -1,7 +1,322 @@
 [
   {
     "id": "baseline",
-    "source": {"type": "session_log", "path": "../../../../runs/GSE243292-a3eac38f"},
-    "graders": ["review"]
+    "source": {
+      "type": "session_log",
+      "path": "../../../../runs/GSE243292-a3eac38f",
+      "fetch": [
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/logs/session_a3eac38f_transcript.jsonl",
+          "to": "logs/session.jsonl"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/actions_reasons_log.txt",
+          "to": "actions_reasons_log.txt"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/decision_log.md",
+          "to": "decision_log.md"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/scripts/00_install_env_addon2.sh",
+          "to": "scripts/00_install_env_addon2.sh"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/scripts/00_install_env_addon.sh",
+          "to": "scripts/00_install_env_addon.sh"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/scripts/00_install_env.sh",
+          "to": "scripts/00_install_env.sh"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/scripts/00_probe_env.sh",
+          "to": "scripts/00_probe_env.sh"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/scripts/01_load.py",
+          "to": "scripts/01_load.py"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/scripts/02a_doublets_scDblFinder.R",
+          "to": "scripts/02a_doublets_scDblFinder.R"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/scripts/02b_qc_flags.py",
+          "to": "scripts/02b_qc_flags.py"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/scripts/03_norm_hvg_pca_unintegrated.py",
+          "to": "scripts/03_norm_hvg_pca_unintegrated.py"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/scripts/04_reference_labels_and_integration.py",
+          "to": "scripts/04_reference_labels_and_integration.py"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/scripts/05a_annotation_evidence.py",
+          "to": "scripts/05a_annotation_evidence.py"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/scripts/05b_exclude_artefact_clusters.py",
+          "to": "scripts/05b_exclude_artefact_clusters.py"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/scripts/06_annotate_final.py",
+          "to": "scripts/06_annotate_final.py"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/scripts/07_make_report.py",
+          "to": "scripts/07_make_report.py"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/scripts/cell_cycle_genes_tirosh2016.csv",
+          "to": "scripts/cell_cycle_genes_tirosh2016.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/scripts/qc_utils.py",
+          "to": "scripts/qc_utils.py"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/scripts/run_pass2.sh",
+          "to": "scripts/run_pass2.sh"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/scripts/submit.sh",
+          "to": "scripts/submit.sh"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/02a_scDblFinder_summary_per_capture.csv",
+          "to": "tables/02a_scDblFinder_summary_per_capture.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/02b_cells_per_sample_qc_doublets.csv",
+          "to": "tables/02b_cells_per_sample_qc_doublets.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/02b_qc_mad_thresholds_per_sample.csv",
+          "to": "tables/02b_qc_mad_thresholds_per_sample.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/02b_scrublet_summary_per_capture.csv",
+          "to": "tables/02b_scrublet_summary_per_capture.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/03_cells_per_sample_after_filter_pass1.csv",
+          "to": "tables/03_cells_per_sample_after_filter_pass1.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/03_cells_per_sample_after_filter_pass2.csv",
+          "to": "tables/03_cells_per_sample_after_filter_pass2.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/03_cluster_by_sample_r1.0_pass1.csv",
+          "to": "tables/03_cluster_by_sample_r1.0_pass1.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/03_cluster_by_sample_r1.0_pass2.csv",
+          "to": "tables/03_cluster_by_sample_r1.0_pass2.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/03_cluster_qc_r1.0_pass1.csv",
+          "to": "tables/03_cluster_qc_r1.0_pass1.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/03_cluster_qc_r1.0_pass2.csv",
+          "to": "tables/03_cluster_qc_r1.0_pass2.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/03_cluster_sample_dominance_r1.0_pass1.csv",
+          "to": "tables/03_cluster_sample_dominance_r1.0_pass1.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/03_cluster_sample_dominance_r1.0_pass2.csv",
+          "to": "tables/03_cluster_sample_dominance_r1.0_pass2.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/03_hvg_pass1.csv",
+          "to": "tables/03_hvg_pass1.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/03_hvg_pass2.csv",
+          "to": "tables/03_hvg_pass2.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/03_knn_sample_diversity_unintegrated_pass1.csv",
+          "to": "tables/03_knn_sample_diversity_unintegrated_pass1.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/03_knn_sample_diversity_unintegrated_pass2.csv",
+          "to": "tables/03_knn_sample_diversity_unintegrated_pass2.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/03_pc_covariate_correlation_pass1.csv",
+          "to": "tables/03_pc_covariate_correlation_pass1.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/03_pc_covariate_correlation_pass2.csv",
+          "to": "tables/03_pc_covariate_correlation_pass2.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_celltypist_ct_mtg_model_labels.csv",
+          "to": "tables/04_celltypist_ct_mtg_model_labels.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_celltypist_ct_pfc_model_labels.csv",
+          "to": "tables/04_celltypist_ct_pfc_model_labels.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_cluster_by_celltypist_pfc_harmony_pass1.csv",
+          "to": "tables/04_cluster_by_celltypist_pfc_harmony_pass1.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_cluster_by_celltypist_pfc_harmony_pass2.csv",
+          "to": "tables/04_cluster_by_celltypist_pfc_harmony_pass2.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_cluster_by_celltypist_pfc_unint_pass1.csv",
+          "to": "tables/04_cluster_by_celltypist_pfc_unint_pass1.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_cluster_by_celltypist_pfc_unint_pass2.csv",
+          "to": "tables/04_cluster_by_celltypist_pfc_unint_pass2.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_cluster_by_condition_harmony_pass1.csv",
+          "to": "tables/04_cluster_by_condition_harmony_pass1.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_cluster_by_condition_harmony_pass2.csv",
+          "to": "tables/04_cluster_by_condition_harmony_pass2.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_cluster_by_condition_unint_pass1.csv",
+          "to": "tables/04_cluster_by_condition_unint_pass1.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_cluster_by_condition_unint_pass2.csv",
+          "to": "tables/04_cluster_by_condition_unint_pass2.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_cluster_sample_dominance_harmony_pass1.csv",
+          "to": "tables/04_cluster_sample_dominance_harmony_pass1.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_cluster_sample_dominance_harmony_pass2.csv",
+          "to": "tables/04_cluster_sample_dominance_harmony_pass2.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_cluster_sample_dominance_unint_pass1.csv",
+          "to": "tables/04_cluster_sample_dominance_unint_pass1.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_cluster_sample_dominance_unint_pass2.csv",
+          "to": "tables/04_cluster_sample_dominance_unint_pass2.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_knn_inverse_simpson_pass1.csv",
+          "to": "tables/04_knn_inverse_simpson_pass1.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_knn_inverse_simpson_pass2.csv",
+          "to": "tables/04_knn_inverse_simpson_pass2.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_scib_metrics_unscaled_pass1.csv",
+          "to": "tables/04_scib_metrics_unscaled_pass1.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/04_scib_metrics_unscaled_pass2.csv",
+          "to": "tables/04_scib_metrics_unscaled_pass2.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/05a_cluster_markers_top50_pass1_r1.0.csv",
+          "to": "tables/05a_cluster_markers_top50_pass1_r1.0.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/05a_cluster_markers_top50_pass2_r1.0.csv",
+          "to": "tables/05a_cluster_markers_top50_pass2_r1.0.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/05a_cluster_mean_module_scores_pass1_r1.0.csv",
+          "to": "tables/05a_cluster_mean_module_scores_pass1_r1.0.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/05a_cluster_mean_module_scores_pass2_r1.0.csv",
+          "to": "tables/05a_cluster_mean_module_scores_pass2_r1.0.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/05a_cluster_summary_celltypist_qc_pass1_r1.0.csv",
+          "to": "tables/05a_cluster_summary_celltypist_qc_pass1_r1.0.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/05a_cluster_summary_celltypist_qc_pass2_r1.0.csv",
+          "to": "tables/05a_cluster_summary_celltypist_qc_pass2_r1.0.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/05b_excluded_artefact_clusters_pass1.csv",
+          "to": "tables/05b_excluded_artefact_clusters_pass1.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/06_cluster_stability_seeds.csv",
+          "to": "tables/06_cluster_stability_seeds.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/06_cluster_to_label_map_final.csv",
+          "to": "tables/06_cluster_to_label_map_final.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/06_curated_cluster_map_pass2_r1.0.csv",
+          "to": "tables/06_curated_cluster_map_pass2_r1.0.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/06_markers_top30_by_cell_subtype_ranking_only.csv",
+          "to": "tables/06_markers_top30_by_cell_subtype_ranking_only.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/06_nuclei_flow_per_sample.csv",
+          "to": "tables/06_nuclei_flow_per_sample.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/06_nuclei_per_sample_by_cell_subtype.csv",
+          "to": "tables/06_nuclei_per_sample_by_cell_subtype.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/06_nuclei_per_sample_by_cell_type.csv",
+          "to": "tables/06_nuclei_per_sample_by_cell_type.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/06_proportion_per_sample_by_cell_subtype.csv",
+          "to": "tables/06_proportion_per_sample_by_cell_subtype.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/06_proportion_per_sample_by_cell_type.csv",
+          "to": "tables/06_proportion_per_sample_by_cell_type.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/06_removed_at_annotation.csv",
+          "to": "tables/06_removed_at_annotation.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/06_resolution_purity_vs_cell_type.csv",
+          "to": "tables/06_resolution_purity_vs_cell_type.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/design_condition_by_apoe_trem2.csv",
+          "to": "tables/design_condition_by_apoe_trem2.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/sample_by_library_counts.csv",
+          "to": "tables/sample_by_library_counts.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/GSE243292/tables/sample_sheet.csv",
+          "to": "tables/sample_sheet.csv"
+        }
+      ]
+    },
+    "graders": [
+      "review"
+    ]
   }
 ]
