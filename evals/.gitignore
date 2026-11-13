@@ -2,5 +2,5 @@ __pycache__/
 .venv/
 .pytest_cache/
 results/
-# Objects fetched from NEMO into the stored runs; the runs' text evidence is committed.
-runs/*/objects/
+# Stored runs and anything fetched into them stay local: see "Stored runs" in README.md.
+/runs/

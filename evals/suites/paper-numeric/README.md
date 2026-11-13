@@ -37,7 +37,7 @@ Known limits of the published data:
 
 ## Run data
 
-The stage objects are 8–9 GB each. A job on NEMO wrote obs-only copies of them (`tools/extract_obs.py`, job 63971927) to `/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals/extracts/fable5.1_skill/TIER1_TIER2_nobig`. `fetch` copies about 1 GB of these into the stored run, `evals/runs/fable5.1_skill-TIER1_TIER2_nobig/objects/` (git-ignored), with the two marker tables into its `tables/`:
+The stage objects are 8–9 GB each. A job on NEMO wrote obs-only copies of them (`tools/extract_obs.py`, job 63971927) to `/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals/extracts/fable5.1_skill/TIER1_TIER2_nobig`. `fetch` copies about 1 GB of these into the stored run, `evals/runs/fable5.1_skill-TIER1_TIER2_nobig/objects/`, with the two marker tables into its `tables/`. `runs/` is git-ignored: run data and analysis outputs are never committed.
 
 ```bash
 NEMO_SSH_HELPER=<nemo-guardrails>/scripts/nemo_ssh.sh uv run cdc-eval fetch suites/paper-numeric
