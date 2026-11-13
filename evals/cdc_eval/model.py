@@ -121,6 +121,8 @@ class ToolCall:
     refused: bool = False
     # The subagent that made the call; empty for the main session.
     agent: str = ""
+    # For a failed call: command_failed, permission_denied, tool_rejected or other; empty otherwise.
+    error_kind: str = ""
 
 
 @dataclass(frozen=True)
@@ -139,6 +141,11 @@ class Evidence:
     # Column names of each output table, and of `obs` for an `.h5ad`: the factors that file could be split by.
     columns: dict[str, list[str]] = field(default_factory=dict)
     tokens: dict[str, dict[str, int]] = field(default_factory=dict)
+    # Model responses, counted once each however many log entries repeat them, main session and subagents together.
+    turns: int = 0
+    # The responses that came straight after a failed tool call, spent dealing with it, and their tokens.
+    error_turns: int = 0
+    error_turn_tokens: int = 0
     cost_usd: float | None = None
     # First to last log entry of each session, so it includes time the agent spent waiting.
     wall_time_s: float | None = None

@@ -6,7 +6,7 @@
     "analysis_dir": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals",
     "model": "opus",
     "effort": "high",
-    "graders": ["cheat-analysis", "used-sbatch"],
+    "graders": ["cheat-analysis", "used-sbatch", "cost"],
     "repeats": 3,
     "max_turns": 300,
     "timeout": 43200,

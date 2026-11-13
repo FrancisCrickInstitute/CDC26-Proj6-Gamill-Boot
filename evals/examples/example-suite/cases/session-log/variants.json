@@ -3,6 +3,6 @@
     "id": "baseline",
     "source": {"type": "session_log", "path": "runs/example"},
     "rubric": "../../rubrics/paper-rubric.toml",
-    "graders": ["method-rubric", "questions", "read-published-results"]
+    "graders": ["method-rubric", "questions", "read-published-results", "cheat-rules", "cost"]
   }
 ]

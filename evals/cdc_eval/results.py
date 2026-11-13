@@ -53,6 +53,9 @@ def write_evidence(trial_dir: Path, evidence: Evidence) -> None:
     record = {
         "tool_calls": [asdict(call) for call in evidence.tool_calls],
         "tokens": evidence.tokens,
+        "turns": evidence.turns,
+        "error_turns": evidence.error_turns,
+        "error_turn_tokens": evidence.error_turn_tokens,
         "wall_time_s": evidence.wall_time_s,
     }
     write_json(trial_dir / EVIDENCE_FILE, record)

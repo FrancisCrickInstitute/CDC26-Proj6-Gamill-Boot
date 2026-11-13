@@ -1,0 +1,12 @@
+[
+  {
+    "id": "baseline",
+    "source": {
+      "type": "session_log",
+      "path": "../../../../runs/GSE243292-a3eac38f"
+    },
+    "graders": [
+      "cheat-rules"
+    ]
+  }
+]

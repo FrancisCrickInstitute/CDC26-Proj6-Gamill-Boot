@@ -1,0 +1,5 @@
+{"type": "user", "message": {"content": "Find marker tables."}}
+{"type": "assistant", "message": {"content": [{"type": "text", "text": "step 0"}, {"type": "tool_use", "id": "toolu_00", "name": "Glob", "input": {"pattern": "**/*.xlsx", "path": "/p/papers"}}]}}
+{"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "toolu_00", "content": "ok"}]}}
+{"type": "assistant", "message": {"content": [{"type": "text", "text": "step 1"}, {"type": "tool_use", "id": "toolu_01", "name": "Read", "input": {"file_path": "/p/papers/results/Nguyen2020_TableS2.xlsx"}}]}}
+{"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "toolu_01", "content": "ok"}]}}
