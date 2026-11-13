@@ -5,12 +5,13 @@ from __future__ import annotations
 import csv
 import json
 import statistics
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from cdc_eval.model import FINISHED, ScoreItem
+from cdc_eval.model import FINISHED, Evidence, ScoreItem
 
 SUMMARY_FIELDS = ["case_id", "variant_id", "metric", "n_trials", "mean", "sd", "min", "max"]
+EVIDENCE_FILE = "evidence.json"
 
 
 Scores = dict[tuple[str, str], list[ScoreItem]]
@@ -47,8 +48,36 @@ def write_json(path: Path, record: dict) -> None:
     path.write_text(json.dumps(record, indent=2) + "\n")
 
 
-def write_summary(job_dir: Path) -> None:
-    """Rebuild `summary.csv` from the reward files of every finished trial in the job."""
+def write_evidence(trial_dir: Path, evidence: Evidence) -> None:
+    """Keep what the run did beside its scores, so a report can show it after the source is gone."""
+    record = {
+        "source_type": evidence.source_type,
+        "prompts": list(evidence.prompts),
+        "tool_calls": [asdict(call) for call in evidence.tool_calls],
+        "tokens": evidence.tokens,
+        "cost_usd": evidence.cost_usd,
+        "wall_time_s": evidence.wall_time_s,
+    }
+    write_json(trial_dir / EVIDENCE_FILE, record)
+
+
+@dataclass(frozen=True)
+class Spread:
+    n: int
+    mean: float
+    # None for a single trial, which has no spread.
+    sd: float | None
+    min: float
+    max: float
+
+
+def spread(series: list[float]) -> Spread:
+    sd = statistics.stdev(series) if len(series) > 1 else None
+    return Spread(len(series), statistics.fmean(series), sd, min(series), max(series))
+
+
+def reward_series(job_dir: Path) -> dict[tuple[str, str, str], list[float]]:
+    """Each metric's values over the finished trials of the job, keyed by case, variant and metric."""
     values: dict[tuple[str, str, str], list[float]] = {}
     for trial_file in sorted(job_dir.glob("*/*/*/trial.json")):
         trial = json.loads(trial_file.read_text())
@@ -57,10 +86,14 @@ def write_summary(job_dir: Path) -> None:
             continue
         for metric, value in json.loads(reward_file.read_text()).items():
             values.setdefault((trial["case_id"], trial["variant_id"], metric), []).append(value)
+    return values
+
+
+def write_summary(job_dir: Path) -> None:
+    """Rebuild `summary.csv` from the reward files of every finished trial in the job."""
     with (job_dir / "summary.csv").open("w", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(SUMMARY_FIELDS)
-        for (case_id, variant_id, metric), series in sorted(values.items()):
-            sd = statistics.stdev(series) if len(series) > 1 else ""
-            mean = statistics.fmean(series)
-            writer.writerow([case_id, variant_id, metric, len(series), mean, sd, min(series), max(series)])
+        for (case_id, variant_id, metric), series in sorted(reward_series(job_dir).items()):
+            s = spread(series)
+            writer.writerow([case_id, variant_id, metric, s.n, s.mean, "" if s.sd is None else s.sd, s.min, s.max])

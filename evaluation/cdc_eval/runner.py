@@ -14,7 +14,8 @@ from cdc_eval.evidence import check_source, resolve
 from cdc_eval.graders import lookup
 from cdc_eval.loader import load_suite
 from cdc_eval.model import ERROR, FINISHED, SKIPPED, Case, FetchItem, HarnessError, ScoreItem, Source, Trial, Variant
-from cdc_eval.results import Scores, write_json, write_summary, write_trial_scores
+from cdc_eval.report import write_reports
+from cdc_eval.results import EVIDENCE_FILE, Scores, write_evidence, write_json, write_summary, write_trial_scores
 from cdc_eval.subcases import Split, split_by_dataset
 
 SCORE_FILES = ("scores.jsonl", "reward.json")
@@ -110,7 +111,11 @@ def _grade(case: Case, graders: list[str], source: Source, trial: Trial) -> Outc
     scores: Scores = {}
     split = Split(())
     try:
-        split = split_by_dataset(resolve(source), case.dir, trial.dir, source.split_by)
+        # Removed first, so a source that can no longer be read leaves no record of an earlier run's calls.
+        (trial.dir / EVIDENCE_FILE).unlink(missing_ok=True)
+        evidence = resolve(source)
+        write_evidence(trial.dir, evidence)
+        split = split_by_dataset(evidence, case.dir, trial.dir, source.split_by)
         write_json(trial.dir / "columns.json", split.columns)
         for evidence in split.evidences:
             for name in graders:
@@ -172,6 +177,7 @@ def run_suite(suite_dir: Path, out_dir: Path | None = None, job_id: str | None =
             print(f"{case.id}/{variant.id}/{repeat:02d}: {outcome.note}", file=sys.stderr)
         write_json(trial_dir / "trial.json", _trial_record(suite.dir, variant, trial, outcome))
     write_summary(job_dir)
+    write_reports(job_dir)
     print(job_dir)
     return ok
 
@@ -223,4 +229,5 @@ def score_trial(trial_dir: Path) -> bool:
         print(f"{trial_dir}: {outcome.note}", file=sys.stderr)
     write_json(trial_dir / "trial.json", {**record, **outcome.record()})
     write_summary(trial_dir.parents[2])
+    write_reports(trial_dir.parents[2])
     return outcome.status == FINISHED

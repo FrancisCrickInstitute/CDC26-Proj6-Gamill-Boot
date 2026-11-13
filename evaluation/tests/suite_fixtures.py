@@ -144,6 +144,9 @@ def tool_result_entry(time: str, call_id: str, is_error: bool = False, permissio
     return entry
 
 
+ACCEPTED = {"decision": "accept", "source": "user_temporary", "grantScope": "once", "reasonCode": "hook:PreToolUse"}
+
+
 def guard_entry(call_id: str, decision: str, reason: str) -> dict:
     output = {"hookEventName": "PreToolUse", "permissionDecision": decision, "permissionDecisionReason": reason}
     return {

@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from tests.suite_fixtures import (
+    ACCEPTED,
     INSPECT,
     add_case,
     baseline,
@@ -133,9 +134,6 @@ def test_session_log_directory_without_a_transcript_is_a_harness_error(tmp_path,
 
     assert status == 2
     assert "empty_run" in capfd.readouterr().err
-
-
-ACCEPTED = {"decision": "accept", "source": "user_temporary", "grantScope": "once", "reasonCode": "hook:PreToolUse"}
 
 
 @pytest.mark.parametrize(
