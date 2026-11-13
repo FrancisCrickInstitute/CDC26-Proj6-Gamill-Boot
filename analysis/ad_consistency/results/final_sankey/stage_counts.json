@@ -1,0 +1,21 @@
+{
+  "paper": {
+    "chia2025": 2,
+    "estrella2026": 14,
+    "grubman2019": 10
+  },
+  "original": {
+    "reproduced": 8,
+    "direction_only": 4,
+    "not_run": 14
+  },
+  "retained": {
+    "reproduced": 8,
+    "direction_only": 4,
+    "untestable": 14
+  },
+  "joint": {
+    "opposite_direction_uncertain": 1,
+    "direction_only": 25
+  }
+}

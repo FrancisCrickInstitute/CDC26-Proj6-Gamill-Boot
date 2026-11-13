@@ -1,0 +1,19 @@
+{
+  "inputs": {
+    "claims": {
+      "path": "analysis/ad_consistency/claims.csv",
+      "sha256": "f8fe8d164fde61a739af00a9f521640dcd615ea6a1f4515dd7c73cd60bcc4b22"
+    },
+    "paper_layers": {
+      "path": "analysis/claims_production/results/claim_layers.csv",
+      "sha256": "10c81e7c23fef04bf4a4cbba0e56ef250bf835d0c37ce2b55d5259460ea903fd"
+    },
+    "joint": {
+      "path": "analysis/ad_consistency/combined/results/joint/joint_effects.csv",
+      "sha256": "64b41495c3db854c7cb6e164f246a54048ade39259d1da2315ea6fded541dfd0"
+    }
+  },
+  "script_sha256": "fe3e7899933f3773dd6ea13015a2d56f927755527daa4b951040cfa8c1f21176",
+  "claim_count": 26,
+  "no_text": true
+}

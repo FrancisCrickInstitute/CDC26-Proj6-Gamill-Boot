@@ -13,6 +13,8 @@ random-effects meta-analysis and the study-adjusted joint model. Its layer label
 use different criteria; ribbon width counts claims, not cells. It excludes the
 stopped no-study-adjustment comparison. Run `python sankey.py` to regenerate it.
 
+[Final unlabelled four-stage Sankey](results/final_sankey/ad_claim_flow_unlabelled.pdf) · [Stage definitions and interpretation](results/final_sankey/README.md).
+
 ## Completed result
 
 The corrected run used 88,806 unique AD/control cells in the requested cell
