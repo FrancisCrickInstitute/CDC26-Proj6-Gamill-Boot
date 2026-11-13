@@ -22,6 +22,8 @@ Kept by the orchestrating agent. Times are given only where they were observed. 
 3. **Checked whether any of three overnight objects is the pooled dataset.** Mrinal asked about `results/skills_custom/TIER1n2excGSE263468/`, `results/clawbio_skill/TIER1_TIER2_EXCLUDING_GSE263468/` and `results/fable5.1_skill/TIER1_TIER2_nobig/`. From the head of each run's `actions_reasons_log.txt`: all three are the same six studies (GSE243292, GSE303823, GSE284141, GSE327289, GSE138852, GSE287652), each team's own Tier 1 plus Tier 2 re-analysis with GSE263468 left out "on user instruction". None is described as a pool of unsorted studies, and all three include GSE327289, which its `background.md` describes as "NeuN-/OLIG2- FACS vascular/immune-enriched nuclei". So none is the unsorted pool. Left there, as instructed.
 4. **09:12 UTC. Snapshots taken and pushed.** Copied the Azimuth run's scripts and logs from NEMO and the in-progress `celltype-concordance` skill into `code/` (see `code/README.md`), regenerated the prompt archive, and pushed this package to GitHub (project repository, branch `sort-audit`, folder `sort-audit/`).
 
+5. **Records moved onto Mrinal's branch.** The first push went to a new branch, `sort-audit`, one commit on top of `cell-type-ontology-mapping`, so as not to add unfinished work to open PR #8 without asking. Mrinal confirmed that `cell-type-ontology-mapping` is where it belongs, and that branch was fast-forwarded to include it. From here on, pushes go to `cell-type-ontology-mapping`.
+
 ## Agents and their state at 09:12 UTC, 2026-11-13
 
 | Agent | Session | Task | State |

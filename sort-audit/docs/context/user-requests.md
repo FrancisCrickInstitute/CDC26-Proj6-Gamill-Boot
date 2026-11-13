@@ -42,3 +42,7 @@ vpn back on
 ## 2026-11-13T09:08Z (message 849)
 
 Check whether any of these is the pool if not then leave it for now. Make a log of everything done and push the code and records to my github branch
+
+## 2026-11-13T09:18Z (message 964)
+
+yes go
