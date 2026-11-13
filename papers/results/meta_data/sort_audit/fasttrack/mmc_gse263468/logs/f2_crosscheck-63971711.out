@@ -3,3 +3,20 @@
 /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
 /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
 host=cn088 start=2026-11-13T12:02:34Z
+{
+  "labels_n_keys": 424528,
+  "azimuth_n_ids": 424528,
+  "keys_equal_azimuth_ids": true,
+  "n_in_labels_not_azimuth": 0,
+  "n_in_azimuth_not_labels": 0,
+  "parent_nodes_ours": 28,
+  "parent_nodes_team": 28,
+  "distinct_markers_ours": 1996,
+  "distinct_markers_team": 1998,
+  "distinct_markers_shared": 1949,
+  "jaccard_distinct_markers": 0.9530562347188264,
+  "per_node_jaccard_median": 0.9333333333333333,
+  "per_node_jaccard_min": 0.5789473684210527
+}
+end=2026-11-13T12:02:50Z
+STEP_DONE

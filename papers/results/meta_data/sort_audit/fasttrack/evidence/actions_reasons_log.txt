@@ -37,3 +37,12 @@ Times are UTC.
 2026-11-13T12:03Z  rsync of the local folder to $OUT/scripts/ (marker_panels.tsv sha256 on NEMO = e36daadf... matches).
                    Job 63971690 f7_setup (4 CPU, 16G, 1h): uv venv from /usr/bin/python3 (3.12.3) in $OUT/env/venv,
                    packages from requirements_frozen.txt via the shared cache env/caches/uv, then the synthetic test.
+2026-11-13T12:02Z  Job 63971690 COMPLETED (1 min 6 s). Env: scanpy 1.12.5, anndata 0.13.4, h5py 3.16.0, scikit-image 0.26.0
+                   ($OUT/env/requirements_installed.txt). Synthetic test passed on the cluster with the same numbers as on the
+                   Mac (doublets 0.204 vs singlets 0.045). Output in $OUT/test_synthetic/.
+2026-11-13T12:03Z  Submitted (RUNNER=run_studies.sh bash scripts/submit.sh <label> <cpus> <mem> <time> -- <threads> <GSE...>):
+                   63971738 f7_ev_gse263468 16 CPU 64G 4h  GSE263468
+                   63971739 f7_ev_gse327289  8 CPU 32G 2h  GSE327289
+                   63971740 f7_ev_unsorted1 16 CPU 64G 4h  GSE243292 GSE303823 GSE138852
+                   63971741 f7_ev_unsorted2 16 CPU 64G 4h  GSE284141 GSE287652
+                   Four jobs = the limit; assembly (02_assemble.py) is submitted when GSE263468 and GSE327289 are done.

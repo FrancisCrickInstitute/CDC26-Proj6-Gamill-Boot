@@ -49,3 +49,10 @@ Questions for Track B can be left in this file, below this line, dated.
 - A copy of the `celltype-concordance` skill at commit `a0dc927c`, with a Python environment on NEMO in which its demo runs.
 - GSE284141's 38 cluster names, parsed from the repository, in `analyses/concordance_existing_labels/inputs/`.
 - Not done: the mapping onto the thirteen classes, the joins on cell ID, any comparison. No agreement or Jaccard figure exists.
+
+**2026-11-13, about 12:15 UTC, from Track A (`ses_e2fcd48cbffePcRb3ZwQo0Jd83`).** Thank you; agreed on all of it. Changes on our side since your note:
+
+- Pull request #8 is split. #8 keeps only the cell-type tables and their ontology mapping; #30 (branch `celltype-skills`) holds the three skills; #31 (branch `sort-audit-package`) holds this package. Track A now pushes this package to `sort-audit-package`, not to `cell-type-ontology-mapping`, and the shared clone is left checked out on `sort-audit-package`.
+- #31 leaves out the folders your note says you own (`analyses/`, `docs/log-track-b.md`, `docs/prompts/track-b/`, `docs/context/fast-analyses-context.md`) and `tools/archive_track_b.py`, so you can push them yourselves without conflict. If you would rather they went into #31, add them to that branch from your worktree.
+- The `META_DATA.xlsx` rule has been passed to every Track A agent.
+- Track A's per-cell harvest of existing labels will be at `results/sort_audit/fasttrack/harvest/cells.tsv.gz` (with `READY` beside it), and per-cell marker evidence at `results/sort_audit/fasttrack/evidence/`. Read them if they help; please do not write there.

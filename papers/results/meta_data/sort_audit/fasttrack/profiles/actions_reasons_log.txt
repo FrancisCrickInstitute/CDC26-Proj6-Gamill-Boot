@@ -1,0 +1,53 @@
+ACTIONS & REASONS LOG - F6, the correlation mapper (spec 7.9): expression profiles of NeuN-sorted
+GSE263468 neurons against unsorted neurons, subtype by subtype
+=====================================================================================================
+Project root : /nemo/project/proj-datachallenge/2026/proj6-gamill-boot   (<proj>)
+Output root  : <proj>/results/sort_audit/fasttrack/profiles               ($OUT; the only place written)
+Local copy   : /Users/mj/Documents/Opencode/cdc26-sort-audit/fasttrack/profiles/ (scripts, config, tables, report)
+Inputs (read): <proj>/results/skills_custom/TIER1n2/data_prep/<GSE>/<GSE>_prepared.h5ad (raw counts)
+               <proj>/results/skills_custom/TIER1n2/final/TIER1n2_annotated.h5ad (obs only: labels)
+               <proj>/results/sort_audit/fasttrack/harvest/ (F1's table, once READY)
+Python       : <proj>/results/azimuth_panhuman/env/venv (read-only use; numpy 1.26.4, pandas 2.2.3,
+               scipy 1.15.2, h5py 3.13.0, anndata 0.11.3). Nothing installed on NEMO.
+Compute      : Slurm only, account u_datachallenge, partition ncpu, through <proj>/env/R-4.6.0
+               (BABS_CMD=bash), scripts/submit.sh. Login node: listing, small text files, sbatch.
+Not touched  : META_DATA.xlsx (rule added 12:25 UTC), analyses/ and results/sort_audit/analyses/
+               (Track B), env/.env*, anyone else's files.
+Tags         : [DECISION] [FIXED] threshold fixed before its result was seen; [FAILURE]; [DEVIATION];
+               [PRIOR-KNOWLEDGE] from domain knowledge, not computed.
+
+-----------------------------------------------------------------------------------------------------
+[2026-11-13T11:44Z] STEP 0 - Read the brief, the fast-track plan, project-context, nemo-facts, spec
+  4.4 / 7.1 / 7.9 (and 7.2 / 7.3 / 7.8 / 7.10 for context), R3 4.4 and 6, F1 and F5 briefs.
+  Checked NEMO: harvest/ not READY; prepared objects present for all seven studies.
+
+[2026-11-13T11:48Z] STEP 00 - Inspect inputs (obs/var metadata, matrix encodings; no counts read)
+  Command: bash scripts/submit.sh inspect 2 16G 00:30:00 -- scripts/00_inspect.py --out work/00_inspect.json
+  Job    : 63971431 (11 s)
+  Result : all seven prepared X are CSR float32 raw counts; var index Ensembl, var['symbol'];
+           RBFOX3 present once in every study. Cell IDs in the prepared objects are identical to the
+           custom team's object (GSE263468_<barcode>-<library>): 831,505 of 831,505 custom cells found
+           (GSE263468 394,349; GSE243292 121,693; GSE303823 86,930; GSE284141 152,281; GSE138852 12,267;
+           GSE287652 27,027; GSE327289 36,958). Custom obs has mmc_class / mmc_subclass (24 values) /
+           cell_class (incl. 'Exclude (QC)', 31,332 cells).
+
+[2026-11-13T12:20Z] STEP FIX - Thresholds fixed in config/f6_config.json before any profile was computed [FIXED]
+  T = 100,000 counts (over the analysis gene universe) for every subtype profile; 20 thinning replicates;
+  profile needs >= 30 cells and >= 3 donors with cells; donor-level T = 20,000 with >= 10 cells;
+  >= 300 genes per nucleus (sensitivity 500); custom 'Exclude (QC)' cells left out on both sides;
+  detection floors D1 (pooled unsorted-neuron CPM >= 5 in every study) and D2 (not depleted > 10-fold
+  vs the median of the other studies where that median >= 5 CPM); non-neuronal marker = >= 4x pooled
+  neuronal CPM and >= 20 CPM in some non-neuronal class, in >= half the unsorted studies; 50 markers per
+  subtype with min-over-selection-studies log2FC >= 1; flagged genes need |log2FC| >= 1 and beyond every
+  unsorted pair's |log2FC|. Full list and reasons in REPORT.md section 1.
+  [DECISION] Labels for pseudobulks are read directly from the custom object (identical IDs) so the
+           counting pass can run while F1 finishes; when F1's table is READY every cell's label,
+           library, donor, fraction, chemistry and region are checked against it, and the pass is re-run
+           from F1's table if anything disagrees.
+
+[2026-11-13T12:24Z] STEP 01 - Pseudobulk pass per study (streaming X in 40M-nnz row chunks)
+  Tested first on synthetic data (tests/make_synthetic.py; sums verified equal to per-cell totals).
+  Command: bash scripts/submit.sh pb_<GSE> <cpu> <mem> <time> -- scripts/01_pseudobulk.py --study <GSE>
+           --labels custom --outdir work/pb/<GSE>
+  Jobs   : 63971722 GSE263468 (4 CPU, 96G); 63971723 GSE243292; 63971724 GSE303823; 63971725 GSE284141;
+           63971726 GSE138852 (after 723); 63971727 GSE287652 (after 724)

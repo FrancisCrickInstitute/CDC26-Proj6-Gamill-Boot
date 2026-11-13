@@ -57,7 +57,45 @@ COLUMNS = ["cell_key", "study", "library", "donor", "region", "region_group", "c
            "cla_in_final", "cla_major", "cla_fine", "cla_class",
            "az_final", "az_path", "az_confidence", "az_unplaced", "az_class",
            # extras, after the contract columns
-           "diagnosis", "pathology_basis", "author_in_object", "author_cluster"]
+           "diagnosis", "pathology_basis", "author_in_object", "author_cluster",
+           # version 2: the finest labels and the per-cell CellTypist labels the teams already stored
+           "author_subcluster", "cus_cell_state",
+           "cus_ct_mtg", "cus_ct_mtg_conf", "cus_ct_mtg_class", "cus_ct_pfc", "cus_ct_pfc_conf", "cus_ct_pfc_class",
+           "fab_ct_mtg", "fab_ct_mtg_conf", "fab_ct_mtg_class", "fab_ct_pfc", "fab_ct_pfc_conf", "fab_ct_pfc_class",
+           "cla_ct_mtg", "cla_ct_mtg_conf", "cla_ct_mtg_class", "cla_ct_pfc", "cla_ct_pfc_conf", "cla_ct_pfc_class"]
+CLASS_COLUMNS = ["author_class", "cus_class", "cus_mmc_broad", "fab_class", "cla_class", "az_class",
+                 "cus_ct_mtg_class", "cus_ct_pfc_class", "fab_ct_mtg_class", "fab_ct_pfc_class",
+                 "cla_ct_mtg_class", "cla_ct_pfc_class"]
+
+
+def conf4(x):
+    return np.array(["" if v == "" else f"{float(v):.4f}" for v in x], dtype=object)
+
+
+def add_ct(out, d, prefix, source, mtg_col, pfc_col):
+    """Per-cell CellTypist labels as stored by a team, with confidence and broad class."""
+    for tag, col, fn in [("mtg", mtg_col, V.ct_mtg), ("pfc", pfc_col, V.ct_pfc)]:
+        lab = d[col].values
+        out[f"{prefix}_ct_{tag}"] = lab
+        out[f"{prefix}_ct_{tag}_conf"] = conf4(d[col.replace("_label", "") + "_conf"].values) \
+            if col.endswith("_label") else conf4(d[col + "_conf"].values)
+        out[f"{prefix}_ct_{tag}_class"] = [fn(v)[0] for v in lab]
+        vocab_rows(source, col, lab, fn)
+
+
+def parent_mapper(values, parents, parent_fn, parent_col):
+    """Class of a finer label = class of its coarser label, where all its cells share one."""
+    by = {}
+    for v, p in zip(values, parents):
+        by.setdefault(v, set()).add(p)
+
+    def f(v):
+        ps = sorted(by.get(v, []))
+        cs = sorted({parent_fn(p)[0] for p in ps})
+        if len(cs) == 1:
+            return cs[0], f"class of {parent_col} for every cell with this value ({', '.join(ps[:4])}{' ...' if len(ps) > 4 else ''})"
+        return "", f"cells with this value have {parent_col} of several classes: {ps}"
+    return f
 
 LOG = []
 
@@ -263,6 +301,12 @@ def load_authors(base, ref_dir, top4):
         p = pd.DataFrame({"cell_key": sc["cell_key"]})
         p["author_in_object"] = "true"
         p["author_cluster"] = ""
+        p["author_subcluster"] = sc["oupSample.subclustID"].values if g == "GSE138852" else ""
+        if g == "GSE138852":
+            vocab_rows("authors", f"{g}:oupSample.subclustID", sc["oupSample.subclustID"],
+                       parent_mapper(sc["oupSample.subclustID"], sc["oupSample.cellType"],
+                                     lambda v: V.author_label_class(g, "oupSample.cellType", v, top4),
+                                     "oupSample.cellType"))
         if g == "GSE284141":
             mapping, tab284 = gse284141_names(sc, base, ref_dir)
             inobj = sc["in_author_object"] == "True"
@@ -317,7 +361,9 @@ def load_authors(base, ref_dir, top4):
 
 def load_custom(base):
     cols = ["study", "orig_barcode", "cell_class", "cell_type", "mmc_class", "mmc_subclass", "mmc_supertype",
-            "mmc_subclass_prob", "mmc_supertype_prob", "sort_fraction"]
+            "mmc_subclass_prob", "mmc_supertype_prob", "sort_fraction", "cell_state",
+            "celltypist_Adult_Human_MTG_label", "celltypist_Adult_Human_MTG_conf",
+            "celltypist_Adult_Human_PrefrontalCortex_label", "celltypist_Adult_Human_PrefrontalCortex_conf"]
     d = h5obs.read_obs(CUSTOM, cols)
     bad = (d.index.values != (d["study"] + "_" + d["orig_barcode"]).values).sum()
     log(f"custom: {len(d)} cells; obs names not <study>_<orig_barcode>: {bad}")
@@ -341,12 +387,17 @@ def load_custom(base):
                         "cus_mmc_supertype_prob": d["mmc_supertype_prob"].values,
                         "cus_mmc_broad": [st[(a, b)] for a, b in zip(d["mmc_supertype"], d["mmc_subclass"])],
                         "_cus_sort": d["sort_fraction"].values})
+    out["cus_cell_state"] = d["cell_state"].values
+    vocab_rows("custom", "cell_state", d["cell_state"],
+               parent_mapper(d["cell_state"], d["cell_type"], V.cus_cell_type, "cell_type"))
+    add_ct(out, d, "cus", "custom", "celltypist_Adult_Human_MTG_label", "celltypist_Adult_Human_PrefrontalCortex_label")
     return out[inb]
 
 
 def load_fable(base):
     cols = ["study", "cell_type_coarse", "cell_type", "cell_type_fine", "cell_type_ontology_id", "sort_fraction",
-            "author_cell_type"]
+            "author_cell_type", "ct_Adult_Human_MTG", "ct_Adult_Human_MTG_conf",
+            "ct_Adult_Human_PrefrontalCortex", "ct_Adult_Human_PrefrontalCortex_conf"]
     d = h5obs.read_obs(FABLE, cols)
     keys, bad = strip_prefix(d.index.values, d["study"].values, ":")
     log(f"fable: {len(d)} cells; obs names not <study>:<barcode>: {bad}")
@@ -358,6 +409,7 @@ def load_fable(base):
                         "fab_fine": d["cell_type_fine"].values, "fab_cl_id": d["cell_type_ontology_id"].values,
                         "fab_class": [V.fab_label(v)[0] for v in d["cell_type_fine"]],
                         "_fab_sort": d["sort_fraction"].values, "_fab_author": d["author_cell_type"].values})
+    add_ct(out, d, "fab", "fable", "ct_Adult_Human_MTG", "ct_Adult_Human_PrefrontalCortex")
     # consistency of the fine-derived class with the coarse label's class
     cc = np.array([V.fab_label(v)[0] for v in d["cell_type_coarse"]])
     dis = (cc != out["fab_class"].values).sum()
@@ -366,7 +418,8 @@ def load_fable(base):
 
 
 def load_clawbio(base):
-    cols = ["dataset", "major_celltype", "fine_celltype", "meta_sort", "diagnosis_harmonised"]
+    cols = ["dataset", "major_celltype", "fine_celltype", "meta_sort", "diagnosis_harmonised",
+            "ct_mtg_label", "ct_mtg_conf", "ct_pfc_label", "ct_pfc_conf"]
     d = h5obs.read_obs(CLAWBIO, cols)
     keys, bad = strip_prefix(d.index.values, d["dataset"].values, ":")
     log(f"clawbio: {len(d)} cells; obs names not <study>:<barcode>: {bad}")
@@ -383,6 +436,7 @@ def load_clawbio(base):
     out = pd.DataFrame({"cell_key": keys, "cla_major": d["major_celltype"].values, "cla_fine": d["fine_celltype"].values,
                         "cla_class": [V.CLA_MAJOR.get(v, ("UNMAPPED", ""))[0] for v in d["major_celltype"]],
                         "_cla_sort": d["meta_sort"].values, "_cla_dx": d["diagnosis_harmonised"].values})
+    add_ct(out, d, "cla", "clawbio", "ct_mtg_label", "ct_pfc_label")
     return out[inb]
 
 
@@ -528,6 +582,14 @@ def main():
         pm = pd.Series(np.nan, index=t.index)
         msrc = "Azimuth run's n_counts / n_genes_detected (Tier 1 only)"
     prof = []
+    # the custom team's stated QC rule, approximated on our counts: floors, 5% mitochondrial (we count 13 genes,
+    # the team counted every MT- gene, so ours is the more lenient), per-library 99.5th percentile of counts/genes
+    gfloor = np.where(t["study"] == "GSE138852", 200, 300)
+    cfloor = np.where(t["study"] == "GSE138852", 400, 500)
+    q_c = nc.groupby(t["library"].values).transform(lambda s: s.quantile(0.995)).values
+    q_g = ng.groupby(t["library"].values).transform(lambda s: s.quantile(0.995)).values
+    fail_rule = ((ng.values < gfloor) | (nc.values < cfloor) | (np.nan_to_num(pm.values) > 5)
+                 | (nc.values > q_c) | (ng.values > q_g))
     for flag in ["cus_in_final", "fab_in_final", "cla_in_final"]:
         for g in STUDIES:
             sm = (t["study"] == g).values
@@ -542,6 +604,7 @@ def main():
                          frac_genes_lt_300=float(np.mean(ng[mm] < 300)) if np.isfinite(ng[mm]).any() else None,
                          frac_counts_lt_500=float(np.mean(nc[mm] < 500)) if np.isfinite(nc[mm]).any() else None,
                          frac_mito_gt_5=float(np.nanmean(pm[mm] > 5)) if np.isfinite(pm[mm]).any() else None,
+                         frac_fail_custom_stated_rule=float(np.mean(fail_rule[mm])),
                          metrics_from=msrc)
                 if flag == "cla_in_final":
                     r["diagnoses"] = "; ".join(f"{k}:{v}" for k, v in Counter(t.loc[mm, "diagnosis"]).most_common())
@@ -563,7 +626,7 @@ def main():
     checks["rows_ok"] = len(t) == 891195
     checks["unique_keys"] = bool(t["cell_key"].is_unique)
     allowed = set(V.CLASSES) | {V.OUT, ""}
-    for c in ["author_class", "cus_class", "cus_mmc_broad", "fab_class", "cla_class", "az_class"]:
+    for c in CLASS_COLUMNS:
         bad = sorted(set(t[c]) - allowed)
         checks[f"{c}_values_ok"] = not bad
         if bad:
@@ -574,8 +637,7 @@ def main():
     checks["fraction_counts"] = t.groupby(["study", "fraction"]).size().to_dict()
     checks["fraction_counts"] = {f"{k[0]}|{k[1]}": int(v) for k, v in checks["fraction_counts"].items()}
     summary["checks"] = checks
-    summary["class_counts"] = {c: {k: int(v) for k, v in Counter(t[c]).items()} for c in
-                               ["author_class", "cus_class", "cus_mmc_broad", "fab_class", "cla_class", "az_class"]}
+    summary["class_counts"] = {c: {k: int(v) for k, v in Counter(t[c]).items()} for c in CLASS_COLUMNS}
     pd.DataFrame(MATCH_ROWS).to_csv(f"{a.out_dir}/match_counts.tsv", sep="\t", index=False)
     pd.DataFrame(UNMATCHED_ROWS, columns=["source", "study", "key"]).to_csv(
         f"{a.out_dir}/unmatched_examples.tsv", sep="\t", index=False)
@@ -586,6 +648,20 @@ def main():
     tmp = f"{a.out_dir}/cells.tsv.gz.tmp"
     t[COLUMNS].to_csv(tmp, sep="\t", index=False, compression={"method": "gzip", "compresslevel": 4})
     os.replace(tmp, f"{a.out_dir}/cells.tsv.gz")
+    # read the written file back the way users will, and compare with what was meant to be written
+    rb = pd.read_csv(f"{a.out_dir}/cells.tsv.gz", sep="\t", dtype=str, keep_default_na=False)
+    want = t[COLUMNS].reset_index(drop=True).astype(str)
+    checks["readback_shape_ok"] = rb.shape == want.shape
+    checks["readback_columns_ok"] = list(rb.columns) == COLUMNS
+    checks["readback_identical"] = bool(rb.shape == want.shape and (rb.values == want.values).all())
+    for flag in ["cus_in_final", "fab_in_final", "cla_in_final", "author_in_object"]:
+        checks[f"readback_{flag}_boolean"] = set(rb[flag]) <= {"true", "false"}
+    checks["readback_az_unplaced_values"] = sorted(set(rb["az_unplaced"]))
+    log("readback: " + ", ".join(f"{k}={v}" for k, v in checks.items() if k.startswith("readback")))
+    summary["checks"] = checks
+    summary["all_checks_pass"] = all(v is True for k, v in checks.items()
+                                     if isinstance(v, bool))
+    log(f"all boolean checks pass: {summary['all_checks_pass']}")
     summary["columns"] = COLUMNS
     summary["seconds"] = round(time.time() - t0, 1)
     summary["log"] = LOG
