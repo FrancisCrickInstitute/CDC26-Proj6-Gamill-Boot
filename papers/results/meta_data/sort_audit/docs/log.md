@@ -24,6 +24,9 @@ Kept by the orchestrating agent. Times are given only where they were observed. 
 
 5. **Records moved onto Mrinal's branch.** The first push went to a new branch, `sort-audit`, one commit on top of `cell-type-ontology-mapping`, so as not to add unfinished work to open PR #8 without asking. Mrinal confirmed that `cell-type-ontology-mapping` is where it belongs, and that branch was fast-forwarded to include it. From here on, pushes go to `cell-type-ontology-mapping`.
 
+6. **Research reports R2, R1 and R5 received.** R2: methods for the negative test. R1: five of the thirty series were sorted for a cell population; what each one's authors say is in it. R5: what teammates' pipelines wrote overnight; no object on NEMO is a pool of unsorted studies. Spec sections 1 to 4 and 6 drafted from them (`docs/spec/2026-11-13-sort-audit-design.md`).
+7. **Package moved inside the repository, to `papers/results/meta_data/sort_audit/`.** The team's sandbox settings (`.claude/sandbox.local.json`) stop its analysis agents from reading `papers/results/**` and `evals/**`, because those hold the answers their runs are scored against. This package holds answers too: R1 gives the authors' cell-type composition by sort fraction, and the spec says what each dataset was sorted for. At the repository root it would have become readable by those agents as soon as PR #8 merged. Under `papers/results/` the existing rule covers it, and the protected settings file does not need editing. When the workflow is built, the parts a blind agent must be able to read get their own location (spec section 10).
+
 ## Agents and their state at 09:12 UTC, 2026-11-13
 
 | Agent | Session | Task | State |
