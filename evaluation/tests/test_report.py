@@ -363,3 +363,13 @@ def test_case_supplied_text_is_shown_as_text_not_markup(tmp_path):
     assert not [attrs for _, attrs in page.elements if "onerror" in attrs]
     for shown in ("<script>alert(1)</script>", "<marquee>verdict</marquee>", "<img src=x onerror=alert(3)>", INJECT):
         assert shown in page.text
+
+
+def test_report_command_refuses_a_job_with_an_unreadable_reward_file(tmp_path):
+    suite = new_suite(tmp_path)
+    add_case(suite, "c_broken", [baseline()])
+    out = tmp_path / "out"
+    assert run(suite, out) == 0
+    (trial_dir(out, "c_broken", "baseline", 1) / "reward.json").write_text("{not json")
+
+    assert main(["report", str(out / JOB)]) == 2

@@ -8,7 +8,7 @@ import statistics
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from cdc_eval.model import FINISHED, Evidence, ScoreItem
+from cdc_eval.model import FINISHED, Evidence, HarnessError, ScoreItem
 
 SUMMARY_FIELDS = ["case_id", "variant_id", "metric", "n_trials", "mean", "sd", "min", "max"]
 EVIDENCE_FILE = "evidence.json"
@@ -76,15 +76,22 @@ def spread(series: list[float]) -> Spread:
     return Spread(len(series), statistics.fmean(series), sd, min(series), max(series))
 
 
+def _load(path: Path) -> dict:
+    try:
+        return json.loads(path.read_text())
+    except json.JSONDecodeError as error:
+        raise HarnessError(f"{path} is not valid JSON: {error}") from error
+
+
 def reward_series(job_dir: Path) -> dict[tuple[str, str, str], list[float]]:
     """Each metric's values over the finished trials of the job, keyed by case, variant and metric."""
     values: dict[tuple[str, str, str], list[float]] = {}
     for trial_file in sorted(job_dir.glob("*/*/*/trial.json")):
-        trial = json.loads(trial_file.read_text())
+        trial = _load(trial_file)
         reward_file = trial_file.with_name("reward.json")
         if trial["status"] != FINISHED or not reward_file.is_file():
             continue
-        for metric, value in json.loads(reward_file.read_text()).items():
+        for metric, value in _load(reward_file).items():
             values.setdefault((trial["case_id"], trial["variant_id"], metric), []).append(value)
     return values
 
