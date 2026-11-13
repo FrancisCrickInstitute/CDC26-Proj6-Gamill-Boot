@@ -1,0 +1,32 @@
+{
+  "AD_DSAD_preclinical": {
+    "claims_estimated": 26,
+    "nominal_P_lt_005": 18,
+    "full_gene_FDR_lt_005": 1,
+    "multi_study_claims": 12
+  },
+  "AD_EOAD": {
+    "claims_estimated": 26,
+    "nominal_P_lt_005": 17,
+    "full_gene_FDR_lt_005": 0,
+    "multi_study_claims": 12
+  },
+  "AD_EOAD_preclinical": {
+    "claims_estimated": 26,
+    "nominal_P_lt_005": 17,
+    "full_gene_FDR_lt_005": 1,
+    "multi_study_claims": 12
+  },
+  "all_AD_related": {
+    "claims_estimated": 26,
+    "nominal_P_lt_005": 18,
+    "full_gene_FDR_lt_005": 1,
+    "multi_study_claims": 12
+  },
+  "primary_AD": {
+    "claims_estimated": 26,
+    "nominal_P_lt_005": 17,
+    "full_gene_FDR_lt_005": 0,
+    "multi_study_claims": 12
+  }
+}

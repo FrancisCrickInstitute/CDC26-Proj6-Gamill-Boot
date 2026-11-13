@@ -7,7 +7,7 @@
   "original": {
     "reproduced": 8,
     "direction_only": 4,
-    "not_run": 14
+    "untestable": 14
   },
   "retained": {
     "reproduced": 8,
@@ -15,7 +15,7 @@
     "untestable": 14
   },
   "joint": {
-    "opposite_direction_uncertain": 1,
-    "direction_only": 25
+    "direction_only": 25,
+    "supported_FDR": 1
   }
 }

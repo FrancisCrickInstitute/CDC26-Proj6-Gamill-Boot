@@ -9,11 +9,15 @@
       "sha256": "10c81e7c23fef04bf4a4cbba0e56ef250bf835d0c37ce2b55d5259460ea903fd"
     },
     "joint": {
-      "path": "analysis/ad_consistency/combined/results/joint/joint_effects.csv",
-      "sha256": "64b41495c3db854c7cb6e164f246a54048ade39259d1da2315ea6fded541dfd0"
+      "path": "analysis/ad_consistency/completion/results/results/all_AD_related/joint_effects.csv",
+      "sha256": "903077d216b74ec27fde9399a010a95755899432dce669d7bfb838972e6640c9"
+    },
+    "paper_method_audit": {
+      "path": "analysis/ad_consistency/estrella_original/results/paper_method_verdicts.csv",
+      "sha256": "e5296f174510bde72bd36b6ef20f3f7c194dc25ed300078e3c13ef7b441fd673"
     }
   },
-  "script_sha256": "d4d73d7020d1f1c7a8df63692588f80597ed484795004c812ecfb960a57c9cd2",
+  "script_sha256": "5a37c5c08b2bf83290d57ec1872ed40864b844edd2c9b64aaea21a7c4441b8a6",
   "claim_count": 26,
   "basic_labels_only": true,
   "unlabelled_export_also_saved": true

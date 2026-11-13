@@ -1,0 +1,75 @@
+{
+  "columns": ["orig.ident", "nCount_RNA", "nFeature_RNA", "Barcode", "Sample", "Batch", "Donor", "PathGroup", "Age", "Sex", "APOE", "Region", "Diagnosis", "doublet_scores", "predicted_doublets", "predicted_doublets_manual", "percent.mt", "RNA_snn_res.0.1", "RNA_snn_res.0.2", "RNA_snn_res.0.3", "RNA_snn_res.0.4", "ADNC_A", "ADNC_B", "ADNC_C", "Thal", "Braak", "CERAD", "HT7_SIMOA_Aggregated_Tau", "IR_3D6_Averaged", "MajorCellType", "CellTypeFinalAll"],
+  "diagnoses": [
+    {
+      "Var1": "AD",
+      "Freq": 9182
+    },
+    {
+      "Var1": "CBD",
+      "Freq": 2312
+    },
+    {
+      "Var1": "CTRL",
+      "Freq": 8430
+    },
+    {
+      "Var1": "PiD",
+      "Freq": 3008
+    },
+    {
+      "Var1": "PSP",
+      "Freq": 14333
+    }
+  ],
+  "cell_types": [
+    {
+      "Var1": "Arterial EC",
+      "Freq": 565
+    },
+    {
+      "Var1": "Capillary EC",
+      "Freq": 8654
+    },
+    {
+      "Var1": "CD4 T",
+      "Freq": 1241
+    },
+    {
+      "Var1": "CD8 T",
+      "Freq": 3188
+    },
+    {
+      "Var1": "Fibroblasts",
+      "Freq": 3751
+    },
+    {
+      "Var1": "NK",
+      "Freq": 868
+    },
+    {
+      "Var1": "other T",
+      "Freq": 1702
+    },
+    {
+      "Var1": "Pericytes",
+      "Freq": 5161
+    },
+    {
+      "Var1": "PVM",
+      "Freq": 7240
+    },
+    {
+      "Var1": "SMC",
+      "Freq": 946
+    },
+    {
+      "Var1": "Unknown",
+      "Freq": 2515
+    },
+    {
+      "Var1": "Venous EC",
+      "Freq": 1434
+    }
+  ]
+}

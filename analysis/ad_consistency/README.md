@@ -1,5 +1,10 @@
 # AD-focused cross-study consistency
 
+**Latest completed analysis:** [expanded joint results](completion/README.md) and
+[Estrella original-data audit and donor-level adaptation](estrella_original/README.md).
+The final Sankey now uses the broad AD-related joint model; primary AD/control
+results below are retained as a separate reference.
+
 [Additional AD-related studies and contrasts](expanded/README.md) add Farrell and Rodriguez while preserving the original primary results.
 
 The combined analyses are now available: [meta-analysis and joint final-dataset results](combined/README.md).

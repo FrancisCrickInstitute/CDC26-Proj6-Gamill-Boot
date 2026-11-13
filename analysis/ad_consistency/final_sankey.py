@@ -9,14 +9,14 @@ import matplotlib.pyplot as plt
 from matplotlib.path import Path as MPath
 from matplotlib.patches import PathPatch,Rectangle
 ROOT=Path(__file__).resolve().parent;OUT=ROOT/'results/final_sankey';OUT.mkdir(exist_ok=True)
-paths={'claims':ROOT/'claims.csv','paper_layers':ROOT.parent/'claims_production/results/claim_layers.csv','joint':ROOT/'combined/results/joint/joint_effects.csv'}
-claims=pd.read_csv(paths['claims']);layers=pd.read_csv(paths['paper_layers']);joint=pd.read_csv(paths['joint']);joint=joint[joint.variant.eq('all')]
+paths={'claims':ROOT/'claims.csv','paper_layers':ROOT.parent/'claims_production/results/claim_layers.csv','joint':ROOT/'completion/results/results/all_AD_related/joint_effects.csv','paper_method_audit':ROOT/'estrella_original/results/paper_method_verdicts.csv'}
+audited=pd.read_csv(paths['paper_method_audit']).set_index('claim_id');claims=pd.read_csv(paths['claims']);layers=pd.read_csv(paths['paper_layers']);joint=pd.read_csv(paths['joint']);joint=joint[joint.variant.eq('all')]
 rows=[]
 for _,c in claims.iterrows():
  record={'claim_id':c.claim_id,'paper':c.paper,'gene':c.gene,'cell_type':c.evaluation_cell_type,'expected_direction':c.direction}
  for layer in ['original','retained']:
   r=layers[layers.claim_id.eq(c.claim_id)&layers.layer.eq(layer)];assert len(r)==1;r=r.iloc[0]
-  record[layer]=r.status;record[layer+'_verification']=r.verification;record[layer+'_P']=r.pval;record[layer+'_FDR']=r.padj
+  record[layer]=audited.loc[c.claim_id,'verdict'] if layer=='original' and c.claim_id in audited.index else r.status;record[layer+'_verification']=str(paths['paper_method_audit'].relative_to(ROOT)) if layer=='original' and c.claim_id in audited.index else r.verification;record[layer+'_P']=r.pval;record[layer+'_FDR']=r.padj
  r=joint[joint.claim_id.eq(c.claim_id)];assert len(r)==1;r=r.iloc[0]
  matches=r.logFC>0 if c.direction=='up' else r.logFC<0
  record.update(joint=('supported_FDR' if matches and r.FDR<.05 else 'direction_only' if matches else 'opposite_direction_uncertain' if r.FDR>=.05 else 'opposite_FDR'),joint_logFC=r.logFC,joint_P=r['P.Value'],joint_FDR=r.FDR,joint_studies=r.studies,joint_n_studies=r.k)
@@ -54,7 +54,7 @@ ax.set_xlim(-1.05,11.15);ax.set_ylim(-.7,34)
 labels={'chia2025':'Chia','grubman2019':'Grubman','estrella2026':'Estrella','reproduced':'Reproduced','supported_FDR':'Supported (FDR)','direction_only':'Direction only','opposite_direction_uncertain':'Opposite direction\nNot significant','opposite_FDR':'Opposite (FDR)','contradicted':'Contradicted','not_reproduced':'Not reproduced','untestable':'Untestable','not_run':'Not run'}
 for (stage,node),(top,bottom) in nodes.items():
  ax.text(xs[stage]-.12 if stage==0 else xs[stage]+.22,(top+bottom)/2,labels[node]+f' · {counts[stage][node]}',ha='right' if stage==0 else 'left',va='center',fontsize=12,color='#24364A',bbox=dict(facecolor='white',edgecolor='none',alpha=.88,pad=2),zorder=5)
-for x,label in zip(xs,['Original paper\nclaims','Within study\nOriginal data','Within study\nIntegrated data','All eligible integrated cells\nStudy-adjusted model']):
+for x,label in zip(xs,['Original paper\nclaims','Within study\nOriginal data','Within study\nIntegrated data','All eligible AD-related cells\nStudy-adjusted model']):
  ax.text(x,32.2,label,ha='center',va='center',fontsize=12,weight='bold',color='#24364A')
 for ext in ['png','pdf','svg']:fig.savefig(OUT/f'ad_claim_flow.{ext}',dpi=200,transparent=True)
 p=OUT/'ad_claim_flow.svg';p.write_text('\n'.join(line.rstrip() for line in p.read_text().splitlines())+'\n')

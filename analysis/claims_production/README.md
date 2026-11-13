@@ -1,3 +1,5 @@
+Latest completed AD analysis: [joint scenarios](../ad_consistency/completion/README.md), [Estrella original-data audit](../ad_consistency/estrella_original/README.md), and [final Sankey](../ad_consistency/results/final_sankey/README.md). Historical run details below retain their original scope.
+
 # Production claims validation, 13 November 2026
 
 **Current priority: [AD-only cross-study consistency](../ad_consistency/README.md).**

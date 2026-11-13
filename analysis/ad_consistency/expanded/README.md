@@ -34,7 +34,8 @@ from both additional studies.
 
 These are sensitivity scenarios, not independent discoveries. The original
 primary meta-analysis was checked and is numerically unchanged. Original joint
-AD/control results are also unchanged; no expanded joint model is claimed here.
+AD/control results are also unchanged. Expanded joint models are now complete
+and documented in [the completion report](../completion/README.md).
 
 HSPA1A in oligodendrocytes is positive in the added contrasts: EOAD +1.75,
 DSAD +1.46 and preclinical pathology +1.58 log2 fold change. Only the EOAD

@@ -1,0 +1,93 @@
+id,cell_type,variant,state,reason,studies,k,n_case,n_control,n_cells,scenario
+1,Microglia,all,complete,,GSE138852;GSE243292;GSE287652;GSE303823,4,21,11,5268,AD_DSAD_preclinical
+2,Microglia,age_sex,untestable,Age or sex unavailable or constant,,0,0,0,0,AD_DSAD_preclinical
+3,Microglia,omit:GSE138852,complete,,GSE243292;GSE287652;GSE303823,3,18,8,4839,AD_DSAD_preclinical
+4,Microglia,omit:GSE243292,complete,,GSE138852;GSE287652;GSE303823,3,13,10,3565,AD_DSAD_preclinical
+5,Microglia,omit:GSE303823,complete,,GSE138852;GSE243292;GSE287652,3,17,8,3538,AD_DSAD_preclinical
+6,Microglia,omit:GSE287652,complete,,GSE138852;GSE243292;GSE303823,3,15,7,3862,AD_DSAD_preclinical
+7,Oligodendrocyte,all,complete,,GSE138852;GSE243292;GSE284141;GSE287652;GSE303823,5,29,17,113821,AD_DSAD_preclinical
+8,Oligodendrocyte,age_sex,complete,,GSE284141,1,8,4,43264,AD_DSAD_preclinical
+9,Oligodendrocyte,omit:GSE138852,complete,,GSE243292;GSE284141;GSE287652;GSE303823,4,26,14,106589,AD_DSAD_preclinical
+10,Oligodendrocyte,omit:GSE243292,complete,,GSE138852;GSE284141;GSE287652;GSE303823,4,21,15,81049,AD_DSAD_preclinical
+11,Oligodendrocyte,omit:GSE303823,complete,,GSE138852;GSE243292;GSE284141;GSE287652,4,25,13,90801,AD_DSAD_preclinical
+12,Oligodendrocyte,omit:GSE284141,complete,,GSE138852;GSE243292;GSE287652;GSE303823,4,21,13,70557,AD_DSAD_preclinical
+13,Oligodendrocyte,omit:GSE287652,complete,,GSE138852;GSE243292;GSE284141;GSE303823,4,23,13,106288,AD_DSAD_preclinical
+14,Capillary EC,all,complete,,GSE327289,1,16,7,5389,AD_DSAD_preclinical
+15,Capillary EC,age_sex,complete,,GSE327289,1,16,7,5389,AD_DSAD_preclinical
+16,Capillary EC,omit:GSE327289,untestable,No study-region stratum has both AD and Control,,0,0,0,0,AD_DSAD_preclinical
+17,Endothelial cell,all,complete,,GSE243292;GSE284141;GSE287652;GSE303823;GSE327289,5,36,16,10442,AD_DSAD_preclinical
+18,Endothelial cell,age_sex,complete,,GSE284141;GSE327289,2,24,11,9724,AD_DSAD_preclinical
+19,Endothelial cell,omit:GSE243292,complete,,GSE284141;GSE287652;GSE303823;GSE327289,4,30,15,10229,AD_DSAD_preclinical
+20,Endothelial cell,omit:GSE303823,complete,,GSE243292;GSE284141;GSE287652;GSE327289,4,33,15,10263,AD_DSAD_preclinical
+21,Endothelial cell,omit:GSE327289,complete,,GSE243292;GSE284141;GSE287652;GSE303823,4,20,9,3831,AD_DSAD_preclinical
+22,Endothelial cell,omit:GSE284141,complete,,GSE243292;GSE287652;GSE303823;GSE327289,4,28,12,7329,AD_DSAD_preclinical
+23,Endothelial cell,omit:GSE287652,complete,,GSE243292;GSE284141;GSE303823;GSE327289,4,33,13,10116,AD_DSAD_preclinical
+1,Microglia,all,complete,,GSE138852;GSE243292;GSE303823,3,15,7,3862,AD_EOAD
+2,Microglia,age_sex,untestable,Age or sex unavailable or constant,,0,0,0,0,AD_EOAD
+3,Microglia,omit:GSE138852,complete,,GSE243292;GSE303823,2,12,4,3433,AD_EOAD
+4,Microglia,omit:GSE243292,complete,,GSE138852;GSE303823,2,7,6,2159,AD_EOAD
+5,Microglia,omit:GSE303823,complete,,GSE138852;GSE243292,2,11,4,2132,AD_EOAD
+6,Microglia,omit:GSE287652,complete,,GSE138852;GSE243292;GSE303823,3,15,7,3862,AD_EOAD
+7,Oligodendrocyte,all,complete,,GSE138852;GSE243292;GSE284141;GSE303823,4,19,13,80874,AD_EOAD
+8,Oligodendrocyte,age_sex,complete,,GSE284141,1,4,4,17850,AD_EOAD
+9,Oligodendrocyte,omit:GSE138852,complete,,GSE243292;GSE284141;GSE303823,3,16,10,73642,AD_EOAD
+10,Oligodendrocyte,omit:GSE243292,complete,,GSE138852;GSE284141;GSE303823,3,11,11,48102,AD_EOAD
+11,Oligodendrocyte,omit:GSE303823,complete,,GSE138852;GSE243292;GSE284141,3,15,9,57854,AD_EOAD
+12,Oligodendrocyte,omit:GSE284141,complete,,GSE138852;GSE243292;GSE303823,3,15,9,63024,AD_EOAD
+13,Oligodendrocyte,omit:GSE287652,complete,,GSE138852;GSE243292;GSE284141;GSE303823,4,19,13,80874,AD_EOAD
+14,Capillary EC,all,complete,,GSE327289,1,16,7,5389,AD_EOAD
+15,Capillary EC,age_sex,complete,,GSE327289,1,16,7,5389,AD_EOAD
+16,Capillary EC,omit:GSE327289,untestable,No study-region stratum has both AD and Control,,0,0,0,0,AD_EOAD
+17,Endothelial cell,all,complete,,GSE243292;GSE284141;GSE303823;GSE327289,4,29,13,8949,AD_EOAD
+18,Endothelial cell,age_sex,complete,,GSE284141;GSE327289,2,20,11,8557,AD_EOAD
+19,Endothelial cell,omit:GSE243292,complete,,GSE284141;GSE303823;GSE327289,3,23,12,8736,AD_EOAD
+20,Endothelial cell,omit:GSE303823,complete,,GSE243292;GSE284141;GSE327289,3,26,12,8770,AD_EOAD
+21,Endothelial cell,omit:GSE327289,complete,,GSE243292;GSE284141;GSE303823,3,13,6,2338,AD_EOAD
+22,Endothelial cell,omit:GSE284141,complete,,GSE243292;GSE303823;GSE327289,3,25,9,7003,AD_EOAD
+23,Endothelial cell,omit:GSE287652,complete,,GSE243292;GSE284141;GSE303823;GSE327289,4,29,13,8949,AD_EOAD
+1,Microglia,all,complete,,GSE138852;GSE243292;GSE287652;GSE303823,4,21,11,5268,AD_EOAD_preclinical
+2,Microglia,age_sex,untestable,Age or sex unavailable or constant,,0,0,0,0,AD_EOAD_preclinical
+3,Microglia,omit:GSE138852,complete,,GSE243292;GSE287652;GSE303823,3,18,8,4839,AD_EOAD_preclinical
+4,Microglia,omit:GSE243292,complete,,GSE138852;GSE287652;GSE303823,3,13,10,3565,AD_EOAD_preclinical
+5,Microglia,omit:GSE303823,complete,,GSE138852;GSE243292;GSE287652,3,17,8,3538,AD_EOAD_preclinical
+6,Microglia,omit:GSE287652,complete,,GSE138852;GSE243292;GSE303823,3,15,7,3862,AD_EOAD_preclinical
+7,Oligodendrocyte,all,complete,,GSE138852;GSE243292;GSE284141;GSE287652;GSE303823,5,25,17,88407,AD_EOAD_preclinical
+8,Oligodendrocyte,age_sex,complete,,GSE284141,1,4,4,17850,AD_EOAD_preclinical
+9,Oligodendrocyte,omit:GSE138852,complete,,GSE243292;GSE284141;GSE287652;GSE303823,4,22,14,81175,AD_EOAD_preclinical
+10,Oligodendrocyte,omit:GSE243292,complete,,GSE138852;GSE284141;GSE287652;GSE303823,4,17,15,55635,AD_EOAD_preclinical
+11,Oligodendrocyte,omit:GSE303823,complete,,GSE138852;GSE243292;GSE284141;GSE287652,4,21,13,65387,AD_EOAD_preclinical
+12,Oligodendrocyte,omit:GSE284141,complete,,GSE138852;GSE243292;GSE287652;GSE303823,4,21,13,70557,AD_EOAD_preclinical
+13,Oligodendrocyte,omit:GSE287652,complete,,GSE138852;GSE243292;GSE284141;GSE303823,4,19,13,80874,AD_EOAD_preclinical
+14,Capillary EC,all,complete,,GSE327289,1,16,7,5389,AD_EOAD_preclinical
+15,Capillary EC,age_sex,complete,,GSE327289,1,16,7,5389,AD_EOAD_preclinical
+16,Capillary EC,omit:GSE327289,untestable,No study-region stratum has both AD and Control,,0,0,0,0,AD_EOAD_preclinical
+17,Endothelial cell,all,complete,,GSE243292;GSE284141;GSE287652;GSE303823;GSE327289,5,32,16,9275,AD_EOAD_preclinical
+18,Endothelial cell,age_sex,complete,,GSE284141;GSE327289,2,20,11,8557,AD_EOAD_preclinical
+19,Endothelial cell,omit:GSE243292,complete,,GSE284141;GSE287652;GSE303823;GSE327289,4,26,15,9062,AD_EOAD_preclinical
+20,Endothelial cell,omit:GSE303823,complete,,GSE243292;GSE284141;GSE287652;GSE327289,4,29,15,9096,AD_EOAD_preclinical
+21,Endothelial cell,omit:GSE327289,complete,,GSE243292;GSE284141;GSE287652;GSE303823,4,16,9,2664,AD_EOAD_preclinical
+22,Endothelial cell,omit:GSE284141,complete,,GSE243292;GSE287652;GSE303823;GSE327289,4,28,12,7329,AD_EOAD_preclinical
+23,Endothelial cell,omit:GSE287652,complete,,GSE243292;GSE284141;GSE303823;GSE327289,4,29,13,8949,AD_EOAD_preclinical
+1,Microglia,all,complete,,GSE138852;GSE243292;GSE287652;GSE303823,4,21,11,5268,all_AD_related
+2,Microglia,age_sex,untestable,Age or sex unavailable or constant,,0,0,0,0,all_AD_related
+3,Microglia,omit:GSE138852,complete,,GSE243292;GSE287652;GSE303823,3,18,8,4839,all_AD_related
+4,Microglia,omit:GSE243292,complete,,GSE138852;GSE287652;GSE303823,3,13,10,3565,all_AD_related
+5,Microglia,omit:GSE303823,complete,,GSE138852;GSE243292;GSE287652,3,17,8,3538,all_AD_related
+6,Microglia,omit:GSE287652,complete,,GSE138852;GSE243292;GSE303823,3,15,7,3862,all_AD_related
+7,Oligodendrocyte,all,complete,,GSE138852;GSE243292;GSE284141;GSE287652;GSE303823,5,33,17,119865,all_AD_related
+8,Oligodendrocyte,age_sex,complete,,GSE284141,1,12,4,49308,all_AD_related
+9,Oligodendrocyte,omit:GSE138852,complete,,GSE243292;GSE284141;GSE287652;GSE303823,4,30,14,112633,all_AD_related
+10,Oligodendrocyte,omit:GSE243292,complete,,GSE138852;GSE284141;GSE287652;GSE303823,4,25,15,87093,all_AD_related
+11,Oligodendrocyte,omit:GSE303823,complete,,GSE138852;GSE243292;GSE284141;GSE287652,4,29,13,96845,all_AD_related
+12,Oligodendrocyte,omit:GSE284141,complete,,GSE138852;GSE243292;GSE287652;GSE303823,4,21,13,70557,all_AD_related
+13,Oligodendrocyte,omit:GSE287652,complete,,GSE138852;GSE243292;GSE284141;GSE303823,4,27,13,112332,all_AD_related
+14,Capillary EC,all,complete,,GSE327289,1,16,7,5389,all_AD_related
+15,Capillary EC,age_sex,complete,,GSE327289,1,16,7,5389,all_AD_related
+16,Capillary EC,omit:GSE327289,untestable,No study-region stratum has both AD and Control,,0,0,0,0,all_AD_related
+17,Endothelial cell,all,complete,,GSE243292;GSE284141;GSE287652;GSE303823;GSE327289,5,40,16,11781,all_AD_related
+18,Endothelial cell,age_sex,complete,,GSE284141;GSE327289,2,28,11,11063,all_AD_related
+19,Endothelial cell,omit:GSE243292,complete,,GSE284141;GSE287652;GSE303823;GSE327289,4,34,15,11568,all_AD_related
+20,Endothelial cell,omit:GSE303823,complete,,GSE243292;GSE284141;GSE287652;GSE327289,4,37,15,11602,all_AD_related
+21,Endothelial cell,omit:GSE327289,complete,,GSE243292;GSE284141;GSE287652;GSE303823,4,24,9,5170,all_AD_related
+22,Endothelial cell,omit:GSE284141,complete,,GSE243292;GSE287652;GSE303823;GSE327289,4,28,12,7329,all_AD_related
+23,Endothelial cell,omit:GSE287652,complete,,GSE243292;GSE284141;GSE303823;GSE327289,4,37,13,11455,all_AD_related

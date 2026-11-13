@@ -1,0 +1,21 @@
+{
+  "source_sha256": "ccd131e7dda6c25f2dc1a5fe4d7744937b2903b8669aea6ef10e501d2505e969",
+  "parent_receipts": {
+    "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/ad_v2/ad_inputs": "ed0ee644b2479ad2035700c10cf5c1b4af045ec854a2a084fcaf329cf608fbc7",
+    "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/ad_related_v1/ad_inputs": "e95311b8f8535030e18f7c753f6a26d064acc339669d95d874e50ac25ac58aaa"
+  },
+  "profiles": 181,
+  "diagnoses": [
+    "AD",
+    "Control",
+    "DSAD",
+    "EOAD",
+    "Preclinical AD neuropathology"
+  ],
+  "script_sha256": "074cf4f9de6fc98eafde29b1a501052047a7af5a1c4deffab16c8a1c0c34ea07",
+  "outputs": {
+    "metadata.csv": "f55c5a06615f7d6043c95c244c249df9a55cef98df9c4682f209e5cc66fc9c5f",
+    "counts.mtx.gz": "16f2ac661f704148d5f99f63563a496ab779ceda2a3c10373ccefd634a56e136",
+    "genes.csv": "1b7734fdd78675671289c793d35f414e7c5d4ca9995248b71e2d2fa2c08a97e4"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "complete": [true],
+  "paper_method": ["untestable: non-identifiable fixed-donor disease effect"],
+  "adaptation": ["TMM/limma-voom, donor-summed raw counts"],
+  "n_case": [16],
+  "n_control": [7],
+  "cells": [5723],
+  "claims": [14]
+}
