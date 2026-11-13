@@ -2,6 +2,15 @@
 
 The combined analyses are now available: [meta-analysis and joint final-dataset results](combined/README.md).
 
+[Download the full gene-level DE tables](results/full_de/README.md).
+
+[Updated AD-only Sankey](results/ad_claim_layers_sankey.pdf) · [Per-claim layer assignments](results/ad_claim_layers.csv).
+
+The Sankey follows the same 26 claims through study-specific direction agreement,
+random-effects meta-analysis and the study-adjusted joint model. Its layer labels
+use different criteria; ribbon width counts claims, not cells. It excludes the
+stopped no-study-adjustment comparison. Run `python sankey.py` to regenerate it.
+
 ## Completed result
 
 The corrected run used 88,806 unique AD/control cells in the requested cell

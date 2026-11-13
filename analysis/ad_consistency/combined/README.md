@@ -91,6 +91,8 @@ raw-count hashes are recorded in `../results/COMPLETE.json`.
 
 `joint/VERIFIED_OUTPUTS.json` records frozen code, input receipt and output
 hashes. Downloaded summaries and runtime versions were checked against it.
-Full differential-expression tables and donor inclusion records remain on NEMO;
-the local inclusion copy is excluded from Git. Submission details are in
+Primary and age/sex full differential-expression tables are now published in
+[the full DE directory](../results/full_de/README.md). Full leave-one-study-out
+DE tables and donor inclusion records remain on NEMO; the local inclusion copy
+is excluded from Git. Submission details are in
 `../../claims_production/run_state.json`.

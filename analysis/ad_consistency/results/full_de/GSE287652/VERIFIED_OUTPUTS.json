@@ -1,0 +1,18 @@
+{
+  "study": "GSE287652",
+  "prep_receipt_sha256": "ed0ee644b2479ad2035700c10cf5c1b4af045ec854a2a084fcaf329cf608fbc7",
+  "code_sha256": {
+    "prepare.py": "3788b671e08b2b9c0d94bff9e2bede8e04c510bc820aafdad252336500115c3f",
+    "run_study.py": "ba7f8400fc3fbcf7839a19a923af652d882b84c7d7be10cbc70ed3f80443ae0b",
+    "claims.csv": "f8fe8d164fde61a739af00a9f521640dcd615ea6a1f4515dd7c73cd60bcc4b22",
+    "fit.R": "c2afd8634dedac6312cf27fbdcd8808ebad325325cf460af6653bd22ceb9d048",
+    "excluded_claims.csv": "aaeeb8f9cb57f135aceff2636cea3c8c5ac62484ab64d1dca7ed9b33b4649bdc",
+    "README.md": "99d852179c87e33dfdb354c12a71f5f87966172c1d176a46bcae24d887a06ced",
+    "analyse.R": "914bb9fba234dc860e6c19b459aa26d6e8870f3f7cfaba7186dd73d55ce3748b"
+  },
+  "outputs": {
+    "COMPLETE.json": "2b9845eca5773198358b301228051466d58689dc990208e7800100de8d587b07",
+    "status.csv": "35272bbf198b5ffcbf94dee6c7ffc960d9e2282e0b539736649b7630dd6934b8",
+    "sessionInfo.txt": "22ec12287566503e7005e07ef24d442d6509da6e5929f43f2f1b54b25128ff78"
+  }
+}
