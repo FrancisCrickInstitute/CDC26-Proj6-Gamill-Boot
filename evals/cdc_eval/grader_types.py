@@ -1,4 +1,4 @@
-"""The built-in grader types: `llm`, `tool_used` and `numeric`. A case adds others with `@grader_type`."""
+"""The built-in grader types: `llm`, `tool_used`, `numeric` and `numeric_output`. A case adds others with `@grader_type`."""
 
 from __future__ import annotations
 
@@ -399,6 +399,105 @@ def numeric(spec: GraderSpec) -> Grader:
         expected = _values(evidence.reference / reference["file"], reference.get("column"))
         metrics = _check_metrics(compare(_values(output, observed.get("column")), expected, **params))
         items = [ScoreItem(item=name, value=value, scorable=False) for name, value in metrics.items()]
+        if rule is None:
+            return items
+        ok, why = _passed(metrics, rule)
+        verdict = "pass" if ok else "fail"
+        return [ScoreItem(item="pass", value=float(ok), weight=weight, verdict=verdict, rationale=why), *items]
+
+    return grade
+
+
+SUBCASE = "{subcase}"
+
+
+def _frame_location(spec: GraderSpec, key: str, file_key: str, allowed: set[str]) -> dict:
+    raw = spec.fields.get(key)
+    if not isinstance(raw, dict) or not isinstance(raw.get(file_key), str) or set(raw) - {file_key, *allowed}:
+        keys = ", ".join(sorted(allowed))
+        raise HarnessError(f"{spec.where}: {key} must be {{{file_key}: <path>}} with optional {keys}")
+    for name in ("obs", "columns"):
+        if name in raw and not (isinstance(raw[name], list) and all(isinstance(c, str) for c in raw[name])):
+            raise HarnessError(f"{spec.where}: {key}.{name} must be a list of column names")
+    return raw
+
+
+def _extra_files(spec: GraderSpec, key: str, where: str) -> dict[str, str]:
+    raw = spec.fields.get(key, {})
+    if not isinstance(raw, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in raw.items()):
+        raise HarnessError(f"{spec.where}: {key} must map keyword names to files {where}")
+    return raw
+
+
+def _observed_frame(path: Path, location: dict, evidence: Evidence) -> Any:
+    from cdc_eval.frames import obs_columns, read_obs, read_table
+
+    if path.suffix == ".h5ad":
+        if "obs" not in location:
+            raise HarnessError(f"observed {location['output']} is an .h5ad: name its columns with obs: [...]")
+        # A per-dataset object has no split column; a combined one is cut down to the subcase here.
+        split = evidence.split_by and evidence.subcase and evidence.split_by in obs_columns(path)
+        return read_obs(path, location["obs"], (evidence.split_by, evidence.subcase) if split else None)
+    return read_table(path, location.get("columns"))
+
+
+@grader_type("numeric_output")
+def numeric_output(spec: GraderSpec) -> Grader:
+    """Apply a registered method to data frames: the run's `.h5ad` `obs` or table, and ground-truth tables.
+
+    Unlike `numeric`, an `.h5ad` is read in place (only the named `obs` columns) and cut down to the subcase,
+    and a dataset whose ground truth lacks the reference file is reported as missing rather than an error.
+    """
+    spec.check_fields({"method", "observed", "observed_extra", "reference", "extra", "params", "pass_when", "weight"})
+    if not isinstance(spec.fields.get("method"), str):
+        raise HarnessError(f"{spec.where}: method must name a registered numeric method")
+    compare = lookup_method(spec.case_id, spec.fields["method"])
+    observed = _frame_location(spec, "observed", "output", {"obs", "columns"})
+    reference = _frame_location(spec, "reference", "file", {"columns", "sheet", "skiprows"})
+    extra = _extra_files(spec, "extra", "under the ground truth")
+    observed_extra = _extra_files(spec, "observed_extra", "below the run")
+    params = spec.fields.get("params", {})
+    if not isinstance(params, dict):
+        raise HarnessError(f"{spec.where}: params must be a mapping")
+    keywords = [*params, *extra, *observed_extra]
+    if clash := {k for k in keywords if keywords.count(k) > 1}:
+        raise HarnessError(f"{spec.where}: {', '.join(sorted(clash))} named twice in params, extra and observed_extra")
+    rule = _pass_when(spec)
+    weight = _number(spec, "weight", 1.0)
+
+    def missing(why: str) -> list[ScoreItem]:
+        if rule is None:
+            return [ScoreItem(item="observed", value=None, verdict="missing", rationale=why, scorable=False)]
+        return [ScoreItem(item="pass", value=0.0, weight=weight, verdict="fail", rationale=why)]
+
+    def grade(trial: Trial, evidence: Evidence) -> list[ScoreItem]:
+        from cdc_eval.frames import read_table
+
+        name = observed["output"].replace(SUBCASE, evidence.subcase)
+        output = evidence.outputs.get(name)
+        if output is None:
+            return missing(f"the run wrote no output {name}")
+        if evidence.reference is None:
+            raise ValueError("the case holds no ground truth under reference/ for this run")
+        truth = evidence.reference / reference["file"]
+        if not truth.is_file():
+            # Papers publish different tables, so a dataset may hold ground truth for some graders only.
+            why = f"no ground truth {reference['file']} for {evidence.subcase or 'this run'}"
+            return [ScoreItem(item="reference", value=None, verdict="missing", rationale=why, scorable=False)]
+        expected = read_table(
+            truth, reference.get("columns"), reference.get("sheet"), int(reference.get("skiprows", 0))
+        )
+        extras = {
+            key: read_table(evidence.reference / file) if (evidence.reference / file).is_file() else None
+            for key, file in extra.items()
+        }
+        for key, raw in observed_extra.items():
+            # The run's own lookup tables, such as its cluster-to-label map; None when the run did not write one.
+            found = evidence.outputs.get(raw.replace(SUBCASE, evidence.subcase))
+            extras[key] = read_table(found) if found is not None else None
+        frame = _observed_frame(output, observed, evidence)
+        metrics = _check_metrics(compare(frame, expected, **extras, **params))
+        items = [ScoreItem(item=key, value=value, scorable=False) for key, value in metrics.items()]
         if rule is None:
             return items
         ok, why = _passed(metrics, rule)

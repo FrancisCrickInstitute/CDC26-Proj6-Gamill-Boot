@@ -11,6 +11,7 @@ from pathlib import Path
 
 import h5py
 
+from cdc_eval.frames import obs_values
 from cdc_eval.loader import SLUG
 from cdc_eval.model import Evidence
 
@@ -76,18 +77,10 @@ def _datasets(tables: dict[str, Path], column: str) -> set[str]:
     return {dataset for path in tables.values() for dataset, _ in _dataset_rows(path, column) if dataset}
 
 
-def _column_values(column: h5py.Group | h5py.Dataset) -> set[str]:
-    if isinstance(column, h5py.Dataset):
-        values = column.asstr()[:] if h5py.check_string_dtype(column.dtype) else column[:]
-        return {str(value) for value in values.tolist()}
-    categories = column["categories"].asstr()[:].tolist()
-    # A category can outlive its cells after filtering, so only the codes in use count.
-    return {str(categories[code]) for code in set(column["codes"][:].tolist()) if code >= 0}
-
-
 def _object_datasets(path: Path, column: str) -> set[str]:
     with h5py.File(path, "r") as handle:
-        return _column_values(handle[f"obs/{column}"])
+        # A category can outlive its cells after filtering, so only the values in use count.
+        return {str(value) for value in obs_values(handle[f"obs/{column}"]).tolist() if value is not None}
 
 
 def _has_ground_truth(directory: Path) -> bool:
@@ -142,6 +135,12 @@ def split_by_dataset(evidence: Evidence, case_dir: Path, trial_dir: Path, column
         directory = subcases_dir / dataset
         subsets = {name: _write_subset(name, path, column, dataset, directory) for name, path in tables.items()}
         evidences.append(
-            replace(evidence, subcase=dataset, reference=reference / dataset, outputs={**evidence.outputs, **subsets})
+            replace(
+                evidence,
+                subcase=dataset,
+                split_by=column,
+                reference=reference / dataset,
+                outputs={**evidence.outputs, **subsets},
+            )
         )
     return Split(tuple(evidences), tuple(d for d in datasets if d not in scored), columns)

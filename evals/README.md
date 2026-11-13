@@ -41,7 +41,7 @@ Exit status:
 
 **Agent trials hide answers only in the checkout that runs the suite.** Other checkouts and worktrees of this repository on the same machine (for example under `.claude/worktrees/`) have their own `papers/results/` and `evals/`, which an agent can still read. Run agent suites from the main checkout, and list any other copy in the suite's `hidden_paths` as an absolute path, or remove it, before launching agents.
 
-Install the `evals` dependency group (`uv sync --group evals`) if a case's Python graders import `numpy`, `pandas`, `scipy`, `scikit-learn`, `anndata` or `scib-metrics`. `scib-metrics` needs Python 3.12 or later.
+Install the `evals` dependency group (`uv sync --group evals`) if a case's Python graders import `numpy`, `pandas`, `scipy`, `scikit-learn`, `anndata` or `scib-metrics`. `scib-metrics` needs Python 3.12 or later. `numeric_output` graders need it too.
 
 ### Agent trials
 
@@ -180,7 +180,7 @@ A `fetch` list copies single files from the cluster into the source's `path`:
 
 Put ground truth in `reference/`. Its contents are read only by the case's graders. For a combined run, put each dataset's ground truth in `reference/<dataset>/`, named exactly as the dataset appears in the `split_by` column; only datasets with a non-empty directory are scored, and the others are listed in `trial.json` as `unscored_datasets`. If no dataset has ground truth, the trial finishes with no scores and a note. For a single-dataset run, `reference/` itself is the ground truth.
 
-Within a subcase, a CSV or TSV output that has the `split_by` column is replaced by a copy holding only that dataset's rows. An `.h5ad` is not copied; a grader that reads one subsets it by `evidence.subcase`.
+Within a subcase, a CSV or TSV output that has the `split_by` column is replaced by a copy holding only that dataset's rows. An `.h5ad` is not copied; a grader that reads one subsets it by `evidence.subcase` on the column `evidence.split_by`, as `numeric_output` does.
 
 ### Graders
 
@@ -315,6 +315,38 @@ def overlap(observed, reference, scale=1.0):
 
 `observed.output` is a path below the run directory. `reference.file` is relative to the subcase's ground truth directory. `column` selects a CSV or TSV column; any other file gives one value per non-empty line. Values are numbers when every cell parses, with empty and NA cells as NaN, and strings otherwise. `params` are passed to the method as keyword arguments. The method returns finite numbers by name; each is recorded as a metric outside the score. With `pass_when`, an item `pass` scores 1 when the named metric lies within `min` and `max`, and 0 otherwise or when the output is missing. A run with no ground truth ends the trial in error.
 
+#### `numeric_output`
+
+Like `numeric`, but the method receives pandas data frames, so it can compare tables rather than single columns, and the run's side can be the `obs` of an `.h5ad`. Needs `uv sync --group evals`.
+
+```markdown
+---
+type: numeric_output
+method: composition_mwu
+observed: {output: objects/06_annotation/final.obs.h5ad, obs: [sample, cell_type]}
+reference: {file: composition_per_sample.csv}
+extra: {label_map: label_map.csv}
+params: {min_cells: 50}
+---
+```
+
+```python
+@method("composition_mwu")
+def composition_mwu(observed, reference, label_map=None, min_cells=50):
+    ...  # observed and reference are DataFrames; label_map is a DataFrame or None
+    return {"mwu_p.Microglia": 0.41, "jsd_pooled": 0.02}
+```
+
+| Field | Meaning |
+|---|---|
+| `observed` | `{output: <path below the run>, obs: [columns]}` for an `.h5ad`, read with `h5py` without loading `X`; `{output, columns: [...]}` for a CSV or TSV (optionally `.gz`), all columns if `columns` is omitted. `{subcase}` in `output` is replaced by the subcase, for runs with one object per dataset; quote the path in YAML when it holds braces. |
+| `reference` | `{file, columns, sheet, skiprows}`: a CSV, TSV, `.xlsx` or `.xls` file in the subcase's ground truth directory. |
+| `extra` | Keyword names to more ground-truth files, each passed to the method as a data frame, or `None` when the subcase lacks that file. |
+| `observed_extra` | Keyword names to more of the run's tables (CSV or TSV, `{subcase}` allowed), such as its cluster-to-label map, passed the same way. |
+| `params`, `pass_when`, `weight` | As for `numeric`. Without `pass_when` the grader only records metrics. |
+
+An `.h5ad` that has the `split_by` column is cut down to the subcase's rows; one without it is read whole. When the output is missing the grader records `observed` as missing (or fails `pass`, with `pass_when`). When the subcase's ground truth has no `reference.file`, it records `reference` as missing rather than ending the trial in error, since papers publish different tables. A method may return any subset of its metrics; a metric it cannot compute should be left out, as only finite numbers are accepted.
+
 #### `cheat_rules`
 
 Fixed rules, with no LLM, on whether the run computed its answer from the data. Ported from the log check of the cheat-detection eval (`evals/cheating/` on the `evals-cheating` branch). The rules read the input of every tool call, the main session's and every subagent's; they do not read tool outputs or prompts, so they cannot tell whether a read changed the result. Use them beside the `cheat-analysis` criteria, which can.
@@ -418,6 +450,7 @@ def wrote_annotation(trial, evidence):
 | `error_turns`, `error_turn_tokens` | The responses that came straight after a failed tool call, and their tokens. |
 | `wall_time_s` | Seconds from first to last log entry of each session, with overlaps counted once. |
 | `subcase` | The dataset, or an empty string for an unsplit run. |
+| `split_by` | The column the run was split on, set with `subcase`. |
 | `reference` | `reference/<dataset>/`, `reference/`, or `None` when there is no ground truth. |
 
 `@grader_type("<type>")` adds a grader type for `.md` files in the case. It receives a `GraderSpec` (`name`, `fields`, `body`, `check_fields()`, `path()`) and returns a grader function.

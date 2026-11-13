@@ -1,0 +1,161 @@
+sample,cell_type,n_cells
+NCI_1,Excitatory neuron,3303
+NCI_1,Inhibitory neuron,1515
+NCI_1,Astrocyte,1299
+NCI_1,Microglia,201
+NCI_1,Oligodendrocyte,1041
+NCI_1,OPC,344
+NCI_1,Endothelial cell,101
+NCI_1,Ependymal cell,0
+NCI_2,Excitatory neuron,902
+NCI_2,Inhibitory neuron,420
+NCI_2,Astrocyte,155
+NCI_2,Microglia,44
+NCI_2,Oligodendrocyte,1994
+NCI_2,OPC,95
+NCI_2,Endothelial cell,32
+NCI_2,Ependymal cell,0
+NCI_3,Excitatory neuron,4471
+NCI_3,Inhibitory neuron,2047
+NCI_3,Astrocyte,727
+NCI_3,Microglia,194
+NCI_3,Oligodendrocyte,1765
+NCI_3,OPC,307
+NCI_3,Endothelial cell,57
+NCI_3,Ependymal cell,0
+NCI_4,Excitatory neuron,302
+NCI_4,Inhibitory neuron,112
+NCI_4,Astrocyte,97
+NCI_4,Microglia,27
+NCI_4,Oligodendrocyte,504
+NCI_4,OPC,52
+NCI_4,Endothelial cell,26
+NCI_4,Ependymal cell,1
+AD_1,Excitatory neuron,3766
+AD_1,Inhibitory neuron,1460
+AD_1,Astrocyte,1956
+AD_1,Microglia,585
+AD_1,Oligodendrocyte,2340
+AD_1,OPC,547
+AD_1,Endothelial cell,141
+AD_1,Ependymal cell,1
+AD_2,Excitatory neuron,423
+AD_2,Inhibitory neuron,368
+AD_2,Astrocyte,976
+AD_2,Microglia,429
+AD_2,Oligodendrocyte,3256
+AD_2,OPC,455
+AD_2,Endothelial cell,78
+AD_2,Ependymal cell,0
+AD_3,Excitatory neuron,1707
+AD_3,Inhibitory neuron,761
+AD_3,Astrocyte,576
+AD_3,Microglia,242
+AD_3,Oligodendrocyte,5881
+AD_3,OPC,266
+AD_3,Endothelial cell,78
+AD_3,Ependymal cell,0
+AD_4,Excitatory neuron,289
+AD_4,Inhibitory neuron,89
+AD_4,Astrocyte,92
+AD_4,Microglia,239
+AD_4,Oligodendrocyte,6335
+AD_4,OPC,147
+AD_4,Endothelial cell,9
+AD_4,Ependymal cell,0
+DLB_1,Excitatory neuron,3
+DLB_1,Inhibitory neuron,2532
+DLB_1,Astrocyte,987
+DLB_1,Microglia,364
+DLB_1,Oligodendrocyte,2241
+DLB_1,OPC,440
+DLB_1,Endothelial cell,80
+DLB_1,Ependymal cell,136
+DLB_2,Excitatory neuron,32
+DLB_2,Inhibitory neuron,17
+DLB_2,Astrocyte,43
+DLB_2,Microglia,23
+DLB_2,Oligodendrocyte,158
+DLB_2,OPC,3
+DLB_2,Endothelial cell,2
+DLB_2,Ependymal cell,3
+DLB_3,Excitatory neuron,0
+DLB_3,Inhibitory neuron,367
+DLB_3,Astrocyte,49
+DLB_3,Microglia,57
+DLB_3,Oligodendrocyte,249
+DLB_3,OPC,65
+DLB_3,Endothelial cell,60
+DLB_3,Ependymal cell,1
+DLB_4,Excitatory neuron,122
+DLB_4,Inhibitory neuron,1484
+DLB_4,Astrocyte,707
+DLB_4,Microglia,349
+DLB_4,Oligodendrocyte,920
+DLB_4,OPC,283
+DLB_4,Endothelial cell,48
+DLB_4,Ependymal cell,970
+DLB_5,Excitatory neuron,0
+DLB_5,Inhibitory neuron,3367
+DLB_5,Astrocyte,227
+DLB_5,Microglia,269
+DLB_5,Oligodendrocyte,709
+DLB_5,OPC,317
+DLB_5,Endothelial cell,97
+DLB_5,Ependymal cell,1
+DLB_7,Excitatory neuron,0
+DLB_7,Inhibitory neuron,1701
+DLB_7,Astrocyte,303
+DLB_7,Microglia,184
+DLB_7,Oligodendrocyte,1502
+DLB_7,OPC,167
+DLB_7,Endothelial cell,25
+DLB_7,Ependymal cell,0
+PDD_1,Excitatory neuron,60
+PDD_1,Inhibitory neuron,62
+PDD_1,Astrocyte,35
+PDD_1,Microglia,12
+PDD_1,Oligodendrocyte,202
+PDD_1,OPC,15
+PDD_1,Endothelial cell,2
+PDD_1,Ependymal cell,2
+PDD_2,Excitatory neuron,0
+PDD_2,Inhibitory neuron,73
+PDD_2,Astrocyte,37
+PDD_2,Microglia,23
+PDD_2,Oligodendrocyte,157
+PDD_2,OPC,7
+PDD_2,Endothelial cell,2
+PDD_2,Ependymal cell,4
+PDD_3,Excitatory neuron,147
+PDD_3,Inhibitory neuron,45
+PDD_3,Astrocyte,5
+PDD_3,Microglia,16
+PDD_3,Oligodendrocyte,94
+PDD_3,OPC,12
+PDD_3,Endothelial cell,6
+PDD_3,Ependymal cell,2
+PDD_4,Excitatory neuron,307
+PDD_4,Inhibitory neuron,1201
+PDD_4,Astrocyte,67
+PDD_4,Microglia,126
+PDD_4,Oligodendrocyte,1202
+PDD_4,OPC,136
+PDD_4,Endothelial cell,19
+PDD_4,Ependymal cell,2
+PDD_5,Excitatory neuron,5
+PDD_5,Inhibitory neuron,1240
+PDD_5,Astrocyte,157
+PDD_5,Microglia,85
+PDD_5,Oligodendrocyte,444
+PDD_5,OPC,90
+PDD_5,Endothelial cell,15
+PDD_5,Ependymal cell,15
+PDD_6,Excitatory neuron,1832
+PDD_6,Inhibitory neuron,354
+PDD_6,Astrocyte,410
+PDD_6,Microglia,151
+PDD_6,Oligodendrocyte,1027
+PDD_6,OPC,104
+PDD_6,Endothelial cell,169
+PDD_6,Ependymal cell,1

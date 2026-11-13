@@ -21,6 +21,7 @@ dev = [
 evals = [
     "anndata>=0.10",
     "numpy>=1.26",
+    "openpyxl>=3.1",
     "pandas>=2.2",
     "scib-metrics>=0.6.2 ; python_full_version >= '3.12'",
     "scikit-learn>=1.5",
@@ -45,5 +46,5 @@ extend-exclude = ["runs"]
 
 [[tool.mypy.overrides]]
 # h5py ships no type stubs or py.typed marker.
-module = ["h5py", "h5py.*"]
+module = ["h5py", "h5py.*", "pandas", "pandas.*"]
 ignore_missing_imports = true

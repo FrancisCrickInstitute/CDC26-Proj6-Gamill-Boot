@@ -1,0 +1,66 @@
+[
+  {
+    "id": "baseline",
+    "source": {
+      "type": "artifacts",
+      "path": "../../../../runs/fable5.1_skill-TIER1_TIER2_nobig",
+      "split_by": "study",
+      "fetch": [
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals/extracts/fable5.1_skill/TIER1_TIER2_nobig/objects/02a_harmonised/GSE138852.obs.h5ad",
+          "to": "objects/02a_harmonised/GSE138852.obs.h5ad"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals/extracts/fable5.1_skill/TIER1_TIER2_nobig/objects/02a_harmonised/GSE243292.obs.h5ad",
+          "to": "objects/02a_harmonised/GSE243292.obs.h5ad"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals/extracts/fable5.1_skill/TIER1_TIER2_nobig/objects/02a_harmonised/GSE284141.obs.h5ad",
+          "to": "objects/02a_harmonised/GSE284141.obs.h5ad"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals/extracts/fable5.1_skill/TIER1_TIER2_nobig/objects/02a_harmonised/GSE287652.obs.h5ad",
+          "to": "objects/02a_harmonised/GSE287652.obs.h5ad"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals/extracts/fable5.1_skill/TIER1_TIER2_nobig/objects/02a_harmonised/GSE303823.obs.h5ad",
+          "to": "objects/02a_harmonised/GSE303823.obs.h5ad"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals/extracts/fable5.1_skill/TIER1_TIER2_nobig/objects/02a_harmonised/GSE327289.obs.h5ad",
+          "to": "objects/02a_harmonised/GSE327289.obs.h5ad"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals/extracts/fable5.1_skill/TIER1_TIER2_nobig/objects/03_04/03_04_unintegrated.obs.h5ad",
+          "to": "objects/03_04/03_04_unintegrated.obs.h5ad"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals/extracts/fable5.1_skill/TIER1_TIER2_nobig/objects/05_integration/05b_pass1.obs.h5ad",
+          "to": "objects/05_integration/05b_pass1.obs.h5ad"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals/extracts/fable5.1_skill/TIER1_TIER2_nobig/objects/06_annotation/06_final_annotated.obs.h5ad",
+          "to": "objects/06_annotation/06_final_annotated.obs.h5ad"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals/extracts/fable5.1_skill/TIER1_TIER2_nobig/tables/06_annotation/markers_top12_effectsize_leiden_int_r1.0.csv",
+          "to": "tables/06_annotation/markers_top12_effectsize_leiden_int_r1.0.csv"
+        },
+        {
+          "remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals/extracts/fable5.1_skill/TIER1_TIER2_nobig/tables/06_annotation/cluster_annotation_map_applied.csv",
+          "to": "tables/06_annotation/cluster_annotation_map_applied.csv"
+        }
+      ]
+    },
+    "graders": [
+      "samples-recovered",
+      "qc-cells-total",
+      "qc-cells-per-sample",
+      "cluster-count",
+      "celltype-set",
+      "celltype-composition",
+      "celltype-composition-pooled",
+      "marker-overlap"
+    ]
+  }
+]

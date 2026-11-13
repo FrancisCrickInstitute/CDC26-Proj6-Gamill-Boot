@@ -159,6 +159,8 @@ class Evidence:
     # First to last log entry of each session, so it includes time the agent spent waiting.
     wall_time_s: float | None = None
     subcase: str = ""
+    # The column the run was split on, set with `subcase`: the `obs` column a grader filters an `.h5ad` by.
+    split_by: str = ""
     reference: Path | None = None
 
 
