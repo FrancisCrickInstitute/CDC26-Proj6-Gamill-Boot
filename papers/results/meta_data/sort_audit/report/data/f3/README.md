@@ -1,6 +1,6 @@
 # F3 tidy tables (negative sort test, fast track)
 
-Made by `f3_tidy.py` from the outputs of `f3_negative.py` run 3 (job 63973191, F1 table v2 md5 ec285d08…, F2 labels md5 d7278f61…) and, once it finishes, `f3_status.py` (job 63973193). Selection and renaming only. Rules: `../THRESHOLDS.md`. Shares are proportions (0–1), not percent.
+**Current version: A13's label-to-class tables** (THRESHOLDS.md section 14), from `f3_negative.py --a13` (job 63973395) and `f3_status.py --primary-only --a13` (job 63973433), with F1 table v2 (md5 ec285d08…), F2 labels (md5 d7278f61…), F7 evidence (sha256 33b268cb…) and F6's RBFOX3 per cell. The earlier version on F1's provisional mapping is in `../f1_provisional/tidy/` and `../f1_provisional/tidy_with_status/`. Selection and renaming only. Rules: `../THRESHOLDS.md`. Shares are proportions (0–1), not percent. Category `neuron_unspecified` (a neuron of unknown type) is on-target in the NeuN-sorted fraction (Mrinal's rule) and counted in `on_target` there.
 
 | File | One row per | What |
 |---|---|---|
@@ -15,3 +15,11 @@ Made by `f3_tidy.py` from the outputs of `f3_negative.py` run 3 (job 63973191, F
 | `status_detection.tsv` | as above × class | Detection, status version (rules 1, 2, 3 evidence part, 4) |
 
 Labellings (`labelling_kind` column): team curated `cus`, `fab`, `cla`; team per-cell MapMyCells `cus_mmc`; team per-cell CellTypist `*_ct_mtg`, `*_ct_pfc` (these fail the tenfold positive control: do not use them as measures of contamination); team labels with QC-dropped nuclei filled by F2's MapMyCells (`*+f2`) or by Azimuth (`*+az`); ours blind `az` (Azimuth, confidence ≥ 0.5; variants `az_raw`, `az_c0.3`, `az_c0.7`), `f2_mmc`; `author` (comparator). Denominators: `all` deposited nuclei; `final` = in that team's object; `qc` = ≥ 300 genes and ≤ 5% mitochondrial. Strata: `all`, `10x`, `dropseq`, `chem:10x_3p_v2`, `chem:10x_3p_v3`.
+
+
+Added with A13:
+
+| File | One row per | What |
+|---|---|---|
+| `rbfox3_by_status.tsv` | labelling × fraction × stratum × status × class | RBFOX3 (NeuN) detection against the per-cell statuses: share with ≥ 1 count (KG over donors), rate per 1,000 counts, expected share at 1,000 counts (Poisson), and the share expected if the nuclei carried RBFOX3 at the on-target neurons' rate at their own depth |
+| `what_moved_f1_to_a13.tsv` | study × fraction × labelling × category | Nuclei and share under F1's provisional mapping and under A13's tables, and the difference (denominator all, all chemistries) |

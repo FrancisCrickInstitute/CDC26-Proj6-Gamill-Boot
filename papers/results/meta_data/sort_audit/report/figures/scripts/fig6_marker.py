@@ -4,8 +4,8 @@
     the fold below all neurons, one point per study (10x sources, custom team's labels read through A13), with the
     chandelier subclass beside the classes. Reads data/f6/rbfox3_by_class.tsv, rbfox3_by_subtype.tsv.
 6b  RBFOX3 score per neuronal subclass (unsorted nuclei) against F5's log2 relative capture (paired, 10x), with
-    F6's prespecified rank test in the corner. Reads data/f6/rbfox3_vs_capture_by_subclass.tsv, rbfox3_by_subtype.tsv,
-    rbfox3_vs_capture.tsv.
+    F6's prespecified rank test in the corner. Reads data/f6/rbfox3_by_subtype.tsv, rbfox3_vs_capture.tsv and
+    data/f5/headline_paired_subclass.tsv (log2 capture and its 95% t interval, log2 scale).
 6c  GSE263468, NeuN-sorted against unsorted nuclei of the same donors: donor-paired mean log2 ratio of RBFOX3 per
     neuronal subclass and per glial class, 95% t interval. Reads data/f6/rbfox3_sorted_vs_unsorted.tsv.
 No statistic is computed here; every number drawn is in the files.
@@ -75,8 +75,13 @@ save(fig, "fig6a_rbfox3_by_class")
 
 # ---- 6b: RBFOX3 against capture --------------------------------------------------------------------
 rb = num(read_tsv(DATA / "f6/rbfox3_by_subtype.tsv"), ["score_median_centred_log2cpm", "score_min", "score_max"])
-cap = num(read_tsv(DATA / "f6/rbfox3_vs_capture_by_subclass.tsv"), ["f5_log2_rc", "f5_t_lo", "f5_t_hi"])
-d = rb.set_index("subtype").join(cap.set_index("subclass")[["f5_log2_rc", "f5_t_lo", "f5_t_hi", "f5_verdict"]])
+# F5's capture, all on the log2 scale, straight from F5's own table (F6's copy holds the interval on the ratio scale)
+h = num(read_tsv(DATA / "f5/headline_paired_subclass.tsv"), ["log2_rc", "t_lo", "t_hi"])
+h = h[(h.source == "cus") & (h.qc == "g300") & (h.stratum == "10x")].set_index("label")
+h = h.rename(columns={"log2_rc": "f5_log2_rc", "t_lo": "f5_t_lo", "t_hi": "f5_t_hi", "verdict": "f5_verdict"})
+d = rb.set_index("subtype").join(h[["f5_log2_rc", "f5_t_lo", "f5_t_hi", "f5_verdict"]])
+ok = d.dropna(subset=["f5_log2_rc"])
+assert ((ok.f5_t_lo <= ok.f5_log2_rc) & (ok.f5_log2_rc <= ok.f5_t_hi)).all(), "capture interval does not span its point"
 test = read_tsv(DATA / "f6/rbfox3_vs_capture.tsv")
 def stat(subset, statistic="spearman", pred="prespecified_score"):
     r = test[(test.predictor == pred) & (test.subset == subset) & (test.statistic == statistic)].iloc[0]
@@ -122,6 +127,8 @@ save(fig, "fig6b_rbfox3_vs_capture")
 sv = num(read_tsv(DATA / "f6/rbfox3_sorted_vs_unsorted.tsv"),
          ["paired_donor_mean_log2_ratio", "paired_t_lo", "paired_t_hi", "n_paired_donors_ge10_both",
           "paired_donors_sorted_higher", "log2_ratio_pooled_sorted_vs_unsorted"])
+pv = sv.dropna(subset=["paired_donor_mean_log2_ratio", "paired_t_lo", "paired_t_hi"])
+assert ((pv.paired_t_lo <= pv.paired_donor_mean_log2_ratio) & (pv.paired_donor_mean_log2_ratio <= pv.paired_t_hi)).all()
 rows = []
 s = sv[(sv.labelling == "seaad_subclass") & (sv.n_paired_donors_ge10_both >= 10)].copy()
 s = s.sort_values("paired_donor_mean_log2_ratio", ascending=False)

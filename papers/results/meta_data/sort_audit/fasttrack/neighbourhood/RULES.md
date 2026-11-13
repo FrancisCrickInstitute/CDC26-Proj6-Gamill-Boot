@@ -99,3 +99,13 @@ Rule 36 found depleted neighbourhoods beyond the margin inside nearly every "cap
 - from the counts: the share of a nucleus's counts on the 3,286 off-target genes of rule 7(f), and *RBFOX3* counts per 10,000.
 
 Medians per fraction, per group and over all groups; the same for all nuclei in any depleted neighbourhood and in any enriched one. It is descriptive and the report labels it post hoc.
+
+## Addendum 3, 2026-11-13 about 13:52 UTC: is the axis of the loss groups library depth or a selection? (written after addendum 2's description showed the loss-group nuclei have 1.3 to 4 times the counts of reference nuclei of the same subclass, in both fractions; before either check below was computed)
+
+(a) **Quantiles.** Per unit and subclass (custom labels, at least 30 nuclei on each side), log2 of the unsorted over the sorted `n_counts` at the 10th, 25th, 50th, 75th and 90th percentiles; median over units, per subclass and over all. A similar shift at every quantile points to a difference in library depth or capture; a shift that grows towards the upper quantiles points to the sort removing the richest nuclei. Descriptive.
+
+(b) **Depth-capped embedding (sensitivity).** Every analysis neuron's counts thinned without replacement to at most 1,000 (seed 20261113; nuclei with fewer counts left as they are); then rules 7 to 10 exactly as for E1 (same excluded genes, variable genes chosen again, Harmony on donor): **E4**. Rules 15 to 39 run on E4 at both k, unchanged. If the loss groups are an axis of counts per nucleus, they should largely vanish in E4 (share of their cells in a depleted E4 neighbourhood; candidates of rule 36 in E4), while a difference in expression profile, such as Chandelier, should stay. 1,000 is about the 10th percentile I expect for neuronal nuclei at ≥ 300 genes on 10x; it is my choice, not tuned.
+
+(c) **Per unit** (added 13:56 UTC, after (a) showed unit-level depth ratios from −0.77 to +1.95 log2, before (c) was computed): for each unit, log2 of (share of its sorted neurons in any loss group) over (share of its unsorted neurons in any loss group), half a cell added to each count, against log2 of the unsorted over the sorted median `n_counts`; Spearman correlation over the 26 units, and the value in the units where the sorted library is the deeper one. If the loss groups were a loss caused by the gate, they should be depleted in every unit, whatever the depth ratio.
+
+(d) **The same per-unit check for Chandelier** (added 13:58 UTC, after (c) gave Spearman −0.91, before (d) was computed): the same quantity for nuclei labelled Chandelier (custom labels) and, label-free, for nuclei lying in a Chandelier-dominated depleted neighbourhood of E1 at the primary k, against the same depth ratio.

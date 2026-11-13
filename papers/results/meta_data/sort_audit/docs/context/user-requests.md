@@ -158,3 +158,7 @@ give me the pptx or pdf slide
 ## 2026-11-13T13:39Z (message 3411)
 
 one slide only
+
+## 2026-11-13T13:47Z (message 3627)
+
+now explain the slide to me and what it shows and the stats and why they are correct

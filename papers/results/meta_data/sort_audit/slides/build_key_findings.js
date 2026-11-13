@@ -50,11 +50,11 @@ const THEME = {
 
   const cards = [
     { big: "0.995", bigColor: C.accent2, head: "Teams' labels match the papers",
-      body: "Pooled Jaccard vs the authors' classes, GSE263468, all 3 teams (0.84–0.999 across 6 studies). Our blind Azimuth: 0.994." },
+      body: "Pooled Jaccard vs the authors' classes, GSE263468: 0.995–0.996 for all 3 teams (0.84–0.999 across 6 studies). Our blind Azimuth: 0.994." },
     { big: "0.7–0.8%", bigColor: C.accent2, head: "The sorted fraction is clean",
       body: "of 259,454 NeuN-sorted nuclei are not neurons (3 teams; 95% CI 0.47–1.16%). Glia pass at about 1/60 of their unsorted rate; marker-confirmed ones are RBFOX3-negative." },
     { big: "0.34", bigColor: C.accent1, head: "Chandelier cells are under-captured",
-      body: "Captured at 0.34 of the median subclass (95% CI 0.26–0.44). Excitatory 0.98–1.12; Sncg, Pax6, Vip, Sst 0.68–0.75 (within twofold)." },
+      body: "Captured at 0.34 of the median subclass (95% CI 0.26–0.44). Excitatory 0.98–1.13; Sncg, Pax6, Vip, Sst 0.68–0.75 (within twofold)." },
     { big: "5.5×", bigColor: C.accent1, head: "…and are lowest in NeuN transcript",
       body: "RBFOX3 5.5-fold below the average neuronal subclass, towards glia (17–20-fold below). Sorted chandelier nuclei carry 2× more (14 of 15 donors)." },
   ];
@@ -76,7 +76,7 @@ const THEME = {
   s.addImage({ objectName: "Figure: RBFOX3 vs capture", path: FIG, x: FX, y: FY, w: FW, h: FH,
     altText: "Scatter of neuronal subclasses: RBFOX3 in unsorted nuclei against relative capture by the NeuN sort; chandelier cells are the low outlier on both axes." });
   s.addText(
-    "Each point is a neuronal subclass (GSE263468, paired 10x: 26 units, 21 donors; bars are 95% intervals). Across all 17, RBFOX3 does not significantly predict capture (Spearman 0.35, one-sided p = 0.08): chandelier cells drive it, and Pvalb is low but captured.",
+    "Each point is a neuronal subclass (GSE263468, paired 10x: 26 units, 21 donors). Vertical bars: 95% intervals; horizontal: range over 4 studies. Across all 17, RBFOX3 does not significantly predict capture (Spearman 0.35, one-sided p = 0.08): chandelier cells drive it, and Pvalb is low but captured.",
     { objectName: "Figure caption", isTextBox: true, x: FX, y: FY + FH + 0.08, w: FW, h: 0.55, margin: 0,
       fontSize: 10.5, color: C.text2, valign: "top" });
 
