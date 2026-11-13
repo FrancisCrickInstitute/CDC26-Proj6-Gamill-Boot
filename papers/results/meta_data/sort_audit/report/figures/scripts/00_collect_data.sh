@@ -53,6 +53,10 @@ fi
 
 if want f3; then  # F3 negative sort test: its tidy tables, consensus counts and report
   [ -d "$FT/negative/tidy" ] && cp -p "$FT/negative/tidy/"*.tsv "$D/f3/"
+  # the status sensitivities (job 63973544; F3 REPORT.md section 3.2): named so that a missing one is reported
+  for f in status_sensitivity.tsv status_sensitivity_detection.tsv status_full_vs_primary_check.tsv; do
+    copy "$FT/negative/tidy/$f" "$D/f3"
+  done
   copy "$FT/negative/tidy/README.md" "$D/f3"
   [ -e "$FT/negative/results/a13/labels/consensus.tsv" ] && cp -p "$FT/negative/results/a13/labels/consensus.tsv" "$D/f3/consensus_a13.tsv"
   copy "$FT/negative/REPORT.md" "$D/f3"

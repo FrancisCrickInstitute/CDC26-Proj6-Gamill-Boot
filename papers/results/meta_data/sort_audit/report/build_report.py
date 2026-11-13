@@ -284,6 +284,36 @@ def appendix() -> str:
                           "rate_per_1000": "per 1,000 counts", "expected_share_at_1000": "expected at 1,000 counts",
                           "expected_share_at_neuron_rate": "expected at neuronal rate"}, ints=("n",)),
                 "Source: F3 `tidy/rbfox3_by_status.tsv`.")
+    p = DATA / "f3/status_sensitivity.tsv"
+    if p.exists():
+        d = read(p)
+        d = d[(d.study == "GSE263468") & (d.stratum == "all")
+              & d.labelling.isin(["cus", "fab", "cla", "cus_mmc", "f2_mmc", "az", "author"])]
+        section("F3: per-cell statuses of the NeuN-sorted fraction under the six reference and quantile settings",
+                md_table(d, ["labelling", "reference", "quantiles", "n_confirmed", "confirmed", "confirmed_kg_lo",
+                             "confirmed_kg_hi", "hybrid", "unsupported", "unresolved", "confirmed_minus_primary"],
+                         {"n_confirmed": "confirmed nuclei", "confirmed": "confirmed share", "confirmed_kg_lo": "KG lo",
+                          "confirmed_kg_hi": "KG hi", "confirmed_minus_primary": "confirmed minus primary"},
+                         ints=("n_confirmed",), nd=4),
+                "Source: F3 `tidy/status_sensitivity.tsv` (job 63973544), GSE263468, all chemistries, denominator all "
+                "NeuN-sorted nuclei; shares are proportions (0.0066 = 0.66%). Reference `internal_GSE263468`: the "
+                "study's own unsorted nuclei (primary); `pool_unsorted_studies`: unsorted nuclei of five other studies. "
+                "Quantiles q05_95 are the primary setting. The authors' labels were run at 5/95 only.")
+    p = DATA / "f3/status_sensitivity_detection.tsv"
+    if p.exists():
+        d = read(p)
+        d = d[(d.detected_changed == "True") | (d.protocol_changed == "True")]
+        section("F3: detection calls that change in at least one setting",
+                md_table(d, ["labelling", "class", "stratum", "reference", "quantiles", "n_calls", "n_confirmed_primary",
+                             "n_confirmed", "call_primary", "call", "protocol_level_claim_primary",
+                             "protocol_level_claim"],
+                         {"n_calls": "called nuclei", "n_confirmed_primary": "confirmed, primary",
+                          "n_confirmed": "confirmed, this setting", "call_primary": "call, primary",
+                          "call": "call, this setting", "protocol_level_claim_primary": "protocol claim, primary",
+                          "protocol_level_claim": "protocol claim, this setting"},
+                         ints=("n_calls", "n_confirmed_primary", "n_confirmed")),
+                "Source: F3 `tidy/status_sensitivity_detection.tsv`, rows flagged `detected_changed` or "
+                "`protocol_changed` (all GSE263468). `+f2`: a labelling with its QC-removed nuclei filled by F2's labels.")
     # F3
     p = DATA / "f3/offtarget_share.tsv"
     if p.exists():

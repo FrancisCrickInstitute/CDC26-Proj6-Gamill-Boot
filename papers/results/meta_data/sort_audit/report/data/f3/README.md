@@ -23,3 +23,6 @@ Added with A13:
 |---|---|---|
 | `rbfox3_by_status.tsv` | labelling × fraction × stratum × status × class | RBFOX3 (NeuN) detection against the per-cell statuses: share with ≥ 1 count (KG over donors), rate per 1,000 counts, expected share at 1,000 counts (Poisson), and the share expected if the nuclei carried RBFOX3 at the on-target neurons' rate at their own depth |
 | `what_moved_f1_to_a13.tsv` | study × fraction × labelling × category | Nuclei and share under F1's provisional mapping and under A13's tables, and the difference (denominator all, all chemistries) |
+| `status_sensitivity.tsv` | study × target set × labelling × reference × quantiles × stratum | Status shares (sorted fraction, denominator all) under the second reference and the 1/99, 10/90 quantiles, with differences from the primary configuration |
+| `status_sensitivity_detection.tsv` | labelling × class × stratum × reference × quantiles | Detection call and protocol-level claim under each configuration, flagged where they differ from the primary |
+| `status_full_vs_primary_check.tsv` | study × reference × quantiles | The full run's primary rows against the primary-only run (0 rows differ) |

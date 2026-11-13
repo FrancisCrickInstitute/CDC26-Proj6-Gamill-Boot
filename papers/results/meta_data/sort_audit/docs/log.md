@@ -163,6 +163,12 @@ Kept by the orchestrating agent. Times are given only where they were observed. 
     - **Detection calls:** 14 change in at least one setting. Astrocytes keep the protocol-level claim everywhere except Drop-seq at the strictest setting; microglia lose it only with the unsorted-studies reference at 1/99.
     - **Report:** the report agent was asked for the final rebuild.
 
+55. **Final report built, 14:29 UTC.** `report/REPORT.pdf` (78 pages, 12 MB) and `report/REPORT.html` (6.5 MB, self-contained) each have 14 figures embedded. No section is pending; the only "pending" left is the opening line saying so (checked by text extraction).
+    - **New section 4.6:** F3's six sensitivity settings by labelling. The old 4.6 and 4.7 are renumbered.
+    - **Appendix:** two new tables (shares under all six settings, the 14 changed detection calls).
+    - **Section 5.9:** one stale sentence fixed.
+    - **Fast track complete:** every analysis (F1 to F8, the label-to-class tables, all sensitivity checks) is finished and in the report. The one-slide summary is `slides/sort_audit_key_findings.pptx`.
+
 ## What the Azimuth run changes in the spec
 
 Applied in the second draft, together with the independent reviewer's findings.

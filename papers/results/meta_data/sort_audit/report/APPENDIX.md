@@ -1196,7 +1196,73 @@ Source: F3 `tidy/rbfox3_by_status.tsv`.
 | cus | unsorted | unresolved | 6,720 | 0.204 | 0.150 | 0.267 | 0.259 | 0.228 | 0.525 |
 | cus | unsorted | unlabelled | 9,627 | 0.646 | 0.532 | 0.749 | 0.623 | 0.464 | 0.738 |
 
-## A12. F3: off-target share of the NeuN-sorted fraction, every labelling
+## A12. F3: per-cell statuses of the NeuN-sorted fraction under the six reference and quantile settings
+
+Source: F3 `tidy/status_sensitivity.tsv` (job 63973544), GSE263468, all chemistries, denominator all NeuN-sorted nuclei; shares are proportions (0.0066 = 0.66%). Reference `internal_GSE263468`: the study's own unsorted nuclei (primary); `pool_unsorted_studies`: unsorted nuclei of five other studies. Quantiles q05_95 are the primary setting. The authors' labels were run at 5/95 only.
+
+| labelling | reference | quantiles | confirmed nuclei | confirmed share | KG lo | KG hi | hybrid | unsupported | unresolved | confirmed minus primary |
+|---|---|---|---|---|---|---|---|---|---|---|
+| author | internal_GSE263468 | q05_95 | 1,764 | 0.0068 | 0.0045 | 0.0099 | 0.00084 | 0.00036 | 0.00056 | 0.0000 |
+| author | pool_unsorted_studies | q05_95 | 1,518 | 0.0059 | 0.0038 | 0.0087 | 0.00035 | 0.00085 | 0.0015 | -0.00095 |
+| az | internal_GSE263468 | q01_99 | 1,034 | 0.0040 | 0.0025 | 0.0059 | 8.5e-05 | 3.5e-05 | 0.1785 | 0.00046 |
+| az | internal_GSE263468 | q05_95 | 914 | 0.0035 | 0.0022 | 0.0054 | 0.00033 | 7.7e-05 | 0.1787 | 0.0000 |
+| az | internal_GSE263468 | q10_90 | 786 | 0.0030 | 0.0018 | 0.0047 | 0.00057 | 5.4e-05 | 0.1790 | -0.00049 |
+| az | pool_unsorted_studies | q01_99 | 993 | 0.0038 | 0.0024 | 0.0058 | 2.7e-05 | 0.00012 | 0.1786 | 0.0003 |
+| az | pool_unsorted_studies | q05_95 | 836 | 0.0032 | 0.0020 | 0.0050 | 0.00011 | 0.00024 | 0.1791 | -0.0003 |
+| az | pool_unsorted_studies | q10_90 | 703 | 0.0027 | 0.0016 | 0.0043 | 0.00018 | 0.00012 | 0.1796 | -0.00081 |
+| cla | internal_GSE263468 | q01_99 | 1,744 | 0.0067 | 0.0044 | 0.0098 | 0.00024 | 0.00012 | 3.1e-05 | 0.00091 |
+| cla | internal_GSE263468 | q05_95 | 1,508 | 0.0058 | 0.0037 | 0.0087 | 0.00062 | 0.00032 | 0.00035 | 0.0000 |
+| cla | internal_GSE263468 | q10_90 | 1,291 | 0.0050 | 0.0031 | 0.0077 | 0.00098 | 0.00029 | 0.00086 | -0.00084 |
+| cla | pool_unsorted_studies | q01_99 | 1,641 | 0.0063 | 0.0041 | 0.0094 | 7.7e-05 | 0.00042 | 0.00029 | 0.00051 |
+| cla | pool_unsorted_studies | q05_95 | 1,291 | 0.0050 | 0.0031 | 0.0076 | 0.00028 | 0.00072 | 0.0011 | -0.00084 |
+| cla | pool_unsorted_studies | q10_90 | 1,046 | 0.0040 | 0.0024 | 0.0063 | 0.00037 | 0.00049 | 0.0022 | -0.0018 |
+| cus | internal_GSE263468 | q01_99 | 2,017 | 0.0078 | 0.0053 | 0.0111 | 0.00025 | 0.00018 | 0.0255 | 0.0012 |
+| cus | internal_GSE263468 | q05_95 | 1,716 | 0.0066 | 0.0044 | 0.0096 | 0.00074 | 0.00037 | 0.0260 | 0.0000 |
+| cus | internal_GSE263468 | q10_90 | 1,466 | 0.0057 | 0.0036 | 0.0084 | 0.0012 | 0.00028 | 0.0266 | -0.00096 |
+| cus | pool_unsorted_studies | q01_99 | 1,875 | 0.0072 | 0.0048 | 0.0104 | 8.9e-05 | 0.00047 | 0.0259 | 0.00061 |
+| cus | pool_unsorted_studies | q05_95 | 1,481 | 0.0057 | 0.0037 | 0.0085 | 0.00032 | 0.0008 | 0.0269 | -0.00091 |
+| cus | pool_unsorted_studies | q10_90 | 1,191 | 0.0046 | 0.0029 | 0.0069 | 0.00045 | 0.00049 | 0.0282 | -0.0020 |
+| cus_mmc | internal_GSE263468 | q01_99 | 2,436 | 0.0094 | 0.0067 | 0.0127 | 0.0013 | 0.0036 | 0.00025 | 0.0026 |
+| cus_mmc | internal_GSE263468 | q05_95 | 1,767 | 0.0068 | 0.0045 | 0.0098 | 0.0013 | 0.0053 | 0.0011 | 0.0000 |
+| cus_mmc | internal_GSE263468 | q10_90 | 1,497 | 0.0058 | 0.0037 | 0.0085 | 0.0018 | 0.0047 | 0.0023 | -0.0010 |
+| cus_mmc | pool_unsorted_studies | q01_99 | 2,073 | 0.0080 | 0.0055 | 0.0112 | 0.00082 | 0.0050 | 0.00078 | 0.0012 |
+| cus_mmc | pool_unsorted_studies | q05_95 | 1,551 | 0.0060 | 0.0039 | 0.0087 | 0.00097 | 0.0057 | 0.0020 | -0.00083 |
+| cus_mmc | pool_unsorted_studies | q10_90 | 1,191 | 0.0046 | 0.0029 | 0.0069 | 0.00062 | 0.0054 | 0.0040 | -0.0022 |
+| f2_mmc | internal_GSE263468 | q01_99 | 2,713 | 0.0105 | 0.0077 | 0.0138 | 0.0020 | 0.0042 | 0.00019 | 0.0033 |
+| f2_mmc | internal_GSE263468 | q05_95 | 1,866 | 0.0072 | 0.0049 | 0.0102 | 0.0017 | 0.0068 | 0.0012 | 0.0000 |
+| f2_mmc | internal_GSE263468 | q10_90 | 1,566 | 0.0060 | 0.0040 | 0.0088 | 0.0021 | 0.0061 | 0.0026 | -0.0012 |
+| f2_mmc | pool_unsorted_studies | q01_99 | 2,242 | 0.0086 | 0.0061 | 0.0118 | 0.00092 | 0.0064 | 0.00089 | 0.0014 |
+| f2_mmc | pool_unsorted_studies | q05_95 | 1,627 | 0.0063 | 0.0042 | 0.0090 | 0.0012 | 0.0072 | 0.0022 | -0.00092 |
+| f2_mmc | pool_unsorted_studies | q10_90 | 1,224 | 0.0047 | 0.0030 | 0.0071 | 0.00057 | 0.0070 | 0.0045 | -0.0025 |
+| fab | internal_GSE263468 | q01_99 | 1,730 | 0.0067 | 0.0044 | 0.0097 | 0.00021 | 0.00011 | 0.0237 | 0.00089 |
+| fab | internal_GSE263468 | q05_95 | 1,498 | 0.0058 | 0.0037 | 0.0086 | 0.0006 | 0.00029 | 0.0241 | 0.0000 |
+| fab | internal_GSE263468 | q10_90 | 1,287 | 0.0050 | 0.0031 | 0.0076 | 0.00097 | 0.00024 | 0.0246 | -0.00081 |
+| fab | pool_unsorted_studies | q01_99 | 1,627 | 0.0063 | 0.0040 | 0.0093 | 6.6e-05 | 0.0004 | 0.0240 | 0.0005 |
+| fab | pool_unsorted_studies | q05_95 | 1,280 | 0.0049 | 0.0030 | 0.0076 | 0.00026 | 0.0007 | 0.0248 | -0.00084 |
+| fab | pool_unsorted_studies | q10_90 | 1,040 | 0.0040 | 0.0024 | 0.0062 | 0.00035 | 0.00044 | 0.0259 | -0.0018 |
+
+## A13. F3: detection calls that change in at least one setting
+
+Source: F3 `tidy/status_sensitivity_detection.tsv`, rows flagged `detected_changed` or `protocol_changed` (all GSE263468). `+f2`: a labelling with its QC-removed nuclei filled by F2's labels.
+
+| labelling | class | stratum | reference | quantiles | called nuclei | confirmed, primary | confirmed, this setting | call, primary | call, this setting | protocol claim, primary | protocol claim, this setting |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| cus_mmc | microglia | all | internal_GSE263468 | q10_90 | 187 | 141 | 110 | not detected (fails rule 1) | detected, quantified | False | True |
+| cus_mmc | microglia | all | pool_unsorted_studies | q05_95 | 187 | 141 | 150 | not detected (fails rule 1) | detected, quantified | False | True |
+| cus_mmc+f2 | microglia | all | pool_unsorted_studies | q05_95 | 210 | 155 | 166 | not detected (fails rule 1) | detected, quantified | False | True |
+| cus | microglia | all | pool_unsorted_studies | q01_99 | 193 | 149 | 188 | detected, quantified | detected, quantified | True | False |
+| fab | microglia | all | pool_unsorted_studies | q01_99 | 148 | 119 | 144 | detected, quantified | detected, quantified | True | False |
+| fab | microglia | 10x | pool_unsorted_studies | q01_99 | 120 | 94 | 118 | detected, quantified | detected, quantified | True | False |
+| cla | microglia | all | pool_unsorted_studies | q01_99 | 156 | 121 | 151 | detected, quantified | detected, quantified | True | False |
+| cla | microglia | 10x | pool_unsorted_studies | q01_99 | 127 | 95 | 124 | detected, quantified | detected, quantified | True | False |
+| az | oligodendrocyte | all | pool_unsorted_studies | q10_90 | 249 | 213 | 117 | detected, quantified | not detected (fails rule 3e) | True | False |
+| az | astrocyte | dropseq | pool_unsorted_studies | q10_90 | 116 | 93 | 47 | detected, quantified | not detected (fails rule 3e) | True | False |
+| cus_mmc | microglia | all | pool_unsorted_studies | q10_90 | 187 | 141 | 133 | not detected (fails rule 1) | detected, quantified | False | True |
+| cus | astrocyte | dropseq | pool_unsorted_studies | q10_90 | 215 | 160 | 76 | detected, quantified | not detected (fails rule 3e) | True | False |
+| fab | astrocyte | dropseq | pool_unsorted_studies | q10_90 | 176 | 132 | 63 | detected, quantified | not detected (fails rule 3e) | True | False |
+| cla | astrocyte | dropseq | pool_unsorted_studies | q10_90 | 179 | 132 | 63 | detected, quantified | not detected (fails rule 3e) | True | False |
+
+## A14. F3: off-target share of the NeuN-sorted fraction, every labelling
 
 Source: F3 `tidy/offtarget_share.tsv`, denominator all deposited nuclei; shares are proportions (0.0082 = 0.82%). KG = Korn-Graubard (primary); KG-bm = its bias-reduced version. Labellings: cus/fab/cla curated teams; cus_mmc custom MapMyCells; *_ct_* the teams' CellTypist labels (fail the control, not used); az Azimuth (variants by confidence cut); f2_mmc our MapMyCells; X+f2 / X+az a team's labels with its QC-removed nuclei filled by ours; author the authors'.
 
@@ -1275,7 +1341,7 @@ Source: F3 `tidy/offtarget_share.tsv`, denominator all deposited nuclei; shares 
 | cla+az | 10x | 1,574 | 175,399 | 25 | 0.009 | 0.005 | 0.014 | 0.006 | 0.014 | 0.005 | 0.014 | 0.198 | 0.019 | 0.014 | 0.027 | passes |
 | cla+az | dropseq | 403 | 84,055 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 0.201 | 0.017 | 0.012 | 0.023 | passes |
 
-## A13. F3: GSE327289, nuclei outside the authors' vascular and immune selection
+## A15. F3: GSE327289, nuclei outside the authors' vascular and immune selection
 
 Source: F3 `tidy/gse327289_composition.tsv`. `off_target_secondary` counts microglia as on-target (the meaningful set); `off_target` counts them off-target.
 
@@ -1348,7 +1414,7 @@ Source: F3 `tidy/gse327289_composition.tsv`. `off_target_secondary` counts micro
 | cla_ct_pfc | off_target | 806 | 37,265 | 71 | 0.022 | 0.013 | 0.034 | 23 |
 | cla_ct_pfc | off_target_secondary | 669 | 37,265 | 71 | 0.018 | 0.010 | 0.030 | 23 |
 
-## A14. F8: chandelier cells, every embedding and neighbourhood size (rule 35)
+## A16. F8: chandelier cells, every embedding and neighbourhood size (rule 35)
 
 Source: F8 `labels/chandelier_verdict.tsv` (E1 own embedding, Harmony on donor; E2 the custom team's embedding; E3 Harmony on unit) and `labels_cap/chandelier_verdict.tsv` (E4, counts capped at 1,000 per nucleus, shown as E4_k100 and E4_k50). Relative capture against the median neighbourhood; neighbourhoods named by the custom team's labels (identical with F2's). The jackknife intervals run too narrow (F8 `labels/chandelier_summary_calibration.tsv`).
 
@@ -1363,7 +1429,7 @@ Source: F8 `labels/chandelier_verdict.tsv` (E1 own embedding, Harmony on donor; 
 | E4_k100 | 29 | 29 | 0.34 | 0.26 | 0.45 | agrees, beyond the margin | 0.38 |
 | E4_k50 | 37 | 31 | 0.47 | 0.35 | 0.64 | agrees in direction | 0.38 |
 
-## A15. F8: relative capture per subclass, E1, own embedding, k = 100
+## A17. F8: relative capture per subclass, E1, own embedding, k = 100
 
 Source: F8 `labels/subclass_summary.tsv`, rows `E1_k100`, labels `cus`. Median neighbourhood among those the subclass dominates (at least 70% of cells), against the median neighbourhood overall.
 
@@ -1388,7 +1454,7 @@ Source: F8 `labels/subclass_summary.tsv`, rows `E1_k100`, labels `cus`. Median n
 | Sst Chodl | 257 | 5 | 2 | 1 | 0.78 | 0.57 | 1.06 |  | not assessable |
 | Vip | 10,018 | 338 | 98 | 39 | 1.00 | 0.86 | 1.17 | 0.71 | captured |
 
-## A16. F8: relative capture per subclass, E4, counts capped, k = 100
+## A18. F8: relative capture per subclass, E4, counts capped, k = 100
 
 Source: F8 `labels_cap/subclass_summary.tsv`, rows `E1_k100`, labels `cus`. Median neighbourhood among those the subclass dominates (at least 70% of cells), against the median neighbourhood overall.
 
@@ -1413,7 +1479,7 @@ Source: F8 `labels_cap/subclass_summary.tsv`, rows `E1_k100`, labels `cus`. Medi
 | Sst Chodl | 257 | 1 | 0 | 0 | 1.13 | 0.79 | 1.61 |  | not assessable |
 | Vip | 10,018 | 296 | 35 | 0 | 0.85 | 0.75 | 0.96 | 0.71 | captured |
 
-## A17. F8: library depth against capture, per paired unit
+## A19. F8: library depth against capture, per paired unit
 
 Source: F8 `labels/loss_groups_by_unit_depth.tsv` and `labels/chandelier_by_unit_depth.tsv` (post hoc, RULES.md addendum 3). Spearman over the 26 units, from F8's log: loss groups −0.91 (p = 9e−11); chandelier 0.13 (p = 0.54).
 
@@ -1446,11 +1512,11 @@ Source: F8 `labels/loss_groups_by_unit_depth.tsv` and `labels/chandelier_by_unit
 | GSE263468_D137\|Prefrontal cortex (BA9)\|10x_3p_v3 | 1.48 | 5,021 | 1,859 | -1.34 | 17 | 30 | -2.23 |
 | GSE263468_D112\|Prefrontal cortex (BA9)\|10x_3p_v3 | 1.95 | 6,619 | 1,988 | -1.73 | 50 | 27 | -0.86 |
 
-## A18. Provenance of this build
+## A20. Provenance of this build
 
-- Built: 2026-11-13 14:12 UTC by `report/build_report.py`.
-- `REPORT.md` SHA-256: `fb3a6c9295a8d3ef`.
-- Package commit: `9f2e4e3 2026-11-13 14:03:54 +0000 sort-audit: F8 label-free check agrees on chandelier loss; slide updated` on branch `sort-audit-package` of FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot (the clone that carries this package). The report folder may be newer than that commit.
+- Built: 2026-11-13 14:29 UTC by `report/build_report.py`.
+- `REPORT.md` SHA-256: `e407010431317695`.
+- Package commit: `9646f63 2026-11-13 14:26:51 +0000 sort-audit: F3 sensitivity analyses finished` on branch `sort-audit-package` of FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot (the clone that carries this package). The report folder may be newer than that commit.
 - NEMO job IDs: section 7.3 of the report. Analysis folders on NEMO: `/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/<folder>/`.
 
 **Data files read by the figures and this appendix**
@@ -1460,8 +1526,8 @@ Source: F8 `labels/loss_groups_by_unit_depth.tsv` and `labels/chandelier_by_unit
 | `data/f1/dropped_cells_profile.tsv` | 5,601 | `720d849cbd67dde4` | fasttrack/harvest/ (F1; NEMO results/sort_audit/fasttrack/harvest/) |
 | `data/f1/match_counts.tsv` | 1,776 | `406c20564fc58051` | fasttrack/harvest/ (F1; NEMO results/sort_audit/fasttrack/harvest/) |
 | `data/f1/vocab_to_class.tsv` | 897,466 | `380208bde0697ac2` | fasttrack/harvest/ (F1; NEMO results/sort_audit/fasttrack/harvest/) |
-| `data/f3/README.md` | 4,397 | `e113e0e20eb6d89c` | fasttrack/negative/tidy/ (F3) |
-| `data/f3/REPORT.md` | 36,294 | `bd647633d0c03ca4` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/README.md` | 5,011 | `b599835004f4490f` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/REPORT.md` | 39,244 | `69b2e5b52b91fddc` | fasttrack/negative/tidy/ (F3) |
 | `data/f3/consensus_a13.tsv` | 75,521 | `6e73b6bfed40885d` | fasttrack/negative/tidy/ (F3) |
 | `data/f3/detection_labels.tsv` | 845,509 | `750371a0ba4a652b` | fasttrack/negative/tidy/ (F3) |
 | `data/f3/floor.tsv` | 921,086 | `59f5b0e2d9af9f7f` | fasttrack/negative/tidy/ (F3) |
@@ -1473,6 +1539,9 @@ Source: F8 `labels/loss_groups_by_unit_depth.tsv` and `labels/chandelier_by_unit
 | `data/f3/rbfox3_by_status.tsv` | 344,564 | `18f7b95bd65e082b` | fasttrack/negative/tidy/ (F3) |
 | `data/f3/status_counts.tsv` | 5,232,152 | `59b3670055361294` | fasttrack/negative/tidy/ (F3) |
 | `data/f3/status_detection.tsv` | 782,821 | `edba9d2e07b7ad83` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/status_full_vs_primary_check.tsv` | 136 | `670d79fa4fb7f6f6` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/status_sensitivity.tsv` | 56,306 | `2c52857f42687c14` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/status_sensitivity_detection.tsv` | 515,727 | `41110df711d70199` | fasttrack/negative/tidy/ (F3) |
 | `data/f3/what_moved_f1_to_a13.tsv` | 69,404 | `eae4d945fa428dff` | fasttrack/negative/tidy/ (F3) |
 | `data/f4/REPORT.md` | 32,267 | `6ad5df83145c07b2` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
 | `data/f4/cell_accounting_vs_authors.tsv` | 31,179 | `6fae77c3bbe10672` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |

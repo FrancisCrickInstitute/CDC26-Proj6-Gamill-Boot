@@ -210,6 +210,30 @@ From F6's per-cell RBFOX3 counts (`profiles/rbfox3_per_cell.tsv.gz`, all 424,528
 - **Hybrids** are intermediate (9–11% detected), as doublets or glia carrying neuronal material would be.
 - **The unsupported calls carry RBFOX3 at nearly the neuronal rate** (0.58 against 0.67 per 1,000 counts). They are neurons that MapMyCells misclassified. This independently confirms the status rules.
 
+### 3.2 Sensitivity analyses (job 63973544; `tidy/status_sensitivity.tsv`, `tidy/status_sensitivity_detection.tsv`)
+
+The full status run repeats section 3 with the second reference (unsorted nuclei of GSE243292, GSE303823, GSE284141, GSE138852 and GSE287652 that both metadata-free classifiers place in the same class) and with the status quantiles at 1/99 and 10/90 (spec 6.4, 6.8). Its primary configuration reproduces the primary-only run exactly (0 of 24,780 rows differ).
+
+Confirmed off-target single nuclei, % of all NeuN-sorted nuclei (denominator all, all chemistries):
+
+| Labelling | Internal 1/99 | **Internal 5/95 (primary)** | Internal 10/90 | Pool 1/99 | Pool 5/95 | Pool 10/90 |
+|---|---|---|---|---|---|---|
+| Custom curated | 0.78 | **0.66** | 0.57 | 0.72 | 0.57 | 0.46 |
+| fable5.1 curated | 0.67 | **0.58** | 0.50 | 0.63 | 0.49 | 0.40 |
+| clawbio curated | 0.67 | **0.58** | 0.50 | 0.63 | 0.50 | 0.40 |
+| Custom MapMyCells | 0.94 | **0.68** | 0.58 | 0.80 | 0.60 | 0.46 |
+| F2 MapMyCells | 1.05 | **0.72** | 0.60 | 0.86 | 0.63 | 0.47 |
+| Azimuth | 0.40 | **0.35** | 0.30 | 0.38 | 0.32 | 0.27 |
+
+- **The quantiles move the confirmed share in the expected direction.** By the teams' labels it runs from 0.40% at the strictest setting (pool reference, 10/90) to 0.78% at the loosest (internal, 1/99). The pool reference confirms about 15% fewer nuclei than the internal one: the unsorted studies' glia carry less neuronal ambient RNA than glia of the same preparation, so more sorted glia count as hybrids or unsupported against them. This is the effect spec 6.4 anticipated in preferring the internal control. Hybrids stay at or below 0.12% (teams) and unsupported calls at or below 0.08% (teams) in every setting. The per-cell MapMyCells' unsupported share stays at 0.36–0.72%.
+- **Verdicts.** Of all detection calls on classes with at least 30 called nuclei, 14 change in at least one setting:
+  - Astrocytes stay detected with a protocol-level claim, pooled and in 10x, by every team labelling in all six settings. Only in Drop-seq, at the strictest setting (pool reference, 10/90), do they fail the marker rule (custom, fable5.1, clawbio, Azimuth). There, 63–76 confirmed nuclei remain where the primary had 132–160.
+  - Microglia stay detected by the teams in all settings. They lose the protocol-level claim only with the pool reference at 1/99, where the floor rises. The per-cell MapMyCells gains microglia detection in three settings.
+  - Oligodendrocytes and precursors for the teams: no change. They fail only rule 4 (Azimuth's agreement) in every setting. Azimuth's own oligodendrocyte detection is lost at pool 10/90.
+- **GSE327289** (secondary target set): confirmed nuclei outside the selection are 0.21–0.64% at 1/99, 0.05–0.29% at 5/95 and 0.02–0.15% at 10/90. They stay well under the 1.7–4.0% the labels alone give.
+
+**Nothing in the headline moves.** The off-target shares, the within-donor ratios and the tenfold control do not use the statuses, so they are untouched. Confirmed contamination stays at about 0.4–0.8% of sorted nuclei by every team labelling. Astrocytes are detected at every setting except the strictest one in Drop-seq.
+
 ## 4. Caveats that bear on the numbers
 
 - **Teams' labels are not blind and are smoothed.** The curated labels (`cus`, `fab`, `cla`) were made by pipelines that could see the sort column, and they are cluster-majority labels. Scattered off-target nuclei inside neuron clusters vanish, and small mixed clusters are relabelled wholesale. The 98% agreement among them, and with the authors, is partly shared method. The marker-confirmed counts (section 3) do not depend on that.
@@ -311,7 +335,7 @@ Shares are of all 37,265 deposited nuclei.
 | Tidy extracts and tables | 63973204, 63973255, 63973332–3, 63973398, 63973434, 63973439–40 | |
 | What moved | 63973442 | |
 | Superseded or cancelled before output was used | 63971824, 63973095, 63973193, 63973253, 63973396 | |
-| Full status (second reference, quantile sensitivity), A13 | 63973544 | still running at the time of writing; output to `out/a13/status_full/` |
+| Full status (second reference, quantile sensitivity), A13 | 63973544 | COMPLETED 00:40:58, exit 0; `out/a13/status_full/`; section 3.2 |
 
 **Inferred, not measured.**
 
@@ -327,7 +351,6 @@ Shares are of all 37,265 deposited nuclei.
 - Clustering and description of the unresolved nuclei.
 - The Rogan-Gladen correction (excluded by the spec).
 - For GSE327289: no floor, no rules 1 and 4, no new cell typing (by decision).
-- The second reference and the 1/99 and 10/90 quantile sensitivity analyses are in the full status job, still running when this was written. The provisional versions of the primary results did not differ materially from the A13 ones.
 
 ## Files
 
