@@ -1,0 +1,17 @@
+analysis	pool	flag	flag_detail	category	detail	partial
+B2	excGSE263468	sex	sex	no detectable effect	10 classes tested	0
+B2	excGSE263468	chemistry	chemistry	not separable	split along study lines	0
+B2	excGSE263468	region	region	not separable	split along study lines	0
+B2	excGSE263468	sort	sort	not separable	split along study lines	0
+B2	excGSE263468	apoe4	apoe4	not assessable	< 3 donors of a condition in a half	0
+B2	excGSE263468	age	age	no detectable effect	4 classes tested; 1 crit. in 2	2
+B2	excGSE263468	pmi	pmi	not assessable	< 3 donors of a condition in a half	0
+B2	excGSE263468	study	study	matters	for Microglia (+PVM) without GSE327289; provisional	7
+B2	ALL	sex	sex	no detectable effect	6 classes tested; 3 classes awaiting	0
+B2	ALL	chemistry	chemistry	no detectable effect	1 class tested; 1 crit. in 1; 3 classes awaiting	1
+B2	ALL	region	region	no detectable effect	3 classes tested; 3 classes awaiting	0
+B2	ALL	sort	sort	no detectable effect	2 classes tested; 1 crit. in 1; 3 classes awaiting	1
+B2	ALL	apoe4	apoe4	no detectable effect	2 classes tested; 3 classes awaiting	0
+B2	ALL	age	age	no detectable effect	6 classes tested; 3 classes awaiting	0
+B2	ALL	pmi	pmi	no detectable effect	3 classes tested; 3 classes awaiting	0
+B2	ALL	study	study	matters	for GABAergic without GSE263468 and Microglia (+PVM) without GSE327289; provisional; 3 classes awaiting	5

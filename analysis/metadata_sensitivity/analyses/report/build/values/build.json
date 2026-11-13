@@ -1,11 +1,11 @@
 {
- "date_utc": "2026-11-13 14:51",
+ "date_utc": "2026-11-13 15:01",
  "date": "13 November 2026",
- "trackb_commit": "869ddaf",
+ "trackb_commit": "c422d09",
  "trackb_branch": "metadata-sensitivity",
- "trackb_commit_time": "2026-11-13 14:46",
- "n_included": "4",
+ "trackb_commit_time": "2026-11-13 14:52",
+ "n_included": "5",
  "n_analyses": "5",
- "included_list": "B1, B4 (interim), B3, B5",
- "awaiting_list": "B2"
+ "included_list": "B1, B4 (interim), B3, B2 (interim), B5",
+ "awaiting_list": "none"
 }

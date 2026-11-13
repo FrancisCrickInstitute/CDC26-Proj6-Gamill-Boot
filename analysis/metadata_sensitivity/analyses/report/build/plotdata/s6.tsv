@@ -1,0 +1,440 @@
+figure	pool	class	flag	level	quantity	value	axis_label	x_label
+de-full	exc	glutamatergic neuron			n_sig	1009.0	Glutamatergic	
+de-full	exc	GABAergic interneuron			n_sig	30.0	GABAergic	
+de-full	exc	astrocyte			n_sig	566.0	Astrocyte	
+de-full	exc	oligodendrocyte			n_sig	121.0	Oligodendrocyte	
+de-full	exc	oligodendrocyte precursor cell			n_sig	23.0	OPC	
+de-full	exc	microglial cell			n_sig	297.0	Microglia (+PVM)	
+de-full	exc	endothelial cell			n_sig	201.0	Endothelial	
+de-full	exc	pericyte			n_sig	11.0	Pericyte	
+de-full	exc	fibroblast			n_sig	0.0	Fibroblast	
+de-full	exc	T cell			n_sig	21.0	T cell (+NK)	
+de-full	all	GABAergic interneuron			n_sig	1374.0	GABAergic	
+de-full	all	astrocyte			n_sig	1064.0	Astrocyte	
+de-full	all	microglial cell			n_sig	341.0	Microglia (+PVM)	
+de-full	all	endothelial cell			n_sig	156.0	Endothelial	
+de-full	all	pericyte			n_sig	29.0	Pericyte	
+de-full	all	fibroblast			n_sig	3.0	Fibroblast	
+de-full	all	T cell			n_sig	2.0	T cell (+NK)	
+de-full	all	smooth muscle cell			n_sig	3.0	Smooth muscle	
+de-verdicts	exc	glutamatergic neuron	sex		verdict	no detectable effect	Sex	Glutamatergic
+de-verdicts	exc	GABAergic interneuron	sex		verdict	no detectable effect	Sex	GABAergic
+de-verdicts	exc	astrocyte	sex		verdict	no detectable effect	Sex	Astrocyte
+de-verdicts	exc	oligodendrocyte	sex		verdict	no detectable effect	Sex	Oligodendrocyte
+de-verdicts	exc	oligodendrocyte precursor cell	sex		verdict	no detectable effect	Sex	OPC
+de-verdicts	exc	microglial cell	sex		verdict	no detectable effect	Sex	Microglia (+PVM)
+de-verdicts	exc	endothelial cell	sex		verdict	no detectable effect	Sex	Endothelial
+de-verdicts	exc	pericyte	sex		verdict	no detectable effect	Sex	Pericyte
+de-verdicts	exc	fibroblast	sex		verdict	no detectable effect	Sex	Fibroblast
+de-verdicts	exc	T cell	sex		verdict	no detectable effect	Sex	T cell (+NK)
+de-verdicts	exc	glutamatergic neuron	chemistry		verdict	not assessable	Chemistry	Glutamatergic
+de-verdicts	exc	GABAergic interneuron	chemistry		verdict	not separable	Chemistry	GABAergic
+de-verdicts	exc	astrocyte	chemistry		verdict	not separable	Chemistry	Astrocyte
+de-verdicts	exc	oligodendrocyte	chemistry		verdict	not separable	Chemistry	Oligodendrocyte
+de-verdicts	exc	oligodendrocyte precursor cell	chemistry		verdict	not separable	Chemistry	OPC
+de-verdicts	exc	microglial cell	chemistry		verdict	not separable	Chemistry	Microglia (+PVM)
+de-verdicts	exc	endothelial cell	chemistry		verdict	not assessable	Chemistry	Endothelial
+de-verdicts	exc	pericyte	chemistry		verdict	not assessable	Chemistry	Pericyte
+de-verdicts	exc	fibroblast	chemistry		verdict	not separable	Chemistry	Fibroblast
+de-verdicts	exc	T cell	chemistry		verdict	not assessable	Chemistry	T cell (+NK)
+de-verdicts	exc	glutamatergic neuron	region		verdict	not assessable	Region	Glutamatergic
+de-verdicts	exc	GABAergic interneuron	region		verdict	not assessable	Region	GABAergic
+de-verdicts	exc	astrocyte	region		verdict	not separable	Region	Astrocyte
+de-verdicts	exc	oligodendrocyte	region		verdict	not separable	Region	Oligodendrocyte
+de-verdicts	exc	oligodendrocyte precursor cell	region		verdict	not separable	Region	OPC
+de-verdicts	exc	microglial cell	region		verdict	not separable	Region	Microglia (+PVM)
+de-verdicts	exc	endothelial cell	region		verdict	not separable	Region	Endothelial
+de-verdicts	exc	pericyte	region		verdict	not separable	Region	Pericyte
+de-verdicts	exc	fibroblast	region		verdict	not separable	Region	Fibroblast
+de-verdicts	exc	T cell	region		verdict	not assessable	Region	T cell (+NK)
+de-verdicts	exc	glutamatergic neuron	sort		verdict	not assessable	Sort	Glutamatergic
+de-verdicts	exc	GABAergic interneuron	sort		verdict	not assessable	Sort	GABAergic
+de-verdicts	exc	astrocyte	sort		verdict	not separable	Sort	Astrocyte
+de-verdicts	exc	oligodendrocyte	sort		verdict	not assessable	Sort	Oligodendrocyte
+de-verdicts	exc	oligodendrocyte precursor cell	sort		verdict	not assessable	Sort	OPC
+de-verdicts	exc	microglial cell	sort		verdict	not separable	Sort	Microglia (+PVM)
+de-verdicts	exc	endothelial cell	sort		verdict	not separable	Sort	Endothelial
+de-verdicts	exc	pericyte	sort		verdict	not separable	Sort	Pericyte
+de-verdicts	exc	fibroblast	sort		verdict	not separable	Sort	Fibroblast
+de-verdicts	exc	T cell	sort		verdict	not assessable	Sort	T cell (+NK)
+de-verdicts	exc	glutamatergic neuron	apoe4		verdict	not assessable	APOE4	Glutamatergic
+de-verdicts	exc	GABAergic interneuron	apoe4		verdict	not assessable	APOE4	GABAergic
+de-verdicts	exc	astrocyte	apoe4		verdict	not assessable	APOE4	Astrocyte
+de-verdicts	exc	oligodendrocyte	apoe4		verdict	not assessable	APOE4	Oligodendrocyte
+de-verdicts	exc	oligodendrocyte precursor cell	apoe4		verdict	not assessable	APOE4	OPC
+de-verdicts	exc	microglial cell	apoe4		verdict	not assessable	APOE4	Microglia (+PVM)
+de-verdicts	exc	endothelial cell	apoe4		verdict	not assessable	APOE4	Endothelial
+de-verdicts	exc	pericyte	apoe4		verdict	not assessable	APOE4	Pericyte
+de-verdicts	exc	fibroblast	apoe4		verdict	not assessable	APOE4	Fibroblast
+de-verdicts	exc	T cell	apoe4		verdict	not assessable	APOE4	T cell (+NK)
+de-verdicts	exc	glutamatergic neuron	age		verdict	not assessable	Age	Glutamatergic
+de-verdicts	exc	GABAergic interneuron	age		verdict	not assessable	Age	GABAergic
+de-verdicts	exc	astrocyte	age		verdict	no detectable effect (b only)	Age	Astrocyte
+de-verdicts	exc	oligodendrocyte	age		verdict	not assessable	Age	Oligodendrocyte
+de-verdicts	exc	oligodendrocyte precursor cell	age		verdict	not assessable	Age	OPC
+de-verdicts	exc	microglial cell	age		verdict	no detectable effect (b only)	Age	Microglia (+PVM)
+de-verdicts	exc	endothelial cell	age		verdict	no detectable effect	Age	Endothelial
+de-verdicts	exc	pericyte	age		verdict	no detectable effect	Age	Pericyte
+de-verdicts	exc	fibroblast	age		verdict	not assessable	Age	Fibroblast
+de-verdicts	exc	T cell	age		verdict	not assessable	Age	T cell (+NK)
+de-verdicts	exc	glutamatergic neuron	pmi		verdict	not assessable	PMI	Glutamatergic
+de-verdicts	exc	GABAergic interneuron	pmi		verdict	not assessable	PMI	GABAergic
+de-verdicts	exc	astrocyte	pmi		verdict	not assessable	PMI	Astrocyte
+de-verdicts	exc	oligodendrocyte	pmi		verdict	not assessable	PMI	Oligodendrocyte
+de-verdicts	exc	oligodendrocyte precursor cell	pmi		verdict	not assessable	PMI	OPC
+de-verdicts	exc	microglial cell	pmi		verdict	not assessable	PMI	Microglia (+PVM)
+de-verdicts	exc	endothelial cell	pmi		verdict	not assessable	PMI	Endothelial
+de-verdicts	exc	pericyte	pmi		verdict	not assessable	PMI	Pericyte
+de-verdicts	exc	fibroblast	pmi		verdict	not assessable	PMI	Fibroblast
+de-verdicts	exc	T cell	pmi		verdict	not assessable	PMI	T cell (+NK)
+de-verdicts	exc	glutamatergic neuron	study:GSE243292		verdict	no detectable effect (b only)	Study left out: GSE243292	Glutamatergic
+de-verdicts	exc	GABAergic interneuron	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	GABAergic
+de-verdicts	exc	astrocyte	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	Astrocyte
+de-verdicts	exc	oligodendrocyte	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	Oligodendrocyte
+de-verdicts	exc	oligodendrocyte precursor cell	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	OPC
+de-verdicts	exc	microglial cell	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	Microglia (+PVM)
+de-verdicts	exc	endothelial cell	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	Endothelial
+de-verdicts	exc	pericyte	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	Pericyte
+de-verdicts	exc	fibroblast	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	Fibroblast
+de-verdicts	exc	glutamatergic neuron	study:GSE303823		verdict	no detectable effect (b only)	Study left out: GSE303823	Glutamatergic
+de-verdicts	exc	GABAergic interneuron	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	GABAergic
+de-verdicts	exc	astrocyte	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	Astrocyte
+de-verdicts	exc	oligodendrocyte	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	Oligodendrocyte
+de-verdicts	exc	oligodendrocyte precursor cell	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	OPC
+de-verdicts	exc	microglial cell	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	Microglia (+PVM)
+de-verdicts	exc	endothelial cell	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	Endothelial
+de-verdicts	exc	pericyte	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	Pericyte
+de-verdicts	exc	glutamatergic neuron	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Glutamatergic
+de-verdicts	exc	GABAergic interneuron	study:GSE284141		verdict	no detectable effect (a only)	Study left out: GSE284141	GABAergic
+de-verdicts	exc	astrocyte	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Astrocyte
+de-verdicts	exc	oligodendrocyte	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Oligodendrocyte
+de-verdicts	exc	oligodendrocyte precursor cell	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	OPC
+de-verdicts	exc	microglial cell	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Microglia (+PVM)
+de-verdicts	exc	endothelial cell	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Endothelial
+de-verdicts	exc	pericyte	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Pericyte
+de-verdicts	exc	fibroblast	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Fibroblast
+de-verdicts	exc	astrocyte	study:GSE327289		verdict	no detectable effect	Study left out: GSE327289	Astrocyte
+de-verdicts	exc	microglial cell	study:GSE327289		verdict	matters	Study left out: GSE327289	Microglia (+PVM)
+de-verdicts	exc	endothelial cell	study:GSE327289		verdict	no detectable effect (a only)	Study left out: GSE327289	Endothelial
+de-verdicts	exc	pericyte	study:GSE327289		verdict	no detectable effect (a only)	Study left out: GSE327289	Pericyte
+de-verdicts	exc	fibroblast	study:GSE327289		verdict	no detectable effect (a only)	Study left out: GSE327289	Fibroblast
+de-verdicts	exc	T cell	study:GSE327289		verdict	not assessable	Study left out: GSE327289	T cell (+NK)
+de-verdicts	exc	GABAergic interneuron	study:GSE138852		verdict	no detectable effect	Study left out: GSE138852	GABAergic
+de-verdicts	exc	astrocyte	study:GSE138852		verdict	no detectable effect	Study left out: GSE138852	Astrocyte
+de-verdicts	exc	oligodendrocyte	study:GSE138852		verdict	no detectable effect	Study left out: GSE138852	Oligodendrocyte
+de-verdicts	exc	oligodendrocyte precursor cell	study:GSE138852		verdict	no detectable effect (b only)	Study left out: GSE138852	OPC
+de-verdicts	exc	microglial cell	study:GSE138852		verdict	no detectable effect	Study left out: GSE138852	Microglia (+PVM)
+de-verdicts	exc	fibroblast	study:GSE138852		verdict	no detectable effect	Study left out: GSE138852	Fibroblast
+de-verdicts	all	GABAergic interneuron	sex		verdict	no detectable effect	Sex	GABAergic
+de-verdicts	all	astrocyte	sex		verdict	no detectable effect	Sex	Astrocyte
+de-verdicts	all	microglial cell	sex		verdict	no detectable effect	Sex	Microglia (+PVM)
+de-verdicts	all	endothelial cell	sex		verdict	no detectable effect	Sex	Endothelial
+de-verdicts	all	pericyte	sex		verdict	no detectable effect	Sex	Pericyte
+de-verdicts	all	fibroblast	sex		verdict	not assessable	Sex	Fibroblast
+de-verdicts	all	T cell	sex		verdict	no detectable effect	Sex	T cell (+NK)
+de-verdicts	all	smooth muscle cell	sex		verdict	not assessable	Sex	Smooth muscle
+de-verdicts	all	GABAergic interneuron	chemistry		verdict	no detectable effect (b only)	Chemistry	GABAergic
+de-verdicts	all	astrocyte	chemistry		verdict	not assessable	Chemistry	Astrocyte
+de-verdicts	all	microglial cell	chemistry		verdict	not assessable	Chemistry	Microglia (+PVM)
+de-verdicts	all	endothelial cell	chemistry		verdict	not assessable	Chemistry	Endothelial
+de-verdicts	all	pericyte	chemistry		verdict	not separable	Chemistry	Pericyte
+de-verdicts	all	fibroblast	chemistry		verdict	not assessable	Chemistry	Fibroblast
+de-verdicts	all	T cell	chemistry		verdict	not assessable	Chemistry	T cell (+NK)
+de-verdicts	all	smooth muscle cell	chemistry		verdict	not assessable	Chemistry	Smooth muscle
+de-verdicts	all	GABAergic interneuron	region		verdict	no detectable effect	Region	GABAergic
+de-verdicts	all	astrocyte	region		verdict	no detectable effect	Region	Astrocyte
+de-verdicts	all	microglial cell	region		verdict	no detectable effect	Region	Microglia (+PVM)
+de-verdicts	all	endothelial cell	region		verdict	not separable	Region	Endothelial
+de-verdicts	all	pericyte	region		verdict	not separable	Region	Pericyte
+de-verdicts	all	fibroblast	region		verdict	not assessable	Region	Fibroblast
+de-verdicts	all	T cell	region		verdict	not separable	Region	T cell (+NK)
+de-verdicts	all	smooth muscle cell	region		verdict	not assessable	Region	Smooth muscle
+de-verdicts	all	GABAergic interneuron	sort		verdict	no detectable effect	Sort	GABAergic
+de-verdicts	all	astrocyte	sort		verdict	no detectable effect (a only)	Sort	Astrocyte
+de-verdicts	all	microglial cell	sort		verdict	not assessable	Sort	Microglia (+PVM)
+de-verdicts	all	endothelial cell	sort		verdict	not separable	Sort	Endothelial
+de-verdicts	all	pericyte	sort		verdict	not separable	Sort	Pericyte
+de-verdicts	all	fibroblast	sort		verdict	not assessable	Sort	Fibroblast
+de-verdicts	all	T cell	sort		verdict	not separable	Sort	T cell (+NK)
+de-verdicts	all	smooth muscle cell	sort		verdict	not assessable	Sort	Smooth muscle
+de-verdicts	all	GABAergic interneuron	apoe4		verdict	no detectable effect	APOE4	GABAergic
+de-verdicts	all	astrocyte	apoe4		verdict	no detectable effect	APOE4	Astrocyte
+de-verdicts	all	microglial cell	apoe4		verdict	not assessable	APOE4	Microglia (+PVM)
+de-verdicts	all	endothelial cell	apoe4		verdict	not assessable	APOE4	Endothelial
+de-verdicts	all	pericyte	apoe4		verdict	not assessable	APOE4	Pericyte
+de-verdicts	all	fibroblast	apoe4		verdict	not assessable	APOE4	Fibroblast
+de-verdicts	all	T cell	apoe4		verdict	not assessable	APOE4	T cell (+NK)
+de-verdicts	all	smooth muscle cell	apoe4		verdict	not assessable	APOE4	Smooth muscle
+de-verdicts	all	GABAergic interneuron	age		verdict	no detectable effect	Age	GABAergic
+de-verdicts	all	astrocyte	age		verdict	no detectable effect	Age	Astrocyte
+de-verdicts	all	microglial cell	age		verdict	no detectable effect	Age	Microglia (+PVM)
+de-verdicts	all	endothelial cell	age		verdict	no detectable effect	Age	Endothelial
+de-verdicts	all	pericyte	age		verdict	no detectable effect	Age	Pericyte
+de-verdicts	all	fibroblast	age		verdict	not assessable	Age	Fibroblast
+de-verdicts	all	T cell	age		verdict	no detectable effect	Age	T cell (+NK)
+de-verdicts	all	smooth muscle cell	age		verdict	not assessable	Age	Smooth muscle
+de-verdicts	all	GABAergic interneuron	pmi		verdict	no detectable effect	PMI	GABAergic
+de-verdicts	all	astrocyte	pmi		verdict	no detectable effect	PMI	Astrocyte
+de-verdicts	all	microglial cell	pmi		verdict	no detectable effect	PMI	Microglia (+PVM)
+de-verdicts	all	endothelial cell	pmi		verdict	not assessable	PMI	Endothelial
+de-verdicts	all	pericyte	pmi		verdict	not assessable	PMI	Pericyte
+de-verdicts	all	fibroblast	pmi		verdict	not assessable	PMI	Fibroblast
+de-verdicts	all	T cell	pmi		verdict	not assessable	PMI	T cell (+NK)
+de-verdicts	all	smooth muscle cell	pmi		verdict	not assessable	PMI	Smooth muscle
+de-verdicts	all	GABAergic interneuron	study:GSE263468		verdict	matters	Study left out: GSE263468	GABAergic
+de-verdicts	all	astrocyte	study:GSE263468		verdict	no detectable effect	Study left out: GSE263468	Astrocyte
+de-verdicts	all	microglial cell	study:GSE263468		verdict	no detectable effect	Study left out: GSE263468	Microglia (+PVM)
+de-verdicts	all	GABAergic interneuron	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	GABAergic
+de-verdicts	all	astrocyte	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	Astrocyte
+de-verdicts	all	microglial cell	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	Microglia (+PVM)
+de-verdicts	all	endothelial cell	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	Endothelial
+de-verdicts	all	pericyte	study:GSE243292		verdict	no detectable effect	Study left out: GSE243292	Pericyte
+de-verdicts	all	GABAergic interneuron	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	GABAergic
+de-verdicts	all	astrocyte	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	Astrocyte
+de-verdicts	all	microglial cell	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	Microglia (+PVM)
+de-verdicts	all	endothelial cell	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	Endothelial
+de-verdicts	all	pericyte	study:GSE303823		verdict	no detectable effect	Study left out: GSE303823	Pericyte
+de-verdicts	all	GABAergic interneuron	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	GABAergic
+de-verdicts	all	astrocyte	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Astrocyte
+de-verdicts	all	microglial cell	study:GSE284141		verdict	no detectable effect (a only)	Study left out: GSE284141	Microglia (+PVM)
+de-verdicts	all	endothelial cell	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Endothelial
+de-verdicts	all	pericyte	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	Pericyte
+de-verdicts	all	T cell	study:GSE284141		verdict	no detectable effect	Study left out: GSE284141	T cell (+NK)
+de-verdicts	all	astrocyte	study:GSE327289		verdict	no detectable effect	Study left out: GSE327289	Astrocyte
+de-verdicts	all	microglial cell	study:GSE327289		verdict	matters	Study left out: GSE327289	Microglia (+PVM)
+de-verdicts	all	endothelial cell	study:GSE327289		verdict	no detectable effect (a only)	Study left out: GSE327289	Endothelial
+de-verdicts	all	pericyte	study:GSE327289		verdict	no detectable effect (a only)	Study left out: GSE327289	Pericyte
+de-verdicts	all	fibroblast	study:GSE327289		verdict	not assessable	Study left out: GSE327289	Fibroblast
+de-verdicts	all	T cell	study:GSE327289		verdict	no detectable effect (a only)	Study left out: GSE327289	T cell (+NK)
+de-verdicts	all	smooth muscle cell	study:GSE327289		verdict	not assessable	Study left out: GSE327289	Smooth muscle
+de-verdicts	all	GABAergic interneuron	study:GSE138852		verdict	no detectable effect	Study left out: GSE138852	GABAergic
+de-verdicts	all	astrocyte	study:GSE138852		verdict	no detectable effect	Study left out: GSE138852	Astrocyte
+de-verdicts	all	microglial cell	study:GSE138852		verdict	no detectable effect	Study left out: GSE138852	Microglia (+PVM)
+de-verdicts	all	pericyte	study:GSE138852		verdict	no detectable effect (b only)	Study left out: GSE138852	Pericyte
+de-replication	exc	glutamatergic neuron	sex	female	r	0.911963326866011	Sex: female	Glutamatergic
+de-replication	exc	glutamatergic neuron	sex	male	r	0.96459713103455	Sex: male	Glutamatergic
+de-replication	exc	glutamatergic neuron	study:GSE243292		r	0.990675842430313	without GSE243292	Glutamatergic
+de-replication	exc	glutamatergic neuron	study:GSE303823		r	0.98676039429206	without GSE303823	Glutamatergic
+de-replication	exc	glutamatergic neuron	study:GSE284141		r	0.972916818184816	without GSE284141	Glutamatergic
+de-replication	exc	GABAergic interneuron	sex	female	r	0.902342827211269	Sex: female	GABAergic
+de-replication	exc	GABAergic interneuron	sex	male	r	0.97790362366985	Sex: male	GABAergic
+de-replication	exc	GABAergic interneuron	study:GSE243292		r	0.996449996021054	without GSE243292	GABAergic
+de-replication	exc	GABAergic interneuron	study:GSE303823		r	0.990747690024879	without GSE303823	GABAergic
+de-replication	exc	GABAergic interneuron	study:GSE284141		r	0.965489293457497	without GSE284141	GABAergic
+de-replication	exc	GABAergic interneuron	study:GSE138852		r	0.999657345438324	without GSE138852	GABAergic
+de-replication	all	GABAergic interneuron	sex	female	r	0.917100863714555	Sex: female	GABAergic
+de-replication	all	GABAergic interneuron	sex	male	r	0.951064000897319	Sex: male	GABAergic
+de-replication	all	GABAergic interneuron	chemistry	10x_v3	r	0.887229638191012	Chemistry: 10x v3	GABAergic
+de-replication	all	GABAergic interneuron	chemistry	other	r	0.928694943210954	Chemistry: other	GABAergic
+de-replication	all	GABAergic interneuron	region	frontal	r	0.985747268630967	Region: frontal	GABAergic
+de-replication	all	GABAergic interneuron	region	other	r	0.897070570713763	Region: other	GABAergic
+de-replication	all	GABAergic interneuron	sort	sorted	r	0.978310632381389	Sort: sorted	GABAergic
+de-replication	all	GABAergic interneuron	sort	unsorted	r	0.987160966375561	Sort: unsorted	GABAergic
+de-replication	all	GABAergic interneuron	apoe4	e4_carrier	r	0.940821540135272	APOE4: ε4 carrier	GABAergic
+de-replication	all	GABAergic interneuron	apoe4	no_e4	r	0.934231043389628	APOE4: no ε4	GABAergic
+de-replication	all	GABAergic interneuron	age	ge_median	r	0.92029781063893	Age: ≥ median	GABAergic
+de-replication	all	GABAergic interneuron	age	lt_median	r	0.944924677030662	Age: < median	GABAergic
+de-replication	all	GABAergic interneuron	pmi	ge_median	r	0.93004174569142	PMI: ≥ median	GABAergic
+de-replication	all	GABAergic interneuron	pmi	lt_median	r	0.9652137440604	PMI: < median	GABAergic
+de-replication	all	GABAergic interneuron	study:GSE263468		r	0.828204419926098	without GSE263468	GABAergic
+de-replication	all	GABAergic interneuron	study:GSE243292		r	0.998032540123221	without GSE243292	GABAergic
+de-replication	all	GABAergic interneuron	study:GSE303823		r	0.997187505474346	without GSE303823	GABAergic
+de-replication	all	GABAergic interneuron	study:GSE284141		r	0.993827428424808	without GSE284141	GABAergic
+de-replication	all	GABAergic interneuron	study:GSE138852		r	0.999712373263483	without GSE138852	GABAergic
+de-replication	exc	astrocyte	sex	female	r	0.948530346058727	Sex: female	Astrocyte
+de-replication	exc	astrocyte	sex	male	r	0.977671917873249	Sex: male	Astrocyte
+de-replication	exc	astrocyte	age	ge_median	r	0.653516954227066	Age: ≥ median	Astrocyte
+de-replication	exc	astrocyte	age	lt_median	r	0.972474281852845	Age: < median	Astrocyte
+de-replication	exc	astrocyte	study:GSE243292		r	0.995395785552048	without GSE243292	Astrocyte
+de-replication	exc	astrocyte	study:GSE303823		r	0.990564457387832	without GSE303823	Astrocyte
+de-replication	exc	astrocyte	study:GSE284141		r	0.982269086728876	without GSE284141	Astrocyte
+de-replication	exc	astrocyte	study:GSE327289		r	0.992614889428673	without GSE327289	Astrocyte
+de-replication	exc	astrocyte	study:GSE138852		r	0.996320637336141	without GSE138852	Astrocyte
+de-replication	all	astrocyte	sex	female	r	0.953085381004404	Sex: female	Astrocyte
+de-replication	all	astrocyte	sex	male	r	0.974801047264557	Sex: male	Astrocyte
+de-replication	all	astrocyte	region	frontal	r	0.991701081480615	Region: frontal	Astrocyte
+de-replication	all	astrocyte	region	other	r	0.856540342902654	Region: other	Astrocyte
+de-replication	all	astrocyte	sort	sorted	r	0.727704938211314	Sort: sorted	Astrocyte
+de-replication	all	astrocyte	sort	unsorted	r	0.998113354474624	Sort: unsorted	Astrocyte
+de-replication	all	astrocyte	apoe4	e4_carrier	r	0.887341047063652	APOE4: ε4 carrier	Astrocyte
+de-replication	all	astrocyte	apoe4	no_e4	r	0.890599100122184	APOE4: no ε4	Astrocyte
+de-replication	all	astrocyte	age	ge_median	r	0.731549830400569	Age: ≥ median	Astrocyte
+de-replication	all	astrocyte	age	lt_median	r	0.966580661714514	Age: < median	Astrocyte
+de-replication	all	astrocyte	pmi	ge_median	r	0.959156803822669	PMI: ≥ median	Astrocyte
+de-replication	all	astrocyte	pmi	lt_median	r	0.869348050519849	PMI: < median	Astrocyte
+de-replication	all	astrocyte	study:GSE263468		r	0.9726601268279	without GSE263468	Astrocyte
+de-replication	all	astrocyte	study:GSE243292		r	0.996698495127749	without GSE243292	Astrocyte
+de-replication	all	astrocyte	study:GSE303823		r	0.994736312664422	without GSE303823	Astrocyte
+de-replication	all	astrocyte	study:GSE284141		r	0.989294190395684	without GSE284141	Astrocyte
+de-replication	all	astrocyte	study:GSE327289		r	0.999209510750579	without GSE327289	Astrocyte
+de-replication	all	astrocyte	study:GSE138852		r	0.997647124003597	without GSE138852	Astrocyte
+de-replication	exc	oligodendrocyte	sex	female	r	0.917922862148834	Sex: female	Oligodendrocyte
+de-replication	exc	oligodendrocyte	sex	male	r	0.985081253650668	Sex: male	Oligodendrocyte
+de-replication	exc	oligodendrocyte	study:GSE243292		r	0.989449003287489	without GSE243292	Oligodendrocyte
+de-replication	exc	oligodendrocyte	study:GSE303823		r	0.992209296418988	without GSE303823	Oligodendrocyte
+de-replication	exc	oligodendrocyte	study:GSE284141		r	0.97258012699988	without GSE284141	Oligodendrocyte
+de-replication	exc	oligodendrocyte	study:GSE138852		r	0.997344317622452	without GSE138852	Oligodendrocyte
+de-replication	exc	oligodendrocyte precursor cell	sex	female	r	0.859344580516048	Sex: female	OPC
+de-replication	exc	oligodendrocyte precursor cell	sex	male	r	0.978724023321812	Sex: male	OPC
+de-replication	exc	oligodendrocyte precursor cell	study:GSE243292		r	0.994418045942834	without GSE243292	OPC
+de-replication	exc	oligodendrocyte precursor cell	study:GSE303823		r	0.992461907708066	without GSE303823	OPC
+de-replication	exc	oligodendrocyte precursor cell	study:GSE284141		r	0.975134327069561	without GSE284141	OPC
+de-replication	exc	oligodendrocyte precursor cell	study:GSE138852		r	0.997046094121426	without GSE138852	OPC
+de-replication	exc	microglial cell	sex	female	r	0.905532722197859	Sex: female	Microglia (+PVM)
+de-replication	exc	microglial cell	sex	male	r	0.967455897702983	Sex: male	Microglia (+PVM)
+de-replication	exc	microglial cell	age	ge_median	r	0.860808591349307	Age: ≥ median	Microglia (+PVM)
+de-replication	exc	microglial cell	age	lt_median	r	0.93902074881237	Age: < median	Microglia (+PVM)
+de-replication	exc	microglial cell	study:GSE243292		r	0.997326836674727	without GSE243292	Microglia (+PVM)
+de-replication	exc	microglial cell	study:GSE303823		r	0.989242384720405	without GSE303823	Microglia (+PVM)
+de-replication	exc	microglial cell	study:GSE284141		r	0.980507345549915	without GSE284141	Microglia (+PVM)
+de-replication	exc	microglial cell	study:GSE327289		r	0.947073575417393	without GSE327289	Microglia (+PVM)
+de-replication	exc	microglial cell	study:GSE138852		r	0.998623244158761	without GSE138852	Microglia (+PVM)
+de-replication	all	microglial cell	sex	female	r	0.922761194322665	Sex: female	Microglia (+PVM)
+de-replication	all	microglial cell	sex	male	r	0.971653824857853	Sex: male	Microglia (+PVM)
+de-replication	all	microglial cell	region	frontal	r	0.960824644268058	Region: frontal	Microglia (+PVM)
+de-replication	all	microglial cell	region	other	r	0.904715719096729	Region: other	Microglia (+PVM)
+de-replication	all	microglial cell	age	ge_median	r	0.876105508716099	Age: ≥ median	Microglia (+PVM)
+de-replication	all	microglial cell	age	lt_median	r	0.95173711190052	Age: < median	Microglia (+PVM)
+de-replication	all	microglial cell	pmi	ge_median	r	0.933174201242453	PMI: ≥ median	Microglia (+PVM)
+de-replication	all	microglial cell	pmi	lt_median	r	0.83202566497303	PMI: < median	Microglia (+PVM)
+de-replication	all	microglial cell	study:GSE263468		r	0.980747590267253	without GSE263468	Microglia (+PVM)
+de-replication	all	microglial cell	study:GSE243292		r	0.99839758882792	without GSE243292	Microglia (+PVM)
+de-replication	all	microglial cell	study:GSE303823		r	0.996338597121558	without GSE303823	Microglia (+PVM)
+de-replication	all	microglial cell	study:GSE284141		r	0.984723018486592	without GSE284141	Microglia (+PVM)
+de-replication	all	microglial cell	study:GSE327289		r	0.969712941049881	without GSE327289	Microglia (+PVM)
+de-replication	all	microglial cell	study:GSE138852		r	0.998989132247392	without GSE138852	Microglia (+PVM)
+de-replication	exc	endothelial cell	sex	female	r	0.9774333000672	Sex: female	Endothelial
+de-replication	exc	endothelial cell	sex	male	r	0.95691939655195	Sex: male	Endothelial
+de-replication	exc	endothelial cell	age	ge_median	r	0.975350521794733	Age: ≥ median	Endothelial
+de-replication	exc	endothelial cell	age	lt_median	r	0.939140655412357	Age: < median	Endothelial
+de-replication	exc	endothelial cell	study:GSE243292		r	0.997680457329964	without GSE243292	Endothelial
+de-replication	exc	endothelial cell	study:GSE303823		r	0.997783774695361	without GSE303823	Endothelial
+de-replication	exc	endothelial cell	study:GSE284141		r	0.995018576939089	without GSE284141	Endothelial
+de-replication	exc	endothelial cell	study:GSE327289		r	0.903143938024129	without GSE327289	Endothelial
+de-replication	all	endothelial cell	sex	female	r	0.976431250498699	Sex: female	Endothelial
+de-replication	all	endothelial cell	sex	male	r	0.956992337868751	Sex: male	Endothelial
+de-replication	all	endothelial cell	age	ge_median	r	0.97412023176276	Age: ≥ median	Endothelial
+de-replication	all	endothelial cell	age	lt_median	r	0.948769627343276	Age: < median	Endothelial
+de-replication	all	endothelial cell	study:GSE243292		r	0.997229131115611	without GSE243292	Endothelial
+de-replication	all	endothelial cell	study:GSE303823		r	0.997807838012305	without GSE303823	Endothelial
+de-replication	all	endothelial cell	study:GSE284141		r	0.994478931735371	without GSE284141	Endothelial
+de-replication	all	endothelial cell	study:GSE327289		r	0.913550022139243	without GSE327289	Endothelial
+de-replication	exc	pericyte	sex	female	r	0.956850100399769	Sex: female	Pericyte
+de-replication	exc	pericyte	sex	male	r	0.969162343698541	Sex: male	Pericyte
+de-replication	exc	pericyte	age	ge_median	r	0.973848033024394	Age: ≥ median	Pericyte
+de-replication	exc	pericyte	age	lt_median	r	0.926076904312857	Age: < median	Pericyte
+de-replication	exc	pericyte	study:GSE243292		r	0.998284081472182	without GSE243292	Pericyte
+de-replication	exc	pericyte	study:GSE303823		r	0.998561670680927	without GSE303823	Pericyte
+de-replication	exc	pericyte	study:GSE284141		r	0.990408173834759	without GSE284141	Pericyte
+de-replication	exc	pericyte	study:GSE327289		r	0.899518603624911	without GSE327289	Pericyte
+de-replication	all	pericyte	sex	female	r	0.97317936371322	Sex: female	Pericyte
+de-replication	all	pericyte	sex	male	r	0.974956882589768	Sex: male	Pericyte
+de-replication	all	pericyte	age	ge_median	r	0.975103148000165	Age: ≥ median	Pericyte
+de-replication	all	pericyte	age	lt_median	r	0.936885057495304	Age: < median	Pericyte
+de-replication	all	pericyte	study:GSE243292		r	0.998928749399063	without GSE243292	Pericyte
+de-replication	all	pericyte	study:GSE303823		r	0.998969974779217	without GSE303823	Pericyte
+de-replication	all	pericyte	study:GSE284141		r	0.992078461390315	without GSE284141	Pericyte
+de-replication	all	pericyte	study:GSE327289		r	0.963896514191403	without GSE327289	Pericyte
+de-replication	all	pericyte	study:GSE138852		r	0.998898507011542	without GSE138852	Pericyte
+de-replication	exc	fibroblast	sex	female	r	0.923077358806493	Sex: female	Fibroblast
+de-replication	exc	fibroblast	sex	male	r	0.979388552372645	Sex: male	Fibroblast
+de-replication	exc	fibroblast	study:GSE243292		r	0.999341826511779	without GSE243292	Fibroblast
+de-replication	exc	fibroblast	study:GSE284141		r	0.995748304336136	without GSE284141	Fibroblast
+de-replication	exc	fibroblast	study:GSE327289		r	0.770224022208187	without GSE327289	Fibroblast
+de-replication	exc	fibroblast	study:GSE138852		r	0.996148162725534	without GSE138852	Fibroblast
+de-replication	exc	T cell	sex	female	r	0.968136040152724	Sex: female	T cell (+NK)
+de-replication	exc	T cell	sex	male	r	0.980403811393657	Sex: male	T cell (+NK)
+de-replication	all	T cell	sex	female	r	0.966571446904579	Sex: female	T cell (+NK)
+de-replication	all	T cell	sex	male	r	0.956555990858595	Sex: male	T cell (+NK)
+de-replication	all	T cell	age	ge_median	r	0.980916379478455	Age: ≥ median	T cell (+NK)
+de-replication	all	T cell	age	lt_median	r	0.870572665497424	Age: < median	T cell (+NK)
+de-replication	all	T cell	study:GSE284141		r	0.997930509522352	without GSE284141	T cell (+NK)
+de-replication	all	T cell	study:GSE327289		r	0.538546262726267	without GSE327289	T cell (+NK)
+de-interaction	exc	glutamatergic neuron	sex		int_nsig	0.0	Sex · Glutamatergic	
+de-interaction	exc	GABAergic interneuron	sex		int_nsig	0.0	Sex · GABAergic	
+de-interaction	exc	astrocyte	sex		int_nsig	0.0	Sex · Astrocyte	
+de-interaction	exc	oligodendrocyte	sex		int_nsig	0.0	Sex · Oligodendrocyte	
+de-interaction	exc	oligodendrocyte precursor cell	sex		int_nsig	0.0	Sex · OPC	
+de-interaction	exc	microglial cell	sex		int_nsig	0.0	Sex · Microglia (+PVM)	
+de-interaction	exc	endothelial cell	sex		int_nsig	0.0	Sex · Endothelial	
+de-interaction	exc	pericyte	sex		int_nsig	1.0	Sex · Pericyte	
+de-interaction	exc	fibroblast	sex		int_nsig	0.0	Sex · Fibroblast	
+de-interaction	exc	T cell	sex		int_nsig	0.0	Sex · T cell (+NK)	
+de-interaction	exc	astrocyte	age		int_nsig	3.0	Age · Astrocyte	
+de-interaction	exc	microglial cell	age		int_nsig	2.0	Age · Microglia (+PVM)	
+de-interaction	exc	endothelial cell	age		int_nsig	4.0	Age · Endothelial	
+de-interaction	exc	pericyte	age		int_nsig	2.0	Age · Pericyte	
+de-interaction	all	GABAergic interneuron	sex		int_nsig	0.0	Sex · GABAergic	
+de-interaction	all	astrocyte	sex		int_nsig	0.0	Sex · Astrocyte	
+de-interaction	all	microglial cell	sex		int_nsig	0.0	Sex · Microglia (+PVM)	
+de-interaction	all	endothelial cell	sex		int_nsig	0.0	Sex · Endothelial	
+de-interaction	all	pericyte	sex		int_nsig	0.0	Sex · Pericyte	
+de-interaction	all	T cell	sex		int_nsig	1.0	Sex · T cell (+NK)	
+de-interaction	all	GABAergic interneuron	chemistry		int_nsig	174.0	Chemistry · GABAergic	
+de-interaction	all	GABAergic interneuron	region		int_nsig	0.0	Region · GABAergic	
+de-interaction	all	astrocyte	region		int_nsig	2.0	Region · Astrocyte	
+de-interaction	all	microglial cell	region		int_nsig	0.0	Region · Microglia (+PVM)	
+de-interaction	all	GABAergic interneuron	sort		int_nsig	0.0	Sort · GABAergic	
+de-interaction	all	astrocyte	sort		int_nsig	0.0	Sort · Astrocyte	
+de-interaction	all	GABAergic interneuron	apoe4		int_nsig	0.0	APOE4 · GABAergic	
+de-interaction	all	astrocyte	apoe4		int_nsig	0.0	APOE4 · Astrocyte	
+de-interaction	all	GABAergic interneuron	age		int_nsig	0.0	Age · GABAergic	
+de-interaction	all	astrocyte	age		int_nsig	0.0	Age · Astrocyte	
+de-interaction	all	microglial cell	age		int_nsig	0.0	Age · Microglia (+PVM)	
+de-interaction	all	endothelial cell	age		int_nsig	7.0	Age · Endothelial	
+de-interaction	all	pericyte	age		int_nsig	2.0	Age · Pericyte	
+de-interaction	all	T cell	age		int_nsig	0.0	Age · T cell (+NK)	
+de-interaction	all	GABAergic interneuron	pmi		int_nsig	0.0	PMI · GABAergic	
+de-interaction	all	astrocyte	pmi		int_nsig	1.0	PMI · Astrocyte	
+de-interaction	all	microglial cell	pmi		int_nsig	0.0	PMI · Microglia (+PVM)	
+de-interaction	exc	glutamatergic neuron	study:GSE243292		int_nsig	1.0	GSE243292 vs rest · Glutamatergic	
+de-interaction	exc	glutamatergic neuron	study:GSE303823		int_nsig	1.0	GSE303823 vs rest · Glutamatergic	
+de-interaction	exc	microglial cell	study:GSE327289		int_nsig	11.0	GSE327289 vs rest · Microglia (+PVM)	
+de-interaction	exc	oligodendrocyte precursor cell	study:GSE138852		int_nsig	5.0	GSE138852 vs rest · OPC	
+de-interaction	all	GABAergic interneuron	study:GSE263468		int_nsig	2.0	GSE263468 vs rest · GABAergic	
+de-interaction	all	microglial cell	study:GSE327289		int_nsig	25.0	GSE327289 vs rest · Microglia (+PVM)	
+de-interaction	all	pericyte	study:GSE138852		int_nsig	1.0	GSE138852 vs rest · Pericyte	
+de-interaction	exc	glutamatergic neuron	sex		int_pi1_ref	0.0307234886025768	Sex · Glutamatergic	
+de-interaction	exc	GABAergic interneuron	sex		int_pi1_ref	0.2	Sex · GABAergic	
+de-interaction	exc	astrocyte	sex		int_pi1_ref	0.0353356890459364	Sex · Astrocyte	
+de-interaction	exc	oligodendrocyte	sex		int_pi1_ref	0.0	Sex · Oligodendrocyte	
+de-interaction	exc	oligodendrocyte precursor cell	sex		int_pi1_ref	0.304347826086957	Sex · OPC	
+de-interaction	exc	microglial cell	sex		int_pi1_ref	0.111111111111111	Sex · Microglia (+PVM)	
+de-interaction	exc	endothelial cell	sex		int_pi1_ref	0.0447761194029851	Sex · Endothelial	
+de-interaction	exc	pericyte	sex		int_pi1_ref	0.1	Sex · Pericyte	
+de-interaction	exc	fibroblast	sex		int_pi1_ref	0.16	Sex · Fibroblast	
+de-interaction	exc	T cell	sex		int_pi1_ref	0.0476190476190477	Sex · T cell (+NK)	
+de-interaction	exc	astrocyte	age		int_pi1_ref	0.0141843971631206	Age · Astrocyte	
+de-interaction	exc	microglial cell	age		int_pi1_ref	0.0	Age · Microglia (+PVM)	
+de-interaction	exc	endothelial cell	age		int_pi1_ref	0.134328358208955	Age · Endothelial	
+de-interaction	exc	pericyte	age		int_pi1_ref	0.1	Age · Pericyte	
+de-interaction	all	GABAergic interneuron	sex		int_pi1_ref	0.0596797671033479	Sex · GABAergic	
+de-interaction	all	astrocyte	sex		int_pi1_ref	0.0	Sex · Astrocyte	
+de-interaction	all	microglial cell	sex		int_pi1_ref	0.0439882697947214	Sex · Microglia (+PVM)	
+de-interaction	all	endothelial cell	sex		int_pi1_ref	0.0	Sex · Endothelial	
+de-interaction	all	pericyte	sex		int_pi1_ref	0.0344827586206896	Sex · Pericyte	
+de-interaction	all	T cell	sex		int_pi1_ref	0.0	Sex · T cell (+NK)	
+de-interaction	all	GABAergic interneuron	chemistry		int_pi1_ref	0.309037900874636	Chemistry · GABAergic	
+de-interaction	all	GABAergic interneuron	region		int_pi1_ref	0.0	Region · GABAergic	
+de-interaction	all	astrocyte	region		int_pi1_ref	0.0085146641438032	Region · Astrocyte	
+de-interaction	all	microglial cell	region		int_pi1_ref	0.0470588235294118	Region · Microglia (+PVM)	
+de-interaction	all	GABAergic interneuron	sort		int_pi1_ref	0.0	Sort · GABAergic	
+de-interaction	all	astrocyte	sort		int_pi1_ref	0.0	Sort · Astrocyte	
+de-interaction	all	GABAergic interneuron	apoe4		int_pi1_ref	0.295918367346939	APOE4 · GABAergic	
+de-interaction	all	astrocyte	apoe4		int_pi1_ref	0.0207939508506616	APOE4 · Astrocyte	
+de-interaction	all	GABAergic interneuron	age		int_pi1_ref	0.0932944606413995	Age · GABAergic	
+de-interaction	all	astrocyte	age		int_pi1_ref	0.0189035916824196	Age · Astrocyte	
+de-interaction	all	microglial cell	age		int_pi1_ref	0.126099706744868	Age · Microglia (+PVM)	
+de-interaction	all	endothelial cell	age		int_pi1_ref	0.166666666666667	Age · Endothelial	
+de-interaction	all	pericyte	age		int_pi1_ref	0.241379310344828	Age · Pericyte	
+de-interaction	all	T cell	age		int_pi1_ref	0.18	Age · T cell (+NK)	
+de-interaction	all	GABAergic interneuron	pmi		int_pi1_ref	0.147230320699708	PMI · GABAergic	
+de-interaction	all	astrocyte	pmi		int_pi1_ref	0.0	PMI · Astrocyte	
+de-interaction	all	microglial cell	pmi		int_pi1_ref	0.0941176470588235	PMI · Microglia (+PVM)	
+de-interaction	exc	glutamatergic neuron	study:GSE243292		int_pi1_ref	0.0	GSE243292 vs rest · Glutamatergic	
+de-interaction	exc	glutamatergic neuron	study:GSE303823		int_pi1_ref	0.0	GSE303823 vs rest · Glutamatergic	
+de-interaction	exc	microglial cell	study:GSE327289		int_pi1_ref	0.189189189189189	GSE327289 vs rest · Microglia (+PVM)	
+de-interaction	exc	oligodendrocyte precursor cell	study:GSE138852		int_pi1_ref	0.0476190476190477	GSE138852 vs rest · OPC	
+de-interaction	all	GABAergic interneuron	study:GSE263468		int_pi1_ref	0.274362818590705	GSE263468 vs rest · GABAergic	
+de-interaction	all	microglial cell	study:GSE327289		int_pi1_ref	0.230769230769231	GSE327289 vs rest · Microglia (+PVM)	
+de-interaction	all	pericyte	study:GSE138852		int_pi1_ref	0.0	GSE138852 vs rest · Pericyte	

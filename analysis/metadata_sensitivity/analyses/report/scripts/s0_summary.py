@@ -293,8 +293,10 @@ def main():
             txt = f"{pool}: " + (f"no detectable effect of {words_list([S.FLAG_LABELS[f] for f in nd['flag']])}"
                                  if len(nd) else "no flag testable")
             if len(mt):
-                txt += "; " + "; ".join(f"{S.FLAG_LABELS[r.flag]} matters under the pre-registered rule "
+                txt += "; " + "; ".join(f"{S.FLAG_LABELS[r.flag]} matters by the analysis's rule "
                                         f"({r.review_note or r.detail})" for r in mt.itertuples())
+            if x["detail"].fillna("").str.contains("awaiting").any():
+                txt += " (some cell types still running)"
             parts.append(txt)
         status = "interim" if interim(key) else "final"
         sec = ANALYSES_META[key]["section"]

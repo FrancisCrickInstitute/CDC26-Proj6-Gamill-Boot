@@ -3,3 +3,6 @@ B3	excGSE263468	sort	analyses/review/B3_composition_review.md, addendum	review: 
 B3	excGSE263468	study	analyses/review/B3_composition_review.md, addendum	review: the GSE138852 result rests on very few nuclei and one labelling
 B5	excGSE263468	*	analyses/review/B5_claims_review.md, addendum	review: the flag question cannot be answered with these claims
 B4	excGSE263468	age	analyses/metadata_sensitivity_clustering/report.md (interim)	interim, with Harmony only; without integration it holds; confounded with tauopathy subtype in GSE327289
+B2	excGSE263468	study	analyses/metadata_sensitivity_de/report.md (interim)	microglia without GSE327289: confounded with that study's sorted, vascular-selected material and batch restriction
+B2	ALL	study	analyses/metadata_sensitivity_de/report.md (interim)	microglia without GSE327289: confounded with that study's sorted, vascular-selected material and batch restriction
+B2	ALL	study	analyses/metadata_sensitivity_de/report.md (interim)	GABAergic neurons without GSE263468: cannot be calibrated

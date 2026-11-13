@@ -6,7 +6,7 @@
 | B1 | Which metadata structures each team's embedding and clustering, and which clusters one metadata value defines? | analyses/metadata_structure/ | 3 | in this report | 2026-11-13 | 867cf172a765 | 0cba75d4e950 |
 | B4 | Do the cell populations (embedding and clustering) hold in each half of each flag? | analyses/metadata_sensitivity_clustering/ | 4 | in this report, interim | 2026-11-13 | 00cbd9bf2c30 | 880ee7c5423e |
 | B3 | Does cell-type composition, AD against control, hold in each half of each flag? | analyses/metadata_sensitivity_composition/ | 5 | in this report | 2026-11-13 | 27029c3e0674 | 9c7224240f05 |
-| B2 | Does cell-type differential expression, AD against control, hold in each half of each flag? | analyses/metadata_sensitivity_de/ | 6 | awaiting result |  |  |  |
+| B2 | Does cell-type differential expression, AD against control, hold in each half of each flag? | analyses/metadata_sensitivity_de/ | 6 | in this report, interim | 2026-11-13 | f25997d06358 | 1bd6d6ff2f92 |
 | B5 | Do the 59 published claims hold in each half of each flag? | analyses/metadata_sensitivity_claims/ | 7 | in this report | 2026-11-13 | d43ec1a09091 | 6f4f1e9f246b |
 
 : **Table 2.1.** The analyses behind this report and their status at this build.

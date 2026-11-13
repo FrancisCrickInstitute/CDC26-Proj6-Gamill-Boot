@@ -254,3 +254,5 @@ This report was built on {{v:build.date_utc}} UTC by `analyses/report/scripts/bu
 {{insert:tab:sources}}
 
 {{if:B3}}{{insert:tab:comp-full-table}}{{endif:B3}}
+
+{{if:B2}}{{insert:tab:de-full-table}}{{endif:B2}}

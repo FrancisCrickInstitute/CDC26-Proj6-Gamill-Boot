@@ -254,9 +254,11 @@ def main():
         "| `*_exc_unrestricted.*` | excGSE263468 | final (superseded by primary) | `exc2` |\n")
     (HERE / "report.md").write_text(
         "# B2: SYNTHETIC test report (interim)\n\nAgent B2, **interim report written 99:98 UTC**.\n\n"
-        "Without it, 11 genes have a different AD effect in GSE327289 than elsewhere, where random pseudo-studies "
-        "of its size give at most 1 at the 95th percentile (P = 0.02): GENEA, GENEB (all weaker AD effects there), "
-        "GENEC (stronger).\n\n"
+        "## 2. What it says (excGSE263468)\n\n"
+        "**GSE327289 changes the microglial findings.** Without it, 11 genes have a different AD effect in GSE327289 "
+        "than elsewhere, where random pseudo-studies of its size give at most 1 at the 95th percentile (P = 0.02): "
+        "GENEA, GENEB (all weaker AD effects there), GENEC (stronger).\n\n"
+        "## 3. ALL pool (seven studies, with GSE263468): interim\n\n"
         "- **Chemistry in GABAergic interneurons:** synthetic. In the glutamatergic neurons, the pending run shows "
         "777 interaction genes against a null 95th percentile of 7 (verdict pending).\n")
     print("synthetic B2 run tables written under", RES)

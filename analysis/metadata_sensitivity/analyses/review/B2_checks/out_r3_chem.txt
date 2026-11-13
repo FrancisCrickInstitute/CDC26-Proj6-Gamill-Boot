@@ -1,0 +1,10 @@
+GABAergic interneuron : D50 BA9 nuclei v2 = 2148  Drop-seq = 838 
+  interaction genes FDR<0.05: 174 
+  r(interaction logFC, D50 v2 - Drop-seq logFC), all 14084 genes: 0.6 ; FDR<0.05 genes: 0.9 ; same sign: 0.95 
+  control: region interaction logFC vs the same chemistry contrast: r = -0.35 
+  control: sort interaction logFC vs the same chemistry contrast: r = -0.13 
+glutamatergic neuron : D50 BA9 nuclei v2 = 5213  Drop-seq = 2618 
+  interaction genes FDR<0.05: 518 
+  r(interaction logFC, D50 v2 - Drop-seq logFC), all 20273 genes: 0.61 ; FDR<0.05 genes: 0.91 ; same sign: 0.98 
+  control: region interaction logFC vs the same chemistry contrast: r = -0.34 
+  control: sort interaction logFC vs the same chemistry contrast: r = -0.08 

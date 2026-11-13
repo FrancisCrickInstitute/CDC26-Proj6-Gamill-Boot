@@ -8,7 +8,7 @@
     if counter(page).get().first() > 1 [
       #set text(7pt, fill: luma(110))
       Track B report: what metadata shapes the pooled data, and how sensitive the findings are to it
-      #h(1fr) Provisional version, built 2026-11-13 14:51 UTC · Track B repository commit 869ddaf (branch metadata-sensitivity)
+      #h(1fr) Provisional version, built 2026-11-13 15:01 UTC · Track B repository commit c422d09 (branch metadata-sensitivity)
     ]
   },
   footer: context [
@@ -45,14 +45,14 @@
   #v(0.2em)
   #text(10.5pt, fill: luma(70))[Crick Data Challenge 2026, Project 6 (Gamill-Boot) · sort audit, Track B · for Mrinal Joshi]
   #v(0.1em)
-  #text(8.5pt, fill: luma(90))[Provisional version, built 2026-11-13 14:51 UTC · Track B repository commit 869ddaf (branch metadata-sensitivity)]
+  #text(8.5pt, fill: luma(90))[Provisional version, built 2026-11-13 15:01 UTC · Track B repository commit c422d09 (branch metadata-sensitivity)]
 ]
 
 #block(above: 0.8em, below: 0.6em, text(12pt, weight: "bold", fill: accent)[Contents])
 #outline(title: none, depth: 2, indent: auto)
 
 #block(fill: rgb("#fbf4f5"), stroke: (left: 2.5pt + rgb("#BB5566")), inset: 8pt, width: 100%)[
-#strong[Provisional.] 4 of the 5 analyses are in this version (B1, B4 (interim), B3, B5); the others (B2) are still running and their sections are placeholders. B3 (composition) and B5 (claims) appear in their corrected second versions, which the independent reviewer has since judged sound. B1 (metadata structure) appears in its third version, after the review and its follow-up. Where a review qualifies a result, this report says so next to it.
+#strong[Provisional.] 5 of the 5 analyses are in this version (B1, B4 (interim), B3, B2 (interim), B5); the others (none) are still running and their sections are placeholders. B3 (composition) and B5 (claims) appear in their corrected second versions, which the independent reviewer has since judged sound. B1 (metadata structure) appears in its third version, after the review and its follow-up. Where a review qualifies a result, this report says so next to it.
 
 ]
 = Summary
@@ -67,7 +67,9 @@
 
 - #strong[No flag robustly modifies the composition finding, at a power that sees only large modifications.] Within-study interactions give 2 "matters" verdicts, both with custom labels only, and neither holds up: the PMI result is lost when one donor is left out, and the GSE138852 result rests on very few nuclei and one labelling (a post hoc minimum-count rule now excludes it); the design could detect only interactions of about 1.2 to 1.6 log2 or more for the categorical flags in ALL. Sorted material: GSE327289 shows the opposite AD effect on microglia relative to astrocytes, inseparable from that study and dependent on whose labels are used; NeuN+ sorting, compared within donor and region, changes nothing. The GFAP-high astrocyte shift is a candidate, not a finding: selected in these data, shared donors across the two teams, and weakened by adjustment (section 5).
 
-- #strong[Cell populations (embedding and clustering) (B4, interim).] excGSE263468: no detectable effect of Sex, APOE4 and PMI; Age matters under the pre-registered rule (interim, with Harmony only; without integration it holds; confounded with tauopathy subtype in GSE327289); ALL: still running. Flags that split along study lines are not separable (section 4).
+- #strong[Cell populations (embedding and clustering) (B4, interim).] excGSE263468: no detectable effect of Sex, APOE4 and PMI; Age matters by the analysis's rule (interim, with Harmony only; without integration it holds; confounded with tauopathy subtype in GSE327289); ALL: still running. Flags that split along study lines are not separable (section 4).
+
+- #strong[Differential expression (B2, interim).] excGSE263468: no detectable effect of Sex and Age; Study left out matters by the analysis's rule (microglia without GSE327289: confounded with that study's sorted, vascular-selected material and batch restriction); ALL: no detectable effect of Sex, Chemistry, Region, Sort, APOE4, Age and PMI; Study left out matters by the analysis's rule (microglia without GSE327289: confounded with that study's sorted, vascular-selected material and batch restriction; GABAergic neurons without GSE263468: cannot be calibrated) (some cell types still running). Flags that split along study lines are not separable (section 6).
 
 - #strong[The published claims: whether they hold in each half cannot be answered with these claims.] Under the registry's rule 10 of 45 tested claims reproduce in the full data (6 only at an uncorrected threshold); under the reviewer's claim-level rule, 40. 9 of the 10 cannot be split by any flag, the tenth fails in both halves as often as donor loss predicts, the testable interactions could detect only 1.3 to 4.2 log2, and the study with the most splittable donors has a batch present only in its controls (section 7).
 
@@ -98,22 +100,22 @@
     align: (auto,auto,auto,auto,auto,auto,auto,),
     table.header([Pool], [Flag], [Embedding structure], [Cell populations (clustering)], [Composition], [Differential expression], [Published claims],),
     table.hline(),
-    [excGSE263468], [Sex], [no detectable effect (within the null (design held fixed, B1) in all three objects)], [no detectable effect (2 of 2 halves hold against matched subsets (interim: 51--60 of 100 subsets); 3 cluster(s) lost with the flag (screen at chance level); fable5.1 check: holds) \[interim\]], [no detectable effect (6 classes; detectable ≥ 0.9 log2)], [awaiting result (running)], [not assessable (cannot be answered: 1 of 10 reproduced claims splittable (reproduced in 0 of 1 halves; random subsets of that size reproduce it in 12% or fewer)) † review: the flag question cannot be answered with these claims],
-    [excGSE263468], [Chemistry], [not separable (constant within every study)], [not separable (takes whole studies) \[interim\]], [not separable (split along study lines)], [awaiting result (running)], [not separable (constant within every study) † review: the flag question cannot be answered with these claims],
-    [excGSE263468], [Region], [not separable (constant within every study)], [not separable (takes whole studies) \[interim\]], [not separable (split along study lines)], [awaiting result (running)], [not separable (constant within every study) † review: the flag question cannot be answered with these claims],
-    [excGSE263468], [Sort], [not separable (constant within every study)], [not separable (takes whole studies) \[interim\]], [not separable (sorted material is GSE327289 alone) † review: GSE327289's microglia/astrocyte effect depends on whose labels are used], [awaiting result (running)], [not separable (constant within every study) † review: the flag question cannot be answered with these claims],
-    [excGSE263468], [APOE4], [no detectable effect (within the null (design held fixed, B1) in all three objects; neighbourhoods beyond the design-fixed null (combined test) in ClawBio (p 0.012, q 0.072; both statistics); custom (p 0.014, q 0.024; both statistics); recorded for 38 donors of two studies (GSE243292, GSE327289))], [no detectable effect (2 of 2 halves hold against matched subsets (interim: 52--60 of 100 subsets); Harmony removes condition structure in GSE327289: read without integration; 1 cluster(s) lost with the flag (screen at chance level)) \[interim\]], [not separable (split along study lines)], [awaiting result (running)], [not assessable (cannot be answered: 0 of 10 reproduced claims splittable) † review: the flag question cannot be answered with these claims],
-    [excGSE263468], [Age], [no detectable effect (within the null (design held fixed, B1) in all three objects; neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.032, q 0.038); numeric age within its null (q 0.17 to 0.34); recorded for 87 donors of two studies (GSE284141, GSE327289))], [matters (structure changes in \< 72 y, with Harmony only (interim: 52--61 of 100 subsets); within GSE327289 only; Harmony removes condition structure in GSE327289: read without integration) † interim, with Harmony only; without integration it holds; confounded with tauopathy subtype in GSE327289 \[interim\]], [no detectable effect (6 classes; detectable ≥ 0.8 log2)], [awaiting result (running)], [not assessable (cannot be answered: 0 of 10 reproduced claims splittable) † review: the flag question cannot be answered with these claims],
-    [excGSE263468], [PMI], [no detectable effect (within the null (design held fixed, B1) in all three objects; neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.016, q 0.024); numeric pmi within its null (q 0.17 to 0.34); recorded for 16 donors of one study (GSE284141))], [no detectable effect (2 of 2 halves hold against matched subsets (interim: 52--60 of 100 subsets); within GSE284141 only) \[interim\]], [candidate (candidate: Microglia (+PVM) (ClawBio); matters: Microglia (+PVM) (custom); candidate: Microglia (+PVM) (fable5.1); leave-one-donor-out largest q 0.62; 'matters' in one labelling only)], [awaiting result (running)], [not assessable (cannot be answered: 1 of 10 reproduced claims splittable (reproduced in 0 of 1 halves; random subsets of that size reproduce it in 12% or fewer)) † review: the flag question cannot be answered with these claims],
-    [excGSE263468], [Study left out], [not separable (study itself: no null; 1.3 to 8.3% of within-class variance)], [not separable (each study left out) \[interim\]], [candidate (matters: Glutamatergic (custom); leave-one-donor-out largest q 0.09; 'matters' in one labelling only) † review: the GSE138852 result rests on very few nuclei and one labelling], [awaiting result (running)], [not assessable (n/a: each claim is tested in its own study) † review: the flag question cannot be answered with these claims],
-    [ALL], [Sex], [no detectable effect (within the null (design held fixed, B1) in both objects; neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.004, q 0.007))], [awaiting result (running (expected about 17:30 UTC))], [no detectable effect (6 classes; detectable ≥ 0.6 log2)], [awaiting result (running)], [not assessable (claims are from the six excGSE263468 studies)],
-    [ALL], [Chemistry], [matters (beyond the null (design held fixed, B1; q \< 0.05) in custom (p 0.001, q 0.005); fable5.1 (p 0.001, q 0.005); neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.002, q 0.005; both statistics); fable5.1 (p 0.002, q 0.009; both statistics))], [awaiting result (running (expected about 17:30 UTC))], [no detectable effect (6 classes; detectable ≥ 0.9 log2)], [awaiting result (running)], [not assessable (claims are from the six excGSE263468 studies)],
-    [ALL], [Region], [matters (beyond the null (design held fixed, B1; q \< 0.05) in custom (p 0.001, q 0.005); fable5.1 (p 0.001, q 0.005); neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.002, q 0.005; both statistics); fable5.1 (p 0.002, q 0.009; both statistics))], [awaiting result (running (expected about 17:30 UTC))], [no detectable effect (6 classes; detectable ≥ 0.8 log2)], [awaiting result (running)], [not assessable (claims are from the six excGSE263468 studies)],
-    [ALL], [Sort], [no detectable effect (within the null (design held fixed, B1) in both objects)], [awaiting result (running (expected about 17:30 UTC))], [no detectable effect (NeuN+ within donor and region: no class changes (q ≥ 0.60))], [awaiting result (running)], [not assessable (claims are from the six excGSE263468 studies)],
-    [ALL], [APOE4], [no detectable effect (within the null (design held fixed, B1) in both objects; recorded for 83 donors of three studies (GSE243292, GSE263468, GSE327289))], [awaiting result (running (expected about 17:30 UTC))], [no detectable effect (6 classes; detectable ≥ 0.9 log2)], [awaiting result (running)], [not assessable (claims are from the six excGSE263468 studies)],
-    [ALL], [Age], [no detectable effect (within the null (design held fixed, B1) in both objects; neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.032, q 0.048); numeric age p \< 0.05 but q ≥ 0.05 in custom (p 0.035, q 0.064); recorded for 133 donors of three studies (GSE263468, GSE284141, GSE327289))], [awaiting result (running (expected about 17:30 UTC))], [no detectable effect (6 classes; detectable ≥ 0.3 log2)], [awaiting result (running)], [not assessable (claims are from the six excGSE263468 studies)],
-    [ALL], [PMI], [no detectable effect (p \< 0.05 but q ≥ 0.05 (design held fixed, B1) in custom (p 0.025, q 0.055); fable5.1 (p 0.015, q 0.055); neighbourhoods beyond the design-fixed null (combined test) in fable5.1 (p 0.006, q 0.013; both statistics); numeric pmi within its null (q 0.17 to 0.30); recorded for 61 donors of two studies (GSE263468, GSE284141))], [awaiting result (running (expected about 17:30 UTC))], [no detectable effect (6 classes; detectable ≥ 0.3 log2)], [awaiting result (running)], [not assessable (claims are from the six excGSE263468 studies)],
-    [ALL], [Study left out], [not separable (study itself: no null; 2.4 to 3.1% of within-class variance)], [awaiting result (running (expected about 17:30 UTC))], [candidate (candidate: Glutamatergic (fable5.1))], [awaiting result (running)], [not assessable (claims are from the six excGSE263468 studies)],
+    [excGSE263468], [Sex], [no detectable effect (within the null (design held fixed, B1) in all three objects)], [no detectable effect (2 of 2 halves hold against matched subsets (interim: 51--60 of 100 subsets); 3 cluster(s) lost with the flag (screen at chance level); fable5.1 check: holds) \[interim\]], [no detectable effect (6 classes; detectable ≥ 0.9 log2)], [no detectable effect (10 classes tested) \[interim\]], [not assessable (cannot be answered: 1 of 10 reproduced claims splittable (reproduced in 0 of 1 halves; random subsets of that size reproduce it in 12% or fewer)) † review: the flag question cannot be answered with these claims],
+    [excGSE263468], [Chemistry], [not separable (constant within every study)], [not separable (takes whole studies) \[interim\]], [not separable (split along study lines)], [not separable (split along study lines) \[interim\]], [not separable (constant within every study) † review: the flag question cannot be answered with these claims],
+    [excGSE263468], [Region], [not separable (constant within every study)], [not separable (takes whole studies) \[interim\]], [not separable (split along study lines)], [not separable (split along study lines) \[interim\]], [not separable (constant within every study) † review: the flag question cannot be answered with these claims],
+    [excGSE263468], [Sort], [not separable (constant within every study)], [not separable (takes whole studies) \[interim\]], [not separable (sorted material is GSE327289 alone) † review: GSE327289's microglia/astrocyte effect depends on whose labels are used], [not separable (split along study lines) \[interim\]], [not separable (constant within every study) † review: the flag question cannot be answered with these claims],
+    [excGSE263468], [APOE4], [no detectable effect (within the null (design held fixed, B1) in all three objects; neighbourhoods beyond the design-fixed null (combined test) in ClawBio (p 0.012, q 0.072; both statistics); custom (p 0.014, q 0.024; both statistics); recorded for 38 donors of two studies (GSE243292, GSE327289))], [no detectable effect (2 of 2 halves hold against matched subsets (interim: 52--60 of 100 subsets); Harmony removes condition structure in GSE327289: read without integration; 1 cluster(s) lost with the flag (screen at chance level)) \[interim\]], [not separable (split along study lines)], [not assessable (\< 3 donors of a condition in a half) \[interim\]], [not assessable (cannot be answered: 0 of 10 reproduced claims splittable) † review: the flag question cannot be answered with these claims],
+    [excGSE263468], [Age], [no detectable effect (within the null (design held fixed, B1) in all three objects; neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.032, q 0.038); numeric age within its null (q 0.17 to 0.34); recorded for 87 donors of two studies (GSE284141, GSE327289))], [matters (structure changes in \< 72 y, with Harmony only (interim: 52--61 of 100 subsets); within GSE327289 only; Harmony removes condition structure in GSE327289: read without integration) † interim, with Harmony only; without integration it holds; confounded with tauopathy subtype in GSE327289 \[interim\]], [no detectable effect (6 classes; detectable ≥ 0.8 log2)], [no detectable effect (4 classes tested; 1 crit. in 2) \[interim\]], [not assessable (cannot be answered: 0 of 10 reproduced claims splittable) † review: the flag question cannot be answered with these claims],
+    [excGSE263468], [PMI], [no detectable effect (within the null (design held fixed, B1) in all three objects; neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.016, q 0.024); numeric pmi within its null (q 0.17 to 0.34); recorded for 16 donors of one study (GSE284141))], [no detectable effect (2 of 2 halves hold against matched subsets (interim: 52--60 of 100 subsets); within GSE284141 only) \[interim\]], [candidate (candidate: Microglia (+PVM) (ClawBio); matters: Microglia (+PVM) (custom); candidate: Microglia (+PVM) (fable5.1); leave-one-donor-out largest q 0.62; 'matters' in one labelling only)], [not assessable (\< 3 donors of a condition in a half) \[interim\]], [not assessable (cannot be answered: 1 of 10 reproduced claims splittable (reproduced in 0 of 1 halves; random subsets of that size reproduce it in 12% or fewer)) † review: the flag question cannot be answered with these claims],
+    [excGSE263468], [Study left out], [not separable (study itself: no null; 1.3 to 8.3% of within-class variance)], [not separable (each study left out) \[interim\]], [candidate (matters: Glutamatergic (custom); leave-one-donor-out largest q 0.09; 'matters' in one labelling only) † review: the GSE138852 result rests on very few nuclei and one labelling], [matters (for Microglia (+PVM) without GSE327289; provisional) † microglia without GSE327289: confounded with that study's sorted, vascular-selected material and batch restriction \[interim\]], [not assessable (n/a: each claim is tested in its own study) † review: the flag question cannot be answered with these claims],
+    [ALL], [Sex], [no detectable effect (within the null (design held fixed, B1) in both objects; neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.004, q 0.007))], [awaiting result (running (expected about 17:30 UTC))], [no detectable effect (6 classes; detectable ≥ 0.6 log2)], [no detectable effect (6 classes tested; 3 classes awaiting) \[interim\]], [not assessable (claims are from the six excGSE263468 studies)],
+    [ALL], [Chemistry], [matters (beyond the null (design held fixed, B1; q \< 0.05) in custom (p 0.001, q 0.005); fable5.1 (p 0.001, q 0.005); neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.002, q 0.005; both statistics); fable5.1 (p 0.002, q 0.009; both statistics))], [awaiting result (running (expected about 17:30 UTC))], [no detectable effect (6 classes; detectable ≥ 0.9 log2)], [no detectable effect (1 class tested; 1 crit. in 1; 3 classes awaiting) \[interim\]], [not assessable (claims are from the six excGSE263468 studies)],
+    [ALL], [Region], [matters (beyond the null (design held fixed, B1; q \< 0.05) in custom (p 0.001, q 0.005); fable5.1 (p 0.001, q 0.005); neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.002, q 0.005; both statistics); fable5.1 (p 0.002, q 0.009; both statistics))], [awaiting result (running (expected about 17:30 UTC))], [no detectable effect (6 classes; detectable ≥ 0.8 log2)], [no detectable effect (3 classes tested; 3 classes awaiting) \[interim\]], [not assessable (claims are from the six excGSE263468 studies)],
+    [ALL], [Sort], [no detectable effect (within the null (design held fixed, B1) in both objects)], [awaiting result (running (expected about 17:30 UTC))], [no detectable effect (NeuN+ within donor and region: no class changes (q ≥ 0.60))], [no detectable effect (2 classes tested; 1 crit. in 1; 3 classes awaiting) \[interim\]], [not assessable (claims are from the six excGSE263468 studies)],
+    [ALL], [APOE4], [no detectable effect (within the null (design held fixed, B1) in both objects; recorded for 83 donors of three studies (GSE243292, GSE263468, GSE327289))], [awaiting result (running (expected about 17:30 UTC))], [no detectable effect (6 classes; detectable ≥ 0.9 log2)], [no detectable effect (2 classes tested; 3 classes awaiting) \[interim\]], [not assessable (claims are from the six excGSE263468 studies)],
+    [ALL], [Age], [no detectable effect (within the null (design held fixed, B1) in both objects; neighbourhoods beyond the design-fixed null (combined test) in custom (p 0.032, q 0.048); numeric age p \< 0.05 but q ≥ 0.05 in custom (p 0.035, q 0.064); recorded for 133 donors of three studies (GSE263468, GSE284141, GSE327289))], [awaiting result (running (expected about 17:30 UTC))], [no detectable effect (6 classes; detectable ≥ 0.3 log2)], [no detectable effect (6 classes tested; 3 classes awaiting) \[interim\]], [not assessable (claims are from the six excGSE263468 studies)],
+    [ALL], [PMI], [no detectable effect (p \< 0.05 but q ≥ 0.05 (design held fixed, B1) in custom (p 0.025, q 0.055); fable5.1 (p 0.015, q 0.055); neighbourhoods beyond the design-fixed null (combined test) in fable5.1 (p 0.006, q 0.013; both statistics); numeric pmi within its null (q 0.17 to 0.30); recorded for 61 donors of two studies (GSE263468, GSE284141))], [awaiting result (running (expected about 17:30 UTC))], [no detectable effect (6 classes; detectable ≥ 0.3 log2)], [no detectable effect (3 classes tested; 3 classes awaiting) \[interim\]], [not assessable (claims are from the six excGSE263468 studies)],
+    [ALL], [Study left out], [not separable (study itself: no null; 2.4 to 3.1% of within-class variance)], [awaiting result (running (expected about 17:30 UTC))], [candidate (candidate: Glutamatergic (fable5.1))], [matters (for GABAergic without GSE263468 and Microglia (+PVM) without GSE327289; provisional; 3 classes awaiting) † microglia without GSE327289: confounded with that study's sorted, vascular-selected material and batch restriction; GABAergic neurons without GSE263468: cannot be calibrated \[interim\]], [not assessable (claims are from the six excGSE263468 studies)],
   )]
   , caption: [#strong[Table 0.1.] Flag by finding type, with what lies behind each verdict.]
   , kind: table
@@ -323,7 +325,7 @@ A flag is separable from study only where it varies inside a study that holds bo
 - #strong[Metadata structure (B1).] Share of each team's embedding variance explained by each covariate within cell class (cell-type-adjusted principal component regression, scIB definition), tested against a restricted permutation null that shuffles donors within study or libraries within donor; neighbour mixing on the teams' own graphs; clusters in which one metadata value makes up at least 90% of the nuclei.
 - #strong[Cell populations (B4).] One fixed embedding and clustering protocol, taken from the teams' documented runs and not tuned per subset, run on the full data, on each half of each flag, and on many random subsets matched on donors per condition and study; each half's recovery of the full-data clusters (best-match Jaccard), agreement of the whole partition and preservation of neighbourhoods are compared with the matched subsets and with the full data's own seed-to-seed variation. Details in section 4 and B4's `methods.md`.
 - #strong[Composition (B3, version 2).] Per donor, each class's log-ratio to the geometric mean of the six classes present in every unit; AD against control with study as a fixed covariate (limma, robust empirical Bayes), cross-checked with study as random (Hartung--Knapp intervals) and with propeller; the flag-by-condition interaction fitted only within studies that hold every level-by-condition cell (age and PMI continuous); a flag "matters" for a class if its interaction has BH q \< 0.05 within the flag and pool-wide. Three teams' labels in turn.
-- #strong[Differential expression (B2).] Running; see section 6.
+- #strong[Differential expression (B2).] Donor-by-cell-type pseudobulk; AD against control with study in the model; the flag-by-condition interaction in one model of all donors, with a permutation null; each half's agreement with the full-data fold changes compared with random subsets of matched size. Details in section 6 and B2's `methods.md`.
 - #strong[Published claims (B5, version 2).] Each of the registered claims tested within its own study on donor pseudobulk (edgeR quasi-likelihood; paired within donors for state-against-reference claims), under the registry's rule and, as a post hoc sensitivity, the reviewer's claim-level rule; in each half with at least three donors per group, against 200 matched random subsets; and with a flag-by-condition interaction, assessable only with at least three donors in every cell.
 
 #figure(
@@ -336,7 +338,7 @@ A flag is separable from study only where it varies inside a study that holds bo
     [B1], [Which metadata structures each team's embedding and clustering, and which clusters one metadata value defines?], [analyses/metadata\_structure/], [3], [in this report], [2026-11-13], [867cf172a765], [0cba75d4e950],
     [B4], [Do the cell populations (embedding and clustering) hold in each half of each flag?], [analyses/metadata\_sensitivity\_clustering/], [4], [in this report, interim], [2026-11-13], [00cbd9bf2c30], [880ee7c5423e],
     [B3], [Does cell-type composition, AD against control, hold in each half of each flag?], [analyses/metadata\_sensitivity\_composition/], [5], [in this report], [2026-11-13], [27029c3e0674], [9c7224240f05],
-    [B2], [Does cell-type differential expression, AD against control, hold in each half of each flag?], [analyses/metadata\_sensitivity\_de/], [6], [awaiting result], [], [], [],
+    [B2], [Does cell-type differential expression, AD against control, hold in each half of each flag?], [analyses/metadata\_sensitivity\_de/], [6], [in this report, interim], [2026-11-13], [f25997d06358], [1bd6d6ff2f92],
     [B5], [Do the 59 published claims hold in each half of each flag?], [analyses/metadata\_sensitivity\_claims/], [7], [in this report], [2026-11-13], [d43ec1a09091], [6f4f1e9f246b],
   )]
   , caption: [#strong[Table 2.1.] The analyses behind this report and their status at this build.]
@@ -969,18 +971,119 @@ B3's Addendum B. Donor-level, study as covariate; log2 unless marked pp (percent
 
 = 6. Does cell-type differential expression hold? (B2)
 <does-cell-type-differential-expression-hold-b2>
-#block(fill: luma(246), stroke: (paint: luma(150), dash: "dashed", thickness: 0.6pt), inset: 8pt, radius: 2pt, width: 100%)[
-#strong[Running: B2] (`analyses/metadata_sensitivity_de/`). Does cell-type differential expression, AD against control, hold in each half of each flag? This section is filled when B2 hands back its report, methods and tables; nothing from its partial outputs is used here.
-
-Planned figures and tables (numbers reserved):
-
-- Figure 6.1: Differential expression: the full-data AD-against-control genes per cell type, both pools.
-- Figure 6.2: Differential expression: verdict for each flag and cell type.
-- Table 6.1: Differential expression: flag by cell type, replication against matched random subsets, interaction, verdict.
-- Figure 6.3: Differential expression: agreement of each half with the full data against matched random subsets.
-- Figure 6.4: Differential expression: genes with a flag-by-condition interaction against the permutation null.
+#block(fill: rgb("#fbf4f5"), stroke: (left: 2.5pt + rgb("#BB5566")), inset: 8pt, width: 100%)[
+#strong[Interim.] This section is built from B2's interim hand-back, written 14:50 UTC, and its table states (`tables/README.md`): excGSE263468 final; ALL partial, with Glutamatergic, Oligodendrocyte and OPC still running (job 63973893, expected about 15:10 UTC). Classes still running are shown as awaiting result and counted nowhere. The section is rebuilt from B2's tables when they land.
 
 ]
+#strong[The finding being tested.] For each cell type, the genes that differ between AD and control donors in the pooled data: donor pseudobulk of the custom team's labels, limma-voom with study as a covariate, AD against control, GSE327289 restricted to its shared sequencing batch (B2 `methods.md`). In excGSE263468, 10 cell types could be tested (15--43 AD and 7--20 control donors per cell type); genes at FDR \< 0.05: Glutamatergic 1,009; GABAergic 30; Astrocyte 566; Oligodendrocyte 121; OPC 23; Microglia (+PVM) 297; Endothelial 201; Pericyte 11; Fibroblast 0; T cell (+NK) 21. In ALL, 8 cell types could be tested so far (14--60 AD and 5--30 control donors per cell type); genes at FDR \< 0.05: GABAergic 1,374; Astrocyte 1,064; Microglia (+PVM) 341; Endothelial 156; Pericyte 29; Fibroblast 3; T cell (+NK) 2; Smooth muscle 3.
+
+Figure 6.1 shows them by direction.
+
+#figure(image("../figures/fig6-1_de-full.svg", width: 100.0%),
+  caption: [
+    #strong[Figure 6.1.] The finding being tested: genes differentially expressed between AD and control donors in each cell type, full data (limma-voom on donor pseudobulk, TMM, robust empirical Bayes, \~ study + condition, over the studies holding both conditions in that cell type; GSE327289 restricted to its shared sequencing batch). Bars: genes at Benjamini-Hochberg FDR \< 0.05, higher (right) and lower (left) in AD; label: total, with AD/control donors. Counts, no interval. Not tested: fewer than 3 AD or 3 control donors with 10 nuclei. Not yet in (B2 still running): ALL: Glutamatergic, Oligodendrocyte and OPC. Source: B2 `full_de_<pool>.tsv` (custom team's pooled objects and labels).
+  ]
+)
+<fig-de-full>
+
+#strong[Does it hold in each half?] Of the 194 tests of a flag in a cell type so far (each study left out counts as a flag), three meet both criteria of B2's rule, all from leaving out a study (GABAergic without GSE263468 in ALL and Microglia (+PVM) without GSE327289 in both pools). No donor or library flag matters detectably anywhere it can be tested so far. In excGSE263468: one matters, 50 show no detectable effect, 18 are not separable from study and 39 are not assessable; if no flag mattered, about 2.6 of its 51 tested rows would meet the replication criterion by chance. In ALL: two matter, 49 show no detectable effect, seven are not separable from study and 28 are not assessable; if no flag mattered, about 2.6 of its 51 tested rows would meet the replication criterion by chance.
+
+#strong[excGSE263468 (final).] Sex: no detectable effect (all 10 classes). Age: no detectable effect (4 classes); not assessable (6 classes); it varies within a study only in GSE327289, so that is where it is tested. APOE4: not assessable (all 10 classes). PMI: not assessable (all 10 classes). Chemistry, region and sort cannot be tested here: each is constant within every study holding both conditions, so they are not separable from study wherever they are assessable (18 flag-and-class pairs, and not assessable in the other 12); the leave-one-study-out rows stand in for them. Leaving out GSE327289 matters for Microglia (+PVM): the data without it replicate the full data's log fold changes with r 0.95, against a median of 0.98 for random donor subsets of the same size (P 0.030), and 11 genes have a different AD effect in GSE327289 than in the rest, against a pseudo-study 95th percentile of 1 (P 0.020). B2 names, among them, TNS3, C3, CORO1C, ASAP1, IFNAR2, NRP1 and SPP1 with a weaker AD effect in GSE327289 and LYVE1 with a stronger one (`report.md`). Every other study left out that could be tested shows no detectable effect (36 study-and-class pairs; one more not assessable). One criterion alone, which leaves the verdict at 'no detectable effect', is met by the interaction criterion in Age, Astrocyte (3 genes, permutation 95th pct 2, P 0.040); Age, Microglia (+PVM) (2 genes, permutation 95th pct 1, P 0.040); without GSE243292, Glutamatergic (1 gene; pseudo-study 95th pct 1, P 0.13); without GSE303823, Glutamatergic (1 gene; no pseudo-study null could be drawn); without GSE138852, OPC (5 genes; pseudo-study 95th pct 0.05, P 0.040) and by the replication criterion in without GSE284141, GABAergic (r 0.97, random subsets median 0.99, 5th pct 0.97, P 0.050); without GSE327289, Endothelial (r 0.90, random subsets median 0.98, 5th pct 0.96, P 0.010); without GSE327289, Pericyte (r 0.90, random subsets median 0.97, 5th pct 0.93, P 0.010); without GSE327289, Fibroblast (r 0.77, random subsets median 0.97, 5th pct 0.92, P 0.020).
+
+#strong[ALL (partial; Glutamatergic, Oligodendrocyte and OPC still running).] Sex: no detectable effect (6 classes); not assessable (2 classes); awaiting result (3 classes). Age: no detectable effect (6 classes); not assessable (2 classes); awaiting result (3 classes); it varies within a study only in GSE263468 and GSE327289, so that is where it is tested. APOE4: no detectable effect (2 classes); not assessable (6 classes); awaiting result (3 classes). PMI: no detectable effect (3 classes); not assessable (5 classes); awaiting result (3 classes); it varies within a study only in GSE263468 and GSE284141, so that is where it is tested. Chemistry, region and sort vary inside donors of GSE263468 and are tested there by B2's paired within-donor test (5--17 AD and 3--12 control donors with both levels), in six flag-and-class pairs: none matters so far; the others are not separable (7) or not assessable (11). B2's interim report adds, from the run still going, 518 chemistry interaction genes in glutamatergic neurons against a permutation 95th percentile of 9; that verdict is pending. Leaving out GSE263468 matters for GABAergic: the data without it replicate the full data's log fold changes with r 0.83, against a median of 0.96 for random donor subsets of the same size (P 0.040), and 2 genes have a different AD effect in GSE263468 than in the rest; no pseudo-study null could be drawn, because GSE263468 is larger than the donors outside it, so this count cannot be calibrated. Leaving out GSE327289 matters for Microglia (+PVM): the data without it replicate the full data's log fold changes with r 0.97, against a median of 0.99 for random donor subsets of the same size (P 0.010), and 25 genes have a different AD effect in GSE327289 than in the rest, against a pseudo-study 95th percentile of 1 (P 0.010). Every other study left out that could be tested shows no detectable effect (26 study-and-class pairs; two more not assessable). One criterion alone, which leaves the verdict at 'no detectable effect', is met by the interaction criterion in Chemistry, GABAergic (paired test, 174 genes, permutation 95th pct 110, P 0.040); without GSE138852, Pericyte (1 gene; pseudo-study 95th pct 3, P 0.18) and by the replication criterion in Sort, Astrocyte (sorted: r 0.73, within-donor swap 5th pct 0.79, P 0.010); without GSE284141, Microglia (+PVM) (r 0.98, random subsets median 0.99, 5th pct 0.99, P 0.020); without GSE327289, Endothelial (r 0.91, random subsets median 0.98, 5th pct 0.96, P 0.010); without GSE327289, Pericyte (r 0.96, random subsets median 0.98, 5th pct 0.97, P 0.030); without GSE327289, T cell (+NK) (r 0.54, random subsets median 0.87, 5th pct 0.63, P 0.030).
+
+#strong[Provisional.] All three 'matters' verdicts are provisional (B2 `report.md`, section 4). Leaving out a study removes its sort, its region and its sequencing depth together, so which of these, or which other difference of its donors, is responsible cannot be told apart. The interaction count for GABAergic without GSE263468 cannot be calibrated.
+
+#strong[Calibrating the test of a study.] Study labels cannot be permuted within studies, so the test of a study against the rest has no permutation null. Because relabelled data give many nominal interaction genes (the permutation 95th percentile reaches 110 genes, for Chemistry, GABAergic in ALL), B2 added a pseudo-study null after its first results: 100 random groups with the left-out study's numbers of AD and control donors, drawn from the other studies and tested the same way. On study rows, `int_perm_q95` and `int_p_nsig` hold this null. It exists for 31 of the 37 tested study rows in excGSE263468 and 24 of the 28 tested study rows in ALL; where none could be drawn, the study is larger than the donors outside it. The rule for a study is unchanged (criterion (b): at least one interaction gene), and the null is reported beside it.
+
+#strong[What restricting GSE327289 to one batch changed.] B1 found that all of GSE327289's AD donors were sequenced in one batch and some of its controls in both, so B2's primary runs keep only that shared batch (no donor lost), with the earlier runs kept as 'unrestricted' (`tables/batch_restriction_effect.tsv`). In excGSE263468 the number of genes at FDR \< 0.05 changed in five classes (Microglia (+PVM) 398 → 297, Endothelial 624 → 201, Pericyte 53 → 11, Fibroblast 6 → 0 and T cell (+NK) 9 → 21) and in none of the other five; the log fold changes of the classes that changed still correlate 0.99 or more. The study heterogeneity behind the 'matters' verdict fell: Microglia (+PVM) without GSE327289: 107 → 11 interaction genes. In ALL (the classes in so far), genes at FDR \< 0.05: Astrocyte 1,016 → 1,064, Microglia (+PVM) 305 → 341, Endothelial 521 → 156, Pericyte 77 → 29, Fibroblast 4 → 3, T cell (+NK) 1 → 2 and Smooth muscle 7 → 3. No ALL verdict is compared: B2 marks its unrestricted ALL runs partial and not to be used for results.
+
+#strong[Amendments to the rule, each made before any verdict was read.] For chemistry, region and sort in ALL, a half is a donor's libraries at one level, with fewer nuclei than the whole donors from which random subsets are drawn; B2 amended criterion (a) for these flags, in `methods.md` before the full runs, to use the flag swapped within donor, which keeps depth matched. The interaction for these flags is a paired test on within-donor differences, which needs at least three AD and three control donors with both levels; it replaced a first version whose null was invalid (B2 `methods.md`, `actions_reasons_log.txt`).
+
+The verdicts were recomputed for this report from B2's numbers with B2's rule and agree in every row.
+
+Figure 6.2 shows every verdict; the rows behind it, with donors and the criteria met, are in Table 6.1.
+
+#figure(image("../figures/fig6-2_de-verdicts.svg", width: 100.0%),
+  caption: [
+    #strong[Figure 6.2.] Differential expression verdicts. One row per flag (and per study left out), one column per cell type, one panel per pool, titled with B2's state of its tables. Colour: the verdict of B2's rule, which needs both (a) a half replicating the full data's log fold changes worse than random donor subsets of its size and (b) a flag-by-condition interaction beyond its null (for a study left out: at least one interaction gene). 'One criterion only' (letter: which) leaves the verdict at 'no detectable effect'. Not separable: the interaction cannot be estimated within any study holding both conditions. Not assessable: a half has fewer than 3 AD or 3 control donors. Not applicable: the study holds no AD and control donors of that cell type, so there is nothing to leave out. Awaiting result (dashed): classes B2 is still running (ALL: Glutamatergic, Oligodendrocyte and OPC). Cell types: the custom team's labels mapped to the common class names (microglia include perivascular macrophages and T cells NK cells; in excGSE263468 smooth muscle cells are counted with pericytes). Donors per half are in the headline table of this section; no interval: verdicts. Units: donors (GSE138852: pooled libraries) with at least 10 nuclei of the class. Source: B2 `verdicts_<pool>.tsv` and `tables/README.md` (custom team's pooled objects and labels).
+  ]
+)
+<fig-de-verdicts>
+
+#page(flipped: true)[
+#[
+#show table: set text(6.2pt)
+
+#figure(
+  align(center)[#table(
+    columns: (7.26%, 12.29%, 14.53%, 16.76%, 24.58%, 24.58%),
+    align: (auto,auto,auto,auto,auto,auto,),
+    table.header([Pool (B2's state)], [Flag (half 1; half 2)], [AD/control donors per half (range over classes)], [Verdict by cell type], [\(a) Half replicates the full data worse than random subsets], [\(b) Interaction beyond its null],),
+    table.hline(),
+    [excGSE263468 (final)], [Sex (female; male)], [female 9--21/3--8; male 6--22/3--12], [no detectable effect (all 10 classes)], [--], [--],
+    [excGSE263468 (final)], [Chemistry (10x v3; other)], [10x v3 15--32/7--15; other 0--11/0--5], [not separable (6 classes); not assessable (4 classes)], [--], [--],
+    [excGSE263468 (final)], [Region (frontal; other)], [frontal 0--24/0--10; other 0--19/0--10], [not separable (7 classes); not assessable (3 classes)], [--], [--],
+    [excGSE263468 (final)], [Sort (sorted; unsorted)], [sorted 0--16/0--7; unsorted 0--27/0--13], [not separable (5 classes); not assessable (5 classes)], [--], [--],
+    [excGSE263468 (final)], [APOE4 (ε4 carrier; no ε4)], [ε4 carrier 6--13/0; no ε4 2--11/2--9], [not assessable (all 10 classes)], [--], [--],
+    [excGSE263468 (final)], [Age (≥ median; \< median)], [≥ median 0--14/0--6; \< median 2--14/1--5], [no detectable effect (4 classes); not assessable (6 classes)], [--], [Astrocyte (3 genes, permutation 95th pct 2, P 0.040); Microglia (+PVM) (2 genes, permutation 95th pct 1, P 0.040)],
+    [excGSE263468 (final)], [PMI (≥ median; \< median)], [≥ median 0--7/0--1; \< median 0--5/0--3], [not assessable (all 10 classes)], [--], [--],
+    [excGSE263468 (final)], [Study left out: GSE243292], [without it 16--35/8--18], [no detectable effect (all 9 classes)], [--], [Glutamatergic (1 gene; pseudo-study 95th pct 1, P 0.13)],
+    [excGSE263468 (final)], [Study left out: GSE303823], [without it 20--39/6--16], [no detectable effect (all 8 classes)], [--], [Glutamatergic (1 gene; no pseudo-study null could be drawn)],
+    [excGSE263468 (final)], [Study left out: GSE284141], [without it 12--31/6--16], [no detectable effect (all 9 classes)], [GABAergic (r 0.97, random subsets median 0.99, 5th pct 0.97, P 0.050)], [--],
+    [excGSE263468 (final)], [Study left out: GSE327289], [without it 0--27/0--13], [matters for Microglia (+PVM); no detectable effect (4 classes); not assessable (1 class)], [Microglia (+PVM) (r 0.95, random subsets median 0.98, 5th pct 0.95, P 0.030); Endothelial (r 0.90, random subsets median 0.98, 5th pct 0.96, P 0.010); Pericyte (r 0.90, random subsets median 0.97, 5th pct 0.93, P 0.010); Fibroblast (r 0.77, random subsets median 0.97, 5th pct 0.92, P 0.020)], [Microglia (+PVM) (11 genes; pseudo-study 95th pct 1, P 0.020)],
+    [excGSE263468 (final)], [Study left out: GSE138852], [without it 24--40/8--17], [no detectable effect (all 6 classes)], [--], [OPC (5 genes; pseudo-study 95th pct 0.05, P 0.040)],
+    [ALL (partial; 3 classes pending)], [Sex (female; male)], [female 8--32/2--10; male 6--28/2--20], [no detectable effect (6 classes); not assessable (2 classes); awaiting result (3 classes)], [--], [--],
+    [ALL (partial; 3 classes pending)], [Chemistry (10x v3; other) †], [10x v3 14--39/5--19; other 0--25/0--17; paired test: 4--5/1--3 with both levels], [no detectable effect (1 class); not separable (1 class); not assessable (6 classes); awaiting result (3 classes)], [--], [GABAergic (paired test, 174 genes, permutation 95th pct 110, P 0.040)],
+    [ALL (partial; 3 classes pending)], [Region (frontal; other) †], [frontal 0--39/0--26; other 14--31/5--15; paired test: 7--11/4--6 with both levels], [no detectable effect (3 classes); not separable (3 classes); not assessable (2 classes); awaiting result (3 classes)], [--], [--],
+    [ALL (partial; 3 classes pending)], [Sort (sorted; unsorted) †], [sorted 14--20/5--17; unsorted 0--44/0--25; paired test: 4--17/1--12 with both levels], [no detectable effect (2 classes); not separable (3 classes); not assessable (3 classes); awaiting result (3 classes)], [Astrocyte (sorted: r 0.73, within-donor swap 5th pct 0.79, P 0.010)], [--],
+    [ALL (partial; 3 classes pending)], [APOE4 (ε4 carrier; no ε4)], [ε4 carrier 6--23/0--3; no ε4 7--18/5--17], [no detectable effect (2 classes); not assessable (6 classes); awaiting result (3 classes)], [--], [--],
+    [ALL (partial; 3 classes pending)], [Age (≥ median; \< median)], [≥ median 11--28/5--8; \< median 3--17/0--16], [no detectable effect (6 classes); not assessable (2 classes); awaiting result (3 classes)], [--], [--],
+    [ALL (partial; 3 classes pending)], [PMI (≥ median; \< median)], [≥ median 0--15/0--12; \< median 0--15/0--9], [no detectable effect (3 classes); not assessable (5 classes); awaiting result (3 classes)], [--], [--],
+    [ALL (partial; 3 classes pending)], [Study left out: GSE263468], [without it 26--43/13--20], [matters for GABAergic; no detectable effect (2 classes); awaiting result (3 classes)], [GABAergic (r 0.83, random subsets median 0.96, 5th pct 0.91, P 0.040)], [GABAergic (2 genes; no pseudo-study null could be drawn)],
+    [ALL (partial; 3 classes pending)], [Study left out: GSE243292], [without it 31--52/14--28], [no detectable effect (5 classes); awaiting result (3 classes)], [--], [--],
+    [ALL (partial; 3 classes pending)], [Study left out: GSE303823], [without it 36--56/13--26], [no detectable effect (5 classes); awaiting result (3 classes)], [--], [--],
+    [ALL (partial; 3 classes pending)], [Study left out: GSE284141], [without it 15--48/7--26], [no detectable effect (6 classes); awaiting result (3 classes)], [Microglia (+PVM) (r 0.98, random subsets median 0.99, 5th pct 0.99, P 0.020)], [--],
+    [ALL (partial; 3 classes pending)], [Study left out: GSE327289], [without it 0--44/0--27], [matters for Microglia (+PVM); no detectable effect (4 classes); not assessable (2 classes); awaiting result (3 classes)], [Microglia (+PVM) (r 0.97, random subsets median 0.99, 5th pct 0.98, P 0.010); Endothelial (r 0.91, random subsets median 0.98, 5th pct 0.96, P 0.010); Pericyte (r 0.96, random subsets median 0.98, 5th pct 0.97, P 0.030); T cell (+NK) (r 0.54, random subsets median 0.87, 5th pct 0.63, P 0.030)], [Microglia (+PVM) (25 genes; pseudo-study 95th pct 1, P 0.010)],
+    [ALL (partial; 3 classes pending)], [Study left out: GSE138852], [without it 39--57/17--27], [no detectable effect (4 classes); awaiting result (3 classes)], [--], [Pericyte (1 gene; pseudo-study 95th pct 3, P 0.18)],
+  )]
+  , caption: [#strong[Table 6.1.] Differential expression: verdict for each flag and pool, over the cell types, with the cell types meeting either criterion of the rule.]
+  , kind: table
+  )
+
+#block(above: 0.3em, below: 1.3em)[
+#set text(7pt, fill: luma(80))
+Verdict rule (B2, written down before any sensitivity result was seen): a flag matters for a cell type only if (a) the correlation r of a half's log fold changes with the full data's, over the full data's reference genes, is below that of random donor subsets of the same numbers of AD and control donors (one-sided P \< 0.025 for either half; for a study left out, P \< 0.05), and (b) the flag-by-condition interaction, fitted within studies in one model of all donors, has more genes at FDR \< 0.05 (at least one) or a larger π1 over the reference genes than 95% of 100 permutations of the flag within study and condition. For a study left out, (b) is at least one gene at FDR \< 0.05 for that study against the rest; the pseudo-study null (100 random groups of the study's numbers of AD and control donors drawn from the other studies), added by B2 after its first results, is reported beside it and does not change the rule. Not assessable: a half has fewer than 3 AD or 3 control donors (paired test: fewer than 3 of either with both levels). Not separable: the interaction cannot be estimated within any study holding both conditions. †: library flags of the ALL pool, varying inside donors of GSE263468: criterion (a) uses the flag swapped within donor (depth-matched; B2's amendment, written before the full runs), and the interaction is a paired test on within-donor differences, AD against control, with the AD labels permuted for its null. Each entry under (a) and (b) is a cell type meeting that criterion, whatever the verdict: one criterion alone leaves the verdict at 'no detectable effect'. P values from 100 draws (resolution about 0.01); no correction across the verdicts. Units: donors (GSE138852: pooled libraries) with at least 10 nuclei of the class; GSE327289 restricted to its shared sequencing batch. Custom team's labels. Pending (B2's state, `tables/README.md`): ALL: Glutamatergic, Oligodendrocyte and OPC. The table file holds every class and flag. Table file: `analyses/report/tables/tab6-1_de-headline.tsv`.
+
+]
+]
+]
+Criterion (a), replication of the full data by each half against random donor subsets of the same size, is in Figure 6.3.
+
+#figure(image("../figures/fig6-3_de-replication.svg", width: 100.0%),
+  caption: [
+    #strong[Figure 6.3.] Does each half replicate the full data's differential expression as well as random donor subsets of its size? One panel per cell type (with the range of AD and control donors in its halves), one row per half of each flag that could be tested there (assessable and separable) and per study left out; circles excGSE263468, squares ALL; colour: the flag. Point: r, the correlation of the half's AD-against-control log fold changes with the full data's over the full data's reference genes (genes at FDR \< 0.05, or the 100 smallest P values where fewer than 20 reach it). Grey bar: 5th percentile to median (tick) of r over 100 random subsets with the half's numbers of AD and control donors, drawn from all the cell type's donors; for chemistry, region and sort in ALL, the flag swapped within donor (depth-matched). Filled: r below the random subsets, one-sided P \< 0.025 (a study left out: P \< 0.05), criterion (a) of the rule; it decides nothing alone. Units: donors (GSE138852: pooled libraries) with at least 10 nuclei of the class. Not yet in (B2 still running): ALL: Glutamatergic, Oligodendrocyte and OPC. Source: B2 `verdicts_<pool>.tsv`, from `subsets_<pool>.tsv` (custom team's pooled objects and labels).
+  ]
+)
+<fig-de-replication>
+
+Criterion (b), the direct test of whether the AD effect differs between the halves or between a study and the rest, is in Figure 6.4.
+
+#figure(image("../figures/fig6-4_de-interaction.svg", width: 100.0%),
+  caption: [
+    #strong[Figure 6.4.] The direct test: does the AD effect differ between the two halves of a flag, or between a study and the rest? One row per flag and cell type that could be tested (assessable and separable; excGSE263468 6--22 AD and 3--12 control donors per half; ALL 8--44 AD and 3--26 control donors per half), then the studies left out with at least one interaction gene (58 other study rows, all with none, not shown); circles excGSE263468, squares ALL. Flags: limma-voom on donor pseudobulk, \~ 0 + study + study:AD + flag + flag:AD, so the flag-by-AD term is estimated within studies; the null permutes the flag within study and condition. Chemistry, region and sort in ALL: a paired test on within-donor differences between the two levels (GSE263468 donors with both), AD against control; the null permutes the AD labels. Study against the rest: \~ study + AD + (study = s):AD; the null is B2's pseudo-study null (100 random groups of the study's numbers of AD and control donors drawn from the other studies), added after its first results; ×: none could be drawn, because the study is larger than the donors outside it. Left: genes with the interaction at FDR \< 0.05 (symmetric log axis); right: π1 = 1 − π0 (Storey, λ = 0.5) of the interaction P values over the full data's reference genes (no null for study rows). Grey bar: 0 to the null's 95th percentile (tick). Filled: beyond the null, one-sided P \< 0.05 (left: with at least one gene). For flags this is criterion (b) of the rule; for a study, criterion (b) is at least one gene, and the pseudo-study null is reported beside it. Not yet in (B2 still running): ALL: Glutamatergic, Oligodendrocyte and OPC. Source: B2 `verdicts_<pool>.tsv`, `interactions_<pool>.tsv` (custom team's pooled objects and labels).
+  ]
+)
+<fig-de-interaction>
+
+#strong[Caveats specific to this analysis.]
+
+- The labels are the custom team's, made by a pipeline that saw study, sort and diagnosis; nothing here is blind. Only one team's labels were used.
+- The random subsets of criterion (a) match each half's numbers of AD and control donors, not their studies; B2's study-matched permutations, which do, are its secondary null (in its tables).
+- P values come from 100 draws or permutations (resolution about 0.01) and are not corrected across the 102 tested rows.
+- A flag that is not separable or not assessable is untested, not robust; in excGSE263468 that is most flags other than sex.
+- Interim: classes still running are absent from every count above.
+
 = 7. Do the published claims hold? (B5)
 <do-the-published-claims-hold-b5>
 #block(fill: rgb("#fbf4f5"), stroke: (left: 2.5pt + rgb("#BB5566")), inset: 8pt, width: 100%)[
@@ -1218,14 +1321,9 @@ Half: case/control donors (state claims: donors), verdict in the half, share of 
 With three of five analyses in, and two of them corrected after review, the flag-by-finding matrix (Figure 0.1, Table 0.1) reads as follows.
 
 - #strong[Which metadata matters.] For the embedding, donor and library dominate, and region and chemistry structure nuclei of the same donor inside GSE263468. Whether disease, sex, APOE, age or PMI structure it depends on the test and on how the library design is held: sex explains no variance in any object but is a local neighbourhood signal in one; AD explains variance beyond the null in one object only, where it cannot be separated from age, and shows in neighbourhoods only with custom's lighter integration (section 3). For composition, no flag robustly modifies the finding, at a power that sees only large modifications (section 5). For the published claims, the question cannot be answered (section 7).
-
 - #strong[What is robust so far.] The lower GABAergic share in AD holds with every team's labels, in both pools and under every model B3 tried except study treated as random. The higher microglial share has the same direction everywhere but is weaker. No metadata-defined cluster carries AD, sex, APOE or age, though by chance few would be expected to.
-
 - #strong[Where the teams' pipelines disagree.] Integration strength decides how much donor and disease structure remains in an embedding (section 3); labels change composition effect sizes in the smaller pool and GSE327289's microglia/astrocyte effect, but not the direction of the finding (section 5).
-
 - #strong[Candidates, not findings.] The Lamp5 share of inhibitory neurons (B1, post hoc): not supported as a gain, relative sparing at most, and label-dependent (B3's re-estimate); the GFAP-high astrocyte shift (B1, B3 addendum), weak and unreplicated; the PMI-by-condition interaction for microglia (B3); GSE327289's opposite microglia/astrocyte effect (one study).
-
-- #strong[Not yet in: differential expression (B2).] Running.
 
 = 9. Limitations
 <limitations>
@@ -1241,7 +1339,7 @@ With three of five analyses in, and two of them corrected after review, the flag
 <appendix>
 == A. Build and provenance
 <a.-build-and-provenance>
-This report was built on 2026-11-13 14:51 UTC by `analyses/report/scripts/build_report.sh`, from the analyses' tables at the versions identified by checksum in the table below. Track B's repository was at commit 869ddaf on branch `metadata-sensitivity` (2026-11-13 14:46); the report folder may hold changes not yet pushed there. Every number in the text, figures and tables is produced by a script from those tables; none is typed by hand. The log of Track B is `docs/log-track-b.md`, and each analysis keeps an `actions_reasons_log.txt` of every step and job.
+This report was built on 2026-11-13 15:01 UTC by `analyses/report/scripts/build_report.sh`, from the analyses' tables at the versions identified by checksum in the table below. Track B's repository was at commit c422d09 on branch `metadata-sensitivity` (2026-11-13 14:52); the report folder may hold changes not yet pushed there. Every number in the text, figures and tables is produced by a script from those tables; none is typed by hand. The log of Track B is `docs/log-track-b.md`, and each analysis keeps an `actions_reasons_log.txt` of every step and job.
 
 #figure(
   align(center)[#table(
@@ -1279,11 +1377,12 @@ Table file: `analyses/report/tables/tabA-1_software.tsv`.
     align: (auto,auto,auto,auto,auto,auto,),
     table.header([Used in], [Input table], [SHA-256 (12)], [Modified (UTC)], [GitHub (branch:path)], [NEMO],),
     table.hline(),
-    [Figure 0.1, Table 0.1], [`analyses/report/build/verdicts/B1.tsv`], [8c7fc7b9dc0c], [2026-11-13 14:51], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B1.tsv`], [],
-    [Figure 0.1, Table 0.1], [`analyses/report/build/verdicts/B3.tsv`], [947baa71fa21], [2026-11-13 14:51], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B3.tsv`], [],
-    [Figure 0.1, Table 0.1], [`analyses/report/build/verdicts/B4.tsv`], [37ebd9cf5b4a], [2026-11-13 14:51], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B4.tsv`], [],
-    [Figure 0.1, Table 0.1], [`analyses/report/build/verdicts/B5.tsv`], [aa237aacbe99], [2026-11-13 14:51], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B5.tsv`], [],
-    [Figure 0.1, Table 0.1], [`analyses/report/scripts/review_notes.tsv`], [5e7b63dee98c], [2026-11-13 14:48], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/scripts/review_notes.tsv`], [],
+    [Figure 0.1, Table 0.1], [`analyses/report/build/verdicts/B1.tsv`], [8c7fc7b9dc0c], [2026-11-13 15:01], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B1.tsv`], [],
+    [Figure 0.1, Table 0.1], [`analyses/report/build/verdicts/B2.tsv`], [d50eb0ad26fd], [2026-11-13 15:01], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B2.tsv`], [],
+    [Figure 0.1, Table 0.1], [`analyses/report/build/verdicts/B3.tsv`], [947baa71fa21], [2026-11-13 15:01], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B3.tsv`], [],
+    [Figure 0.1, Table 0.1], [`analyses/report/build/verdicts/B4.tsv`], [37ebd9cf5b4a], [2026-11-13 15:01], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B4.tsv`], [],
+    [Figure 0.1, Table 0.1], [`analyses/report/build/verdicts/B5.tsv`], [aa237aacbe99], [2026-11-13 15:01], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B5.tsv`], [],
+    [Figure 0.1, Table 0.1], [`analyses/report/scripts/review_notes.tsv`], [92c34b47e9a8], [2026-11-13 15:00], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/scripts/review_notes.tsv`], [],
     [Table 1.1, Figure 1.1, Table 1.2, Table 1.3, Figure 1.2, Table 1.4, Figure 1.3, Table 1.5, Figure 3.1, Figure 3.2], [`analyses/metadata_structure/tables/donor_flags.tsv`], [2dfa51fd3b8c], [2026-11-13 14:10], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/donor_flags.tsv`], [`…/analyses/metadata_structure/tables/donor_flags.tsv`],
     [Table 1.1], [`analyses/metadata_structure/tables/object_keys.tsv`], [e421bca48dde], [2026-11-13 14:10], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/object_keys.tsv`], [`…/analyses/metadata_structure/tables/object_keys.tsv`],
     [Table 1.1], [`analyses/report/inputs/nemo_object_stat.tsv`], [e65dabe42014], [2026-11-13 13:20], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/inputs/nemo_object_stat.tsv`], [],
@@ -1291,7 +1390,7 @@ Table file: `analyses/report/tables/tabA-1_software.tsv`.
     [Table 1.2], [`analyses/metadata_structure/tables/metadata_inventory.tsv`], [c88ceb72294c], [2026-11-13 14:10], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/metadata_inventory.tsv`], [`…/analyses/metadata_structure/tables/metadata_inventory.tsv`],
     [Table 1.3], [`analyses/metadata_structure/tables/flag_medians.json`], [58e10a53c192], [2026-11-13 14:10], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/flag_medians.json`], [`…/analyses/metadata_structure/tables/flag_medians.json`],
     [Figure 1.2, Table 1.4], [`analyses/metadata_structure/tables/flag_donor_counts.tsv`], [2c419b4eb178], [2026-11-13 14:10], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/flag_donor_counts.tsv`], [`…/analyses/metadata_structure/tables/flag_donor_counts.tsv`],
-    [Table 2.1], [`analyses/report/scripts/analyses.json`], [4add35155c9f], [2026-11-13 14:48], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/scripts/analyses.json`], [],
+    [Table 2.1], [`analyses/report/scripts/analyses.json`], [e3fe2d58b4cc], [2026-11-13 15:00], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/scripts/analyses.json`], [],
     [Figure 3.1, Table 3.1], [`analyses/metadata_structure/tables/covariate_ranking.tsv`], [15a68b47ba36], [2026-11-13 13:31], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/covariate_ranking.tsv`], [`…/analyses/metadata_structure/tables/covariate_ranking.tsv`],
     [Figure 3.1, Table 3.1], [`analyses/metadata_structure/tables/covariate_ranking_wide.tsv`], [28410d636e72], [2026-11-13 13:31], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/covariate_ranking_wide.tsv`], [`…/analyses/metadata_structure/tables/covariate_ranking_wide.tsv`],
     [Figure 3.1, Table 3.1], [`analyses/metadata_structure/tables/design_null_r2.tsv`], [353487ecb0f7], [2026-11-13 14:28], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_structure/tables/design_null_r2.tsv`], [`…/analyses/metadata_structure/tables/design_null_r2.tsv`],
@@ -1325,6 +1424,17 @@ Table file: `analyses/report/tables/tabA-1_software.tsv`.
     [Table 5.5], [`analyses/metadata_sensitivity_composition/tables/astro_models.tsv`], [e383a3fce97b], [2026-11-13 13:40], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_composition/tables/astro_models.tsv`], [`…/analyses/metadata_sensitivity_composition/tables/astro_models.tsv`],
     [Table 5.5], [`analyses/review/B1_checks/astro_per_donor_both_teams.tsv`], [091a96a20eaa], [2026-11-13 13:54], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/review/B1_checks/astro_per_donor_both_teams.tsv`], [`…/analyses/review/B1_checks/astro_per_donor_both_teams.tsv`],
     [Table 5.6], [`analyses/metadata_sensitivity_composition/tables/lamp5_full.tsv`], [2971a0935603], [2026-11-13 14:33], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_composition/tables/lamp5_full.tsv`], [`…/analyses/metadata_sensitivity_composition/tables/lamp5_full.tsv`],
+    [Figure 6.1], [`analyses/metadata_sensitivity_de/tables/full_de_all.tsv`], [8b290e3b1731], [2026-11-13 14:43], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/full_de_all.tsv`], [`…/analyses/metadata_sensitivity_de/tables/full_de_all.tsv`],
+    [Figure 6.1], [`analyses/metadata_sensitivity_de/tables/full_de_exc.tsv`], [f919750e0adc], [2026-11-13 14:43], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/full_de_exc.tsv`], [`…/analyses/metadata_sensitivity_de/tables/full_de_exc.tsv`],
+    [Figure 6.2, Table 6.1], [`analyses/metadata_sensitivity_de/tables/README.md`], [1286266756ff], [2026-11-13 14:43], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/README.md`], [`…/analyses/metadata_sensitivity_de/tables/README.md`],
+    [Figure 6.2, Table 6.1, Figure 6.3, Figure 6.4, Table A.4], [`analyses/metadata_sensitivity_de/tables/verdicts_all.tsv`], [615959c8f2ff], [2026-11-13 14:43], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/verdicts_all.tsv`], [`…/analyses/metadata_sensitivity_de/tables/verdicts_all.tsv`],
+    [Figure 6.2, Table 6.1, Figure 6.3, Figure 6.4, Table A.4], [`analyses/metadata_sensitivity_de/tables/verdicts_exc.tsv`], [22cfdddd8aa1], [2026-11-13 14:43], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/verdicts_exc.tsv`], [`…/analyses/metadata_sensitivity_de/tables/verdicts_exc.tsv`],
+    [Table 6.1], [`analyses/metadata_sensitivity_de/tables/crosstabs_all.tsv`], [f7b846ee2a83], [2026-11-13 14:43], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/crosstabs_all.tsv`], [`…/analyses/metadata_sensitivity_de/tables/crosstabs_all.tsv`],
+    [Table 6.1], [`analyses/metadata_sensitivity_de/tables/crosstabs_exc.tsv`], [cf16f6a98e7c], [2026-11-13 14:43], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/crosstabs_exc.tsv`], [`…/analyses/metadata_sensitivity_de/tables/crosstabs_exc.tsv`],
+    [Table 6.1, Figure 6.4, Table A.4], [`analyses/metadata_sensitivity_de/tables/interactions_all.tsv`], [35500e9d4563], [2026-11-13 14:43], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/interactions_all.tsv`], [`…/analyses/metadata_sensitivity_de/tables/interactions_all.tsv`],
+    [Table 6.1, Figure 6.4, Table A.4], [`analyses/metadata_sensitivity_de/tables/interactions_exc.tsv`], [2fb532abd190], [2026-11-13 14:43], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/interactions_exc.tsv`], [`…/analyses/metadata_sensitivity_de/tables/interactions_exc.tsv`],
+    [Table 6.1, Figure 6.3], [`analyses/metadata_sensitivity_de/tables/subsets_all.tsv`], [7099a655f39c], [2026-11-13 14:43], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/subsets_all.tsv`], [`…/analyses/metadata_sensitivity_de/tables/subsets_all.tsv`],
+    [Table 6.1, Figure 6.3], [`analyses/metadata_sensitivity_de/tables/subsets_exc.tsv`], [8f1f074f862f], [2026-11-13 14:43], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/subsets_exc.tsv`], [`…/analyses/metadata_sensitivity_de/tables/subsets_exc.tsv`],
     [Figure 7.1, Table 7.1, Figure 7.2, Table 7.5], [`analyses/metadata_sensitivity_claims/tables/claims_by_half.tsv`], [f4ba87d4e3e6], [2026-11-13 14:12], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_claims/tables/claims_by_half.tsv`], [`…/analyses/metadata_sensitivity_claims/tables/claims_by_half.tsv`],
     [Figure 7.1, Table 7.1, Figure 7.2, Table 7.3, Table 7.4, Table 7.5], [`analyses/metadata_sensitivity_claims/tables/claims_full_data.tsv`], [0b9ca7746a6b], [2026-11-13 14:12], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_claims/tables/claims_full_data.tsv`], [`…/analyses/metadata_sensitivity_claims/tables/claims_full_data.tsv`],
     [Table 7.1], [`analyses/metadata_sensitivity_claims/tables/summary_by_study.tsv`], [63026815a00f], [2026-11-13 14:12], [`metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_claims/tables/summary_by_study.tsv`], [`…/analyses/metadata_sensitivity_claims/tables/summary_by_study.tsv`],
@@ -1467,6 +1577,222 @@ Local paths are relative to the package root (`cdc26-sort-audit/`). GitHub: repo
 #block(above: 0.3em, below: 1.3em)[
 #set text(7pt, fill: luma(80))
 Interaction: within-study flag-by-condition coefficient, log2, 95% moderated-t interval; sign as in the interaction figures. Detectable: interaction detectable with 80% power at α = 0.05. Rows of flags that are not separable or not assessable for every class are collapsed. Table file: `analyses/report/tables/tabA-3_comp-full-table.tsv`.
+
+]
+]
+]
+#page(flipped: true)[
+#[
+#show table: set text(6.2pt)
+
+#figure(
+  align(center)[#table(
+    columns: (5.68%, 10.23%, 7.95%, 19.32%, 19.32%, 19.32%, 6.82%, 11.36%),
+    align: (auto,auto,auto,auto,auto,auto,auto,auto,),
+    table.header([Pool], [Flag], [Class], [Half 1 (or the data without the study)], [Half 2], [Interaction], [Halves agree, r (perm. P)], [Verdict],),
+    table.hline(),
+    [excGSE263468], [Sex], [Glutamatergic], [female 10/3: r 0.91 (random 0.94 \[0.85\]), P 0.25], [male 14/7: r 0.96 (random 0.98 \[0.96\]), P 0.12], [0 genes (perm. 95th 3.05, P 1.00); π1 0.03 (P 0.57)], [0.79 (0.069)], [no detectable effect],
+    [excGSE263468], [Sex], [GABAergic], [female 11/4: r 0.90 (random 0.96 \[0.87\]), P 0.14], [male 15/9: r 0.98 (random 0.99 \[0.96\]), P 0.099], [0 genes (perm. 95th 1.15, P 1.00); π1 0.20 (P 0.36)], [0.80 (0.040)], [no detectable effect],
+    [excGSE263468], [Sex], [Astrocyte], [female 16/8: r 0.95 (random 0.96 \[0.90\]), P 0.33], [male 19/11: r 0.98 (random 0.98 \[0.94\]), P 0.53], [0 genes (perm. 95th 1, P 1.00); π1 0.04 (P 0.40)], [0.87 (0.34)], [no detectable effect],
+    [excGSE263468], [Sex], [Oligodendrocyte], [female 11/4: r 0.92 (random 0.95 \[0.88\]), P 0.27], [male 16/9: r 0.99 (random 0.99 \[0.96\]), P 0.40], [0 genes (perm. 95th 0, P 1.00); π1 0.00 (P 1.00)], [0.85 (0.17)], [no detectable effect],
+    [excGSE263468], [Sex], [OPC], [female 11/4: r 0.86 (random 0.96 \[0.89\]), P 0.030], [male 16/9: r 0.98 (random 0.99 \[0.97\]), P 0.17], [0 genes (perm. 95th 1.10, P 1.00); π1 0.30 (P 0.14)], [0.74 (0.020)], [no detectable effect],
+    [excGSE263468], [Sex], [Microglia (+PVM)], [female 21/8: r 0.91 (random 0.94 \[0.89\]), P 0.089], [male 22/12: r 0.97 (random 0.97 \[0.94\]), P 0.48], [0 genes (perm. 95th 1.10, P 1.00); π1 0.11 (P 0.31)], [0.78 (0.11)], [no detectable effect],
+    [excGSE263468], [Sex], [Endothelial], [female 19/7: r 0.98 (random 0.97 \[0.93\]), P 0.85], [male 20/9: r 0.96 (random 0.98 \[0.95\]), P 0.079], [0 genes (perm. 95th 2, P 1.00); π1 0.04 (P 0.45)], [0.88 (0.24)], [no detectable effect],
+    [excGSE263468], [Sex], [Pericyte], [female 19/6: r 0.96 (random 0.94 \[0.84\]), P 0.64], [male 20/9: r 0.97 (random 0.97 \[0.93\]), P 0.43], [1 gene (perm. 95th 10.40, P 0.18); π1 0.10 (P 0.49)], [0.87 (0.72)], [no detectable effect],
+    [excGSE263468], [Sex], [Fibroblast], [female 12/3: r 0.92 (random 0.93 \[0.53\]), P 0.47], [male 15/7: r 0.98 (random 0.98 \[0.96\]), P 0.54], [0 genes (perm. 95th 0.05, P 1.00); π1 0.16 (P 0.17)], [0.83 (0.18)], [no detectable effect],
+    [excGSE263468], [Sex], [T cell (+NK)], [female 9/4: r 0.97 (random 0.98 \[0.95\]), P 0.19], [male 6/3: r 0.98 (random 0.97 \[0.86\]), P 0.77], [0 genes (perm. 95th 3.05, P 1.00); π1 0.05 (P 0.56)], [0.91 (0.53)], [no detectable effect],
+    [excGSE263468], [Chemistry], [Glutamatergic], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Chemistry], [GABAergic], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Chemistry], [Astrocyte], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Chemistry], [Oligodendrocyte], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Chemistry], [OPC], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Chemistry], [Microglia (+PVM)], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Chemistry], [Endothelial], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Chemistry], [Pericyte], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Chemistry], [Fibroblast], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Chemistry], [T cell (+NK)], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Region], [Glutamatergic], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Region], [GABAergic], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Region], [Astrocyte], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Region], [Oligodendrocyte], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Region], [OPC], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Region], [Microglia (+PVM)], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Region], [Endothelial], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Region], [Pericyte], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Region], [Fibroblast], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Region], [T cell (+NK)], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Sort], [Glutamatergic], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Sort], [GABAergic], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Sort], [Astrocyte], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Sort], [Oligodendrocyte], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Sort], [OPC], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Sort], [Microglia (+PVM)], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Sort], [Endothelial], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Sort], [Pericyte], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Sort], [Fibroblast], [--], [--], [--], [--], [not separable],
+    [excGSE263468], [Sort], [T cell (+NK)], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [APOE4], [Glutamatergic], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [APOE4], [GABAergic], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [APOE4], [Astrocyte], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [APOE4], [Oligodendrocyte], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [APOE4], [OPC], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [APOE4], [Microglia (+PVM)], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [APOE4], [Endothelial], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [APOE4], [Pericyte], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [APOE4], [Fibroblast], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [APOE4], [T cell (+NK)], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Age], [Glutamatergic], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Age], [GABAergic], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Age], [Astrocyte], [≥ median 6/5: r 0.65 (random 0.87 \[0.55\]), P 0.12], [\< median 14/5: r 0.97 (random 0.93 \[0.81\]), P 1.00], [3 genes (perm. 95th 2, P 0.040); π1 0.01 (P 0.55)], [0.57 (0.30)], [no detectable effect (b only)],
+    [excGSE263468], [Age], [Oligodendrocyte], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Age], [OPC], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Age], [Microglia (+PVM)], [≥ median 14/6: r 0.86 (random 0.89 \[0.78\]), P 0.29], [\< median 14/5: r 0.94 (random 0.89 \[0.74\]), P 0.98], [2 genes (perm. 95th 1, P 0.040); π1 0.00 (P 1.00)], [0.75 (0.68)], [no detectable effect (b only)],
+    [excGSE263468], [Age], [Endothelial], [≥ median 14/6: r 0.98 (random 0.95 \[0.87\]), P 0.96], [\< median 14/5: r 0.94 (random 0.94 \[0.81\]), P 0.46], [4 genes (perm. 95th 4.10, P 0.069); π1 0.13 (P 0.35)], [0.87 (0.52)], [no detectable effect],
+    [excGSE263468], [Age], [Pericyte], [≥ median 14/6: r 0.97 (random 0.94 \[0.83\]), P 0.96], [\< median 14/5: r 0.93 (random 0.93 \[0.78\]), P 0.49], [2 genes (perm. 95th 5.05, P 0.14); π1 0.10 (P 0.52)], [0.84 (0.80)], [no detectable effect],
+    [excGSE263468], [Age], [Fibroblast], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Age], [T cell (+NK)], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [PMI], [Glutamatergic], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [PMI], [GABAergic], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [PMI], [Astrocyte], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [PMI], [Oligodendrocyte], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [PMI], [OPC], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [PMI], [Microglia (+PVM)], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [PMI], [Endothelial], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [PMI], [Pericyte], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [PMI], [Fibroblast], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [PMI], [T cell (+NK)], [--], [--], [--], [--], [not assessable],
+    [excGSE263468], [Study left out: GSE243292], [Glutamatergic], [16/8: r 0.99 (random 0.99 \[0.98\]), P 0.61], [], [1 gene (pseudo-study 95th pct 1, P 0.13)], [--], [no detectable effect (b only)],
+    [excGSE263468], [Study left out: GSE243292], [GABAergic], [18/11: r 1.00 (random 1.00 \[0.98\]), P 0.79], [], [0 genes (pseudo-study 95th pct 1, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE243292], [Astrocyte], [27/17: r 1.00 (random 0.99 \[0.99\]), P 0.77], [], [0 genes (pseudo-study 95th pct 4, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE243292], [Oligodendrocyte], [19/11: r 0.99 (random 0.99 \[0.99\]), P 0.14], [], [0 genes (pseudo-study 95th pct 8.10, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE243292], [OPC], [19/11: r 0.99 (random 0.99 \[0.99\]), P 0.58], [], [0 genes (pseudo-study 95th pct 0, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE243292], [Microglia (+PVM)], [35/18: r 1.00 (random 0.99 \[0.99\]), P 0.96], [], [0 genes (pseudo-study 95th pct 3.10, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE243292], [Endothelial], [31/14: r 1.00 (random 1.00 \[0.99\]), P 0.97], [], [0 genes (pseudo-study 95th pct 2.05, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE243292], [Pericyte], [31/14: r 1.00 (random 0.99 \[0.99\]), P 0.98], [], [0 genes (pseudo-study 95th pct 6.15, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE243292], [Fibroblast], [23/9: r 1.00 (random 1.00 \[0.99\]), P 1.00], [], [0 genes (pseudo-study 95th pct 2.05, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE303823], [Glutamatergic], [20/6: r 0.99 (random 0.98 \[0.97\]), P 0.79], [], [1 gene (no pseudo-study null could be drawn)], [--], [no detectable effect (b only)],
+    [excGSE263468], [Study left out: GSE303823], [GABAergic], [22/9: r 0.99 (random 0.99 \[0.98\]), P 0.22], [], [0 genes (pseudo-study 95th pct 0.05, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE303823], [Astrocyte], [31/15: r 0.99 (random 0.99 \[0.99\]), P 0.26], [], [0 genes (pseudo-study 95th pct 2, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE303823], [Oligodendrocyte], [23/9: r 0.99 (random 0.99 \[0.98\]), P 0.55], [], [0 genes (pseudo-study 95th pct 0, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE303823], [OPC], [23/9: r 0.99 (random 0.99 \[0.98\]), P 0.43], [], [0 genes (pseudo-study 95th pct 0, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE303823], [Microglia (+PVM)], [39/16: r 0.99 (random 0.99 \[0.98\]), P 0.24], [], [0 genes (pseudo-study 95th pct 0.05, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE303823], [Endothelial], [36/13: r 1.00 (random 0.99 \[0.99\]), P 0.97], [], [0 genes (pseudo-study 95th pct 1, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE303823], [Pericyte], [36/12: r 1.00 (random 0.99 \[0.98\]), P 1.00], [], [0 genes (pseudo-study 95th pct 2.15, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE284141], [Glutamatergic], [12/6: r 0.97 (random 0.97 \[0.94\]), P 0.47], [], [0 genes (no pseudo-study null could be drawn)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE284141], [GABAergic], [14/9: r 0.97 (random 0.99 \[0.97\]), P 0.050], [], [0 genes (no pseudo-study null could be drawn)], [--], [no detectable effect (a only)],
+    [excGSE263468], [Study left out: GSE284141], [Astrocyte], [23/15: r 0.98 (random 0.99 \[0.98\]), P 0.23], [], [0 genes (pseudo-study 95th pct 1, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE284141], [Oligodendrocyte], [15/9: r 0.97 (random 0.99 \[0.97\]), P 0.089], [], [0 genes (pseudo-study 95th pct 1, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE284141], [OPC], [15/9: r 0.98 (random 0.99 \[0.97\]), P 0.19], [], [0 genes (pseudo-study 95th pct 0, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE284141], [Microglia (+PVM)], [31/16: r 0.98 (random 0.99 \[0.98\]), P 0.11], [], [0 genes (pseudo-study 95th pct 1, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE284141], [Endothelial], [27/12: r 1.00 (random 0.99 \[0.98\]), P 0.98], [], [0 genes (pseudo-study 95th pct 1.10, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE284141], [Pericyte], [27/11: r 0.99 (random 0.98 \[0.97\]), P 0.85], [], [0 genes (pseudo-study 95th pct 12.15, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE284141], [Fibroblast], [19/8: r 1.00 (random 0.99 \[0.98\]), P 0.95], [], [0 genes (pseudo-study 95th pct 1, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE327289], [Astrocyte], [27/13: r 0.99 (random 0.99 \[0.98\]), P 0.98], [], [0 genes (pseudo-study 95th pct 0, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE327289], [Microglia (+PVM)], [27/13: r 0.95 (random 0.98 \[0.95\]), P 0.030], [], [11 genes (pseudo-study 95th pct 1, P 0.020)], [--], [matters],
+    [excGSE263468], [Study left out: GSE327289], [Endothelial], [23/9: r 0.90 (random 0.98 \[0.96\]), P 0.010], [], [0 genes (no pseudo-study null could be drawn)], [--], [no detectable effect (a only)],
+    [excGSE263468], [Study left out: GSE327289], [Pericyte], [23/8: r 0.90 (random 0.97 \[0.93\]), P 0.010], [], [0 genes (no pseudo-study null could be drawn)], [--], [no detectable effect (a only)],
+    [excGSE263468], [Study left out: GSE327289], [Fibroblast], [13/5: r 0.77 (random 0.97 \[0.92\]), P 0.020], [], [0 genes (no pseudo-study null could be drawn)], [--], [no detectable effect (a only)],
+    [excGSE263468], [Study left out: GSE327289], [T cell (+NK)], [--], [], [--], [--], [not assessable],
+    [excGSE263468], [Study left out: GSE138852], [GABAergic], [24/10: r 1.00 (random 1.00 \[0.99\]), P 1.00], [], [0 genes (pseudo-study 95th pct 8.70, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE138852], [Astrocyte], [32/16: r 1.00 (random 0.99 \[0.99\]), P 0.73], [], [0 genes (pseudo-study 95th pct 1, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE138852], [Oligodendrocyte], [24/10: r 1.00 (random 0.99 \[0.99\]), P 0.91], [], [0 genes (pseudo-study 95th pct 0, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE138852], [OPC], [24/10: r 1.00 (random 1.00 \[0.99\]), P 0.81], [], [5 genes (pseudo-study 95th pct 0.05, P 0.040)], [--], [no detectable effect (b only)],
+    [excGSE263468], [Study left out: GSE138852], [Microglia (+PVM)], [40/17: r 1.00 (random 0.99 \[0.99\]), P 1.00], [], [0 genes (pseudo-study 95th pct 1, P 1.00)], [--], [no detectable effect],
+    [excGSE263468], [Study left out: GSE138852], [Fibroblast], [26/8: r 1.00 (random 0.99 \[0.98\]), P 0.78], [], [0 genes (pseudo-study 95th pct 1, P 1.00)], [--], [no detectable effect],
+    [ALL], [Sex], [GABAergic], [female 23/10: r 0.92 (random 0.94 \[0.71\]), P 0.18], [male 21/20: r 0.95 (random 0.97 \[0.94\]), P 0.11], [0 genes (perm. 95th 1, P 1.00); π1 0.06 (P 0.37)], [0.76 (0.069)], [no detectable effect],
+    [ALL], [Sex], [Astrocyte], [female 26/10: r 0.95 (random 0.95 \[0.91\]), P 0.55], [male 22/18: r 0.97 (random 0.97 \[0.96\]), P 0.64], [0 genes (perm. 95th 6.10, P 1.00); π1 0.00 (P 1.00)], [0.87 (0.54)], [no detectable effect],
+    [ALL], [Sex], [Microglia (+PVM)], [female 32/10: r 0.92 (random 0.94 \[0.89\]), P 0.19], [male 28/20: r 0.97 (random 0.98 \[0.96\]), P 0.34], [0 genes (perm. 95th 1, P 1.00); π1 0.04 (P 0.35)], [0.84 (0.41)], [no detectable effect],
+    [ALL], [Sex], [Endothelial], [female 19/7: r 0.98 (random 0.97 \[0.92\]), P 0.83], [male 20/9: r 0.96 (random 0.98 \[0.95\]), P 0.079], [0 genes (perm. 95th 2, P 1.00); π1 0.00 (P 1.00)], [0.88 (0.22)], [no detectable effect],
+    [ALL], [Sex], [Pericyte], [female 19/8: r 0.97 (random 0.97 \[0.91\]), P 0.75], [male 22/12: r 0.97 (random 0.98 \[0.96\]), P 0.27], [0 genes (perm. 95th 6.25, P 1.00); π1 0.03 (P 0.65)], [0.91 (0.47)], [no detectable effect],
+    [ALL], [Sex], [Fibroblast], [--], [--], [--], [--], [not assessable],
+    [ALL], [Sex], [T cell (+NK)], [female 12/5: r 0.97 (random 0.97 \[0.92\]), P 0.50], [male 8/5: r 0.96 (random 0.96 \[0.87\]), P 0.51], [1 gene (perm. 95th 1.05, P 0.12); π1 0.00 (P 1.00)], [0.86 (0.64)], [no detectable effect],
+    [ALL], [Sex], [Smooth muscle], [--], [--], [--], [--], [not assessable],
+    [ALL], [Chemistry], [GABAergic], [10x v3 24/16: r 0.89 (random 0.92 \[0.71\]), P 0.37], [other 25/17: r 0.93 (random 0.97 \[0.91\]), P 0.079], [paired: 174 genes (perm. 95th 110, P 0.040); π1 0.31 (P 0.069)], [0.76 (0.27)], [no detectable effect (b only)],
+    [ALL], [Chemistry], [Astrocyte], [--], [--], [--], [--], [not assessable],
+    [ALL], [Chemistry], [Microglia (+PVM)], [--], [--], [--], [--], [not assessable],
+    [ALL], [Chemistry], [Endothelial], [--], [--], [--], [--], [not assessable],
+    [ALL], [Chemistry], [Pericyte], [--], [--], [--], [--], [not separable],
+    [ALL], [Chemistry], [Fibroblast], [--], [--], [--], [--], [not assessable],
+    [ALL], [Chemistry], [T cell (+NK)], [--], [--], [--], [--], [not assessable],
+    [ALL], [Chemistry], [Smooth muscle], [--], [--], [--], [--], [not assessable],
+    [ALL], [Region], [GABAergic], [frontal 39/26: r 0.99 (random 0.99 \[0.98\]), P 0.39], [other 16/10: r 0.90 (random 0.90 \[0.83\]), P 0.47], [paired: 0 genes (perm. 95th 0, P 1.00); π1 0.00 (P 1.00)], [0.84 (0.50)], [no detectable effect],
+    [ALL], [Region], [Astrocyte], [frontal 38/23: r 0.99 (random 0.99 \[0.98\]), P 0.88], [other 21/10: r 0.86 (random 0.89 \[0.82\]), P 0.16], [paired: 2 genes (perm. 95th 4.05, P 0.069); π1 0.01 (P 0.31)], [0.81 (0.24)], [no detectable effect],
+    [ALL], [Region], [Microglia (+PVM)], [frontal 36/19: r 0.96 (random 0.96 \[0.95\]), P 0.83], [other 31/15: r 0.90 (random 0.92 \[0.90\]), P 0.099], [paired: 0 genes (perm. 95th 1, P 1.00); π1 0.05 (P 0.48)], [0.77 (0.22)], [no detectable effect],
+    [ALL], [Region], [Endothelial], [--], [--], [--], [--], [not separable],
+    [ALL], [Region], [Pericyte], [--], [--], [--], [--], [not separable],
+    [ALL], [Region], [Fibroblast], [--], [--], [--], [--], [not assessable],
+    [ALL], [Region], [T cell (+NK)], [--], [--], [--], [--], [not separable],
+    [ALL], [Region], [Smooth muscle], [--], [--], [--], [--], [not assessable],
+    [ALL], [Sort], [GABAergic], [sorted 18/17: r 0.98 (random 0.97 \[0.97\]), P 1.00], [unsorted 43/25: r 0.99 (random 0.99 \[0.98\]), P 0.73], [paired: 0 genes (perm. 95th 0, P 1.00); π1 0.00 (P 1.00)], [0.95 (0.93)], [no detectable effect],
+    [ALL], [Sort], [Astrocyte], [sorted 15/10: r 0.73 (random 0.86 \[0.79\]), P 0.010], [unsorted 44/25: r 1.00 (random 0.99 \[0.99\]), P 1.00], [paired: 0 genes (perm. 95th 0, P 1.00); π1 0.00 (P 1.00)], [0.70 (0.030)], [no detectable effect (a only)],
+    [ALL], [Sort], [Microglia (+PVM)], [--], [--], [--], [--], [not assessable],
+    [ALL], [Sort], [Endothelial], [--], [--], [--], [--], [not separable],
+    [ALL], [Sort], [Pericyte], [--], [--], [--], [--], [not separable],
+    [ALL], [Sort], [Fibroblast], [--], [--], [--], [--], [not assessable],
+    [ALL], [Sort], [T cell (+NK)], [--], [--], [--], [--], [not separable],
+    [ALL], [Sort], [Smooth muscle], [--], [--], [--], [--], [not assessable],
+    [ALL], [APOE4], [GABAergic], [ε4 carrier 17/3: r 0.94 (random 0.80 \[0.24\]), P 0.99], [no ε4 9/15: r 0.93 (random 0.92 \[0.83\]), P 0.65], [0 genes (perm. 95th 19.85, P 1.00); π1 0.30 (P 0.11)], [0.83 (0.60)], [no detectable effect],
+    [ALL], [APOE4], [Astrocyte], [ε4 carrier 17/3: r 0.89 (random 0.81 \[0.55\]), P 0.89], [no ε4 12/14: r 0.89 (random 0.94 \[0.88\]), P 0.099], [0 genes (perm. 95th 2.05, P 1.00); π1 0.02 (P 0.46)], [0.73 (0.67)], [no detectable effect],
+    [ALL], [APOE4], [Microglia (+PVM)], [--], [--], [--], [--], [not assessable],
+    [ALL], [APOE4], [Endothelial], [--], [--], [--], [--], [not assessable],
+    [ALL], [APOE4], [Pericyte], [--], [--], [--], [--], [not assessable],
+    [ALL], [APOE4], [Fibroblast], [--], [--], [--], [--], [not assessable],
+    [ALL], [APOE4], [T cell (+NK)], [--], [--], [--], [--], [not assessable],
+    [ALL], [APOE4], [Smooth muscle], [--], [--], [--], [--], [not assessable],
+    [ALL], [Age], [GABAergic], [≥ median 16/5: r 0.92 (random 0.87 \[0.34\]), P 0.80], [\< median 14/16: r 0.94 (random 0.95 \[0.88\]), P 0.35], [0 genes (perm. 95th 2.05, P 1.00); π1 0.09 (P 0.36)], [0.82 (0.80)], [no detectable effect],
+    [ALL], [Age], [Astrocyte], [≥ median 17/5: r 0.73 (random 0.88 \[0.73\]), P 0.059], [\< median 16/14: r 0.97 (random 0.95 \[0.90\]), P 0.93], [0 genes (perm. 95th 38.25, P 1.00); π1 0.02 (P 0.58)], [0.63 (0.19)], [no detectable effect],
+    [ALL], [Age], [Microglia (+PVM)], [≥ median 28/8: r 0.88 (random 0.93 \[0.83\]), P 0.20], [\< median 17/13: r 0.95 (random 0.94 \[0.88\]), P 0.68], [0 genes (perm. 95th 1, P 1.00); π1 0.13 (P 0.28)], [0.74 (0.27)], [no detectable effect],
+    [ALL], [Age], [Endothelial], [≥ median 13/6: r 0.97 (random 0.96 \[0.89\]), P 0.93], [\< median 15/5: r 0.95 (random 0.95 \[0.80\]), P 0.50], [7 genes (perm. 95th 7.05, P 0.089); π1 0.17 (P 0.33)], [0.88 (0.70)], [no detectable effect],
+    [ALL], [Age], [Pericyte], [≥ median 13/6: r 0.98 (random 0.94 \[0.83\]), P 0.94], [\< median 15/5: r 0.94 (random 0.93 \[0.81\]), P 0.55], [2 genes (perm. 95th 6, P 0.18); π1 0.24 (P 0.33)], [0.87 (0.76)], [no detectable effect],
+    [ALL], [Age], [Fibroblast], [--], [--], [--], [--], [not assessable],
+    [ALL], [Age], [T cell (+NK)], [≥ median 12/6: r 0.98 (random 0.98 \[0.94\]), P 0.64], [\< median 8/4: r 0.87 (random 0.94 \[0.84\]), P 0.14], [0 genes (perm. 95th 1, P 1.00); π1 0.18 (P 0.27)], [0.78 (0.61)], [no detectable effect],
+    [ALL], [Age], [Smooth muscle], [--], [--], [--], [--], [not assessable],
+    [ALL], [PMI], [GABAergic], [≥ median 15/12: r 0.93 (random 0.94 \[0.84\]), P 0.33], [\< median 15/9: r 0.97 (random 0.93 \[0.81\]), P 0.95], [0 genes (perm. 95th 4.10, P 1.00); π1 0.15 (P 0.27)], [0.84 (0.35)], [no detectable effect],
+    [ALL], [PMI], [Astrocyte], [≥ median 15/11: r 0.96 (random 0.94 \[0.88\]), P 0.87], [\< median 14/7: r 0.87 (random 0.90 \[0.75\]), P 0.29], [1 gene (perm. 95th 29.15, P 0.15); π1 0.00 (P 1.00)], [0.76 (0.31)], [no detectable effect],
+    [ALL], [PMI], [Microglia (+PVM)], [≥ median 15/8: r 0.93 (random 0.89 \[0.73\]), P 0.82], [\< median 14/6: r 0.83 (random 0.87 \[0.69\]), P 0.37], [0 genes (perm. 95th 4, P 1.00); π1 0.09 (P 0.59)], [0.75 (0.44)], [no detectable effect],
+    [ALL], [PMI], [Endothelial], [--], [--], [--], [--], [not assessable],
+    [ALL], [PMI], [Pericyte], [--], [--], [--], [--], [not assessable],
+    [ALL], [PMI], [Fibroblast], [--], [--], [--], [--], [not assessable],
+    [ALL], [PMI], [T cell (+NK)], [--], [--], [--], [--], [not assessable],
+    [ALL], [PMI], [Smooth muscle], [--], [--], [--], [--], [not assessable],
+    [ALL], [Study left out: GSE263468], [GABAergic], [26/13: r 0.83 (random 0.96 \[0.91\]), P 0.040], [], [2 genes (no pseudo-study null could be drawn)], [--], [matters],
+    [ALL], [Study left out: GSE263468], [Astrocyte], [31/14: r 0.97 (random 0.97 \[0.95\]), P 0.53], [], [0 genes (no pseudo-study null could be drawn)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE263468], [Microglia (+PVM)], [43/20: r 0.98 (random 0.98 \[0.97\]), P 0.30], [], [0 genes (pseudo-study 95th pct 13.05, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE243292], [GABAergic], [36/28: r 1.00 (random 0.99 \[0.99\]), P 0.99], [], [0 genes (pseudo-study 95th pct 61.60, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE243292], [Astrocyte], [40/26: r 1.00 (random 1.00 \[0.99\]), P 0.72], [], [0 genes (pseudo-study 95th pct 3, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE243292], [Microglia (+PVM)], [52/28: r 1.00 (random 1.00 \[0.99\]), P 0.94], [], [0 genes (pseudo-study 95th pct 15.50, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE243292], [Endothelial], [31/14: r 1.00 (random 1.00 \[0.99\]), P 0.92], [], [0 genes (pseudo-study 95th pct 3.05, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE243292], [Pericyte], [33/18: r 1.00 (random 1.00 \[0.99\]), P 0.98], [], [0 genes (pseudo-study 95th pct 3, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE303823], [GABAergic], [40/26: r 1.00 (random 1.00 \[0.99\]), P 0.78], [], [0 genes (pseudo-study 95th pct 8.10, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE303823], [Astrocyte], [44/24: r 0.99 (random 1.00 \[0.99\]), P 0.29], [], [0 genes (pseudo-study 95th pct 4.10, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE303823], [Microglia (+PVM)], [56/26: r 1.00 (random 1.00 \[0.99\]), P 0.61], [], [0 genes (pseudo-study 95th pct 1, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE303823], [Endothelial], [36/13: r 1.00 (random 1.00 \[0.99\]), P 0.96], [], [0 genes (pseudo-study 95th pct 1, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE303823], [Pericyte], [38/16: r 1.00 (random 1.00 \[0.99\]), P 0.98], [], [0 genes (pseudo-study 95th pct 3.05, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE284141], [GABAergic], [32/26: r 0.99 (random 0.99 \[0.98\]), P 0.72], [], [0 genes (pseudo-study 95th pct 6, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE284141], [Astrocyte], [36/24: r 0.99 (random 0.99 \[0.99\]), P 0.25], [], [0 genes (pseudo-study 95th pct 1.05, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE284141], [Microglia (+PVM)], [48/26: r 0.98 (random 0.99 \[0.99\]), P 0.020], [], [0 genes (pseudo-study 95th pct 1, P 1.00)], [--], [no detectable effect (a only)],
+    [ALL], [Study left out: GSE284141], [Endothelial], [27/12: r 0.99 (random 0.99 \[0.98\]), P 0.94], [], [0 genes (pseudo-study 95th pct 3, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE284141], [Pericyte], [29/16: r 0.99 (random 0.99 \[0.99\]), P 0.40], [], [0 genes (pseudo-study 95th pct 2, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE284141], [T cell (+NK)], [15/7: r 1.00 (random 0.99 \[0.95\]), P 1.00], [], [0 genes (pseudo-study 95th pct 1, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE327289], [Astrocyte], [44/27: r 1.00 (random 1.00 \[1.00\]), P 0.97], [], [0 genes (pseudo-study 95th pct 66.25, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE327289], [Microglia (+PVM)], [44/23: r 0.97 (random 0.99 \[0.98\]), P 0.010], [], [25 genes (pseudo-study 95th pct 1, P 0.010)], [--], [matters],
+    [ALL], [Study left out: GSE327289], [Endothelial], [23/9: r 0.91 (random 0.98 \[0.96\]), P 0.010], [], [0 genes (no pseudo-study null could be drawn)], [--], [no detectable effect (a only)],
+    [ALL], [Study left out: GSE327289], [Pericyte], [25/13: r 0.96 (random 0.98 \[0.97\]), P 0.030], [], [0 genes (pseudo-study 95th pct 1, P 1.00)], [--], [no detectable effect (a only)],
+    [ALL], [Study left out: GSE327289], [Fibroblast], [--], [], [--], [--], [not assessable],
+    [ALL], [Study left out: GSE327289], [T cell (+NK)], [5/3: r 0.54 (random 0.87 \[0.63\]), P 0.030], [], [0 genes (no pseudo-study null could be drawn)], [--], [no detectable effect (a only)],
+    [ALL], [Study left out: GSE327289], [Smooth muscle], [--], [], [--], [--], [not assessable],
+    [ALL], [Study left out: GSE138852], [GABAergic], [42/27: r 1.00 (random 1.00 \[0.99\]), P 1.00], [], [0 genes (pseudo-study 95th pct 29.15, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE138852], [Astrocyte], [45/25: r 1.00 (random 1.00 \[0.99\]), P 0.79], [], [0 genes (pseudo-study 95th pct 1, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE138852], [Microglia (+PVM)], [57/27: r 1.00 (random 1.00 \[0.99\]), P 0.99], [], [0 genes (pseudo-study 95th pct 2, P 1.00)], [--], [no detectable effect],
+    [ALL], [Study left out: GSE138852], [Pericyte], [39/17: r 1.00 (random 1.00 \[0.99\]), P 0.96], [], [1 gene (pseudo-study 95th pct 3, P 0.18)], [--], [no detectable effect (b only)],
+  )]
+  , caption: [#strong[Table A.4.] Differential expression: every flag, cell type and pool.]
+  , kind: table
+  )
+
+#block(above: 0.3em, below: 1.3em)[
+#set text(7pt, fill: luma(80))
+Half: AD/control donors, r of the half's log fold changes with the full data's over the reference genes, the median and 5th percentile of r over the random subsets criterion (a) uses, and the one-sided P. Interaction: genes at FDR \< 0.05 with the 95th percentile and P of its null (flags: permutations within study and condition, or of the AD labels for the paired test; a study left out: pseudo-studies), and π1 over the reference genes with its permutation P. Halves agree: correlation of the two halves' log fold changes (they share no donor), with its permutation P. 'a only', 'b only': one criterion of the rule met. Rows of untested flags (not assessable, not separable) show no number. Not yet in (B2 still running): ALL: Glutamatergic, Oligodendrocyte and OPC. Table file: `analyses/report/tables/tabA-4_de-full-table.tsv`.
 
 ]
 ]

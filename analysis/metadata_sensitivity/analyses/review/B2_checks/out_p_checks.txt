@@ -1,0 +1,299 @@
+== 1a relabelling nulls: count of FDR<0.05 interaction genes per permutation
+       run                                 set  zero     q95    mx   ge1   mean
+0   all3_A           GABAergic_interneuron_age  0.88    2.05  1749  0.12  18.18
+1   all3_A         GABAergic_interneuron_apoe4  0.76   19.85  1662  0.24  27.25
+2   all3_A     GABAergic_interneuron_chemistry  0.90  110.00   314  0.10  12.68
+3   all3_A           GABAergic_interneuron_pmi  0.86    4.10  2421  0.14  40.25
+4   all3_A        GABAergic_interneuron_region  0.98    0.00    90  0.02   0.93
+5   all3_A           GABAergic_interneuron_sex  0.93    1.00   661  0.07  13.25
+6   all3_A          GABAergic_interneuron_sort  0.98    0.00     1  0.02   0.02
+7   all3_A                       astrocyte_age  0.86   38.25   160  0.14   6.91
+8   all3_A                     astrocyte_apoe4  0.92    2.05   311  0.08   4.41
+9   all3_A                       astrocyte_pmi  0.86   29.15  1492  0.14  25.81
+10  all3_A                    astrocyte_region  0.92    4.05   374  0.08   5.70
+11  all3_A                       astrocyte_sex  0.90    6.10   635  0.10   9.45
+12  all3_A                      astrocyte_sort  0.98    0.00     2  0.02   0.03
+13  all3_A            glutamatergic_neuron_age  0.85    2.15  3861  0.15  39.58
+14  all3_A          glutamatergic_neuron_apoe4  0.74   19.00   981  0.26  29.87
+15  all3_A      glutamatergic_neuron_chemistry  0.93    8.85   518  0.07  16.28
+16  all3_A            glutamatergic_neuron_pmi  0.93    1.00  3636  0.07  55.67
+17  all3_A         glutamatergic_neuron_region  0.97    0.00     6  0.03   0.08
+18  all3_A            glutamatergic_neuron_sex  0.92    1.00   721  0.08   9.44
+19  all3_A           glutamatergic_neuron_sort  0.98    0.00     1  0.02   0.02
+20  all3_B                          T_cell_age  0.92    1.00     3  0.08   0.13
+21  all3_B                          T_cell_sex  0.89    1.05    15  0.11   0.37
+22  all3_B                endothelial_cell_age  0.80    7.05    41  0.20   1.41
+23  all3_B                endothelial_cell_sex  0.88    2.00    13  0.12   0.38
+24  all3_B                      fibroblast_sex  0.99    0.00     2  0.01   0.02
+25  all3_B                 microglial_cell_age  0.94    1.00   198  0.06   2.20
+26  all3_B               microglial_cell_apoe4  0.55   47.10   104  0.45   6.41
+27  all3_B                 microglial_cell_pmi  0.74    4.00    40  0.26   1.22
+28  all3_B              microglial_cell_region  0.92    1.00    18  0.08   0.28
+29  all3_B                 microglial_cell_sex  0.92    1.00    25  0.08   0.34
+30  all3_B                        pericyte_age  0.78    6.00    27  0.22   1.28
+31  all3_B                        pericyte_sex  0.83    6.25   107  0.17   2.24
+32  all3_B              smooth_muscle_cell_age  0.83    9.25   102  0.17   2.01
+33  all3_B              smooth_muscle_cell_sex  0.67   10.25    22  0.33   1.65
+34    exc3           GABAergic_interneuron_pmi  0.98    0.00     3  0.02   0.04
+35    exc3           GABAergic_interneuron_sex  0.89    1.15  2362  0.11  34.53
+36    exc3                          T_cell_age  0.94    1.00     7  0.06   0.17
+37    exc3                          T_cell_sex  0.76    3.05    23  0.24   0.78
+38    exc3                       astrocyte_age  0.82    2.00    22  0.18   0.69
+39    exc3                       astrocyte_pmi  0.99    0.00     1  0.01   0.01
+40    exc3                       astrocyte_sex  0.92    1.00    12  0.08   0.29
+41    exc3                endothelial_cell_age  0.83    4.10    22  0.17   0.77
+42    exc3                endothelial_cell_pmi  1.00    0.00     0  0.00   0.00
+43    exc3                endothelial_cell_sex  0.85    2.00    21  0.15   0.65
+44    exc3                      fibroblast_sex  0.95    0.05     3  0.05   0.08
+45    exc3            glutamatergic_neuron_pmi  0.61    1.00     6  0.39   0.47
+46    exc3            glutamatergic_neuron_sex  0.82    3.05  3076  0.18  71.95
+47    exc3                 microglial_cell_age  0.89    1.00     2  0.11   0.14
+48    exc3                 microglial_cell_pmi  0.92    1.05    18  0.08   0.31
+49    exc3                 microglial_cell_sex  0.89    1.10    95  0.11   1.35
+50    exc3                 oligodendrocyte_pmi  0.97    0.00     1  0.03   0.03
+51    exc3  oligodendrocyte_precursor_cell_pmi  0.99    0.00     2  0.01   0.02
+52    exc3  oligodendrocyte_precursor_cell_sex  0.94    1.10    54  0.06   0.95
+53    exc3                 oligodendrocyte_sex  0.98    0.00   382  0.02   3.97
+54    exc3                        pericyte_age  0.79    5.05    18  0.21   0.84
+55    exc3                        pericyte_pmi  0.99    0.00     2  0.01   0.02
+56    exc3                        pericyte_sex  0.83   10.40   251  0.17   6.18
+sets 57 P(>=1) median 0.1 share of sets with P(>=1) > 0.05: 0.75
+== 1b pseudo-study nulls
+     run                             cls      study   ge1     q95      mx   mean
+0   exc3                       astrocyte  GSE138852  0.09    1.00  1070.0  11.53
+1   exc3                       astrocyte  GSE243292  0.14    4.00    52.0   0.93
+2   exc3                       astrocyte  GSE284141  0.09    1.00     3.0   0.12
+3   exc3                       astrocyte  GSE303823  0.08    2.00    74.0   1.25
+4   exc3                       astrocyte  GSE327289  0.03    0.00     2.0   0.04
+5   exc3                endothelial cell  GSE243292  0.14    2.05     9.0   0.40
+6   exc3                endothelial cell  GSE284141  0.11    1.10   103.0   1.76
+7   exc3                endothelial cell  GSE303823  0.12    1.00     6.0   0.23
+8   exc3                      fibroblast  GSE138852  0.07    1.00     3.0   0.09
+9   exc3                      fibroblast  GSE243292  0.06    2.05    50.0   0.96
+10  exc3                      fibroblast  GSE284141  0.06    1.00     2.0   0.08
+11  exc3           GABAergic interneuron  GSE138852  0.18    8.70  1207.0  13.46
+12  exc3           GABAergic interneuron  GSE243292  0.09    1.00   416.0   4.27
+13  exc3           GABAergic interneuron  GSE303823  0.05    0.05   285.0   3.13
+14  exc3            glutamatergic neuron  GSE243292  0.12    1.00     3.0   0.17
+15  exc3                 microglial cell  GSE138852  0.06    1.00     4.0   0.13
+16  exc3                 microglial cell  GSE243292  0.16    3.10   105.0   2.36
+17  exc3                 microglial cell  GSE284141  0.09    1.00     7.0   0.19
+18  exc3                 microglial cell  GSE303823  0.05    0.05     5.0   0.11
+19  exc3                 microglial cell  GSE327289  0.13    1.00   199.0   2.12
+20  exc3                 oligodendrocyte  GSE138852  0.04    0.00    44.0   0.47
+21  exc3                 oligodendrocyte  GSE243292  0.19    8.10    90.0   2.32
+22  exc3                 oligodendrocyte  GSE284141  0.07    1.00     2.0   0.09
+23  exc3                 oligodendrocyte  GSE303823  0.04    0.00   299.0   4.16
+24  exc3  oligodendrocyte precursor cell  GSE138852  0.05    0.05   249.0   2.85
+25  exc3  oligodendrocyte precursor cell  GSE243292  0.01    0.00     1.0   0.01
+26  exc3  oligodendrocyte precursor cell  GSE284141  0.03    0.00     2.0   0.04
+27  exc3  oligodendrocyte precursor cell  GSE303823  0.02    0.00     3.0   0.05
+28  exc3                        pericyte  GSE243292  0.30    6.15    36.0   1.57
+29  exc3                        pericyte  GSE284141  0.19   12.15    48.0   2.46
+30  exc3                        pericyte  GSE303823  0.11    2.15    82.0   1.23
+31  all3                       astrocyte  GSE138852  0.08    1.00   268.0   3.08
+32  all3                       astrocyte  GSE243292  0.09    3.00   131.0   2.33
+33  all3                       astrocyte  GSE284141  0.13    1.05   709.0   7.28
+34  all3                       astrocyte  GSE303823  0.09    4.10    28.0   0.86
+35  all3                       astrocyte  GSE327289  0.29   66.25   136.0   8.46
+36  all3                endothelial cell  GSE243292  0.13    3.05    11.0   0.44
+37  all3                endothelial cell  GSE284141  0.11    3.00   109.0   1.73
+38  all3                endothelial cell  GSE303823  0.09    1.00     3.0   0.13
+39  all3           GABAergic interneuron  GSE138852  0.18   29.15  1456.0  18.60
+40  all3           GABAergic interneuron  GSE243292  0.45   61.60   596.0  18.86
+41  all3           GABAergic interneuron  GSE284141  0.23    6.00  2706.0  49.09
+42  all3           GABAergic interneuron  GSE303823  0.17    8.10  4694.0  49.19
+43  all3            glutamatergic neuron  GSE138852  0.28   52.75   877.0  16.42
+44  all3            glutamatergic neuron  GSE243292  0.48  121.70   349.0  18.96
+45  all3            glutamatergic neuron  GSE284141  0.30   87.30  3253.0  59.33
+46  all3            glutamatergic neuron  GSE303823  0.23   32.35   408.0  11.30
+47  all3                 microglial cell  GSE138852  0.16    2.00     5.0   0.30
+48  all3                 microglial cell  GSE243292  0.30   15.50   134.0   3.93
+49  all3                 microglial cell  GSE263468  0.10   13.05   215.0   3.40
+50  all3                 microglial cell  GSE284141  0.07    1.00     2.0   0.09
+51  all3                 microglial cell  GSE303823  0.07    1.00    31.0   0.48
+52  all3                 microglial cell  GSE327289  0.06    1.00     2.0   0.07
+53  all3                 oligodendrocyte  GSE138852  0.06    1.00    87.0   0.98
+54  all3                 oligodendrocyte  GSE243292  0.16   29.45   930.0  19.27
+55  all3                 oligodendrocyte  GSE284141  0.13    3.15   192.0   2.56
+56  all3                 oligodendrocyte  GSE303823  0.10    1.05   303.0   4.38
+57  all3  oligodendrocyte precursor cell  GSE138852  0.04    0.00     5.0   0.10
+58  all3  oligodendrocyte precursor cell  GSE243292  0.14   23.20   122.0   3.90
+59  all3  oligodendrocyte precursor cell  GSE284141  0.06    1.00   110.0   1.16
+60  all3  oligodendrocyte precursor cell  GSE303823  0.03    0.00     1.0   0.03
+61  all3                        pericyte  GSE138852  0.17    3.00     6.0   0.39
+62  all3                        pericyte  GSE243292  0.15    3.00    22.0   0.84
+63  all3                        pericyte  GSE284141  0.09    2.00     7.0   0.26
+64  all3                        pericyte  GSE303823  0.15    3.05   218.0   2.79
+65  all3                        pericyte  GSE327289  0.09    1.00     3.0   0.13
+66  all3                          T cell  GSE284141  0.10    1.00     6.0   0.15
+P(>=1) median 0.1 range 0.01 0.48
+GABAergic_interneuron chemistry null: distinct values [np.int64(0), np.int64(7), np.int64(110), np.int64(152), np.int64(174), np.int64(314)] mean 12.7
+glutamatergic_neuron chemistry null: distinct values [np.int64(0), np.int64(1), np.int64(158), np.int64(396), np.int64(518)] mean 16.3
+== 2 chemistry pairs (GSE263468, ALL): donors with >=10 nuclei at both levels, and what each level holds
+GABAergic interneuron {'AD': 5, 'Control': 3}
+                                                                                                 n     umis
+condition donor_id       chemistry_flag chemistry region                       sort_fraction               
+AD        GSE263468_D14  10x_v3         10x_3p_v3 Prefrontal cortex (BA9)      NeuN+ (FANS)   1646  7965783
+                         other          dropseq   Prefrontal cortex (BA9)      All nuclei      135   304517
+                                                                               NeuN+ (FANS)    411   816057
+          GSE263468_D18  10x_v3         10x_3p_v3 Prefrontal cortex (BA9)      All nuclei      802  3862866
+                                                                               NeuN+ (FANS)   1467  4592952
+                         other          dropseq   Prefrontal cortex (BA9)      All nuclei      241   377801
+                                                                               NeuN+ (FANS)    257   369909
+                                                  Primary visual cortex (BA17) All nuclei       66   100822
+                                                                               NeuN+ (FANS)    132   241922
+          GSE263468_D32  10x_v3         10x_3p_v3 Precuneus (BA7)              All nuclei      240  2197363
+                                                                               NeuN+ (FANS)    585  5680636
+                         other          dropseq   Precuneus (BA7)              All nuclei       43    65855
+                                                                               NeuN+ (FANS)     59   106512
+                                                  Prefrontal cortex (BA9)      All nuclei      196   371817
+                                                                               NeuN+ (FANS)    626   934030
+          GSE263468_D35  10x_v3         10x_3p_v3 Prefrontal cortex (BA9)      All nuclei      970  5042767
+                                                                               NeuN+ (FANS)   1526  6353200
+                         other          dropseq   Precuneus (BA7)              All nuclei      130   212491
+                                                                               NeuN+ (FANS)    121   216068
+                                                  Prefrontal cortex (BA9)      All nuclei       46    57068
+                                                                               NeuN+ (FANS)    310   357806
+                                                  Primary visual cortex (BA17) All nuclei       62    75414
+                                                                               NeuN+ (FANS)    280   315026
+          GSE263468_D76  10x_v3         10x_3p_v3 Primary visual cortex (BA17) All nuclei      160   861055
+                                                                               NeuN+ (FANS)    178   899312
+                         other          dropseq   Prefrontal cortex (BA9)      All nuclei      230   511193
+                                                                               NeuN+ (FANS)    512   856168
+                                                  Primary visual cortex (BA17) NeuN+ (FANS)     41    85693
+Control   GSE263468_D103 10x_v3         10x_3p_v3 Precuneus (BA7)              All nuclei      627  3841402
+                                                                               NeuN+ (FANS)    450  2480565
+                         other          10x_3p_v2 Prefrontal cortex (BA9)      All nuclei      346  1403068
+                                                                               NeuN+ (FANS)    930  2971277
+                                        dropseq   Primary visual cortex (BA17) NeuN+ (FANS)      8     6848
+          GSE263468_D117 10x_v3         10x_3p_v3 Prefrontal cortex (BA9)      NeuN+ (FANS)   1120  5941647
+                         other          dropseq   Prefrontal cortex (BA9)      NeuN+ (FANS)     18    18041
+          GSE263468_D50  10x_v3         10x_3p_v3 Primary visual cortex (BA17) All nuclei      148   920878
+                                                                               NeuN+ (FANS)    371  1784337
+                         other          10x_3p_v2 Prefrontal cortex (BA9)      All nuclei      459  1568961
+                                                                               NeuN+ (FANS)   1689  4438530
+                                        dropseq   Prefrontal cortex (BA9)      All nuclei      226   589959
+                                                                               NeuN+ (FANS)    612  1293054
+                                                  Primary visual cortex (BA17) All nuclei       70   135432
+                                                                               NeuN+ (FANS)    119   234772
+glutamatergic neuron {'AD': 5, 'Control': 3}
+                                                                                                 n      umis
+condition donor_id       chemistry_flag chemistry region                       sort_fraction                
+AD        GSE263468_D14  10x_v3         10x_3p_v3 Prefrontal cortex (BA9)      NeuN+ (FANS)   4849  40793104
+                         other          dropseq   Prefrontal cortex (BA9)      All nuclei      363   1131586
+                                                                               NeuN+ (FANS)   1697   4692109
+          GSE263468_D18  10x_v3         10x_3p_v3 Prefrontal cortex (BA9)      All nuclei     2054  20939636
+                                                                               NeuN+ (FANS)   5591  33131055
+                         other          dropseq   Prefrontal cortex (BA9)      All nuclei      476   1249406
+                                                                               NeuN+ (FANS)    834   1795896
+                                                  Primary visual cortex (BA17) All nuclei      371    744164
+                                                                               NeuN+ (FANS)    810   1650668
+          GSE263468_D32  10x_v3         10x_3p_v3 Precuneus (BA7)              All nuclei      801  14719695
+                                                                               NeuN+ (FANS)   3266  50434790
+                         other          dropseq   Precuneus (BA7)              All nuclei      235    628599
+                                                                               NeuN+ (FANS)    506   1126876
+                                                  Prefrontal cortex (BA9)      All nuclei      427   1387164
+                                                                               NeuN+ (FANS)   1752   3784869
+          GSE263468_D35  10x_v3         10x_3p_v3 Prefrontal cortex (BA9)      All nuclei     2630  24792694
+                                                                               NeuN+ (FANS)   4970  36208595
+                         other          dropseq   Precuneus (BA7)              All nuclei      490   1120433
+                                                                               NeuN+ (FANS)    457   1222275
+                                                  Prefrontal cortex (BA9)      All nuclei      251    397350
+                                                                               NeuN+ (FANS)   1234   1881575
+                                                  Primary visual cortex (BA17) All nuclei      536    777325
+                                                                               NeuN+ (FANS)   1780   2527253
+          GSE263468_D76  10x_v3         10x_3p_v3 Primary visual cortex (BA17) All nuclei      870   6116993
+                                                                               NeuN+ (FANS)   1573   9955668
+                         other          dropseq   Prefrontal cortex (BA9)      All nuclei      409   1564589
+                                                                               NeuN+ (FANS)   1136   3004186
+                                                  Primary visual cortex (BA17) NeuN+ (FANS)    334    684823
+Control   GSE263468_D103 10x_v3         10x_3p_v3 Precuneus (BA7)              All nuclei     2011  24727350
+                                                                               NeuN+ (FANS)   1285  15025594
+                         other          10x_3p_v2 Prefrontal cortex (BA9)      All nuclei     1161   9812906
+                                                                               NeuN+ (FANS)   3146  21605682
+                                        dropseq   Primary visual cortex (BA17) NeuN+ (FANS)     37     32737
+          GSE263468_D117 10x_v3         10x_3p_v3 Prefrontal cortex (BA9)      NeuN+ (FANS)   5146  41530568
+                         other          dropseq   Prefrontal cortex (BA9)      NeuN+ (FANS)    136    157525
+          GSE263468_D50  10x_v3         10x_3p_v3 Primary visual cortex (BA17) All nuclei      704   5349416
+                                                                               NeuN+ (FANS)   2536  13502488
+                         other          10x_3p_v2 Prefrontal cortex (BA9)      All nuclei      924   5592730
+                                                                               NeuN+ (FANS)   4289  17669476
+                                        dropseq   Prefrontal cortex (BA9)      All nuclei      545   1921653
+                                                                               NeuN+ (FANS)   2073   5858911
+                                                  Primary visual cortex (BA17) All nuclei      388    961216
+                                                                               NeuN+ (FANS)    863   1891298
+== 3 GSE327289 libraries by batch and condition
+condition                          AD  Control  Non-AD dementia
+batch                                                          
+GSE327289_10x_3p_v3_ADprogression  16        7                0
+GSE327289_10x_3p_v3_Tauopathy       0        5               48
+== 4 leave-one-study-out: shortfall of r against random subsets vs the left-out study's share of the class's UMIs
+   pool                             cls      study  share      r  null_med      p  shortfall
+64  all                          T cell  GSE327289  0.977  0.539     0.873  0.030      0.334
+36  exc                      fibroblast  GSE327289  0.779  0.770     0.966  0.020      0.196
+28  exc                endothelial cell  GSE327289  0.744  0.903     0.978  0.010      0.074
+57  all                endothelial cell  GSE327289  0.702  0.914     0.978  0.010      0.065
+32  exc                        pericyte  GSE327289  0.621  0.900     0.968  0.010      0.068
+39  all           GABAergic interneuron  GSE263468  0.543  0.828     0.965  0.040      0.136
+62  all                        pericyte  GSE327289  0.536  0.964     0.985  0.030      0.021
+5   exc           GABAergic interneuron  GSE284141  0.421  0.965     0.988  0.050      0.022
+1   exc            glutamatergic neuron  GSE284141  0.417  0.973     0.974  0.465      0.001
+18  exc  oligodendrocyte precursor cell  GSE284141  0.409  0.975     0.988  0.188      0.012
+9   exc                       astrocyte  GSE284141  0.353  0.982     0.988  0.228      0.006
+22  exc                 microglial cell  GSE284141  0.319  0.981     0.988  0.109      0.008
+14  exc                 oligodendrocyte  GSE284141  0.318  0.973     0.986  0.089      0.013
+2   exc            glutamatergic neuron  GSE303823  0.302  0.987     0.982  0.792     -0.004
+51  all                 microglial cell  GSE284141  0.290  0.985     0.994  0.020      0.009
+15  exc                 oligodendrocyte  GSE303823  0.288  0.992     0.991  0.554     -0.001
+24  exc                 microglial cell  GSE327289  0.280  0.947     0.979  0.030      0.032
+6   exc           GABAergic interneuron  GSE303823  0.264  0.991     0.994  0.218      0.003
+45  all                       astrocyte  GSE284141  0.263  0.989     0.992  0.248      0.003
+53  all                 microglial cell  GSE327289  0.255  0.970     0.989  0.010      0.020
+60  all                        pericyte  GSE284141  0.244  0.992     0.993  0.396      0.001
+44  all                       astrocyte  GSE263468  0.236  0.973     0.972  0.535     -0.001
+30  exc                        pericyte  GSE284141  0.214  0.990     0.983  0.851     -0.007
+10  exc                       astrocyte  GSE303823  0.207  0.991     0.993  0.257      0.002
+55  all                endothelial cell  GSE284141  0.206  0.994     0.990  0.941     -0.004
+40  all           GABAergic interneuron  GSE284141  0.190  0.994     0.991  0.723     -0.003
+46  all                       astrocyte  GSE303823  0.181  0.995     0.996  0.287      0.001
+19  exc  oligodendrocyte precursor cell  GSE303823  0.176  0.992     0.993  0.426      0.001
+26  exc                endothelial cell  GSE284141  0.170  0.995     0.990  0.980     -0.005
+13  exc                 oligodendrocyte  GSE243292  0.156  0.989     0.993  0.139      0.004
+8   exc                       astrocyte  GSE243292  0.146  0.995     0.994  0.772     -0.001
+17  exc  oligodendrocyte precursor cell  GSE243292  0.127  0.994     0.994  0.584     -0.000
+41  all           GABAergic interneuron  GSE303823  0.123  0.997     0.996  0.782     -0.001
+50  all                 microglial cell  GSE263468  0.121  0.981     0.985  0.297      0.004
+43  all                       astrocyte  GSE243292  0.101  0.997     0.996  0.723     -0.001
+35  exc                      fibroblast  GSE284141  0.095  0.996     0.989  0.950     -0.006
+0   exc            glutamatergic neuron  GSE243292  0.093  0.991     0.990  0.614     -0.001
+23  exc                 microglial cell  GSE303823  0.086  0.989     0.992  0.238      0.003
+52  all                 microglial cell  GSE303823  0.081  0.996     0.996  0.614     -0.000
+21  exc                 microglial cell  GSE243292  0.074  0.997     0.994  0.960     -0.003
+4   exc           GABAergic interneuron  GSE243292  0.068  0.996     0.995  0.792     -0.001
+49  all                 microglial cell  GSE243292  0.051  0.998     0.997  0.941     -0.002
+16  exc  oligodendrocyte precursor cell  GSE138852  0.036  0.997     0.995  0.812     -0.002
+61  all                        pericyte  GSE303823  0.034  0.999     0.995  0.980     -0.004
+7   exc                       astrocyte  GSE138852  0.033  0.996     0.995  0.733     -0.001
+11  exc                       astrocyte  GSE327289  0.030  0.993     0.988  0.980     -0.005
+38  all           GABAergic interneuron  GSE243292  0.029  0.998     0.995  0.990     -0.003
+42  all                       astrocyte  GSE138852  0.028  0.998     0.997  0.792     -0.001
+12  exc                 oligodendrocyte  GSE138852  0.027  0.997     0.994  0.911     -0.003
+34  exc                      fibroblast  GSE243292  0.026  0.999     0.996  1.000     -0.003
+59  all                        pericyte  GSE243292  0.025  0.999     0.997  0.980     -0.002
+31  exc                        pericyte  GSE303823  0.024  0.999     0.992  1.000     -0.007
+63  all                          T cell  GSE284141  0.023  0.998     0.987  1.000     -0.011
+56  all                endothelial cell  GSE303823  0.021  0.998     0.995  0.960     -0.003
+27  exc                endothelial cell  GSE303823  0.018  0.998     0.995  0.970     -0.003
+29  exc                        pericyte  GSE243292  0.015  0.998     0.995  0.980     -0.003
+20  exc                 microglial cell  GSE138852  0.014  0.999     0.995  1.000     -0.004
+33  exc                      fibroblast  GSE138852  0.012  0.996     0.993  0.782     -0.003
+48  all                 microglial cell  GSE138852  0.011  0.999     0.997  0.990     -0.002
+25  exc                endothelial cell  GSE243292  0.010  0.998     0.995  0.970     -0.002
+54  all                endothelial cell  GSE243292  0.010  0.997     0.996  0.921     -0.002
+58  all                        pericyte  GSE138852  0.008  0.999     0.997  0.960     -0.002
+3   exc           GABAergic interneuron  GSE138852  0.004  1.000     0.995  1.000     -0.004
+47  all                       astrocyte  GSE327289  0.003  0.999     0.998  0.970     -0.001
+37  all           GABAergic interneuron  GSE138852  0.002  1.000     0.997  1.000     -0.003
+exc Spearman(share, shortfall) = 0.7 n = 37 | share where P<0.05: [0.42, 0.28, 0.74, 0.62, 0.78] | median share elsewhere: 0.09
+all Spearman(share, shortfall) = 0.73 n = 28 | share where P<0.05: [0.54, 0.29, 0.25, 0.7, 0.54, 0.98] | median share elsewhere: 0.04

@@ -1,0 +1,60 @@
+classes ['Ependymal', 'Glia', 'Immune', 'Neuron', 'Unresolved', 'Vascular']
+half value (its percentile among the matched null)
+half                  age=ge_median   age=lt_median apoe4=e4_carrier       apoe4=no_e4    pmi=ge_median    pmi=lt_median       sex=female         sex=male
+R                                99              85               99                85               98               85               99               85
+n_avail             2.63e+04 (96.0)  1.37e+05 (2.4)   7.24e+04 (0.0)  6.68e+04 (100.0)  5.79e+04 (29.6)   6.8e+04 (74.1)  1.39e+05 (25.3)  2.63e+05 (68.2)
+eff_donors              32.8 (74.7)      16.2 (2.4)      9.58 (36.4)       7.69 (44.7)      7.27 (84.7)      6.73 (18.8)       19.5 (2.0)      35.6 (97.6)
+n_cells             2.63e+04 (98.0)             NaN              NaN      5e+04 (52.4)     5e+04 (51.5)     5e+04 (51.8)              NaN              NaN
+ref_entropy_H            1.65 (9.1)     3.13 (48.2)      2.93 (34.3)       2.95 (94.1)      2.99 (30.6)      2.97 (28.2)      3.15 (15.2)      3.11 (69.4)
+hvg_jaccard_vs_ref     0.387 (96.0)    0.427 (58.2)      0.468 (8.1)      0.451 (24.1)     0.292 (18.4)     0.309 (83.5)     0.876 (92.9)     0.881 (24.1)
+n_clusters_H              28 (75.8)       32 (14.1)        27 (48.0)         30 (33.5)        32 (57.7)        33 (74.7)         32 (2.0)        29 (15.9)
+f_Ependymal          0.00133 (81.8)  2.2e-05 (12.9)          0 (5.6)   5.99e-05 (87.1)         0 (23.5)  1.47e-05 (69.4)   0.00729 (78.8)  0.000582 (24.7)
+f_Glia                 0.0139 (0.0)    0.392 (97.6)     0.511 (82.8)      0.448 (44.7)     0.483 (98.0)     0.372 (15.3)      0.42 (56.6)     0.469 (44.7)
+f_Immune               0.387 (50.5)   0.0716 (17.6)    0.0459 (56.6)      0.0955 (7.1)     0.0334 (3.1)     0.047 (94.1)     0.079 (10.1)    0.0654 (94.1)
+f_Neuron             0.00107 (36.4)    0.407 (97.6)     0.367 (13.1)      0.315 (92.9)     0.447 (76.5)     0.438 (23.5)     0.321 (14.1)     0.387 (82.4)
+f_Unresolved         0.00997 (46.5)   0.0626 (94.1)    0.0316 (98.0)     0.0154 (17.6)    0.00886 (0.0)    0.118 (100.0)    0.0753 (96.0)    0.0265 (11.8)
+f_Vascular             0.587 (62.6)    0.0665 (3.5)    0.0443 (64.6)       0.126 (8.2)    0.0282 (41.8)    0.0254 (51.8)    0.0977 (66.7)    0.0515 (38.8)
+n_GSE327289         2.63e+04 (96.0)  1.07e+04 (2.4)  3.61e+03 (27.3)   1.38e+04 (71.8)              NaN              NaN  1.82e+04 (19.2)  1.87e+04 (85.9)
+n_GSE243292                     NaN             NaN   6.88e+04 (0.5)   5.29e+04 (98.2)              NaN              NaN              NaN              NaN
+n_GSE284141                     NaN             NaN              NaN               NaN  5.79e+04 (29.6)   6.8e+04 (74.1)   6.5e+04 (62.6)   6.1e+04 (30.6)
+n_GSE138852                     NaN             NaN              NaN               NaN              NaN              NaN  3.23e+03 (34.8)  8.11e+03 (60.6)
+n_GSE287652                     NaN             NaN              NaN               NaN              NaN              NaN   5.74e+03 (4.0)  1.63e+04 (97.6)
+n_GSE303823                     NaN             NaN              NaN               NaN              NaN              NaN  4.66e+04 (27.3)  3.72e+04 (74.1)
+
+Adjusted percentiles (OLS within the null on log n_avail, eff_donors, ref_entropy, class fractions >2%)
+            half    measure  n_cov  R2_null  raw_pct  adj_pct_loo  p_adj
+   age=ge_median      ami_H      5     0.11     83.8         70.7  0.710
+   age=ge_median      ami_U      5     0.24     51.5         41.4  0.420
+   age=ge_median knn_pres_H      5     0.26      2.0         22.2  0.230
+   age=ge_median knn_pres_U      5     0.31      3.0         31.3  0.320
+   age=lt_median      ami_H      5     0.20      2.4          1.2  0.023
+   age=lt_median      ami_U      5     0.13      1.2          4.7  0.058
+   age=lt_median knn_pres_H      5     0.14     25.9          9.4  0.105
+   age=lt_median knn_pres_U      5     0.17     29.4         12.9  0.140
+apoe4=e4_carrier      ami_H      5     0.23     86.9         92.9  0.930
+apoe4=e4_carrier      ami_U      5     0.40     13.1          2.0  0.030
+apoe4=e4_carrier knn_pres_H      5     0.56     13.1          6.1  0.070
+apoe4=e4_carrier knn_pres_U      5     0.57     16.2          7.1  0.080
+     apoe4=no_e4      ami_H      5     0.47     96.5         92.9  0.930
+     apoe4=no_e4      ami_U      5     0.49     12.9          5.9  0.070
+     apoe4=no_e4 knn_pres_H      5     0.53     87.1         84.7  0.849
+     apoe4=no_e4 knn_pres_U      5     0.53     81.2         82.4  0.826
+   pmi=ge_median      ami_H      5     0.70     96.9         89.8  0.899
+   pmi=ge_median      ami_U      5     0.68     45.9         66.3  0.667
+   pmi=ge_median knn_pres_H      5     0.59      6.1         21.4  0.222
+   pmi=ge_median knn_pres_U      5     0.56      5.1         17.3  0.182
+   pmi=lt_median      ami_H      5     0.72     10.6         56.5  0.570
+   pmi=lt_median      ami_U      5     0.65     35.3         42.4  0.430
+   pmi=lt_median knn_pres_H      5     0.74     63.5         29.4  0.302
+   pmi=lt_median knn_pres_U      5     0.70     64.7         24.7  0.256
+      sex=female      ami_H      5     0.42     60.6         80.8  0.810
+      sex=female      ami_U      5     0.02     35.4         38.4  0.390
+      sex=female knn_pres_H      5     0.47      9.1         26.3  0.270
+      sex=female knn_pres_U      5     0.45      6.1         23.2  0.240
+        sex=male      ami_H      5     0.18     45.9         36.5  0.372
+        sex=male      ami_U      5     0.10     41.2         18.8  0.198
+        sex=male knn_pres_H      5     0.47     48.2         10.6  0.116
+        sex=male knn_pres_U      5     0.41     47.1         11.8  0.128
+age=lt_median corr with ami_H in null: {'n_avail': np.float64(0.27), 'eff_donors': np.float64(0.27), 'ref_entropy_H': np.float64(0.44), 'f_Ependymal': np.float64(0.13), 'f_Glia': np.float64(-0.29), 'f_Immune': np.float64(0.28), 'f_Neuron': np.float64(-0.27), 'f_Unresolved': np.float64(-0.23), 'f_Vascular': np.float64(0.09)}
+age=ge_median corr with ami_H in null: {'n_avail': np.float64(0.16), 'eff_donors': np.float64(0.05), 'ref_entropy_H': np.float64(0.12), 'n_cells': np.float64(0.16), 'f_Ependymal': np.float64(-0.02), 'f_Glia': np.float64(-0.31), 'f_Immune': np.float64(0.18), 'f_Neuron': np.float64(0.01), 'f_Unresolved': np.float64(0.03), 'f_Vascular': np.float64(-0.14)}
+sex=female corr with ami_H in null: {'n_avail': np.float64(-0.11), 'eff_donors': np.float64(0.11), 'ref_entropy_H': np.float64(0.1), 'f_Ependymal': np.float64(0.13), 'f_Glia': np.float64(-0.4), 'f_Immune': np.float64(0.1), 'f_Neuron': np.float64(0.52), 'f_Unresolved': np.float64(-0.33), 'f_Vascular': np.float64(0.14)}

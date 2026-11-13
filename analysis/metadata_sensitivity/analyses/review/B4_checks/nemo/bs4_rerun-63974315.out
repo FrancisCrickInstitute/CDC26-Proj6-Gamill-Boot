@@ -1,0 +1,28 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn082
+2026-11-13T14:47:06Z
+tasks 18
+copied counts
+('rerun__age=ge_median__s5501', 161.4)
+('rerun__age=ge_median__s5502', 15.4)
+('rerun__age=ge_median__s5503', 153.3)
+('rerun__age=ge_median__s5504', 19.8)
+('rerun__age=ge_median__s5505', 151.4)
+('rerun__age=ge_median__s5506', 20.4)
+('rerun__age=lt_median__s6501', 195.4)
+('rerun__age=lt_median__s6502', 55.3)
+('rerun__age=lt_median__s6503', 50.5)
+('rerun__age=lt_median__s6504', 48.5)
+('rerun__age=lt_median__s6505', 48.1)
+('rerun__age=lt_median__s6506', 54.7)
+('rerun__sex=female__s1501', 44.3)
+('rerun__sex=female__s1502', 50.5)
+('rerun__sex=female__s1503', 42.6)
+('rerun__sex=female__s1504', 40.7)
+('rerun__sex=female__s1505', 34.0)
+('rerun__sex=female__s1506', 39.1)
+2026-11-13T14:53:01Z
+STEP_DONE

@@ -40,10 +40,10 @@
   "folder": "metadata_sensitivity_de",
   "section": "6",
   "question": "Does cell-type differential expression, AD against control, hold in each half of each flag?",
-  "included": false,
-  "included_utc": "",
-  "note": "",
-  "interim": false
+  "included": true,
+  "included_utc": "2026-11-13",
+  "note": "interim, 14:50 UTC; ALL glutamatergic, oligodendrocyte and OPC pending",
+  "interim": true
  },
  "B5": {
   "folder": "metadata_sensitivity_claims",

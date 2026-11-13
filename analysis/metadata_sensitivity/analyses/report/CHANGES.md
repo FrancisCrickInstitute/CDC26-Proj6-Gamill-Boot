@@ -2,6 +2,12 @@
 
 One entry per build that brought something in. Times UTC, 2026-11-13.
 
+## 15:05: B2 in, interim; first render with all five analyses
+
+- **Built:** `report.html` (2.3 MB), `report.pdf` (77 pages); all checks passed, 732 plotted values compared with their source tables (B3, B5 and RS6's B2 check).
+- **B2** set to included and interim ("interim, 14:50 UTC; ALL glutamatergic, oligodendrocyte and OPC pending"); section 6 is RS6's; Table A.4 (B2's full table) added to the appendix.
+- **Summary matrix:** both B2 "matters" verdicts (study left out) marked † with their caveats: microglia without GSE327289 (confounded with that study's sorted, vascular-selected material and batch restriction); GABAergic neurons without GSE263468 (cannot be calibrated). The generated B2 bullet carries the same caveats and notes the cell types still running.
+
 ## 14:50: B4 in, interim
 
 - **Built:** `report.html` (1.9 MB), `report.pdf` (64 pages); all checks passed.

@@ -166,6 +166,8 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 
 43. **Sixth report render** (BR): B4 included as interim, 64 pages. The summary matrix has a "B4, interim" column, and age in excGSE263468 is "matters †" (Harmony only; holds without integration; confounded with tauopathy subtype). To stay under the push size limit, PNGs now use a 256-colour palette (HTML 4.7 → 1.9 MB), and the PDF uses PNGs for large SVGs (3.5 MB). B2 goes in when RS6 is ready.
 
+44. **Seventh report render, the first with all five analyses** (BR): `report.html` 2.3 MB and `report.pdf` 77 pages / 4.1 MB. Every check passed (732 plotted values match their source tables). B2 and B4 are in as interim; both of B2's "matters" verdicts carry a †. The B2 and B4 summary lines are generated from their verdicts and will be rewritten by hand when the final results land.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

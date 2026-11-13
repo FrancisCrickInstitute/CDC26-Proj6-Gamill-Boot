@@ -1,0 +1,47 @@
+            half arm  measure  R  b      p      tail_CI95     z  p_gauss  P_changes_at_R100
+   age=ge_median   H      ami 99 83 0.8400 [0.751, 0.905]  1.00   0.8402               0.00
+   age=ge_median   H knn_pres 99  2 0.0300 [0.002, 0.071] -1.94   0.0264               0.00
+   age=ge_median   U      ami 99 51 0.5200 [0.413, 0.617]  0.07   0.5293               0.00
+   age=ge_median   U knn_pres 99  3 0.0400 [0.006, 0.086] -1.74   0.0408               0.00
+   age=lt_median   H      ami 85  2 0.0349 [0.003, 0.082] -2.29   0.0110               0.00
+   age=lt_median   H knn_pres 85 22 0.2674 [0.170, 0.365] -0.62   0.2671               0.00
+   age=lt_median   U      ami 85  1 0.0233 [0.000, 0.064] -1.90   0.0288               0.72
+   age=lt_median   U knn_pres 85 25 0.3023 [0.200, 0.403] -0.52   0.3012               0.00
+apoe4=e4_carrier   H      ami 99 86 0.8700 [0.786, 0.928]  1.14   0.8734               0.00
+apoe4=e4_carrier   H knn_pres 99 13 0.1400 [0.072, 0.214] -1.11   0.1331               0.00
+apoe4=e4_carrier   U      ami 99 13 0.1400 [0.072, 0.214] -0.87   0.1916               0.00
+apoe4=e4_carrier   U knn_pres 99 16 0.1700 [0.095, 0.249] -1.00   0.1591               0.00
+     apoe4=no_e4   H      ami 85 82 0.9651 [0.900, 0.993]  1.82   0.9653               0.00
+     apoe4=no_e4   H knn_pres 85 74 0.8721 [0.780, 0.934]  1.22   0.8890               0.00
+     apoe4=no_e4   U      ami 85 11 0.1395 [0.066, 0.220] -1.06   0.1456               0.00
+     apoe4=no_e4   U knn_pres 85 69 0.8140 [0.712, 0.888]  1.13   0.8707               0.00
+   pmi=ge_median   H      ami 98 95 0.9697 [0.913, 0.994]  1.88   0.9698               0.00
+   pmi=ge_median   H knn_pres 98  6 0.0707 [0.023, 0.129] -1.68   0.0461               0.00
+   pmi=ge_median   U      ami 98 45 0.4646 [0.358, 0.563]  0.03   0.5138               0.00
+   pmi=ge_median   U knn_pres 98  5 0.0606 [0.017, 0.115] -2.05   0.0203               0.00
+   pmi=lt_median   H      ami 85  9 0.1163 [0.050, 0.192] -1.49   0.0679               0.00
+   pmi=lt_median   H knn_pres 85 54 0.6395 [0.524, 0.737]  0.33   0.6308               0.00
+   pmi=lt_median   U      ami 85 30 0.3605 [0.252, 0.464] -0.49   0.3121               0.00
+   pmi=lt_median   U knn_pres 85 55 0.6512 [0.536, 0.748]  0.30   0.6178               0.00
+      sex=female   H      ami 99 60 0.6100 [0.503, 0.703]  0.18   0.5706               0.00
+      sex=female   H knn_pres 99  9 0.1000 [0.042, 0.166] -1.63   0.0510               0.00
+      sex=female   U      ami 99 35 0.3600 [0.260, 0.456] -0.45   0.3267               0.00
+      sex=female   U knn_pres 99  6 0.0700 [0.023, 0.127] -1.71   0.0434               0.00
+        sex=male   H      ami 85 39 0.4651 [0.350, 0.570] -0.08   0.4675               0.00
+        sex=male   H knn_pres 85 41 0.4884 [0.373, 0.593] -0.01   0.4975               0.00
+        sex=male   U      ami 85 35 0.4186 [0.306, 0.524] -0.28   0.3883               0.00
+        sex=male   U knn_pres 85 40 0.4767 [0.361, 0.582] -0.05   0.4798               0.00
+
+Spearman AMI vs kNN preservation within each matched null:
+  age=ge_median      H -0.42  U -0.12   (H vs U AMI +0.40)
+  age=lt_median      H -0.06  U +0.04   (H vs U AMI +0.10)
+  apoe4=e4_carrier   H +0.26  U +0.34   (H vs U AMI +0.40)
+  apoe4=no_e4        H +0.51  U +0.38   (H vs U AMI +0.47)
+  pmi=ge_median      H -0.03  U +0.47   (H vs U AMI +0.50)
+  pmi=lt_median      H -0.10  U +0.38   (H vs U AMI +0.50)
+  sex=female         H +0.02  U +0.08   (H vs U AMI +0.23)
+  sex=male           H +0.27  U +0.05   (H vs U AMI +0.21)
+
+age >= 72 y: the half used 26278 cells; null draws used 23331-26278 (median 24798); 95 of 99 used fewer than the half.
+  kNN_H vs n_cells: Spearman -0.45; draws with n_cells >= 26,000: n = 12, half percentile among them 17
+  kNN_U vs n_cells: Spearman -0.52; draws with n_cells >= 26,000: n = 12, half percentile among them 17

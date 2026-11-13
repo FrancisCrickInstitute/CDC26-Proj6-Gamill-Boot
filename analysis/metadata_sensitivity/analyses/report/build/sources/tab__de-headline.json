@@ -1,0 +1,72 @@
+[
+ {
+  "local": "analyses/metadata_sensitivity_de/tables/verdicts_exc.tsv",
+  "sha256": "22cfdddd8aa1",
+  "modified_utc": "2026-11-13 14:43",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/verdicts_exc.tsv",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_de/tables/verdicts_exc.tsv"
+ },
+ {
+  "local": "analyses/metadata_sensitivity_de/tables/interactions_exc.tsv",
+  "sha256": "2fb532abd190",
+  "modified_utc": "2026-11-13 14:43",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/interactions_exc.tsv",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_de/tables/interactions_exc.tsv"
+ },
+ {
+  "local": "analyses/metadata_sensitivity_de/tables/subsets_exc.tsv",
+  "sha256": "8f1f074f862f",
+  "modified_utc": "2026-11-13 14:43",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/subsets_exc.tsv",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_de/tables/subsets_exc.tsv"
+ },
+ {
+  "local": "analyses/metadata_sensitivity_de/tables/crosstabs_exc.tsv",
+  "sha256": "cf16f6a98e7c",
+  "modified_utc": "2026-11-13 14:43",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/crosstabs_exc.tsv",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_de/tables/crosstabs_exc.tsv"
+ },
+ {
+  "local": "analyses/metadata_sensitivity_de/tables/verdicts_all.tsv",
+  "sha256": "615959c8f2ff",
+  "modified_utc": "2026-11-13 14:43",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/verdicts_all.tsv",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_de/tables/verdicts_all.tsv"
+ },
+ {
+  "local": "analyses/metadata_sensitivity_de/tables/interactions_all.tsv",
+  "sha256": "35500e9d4563",
+  "modified_utc": "2026-11-13 14:43",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/interactions_all.tsv",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_de/tables/interactions_all.tsv"
+ },
+ {
+  "local": "analyses/metadata_sensitivity_de/tables/subsets_all.tsv",
+  "sha256": "7099a655f39c",
+  "modified_utc": "2026-11-13 14:43",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/subsets_all.tsv",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_de/tables/subsets_all.tsv"
+ },
+ {
+  "local": "analyses/metadata_sensitivity_de/tables/crosstabs_all.tsv",
+  "sha256": "f7b846ee2a83",
+  "modified_utc": "2026-11-13 14:43",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/crosstabs_all.tsv",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_de/tables/crosstabs_all.tsv"
+ },
+ {
+  "local": "analyses/metadata_sensitivity_de/tables/README.md",
+  "sha256": "1286266756ff",
+  "modified_utc": "2026-11-13 14:43",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/README.md",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_de/tables/README.md"
+ },
+ {
+  "local": "analyses/report/tables/tab6-1_de-headline.tsv",
+  "sha256": "9d06de244639",
+  "modified_utc": "2026-11-13 15:01",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/tables/tab6-1_de-headline.tsv",
+  "nemo": ""
+ }
+]

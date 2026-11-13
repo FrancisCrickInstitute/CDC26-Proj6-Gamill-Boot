@@ -3,36 +3,38 @@
 == s4_clustering
 == s5_composition
 == s6_de
+/Users/mj/Documents/Opencode/cdc26-sort-audit/analyses/report/scripts/s6_de.py:276: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  v["int_null"] = v["int_null"].fillna("").astype(str)
 == s7_claims
-wrote analyses/report/report.md (1213 lines)
+wrote analyses/report/report.md (1511 lines)
 wrote report.html
 wrote report.pdf
 {
  "plotted_values": {
-  "compared": 293,
+  "compared": 732,
   "mismatches": [],
   "ok": true
  },
  "html": {
-  "bytes": 1936976,
+  "bytes": 2294060,
   "external_refs": [],
-  "n_img": 18,
-  "n_figure": 18,
-  "n_table": 25,
-  "n_fig_md": 18,
-  "n_tab_md": 25,
-  "images_loaded": 18,
-  "images_total": 18,
+  "n_img": 22,
+  "n_figure": 22,
+  "n_table": 27,
+  "n_fig_md": 22,
+  "n_tab_md": 27,
+  "images_loaded": 22,
+  "images_total": 22,
   "toc_entries": 18,
   "requests_blocked": [],
-  "opened_from": "/private/var/folders/bz/mcd91b7943dgjb_pkmry9wtc0000gn/T/opencode/report_html_alone_r0wtsydh/report.html",
+  "opened_from": "/private/var/folders/bz/mcd91b7943dgjb_pkmry9wtc0000gn/T/opencode/report_html_alone_zbknk04p/report.html",
   "ok": true
  },
  "pdf": {
-  "pages": 64,
-  "bytes": 3473339,
+  "pages": 77,
+  "bytes": 4134039,
   "outline_entries": 18,
-  "captions_expected": 43,
+  "captions_expected": 49,
   "captions_missing": [],
   "pages_without_number": [],
   "toc_present": true,
@@ -50,17 +52,25 @@ wrote report.pdf
    38,
    39,
    44,
-   49,
-   52,
-   53,
-   54,
-   55,
+   50,
+   51,
+   56,
    59,
    60,
    61,
    62,
-   63,
-   64
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77
   ],
   "pages_with_ink_in_right_margin": [],
   "figure_pages_blank": [],

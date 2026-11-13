@@ -1,0 +1,133 @@
+units 63 genes 6050 
+        study condition     N
+       <char>    <char> <int>
+ 1: GSE138852        AD     3
+ 2: GSE138852   Control     3
+ 3: GSE243292   Control     2
+ 4: GSE243292        AD     8
+ 5: GSE284141        AD    12
+ 6: GSE284141   Control     4
+ 7: GSE303823        AD     4
+ 8: GSE303823   Control     4
+ 9: GSE327289        AD    16
+10: GSE327289   Control     7
+Warning message:
+Partial NA coefficients for 789 probe(s) 
+
+(a) reproduce: genes FDR<0.05 for GSE327289 x AD: 11 
+    B2 file: 11  max |logFC diff| vs B2: 9.325873e-14 
+Warning message:
+Partial NA coefficients for 789 probe(s) 
+
+(b) the interaction genes: per-study AD log2FC
+       gene  int_logFC int_FDR AD_GSE138852 AD_GSE243292 AD_GSE284141
+     <char>      <num>   <num>        <num>        <num>        <num>
+ 1:   ANOS1 -1.6379273   0.033         0.26         1.06         0.81
+ 2:   ASAP1 -0.9795359   0.033        -0.09         0.14         0.83
+ 3:      C3 -1.7424622   0.033         0.45        -0.28         0.18
+ 4:  CORO1C -0.9105086   0.033         0.79         0.16         0.52
+ 5:    DTNB -0.9952434   0.033         0.29         0.12         0.21
+ 6:  IFNAR2 -1.3710675   0.033        -0.04           NA         1.45
+ 7:    NRP1 -1.8035380   0.033        -0.26         0.45         1.28
+ 8: SPATA13 -1.6898872   0.033           NA           NA         0.49
+ 9:    TNS3 -1.1601982   0.033        -0.03         0.58         0.43
+10:   LYVE1  2.0737208   0.034        -0.02        -0.78        -0.87
+11:    SPP1 -2.9139473   0.034         1.92         0.77         1.82
+    AD_GSE303823 AD_GSE327289
+           <num>        <num>
+ 1:         0.56        -0.93
+ 2:         0.45        -0.45
+ 3:         0.47        -1.53
+ 4:         0.20        -0.51
+ 5:         0.10        -0.83
+ 6:         0.86        -0.12
+ 7:        -0.19        -1.21
+ 8:         0.61        -1.17
+ 9:         0.72        -0.67
+10:        -1.63         1.14
+11:         1.84        -1.24
+Warning message:
+Partial NA coefficients for 789 probe(s) 
+
+(c) median per-gene RMS residual (log-CPM) by study, full model:
+GSE138852 GSE243292 GSE284141 GSE303823 GSE327289 
+    0.724     0.587     0.410     0.550     0.533 
+Warning message:
+Partial NA coefficients for 789 probe(s) 
+(c) with voomWithQualityWeights(var.group = study): genes FDR<0.05 = 10 
+GSE138852 GSE243292 GSE284141 GSE303823 GSE327289 
+     1.16      1.13      1.09      0.88      0.90 
+Warning message:
+Partial NA coefficients for 789 probe(s) 
+(c) with sample-level quality weights: genes FDR<0.05 = 18 
+(c) edgeR QL: genes FDR<0.05 = 12 
+
+(d) PVM markers used: LYVE1 MRC1 F13A1 CD163 SIGLEC1 MS4A6A CD163L1 ; microglia markers: P2RY12 CX3CR1 SALL1 P2RY13 SLC2A5 
+        study condition     n pvm_minus_mg    sd
+       <char>    <char> <int>        <num> <num>
+ 1: GSE138852        AD     3        -0.37  1.16
+ 2: GSE138852   Control     3        -3.73  0.43
+ 3: GSE243292        AD     8        -1.04  0.76
+ 4: GSE243292   Control     2        -3.20  2.23
+ 5: GSE284141        AD    12        -0.33  0.93
+ 6: GSE284141   Control     4        -1.70  0.69
+ 7: GSE303823        AD     4        -1.37  1.41
+ 8: GSE303823   Control     4        -1.11  0.78
+ 9: GSE327289        AD    16         5.43  1.00
+10: GSE327289   Control     7         4.46  0.92
+                                        Estimate Std. Error t value Pr(>|t|)
+studyGSE138852:I(condition == "AD")TRUE    3.363      0.800   4.206    0.000
+studyGSE243292:I(condition == "AD")TRUE    2.154      0.774   2.782    0.007
+studyGSE284141:I(condition == "AD")TRUE    1.375      0.565   2.431    0.018
+studyGSE303823:I(condition == "AD")TRUE   -0.261      0.692  -0.377    0.708
+studyGSE327289:I(condition == "AD")TRUE    0.962      0.444   2.168    0.035
+Warning message:
+Partial NA coefficients for 789 probe(s) 
+
+(e) with within-study-centred PVM score and log(nuclei) as covariates: genes FDR<0.05 = 1 
+    of the original genes still at FDR<0.05: 0 
+There were 23 warnings (use warnings() to see them)
+
+(f) leave one GSE327289 donor out, genes FDR<0.05: 0 0 0 7 8 9 9 10 10 11 11 12 12 13 13 14 15 15 16 17 19 20 21 
+    donor dropped -> count:
+              donor    cond     n
+             <char>  <char> <int>
+ 1: GSE327289_D1821 Control     0
+ 2: GSE327289_D2068 Control     0
+ 3: GSE327289_D2112      AD     0
+ 4: GSE327289_D1703 Control     7
+ 5: GSE327289_D1636      AD     8
+ 6: GSE327289_D1669 Control     9
+ 7: GSE327289_D2232      AD     9
+ 8: GSE327289_D1628      AD    10
+ 9: GSE327289_D2203      AD    10
+10: GSE327289_D2097 Control    11
+11: GSE327289_D2233      AD    11
+12: GSE327289_D1845      AD    12
+13: GSE327289_D2225      AD    12
+14: GSE327289_D1926      AD    13
+15: GSE327289_D2021      AD    13
+16: GSE327289_D2122      AD    14
+17: GSE327289_D2018 Control    15
+18: GSE327289_D2132      AD    15
+19: GSE327289_D2019      AD    16
+20: GSE327289_D2057      AD    17
+21: GSE327289_D2223      AD    19
+22: GSE327289_D1886 Control    20
+23: GSE327289_D2219      AD    21
+              donor    cond     n
+             <char>  <char> <int>
+
+(g) microglial nuclei per donor (median) by study x condition
+        study condition   nuc lib_M
+       <char>    <char> <num> <num>
+ 1: GSE138852        AD  45.0  0.04
+ 2: GSE138852   Control  96.0  0.08
+ 3: GSE243292        AD 218.5  0.20
+ 4: GSE243292   Control 143.5  0.12
+ 5: GSE284141        AD 272.5  0.61
+ 6: GSE284141   Control 173.0  0.27
+ 7: GSE303823        AD 252.0  0.51
+ 8: GSE303823   Control  80.5  0.17
+ 9: GSE327289        AD  55.5  0.21
+10: GSE327289   Control 102.0  0.47

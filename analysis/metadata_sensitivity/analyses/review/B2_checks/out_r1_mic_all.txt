@@ -1,0 +1,172 @@
+units 90 genes 5785 
+        study condition     N
+       <char>    <char> <int>
+ 1: GSE138852        AD     3
+ 2: GSE138852   Control     3
+ 3: GSE243292   Control     2
+ 4: GSE243292        AD     8
+ 5: GSE263468   Control    10
+ 6: GSE263468        AD    17
+ 7: GSE284141        AD    12
+ 8: GSE284141   Control     4
+ 9: GSE303823        AD     4
+10: GSE303823   Control     4
+11: GSE327289        AD    16
+12: GSE327289   Control     7
+Warning message:
+Partial NA coefficients for 762 probe(s) 
+
+(a) reproduce: genes FDR<0.05 for GSE327289 x AD: 25 
+    B2 file: 25  max |logFC diff| vs B2: 1.109945e-13 
+Warning message:
+Partial NA coefficients for 762 probe(s) 
+
+(b) the interaction genes: per-study AD log2FC
+         gene  int_logFC int_FDR AD_GSE138852 AD_GSE243292 AD_GSE263468
+       <char>      <num>   <num>        <num>        <num>        <num>
+ 1: LINC02432 -3.5465928  0.0012           NA         0.88         3.82
+ 2:     WNT5A -2.9600274  0.0030           NA         0.89         0.81
+ 3:     LYVE1  2.2713942  0.0032        -0.02        -0.77        -1.07
+ 4:     ANOS1 -1.8461219  0.0033        -0.05         1.14         0.69
+ 5:  C22orf34 -2.5230323  0.0041           NA        -0.58         2.04
+ 6:     MRTFB -1.2334059  0.0070         0.88         0.52         0.20
+ 7:   SPATA13 -1.5887106  0.0070           NA           NA        -0.47
+ 8:      IL15 -2.2333486  0.0076           NA         0.62         2.13
+ 9:    CEP112 -1.6218868  0.0100        -0.67         1.33         0.83
+10:     CPNE8 -1.2545180  0.0110         1.04         1.55         2.03
+11:      PID1  1.5915602  0.0110        -2.36        -1.11        -1.03
+12:    PLA2G7 -2.1228574  0.0110           NA         0.71         0.50
+13:      ERC2 -2.2544033  0.0150        -0.40         0.20         0.58
+14:     CGNL1 -2.5748100  0.0180        -0.67         0.29         1.37
+15:     PDIA6  1.5478612  0.0190         1.21        -0.06        -0.66
+16:    NUP210 -1.6615062  0.0220         0.68        -0.27         1.13
+17:      ACPP -1.6247639  0.0230           NA         0.96         0.54
+18:      LMO2 -1.5407687  0.0260         0.85         1.37         0.36
+19:     PTPRG -2.3160343  0.0270         1.43         1.20         1.63
+20:        C3 -1.4262948  0.0320         0.48        -0.16        -0.36
+21:      NRP1 -1.3740776  0.0320        -0.57         0.21         0.19
+22:      SPP1 -2.6650436  0.0330         1.88         0.82        -1.58
+23:     CHSY3 -1.1109608  0.0420         0.62         0.27         0.58
+24:     STK38 -0.8753463  0.0420         0.73         0.62         1.02
+25:  SERPINB1 -1.0656609  0.0430         0.89         1.06        -0.10
+         gene  int_logFC int_FDR AD_GSE138852 AD_GSE243292 AD_GSE263468
+       <char>      <num>   <num>        <num>        <num>        <num>
+    AD_GSE284141 AD_GSE303823 AD_GSE327289
+           <num>        <num>        <num>
+ 1:         2.82         3.07        -0.06
+ 2:         0.73         0.65        -2.20
+ 3:        -0.99        -1.54         1.25
+ 4:         0.73         0.71        -1.16
+ 5:         2.26         0.84        -0.87
+ 6:         0.02        -0.27        -1.11
+ 7:         0.37         0.57        -1.31
+ 8:         3.30         2.58         0.28
+ 9:         0.81         0.65        -0.85
+10:         1.11         0.63         0.10
+11:        -1.05        -0.82         0.53
+12:         0.87         1.06        -1.33
+13:         0.97        -0.91        -1.90
+14:         0.24        -0.81        -2.08
+15:        -0.10        -0.80         1.28
+16:         0.63        -0.05        -1.04
+17:         0.60         0.21        -1.10
+18:         0.83        -0.22        -1.00
+19:         1.39         0.78        -0.94
+20:        -0.15         0.33        -1.54
+21:         1.03        -0.21        -1.04
+22:         1.89         1.83        -1.30
+23:         0.32         0.26        -0.66
+24:         0.30        -0.21        -0.34
+25:         0.36        -0.18        -0.86
+    AD_GSE284141 AD_GSE303823 AD_GSE327289
+           <num>        <num>        <num>
+Warning message:
+Partial NA coefficients for 762 probe(s) 
+
+(c) median per-gene RMS residual (log-CPM) by study, full model:
+GSE138852 GSE243292 GSE263468 GSE284141 GSE303823 GSE327289 
+    0.680     0.613     0.990     0.389     0.511     0.515 
+Warning message:
+Partial NA coefficients for 762 probe(s) 
+(c) with voomWithQualityWeights(var.group = study): genes FDR<0.05 = 26 
+GSE138852 GSE243292 GSE263468 GSE284141 GSE303823 GSE327289 
+     1.29      1.18      0.81      1.17      1.01      0.99 
+Warning message:
+Partial NA coefficients for 762 probe(s) 
+(c) with sample-level quality weights: genes FDR<0.05 = 81 
+(c) edgeR QL: genes FDR<0.05 = 8 
+
+(d) PVM markers used: LYVE1 MRC1 F13A1 CD163 SIGLEC1 MS4A6A CD163L1 ; microglia markers: P2RY12 CX3CR1 TMEM119 SALL1 P2RY13 SLC2A5 
+        study condition     n pvm_minus_mg    sd
+       <char>    <char> <int>        <num> <num>
+ 1: GSE138852        AD     3         0.38  1.03
+ 2: GSE138852   Control     3        -2.41  0.17
+ 3: GSE243292        AD     8        -0.81  0.76
+ 4: GSE243292   Control     2        -2.88  2.12
+ 5: GSE263468        AD    17         0.59  1.10
+ 6: GSE263468   Control    10        -1.13  2.32
+ 7: GSE284141        AD    12         0.00  0.86
+ 8: GSE284141   Control     4        -1.41  0.44
+ 9: GSE303823        AD     4        -1.02  1.31
+10: GSE303823   Control     4        -0.95  1.11
+11: GSE327289        AD    16         5.20  1.24
+12: GSE327289   Control     7         4.11  1.11
+                                        Estimate Std. Error t value Pr(>|t|)
+studyGSE138852:I(condition == "AD")TRUE    2.785      1.040   2.678    0.009
+studyGSE243292:I(condition == "AD")TRUE    2.070      1.007   2.055    0.043
+studyGSE263468:I(condition == "AD")TRUE    1.722      0.508   3.391    0.001
+studyGSE284141:I(condition == "AD")TRUE    1.411      0.735   1.919    0.059
+studyGSE303823:I(condition == "AD")TRUE   -0.065      0.901  -0.072    0.943
+studyGSE327289:I(condition == "AD")TRUE    1.084      0.577   1.877    0.064
+Warning message:
+Partial NA coefficients for 762 probe(s) 
+
+(e) with within-study-centred PVM score and log(nuclei) as covariates: genes FDR<0.05 = 30 
+    of the original genes still at FDR<0.05: 21 
+There were 23 warnings (use warnings() to see them)
+
+(f) leave one GSE327289 donor out, genes FDR<0.05: 15 17 18 19 20 22 22 23 24 24 24 25 25 25 26 27 27 28 29 29 30 32 35 
+    donor dropped -> count:
+              donor    cond     n
+             <char>  <char> <int>
+ 1: GSE327289_D2112      AD    15
+ 2: GSE327289_D1821 Control    17
+ 3: GSE327289_D2068 Control    18
+ 4: GSE327289_D2021      AD    19
+ 5: GSE327289_D2225      AD    20
+ 6: GSE327289_D1703 Control    22
+ 7: GSE327289_D2203      AD    22
+ 8: GSE327289_D1636      AD    23
+ 9: GSE327289_D1886 Control    24
+10: GSE327289_D2018 Control    24
+11: GSE327289_D2122      AD    24
+12: GSE327289_D2097 Control    25
+13: GSE327289_D2232      AD    25
+14: GSE327289_D2233      AD    25
+15: GSE327289_D1669 Control    26
+16: GSE327289_D1628      AD    27
+17: GSE327289_D1926      AD    27
+18: GSE327289_D2223      AD    28
+19: GSE327289_D2019      AD    29
+20: GSE327289_D2057      AD    29
+21: GSE327289_D2219      AD    30
+22: GSE327289_D1845      AD    32
+23: GSE327289_D2132      AD    35
+              donor    cond     n
+             <char>  <char> <int>
+
+(g) microglial nuclei per donor (median) by study x condition
+        study condition   nuc lib_M
+       <char>    <char> <num> <num>
+ 1: GSE138852        AD  65.0  0.04
+ 2: GSE138852   Control  90.0  0.07
+ 3: GSE243292        AD 216.5  0.19
+ 4: GSE243292   Control 145.5  0.12
+ 5: GSE263468        AD  36.0  0.03
+ 6: GSE263468   Control  60.0  0.07
+ 7: GSE284141        AD 440.0  0.64
+ 8: GSE284141   Control 461.5  0.45
+ 9: GSE303823        AD 333.0  0.60
+10: GSE303823   Control 116.5  0.19
+11: GSE327289        AD  56.5  0.23
+12: GSE327289   Control 134.0  0.69

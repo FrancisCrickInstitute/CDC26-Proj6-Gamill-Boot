@@ -1,0 +1,16 @@
+Hypergeometric: 48 tauopathy donors, 15 CBD/PiD, 24 drawn; P(X >= 10) = 0.106 ; expected 7.5
+Fisher 10/24 vs 5/24: SignificanceResult(statistic=np.float64(2.7142857142857144), pvalue=np.float64(0.21238455239975856))
+
+age=lt_median: R = 85; half CBD/PiD = 10, null CBD/PiD range 3-11 (median 7.0); half GSE327289 nuclei 10657, null median 12076 (range 10134-14304)
+  ami_H: half 0.8038, raw pct 2.4; cbd_pid: rho -0.08 (p 0.457), half residual pct 2.4; n_GSE327289: rho +0.21 (p 0.052), half residual pct 5.9
+  ami_U: half 0.8350, raw pct 1.2; cbd_pid: rho -0.09 (p 0.398), half residual pct 3.5; n_GSE327289: rho +0.26 (p 0.015), half residual pct 5.9
+  knn_pres_H: half 0.3519, raw pct 25.9; cbd_pid: rho -0.09 (p 0.425), half residual pct 31.8; n_GSE327289: rho -0.14 (p 0.193), half residual pct 22.4
+  knn_pres_U: half 0.3705, raw pct 29.4; cbd_pid: rho +0.01 (p 0.957), half residual pct 30.6; n_GSE327289: rho -0.10 (p 0.351), half residual pct 24.7
+  null draws with GSE327289 nuclei <= 11408: n = 17; ami_H median 0.8191 (all 0.8215); half pct among them 5.9; knn_H median 0.3544 (all 0.3538), half pct 17.6
+
+age=ge_median: R = 99; half CBD/PiD = 5, null CBD/PiD range 3-12 (median 7.0); half GSE327289 nuclei 26278, null median 24798 (range 23331-26431)
+  ami_H: half 0.6884, raw pct 83.8; cbd_pid: rho +0.08 (p 0.406), half residual pct 84.8; n_GSE327289: rho +0.13 (p 0.184), half residual pct 79.8
+  ami_U: half 0.6704, raw pct 51.5; cbd_pid: rho +0.02 (p 0.810), half residual pct 51.5; n_GSE327289: rho -0.08 (p 0.415), half residual pct 51.5
+  knn_pres_H: half 0.1806, raw pct 2.0; cbd_pid: rho +0.06 (p 0.558), half residual pct 4.0; n_GSE327289: rho -0.45 (p 0.000), half residual pct 7.1
+  knn_pres_U: half 0.1977, raw pct 3.0; cbd_pid: rho +0.11 (p 0.290), half residual pct 4.0; n_GSE327289: rho -0.52 (p 0.000), half residual pct 17.2
+  null draws with GSE327289 nuclei >= 25674: n = 20; ami_H median 0.6767 (all 0.6785); half pct among them 85.0; knn_H median 0.1859 (all 0.1884), half pct 10.0
