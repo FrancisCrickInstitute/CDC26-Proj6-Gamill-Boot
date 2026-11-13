@@ -1,43 +1,36 @@
 [
  {
-  "local": "analyses/metadata_sensitivity_de/superseded/v1_interim_1450/tables/verdicts_exc.tsv",
-  "sha256": "22cfdddd8aa1",
-  "modified_utc": "2026-11-13 15:05",
-  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/superseded/v1_interim_1450/tables/verdicts_exc.tsv",
-  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_de/superseded/v1_interim_1450/tables/verdicts_exc.tsv"
+  "local": "analyses/metadata_sensitivity_de/tables/verdicts_exc.tsv",
+  "sha256": "9645ecd76fa4",
+  "modified_utc": "2026-11-13 15:12",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/verdicts_exc.tsv",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_de/tables/verdicts_exc.tsv"
  },
  {
-  "local": "analyses/metadata_sensitivity_de/superseded/v1_interim_1450/tables/interactions_exc.tsv",
-  "sha256": "2fb532abd190",
-  "modified_utc": "2026-11-13 15:05",
-  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/superseded/v1_interim_1450/tables/interactions_exc.tsv",
-  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_de/superseded/v1_interim_1450/tables/interactions_exc.tsv"
+  "local": "analyses/metadata_sensitivity_de/tables/interactions_exc.tsv",
+  "sha256": "5c2ef255ca14",
+  "modified_utc": "2026-11-13 15:12",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/interactions_exc.tsv",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_de/tables/interactions_exc.tsv"
  },
  {
-  "local": "analyses/metadata_sensitivity_de/superseded/v1_interim_1450/tables/verdicts_all.tsv",
-  "sha256": "615959c8f2ff",
-  "modified_utc": "2026-11-13 15:05",
-  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/superseded/v1_interim_1450/tables/verdicts_all.tsv",
-  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_de/superseded/v1_interim_1450/tables/verdicts_all.tsv"
+  "local": "analyses/metadata_sensitivity_de/tables/verdicts_all.tsv",
+  "sha256": "320b69ba8ad9",
+  "modified_utc": "2026-11-13 15:12",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/verdicts_all.tsv",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_de/tables/verdicts_all.tsv"
  },
  {
-  "local": "analyses/metadata_sensitivity_de/superseded/v1_interim_1450/tables/interactions_all.tsv",
-  "sha256": "35500e9d4563",
-  "modified_utc": "2026-11-13 15:05",
-  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/superseded/v1_interim_1450/tables/interactions_all.tsv",
-  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_de/superseded/v1_interim_1450/tables/interactions_all.tsv"
- },
- {
-  "local": "analyses/review/B2_de_review.md",
-  "sha256": "22adf83f0c54",
-  "modified_utc": "2026-11-13 15:04",
-  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/review/B2_de_review.md",
-  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/review/B2_de_review.md"
+  "local": "analyses/metadata_sensitivity_de/tables/interactions_all.tsv",
+  "sha256": "359ecd84934f",
+  "modified_utc": "2026-11-13 15:12",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_de/tables/interactions_all.tsv",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_de/tables/interactions_all.tsv"
  },
  {
   "local": "analyses/report/tables/tabA-4_de-full-table.tsv",
-  "sha256": "1cce0cc6f300",
-  "modified_utc": "2026-11-13 15:20",
+  "sha256": "8aeccf4791d1",
+  "modified_utc": "2026-11-13 15:56",
   "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/tables/tabA-4_de-full-table.tsv",
   "nemo": ""
  }

@@ -198,6 +198,19 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
 
 48. **Third simultaneous stall.** At Mrinal's request, B4, BR, BS2 and RS6 were interrupted and resumed with their queues restated. Each had a reply with no content pending for 1–4 minutes. The idle agents had simply finished. BR was told to render now with what is staged, and again when RS6 has adapted section 6 to B2's final tables.
 
+49. **BS2 follow-up: B2 version 2 is sound.**
+    - **Scope:** every finding addressed; no verdict changes.
+    - **Small fixes sent to B2:**
+      - The perivascular macrophages' 6 genes are a borderline, limma-only signal (all at FDR ≈ 0.048, none in edgeR, none after adjusting for residual microglia).
+      - Cap SAM FDR at 1.
+      - Chance calls for study rows are 0.9 and 1.2.
+      - OPC without GSE138852 is driven by one library.
+    - **RS6** is to carry these.
+50. **Eighth report render** (BR, 15:20 UTC, 81 pages).
+    - **Contents:** the B4 review, the B2 review against the pinned interim tables, and B3's perivascular-macrophage sentence. Every check passes.
+    - **Synthesis lead:** no metadata flag robustly changes a finding. The 3 "matters" cells were withdrawn on review.
+    - **Problem:** RS6 ran its unfinished script in the shared build folder, so it was told to use test mode until hand-back.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

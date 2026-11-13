@@ -325,6 +325,7 @@ def review_state():
     add = re.search(r"^#+ .*(?:[Aa]ddendum|version 2).*$", text, flags=re.M)
     R["addendum"] = add.group(0).lstrip("# ").strip() if add else ""
     R["follow_up"] = bool(list(FOLLOW_UP.glob("*check-b2-version-2*"))) if FOLLOW_UP.exists() else False
+    R["opp"] = find(text, r"For (\d+) of the (\d+) exc interaction genes, the AD effect in GSE327289 has the opposite")
     chem = REVIEW_CHECKS / "out_r3b_chem_indep.txt"
     if chem.exists():
         rs = [float(x) for x in re.findall(r"FDR<0\.05 genes ([\d.]+)", chem.read_text())]
@@ -488,7 +489,8 @@ def verdict_cell(g, n_pending=0):
         why = ""
         if cat in ("not separable", "not assessable"):
             rs = list(dict.fromkeys(reason_short(r) for _, r in x.iterrows()))
-            why = "; " + ", ".join(rs) if rs else ""
+            rs = [a for a in rs if not any(b != a and b.startswith(a) for b in rs)]
+            why = "; " + " / ".join(rs) if rs else ""
         if len(x) == n and not n_pending:
             parts.append(f"{cat} ({'the one class' if n == 1 else f'all {n} classes'}{why})")
         else:
@@ -509,8 +511,9 @@ def null_text(r):
     if r["flag"] == "study" and not r["pseudo"]:
         return f"{genes(r['int_nsig'])}; no pseudo-study null"
     kind = "post hoc pseudo-study null" if r["flag"] == "study" else "relabelling null"
-    s = (f"{genes(r['int_nsig'])}; {kind} mean {qfmt(r['int_null_mean'])}, 95th pct {qfmt(r['int_null_q95'])}, "
-         f"P {f_p(r['int_p'])}")
+    s = (f"{genes(r['int_nsig'])}; {kind} mean {qfmt(r['int_null_mean'])}, 95th pct {qfmt(r['int_null_q95'])}"
+         + (f", ≥ 1 gene in {int(round(r['int_null_p_ge1'] * 100))}% of draws" if fin(r['int_null_p_ge1']) else "")
+         + f", P {f_p(r['int_p'])}")
     if fin(r["sam_fdr"]):
         s += f"; SAM FDR {f_num(r['sam_fdr'])}"
     return s
@@ -1008,8 +1011,11 @@ def values(v, full, xt, pools, states, V):
                 ws = within_studies(xt, pool, flag, g[g["verdict_r"].isin(DECIDED)]["class"])
                 V[f"within_{flag}_{pool}"] = words_list(ws) if ws else "none"
         big = ft[ft["largest_study_share"].map(fin) & (ft["largest_study_share"] >= 0.5)]
-        V[f"big_{pool}"] = "; ".join(f"{plural(r['class'])} {r['largest_study']} {int(round(r['largest_study_share'] * 100))}%"
+        V[f"big_{pool}"] = ", ".join(f"{plural(r['class'])} {r['largest_study']} {int(round(r['largest_study_share'] * 100))}%"
                                      for _, r in big.iterrows() if r["class"] != PVM)
+        V[f"flags_tested_{pool}"] = words_list([S.FLAG_LABELS[f].lower() if f not in ("apoe4", "pmi") else
+                                                S.FLAG_LABELS[f] for f in S.FLAG_ORDER
+                                                if f != "study" and (x[(x["fid"] == f)]["verdict_r"].isin(DECIDED)).any()])
 
 
 def batch_values(V):
@@ -1044,6 +1050,8 @@ def paired_values(V):
                 V[f"pc_{flag}_{k}"] = pct_range(x["mean_dropseq_share_A_minus_B"])
                 V[f"pc_{flag}_{k}_max"] = f_num(x["mean_dropseq_share_A_minus_B"].abs().max(), 2)
     x = pc[pc["flag"] == "chemistry"]
+    both = x.groupby("class")["paired_donors"].min()
+    x = x[x["class"].isin(both[both >= MIN_DONORS].index)]  # the classes the paired test could use
     if len(x):
         V["pc_chem_depth"] = f"{f_num(x['min_depth_ratio'].min(), 1)} to {f_int(round(x['max_depth_ratio'].max()))}"
 
@@ -1071,8 +1079,10 @@ def review_box(RV, BP):
 
 
 def study_sentence(r):
+    ge1 = (f", at least one gene in {int(round(r['int_null_p_ge1'] * 100))}% of draws"
+           if fin(r["int_null_p_ge1"]) else "")
     return (f"leaving out {r['study']} gives {genes(r['int_nsig'])} for {plural(r['class'])}, against a post hoc "
-            f"pseudo-study null with mean {qfmt(r['int_null_mean'])} and 95th percentile {qfmt(r['int_null_q95'])} "
+            f"pseudo-study null with mean {qfmt(r['int_null_mean'])}, 95th percentile {qfmt(r['int_null_q95'])}{ge1} "
             f"(P {f_p(r['int_p'])}; SAM FDR {f_num(r['sam_fdr'])}; other studies left out "
             f"{', '.join(x.split(':')[1] for x in r['other_studies_nsig'].split('; ') if ':' in x)})")
 
@@ -1108,8 +1118,11 @@ def not_assessable_studies(sx, pool):
                    + "; ".join(f"{st} for {words_list([with_share(r) for r in rs])}" for st, rs in by.items())
                    + " (the study's share of the class's counts in brackets).")
     if len(few):
+        byf = {}
+        for _, r in few.iterrows():
+            byf.setdefault(r["study"], []).append(plural(r["class"]))
         out.append("Fewer than three donors of a condition are left without "
-                   + "; ".join(f"{r['study']} for {plural(r['class'])}" for _, r in few.iterrows()) + ".")
+                   + "; ".join(f"{st} for {words_list(cs)}" for st, cs in byf.items()) + ".")
     return " ".join(out)
 
 
@@ -1185,7 +1198,7 @@ def pool_paragraph(v, xt, pool, states, V, RV):
             ch = chance(v, pool)
             s += ("; ".join(study_sentence(r) for _, r in m.iterrows())
                   + f": 'matters' by the rule, but {count_words(len(m), 'such call')} against about "
-                    f"{f_num(ch['exp_study'], 1)} expected by chance over the {ch['n_study']} decided study rows, so "
+                    f"{f_num(ch['exp_study'], 2)} expected by chance over the {ch['n_study']} decided study rows, so "
                     f"chance level, as B2 reports it. ")
         else:
             s += "none matters. "
@@ -1245,15 +1258,14 @@ def body(v, xt, full, pools, states, RV, BP, V):
         pv = pvm.iloc[0]
         s += (f" GSE327289's microglia-class nuclei are perivascular macrophages (its authors label no microglia), so "
               f"B2 now takes GSE327289 out of the microglia class: microglia rest on "
-              f"{words_list(sorted({nword(int(n)) for n in mic['n_studies']}))} studies "
-              f"({words_list([f'{f_int(r.n_sig)} genes in {POOL_LONG[r.pool]}' for r in mic.itertuples()])}), and "
+              f"{words_list([f'{nword(int(r.n_studies))} studies in {POOL_LONG[r.pool]} ({f_int(r.n_sig)} genes)' for r in mic.itertuples()])}, and "
               f"GSE327289's perivascular macrophages, analysed apart ({int(pv['n_AD'])} AD and {int(pv['n_Control'])} "
               f"control donors), have {genes(pv['n_sig'])} ({f_int(pv['n_up'])} higher and {f_int(pv['n_down'])} "
               f"lower in AD")
         if BP.get("pvm_genes"):
             s += f"; B2: {BP['pvm_genes'][0]} down, {BP['pvm_genes'][1]} up"
         s += ")."
-    bigs = [f"{V[f'big_{p}']} in {POOL_LONG[p]}" for p in pools if V.d.get(f"big_{p}")]
+    bigs = [f"in {POOL_LONG[p]}, {V[f'big_{p}']}" for p in pools if V.d.get(f"big_{p}")]
     if bigs:
         s += (" Several findings rest mostly on one study (largest study's share of the class's counts): "
               + "; ".join(bigs) + ".")
@@ -1289,17 +1301,35 @@ def body(v, xt, full, pools, states, RV, BP, V):
     parts.append(lead.strip())
     for p in pools:
         parts.append(pool_paragraph(v, xt, p, states, V, RV))
-    # what changed from version 1
-    parts.append(
-        "**What changed from version 1** (B2 `report.md` §4). Version 1's two 'matters' verdicts on studies are gone: "
-        "microglia without GSE327289 compared perivascular macrophages with microglia (for 10 of its 11 genes the "
-        "effect reversed sign; review finding 1), and GABAergic neurons without GSE263468 are not assessable (no "
-        "pseudo-study null). Chemistry in ALL, version 1's 'interaction only' with 174 and 518 genes, is a technical "
-        "confound, and region in ALL joins it. Endothelial cells, pericytes and fibroblasts without GSE327289, which "
-        "version 1 read as lost precision, are not assessable: their AD findings are mostly GSE327289's, and lost "
-        "precision cannot be told apart from a different effect. OPC without GSE138852 moves from 'interaction only' "
-        "to 'matters' under the new study rule, at chance level. Nothing changed in the sex, APOE ε4, age, PMI or "
-        "sort conclusions.")
+    # what changed from version 1 (B2 report section 4), each statement from B2's tables or the review
+    ch = []
+    opp = RV.get("opp")
+    ch.append("microglia without GSE327289 compared perivascular macrophages with microglia"
+              + (f" (for {opp[0]} of its {opp[1]} genes the effect reversed sign; review finding 1)" if opp else
+                 " (review finding 1)") + ", and GSE327289 is now out of the microglia class")
+    g63 = v[(v["pool"] == "all") & (v["fid"] == "study:GSE263468") & (v["class"] == "GABAergic interneuron")]
+    if len(g63) and g63["verdict_r"].iloc[0] == "not assessable":
+        ch.append("GABAergic neurons without GSE263468 are not assessable (no pseudo-study null can be drawn)")
+    chem = v[(v["pool"] == "all") & (v["flag"] == "chemistry") & v["reason"].str.startswith("not separable (")
+             & v["int_nsig"].map(fin) & (v["int_nsig"] > 0)]
+    chem_txt = (f"chemistry in ALL, whose {words_list([f_int(n) for n in chem['int_nsig']])} interaction genes "
+                f"version 1 recorded as one criterion only or pending, is a technical confound"
+                if len(chem) else "chemistry in ALL is a technical confound")
+    if (v[(v["pool"] == "all") & (v["flag"] == "region")]["reason"].str.startswith("not separable (")).any():
+        chem_txt += ", and region in ALL joins it"
+    vasc = v[(v["fid"] == "study:GSE327289") & v["class"].isin(["endothelial cell", "pericyte", "fibroblast"])
+             & (v["verdict_r"] == "not assessable") & (v["pool"] == "exc")]
+    vasc_txt = (f"{words_list([plural(c) for c in vasc['class']])} without GSE327289, which version 1 read as lost "
+                f"precision, are not assessable: their AD findings are mostly GSE327289's, and lost precision cannot be "
+                f"told apart from a different effect" if len(vasc) else "")
+    opc = v[(v["fid"] == "study:GSE138852") & (v["class"] == "oligodendrocyte precursor cell")
+            & (v["verdict_r"] == "matters")]
+    parts.append("**What changed from version 1** (B2 `report.md` §4). Version 1's 'matters' verdicts on studies are "
+                 "gone: " + "; ".join(ch) + ". " + cap(chem_txt) + ". "
+                 + (cap(vasc_txt) + ". " if vasc_txt else "")
+                 + ("OPC without GSE138852 moves from 'interaction only' to 'matters' under the new study rule, at "
+                    "chance level. " if len(opc) else "")
+                 + "Nothing changed in the sex, APOE ε4, age, PMI or sort conclusions.")
     if V.d.get("batch_available") == "yes" and "batch_changed_exc" in V.d:
         s = ("**What restricting GSE327289 to one batch changed.** All of GSE327289's AD donors were sequenced in one "
              "batch and some of its controls in both, so B2 keeps only the shared batch (no donor lost); the review "
@@ -1345,8 +1375,9 @@ def body(v, xt, full, pools, states, RV, BP, V):
         "- The pseudo-study null that decides study rows was added after the first results.\n"
         "- The vascular and T-cell findings are mostly GSE327289's, a single sorted study, and the neuronal findings "
         "in ALL mostly GSE263468's; leaving out those studies cannot be assessed by this method.\n"
-        "- A flag that is not separable or not assessable is untested, not robust; in excGSE263468 that is every "
-        "flag but sex and, in a few classes, age.\n"
+        "- A flag that is not separable or not assessable is untested, not robust"
+        + (f"; in excGSE263468 only {V['flags_tested_exc']} can be tested anywhere" if V.d.get("flags_tested_exc")
+           else "") + ".\n"
         + ("- Interim: classes still running are absent from every count above.\n" if any_partial else ""))
     return "\n\n".join(parts) + "\n"
 

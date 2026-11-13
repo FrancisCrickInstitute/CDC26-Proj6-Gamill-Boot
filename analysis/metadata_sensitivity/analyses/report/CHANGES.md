@@ -2,7 +2,15 @@
 
 One entry per build that brought something in. Times UTC, 2026-11-13.
 
-## 15:40: B4 and B2 reviews in (interim analyses)
+Times from 15:17 on are file times of the build. Earlier headers were estimated when written and some are out of order; the order of the entries (newest first) is right.
+
+## 15:20: GSE327289's "microglia" as perivascular macrophages (section 5)
+
+- **Built:** `report.html` (2.3 MB), `report.pdf` (81 pages, 4.2 MB); all checks passed (HTML alone and offline, 22 of 22 figures loaded, no external reference; PDF every caption, numbering, contents, no margin overflow, no blank figure page; 732 plotted values against their sources). B2 still read from its pinned interim tables.
+- **Section 5:** one sentence beside the GSE327289 microglia/astrocyte result: its "microglia" are plausibly perivascular macrophages, so the opposite effect may reflect which cells are counted; still not separable from study. Cites B2's review and B3's `report.md` (section 2.1 and "In short"). "All three labellings" is checked in B3's `label_to_class.tsv`; the authors' "PVM" count and the marker range are stated only in prose, so `s5_composition.py` reads them from B3's report and B2's review and uses them only if the two agree (otherwise number-free wording and a WARN in the build log).
+- **After the build:** at 15:55 an in-progress run of RS6's `s6_de.py` (adapting to B2's final tables) rewrote section 6's files in `build/`. The rendered files above are from 15:20 and unaffected; nothing is assembled again until RS6 hands back.
+
+## 15:17: B4 and B2 reviews in (interim analyses)
 
 - **Built:** `report.html` (2.3 MB), `report.pdf` (81 pages); all checks passed (HTML alone and offline, 22 of 22 figures loaded, no external reference; PDF every caption, numbering, contents, no margin overflow, no blank figure page; 732 plotted values against their sources).
 - **B2** pinned to the interim tables the review addressed (`superseded/v1_interim_1450/tables`); section 6 is RS6's with the review. B2's verdicts as RS6 now gives them: both study leave-outs "no detectable effect" (†/§), ALL chemistry "not assessable" (‡ technology). The three B2 notes in `review_notes.tsv` replaced with the agreed wording; no B2 override held.

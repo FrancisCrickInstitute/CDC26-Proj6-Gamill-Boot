@@ -142,3 +142,15 @@ Labels used here are the teams' (not blind in the sense of the full pipeline). T
     with within-neuron measures, then aggregates ALL_custom.
   Running EXC jobs unaffected (their workers import the new 04_tasks.py/b4lib.py on restart; EXC tasks carry no
   `within` key, and nothing else in run_task changed).
+[15:10] WROTE 07_null_covariates.py (adapted from the review's c2/c2b, credited in its docstring): per-run nuclei
+  available and used, effective donors, study shares, class mix; the half's percentile on each; its AMI/kNN percentile
+  after OLS adjustment within the null (leave-one-out residuals), technical covariates only and with class mix.
+  POST HOC for excGSE263468. 05_aggregate_all.sh and 04_tasks.py --then-aggregate now also run it.
+[15:12] (b, methods) methods.md 1.7: Clopper-Pearson intervals and "unresolved"; "holds" = no detectable change in the
+  overall partition or neighbourhoods; arm H the only primary arm; per-cluster screen read against the null's own
+  false-positive count (~3.9 per arm, review c3), count artefacts marked. Section 4 lists each change and the
+  corrected GSE327289 batch facts (ADprogression: all 16 AD and all 7 control donors; Tauopathy: 48 tauopathy donors
+  plus a second library of 5 of the 7 controls; "12 controls" were 12 libraries from 7 donors).
+[15:27] JOB 63973556 b4_tasks_EXC0 COMPLETED (540 tasks, none failed).
+[15:36] JOB 63976215 b4_aggEXC (8 CPU), after EXC1 ends: 05_aggregate.py + 07_null_covariates.py for EXC_custom and
+  EXC_fable, with the 100-draw nulls, the seed ceiling and the cell-subsample baseline.

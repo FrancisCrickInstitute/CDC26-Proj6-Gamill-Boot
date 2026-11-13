@@ -294,3 +294,109 @@ A small inconsistency: the orchestrator's message of 14:07 said "5 of its 12 con
 | Criterion (a) | Replace with half-against-half (`r_AB`) or a cross-fitted reference. Drop it for study rows |
 | Interaction counts | Add the SAM-style FDR (mean null count over observed) and a leave-one-donor-out range for any named gene. Name genes only if stable |
 | Methods §6 and §9 | Give the expected number of chance "matters" verdicts. State what had been seen when the rule, the paired test and the pseudo-study null were written |
+
+---
+
+## Addendum: follow-up check of version 2 (2026-11-13, about 15:30 UTC)
+
+I read `report.md` version 2 in full, including its reply (§6), `methods.md` §5 and §6b, the version 2 `05_summarise.py` and `08_paired_composition_check.py`, and the version 2 tables. Version 1 is preserved in `superseded/v1_interim_1450/`. I also reran four pieces locally on copies of B2's version 2 runs and pseudobulk (`B2_checks/r4_pvm.R`, `r5_opc.R`, `p_followup.py`). Nothing ran on NEMO and nothing in B2's folders was changed.
+
+### Verdict on version 2
+
+**Sound.** Every finding is addressed, and the new rules are valid. Four points need correcting, two of them only in wording.
+**One gene list is reported more firmly than the data allow: the perivascular macrophages' 6 AD genes.** They are borderline, found by limma only, and change with the label; 5 of the 6 track the microglia left in the class. No verdict changes.
+
+### 1. Status of each finding
+
+| Finding | Status | Where |
+|---|---|---|
+| 1. GSE327289's microglia class is perivascular macrophages | **Addressed** | GSE327289 is removed from microglia (`*_mic_no327289` runs) and reported apart. "Weaker" is corrected to opposite sign. The leave-one-donor-out fragility in exc is stated |
+| 2. Chemistry × AD is Drop-seq against 10x v2 | **Addressed** | Not separable, with a footnote; 5 AD and 3 control donors stated; `paired_composition_check_all.tsv` |
+| 3. Study rule without a null; the GABAergic × GSE263468 "matters" | **Addressed** | Study rows are decided on the pseudo-study null, labelled post hoc. Not assessable where no null can be drawn, with other studies' counts beside it. GABAergic × GSE263468 is "not assessable". The "lost precision" sentence is replaced by "neither is claimed" |
+| 4. Replication criterion measured data share | **Addressed** | `r_AB` against relabelled halves; subset against full is descriptive only |
+| 5. Calibration and the count statistic | **Partly addressed** | Null mean, P(≥1), a SAM-style FDR and expected chance calls are added. Not done, and stated as not done: robust gene-level model, 1,000 permutations, a smoother statistic. Interaction genes are no longer named as findings |
+| 6. Batch restriction; single-study vascular findings | **Addressed** | Shares of counts per class are in §1 and §3 |
+| 7. Wording and timing | **Addressed** | `methods.md` now says what had been seen before each change: the 107 genes on disk at 13:52, and the `duplicateCorrelation` counts in the logs. Version 2's rule is called "a corrected rule, not a pre-registered one" |
+| S1 Freedman–Lane; S4 minimum detectable interaction | **Not done, declared** | "Does not matter detectably" is now glossed as "no large modification detectable with 3–15 donors per cell" |
+| S2 depth in the swap null | Open (point 2a) | |
+| S3 pooled microglia mixed PVM | **Addressed** by removing GSE327289 | |
+| S5 multiplicity | **Addressed** | Expected chance calls per pool (point 2d) |
+
+### 2. The new rules
+
+**2a. Half against half (`r_AB`) against relabelled halves: sound.**
+
+- **Why it is valid.** The halves share no donor. Relabelling within study × condition keeps every cell's size, and the reference genes are the same for observed and permuted halves.
+- **What it tests.** Essentially the same null as the interaction, so the two criteria are not independent evidence (B3 review, finding 3). That is acceptable: "matters" needs both.
+- **One residual case, for ALL's sort flag.** The swap null mixes shallow and deep units. In B2's own table, the sorted glial units hold 1–65% of the unsorted units' counts (median 2–18%). How this moves `r_AB` cannot be predicted from the depths alone. The one row it touches (astrocyte × sort, P = 0.03) has no interaction behind it, so nothing depends on it.
+
+**2b. Study rows by the pseudo-study interaction, labelled post hoc: sound, with the limits from finding 3.**
+
+- **Its limits.** It tests homogeneity against random donor mixtures, and it cannot be drawn for the largest studies.
+- **How the report handles them.** It says so, marks those rows "not assessable", and prints the other real studies' counts beside each row.
+- **The resolution.** 100 draws give a P resolution of 0.01. B2's P of 0.040 for OPC × GSE138852 rests on 3 draws.
+
+**2c. The SAM-style FDR (null mean ÷ observed): useful as a warning, biased low, and unstable.** No verdict uses it, so it changes no conclusion. Three problems:
+
+- **Biased low, by construction.** I read this in the code; it is not quantified, because the null p-values are not stored. Each count is "genes at BH FDR < 0.05 in that fit". BH is adaptive: a fit with few small p-values gets a stricter threshold. So null fits are counted at stricter cut-offs than the observed fit. SAM proper fixes the observed fit's p-value cut-off and counts null genes below it. Store the null p-values, or the count below the observed cut-off.
+- **Dominated by single draws.** For example, the null mean of 72 for sex × glutamatergic (exc) has a 95th percentile of 3. Likewise OPC × GSE138852 (exc): its null mean of 2.9 is mostly one draw of 249. Report the median, or a trimmed mean, beside it.
+- **Not capped at 1.** Four rows show values above 1, from 1.5 to 25.8 (for example pericyte × sex, 6.2, and ALL astrocyte × PMI, 25.8). Cap them at 1, or print "> 1".
+
+**2d. Expected chance "matters" calls: sound. The study-row figure is an upper bound.**
+
+- **Two-level rows.** B2 scores each permutation against the others, and requires both criteria. That respects the dependence between the criteria. Summing `null_false_matters` in `verdicts_*.tsv` gives 0.23 (exc) and 0.54 (ALL). `methods.md` §6b says 0.51 for ALL, a small mismatch to align.
+- **Study rows.** "0.05 × rows" (1.50 and 1.75) is an upper bound, because these null P values are discrete. B2's own method, applied to the pseudo-study draws (`p_followup.py`), gives **0.9 (exc, 30 rows) and 1.2 (ALL, 35 rows)**. One call per pool is still well within chance: under a Poisson count with mean 0.9, P(≥1) ≈ 0.6.
+- **The two pools are not independent.** ALL contains every donor of the exc pool. "One call per pool" is one observation made twice. The ALL call uses the same six GSE138852 libraries, and its gene CNDP2 is shared with the exc call.
+
+### 3. The two new items
+
+**3a. Region in ALL is not separable: correct, and my review's own number supports it.** *Verified* (`paired_composition_check_all.tsv`; review `r3_chem.R`).
+
+- **The imbalance.** In the paired controls, the frontal units hold 28–44% less Drop-seq material than the other-region units, in every class. In the AD donors the difference is 0–2% (for example, GABAergic −0.30 against +0.01). The depth ratio frontal/other is also higher in controls (median 1.2–7.4, against 0.8–2.2 in AD).
+- **What that predicts.** The region interaction would then carry about −0.3 to −0.4 times the (non-Drop-seq − Drop-seq) contrast.
+- **What I had measured.** In the review I measured the correlation of the region interaction's log fold changes with the v2 − Drop-seq contrast: −0.34 to −0.35. I wrote that region "does not track" chemistry. That was wrong: a negative correlation of that size is the predicted footprint of this imbalance. B2's reply calls my reading "right" and still drew the correct conclusion.
+- **Does it change a verdict?** No. Under the old label every region row in ALL would have been "does not matter detectably": 0 interaction genes in five classes, 2 in astrocytes (P = 0.07), and no `r_AB` below 0.05. "Not separable" is the more honest label.
+
+**3b. OPC without GSE138852 "matters", called chance level: B2's reading is right, and the data make it stronger.** *Verified* (`r5_opc.R`).
+
+- **The calls reproduce.** In exc, 5 genes: APC, CNDP2, PDZD4, STX17, ZMIZ2. In ALL, 2 genes: CNDP2 and LINGO1.
+- **They rest on single libraries.** GSE138852's units are six two-donor libraries with few OPCs: 64–442 nuclei, against a median of 233–391 elsewhere. The AD libraries hold 64–203 nuclei; two of the three controls are the deepest (406–442).
+  - In exc, leaving out AD1_AD2 or Ct1_Ct2 gives 0 genes; leaving out AD3_AD4 gives 51.
+  - In ALL, 3 of the 6 single-library drops give 0 genes.
+- **Where the genes come from.** CNDP2 and ZMIZ2 have almost no counts in control library Ct1_Ct2 (89 OPC nuclei; log2 CPM 0.3, against 4.6–6.8 in the other five libraries).
+- **Reading.** One shallow control library and three-against-three pooled libraries produce it. It is not an AD-effect difference in entorhinal OPCs.
+- **Fix, wording only.** The grids print "MATTERS" in capitals, which reads as a finding. Mark the cell, for example "matters†", with a footnote: "chance level; carried by one control library; not a finding".
+
+### 4. Microglia handling: sound. The macrophage result is weaker than reported.
+
+*Verified* (`r4_pvm.R`).
+
+**Removing GSE327289 from the microglia class rather than splitting it by markers: correct.**
+
+- **Why not a marker split.** It would select nuclei on genes that are then tested, which is circular. The authors' "PVM" label exists only inside GSE327289, so it cannot split the other studies either.
+- **What the microglia result now rests on.** Four studies: 194 genes (exc) and 170 (ALL). They agree with edgeR (260 and 182).
+- **One residual caveat, not a fix.** The remaining class still contains some macrophages in every study. Homeostatic-marker decreases such as P2RY13 and CX3CR1 cannot be separated, in pseudobulk, from a shift in the microglia:macrophage ratio. In the review's per-study fits LYVE1 falls in AD in those studies, which argues against a simple macrophage expansion.
+
+**The macrophages' own AD result (6 genes) is borderline and partly composition.**
+
+- **Borderline, and limma only.** All 6 genes have FDR 0.047–0.049. edgeR quasi-likelihood, run in the same job, finds **none** (FDR 0.12–0.40; `full_de_exc.tsv`: `n_sig_edgeR` 0). The report's limma-against-edgeR sentence covers only classes with at least 20 genes, so this goes unsaid.
+- **Partly the residual microglia.** The microglia markers (SALL1, CX3CR1, P2RY12, P2RY13, TMEM119) left in the class are lower in AD donors: 4.55 against 3.71 log2 CPM, P = 0.12.
+  - Across the 23 donors, 5 of the 6 genes correlate with that score: C3 0.52, LMO2 0.40, ABCC4 0.64, NAV3 0.49, RASGEF1C 0.63. LYVE1 correlates −0.32.
+  - Adjusted for the score, none of the 6 stays at FDR < 0.05. C3, LMO2, ABCC4 and RASGEF1C shrink by about a third to more than half. LYVE1 keeps its size (+1.09, FDR 0.07).
+  - C3 in particular is a microglial gene (8.6–9.5 log2 CPM in the other studies' microglia against 5.8–7.5 here). Its "decrease in AD" fits fewer residual microglia.
+- **Label-dependent.** The same 16 AD and 7 control donors under the **authors' own PVM label** give log fold changes that correlate 0.93 with B2's. But the FDR < 0.05 list is different: 12 genes, of which only LYVE1 is shared. The other five of B2's genes sit at FDR 0.06–0.09, with the same signs. The authors' PVM list itself contains CX3CR1, a microglial gene, so that label is not free of admixture either.
+- **Fix.**
+  - Report the macrophage result as "a small, borderline signal (limma only), whose direction holds under the authors' label".
+  - Drop the gene names, or keep LYVE1 alone (up in AD under both labels and after adjustment, FDR 0.05–0.07).
+  - Do not describe C3 as down in AD macrophages.
+  - `methods.md` §6b says the review checked the genes it names for leave-one-donor-out stability. That was true of the macrophage-against-microglia genes. It was not true of these 6.
+
+### What still changes a conclusion
+
+No verdict changes. Three statements do:
+
+- **The macrophages' 6 genes.** Borderline, limma only, label-dependent, and C3's decrease follows the residual microglia. They should not be named as findings.
+- **OPC × GSE138852.** "Chance level" is right. It is also carried by one shallow control library, so mark it in the grids rather than printing "MATTERS".
+- **SAM FDR.** It is biased low and dominated by single draws. Cap it at 1, and report the median beside the mean. Expected chance calls for study rows are 0.9 and 1.2, not 1.5 and 1.75; this does not alter "chance level".
+
+One correction to my own review: the region interaction's correlation of −0.35 with the chemistry contrast is evidence *for* B2's "not separable" call, not against it.
