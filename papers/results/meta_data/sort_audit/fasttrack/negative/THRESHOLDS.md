@@ -106,6 +106,13 @@ F1's table version 2 (READY 12:56 UTC) adds the per-cell CellTypist labels each 
 - The MTG model has no pericyte, smooth-muscle or lymphocyte type (F1's README): its `mural` and `lymphoid` are empty by construction.
 - The first two runs (jobs 63971824 on table version 1 and 63973095 on version 2) did not include these; their outputs are superseded and were not opened.
 
+## 13. What the interval simulation changes, added 2026-11-13 13:08 UTC
+
+The simulation of spec 6.6 (`sim_intervals.py`, job 63971681, no data; `out/sim/interval_coverage.tsv`) finished before any real output of this analysis was opened. It found: Korn-Graubard as the brief defines it covers 0.91–0.94 with evenly spread contamination over 30–46 donors of unequal size, 0.86–0.93 with dispersed contamination, and 0.83–0.88 when one donor carries half; the bias-reduced Satterthwaite version (column `kg_bm`) covers 0.96–0.98, 0.93–0.98 and 0.88–0.94 in the same cases, about a quarter wider. The 0.5 concentration rule fired in only 33–42% of replicates where one donor carried half the contamination.
+
+- The **headline interval stays Korn-Graubard as the brief defines it**, so all four analysis agents report the same thing. The `kg_bm` interval is printed beside it and the report says it is the one closer to nominal.
+- The **0.5 concentration rule stays** as the suppression rule. A second flag at **0.25** is added, for description only: where the top donor holds more than a quarter of a class's off-target nuclei, the report says the pooled interval may under-cover. My convention, motivated by the simulation; not tuned on data.
+
 ## Changes after results were seen
 
 None yet.

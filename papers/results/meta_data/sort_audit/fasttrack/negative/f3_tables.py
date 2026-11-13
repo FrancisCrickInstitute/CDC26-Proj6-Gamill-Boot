@@ -47,6 +47,8 @@ def ci(r, lo="kg_lo", hi="kg_hi", d=2):
     s = f"{pct(r['estimate'], d)} ({pct(r[lo], d)}–{pct(r[hi], d)})"
     if r.get("suppressed") in (True, "True"):
         s += " †"
+    elif r.get("top_donor_share", 0) == r.get("top_donor_share", 0) and r.get("top_donor_share", 0) > 0.25:
+        s += " ‡"
     return s
 
 
@@ -86,7 +88,7 @@ def main() -> None:
                      "Sorted/unsorted ratio (95% t)": f"{rr.ratio:.3f} ({rr.ratio_lo:.3f}–{rr.ratio_hi:.3f}), D={int(rr.n_donors)}",
                      "Tenfold control": rr.positive_control, "Detected (rules 1, 2, 4)": detected or "none"})
     print(md(pd.DataFrame(rows)))
-    print("\n† pooled interval suppressed (top donor > 50% of off-target cells). * detected, not quantified (30–49 cells).\n")
+    print("\n† pooled interval suppressed (top donor > 50% of off-target cells). ‡ top donor holds 25–50%: the interval may under-cover (simulation, THRESHOLDS 13). * detected, not quantified (30–49 cells).\n")
 
     print("## T1b. Where the teams agree: NeuN-sorted nuclei called the same off-target class (share of all sorted "
           "nuclei, KG 95%)\n")

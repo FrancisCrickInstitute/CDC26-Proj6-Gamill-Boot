@@ -1,0 +1,1939 @@
+study	author_label	author_class	source	source_level	value	n_cells	n_author_cells	share
+GSE303823	Astrocyte	astrocyte	azimuth	class	astrocyte	6958	8905	0.781359
+GSE303823	Astrocyte	astrocyte	azimuth	class	[missing: unplaced]	1364	8905	0.153172
+GSE303823	Astrocyte	astrocyte	azimuth	class	[missing: outside_vocabulary]	582	8905	0.065357
+GSE303823	Astrocyte	astrocyte	azimuth	class	excitatory_neuron	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	azimuth	fine	Fibrous astrocyte	5005	8905	0.562044
+GSE303823	Astrocyte	astrocyte	azimuth	fine	Protoplasmic astrocyte	1926	8905	0.216283
+GSE303823	Astrocyte	astrocyte	azimuth	fine	[missing: unplaced]	1364	8905	0.153172
+GSE303823	Astrocyte	astrocyte	azimuth	fine	[missing: outside_vocabulary]	582	8905	0.065357
+GSE303823	Astrocyte	astrocyte	azimuth	fine	Astrocyte	27	8905	0.003032
+GSE303823	Astrocyte	astrocyte	azimuth	fine	L2/3 excitatory neuron	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	azimuth	relation	finer	6931	8905	0.778327
+GSE303823	Astrocyte	astrocyte	azimuth	relation	missing	1946	8905	0.218529
+GSE303823	Astrocyte	astrocyte	azimuth	relation	same	27	8905	0.003032
+GSE303823	Astrocyte	astrocyte	azimuth	relation	different	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	clawbio	class	astrocyte	5150	8905	0.578327
+GSE303823	Astrocyte	astrocyte	clawbio	class	[missing: not_in_object]	3027	8905	0.339921
+GSE303823	Astrocyte	astrocyte	clawbio	class	[missing: dropped_by_qc]	723	8905	0.081190
+GSE303823	Astrocyte	astrocyte	clawbio	class	endothelial	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	clawbio	class	mural	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	clawbio	coarse	Astro	5150	8905	0.578327
+GSE303823	Astrocyte	astrocyte	clawbio	coarse	[missing: not_in_object]	3027	8905	0.339921
+GSE303823	Astrocyte	astrocyte	clawbio	coarse	[missing: dropped_by_qc]	723	8905	0.081190
+GSE303823	Astrocyte	astrocyte	clawbio	coarse	Endo	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	clawbio	coarse	Pericyte	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	clawbio	coarse	SMC	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	clawbio	fine	Astro AQP4 SLC1A2	3295	8905	0.370017
+GSE303823	Astrocyte	astrocyte	clawbio	fine	[missing: not_in_object]	3027	8905	0.339921
+GSE303823	Astrocyte	astrocyte	clawbio	fine	Astro AQP4 OSMR	856	8905	0.096126
+GSE303823	Astrocyte	astrocyte	clawbio	fine	[missing: dropped_by_qc]	723	8905	0.081190
+GSE303823	Astrocyte	astrocyte	clawbio	fine	Astro GFAP FABP7	506	8905	0.056822
+GSE303823	Astrocyte	astrocyte	clawbio	fine	Astro GFAP AQP1	424	8905	0.047614
+GSE303823	Astrocyte	astrocyte	clawbio	fine	Astro_unresolved	69	8905	0.007748
+GSE303823	Astrocyte	astrocyte	clawbio	fine	Endo_unresolved	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	clawbio	fine	Endo CLDN5 SLC7A5	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	clawbio	fine	PC P2RY14 GRM8	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	clawbio	fine	SMC ACTA2 CNN1	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	clawbio	relation	finer	5081	8905	0.570578
+GSE303823	Astrocyte	astrocyte	clawbio	relation	missing	3750	8905	0.421112
+GSE303823	Astrocyte	astrocyte	clawbio	relation	same	69	8905	0.007748
+GSE303823	Astrocyte	astrocyte	clawbio	relation	different	5	8905	0.000561
+GSE303823	Astrocyte	astrocyte	custom_curated	class	astrocyte	8555	8905	0.960696
+GSE303823	Astrocyte	astrocyte	custom_curated	class	fibroblast	296	8905	0.033240
+GSE303823	Astrocyte	astrocyte	custom_curated	class	[missing: outside_vocabulary]	38	8905	0.004267
+GSE303823	Astrocyte	astrocyte	custom_curated	class	[missing: dropped_by_qc]	7	8905	0.000786
+GSE303823	Astrocyte	astrocyte	custom_curated	class	microglia	4	8905	0.000449
+GSE303823	Astrocyte	astrocyte	custom_curated	class	endothelial	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	custom_curated	class	mural	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	custom_curated	class	excitatory_neuron	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_curated	coarse	Glia	8555	8905	0.960696
+GSE303823	Astrocyte	astrocyte	custom_curated	coarse	Vascular	300	8905	0.033689
+GSE303823	Astrocyte	astrocyte	custom_curated	coarse	[missing: outside_vocabulary]	38	8905	0.004267
+GSE303823	Astrocyte	astrocyte	custom_curated	coarse	[missing: dropped_by_qc]	7	8905	0.000786
+GSE303823	Astrocyte	astrocyte	custom_curated	coarse	Immune	4	8905	0.000449
+GSE303823	Astrocyte	astrocyte	custom_curated	coarse	Neuron (glutamatergic)	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_curated	fine	Astrocyte	8555	8905	0.960696
+GSE303823	Astrocyte	astrocyte	custom_curated	fine	VLMC	296	8905	0.033240
+GSE303823	Astrocyte	astrocyte	custom_curated	fine	[missing: outside_vocabulary]	38	8905	0.004267
+GSE303823	Astrocyte	astrocyte	custom_curated	fine	[missing: dropped_by_qc]	7	8905	0.000786
+GSE303823	Astrocyte	astrocyte	custom_curated	fine	Microglia-PVM	4	8905	0.000449
+GSE303823	Astrocyte	astrocyte	custom_curated	fine	Endothelial	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	custom_curated	fine	L2/3 IT	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_curated	fine	Pericyte	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_curated	fine	SMC	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_curated	relation	same	8555	8905	0.960696
+GSE303823	Astrocyte	astrocyte	custom_curated	relation	different	305	8905	0.034250
+GSE303823	Astrocyte	astrocyte	custom_curated	relation	missing	45	8905	0.005053
+GSE303823	Astrocyte	astrocyte	custom_mmc	class	astrocyte	8829	8905	0.991465
+GSE303823	Astrocyte	astrocyte	custom_mmc	class	oligodendrocyte	33	8905	0.003706
+GSE303823	Astrocyte	astrocyte	custom_mmc	class	oligodendrocyte_precursor	12	8905	0.001348
+GSE303823	Astrocyte	astrocyte	custom_mmc	class	[missing: dropped_by_qc]	7	8905	0.000786
+GSE303823	Astrocyte	astrocyte	custom_mmc	class	excitatory_neuron	7	8905	0.000786
+GSE303823	Astrocyte	astrocyte	custom_mmc	class	inhibitory_neuron	5	8905	0.000561
+GSE303823	Astrocyte	astrocyte	custom_mmc	class	microglia	5	8905	0.000561
+GSE303823	Astrocyte	astrocyte	custom_mmc	class	endothelial	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	custom_mmc	class	mural	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	custom_mmc	class	fibroblast	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	coarse	Astrocyte	8829	8905	0.991465
+GSE303823	Astrocyte	astrocyte	custom_mmc	coarse	Oligodendrocyte	33	8905	0.003706
+GSE303823	Astrocyte	astrocyte	custom_mmc	coarse	OPC	12	8905	0.001348
+GSE303823	Astrocyte	astrocyte	custom_mmc	coarse	[missing: dropped_by_qc]	7	8905	0.000786
+GSE303823	Astrocyte	astrocyte	custom_mmc	coarse	L2/3 IT	5	8905	0.000561
+GSE303823	Astrocyte	astrocyte	custom_mmc	coarse	Microglia-PVM	5	8905	0.000561
+GSE303823	Astrocyte	astrocyte	custom_mmc	coarse	VLMC	4	8905	0.000449
+GSE303823	Astrocyte	astrocyte	custom_mmc	coarse	Endothelial	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	custom_mmc	coarse	Vip	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	custom_mmc	coarse	Pvalb	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	custom_mmc	coarse	L5 ET	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	coarse	L6 IT Car3	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Astro_2	4843	8905	0.543852
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Astro_1	1212	8905	0.136103
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Astro_3	1207	8905	0.135542
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Astro_6-SEAAD	849	8905	0.095340
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Astro_4	437	8905	0.049074
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Astro_5	281	8905	0.031555
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Oligo_2_1-SEAAD	27	8905	0.003032
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	[missing: dropped_by_qc]	7	8905	0.000786
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	OPC_1	5	8905	0.000561
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	OPC_2_1-SEAAD	4	8905	0.000449
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	L2/3 IT_7	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Micro-PVM_3-SEAAD	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	OPC_2_2-SEAAD	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Oligo_3	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Micro-PVM_2_3-SEAAD	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Oligo_1	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Endo_1	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Endo_2	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Endo_3	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	L2/3 IT_5	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	L2/3 IT_6	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	L5 ET_1	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	L6 IT Car3_1	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Oligo_2	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Pericyte_1	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Pericyte_2-SEAAD	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Pvalb_14	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Pvalb_7	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	SMC-SEAAD	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	VLMC_1	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Vip_11	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Vip_4	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	fine	Vip_9	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	custom_mmc	relation	finer	8829	8905	0.991465
+GSE303823	Astrocyte	astrocyte	custom_mmc	relation	different	69	8905	0.007748
+GSE303823	Astrocyte	astrocyte	custom_mmc	relation	missing	7	8905	0.000786
+GSE303823	Astrocyte	astrocyte	f2_mmc	class	[missing: not_in_object]	8905	8905	1.000000
+GSE303823	Astrocyte	astrocyte	f2_mmc	coarse	[missing: not_in_object]	8905	8905	1.000000
+GSE303823	Astrocyte	astrocyte	f2_mmc	fine	[missing: not_in_object]	8905	8905	1.000000
+GSE303823	Astrocyte	astrocyte	f2_mmc	relation	missing	8905	8905	1.000000
+GSE303823	Astrocyte	astrocyte	fable	class	astrocyte	7726	8905	0.867602
+GSE303823	Astrocyte	astrocyte	fable	class	[missing: dropped_by_qc]	1165	8905	0.130825
+GSE303823	Astrocyte	astrocyte	fable	class	[missing: outside_vocabulary]	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	fable	class	ependymal	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	fable	class	oligodendrocyte	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	fable	class	fibroblast	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	fable	class	microglia	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	fable	class	mural	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	fable	coarse	Astrocyte	7074	8905	0.794385
+GSE303823	Astrocyte	astrocyte	fable	coarse	[missing: dropped_by_qc]	1165	8905	0.130825
+GSE303823	Astrocyte	astrocyte	fable	coarse	Astrocyte (GFAP-high)	652	8905	0.073217
+GSE303823	Astrocyte	astrocyte	fable	coarse	Ependymal cell	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	fable	coarse	Oligodendrocyte	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	fable	coarse	[missing: outside_vocabulary]	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	fable	coarse	Fibroblast/VLMC	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	fable	coarse	Microglia	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	fable	coarse	Vascular smooth muscle cell	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	fable	fine	Astrocyte	7074	8905	0.794385
+GSE303823	Astrocyte	astrocyte	fable	fine	[missing: dropped_by_qc]	1165	8905	0.130825
+GSE303823	Astrocyte	astrocyte	fable	fine	Astrocyte (GFAP-high)	652	8905	0.073217
+GSE303823	Astrocyte	astrocyte	fable	fine	Ependymal cell	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	fable	fine	Oligodendrocyte	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	fable	fine	[missing: outside_vocabulary]	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	fable	fine	Fibroblast/VLMC	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	fable	fine	Microglia	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	fable	fine	Vascular smooth muscle cell	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	fable	relation	same	7074	8905	0.794385
+GSE303823	Astrocyte	astrocyte	fable	relation	missing	1168	8905	0.131162
+GSE303823	Astrocyte	astrocyte	fable	relation	finer	652	8905	0.073217
+GSE303823	Astrocyte	astrocyte	fable	relation	different	11	8905	0.001235
+GSE303823	Astrocyte	astrocyte	mapped	class	astrocyte	8593	8905	0.964964
+GSE303823	Astrocyte	astrocyte	mapped	class	fibroblast	296	8905	0.033240
+GSE303823	Astrocyte	astrocyte	mapped	class	oligodendrocyte	6	8905	0.000674
+GSE303823	Astrocyte	astrocyte	mapped	class	microglia	4	8905	0.000449
+GSE303823	Astrocyte	astrocyte	mapped	class	endothelial	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	mapped	class	mural	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	mapped	class	[missing: no_source_gives_a_class]	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	mapped	class	excitatory_neuron	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	mapped	fine	custom_curated:Astrocyte	8555	8905	0.960696
+GSE303823	Astrocyte	astrocyte	mapped	fine	custom_curated:VLMC	296	8905	0.033240
+GSE303823	Astrocyte	astrocyte	mapped	fine	fable:Astrocyte	21	8905	0.002358
+GSE303823	Astrocyte	astrocyte	mapped	fine	custom_curated:Microglia-PVM	4	8905	0.000449
+GSE303823	Astrocyte	astrocyte	mapped	fine	custom_mmc:Astro_2	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	mapped	fine	custom_mmc:Astro_3	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	mapped	fine	custom_mmc:Astro_4	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	mapped	fine	custom_mmc:Oligo_2_1-SEAAD	3	8905	0.000337
+GSE303823	Astrocyte	astrocyte	mapped	fine	clawbio:Astro AQP4 SLC1A2	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	mapped	fine	clawbio:Astro GFAP FABP7	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	mapped	fine	custom_curated:Endothelial	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	mapped	fine	fable:Oligodendrocyte	2	8905	0.000225
+GSE303823	Astrocyte	astrocyte	mapped	fine	[missing: no_source_gives_a_class]	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	mapped	fine	azimuth:Fibrous astrocyte	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	mapped	fine	clawbio:Astro AQP4 OSMR	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	mapped	fine	clawbio:Astro_unresolved	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	mapped	fine	custom_curated:L2/3 IT	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	mapped	fine	custom_curated:Pericyte	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	mapped	fine	custom_curated:SMC	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	mapped	fine	custom_mmc:Astro_1	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	mapped	fine	custom_mmc:Oligo_3	1	8905	0.000112
+GSE303823	Astrocyte	astrocyte	mapped	relation	same	8577	8905	0.963167
+GSE303823	Astrocyte	astrocyte	mapped	relation	different	311	8905	0.034924
+GSE303823	Astrocyte	astrocyte	mapped	relation	finer	16	8905	0.001797
+GSE303823	Astrocyte	astrocyte	mapped	relation	missing	1	8905	0.000112
+GSE303823	Endothelial cell	endothelial	azimuth	class	endothelial	434	1047	0.414518
+GSE303823	Endothelial cell	endothelial	azimuth	class	mural	235	1047	0.224451
+GSE303823	Endothelial cell	endothelial	azimuth	class	[missing: unplaced]	156	1047	0.148997
+GSE303823	Endothelial cell	endothelial	azimuth	class	fibroblast	129	1047	0.123209
+GSE303823	Endothelial cell	endothelial	azimuth	class	[missing: outside_vocabulary]	55	1047	0.052531
+GSE303823	Endothelial cell	endothelial	azimuth	class	lymphoid	29	1047	0.027698
+GSE303823	Endothelial cell	endothelial	azimuth	class	astrocyte	3	1047	0.002865
+GSE303823	Endothelial cell	endothelial	azimuth	class	inhibitory_neuron	3	1047	0.002865
+GSE303823	Endothelial cell	endothelial	azimuth	class	oligodendrocyte	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	azimuth	class	other_myeloid	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	azimuth	fine	Endothelial cell	303	1047	0.289398
+GSE303823	Endothelial cell	endothelial	azimuth	fine	Pericyte	168	1047	0.160458
+GSE303823	Endothelial cell	endothelial	azimuth	fine	[missing: unplaced]	156	1047	0.148997
+GSE303823	Endothelial cell	endothelial	azimuth	fine	Arterial EC	116	1047	0.110793
+GSE303823	Endothelial cell	endothelial	azimuth	fine	CFD+MGP+ fibroblast	96	1047	0.091691
+GSE303823	Endothelial cell	endothelial	azimuth	fine	Vascular smooth muscle cell	66	1047	0.063037
+GSE303823	Endothelial cell	endothelial	azimuth	fine	[missing: outside_vocabulary]	55	1047	0.052531
+GSE303823	Endothelial cell	endothelial	azimuth	fine	SCN7A fibroblast	31	1047	0.029608
+GSE303823	Endothelial cell	endothelial	azimuth	fine	T cell	19	1047	0.018147
+GSE303823	Endothelial cell	endothelial	azimuth	fine	Venous EC	10	1047	0.009551
+GSE303823	Endothelial cell	endothelial	azimuth	fine	Capillary EC	5	1047	0.004776
+GSE303823	Endothelial cell	endothelial	azimuth	fine	NK cell	5	1047	0.004776
+GSE303823	Endothelial cell	endothelial	azimuth	fine	D1 medium spiny neuron	3	1047	0.002865
+GSE303823	Endothelial cell	endothelial	azimuth	fine	Fibroblast	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	azimuth	fine	Memory CD4 T cell	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	azimuth	fine	Oligodendrocyte	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	azimuth	fine	Astrocyte	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	azimuth	fine	CD16 monocyte	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	azimuth	fine	CD4 T cell	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	azimuth	fine	CREB+MT1A+ vascular smooth muscle cell	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	azimuth	fine	Fibrous astrocyte	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	azimuth	fine	Naive CD4 T cell	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	azimuth	fine	Plasma cell	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	azimuth	fine	Protoplasmic astrocyte	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	azimuth	relation	different	402	1047	0.383954
+GSE303823	Endothelial cell	endothelial	azimuth	relation	same	303	1047	0.289398
+GSE303823	Endothelial cell	endothelial	azimuth	relation	missing	211	1047	0.201528
+GSE303823	Endothelial cell	endothelial	azimuth	relation	finer	131	1047	0.125119
+GSE303823	Endothelial cell	endothelial	clawbio	class	[missing: not_in_object]	525	1047	0.501433
+GSE303823	Endothelial cell	endothelial	clawbio	class	endothelial	232	1047	0.221585
+GSE303823	Endothelial cell	endothelial	clawbio	class	mural	167	1047	0.159503
+GSE303823	Endothelial cell	endothelial	clawbio	class	fibroblast	100	1047	0.095511
+GSE303823	Endothelial cell	endothelial	clawbio	class	[missing: dropped_by_qc]	19	1047	0.018147
+GSE303823	Endothelial cell	endothelial	clawbio	class	microglia	4	1047	0.003820
+GSE303823	Endothelial cell	endothelial	clawbio	coarse	[missing: not_in_object]	525	1047	0.501433
+GSE303823	Endothelial cell	endothelial	clawbio	coarse	Endo	232	1047	0.221585
+GSE303823	Endothelial cell	endothelial	clawbio	coarse	SMC	103	1047	0.098376
+GSE303823	Endothelial cell	endothelial	clawbio	coarse	Fibro	100	1047	0.095511
+GSE303823	Endothelial cell	endothelial	clawbio	coarse	Pericyte	64	1047	0.061127
+GSE303823	Endothelial cell	endothelial	clawbio	coarse	[missing: dropped_by_qc]	19	1047	0.018147
+GSE303823	Endothelial cell	endothelial	clawbio	coarse	Micro	4	1047	0.003820
+GSE303823	Endothelial cell	endothelial	clawbio	fine	[missing: not_in_object]	525	1047	0.501433
+GSE303823	Endothelial cell	endothelial	clawbio	fine	Endo CLDN5 SLC7A5	119	1047	0.113658
+GSE303823	Endothelial cell	endothelial	clawbio	fine	SMC ACTA2 CNN1	92	1047	0.087870
+GSE303823	Endothelial cell	endothelial	clawbio	fine	VLMC COL1A2 VLMCA8	62	1047	0.059217
+GSE303823	Endothelial cell	endothelial	clawbio	fine	Endo_unresolved	60	1047	0.057307
+GSE303823	Endothelial cell	endothelial	clawbio	fine	PC P2RY14 GRM8	54	1047	0.051576
+GSE303823	Endothelial cell	endothelial	clawbio	fine	Endo CLDN5 IL1R1	32	1047	0.030564
+GSE303823	Endothelial cell	endothelial	clawbio	fine	Fibro_unresolved	28	1047	0.026743
+GSE303823	Endothelial cell	endothelial	clawbio	fine	Endo CLDN5 DKK2	21	1047	0.020057
+GSE303823	Endothelial cell	endothelial	clawbio	fine	[missing: dropped_by_qc]	19	1047	0.018147
+GSE303823	Endothelial cell	endothelial	clawbio	fine	Pericyte_unresolved	10	1047	0.009551
+GSE303823	Endothelial cell	endothelial	clawbio	fine	SMC_unresolved	10	1047	0.009551
+GSE303823	Endothelial cell	endothelial	clawbio	fine	VLMC COL1A2 SLC13A3	7	1047	0.006686
+GSE303823	Endothelial cell	endothelial	clawbio	fine	Micro_unresolved	4	1047	0.003820
+GSE303823	Endothelial cell	endothelial	clawbio	fine	VLMC SLC47A1 SLC4A4	3	1047	0.002865
+GSE303823	Endothelial cell	endothelial	clawbio	fine	SMC ACTA2 CRISPLD2	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	clawbio	relation	missing	544	1047	0.519580
+GSE303823	Endothelial cell	endothelial	clawbio	relation	different	271	1047	0.258835
+GSE303823	Endothelial cell	endothelial	clawbio	relation	finer	172	1047	0.164279
+GSE303823	Endothelial cell	endothelial	clawbio	relation	same	60	1047	0.057307
+GSE303823	Endothelial cell	endothelial	custom_curated	class	endothelial	510	1047	0.487106
+GSE303823	Endothelial cell	endothelial	custom_curated	class	mural	471	1047	0.449857
+GSE303823	Endothelial cell	endothelial	custom_curated	class	lymphoid	30	1047	0.028653
+GSE303823	Endothelial cell	endothelial	custom_curated	class	[missing: outside_vocabulary]	18	1047	0.017192
+GSE303823	Endothelial cell	endothelial	custom_curated	class	[missing: dropped_by_qc]	13	1047	0.012416
+GSE303823	Endothelial cell	endothelial	custom_curated	class	microglia	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	custom_curated	class	oligodendrocyte	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	custom_curated	class	ependymal	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_curated	coarse	Vascular	981	1047	0.936963
+GSE303823	Endothelial cell	endothelial	custom_curated	coarse	Immune	32	1047	0.030564
+GSE303823	Endothelial cell	endothelial	custom_curated	coarse	[missing: outside_vocabulary]	18	1047	0.017192
+GSE303823	Endothelial cell	endothelial	custom_curated	coarse	[missing: dropped_by_qc]	13	1047	0.012416
+GSE303823	Endothelial cell	endothelial	custom_curated	coarse	Glia	3	1047	0.002865
+GSE303823	Endothelial cell	endothelial	custom_curated	fine	Endothelial	510	1047	0.487106
+GSE303823	Endothelial cell	endothelial	custom_curated	fine	Pericyte	470	1047	0.448902
+GSE303823	Endothelial cell	endothelial	custom_curated	fine	Lymphocyte (T/NK)	30	1047	0.028653
+GSE303823	Endothelial cell	endothelial	custom_curated	fine	[missing: outside_vocabulary]	18	1047	0.017192
+GSE303823	Endothelial cell	endothelial	custom_curated	fine	[missing: dropped_by_qc]	13	1047	0.012416
+GSE303823	Endothelial cell	endothelial	custom_curated	fine	Microglia-PVM	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	custom_curated	fine	Oligodendrocyte	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	custom_curated	fine	Ependymal-like	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_curated	fine	SMC	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_curated	relation	same	510	1047	0.487106
+GSE303823	Endothelial cell	endothelial	custom_curated	relation	different	506	1047	0.483286
+GSE303823	Endothelial cell	endothelial	custom_curated	relation	missing	31	1047	0.029608
+GSE303823	Endothelial cell	endothelial	custom_mmc	class	endothelial	434	1047	0.414518
+GSE303823	Endothelial cell	endothelial	custom_mmc	class	mural	319	1047	0.304680
+GSE303823	Endothelial cell	endothelial	custom_mmc	class	fibroblast	191	1047	0.182426
+GSE303823	Endothelial cell	endothelial	custom_mmc	class	oligodendrocyte	32	1047	0.030564
+GSE303823	Endothelial cell	endothelial	custom_mmc	class	lymphoid	31	1047	0.029608
+GSE303823	Endothelial cell	endothelial	custom_mmc	class	[missing: dropped_by_qc]	13	1047	0.012416
+GSE303823	Endothelial cell	endothelial	custom_mmc	class	inhibitory_neuron	9	1047	0.008596
+GSE303823	Endothelial cell	endothelial	custom_mmc	class	excitatory_neuron	8	1047	0.007641
+GSE303823	Endothelial cell	endothelial	custom_mmc	class	oligodendrocyte_precursor	4	1047	0.003820
+GSE303823	Endothelial cell	endothelial	custom_mmc	class	astrocyte	3	1047	0.002865
+GSE303823	Endothelial cell	endothelial	custom_mmc	class	microglia	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	custom_mmc	class	other_myeloid	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	coarse	VLMC	510	1047	0.487106
+GSE303823	Endothelial cell	endothelial	custom_mmc	coarse	Endothelial	434	1047	0.414518
+GSE303823	Endothelial cell	endothelial	custom_mmc	coarse	Microglia-PVM	34	1047	0.032474
+GSE303823	Endothelial cell	endothelial	custom_mmc	coarse	Oligodendrocyte	32	1047	0.030564
+GSE303823	Endothelial cell	endothelial	custom_mmc	coarse	[missing: dropped_by_qc]	13	1047	0.012416
+GSE303823	Endothelial cell	endothelial	custom_mmc	coarse	L2/3 IT	4	1047	0.003820
+GSE303823	Endothelial cell	endothelial	custom_mmc	coarse	OPC	4	1047	0.003820
+GSE303823	Endothelial cell	endothelial	custom_mmc	coarse	Astrocyte	3	1047	0.002865
+GSE303823	Endothelial cell	endothelial	custom_mmc	coarse	L6b	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	custom_mmc	coarse	Lamp5 Lhx6	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	custom_mmc	coarse	Pax6	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	custom_mmc	coarse	Vip	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	custom_mmc	coarse	L5/6 NP	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	coarse	L6 CT	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	coarse	Pvalb	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	coarse	Sst	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	coarse	Sst Chodl	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Endo_2	264	1047	0.252149
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	VLMC_1	191	1047	0.182426
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Pericyte_1	157	1047	0.149952
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	SMC-SEAAD	134	1047	0.127985
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Endo_1	86	1047	0.082139
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Endo_3	84	1047	0.080229
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Lymphocyte	31	1047	0.029608
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Oligo_2_1-SEAAD	30	1047	0.028653
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Pericyte_2-SEAAD	28	1047	0.026743
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	[missing: dropped_by_qc]	13	1047	0.012416
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	L2/3 IT_7	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Lamp5_Lhx6_1	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	OPC_1	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	OPC_2_2-SEAAD	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Oligo_3	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Pax6_3	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Astro_3	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Astro_4	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Astro_6-SEAAD	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	L2/3 IT_1	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	L2/3 IT_6	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	L5/6 NP_4	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	L6 CT_2	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	L6b_1	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	L6b_6	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Micro-PVM_2	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Micro-PVM_2_3-SEAAD	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Monocyte	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Pvalb_13	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Sst Chodl_1	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Sst_5	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Vip_4	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	fine	Vip_5	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	custom_mmc	relation	different	600	1047	0.573066
+GSE303823	Endothelial cell	endothelial	custom_mmc	relation	finer	434	1047	0.414518
+GSE303823	Endothelial cell	endothelial	custom_mmc	relation	missing	13	1047	0.012416
+GSE303823	Endothelial cell	endothelial	f2_mmc	class	[missing: not_in_object]	1047	1047	1.000000
+GSE303823	Endothelial cell	endothelial	f2_mmc	coarse	[missing: not_in_object]	1047	1047	1.000000
+GSE303823	Endothelial cell	endothelial	f2_mmc	fine	[missing: not_in_object]	1047	1047	1.000000
+GSE303823	Endothelial cell	endothelial	f2_mmc	relation	missing	1047	1047	1.000000
+GSE303823	Endothelial cell	endothelial	fable	class	endothelial	317	1047	0.302770
+GSE303823	Endothelial cell	endothelial	fable	class	mural	274	1047	0.261700
+GSE303823	Endothelial cell	endothelial	fable	class	[missing: outside_vocabulary]	168	1047	0.160458
+GSE303823	Endothelial cell	endothelial	fable	class	fibroblast	154	1047	0.147087
+GSE303823	Endothelial cell	endothelial	fable	class	[missing: dropped_by_qc]	105	1047	0.100287
+GSE303823	Endothelial cell	endothelial	fable	class	lymphoid	22	1047	0.021012
+GSE303823	Endothelial cell	endothelial	fable	class	microglia	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	fable	class	oligodendrocyte	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	fable	class	astrocyte	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	fable	class	inhibitory_neuron	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	fable	class	other_myeloid	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	fable	coarse	Endothelial cell	317	1047	0.302770
+GSE303823	Endothelial cell	endothelial	fable	coarse	Pericyte	169	1047	0.161414
+GSE303823	Endothelial cell	endothelial	fable	coarse	[missing: outside_vocabulary]	168	1047	0.160458
+GSE303823	Endothelial cell	endothelial	fable	coarse	Fibroblast/VLMC	154	1047	0.147087
+GSE303823	Endothelial cell	endothelial	fable	coarse	Mural cell (pericyte/SMC mixed)	105	1047	0.100287
+GSE303823	Endothelial cell	endothelial	fable	coarse	[missing: dropped_by_qc]	105	1047	0.100287
+GSE303823	Endothelial cell	endothelial	fable	coarse	T cell (T/NK not separable)	22	1047	0.021012
+GSE303823	Endothelial cell	endothelial	fable	coarse	Microglia	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	fable	coarse	Oligodendrocyte	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	fable	coarse	Astrocyte	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	fable	coarse	Inhibitory neuron	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	fable	coarse	Perivascular macrophage	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	fable	fine	Endothelial cell	317	1047	0.302770
+GSE303823	Endothelial cell	endothelial	fable	fine	Pericyte	169	1047	0.161414
+GSE303823	Endothelial cell	endothelial	fable	fine	[missing: outside_vocabulary]	168	1047	0.160458
+GSE303823	Endothelial cell	endothelial	fable	fine	Fibroblast/VLMC	154	1047	0.147087
+GSE303823	Endothelial cell	endothelial	fable	fine	Mural cell (pericyte/SMC mixed)	105	1047	0.100287
+GSE303823	Endothelial cell	endothelial	fable	fine	[missing: dropped_by_qc]	105	1047	0.100287
+GSE303823	Endothelial cell	endothelial	fable	fine	T cell (T/NK not separable)	22	1047	0.021012
+GSE303823	Endothelial cell	endothelial	fable	fine	Microglia	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	fable	fine	Oligodendrocyte	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	fable	fine	Astrocyte	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	fable	fine	Perivascular macrophage	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	fable	fine	Sst	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	fable	relation	different	457	1047	0.436485
+GSE303823	Endothelial cell	endothelial	fable	relation	same	317	1047	0.302770
+GSE303823	Endothelial cell	endothelial	fable	relation	missing	273	1047	0.260745
+GSE303823	Endothelial cell	endothelial	mapped	class	endothelial	534	1047	0.510029
+GSE303823	Endothelial cell	endothelial	mapped	class	mural	473	1047	0.451767
+GSE303823	Endothelial cell	endothelial	mapped	class	lymphoid	31	1047	0.029608
+GSE303823	Endothelial cell	endothelial	mapped	class	oligodendrocyte	3	1047	0.002865
+GSE303823	Endothelial cell	endothelial	mapped	class	microglia	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	mapped	class	[missing: no_source_gives_a_class]	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	mapped	class	ependymal	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	mapped	class	fibroblast	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	mapped	class	inhibitory_neuron	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	mapped	fine	custom_curated:Endothelial	510	1047	0.487106
+GSE303823	Endothelial cell	endothelial	mapped	fine	custom_curated:Pericyte	470	1047	0.448902
+GSE303823	Endothelial cell	endothelial	mapped	fine	custom_curated:Lymphocyte (T/NK)	30	1047	0.028653
+GSE303823	Endothelial cell	endothelial	mapped	fine	fable:Endothelial cell	7	1047	0.006686
+GSE303823	Endothelial cell	endothelial	mapped	fine	clawbio:Endo_unresolved	6	1047	0.005731
+GSE303823	Endothelial cell	endothelial	mapped	fine	azimuth:Endothelial cell	5	1047	0.004776
+GSE303823	Endothelial cell	endothelial	mapped	fine	clawbio:Endo CLDN5 SLC7A5	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	mapped	fine	custom_curated:Microglia-PVM	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	mapped	fine	custom_curated:Oligodendrocyte	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	mapped	fine	custom_mmc:Endo_1	2	1047	0.001910
+GSE303823	Endothelial cell	endothelial	mapped	fine	[missing: no_source_gives_a_class]	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	mapped	fine	clawbio:Endo CLDN5 IL1R1	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	mapped	fine	clawbio:VLMC SLC47A1 SLC4A4	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	mapped	fine	custom_curated:Ependymal-like	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	mapped	fine	custom_curated:SMC	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	mapped	fine	custom_mmc:Endo_2	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	mapped	fine	custom_mmc:Lymphocyte	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	mapped	fine	custom_mmc:Oligo_2_1-SEAAD	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	mapped	fine	custom_mmc:Pericyte_1	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	mapped	fine	fable:Mural cell (pericyte/SMC mixed)	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	mapped	fine	fable:Sst	1	1047	0.000955
+GSE303823	Endothelial cell	endothelial	mapped	relation	same	528	1047	0.504298
+GSE303823	Endothelial cell	endothelial	mapped	relation	different	512	1047	0.489016
+GSE303823	Endothelial cell	endothelial	mapped	relation	finer	6	1047	0.005731
+GSE303823	Endothelial cell	endothelial	mapped	relation	missing	1	1047	0.000955
+GSE303823	Ependymal cell	ependymal	azimuth	class	[missing: outside_vocabulary]	785	1139	0.689201
+GSE303823	Ependymal cell	ependymal	azimuth	class	[missing: unplaced]	348	1139	0.305531
+GSE303823	Ependymal cell	ependymal	azimuth	class	astrocyte	6	1139	0.005268
+GSE303823	Ependymal cell	ependymal	azimuth	fine	[missing: outside_vocabulary]	785	1139	0.689201
+GSE303823	Ependymal cell	ependymal	azimuth	fine	[missing: unplaced]	348	1139	0.305531
+GSE303823	Ependymal cell	ependymal	azimuth	fine	Fibrous astrocyte	6	1139	0.005268
+GSE303823	Ependymal cell	ependymal	azimuth	relation	missing	1133	1139	0.994732
+GSE303823	Ependymal cell	ependymal	azimuth	relation	different	6	1139	0.005268
+GSE303823	Ependymal cell	ependymal	clawbio	class	[missing: not_in_object]	1137	1139	0.998244
+GSE303823	Ependymal cell	ependymal	clawbio	class	astrocyte	2	1139	0.001756
+GSE303823	Ependymal cell	ependymal	clawbio	coarse	[missing: not_in_object]	1137	1139	0.998244
+GSE303823	Ependymal cell	ependymal	clawbio	coarse	Astro	2	1139	0.001756
+GSE303823	Ependymal cell	ependymal	clawbio	fine	[missing: not_in_object]	1137	1139	0.998244
+GSE303823	Ependymal cell	ependymal	clawbio	fine	Astro GFAP FABP7	2	1139	0.001756
+GSE303823	Ependymal cell	ependymal	clawbio	relation	missing	1137	1139	0.998244
+GSE303823	Ependymal cell	ependymal	clawbio	relation	different	2	1139	0.001756
+GSE303823	Ependymal cell	ependymal	custom_curated	class	ependymal	1096	1139	0.962248
+GSE303823	Ependymal cell	ependymal	custom_curated	class	astrocyte	33	1139	0.028973
+GSE303823	Ependymal cell	ependymal	custom_curated	class	[missing: dropped_by_qc]	9	1139	0.007902
+GSE303823	Ependymal cell	ependymal	custom_curated	class	endothelial	1	1139	0.000878
+GSE303823	Ependymal cell	ependymal	custom_curated	coarse	Glia	1129	1139	0.991220
+GSE303823	Ependymal cell	ependymal	custom_curated	coarse	[missing: dropped_by_qc]	9	1139	0.007902
+GSE303823	Ependymal cell	ependymal	custom_curated	coarse	Vascular	1	1139	0.000878
+GSE303823	Ependymal cell	ependymal	custom_curated	fine	Ependymal-like	1096	1139	0.962248
+GSE303823	Ependymal cell	ependymal	custom_curated	fine	Astrocyte	33	1139	0.028973
+GSE303823	Ependymal cell	ependymal	custom_curated	fine	[missing: dropped_by_qc]	9	1139	0.007902
+GSE303823	Ependymal cell	ependymal	custom_curated	fine	Endothelial	1	1139	0.000878
+GSE303823	Ependymal cell	ependymal	custom_curated	relation	same	1096	1139	0.962248
+GSE303823	Ependymal cell	ependymal	custom_curated	relation	different	34	1139	0.029851
+GSE303823	Ependymal cell	ependymal	custom_curated	relation	missing	9	1139	0.007902
+GSE303823	Ependymal cell	ependymal	custom_mmc	class	astrocyte	1053	1139	0.924495
+GSE303823	Ependymal cell	ependymal	custom_mmc	class	mural	23	1139	0.020193
+GSE303823	Ependymal cell	ependymal	custom_mmc	class	oligodendrocyte_precursor	14	1139	0.012291
+GSE303823	Ependymal cell	ependymal	custom_mmc	class	fibroblast	12	1139	0.010536
+GSE303823	Ependymal cell	ependymal	custom_mmc	class	[missing: dropped_by_qc]	9	1139	0.007902
+GSE303823	Ependymal cell	ependymal	custom_mmc	class	microglia	9	1139	0.007902
+GSE303823	Ependymal cell	ependymal	custom_mmc	class	oligodendrocyte	8	1139	0.007024
+GSE303823	Ependymal cell	ependymal	custom_mmc	class	excitatory_neuron	7	1139	0.006146
+GSE303823	Ependymal cell	ependymal	custom_mmc	class	endothelial	4	1139	0.003512
+GSE303823	Ependymal cell	ependymal	custom_mmc	coarse	Astrocyte	1053	1139	0.924495
+GSE303823	Ependymal cell	ependymal	custom_mmc	coarse	VLMC	35	1139	0.030729
+GSE303823	Ependymal cell	ependymal	custom_mmc	coarse	OPC	14	1139	0.012291
+GSE303823	Ependymal cell	ependymal	custom_mmc	coarse	Microglia-PVM	9	1139	0.007902
+GSE303823	Ependymal cell	ependymal	custom_mmc	coarse	[missing: dropped_by_qc]	9	1139	0.007902
+GSE303823	Ependymal cell	ependymal	custom_mmc	coarse	Oligodendrocyte	8	1139	0.007024
+GSE303823	Ependymal cell	ependymal	custom_mmc	coarse	Endothelial	4	1139	0.003512
+GSE303823	Ependymal cell	ependymal	custom_mmc	coarse	L5/6 NP	4	1139	0.003512
+GSE303823	Ependymal cell	ependymal	custom_mmc	coarse	L2/3 IT	1	1139	0.000878
+GSE303823	Ependymal cell	ependymal	custom_mmc	coarse	L4 IT	1	1139	0.000878
+GSE303823	Ependymal cell	ependymal	custom_mmc	coarse	L6 CT	1	1139	0.000878
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	Astro_4	716	1139	0.628622
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	Astro_3	334	1139	0.293240
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	SMC-SEAAD	14	1139	0.012291
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	VLMC_1	12	1139	0.010536
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	Pericyte_2-SEAAD	9	1139	0.007902
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	[missing: dropped_by_qc]	9	1139	0.007902
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	OPC_2_2-SEAAD	7	1139	0.006146
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	Oligo_2_1-SEAAD	7	1139	0.006146
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	OPC_1	5	1139	0.004390
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	L5/6 NP_4	3	1139	0.002634
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	Micro-PVM_2	3	1139	0.002634
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	Micro-PVM_2_3-SEAAD	3	1139	0.002634
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	Astro_1	2	1139	0.001756
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	Endo_1	2	1139	0.001756
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	Micro-PVM_4-SEAAD	2	1139	0.001756
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	OPC_2_1-SEAAD	2	1139	0.001756
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	Astro_5	1	1139	0.000878
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	Endo_2	1	1139	0.000878
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	Endo_3	1	1139	0.000878
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	L2/3 IT_6	1	1139	0.000878
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	L4 IT_4	1	1139	0.000878
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	L5/6 NP_6	1	1139	0.000878
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	L6 CT_1	1	1139	0.000878
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	Micro-PVM_2_1-SEAAD	1	1139	0.000878
+GSE303823	Ependymal cell	ependymal	custom_mmc	fine	Oligo_3	1	1139	0.000878
+GSE303823	Ependymal cell	ependymal	custom_mmc	relation	different	1130	1139	0.992098
+GSE303823	Ependymal cell	ependymal	custom_mmc	relation	missing	9	1139	0.007902
+GSE303823	Ependymal cell	ependymal	f2_mmc	class	[missing: not_in_object]	1139	1139	1.000000
+GSE303823	Ependymal cell	ependymal	f2_mmc	coarse	[missing: not_in_object]	1139	1139	1.000000
+GSE303823	Ependymal cell	ependymal	f2_mmc	fine	[missing: not_in_object]	1139	1139	1.000000
+GSE303823	Ependymal cell	ependymal	f2_mmc	relation	missing	1139	1139	1.000000
+GSE303823	Ependymal cell	ependymal	fable	class	ependymal	1068	1139	0.937665
+GSE303823	Ependymal cell	ependymal	fable	class	astrocyte	44	1139	0.038630
+GSE303823	Ependymal cell	ependymal	fable	class	[missing: dropped_by_qc]	27	1139	0.023705
+GSE303823	Ependymal cell	ependymal	fable	coarse	Ependymal cell	1068	1139	0.937665
+GSE303823	Ependymal cell	ependymal	fable	coarse	Astrocyte	44	1139	0.038630
+GSE303823	Ependymal cell	ependymal	fable	coarse	[missing: dropped_by_qc]	27	1139	0.023705
+GSE303823	Ependymal cell	ependymal	fable	fine	Ependymal cell	1068	1139	0.937665
+GSE303823	Ependymal cell	ependymal	fable	fine	Astrocyte	44	1139	0.038630
+GSE303823	Ependymal cell	ependymal	fable	fine	[missing: dropped_by_qc]	27	1139	0.023705
+GSE303823	Ependymal cell	ependymal	fable	relation	same	1068	1139	0.937665
+GSE303823	Ependymal cell	ependymal	fable	relation	different	44	1139	0.038630
+GSE303823	Ependymal cell	ependymal	fable	relation	missing	27	1139	0.023705
+GSE303823	Ependymal cell	ependymal	mapped	class	ependymal	1105	1139	0.970149
+GSE303823	Ependymal cell	ependymal	mapped	class	astrocyte	33	1139	0.028973
+GSE303823	Ependymal cell	ependymal	mapped	class	endothelial	1	1139	0.000878
+GSE303823	Ependymal cell	ependymal	mapped	fine	custom_curated:Ependymal-like	1096	1139	0.962248
+GSE303823	Ependymal cell	ependymal	mapped	fine	custom_curated:Astrocyte	33	1139	0.028973
+GSE303823	Ependymal cell	ependymal	mapped	fine	fable:Ependymal cell	9	1139	0.007902
+GSE303823	Ependymal cell	ependymal	mapped	fine	custom_curated:Endothelial	1	1139	0.000878
+GSE303823	Ependymal cell	ependymal	mapped	relation	same	1105	1139	0.970149
+GSE303823	Ependymal cell	ependymal	mapped	relation	different	34	1139	0.029851
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	class	excitatory_neuron	17114	17671	0.968479
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	class	[missing: unplaced]	553	17671	0.031294
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	class	[missing: outside_vocabulary]	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	class	inhibitory_neuron	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	fine	L2/3 excitatory neuron	7441	17671	0.421085
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	fine	PLCH1 L4/5 excitatory neuron	4289	17671	0.242714
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	fine	L4 excitatory neuron	1907	17671	0.107917
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	fine	TSHZ2 L4/5 excitatory neuron	1815	17671	0.102711
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	fine	L5/6 excitatory neuron	963	17671	0.054496
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	fine	L6 excitatory neuron	585	17671	0.033105
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	fine	[missing: unplaced]	553	17671	0.031294
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	fine	L5 excitatory neuron	87	17671	0.004923
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	fine	Amygdala excitatory neuron	17	17671	0.000962
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	fine	Hippocampal CA1-3 neuron	5	17671	0.000283
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	fine	L5b excitatory neuron	3	17671	0.000170
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	fine	[missing: outside_vocabulary]	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	fine	D2 medium spiny neuron	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	fine	Eccentric medium spiny neuron	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	fine	Hippocampal dentate gyrus neuron	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	fine	Thalamic excitatory neuron	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	relation	finer	17114	17671	0.968479
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	relation	missing	555	17671	0.031407
+GSE303823	Excitatory neuron	excitatory_neuron	azimuth	relation	different	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	class	excitatory_neuron	14653	17671	0.829212
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	class	[missing: not_in_object]	2508	17671	0.141927
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	class	[missing: dropped_by_qc]	487	17671	0.027559
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	class	oligodendrocyte	11	17671	0.000622
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	class	microglia	5	17671	0.000283
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	class	endothelial	3	17671	0.000170
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	class	fibroblast	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	class	mural	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	coarse	Exc	14653	17671	0.829212
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	coarse	[missing: not_in_object]	2508	17671	0.141927
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	coarse	[missing: dropped_by_qc]	487	17671	0.027559
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	coarse	Oligo	11	17671	0.000622
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	coarse	Micro	5	17671	0.000283
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	coarse	Endo	3	17671	0.000170
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	coarse	Fibro	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	coarse	SMC	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L2-3 CUX2 ACVR1C THSD7A	4458	17671	0.252278
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	[missing: not_in_object]	2508	17671	0.141927
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L2-3 CUX2 NTNG1 PALMD	2114	17671	0.119631
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L2-3 CUX2 NTNG1 COL5A2	1581	17671	0.089469
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L3-5 RORB MKX GRIN3A	885	17671	0.050082
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L2-4 CUX2 RORB CLMN	765	17671	0.043291
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L3-5 RORB GABRG1 KCNH7	554	17671	0.031351
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L6 OPRK1 THEMIS RGS6	540	17671	0.030559
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L2-3 CUX2 NTNG1 PLCH1	518	17671	0.029314
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	[missing: dropped_by_qc]	487	17671	0.027559
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L3-5 RORB MKX DCC	404	17671	0.022862
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L3-5 RORB PCBP3 ARHGAP15	302	17671	0.017090
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L3-5 RORB GABRG1 PTPRO	284	17671	0.016072
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L3-5 RORB GABRG1 PLCH1	262	17671	0.014827
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L3-5 RORB PCBP3 IL1RAPL2	244	17671	0.013808
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L3-5 RORB PCBP3 LINGO2	217	17671	0.012280
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L3-5 RORB TNNT2 TSHZ2	210	17671	0.011884
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L3-5 RORB MKX GALR1	195	17671	0.011035
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L6 FEZF2 SYT6 PTPRT	178	17671	0.010073
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L2-3 CUX2 ACVR1C INHBA	156	17671	0.008828
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L6 FEZF2 NPFFR2 KCNK2	107	17671	0.006055
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L3-5 RORB MKX SCN5A	99	17671	0.005602
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	Exc_unresolved	77	17671	0.004357
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L6 FEZF2 NPFFR2 TPD52L1	64	17671	0.003622
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L6 OPRK1 SMYD1 SNTB1	63	17671	0.003565
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L6 FEZF2 AMOTL1 CDH6	57	17671	0.003226
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L6 FEZF2 SYT6 CDH9	57	17671	0.003226
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L3-5 RORB TNNT2 PRRX1	38	17671	0.002150
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L6 FEZF2 DCBLD1 MITF	36	17671	0.002037
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L2-3 CUX2 ARHGAP18	29	17671	0.001641
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L6 FEZF2 SYT6 ERBB4	25	17671	0.001415
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L6 OPRK1 SMYD1 KCND2	25	17671	0.001415
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L5 FEZF2 BCL11B POU3F1	24	17671	0.001358
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L6 OPRK1 SMYD1 TSHZ2	24	17671	0.001358
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L6 OPRK1 SMYD1 ADAMTS17	23	17671	0.001302
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L2-3 CUX2 PLCXD3	19	17671	0.001075
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L6 FEZF2 HCRTR2 THSD7B	14	17671	0.000792
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	Oligo_unresolved	9	17671	0.000509
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	Micro_unresolved	5	17671	0.000283
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L6 FEZF2 SYT6 SULF1	4	17671	0.000226
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	Endo_unresolved	3	17671	0.000170
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	Fibro_unresolved	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	Oligo MOG OPALIN	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	SMC_unresolved	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	fine	L6 FEZF2 EYA1	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	relation	finer	14576	17671	0.824854
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	relation	missing	2995	17671	0.169487
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	relation	same	77	17671	0.004357
+GSE303823	Excitatory neuron	excitatory_neuron	clawbio	relation	different	23	17671	0.001302
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	class	excitatory_neuron	17284	17671	0.978100
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	class	[missing: dropped_by_qc]	344	17671	0.019467
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	class	[missing: outside_vocabulary]	32	17671	0.001811
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	class	microglia	6	17671	0.000340
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	class	endothelial	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	class	mural	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	class	inhibitory_neuron	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	coarse	Neuron (glutamatergic)	17284	17671	0.978100
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	coarse	[missing: dropped_by_qc]	344	17671	0.019467
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	coarse	[missing: outside_vocabulary]	32	17671	0.001811
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	coarse	Immune	6	17671	0.000340
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	coarse	Vascular	4	17671	0.000226
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	coarse	Neuron (GABAergic)	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	fine	L2/3 IT	10577	17671	0.598551
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	fine	L4 IT	2412	17671	0.136495
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	fine	L5 IT	1900	17671	0.107521
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	fine	L6 IT	1006	17671	0.056929
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	fine	L6b	544	17671	0.030785
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	fine	L6 IT Car3	434	17671	0.024560
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	fine	L6 CT	411	17671	0.023258
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	fine	[missing: dropped_by_qc]	344	17671	0.019467
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	fine	[missing: outside_vocabulary]	32	17671	0.001811
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	fine	Microglia-PVM	6	17671	0.000340
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	fine	Endothelial	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	fine	Pericyte	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	fine	Vip	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	relation	finer	17284	17671	0.978100
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	relation	missing	376	17671	0.021278
+GSE303823	Excitatory neuron	excitatory_neuron	custom_curated	relation	different	11	17671	0.000622
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	class	excitatory_neuron	17301	17671	0.979062
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	class	[missing: dropped_by_qc]	344	17671	0.019467
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	class	oligodendrocyte	14	17671	0.000792
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	class	inhibitory_neuron	8	17671	0.000453
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	class	oligodendrocyte_precursor	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	class	endothelial	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	class	mural	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	L2/3 IT	10112	17671	0.572237
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	L4 IT	2858	17671	0.161734
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	L5 IT	1930	17671	0.109218
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	L6 IT	969	17671	0.054836
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	L6b	542	17671	0.030672
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	L6 IT Car3	445	17671	0.025183
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	L6 CT	413	17671	0.023372
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	[missing: dropped_by_qc]	344	17671	0.019467
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	L5 ET	28	17671	0.001585
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	Oligodendrocyte	14	17671	0.000792
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	L5/6 NP	4	17671	0.000226
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	Pvalb	3	17671	0.000170
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	OPC	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	Sst	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	Endothelial	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	Sncg	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	Sst Chodl	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	VLMC	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	coarse	Vip	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L2/3 IT_1	2778	17671	0.157207
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L2/3 IT_5	1434	17671	0.081150
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L4 IT_2	1091	17671	0.061740
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L2/3 IT_13	1013	17671	0.057326
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L2/3 IT_7	983	17671	0.055628
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L2/3 IT_12	923	17671	0.052232
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L4 IT_4	919	17671	0.052006
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L2/3 IT_10	871	17671	0.049290
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L2/3 IT_6	854	17671	0.048328
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L6 IT_2	843	17671	0.047705
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L5 IT_2	615	17671	0.034803
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L2/3 IT_8	582	17671	0.032935
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L2/3 IT_3	490	17671	0.027729
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L4 IT_3	466	17671	0.026371
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L5 IT_5	443	17671	0.025069
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L4 IT_1	382	17671	0.021617
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L5 IT_6	361	17671	0.020429
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	[missing: dropped_by_qc]	344	17671	0.019467
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L6b_6	319	17671	0.018052
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L5 IT_1	308	17671	0.017430
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L6 IT Car3_3	192	17671	0.010865
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L6 CT_1	187	17671	0.010582
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L2/3 IT_2	184	17671	0.010413
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L6 IT Car3_2	146	17671	0.008262
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L6 CT_2	135	17671	0.007640
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L5 IT_7	127	17671	0.007187
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L6 IT_1	126	17671	0.007130
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L6b_2	116	17671	0.006564
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L6 IT Car3_1	107	17671	0.006055
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L5 IT_3	76	17671	0.004301
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L6 CT_3	55	17671	0.003112
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L6b_1	41	17671	0.002320
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L6 CT_4	36	17671	0.002037
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L6b_5	34	17671	0.001924
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L5 ET_2	28	17671	0.001585
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L6b_4	26	17671	0.001471
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	Oligo_2_1-SEAAD	13	17671	0.000736
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L6b_3	6	17671	0.000340
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L5/6 NP_3	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	Endo_3	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L5/6 NP_1	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	L5/6 NP_6	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	OPC_1	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	OPC_2_1-SEAAD	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	Oligo_3	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	Pvalb_15	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	Pvalb_8	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	Pvalb_9	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	SMC-SEAAD	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	Sncg_3	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	Sst Chodl_1	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	Sst_11	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	Sst_9	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	fine	Vip_1	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	relation	finer	17301	17671	0.979062
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	relation	missing	344	17671	0.019467
+GSE303823	Excitatory neuron	excitatory_neuron	custom_mmc	relation	different	26	17671	0.001471
+GSE303823	Excitatory neuron	excitatory_neuron	f2_mmc	class	[missing: not_in_object]	17671	17671	1.000000
+GSE303823	Excitatory neuron	excitatory_neuron	f2_mmc	coarse	[missing: not_in_object]	17671	17671	1.000000
+GSE303823	Excitatory neuron	excitatory_neuron	f2_mmc	fine	[missing: not_in_object]	17671	17671	1.000000
+GSE303823	Excitatory neuron	excitatory_neuron	f2_mmc	relation	missing	17671	17671	1.000000
+GSE303823	Excitatory neuron	excitatory_neuron	fable	class	excitatory_neuron	16456	17671	0.931243
+GSE303823	Excitatory neuron	excitatory_neuron	fable	class	[missing: dropped_by_qc]	1091	17671	0.061740
+GSE303823	Excitatory neuron	excitatory_neuron	fable	class	[missing: outside_vocabulary]	120	17671	0.006791
+GSE303823	Excitatory neuron	excitatory_neuron	fable	class	endothelial	3	17671	0.000170
+GSE303823	Excitatory neuron	excitatory_neuron	fable	class	mural	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	fable	coarse	Excitatory neuron	16456	17671	0.931243
+GSE303823	Excitatory neuron	excitatory_neuron	fable	coarse	[missing: dropped_by_qc]	1091	17671	0.061740
+GSE303823	Excitatory neuron	excitatory_neuron	fable	coarse	[missing: outside_vocabulary]	120	17671	0.006791
+GSE303823	Excitatory neuron	excitatory_neuron	fable	coarse	Endothelial cell	3	17671	0.000170
+GSE303823	Excitatory neuron	excitatory_neuron	fable	coarse	Mural cell (pericyte/SMC mixed)	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	fable	fine	L2/3 IT	10205	17671	0.577500
+GSE303823	Excitatory neuron	excitatory_neuron	fable	fine	L5 IT	2201	17671	0.124554
+GSE303823	Excitatory neuron	excitatory_neuron	fable	fine	L4 IT	1891	17671	0.107011
+GSE303823	Excitatory neuron	excitatory_neuron	fable	fine	[missing: dropped_by_qc]	1091	17671	0.061740
+GSE303823	Excitatory neuron	excitatory_neuron	fable	fine	L6 IT	953	17671	0.053930
+GSE303823	Excitatory neuron	excitatory_neuron	fable	fine	L6b	455	17671	0.025748
+GSE303823	Excitatory neuron	excitatory_neuron	fable	fine	L6 CT	375	17671	0.021221
+GSE303823	Excitatory neuron	excitatory_neuron	fable	fine	L6 IT Car3	367	17671	0.020768
+GSE303823	Excitatory neuron	excitatory_neuron	fable	fine	[missing: outside_vocabulary]	120	17671	0.006791
+GSE303823	Excitatory neuron	excitatory_neuron	fable	fine	L5 ET	5	17671	0.000283
+GSE303823	Excitatory neuron	excitatory_neuron	fable	fine	L5/6 NP	4	17671	0.000226
+GSE303823	Excitatory neuron	excitatory_neuron	fable	fine	Endothelial cell	3	17671	0.000170
+GSE303823	Excitatory neuron	excitatory_neuron	fable	fine	Mural cell (pericyte/SMC mixed)	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	fable	relation	finer	16456	17671	0.931243
+GSE303823	Excitatory neuron	excitatory_neuron	fable	relation	missing	1211	17671	0.068530
+GSE303823	Excitatory neuron	excitatory_neuron	fable	relation	different	4	17671	0.000226
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	class	excitatory_neuron	17644	17671	0.998472
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	class	[missing: no_source_gives_a_class]	16	17671	0.000905
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	class	microglia	6	17671	0.000340
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	class	endothelial	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	class	mural	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	class	inhibitory_neuron	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	custom_curated:L2/3 IT	10577	17671	0.598551
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	custom_curated:L4 IT	2412	17671	0.136495
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	custom_curated:L5 IT	1900	17671	0.107521
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	custom_curated:L6 IT	1006	17671	0.056929
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	custom_curated:L6b	544	17671	0.030785
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	custom_curated:L6 IT Car3	434	17671	0.024560
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	custom_curated:L6 CT	411	17671	0.023258
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	fable:L2/3 IT	92	17671	0.005206
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	fable:L5 IT	63	17671	0.003565
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	azimuth:L6 excitatory neuron	21	17671	0.001188
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	fable:L6 IT	21	17671	0.001188
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	azimuth:TSHZ2 L4/5 excitatory neuron	20	17671	0.001132
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	clawbio:L5 FEZF2 BCL11B POU3F1	19	17671	0.001075
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	[missing: no_source_gives_a_class]	16	17671	0.000905
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	clawbio:L2-3 CUX2 NTNG1 COL5A2	15	17671	0.000849
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	azimuth:PLCH1 L4/5 excitatory neuron	12	17671	0.000679
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	clawbio:L3-5 RORB MKX GRIN3A	12	17671	0.000679
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	azimuth:L4 excitatory neuron	11	17671	0.000622
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	azimuth:L5 excitatory neuron	9	17671	0.000509
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	azimuth:L5/6 excitatory neuron	9	17671	0.000509
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	azimuth:L2/3 excitatory neuron	8	17671	0.000453
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	custom_mmc:L5 ET_2	7	17671	0.000396
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	custom_curated:Microglia-PVM	6	17671	0.000340
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	clawbio:L2-3 CUX2 NTNG1 PALMD	4	17671	0.000226
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	clawbio:L2-3 CUX2 NTNG1 PLCH1	4	17671	0.000226
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	clawbio:L2-4 CUX2 RORB CLMN	4	17671	0.000226
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	clawbio:L6 OPRK1 THEMIS RGS6	4	17671	0.000226
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	fable:L4 IT	4	17671	0.000226
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	fable:L5 ET	4	17671	0.000226
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	fable:L6 IT Car3	4	17671	0.000226
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	fable:L6b	3	17671	0.000170
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	clawbio:L2-3 CUX2 ACVR1C INHBA	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	clawbio:L2-3 CUX2 ACVR1C THSD7A	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	clawbio:L3-5 RORB PCBP3 ARHGAP15	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	custom_curated:Endothelial	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	custom_curated:Pericyte	2	17671	0.000113
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	azimuth:Amygdala excitatory neuron	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	clawbio:L6 FEZF2 NPFFR2 TPD52L1	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	custom_curated:Vip	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	custom_mmc:L2/3 IT_13	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	fine	custom_mmc:L6 IT Car3_1	1	17671	0.000057
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	relation	finer	17644	17671	0.998472
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	relation	missing	16	17671	0.000905
+GSE303823	Excitatory neuron	excitatory_neuron	mapped	relation	different	11	17671	0.000622
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	class	inhibitory_neuron	17765	19215	0.924538
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	class	[missing: outside_vocabulary]	969	19215	0.050429
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	class	excitatory_neuron	345	19215	0.017955
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	class	[missing: unplaced]	136	19215	0.007078
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	fine	D2 medium spiny neuron	5600	19215	0.291439
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	fine	D1 medium spiny neuron	4195	19215	0.218319
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	fine	VIP inhibitory neuron	1980	19215	0.103044
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	fine	PVALB inhibitory neuron	1690	19215	0.087952
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	fine	SST inhibitory neuron	1169	19215	0.060838
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	fine	CXCL14 inhibitory neuron	1103	19215	0.057403
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	fine	Eccentric medium spiny neuron	1049	19215	0.054593
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	fine	SV2C inhibitory neuron	974	19215	0.050690
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	fine	[missing: outside_vocabulary]	969	19215	0.050429
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	fine	L5b excitatory neuron	264	19215	0.013739
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	fine	[missing: unplaced]	136	19215	0.007078
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	fine	Thalamic excitatory neuron	78	19215	0.004059
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	fine	Midbrain-derived inhibitory neuron	5	19215	0.000260
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	fine	Amygdala excitatory neuron	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	fine	L5/6 excitatory neuron	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	fine	TSHZ2 L4/5 excitatory neuron	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	relation	finer	17765	19215	0.924538
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	relation	missing	1105	19215	0.057507
+GSE303823	Inhibitory neuron	inhibitory_neuron	azimuth	relation	different	345	19215	0.017955
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	class	[missing: not_in_object]	12443	19215	0.647567
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	class	inhibitory_neuron	6439	19215	0.335103
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	class	excitatory_neuron	205	19215	0.010669
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	class	[missing: dropped_by_qc]	124	19215	0.006453
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	class	mural	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	class	fibroblast	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	class	oligodendrocyte	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	coarse	[missing: not_in_object]	12443	19215	0.647567
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	coarse	Inh	6439	19215	0.335103
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	coarse	Exc	205	19215	0.010669
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	coarse	[missing: dropped_by_qc]	124	19215	0.006453
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	coarse	SMC	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	coarse	Fibro	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	coarse	Oligo	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	[missing: not_in_object]	12443	19215	0.647567
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN PVALB ANOS1	492	19215	0.025605
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN VIP HS3ST3B1	421	19215	0.021910
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN LAMP5 BMP7	418	19215	0.021754
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN PVALB HPSE	366	19215	0.019048
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN VIP EXPH5	340	19215	0.017695
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN VIP CLSTN2	326	19215	0.016966
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN VIP SCML4	306	19215	0.015925
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN SST TRPC7	239	19215	0.012438
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN ADARB2 FAM19A1	233	19215	0.012126
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN VIP ADAM12	209	19215	0.010877
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN SST FREM1	197	19215	0.010252
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN LAMP5 RELN	193	19215	0.010044
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN LAMP5 LHX6 TAC1	177	19215	0.009212
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN VIP MEGF11 LHFP	168	19215	0.008743
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN SST STK32A	166	19215	0.008639
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN VIP FREM2	163	19215	0.008483
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN PVALB PIEZO2	153	19215	0.007963
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN LAMP5 ADAMTS20	144	19215	0.007494
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN PVALB PDE3A	138	19215	0.007182
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	[missing: dropped_by_qc]	124	19215	0.006453
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN SST HTR2C	118	19215	0.006141
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN LAMP5 LHX6 PROX1	117	19215	0.006089
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN ADARB2 SFRP2	108	19215	0.005621
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN VIP EGF	107	19215	0.005569
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN ADARB2 RGS10	106	19215	0.005517
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN SST PLPP4	104	19215	0.005412
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	L5-6 FEZF2 NXPH2 CDH8	104	19215	0.005412
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN ADARB2 COL5A2	99	19215	0.005152
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN PVALB GRIN2C	87	19215	0.004528
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN SST THSD7B	87	19215	0.004528
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN SST ADAMTSL1	78	19215	0.004059
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN PVALB SYT2	64	19215	0.003331
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	Inh_unresolved	62	19215	0.003227
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN SST HS3ST5	58	19215	0.003018
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN PVALB SNTB1	52	19215	0.002706
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN VIP PENK	46	19215	0.002394
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	L5-6 FEZF2 NXPH2 GRIK1	44	19215	0.002290
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN ADARB2 CADPS2	43	19215	0.002238
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN ADARB2 PALMD	42	19215	0.002186
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN ADARB2 CALCR	32	19215	0.001665
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN PVALB PRKCH	31	19215	0.001613
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	L5-6 FEZF2 NXPH2 GPC5	30	19215	0.001561
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN SST KLHL14	27	19215	0.001405
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	L5-6 FEZF2 NXPH2 SORCS3	27	19215	0.001405
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN SST HGF GABRQ	25	19215	0.001301
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN LHX6 HGF STON2	23	19215	0.001197
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN SST ADRA1D	22	19215	0.001145
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN LAMP5 MEIS2	20	19215	0.001041
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN VIP MDGA1	15	19215	0.000781
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN SST NPY	10	19215	0.000520
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	InN SST ANKRD33B	7	19215	0.000364
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	Fibro_unresolved	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	Oligo MOG OPALIN	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	SMC ACTA2 CNN1	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	fine	SMC_unresolved	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	relation	missing	12567	19215	0.654020
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	relation	finer	6377	19215	0.331876
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	relation	different	209	19215	0.010877
+GSE303823	Inhibitory neuron	inhibitory_neuron	clawbio	relation	same	62	19215	0.003227
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	class	[missing: outside_vocabulary]	11575	19215	0.602394
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	class	inhibitory_neuron	7122	19215	0.370648
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	class	excitatory_neuron	359	19215	0.018683
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	class	[missing: dropped_by_qc]	151	19215	0.007858
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	class	microglia	4	19215	0.000208
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	class	mural	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	class	endothelial	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	class	oligodendrocyte_precursor	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	coarse	[missing: outside_vocabulary]	11575	19215	0.602394
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	coarse	Neuron (GABAergic)	7122	19215	0.370648
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	coarse	Neuron (glutamatergic)	359	19215	0.018683
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	coarse	[missing: dropped_by_qc]	151	19215	0.007858
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	coarse	Immune	4	19215	0.000208
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	coarse	Vascular	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	coarse	Glia	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	fine	[missing: outside_vocabulary]	11575	19215	0.602394
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	fine	Vip	3128	19215	0.162789
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	fine	Pvalb	1404	19215	0.073068
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	fine	Sst	1319	19215	0.068644
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	fine	Lamp5	977	19215	0.050846
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	fine	Chandelier	294	19215	0.015301
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	fine	L5/6 NP	264	19215	0.013739
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	fine	[missing: dropped_by_qc]	151	19215	0.007858
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	fine	L2/3 IT	93	19215	0.004840
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	fine	Microglia-PVM	4	19215	0.000208
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	fine	Pericyte	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	fine	Endothelial	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	fine	L5 IT	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	fine	L6 IT	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	fine	OPC	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	relation	missing	11726	19215	0.610252
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	relation	finer	7122	19215	0.370648
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_curated	relation	different	367	19215	0.019100
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	class	inhibitory_neuron	11906	19215	0.619620
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	class	excitatory_neuron	6933	19215	0.360812
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	class	[missing: dropped_by_qc]	151	19215	0.007858
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	class	oligodendrocyte_precursor	99	19215	0.005152
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	class	astrocyte	59	19215	0.003071
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	class	oligodendrocyte	42	19215	0.002186
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	class	fibroblast	9	19215	0.000468
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	class	microglia	7	19215	0.000364
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	class	mural	6	19215	0.000312
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	class	endothelial	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	class	other_myeloid	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	L5/6 NP	3451	19215	0.179599
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	Sst	3281	19215	0.170752
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	Vip	2755	19215	0.143378
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	Pvalb	2015	19215	0.104866
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	Sncg	1334	19215	0.069425
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	L5 ET	1312	19215	0.068280
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	L2/3 IT	1277	19215	0.066458
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	Lamp5	938	19215	0.048816
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	L6 CT	611	19215	0.031798
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	Pax6	528	19215	0.027479
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	Sst Chodl	369	19215	0.019204
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	Lamp5 Lhx6	355	19215	0.018475
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	Chandelier	331	19215	0.017226
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	L6 IT Car3	222	19215	0.011553
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	[missing: dropped_by_qc]	151	19215	0.007858
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	OPC	99	19215	0.005152
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	Astrocyte	59	19215	0.003071
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	Oligodendrocyte	42	19215	0.002186
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	L6b	26	19215	0.001353
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	L4 IT	25	19215	0.001301
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	VLMC	15	19215	0.000781
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	Microglia-PVM	8	19215	0.000416
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	L5 IT	7	19215	0.000364
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	Endothelial	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	coarse	L6 IT	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L5/6 NP_2	1414	19215	0.073588
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst_1	1368	19215	0.071194
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L5 ET_2	993	19215	0.051678
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L5/6 NP_1	706	19215	0.036742
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L5/6 NP_6	692	19215	0.036014
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sncg_2	689	19215	0.035857
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst_12	614	19215	0.031954
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L5/6 NP_3	509	19215	0.026490
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pvalb_15	469	19215	0.024408
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L2/3 IT_6	425	19215	0.022118
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pvalb_5	389	19215	0.020245
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pvalb_2	374	19215	0.019464
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Lamp5_Lhx6_1	355	19215	0.018475
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L2/3 IT_7	348	19215	0.018111
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Vip_11	332	19215	0.017278
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L5 ET_1	319	19215	0.016602
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Lamp5_2	313	19215	0.016289
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst_3	286	19215	0.014884
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L6 CT_1	285	19215	0.014832
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L6 CT_3	283	19215	0.014728
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Vip_19	279	19215	0.014520
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst Chodl_2	268	19215	0.013947
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Lamp5_1	249	19215	0.012959
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Vip_4	249	19215	0.012959
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pax6_2	248	19215	0.012907
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Vip_21	226	19215	0.011762
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Vip_16	209	19215	0.010877
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Chandelier_1	202	19215	0.010513
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L2/3 IT_13	202	19215	0.010513
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Vip_9	188	19215	0.009784
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Vip_1	180	19215	0.009368
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst_19	178	19215	0.009264
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Vip_2	174	19215	0.009055
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sncg_3	162	19215	0.008431
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Vip_18	158	19215	0.008223
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst_5	157	19215	0.008171
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pvalb_1	156	19215	0.008119
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Lamp5_5	151	19215	0.007858
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	[missing: dropped_by_qc]	151	19215	0.007858
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L6 IT Car3_3	147	19215	0.007650
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Vip_13	145	19215	0.007546
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sncg_8	143	19215	0.007442
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Vip_23	141	19215	0.007338
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pvalb_9	138	19215	0.007182
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sncg_4	132	19215	0.006870
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Vip_12	131	19215	0.006818
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L2/3 IT_2	130	19215	0.006766
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L5/6 NP_4	130	19215	0.006766
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Chandelier_2	129	19215	0.006714
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Lamp5_3	125	19215	0.006505
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pax6_1	122	19215	0.006349
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst_13	121	19215	0.006297
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst_10	118	19215	0.006141
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Vip_15	117	19215	0.006089
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst Chodl_1	101	19215	0.005256
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pax6_4	97	19215	0.005048
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pvalb_6	96	19215	0.004996
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pvalb_7	96	19215	0.004996
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L2/3 IT_5	95	19215	0.004944
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Vip_6	94	19215	0.004892
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst_2	92	19215	0.004788
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sncg_1	90	19215	0.004684
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pvalb_3	86	19215	0.004476
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sncg_6	75	19215	0.003903
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L6 IT Car3_2	73	19215	0.003799
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Lamp5_6	69	19215	0.003591
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Vip_14	66	19215	0.003435
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Vip_5	66	19215	0.003435
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst_23	64	19215	0.003331
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pax6_3	61	19215	0.003175
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst_4	56	19215	0.002914
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pvalb_12	54	19215	0.002810
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst_25	53	19215	0.002758
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pvalb_14	52	19215	0.002706
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L2/3 IT_1	51	19215	0.002654
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst_20	48	19215	0.002498
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pvalb_8	44	19215	0.002290
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sncg_5	43	19215	0.002238
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	OPC_2_2-SEAAD	41	19215	0.002134
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst_7	41	19215	0.002134
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pvalb_10	39	19215	0.002030
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst_11	38	19215	0.001978
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Oligo_2_1-SEAAD	36	19215	0.001874
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L6 CT_4	34	19215	0.001769
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	OPC_2_1-SEAAD	32	19215	0.001665
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Astro_2	31	19215	0.001613
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Lamp5_4	31	19215	0.001613
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L2/3 IT_3	26	19215	0.001353
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	OPC_1	26	19215	0.001353
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst_9	25	19215	0.001301
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Astro_4	23	19215	0.001197
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pvalb_13	22	19215	0.001145
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Sst_22	22	19215	0.001145
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L4 IT_1	16	19215	0.000833
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L6b_6	16	19215	0.000833
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L6 CT_2	9	19215	0.000468
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	VLMC_1	9	19215	0.000468
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Oligo_3	6	19215	0.000312
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L5 IT_3	5	19215	0.000260
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L4 IT_3	4	19215	0.000208
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L6b_1	4	19215	0.000208
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Astro_1	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L4 IT_2	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L6b_2	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L6b_5	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Micro-PVM_3-SEAAD	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	SMC-SEAAD	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Astro_3	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Endo_2	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L4 IT_4	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L6 IT Car3_1	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L6 IT_2	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Micro-PVM_2	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Micro-PVM_2_3-SEAAD	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pericyte_1	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L5 IT_6	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	L5 IT_7	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Monocyte	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	fine	Pericyte_2-SEAAD	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	relation	finer	11906	19215	0.619620
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	relation	different	7158	19215	0.372521
+GSE303823	Inhibitory neuron	inhibitory_neuron	custom_mmc	relation	missing	151	19215	0.007858
+GSE303823	Inhibitory neuron	inhibitory_neuron	f2_mmc	class	[missing: not_in_object]	19215	19215	1.000000
+GSE303823	Inhibitory neuron	inhibitory_neuron	f2_mmc	coarse	[missing: not_in_object]	19215	19215	1.000000
+GSE303823	Inhibitory neuron	inhibitory_neuron	f2_mmc	fine	[missing: not_in_object]	19215	19215	1.000000
+GSE303823	Inhibitory neuron	inhibitory_neuron	f2_mmc	relation	missing	19215	19215	1.000000
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	class	inhibitory_neuron	7805	19215	0.406193
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	class	excitatory_neuron	6120	19215	0.318501
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	class	[missing: outside_vocabulary]	4637	19215	0.241322
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	class	[missing: dropped_by_qc]	647	19215	0.033672
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	class	endothelial	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	class	mural	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	coarse	Inhibitory neuron	7805	19215	0.406193
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	coarse	Excitatory neuron	6120	19215	0.318501
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	coarse	[missing: outside_vocabulary]	4637	19215	0.241322
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	coarse	[missing: dropped_by_qc]	647	19215	0.033672
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	coarse	Endothelial cell	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	coarse	Mural cell (pericyte/SMC mixed)	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	L2/3 IT	5649	19215	0.293989
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	[missing: outside_vocabulary]	4637	19215	0.241322
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	Vip	3146	19215	0.163726
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	Pvalb	1880	19215	0.097840
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	Lamp5	1425	19215	0.074161
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	Sst	1300	19215	0.067655
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	[missing: dropped_by_qc]	647	19215	0.033672
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	L5/6 NP	324	19215	0.016862
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	L5 IT	62	19215	0.003227
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	Inhibitory neuron (subclass unassigned)	54	19215	0.002810
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	L6 CT	27	19215	0.001405
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	L6 IT Car3	27	19215	0.001405
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	L6 IT	18	19215	0.000937
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	L4 IT	9	19215	0.000468
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	Endothelial cell	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	Mural cell (pericyte/SMC mixed)	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	L6b	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	Excitatory neuron (subclass unassigned)	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	fine	L5 ET	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	relation	finer	7805	19215	0.406193
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	relation	different	6126	19215	0.318813
+GSE303823	Inhibitory neuron	inhibitory_neuron	fable	relation	missing	5284	19215	0.274993
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	class	inhibitory_neuron	9933	19215	0.516940
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	class	excitatory_neuron	9154	19215	0.476399
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	class	oligodendrocyte_precursor	50	19215	0.002602
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	class	astrocyte	25	19215	0.001301
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	class	oligodendrocyte	19	19215	0.000989
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	class	[missing: no_source_gives_a_class]	13	19215	0.000677
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	class	microglia	7	19215	0.000364
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	class	mural	5	19215	0.000260
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	class	endothelial	4	19215	0.000208
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	class	fibroblast	4	19215	0.000208
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	class	other_myeloid	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	fable:L2/3 IT	5608	19215	0.291855
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_curated:Vip	3128	19215	0.162789
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_curated:Pvalb	1404	19215	0.073068
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_curated:Sst	1319	19215	0.068644
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_curated:Lamp5	977	19215	0.050846
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L5/6 NP_2	663	19215	0.034504
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Sst_1	581	19215	0.030237
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	fable:Vip	487	19215	0.025345
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L5 ET_2	401	19215	0.020869
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L5/6 NP_1	318	19215	0.016550
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_curated:Chandelier	294	19215	0.015301
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	fable:Pvalb	291	19215	0.015144
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L5/6 NP_6	290	19215	0.015092
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Sst_12	271	19215	0.014104
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Sncg_2	266	19215	0.013843
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_curated:L5/6 NP	264	19215	0.013739
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L5/6 NP_3	243	19215	0.012646
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L6 CT_1	157	19215	0.008171
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L6 CT_3	151	19215	0.007858
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Pvalb_5	141	19215	0.007338
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L2/3 IT_6	133	19215	0.006922
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L2/3 IT_7	128	19215	0.006661
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L5 ET_1	119	19215	0.006193
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_curated:L2/3 IT	93	19215	0.004840
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L2/3 IT_13	81	19215	0.004215
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	fable:L5/6 NP	78	19215	0.004059
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Sst Chodl_2	77	19215	0.004007
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L6 IT Car3_3	73	19215	0.003799
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Pax6_2	73	19215	0.003799
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	fable:L5 IT	62	19215	0.003227
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Vip_21	58	19215	0.003018
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Sst_5	54	19215	0.002810
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	fable:Inhibitory neuron (subclass unassigned)	54	19215	0.002810
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Sncg_3	50	19215	0.002602
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L2/3 IT_5	46	19215	0.002394
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	fable:Sst	45	19215	0.002342
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L6 IT Car3_2	44	19215	0.002290
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Vip_16	43	19215	0.002238
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Sncg_8	34	19215	0.001769
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	fable:Lamp5	34	19215	0.001769
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L2/3 IT_2	31	19215	0.001613
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Lamp5_1	31	19215	0.001613
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	fable:L6 CT	27	19215	0.001405
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	fable:L6 IT Car3	27	19215	0.001405
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	azimuth:D2 medium spiny neuron	26	19215	0.001353
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L5/6 NP_4	23	19215	0.001197
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:OPC_2_2-SEAAD	22	19215	0.001145
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Pvalb_7	22	19215	0.001145
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Pax6_3	21	19215	0.001093
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Pax6_4	21	19215	0.001093
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	fable:L6 IT	18	19215	0.000937
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Oligo_2_1-SEAAD	17	19215	0.000885
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Astro_2	16	19215	0.000833
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Pvalb_9	16	19215	0.000833
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Vip_19	16	19215	0.000833
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:OPC_2_1-SEAAD	15	19215	0.000781
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	[missing: no_source_gives_a_class]	13	19215	0.000677
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L6 CT_4	13	19215	0.000677
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:OPC_1	12	19215	0.000625
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Sncg_1	12	19215	0.000625
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Sst_10	12	19215	0.000625
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	azimuth:D1 medium spiny neuron	11	19215	0.000572
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L4 IT_1	10	19215	0.000520
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L6b_6	10	19215	0.000520
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Sst_4	9	19215	0.000468
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	fable:L4 IT	9	19215	0.000468
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L2/3 IT_1	8	19215	0.000416
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Sst Chodl_1	8	19215	0.000416
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Vip_14	8	19215	0.000416
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Astro_4	6	19215	0.000312
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L2/3 IT_3	5	19215	0.000260
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_curated:Microglia-PVM	4	19215	0.000208
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L6 CT_2	4	19215	0.000208
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:VLMC_1	4	19215	0.000208
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Vip_4	4	19215	0.000208
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	azimuth:PVALB inhibitory neuron	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Chandelier_1	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L4 IT_3	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L6b_1	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Lamp5_6	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Pvalb_1	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	fable:Endothelial cell	3	19215	0.000156
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	azimuth:SST inhibitory neuron	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_curated:Pericyte	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Astro_1	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Chandelier_2	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L6b_2	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Micro-PVM_2_3-SEAAD	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Oligo_3	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Pericyte_1	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Pvalb_10	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Sst_7	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Vip_11	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Vip_12	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Vip_2	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	fable:L6b	2	19215	0.000104
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	azimuth:Eccentric medium spiny neuron	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	azimuth:VIP inhibitory neuron	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	clawbio:InN LAMP5 LHX6 TAC1	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_curated:Endothelial	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_curated:L5 IT	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_curated:L6 IT	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_curated:OPC	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Astro_3	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L4 IT_4	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L5 IT_3	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L6 IT Car3_1	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:L6 IT_2	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Lamp5_3	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Lamp5_4	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Lamp5_Lhx6_1	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Micro-PVM_3-SEAAD	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Monocyte	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Pax6_1	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Pvalb_14	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:SMC-SEAAD	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	custom_mmc:Vip_23	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	fine	fable:L5 ET	1	19215	0.000052
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	relation	finer	9933	19215	0.516940
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	relation	different	9269	19215	0.482384
+GSE303823	Inhibitory neuron	inhibitory_neuron	mapped	relation	missing	13	19215	0.000677
+GSE303823	Microglia	microglia	azimuth	class	microglia	2180	3620	0.602210
+GSE303823	Microglia	microglia	azimuth	class	[missing: unplaced]	638	3620	0.176243
+GSE303823	Microglia	microglia	azimuth	class	other_myeloid	435	3620	0.120166
+GSE303823	Microglia	microglia	azimuth	class	oligodendrocyte	128	3620	0.035359
+GSE303823	Microglia	microglia	azimuth	class	inhibitory_neuron	107	3620	0.029558
+GSE303823	Microglia	microglia	azimuth	class	[missing: outside_vocabulary]	69	3620	0.019061
+GSE303823	Microglia	microglia	azimuth	class	astrocyte	56	3620	0.015470
+GSE303823	Microglia	microglia	azimuth	class	lymphoid	5	3620	0.001381
+GSE303823	Microglia	microglia	azimuth	class	mural	1	3620	0.000276
+GSE303823	Microglia	microglia	azimuth	class	oligodendrocyte_precursor	1	3620	0.000276
+GSE303823	Microglia	microglia	azimuth	fine	Microglia	2180	3620	0.602210
+GSE303823	Microglia	microglia	azimuth	fine	[missing: unplaced]	638	3620	0.176243
+GSE303823	Microglia	microglia	azimuth	fine	Macrophage	275	3620	0.075967
+GSE303823	Microglia	microglia	azimuth	fine	Oligodendrocyte	128	3620	0.035359
+GSE303823	Microglia	microglia	azimuth	fine	[missing: outside_vocabulary]	69	3620	0.019061
+GSE303823	Microglia	microglia	azimuth	fine	LYVE1 macrophage	63	3620	0.017403
+GSE303823	Microglia	microglia	azimuth	fine	D2 medium spiny neuron	59	3620	0.016298
+GSE303823	Microglia	microglia	azimuth	fine	cDC	58	3620	0.016022
+GSE303823	Microglia	microglia	azimuth	fine	Astrocyte	56	3620	0.015470
+GSE303823	Microglia	microglia	azimuth	fine	D1 medium spiny neuron	47	3620	0.012983
+GSE303823	Microglia	microglia	azimuth	fine	DIAPH3+ macrophage	21	3620	0.005801
+GSE303823	Microglia	microglia	azimuth	fine	M1 macrophage	9	3620	0.002486
+GSE303823	Microglia	microglia	azimuth	fine	Cycling macrophage	6	3620	0.001657
+GSE303823	Microglia	microglia	azimuth	fine	Plasma cell	3	3620	0.000829
+GSE303823	Microglia	microglia	azimuth	fine	cDC2	3	3620	0.000829
+GSE303823	Microglia	microglia	azimuth	fine	B cell	1	3620	0.000276
+GSE303823	Microglia	microglia	azimuth	fine	Oligodendrocyte progenitor cell	1	3620	0.000276
+GSE303823	Microglia	microglia	azimuth	fine	Pericyte	1	3620	0.000276
+GSE303823	Microglia	microglia	azimuth	fine	T cell	1	3620	0.000276
+GSE303823	Microglia	microglia	azimuth	fine	VIP inhibitory neuron	1	3620	0.000276
+GSE303823	Microglia	microglia	azimuth	relation	same	2180	3620	0.602210
+GSE303823	Microglia	microglia	azimuth	relation	different	733	3620	0.202486
+GSE303823	Microglia	microglia	azimuth	relation	missing	707	3620	0.195304
+GSE303823	Microglia	microglia	clawbio	class	microglia	1920	3620	0.530387
+GSE303823	Microglia	microglia	clawbio	class	[missing: not_in_object]	1659	3620	0.458287
+GSE303823	Microglia	microglia	clawbio	class	[missing: dropped_by_qc]	31	3620	0.008564
+GSE303823	Microglia	microglia	clawbio	class	oligodendrocyte	6	3620	0.001657
+GSE303823	Microglia	microglia	clawbio	class	endothelial	3	3620	0.000829
+GSE303823	Microglia	microglia	clawbio	class	fibroblast	1	3620	0.000276
+GSE303823	Microglia	microglia	clawbio	coarse	Micro	1920	3620	0.530387
+GSE303823	Microglia	microglia	clawbio	coarse	[missing: not_in_object]	1659	3620	0.458287
+GSE303823	Microglia	microglia	clawbio	coarse	[missing: dropped_by_qc]	31	3620	0.008564
+GSE303823	Microglia	microglia	clawbio	coarse	Oligo	6	3620	0.001657
+GSE303823	Microglia	microglia	clawbio	coarse	Endo	3	3620	0.000829
+GSE303823	Microglia	microglia	clawbio	coarse	Fibro	1	3620	0.000276
+GSE303823	Microglia	microglia	clawbio	fine	[missing: not_in_object]	1659	3620	0.458287
+GSE303823	Microglia	microglia	clawbio	fine	Micro P2RY12 APBB1IP	1232	3620	0.340331
+GSE303823	Microglia	microglia	clawbio	fine	Micro_unresolved	379	3620	0.104696
+GSE303823	Microglia	microglia	clawbio	fine	Micro P2RY12 GLDN	298	3620	0.082320
+GSE303823	Microglia	microglia	clawbio	fine	[missing: dropped_by_qc]	31	3620	0.008564
+GSE303823	Microglia	microglia	clawbio	fine	Micro P2RY12 CCL3	11	3620	0.003039
+GSE303823	Microglia	microglia	clawbio	fine	Oligo MOG OPALIN	4	3620	0.001105
+GSE303823	Microglia	microglia	clawbio	fine	Endo_unresolved	2	3620	0.000552
+GSE303823	Microglia	microglia	clawbio	fine	Endo CLDN5 SLC7A5	1	3620	0.000276
+GSE303823	Microglia	microglia	clawbio	fine	Fibro_unresolved	1	3620	0.000276
+GSE303823	Microglia	microglia	clawbio	fine	Oligo MOG GSN	1	3620	0.000276
+GSE303823	Microglia	microglia	clawbio	fine	Oligo_unresolved	1	3620	0.000276
+GSE303823	Microglia	microglia	clawbio	relation	missing	1690	3620	0.466851
+GSE303823	Microglia	microglia	clawbio	relation	finer	1541	3620	0.425691
+GSE303823	Microglia	microglia	clawbio	relation	same	379	3620	0.104696
+GSE303823	Microglia	microglia	clawbio	relation	different	10	3620	0.002762
+GSE303823	Microglia	microglia	custom_curated	class	microglia	3413	3620	0.942818
+GSE303823	Microglia	microglia	custom_curated	class	oligodendrocyte	175	3620	0.048343
+GSE303823	Microglia	microglia	custom_curated	class	[missing: outside_vocabulary]	21	3620	0.005801
+GSE303823	Microglia	microglia	custom_curated	class	[missing: dropped_by_qc]	3	3620	0.000829
+GSE303823	Microglia	microglia	custom_curated	class	endothelial	3	3620	0.000829
+GSE303823	Microglia	microglia	custom_curated	class	mural	2	3620	0.000552
+GSE303823	Microglia	microglia	custom_curated	class	oligodendrocyte_precursor	2	3620	0.000552
+GSE303823	Microglia	microglia	custom_curated	class	lymphoid	1	3620	0.000276
+GSE303823	Microglia	microglia	custom_curated	coarse	Immune	3414	3620	0.943094
+GSE303823	Microglia	microglia	custom_curated	coarse	Glia	177	3620	0.048895
+GSE303823	Microglia	microglia	custom_curated	coarse	[missing: outside_vocabulary]	21	3620	0.005801
+GSE303823	Microglia	microglia	custom_curated	coarse	Vascular	5	3620	0.001381
+GSE303823	Microglia	microglia	custom_curated	coarse	[missing: dropped_by_qc]	3	3620	0.000829
+GSE303823	Microglia	microglia	custom_curated	fine	Microglia-PVM	3413	3620	0.942818
+GSE303823	Microglia	microglia	custom_curated	fine	Oligodendrocyte	175	3620	0.048343
+GSE303823	Microglia	microglia	custom_curated	fine	[missing: outside_vocabulary]	21	3620	0.005801
+GSE303823	Microglia	microglia	custom_curated	fine	Endothelial	3	3620	0.000829
+GSE303823	Microglia	microglia	custom_curated	fine	[missing: dropped_by_qc]	3	3620	0.000829
+GSE303823	Microglia	microglia	custom_curated	fine	OPC	2	3620	0.000552
+GSE303823	Microglia	microglia	custom_curated	fine	Pericyte	2	3620	0.000552
+GSE303823	Microglia	microglia	custom_curated	fine	Lymphocyte (T/NK)	1	3620	0.000276
+GSE303823	Microglia	microglia	custom_curated	relation	same	3413	3620	0.942818
+GSE303823	Microglia	microglia	custom_curated	relation	different	183	3620	0.050552
+GSE303823	Microglia	microglia	custom_curated	relation	missing	24	3620	0.006630
+GSE303823	Microglia	microglia	custom_mmc	class	microglia	2943	3620	0.812983
+GSE303823	Microglia	microglia	custom_mmc	class	oligodendrocyte	658	3620	0.181768
+GSE303823	Microglia	microglia	custom_mmc	class	excitatory_neuron	6	3620	0.001657
+GSE303823	Microglia	microglia	custom_mmc	class	[missing: dropped_by_qc]	3	3620	0.000829
+GSE303823	Microglia	microglia	custom_mmc	class	oligodendrocyte_precursor	3	3620	0.000829
+GSE303823	Microglia	microglia	custom_mmc	class	astrocyte	2	3620	0.000552
+GSE303823	Microglia	microglia	custom_mmc	class	endothelial	2	3620	0.000552
+GSE303823	Microglia	microglia	custom_mmc	class	lymphoid	2	3620	0.000552
+GSE303823	Microglia	microglia	custom_mmc	class	inhibitory_neuron	1	3620	0.000276
+GSE303823	Microglia	microglia	custom_mmc	coarse	Microglia-PVM	2945	3620	0.813536
+GSE303823	Microglia	microglia	custom_mmc	coarse	Oligodendrocyte	658	3620	0.181768
+GSE303823	Microglia	microglia	custom_mmc	coarse	L4 IT	3	3620	0.000829
+GSE303823	Microglia	microglia	custom_mmc	coarse	OPC	3	3620	0.000829
+GSE303823	Microglia	microglia	custom_mmc	coarse	[missing: dropped_by_qc]	3	3620	0.000829
+GSE303823	Microglia	microglia	custom_mmc	coarse	Astrocyte	2	3620	0.000552
+GSE303823	Microglia	microglia	custom_mmc	coarse	Endothelial	2	3620	0.000552
+GSE303823	Microglia	microglia	custom_mmc	coarse	L5/6 NP	2	3620	0.000552
+GSE303823	Microglia	microglia	custom_mmc	coarse	L6 CT	1	3620	0.000276
+GSE303823	Microglia	microglia	custom_mmc	coarse	Sst	1	3620	0.000276
+GSE303823	Microglia	microglia	custom_mmc	fine	Micro-PVM_2	1319	3620	0.364365
+GSE303823	Microglia	microglia	custom_mmc	fine	Micro-PVM_2_3-SEAAD	798	3620	0.220442
+GSE303823	Microglia	microglia	custom_mmc	fine	Micro-PVM_3-SEAAD	612	3620	0.169061
+GSE303823	Microglia	microglia	custom_mmc	fine	Oligo_2_1-SEAAD	606	3620	0.167403
+GSE303823	Microglia	microglia	custom_mmc	fine	Micro-PVM_1	89	3620	0.024586
+GSE303823	Microglia	microglia	custom_mmc	fine	Micro-PVM_2_1-SEAAD	73	3620	0.020166
+GSE303823	Microglia	microglia	custom_mmc	fine	Micro-PVM_4-SEAAD	52	3620	0.014365
+GSE303823	Microglia	microglia	custom_mmc	fine	Oligo_1	19	3620	0.005249
+GSE303823	Microglia	microglia	custom_mmc	fine	Oligo_2	18	3620	0.004972
+GSE303823	Microglia	microglia	custom_mmc	fine	Oligo_3	10	3620	0.002762
+GSE303823	Microglia	microglia	custom_mmc	fine	Oligo_4	5	3620	0.001381
+GSE303823	Microglia	microglia	custom_mmc	fine	OPC_2_1-SEAAD	3	3620	0.000829
+GSE303823	Microglia	microglia	custom_mmc	fine	[missing: dropped_by_qc]	3	3620	0.000829
+GSE303823	Microglia	microglia	custom_mmc	fine	Endo_1	2	3620	0.000552
+GSE303823	Microglia	microglia	custom_mmc	fine	L4 IT_1	2	3620	0.000552
+GSE303823	Microglia	microglia	custom_mmc	fine	Lymphocyte	2	3620	0.000552
+GSE303823	Microglia	microglia	custom_mmc	fine	Astro_2	1	3620	0.000276
+GSE303823	Microglia	microglia	custom_mmc	fine	Astro_4	1	3620	0.000276
+GSE303823	Microglia	microglia	custom_mmc	fine	L4 IT_3	1	3620	0.000276
+GSE303823	Microglia	microglia	custom_mmc	fine	L5/6 NP_2	1	3620	0.000276
+GSE303823	Microglia	microglia	custom_mmc	fine	L5/6 NP_6	1	3620	0.000276
+GSE303823	Microglia	microglia	custom_mmc	fine	L6 CT_3	1	3620	0.000276
+GSE303823	Microglia	microglia	custom_mmc	fine	Sst_19	1	3620	0.000276
+GSE303823	Microglia	microglia	custom_mmc	relation	finer	2943	3620	0.812983
+GSE303823	Microglia	microglia	custom_mmc	relation	different	674	3620	0.186188
+GSE303823	Microglia	microglia	custom_mmc	relation	missing	3	3620	0.000829
+GSE303823	Microglia	microglia	f2_mmc	class	[missing: not_in_object]	3620	3620	1.000000
+GSE303823	Microglia	microglia	f2_mmc	coarse	[missing: not_in_object]	3620	3620	1.000000
+GSE303823	Microglia	microglia	f2_mmc	fine	[missing: not_in_object]	3620	3620	1.000000
+GSE303823	Microglia	microglia	f2_mmc	relation	missing	3620	3620	1.000000
+GSE303823	Microglia	microglia	fable	class	microglia	2599	3620	0.717956
+GSE303823	Microglia	microglia	fable	class	[missing: dropped_by_qc]	576	3620	0.159116
+GSE303823	Microglia	microglia	fable	class	oligodendrocyte	157	3620	0.043370
+GSE303823	Microglia	microglia	fable	class	other_myeloid	144	3620	0.039779
+GSE303823	Microglia	microglia	fable	class	[missing: outside_vocabulary]	131	3620	0.036188
+GSE303823	Microglia	microglia	fable	class	lymphoid	12	3620	0.003315
+GSE303823	Microglia	microglia	fable	class	endothelial	1	3620	0.000276
+GSE303823	Microglia	microglia	fable	coarse	Microglia	2005	3620	0.553867
+GSE303823	Microglia	microglia	fable	coarse	Microglia (PVM-like, CD163+/F13A1+)	594	3620	0.164088
+GSE303823	Microglia	microglia	fable	coarse	[missing: dropped_by_qc]	576	3620	0.159116
+GSE303823	Microglia	microglia	fable	coarse	Oligodendrocyte	157	3620	0.043370
+GSE303823	Microglia	microglia	fable	coarse	Perivascular macrophage	144	3620	0.039779
+GSE303823	Microglia	microglia	fable	coarse	[missing: outside_vocabulary]	131	3620	0.036188
+GSE303823	Microglia	microglia	fable	coarse	T cell (T/NK not separable)	12	3620	0.003315
+GSE303823	Microglia	microglia	fable	coarse	Endothelial cell	1	3620	0.000276
+GSE303823	Microglia	microglia	fable	fine	Microglia	2005	3620	0.553867
+GSE303823	Microglia	microglia	fable	fine	Microglia (PVM-like, CD163+/F13A1+)	594	3620	0.164088
+GSE303823	Microglia	microglia	fable	fine	[missing: dropped_by_qc]	576	3620	0.159116
+GSE303823	Microglia	microglia	fable	fine	Oligodendrocyte	157	3620	0.043370
+GSE303823	Microglia	microglia	fable	fine	Perivascular macrophage	144	3620	0.039779
+GSE303823	Microglia	microglia	fable	fine	[missing: outside_vocabulary]	131	3620	0.036188
+GSE303823	Microglia	microglia	fable	fine	T cell (T/NK not separable)	12	3620	0.003315
+GSE303823	Microglia	microglia	fable	fine	Endothelial cell	1	3620	0.000276
+GSE303823	Microglia	microglia	fable	relation	same	2005	3620	0.553867
+GSE303823	Microglia	microglia	fable	relation	missing	707	3620	0.195304
+GSE303823	Microglia	microglia	fable	relation	finer	594	3620	0.164088
+GSE303823	Microglia	microglia	fable	relation	different	314	3620	0.086740
+GSE303823	Microglia	microglia	mapped	class	microglia	3420	3620	0.944751
+GSE303823	Microglia	microglia	mapped	class	oligodendrocyte	185	3620	0.051105
+GSE303823	Microglia	microglia	mapped	class	endothelial	3	3620	0.000829
+GSE303823	Microglia	microglia	mapped	class	excitatory_neuron	3	3620	0.000829
+GSE303823	Microglia	microglia	mapped	class	inhibitory_neuron	2	3620	0.000552
+GSE303823	Microglia	microglia	mapped	class	mural	2	3620	0.000552
+GSE303823	Microglia	microglia	mapped	class	oligodendrocyte_precursor	2	3620	0.000552
+GSE303823	Microglia	microglia	mapped	class	[missing: no_source_gives_a_class]	1	3620	0.000276
+GSE303823	Microglia	microglia	mapped	class	astrocyte	1	3620	0.000276
+GSE303823	Microglia	microglia	mapped	class	lymphoid	1	3620	0.000276
+GSE303823	Microglia	microglia	mapped	fine	custom_curated:Microglia-PVM	3413	3620	0.942818
+GSE303823	Microglia	microglia	mapped	fine	custom_curated:Oligodendrocyte	175	3620	0.048343
+GSE303823	Microglia	microglia	mapped	fine	custom_mmc:Oligo_2_1-SEAAD	7	3620	0.001934
+GSE303823	Microglia	microglia	mapped	fine	custom_curated:Endothelial	3	3620	0.000829
+GSE303823	Microglia	microglia	mapped	fine	fable:Microglia	3	3620	0.000829
+GSE303823	Microglia	microglia	mapped	fine	fable:Oligodendrocyte	3	3620	0.000829
+GSE303823	Microglia	microglia	mapped	fine	custom_curated:OPC	2	3620	0.000552
+GSE303823	Microglia	microglia	mapped	fine	custom_curated:Pericyte	2	3620	0.000552
+GSE303823	Microglia	microglia	mapped	fine	custom_mmc:Micro-PVM_2	2	3620	0.000552
+GSE303823	Microglia	microglia	mapped	fine	[missing: no_source_gives_a_class]	1	3620	0.000276
+GSE303823	Microglia	microglia	mapped	fine	azimuth:D2 medium spiny neuron	1	3620	0.000276
+GSE303823	Microglia	microglia	mapped	fine	clawbio:Micro_unresolved	1	3620	0.000276
+GSE303823	Microglia	microglia	mapped	fine	custom_curated:Lymphocyte (T/NK)	1	3620	0.000276
+GSE303823	Microglia	microglia	mapped	fine	custom_mmc:Astro_2	1	3620	0.000276
+GSE303823	Microglia	microglia	mapped	fine	custom_mmc:L5/6 NP_2	1	3620	0.000276
+GSE303823	Microglia	microglia	mapped	fine	custom_mmc:L5/6 NP_6	1	3620	0.000276
+GSE303823	Microglia	microglia	mapped	fine	custom_mmc:L6 CT_3	1	3620	0.000276
+GSE303823	Microglia	microglia	mapped	fine	custom_mmc:Micro-PVM_3-SEAAD	1	3620	0.000276
+GSE303823	Microglia	microglia	mapped	fine	custom_mmc:Sst_19	1	3620	0.000276
+GSE303823	Microglia	microglia	mapped	relation	same	3417	3620	0.943923
+GSE303823	Microglia	microglia	mapped	relation	different	199	3620	0.054972
+GSE303823	Microglia	microglia	mapped	relation	finer	3	3620	0.000829
+GSE303823	Microglia	microglia	mapped	relation	missing	1	3620	0.000276
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	class	oligodendrocyte	25794	32021	0.805534
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	class	[missing: unplaced]	3611	32021	0.112770
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	class	[missing: outside_vocabulary]	2422	32021	0.075638
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	class	astrocyte	94	32021	0.002936
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	class	oligodendrocyte_precursor	62	32021	0.001936
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	class	inhibitory_neuron	23	32021	0.000718
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	class	excitatory_neuron	12	32021	0.000375
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	class	lymphoid	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	class	other_myeloid	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	Oligodendrocyte	25794	32021	0.805534
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	[missing: unplaced]	3611	32021	0.112770
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	[missing: outside_vocabulary]	2422	32021	0.075638
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	Astrocyte	90	32021	0.002811
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	Oligodendrocyte progenitor cell	62	32021	0.001936
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	VIP inhibitory neuron	14	32021	0.000437
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	Hippocampal dentate gyrus neuron	5	32021	0.000156
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	Fibrous astrocyte	4	32021	0.000125
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	PAX2 inhibitory neuron	4	32021	0.000125
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	PVALB inhibitory neuron	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	Pyramidal neuron	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	SV2C inhibitory neuron	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	Amygdala excitatory neuron	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	D2 medium spiny neuron	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	L2/3 excitatory neuron	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	L5b excitatory neuron	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	M1 macrophage	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	NK cell	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	Plasma cell	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	TSHZ2 L4/5 excitatory neuron	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	fine	Thalamic excitatory neuron	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	relation	same	25794	32021	0.805534
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	relation	missing	6033	32021	0.188408
+GSE303823	Oligodendrocyte	oligodendrocyte	azimuth	relation	different	194	32021	0.006059
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	class	oligodendrocyte	23007	32021	0.718497
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	class	[missing: not_in_object]	8905	32021	0.278099
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	class	[missing: dropped_by_qc]	67	32021	0.002092
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	class	microglia	14	32021	0.000437
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	class	endothelial	12	32021	0.000375
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	class	mural	8	32021	0.000250
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	class	inhibitory_neuron	4	32021	0.000125
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	class	astrocyte	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	class	oligodendrocyte_precursor	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	coarse	Oligo	23007	32021	0.718497
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	coarse	[missing: not_in_object]	8905	32021	0.278099
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	coarse	[missing: dropped_by_qc]	67	32021	0.002092
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	coarse	Micro	14	32021	0.000437
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	coarse	Endo	12	32021	0.000375
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	coarse	SMC	8	32021	0.000250
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	coarse	Inh	4	32021	0.000125
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	coarse	Astro	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	coarse	OPC	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	fine	Oligo MOG OPALIN	20672	32021	0.645576
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	fine	[missing: not_in_object]	8905	32021	0.278099
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	fine	Oligo MOG GSN	1941	32021	0.060616
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	fine	Oligo MOG FRY	365	32021	0.011399
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	fine	[missing: dropped_by_qc]	67	32021	0.002092
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	fine	Oligo_unresolved	29	32021	0.000906
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	fine	Micro_unresolved	13	32021	0.000406
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	fine	Endo_unresolved	10	32021	0.000312
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	fine	SMC_unresolved	7	32021	0.000219
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	fine	Inh_unresolved	4	32021	0.000125
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	fine	Astro_unresolved	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	fine	Endo CLDN5 IL1R1	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	fine	Endo CLDN5 SLC7A5	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	fine	Micro P2RY12 GLDN	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	fine	OPC PDGFRA PCDH15	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	fine	OPC_unresolved	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	fine	SMC ACTA2 CNN1	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	relation	finer	22978	32021	0.717592
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	relation	missing	8972	32021	0.280191
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	relation	different	42	32021	0.001312
+GSE303823	Oligodendrocyte	oligodendrocyte	clawbio	relation	same	29	32021	0.000906
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	class	oligodendrocyte	30363	32021	0.948221
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	class	[missing: outside_vocabulary]	1602	32021	0.050030
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	class	microglia	16	32021	0.000500
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	class	mural	14	32021	0.000437
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	class	endothelial	9	32021	0.000281
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	class	excitatory_neuron	5	32021	0.000156
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	class	oligodendrocyte_precursor	5	32021	0.000156
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	class	inhibitory_neuron	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	class	[missing: dropped_by_qc]	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	class	astrocyte	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	class	lymphoid	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	coarse	Glia	30369	32021	0.948409
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	coarse	[missing: outside_vocabulary]	1602	32021	0.050030
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	coarse	Vascular	23	32021	0.000718
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	coarse	Immune	17	32021	0.000531
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	coarse	Neuron (glutamatergic)	5	32021	0.000156
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	coarse	Neuron (GABAergic)	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	coarse	[missing: dropped_by_qc]	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	fine	Oligodendrocyte	30363	32021	0.948221
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	fine	[missing: outside_vocabulary]	1602	32021	0.050030
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	fine	Microglia-PVM	16	32021	0.000500
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	fine	Pericyte	14	32021	0.000437
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	fine	Endothelial	9	32021	0.000281
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	fine	OPC	5	32021	0.000156
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	fine	L2/3 IT	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	fine	L6b	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	fine	[missing: dropped_by_qc]	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	fine	Astrocyte	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	fine	L6 CT	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	fine	Lamp5	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	fine	Lymphocyte (T/NK)	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	fine	Sst	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	fine	Vip	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	relation	same	30363	32021	0.948221
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	relation	missing	1604	32021	0.050092
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_curated	relation	different	54	32021	0.001686
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	class	oligodendrocyte	31776	32021	0.992349
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	class	excitatory_neuron	71	32021	0.002217
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	class	inhibitory_neuron	45	32021	0.001405
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	class	astrocyte	41	32021	0.001280
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	class	oligodendrocyte_precursor	39	32021	0.001218
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	class	mural	14	32021	0.000437
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	class	microglia	12	32021	0.000375
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	class	other_myeloid	7	32021	0.000219
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	class	endothelial	5	32021	0.000156
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	class	lymphoid	5	32021	0.000156
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	class	fibroblast	4	32021	0.000125
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	class	[missing: dropped_by_qc]	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	Oligodendrocyte	31776	32021	0.992349
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	Astrocyte	41	32021	0.001280
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	OPC	39	32021	0.001218
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	L2/3 IT	25	32021	0.000781
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	Microglia-PVM	24	32021	0.000750
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	VLMC	18	32021	0.000562
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	L5 ET	13	32021	0.000406
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	L4 IT	10	32021	0.000312
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	Sst	10	32021	0.000312
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	Vip	9	32021	0.000281
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	L6 IT Car3	6	32021	0.000187
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	Pax6	6	32021	0.000187
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	Endothelial	5	32021	0.000156
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	L6b	5	32021	0.000156
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	L5/6 NP	4	32021	0.000125
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	L6 CT	4	32021	0.000125
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	Lamp5	4	32021	0.000125
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	Pvalb	4	32021	0.000125
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	Sst Chodl	4	32021	0.000125
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	Chandelier	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	L5 IT	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	Sncg	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	Lamp5 Lhx6	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	[missing: dropped_by_qc]	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	coarse	L6 IT	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Oligo_2_1-SEAAD	24994	32021	0.780550
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Oligo_1	3321	32021	0.103713
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Oligo_2	1819	32021	0.056806
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Oligo_4	1080	32021	0.033728
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Oligo_3	562	32021	0.017551
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	OPC_2_2-SEAAD	23	32021	0.000718
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Astro_6-SEAAD	19	32021	0.000593
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	OPC_1	14	32021	0.000437
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Astro_4	11	32021	0.000344
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L5 ET_1	10	32021	0.000312
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Micro-PVM_4-SEAAD	10	32021	0.000312
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Astro_3	9	32021	0.000281
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	SMC-SEAAD	9	32021	0.000281
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L2/3 IT_7	8	32021	0.000250
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Monocyte	7	32021	0.000219
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L2/3 IT_13	5	32021	0.000156
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Lymphocyte	5	32021	0.000156
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L2/3 IT_6	4	32021	0.000125
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	VLMC_1	4	32021	0.000125
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Chandelier_1	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Endo_2	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L2/3 IT_3	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L4 IT_1	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L4 IT_3	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L5 ET_2	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L6 IT Car3_2	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L6 IT Car3_3	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L6b_1	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Pax6_2	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Pericyte_2-SEAAD	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Sst Chodl_1	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Vip_21	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Astro_1	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Endo_3	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L2/3 IT_2	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L4 IT_2	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L4 IT_4	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L6 CT_1	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L6b_3	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Lamp5_1	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Lamp5_Lhx6_1	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	OPC_2_1-SEAAD	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Pax6_4	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Pericyte_1	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Pvalb_13	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Pvalb_7	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Sst_2	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Sst_9	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Vip_11	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	[missing: dropped_by_qc]	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L2/3 IT_1	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L2/3 IT_10	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L2/3 IT_12	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L5 IT_2	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L5 IT_6	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L5 IT_7	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L5/6 NP_1	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L5/6 NP_2	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L5/6 NP_3	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L5/6 NP_4	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L6 CT_2	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L6 CT_3	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	L6 IT_1	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Lamp5_2	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Lamp5_5	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Micro-PVM_2_3-SEAAD	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Micro-PVM_3-SEAAD	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Pax6_1	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Sncg_2	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Sncg_3	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Sncg_4	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Sst Chodl_2	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Sst_1	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Sst_10	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Sst_13	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Sst_22	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Sst_23	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Sst_7	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Vip_14	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Vip_2	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Vip_23	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	fine	Vip_9	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	relation	finer	31776	32021	0.992349
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	relation	different	243	32021	0.007589
+GSE303823	Oligodendrocyte	oligodendrocyte	custom_mmc	relation	missing	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	f2_mmc	class	[missing: not_in_object]	32021	32021	1.000000
+GSE303823	Oligodendrocyte	oligodendrocyte	f2_mmc	coarse	[missing: not_in_object]	32021	32021	1.000000
+GSE303823	Oligodendrocyte	oligodendrocyte	f2_mmc	fine	[missing: not_in_object]	32021	32021	1.000000
+GSE303823	Oligodendrocyte	oligodendrocyte	f2_mmc	relation	missing	32021	32021	1.000000
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	class	oligodendrocyte	30559	32021	0.954342
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	class	[missing: dropped_by_qc]	1231	32021	0.038444
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	class	endothelial	134	32021	0.004185
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	class	[missing: outside_vocabulary]	87	32021	0.002717
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	class	lymphoid	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	class	inhibitory_neuron	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	class	microglia	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	class	astrocyte	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	class	excitatory_neuron	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	class	mural	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	coarse	Oligodendrocyte	30559	32021	0.954342
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	coarse	[missing: dropped_by_qc]	1231	32021	0.038444
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	coarse	Endothelial cell	134	32021	0.004185
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	coarse	[missing: outside_vocabulary]	87	32021	0.002717
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	coarse	T cell (T/NK not separable)	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	coarse	Inhibitory neuron	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	coarse	Microglia	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	coarse	Astrocyte	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	coarse	Excitatory neuron	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	coarse	Mural cell (pericyte/SMC mixed)	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	fine	Oligodendrocyte	30559	32021	0.954342
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	fine	[missing: dropped_by_qc]	1231	32021	0.038444
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	fine	Endothelial cell	134	32021	0.004185
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	fine	[missing: outside_vocabulary]	87	32021	0.002717
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	fine	T cell (T/NK not separable)	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	fine	Microglia	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	fine	Astrocyte	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	fine	L6 CT	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	fine	Lamp5	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	fine	Mural cell (pericyte/SMC mixed)	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	fine	Pvalb	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	relation	same	30559	32021	0.954342
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	relation	missing	1318	32021	0.041160
+GSE303823	Oligodendrocyte	oligodendrocyte	fable	relation	different	144	32021	0.004497
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	class	oligodendrocyte	31797	32021	0.993005
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	class	endothelial	146	32021	0.004560
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	class	microglia	18	32021	0.000562
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	class	mural	16	32021	0.000500
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	class	astrocyte	11	32021	0.000344
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	class	excitatory_neuron	11	32021	0.000344
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	class	oligodendrocyte_precursor	9	32021	0.000281
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	class	inhibitory_neuron	8	32021	0.000250
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	class	lymphoid	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	class	fibroblast	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	class	other_myeloid	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_curated:Oligodendrocyte	30363	32021	0.948221
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	fable:Oligodendrocyte	1327	32021	0.041442
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	fable:Endothelial cell	134	32021	0.004185
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:Oligo_4	48	32021	0.001499
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:Oligo_2_1-SEAAD	41	32021	0.001280
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_curated:Microglia-PVM	16	32021	0.000500
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_curated:Pericyte	14	32021	0.000437
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_curated:Endothelial	9	32021	0.000281
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:Oligo_1	7	32021	0.000219
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_curated:OPC	5	32021	0.000156
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:Astro_6-SEAAD	5	32021	0.000156
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	clawbio:Oligo_unresolved	4	32021	0.000125
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:OPC_2_2-SEAAD	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:Oligo_3	3	32021	0.000094
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	clawbio:Astro_unresolved	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	clawbio:Oligo MOG OPALIN	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_curated:L2/3 IT	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_curated:L6b	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:Astro_3	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:Lymphocyte	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:Vip_21	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	fable:Microglia	2	32021	0.000062
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	azimuth:Oligodendrocyte	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	clawbio:Endo CLDN5 IL1R1	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	clawbio:Endo_unresolved	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	clawbio:Oligo MOG FRY	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_curated:Astrocyte	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_curated:L6 CT	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_curated:Lamp5	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_curated:Lymphocyte (T/NK)	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_curated:Sst	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_curated:Vip	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:Astro_1	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:Endo_2	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:L2/3 IT_13	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:L2/3 IT_6	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:L2/3 IT_7	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:L5 IT_2	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:L5/6 NP_1	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:L6 IT Car3_2	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:Monocyte	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:OPC_1	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:Pericyte_1	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:Pericyte_2-SEAAD	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:VLMC_1	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	custom_mmc:Vip_23	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	fable:Lamp5	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	fine	fable:Pvalb	1	32021	0.000031
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	relation	same	31695	32021	0.989819
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	relation	different	224	32021	0.006995
+GSE303823	Oligodendrocyte	oligodendrocyte	mapped	relation	finer	102	32021	0.003185
+GSE303823	OPC	oligodendrocyte_precursor	azimuth	class	[missing: unplaced]	1962	3852	0.509346
+GSE303823	OPC	oligodendrocyte_precursor	azimuth	class	oligodendrocyte_precursor	1470	3852	0.381620
+GSE303823	OPC	oligodendrocyte_precursor	azimuth	class	[missing: outside_vocabulary]	380	3852	0.098650
+GSE303823	OPC	oligodendrocyte_precursor	azimuth	class	oligodendrocyte	34	3852	0.008827
+GSE303823	OPC	oligodendrocyte_precursor	azimuth	class	inhibitory_neuron	5	3852	0.001298
+GSE303823	OPC	oligodendrocyte_precursor	azimuth	class	astrocyte	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	azimuth	fine	[missing: unplaced]	1962	3852	0.509346
+GSE303823	OPC	oligodendrocyte_precursor	azimuth	fine	Oligodendrocyte progenitor cell	1470	3852	0.381620
+GSE303823	OPC	oligodendrocyte_precursor	azimuth	fine	[missing: outside_vocabulary]	380	3852	0.098650
+GSE303823	OPC	oligodendrocyte_precursor	azimuth	fine	Oligodendrocyte	34	3852	0.008827
+GSE303823	OPC	oligodendrocyte_precursor	azimuth	fine	Midbrain-derived inhibitory neuron	4	3852	0.001038
+GSE303823	OPC	oligodendrocyte_precursor	azimuth	fine	Astrocyte	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	azimuth	fine	Eccentric medium spiny neuron	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	azimuth	relation	missing	2342	3852	0.607996
+GSE303823	OPC	oligodendrocyte_precursor	azimuth	relation	same	1470	3852	0.381620
+GSE303823	OPC	oligodendrocyte_precursor	azimuth	relation	different	40	3852	0.010384
+GSE303823	OPC	oligodendrocyte_precursor	clawbio	class	oligodendrocyte_precursor	2205	3852	0.572430
+GSE303823	OPC	oligodendrocyte_precursor	clawbio	class	[missing: not_in_object]	1639	3852	0.425493
+GSE303823	OPC	oligodendrocyte_precursor	clawbio	class	[missing: dropped_by_qc]	8	3852	0.002077
+GSE303823	OPC	oligodendrocyte_precursor	clawbio	coarse	OPC	2205	3852	0.572430
+GSE303823	OPC	oligodendrocyte_precursor	clawbio	coarse	[missing: not_in_object]	1639	3852	0.425493
+GSE303823	OPC	oligodendrocyte_precursor	clawbio	coarse	[missing: dropped_by_qc]	8	3852	0.002077
+GSE303823	OPC	oligodendrocyte_precursor	clawbio	fine	OPC PDGFRA PCDH15	2185	3852	0.567238
+GSE303823	OPC	oligodendrocyte_precursor	clawbio	fine	[missing: not_in_object]	1639	3852	0.425493
+GSE303823	OPC	oligodendrocyte_precursor	clawbio	fine	COP GPR17 SOX4	15	3852	0.003894
+GSE303823	OPC	oligodendrocyte_precursor	clawbio	fine	[missing: dropped_by_qc]	8	3852	0.002077
+GSE303823	OPC	oligodendrocyte_precursor	clawbio	fine	OPC_unresolved	5	3852	0.001298
+GSE303823	OPC	oligodendrocyte_precursor	clawbio	relation	finer	2200	3852	0.571132
+GSE303823	OPC	oligodendrocyte_precursor	clawbio	relation	missing	1647	3852	0.427570
+GSE303823	OPC	oligodendrocyte_precursor	clawbio	relation	same	5	3852	0.001298
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	class	oligodendrocyte_precursor	3827	3852	0.993510
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	class	[missing: dropped_by_qc]	11	3852	0.002856
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	class	[missing: outside_vocabulary]	7	3852	0.001817
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	class	oligodendrocyte	4	3852	0.001038
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	class	excitatory_neuron	2	3852	0.000519
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	class	microglia	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	coarse	Glia	3831	3852	0.994548
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	coarse	[missing: dropped_by_qc]	11	3852	0.002856
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	coarse	[missing: outside_vocabulary]	7	3852	0.001817
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	coarse	Neuron (glutamatergic)	2	3852	0.000519
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	coarse	Immune	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	fine	OPC	3827	3852	0.993510
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	fine	[missing: dropped_by_qc]	11	3852	0.002856
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	fine	[missing: outside_vocabulary]	7	3852	0.001817
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	fine	Oligodendrocyte	4	3852	0.001038
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	fine	L2/3 IT	2	3852	0.000519
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	fine	Microglia-PVM	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	relation	same	3827	3852	0.993510
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	relation	missing	18	3852	0.004673
+GSE303823	OPC	oligodendrocyte_precursor	custom_curated	relation	different	7	3852	0.001817
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	class	oligodendrocyte_precursor	3616	3852	0.938733
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	class	oligodendrocyte	197	3852	0.051142
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	class	[missing: dropped_by_qc]	11	3852	0.002856
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	class	microglia	10	3852	0.002596
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	class	inhibitory_neuron	9	3852	0.002336
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	class	excitatory_neuron	4	3852	0.001038
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	class	mural	2	3852	0.000519
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	class	astrocyte	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	class	endothelial	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	class	other_myeloid	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	coarse	OPC	3616	3852	0.938733
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	coarse	Oligodendrocyte	197	3852	0.051142
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	coarse	Microglia-PVM	11	3852	0.002856
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	coarse	[missing: dropped_by_qc]	11	3852	0.002856
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	coarse	Pax6	4	3852	0.001038
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	coarse	L6 CT	2	3852	0.000519
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	coarse	Sst	2	3852	0.000519
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	coarse	VLMC	2	3852	0.000519
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	coarse	Vip	2	3852	0.000519
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	coarse	Astrocyte	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	coarse	Endothelial	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	coarse	L5 ET	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	coarse	L5/6 NP	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	coarse	Lamp5 Lhx6	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	OPC_2_1-SEAAD	2868	3852	0.744548
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	OPC_2_2-SEAAD	522	3852	0.135514
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	OPC_2	143	3852	0.037124
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Oligo_2_1-SEAAD	117	3852	0.030374
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	OPC_1	83	3852	0.021547
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Oligo_3	76	3852	0.019730
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	[missing: dropped_by_qc]	11	3852	0.002856
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Micro-PVM_3-SEAAD	6	3852	0.001558
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Micro-PVM_2_3-SEAAD	3	3852	0.000779
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Oligo_1	3	3852	0.000779
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Pax6_4	2	3852	0.000519
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	SMC-SEAAD	2	3852	0.000519
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Astro_5	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Endo_1	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	L5 ET_1	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	L5/6 NP_2	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	L6 CT_1	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	L6 CT_4	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Lamp5_Lhx6_1	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Micro-PVM_2	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Monocyte	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Oligo_2	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Pax6_1	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Pax6_2	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Sst_2	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Sst_23	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Vip_14	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	fine	Vip_2	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	relation	finer	3616	3852	0.938733
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	relation	different	225	3852	0.058411
+GSE303823	OPC	oligodendrocyte_precursor	custom_mmc	relation	missing	11	3852	0.002856
+GSE303823	OPC	oligodendrocyte_precursor	f2_mmc	class	[missing: not_in_object]	3852	3852	1.000000
+GSE303823	OPC	oligodendrocyte_precursor	f2_mmc	coarse	[missing: not_in_object]	3852	3852	1.000000
+GSE303823	OPC	oligodendrocyte_precursor	f2_mmc	fine	[missing: not_in_object]	3852	3852	1.000000
+GSE303823	OPC	oligodendrocyte_precursor	f2_mmc	relation	missing	3852	3852	1.000000
+GSE303823	OPC	oligodendrocyte_precursor	fable	class	oligodendrocyte_precursor	3594	3852	0.933022
+GSE303823	OPC	oligodendrocyte_precursor	fable	class	[missing: dropped_by_qc]	241	3852	0.062565
+GSE303823	OPC	oligodendrocyte_precursor	fable	class	oligodendrocyte	14	3852	0.003634
+GSE303823	OPC	oligodendrocyte_precursor	fable	class	microglia	2	3852	0.000519
+GSE303823	OPC	oligodendrocyte_precursor	fable	class	excitatory_neuron	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	fable	coarse	Oligodendrocyte precursor cell	3594	3852	0.933022
+GSE303823	OPC	oligodendrocyte_precursor	fable	coarse	[missing: dropped_by_qc]	241	3852	0.062565
+GSE303823	OPC	oligodendrocyte_precursor	fable	coarse	Oligodendrocyte	14	3852	0.003634
+GSE303823	OPC	oligodendrocyte_precursor	fable	coarse	Microglia	2	3852	0.000519
+GSE303823	OPC	oligodendrocyte_precursor	fable	coarse	Excitatory neuron	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	fable	fine	Oligodendrocyte precursor cell	3594	3852	0.933022
+GSE303823	OPC	oligodendrocyte_precursor	fable	fine	[missing: dropped_by_qc]	241	3852	0.062565
+GSE303823	OPC	oligodendrocyte_precursor	fable	fine	Oligodendrocyte	14	3852	0.003634
+GSE303823	OPC	oligodendrocyte_precursor	fable	fine	Microglia	2	3852	0.000519
+GSE303823	OPC	oligodendrocyte_precursor	fable	fine	L2/3 IT	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	fable	relation	same	3594	3852	0.933022
+GSE303823	OPC	oligodendrocyte_precursor	fable	relation	missing	241	3852	0.062565
+GSE303823	OPC	oligodendrocyte_precursor	fable	relation	different	17	3852	0.004413
+GSE303823	OPC	oligodendrocyte_precursor	mapped	class	oligodendrocyte_precursor	3834	3852	0.995327
+GSE303823	OPC	oligodendrocyte_precursor	mapped	class	oligodendrocyte	13	3852	0.003375
+GSE303823	OPC	oligodendrocyte_precursor	mapped	class	excitatory_neuron	2	3852	0.000519
+GSE303823	OPC	oligodendrocyte_precursor	mapped	class	microglia	2	3852	0.000519
+GSE303823	OPC	oligodendrocyte_precursor	mapped	class	[missing: no_source_gives_a_class]	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	mapped	fine	custom_curated:OPC	3827	3852	0.993510
+GSE303823	OPC	oligodendrocyte_precursor	mapped	fine	azimuth:Oligodendrocyte	5	3852	0.001298
+GSE303823	OPC	oligodendrocyte_precursor	mapped	fine	fable:Oligodendrocyte precursor cell	5	3852	0.001298
+GSE303823	OPC	oligodendrocyte_precursor	mapped	fine	custom_curated:Oligodendrocyte	4	3852	0.001038
+GSE303823	OPC	oligodendrocyte_precursor	mapped	fine	fable:Oligodendrocyte	3	3852	0.000779
+GSE303823	OPC	oligodendrocyte_precursor	mapped	fine	azimuth:Oligodendrocyte progenitor cell	2	3852	0.000519
+GSE303823	OPC	oligodendrocyte_precursor	mapped	fine	custom_curated:L2/3 IT	2	3852	0.000519
+GSE303823	OPC	oligodendrocyte_precursor	mapped	fine	[missing: no_source_gives_a_class]	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	mapped	fine	custom_curated:Microglia-PVM	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	mapped	fine	custom_mmc:Oligo_2_1-SEAAD	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	mapped	fine	fable:Microglia	1	3852	0.000260
+GSE303823	OPC	oligodendrocyte_precursor	mapped	relation	same	3834	3852	0.995327
+GSE303823	OPC	oligodendrocyte_precursor	mapped	relation	different	17	3852	0.004413
+GSE303823	OPC	oligodendrocyte_precursor	mapped	relation	missing	1	3852	0.000260

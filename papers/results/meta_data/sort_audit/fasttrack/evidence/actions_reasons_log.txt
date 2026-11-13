@@ -46,3 +46,28 @@ Times are UTC.
                    63971740 f7_ev_unsorted1 16 CPU 64G 4h  GSE243292 GSE303823 GSE138852
                    63971741 f7_ev_unsorted2 16 CPU 64G 4h  GSE284141 GSE287652
                    Four jobs = the limit; assembly (02_assemble.py) is submitted when GSE263468 and GSE327289 are done.
+2026-11-13T12:10Z  All four evidence jobs COMPLETED: 63971738 GSE263468 6 min 26 s; 63971739 GSE327289 1 min 32 s; 63971740
+                   GSE243292+GSE303823+GSE138852 6 min 27 s; 63971741 GSE284141+GSE287652 4 min 55 s. Logs in logs/f7_ev_*.
+                   Note: inside the container `nproc` printed 1 although Slurm allocated 16 CPUs (sacct TotalCPU not
+                   recorded). The Scrublet pool still finished GSE263468's 243 libraries in 324 s. Not investigated further.
+2026-11-13T12:56Z  (F7 was paused by a provider rate limit between ~12:10 and 12:56.) On resume: re-checked sacct (all four
+                   COMPLETED, exit 0) and per_study/ (35 files, every study with all five outputs) before using anything.
+                   Checked GSE263468 and GSE327289 summaries: 424,528 and 37,265 nuclei, 0 non-integer, 0 negative, keys
+                   unique, 0 zero-count nuclei; Scrublet scored 242/243 and 76/76 libraries, every scored library got a
+                   threshold. Panels NOT changed after seeing results.
+2026-11-13T13:00Z  63973101 f7_assemble1 (02_assemble.py --studies GSE263468 GSE327289): COMPLETED 8 s. READY written at
+                   13:00:20Z with 461,793 nuclei and the five unsorted studies listed as still to come;
+                   evidence.tsv.gz sha256 at that point 62267a082286b2e8fb0f81287dd8511efd9625a0e6d85dcde224bac76d4a2dfd.
+2026-11-13T13:00Z  63973102 f7_assemble2 (--dependency=afterok:63973101; the five unsorted studies): COMPLETED 7 s. READY
+                   updated 13:00:29Z: all seven studies, 891,195 nuclei;
+                   evidence.tsv.gz sha256 33b268cb78ebc7f2eca6fb558471866a5e570868dc352d4398a473c4697b830f.
+2026-11-13T13:01Z  63973148 f7_checkf1 (03_check_against_f1.py vs harvest/counts/): n_counts, n_genes, pct_mito equal for
+                   every nucleus of all seven studies (check_against_f1.tsv).
+2026-11-13T13:04Z  63973168 f7_verify (04_verify.py): 891,195 rows, cell_key unique, study order as the manifest, all fractions
+                   and scores in [0,1]. Only empty fields: 57 nuclei of one GSE263468 library (doublet columns; <100 nuclei)
+                   and pct_mito for all of GSE327289. verify_evidence.tsv.
+2026-11-13T13:06Z  Pruned (per study): GSE263468 AQP4, PLP1, PDGFRA, TMEM119, NKG7, CLDN5, ACTA2, LUM, COL1A2, FOXJ1;
+                   GSE327289 CBLN2, TMEM119 (+16 absent); GSE243292 FCN1, LUM, FOXJ1; GSE303823 FCN1, S100A9, MS4A1, LUM,
+                   FOXJ1; GSE284141 TMEM119, MS4A1, CNN1, LUM, FOXJ1; GSE138852 none (21 absent; 11 of 13 MT genes);
+                   GSE287652 LUM, FOXJ1. README.md updated with these and the caveats. Small tables copied to the Mac
+                   (fasttrack/evidence/results/).

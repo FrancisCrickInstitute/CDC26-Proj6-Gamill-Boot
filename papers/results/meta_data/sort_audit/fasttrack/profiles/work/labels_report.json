@@ -1,0 +1,356 @@
+{
+ "GSE263468": {
+  "cells": 424528,
+  "labelled": 394349,
+  "excl": 9767,
+  "in_final_without_mmc": 0,
+  "ids_only_in_harvest": 0,
+  "ids_only_in_first_pass": 0,
+  "subclass_differs": 0,
+  "excl_differs": 0,
+  "library_differs": 0,
+  "n_genes_differs": 0,
+  "nonneuronal_subclass_to_group": [
+   {
+    "group_first": "Astrocyte",
+    "group": "astrocyte",
+    "n": 14943
+   },
+   {
+    "group_first": "Endothelial",
+    "group": "endothelial",
+    "n": 255
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "lymphoid",
+    "n": 83
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "microglia",
+    "n": 4768
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "other_myeloid",
+    "n": 37
+   },
+   {
+    "group_first": "OPC",
+    "group": "oligodendrocyte_precursor",
+    "n": 6263
+   },
+   {
+    "group_first": "Oligodendrocyte",
+    "group": "oligodendrocyte",
+    "n": 36195
+   },
+   {
+    "group_first": "VLMC",
+    "group": "fibroblast",
+    "n": 236
+   },
+   {
+    "group_first": "VLMC",
+    "group": "mural",
+    "n": 405
+   }
+  ]
+ },
+ "GSE243292": {
+  "cells": 122606,
+  "labelled": 121693,
+  "excl": 3717,
+  "in_final_without_mmc": 0,
+  "ids_only_in_harvest": 0,
+  "ids_only_in_first_pass": 0,
+  "subclass_differs": 0,
+  "excl_differs": 0,
+  "library_differs": 0,
+  "n_genes_differs": 0,
+  "nonneuronal_subclass_to_group": [
+   {
+    "group_first": "Astrocyte",
+    "group": "astrocyte",
+    "n": 13861
+   },
+   {
+    "group_first": "Endothelial",
+    "group": "endothelial",
+    "n": 392
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "lymphoid",
+    "n": 13
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "microglia",
+    "n": 3112
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "other_myeloid",
+    "n": 27
+   },
+   {
+    "group_first": "OPC",
+    "group": "oligodendrocyte_precursor",
+    "n": 6002
+   },
+   {
+    "group_first": "Oligodendrocyte",
+    "group": "oligodendrocyte",
+    "n": 47286
+   },
+   {
+    "group_first": "VLMC",
+    "group": "fibroblast",
+    "n": 277
+   },
+   {
+    "group_first": "VLMC",
+    "group": "mural",
+    "n": 553
+   }
+  ]
+ },
+ "GSE303823": {
+  "cells": 87470,
+  "labelled": 86930,
+  "excl": 1713,
+  "in_final_without_mmc": 0,
+  "ids_only_in_harvest": 0,
+  "ids_only_in_first_pass": 0,
+  "subclass_differs": 0,
+  "excl_differs": 0,
+  "library_differs": 0,
+  "n_genes_differs": 0,
+  "nonneuronal_subclass_to_group": [
+   {
+    "group_first": "Astrocyte",
+    "group": "astrocyte",
+    "n": 9988
+   },
+   {
+    "group_first": "Endothelial",
+    "group": "endothelial",
+    "n": 452
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "lymphoid",
+    "n": 38
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "microglia",
+    "n": 2988
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "other_myeloid",
+    "n": 10
+   },
+   {
+    "group_first": "OPC",
+    "group": "oligodendrocyte_precursor",
+    "n": 3789
+   },
+   {
+    "group_first": "Oligodendrocyte",
+    "group": "oligodendrocyte",
+    "n": 32760
+   },
+   {
+    "group_first": "VLMC",
+    "group": "fibroblast",
+    "n": 217
+   },
+   {
+    "group_first": "VLMC",
+    "group": "mural",
+    "n": 368
+   }
+  ]
+ },
+ "GSE284141": {
+  "cells": 178406,
+  "labelled": 152281,
+  "excl": 9989,
+  "in_final_without_mmc": 0,
+  "ids_only_in_harvest": 0,
+  "ids_only_in_first_pass": 0,
+  "subclass_differs": 0,
+  "excl_differs": 0,
+  "library_differs": 0,
+  "n_genes_differs": 0,
+  "nonneuronal_subclass_to_group": [
+   {
+    "group_first": "Astrocyte",
+    "group": "astrocyte",
+    "n": 13806
+   },
+   {
+    "group_first": "Endothelial",
+    "group": "endothelial",
+    "n": 2408
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "lymphoid",
+    "n": 255
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "microglia",
+    "n": 6904
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "other_myeloid",
+    "n": 57
+   },
+   {
+    "group_first": "OPC",
+    "group": "oligodendrocyte_precursor",
+    "n": 7400
+   },
+   {
+    "group_first": "Oligodendrocyte",
+    "group": "oligodendrocyte",
+    "n": 53476
+   },
+   {
+    "group_first": "VLMC",
+    "group": "fibroblast",
+    "n": 670
+   },
+   {
+    "group_first": "VLMC",
+    "group": "mural",
+    "n": 2482
+   }
+  ]
+ },
+ "GSE138852": {
+  "cells": 13214,
+  "labelled": 12267,
+  "excl": 496,
+  "in_final_without_mmc": 0,
+  "ids_only_in_harvest": 0,
+  "ids_only_in_first_pass": 0,
+  "subclass_differs": 0,
+  "excl_differs": 0,
+  "library_differs": 0,
+  "n_genes_differs": 0,
+  "nonneuronal_subclass_to_group": [
+   {
+    "group_first": "Astrocyte",
+    "group": "astrocyte",
+    "n": 2185
+   },
+   {
+    "group_first": "Endothelial",
+    "group": "endothelial",
+    "n": 33
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "lymphoid",
+    "n": 13
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "microglia",
+    "n": 467
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "other_myeloid",
+    "n": 7
+   },
+   {
+    "group_first": "OPC",
+    "group": "oligodendrocyte_precursor",
+    "n": 1400
+   },
+   {
+    "group_first": "Oligodendrocyte",
+    "group": "oligodendrocyte",
+    "n": 7145
+   },
+   {
+    "group_first": "VLMC",
+    "group": "fibroblast",
+    "n": 75
+   },
+   {
+    "group_first": "VLMC",
+    "group": "mural",
+    "n": 86
+   }
+  ]
+ },
+ "GSE287652": {
+  "cells": 27706,
+  "labelled": 27027,
+  "excl": 4613,
+  "in_final_without_mmc": 0,
+  "ids_only_in_harvest": 0,
+  "ids_only_in_first_pass": 0,
+  "subclass_differs": 0,
+  "excl_differs": 0,
+  "library_differs": 0,
+  "n_genes_differs": 0,
+  "nonneuronal_subclass_to_group": [
+   {
+    "group_first": "Astrocyte",
+    "group": "astrocyte",
+    "n": 2714
+   },
+   {
+    "group_first": "Endothelial",
+    "group": "endothelial",
+    "n": 379
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "lymphoid",
+    "n": 55
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "microglia",
+    "n": 1440
+   },
+   {
+    "group_first": "Microglia-PVM",
+    "group": "other_myeloid",
+    "n": 48
+   },
+   {
+    "group_first": "OPC",
+    "group": "oligodendrocyte_precursor",
+    "n": 1526
+   },
+   {
+    "group_first": "Oligodendrocyte",
+    "group": "oligodendrocyte",
+    "n": 8090
+   },
+   {
+    "group_first": "VLMC",
+    "group": "fibroblast",
+    "n": 189
+   },
+   {
+    "group_first": "VLMC",
+    "group": "mural",
+    "n": 472
+   }
+  ]
+ }
+}

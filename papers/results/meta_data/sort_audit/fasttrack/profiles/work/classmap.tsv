@@ -1,0 +1,28 @@
+group	mmc_class	broad_class	n_cells	basis
+Chandelier		inhibitory_neuron	4248	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+L2/3 IT		excitatory_neuron	153950	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+L4 IT		excitatory_neuron	69789	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+L5 ET		excitatory_neuron	5122	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+L5 IT		excitatory_neuron	49261	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+L5/6 NP		excitatory_neuron	13156	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+L6 CT		excitatory_neuron	17444	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+L6 IT		excitatory_neuron	27794	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+L6 IT Car3		excitatory_neuron	11009	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+L6b		excitatory_neuron	15909	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+Lamp5		inhibitory_neuron	14780	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+Lamp5 Lhx6		inhibitory_neuron	6108	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+Pax6		inhibitory_neuron	4345	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+Pvalb		inhibitory_neuron	35388	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+Sncg		inhibitory_neuron	8520	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+Sst		inhibitory_neuron	26861	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+Sst Chodl		inhibitory_neuron	1722	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+Vip		inhibitory_neuron	30041	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+astrocyte		astrocyte	57497	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+endothelial		endothelial	3919	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+fibroblast		fibroblast	1664	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+lymphoid		lymphoid	457	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+microglia		microglia	19679	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+mural		mural	4366	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+oligodendrocyte		oligodendrocyte	184952	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+oligodendrocyte_precursor		oligodendrocyte_precursor	26380	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise
+other_myeloid		other_myeloid	186	F1 harvest: cus_mmc_subclass for neurons, cus_mmc_broad otherwise

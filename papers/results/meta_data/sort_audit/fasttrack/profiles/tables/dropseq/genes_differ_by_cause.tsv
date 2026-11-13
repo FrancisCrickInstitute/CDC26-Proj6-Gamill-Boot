@@ -1,0 +1,53 @@
+comparison	group	primary_category	direction	n_genes
+within_paired_dropseq	Chandelier	neuronal_ambient(other-neuron marker)	higher_in_A	11
+within_paired_dropseq	Chandelier	neuronal_ambient(other-neuron marker)	lower_in_A	2
+within_paired_dropseq	Chandelier	non_neuronal_ambient(glial marker)	higher_in_A	13
+within_paired_dropseq	Chandelier	non_neuronal_ambient(glial marker)	lower_in_A	65
+within_paired_dropseq	Chandelier	non_nuclear_ambient(mito/ribo)	lower_in_A	2
+within_paired_dropseq	Chandelier	other	higher_in_A	91
+within_paired_dropseq	Chandelier	other	lower_in_A	52
+within_paired_dropseq	Chandelier	sex_linked	higher_in_A	3
+within_paired_dropseq	Chandelier	sex_linked	lower_in_A	5
+within_paired_dropseq	L5 ET	neuronal_ambient(other-neuron marker)	higher_in_A	1
+within_paired_dropseq	L5 ET	neuronal_ambient(other-neuron marker)	lower_in_A	1
+within_paired_dropseq	L5 ET	non_neuronal_ambient(glial marker)	higher_in_A	1
+within_paired_dropseq	L5 ET	non_neuronal_ambient(glial marker)	lower_in_A	5
+within_paired_dropseq	L5 ET	other	higher_in_A	13
+within_paired_dropseq	L5 ET	other	lower_in_A	8
+within_paired_dropseq	L5 ET	sex_linked	lower_in_A	1
+within_paired_dropseq	Lamp5	other	higher_in_A	1
+within_paired_dropseq	Lamp5 Lhx6	neuronal_ambient(other-neuron marker)	higher_in_A	1
+within_paired_dropseq	Lamp5 Lhx6	neuronal_ambient(other-neuron marker)	lower_in_A	1
+within_paired_dropseq	Lamp5 Lhx6	non_neuronal_ambient(glial marker)	higher_in_A	6
+within_paired_dropseq	Lamp5 Lhx6	non_neuronal_ambient(glial marker)	lower_in_A	8
+within_paired_dropseq	Lamp5 Lhx6	non_nuclear_ambient(mito/ribo)	higher_in_A	1
+within_paired_dropseq	Lamp5 Lhx6	other	higher_in_A	16
+within_paired_dropseq	Lamp5 Lhx6	other	lower_in_A	9
+within_paired_dropseq	Lamp5 Lhx6	sex_linked	higher_in_A	1
+within_paired_dropseq	Pax6	neuronal_ambient(other-neuron marker)	higher_in_A	9
+within_paired_dropseq	Pax6	neuronal_ambient(other-neuron marker)	lower_in_A	1
+within_paired_dropseq	Pax6	non_neuronal_ambient(glial marker)	higher_in_A	12
+within_paired_dropseq	Pax6	non_neuronal_ambient(glial marker)	lower_in_A	44
+within_paired_dropseq	Pax6	non_nuclear_ambient(mito/ribo)	higher_in_A	1
+within_paired_dropseq	Pax6	non_nuclear_ambient(mito/ribo)	lower_in_A	1
+within_paired_dropseq	Pax6	other	higher_in_A	94
+within_paired_dropseq	Pax6	other	lower_in_A	56
+within_paired_dropseq	Pax6	sex_linked	higher_in_A	1
+within_paired_dropseq	Pax6	sex_linked	lower_in_A	7
+within_paired_dropseq	Sncg	neuronal_ambient(other-neuron marker)	higher_in_A	1
+within_paired_dropseq	Sncg	non_neuronal_ambient(glial marker)	higher_in_A	1
+within_paired_dropseq	Sncg	non_neuronal_ambient(glial marker)	lower_in_A	1
+within_paired_dropseq	Sncg	other	higher_in_A	12
+within_paired_dropseq	Sncg	other	lower_in_A	2
+within_paired_dropseq	Sst	non_neuronal_ambient(glial marker)	lower_in_A	1
+within_paired_dropseq	Sst Chodl	neuronal_ambient(other-neuron marker)	higher_in_A	11
+within_paired_dropseq	Sst Chodl	neuronal_ambient(other-neuron marker)	lower_in_A	1
+within_paired_dropseq	Sst Chodl	non_neuronal_ambient(glial marker)	higher_in_A	61
+within_paired_dropseq	Sst Chodl	non_neuronal_ambient(glial marker)	lower_in_A	92
+within_paired_dropseq	Sst Chodl	non_nuclear_ambient(mito/ribo)	higher_in_A	1
+within_paired_dropseq	Sst Chodl	non_nuclear_ambient(mito/ribo)	lower_in_A	3
+within_paired_dropseq	Sst Chodl	other	higher_in_A	259
+within_paired_dropseq	Sst Chodl	other	lower_in_A	213
+within_paired_dropseq	Sst Chodl	sex_linked	higher_in_A	14
+within_paired_dropseq	Sst Chodl	sex_linked	lower_in_A	7
+within_paired_dropseq	Vip	non_neuronal_ambient(glial marker)	lower_in_A	1

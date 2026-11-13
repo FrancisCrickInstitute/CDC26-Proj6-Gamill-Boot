@@ -1,0 +1,1612 @@
+study	author_label	author_class	source	source_level	value	n_cells	n_author_cells	share
+GSE138852	doublet	[authors: outside_vocabulary]	azimuth	class	[missing: not_in_object]	405	405	1.000000
+GSE138852	doublet	[authors: outside_vocabulary]	azimuth	fine	[missing: not_in_object]	405	405	1.000000
+GSE138852	doublet	[authors: outside_vocabulary]	azimuth	relation	missing	405	405	1.000000
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	class	oligodendrocyte_precursor	112	405	0.276543
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	class	astrocyte	60	405	0.148148
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	class	[missing: dropped_by_qc]	52	405	0.128395
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	class	excitatory_neuron	51	405	0.125926
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	class	inhibitory_neuron	49	405	0.120988
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	class	oligodendrocyte	41	405	0.101235
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	class	microglia	20	405	0.049383
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	class	fibroblast	15	405	0.037037
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	class	endothelial	3	405	0.007407
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	class	mural	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	coarse	OPC	112	405	0.276543
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	coarse	Astro	60	405	0.148148
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	coarse	[missing: dropped_by_qc]	52	405	0.128395
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	coarse	Exc	51	405	0.125926
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	coarse	Inh	49	405	0.120988
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	coarse	Oligo	41	405	0.101235
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	coarse	Micro	20	405	0.049383
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	coarse	Fibro	15	405	0.037037
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	coarse	Endo	3	405	0.007407
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	coarse	Pericyte	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	coarse	SMC	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	OPC PDGFRA PCDH15	104	405	0.256790
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	[missing: dropped_by_qc]	52	405	0.128395
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	Astro_unresolved	48	405	0.118519
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	Exc_unresolved	45	405	0.111111
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	Inh_unresolved	40	405	0.098765
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	Oligo MOG OPALIN	30	405	0.074074
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	Micro_unresolved	17	405	0.041975
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	Oligo_unresolved	11	405	0.027160
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	VLMC COL1A2 SLC13A3	11	405	0.027160
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	Astro GFAP FABP7	6	405	0.014815
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	OPC_unresolved	5	405	0.012346
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	Fibro_unresolved	4	405	0.009877
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	L2-3 CUX2 NTNG1 PALMD	4	405	0.009877
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	Astro GFAP AQP1	3	405	0.007407
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	COP GPR17 SOX4	3	405	0.007407
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	Endo_unresolved	3	405	0.007407
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	Micro P2RY12 APBB1IP	3	405	0.007407
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	Astro AQP4 OSMR	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	InN LAMP5 LHX6 TAC1	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	InN VIP CLSTN2	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	Astro AQP4 SLC1A2	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	InN LAMP5 ADAMTS20	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	InN LAMP5 RELN	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	InN PVALB HPSE	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	InN PVALB PDE3A	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	InN VIP MEGF11 LHFP	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	L2-3 CUX2 ACVR1C THSD7A	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	L6 FEZF2 SYT6 CDH9	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	Pericyte_unresolved	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	fine	SMC_unresolved	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	relation	not_comparable (authors_outside_vocabulary)	353	405	0.871605
+GSE138852	doublet	[authors: outside_vocabulary]	clawbio	relation	missing	52	405	0.128395
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	class	oligodendrocyte_precursor	120	405	0.296296
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	class	[missing: outside_vocabulary]	108	405	0.266667
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	class	[missing: dropped_by_qc]	69	405	0.170370
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	class	astrocyte	37	405	0.091358
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	class	microglia	18	405	0.044444
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	class	mural	18	405	0.044444
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	class	inhibitory_neuron	14	405	0.034568
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	class	excitatory_neuron	9	405	0.022222
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	class	oligodendrocyte	9	405	0.022222
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	class	endothelial	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	class	lymphoid	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	coarse	Glia	166	405	0.409877
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	coarse	[missing: outside_vocabulary]	108	405	0.266667
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	coarse	[missing: dropped_by_qc]	69	405	0.170370
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	coarse	Vascular	20	405	0.049383
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	coarse	Immune	19	405	0.046914
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	coarse	Neuron (GABAergic)	14	405	0.034568
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	coarse	Neuron (glutamatergic)	9	405	0.022222
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	fine	OPC	120	405	0.296296
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	fine	[missing: outside_vocabulary]	108	405	0.266667
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	fine	[missing: dropped_by_qc]	69	405	0.170370
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	fine	Astrocyte	37	405	0.091358
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	fine	Microglia-PVM	18	405	0.044444
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	fine	Pericyte	18	405	0.044444
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	fine	L2/3 IT	9	405	0.022222
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	fine	Oligodendrocyte	9	405	0.022222
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	fine	Vip	7	405	0.017284
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	fine	Lamp5	6	405	0.014815
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	fine	Endothelial	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	fine	Lymphocyte (T/NK)	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	fine	Pvalb	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	relation	not_comparable (authors_outside_vocabulary)	228	405	0.562963
+GSE138852	doublet	[authors: outside_vocabulary]	custom_curated	relation	missing	177	405	0.437037
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	class	oligodendrocyte	94	405	0.232099
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	class	oligodendrocyte_precursor	94	405	0.232099
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	class	[missing: dropped_by_qc]	69	405	0.170370
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	class	inhibitory_neuron	45	405	0.111111
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	class	astrocyte	42	405	0.103704
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	class	excitatory_neuron	26	405	0.064198
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	class	fibroblast	14	405	0.034568
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	class	mural	9	405	0.022222
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	class	microglia	7	405	0.017284
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	class	endothelial	3	405	0.007407
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	class	lymphoid	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	class	other_myeloid	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	OPC	94	405	0.232099
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	Oligodendrocyte	94	405	0.232099
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	[missing: dropped_by_qc]	69	405	0.170370
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	Astrocyte	42	405	0.103704
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	VLMC	23	405	0.056790
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	Vip	14	405	0.034568
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	Microglia-PVM	9	405	0.022222
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	Pax6	7	405	0.017284
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	L2/3 IT	6	405	0.014815
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	Lamp5	6	405	0.014815
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	Lamp5 Lhx6	5	405	0.012346
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	L5/6 NP	4	405	0.009877
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	L6 IT Car3	4	405	0.009877
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	Sst	4	405	0.009877
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	Endothelial	3	405	0.007407
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	L4 IT	3	405	0.007407
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	L5 IT	3	405	0.007407
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	Pvalb	3	405	0.007407
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	Sncg	3	405	0.007407
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	L6 CT	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	L6 IT	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	Sst Chodl	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	Chandelier	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	L5 ET	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	coarse	L6b	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	[missing: dropped_by_qc]	69	405	0.170370
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	OPC_1	50	405	0.123457
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_3	39	405	0.096296
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	OPC_2_1-SEAAD	33	405	0.081481
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_4	24	405	0.059259
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_2_1-SEAAD	22	405	0.054321
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	VLMC_1	14	405	0.034568
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Astro_4	13	405	0.032099
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	OPC_2_2-SEAAD	9	405	0.022222
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Astro_5	8	405	0.019753
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Astro_6-SEAAD	7	405	0.017284
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Astro_2	5	405	0.012346
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Astro_3	5	405	0.012346
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Lamp5_Lhx6_1	5	405	0.012346
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_2	5	405	0.012346
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Pericyte_2-SEAAD	5	405	0.012346
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Astro_1	4	405	0.009877
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Lamp5_1	4	405	0.009877
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_1	4	405	0.009877
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Pax6_1	4	405	0.009877
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	SMC-SEAAD	3	405	0.007407
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Vip_21	3	405	0.007407
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Endo_2	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_7	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L4 IT_4	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L5 IT_7	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L5/6 NP_3	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L6 CT_2	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L6 IT Car3_2	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Lamp5_3	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Micro-PVM_2_3-SEAAD	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Micro-PVM_3-SEAAD	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Micro-PVM_4-SEAAD	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	OPC_2	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_15	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Sst Chodl_2	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Sst_1	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Vip_1	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Vip_2	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Vip_4	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Chandelier_1	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Endo_1	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_1	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_13	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_2	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_3	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L4 IT_1	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L5 ET_2	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L5 IT_6	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L5/6 NP_2	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L5/6 NP_6	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L6 IT Car3_1	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L6 IT Car3_3	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L6 IT_1	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L6 IT_2	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	L6b_5	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Lymphocyte	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Micro-PVM_2	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Monocyte	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Pax6_2	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Pax6_3	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Pax6_4	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Pericyte_1	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_9	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Sncg_3	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Sncg_4	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Sncg_6	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Sst_13	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Sst_19	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Vip_14	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Vip_16	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Vip_18	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Vip_23	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	fine	Vip_6	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	relation	not_comparable (authors_outside_vocabulary)	336	405	0.829630
+GSE138852	doublet	[authors: outside_vocabulary]	custom_mmc	relation	missing	69	405	0.170370
+GSE138852	doublet	[authors: outside_vocabulary]	f2_mmc	class	[missing: not_in_object]	405	405	1.000000
+GSE138852	doublet	[authors: outside_vocabulary]	f2_mmc	coarse	[missing: not_in_object]	405	405	1.000000
+GSE138852	doublet	[authors: outside_vocabulary]	f2_mmc	fine	[missing: not_in_object]	405	405	1.000000
+GSE138852	doublet	[authors: outside_vocabulary]	f2_mmc	relation	missing	405	405	1.000000
+GSE138852	doublet	[authors: outside_vocabulary]	fable	class	[missing: dropped_by_qc]	102	405	0.251852
+GSE138852	doublet	[authors: outside_vocabulary]	fable	class	oligodendrocyte_precursor	84	405	0.207407
+GSE138852	doublet	[authors: outside_vocabulary]	fable	class	oligodendrocyte	56	405	0.138272
+GSE138852	doublet	[authors: outside_vocabulary]	fable	class	astrocyte	54	405	0.133333
+GSE138852	doublet	[authors: outside_vocabulary]	fable	class	[missing: outside_vocabulary]	38	405	0.093827
+GSE138852	doublet	[authors: outside_vocabulary]	fable	class	endothelial	33	405	0.081481
+GSE138852	doublet	[authors: outside_vocabulary]	fable	class	inhibitory_neuron	12	405	0.029630
+GSE138852	doublet	[authors: outside_vocabulary]	fable	class	microglia	10	405	0.024691
+GSE138852	doublet	[authors: outside_vocabulary]	fable	class	fibroblast	9	405	0.022222
+GSE138852	doublet	[authors: outside_vocabulary]	fable	class	mural	4	405	0.009877
+GSE138852	doublet	[authors: outside_vocabulary]	fable	class	excitatory_neuron	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	fable	class	lymphoid	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	fable	coarse	[missing: dropped_by_qc]	102	405	0.251852
+GSE138852	doublet	[authors: outside_vocabulary]	fable	coarse	Oligodendrocyte precursor cell	84	405	0.207407
+GSE138852	doublet	[authors: outside_vocabulary]	fable	coarse	Oligodendrocyte	56	405	0.138272
+GSE138852	doublet	[authors: outside_vocabulary]	fable	coarse	Astrocyte	54	405	0.133333
+GSE138852	doublet	[authors: outside_vocabulary]	fable	coarse	[missing: outside_vocabulary]	38	405	0.093827
+GSE138852	doublet	[authors: outside_vocabulary]	fable	coarse	Endothelial cell	33	405	0.081481
+GSE138852	doublet	[authors: outside_vocabulary]	fable	coarse	Inhibitory neuron	12	405	0.029630
+GSE138852	doublet	[authors: outside_vocabulary]	fable	coarse	Fibroblast/VLMC	9	405	0.022222
+GSE138852	doublet	[authors: outside_vocabulary]	fable	coarse	Microglia	9	405	0.022222
+GSE138852	doublet	[authors: outside_vocabulary]	fable	coarse	Excitatory neuron	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	fable	coarse	Mural cell (pericyte/SMC mixed)	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	fable	coarse	Pericyte	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	fable	coarse	Microglia (PVM-like, CD163+/F13A1+)	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	fable	coarse	T cell (T/NK not separable)	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	fable	fine	[missing: dropped_by_qc]	102	405	0.251852
+GSE138852	doublet	[authors: outside_vocabulary]	fable	fine	Oligodendrocyte precursor cell	84	405	0.207407
+GSE138852	doublet	[authors: outside_vocabulary]	fable	fine	Oligodendrocyte	56	405	0.138272
+GSE138852	doublet	[authors: outside_vocabulary]	fable	fine	Astrocyte	54	405	0.133333
+GSE138852	doublet	[authors: outside_vocabulary]	fable	fine	[missing: outside_vocabulary]	38	405	0.093827
+GSE138852	doublet	[authors: outside_vocabulary]	fable	fine	Endothelial cell	33	405	0.081481
+GSE138852	doublet	[authors: outside_vocabulary]	fable	fine	Fibroblast/VLMC	9	405	0.022222
+GSE138852	doublet	[authors: outside_vocabulary]	fable	fine	Microglia	9	405	0.022222
+GSE138852	doublet	[authors: outside_vocabulary]	fable	fine	Lamp5	5	405	0.012346
+GSE138852	doublet	[authors: outside_vocabulary]	fable	fine	Vip	5	405	0.012346
+GSE138852	doublet	[authors: outside_vocabulary]	fable	fine	Mural cell (pericyte/SMC mixed)	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	fable	fine	Pericyte	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	fable	fine	Pvalb	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	fable	fine	L2/3 IT	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	fable	fine	L6 CT	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	fable	fine	Microglia (PVM-like, CD163+/F13A1+)	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	fable	fine	T cell (T/NK not separable)	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	fable	relation	not_comparable (authors_outside_vocabulary)	265	405	0.654321
+GSE138852	doublet	[authors: outside_vocabulary]	fable	relation	missing	140	405	0.345679
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	class	oligodendrocyte_precursor	124	405	0.306173
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	class	astrocyte	70	405	0.172840
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	class	oligodendrocyte	70	405	0.172840
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	class	endothelial	31	405	0.076543
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	class	excitatory_neuron	30	405	0.074074
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	class	inhibitory_neuron	25	405	0.061728
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	class	microglia	20	405	0.049383
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	class	mural	18	405	0.044444
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	class	[missing: no_source_gives_a_class]	16	405	0.039506
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	class	lymphoid	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_curated:OPC	120	405	0.296296
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	fable:Oligodendrocyte	48	405	0.118519
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_curated:Astrocyte	37	405	0.091358
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	fable:Endothelial cell	29	405	0.071605
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	fable:Astrocyte	25	405	0.061728
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_curated:Microglia-PVM	18	405	0.044444
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_curated:Pericyte	18	405	0.044444
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	[missing: no_source_gives_a_class]	16	405	0.039506
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	clawbio:Exc_unresolved	15	405	0.037037
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_curated:L2/3 IT	9	405	0.022222
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_curated:Oligodendrocyte	9	405	0.022222
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_curated:Vip	7	405	0.017284
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	clawbio:Inh_unresolved	6	405	0.014815
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_curated:Lamp5	6	405	0.014815
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	clawbio:Astro_unresolved	4	405	0.009877
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	clawbio:Oligo MOG OPALIN	4	405	0.009877
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_mmc:Oligo_4	4	405	0.009877
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	fable:Oligodendrocyte precursor cell	3	405	0.007407
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	clawbio:L2-3 CUX2 NTNG1 PALMD	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	clawbio:Oligo_unresolved	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_curated:Endothelial	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_mmc:Astro_4	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_mmc:Astro_5	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	fable:Microglia	2	405	0.004938
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	clawbio:InN LAMP5 RELN	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	clawbio:InN PVALB PDE3A	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	clawbio:InN VIP CLSTN2	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	clawbio:L6 FEZF2 SYT6 CDH9	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_curated:Lymphocyte (T/NK)	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_curated:Pvalb	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_mmc:L4 IT_1	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_mmc:OPC_1	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_mmc:Oligo_2	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_mmc:Oligo_2_1-SEAAD	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	custom_mmc:Oligo_3	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	fable:L2/3 IT	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	fable:L6 CT	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	fable:Pvalb	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	fine	fable:Vip	1	405	0.002469
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	relation	not_comparable (authors_outside_vocabulary)	389	405	0.960494
+GSE138852	doublet	[authors: outside_vocabulary]	mapped	relation	missing	16	405	0.039506
+GSE138852	neuron	[authors: outside_vocabulary]	azimuth	class	[missing: not_in_object]	656	656	1.000000
+GSE138852	neuron	[authors: outside_vocabulary]	azimuth	fine	[missing: not_in_object]	656	656	1.000000
+GSE138852	neuron	[authors: outside_vocabulary]	azimuth	relation	missing	656	656	1.000000
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	class	inhibitory_neuron	466	656	0.710366
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	class	excitatory_neuron	161	656	0.245427
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	class	[missing: dropped_by_qc]	22	656	0.033537
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	class	oligodendrocyte	7	656	0.010671
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	coarse	Inh	466	656	0.710366
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	coarse	Exc	161	656	0.245427
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	coarse	[missing: dropped_by_qc]	22	656	0.033537
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	coarse	Oligo	7	656	0.010671
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	Inh_unresolved	117	656	0.178354
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	Exc_unresolved	109	656	0.166159
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN VIP HS3ST3B1	37	656	0.056402
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN VIP ADAM12	30	656	0.045732
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN LAMP5 ADAMTS20	27	656	0.041159
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	[missing: dropped_by_qc]	22	656	0.033537
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	L2-3 CUX2 NTNG1 PALMD	20	656	0.030488
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN ADARB2 SFRP2	19	656	0.028963
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN SST TRPC7	19	656	0.028963
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN ADARB2 FAM19A1	16	656	0.024390
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN VIP CLSTN2	16	656	0.024390
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN VIP EXPH5	16	656	0.024390
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN LAMP5 LHX6 TAC1	14	656	0.021341
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN PVALB HPSE	13	656	0.019817
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN ADARB2 COL5A2	12	656	0.018293
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN SST ADAMTSL1	10	656	0.015244
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN VIP MEGF11 LHFP	10	656	0.015244
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN PVALB PDE3A	9	656	0.013720
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN PVALB PIEZO2	9	656	0.013720
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN VIP FREM2	9	656	0.013720
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN LAMP5 RELN	8	656	0.012195
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN VIP SCML4	8	656	0.012195
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	L2-3 CUX2 ACVR1C THSD7A	8	656	0.012195
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN LAMP5 BMP7	7	656	0.010671
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN LAMP5 LHX6 PROX1	7	656	0.010671
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN PVALB GRIN2C	7	656	0.010671
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN SST FREM1	7	656	0.010671
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN ADARB2 RGS10	6	656	0.009146
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	L6 FEZF2 SYT6 PTPRT	6	656	0.009146
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	Oligo MOG OPALIN	6	656	0.009146
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN LAMP5 MEIS2	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN PVALB ANOS1	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN PVALB PRKCH	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN SST STK32A	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN VIP EGF	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN SST HTR2C	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN SST PLPP4	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	L2-4 CUX2 RORB CLMN	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	L3-5 RORB GABRG1 KCNH7	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN SST KLHL14	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN VIP PENK	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	L3-5 RORB MKX GRIN3A	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	L3-5 RORB PCBP3 IL1RAPL2	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	L6 FEZF2 NPFFR2 KCNK2	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN ADARB2 CADPS2	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN ADARB2 CALCR	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	InN PVALB SYT2	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	L2-3 CUX2 ACVR1C INHBA	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	L2-3 CUX2 NTNG1 COL5A2	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	L2-3 CUX2 NTNG1 PLCH1	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	L3-5 RORB MKX GALR1	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	L6 OPRK1 SMYD1 SNTB1	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	L6 OPRK1 THEMIS RGS6	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	fine	Oligo_unresolved	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	relation	not_comparable (authors_outside_vocabulary)	634	656	0.966463
+GSE138852	neuron	[authors: outside_vocabulary]	clawbio	relation	missing	22	656	0.033537
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	class	inhibitory_neuron	389	656	0.592988
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	class	[missing: outside_vocabulary]	99	656	0.150915
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	class	excitatory_neuron	99	656	0.150915
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	class	[missing: dropped_by_qc]	65	656	0.099085
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	class	oligodendrocyte	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	coarse	Neuron (GABAergic)	389	656	0.592988
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	coarse	Neuron (glutamatergic)	99	656	0.150915
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	coarse	[missing: outside_vocabulary]	99	656	0.150915
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	coarse	[missing: dropped_by_qc]	65	656	0.099085
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	coarse	Glia	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	fine	Vip	218	656	0.332317
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	fine	[missing: outside_vocabulary]	99	656	0.150915
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	fine	L2/3 IT	90	656	0.137195
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	fine	Lamp5	84	656	0.128049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	fine	[missing: dropped_by_qc]	65	656	0.099085
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	fine	Sst	51	656	0.077744
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	fine	Pvalb	23	656	0.035061
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	fine	Chandelier	13	656	0.019817
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	fine	L4 IT	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	fine	Oligodendrocyte	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	fine	L6b	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	fine	L5 IT	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	fine	L6 CT	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	fine	L6 IT	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	relation	not_comparable (authors_outside_vocabulary)	492	656	0.750000
+GSE138852	neuron	[authors: outside_vocabulary]	custom_curated	relation	missing	164	656	0.250000
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	class	inhibitory_neuron	441	656	0.672256
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	class	excitatory_neuron	84	656	0.128049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	class	[missing: dropped_by_qc]	65	656	0.099085
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	class	oligodendrocyte	21	656	0.032012
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	class	oligodendrocyte_precursor	18	656	0.027439
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	class	mural	10	656	0.015244
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	class	astrocyte	9	656	0.013720
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	class	endothelial	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	class	lymphoid	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	class	other_myeloid	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	class	fibroblast	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	Vip	156	656	0.237805
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	Lamp5	77	656	0.117378
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	[missing: dropped_by_qc]	65	656	0.099085
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	Sst	58	656	0.088415
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	Sncg	50	656	0.076220
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	Pax6	30	656	0.045732
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	Pvalb	26	656	0.039634
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	Lamp5 Lhx6	22	656	0.033537
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	Oligodendrocyte	21	656	0.032012
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	L2/3 IT	19	656	0.028963
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	OPC	18	656	0.027439
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	L4 IT	15	656	0.022866
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	Chandelier	14	656	0.021341
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	L5/6 NP	13	656	0.019817
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	L6 IT Car3	11	656	0.016768
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	VLMC	11	656	0.016768
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	Astrocyte	9	656	0.013720
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	L5 IT	9	656	0.013720
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	Sst Chodl	8	656	0.012195
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	L6b	5	656	0.007622
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	L5 ET	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	L6 CT	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	L6 IT	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	Microglia-PVM	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	coarse	Endothelial	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	[missing: dropped_by_qc]	65	656	0.099085
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Vip_1	27	656	0.041159
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sst_3	24	656	0.036585
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Lamp5_Lhx6_1	22	656	0.033537
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Lamp5_3	21	656	0.032012
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Pax6_1	19	656	0.028963
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Vip_19	19	656	0.028963
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Lamp5_2	17	656	0.025915
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Vip_23	15	656	0.022866
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Lamp5_4	14	656	0.021341
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Lamp5_1	13	656	0.019817
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Vip_2	13	656	0.019817
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sncg_4	12	656	0.018293
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_2_1-SEAAD	11	656	0.016768
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Vip_21	11	656	0.016768
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Vip_9	11	656	0.016768
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	OPC_2_1-SEAAD	10	656	0.015244
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_15	10	656	0.015244
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Vip_4	10	656	0.015244
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sst_19	9	656	0.013720
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Vip_16	9	656	0.013720
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Pax6_4	8	656	0.012195
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sncg_6	8	656	0.012195
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Vip_11	8	656	0.012195
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Vip_18	8	656	0.012195
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Chandelier_1	7	656	0.010671
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Chandelier_2	7	656	0.010671
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L4 IT_4	7	656	0.010671
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Lamp5_5	7	656	0.010671
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	OPC_1	7	656	0.010671
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_3	7	656	0.010671
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sncg_2	7	656	0.010671
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sncg_8	7	656	0.010671
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sst_22	7	656	0.010671
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Vip_12	7	656	0.010671
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Astro_4	6	656	0.009146
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L6 IT Car3_2	6	656	0.009146
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	SMC-SEAAD	6	656	0.009146
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sncg_3	6	656	0.009146
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sst Chodl_2	6	656	0.009146
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Vip_13	6	656	0.009146
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L5 IT_6	5	656	0.007622
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L5/6 NP_2	5	656	0.007622
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Lamp5_6	5	656	0.007622
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sncg_1	5	656	0.007622
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sncg_5	5	656	0.007622
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_2	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_3	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L5 ET_1	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L6 IT Car3_1	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sst_2	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Vip_15	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Endo_1	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_1	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L4 IT_2	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L4 IT_3	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L5/6 NP_4	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_4	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Pax6_2	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_12	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sst_13	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sst_23	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Vip_14	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Vip_5	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_5	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_6	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_7	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L4 IT_1	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L5 IT_7	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L5/6 NP_1	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L5/6 NP_3	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L6 CT_1	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L6 IT_1	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L6 IT_2	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Lymphocyte	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Monocyte	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Pericyte_1	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Pericyte_2-SEAAD	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_10	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_5	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_7	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_9	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sst Chodl_1	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sst_12	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sst_9	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Vip_6	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Astro_2	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Astro_3	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Astro_6-SEAAD	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_10	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_13	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L5 IT_1	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L5 IT_2	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L5/6 NP_6	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L6 CT_2	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L6 CT_3	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L6 IT Car3_3	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L6b_1	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L6b_2	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L6b_3	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L6b_5	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	L6b_6	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	OPC_2_2-SEAAD	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_1	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_13	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_2	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_3	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_6	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sst_1	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sst_10	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sst_20	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	Sst_25	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	fine	VLMC_1	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	relation	not_comparable (authors_outside_vocabulary)	591	656	0.900915
+GSE138852	neuron	[authors: outside_vocabulary]	custom_mmc	relation	missing	65	656	0.099085
+GSE138852	neuron	[authors: outside_vocabulary]	f2_mmc	class	[missing: not_in_object]	656	656	1.000000
+GSE138852	neuron	[authors: outside_vocabulary]	f2_mmc	coarse	[missing: not_in_object]	656	656	1.000000
+GSE138852	neuron	[authors: outside_vocabulary]	f2_mmc	fine	[missing: not_in_object]	656	656	1.000000
+GSE138852	neuron	[authors: outside_vocabulary]	f2_mmc	relation	missing	656	656	1.000000
+GSE138852	neuron	[authors: outside_vocabulary]	fable	class	inhibitory_neuron	433	656	0.660061
+GSE138852	neuron	[authors: outside_vocabulary]	fable	class	[missing: outside_vocabulary]	102	656	0.155488
+GSE138852	neuron	[authors: outside_vocabulary]	fable	class	excitatory_neuron	59	656	0.089939
+GSE138852	neuron	[authors: outside_vocabulary]	fable	class	[missing: dropped_by_qc]	29	656	0.044207
+GSE138852	neuron	[authors: outside_vocabulary]	fable	class	endothelial	20	656	0.030488
+GSE138852	neuron	[authors: outside_vocabulary]	fable	class	oligodendrocyte	12	656	0.018293
+GSE138852	neuron	[authors: outside_vocabulary]	fable	class	astrocyte	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	fable	coarse	Inhibitory neuron	433	656	0.660061
+GSE138852	neuron	[authors: outside_vocabulary]	fable	coarse	[missing: outside_vocabulary]	102	656	0.155488
+GSE138852	neuron	[authors: outside_vocabulary]	fable	coarse	Excitatory neuron	59	656	0.089939
+GSE138852	neuron	[authors: outside_vocabulary]	fable	coarse	[missing: dropped_by_qc]	29	656	0.044207
+GSE138852	neuron	[authors: outside_vocabulary]	fable	coarse	Endothelial cell	20	656	0.030488
+GSE138852	neuron	[authors: outside_vocabulary]	fable	coarse	Oligodendrocyte	12	656	0.018293
+GSE138852	neuron	[authors: outside_vocabulary]	fable	coarse	Astrocyte	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	fable	fine	Vip	209	656	0.318598
+GSE138852	neuron	[authors: outside_vocabulary]	fable	fine	Lamp5	125	656	0.190549
+GSE138852	neuron	[authors: outside_vocabulary]	fable	fine	[missing: outside_vocabulary]	102	656	0.155488
+GSE138852	neuron	[authors: outside_vocabulary]	fable	fine	Sst	54	656	0.082317
+GSE138852	neuron	[authors: outside_vocabulary]	fable	fine	L2/3 IT	47	656	0.071646
+GSE138852	neuron	[authors: outside_vocabulary]	fable	fine	Pvalb	45	656	0.068598
+GSE138852	neuron	[authors: outside_vocabulary]	fable	fine	[missing: dropped_by_qc]	29	656	0.044207
+GSE138852	neuron	[authors: outside_vocabulary]	fable	fine	Endothelial cell	20	656	0.030488
+GSE138852	neuron	[authors: outside_vocabulary]	fable	fine	Oligodendrocyte	12	656	0.018293
+GSE138852	neuron	[authors: outside_vocabulary]	fable	fine	L4 IT	7	656	0.010671
+GSE138852	neuron	[authors: outside_vocabulary]	fable	fine	L6b	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	fable	fine	Astrocyte	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	fable	fine	L5 IT	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	fable	fine	L6 CT	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	fable	fine	L6 IT	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	fable	relation	not_comparable (authors_outside_vocabulary)	525	656	0.800305
+GSE138852	neuron	[authors: outside_vocabulary]	fable	relation	missing	131	656	0.199695
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	class	inhibitory_neuron	451	656	0.687500
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	class	excitatory_neuron	150	656	0.228659
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	class	[missing: no_source_gives_a_class]	22	656	0.033537
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	class	oligodendrocyte	17	656	0.025915
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	class	endothelial	15	656	0.022866
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	class	astrocyte	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	custom_curated:Vip	218	656	0.332317
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	custom_curated:L2/3 IT	90	656	0.137195
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	custom_curated:Lamp5	84	656	0.128049
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	custom_curated:Sst	51	656	0.077744
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	clawbio:Exc_unresolved	30	656	0.045732
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	fable:Vip	24	656	0.036585
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	custom_curated:Pvalb	23	656	0.035061
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	[missing: no_source_gives_a_class]	22	656	0.033537
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	fable:Endothelial cell	15	656	0.022866
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	custom_curated:Chandelier	13	656	0.019817
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	fable:Lamp5	12	656	0.018293
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	clawbio:Inh_unresolved	11	656	0.016768
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	fable:L2/3 IT	11	656	0.016768
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	fable:Oligodendrocyte	11	656	0.016768
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	fable:Pvalb	10	656	0.015244
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	custom_curated:L4 IT	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	custom_curated:Oligodendrocyte	4	656	0.006098
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	clawbio:L2-3 CUX2 NTNG1 PALMD	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	fable:Sst	3	656	0.004573
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	clawbio:L6 FEZF2 SYT6 PTPRT	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	clawbio:Oligo MOG OPALIN	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	custom_curated:L6b	2	656	0.003049
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	clawbio:InN SST HTR2C	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	clawbio:InN VIP ADAM12	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	clawbio:L2-3 CUX2 ACVR1C INHBA	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	clawbio:L3-5 RORB GABRG1 KCNH7	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	clawbio:L3-5 RORB MKX GRIN3A	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	custom_curated:L5 IT	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	custom_curated:L6 CT	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	custom_curated:L6 IT	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	fable:Astrocyte	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	fable:L4 IT	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	fine	fable:L6b	1	656	0.001524
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	relation	not_comparable (authors_outside_vocabulary)	634	656	0.966463
+GSE138852	neuron	[authors: outside_vocabulary]	mapped	relation	missing	22	656	0.033537
+GSE138852	unID	[authors: outside_vocabulary]	azimuth	class	[missing: not_in_object]	925	925	1.000000
+GSE138852	unID	[authors: outside_vocabulary]	azimuth	fine	[missing: not_in_object]	925	925	1.000000
+GSE138852	unID	[authors: outside_vocabulary]	azimuth	relation	missing	925	925	1.000000
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	class	oligodendrocyte	326	925	0.352432
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	class	astrocyte	201	925	0.217297
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	class	oligodendrocyte_precursor	123	925	0.132973
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	class	excitatory_neuron	96	925	0.103784
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	class	[missing: dropped_by_qc]	58	925	0.062703
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	class	inhibitory_neuron	58	925	0.062703
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	class	microglia	51	925	0.055135
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	class	fibroblast	7	925	0.007568
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	class	endothelial	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	class	mural	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	coarse	Oligo	326	925	0.352432
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	coarse	Astro	201	925	0.217297
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	coarse	OPC	123	925	0.132973
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	coarse	Exc	96	925	0.103784
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	coarse	Inh	58	925	0.062703
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	coarse	[missing: dropped_by_qc]	58	925	0.062703
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	coarse	Micro	51	925	0.055135
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	coarse	Fibro	7	925	0.007568
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	coarse	Endo	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	coarse	Pericyte	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	Oligo MOG OPALIN	275	925	0.297297
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	Astro_unresolved	158	925	0.170811
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	OPC PDGFRA PCDH15	112	925	0.121081
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	Exc_unresolved	86	925	0.092973
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	[missing: dropped_by_qc]	58	925	0.062703
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	Inh_unresolved	54	925	0.058378
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	Oligo_unresolved	51	925	0.055135
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	Micro_unresolved	35	925	0.037838
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	Astro GFAP FABP7	28	925	0.030270
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	Micro P2RY12 APBB1IP	16	925	0.017297
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	OPC_unresolved	11	925	0.011892
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	Astro AQP4 SLC1A2	7	925	0.007568
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	Astro GFAP AQP1	7	925	0.007568
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	L2-3 CUX2 NTNG1 PALMD	6	925	0.006486
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	VLMC COL1A2 SLC13A3	4	925	0.004324
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	Endo_unresolved	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	Fibro_unresolved	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	Astro AQP4 OSMR	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	InN ADARB2 SFRP2	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	InN PVALB HPSE	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	InN SST ADAMTSL1	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	InN SST TRPC7	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	L2-3 CUX2 ACVR1C THSD7A	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	L2-4 CUX2 RORB CLMN	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	L3-5 RORB MKX GALR1	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	L6 FEZF2 SYT6 PTPRT	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	PC P2RY14 GRM8	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	fine	Pericyte_unresolved	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	relation	not_comparable (authors_outside_vocabulary)	867	925	0.937297
+GSE138852	unID	[authors: outside_vocabulary]	clawbio	relation	missing	58	925	0.062703
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	class	[missing: dropped_by_qc]	324	925	0.350270
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	class	[missing: outside_vocabulary]	204	925	0.220541
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	class	astrocyte	141	925	0.152432
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	class	oligodendrocyte_precursor	105	925	0.113514
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	class	oligodendrocyte	92	925	0.099459
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	class	microglia	37	925	0.040000
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	class	mural	10	925	0.010811
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	class	excitatory_neuron	6	925	0.006486
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	class	lymphoid	5	925	0.005405
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	class	endothelial	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	coarse	Glia	338	925	0.365405
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	coarse	[missing: dropped_by_qc]	324	925	0.350270
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	coarse	[missing: outside_vocabulary]	204	925	0.220541
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	coarse	Immune	42	925	0.045405
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	coarse	Vascular	11	925	0.011892
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	coarse	Neuron (glutamatergic)	6	925	0.006486
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	fine	[missing: dropped_by_qc]	324	925	0.350270
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	fine	[missing: outside_vocabulary]	204	925	0.220541
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	fine	Astrocyte	141	925	0.152432
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	fine	OPC	105	925	0.113514
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	fine	Oligodendrocyte	92	925	0.099459
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	fine	Microglia-PVM	37	925	0.040000
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	fine	Pericyte	10	925	0.010811
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	fine	L2/3 IT	6	925	0.006486
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	fine	Lymphocyte (T/NK)	5	925	0.005405
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	fine	Endothelial	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	relation	missing	528	925	0.570811
+GSE138852	unID	[authors: outside_vocabulary]	custom_curated	relation	not_comparable (authors_outside_vocabulary)	397	925	0.429189
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	class	[missing: dropped_by_qc]	324	925	0.350270
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	class	oligodendrocyte	187	925	0.202162
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	class	oligodendrocyte_precursor	148	925	0.160000
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	class	astrocyte	101	925	0.109189
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	class	inhibitory_neuron	62	925	0.067027
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	class	microglia	33	925	0.035676
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	class	excitatory_neuron	29	925	0.031351
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	class	fibroblast	14	925	0.015135
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	class	mural	14	925	0.015135
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	class	lymphoid	7	925	0.007568
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	class	endothelial	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	class	other_myeloid	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	[missing: dropped_by_qc]	324	925	0.350270
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	Oligodendrocyte	187	925	0.202162
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	OPC	148	925	0.160000
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	Astrocyte	101	925	0.109189
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	Microglia-PVM	43	925	0.046486
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	VLMC	28	925	0.030270
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	Vip	25	925	0.027027
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	Sst	12	925	0.012973
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	L2/3 IT	8	925	0.008649
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	L6 IT Car3	7	925	0.007568
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	Lamp5	7	925	0.007568
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	Sncg	7	925	0.007568
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	L5/6 NP	5	925	0.005405
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	Pvalb	5	925	0.005405
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	Endothelial	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	Lamp5 Lhx6	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	L4 IT	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	L5 IT	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	L6 IT	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	Chandelier	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	L5 ET	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	L6 CT	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	L6b	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	Pax6	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	coarse	Sst Chodl	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	[missing: dropped_by_qc]	324	925	0.350270
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_4	78	925	0.084324
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	OPC_1	75	925	0.081081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_2_1-SEAAD	63	925	0.068108
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	OPC_2_1-SEAAD	41	925	0.044324
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_3	36	925	0.038919
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Astro_4	32	925	0.034595
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Astro_6-SEAAD	21	925	0.022703
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Astro_5	20	925	0.021622
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	OPC_2	19	925	0.020541
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Astro_3	14	925	0.015135
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	VLMC_1	14	925	0.015135
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	OPC_2_2-SEAAD	13	925	0.014054
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Micro-PVM_3-SEAAD	10	925	0.010811
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_1	9	925	0.009730
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Micro-PVM_2_3-SEAAD	8	925	0.008649
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Astro_1	7	925	0.007568
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Astro_2	7	925	0.007568
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Lymphocyte	7	925	0.007568
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Micro-PVM_1	7	925	0.007568
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Pericyte_1	6	925	0.006486
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Pericyte_2-SEAAD	5	925	0.005405
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L6 IT Car3_1	4	925	0.004324
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Micro-PVM_4-SEAAD	4	925	0.004324
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Vip_21	4	925	0.004324
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Vip_5	4	925	0.004324
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_2	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Lamp5_2	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Lamp5_Lhx6_1	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Micro-PVM_2	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Monocyte	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	SMC-SEAAD	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Sncg_8	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Sst_1	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Vip_19	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Vip_2	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Vip_6	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Endo_1	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_5	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L5 IT_7	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L5/6 NP_2	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L6 IT Car3_3	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L6 IT_2	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Lamp5_1	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_14	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Sst_10	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Sst_25	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Vip_16	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Vip_4	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Chandelier_1	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Endo_2	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_1	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_13	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L2/3 IT_3	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L4 IT_1	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L4 IT_2	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L5 ET_1	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L5/6 NP_3	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L5/6 NP_4	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L5/6 NP_6	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L6 CT_4	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L6 IT Car3_2	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	L6b_6	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Lamp5_3	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Lamp5_5	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Micro-PVM_2_1-SEAAD	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_2	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Pax6_2	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_1	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_3	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_9	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Sncg_2	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Sncg_3	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Sncg_4	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Sncg_6	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Sst Chodl_2	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Sst_11	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Sst_12	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Sst_13	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Sst_20	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Sst_3	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Vip_13	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Vip_15	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Vip_23	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	fine	Vip_9	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	relation	not_comparable (authors_outside_vocabulary)	601	925	0.649730
+GSE138852	unID	[authors: outside_vocabulary]	custom_mmc	relation	missing	324	925	0.350270
+GSE138852	unID	[authors: outside_vocabulary]	f2_mmc	class	[missing: not_in_object]	925	925	1.000000
+GSE138852	unID	[authors: outside_vocabulary]	f2_mmc	coarse	[missing: not_in_object]	925	925	1.000000
+GSE138852	unID	[authors: outside_vocabulary]	f2_mmc	fine	[missing: not_in_object]	925	925	1.000000
+GSE138852	unID	[authors: outside_vocabulary]	f2_mmc	relation	missing	925	925	1.000000
+GSE138852	unID	[authors: outside_vocabulary]	fable	class	oligodendrocyte	373	925	0.403243
+GSE138852	unID	[authors: outside_vocabulary]	fable	class	astrocyte	203	925	0.219459
+GSE138852	unID	[authors: outside_vocabulary]	fable	class	oligodendrocyte_precursor	104	925	0.112432
+GSE138852	unID	[authors: outside_vocabulary]	fable	class	[missing: dropped_by_qc]	64	925	0.069189
+GSE138852	unID	[authors: outside_vocabulary]	fable	class	endothelial	56	925	0.060541
+GSE138852	unID	[authors: outside_vocabulary]	fable	class	[missing: outside_vocabulary]	53	925	0.057297
+GSE138852	unID	[authors: outside_vocabulary]	fable	class	microglia	43	925	0.046486
+GSE138852	unID	[authors: outside_vocabulary]	fable	class	excitatory_neuron	7	925	0.007568
+GSE138852	unID	[authors: outside_vocabulary]	fable	class	other_myeloid	6	925	0.006486
+GSE138852	unID	[authors: outside_vocabulary]	fable	class	lymphoid	5	925	0.005405
+GSE138852	unID	[authors: outside_vocabulary]	fable	class	mural	5	925	0.005405
+GSE138852	unID	[authors: outside_vocabulary]	fable	class	fibroblast	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	fable	class	inhibitory_neuron	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	fable	class	ependymal	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	fable	coarse	Oligodendrocyte	373	925	0.403243
+GSE138852	unID	[authors: outside_vocabulary]	fable	coarse	Astrocyte	203	925	0.219459
+GSE138852	unID	[authors: outside_vocabulary]	fable	coarse	Oligodendrocyte precursor cell	104	925	0.112432
+GSE138852	unID	[authors: outside_vocabulary]	fable	coarse	[missing: dropped_by_qc]	64	925	0.069189
+GSE138852	unID	[authors: outside_vocabulary]	fable	coarse	Endothelial cell	56	925	0.060541
+GSE138852	unID	[authors: outside_vocabulary]	fable	coarse	[missing: outside_vocabulary]	53	925	0.057297
+GSE138852	unID	[authors: outside_vocabulary]	fable	coarse	Microglia	40	925	0.043243
+GSE138852	unID	[authors: outside_vocabulary]	fable	coarse	Excitatory neuron	7	925	0.007568
+GSE138852	unID	[authors: outside_vocabulary]	fable	coarse	Perivascular macrophage	6	925	0.006486
+GSE138852	unID	[authors: outside_vocabulary]	fable	coarse	T cell (T/NK not separable)	5	925	0.005405
+GSE138852	unID	[authors: outside_vocabulary]	fable	coarse	Fibroblast/VLMC	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	fable	coarse	Microglia (PVM-like, CD163+/F13A1+)	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	fable	coarse	Mural cell (pericyte/SMC mixed)	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	fable	coarse	Inhibitory neuron	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	fable	coarse	Pericyte	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	fable	coarse	Ependymal cell	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	fable	fine	Oligodendrocyte	373	925	0.403243
+GSE138852	unID	[authors: outside_vocabulary]	fable	fine	Astrocyte	203	925	0.219459
+GSE138852	unID	[authors: outside_vocabulary]	fable	fine	Oligodendrocyte precursor cell	104	925	0.112432
+GSE138852	unID	[authors: outside_vocabulary]	fable	fine	[missing: dropped_by_qc]	64	925	0.069189
+GSE138852	unID	[authors: outside_vocabulary]	fable	fine	Endothelial cell	56	925	0.060541
+GSE138852	unID	[authors: outside_vocabulary]	fable	fine	[missing: outside_vocabulary]	53	925	0.057297
+GSE138852	unID	[authors: outside_vocabulary]	fable	fine	Microglia	40	925	0.043243
+GSE138852	unID	[authors: outside_vocabulary]	fable	fine	L2/3 IT	7	925	0.007568
+GSE138852	unID	[authors: outside_vocabulary]	fable	fine	Perivascular macrophage	6	925	0.006486
+GSE138852	unID	[authors: outside_vocabulary]	fable	fine	T cell (T/NK not separable)	5	925	0.005405
+GSE138852	unID	[authors: outside_vocabulary]	fable	fine	Fibroblast/VLMC	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	fable	fine	Microglia (PVM-like, CD163+/F13A1+)	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	fable	fine	Mural cell (pericyte/SMC mixed)	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	fable	fine	Pericyte	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	fable	fine	Ependymal cell	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	fable	fine	Pvalb	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	fable	fine	Vip	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	fable	relation	not_comparable (authors_outside_vocabulary)	808	925	0.873514
+GSE138852	unID	[authors: outside_vocabulary]	fable	relation	missing	117	925	0.126486
+GSE138852	unID	[authors: outside_vocabulary]	mapped	class	oligodendrocyte	394	925	0.425946
+GSE138852	unID	[authors: outside_vocabulary]	mapped	class	astrocyte	213	925	0.230270
+GSE138852	unID	[authors: outside_vocabulary]	mapped	class	oligodendrocyte_precursor	116	925	0.125405
+GSE138852	unID	[authors: outside_vocabulary]	mapped	class	endothelial	54	925	0.058378
+GSE138852	unID	[authors: outside_vocabulary]	mapped	class	microglia	52	925	0.056216
+GSE138852	unID	[authors: outside_vocabulary]	mapped	class	[missing: no_source_gives_a_class]	37	925	0.040000
+GSE138852	unID	[authors: outside_vocabulary]	mapped	class	excitatory_neuron	29	925	0.031351
+GSE138852	unID	[authors: outside_vocabulary]	mapped	class	inhibitory_neuron	13	925	0.014054
+GSE138852	unID	[authors: outside_vocabulary]	mapped	class	mural	10	925	0.010811
+GSE138852	unID	[authors: outside_vocabulary]	mapped	class	lymphoid	6	925	0.006486
+GSE138852	unID	[authors: outside_vocabulary]	mapped	class	other_myeloid	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	fable:Oligodendrocyte	287	925	0.310270
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	custom_curated:Astrocyte	141	925	0.152432
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	custom_curated:OPC	105	925	0.113514
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	custom_curated:Oligodendrocyte	92	925	0.099459
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	fable:Astrocyte	67	925	0.072432
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	fable:Endothelial cell	53	925	0.057297
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	[missing: no_source_gives_a_class]	37	925	0.040000
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	custom_curated:Microglia-PVM	37	925	0.040000
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	clawbio:Exc_unresolved	14	925	0.015135
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	fable:Microglia	13	925	0.014054
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	clawbio:Oligo MOG OPALIN	12	925	0.012973
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	fable:Oligodendrocyte precursor cell	11	925	0.011892
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	custom_curated:Pericyte	10	925	0.010811
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	clawbio:Inh_unresolved	9	925	0.009730
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	fable:L2/3 IT	7	925	0.007568
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	custom_curated:L2/3 IT	6	925	0.006486
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	clawbio:Astro_unresolved	5	925	0.005405
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	custom_curated:Lymphocyte (T/NK)	5	925	0.005405
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	clawbio:Oligo_unresolved	3	925	0.003243
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	clawbio:Micro_unresolved	2	925	0.002162
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	clawbio:InN ADARB2 SFRP2	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	clawbio:InN SST ADAMTSL1	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	clawbio:L2-3 CUX2 NTNG1 PALMD	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	clawbio:L6 FEZF2 SYT6 PTPRT	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	custom_curated:Endothelial	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	fable:Perivascular macrophage	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	fable:Pvalb	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	fable:T cell (T/NK not separable)	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	mapped	fine	fable:Vip	1	925	0.001081
+GSE138852	unID	[authors: outside_vocabulary]	mapped	relation	not_comparable (authors_outside_vocabulary)	888	925	0.960000
+GSE138852	unID	[authors: outside_vocabulary]	mapped	relation	missing	37	925	0.040000
+GSE138852	astro	astrocyte	azimuth	class	[missing: not_in_object]	2171	2171	1.000000
+GSE138852	astro	astrocyte	azimuth	fine	[missing: not_in_object]	2171	2171	1.000000
+GSE138852	astro	astrocyte	azimuth	relation	missing	2171	2171	1.000000
+GSE138852	astro	astrocyte	clawbio	class	astrocyte	2071	2171	0.953938
+GSE138852	astro	astrocyte	clawbio	class	[missing: dropped_by_qc]	93	2171	0.042837
+GSE138852	astro	astrocyte	clawbio	class	oligodendrocyte	4	2171	0.001842
+GSE138852	astro	astrocyte	clawbio	class	inhibitory_neuron	1	2171	0.000461
+GSE138852	astro	astrocyte	clawbio	class	microglia	1	2171	0.000461
+GSE138852	astro	astrocyte	clawbio	class	mural	1	2171	0.000461
+GSE138852	astro	astrocyte	clawbio	coarse	Astro	2071	2171	0.953938
+GSE138852	astro	astrocyte	clawbio	coarse	[missing: dropped_by_qc]	93	2171	0.042837
+GSE138852	astro	astrocyte	clawbio	coarse	Oligo	4	2171	0.001842
+GSE138852	astro	astrocyte	clawbio	coarse	Inh	1	2171	0.000461
+GSE138852	astro	astrocyte	clawbio	coarse	Micro	1	2171	0.000461
+GSE138852	astro	astrocyte	clawbio	coarse	Pericyte	1	2171	0.000461
+GSE138852	astro	astrocyte	clawbio	fine	Astro AQP4 SLC1A2	1053	2171	0.485030
+GSE138852	astro	astrocyte	clawbio	fine	Astro GFAP FABP7	419	2171	0.192999
+GSE138852	astro	astrocyte	clawbio	fine	Astro GFAP AQP1	349	2171	0.160755
+GSE138852	astro	astrocyte	clawbio	fine	Astro_unresolved	197	2171	0.090742
+GSE138852	astro	astrocyte	clawbio	fine	[missing: dropped_by_qc]	93	2171	0.042837
+GSE138852	astro	astrocyte	clawbio	fine	Astro AQP4 OSMR	53	2171	0.024413
+GSE138852	astro	astrocyte	clawbio	fine	Oligo_unresolved	4	2171	0.001842
+GSE138852	astro	astrocyte	clawbio	fine	Inh_unresolved	1	2171	0.000461
+GSE138852	astro	astrocyte	clawbio	fine	Micro_unresolved	1	2171	0.000461
+GSE138852	astro	astrocyte	clawbio	fine	PC P2RY14 GRM8	1	2171	0.000461
+GSE138852	astro	astrocyte	clawbio	relation	finer	1874	2171	0.863197
+GSE138852	astro	astrocyte	clawbio	relation	same	197	2171	0.090742
+GSE138852	astro	astrocyte	clawbio	relation	missing	93	2171	0.042837
+GSE138852	astro	astrocyte	clawbio	relation	different	7	2171	0.003224
+GSE138852	astro	astrocyte	custom_curated	class	astrocyte	2062	2171	0.949793
+GSE138852	astro	astrocyte	custom_curated	class	[missing: dropped_by_qc]	61	2171	0.028098
+GSE138852	astro	astrocyte	custom_curated	class	[missing: outside_vocabulary]	30	2171	0.013819
+GSE138852	astro	astrocyte	custom_curated	class	ependymal	7	2171	0.003224
+GSE138852	astro	astrocyte	custom_curated	class	microglia	6	2171	0.002764
+GSE138852	astro	astrocyte	custom_curated	class	fibroblast	3	2171	0.001382
+GSE138852	astro	astrocyte	custom_curated	class	mural	1	2171	0.000461
+GSE138852	astro	astrocyte	custom_curated	class	oligodendrocyte_precursor	1	2171	0.000461
+GSE138852	astro	astrocyte	custom_curated	coarse	Glia	2070	2171	0.953478
+GSE138852	astro	astrocyte	custom_curated	coarse	[missing: dropped_by_qc]	61	2171	0.028098
+GSE138852	astro	astrocyte	custom_curated	coarse	[missing: outside_vocabulary]	30	2171	0.013819
+GSE138852	astro	astrocyte	custom_curated	coarse	Immune	6	2171	0.002764
+GSE138852	astro	astrocyte	custom_curated	coarse	Vascular	4	2171	0.001842
+GSE138852	astro	astrocyte	custom_curated	fine	Astrocyte	2062	2171	0.949793
+GSE138852	astro	astrocyte	custom_curated	fine	[missing: dropped_by_qc]	61	2171	0.028098
+GSE138852	astro	astrocyte	custom_curated	fine	[missing: outside_vocabulary]	30	2171	0.013819
+GSE138852	astro	astrocyte	custom_curated	fine	Ependymal-like	7	2171	0.003224
+GSE138852	astro	astrocyte	custom_curated	fine	Microglia-PVM	6	2171	0.002764
+GSE138852	astro	astrocyte	custom_curated	fine	VLMC	3	2171	0.001382
+GSE138852	astro	astrocyte	custom_curated	fine	OPC	1	2171	0.000461
+GSE138852	astro	astrocyte	custom_curated	fine	Pericyte	1	2171	0.000461
+GSE138852	astro	astrocyte	custom_curated	relation	same	2062	2171	0.949793
+GSE138852	astro	astrocyte	custom_curated	relation	missing	91	2171	0.041916
+GSE138852	astro	astrocyte	custom_curated	relation	different	18	2171	0.008291
+GSE138852	astro	astrocyte	custom_mmc	class	astrocyte	2015	2171	0.928144
+GSE138852	astro	astrocyte	custom_mmc	class	[missing: dropped_by_qc]	61	2171	0.028098
+GSE138852	astro	astrocyte	custom_mmc	class	oligodendrocyte	43	2171	0.019807
+GSE138852	astro	astrocyte	custom_mmc	class	oligodendrocyte_precursor	35	2171	0.016122
+GSE138852	astro	astrocyte	custom_mmc	class	mural	10	2171	0.004606
+GSE138852	astro	astrocyte	custom_mmc	class	microglia	3	2171	0.001382
+GSE138852	astro	astrocyte	custom_mmc	class	fibroblast	2	2171	0.000921
+GSE138852	astro	astrocyte	custom_mmc	class	endothelial	1	2171	0.000461
+GSE138852	astro	astrocyte	custom_mmc	class	excitatory_neuron	1	2171	0.000461
+GSE138852	astro	astrocyte	custom_mmc	coarse	Astrocyte	2015	2171	0.928144
+GSE138852	astro	astrocyte	custom_mmc	coarse	[missing: dropped_by_qc]	61	2171	0.028098
+GSE138852	astro	astrocyte	custom_mmc	coarse	Oligodendrocyte	43	2171	0.019807
+GSE138852	astro	astrocyte	custom_mmc	coarse	OPC	35	2171	0.016122
+GSE138852	astro	astrocyte	custom_mmc	coarse	VLMC	12	2171	0.005527
+GSE138852	astro	astrocyte	custom_mmc	coarse	Microglia-PVM	3	2171	0.001382
+GSE138852	astro	astrocyte	custom_mmc	coarse	Endothelial	1	2171	0.000461
+GSE138852	astro	astrocyte	custom_mmc	coarse	L2/3 IT	1	2171	0.000461
+GSE138852	astro	astrocyte	custom_mmc	fine	Astro_2	1064	2171	0.490097
+GSE138852	astro	astrocyte	custom_mmc	fine	Astro_4	287	2171	0.132197
+GSE138852	astro	astrocyte	custom_mmc	fine	Astro_1	210	2171	0.096730
+GSE138852	astro	astrocyte	custom_mmc	fine	Astro_5	181	2171	0.083372
+GSE138852	astro	astrocyte	custom_mmc	fine	Astro_3	155	2171	0.071396
+GSE138852	astro	astrocyte	custom_mmc	fine	Astro_6-SEAAD	118	2171	0.054353
+GSE138852	astro	astrocyte	custom_mmc	fine	[missing: dropped_by_qc]	61	2171	0.028098
+GSE138852	astro	astrocyte	custom_mmc	fine	Oligo_3	17	2171	0.007830
+GSE138852	astro	astrocyte	custom_mmc	fine	OPC_2_1-SEAAD	13	2171	0.005988
+GSE138852	astro	astrocyte	custom_mmc	fine	OPC_1	12	2171	0.005527
+GSE138852	astro	astrocyte	custom_mmc	fine	Oligo_2_1-SEAAD	12	2171	0.005527
+GSE138852	astro	astrocyte	custom_mmc	fine	Oligo_4	12	2171	0.005527
+GSE138852	astro	astrocyte	custom_mmc	fine	OPC_2_2-SEAAD	7	2171	0.003224
+GSE138852	astro	astrocyte	custom_mmc	fine	SMC-SEAAD	5	2171	0.002303
+GSE138852	astro	astrocyte	custom_mmc	fine	Micro-PVM_2	3	2171	0.001382
+GSE138852	astro	astrocyte	custom_mmc	fine	OPC_2	3	2171	0.001382
+GSE138852	astro	astrocyte	custom_mmc	fine	Pericyte_2-SEAAD	3	2171	0.001382
+GSE138852	astro	astrocyte	custom_mmc	fine	Pericyte_1	2	2171	0.000921
+GSE138852	astro	astrocyte	custom_mmc	fine	VLMC_1	2	2171	0.000921
+GSE138852	astro	astrocyte	custom_mmc	fine	Endo_1	1	2171	0.000461
+GSE138852	astro	astrocyte	custom_mmc	fine	L2/3 IT_7	1	2171	0.000461
+GSE138852	astro	astrocyte	custom_mmc	fine	Oligo_1	1	2171	0.000461
+GSE138852	astro	astrocyte	custom_mmc	fine	Oligo_2	1	2171	0.000461
+GSE138852	astro	astrocyte	custom_mmc	relation	finer	2015	2171	0.928144
+GSE138852	astro	astrocyte	custom_mmc	relation	different	95	2171	0.043759
+GSE138852	astro	astrocyte	custom_mmc	relation	missing	61	2171	0.028098
+GSE138852	astro	astrocyte	f2_mmc	class	[missing: not_in_object]	2171	2171	1.000000
+GSE138852	astro	astrocyte	f2_mmc	coarse	[missing: not_in_object]	2171	2171	1.000000
+GSE138852	astro	astrocyte	f2_mmc	fine	[missing: not_in_object]	2171	2171	1.000000
+GSE138852	astro	astrocyte	f2_mmc	relation	missing	2171	2171	1.000000
+GSE138852	astro	astrocyte	fable	class	astrocyte	2029	2171	0.934592
+GSE138852	astro	astrocyte	fable	class	[missing: dropped_by_qc]	138	2171	0.063565
+GSE138852	astro	astrocyte	fable	class	ependymal	4	2171	0.001842
+GSE138852	astro	astrocyte	fable	coarse	Astrocyte	2029	2171	0.934592
+GSE138852	astro	astrocyte	fable	coarse	[missing: dropped_by_qc]	138	2171	0.063565
+GSE138852	astro	astrocyte	fable	coarse	Ependymal cell	4	2171	0.001842
+GSE138852	astro	astrocyte	fable	fine	Astrocyte	2029	2171	0.934592
+GSE138852	astro	astrocyte	fable	fine	[missing: dropped_by_qc]	138	2171	0.063565
+GSE138852	astro	astrocyte	fable	fine	Ependymal cell	4	2171	0.001842
+GSE138852	astro	astrocyte	fable	relation	same	2029	2171	0.934592
+GSE138852	astro	astrocyte	fable	relation	missing	138	2171	0.063565
+GSE138852	astro	astrocyte	fable	relation	different	4	2171	0.001842
+GSE138852	astro	astrocyte	mapped	class	astrocyte	2122	2171	0.977430
+GSE138852	astro	astrocyte	mapped	class	oligodendrocyte	16	2171	0.007370
+GSE138852	astro	astrocyte	mapped	class	[missing: no_source_gives_a_class]	15	2171	0.006909
+GSE138852	astro	astrocyte	mapped	class	ependymal	7	2171	0.003224
+GSE138852	astro	astrocyte	mapped	class	microglia	6	2171	0.002764
+GSE138852	astro	astrocyte	mapped	class	fibroblast	3	2171	0.001382
+GSE138852	astro	astrocyte	mapped	class	mural	1	2171	0.000461
+GSE138852	astro	astrocyte	mapped	class	oligodendrocyte_precursor	1	2171	0.000461
+GSE138852	astro	astrocyte	mapped	fine	custom_curated:Astrocyte	2062	2171	0.949793
+GSE138852	astro	astrocyte	mapped	fine	fable:Astrocyte	40	2171	0.018425
+GSE138852	astro	astrocyte	mapped	fine	[missing: no_source_gives_a_class]	15	2171	0.006909
+GSE138852	astro	astrocyte	mapped	fine	custom_mmc:Oligo_3	9	2171	0.004146
+GSE138852	astro	astrocyte	mapped	fine	custom_curated:Ependymal-like	7	2171	0.003224
+GSE138852	astro	astrocyte	mapped	fine	clawbio:Astro GFAP AQP1	6	2171	0.002764
+GSE138852	astro	astrocyte	mapped	fine	custom_curated:Microglia-PVM	6	2171	0.002764
+GSE138852	astro	astrocyte	mapped	fine	custom_mmc:Astro_2	5	2171	0.002303
+GSE138852	astro	astrocyte	mapped	fine	clawbio:Astro AQP4 SLC1A2	4	2171	0.001842
+GSE138852	astro	astrocyte	mapped	fine	custom_curated:VLMC	3	2171	0.001382
+GSE138852	astro	astrocyte	mapped	fine	custom_mmc:Oligo_2_1-SEAAD	3	2171	0.001382
+GSE138852	astro	astrocyte	mapped	fine	custom_mmc:Oligo_4	3	2171	0.001382
+GSE138852	astro	astrocyte	mapped	fine	clawbio:Astro_unresolved	2	2171	0.000921
+GSE138852	astro	astrocyte	mapped	fine	clawbio:Astro GFAP FABP7	1	2171	0.000461
+GSE138852	astro	astrocyte	mapped	fine	custom_curated:OPC	1	2171	0.000461
+GSE138852	astro	astrocyte	mapped	fine	custom_curated:Pericyte	1	2171	0.000461
+GSE138852	astro	astrocyte	mapped	fine	custom_mmc:Astro_1	1	2171	0.000461
+GSE138852	astro	astrocyte	mapped	fine	custom_mmc:Astro_3	1	2171	0.000461
+GSE138852	astro	astrocyte	mapped	fine	custom_mmc:Oligo_2	1	2171	0.000461
+GSE138852	astro	astrocyte	mapped	relation	same	2104	2171	0.969139
+GSE138852	astro	astrocyte	mapped	relation	different	34	2171	0.015661
+GSE138852	astro	astrocyte	mapped	relation	finer	18	2171	0.008291
+GSE138852	astro	astrocyte	mapped	relation	missing	15	2171	0.006909
+GSE138852	endo	endothelial	azimuth	class	[missing: not_in_object]	98	98	1.000000
+GSE138852	endo	endothelial	azimuth	fine	[missing: not_in_object]	98	98	1.000000
+GSE138852	endo	endothelial	azimuth	relation	missing	98	98	1.000000
+GSE138852	endo	endothelial	clawbio	class	fibroblast	38	98	0.387755
+GSE138852	endo	endothelial	clawbio	class	mural	27	98	0.275510
+GSE138852	endo	endothelial	clawbio	class	endothelial	26	98	0.265306
+GSE138852	endo	endothelial	clawbio	class	[missing: dropped_by_qc]	7	98	0.071429
+GSE138852	endo	endothelial	clawbio	coarse	Fibro	38	98	0.387755
+GSE138852	endo	endothelial	clawbio	coarse	Endo	26	98	0.265306
+GSE138852	endo	endothelial	clawbio	coarse	Pericyte	25	98	0.255102
+GSE138852	endo	endothelial	clawbio	coarse	[missing: dropped_by_qc]	7	98	0.071429
+GSE138852	endo	endothelial	clawbio	coarse	SMC	2	98	0.020408
+GSE138852	endo	endothelial	clawbio	fine	VLMC COL1A2 SLC13A3	24	98	0.244898
+GSE138852	endo	endothelial	clawbio	fine	PC P2RY14 GRM8	21	98	0.214286
+GSE138852	endo	endothelial	clawbio	fine	Endo CLDN5 SLC7A5	12	98	0.122449
+GSE138852	endo	endothelial	clawbio	fine	Endo CLDN5 IL1R1	10	98	0.102041
+GSE138852	endo	endothelial	clawbio	fine	Fibro_unresolved	10	98	0.102041
+GSE138852	endo	endothelial	clawbio	fine	[missing: dropped_by_qc]	7	98	0.071429
+GSE138852	endo	endothelial	clawbio	fine	Endo_unresolved	4	98	0.040816
+GSE138852	endo	endothelial	clawbio	fine	Pericyte_unresolved	4	98	0.040816
+GSE138852	endo	endothelial	clawbio	fine	VLMC COL1A2 VLMCA8	4	98	0.040816
+GSE138852	endo	endothelial	clawbio	fine	SMC ACTA2 CNN1	1	98	0.010204
+GSE138852	endo	endothelial	clawbio	fine	SMC_unresolved	1	98	0.010204
+GSE138852	endo	endothelial	clawbio	relation	different	65	98	0.663265
+GSE138852	endo	endothelial	clawbio	relation	finer	22	98	0.224490
+GSE138852	endo	endothelial	clawbio	relation	missing	7	98	0.071429
+GSE138852	endo	endothelial	clawbio	relation	same	4	98	0.040816
+GSE138852	endo	endothelial	custom_curated	class	mural	72	98	0.734694
+GSE138852	endo	endothelial	custom_curated	class	endothelial	24	98	0.244898
+GSE138852	endo	endothelial	custom_curated	class	[missing: dropped_by_qc]	1	98	0.010204
+GSE138852	endo	endothelial	custom_curated	class	[missing: outside_vocabulary]	1	98	0.010204
+GSE138852	endo	endothelial	custom_curated	coarse	Vascular	96	98	0.979592
+GSE138852	endo	endothelial	custom_curated	coarse	[missing: dropped_by_qc]	1	98	0.010204
+GSE138852	endo	endothelial	custom_curated	coarse	[missing: outside_vocabulary]	1	98	0.010204
+GSE138852	endo	endothelial	custom_curated	fine	Pericyte	72	98	0.734694
+GSE138852	endo	endothelial	custom_curated	fine	Endothelial	24	98	0.244898
+GSE138852	endo	endothelial	custom_curated	fine	[missing: dropped_by_qc]	1	98	0.010204
+GSE138852	endo	endothelial	custom_curated	fine	[missing: outside_vocabulary]	1	98	0.010204
+GSE138852	endo	endothelial	custom_curated	relation	different	72	98	0.734694
+GSE138852	endo	endothelial	custom_curated	relation	same	24	98	0.244898
+GSE138852	endo	endothelial	custom_curated	relation	missing	2	98	0.020408
+GSE138852	endo	endothelial	custom_mmc	class	fibroblast	36	98	0.367347
+GSE138852	endo	endothelial	custom_mmc	class	mural	34	98	0.346939
+GSE138852	endo	endothelial	custom_mmc	class	endothelial	22	98	0.224490
+GSE138852	endo	endothelial	custom_mmc	class	astrocyte	2	98	0.020408
+GSE138852	endo	endothelial	custom_mmc	class	inhibitory_neuron	2	98	0.020408
+GSE138852	endo	endothelial	custom_mmc	class	[missing: dropped_by_qc]	1	98	0.010204
+GSE138852	endo	endothelial	custom_mmc	class	oligodendrocyte_precursor	1	98	0.010204
+GSE138852	endo	endothelial	custom_mmc	coarse	VLMC	70	98	0.714286
+GSE138852	endo	endothelial	custom_mmc	coarse	Endothelial	22	98	0.224490
+GSE138852	endo	endothelial	custom_mmc	coarse	Astrocyte	2	98	0.020408
+GSE138852	endo	endothelial	custom_mmc	coarse	OPC	1	98	0.010204
+GSE138852	endo	endothelial	custom_mmc	coarse	Pvalb	1	98	0.010204
+GSE138852	endo	endothelial	custom_mmc	coarse	Sncg	1	98	0.010204
+GSE138852	endo	endothelial	custom_mmc	coarse	[missing: dropped_by_qc]	1	98	0.010204
+GSE138852	endo	endothelial	custom_mmc	fine	VLMC_1	36	98	0.367347
+GSE138852	endo	endothelial	custom_mmc	fine	Pericyte_1	26	98	0.265306
+GSE138852	endo	endothelial	custom_mmc	fine	Endo_3	11	98	0.112245
+GSE138852	endo	endothelial	custom_mmc	fine	Endo_2	8	98	0.081633
+GSE138852	endo	endothelial	custom_mmc	fine	Pericyte_2-SEAAD	4	98	0.040816
+GSE138852	endo	endothelial	custom_mmc	fine	SMC-SEAAD	4	98	0.040816
+GSE138852	endo	endothelial	custom_mmc	fine	Endo_1	3	98	0.030612
+GSE138852	endo	endothelial	custom_mmc	fine	Astro_3	1	98	0.010204
+GSE138852	endo	endothelial	custom_mmc	fine	Astro_4	1	98	0.010204
+GSE138852	endo	endothelial	custom_mmc	fine	OPC_2	1	98	0.010204
+GSE138852	endo	endothelial	custom_mmc	fine	Pvalb_7	1	98	0.010204
+GSE138852	endo	endothelial	custom_mmc	fine	Sncg_5	1	98	0.010204
+GSE138852	endo	endothelial	custom_mmc	fine	[missing: dropped_by_qc]	1	98	0.010204
+GSE138852	endo	endothelial	custom_mmc	relation	different	75	98	0.765306
+GSE138852	endo	endothelial	custom_mmc	relation	finer	22	98	0.224490
+GSE138852	endo	endothelial	custom_mmc	relation	missing	1	98	0.010204
+GSE138852	endo	endothelial	f2_mmc	class	[missing: not_in_object]	98	98	1.000000
+GSE138852	endo	endothelial	f2_mmc	coarse	[missing: not_in_object]	98	98	1.000000
+GSE138852	endo	endothelial	f2_mmc	fine	[missing: not_in_object]	98	98	1.000000
+GSE138852	endo	endothelial	f2_mmc	relation	missing	98	98	1.000000
+GSE138852	endo	endothelial	fable	class	mural	42	98	0.428571
+GSE138852	endo	endothelial	fable	class	endothelial	25	98	0.255102
+GSE138852	endo	endothelial	fable	class	fibroblast	24	98	0.244898
+GSE138852	endo	endothelial	fable	class	[missing: dropped_by_qc]	7	98	0.071429
+GSE138852	endo	endothelial	fable	coarse	Pericyte	33	98	0.336735
+GSE138852	endo	endothelial	fable	coarse	Endothelial cell	25	98	0.255102
+GSE138852	endo	endothelial	fable	coarse	Fibroblast/VLMC	24	98	0.244898
+GSE138852	endo	endothelial	fable	coarse	Mural cell (pericyte/SMC mixed)	9	98	0.091837
+GSE138852	endo	endothelial	fable	coarse	[missing: dropped_by_qc]	7	98	0.071429
+GSE138852	endo	endothelial	fable	fine	Pericyte	33	98	0.336735
+GSE138852	endo	endothelial	fable	fine	Endothelial cell	25	98	0.255102
+GSE138852	endo	endothelial	fable	fine	Fibroblast/VLMC	24	98	0.244898
+GSE138852	endo	endothelial	fable	fine	Mural cell (pericyte/SMC mixed)	9	98	0.091837
+GSE138852	endo	endothelial	fable	fine	[missing: dropped_by_qc]	7	98	0.071429
+GSE138852	endo	endothelial	fable	relation	different	66	98	0.673469
+GSE138852	endo	endothelial	fable	relation	same	25	98	0.255102
+GSE138852	endo	endothelial	fable	relation	missing	7	98	0.071429
+GSE138852	endo	endothelial	mapped	class	mural	73	98	0.744898
+GSE138852	endo	endothelial	mapped	class	endothelial	25	98	0.255102
+GSE138852	endo	endothelial	mapped	fine	custom_curated:Pericyte	72	98	0.734694
+GSE138852	endo	endothelial	mapped	fine	custom_curated:Endothelial	24	98	0.244898
+GSE138852	endo	endothelial	mapped	fine	fable:Endothelial cell	1	98	0.010204
+GSE138852	endo	endothelial	mapped	fine	fable:Mural cell (pericyte/SMC mixed)	1	98	0.010204
+GSE138852	endo	endothelial	mapped	relation	different	73	98	0.744898
+GSE138852	endo	endothelial	mapped	relation	same	25	98	0.255102
+GSE138852	mg	microglia	azimuth	class	[missing: not_in_object]	449	449	1.000000
+GSE138852	mg	microglia	azimuth	fine	[missing: not_in_object]	449	449	1.000000
+GSE138852	mg	microglia	azimuth	relation	missing	449	449	1.000000
+GSE138852	mg	microglia	clawbio	class	microglia	434	449	0.966592
+GSE138852	mg	microglia	clawbio	class	[missing: dropped_by_qc]	12	449	0.026726
+GSE138852	mg	microglia	clawbio	class	oligodendrocyte	2	449	0.004454
+GSE138852	mg	microglia	clawbio	class	excitatory_neuron	1	449	0.002227
+GSE138852	mg	microglia	clawbio	coarse	Micro	434	449	0.966592
+GSE138852	mg	microglia	clawbio	coarse	[missing: dropped_by_qc]	12	449	0.026726
+GSE138852	mg	microglia	clawbio	coarse	Oligo	2	449	0.004454
+GSE138852	mg	microglia	clawbio	coarse	Exc	1	449	0.002227
+GSE138852	mg	microglia	clawbio	fine	Micro P2RY12 APBB1IP	290	449	0.645880
+GSE138852	mg	microglia	clawbio	fine	Micro_unresolved	81	449	0.180401
+GSE138852	mg	microglia	clawbio	fine	Micro P2RY12 CCL3	43	449	0.095768
+GSE138852	mg	microglia	clawbio	fine	Micro P2RY12 GLDN	20	449	0.044543
+GSE138852	mg	microglia	clawbio	fine	[missing: dropped_by_qc]	12	449	0.026726
+GSE138852	mg	microglia	clawbio	fine	Exc_unresolved	1	449	0.002227
+GSE138852	mg	microglia	clawbio	fine	Oligo MOG OPALIN	1	449	0.002227
+GSE138852	mg	microglia	clawbio	fine	Oligo_unresolved	1	449	0.002227
+GSE138852	mg	microglia	clawbio	relation	finer	353	449	0.786192
+GSE138852	mg	microglia	clawbio	relation	same	81	449	0.180401
+GSE138852	mg	microglia	clawbio	relation	missing	12	449	0.026726
+GSE138852	mg	microglia	clawbio	relation	different	3	449	0.006682
+GSE138852	mg	microglia	custom_curated	class	microglia	429	449	0.955457
+GSE138852	mg	microglia	custom_curated	class	[missing: dropped_by_qc]	19	449	0.042316
+GSE138852	mg	microglia	custom_curated	class	oligodendrocyte_precursor	1	449	0.002227
+GSE138852	mg	microglia	custom_curated	coarse	Immune	429	449	0.955457
+GSE138852	mg	microglia	custom_curated	coarse	[missing: dropped_by_qc]	19	449	0.042316
+GSE138852	mg	microglia	custom_curated	coarse	Glia	1	449	0.002227
+GSE138852	mg	microglia	custom_curated	fine	Microglia-PVM	429	449	0.955457
+GSE138852	mg	microglia	custom_curated	fine	[missing: dropped_by_qc]	19	449	0.042316
+GSE138852	mg	microglia	custom_curated	fine	OPC	1	449	0.002227
+GSE138852	mg	microglia	custom_curated	relation	same	429	449	0.955457
+GSE138852	mg	microglia	custom_curated	relation	missing	19	449	0.042316
+GSE138852	mg	microglia	custom_curated	relation	different	1	449	0.002227
+GSE138852	mg	microglia	custom_mmc	class	microglia	416	449	0.926503
+GSE138852	mg	microglia	custom_mmc	class	[missing: dropped_by_qc]	19	449	0.042316
+GSE138852	mg	microglia	custom_mmc	class	oligodendrocyte	7	449	0.015590
+GSE138852	mg	microglia	custom_mmc	class	oligodendrocyte_precursor	5	449	0.011136
+GSE138852	mg	microglia	custom_mmc	class	endothelial	1	449	0.002227
+GSE138852	mg	microglia	custom_mmc	class	mural	1	449	0.002227
+GSE138852	mg	microglia	custom_mmc	coarse	Microglia-PVM	416	449	0.926503
+GSE138852	mg	microglia	custom_mmc	coarse	[missing: dropped_by_qc]	19	449	0.042316
+GSE138852	mg	microglia	custom_mmc	coarse	Oligodendrocyte	7	449	0.015590
+GSE138852	mg	microglia	custom_mmc	coarse	OPC	5	449	0.011136
+GSE138852	mg	microglia	custom_mmc	coarse	Endothelial	1	449	0.002227
+GSE138852	mg	microglia	custom_mmc	coarse	VLMC	1	449	0.002227
+GSE138852	mg	microglia	custom_mmc	fine	Micro-PVM_2	233	449	0.518931
+GSE138852	mg	microglia	custom_mmc	fine	Micro-PVM_2_3-SEAAD	79	449	0.175947
+GSE138852	mg	microglia	custom_mmc	fine	Micro-PVM_4-SEAAD	36	449	0.080178
+GSE138852	mg	microglia	custom_mmc	fine	Micro-PVM_3-SEAAD	35	449	0.077951
+GSE138852	mg	microglia	custom_mmc	fine	Micro-PVM_1	29	449	0.064588
+GSE138852	mg	microglia	custom_mmc	fine	[missing: dropped_by_qc]	19	449	0.042316
+GSE138852	mg	microglia	custom_mmc	fine	Micro-PVM_2_1-SEAAD	4	449	0.008909
+GSE138852	mg	microglia	custom_mmc	fine	Oligo_4	4	449	0.008909
+GSE138852	mg	microglia	custom_mmc	fine	OPC_1	3	449	0.006682
+GSE138852	mg	microglia	custom_mmc	fine	OPC_2_1-SEAAD	2	449	0.004454
+GSE138852	mg	microglia	custom_mmc	fine	Endo_3	1	449	0.002227
+GSE138852	mg	microglia	custom_mmc	fine	Oligo_1	1	449	0.002227
+GSE138852	mg	microglia	custom_mmc	fine	Oligo_2_1-SEAAD	1	449	0.002227
+GSE138852	mg	microglia	custom_mmc	fine	Oligo_3	1	449	0.002227
+GSE138852	mg	microglia	custom_mmc	fine	SMC-SEAAD	1	449	0.002227
+GSE138852	mg	microglia	custom_mmc	relation	finer	416	449	0.926503
+GSE138852	mg	microglia	custom_mmc	relation	missing	19	449	0.042316
+GSE138852	mg	microglia	custom_mmc	relation	different	14	449	0.031180
+GSE138852	mg	microglia	f2_mmc	class	[missing: not_in_object]	449	449	1.000000
+GSE138852	mg	microglia	f2_mmc	coarse	[missing: not_in_object]	449	449	1.000000
+GSE138852	mg	microglia	f2_mmc	fine	[missing: not_in_object]	449	449	1.000000
+GSE138852	mg	microglia	f2_mmc	relation	missing	449	449	1.000000
+GSE138852	mg	microglia	fable	class	microglia	389	449	0.866370
+GSE138852	mg	microglia	fable	class	other_myeloid	33	449	0.073497
+GSE138852	mg	microglia	fable	class	[missing: dropped_by_qc]	24	449	0.053452
+GSE138852	mg	microglia	fable	class	lymphoid	2	449	0.004454
+GSE138852	mg	microglia	fable	class	[missing: outside_vocabulary]	1	449	0.002227
+GSE138852	mg	microglia	fable	coarse	Microglia	312	449	0.694878
+GSE138852	mg	microglia	fable	coarse	Microglia (PVM-like, CD163+/F13A1+)	77	449	0.171492
+GSE138852	mg	microglia	fable	coarse	Perivascular macrophage	33	449	0.073497
+GSE138852	mg	microglia	fable	coarse	[missing: dropped_by_qc]	24	449	0.053452
+GSE138852	mg	microglia	fable	coarse	T cell (T/NK not separable)	2	449	0.004454
+GSE138852	mg	microglia	fable	coarse	[missing: outside_vocabulary]	1	449	0.002227
+GSE138852	mg	microglia	fable	fine	Microglia	312	449	0.694878
+GSE138852	mg	microglia	fable	fine	Microglia (PVM-like, CD163+/F13A1+)	77	449	0.171492
+GSE138852	mg	microglia	fable	fine	Perivascular macrophage	33	449	0.073497
+GSE138852	mg	microglia	fable	fine	[missing: dropped_by_qc]	24	449	0.053452
+GSE138852	mg	microglia	fable	fine	T cell (T/NK not separable)	2	449	0.004454
+GSE138852	mg	microglia	fable	fine	[missing: outside_vocabulary]	1	449	0.002227
+GSE138852	mg	microglia	fable	relation	same	312	449	0.694878
+GSE138852	mg	microglia	fable	relation	finer	77	449	0.171492
+GSE138852	mg	microglia	fable	relation	different	35	449	0.077951
+GSE138852	mg	microglia	fable	relation	missing	25	449	0.055679
+GSE138852	mg	microglia	mapped	class	microglia	443	449	0.986637
+GSE138852	mg	microglia	mapped	class	[missing: no_source_gives_a_class]	5	449	0.011136
+GSE138852	mg	microglia	mapped	class	oligodendrocyte_precursor	1	449	0.002227
+GSE138852	mg	microglia	mapped	fine	custom_curated:Microglia-PVM	429	449	0.955457
+GSE138852	mg	microglia	mapped	fine	fable:Microglia	14	449	0.031180
+GSE138852	mg	microglia	mapped	fine	[missing: no_source_gives_a_class]	5	449	0.011136
+GSE138852	mg	microglia	mapped	fine	custom_curated:OPC	1	449	0.002227
+GSE138852	mg	microglia	mapped	relation	same	443	449	0.986637
+GSE138852	mg	microglia	mapped	relation	missing	5	449	0.011136
+GSE138852	mg	microglia	mapped	relation	different	1	449	0.002227
+GSE138852	oligo	oligodendrocyte	azimuth	class	[missing: not_in_object]	7432	7432	1.000000
+GSE138852	oligo	oligodendrocyte	azimuth	fine	[missing: not_in_object]	7432	7432	1.000000
+GSE138852	oligo	oligodendrocyte	azimuth	relation	missing	7432	7432	1.000000
+GSE138852	oligo	oligodendrocyte	clawbio	class	oligodendrocyte	7204	7432	0.969322
+GSE138852	oligo	oligodendrocyte	clawbio	class	[missing: dropped_by_qc]	119	7432	0.016012
+GSE138852	oligo	oligodendrocyte	clawbio	class	oligodendrocyte_precursor	30	7432	0.004037
+GSE138852	oligo	oligodendrocyte	clawbio	class	astrocyte	23	7432	0.003095
+GSE138852	oligo	oligodendrocyte	clawbio	class	excitatory_neuron	22	7432	0.002960
+GSE138852	oligo	oligodendrocyte	clawbio	class	inhibitory_neuron	13	7432	0.001749
+GSE138852	oligo	oligodendrocyte	clawbio	class	microglia	12	7432	0.001615
+GSE138852	oligo	oligodendrocyte	clawbio	class	fibroblast	6	7432	0.000807
+GSE138852	oligo	oligodendrocyte	clawbio	class	mural	3	7432	0.000404
+GSE138852	oligo	oligodendrocyte	clawbio	coarse	Oligo	7204	7432	0.969322
+GSE138852	oligo	oligodendrocyte	clawbio	coarse	[missing: dropped_by_qc]	119	7432	0.016012
+GSE138852	oligo	oligodendrocyte	clawbio	coarse	OPC	30	7432	0.004037
+GSE138852	oligo	oligodendrocyte	clawbio	coarse	Astro	23	7432	0.003095
+GSE138852	oligo	oligodendrocyte	clawbio	coarse	Exc	22	7432	0.002960
+GSE138852	oligo	oligodendrocyte	clawbio	coarse	Inh	13	7432	0.001749
+GSE138852	oligo	oligodendrocyte	clawbio	coarse	Micro	12	7432	0.001615
+GSE138852	oligo	oligodendrocyte	clawbio	coarse	Fibro	6	7432	0.000807
+GSE138852	oligo	oligodendrocyte	clawbio	coarse	Pericyte	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	clawbio	coarse	SMC	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	clawbio	fine	Oligo MOG OPALIN	7053	7432	0.949004
+GSE138852	oligo	oligodendrocyte	clawbio	fine	[missing: dropped_by_qc]	119	7432	0.016012
+GSE138852	oligo	oligodendrocyte	clawbio	fine	Oligo MOG FRY	69	7432	0.009284
+GSE138852	oligo	oligodendrocyte	clawbio	fine	Oligo_unresolved	61	7432	0.008208
+GSE138852	oligo	oligodendrocyte	clawbio	fine	OPC PDGFRA PCDH15	25	7432	0.003364
+GSE138852	oligo	oligodendrocyte	clawbio	fine	Astro_unresolved	23	7432	0.003095
+GSE138852	oligo	oligodendrocyte	clawbio	fine	Exc_unresolved	22	7432	0.002960
+GSE138852	oligo	oligodendrocyte	clawbio	fine	Oligo MOG GSN	21	7432	0.002826
+GSE138852	oligo	oligodendrocyte	clawbio	fine	Inh_unresolved	13	7432	0.001749
+GSE138852	oligo	oligodendrocyte	clawbio	fine	Micro_unresolved	11	7432	0.001480
+GSE138852	oligo	oligodendrocyte	clawbio	fine	OPC_unresolved	4	7432	0.000538
+GSE138852	oligo	oligodendrocyte	clawbio	fine	Fibro_unresolved	3	7432	0.000404
+GSE138852	oligo	oligodendrocyte	clawbio	fine	VLMC COL1A2 SLC13A3	3	7432	0.000404
+GSE138852	oligo	oligodendrocyte	clawbio	fine	COP GPR17 SOX4	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	clawbio	fine	Micro P2RY12 APBB1IP	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	clawbio	fine	PC P2RY14 GRM8	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	clawbio	fine	Pericyte_unresolved	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	clawbio	fine	SMC_unresolved	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	clawbio	relation	finer	7143	7432	0.961114
+GSE138852	oligo	oligodendrocyte	clawbio	relation	missing	119	7432	0.016012
+GSE138852	oligo	oligodendrocyte	clawbio	relation	different	109	7432	0.014666
+GSE138852	oligo	oligodendrocyte	clawbio	relation	same	61	7432	0.008208
+GSE138852	oligo	oligodendrocyte	custom_curated	class	oligodendrocyte	6896	7432	0.927879
+GSE138852	oligo	oligodendrocyte	custom_curated	class	[missing: dropped_by_qc]	396	7432	0.053283
+GSE138852	oligo	oligodendrocyte	custom_curated	class	[missing: outside_vocabulary]	58	7432	0.007804
+GSE138852	oligo	oligodendrocyte	custom_curated	class	oligodendrocyte_precursor	42	7432	0.005651
+GSE138852	oligo	oligodendrocyte	custom_curated	class	microglia	22	7432	0.002960
+GSE138852	oligo	oligodendrocyte	custom_curated	class	mural	9	7432	0.001211
+GSE138852	oligo	oligodendrocyte	custom_curated	class	astrocyte	6	7432	0.000807
+GSE138852	oligo	oligodendrocyte	custom_curated	class	inhibitory_neuron	3	7432	0.000404
+GSE138852	oligo	oligodendrocyte	custom_curated	coarse	Glia	6944	7432	0.934338
+GSE138852	oligo	oligodendrocyte	custom_curated	coarse	[missing: dropped_by_qc]	396	7432	0.053283
+GSE138852	oligo	oligodendrocyte	custom_curated	coarse	[missing: outside_vocabulary]	58	7432	0.007804
+GSE138852	oligo	oligodendrocyte	custom_curated	coarse	Immune	22	7432	0.002960
+GSE138852	oligo	oligodendrocyte	custom_curated	coarse	Vascular	9	7432	0.001211
+GSE138852	oligo	oligodendrocyte	custom_curated	coarse	Neuron (GABAergic)	3	7432	0.000404
+GSE138852	oligo	oligodendrocyte	custom_curated	fine	Oligodendrocyte	6896	7432	0.927879
+GSE138852	oligo	oligodendrocyte	custom_curated	fine	[missing: dropped_by_qc]	396	7432	0.053283
+GSE138852	oligo	oligodendrocyte	custom_curated	fine	[missing: outside_vocabulary]	58	7432	0.007804
+GSE138852	oligo	oligodendrocyte	custom_curated	fine	OPC	42	7432	0.005651
+GSE138852	oligo	oligodendrocyte	custom_curated	fine	Microglia-PVM	22	7432	0.002960
+GSE138852	oligo	oligodendrocyte	custom_curated	fine	Pericyte	9	7432	0.001211
+GSE138852	oligo	oligodendrocyte	custom_curated	fine	Astrocyte	6	7432	0.000807
+GSE138852	oligo	oligodendrocyte	custom_curated	fine	Lamp5	3	7432	0.000404
+GSE138852	oligo	oligodendrocyte	custom_curated	relation	same	6896	7432	0.927879
+GSE138852	oligo	oligodendrocyte	custom_curated	relation	missing	454	7432	0.061087
+GSE138852	oligo	oligodendrocyte	custom_curated	relation	different	82	7432	0.011033
+GSE138852	oligo	oligodendrocyte	custom_mmc	class	oligodendrocyte	6775	7432	0.911598
+GSE138852	oligo	oligodendrocyte	custom_mmc	class	[missing: dropped_by_qc]	396	7432	0.053283
+GSE138852	oligo	oligodendrocyte	custom_mmc	class	oligodendrocyte_precursor	99	7432	0.013321
+GSE138852	oligo	oligodendrocyte	custom_mmc	class	inhibitory_neuron	77	7432	0.010361
+GSE138852	oligo	oligodendrocyte	custom_mmc	class	excitatory_neuron	57	7432	0.007670
+GSE138852	oligo	oligodendrocyte	custom_mmc	class	astrocyte	8	7432	0.001076
+GSE138852	oligo	oligodendrocyte	custom_mmc	class	microglia	8	7432	0.001076
+GSE138852	oligo	oligodendrocyte	custom_mmc	class	mural	6	7432	0.000807
+GSE138852	oligo	oligodendrocyte	custom_mmc	class	fibroblast	3	7432	0.000404
+GSE138852	oligo	oligodendrocyte	custom_mmc	class	lymphoid	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	custom_mmc	class	other_myeloid	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	Oligodendrocyte	6775	7432	0.911598
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	[missing: dropped_by_qc]	396	7432	0.053283
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	OPC	99	7432	0.013321
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	Vip	25	7432	0.003364
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	L6 IT Car3	18	7432	0.002422
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	Sst	16	7432	0.002153
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	Microglia-PVM	11	7432	0.001480
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	L5 ET	10	7432	0.001346
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	VLMC	9	7432	0.001211
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	Astrocyte	8	7432	0.001076
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	Chandelier	8	7432	0.001076
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	L4 IT	7	7432	0.000942
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	Lamp5	7	7432	0.000942
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	L5/6 NP	6	7432	0.000807
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	Lamp5 Lhx6	6	7432	0.000807
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	Pvalb	6	7432	0.000807
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	L6 CT	5	7432	0.000673
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	L6b	5	7432	0.000673
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	Pax6	5	7432	0.000673
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	L2/3 IT	4	7432	0.000538
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	Sncg	3	7432	0.000404
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	L5 IT	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	custom_mmc	coarse	Sst Chodl	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Oligo_4	4558	7432	0.613294
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Oligo_2_1-SEAAD	800	7432	0.107643
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Oligo_2	767	7432	0.103202
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	[missing: dropped_by_qc]	396	7432	0.053283
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Oligo_1	340	7432	0.045748
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Oligo_3	310	7432	0.041712
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	OPC_1	86	7432	0.011572
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	OPC_2_1-SEAAD	10	7432	0.001346
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L6 IT Car3_1	8	7432	0.001076
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Chandelier_2	7	7432	0.000942
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Sst_1	7	7432	0.000942
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Vip_9	7	7432	0.000942
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L5 ET_1	6	7432	0.000807
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Lamp5_Lhx6_1	6	7432	0.000807
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L4 IT_1	5	7432	0.000673
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L6 IT Car3_2	5	7432	0.000673
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L6 IT Car3_3	5	7432	0.000673
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Micro-PVM_4-SEAAD	5	7432	0.000673
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Vip_5	5	7432	0.000673
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L5 ET_2	4	7432	0.000538
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L6b_1	4	7432	0.000538
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Lamp5_1	4	7432	0.000538
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Astro_4	3	7432	0.000404
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	OPC_2_2-SEAAD	3	7432	0.000404
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Pax6_4	3	7432	0.000404
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Pvalb_13	3	7432	0.000404
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	SMC-SEAAD	3	7432	0.000404
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	VLMC_1	3	7432	0.000404
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Vip_6	3	7432	0.000404
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Astro_5	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L2/3 IT_3	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L5/6 NP_2	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L6 CT_3	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Lamp5_6	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Lymphocyte	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Pericyte_1	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Pvalb_1	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Sst_2	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Sst_7	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Vip_13	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Vip_18	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Vip_21	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Astro_1	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Astro_2	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Astro_3	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Chandelier_1	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L2/3 IT_2	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L2/3 IT_7	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L4 IT_2	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L4 IT_4	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L5 IT_1	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L5 IT_7	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L5/6 NP_1	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L5/6 NP_3	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L5/6 NP_4	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L5/6 NP_6	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L6 CT_1	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L6 CT_2	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L6 CT_4	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	L6b_6	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Lamp5_5	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Micro-PVM_2	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Micro-PVM_2_1-SEAAD	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Micro-PVM_2_3-SEAAD	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Monocyte	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Pax6_1	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Pax6_2	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Pericyte_2-SEAAD	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Pvalb_10	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Sncg_1	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Sncg_3	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Sncg_4	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Sst Chodl_1	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Sst_10	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Sst_12	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Sst_23	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Sst_25	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Sst_4	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Vip_14	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Vip_19	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Vip_23	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	fine	Vip_4	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	custom_mmc	relation	finer	6775	7432	0.911598
+GSE138852	oligo	oligodendrocyte	custom_mmc	relation	missing	396	7432	0.053283
+GSE138852	oligo	oligodendrocyte	custom_mmc	relation	different	261	7432	0.035118
+GSE138852	oligo	oligodendrocyte	f2_mmc	class	[missing: not_in_object]	7432	7432	1.000000
+GSE138852	oligo	oligodendrocyte	f2_mmc	coarse	[missing: not_in_object]	7432	7432	1.000000
+GSE138852	oligo	oligodendrocyte	f2_mmc	fine	[missing: not_in_object]	7432	7432	1.000000
+GSE138852	oligo	oligodendrocyte	f2_mmc	relation	missing	7432	7432	1.000000
+GSE138852	oligo	oligodendrocyte	fable	class	oligodendrocyte	6990	7432	0.940527
+GSE138852	oligo	oligodendrocyte	fable	class	[missing: dropped_by_qc]	416	7432	0.055974
+GSE138852	oligo	oligodendrocyte	fable	class	oligodendrocyte_precursor	16	7432	0.002153
+GSE138852	oligo	oligodendrocyte	fable	class	[missing: outside_vocabulary]	4	7432	0.000538
+GSE138852	oligo	oligodendrocyte	fable	class	astrocyte	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	fable	class	mural	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	fable	class	endothelial	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	fable	class	lymphoid	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	fable	coarse	Oligodendrocyte	6990	7432	0.940527
+GSE138852	oligo	oligodendrocyte	fable	coarse	[missing: dropped_by_qc]	416	7432	0.055974
+GSE138852	oligo	oligodendrocyte	fable	coarse	Oligodendrocyte precursor cell	16	7432	0.002153
+GSE138852	oligo	oligodendrocyte	fable	coarse	[missing: outside_vocabulary]	4	7432	0.000538
+GSE138852	oligo	oligodendrocyte	fable	coarse	Astrocyte	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	fable	coarse	Mural cell (pericyte/SMC mixed)	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	fable	coarse	Endothelial cell	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	fable	coarse	T cell (T/NK not separable)	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	fable	fine	Oligodendrocyte	6990	7432	0.940527
+GSE138852	oligo	oligodendrocyte	fable	fine	[missing: dropped_by_qc]	416	7432	0.055974
+GSE138852	oligo	oligodendrocyte	fable	fine	Oligodendrocyte precursor cell	16	7432	0.002153
+GSE138852	oligo	oligodendrocyte	fable	fine	[missing: outside_vocabulary]	4	7432	0.000538
+GSE138852	oligo	oligodendrocyte	fable	fine	Astrocyte	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	fable	fine	Mural cell (pericyte/SMC mixed)	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	fable	fine	Endothelial cell	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	fable	fine	T cell (T/NK not separable)	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	fable	relation	same	6990	7432	0.940527
+GSE138852	oligo	oligodendrocyte	fable	relation	missing	420	7432	0.056512
+GSE138852	oligo	oligodendrocyte	fable	relation	different	22	7432	0.002960
+GSE138852	oligo	oligodendrocyte	mapped	class	oligodendrocyte	7303	7432	0.982643
+GSE138852	oligo	oligodendrocyte	mapped	class	oligodendrocyte_precursor	42	7432	0.005651
+GSE138852	oligo	oligodendrocyte	mapped	class	[missing: no_source_gives_a_class]	39	7432	0.005248
+GSE138852	oligo	oligodendrocyte	mapped	class	microglia	22	7432	0.002960
+GSE138852	oligo	oligodendrocyte	mapped	class	astrocyte	9	7432	0.001211
+GSE138852	oligo	oligodendrocyte	mapped	class	mural	9	7432	0.001211
+GSE138852	oligo	oligodendrocyte	mapped	class	inhibitory_neuron	6	7432	0.000807
+GSE138852	oligo	oligodendrocyte	mapped	class	endothelial	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	mapped	class	excitatory_neuron	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	mapped	fine	custom_curated:Oligodendrocyte	6896	7432	0.927879
+GSE138852	oligo	oligodendrocyte	mapped	fine	fable:Oligodendrocyte	384	7432	0.051668
+GSE138852	oligo	oligodendrocyte	mapped	fine	custom_curated:OPC	42	7432	0.005651
+GSE138852	oligo	oligodendrocyte	mapped	fine	[missing: no_source_gives_a_class]	39	7432	0.005248
+GSE138852	oligo	oligodendrocyte	mapped	fine	custom_curated:Microglia-PVM	22	7432	0.002960
+GSE138852	oligo	oligodendrocyte	mapped	fine	custom_curated:Pericyte	9	7432	0.001211
+GSE138852	oligo	oligodendrocyte	mapped	fine	custom_mmc:Oligo_4	7	7432	0.000942
+GSE138852	oligo	oligodendrocyte	mapped	fine	custom_curated:Astrocyte	6	7432	0.000807
+GSE138852	oligo	oligodendrocyte	mapped	fine	custom_mmc:Oligo_2_1-SEAAD	5	7432	0.000673
+GSE138852	oligo	oligodendrocyte	mapped	fine	custom_mmc:Oligo_3	5	7432	0.000673
+GSE138852	oligo	oligodendrocyte	mapped	fine	clawbio:Oligo MOG OPALIN	4	7432	0.000538
+GSE138852	oligo	oligodendrocyte	mapped	fine	custom_curated:Lamp5	3	7432	0.000404
+GSE138852	oligo	oligodendrocyte	mapped	fine	clawbio:Astro_unresolved	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	mapped	fine	clawbio:Inh_unresolved	2	7432	0.000269
+GSE138852	oligo	oligodendrocyte	mapped	fine	clawbio:Exc_unresolved	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	mapped	fine	clawbio:Oligo_unresolved	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	mapped	fine	custom_mmc:Oligo_1	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	mapped	fine	custom_mmc:Sst_12	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	mapped	fine	fable:Astrocyte	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	mapped	fine	fable:Endothelial cell	1	7432	0.000135
+GSE138852	oligo	oligodendrocyte	mapped	relation	same	7281	7432	0.979682
+GSE138852	oligo	oligodendrocyte	mapped	relation	different	90	7432	0.012110
+GSE138852	oligo	oligodendrocyte	mapped	relation	missing	39	7432	0.005248
+GSE138852	oligo	oligodendrocyte	mapped	relation	finer	22	7432	0.002960
+GSE138852	OPC	oligodendrocyte_precursor	azimuth	class	[missing: not_in_object]	1078	1078	1.000000
+GSE138852	OPC	oligodendrocyte_precursor	azimuth	fine	[missing: not_in_object]	1078	1078	1.000000
+GSE138852	OPC	oligodendrocyte_precursor	azimuth	relation	missing	1078	1078	1.000000
+GSE138852	OPC	oligodendrocyte_precursor	clawbio	class	oligodendrocyte_precursor	1074	1078	0.996289
+GSE138852	OPC	oligodendrocyte_precursor	clawbio	class	[missing: dropped_by_qc]	4	1078	0.003711
+GSE138852	OPC	oligodendrocyte_precursor	clawbio	coarse	OPC	1074	1078	0.996289
+GSE138852	OPC	oligodendrocyte_precursor	clawbio	coarse	[missing: dropped_by_qc]	4	1078	0.003711
+GSE138852	OPC	oligodendrocyte_precursor	clawbio	fine	OPC PDGFRA PCDH15	1070	1078	0.992579
+GSE138852	OPC	oligodendrocyte_precursor	clawbio	fine	COP GPR17 SOX4	4	1078	0.003711
+GSE138852	OPC	oligodendrocyte_precursor	clawbio	fine	[missing: dropped_by_qc]	4	1078	0.003711
+GSE138852	OPC	oligodendrocyte_precursor	clawbio	relation	finer	1074	1078	0.996289
+GSE138852	OPC	oligodendrocyte_precursor	clawbio	relation	missing	4	1078	0.003711
+GSE138852	OPC	oligodendrocyte_precursor	custom_curated	class	oligodendrocyte_precursor	1066	1078	0.988868
+GSE138852	OPC	oligodendrocyte_precursor	custom_curated	class	[missing: dropped_by_qc]	12	1078	0.011132
+GSE138852	OPC	oligodendrocyte_precursor	custom_curated	coarse	Glia	1066	1078	0.988868
+GSE138852	OPC	oligodendrocyte_precursor	custom_curated	coarse	[missing: dropped_by_qc]	12	1078	0.011132
+GSE138852	OPC	oligodendrocyte_precursor	custom_curated	fine	OPC	1066	1078	0.988868
+GSE138852	OPC	oligodendrocyte_precursor	custom_curated	fine	[missing: dropped_by_qc]	12	1078	0.011132
+GSE138852	OPC	oligodendrocyte_precursor	custom_curated	relation	same	1066	1078	0.988868
+GSE138852	OPC	oligodendrocyte_precursor	custom_curated	relation	missing	12	1078	0.011132
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	class	oligodendrocyte_precursor	1000	1078	0.927644
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	class	inhibitory_neuron	32	1078	0.029685
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	class	oligodendrocyte	18	1078	0.016698
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	class	[missing: dropped_by_qc]	12	1078	0.011132
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	class	astrocyte	8	1078	0.007421
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	class	fibroblast	5	1078	0.004638
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	class	mural	2	1078	0.001855
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	class	lymphoid	1	1078	0.000928
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	coarse	OPC	1000	1078	0.927644
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	coarse	Oligodendrocyte	18	1078	0.016698
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	coarse	[missing: dropped_by_qc]	12	1078	0.011132
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	coarse	Sst	11	1078	0.010204
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	coarse	Astrocyte	8	1078	0.007421
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	coarse	Pvalb	7	1078	0.006494
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	coarse	VLMC	7	1078	0.006494
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	coarse	Chandelier	4	1078	0.003711
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	coarse	Pax6	4	1078	0.003711
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	coarse	Sst Chodl	3	1078	0.002783
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	coarse	Vip	3	1078	0.002783
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	coarse	Microglia-PVM	1	1078	0.000928
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	OPC_2	596	1078	0.552876
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	OPC_2_1-SEAAD	251	1078	0.232839
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	OPC_1	105	1078	0.097403
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	OPC_2_2-SEAAD	48	1078	0.044527
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Oligo_3	17	1078	0.015770
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	[missing: dropped_by_qc]	12	1078	0.011132
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Astro_5	5	1078	0.004638
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	VLMC_1	5	1078	0.004638
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Chandelier_1	4	1078	0.003711
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Sst_12	3	1078	0.002783
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Astro_4	2	1078	0.001855
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Pax6_4	2	1078	0.001855
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Pvalb_10	2	1078	0.001855
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Pvalb_3	2	1078	0.001855
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Pvalb_8	2	1078	0.001855
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Sst Chodl_2	2	1078	0.001855
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Sst_1	2	1078	0.001855
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Sst_22	2	1078	0.001855
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Sst_25	2	1078	0.001855
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Astro_3	1	1078	0.000928
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Lymphocyte	1	1078	0.000928
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Oligo_4	1	1078	0.000928
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Pax6_1	1	1078	0.000928
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Pax6_2	1	1078	0.000928
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Pericyte_2-SEAAD	1	1078	0.000928
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Pvalb_12	1	1078	0.000928
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	SMC-SEAAD	1	1078	0.000928
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Sst Chodl_1	1	1078	0.000928
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Sst_11	1	1078	0.000928
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Sst_19	1	1078	0.000928
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Vip_11	1	1078	0.000928
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Vip_14	1	1078	0.000928
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	fine	Vip_19	1	1078	0.000928
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	relation	finer	1000	1078	0.927644
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	relation	different	66	1078	0.061224
+GSE138852	OPC	oligodendrocyte_precursor	custom_mmc	relation	missing	12	1078	0.011132
+GSE138852	OPC	oligodendrocyte_precursor	f2_mmc	class	[missing: not_in_object]	1078	1078	1.000000
+GSE138852	OPC	oligodendrocyte_precursor	f2_mmc	coarse	[missing: not_in_object]	1078	1078	1.000000
+GSE138852	OPC	oligodendrocyte_precursor	f2_mmc	fine	[missing: not_in_object]	1078	1078	1.000000
+GSE138852	OPC	oligodendrocyte_precursor	f2_mmc	relation	missing	1078	1078	1.000000
+GSE138852	OPC	oligodendrocyte_precursor	fable	class	oligodendrocyte_precursor	1061	1078	0.984230
+GSE138852	OPC	oligodendrocyte_precursor	fable	class	[missing: dropped_by_qc]	17	1078	0.015770
+GSE138852	OPC	oligodendrocyte_precursor	fable	coarse	Oligodendrocyte precursor cell	1061	1078	0.984230
+GSE138852	OPC	oligodendrocyte_precursor	fable	coarse	[missing: dropped_by_qc]	17	1078	0.015770
+GSE138852	OPC	oligodendrocyte_precursor	fable	fine	Oligodendrocyte precursor cell	1061	1078	0.984230
+GSE138852	OPC	oligodendrocyte_precursor	fable	fine	[missing: dropped_by_qc]	17	1078	0.015770
+GSE138852	OPC	oligodendrocyte_precursor	fable	relation	same	1061	1078	0.984230
+GSE138852	OPC	oligodendrocyte_precursor	fable	relation	missing	17	1078	0.015770
+GSE138852	OPC	oligodendrocyte_precursor	mapped	class	oligodendrocyte_precursor	1078	1078	1.000000
+GSE138852	OPC	oligodendrocyte_precursor	mapped	fine	custom_curated:OPC	1066	1078	0.988868
+GSE138852	OPC	oligodendrocyte_precursor	mapped	fine	fable:Oligodendrocyte precursor cell	11	1078	0.010204
+GSE138852	OPC	oligodendrocyte_precursor	mapped	fine	clawbio:OPC PDGFRA PCDH15	1	1078	0.000928
+GSE138852	OPC	oligodendrocyte_precursor	mapped	relation	same	1077	1078	0.999072
+GSE138852	OPC	oligodendrocyte_precursor	mapped	relation	finer	1	1078	0.000928

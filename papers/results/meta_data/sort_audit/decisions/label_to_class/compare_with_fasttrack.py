@@ -77,6 +77,21 @@ def main():
             row = se_by_label.get(val)
             add("F1", "seaad_mtg", col, val, prov, mine, row, r["n_cells"], row["basis"] if row else "")
 
+    au_path = HERE.parent / "author_labels" / "author_labels.tsv"
+    if au_path.exists():
+        au = {(r["accession"], r["column"], r["author_label"]): r for r in read_tsv(au_path)}
+        colmap = {"seurat_clusters->cluster name": "cluster_name", "cluster name->major class": "major_class_name"}
+        for r in read_tsv(F1):
+            if r["source"] != "authors":
+                continue
+            acc, col = r["column"].split(":", 1)
+            col = colmap.get(col, col)
+            key = (acc, col, r["value"])
+            if key not in au:
+                continue  # e.g. GSE138852 subclustID: not mapped by A13
+            mine = au[key]
+            add("F1", "authors", r["column"], r["value"], r["broad_class"], mine["broad_class"], mine, r["n_cells"], mine["basis"])
+
     for r in read_tsv(F2):
         val = r["value"]
         mine = class_of(sup_path[val], se_lookup)
