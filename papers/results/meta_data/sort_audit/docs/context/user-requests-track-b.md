@@ -34,3 +34,11 @@ They don't reproduce in the full data either explain??
 ## 2026-11-13T13:36Z (message 2699)
 
 make report asap, what is the percentage done?
+
+## 2026-11-13T13:38Z (message 2758)
+
+Parallelize quicker, find more pace
+
+## 2026-11-13T13:40Z (message 2812)
+
+Start work on a slide of key findings/figures that I can send to the team now, give me a pptx/pdf one slide only

@@ -237,6 +237,53 @@ def appendix() -> str:
                 "Source: F6 `rbfox3_by_subtype.tsv` (README beside it). Unsorted nuclei only; fixed before F5's "
                 "result was known.")
 
+    # F6: the prespecified test, and RBFOX3 by class
+    p = DATA / "f6/rbfox3_vs_capture.tsv"
+    if p.exists():
+        section("F6: does RBFOX3 predict capture? (the prespecified rank test and sensitivities)",
+                md_table(read(p), ["predictor", "subset", "statistic", "n_subclasses", "estimate", "perm_p_one_sided",
+                                   "boot_lo", "boot_hi", "jk_lo", "jk_hi", "loo_subclass_min", "loo_subclass_max"],
+                         {"n_subclasses": "subclasses", "perm_p_one_sided": "one-sided permutation p",
+                          "boot_lo": "donor bootstrap lo", "boot_hi": "hi", "jk_lo": "jackknife lo", "jk_hi": "hi",
+                          "loo_subclass_min": "leave one subclass out, min", "loo_subclass_max": "max"},
+                         ints=("n_subclasses",)),
+                "Source: F6 `rbfox3_vs_capture.tsv`. The prespecified statistic is the Spearman correlation of "
+                "`prespecified_score` over all assessable subclasses.")
+    p = DATA / "f6/rbfox3_by_class.tsv"
+    if p.exists():
+        d = read(p)
+        d = d[(d.labelling == "class_custom") & (d.assessable == "True")]
+        section("F6: RBFOX3 by broad class and source, unsorted nuclei (custom team's labels, A13 classes)",
+                md_table(d, ["source", "class", "n_cells", "n_donors", "cpm_pooled", "fold_below_all_neurons",
+                             "detect_raw", "detect_at_1000"],
+                         {"n_cells": "nuclei", "n_donors": "donors", "cpm_pooled": "CPM",
+                          "fold_below_all_neurons": "fold below all neurons", "detect_raw": "any count (raw)",
+                          "detect_at_1000": "any count at 1,000 counts"}, ints=("n_cells", "n_donors")),
+                "Source: F6 `rbfox3_by_class.tsv` (assessable rows: at least 30 nuclei). The SEA-AD labelling is in "
+                "the file.")
+    # F3
+    p = DATA / "f3/status_counts.tsv"
+    if p.exists():
+        d = read(p)
+        d = d[(d.fraction == "neun_sorted") & (d.denominator == "all") & (d.stratum == "all")
+              & (d["class"] == "all_classes") & (d.reference == "internal_GSE263468") & (d.quantiles == "q05_95")]
+        section("F3: per-cell marker statuses of the NeuN-sorted fraction, each labelling primary",
+                md_table(d, ["labelling", "status", "n_events", "n_cells", "estimate", "kg_lo", "kg_hi",
+                             "donors_with_events"],
+                         {"n_events": "nuclei", "n_cells": "of", "estimate": "share", "kg_lo": "KG lo",
+                          "kg_hi": "KG hi", "donors_with_events": "donors with any"}, ints=("n_events", "n_cells")),
+                "Source: F3 `tidy/status_counts.tsv` (internal GSE263468 reference, 5th/95th quantiles, all chemistries).")
+    p = DATA / "f3/rbfox3_by_status.tsv"
+    if p.exists():
+        d = read(p)
+        d = d[(d.stratum == "all") & (d["class"] == "all_classes") & d.labelling.isin(["cus", "f2_mmc", "cus_mmc"])]
+        section("F3: RBFOX3 (NeuN) detection by per-cell status",
+                md_table(d, ["labelling", "fraction", "status", "n", "share_detected", "kg_lo", "kg_hi", "rate_per_1000",
+                             "expected_share_at_1000", "expected_share_at_neuron_rate"],
+                         {"n": "nuclei", "share_detected": "any RBFOX3", "kg_lo": "KG lo", "kg_hi": "KG hi",
+                          "rate_per_1000": "per 1,000 counts", "expected_share_at_1000": "expected at 1,000 counts",
+                          "expected_share_at_neuron_rate": "expected at neuronal rate"}, ints=("n",)),
+                "Source: F3 `tidy/rbfox3_by_status.tsv`.")
     # F3
     p = DATA / "f3/offtarget_share.tsv"
     if p.exists():
@@ -305,7 +352,7 @@ def appendix() -> str:
 def script_for(png: str) -> str:
     m = re.match(r"fig(\d)", png)
     return {"1": "fig1_overview.py", "2": "fig2_mapping.py", "3": "fig3_jaccard.py", "4": "fig4_negative.py",
-            "5": "fig5_positive.py", "6": "fig6_marker.py", "7": "fig7_neighbourhood.py"}.get(m.group(1) if m else "",
+            "5": "fig5_positive.py", "6": "fig6_marker.py", "7": "fig7_profiles.py", "8": "fig8_neighbourhood.py"}.get(m.group(1) if m else "",
                                                                                                "?")
 
 

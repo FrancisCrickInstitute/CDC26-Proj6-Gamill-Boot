@@ -61,6 +61,7 @@ def main():
     ap.add_argument("--embeddings", default="E1,E2,E3")
     ap.add_argument("--k-cand", default=",".join(map(str, K_CAND)))
     ap.add_argument("--prop", type=float, default=PROP)
+    ap.add_argument("--k-fixed", default="", help="primary,second k (skips the size rule)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     k_cand = [int(x) for x in a.k_cand.split(",")]
@@ -133,6 +134,8 @@ def main():
     kp = ok[0] if ok else max(k_cand)
     i = k_cand.index(kp)
     ks = k_cand[i - 1] if i > 0 else k_cand[1]
+    if a.k_fixed:  # addendum 3b: the k values of the primary run, unchanged
+        kp, ks = [int(x) for x in a.k_fixed.split(",")]
     diag["k_sizes_E1"] = sizes
     diag["k_primary"], diag["k_second"] = kp, ks
     log(f"k primary {kp}, second {ks}")

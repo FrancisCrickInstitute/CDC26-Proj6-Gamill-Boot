@@ -136,6 +136,15 @@ Kept by the orchestrating agent. Times are given only where they were observed. 
     - **Still running:** job 63973544, two sensitivity analyses; F3 will add them.
 47. **The slide was updated** with F3's marker and RBFOX3 result. The report agent's renumbered RBFOX3-against-capture figure (`fig6b`, 13:43) draws its vertical error bars in the wrong place, so the report agent was asked to fix it. The slide uses a pinned copy of the correct 13:22 version (`slides/fig_rbfox3_vs_capture.png`), so report rebuilds cannot change it.
 
+48. **Slide corrections**, found while explaining the slide to Mrinal:
+    - **Excitatory capture range:** 0.98–1.13, not 0.98–1.12 (L5/6 NP is 1.125).
+    - **Figure caption:** the horizontal bars are the range over four studies, not 95% intervals.
+    - **Card 1:** now gives 0.995–0.996 for the three teams.
+49. **The report agent crashed at about 13:55 UTC:** "request body exceeds 33554432 byte limit". Its conversation had grown past the provider's 32 MB request size, most likely from the figures and PDF pages it had opened, so the session cannot be resumed. Nothing was lost.
+    - **State it left:** `REPORT.md`, `APPENDIX.md`, `build_report.py`, all figures, and HTML and PDF rebuilt at 13:51–13:52. The PDF is 67 pages with all 13 figures embedded, and the HTML has the same 13 as data URIs.
+    - **What it covers:** sections 1 to 7, with F3, F4 (on A13's tables), F5 (with the A13 recheck) and F6 in. Its fix to the RBFOX3-against-capture figure's error bars landed before the crash.
+    - **Still to add:** F8 and F3's two sensitivity analyses. A fresh report agent will add them when they land, told to check the PDF by text extraction and a few low-resolution page renders rather than by opening whole PDFs or many full-size images.
+
 ## What the Azimuth run changes in the spec
 
 Applied in the second draft, together with the independent reviewer's findings.

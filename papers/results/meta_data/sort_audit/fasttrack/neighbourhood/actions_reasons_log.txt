@@ -82,3 +82,20 @@ BABS_CMD=bash, --partition=ncpu, account u_datachallenge) via scripts/submit.sh.
 
 [13:50 UTC] RULES.md addendum 2 written (post hoc description of the loss groups, no verdict), then scripts/05_describe.py
   written and tested on the synthetic data.
+
+[13:46 UTC] STEP 5 - post hoc description (addendum 2). CMD: bash scripts/submit.sh describe 4 64G 00:45:00 --
+       scripts/run_step.sh scripts/05_describe.py --emb emb --milo milo --labels labels --cells harvest/cells.tsv.gz
+       --evidence evidence/evidence.tsv.gz --prep <prepared h5ad> --f5 positive/headline_paired_subclass.tsv --out labels
+       JOB 63973600   RESULT: COMPLETED 1 min. Loss-group nuclei have 1.3 to 4 times the counts of reference nuclei of the
+  same subclasses, in both fractions; lower pct_mito and doublet score; the same glial marker fraction and off-target
+  gene share; RBFOX3 per 10k similar. Per-cell relative capture correlates with n_genes at -0.33 (sorted), -0.29 (unsorted).
+
+[13:52-13:58 UTC] RULES.md addendum 3 (a) to (d) written, each before it was computed; (a), (c), (d) computed on the Mac
+  from labels/describe_cells.tsv.gz and milo/E1_k100/state.npz (small files copied back):
+  (a) within units, unsorted nuclei have more counts at every quantile: median log2 ratio 0.29 (q10) to 0.43 (q90);
+      unit median ratio -0.77 to +1.95 log2 (labels/quantile_shift_unit_subclass.tsv).
+  (c) loss-group capture per unit against the unit's depth ratio: Spearman -0.91 (p 9e-11) over 26 units; in the 5 units
+      whose sorted library is deeper the groups are enriched in the sorted fraction (+0.04 to +0.57 log2)
+      (labels/loss_groups_by_unit_depth.tsv).
+  (d) Chandelier per unit against the depth ratio: Spearman 0.13 (p 0.54) by label, 0.10 label-free; depleted in 4 of the
+      5 sorted-deeper units (labels/chandelier_by_unit_depth.tsv).

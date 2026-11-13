@@ -77,6 +77,7 @@ def main():
     ap.add_argument("--n-hvg", type=int, default=3000)
     ap.add_argument("--n-pcs", type=int, default=30)
     ap.add_argument("--hvg-flavor", default="seurat")
+    ap.add_argument("--cap", type=int, default=0, help="addendum 3b: thin each analysis nucleus to at most this many counts")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     import scanpy as sc
@@ -185,6 +186,19 @@ def main():
     ex.to_csv(f"{a.out}/genes_excluded.tsv", sep="\t", index=False)
     log("genes left out: " + ", ".join(f"{k} {v}" for k, v in ex["reason"].value_counts().items()))
     del Xe, Xn
+
+    if a.cap > 0:  # addendum 3b: counts thinned without replacement to at most a.cap per nucleus
+        rng = np.random.default_rng(SEED)
+        Xa = Xa.tocsr().astype(np.int64)
+        Xa.sort_indices()
+        tot = np.asarray(Xa.sum(1)).ravel()
+        for i in np.where(tot > a.cap)[0]:
+            s, e = Xa.indptr[i], Xa.indptr[i + 1]
+            Xa.data[s:e] = rng.multivariate_hypergeometric(Xa.data[s:e], a.cap)
+        Xa.eliminate_zeros()
+        params["cap"] = a.cap
+        params["cap_share_thinned"] = float((tot > a.cap).mean())
+        log(f"capped at {a.cap} counts: {(tot > a.cap).mean():.3f} of nuclei thinned")
 
     # ---- E1 (rules 8 to 10) ----
     obs = ana[["cell_key", "unit", "donor", "region", "chemistry", "library", "fraction"]].copy()

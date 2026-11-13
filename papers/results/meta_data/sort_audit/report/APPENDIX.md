@@ -145,62 +145,62 @@ Source: F5 `tables/cus/g300/paired/positive_control.tsv` and `tables/f2/g300/...
 | custom MapMyCells | 10x | endothelial | 21 | 26 | 22 | 46 | 0.00018 | 0.00045 | 3.293 | -2.535 | -0.904 | False |
 | custom MapMyCells | 10x | fibroblast | 21 | 26 | 16 | 35 | 0.00013 | 0.00035 | 3.444 | -2.512 | -1.056 | False |
 | custom MapMyCells | 10x | lymphoid | 21 | 26 | 2 | 9 | 1.6e-05 | 8.9e-05 | 2.694 | -1.934 | -0.926 | False |
-| custom MapMyCells | 10x | microglia | 21 | 26 | 159 | 3,577 | 0.001 | 0.035 | 54.296 | -6.715 | -4.811 | True |
+| custom MapMyCells | 10x | microglia | 21 | 26 | 150 | 3,451 | 0.001 | 0.034 | 55.040 | -6.715 | -4.850 | True |
 | custom MapMyCells | 10x | mural | 21 | 26 | 19 | 44 | 0.00015 | 0.00044 | 3.493 | -2.484 | -1.126 | False |
 | custom MapMyCells | 10x | neuron | 21 | 26 | 123,649 | 55,931 | 0.986 | 0.553 | 1 | 0.000 | 0.000 | False |
 | custom MapMyCells | 10x | oligodendrocyte | 21 | 26 | 629 | 28,218 | 0.005 | 0.279 | 155.503 | -7.788 | -6.773 | True |
 | custom MapMyCells | 10x | oligodendrocyte_precursor | 21 | 26 | 144 | 3,963 | 0.001 | 0.039 | 61.934 | -6.313 | -5.592 | True |
-| custom MapMyCells | 10x | other_myeloid | 21 | 26 | 0 | 7 | 0.000 | 6.9e-05 | 3.097 | -2.004 | -1.258 | False |
+| custom MapMyCells | 10x | other_myeloid | 21 | 26 | 9 | 133 | 7.2e-05 | 0.001 | 10.778 | -4.296 | -2.564 | False |
 | custom MapMyCells | dropseq | astrocyte | 32 | 54 | 549 | 3,638 | 0.007 | 0.081 | 14.179 | -4.237 | -3.414 | True |
 | custom MapMyCells | dropseq | endothelial | 32 | 54 | 107 | 64 | 0.001 | 0.001 | 1.719 | -1.348 | -0.215 | False |
 | custom MapMyCells | dropseq | fibroblast | 32 | 54 | 97 | 76 | 0.001 | 0.002 | 1.688 | -1.159 | -0.352 | False |
 | custom MapMyCells | dropseq | lymphoid | 32 | 54 | 41 | 26 | 0.00053 | 0.00058 | 1.721 | -1.181 | -0.386 | False |
-| custom MapMyCells | dropseq | microglia | 32 | 54 | 36 | 619 | 0.00047 | 0.014 | 19.010 | -4.814 | -3.684 | True |
+| custom MapMyCells | dropseq | microglia | 32 | 54 | 28 | 583 | 0.00036 | 0.013 | 20.263 | -4.900 | -3.781 | True |
 | custom MapMyCells | dropseq | mural | 32 | 54 | 174 | 133 | 0.002 | 0.003 | 1.647 | -1.155 | -0.284 | False |
 | custom MapMyCells | dropseq | neuron | 32 | 54 | 75,200 | 33,455 | 0.977 | 0.749 | 1 | 0.000 | 0.000 | False |
 | custom MapMyCells | dropseq | oligodendrocyte | 32 | 54 | 329 | 5,332 | 0.004 | 0.119 | 25.821 | -5.326 | -4.055 | True |
 | custom MapMyCells | dropseq | oligodendrocyte_precursor | 32 | 54 | 403 | 1,309 | 0.005 | 0.029 | 7.475 | -3.268 | -2.536 | False |
-| custom MapMyCells | dropseq | other_myeloid | 32 | 54 | 13 | 15 | 0.00017 | 0.00034 | 2.343 | -1.554 | -0.903 | False |
+| custom MapMyCells | dropseq | other_myeloid | 32 | 54 | 21 | 51 | 0.00027 | 0.001 | 3.314 | -2.164 | -1.293 | False |
 | custom MapMyCells | 10x_frontal | astrocyte | 15 | 15 | 566 | 7,331 | 0.007 | 0.103 | 41.495 | -6.419 | -4.331 | True |
 | custom MapMyCells | 10x_frontal | endothelial | 15 | 15 | 14 | 39 | 0.00016 | 0.00055 | 4.265 | -3.067 | -1.119 | False |
 | custom MapMyCells | 10x_frontal | fibroblast | 15 | 15 | 7 | 29 | 8.2e-05 | 0.00041 | 5.375 | -3.344 | -1.509 | False |
 | custom MapMyCells | 10x_frontal | lymphoid | 15 | 15 | 1 | 8 | 1.2e-05 | 0.00011 | 3.154 | -2.332 | -0.982 | False |
-| custom MapMyCells | 10x_frontal | microglia | 15 | 15 | 113 | 2,814 | 0.001 | 0.039 | 64.342 | -7.311 | -4.705 | True |
+| custom MapMyCells | 10x_frontal | microglia | 15 | 15 | 109 | 2,716 | 0.001 | 0.038 | 64.137 | -7.285 | -4.721 | True |
 | custom MapMyCells | 10x_frontal | mural | 15 | 15 | 13 | 37 | 0.00015 | 0.00052 | 4.483 | -3.028 | -1.301 | False |
 | custom MapMyCells | 10x_frontal | neuron | 15 | 15 | 84,277 | 35,985 | 0.985 | 0.504 | 1 | 0.000 | 0.000 | False |
 | custom MapMyCells | 10x_frontal | oligodendrocyte | 15 | 15 | 493 | 22,174 | 0.006 | 0.311 | 169.239 | -8.092 | -6.714 | True |
 | custom MapMyCells | 10x_frontal | oligodendrocyte_precursor | 15 | 15 | 110 | 2,930 | 0.001 | 0.041 | 66.241 | -6.466 | -5.633 | True |
-| custom MapMyCells | 10x_frontal | other_myeloid | 15 | 15 | 0 | 4 | 0.000 | 5.6e-05 | 3.311 | -2.185 | -1.270 | False |
+| custom MapMyCells | 10x_frontal | other_myeloid | 15 | 15 | 4 | 102 | 4.7e-05 | 0.001 | 13.146 | -4.881 | -2.553 | False |
 | F2 MapMyCells | 10x | astrocyte | 21 | 26 | 731 | 9,373 | 0.006 | 0.090 | 35.550 | -5.868 | -4.435 | True |
 | F2 MapMyCells | 10x | endothelial | 21 | 26 | 28 | 50 | 0.00022 | 0.00048 | 2.874 | -2.400 | -0.646 | False |
 | F2 MapMyCells | 10x | fibroblast | 21 | 26 | 10 | 34 | 7.7e-05 | 0.00033 | 4.183 | -2.792 | -1.337 | False |
 | F2 MapMyCells | 10x | lymphoid | 21 | 26 | 2 | 10 | 1.5e-05 | 9.6e-05 | 2.693 | -1.826 | -1.033 | False |
-| F2 MapMyCells | 10x | microglia | 21 | 26 | 176 | 3,690 | 0.001 | 0.036 | 51.344 | -6.647 | -4.718 | True |
+| F2 MapMyCells | 10x | microglia | 21 | 26 | 163 | 3,556 | 0.001 | 0.034 | 52.334 | -6.649 | -4.771 | True |
 | F2 MapMyCells | 10x | mural | 21 | 26 | 28 | 62 | 0.00022 | 0.0006 | 3.590 | -2.601 | -1.087 | False |
 | F2 MapMyCells | 10x | neuron | 21 | 26 | 127,772 | 57,978 | 0.986 | 0.559 | 1 | 0.000 | 0.000 | False |
 | F2 MapMyCells | 10x | oligodendrocyte | 21 | 26 | 645 | 28,490 | 0.005 | 0.275 | 151.753 | -7.766 | -6.725 | True |
 | F2 MapMyCells | 10x | oligodendrocyte_precursor | 21 | 26 | 164 | 4,004 | 0.001 | 0.039 | 59.394 | -6.350 | -5.434 | True |
-| F2 MapMyCells | 10x | other_myeloid | 21 | 26 | 1 | 12 | 7.7e-06 | 0.00012 | 3.268 | -2.141 | -1.275 | False |
+| F2 MapMyCells | 10x | other_myeloid | 21 | 26 | 14 | 146 | 0.00011 | 0.001 | 10.608 | -4.290 | -2.524 | False |
 | F2 MapMyCells | dropseq | astrocyte | 32 | 54 | 630 | 3,699 | 0.008 | 0.081 | 12.295 | -4.027 | -3.213 | False |
 | F2 MapMyCells | dropseq | endothelial | 32 | 54 | 123 | 70 | 0.002 | 0.002 | 1.694 | -1.289 | -0.232 | False |
 | F2 MapMyCells | dropseq | fibroblast | 32 | 54 | 90 | 55 | 0.001 | 0.001 | 1.574 | -0.974 | -0.334 | False |
 | F2 MapMyCells | dropseq | lymphoid | 32 | 54 | 20 | 21 | 0.00025 | 0.00046 | 2.189 | -1.593 | -0.667 | False |
-| F2 MapMyCells | dropseq | microglia | 32 | 54 | 60 | 676 | 0.00076 | 0.015 | 15.718 | -4.413 | -3.536 | True |
+| F2 MapMyCells | dropseq | microglia | 32 | 54 | 49 | 636 | 0.00062 | 0.014 | 17.298 | -4.579 | -3.646 | True |
 | F2 MapMyCells | dropseq | mural | 32 | 54 | 249 | 176 | 0.003 | 0.004 | 1.618 | -1.123 | -0.264 | False |
 | F2 MapMyCells | dropseq | neuron | 32 | 54 | 76,528 | 34,181 | 0.973 | 0.749 | 1 | 0.000 | 0.000 | False |
 | F2 MapMyCells | dropseq | oligodendrocyte | 32 | 54 | 322 | 5,311 | 0.004 | 0.116 | 26.145 | -5.289 | -4.128 | True |
 | F2 MapMyCells | dropseq | oligodendrocyte_precursor | 32 | 54 | 581 | 1,441 | 0.007 | 0.032 | 5.686 | -2.817 | -2.198 | False |
-| F2 MapMyCells | dropseq | other_myeloid | 32 | 54 | 31 | 20 | 0.00039 | 0.00044 | 1.744 | -1.204 | -0.401 | False |
+| F2 MapMyCells | dropseq | other_myeloid | 32 | 54 | 42 | 60 | 0.00053 | 0.001 | 2.385 | -1.715 | -0.793 | False |
 | F2 MapMyCells | 10x_frontal | astrocyte | 15 | 15 | 571 | 7,385 | 0.006 | 0.101 | 40.929 | -6.406 | -4.304 | True |
 | F2 MapMyCells | 10x_frontal | endothelial | 15 | 15 | 18 | 42 | 0.0002 | 0.00057 | 3.578 | -2.879 | -0.799 | False |
 | F2 MapMyCells | 10x_frontal | fibroblast | 15 | 15 | 4 | 29 | 4.5e-05 | 0.0004 | 6.132 | -3.478 | -1.755 | False |
 | F2 MapMyCells | 10x_frontal | lymphoid | 15 | 15 | 1 | 9 | 1.1e-05 | 0.00012 | 3.164 | -2.123 | -1.201 | False |
-| F2 MapMyCells | 10x_frontal | microglia | 15 | 15 | 128 | 2,908 | 0.001 | 0.040 | 60.990 | -7.254 | -4.607 | True |
+| F2 MapMyCells | 10x_frontal | microglia | 15 | 15 | 123 | 2,803 | 0.001 | 0.038 | 60.472 | -7.213 | -4.624 | True |
 | F2 MapMyCells | 10x_frontal | mural | 15 | 15 | 17 | 49 | 0.00019 | 0.00067 | 5.159 | -3.247 | -1.487 | False |
 | F2 MapMyCells | 10x_frontal | neuron | 15 | 15 | 87,115 | 37,287 | 0.984 | 0.510 | 1 | 0.000 | 0.000 | False |
 | F2 MapMyCells | 10x_frontal | oligodendrocyte | 15 | 15 | 510 | 22,392 | 0.006 | 0.306 | 158.947 | -7.990 | -6.634 | True |
 | F2 MapMyCells | 10x_frontal | oligodendrocyte_precursor | 15 | 15 | 124 | 2,960 | 0.001 | 0.041 | 60.844 | -6.402 | -5.452 | True |
-| F2 MapMyCells | 10x_frontal | other_myeloid | 15 | 15 | 1 | 7 | 1.1e-05 | 9.6e-05 | 3.522 | -2.409 | -1.224 | False |
+| F2 MapMyCells | 10x_frontal | other_myeloid | 15 | 15 | 6 | 112 | 6.8e-05 | 0.002 | 13.930 | -4.971 | -2.629 | False |
 
 ## A3. F5: the pool comparison (frontal × 10x, custom MapMyCells)
 
@@ -881,7 +881,322 @@ Source: F6 `rbfox3_by_subtype.tsv` (README beside it). Unsorted nuclei only; fix
 | 17 | Pvalb | inhibitory_neuron | -0.773 | -1.035 | -0.433 | 17 | 0.208 | 0.116 | 0.147 | 0.195 |
 | 18 | Chandelier | inhibitory_neuron | -2.450 | -3.294 | -1.758 | 18 | 0.051 | 0.045 | 0.038 | 0.060 |
 
-## A8. F3: off-target share of the NeuN-sorted fraction, every labelling
+## A8. F6: does RBFOX3 predict capture? (the prespecified rank test and sensitivities)
+
+Source: F6 `rbfox3_vs_capture.tsv`. The prespecified statistic is the Spearman correlation of `prespecified_score` over all assessable subclasses.
+
+| predictor | subset | statistic | subclasses | estimate | one-sided permutation p | donor bootstrap lo | hi | jackknife lo | hi | leave one subclass out, min | max |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| prespecified_score | all_assessable | spearman | 17 | 0.353 | 0.083 | 0.235 | 0.566 | 0.036 | 0.670 | 0.224 | 0.509 |
+| prespecified_score | without_Chandelier | spearman | 16 | 0.224 | 0.204 | 0.082 | 0.479 | -0.157 | 0.604 | 0.111 | 0.404 |
+| prespecified_score | interneurons | spearman | 8 | 0.381 | 0.180 | 0.262 | 0.714 | 0.077 | 0.685 | 0.071 | 0.643 |
+| prespecified_score | interneurons_without_Chandelier | spearman | 7 | 0.071 | 0.454 | -0.107 | 0.571 | -0.385 | 0.528 | -0.371 | 0.429 |
+| prespecified_score | excitatory | spearman | 9 | -0.250 | 0.752 | -0.634 | 0.267 | -1.324 | 0.824 | -0.381 | 0.071 |
+| prespecified_score | all_assessable | pearson | 17 | 0.786 | 0.007 | 0.678 | 0.844 | 0.693 | 0.879 | 0.315 | 0.836 |
+| prespecified_score | without_Chandelier | pearson | 16 | 0.315 | 0.119 | 0.151 | 0.464 | 0.141 | 0.489 | 0.221 | 0.430 |
+| prespecified_score | interneurons | pearson | 8 | 0.825 | 0.045 | 0.709 | 0.889 | 0.732 | 0.918 | 0.154 | 0.958 |
+| prespecified_score | interneurons_without_Chandelier | pearson | 7 | 0.154 | 0.366 | -0.122 | 0.431 | -0.139 | 0.446 | -0.178 | 0.720 |
+| prespecified_score | excitatory | pearson | 9 | -0.335 | 0.813 | -0.730 | 0.290 | -1.269 | 0.598 | -0.487 | -0.002 |
+| zero_share_at_1000 | all_assessable | spearman | 17 | -0.382 | 0.066 | -0.583 | -0.213 | -0.632 | -0.133 | -0.582 | -0.259 |
+| zero_share_at_1000 | without_Chandelier | spearman | 16 | -0.259 | 0.165 | -0.500 | -0.056 | -0.558 | 0.040 | -0.493 | -0.189 |
+| zero_share_at_1000 | interneurons | spearman | 8 | -0.476 | 0.120 | -0.738 | -0.262 | -0.802 | -0.150 | -0.750 | -0.214 |
+| zero_share_at_1000 | interneurons_without_Chandelier | spearman | 7 | -0.214 | 0.333 | -0.607 | 0.107 | -0.703 | 0.274 | -0.600 | 0.257 |
+| zero_share_at_1000 | excitatory | spearman | 9 | 0.350 | 0.832 | -0.250 | 0.683 | -0.689 | 1.388 | 0.071 | 0.500 |
+| zero_share_at_1000 | all_assessable | pearson | 17 | -0.698 | 0.005 | -0.754 | -0.586 | -0.783 | -0.612 | -0.769 | -0.361 |
+| zero_share_at_1000 | without_Chandelier | pearson | 16 | -0.361 | 0.086 | -0.506 | -0.155 | -0.532 | -0.190 | -0.491 | -0.272 |
+| zero_share_at_1000 | interneurons | pearson | 8 | -0.769 | 0.031 | -0.837 | -0.642 | -0.861 | -0.677 | -0.932 | -0.323 |
+| zero_share_at_1000 | interneurons_without_Chandelier | pearson | 7 | -0.323 | 0.240 | -0.571 | 0.009 | -0.616 | -0.030 | -0.784 | 0.011 |
+| zero_share_at_1000 | excitatory | pearson | 9 | 0.384 | 0.849 | -0.336 | 0.741 | -0.553 | 1.321 | 0.106 | 0.490 |
+| score_without_GSE263468 | all_assessable | spearman | 17 | 0.390 | 0.060 | 0.235 | 0.583 | 0.153 | 0.627 | 0.268 | 0.556 |
+| score_without_GSE263468 | without_Chandelier | spearman | 16 | 0.268 | 0.155 | 0.082 | 0.500 | -0.017 | 0.552 | 0.168 | 0.461 |
+| score_without_GSE263468 | interneurons | spearman | 8 | 0.405 | 0.165 | 0.262 | 0.714 | 0.141 | 0.668 | 0.107 | 0.643 |
+| score_without_GSE263468 | interneurons_without_Chandelier | spearman | 7 | 0.107 | 0.422 | -0.107 | 0.571 | -0.288 | 0.502 | -0.429 | 0.429 |
+| score_without_GSE263468 | excitatory | spearman | 9 | -0.333 | 0.819 | -0.700 | 0.233 | -1.330 | 0.663 | -0.500 | -0.048 |
+| score_without_GSE263468 | all_assessable | pearson | 17 | 0.782 | 0.006 | 0.669 | 0.847 | 0.691 | 0.872 | 0.324 | 0.833 |
+| score_without_GSE263468 | without_Chandelier | pearson | 16 | 0.324 | 0.114 | 0.161 | 0.496 | 0.152 | 0.496 | 0.241 | 0.435 |
+| score_without_GSE263468 | interneurons | pearson | 8 | 0.819 | 0.045 | 0.691 | 0.893 | 0.724 | 0.914 | 0.159 | 0.956 |
+| score_without_GSE263468 | interneurons_without_Chandelier | pearson | 7 | 0.159 | 0.358 | -0.100 | 0.463 | -0.139 | 0.456 | -0.195 | 0.711 |
+| score_without_GSE263468 | excitatory | pearson | 9 | -0.351 | 0.823 | -0.738 | 0.306 | -1.283 | 0.582 | -0.479 | -0.039 |
+
+## A9. F6: RBFOX3 by broad class and source, unsorted nuclei (custom team's labels, A13 classes)
+
+Source: F6 `rbfox3_by_class.tsv` (assessable rows: at least 30 nuclei). The SEA-AD labelling is in the file.
+
+| source | class | nuclei | donors | CPM | fold below all neurons | any count (raw) | any count at 1,000 counts |
+|---|---|---|---|---|---|---|---|
+| GSE263468_unsorted_10x | excitatory_neuron | 44,327 | 23 | 738.930 | 0.929 | 0.902 | 0.471 |
+| GSE263468_unsorted_10x | inhibitory_neuron | 16,003 | 23 | 445.050 | 1.541 | 0.673 | 0.316 |
+| GSE263468_unsorted_10x | astrocyte | 9,778 | 23 | 13.686 | 46.808 | 0.034 | 0.015 |
+| GSE263468_unsorted_10x | oligodendrocyte | 29,485 | 23 | 13.829 | 46.355 | 0.023 | 0.013 |
+| GSE263468_unsorted_10x | oligodendrocyte_precursor | 4,322 | 23 | 9.067 | 68.283 | 0.025 | 0.011 |
+| GSE263468_unsorted_10x | microglia | 3,954 | 22 | 19.411 | 33.678 | 0.023 | 0.015 |
+| GSE263468_unsorted_10x | endothelial | 55 | 15 | 188.930 | 3.619 | 0.182 | 0.117 |
+| GSE263468_unsorted_10x | mural | 54 | 13 | 277.240 | 2.471 | 0.130 | 0.109 |
+| GSE263468_unsorted_dropseq | excitatory_neuron | 26,036 | 33 | 512.030 | 0.934 | 0.549 | 0.343 |
+| GSE263468_unsorted_dropseq | inhibitory_neuron | 6,958 | 33 | 314.390 | 1.520 | 0.345 | 0.221 |
+| GSE263468_unsorted_dropseq | astrocyte | 3,810 | 33 | 40.291 | 11.611 | 0.036 | 0.031 |
+| GSE263468_unsorted_dropseq | oligodendrocyte | 5,494 | 31 | 58.058 | 8.118 | 0.044 | 0.039 |
+| GSE263468_unsorted_dropseq | oligodendrocyte_precursor | 1,262 | 33 | 31.142 | 14.916 | 0.032 | 0.019 |
+| GSE263468_unsorted_dropseq | microglia | 676 | 32 | 88.388 | 5.364 | 0.053 | 0.080 |
+| GSE263468_unsorted_dropseq | mural | 31 | 18 | 0.000 | 479.430 | 0.000 | 0.000 |
+| GSE243292 | excitatory_neuron | 37,511 | 15 | 293.640 | 0.940 | 0.520 | 0.238 |
+| GSE243292 | inhibitory_neuron | 11,426 | 15 | 180.050 | 1.530 | 0.250 | 0.152 |
+| GSE243292 | astrocyte | 13,916 | 15 | 27.540 | 9.704 | 0.030 | 0.023 |
+| GSE243292 | oligodendrocyte | 43,624 | 15 | 27.951 | 9.566 | 0.023 | 0.023 |
+| GSE243292 | oligodendrocyte_precursor | 6,662 | 15 | 42.522 | 6.364 | 0.046 | 0.034 |
+| GSE243292 | microglia | 3,806 | 15 | 80.438 | 3.401 | 0.058 | 0.067 |
+| GSE243292 | endothelial | 420 | 15 | 50.715 | 5.356 | 0.036 | 0.021 |
+| GSE243292 | mural | 582 | 15 | 28.403 | 9.419 | 0.022 | 0.019 |
+| GSE303823 | excitatory_neuron | 17,651 | 18 | 358.620 | 0.932 | 0.918 | 0.284 |
+| GSE303823 | inhibitory_neuron | 7,126 | 20 | 219.800 | 1.518 | 0.644 | 0.192 |
+| GSE303823 | astrocyte | 8,589 | 20 | 7.049 | 41.650 | 0.025 | 0.007 |
+| GSE303823 | oligodendrocyte | 30,544 | 20 | 7.974 | 37.359 | 0.020 | 0.008 |
+| GSE303823 | oligodendrocyte_precursor | 3,835 | 20 | 5.336 | 52.917 | 0.021 | 0.006 |
+| GSE303823 | microglia | 3,446 | 20 | 18.491 | 17.201 | 0.032 | 0.014 |
+| GSE303823 | lymphoid | 32 | 10 | 0.000 | 335.260 | 0.000 | 0.000 |
+| GSE303823 | endothelial | 528 | 19 | 12.742 | 24.396 | 0.040 | 0.016 |
+| GSE303823 | mural | 493 | 19 | 19.370 | 16.458 | 0.032 | 0.017 |
+| GSE303823 | fibroblast | 296 | 3 | 2.207 | 104.540 | 0.017 | 0.002 |
+| GSE303823 | ependymal | 1,097 | 12 | 1.902 | 115.530 | 0.009 | 0.002 |
+| GSE303823 | outside_vocabulary | 11,580 | 13 | 216.140 | 1.544 | 0.816 | 0.175 |
+| GSE284141 | excitatory_neuron | 42,039 | 16 | 543.400 | 0.916 | 0.811 | 0.377 |
+| GSE284141 | inhibitory_neuron | 18,650 | 16 | 336.600 | 1.477 | 0.577 | 0.259 |
+| GSE284141 | astrocyte | 12,821 | 16 | 31.868 | 15.173 | 0.057 | 0.026 |
+| GSE284141 | oligodendrocyte | 47,133 | 16 | 29.094 | 16.572 | 0.040 | 0.024 |
+| GSE284141 | oligodendrocyte_precursor | 7,386 | 16 | 56.953 | 8.605 | 0.083 | 0.036 |
+| GSE284141 | microglia | 8,229 | 16 | 68.549 | 7.171 | 0.060 | 0.040 |
+| GSE284141 | lymphoid | 210 | 16 | 67.963 | 7.231 | 0.057 | 0.070 |
+| GSE284141 | endothelial | 3,431 | 16 | 83.758 | 5.884 | 0.096 | 0.059 |
+| GSE284141 | mural | 2,338 | 16 | 59.566 | 8.234 | 0.057 | 0.036 |
+| GSE284141 | outside_vocabulary | 35 | 11 | 810.090 | 0.615 | 0.743 | 0.469 |
+| GSE138852 | excitatory_neuron | 114 | 6 | 514.650 | 0.509 | 0.360 | 0.218 |
+| GSE138852 | inhibitory_neuron | 406 | 6 | 212.130 | 1.233 | 0.234 | 0.167 |
+| GSE138852 | astrocyte | 2,246 | 6 | 17.799 | 13.974 | 0.021 | 0.014 |
+| GSE138852 | oligodendrocyte | 6,995 | 6 | 14.675 | 16.759 | 0.011 | 0.011 |
+| GSE138852 | oligodendrocyte_precursor | 1,334 | 6 | 15.007 | 16.412 | 0.016 | 0.012 |
+| GSE138852 | microglia | 511 | 6 | 21.504 | 11.673 | 0.016 | 0.036 |
+| GSE138852 | mural | 110 | 6 | 0.000 | 262.700 | 0.000 | 0.000 |
+| GSE287652 | excitatory_neuron | 7,193 | 10 | 413.820 | 0.944 | 0.591 | 0.248 |
+| GSE287652 | inhibitory_neuron | 2,354 | 10 | 322.920 | 1.209 | 0.770 | 0.242 |
+| GSE287652 | astrocyte | 2,336 | 10 | 20.252 | 18.423 | 0.107 | 0.020 |
+| GSE287652 | oligodendrocyte | 7,153 | 10 | 18.788 | 19.786 | 0.078 | 0.017 |
+| GSE287652 | oligodendrocyte_precursor | 1,160 | 10 | 16.084 | 22.917 | 0.104 | 0.012 |
+| GSE287652 | microglia | 1,409 | 10 | 38.956 | 9.799 | 0.096 | 0.026 |
+| GSE287652 | lymphoid | 33 | 9 | 0.000 | 391.520 | 0.000 | 0.000 |
+| GSE287652 | endothelial | 307 | 9 | 37.595 | 10.144 | 0.127 | 0.035 |
+| GSE287652 | mural | 441 | 10 | 33.569 | 11.326 | 0.095 | 0.029 |
+
+## A10. F3: per-cell marker statuses of the NeuN-sorted fraction, each labelling primary
+
+Source: F3 `tidy/status_counts.tsv` (internal GSE263468 reference, 5th/95th quantiles, all chemistries).
+
+| labelling | status | nuclei | of | share | KG lo | KG hi | donors with any |
+|---|---|---|---|---|---|---|---|
+| az | on_target | 212,071 | 259,454 | 0.817 | 0.787 | 0.845 | 46 |
+| az | confirmed | 914 | 259,454 | 0.004 | 0.002 | 0.005 | 39 |
+| az | hybrid | 85 | 259,454 | 0.00033 | 0.00023 | 0.00045 | 25 |
+| az | unsupported | 20 | 259,454 | 7.7e-05 | 4.3e-05 | 0.00013 | 12 |
+| az | unresolved | 46,364 | 259,454 | 0.179 | 0.151 | 0.209 | 46 |
+| az | unlabelled | 0 | 259,454 | 0.000 |  |  | 0.000 |
+| az | lower_bound_confirmed | 914 | 259,454 | 0.004 | 0.002 | 0.005 | 39 |
+| az | upper_bound_conf_hyb_unres | 47,363 | 259,454 | 0.183 | 0.155 | 0.213 | 46 |
+| az | unresolved_offtarget_calls | 52 | 259,454 | 0.0002 | 0.00011 | 0.00033 | 19 |
+| az_raw | on_target | 227,766 | 259,454 | 0.878 | 0.859 | 0.895 | 46 |
+| az_raw | confirmed | 964 | 259,454 | 0.004 | 0.002 | 0.006 | 39 |
+| az_raw | hybrid | 96 | 259,454 | 0.00037 | 0.00026 | 0.00052 | 26 |
+| az_raw | unsupported | 22 | 259,454 | 8.5e-05 | 4.8e-05 | 0.00014 | 13 |
+| az_raw | unresolved | 30,606 | 259,454 | 0.118 | 0.100 | 0.137 | 46 |
+| az_raw | unlabelled | 0 | 259,454 | 0.000 |  |  | 0.000 |
+| az_raw | lower_bound_confirmed | 964 | 259,454 | 0.004 | 0.002 | 0.006 | 39 |
+| az_raw | upper_bound_conf_hyb_unres | 31,666 | 259,454 | 0.122 | 0.105 | 0.141 | 46 |
+| az_raw | unresolved_offtarget_calls | 57 | 259,454 | 0.00022 | 0.00013 | 0.00036 | 19 |
+| cus_mmc | on_target | 235,114 | 259,454 | 0.906 | 0.864 | 0.939 | 46 |
+| cus_mmc | confirmed | 1,767 | 259,454 | 0.007 | 0.005 | 0.010 | 44 |
+| cus_mmc | hybrid | 345 | 259,454 | 0.001 | 0.001 | 0.002 | 44 |
+| cus_mmc | unsupported | 1,378 | 259,454 | 0.005 | 0.004 | 0.007 | 46 |
+| cus_mmc | unresolved | 298 | 259,454 | 0.001 | 0.00082 | 0.002 | 43 |
+| cus_mmc | unlabelled | 20,552 | 259,454 | 0.079 | 0.047 | 0.124 | 46 |
+| cus_mmc | lower_bound_confirmed | 1,767 | 259,454 | 0.007 | 0.005 | 0.010 | 44 |
+| cus_mmc | upper_bound_conf_hyb_unres | 2,410 | 259,454 | 0.009 | 0.007 | 0.013 | 46 |
+| cus_mmc | unresolved_offtarget_calls | 298 | 259,454 | 0.001 | 0.00082 | 0.002 | 43 |
+| f2_mmc | on_target | 255,085 | 259,454 | 0.983 | 0.979 | 0.987 | 46 |
+| f2_mmc | confirmed | 1,866 | 259,454 | 0.007 | 0.005 | 0.010 | 45 |
+| f2_mmc | hybrid | 441 | 259,454 | 0.002 | 0.001 | 0.002 | 42 |
+| f2_mmc | unsupported | 1,752 | 259,454 | 0.007 | 0.005 | 0.009 | 46 |
+| f2_mmc | unresolved | 310 | 259,454 | 0.001 | 0.00086 | 0.002 | 44 |
+| f2_mmc | unlabelled | 0 | 259,454 | 0.000 |  |  | 0.000 |
+| f2_mmc | lower_bound_confirmed | 1,866 | 259,454 | 0.007 | 0.005 | 0.010 | 45 |
+| f2_mmc | upper_bound_conf_hyb_unres | 2,617 | 259,454 | 0.010 | 0.007 | 0.013 | 46 |
+| f2_mmc | unresolved_offtarget_calls | 310 | 259,454 | 0.001 | 0.00086 | 0.002 | 44 |
+| cus | on_target | 230,160 | 259,454 | 0.887 | 0.845 | 0.921 | 46 |
+| cus | confirmed | 1,716 | 259,454 | 0.007 | 0.004 | 0.010 | 41 |
+| cus | hybrid | 193 | 259,454 | 0.00074 | 0.00055 | 0.00099 | 33 |
+| cus | unsupported | 95 | 259,454 | 0.00037 | 0.00023 | 0.00055 | 31 |
+| cus | unresolved | 6,738 | 259,454 | 0.026 | 0.019 | 0.035 | 46 |
+| cus | unlabelled | 20,552 | 259,454 | 0.079 | 0.047 | 0.124 | 46 |
+| cus | lower_bound_confirmed | 1,716 | 259,454 | 0.007 | 0.004 | 0.010 | 41 |
+| cus | upper_bound_conf_hyb_unres | 8,647 | 259,454 | 0.033 | 0.026 | 0.042 | 46 |
+| cus | unresolved_offtarget_calls | 136 | 259,454 | 0.00052 | 0.0003 | 0.00085 | 30 |
+| fab | on_target | 225,729 | 259,454 | 0.870 | 0.854 | 0.885 | 46 |
+| fab | confirmed | 1,498 | 259,454 | 0.006 | 0.004 | 0.009 | 41 |
+| fab | hybrid | 156 | 259,454 | 0.0006 | 0.00044 | 0.0008 | 33 |
+| fab | unsupported | 76 | 259,454 | 0.00029 | 0.00019 | 0.00044 | 26 |
+| fab | unresolved | 6,241 | 259,454 | 0.024 | 0.017 | 0.032 | 46 |
+| fab | unlabelled | 25,754 | 259,454 | 0.099 | 0.085 | 0.115 | 46 |
+| fab | lower_bound_confirmed | 1,498 | 259,454 | 0.006 | 0.004 | 0.009 | 41 |
+| fab | upper_bound_conf_hyb_unres | 7,895 | 259,454 | 0.030 | 0.024 | 0.039 | 46 |
+| fab | unresolved_offtarget_calls | 92 | 259,454 | 0.00035 | 0.00023 | 0.00053 | 26 |
+| cla | on_target | 234,312 | 259,454 | 0.903 | 0.864 | 0.934 | 46 |
+| cla | confirmed | 1,508 | 259,454 | 0.006 | 0.004 | 0.009 | 41 |
+| cla | hybrid | 161 | 259,454 | 0.00062 | 0.00045 | 0.00083 | 33 |
+| cla | unsupported | 84 | 259,454 | 0.00032 | 0.00021 | 0.00048 | 31 |
+| cla | unresolved | 91 | 259,454 | 0.00035 | 0.00022 | 0.00052 | 26 |
+| cla | unlabelled | 23,298 | 259,454 | 0.090 | 0.059 | 0.130 | 46 |
+| cla | lower_bound_confirmed | 1,508 | 259,454 | 0.006 | 0.004 | 0.009 | 41 |
+| cla | upper_bound_conf_hyb_unres | 1,760 | 259,454 | 0.007 | 0.004 | 0.010 | 42 |
+| cla | unresolved_offtarget_calls | 91 | 259,454 | 0.00035 | 0.00022 | 0.00052 | 26 |
+| author | on_target | 257,234 | 259,454 | 0.991 | 0.988 | 0.994 | 46 |
+| author | confirmed | 1,764 | 259,454 | 0.007 | 0.004 | 0.010 | 41 |
+| author | hybrid | 218 | 259,454 | 0.00084 | 0.00063 | 0.001 | 34 |
+| author | unsupported | 93 | 259,454 | 0.00036 | 0.00023 | 0.00054 | 28 |
+| author | unresolved | 145 | 259,454 | 0.00056 | 0.00031 | 0.00093 | 31 |
+| author | unlabelled | 0 | 259,454 | 0.000 |  |  | 0.000 |
+| author | lower_bound_confirmed | 1,764 | 259,454 | 0.007 | 0.004 | 0.010 | 41 |
+| author | upper_bound_conf_hyb_unres | 2,127 | 259,454 | 0.008 | 0.006 | 0.012 | 42 |
+| author | unresolved_offtarget_calls | 145 | 259,454 | 0.00056 | 0.00031 | 0.00093 | 31 |
+| cus_ct_mtg | on_target | 230,230 | 259,454 | 0.887 | 0.846 | 0.921 | 46 |
+| cus_ct_mtg | confirmed | 1,942 | 259,454 | 0.007 | 0.005 | 0.010 | 46 |
+| cus_ct_mtg | hybrid | 806 | 259,454 | 0.003 | 0.002 | 0.004 | 46 |
+| cus_ct_mtg | unsupported | 5,499 | 259,454 | 0.021 | 0.016 | 0.028 | 46 |
+| cus_ct_mtg | unresolved | 425 | 259,454 | 0.002 | 0.001 | 0.002 | 44 |
+| cus_ct_mtg | unlabelled | 20,552 | 259,454 | 0.079 | 0.047 | 0.124 | 46 |
+| cus_ct_mtg | lower_bound_confirmed | 1,942 | 259,454 | 0.007 | 0.005 | 0.010 | 46 |
+| cus_ct_mtg | upper_bound_conf_hyb_unres | 3,173 | 259,454 | 0.012 | 0.009 | 0.016 | 46 |
+| cus_ct_mtg | unresolved_offtarget_calls | 425 | 259,454 | 0.002 | 0.001 | 0.002 | 44 |
+| cus_ct_pfc | on_target | 215,969 | 259,454 | 0.832 | 0.790 | 0.870 | 46 |
+| cus_ct_pfc | confirmed | 2,343 | 259,454 | 0.009 | 0.007 | 0.012 | 46 |
+| cus_ct_pfc | hybrid | 2,091 | 259,454 | 0.008 | 0.006 | 0.011 | 46 |
+| cus_ct_pfc | unsupported | 17,416 | 259,454 | 0.067 | 0.051 | 0.086 | 46 |
+| cus_ct_pfc | unresolved | 1,083 | 259,454 | 0.004 | 0.003 | 0.005 | 46 |
+| cus_ct_pfc | unlabelled | 20,552 | 259,454 | 0.079 | 0.047 | 0.124 | 46 |
+| cus_ct_pfc | lower_bound_confirmed | 2,343 | 259,454 | 0.009 | 0.007 | 0.012 | 46 |
+| cus_ct_pfc | upper_bound_conf_hyb_unres | 5,517 | 259,454 | 0.021 | 0.017 | 0.027 | 46 |
+| cus_ct_pfc | unresolved_offtarget_calls | 1,079 | 259,454 | 0.004 | 0.003 | 0.005 | 46 |
+| fab_ct_mtg | on_target | 225,525 | 259,454 | 0.869 | 0.855 | 0.883 | 46 |
+| fab_ct_mtg | confirmed | 1,734 | 259,454 | 0.007 | 0.005 | 0.009 | 46 |
+| fab_ct_mtg | hybrid | 765 | 259,454 | 0.003 | 0.002 | 0.004 | 46 |
+| fab_ct_mtg | unsupported | 5,336 | 259,454 | 0.021 | 0.015 | 0.027 | 46 |
+| fab_ct_mtg | unresolved | 340 | 259,454 | 0.001 | 0.00098 | 0.002 | 43 |
+| fab_ct_mtg | unlabelled | 25,754 | 259,454 | 0.099 | 0.085 | 0.115 | 46 |
+| fab_ct_mtg | lower_bound_confirmed | 1,734 | 259,454 | 0.007 | 0.005 | 0.009 | 46 |
+| fab_ct_mtg | upper_bound_conf_hyb_unres | 2,839 | 259,454 | 0.011 | 0.008 | 0.014 | 46 |
+| fab_ct_mtg | unresolved_offtarget_calls | 340 | 259,454 | 0.001 | 0.00098 | 0.002 | 43 |
+| fab_ct_pfc | on_target | 211,273 | 259,454 | 0.814 | 0.792 | 0.835 | 46 |
+| fab_ct_pfc | confirmed | 2,115 | 259,454 | 0.008 | 0.006 | 0.011 | 46 |
+| fab_ct_pfc | hybrid | 2,023 | 259,454 | 0.008 | 0.006 | 0.011 | 46 |
+| fab_ct_pfc | unsupported | 17,347 | 259,454 | 0.067 | 0.050 | 0.087 | 46 |
+| fab_ct_pfc | unresolved | 942 | 259,454 | 0.004 | 0.003 | 0.005 | 46 |
+| fab_ct_pfc | unlabelled | 25,754 | 259,454 | 0.099 | 0.085 | 0.115 | 46 |
+| fab_ct_pfc | lower_bound_confirmed | 2,115 | 259,454 | 0.008 | 0.006 | 0.011 | 46 |
+| fab_ct_pfc | upper_bound_conf_hyb_unres | 5,080 | 259,454 | 0.020 | 0.015 | 0.025 | 46 |
+| fab_ct_pfc | unresolved_offtarget_calls | 938 | 259,454 | 0.004 | 0.003 | 0.005 | 46 |
+| cla_ct_mtg | on_target | 226,152 | 259,454 | 0.872 | 0.834 | 0.904 | 46 |
+| cla_ct_mtg | confirmed | 1,853 | 259,454 | 0.007 | 0.005 | 0.010 | 46 |
+| cla_ct_mtg | hybrid | 957 | 259,454 | 0.004 | 0.003 | 0.005 | 46 |
+| cla_ct_mtg | unsupported | 6,807 | 259,454 | 0.026 | 0.019 | 0.035 | 46 |
+| cla_ct_mtg | unresolved | 387 | 259,454 | 0.001 | 0.001 | 0.002 | 45 |
+| cla_ct_mtg | unlabelled | 23,298 | 259,454 | 0.090 | 0.059 | 0.130 | 46 |
+| cla_ct_mtg | lower_bound_confirmed | 1,853 | 259,454 | 0.007 | 0.005 | 0.010 | 46 |
+| cla_ct_mtg | upper_bound_conf_hyb_unres | 3,197 | 259,454 | 0.012 | 0.009 | 0.016 | 46 |
+| cla_ct_mtg | unresolved_offtarget_calls | 387 | 259,454 | 0.001 | 0.001 | 0.002 | 45 |
+| cla_ct_pfc | on_target | 214,222 | 259,454 | 0.826 | 0.785 | 0.861 | 46 |
+| cla_ct_pfc | confirmed | 2,079 | 259,454 | 0.008 | 0.006 | 0.011 | 46 |
+| cla_ct_pfc | hybrid | 1,963 | 259,454 | 0.008 | 0.005 | 0.010 | 46 |
+| cla_ct_pfc | unsupported | 16,934 | 259,454 | 0.065 | 0.049 | 0.085 | 46 |
+| cla_ct_pfc | unresolved | 958 | 259,454 | 0.004 | 0.003 | 0.005 | 46 |
+| cla_ct_pfc | unlabelled | 23,298 | 259,454 | 0.090 | 0.059 | 0.130 | 46 |
+| cla_ct_pfc | lower_bound_confirmed | 2,079 | 259,454 | 0.008 | 0.006 | 0.011 | 46 |
+| cla_ct_pfc | upper_bound_conf_hyb_unres | 5,000 | 259,454 | 0.019 | 0.015 | 0.024 | 46 |
+| cla_ct_pfc | unresolved_offtarget_calls | 954 | 259,454 | 0.004 | 0.003 | 0.005 | 46 |
+| cus+f2 | on_target | 250,492 | 259,454 | 0.965 | 0.957 | 0.973 | 46 |
+| cus+f2 | confirmed | 1,771 | 259,454 | 0.007 | 0.005 | 0.010 | 41 |
+| cus+f2 | hybrid | 229 | 259,454 | 0.00088 | 0.00068 | 0.001 | 35 |
+| cus+f2 | unsupported | 208 | 259,454 | 0.0008 | 0.0006 | 0.001 | 40 |
+| cus+f2 | unresolved | 6,754 | 259,454 | 0.026 | 0.019 | 0.035 | 46 |
+| cus+f2 | unlabelled | 0 | 259,454 | 0.000 |  |  | 0.000 |
+| cus+f2 | lower_bound_confirmed | 1,771 | 259,454 | 0.007 | 0.005 | 0.010 | 41 |
+| cus+f2 | upper_bound_conf_hyb_unres | 8,754 | 259,454 | 0.034 | 0.026 | 0.042 | 46 |
+| cus+f2 | unresolved_offtarget_calls | 152 | 259,454 | 0.00059 | 0.00035 | 0.00093 | 32 |
+| cus_mmc+f2 | on_target | 255,446 | 259,454 | 0.985 | 0.981 | 0.988 | 46 |
+| cus_mmc+f2 | confirmed | 1,822 | 259,454 | 0.007 | 0.005 | 0.010 | 44 |
+| cus_mmc+f2 | hybrid | 381 | 259,454 | 0.001 | 0.001 | 0.002 | 44 |
+| cus_mmc+f2 | unsupported | 1,491 | 259,454 | 0.006 | 0.004 | 0.007 | 46 |
+| cus_mmc+f2 | unresolved | 314 | 259,454 | 0.001 | 0.00086 | 0.002 | 43 |
+| cus_mmc+f2 | unlabelled | 0 | 259,454 | 0.000 |  |  | 0.000 |
+| cus_mmc+f2 | lower_bound_confirmed | 1,822 | 259,454 | 0.007 | 0.005 | 0.010 | 44 |
+| cus_mmc+f2 | upper_bound_conf_hyb_unres | 2,517 | 259,454 | 0.010 | 0.007 | 0.013 | 46 |
+| cus_mmc+f2 | unresolved_offtarget_calls | 314 | 259,454 | 0.001 | 0.00086 | 0.002 | 43 |
+| fab+f2 | on_target | 250,885 | 259,454 | 0.967 | 0.959 | 0.974 | 46 |
+| fab+f2 | confirmed | 1,773 | 259,454 | 0.007 | 0.005 | 0.010 | 41 |
+| fab+f2 | hybrid | 237 | 259,454 | 0.00091 | 0.0007 | 0.001 | 36 |
+| fab+f2 | unsupported | 245 | 259,454 | 0.00094 | 0.00076 | 0.001 | 42 |
+| fab+f2 | unresolved | 6,314 | 259,454 | 0.024 | 0.018 | 0.033 | 46 |
+| fab+f2 | unlabelled | 0 | 259,454 | 0.000 |  |  | 0.000 |
+| fab+f2 | lower_bound_confirmed | 1,773 | 259,454 | 0.007 | 0.005 | 0.010 | 41 |
+| fab+f2 | upper_bound_conf_hyb_unres | 8,324 | 259,454 | 0.032 | 0.025 | 0.040 | 46 |
+| fab+f2 | unresolved_offtarget_calls | 165 | 259,454 | 0.00064 | 0.00038 | 0.001 | 31 |
+| cla+f2 | on_target | 257,010 | 259,454 | 0.991 | 0.987 | 0.993 | 46 |
+| cla+f2 | confirmed | 1,774 | 259,454 | 0.007 | 0.005 | 0.010 | 41 |
+| cla+f2 | hybrid | 245 | 259,454 | 0.00094 | 0.00072 | 0.001 | 36 |
+| cla+f2 | unsupported | 258 | 259,454 | 0.00099 | 0.0008 | 0.001 | 43 |
+| cla+f2 | unresolved | 167 | 259,454 | 0.00064 | 0.00039 | 0.001 | 32 |
+| cla+f2 | unlabelled | 0 | 259,454 | 0.000 |  |  | 0.000 |
+| cla+f2 | lower_bound_confirmed | 1,774 | 259,454 | 0.007 | 0.005 | 0.010 | 41 |
+| cla+f2 | upper_bound_conf_hyb_unres | 2,186 | 259,454 | 0.008 | 0.006 | 0.012 | 42 |
+| cla+f2 | unresolved_offtarget_calls | 167 | 259,454 | 0.00064 | 0.00039 | 0.001 | 32 |
+
+## A11. F3: RBFOX3 (NeuN) detection by per-cell status
+
+Source: F3 `tidy/rbfox3_by_status.tsv`.
+
+| labelling | fraction | status | nuclei | any RBFOX3 | KG lo | KG hi | per 1,000 counts | expected at 1,000 counts | expected at neuronal rate |
+|---|---|---|---|---|---|---|---|---|---|
+| cus_mmc | neun_sorted | on_target | 235,114 | 0.726 | 0.670 | 0.777 | 0.673 | 0.490 | 0.822 |
+| cus_mmc | neun_sorted | confirmed | 1,767 | 0.056 | 0.039 | 0.077 | 0.033 | 0.033 | 0.656 |
+| cus_mmc | neun_sorted | hybrid | 345 | 0.235 | 0.177 | 0.300 | 0.304 | 0.262 | 0.543 |
+| cus_mmc | neun_sorted | unsupported | 1,378 | 0.389 | 0.351 | 0.428 | 0.573 | 0.436 | 0.517 |
+| cus_mmc | neun_sorted | unresolved | 298 | 0.228 | 0.171 | 0.294 | 0.312 | 0.268 | 0.500 |
+| cus_mmc | neun_sorted | unlabelled | 20,552 | 0.725 | 0.587 | 0.838 | 0.732 | 0.519 | 0.783 |
+| cus_mmc | unsorted | on_target | 96,050 | 0.712 | 0.650 | 0.768 | 0.613 | 0.458 | 0.812 |
+| cus_mmc | unsorted | confirmed | 50,434 | 0.028 | 0.023 | 0.033 | 0.015 | 0.015 | 0.632 |
+| cus_mmc | unsorted | hybrid | 3,358 | 0.045 | 0.036 | 0.055 | 0.037 | 0.036 | 0.529 |
+| cus_mmc | unsorted | unsupported | 1,887 | 0.190 | 0.154 | 0.230 | 0.262 | 0.230 | 0.479 |
+| cus_mmc | unsorted | unresolved | 3,718 | 0.035 | 0.026 | 0.045 | 0.028 | 0.027 | 0.553 |
+| cus_mmc | unsorted | unlabelled | 9,627 | 0.646 | 0.532 | 0.749 | 0.623 | 0.464 | 0.738 |
+| f2_mmc | neun_sorted | on_target | 255,085 | 0.726 | 0.672 | 0.776 | 0.677 | 0.492 | 0.821 |
+| f2_mmc | neun_sorted | confirmed | 1,866 | 0.065 | 0.047 | 0.087 | 0.039 | 0.039 | 0.647 |
+| f2_mmc | neun_sorted | hybrid | 441 | 0.263 | 0.204 | 0.329 | 0.336 | 0.285 | 0.546 |
+| f2_mmc | neun_sorted | unsupported | 1,752 | 0.394 | 0.353 | 0.437 | 0.583 | 0.442 | 0.523 |
+| f2_mmc | neun_sorted | unresolved | 310 | 0.248 | 0.192 | 0.311 | 0.334 | 0.284 | 0.500 |
+| f2_mmc | unsorted | on_target | 104,395 | 0.713 | 0.653 | 0.768 | 0.614 | 0.459 | 0.811 |
+| f2_mmc | unsorted | confirmed | 51,165 | 0.028 | 0.023 | 0.033 | 0.015 | 0.015 | 0.628 |
+| f2_mmc | unsorted | hybrid | 3,530 | 0.050 | 0.039 | 0.061 | 0.042 | 0.041 | 0.523 |
+| f2_mmc | unsorted | unsupported | 2,152 | 0.213 | 0.177 | 0.252 | 0.305 | 0.263 | 0.483 |
+| f2_mmc | unsorted | unresolved | 3,832 | 0.035 | 0.027 | 0.045 | 0.029 | 0.029 | 0.547 |
+| cus | neun_sorted | on_target | 230,160 | 0.732 | 0.677 | 0.783 | 0.674 | 0.490 | 0.829 |
+| cus | neun_sorted | confirmed | 1,716 | 0.044 | 0.031 | 0.061 | 0.024 | 0.023 | 0.660 |
+| cus | neun_sorted | hybrid | 193 | 0.093 | 0.056 | 0.145 | 0.131 | 0.123 | 0.562 |
+| cus | neun_sorted | unsupported | 95 | 0.084 | 0.037 | 0.159 | 0.072 | 0.069 | 0.509 |
+| cus | neun_sorted | unresolved | 6,738 | 0.404 | 0.375 | 0.434 | 0.518 | 0.404 | 0.513 |
+| cus | neun_sorted | unlabelled | 20,552 | 0.725 | 0.587 | 0.838 | 0.732 | 0.519 | 0.783 |
+| cus | unsorted | on_target | 93,334 | 0.723 | 0.662 | 0.778 | 0.614 | 0.459 | 0.823 |
+| cus | unsorted | confirmed | 50,940 | 0.027 | 0.023 | 0.032 | 0.014 | 0.014 | 0.630 |
+| cus | unsorted | hybrid | 3,380 | 0.036 | 0.029 | 0.043 | 0.033 | 0.032 | 0.524 |
+| cus | unsorted | unsupported | 1,073 | 0.050 | 0.037 | 0.067 | 0.059 | 0.057 | 0.470 |
+| cus | unsorted | unresolved | 6,720 | 0.204 | 0.150 | 0.267 | 0.259 | 0.228 | 0.525 |
+| cus | unsorted | unlabelled | 9,627 | 0.646 | 0.532 | 0.749 | 0.623 | 0.464 | 0.738 |
+
+## A12. F3: off-target share of the NeuN-sorted fraction, every labelling
 
 Source: F3 `tidy/offtarget_share.tsv`, denominator all deposited nuclei; shares are proportions (0.0082 = 0.82%). KG = Korn-Graubard (primary); KG-bm = its bias-reduced version. Labellings: cus/fab/cla curated teams; cus_mmc custom MapMyCells; *_ct_* the teams' CellTypist labels (fail the control, not used); az Azimuth (variants by confidence cut); f2_mmc our MapMyCells; X+f2 / X+az a team's labels with its QC-removed nuclei filled by ours; author the authors'.
 
@@ -960,7 +1275,7 @@ Source: F3 `tidy/offtarget_share.tsv`, denominator all deposited nuclei; shares 
 | cla+az | 10x | 1,574 | 175,399 | 25 | 0.009 | 0.005 | 0.014 | 0.006 | 0.014 | 0.005 | 0.014 | 0.198 | 0.019 | 0.014 | 0.027 | passes |
 | cla+az | dropseq | 403 | 84,055 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 0.201 | 0.017 | 0.012 | 0.023 | passes |
 
-## A9. F3: GSE327289, nuclei outside the authors' vascular and immune selection
+## A13. F3: GSE327289, nuclei outside the authors' vascular and immune selection
 
 Source: F3 `tidy/gse327289_composition.tsv`. `off_target_secondary` counts microglia as on-target (the meaningful set); `off_target` counts them off-target.
 
@@ -1033,11 +1348,11 @@ Source: F3 `tidy/gse327289_composition.tsv`. `off_target_secondary` counts micro
 | cla_ct_pfc | off_target | 806 | 37,265 | 71 | 0.022 | 0.013 | 0.034 | 23 |
 | cla_ct_pfc | off_target_secondary | 669 | 37,265 | 71 | 0.018 | 0.010 | 0.030 | 23 |
 
-## A10. Provenance of this build
+## A14. Provenance of this build
 
-- Built: 2026-11-13 13:41 UTC by `report/build_report.py`.
-- `REPORT.md` SHA-256: `4ea05235a2cc5989`.
-- Package commit: `76c0598 2026-11-13 13:40:34 +0000 sort-audit: F4 rerun, F6 finished, one-slide key findings` on branch `sort-audit-package` of FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot (the clone that carries this package). The report folder may be newer than that commit.
+- Built: 2026-11-13 13:51 UTC by `report/build_report.py`.
+- `REPORT.md` SHA-256: `0c144866e7193a81`.
+- Package commit: `e02b250 2026-11-13 13:49:17 +0000 sort-audit slide: excitatory range 0.98-1.13; caption names both bar types` on branch `sort-audit-package` of FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot (the clone that carries this package). The report folder may be newer than that commit.
 - NEMO job IDs: section 7.3 of the report. Analysis folders on NEMO: `/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/<folder>/`.
 
 **Data files read by the figures and this appendix**
@@ -1047,8 +1362,8 @@ Source: F3 `tidy/gse327289_composition.tsv`. `off_target_secondary` counts micro
 | `data/f1/dropped_cells_profile.tsv` | 5,601 | `720d849cbd67dde4` | fasttrack/harvest/ (F1; NEMO results/sort_audit/fasttrack/harvest/) |
 | `data/f1/match_counts.tsv` | 1,776 | `406c20564fc58051` | fasttrack/harvest/ (F1; NEMO results/sort_audit/fasttrack/harvest/) |
 | `data/f1/vocab_to_class.tsv` | 897,466 | `380208bde0697ac2` | fasttrack/harvest/ (F1; NEMO results/sort_audit/fasttrack/harvest/) |
-| `data/f3/README.md` | 3,402 | `ac66b15f82bbf525` | fasttrack/negative/tidy/ (F3) |
-| `data/f3/REPORT.md` | 23,971 | `386a0149b5fd181e` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/README.md` | 4,397 | `e113e0e20eb6d89c` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/REPORT.md` | 36,294 | `bd647633d0c03ca4` | fasttrack/negative/tidy/ (F3) |
 | `data/f3/consensus_a13.tsv` | 75,521 | `6e73b6bfed40885d` | fasttrack/negative/tidy/ (F3) |
 | `data/f3/detection_labels.tsv` | 845,509 | `750371a0ba4a652b` | fasttrack/negative/tidy/ (F3) |
 | `data/f3/floor.tsv` | 921,086 | `59f5b0e2d9af9f7f` | fasttrack/negative/tidy/ (F3) |
@@ -1057,6 +1372,9 @@ Source: F3 `tidy/gse327289_composition.tsv`. `off_target_secondary` counts micro
 | `data/f3/offtarget_share.tsv` | 123,530 | `9d8da07ae1ac8aeb` | fasttrack/negative/tidy/ (F3) |
 | `data/f3/ratio_by_class.tsv` | 538,360 | `4e4d2d2eabc4490a` | fasttrack/negative/tidy/ (F3) |
 | `data/f3/ratio_by_donor.tsv` | 131,630 | `2d539641d2f09331` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/rbfox3_by_status.tsv` | 344,564 | `18f7b95bd65e082b` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/status_counts.tsv` | 5,232,152 | `59b3670055361294` | fasttrack/negative/tidy/ (F3) |
+| `data/f3/status_detection.tsv` | 782,821 | `edba9d2e07b7ad83` | fasttrack/negative/tidy/ (F3) |
 | `data/f3/what_moved_f1_to_a13.tsv` | 69,404 | `eae4d945fa428dff` | fasttrack/negative/tidy/ (F3) |
 | `data/f4/REPORT.md` | 32,267 | `6ad5df83145c07b2` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
 | `data/f4/cell_accounting_vs_authors.tsv` | 31,179 | `6fae77c3bbe10672` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
@@ -1074,16 +1392,23 @@ Source: F3 `tidy/gse327289_composition.tsv`. `off_target_secondary` counts micro
 | `data/f4/transitions_author_label.tsv` | 3,817,617 | `471b622b33b07366` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
 | `data/f5/headline_paired_subclass.tsv` | 135,369 | `86052862b5e28837` | fasttrack/positive/ (F5; headline table, or tables/cus|f2/g300/...) |
 | `data/f5/known_answer_frontal_10x_subclass_vs_paired_10x.tsv` | 6,703 | `600044afb944f3d4` | fasttrack/positive/ (F5; headline table, or tables/cus|f2/g300/...) |
+| `data/f5/neuronal_unchanged_check.tsv` | 4,274 | `a96ba86788440720` | fasttrack/positive/ (F5; headline table, or tables/cus|f2/g300/...) |
 | `data/f5/pathology_subclass_10x_cus_g300.tsv` | 9,239 | `a66b76bfffe1a249` | fasttrack/positive/ (F5; headline table, or tables/cus|f2/g300/...) |
 | `data/f5/pool_deviation_frontal_10x_subclass.tsv` | 5,277 | `cbcb48be73bbebd9` | fasttrack/positive/ (F5; headline table, or tables/cus|f2/g300/...) |
 | `data/f5/pool_display_frontal_10x_subclass.tsv` | 9,285 | `41ae964262abc0c8` | fasttrack/positive/ (F5; headline table, or tables/cus|f2/g300/...) |
 | `data/f5/pool_summary_cus_g300.json` | 15,873 | `59afa7038a843fb2` | fasttrack/positive/ (F5; headline table, or tables/cus|f2/g300/...) |
-| `data/f5/positive_control_cus_g300.tsv` | 6,954 | `ba6c24090cc043ff` | fasttrack/positive/ (F5; headline table, or tables/cus|f2/g300/...) |
-| `data/f5/positive_control_f2_g300.tsv` | 6,991 | `8f572825866ac6ad` | fasttrack/positive/ (F5; headline table, or tables/cus|f2/g300/...) |
+| `data/f5/positive_control_cus_g300.tsv` | 6,994 | `df602f36c413f048` | fasttrack/positive/ (F5; headline table, or tables/cus|f2/g300/...) |
+| `data/f5/positive_control_f1_vs_a13.tsv` | 31,742 | `9238227cddc55edb` | fasttrack/positive/ (F5; headline table, or tables/cus|f2/g300/...) |
+| `data/f5/positive_control_f2_g300.tsv` | 6,989 | `f0653b9e9e6b2c53` | fasttrack/positive/ (F5; headline table, or tables/cus|f2/g300/...) |
 | `data/f5/presence_subclass_10x_cus_g300.tsv` | 960 | `7c7910e9cd1a32be` | fasttrack/positive/ (F5; headline table, or tables/cus|f2/g300/...) |
+| `data/f6/REPORT.md` | 40,730 | `c6b42a841c76c09b` | fasttrack/profiles/ (F6) |
 | `data/f6/headline_matches.tsv` | 91,721 | `ac750cd865f23cce` | fasttrack/profiles/ (F6) |
+| `data/f6/rbfox3_by_class.tsv` | 28,735 | `8d0d7479e0b63f02` | fasttrack/profiles/ (F6) |
 | `data/f6/rbfox3_by_subtype.tsv` | 9,438 | `2b5a93cd8187e717` | fasttrack/profiles/ (F6) |
 | `data/f6/rbfox3_rank_consistency.tsv` | 287 | `bd3cc83f9e235989` | fasttrack/profiles/ (F6) |
+| `data/f6/rbfox3_sorted_vs_unsorted.tsv` | 6,254 | `d51ade288cfbf115` | fasttrack/profiles/ (F6) |
+| `data/f6/rbfox3_vs_capture.tsv` | 4,308 | `91028aae7a8926b6` | fasttrack/profiles/ (F6) |
+| `data/f6/rbfox3_vs_capture_by_subclass.tsv` | 1,821 | `8c7bf5a3d0e6b91e` | fasttrack/profiles/ (F6) |
 | `data/f6/similarity_matrix.tsv` | 2,785,259 | `d9b8e72b7b696f56` | fasttrack/profiles/ (F6) |
 | `data/f6/verdicts_by_subtype.tsv` | 103,504 | `78ba3972868d777e` | fasttrack/profiles/ (F6) |
 
@@ -1098,7 +1423,10 @@ Source: F3 `tidy/gse327289_composition.tsv`. `off_target_secondary` counts micro
 | `figures/fig2d_mapping_heatmap_GSE284141.png` | 345,255 | `af8b8d0fd471edc3` | `figures/scripts/fig2_mapping.py` |
 | `figures/fig2e_alluvial_GSE263468.png` | 745,262 | `d9d3484a080a94a1` | `figures/scripts/fig2_mapping.py` |
 | `figures/fig3_jaccard_forest.png` | 448,106 | `c2130c3d411c4d06` | `figures/scripts/fig3_jaccard.py` |
-| `figures/fig4_negative_test.png` | 394,349 | `ca1701ea07267126` | `figures/scripts/fig4_negative.py` |
-| `figures/fig5_positive_test.png` | 402,564 | `709d6ca449140d36` | `figures/scripts/fig5_positive.py` |
-| `figures/fig6_rbfox3_vs_capture.png` | 125,006 | `ed377e8fd2eeba37` | `figures/scripts/fig6_marker.py` |
+| `figures/fig4_negative_test.png` | 534,135 | `88b76e90867c5de6` | `figures/scripts/fig4_negative.py` |
+| `figures/fig5_positive_test.png` | 402,560 | `f3d7898da592f184` | `figures/scripts/fig5_positive.py` |
+| `figures/fig6a_rbfox3_by_class.png` | 142,282 | `4e7a538eee35955f` | `figures/scripts/fig6_marker.py` |
+| `figures/fig6b_rbfox3_vs_capture.png` | 145,598 | `b6f1df2eda82fba2` | `figures/scripts/fig6_marker.py` |
+| `figures/fig6c_rbfox3_sorted_vs_unsorted.png` | 124,457 | `47ed1a0191aab55a` | `figures/scripts/fig6_marker.py` |
+| `figures/fig7_profiles.png` | 152,804 | `bdf8e55c0e44ce69` | `figures/scripts/fig7_profiles.py` |
 
