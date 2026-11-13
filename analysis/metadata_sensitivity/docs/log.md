@@ -225,6 +225,16 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
     - **Notes box.** Candidates and caveats.
     - **Status.** Draft rendered and checked; the final waits for BR's B2-final verdicts and B4's corrected and ALL results (about 17:30 UTC).
 
+53. **B4: review applied; excGSE263468 final at 100 subsets.**
+    - **Verdicts.** Every testable half holds in arm H, now the only primary arm. Age < 72 y is not a result: it holds in H at p 0.040, but its Clopper–Pearson interval straddles the cut-off. Age ≥ 72 is a cell-number effect after the post hoc adjustment.
+    - **Seed ceiling.** AMI 0.886.
+    - **Not-separable halves.** Their neighbourhood loss comes mostly from a larger HVG source set.
+    - **ALL library flags.** How they are judged was fixed in `methods.md` §1.8 before any ALL result was read. The new null is stratified by library type, and sort is judged within neurons.
+    - **Timing.** ALL is expected around 16:40–17:00 UTC.
+    - **Not started.** Nuclei-matched subsets (about 2 hours of work); they remain a stated limitation.
+    - **B1's `work/`.** No longer needed by any agent.
+    - **Next.** RS4 updates section 4 from the final excGSE263468 tables; B4 watches ALL, aggregates, and hands back.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

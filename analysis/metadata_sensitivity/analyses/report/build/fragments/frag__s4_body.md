@@ -8,15 +8,13 @@
 
 The most basic finding of the pooled data is its cell populations: the clusters that an embedding and clustering find. B4 asked whether they come back when the data are cut by a flag. It ran one fixed protocol, the team's own (variable genes, normalisation, PCA, Harmony, a nearest-neighbour graph, Leiden at the team's resolution; fixed before any result), on every nucleus of an object, which gives the *reference* clusters; then on each half of each flag; and compared each half with the reference restricted to the same nuclei. A smaller dataset clusters differently whatever the flag, so each half is judged against random subsets with the same number of donors (libraries, for chemistry, region and sort) from each study and condition, {{v:s4.r_design}}, every run on at most {{v:s4.n_target_max}} nuclei. A flag changes the structure only if its half does worse than these subsets: p ≤ 0.025 for the agreement of the whole partition (adjusted mutual information, AMI) or for the share of each nucleus's neighbours that it keeps (kNN preservation). Otherwise there is no detectable change in the overall partition or neighbourhoods. The version with Harmony, the team's own, is the primary, fixed in advance; the same protocol without integration is shown beside it. Objects: {{v:s4.objects_desc}}.
 
-**The answer so far.** In the custom team's excGSE263468 object, {{v:s4.exc_n_hold_H}} of {{v:s4.exc_n_tested}} testable halves ({{v:s4.exc_tested_flags}}) show no detectable change in the overall partition or neighbourhoods{{v:s4.exc_override_note}}, and the structure changes {{v:s4.exc_changes_clause_H}}. Across {{v:s4.exc_n_tested}} halves, about {{v:s4.exc_expected_chance}} "changes" are expected by chance (the rule allows up to 5% per half, with no correction across halves). {{v:s4.exc_ns_flags_cap}} take whole studies in this pool, so they cannot be separated from study, nor can leaving out a study; their verdict is fixed by design and their measures are still running. {{v:s4.fable_clause}}
+**The answer so far.** In the custom team's excGSE263468 object, {{v:s4.exc_n_hold_H}} of {{v:s4.exc_n_tested}} testable halves ({{v:s4.exc_tested_flags}}) show no detectable change in the overall partition or neighbourhoods{{v:s4.exc_override_note}}, and the structure changes {{v:s4.exc_changes_clause_H}}. Across {{v:s4.exc_n_tested}} halves, about {{v:s4.exc_expected_chance}} "changes" are expected by chance (the rule allows up to 5% per half, with no correction across halves). {{v:s4.exc_ns_flags_cap}} take whole studies in this pool, so they cannot be separated from study, nor can leaving out a study; their verdict is fixed by design. {{v:s4.fable_clause}}
 
 The ALL pool is pending (B4 runs it with 50 matched random subsets per half, decided before any ALL subset ran; expected about 17:30 UTC). When it arrives, the chemistry, region and sort halves split GSE263468's libraries, which differ in cell content (NeuN+ libraries hold neurons only, regions differ in neuron subtypes, chemistries in depth), while random draws of libraries within study and condition mix those types, so these halves are expected to change by construction; the sorted half also holds all of GSE327289. They are shown as pending until B4 compares them with draws stratified by library type (independent review, S1).
 
 {{insert:tab:clustering-headline}}
 
 {{v:s4.sex_paragraph}}{{v:s4.female_knn_clause}}
-
-{{v:s4.changes_paragraphs}}
 
 **What "no detectable change" covers.** AMI's spread among a half's random subsets is mostly the seed noise of a single run, and AMI cannot see one population merging into another: in the female half, merging the Sst interneurons into a neighbouring cluster moves AMI by {{v:s4.rv_sst_ami_sd}} of the subsets' standard deviations, and no single merge moves it by more than {{v:s4.rv_max_merge_sd}} (independent review, finding 2). kNN preservation varies little from seed to seed and is the more informative of the two measures. A verdict of no detectable change therefore means no detectable change in the overall partition or neighbourhoods; whether any single population is lost rests on the per-cluster screen below.
 
@@ -30,7 +28,9 @@ The ALL pool is pending (B4 runs it with 50 matched random subsets per half, dec
 
 {{insert:fig:clustering-recovery}}
 
-**The ceiling: pending.** Table 4.2, the seed-to-seed variation of the full-data clustering, awaits B4's reruns with other seeds (expected about 15:00 UTC). One part is in: on the fable5.1 object, {{v:s4.n_target_max}} random nuclei from all donors recover the full-data partition at a median AMI of {{v:s4.fable_cellsub_ami_mr_H}} with Harmony over {{v:s4.fable_cellsub_n_H}} seeds. That baseline keeps every donor, so it is a reference for size, not the comparison for a half, which is judged against its matched subsets. B4's reference reproduces the teams' own clusterings: AMI {{v:s4.exc_ref_vs_team_H}} with the custom team's and {{v:s4.fable_ref_vs_team_H}} with fable5.1's (with Harmony).
+**The ceiling.** The clustering is not exactly reproducible even on the same data. Rerun on every nucleus of the excGSE263468 object with {{v:s4.exc_seed_n_H}} other seeds, the reference agrees with itself at a median AMI of {{v:s4.exc_seed_ami_mr_H}}. On {{v:s4.n_target_max}} random nuclei from all donors the median AMI is {{v:s4.exc_cellsub_ami_mr_H}} over {{v:s4.exc_cellsub_n_H}} seeds. That baseline keeps every donor, so it is a reference for size, not the comparison for a half.
+
+{{insert:tab:clustering-ceiling}}
 
 {{insert:fig:clustering-umap}}
 

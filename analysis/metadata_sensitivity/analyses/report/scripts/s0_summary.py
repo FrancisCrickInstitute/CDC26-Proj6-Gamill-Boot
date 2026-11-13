@@ -192,6 +192,58 @@ def b1_values(V):
         "beyond its null in " + words_list([B1_OBJ[o][1] + " " + B1_OBJ[o][0] for o in pn[pn["p_r2"] < 0.05]["object"]])
 
 
+def _words(keys):
+    from rcommon import words_list
+    return words_list(list(keys))
+
+
+def b2_values(V, m):
+    """B2 (final) for the summary line, from B2's verdicts_<pool>.tsv and full_de_<pool>.tsv and the matrix."""
+    from rcommon import f_num, tables_of, words_list
+    from s6_de import plural
+    t = tables_of("B2")
+    decided = ["does not matter detectably", "matters"]
+    two, study, sorted_rows = [], [], []
+    for pool, long in (("exc", "excGSE263468"), ("all", "ALL")):
+        v = read_tsv(t / f"verdicts_{pool}.tsv")
+        d = v[v["verdict"].isin(decided)]
+        two.append(d[d["flag"] != "study"].assign(pool=long))
+        study.append(d[d["flag"] == "study"].assign(pool=long))
+        f = read_tsv(t / f"full_de_{pool}.tsv")
+        sorted_rows.append(f[(f["largest_study"] == "GSE327289") & (f["largest_study_share"] > 0.5) &
+                             (f["n_sig"] > 0) & ~f["class"].str.contains("perivascular")].assign(pool=long))
+        if pool == "exc":
+            pvm = f[f["class"].str.contains("perivascular")]
+    two, study, srt = pd.concat(two), pd.concat(study), pd.concat(sorted_rows)
+    V["b2_two_tested"] = str(len(two))
+    if (two["verdict"] == "matters").any():
+        print("WARN s0: a two-level flag 'matters' in B2; the hand-written B2 summary line says none does")
+    V["b2_two_matters"] = {0: "none"}.get(int((two["verdict"] == "matters").sum()),
+                                           str(int((two["verdict"] == "matters").sum())))
+    b2 = m[(m["analysis"] == "B2") & (m["flag"] != "study")]
+    for pool in POOLS:
+        x = b2[(b2["pool"] == pool) & (b2["category"] == "no detectable effect")]
+        labs = [S.FLAG_LABELS[f] if S.FLAG_LABELS[f].isupper() else S.FLAG_LABELS[f].lower() for f in x["flag"]]
+        V[f"b2_nde_{'exc' if pool != 'ALL' else 'all'}"] = words_list(labs)
+    ns = [b2[(b2["pool"] == "ALL") & (b2["flag"] == f)]["category"].iloc[0] for f in ("chemistry", "region")]
+    V["b2_chem_region_all"] = ns[0] if ns[0] == ns[1] else f"{ns[0]} (chemistry) and {ns[1]} (region)"
+    V["b2_study_tested"] = " and ".join(f"{int((study['pool'] == p).sum())} in {p}" for p in POOLS)
+    calls = study[study["verdict"] == "matters"]
+    V["b2_study_calls"] = words_list(sorted({f"{plural(r['class'])} without "
+                                              f"{str(r['contrast']).replace('leave out ', '')}"
+                                              for _, r in calls.iterrows()}))
+    V["b2_study_n_calls"] = " and ".join(str(int((calls["pool"] == p).sum())) for p in POOLS)
+    V["b2_study_exp"] = " and ".join(f_num(study[study["pool"] == p]["null_false_matters"].sum(), 1) for p in POOLS)
+    r = pvm.iloc[0]
+    V["b2_pvm_limma"] = str(int(r["n_sig"]))
+    V["b2_pvm_edger"] = {0: "none"}.get(int(r["n_sig_edgeR"]), str(int(r["n_sig_edgeR"])))
+    V["b2_pvm_donors"] = f"{int(r['n_AD'])} AD and {int(r['n_Control'])} control donors"
+    order = list(dict.fromkeys(srt.sort_values("largest_study_share")["class"]))
+    V["b2_sorted_classes"] = words_list([plural(c) for c in order])
+    lo, hi = srt["largest_study_share"].min() * 100, srt["largest_study_share"].max() * 100
+    V["b2_sorted_share"] = f"{lo:.0f}–{hi:.0f}%"
+
+
 def main():
     V = Values("s0")
     v, notes = load()
@@ -279,6 +331,11 @@ def main():
                       "has not handed back.", widths=[12, 12, 30, 30, 34, 30, 34])
     if included("B1"):
         b1_values(V)
+    if included("B2") and not interim("B2"):
+        b2_values(V, m)
+    n_int = [k for k in ANALYSES_META if included(k) and interim(k)]
+    V["interim_phrase"] = (f"{_words(n_int)} on interim results" if len(n_int) == 1 else
+                           f"{len(n_int)} of them on interim results" if n_int else "all of them final")
     # the synthesis's lead, only as far as the matrix bears it out
     from rcommon import frag as _frag, words_list as _wl
     sens = m[m["analysis"].isin(["B2", "B3", "B4", "B5"])]
@@ -293,11 +350,26 @@ def main():
         lead = ("- **Across the analyses in, no metadata flag robustly changes a finding.** No flag-by-analysis cell of "
                 "the four sensitivity analyses (cell populations, composition, differential expression, published "
                 "claims) is 'matters' without a qualification")
-        lead += (f"; the {len(qualified)} 'matters' verdicts that remain each carry one (†), tracing to study, "
-                 f"technology or cell-type differences, or to instability on rerun" if len(qualified) else
-                 (f"; the {len(withdrawn)} cells that had been 'matters' by an analysis's own rule were withdrawn on "
-                  f"review, as cell-type mismatches, uncalibrated tests or instability on rerun (marked †)"
-                  if len(withdrawn) else ""))
+        word = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+        one = lambda n, a, b: a if n == 1 else b
+        if len(qualified):
+            lead += (f"; the {word.get(len(qualified), len(qualified))} 'matters' "
+                     f"{one(len(qualified), 'verdict that remains carries', 'verdicts that remain each carry')} one "
+                     f"(†), tracing to study, technology or cell-type differences, or to instability on rerun")
+        if len(withdrawn):
+            why = sorted({"instability on rerun" if "interim 'changes'" in d else "a cell-type mismatch or an "
+                          "uncalibrated test" for d in withdrawn["detail"].fillna("")})
+            n = len(withdrawn)
+            lead += (f"; {word.get(n, n)} {one(n, 'cell', 'cells')} that had been 'matters' by "
+                     f"{one(n, 'its', 'an')} analysis's own rule {one(n, 'was', 'were')} withdrawn on review "
+                     f"({_wl(why)}; marked †)")
+        chance = sens[(sens["category"] != "matters") & sens["detail"].fillna("").str.contains("at chance level")]
+        if len(chance):
+            who = _wl(sorted({f"{r.analysis}'s " + ("study leave-outs" if r.flag == "study" else
+                                                    S.FLAG_LABELS[r.flag].lower()) for r in chance.itertuples()}))
+            n = len(chance)
+            lead += (f"; in {word.get(n, n)} more ({who}, {_wl(sorted(set(chance['pool']), reverse=True))}), the "
+                     f"single 'matters' call among many tests is at the rate chance gives (marked †)")
         lead += (". Each analysis could detect only large effects, so this means that no flag changes a finding "
                  "by much, not that none changes it at all.")
         if len(struct):

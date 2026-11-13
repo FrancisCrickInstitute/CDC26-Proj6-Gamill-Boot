@@ -153,4 +153,23 @@ Labels used here are the teams' (not blind in the sense of the full pipeline). T
   plus a second library of 5 of the 7 controls; "12 controls" were 12 libraries from 7 donors).
 [15:27] JOB 63973556 b4_tasks_EXC0 COMPLETED (540 tasks, none failed).
 [15:36] JOB 63976215 b4_aggEXC (8 CPU), after EXC1 ends: 05_aggregate.py + 07_null_covariates.py for EXC_custom and
-  EXC_fable, with the 100-draw nulls, the seed ceiling and the cell-subsample baseline.
+  EXC_fable, with the 100-draw nulls, the seed ceiling and the cell-subsample baseline. COMPLETED 15:57.
+  RESULT (final, R = 100): all 8 testable EXC_custom halves "holds" in arm H; arm U "changes" by the rule for
+  age < 72 y (p 0.020, b = 1). Clopper-Pearson "unresolved": age >= 72 y, age < 72 y, pmi >= 26.5 h (H); plus the
+  female half (U). EXC_fable sex: holds in both arms, none unresolved. Seed ceiling (custom, H): AMI 0.886
+  (0.869-0.904), 3-6 of 40 clusters dissolve between seeds. Per-cluster, H: 4 flags; U: 10.
+[~15:59] FOUND while reading the size-only nulls of the study-level halves: leaving out GSE138852 or GSE327289 enlarges
+  the HVG universe (genes measured in every study present) from 9,617 to 16,000-26,000 genes; those halves' HVGs
+  overlap the reference's by 0.38-0.49 against 0.83-0.90 for the size-null draws, which explains most of their low
+  kNN preservation. Testable halves are unaffected (their draws keep the same studies, hence the same universe).
+[~16:02] CHANGE 04_tasks.py: a task is claimed with an exclusive `.claim` file before it runs, so a forward and a
+  --reverse job cannot run the same task (a claim left by a cancelled or failed task blocks that task; none so far).
+  SUBMITTED helpers 63976465 b4_ALL_mainR (reverse over tasks.json, same caps) and 63976466 b4_ALL_libR (reverse
+  over tasks_libmatch.json), 16 CPU, 96G, 2.5 h.
+[16:05] Copied tables/ and figures/ for EXC_custom and EXC_fable to the local folder (final).
+[~16:08] (b) WROTE report.md version 2 (version 1 in superseded/report_v1_1440.md): final R = 100; arm H primary with U
+  beside it; the review's wording for "holds"; age < 72 y "not a result" with the review's reruns, tauopathy reading
+  withdrawn; Clopper-Pearson "unresolved" labels; post-hoc covariate-adjusted kNN percentiles; age >= 72 y re-read as a
+  cell-number effect; corrected GSE327289 batch facts; per-cluster screen against ~3.9 expected flags per arm; the
+  seed ceiling; the gene-universe effect on study-level halves; (c) time estimate for nuclei-matched draws
+  (~30 min code + ~45 min with four jobs for EXC, +25 min for ALL donor halves; not started); a reply to the review.
