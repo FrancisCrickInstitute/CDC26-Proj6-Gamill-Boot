@@ -102,3 +102,7 @@ go
 ## 2026-11-13T11:39Z (message 2055)
 
 go
+
+## 2026-11-13T11:44Z (message 2124)
+
+Kill the stalled fable 5.2 subagents paused for rate limit and redistribute their jobs if still relevant

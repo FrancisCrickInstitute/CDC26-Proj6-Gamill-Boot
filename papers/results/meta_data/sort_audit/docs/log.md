@@ -55,6 +55,17 @@ Kept by the orchestrating agent. Times are given only where they were observed. 
 
 19. **Mrinal's instruction, about 12:20 UTC: skip cell typing where the teams have done it, type only the sorted cells, and get to the overlap metrics as fast as possible.** Checked first: the NeuN-sorted nuclei were already typed by two teams' seven-study runs (custom, fable5.1) and by our Azimuth run; the clawbio seven-study run was not final at 09:19. A fast track was written (`docs/plan/2026-11-13-fasttrack.md`) and six agents dispatched: F1 harvests every existing label into one per-cell table; F2 types GSE263468's sorted nuclei (and, in parallel, its unsorted nuclei, so the two fractions are typed identically) with MapMyCells per cell, blind; F3 runs the negative test; F4 the per-class Jaccard and other overlap measures with delete-one-donor jackknife intervals; F5 the positive test; F6 the expression-profile comparison. The full build (A01 to A14) continues beside it; its results replace the fast track's where they differ.
 
+20. **About 11:50 UTC: fifteen stalled agents stopped.** All agents on the model `claude-fable-5-2` (the concordance builder and A01 to A14) had been stuck since about 11:35 retrying a provider rate limit, making no progress. On Mrinal's instruction they were interrupted through OpenCode's API (`POST /api/session/<id>/interrupt`); every one returned `interrupted: true`. No Slurm job was cancelled. The six fast-track agents run on `claude-opus-5-5` and were not affected. What the stopped agents left:
+    - *Concordance builder*: five commits on `feat/celltype-concordance`; its NEMO tests, interval simulation and GSE263468 smoke test had all run (jobs up to 63970489). Only the reading of those results and the hand-back were missing.
+    - *A14 (ingest)*: `config/ingest/author_label_values.tsv` (provisional) and three probe scripts. No NEMO output.
+    - *A01 to A13*: nothing of substance. Empty worktrees exist for nine skills; they are left in place.
+21. **Their work redistributed, where still relevant to the fast track:**
+    - *Finish `celltype-concordance`*: a new agent reads the NEMO results, fixes small failures, commits, and hands back. Relevant because F4 uses its statistics module and the skill is a deliverable.
+    - *A13 redone*: the definitive label-to-class tables, now ordered to replace F1's provisional mappings as soon as possible, plus the two teams' vocabularies.
+    - *F7, new*: the marker panels (from A12) and per-cell marker evidence (from A04), so that F3 can assign the per-cell statuses of spec 6.4. F1 and F3 were told what is coming.
+    - *Deferred*, because the fast track covers their purpose for this round: the seven skills A01 to A03 and A05 to A09, the answer key (A12), the rest of ingest (A14). Their briefs stay in `docs/prompts/dispatched/` for when the full pipeline resumes.
+    - *Queued*: the Snakemake workflow and the NEMO launch work (A10, A11). Rather than build them in the abstract, one agent will wrap the fast-track scripts that actually ran as a Snakemake workflow on NEMO, once F1 to F7 have reported.
+
 ## What the Azimuth run changes in the spec
 
 Applied in the second draft, together with the independent reviewer's findings.
