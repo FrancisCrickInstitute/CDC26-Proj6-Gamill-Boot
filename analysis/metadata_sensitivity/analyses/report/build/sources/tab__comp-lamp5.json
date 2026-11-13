@@ -1,0 +1,16 @@
+[
+ {
+  "local": "analyses/metadata_sensitivity_composition/tables/lamp5_full.tsv",
+  "sha256": "2971a0935603",
+  "modified_utc": "2026-11-13 14:33",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_composition/tables/lamp5_full.tsv",
+  "nemo": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_composition/tables/lamp5_full.tsv"
+ },
+ {
+  "local": "analyses/report/tables/tab5-6_comp-lamp5.tsv",
+  "sha256": "33320e3111f9",
+  "modified_utc": "2026-11-13 14:41",
+  "github": "metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/tables/tab5-6_comp-lamp5.tsv",
+  "nemo": ""
+ }
+]

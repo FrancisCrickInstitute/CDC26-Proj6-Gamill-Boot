@@ -141,6 +141,8 @@ NUMBERING: list[tuple[str, str, str, str]] = [
     ("tab", "comp-labelling", "5", "Composition: agreement between the three teams' labels"),
     ("tab", "comp-units", "5", "Composition: AD and control units per study in the analysis"),
     ("tab", "comp-astro", "5", "Composition addendum: the GFAP-high astrocyte share"),
+    ("tab", "comp-lamp5", "5", "Composition addendum: Lamp5 interneurons, within GABAergic neurons and against "
+                              "references outside them"),
     ("fig", "de-full", "6", "Differential expression: the full-data AD-against-control genes per cell type, both pools"),
     ("fig", "de-verdicts", "6", "Differential expression: verdict for each flag and cell type"),
     ("tab", "de-headline", "6", "Differential expression: flag by cell type, replication against matched random "

@@ -91,6 +91,13 @@
  "astro_team_n": "56",
  "min20_glut_exc_custom": "−0.79 (q 0.018)",
  "min20_glut_exc_custom_v2": "−0.33 (q 0.38)",
+ "lamp5_within": "custom clusters +3.8 (p 0.010); custom MapMyCells +2.3 (p 0.096); fable5.1 +2.7 (p 0.074); ClawBio +0.3 (p 0.81)",
+ "lamp5_outside_range": "−0.42 to +0.06",
+ "lamp5_outside_pos_sig": "0",
+ "sst_neg_labellings": "4 of 4",
+ "lamp5_after_sel": "0.33 (0.010 × 35)",
+ "lamp5_flag_mde": "9 to 15",
+ "lamp5_g263_share": "not stated",
  "g63_micro_all": "+0.37 to +0.43",
  "g63_micro_ns_teams": "ClawBio",
  "g63_gaba_all_nsig": "3"

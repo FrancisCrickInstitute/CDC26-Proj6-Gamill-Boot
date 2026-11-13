@@ -857,6 +857,55 @@ def table_teams():
 
 
 # ------------------------------------------------------------------------------------------------ text
+B3_DIR = analysis_dir("metadata_sensitivity_composition") / "tables"
+B3_LABEL = {"cus_all": "custom clusters", "cus_all_mmc": "custom MapMyCells", "fab_all": "fable5.1",
+            "cla_all": "ClawBio"}
+
+
+def b3_lamp5_note(n_tests_obj: int) -> str:
+    """B3's re-estimate of B1's Lamp5 candidate (composition report, Addendum B), as a short note after B1's
+    numbers. Reads B3's lamp5_full.tsv and lamp5_studies.tsv; empty if B3 has not published them."""
+    f, fs = B3_DIR / "lamp5_full.tsv", B3_DIR / "lamp5_studies.tsv"
+    if not f.exists():
+        return ""
+    x = read_tsv(f)
+    prim = x[x["basis"] == "primary"]
+    share = prim[(prim["part"] == "lamp5") & (prim["frame"] == "share of GABAergic, pp")].set_index("source")
+    outside = ["against glutamatergic, log2", "share of all neurons, log2", "share of six-class nuclei, log2",
+               "ten-part CLR (six classes, GABAergic split), log2"]
+    l_out = prim[(prim["part"] == "lamp5") & prim["frame"].isin(outside)]["estimate"]
+    s_out = prim[(prim["part"] == "sst") & prim["frame"].isin(outside)]["estimate"]
+    order = [k for k in B3_LABEL if k in share.index]
+    shifts = " / ".join(f_num(share.loc[k, "estimate"], 1, True) for k in order)
+    cu = share.loc["cus_all"] if "cus_all" in share.index else None
+    txt = (f"**B3's re-estimate** (composition analysis, section 5; B3 report Addendum B, `lamp5_full.tsv`). "
+           f"At donor level in the unsorted ALL data, the within-GABAergic shift is {shifts} percentage points "
+           f"with {words_list([B3_LABEL[k] for k in order])} labels")
+    if cu is not None:
+        txt += (f" ({cu['n_ad']:.0f} AD, {cu['n_ctrl']:.0f} control donors with custom's clusters; "
+                f"{pv(cu['p'])}, about {f_p(min(1.0, cu['p'] * n_tests_obj))} once multiplied by the "
+                f"{n_tests_obj} AD tests of ALL custom it was selected from)")
+    txt += (f". Against references outside GABAergic neurons (glutamatergic neurons, all neurons, the six-class "
+            f"nuclei, a ten-part log-ratio basis), Lamp5 is flat ({f_range(l_out, 2, True)} log2 across labellings) "
+            f"while Sst falls ({f_range(s_out, 2, True)}). **B3's verdict: not a Lamp5 gain, and not a finding**; "
+            f"the data favour relative sparing of Lamp5 as Sst and Vip lose ground, and the shift depends on the "
+            f"labelling.")
+    if fs.exists():
+        st = read_tsv(fs)
+        c_ = st[st["source"] == "cus_all"]
+        g = c_[c_["study"] == "GSE263468"]
+        if len(g):
+            g = g.iloc[0]
+            sh = g["lamp5_nuclei"] / c_["lamp5_nuclei"].sum()
+            txt += (f" Two corrections to B1's numbers above: the GSE263468 share of the cluster's nuclei counts its "
+                    f"NeuN+ sorted libraries, and in the unsorted data GSE263468 holds {pc(sh, 0)} of the Lamp5 "
+                    f"nuclei; and B3 could not reproduce B1's GSE263468-only estimate, finding "
+                    f"{f_num(g['diff_pp'], 1, True)} points ({pv(g['p'])}; {g['n_ad']:.0f} AD, {g['n_ctrl']:.0f} "
+                    f"controls) in the unsorted data.")
+    ref = " ({{tab:comp-lamp5}})" if ("tab", "comp-lamp5") in NUMBERS else ""
+    return txt + f" Section 5 gives the full re-estimate{ref}."
+
+
 def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="", nb=None) -> str:
     g = lambda cv: c[c["covariate"] == cv].set_index("object")  # noqa: E731
     ie = read_tsv(P["integration_effect"])
@@ -1584,6 +1633,9 @@ def build_text(c, w, d, covs, donors, V, vt, dt=None, dlabel="", nb=None) -> str
             + "relative sparing of Lamp5 is at least as likely as a gain, given fewer GABAergic neurons in AD (section "
               "5) and the well-replicated loss of Sst neurons. A credible candidate, not a finding. B3 (section 5) can "
               "test the inhibitory composition as a whole.")
+        b3_note = b3_lamp5_note(n_ad_obj)
+        if b3_note:
+            L.append(b3_note)
     if low is not None:
         al = low["alone"]
         L.append(

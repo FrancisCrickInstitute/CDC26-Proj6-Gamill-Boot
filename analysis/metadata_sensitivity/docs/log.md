@@ -150,6 +150,8 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
     - **Corrections to B1:** GSE263468's 65% share of the nuclei counts its NeuN+ libraries; B1's GSE263468-only +2.3 was not reproduced.
     - **Sent on:** to BR and RS3.
 
+41. **Fifth report render** (BR, 57 pages). Lamp5 now reads "not supported as a gain; relative sparing at most, label-dependent" in the summary and synthesis, with a new Table 5.6. The selection-adjusted p is 0.33 (unrounded). All checks pass.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

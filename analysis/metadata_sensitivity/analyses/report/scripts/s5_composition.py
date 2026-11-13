@@ -29,7 +29,7 @@ D = analysis_dir("metadata_sensitivity_composition")
 T = tables_of("B3")
 NAMES = ["corr_full", "corr_meta", "corr_g63_sensitivity", "corr_verdicts", "corr_interactions", "corr_robustness",
          "corr_gse327289", "neun_paired", "corr_labelling", "core_units_per_analysis", "astro_models",
-         "astro_within_study", "sort_decomposition_all", "astro_checks", "mincount_comparison_studymin20"]
+         "astro_within_study", "sort_decomposition_all", "astro_checks", "mincount_comparison_studymin20", "lamp5_full"]
 P = {n: T / f"{n}.tsv" for n in NAMES}
 LOG2 = 1 / np.log(2)
 
@@ -568,6 +568,79 @@ def astro_checks(V):
     V["min20_glut_exc_custom_v2"] = f"{f_num(g['estimate_v2'] * LOG2, 2, True)} (q {f_p(g['q_within_v2'])})"
 
 
+def lamp5(V):
+    """B3's Addendum B: the Lamp5 share (B1's post hoc candidate) re-estimated within GABAergic neurons and against
+    references outside them, with four labellings."""
+    import re
+    from rcommon import ANALYSES
+    if not P["lamp5_full"].exists():
+        return
+    d = read_tsv(P["lamp5_full"])
+    d = d[d["basis"] == "primary"]
+    lab = {"cus_all": "custom clusters", "cus_all_mmc": "custom MapMyCells", "fab_all": "fable5.1",
+           "cla_all": "ClawBio"}
+    outside = ["against glutamatergic, log2", "share of all neurons, log2", "share of six-class nuclei, log2",
+               "ten-part CLR (six classes, GABAergic split), log2"]
+    rows = []
+    for src, name in lab.items():
+        x = d[(d["source"] == src)]
+        def cell(frame, part):
+            y = x[(x["frame"] == frame) & (x["part"] == part)]
+            if not len(y):
+                return "–"
+            y = y.iloc[0]
+            return f"{f_num(y['estimate'], 1 if frame.endswith('pp') else 2, True)} (p {f_p(y['p'])})"
+        rows.append({"Labelling": name, "Lamp5 share of GABAergic, pp": cell("share of GABAergic, pp", "lamp5"),
+                     "Lamp5 against glutamatergic": cell(outside[0], "lamp5"),
+                     "Lamp5 share of all neurons": cell(outside[1], "lamp5"),
+                     "Lamp5 share of six-class nuclei": cell(outside[2], "lamp5"),
+                     "Sst share of all neurons": cell(outside[1], "sst"),
+                     "Sst share of six-class nuclei": cell(outside[2], "sst")})
+    n = d.iloc[0]
+    table_block("comp-lamp5", pd.DataFrame(rows), "Composition addendum: Lamp5 interneurons, AD against control, "
+                "within GABAergic neurons and against references outside them (ALL, sorted material excluded).",
+                [P["lamp5_full"]], landscape=True,
+                notes=f"B3's Addendum B. Donor-level, study as covariate; log2 unless marked pp (percentage points); "
+                      f"p in brackets. A shift within GABAergic neurons can be a gain of Lamp5 or a loss of the "
+                      f"other subtypes; the columns against references outside GABAergic neurons tell them apart, as "
+                      f"ratios only (no absolute counts exist). Post hoc: selected by B1 from its donor-level cluster "
+                      f"tests. The Sst columns are descriptive, noticed during this work. Units: up to {int(n['n_units'])} "
+                      f"donors ({int(n['n_ad'])} AD, {int(n['n_ctrl'])} control in the first fit). Source: B3 "
+                      f"`lamp5_full.tsv`.", widths=[16, 16, 16, 16, 16, 16, 16])
+    lp = d[d["part"] == "lamp5"]
+    sh = lp[lp["frame"] == "share of GABAergic, pp"].set_index("source")
+    V["lamp5_within"] = "; ".join(f"{lab[s_]} {f_num(sh.loc[s_, 'estimate'], 1, True)} (p {f_p(sh.loc[s_, 'p'])})"
+                                  for s_ in lab if s_ in sh.index)
+    out = lp[lp["frame"].isin(outside)]
+    V["lamp5_outside_range"] = f_range(out["estimate"], 2, True)
+    V["lamp5_outside_pos_sig"] = str(int(((out["estimate"] > 0) & (out["p"] < ALPHA)).sum()))
+    sst = d[(d["part"] == "sst") & d["frame"].isin(outside)]
+    V["sst_neg_labellings"] = f"{sst[sst['estimate'] < 0]['source'].nunique()} of {sst['source'].nunique()}"
+    # after selection: B1's design-fixed AD tests in ALL custom
+    b1t = ANALYSES / "metadata_structure" / "tables" / "cluster_donor_level_tests_all.tsv"
+    if b1t.exists():
+        tt = read_tsv(b1t)
+        n_all = int(((tt["covariate"] == "AD_vs_Control") & (tt["object"] == "ALL_custom")).sum())
+        p0 = sh.loc["cus_all", "p"]
+        V["lamp5_after_sel"] = f"{min(1, p0 * n_all):.2f} ({f_p(p0)} × {n_all})"
+    md = T / "md_lamp5_flags.md"
+    if md.exists():
+        det = []
+        for line in md.read_text().splitlines():
+            if line.startswith("| ") and any(line.startswith(f"| {f}:") for f in ("sex", "apoe4", "chemistry", "region")):
+                cells = [c.strip() for c in line.strip("|").split("|")]
+                try:
+                    det.append(float(cells[4]))
+                except (ValueError, IndexError):
+                    pass
+        if det:
+            V["lamp5_flag_mde"] = f"{min(det):.0f} to {max(det):.0f}"
+    mds = T / "md_lamp5_studies.md"
+    if mds.exists():
+        m = re.search(r"\| GSE263468 \|[^|]*\|[^|]*\((\d+%)\)", mds.read_text())
+        V["lamp5_g263_share"] = m.group(1) if m else "not stated"
+
+
 def astro(V):
     a = read_tsv(P["astro_models"])
     a = a[(a["analysis"] == "full") & a["source"].isin(["cus_exc", "fab_exc"])].copy()
@@ -703,6 +776,7 @@ def main():
     table_units(V)
     astro(V)
     astro_checks(V)
+    lamp5(V)
     g63_values(V)
     full_table_appendix(v)
     write_verdicts(v)

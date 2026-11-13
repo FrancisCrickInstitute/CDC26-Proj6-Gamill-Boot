@@ -2,6 +2,13 @@
 
 One entry per build that brought something in. Times UTC, 2026-11-13.
 
+## 15:10: B3's Lamp5 addendum
+
+- **Built:** `report.html`, `report.pdf` (57 pages); all checks passed.
+- **Section 5:** new addendum and table (`comp-lamp5`) from B3's `lamp5_full.tsv`: Lamp5 within GABAergic neurons per labelling, Lamp5 and Sst against references outside GABAergic neurons; after-selection p computed from B1's count of design-fixed AD tests in ALL custom; flags' detectable size parsed from B3's `md_lamp5_flags.md`.
+- **Summary and synthesis:** Lamp5 changed from "credible candidate" to "not supported as a gain; relative sparing at most, and label-dependent".
+- **Tables against the message:** after selection 0.33 (0.010 × 35; the message's 0.35 rounds p first); the categorical flags' detectable change is 9 to 15 points in `md_lamp5_flags.md` (8 to 15 in the message). GSE263468's unsorted share (28%) is in B3's report text but not parsed into the report; the correction to B1 is stated without the number.
+
 ## 15:00: B1 version 3 rendered; interim support for B4 and B2
 
 - **Built:** `report.html` (3.5 MB), `report.pdf` (55 pages); all checks passed. Section 3 is RS3's for B1 version 3; the summary's B1 bullet is computed from B1 version 3's tables (design-fixed variance and combined neighbour tests, Lamp5 with Bonferroni over the AD tests of its object and of all five objects). Sex is now "no variance, but a local neighbourhood signal in ALL custom"; AD shows in neighbourhoods with custom's integration only.

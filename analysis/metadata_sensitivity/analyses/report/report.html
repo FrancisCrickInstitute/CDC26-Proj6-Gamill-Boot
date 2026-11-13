@@ -69,8 +69,8 @@ font-size: .93rem; }
 sensitive the findings are to it</h1>
 <p class="subtitle">Crick Data Challenge 2026, Project 6 (Gamill-Boot) ·
 sort audit, Track B · for Mrinal Joshi</p>
-<p class="date">Provisional version, built 2026-11-13 14:39 UTC · Track
-B repository commit d52fc1c (branch metadata-sensitivity)</p>
+<p class="date">Provisional version, built 2026-11-13 14:41 UTC · Track
+B repository commit 2a2d4ed (branch metadata-sensitivity)</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -148,14 +148,15 @@ signal in ALL custom (combined p 0.004, q 0.007). None of the 48
 clusters that one metadata value defines is defined by condition, AD
 against control, sex, APOE or age, which is what chance gives (B1’s rule
 would define 0.0 to 0.4 such clusters per object and covariate by
-chance). A credible post hoc AD candidate: Lamp5 interneurons in
-custom’s ALL clustering, +3.9 percentage points of AD donors’ inhibitory
-neurons (p &lt; 0.001), positive in 5 of 5 studies; after selection its
-p is about 0.02 (Bonferroni over its object’s 35 AD tests) and 0.10
-(over all 171 AD tests of the five objects), and a higher Lamp5 share
-may be sparing of Lamp5 cells rather than a gain. The GFAP-high
-astrocyte shift is a weak, unreplicated candidate (sections 3 and
-5).</li>
+chance). B1’s post hoc Lamp5 candidate (a higher Lamp5 share of AD
+donors’ inhibitory neurons in custom’s ALL clustering) is not supported
+as a gain: B3’s re-estimate finds Lamp5 flat against references outside
+GABAergic neurons (−0.42 to +0.06 log2) while Sst falls, so relative
+sparing at most; the shift within GABAergic neurons depends on whose
+labels are used (custom clusters +3.8 (p 0.010); custom MapMyCells +2.3
+(p 0.096); fable5.1 +2.7 (p 0.074); ClawBio +0.3 (p 0.81)), and after
+selection its p is about 0.33 (0.010 × 35). The GFAP-high astrocyte
+shift is a weak, unreplicated candidate (sections 3 and 5).</li>
 <li><strong>Composition: lower GABAergic and higher microglial share in
 AD, solid for these donors, not established across studies.</strong>
 Measured over the six classes present in every unit, with study as a
@@ -2992,6 +2993,24 @@ relative sparing of Lamp5 is at least as likely as a gain, given fewer
 GABAergic neurons in AD (section 5) and the well-replicated loss of Sst
 neurons. A credible candidate, not a finding. B3 (section 5) can test
 the inhibitory composition as a whole.</p>
+<p><strong>B3’s re-estimate</strong> (composition analysis, section 5;
+B3 report Addendum B, <code>lamp5_full.tsv</code>). At donor level in
+the unsorted ALL data, the within-GABAergic shift is +3.8 / +2.3 / +2.7
+/ +0.3 percentage points with custom clusters, custom MapMyCells,
+fable5.1 and ClawBio labels (41 AD, 32 control donors with custom’s
+clusters; p = 0.010, about 0.33 once multiplied by the 35 AD tests of
+ALL custom it was selected from). Against references outside GABAergic
+neurons (glutamatergic neurons, all neurons, the six-class nuclei, a
+ten-part log-ratio basis), Lamp5 is flat (−0.42 to +0.06 log2 across
+labellings) while Sst falls (−0.78 to −0.27). <strong>B3’s verdict: not
+a Lamp5 gain, and not a finding</strong>; the data favour relative
+sparing of Lamp5 as Sst and Vip lose ground, and the shift depends on
+the labelling. Two corrections to B1’s numbers above: the GSE263468
+share of the cluster’s nuclei counts its NeuN+ sorted libraries, and in
+the unsorted data GSE263468 holds 28% of the Lamp5 nuclei; and B3 could
+not reproduce B1’s GSE263468-only estimate, finding +1.0 points (p =
+0.61; 17 AD, 11 controls) in the unsorted data. Section 5 gives the full
+re-estimate (Table 5.6).</p>
 <p><strong>ALL custom cluster 4, low-quality/mixed nuclei</strong>, had
 the other version-1 association at q &lt; 0.05. With the design held
 fixed it disappears (−0.6 points, p = 0.85), and its sign differs
@@ -4035,6 +4054,108 @@ entirely in custom’s GFAP-high cluster; the oligodendrocyte share is a
 proxy for white-matter content. Leave-one-study-out rows test robustness
 to a single study. Source: B3 <code>astro_checks.tsv</code>. Table file:
 <code>analyses/report/tables/tab5-5_comp-astro.tsv</code>.</p>
+</div>
+</div>
+<p><strong>Addendum: Lamp5 interneurons, not a gain, and not a
+finding</strong> (Table 5.6). B1 singled out a higher Lamp5 share of AD
+donors’ inhibitory neurons in custom’s ALL clustering, post hoc. B3
+re-estimated it with four labellings (B3 <code>report.md</code>,
+Addendum B):</p>
+<ul>
+<li><strong>Within GABAergic neurons the shift depends on whose labels
+are used:</strong> custom clusters +3.8 (p 0.010); custom MapMyCells
++2.3 (p 0.096); fable5.1 +2.7 (p 0.074); ClawBio +0.3 (p 0.81), largely
+on the same nuclei.</li>
+<li><strong>Against references outside GABAergic neurons Lamp5 is
+flat</strong> (−0.42 to +0.06 log2; 0 positive at p &lt; 0.05), while
+Sst falls in 4 of 4 labellings. The data therefore favour relative
+sparing of Lamp5 over a gain; that is a reading of ratios, as there are
+no absolute counts. The Sst and Vip pattern was noticed during this work
+and is descriptive, not a finding.</li>
+<li><strong>After selection</strong> (B1’s design-fixed AD tests in that
+object), p is about 0.33 (0.010 × 35).</li>
+<li><strong>No flag modifies it detectably</strong>, but the categorical
+flags could detect only changes of 9 to 15 percentage points.</li>
+<li><strong>A correction to B1:</strong> B1’s statement that GSE263468
+holds most of the nuclei counts its NeuN+ libraries; in the unsorted
+data its share is much smaller, and B3 could not reproduce B1’s
+GSE263468-alone estimate (B3’s Addendum B).</li>
+</ul>
+<div class="landscape">
+<p><span id="tbl-comp-lamp5"></span></p>
+<table style="width:100%;">
+<caption><strong>Table 5.6.</strong> Composition addendum: Lamp5
+interneurons, AD against control, within GABAergic neurons and against
+references outside them (ALL, sorted material excluded).</caption>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Labelling</th>
+<th>Lamp5 share of GABAergic, pp</th>
+<th>Lamp5 against glutamatergic</th>
+<th>Lamp5 share of all neurons</th>
+<th>Lamp5 share of six-class nuclei</th>
+<th>Sst share of all neurons</th>
+<th>Sst share of six-class nuclei</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>custom clusters</td>
+<td>+3.8 (p 0.010)</td>
+<td>+0.02 (p 0.93)</td>
+<td>+0.06 (p 0.72)</td>
+<td>−0.17 (p 0.36)</td>
+<td>−0.44 (p 0.030)</td>
+<td>−0.75 (p &lt; 0.001)</td>
+</tr>
+<tr>
+<td>custom MapMyCells</td>
+<td>+2.3 (p 0.096)</td>
+<td>−0.01 (p 0.97)</td>
+<td>+0.05 (p 0.74)</td>
+<td>–</td>
+<td>−0.27 (p 0.12)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>fable5.1</td>
+<td>+2.7 (p 0.074)</td>
+<td>−0.14 (p 0.49)</td>
+<td>−0.10 (p 0.53)</td>
+<td>−0.26 (p 0.051)</td>
+<td>−0.50 (p 0.024)</td>
+<td>−0.78 (p &lt; 0.001)</td>
+</tr>
+<tr>
+<td>ClawBio</td>
+<td>+0.3 (p 0.81)</td>
+<td>−0.28 (p 0.30)</td>
+<td>−0.23 (p 0.24)</td>
+<td>−0.42 (p 0.007)</td>
+<td>−0.47 (p 0.041)</td>
+<td>−0.66 (p 0.002)</td>
+</tr>
+</tbody>
+</table>
+<div class="tablenote">
+<p>B3’s Addendum B. Donor-level, study as covariate; log2 unless marked
+pp (percentage points); p in brackets. A shift within GABAergic neurons
+can be a gain of Lamp5 or a loss of the other subtypes; the columns
+against references outside GABAergic neurons tell them apart, as ratios
+only (no absolute counts exist). Post hoc: selected by B1 from its
+donor-level cluster tests. The Sst columns are descriptive, noticed
+during this work. Units: up to 73 donors (41 AD, 32 control in the first
+fit). Source: B3 <code>lamp5_full.tsv</code>. Table file:
+<code>analyses/report/tables/tab5-6_comp-lamp5.tsv</code>.</p>
 </div>
 </div>
 <div class="callout">
@@ -5432,10 +5553,11 @@ embedding (section 3); labels change composition effect sizes in the
 smaller pool and GSE327289’s microglia/astrocyte effect, but not the
 direction of the finding (section 5).</li>
 <li><strong>Candidates, not findings.</strong> The Lamp5 share of
-inhibitory neurons (B1, post hoc; credible, possibly sparing rather than
-gain); the GFAP-high astrocyte shift (B1, B3 addendum), weak and
-unreplicated; the PMI-by-condition interaction for microglia (B3);
-GSE327289’s opposite microglia/astrocyte effect (one study).</li>
+inhibitory neurons (B1, post hoc): not supported as a gain, relative
+sparing at most, and label-dependent (B3’s re-estimate); the GFAP-high
+astrocyte shift (B1, B3 addendum), weak and unreplicated; the
+PMI-by-condition interaction for microglia (B3); GSE327289’s opposite
+microglia/astrocyte effect (one study).</li>
 <li><strong>Not yet in: the cell populations themselves (B4).</strong>
 Running.</li>
 <li><strong>Not yet in: differential expression (B2).</strong>
@@ -5474,11 +5596,11 @@ exist.</li>
 </ul>
 <h1 id="appendix">Appendix</h1>
 <h2 id="a.-build-and-provenance">A. Build and provenance</h2>
-<p>This report was built on 2026-11-13 14:39 UTC by
+<p>This report was built on 2026-11-13 14:41 UTC by
 <code>analyses/report/scripts/build_report.sh</code>, from the analyses’
 tables at the versions identified by checksum in the table below. Track
-B’s repository was at commit d52fc1c on branch
-<code>metadata-sensitivity</code> (2026-11-13 14:38); the report folder
+B’s repository was at commit 2a2d4ed on branch
+<code>metadata-sensitivity</code> (2026-11-13 14:40); the report folder
 may hold changes not yet pushed there. Every number in the text, figures
 and tables is produced by a script from those tables; none is typed by
 hand. The log of Track B is <code>docs/log-track-b.md</code>, and each
@@ -5586,7 +5708,7 @@ table of this report.</caption>
 <td>Figure 0.1, Table 0.1</td>
 <td><code>analyses/report/build/verdicts/B1.tsv</code></td>
 <td>8c7fc7b9dc0c</td>
-<td>2026-11-13 14:39</td>
+<td>2026-11-13 14:41</td>
 <td><code>metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B1.tsv</code></td>
 <td></td>
 </tr>
@@ -5594,7 +5716,7 @@ table of this report.</caption>
 <td>Figure 0.1, Table 0.1</td>
 <td><code>analyses/report/build/verdicts/B3.tsv</code></td>
 <td>947baa71fa21</td>
-<td>2026-11-13 14:39</td>
+<td>2026-11-13 14:41</td>
 <td><code>metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B3.tsv</code></td>
 <td></td>
 </tr>
@@ -5602,7 +5724,7 @@ table of this report.</caption>
 <td>Figure 0.1, Table 0.1</td>
 <td><code>analyses/report/build/verdicts/B5.tsv</code></td>
 <td>aa237aacbe99</td>
-<td>2026-11-13 14:39</td>
+<td>2026-11-13 14:41</td>
 <td><code>metadata-sensitivity:analysis/metadata_sensitivity/analyses/report/build/verdicts/B5.tsv</code></td>
 <td></td>
 </tr>
@@ -5855,6 +5977,14 @@ Figure 1.3, Table 1.5, Figure 3.1, Figure 3.2</td>
 <td>2026-11-13 13:54</td>
 <td><code>metadata-sensitivity:analysis/metadata_sensitivity/analyses/review/B1_checks/astro_per_donor_both_teams.tsv</code></td>
 <td><code>…/analyses/review/B1_checks/astro_per_donor_both_teams.tsv</code></td>
+</tr>
+<tr>
+<td>Table 5.6</td>
+<td><code>analyses/metadata_sensitivity_composition/tables/lamp5_full.tsv</code></td>
+<td>2971a0935603</td>
+<td>2026-11-13 14:33</td>
+<td><code>metadata-sensitivity:analysis/metadata_sensitivity/analyses/metadata_sensitivity_composition/tables/lamp5_full.tsv</code></td>
+<td><code>…/analyses/metadata_sensitivity_composition/tables/lamp5_full.tsv</code></td>
 </tr>
 <tr>
 <td>Figure 7.1, Table 7.1, Figure 7.2, Table 7.5</td>
