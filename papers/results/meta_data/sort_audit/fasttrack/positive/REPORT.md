@@ -26,6 +26,8 @@ The authors' labels already give inhibitory neurons as 21.2% of neurons sorted a
 
 ## 1. Positive control: passed
 
+Read with F1's provisional classes. Section 9 reruns it with A13's tables: microglia move by under 2-fold, and no verdict changes.
+
 The estimator sees the gate's intended exclusion. In the 10x stratum (26 paired units, 21 donors), against neurons:
 
 | Class | Share of nuclei, sorted / unsorted | Depletion relative to neurons | 95% interval (t; the jackknife is identical for this mean) | Tenfold line |
@@ -299,4 +301,48 @@ The code was tested first on synthetic tables with planted capture (`test/make_s
 | `tables/cus/<qc>/pool/` | Pool display, deviations and placebos, whole composition, presence, known-answer tables |
 | `tables/crosstab_interneurons.tsv` | Custom MapMyCells interneuron subclasses against the other labellings |
 | `scripts/` | `01_counts.py`, `02_paired.py`, `03_pool.py`, `04_report_tables.py`, `05_crosstab.py`, `f5_lib.py`, run and submit scripts |
+| `tables/a13/` | Rerun on A13's tables (section 9): `positive_control_f1_vs_a13.tsv`, `neuronal_unchanged_check.tsv`, `<source>/<qc>/paired/`, and the class transitions in `<source>/qc_accounting_a13_transitions.tsv` |
+| `f1_provisional/` | Copies of the paired outputs as first computed, with F1's provisional classes |
+| `ref/a13_seaad_mtg_label_to_class.tsv` | The A13 table used (md5 `571fc234…`) |
 | `actions_reasons_log.txt` | Each step, command, job and outcome |
+
+## 9. Rerun on A13's tables (job 63973534, 13:40 UTC)
+
+**Which reading was used.** Not the subclass alone, for either labelling:
+
+- *Custom team's labels:* F1's provisional `cus_mmc_broad`, which already reads the supertype inside `Microglia-PVM` and `VLMC`.
+- *F2's labels:* F2's `mmc_broad`, which does the same.
+
+The only difference from A13 is `Micro-PVM_1`, which now goes to other myeloid (Mrinal's decision). In GSE263468 that moves 18 sorted and 165 unsorted nuclei for the custom team's labels, and 30 and 182 for F2's.
+
+**Rerun.** One job (63973534, 1 min 26 s) on A13's SEA-AD table (`ref/a13_seaad_mtg_label_to_class.tsv`, read through the supertype; md5 `571fc234…`). The estimator, intervals, units and QC variants are unchanged. The first outputs are kept in `f1_provisional/`; the new ones are in `tables/a13/`.
+
+**Positive control, A13 reading.** Fold depletion against neurons, with its 95% donor-level t interval in fold terms. g300 throughout; F1's provisional reading in brackets.
+
+| Class | Custom, 10x | F2, 10x | Custom, Drop-seq | F2, Drop-seq |
+|---|---|---|---|---|
+| Oligodendrocyte | 156 (109–221) [156] | 152 (106–218) [152] | 26 (17–40) [26] | 26 (18–39) [26] |
+| Oligodendrocyte precursor | 62 (48–80) [62] | 59 (43–82) [59] | **7.5 (5.8–9.6)** [7.5] | **5.7 (4.6–7.0)** [5.7] |
+| Microglia | 55 (29–105) [54] | 52 (27–100) [51] | 20 (14–30) [19] | 17 (13–24) [16] |
+| Astrocyte | 37 (22–60) [37] | 36 (22–58) [36] | 14 (11–19) [14] | **12 (9.3–16)** [12] |
+
+**10x passes under both labellings and every QC variant, as before.** Microglia move by under 2-fold (custom 54 → 55, F2 51 → 52), and nothing else moves.
+
+**Drop-seq microglia passes the tenfold line at ≥ 300 genes under A13** (custom 20-fold, lower limit 14; F2 17-fold, lower limit 12.5). It also passed under F1's reading.
+
+My donor-level estimator gives lower factors than F4's pooled share ratio (21.0 and 34.3). That is because a sorted Drop-seq unit holds 0 to 2 microglia, and the half-count pulls those units towards 1.
+
+**The Drop-seq stratum still fails its own control, unchanged by the reading.**
+
+- *Precursors fail everywhere:* 5.4 to 7.6-fold in every Drop-seq variant.
+- *Other classes fail in some variants:*
+  - astrocytes with F2's labels (12-fold; lower limit 9.3);
+  - at ≥ 500 genes, astrocytes and microglia under both labellings.
+
+**The conclusion of section 1 stands:** Drop-seq results are description only. Every row is in `tables/a13/positive_control_f1_vs_a13.tsv`.
+
+Other myeloid now has enough cells to estimate (10x: 9 sorted, 133 unsorted; 11-fold). It is not part of the pass line.
+
+**Neuronal results do not move.** No cell crosses the neuron boundary under A13: every neuronal supertype maps to its subclass's class. All 54 paired neuronal tables (class, subclass, supertype × three strata × three QC variants × two labellings) are identical to the first run. Every verdict is the same, and the largest difference in any estimate, interval or count is 0 (`tables/a13/neuronal_unchanged_check.tsv`). The fable5.1, clawbio and pool analyses do not read SEA-AD classes and were not rerun.
+
+**Input version.** The rerun read F1's harvest version 2 (md5 `ec285d08…`, 20 label columns added). F1 states that the version 1 columns are unchanged, and the identical neuronal tables and identical counts for every class except microglia and other myeloid bear that out.

@@ -56,7 +56,7 @@ if want f3; then  # F3 negative sort test: its tidy tables, consensus counts and
 fi
 
 if want f6; then  # F6 profiles and RBFOX3
-  for f in rbfox3_by_subtype.tsv rbfox3_by_class.tsv rbfox3_sorted_vs_unsorted.tsv rbfox3_vs_capture.tsv \
+  for f in rbfox3_by_subtype.tsv rbfox3_by_class.tsv rbfox3_sorted_vs_unsorted.tsv rbfox3_vs_capture.tsv rbfox3_vs_capture_by_subclass.tsv \
            similarity_matrix.tsv verdicts_by_subtype.tsv REPORT.md; do
     copy "$FT/profiles/$f" "$D/f6"
   done

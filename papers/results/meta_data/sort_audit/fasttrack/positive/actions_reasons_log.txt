@@ -91,3 +91,22 @@ project container through env/R-4.6.0 with BABS_CMD=bash, partition ncpu, accoun
 [2026-11-13T13:10-13:25Z] STEP 4, report. scripts/04_report_tables.py -> report_tables.md;
   headline_paired_subclass.tsv; REPORT.md written by hand from the tables. Copied to NEMO with rsync.
   No threshold was changed after a result was seen. Nothing written outside this folder. META_DATA.xlsx not touched.
+
+[2026-11-13T13:35Z] Orchestrator's note: A13's definitive label-to-class tables (SEA-AD read through the supertype;
+  Micro-PVM_1 -> other_myeloid by Mrinal's decision); F4 found the Drop-seq microglia depletion depends on the reading.
+  Checked: F5's positive control read cus_mmc_broad (F1 provisional) and F2's mmc_broad, both supertype-based inside
+  Microglia-PVM and VLMC; neither was subclass-only. Copied decisions/label_to_class/seaad_mtg/label_to_class.tsv
+  (md5 571fc2345ca4f94d47ca4fa1c16cb189) to ref/a13_seaad_mtg_label_to_class.tsv. 01_counts.py: new --a13-table
+  option (deepest of supertype, subclass, class that maps to one of the twelve). New 06_compare_a13.py and run_a13.sh.
+  Tested on the synthetic table first.
+
+[2026-11-13T13:39Z] STEP A13 rerun (SLURM job 63973534)
+  Command: cd $OUT && bash scripts/submit_bash.sh a13 4 32G 01:00:00 -- scripts/run_a13.sh
+  Result : COMPLETED 1 min 26 s, MaxRSS 0.9 GB. First copied tables/{cus,f2}/<qc>/paired/* to f1_provisional/tables/
+           (cp -p; originals left in place). Read harvest cells.tsv.gz version 2 (md5 ec285d089894e2fc8028f80a2db5169d).
+           Custom: 6,702 cells change broad class, all microglia -> other_myeloid (GSE263468: 18 sorted, 165 unsorted);
+           F2: 212 (30 sorted, 182 unsorted). 0 cells cross the neuron boundary.
+           Positive control 10x passes as before (microglia 54.3 -> 55.0 custom, 51.3 -> 52.3 F2). Drop-seq microglia
+           19.0 -> 20.3 (custom), 15.7 -> 17.3 (F2), both above the line at g300. Drop-seq still fails for OPC.
+           54 neuronal paired tables identical to the first run (0 verdicts differ, max |difference| 0).
+           Outputs: tables/a13/. REPORT.md section 9 added.

@@ -8,19 +8,19 @@ For Mrinal Joshi (Crick Data Challenge 2026, Project 6). Written by the report a
 |---|---|---|---|
 | F1 harvest of every existing label | `fasttrack/harvest/` | Done | 2 |
 | F2 per-cell MapMyCells for GSE263468 | `fasttrack/mmc_gse263468/` | Done | 2, 3, 5 |
-| F4 cell-by-cell mapping, Jaccard, kappa, ARI, AMI | `fasttrack/concordance/` | Done on F1's provisional class tables; **rerun on A13's definitive tables in progress** | 3 |
+| F4 cell-by-cell mapping, Jaccard, kappa, ARI, AMI | `fasttrack/concordance/` | Done, on A13's class tables (run `real_r2_a13`) | 3 |
 | F3 negative sort test | `fasttrack/negative/` | Label results in (tidy tables on A13's class tables); **marker statuses and RBFOX3 cross-table still to come** | 4 (provisional) |
 | F5 positive sort test | `fasttrack/positive/` | Done | 5 |
 | F6 expression profiles and the RBFOX3 ranking | `fasttrack/profiles/` | RBFOX3 ranking done; **formal comparison and profiles running** | 5 |
 | F7 per-cell marker evidence | `fasttrack/evidence/` | Done | 4, 6 |
 | F8 label-free neighbourhood check | `fasttrack/neighbourhood/` | **Running** | 5 (pending) |
-| A13 label-to-class tables | `decisions/label_to_class/`, `decisions/author_labels/`, `decisions/training_data/` | Done (status "proposed", three points decided by Mrinal) | 2.4 |
+| A13 label-to-class tables | `decisions/label_to_class/`, `decisions/author_labels/`, `decisions/training_data/` | Done (status "proposed", three points decided by Mrinal); used by F3 and F4 | 2.4, 3, 4 |
 
 Every number below names the file it comes from. "Interval" means a 95% interval unless stated otherwise.
 
 ## 1. Summary
 
-**The cell-by-cell mapping** (F4; *provisional*: computed with F1's class tables, rerun with A13's tables in progress). On the nuclei both sides place in one of twelve broad classes, the teams' curated labels agree with the authors' broad classes at a pooled Jaccard of 0.981 to 0.996 on the two cortical studies GSE263468 (46 donors) and GSE243292 (15 donors), each with a donor-jackknife interval no wider than 0.977 to 0.997. Across all six studies whose authors name classes the range is 0.844 to 0.999; the lowest values are fable5.1 on GSE303823 (0.844 [0.706, 0.989], which contains striatum) and fable5.1 and clawbio on GSE284141 (0.875 and 0.887). Our blind Pan-human Azimuth agrees nearly as well on the nuclei it places (GSE263468: 0.994 [0.993, 0.996]) but leaves 82,044 of GSE263468's 424,528 nuclei (19%) unplaced or outside the twelve classes, so on all deposited nuclei it reaches 0.799 [0.776, 0.823]. Per-cell MapMyCells labels agree less (GSE263468: 0.941 [0.926, 0.957]); in GSE263468 they reach 0.989 on 10x nuclei and 0.849 on Drop-seq nuclei. Four places disagree for reasons that are mostly vocabulary or tissue, not labelling error: GSE303823's striatal medium spiny neurons, GSE327289's perivascular macrophages (most likely to change with A13's tables), GSE263468's very small vascular classes, and GSE284141's fibroblasts.
+**The cell-by-cell mapping** (F4, on A13's class tables). On the nuclei both sides place in one of twelve broad classes, the teams' curated labels agree with the authors' broad classes at a pooled Jaccard of 0.981 to 0.996 on the two cortical studies GSE263468 (46 donors) and GSE243292 (15 donors), each with a donor-jackknife interval no wider than 0.977 to 0.997. Across all six studies whose authors name classes the range is 0.844 to 0.999; the lowest values are fable5.1 on GSE303823 (0.844 [0.706, 0.989], which contains striatum) and fable5.1 and clawbio on GSE284141 (0.875 and 0.887). Our blind Pan-human Azimuth agrees nearly as well on the nuclei it places (GSE263468: 0.994 [0.993, 0.996]) but leaves 82,044 of GSE263468's 424,528 nuclei (19%) unplaced or outside the twelve classes, so on all deposited nuclei it reaches 0.799 [0.776, 0.823]. Per-cell MapMyCells labels agree less (GSE263468: 0.941 [0.926, 0.957]); in GSE263468 they reach 0.989 on 10x nuclei and 0.849 on Drop-seq nuclei. Four places disagree for reasons that are mostly vocabulary or tissue, not labelling error: GSE303823's striatal medium spiny neurons, GSE327289's perivascular macrophages, GSE263468's very small vascular classes, and GSE284141's fibroblasts. A13's class tables changed one of them: read through the SEA-AD supertype, the custom team's per-cell MapMyCells now agrees with the authors on GSE327289's perivascular macrophages (other-myeloid Jaccard 0.42 → 0.990 [0.984, 0.994]); its curated labels still call most of them microglia. Every other headline number moved by at most 0.001 except custom curated on GSE327289 (0.957 → 0.954).
 
 **The negative sort test** (does GSE263468's NeuN-sorted fraction contain non-neurons?; F3, *provisional*: marker statuses still to come). Yes, a little. By each of the three teams' curated labellings, **0.70% to 0.82% of the 259,454 deposited NeuN-sorted nuclei are not neurons** (1,822 to 2,140 nuclei; Korn-Graubard 95% intervals over 46 donors from 0.47% to 1.16%), mostly astrocytes (0.33% to 0.37%) and oligodendrocytes (0.25% to 0.31%). All three teams agree on the class of 1,784 nuclei (0.69%, 0.46% to 1.00%, in 42 of 46 donors). Counting the sorted nuclei the teams' QC removed, labelled by our F2 MapMyCells, the share is 0.91% to 0.94%. The authors' own labels say 0.86%. Within donor, the sort cut the non-neuronal share to 0.016 to 0.018 of the unsorted share (about 60-fold depletion; upper 95% limit at most 0.024; 41 donors), passing the tenfold control. One donor (D91) is the weak sort: about 8% to 9% of its sorted nuclei are not neurons by every team labelling. The per-cell labels find more (1.46% to 1.68%), most of it in Drop-seq libraries at or below their own false-positive floor.
 
@@ -32,7 +32,7 @@ Every number below names the file it comes from. "Interval" means a 95% interval
 - Comparing the sorted fraction with three unsorted studies instead of its own unsorted fraction finds chandelier cells too, but also flags four other subclasses whose deviation is a study effect, not a sort effect (1 true, 4 false calls).
 - Chandelier cells have by far the lowest RBFOX3 (the NeuN transcript) of 18 neuronal subclasses in unsorted nuclei (F6: −2.45 log2 against the neuronal mean). The formal comparison is pending.
 
-**Not yet settled.** (1) Whether the chandelier loss is a loss *caused by the sort*: the spec allows that wording only when the label-free neighbourhood check agrees (**pending: F8**). (2) Whether the negative test's off-target nuclei carry their class's marker genes, and how they relate to RBFOX3 (**pending: F3's per-cell statuses and RBFOX3 cross-table**). (3) The expression-profile comparison and the formal RBFOX3 test (**pending: F6**). (4) Section 3's numbers on A13's definitive class tables (**pending: F4 rerun**). (5) The capture shortfall in high-pathology donors is a direction (chandelier about 0.24 there), not a finding: no difference between pathology groups survives correction.
+**Not yet settled.** (1) Whether the chandelier loss is a loss *caused by the sort*: the spec allows that wording only when the label-free neighbourhood check agrees (**pending: F8**). (2) Whether the negative test's off-target nuclei carry their class's marker genes, and how they relate to RBFOX3 (**pending: F3's per-cell statuses and RBFOX3 cross-table**). (3) The expression-profile comparison and the formal RBFOX3 test (**pending: F6**). (4) The capture shortfall in high-pathology donors is a direction (chandelier about 0.24 there), not a finding: no difference between pathology groups survives correction.
 
 ## 2. Data and labels
 
@@ -66,7 +66,7 @@ The teams' labels are the primary comparison wherever they exist (Mrinal's decis
 
 ![Figure 1](figures/fig1_overview.png)
 
-*Figure 1. Which labellings exist for which nuclei. Rows: the seven studies, with GSE263468 split into its NeuN-sorted and unsorted fractions (coloured bar: the fraction). Columns: the authors, the four team labellings (made by pipelines that could see the sort column), and our two (made without metadata). Number and shade: the share of deposited nuclei the labelling places in one of the twelve broad classes. The rest were removed by that team's quality control, labelled outside the twelve classes (QC labels, doublets, generic "neuron"), or, for Azimuth, left unplaced. Hatched: not run. Source: F4 `source_coverage.tsv` (whole studies) and `cell_accounting_vs_authors.tsv` (GSE263468 by fraction), on F1's provisional class tables.*
+*Figure 1. Which labellings exist for which nuclei. Rows: the seven studies, with GSE263468 split into its NeuN-sorted and unsorted fractions (coloured bar: the fraction). Columns: the authors, the four team labellings (made by pipelines that could see the sort column), and our two (made without metadata). Number and shade: the share of deposited nuclei the labelling places in one of the twelve broad classes. The rest were removed by that team's quality control, labelled outside the twelve classes (QC labels, doublets, generic "neuron"), or, for Azimuth, left unplaced. Hatched: not run. Source: F4 `source_coverage.tsv` (whole studies) and `cell_accounting_vs_authors.tsv` (GSE263468 by fraction), run on A13's class tables.*
 
 The two GSE263468 rows differ for Azimuth (86% placed in the sorted fraction, 72% in the unsorted): it leaves more glia than neurons unplaced (F4 section 3, item 5).
 
@@ -92,7 +92,7 @@ Who the removed nuclei are (F1 `dropped_cells_profile.tsv`): for the custom team
 
 Every comparison here is made on twelve broad classes: excitatory neuron, inhibitory neuron, astrocyte, oligodendrocyte, oligodendrocyte precursor, microglia, other myeloid, lymphoid, endothelial, mural, fibroblast (VLMC included), ependymal; plus "outside the vocabulary" for QC labels, doublets, generic labels and labels of other organs.
 
-- **What sections 3 and 5 used.** F1's provisional mappings (`fasttrack/harvest/vocab_to_class.tsv`, every value of every vocabulary, 4,969 rows). F5 used F1's classes only to define the neuronal target set and the glial classes of its positive control.
+- **What each section used.** Sections 3 (F4) and 4 (F3) use A13's definitive tables below. Section 5 (F5) used F1's provisional mappings (`fasttrack/harvest/vocab_to_class.tsv`, every value of every vocabulary, 4,969 rows), and only to define the neuronal target set and the glial classes of its positive control; F5 is rechecking its Drop-seq microglia control under A13's tables (5.1).
 - **The definitive tables (A13)**, status "proposed", in `decisions/`: Pan-human Azimuth (447 labels at eight levels), SEA-AD MTG taxonomy (166 rows), the authors' labels (222 rows; no class differs from F1), and the custom and fable5.1 teams' labels (160 rows). They are read deepest label first, and the first label that maps to a class wins (`decisions/label_to_class/STATUS.md`). Where they differ from F1 (`decisions/label_to_class/differences_summary.md`): microglia and perivascular macrophages (SEA-AD `Micro-PVM_1`, the custom team's perivascular-macrophage state, fable5.1's "PVM-like" microglia) and generic Azimuth myeloid labels (`Macrophage`, `Tissue resident macrophage`, `Myeloid cell`, now outside the vocabulary instead of other myeloid).
 - **Mrinal's three decisions:** (1) SEA-AD `Micro-PVM_1` maps to other myeloid; (2) a label from another tissue does not veto: the parent label decides the class; (3) neurons with no transmitter label (Azimuth "Miscellaneous neuron", paths stopping at "Neuron", the teams' "Neuron, unresolved") count as on-target for the NeuN gate in the negative test, but stay outside the twelve classes for Jaccard.
 - **Training data** (`decisions/training_data/decision.tsv`). No study tested here is in the SEA-AD reference (each paper names another brain bank). For Pan-human Azimuth, six studies were deposited after its training sources were assembled and none appears in its training repository; GSE138852 is a *possible* exception (public since 2019, its inclusion through DISCO's brain atlas was not established). Azimuth was not run on GSE138852, so this affects nothing reported here.
@@ -100,7 +100,9 @@ Every comparison here is made on twelve broad classes: excitatory neuron, inhibi
 
 ## 3. The cell-by-cell mapping
 
-> **Provisional (F1 class tables).** Every number in this section was computed by F4 on F1's provisional class mappings (run `real_r1`, NEMO job 63973157). F4 is rerunning on A13's definitive tables and will write `fasttrack/concordance/diff_vs_f1_provisional.tsv`; the old results stay in `fasttrack/concordance/f1_provisional/`. The result most likely to change is GSE327289's perivascular macrophages (item 3.4.2).
+F4's run `real_r2_a13` (NEMO job 63973402), on A13's definitive class tables with Mrinal's three decisions (`fasttrack/concordance/REPORT.md`, section 0). The earlier run on F1's provisional classes is kept in `fasttrack/concordance/f1_provisional/`.
+
+**What moved with A13's tables** (`diff_vs_f1_provisional.tsv`, `diff_summary_vs_f1_provisional.tsv`, `class_changes.tsv`). Cells changed class only for microglia, perivascular macrophages and generic macrophage labels: 6,702 for the custom team's MapMyCells (SEA-AD `Micro-PVM_1` now other myeloid; 5,773 of them in GSE327289), 2,011 for Azimuth (mostly paths stopping at a generic macrophage or myeloid label, now outside the twelve classes), 212 for F2 and 154 for the custom team's curated labels; none for fable5.1, clawbio or the authors. Every headline Jaccard and kappa is unchanged at three decimals except on GSE327289 (custom curated 0.957 → 0.954; custom MapMyCells 0.993 → 0.994), and three per-class verdicts changed, all for GSE327289's other myeloid class. **The perivascular macrophages are the one finding that moved**: read through the SEA-AD supertype, the custom team's per-cell MapMyCells now calls 79.3% (5,738) of the authors' 7,240 perivascular macrophages other myeloid, and its other-myeloid Jaccard rises from 0.42 [0.20, 0.68], discordant, to 0.990 [0.984, 0.994], concordant. The custom team's curated labels still call most of them microglia (154 in its perivascular-macrophage state), and fable5.1 is unchanged (48.3%). On the all-nuclei denominator the custom curated GSE327289 value falls (0.850 → 0.688) because other myeloid has become a class both sides use, so its microglia calls on the authors' perivascular macrophages now count against it; this is bookkeeping under the fixed rule, not worse labelling (F4 section 0).
 
 ### 3.1 What the mapping is
 
@@ -144,48 +146,48 @@ Pooled Jaccard (the sum over classes of nuclei in both, divided by the sum of nu
 
 | Labelling | GSE263468 (46 donors) | GSE243292 (15) | GSE303823 (20) | GSE284141 (16) | GSE327289 (71) | GSE138852 (6 libraries) |
 |---|---|---|---|---|---|---|
-| Custom curated (team) | 0.996 [0.995, 0.997] | 0.981 [0.977, 0.986] | 0.982 [0.973, 0.993] | 0.930 [0.879, 0.981] | 0.957 [0.948, 0.967] | 0.985 [0.969, 1.000] |
-| Custom MapMyCells, per cell (team) | 0.941 [0.926, 0.957] | 0.881 [0.860, 0.902] | 0.821 [0.679, 0.967] | 0.847 [0.777, 0.916] | 0.993 [0.991, 0.995] | 0.955 [0.880, 1.000] |
+| Custom curated (team) | 0.996 [0.995, 0.997] | 0.981 [0.977, 0.986] | 0.982 [0.973, 0.993] | 0.930 [0.879, 0.981] | 0.954 [0.944, 0.965] | 0.985 [0.969, 1.000] |
+| Custom MapMyCells, per cell (team) | 0.941 [0.926, 0.957] | 0.881 [0.860, 0.902] | 0.820 [0.679, 0.967] | 0.847 [0.777, 0.916] | 0.994 [0.993, 0.996] | 0.955 [0.880, 1.000] |
 | fable5.1 curated (team) | 0.995 [0.994, 0.997] | 0.989 [0.984, 0.993] | 0.844 [0.706, 0.989] | 0.875 [0.812, 0.939] | 0.985 [0.981, 0.988] | 0.996 [0.985, 1.000] |
 | clawbio curated (team) | 0.995 [0.994, 0.996] | 0.987 [0.984, 0.991] | 0.990 [0.982, 0.997] (8 donors) | 0.887 [0.829, 0.945] | 0.999 [0.999, 1.000] (23 donors) | 0.987 [0.964, 1.000] |
 | Best available | 0.990 [0.988, 0.993] | 0.957 [0.951, 0.963] | 0.798 [0.632, 0.969] | 0.850 [0.787, 0.912] | 0.956 [0.946, 0.966] | 0.982 [0.966, 0.998] |
-| Ours: Azimuth | 0.994 [0.993, 0.996] | 0.950 [0.941, 0.959] | 0.976 [0.966, 0.986] | 0.915 [0.884, 0.946] | not run | not run |
+| Ours: Azimuth | 0.994 [0.993, 0.996] | 0.950 [0.941, 0.959] | 0.976 [0.966, 0.986] | 0.914 [0.884, 0.945] | not run | not run |
 | Ours: MapMyCells (F2) | 0.938 [0.923, 0.954] | not run | not run | not run | not run | not run |
 
 **Pooled Jaccard, all deposited nuclei** (a nucleus either side does not place counts against the pair)
 
 | Labelling | GSE263468 | GSE243292 | GSE303823 | GSE284141 | GSE327289 | GSE138852 |
 |---|---|---|---|---|---|---|
-| Custom curated | 0.902 [0.867, 0.938] | 0.940 [0.933, 0.946] | 0.819 [0.673, 0.975] | 0.435 [0.381, 0.488] | 0.850 [0.830, 0.870] | 0.882 [0.724, 1.000] |
-| Custom MapMyCells | 0.876 [0.840, 0.913] | 0.869 [0.848, 0.889] | 0.802 [0.659, 0.949] | 0.402 [0.334, 0.468] | 0.753 [0.727, 0.779] | 0.836 [0.594, 1.000] |
-| fable5.1 | 0.883 [0.868, 0.898] | 0.855 [0.838, 0.871] | 0.746 [0.588, 0.911] | 0.458 [0.385, 0.528] | 0.763 [0.726, 0.800] | 0.853 [0.689, 1.000] |
-| clawbio | 0.917 [0.885, 0.950] | 0.914 [0.902, 0.924] | 0.619 [0.343, 0.918] | 0.469 [0.411, 0.526] | 0.434 [0.300, 0.574] | 0.883 [0.740, 1.000] |
-| Best available | 0.990 [0.988, 0.993] | 0.952 [0.946, 0.958] | 0.791 [0.624, 0.962] | 0.444 [0.375, 0.510] | 0.711 [0.684, 0.739] | 0.877 [0.714, 1.000] |
+| Custom curated (team) | 0.902 [0.867, 0.938] | 0.940 [0.933, 0.946] | 0.819 [0.673, 0.975] | 0.435 [0.381, 0.488] | 0.688 [0.659, 0.717] | 0.882 [0.724, 1.000] |
+| Custom MapMyCells, per cell (team) | 0.876 [0.840, 0.913] | 0.868 [0.848, 0.888] | 0.801 [0.658, 0.948] | 0.401 [0.333, 0.466] | 0.908 [0.895, 0.921] | 0.834 [0.593, 1.000] |
+| fable5.1 curated (team) | 0.883 [0.868, 0.898] | 0.855 [0.838, 0.871] | 0.746 [0.588, 0.911] | 0.458 [0.385, 0.528] | 0.763 [0.726, 0.800] | 0.853 [0.689, 1.000] |
+| clawbio curated (team) | 0.917 [0.885, 0.950] | 0.914 [0.902, 0.924] | 0.619 [0.343, 0.918] | 0.469 [0.411, 0.526] | 0.434 [0.300, 0.574] | 0.883 [0.740, 1.000] |
+| Best available | 0.990 [0.988, 0.993] | 0.952 [0.946, 0.958] | 0.791 [0.624, 0.962] | 0.444 [0.375, 0.510] | 0.715 [0.687, 0.744] | 0.877 [0.714, 1.000] |
 | Ours: Azimuth | 0.799 [0.776, 0.823] | 0.765 [0.729, 0.800] | 0.822 [0.760, 0.888] | 0.355 [0.311, 0.397] | not run | not run |
-| Ours: MapMyCells (F2) | 0.938 [0.922, 0.954] | not run | not run | not run | not run | not run |
+| Ours: MapMyCells (F2) | 0.937 [0.922, 0.954] | not run | not run | not run | not run | not run |
 
 **Kappa, ARI and AMI, both labelled** (ARI and AMI are not defined when unlabelled nuclei count as disagreement, so they are given on this denominator only)
 
 | Labelling | Measure | GSE263468 | GSE243292 | GSE303823 | GSE284141 | GSE327289 | GSE138852 |
 |---|---|---|---|---|---|---|---|
-| Custom curated | kappa | 0.996 [0.995, 0.997] | 0.987 [0.984, 0.990] | 0.988 [0.981, 0.996] | 0.956 [0.921, 0.991] | 0.969 [0.962, 0.976] | 0.986 [0.969, 1.000] |
-| | ARI | 0.994 [0.993, 0.996] | 0.979 [0.973, 0.985] | 0.983 [0.973, 0.996] | 0.921 [0.836, 1.000] | 0.956 [0.944, 0.968] | 0.979 [0.954, 1.000] |
-| | AMI | 0.985 [0.981, 0.989] | 0.958 [0.949, 0.967] | 0.971 [0.959, 0.985] | 0.921 [0.873, 0.963] | 0.934 [0.922, 0.946] | 0.958 [0.913, 1.000] |
-| Custom MapMyCells | kappa | 0.943 [0.927, 0.961] | 0.914 [0.895, 0.932] | 0.869 [0.761, 0.986] | 0.898 [0.847, 0.950] | 0.995 [0.994, 0.996] | 0.956 [0.877, 1.000] |
-| | ARI | 0.912 [0.888, 0.937] | 0.859 [0.829, 0.887] | 0.817 [0.658, 0.973] | 0.828 [0.736, 0.916] | 0.993 [0.992, 0.995] | 0.941 [0.834, 1.000] |
-| | AMI | 0.870 [0.840, 0.902] | 0.799 [0.766, 0.832] | 0.840 [0.761, 0.914] | 0.800 [0.728, 0.866] | 0.985 [0.981, 0.988] | 0.881 [0.702, 1.000] |
-| fable5.1 | kappa | 0.996 [0.994, 0.997] | 0.992 [0.989, 0.996] | 0.886 [0.782, 1.000] | 0.918 [0.872, 0.964] | 0.990 [0.987, 0.993] | 0.996 [0.986, 1.000] |
-| | ARI | 0.993 [0.991, 0.996] | 0.987 [0.981, 0.992] | 0.860 [0.721, 0.994] | 0.849 [0.758, 0.936] | 0.987 [0.983, 0.991] | 0.994 [0.978, 1.000] |
-| | AMI | 0.984 [0.980, 0.989] | 0.975 [0.965, 0.984] | 0.889 [0.831, 0.940] | 0.862 [0.806, 0.914] | 0.976 [0.970, 0.981] | 0.988 [0.951, 1.000] |
-| clawbio | kappa | 0.995 [0.994, 0.997] | 0.991 [0.989, 0.994] | 0.993 [0.988, 0.998] | 0.926 [0.885, 0.969] | 1.000 [0.999, 1.000] | 0.987 [0.963, 1.000] |
-| | ARI | 0.993 [0.991, 0.995] | 0.986 [0.982, 0.990] | 0.990 [0.980, 1.000] | 0.872 [0.783, 0.957] | 0.999 [0.998, 1.000] | 0.979 [0.942, 1.000] |
-| | AMI | 0.983 [0.978, 0.988] | 0.971 [0.963, 0.978] | 0.981 [0.970, 0.992] | 0.882 [0.834, 0.925] | 0.998 [0.997, 1.000] | 0.959 [0.890, 1.000] |
-| Ours: Azimuth | kappa | 0.994 [0.992, 0.996] | 0.965 [0.958, 0.972] | 0.984 [0.977, 0.991] | 0.945 [0.925, 0.967] | not run | not run |
-| | ARI | 0.992 [0.989, 0.995] | 0.948 [0.940, 0.957] | 0.974 [0.963, 0.986] | 0.904 [0.857, 0.949] | not run | not run |
-| | AMI | 0.978 [0.971, 0.984] | 0.907 [0.892, 0.921] | 0.956 [0.941, 0.973] | 0.880 [0.841, 0.914] | not run | not run |
-| Ours: MapMyCells (F2) | kappa | 0.939 [0.922, 0.957] | | | | | |
-| | ARI | 0.907 [0.882, 0.932] | | | | | |
-| | AMI | 0.861 [0.831, 0.893] | | | | | |
+| Custom curated | kappa | 0.996 [0.995, 0.997] | 0.987 [0.984, 0.990] | 0.988 [0.981, 0.996] | 0.956 [0.921, 0.991] | 0.967 [0.960, 0.975] | 0.986 [0.969, 1.000] |
+|  | ARI | 0.994 [0.993, 0.996] | 0.979 [0.973, 0.985] | 0.983 [0.973, 0.996] | 0.921 [0.836, 1.000] | 0.954 [0.941, 0.966] | 0.979 [0.954, 1.000] |
+|  | AMI | 0.985 [0.981, 0.989] | 0.958 [0.949, 0.967] | 0.971 [0.959, 0.985] | 0.921 [0.873, 0.963] | 0.930 [0.918, 0.943] | 0.958 [0.913, 1.000] |
+| Custom MapMyCells | kappa | 0.943 [0.927, 0.961] | 0.914 [0.895, 0.932] | 0.869 [0.760, 0.986] | 0.898 [0.847, 0.950] | 0.996 [0.995, 0.997] | 0.956 [0.876, 1.000] |
+|  | ARI | 0.912 [0.888, 0.937] | 0.859 [0.829, 0.887] | 0.816 [0.658, 0.973] | 0.827 [0.735, 0.916] | 0.993 [0.991, 0.995] | 0.940 [0.833, 1.000] |
+|  | AMI | 0.870 [0.840, 0.902] | 0.799 [0.766, 0.832] | 0.839 [0.760, 0.914] | 0.800 [0.727, 0.866] | 0.986 [0.983, 0.989] | 0.880 [0.699, 1.000] |
+| fable5.1 curated | kappa | 0.996 [0.994, 0.997] | 0.992 [0.989, 0.996] | 0.886 [0.782, 1.000] | 0.918 [0.872, 0.964] | 0.990 [0.987, 0.993] | 0.996 [0.986, 1.000] |
+|  | ARI | 0.993 [0.991, 0.996] | 0.987 [0.981, 0.992] | 0.860 [0.721, 0.994] | 0.849 [0.758, 0.936] | 0.987 [0.983, 0.991] | 0.994 [0.978, 1.000] |
+|  | AMI | 0.984 [0.980, 0.989] | 0.975 [0.965, 0.984] | 0.889 [0.831, 0.940] | 0.862 [0.806, 0.914] | 0.976 [0.970, 0.981] | 0.988 [0.951, 1.000] |
+| clawbio curated | kappa | 0.995 [0.994, 0.997] | 0.991 [0.989, 0.994] | 0.993 [0.988, 0.998] | 0.926 [0.885, 0.969] | 1.000 [0.999, 1.000] | 0.987 [0.963, 1.000] |
+|  | ARI | 0.993 [0.991, 0.995] | 0.986 [0.982, 0.990] | 0.990 [0.980, 1.000] | 0.872 [0.783, 0.957] | 0.999 [0.998, 1.000] | 0.979 [0.942, 1.000] |
+|  | AMI | 0.983 [0.978, 0.988] | 0.971 [0.963, 0.978] | 0.981 [0.970, 0.992] | 0.882 [0.834, 0.925] | 0.998 [0.997, 1.000] | 0.959 [0.890, 1.000] |
+| Ours: Azimuth | kappa | 0.994 [0.992, 0.996] | 0.965 [0.958, 0.972] | 0.984 [0.977, 0.991] | 0.945 [0.924, 0.967] | not run | not run |
+|  | ARI | 0.992 [0.989, 0.995] | 0.948 [0.940, 0.957] | 0.974 [0.963, 0.986] | 0.904 [0.857, 0.949] | not run | not run |
+|  | AMI | 0.978 [0.971, 0.984] | 0.907 [0.892, 0.921] | 0.956 [0.941, 0.973] | 0.880 [0.840, 0.914] | not run | not run |
+| Ours: MapMyCells (F2) | kappa | 0.939 [0.922, 0.957] |  |  |  |  |  |
+|  | ARI | 0.907 [0.882, 0.932] |  |  |  |  |  |
+|  | AMI | 0.861 [0.831, 0.894] |  |  |  |  |  |
 
 What these say (F4 `REPORT.md` sections 1 and 2; pairwise contrasts in `contrasts_vs_authors.tsv`):
 
@@ -208,17 +210,17 @@ Per-class verdicts (C concordant, I inconclusive, D discordant; F4 `REPORT.md` s
 | GSE243292 | C7 | C4 I3 (OPC, Mic, End) | C7 | C7 | C4 I3 (OPC, Mic, End) | |
 | GSE303823 | C7 I1 | C3 I4 (Exc, Inh, Mic, End) | C4 I4 | C7 | C6 I1 | |
 | GSE284141 | C6 I3 D1 (Fib) | C4 I4 D2 | C5 I4 D1 | C6 I3 D1 (End) | C8 I1 D1 (Lym) | |
-| GSE327289 | C4 | C4 D1 (Mye) | C5 | C5 | | |
+| GSE327289 | C4 I1 (Mye; was not comparable) | C5 (Mye now concordant; was D) | C5 | C5 | | |
 | GSE138852 | C3 I1 | C2 I2 | C2 I2 | C2 I2 | | |
 
 The disagreements, and why (F4 `REPORT.md` section 3):
 
 1. **GSE303823: striatal medium spiny neurons.** About 11,000 of the authors' 19,215 inhibitory neurons are medium spiny neurons from striatal tissue in 8 of the 20 donors. Azimuth calls 92.5% of the authors' inhibitory neurons inhibitory (D2 MSN 5,600, D1 MSN 4,195, eccentric MSN 1,049, plus cortical interneurons). The custom team put 60.2% (11,575) outside the vocabulary as "Neuron, unresolved (study-specific)"; fable5.1 called 31.9% excitatory and put 24.1% outside; the custom team's MapMyCells, whose cortical reference has no medium spiny neuron, called 36.1% excitatory. Inhibitory-neuron J is 0.56 [0.27, 0.81] for fable5.1 and 0.62 [0.40, 0.80] for custom MapMyCells, against 0.973 [0.955, 0.984] for Azimuth (union 18,250). Here the teams-first rule makes the best available label worse than our Azimuth alone.
-2. **GSE327289: perivascular macrophages become microglia** in every SEA-AD-based labelling. Of the authors' 7,240 perivascular macrophages, custom MapMyCells calls 97.6% microglia (other-myeloid J 0.42 [0.20, 0.68], discordant) and custom curated 98.5%; fable5.1 splits them 48% other myeloid, 47% microglia. SEA-AD's "Microglia-PVM" subclass lumps the two, so this is a limit of the vocabulary, not a labelling error: 7,063 nuclei (custom MapMyCells) and 3,371 (fable5.1) count as disagreement and can be read either way. **This is the result most likely to change** with A13's tables (Micro-PVM_1 → other myeloid; the custom team's perivascular-macrophage state → other myeloid).
+2. **GSE327289: perivascular macrophages.** With A13's tables (SEA-AD read through the supertype, `Micro-PVM_1` = other myeloid; the custom team read through its `cell_state`), the authors' 7,240 perivascular macrophages are other myeloid for 79.3% under custom MapMyCells (5,738; J 0.990 [0.984, 0.994], concordant), 48.3% under fable5.1 (3,498; the rest microglia; J 0.988, concordant on the nuclei both place) and 2.1% under custom curated (154; 6,975 microglia; J 0.774 [0.570, 0.898], inconclusive). Under F1's provisional classes the custom team's two labellings put 98% of them in microglia. The custom curated microglia calls remain a disagreement that can be read either way: the team's cell type "Microglia-PVM" names both, and only its finest level separates them.
 3. **GSE263468: the vascular classes**, on very few author nuclei (28 endothelial, 133 pericytes, 22 VLMC). J is 0.06 to 0.46 for mural, 0.08 to 0.41 for endothelial and 0.08 to 0.57 for fibroblast across labellings. The per-cell MapMyCells labels call several hundred of the authors' excitatory neurons vascular (custom MapMyCells 304 mural, 171 endothelial, 166 fibroblast; F2 429, 213, 155). F4 judges these calls on neuronal nuclei more likely an artefact of the deposit's gene gaps and shallow Drop-seq libraries than vascular cells, and asks that the negative test not count them as contamination without marker support.
 4. **GSE284141: the authors' fibroblasts go to mural** under custom curated (59%, J 0.007) and fable5.1 (26%); and fable5.1 and clawbio call 10 to 12% of the authors' excitatory neurons oligodendrocytes.
 
-Also: Azimuth leaves many oligodendrocyte precursors, microglia and vascular nuclei unplaced (57.6% of the authors' precursors in GSE243292, 76.7% in GSE284141; 21% of GSE243292's microglia), which removes them from the both-labelled comparison and counts against Azimuth on all nuclei.
+Also: Azimuth leaves many oligodendrocyte precursors, microglia and vascular nuclei unplaced (57.6% of the authors' precursors in GSE243292, 76.7% in GSE284141; 25% of GSE243292's microglia, 21% before A13 sent Azimuth's generic macrophage labels outside the twelve classes), which removes them from the both-labelled comparison and counts against Azimuth on all nuclei.
 
 ### 3.5 GSE263468 by fraction and chemistry
 
@@ -228,19 +230,19 @@ Pooled Jaccard, both labelled, jackknife interval (F4 `summary_metrics_vs_author
 |---|---|---|---|---|
 | Custom curated | 0.997 [0.996, 0.998] | 0.994 [0.993, 0.996] | 0.998 [0.998, 0.999] | 0.990 [0.988, 0.992] |
 | Custom MapMyCells | 0.940 [0.924, 0.957] | 0.943 [0.927, 0.961] | 0.989 [0.986, 0.993] | 0.849 [0.832, 0.867] |
-| fable5.1 | 0.996 [0.995, 0.997] | 0.994 [0.992, 0.996] | 0.999 [0.999, 0.999] | 0.987 [0.984, 0.990] |
-| clawbio | 0.996 [0.995, 0.997] | 0.993 [0.991, 0.996] | 0.999 [0.998, 0.999] | 0.988 [0.985, 0.990] |
+| fable5.1 curated | 0.996 [0.995, 0.997] | 0.994 [0.992, 0.996] | 0.999 [0.999, 0.999] | 0.987 [0.984, 0.990] |
+| clawbio curated | 0.996 [0.995, 0.997] | 0.993 [0.991, 0.996] | 0.999 [0.998, 0.999] | 0.988 [0.985, 0.990] |
 | Best available | 0.991 [0.989, 0.993] | 0.989 [0.986, 0.992] | 0.995 [0.994, 0.996] | 0.980 [0.974, 0.985] |
 | Ours: Azimuth | 0.996 [0.995, 0.997] | 0.991 [0.988, 0.994] | 0.998 [0.998, 0.999] | 0.984 [0.980, 0.988] |
-| Ours: MapMyCells (F2) | 0.937 [0.921, 0.954] | 0.940 [0.923, 0.957] | 0.986 [0.982, 0.990] | 0.840 [0.821, 0.860] |
+| Ours: MapMyCells (F2) | 0.937 [0.921, 0.954] | 0.940 [0.923, 0.958] | 0.986 [0.982, 0.990] | 0.840 [0.821, 0.860] |
 
 The two fractions agree equally well. **Chemistry is what matters**: per-cell MapMyCells drops from 0.99 on 10x to 0.84 to 0.85 on Drop-seq, and Azimuth's coverage drops (all-nuclei J 0.85 on 10x, 0.70 on Drop-seq, F4 `REPORT.md` section 5). The curated labels hardly move, as smoothing over clusters would predict.
 
 ### 3.6 Do the teams agree with each other, and Azimuth's unplaced nuclei
 
-Share of nuclei on which every team that labels the nucleus gives the same broad class (F4 `REPORT.md` section 6; custom curated and custom MapMyCells counted as two): GSE263468 90.3%, GSE243292 92.4%, GSE303823 87.5%, GSE284141 80.5%, GSE327289 76.7%, GSE138852 88.3%, GSE287652 77.9%. Pairwise, the three curated teams agree at pooled J 0.98 to 0.999 on the Tier 1 cortical studies (`summary_metrics_between_labellings.tsv`).
+Share of nuclei on which every team that labels the nucleus gives the same broad class (F4 `REPORT.md` section 6; custom curated and custom MapMyCells counted as two): GSE263468 90.3%, GSE243292 92.3%, GSE303823 87.5%, GSE284141 80.4%, GSE327289 70.8% (76.7% before A13: the custom team's two labellings now split the perivascular macrophages), GSE138852 88.2%, GSE287652 77.8%. Pairwise, the three curated teams agree at pooled J 0.98 to 0.999 on the Tier 1 cortical studies (`summary_metrics_between_labellings.tsv`).
 
-Sensitivity analysis fixed in advance (`sensitivity_azimuth_unplaced_kept_summary.tsv`): 125,974 Azimuth nuclei are unplaced but carry a class. Giving them their class lowers Azimuth's both-labelled J (GSE263468 0.994 → 0.975 [0.970, 0.981]; GSE284141 0.915 → 0.776) and raises its all-nuclei J (GSE263468 0.799 → 0.915 [0.902, 0.928]). The unplaced nuclei agree with the authors less often than the placed ones, so the rule trades coverage for accuracy, as intended.
+Sensitivity analysis fixed in advance (`sensitivity_azimuth_unplaced_kept_summary.tsv`): 126,881 Azimuth nuclei are unplaced but carry a class. Giving them their class lowers Azimuth's both-labelled J (GSE263468 0.994 → 0.975 [0.970, 0.980]; GSE284141 0.914 → 0.769) and raises its all-nuclei J (GSE263468 0.799 → 0.915 [0.902, 0.928]). The unplaced nuclei agree with the authors less often than the placed ones, so the rule trades coverage for accuracy, as intended.
 
 ## 4. The negative sort test
 

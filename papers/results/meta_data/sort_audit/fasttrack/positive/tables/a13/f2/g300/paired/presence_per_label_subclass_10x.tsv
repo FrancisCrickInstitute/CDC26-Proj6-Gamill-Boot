@@ -1,0 +1,19 @@
+level	stratum	label	freq_present_sorted	freq_present_unsorted	n_sorted	n_unsorted	call
+subclass	10x	Chandelier	0.19	1.0	619.0	644.0	absent from sorted
+subclass	10x	L2/3 IT	1.0	1.0	44136.0	19843.0	both
+subclass	10x	L4 IT	1.0	1.0	17746.0	7742.0	both
+subclass	10x	L5 ET	0.19	0.01	578.0	248.0	neither
+subclass	10x	L5 IT	1.0	1.0	14048.0	6067.0	both
+subclass	10x	L5/6 NP	1.0	1.0	2421.0	968.0	both
+subclass	10x	L6 CT	1.0	1.0	4243.0	1766.0	both
+subclass	10x	L6 IT	1.0	1.0	8275.0	3310.0	both
+subclass	10x	L6 IT Car3	1.0	1.0	2414.0	981.0	both
+subclass	10x	L6b	1.0	1.0	4120.0	1744.0	both
+subclass	10x	Lamp5	1.0	1.0	3646.0	1705.0	both
+subclass	10x	Lamp5 Lhx6	1.0	1.0	1673.0	741.0	both
+subclass	10x	Pax6	0.56	0.62	704.0	351.0	both
+subclass	10x	Pvalb	1.0	1.0	9662.0	4466.0	both
+subclass	10x	Sncg	1.0	1.0	1345.0	679.0	both
+subclass	10x	Sst	1.0	1.0	5333.0	3097.0	both
+subclass	10x	Sst Chodl	0.0	0.0	181.0	93.0	neither
+subclass	10x	Vip	1.0	1.0	6628.0	3533.0	both

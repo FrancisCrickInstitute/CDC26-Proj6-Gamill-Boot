@@ -1,0 +1,349 @@
+{
+ "qc": "g300_p50",
+ "rules": {
+  "min_unit": 200,
+  "min_median": 5,
+  "half_count": 0.5,
+  "margin_log2": -1.0,
+  "bh_q": 0.05,
+  "rarefy_n": {
+   "10x": 1000,
+   "dropseq": 300,
+   "10x_frontal": 1000
+  },
+  "draws": 100,
+  "seed": 20261113
+ },
+ "positive_control": {
+  "10x": {
+   "units": 26,
+   "donors": 21,
+   "units_set_aside": 0,
+   "glia_found": [
+    "astrocyte",
+    "microglia",
+    "oligodendrocyte",
+    "oligodendrocyte_precursor"
+   ],
+   "pass": true,
+   "fold_depletion": {
+    "astrocyte": 35.7,
+    "microglia": 52.3,
+    "oligodendrocyte": 156.2,
+    "oligodendrocyte_precursor": 59.7
+   }
+  },
+  "dropseq": {
+   "units": 54,
+   "donors": 32,
+   "units_set_aside": 2,
+   "glia_found": [
+    "astrocyte",
+    "microglia",
+    "oligodendrocyte",
+    "oligodendrocyte_precursor"
+   ],
+   "pass": false,
+   "fold_depletion": {
+    "astrocyte": 12.4,
+    "microglia": 18.0,
+    "oligodendrocyte": 26.9,
+    "oligodendrocyte_precursor": 5.8
+   }
+  },
+  "10x_frontal": {
+   "units": 15,
+   "donors": 15,
+   "units_set_aside": 0,
+   "glia_found": [
+    "astrocyte",
+    "microglia",
+    "oligodendrocyte",
+    "oligodendrocyte_precursor"
+   ],
+   "pass": true,
+   "fold_depletion": {
+    "astrocyte": 40.9,
+    "microglia": 60.5,
+    "oligodendrocyte": 160.1,
+    "oligodendrocyte_precursor": 61.2
+   }
+  }
+ },
+ "class_10x": {
+  "units": 26,
+  "donors": 21,
+  "units_set_aside": 0,
+  "assessable": 2,
+  "labels": 2,
+  "verdicts": {
+   "captured": 2
+  },
+  "null": {
+   "units_with_2plus_unsorted_libraries": 0
+  },
+  "pathology_donors": {
+   "low": 7,
+   "intermediate": 6,
+   "high": 8,
+   "": 0
+  }
+ },
+ "class_dropseq": {
+  "units": 54,
+  "donors": 32,
+  "units_set_aside": 2,
+  "assessable": 2,
+  "labels": 2,
+  "verdicts": {
+   "captured": 2
+  },
+  "null": {
+   "units_with_2plus_unsorted_libraries": 26,
+   "units_kept": 19,
+   "donors": 15,
+   "median_abs_log2": 0.03408140228015179,
+   "max_abs_log2": 0.06816280456030357,
+   "n_interval_excludes_0": 0,
+   "n_subtypes": 2,
+   "median_sd_donor_null": 0.21947922298688766,
+   "median_sd_donor_paired": 0.1416657836243394
+  },
+  "pathology_donors": {
+   "low": 8,
+   "intermediate": 10,
+   "high": 14,
+   "": 0
+  }
+ },
+ "class_10x_frontal": {
+  "units": 15,
+  "donors": 15,
+  "units_set_aside": 0,
+  "assessable": 2,
+  "labels": 2,
+  "verdicts": {
+   "captured": 2
+  },
+  "null": {
+   "units_with_2plus_unsorted_libraries": 0
+  },
+  "pathology_donors": {
+   "low": 7,
+   "intermediate": 4,
+   "high": 4,
+   "": 0
+  }
+ },
+ "class_strata_agreement": {
+  "agree": true,
+  "n_differ_bh": 0,
+  "n_opposite": 0,
+  "n_common": 2
+ },
+ "subclass_10x": {
+  "units": 26,
+  "donors": 21,
+  "units_set_aside": 0,
+  "assessable": 18,
+  "labels": 18,
+  "verdicts": {
+   "captured": 17,
+   "depleted": 1
+  },
+  "null": {
+   "units_with_2plus_unsorted_libraries": 0
+  },
+  "pathology_donors": {
+   "low": 7,
+   "intermediate": 6,
+   "high": 8,
+   "": 0
+  },
+  "presence": {
+   "coverage": 0.931,
+   "jaccard": 0.911,
+   "n_unsorted_only": 1.08,
+   "n_sorted_only": 0.36,
+   "n_present_unsorted": 15.69,
+   "n_present_sorted": 14.97
+  }
+ },
+ "subclass_dropseq": {
+  "units": 54,
+  "donors": 32,
+  "units_set_aside": 2,
+  "assessable": 18,
+  "labels": 18,
+  "verdicts": {
+   "captured": 17,
+   "inconclusive": 1
+  },
+  "null": {
+   "units_with_2plus_unsorted_libraries": 26,
+   "units_kept": 19,
+   "donors": 15,
+   "median_abs_log2": 0.07837768109726115,
+   "max_abs_log2": 0.3694540538320056,
+   "n_interval_excludes_0": 0,
+   "n_subtypes": 18,
+   "median_sd_donor_null": 0.6796516702423924,
+   "median_sd_donor_paired": 0.47877992694733457
+  },
+  "pathology_donors": {
+   "low": 8,
+   "intermediate": 10,
+   "high": 14,
+   "": 0
+  },
+  "presence": {
+   "coverage": 0.98,
+   "jaccard": 0.95,
+   "n_unsorted_only": 0.26,
+   "n_sorted_only": 0.39,
+   "n_present_unsorted": 12.46,
+   "n_present_sorted": 12.59
+  }
+ },
+ "subclass_10x_frontal": {
+  "units": 15,
+  "donors": 15,
+  "units_set_aside": 0,
+  "assessable": 18,
+  "labels": 18,
+  "verdicts": {
+   "captured": 16,
+   "depleted": 1,
+   "inconclusive": 1
+  },
+  "null": {
+   "units_with_2plus_unsorted_libraries": 0
+  },
+  "pathology_donors": {
+   "low": 7,
+   "intermediate": 4,
+   "high": 4,
+   "": 0
+  },
+  "presence": {
+   "coverage": 0.922,
+   "jaccard": 0.899,
+   "n_unsorted_only": 1.28,
+   "n_sorted_only": 0.39,
+   "n_present_unsorted": 16.08,
+   "n_present_sorted": 15.19
+  }
+ },
+ "subclass_strata_agreement": {
+  "agree": false,
+  "n_differ_bh": 1,
+  "n_opposite": 0,
+  "n_common": 18
+ },
+ "supertype_10x": {
+  "units": 26,
+  "donors": 21,
+  "units_set_aside": 0,
+  "assessable": 76,
+  "labels": 109,
+  "verdicts": {
+   "captured": 60,
+   "not assessable": 33,
+   "inconclusive": 12,
+   "inconclusive (estimators disagree)": 3,
+   "depleted": 1
+  },
+  "null": {
+   "units_with_2plus_unsorted_libraries": 0
+  },
+  "pathology_donors": {
+   "low": 7,
+   "intermediate": 6,
+   "high": 8,
+   "": 0
+  },
+  "presence": {
+   "coverage": 0.869,
+   "jaccard": 0.8,
+   "n_unsorted_only": 4.8,
+   "n_sorted_only": 3.14,
+   "n_present_unsorted": 36.2,
+   "n_present_sorted": 34.54
+  }
+ },
+ "supertype_dropseq": {
+  "units": 54,
+  "donors": 32,
+  "units_set_aside": 2,
+  "assessable": 49,
+  "labels": 109,
+  "verdicts": {
+   "not assessable": 60,
+   "captured": 46,
+   "inconclusive": 2,
+   "inconclusive (estimators disagree)": 1
+  },
+  "null": {
+   "units_with_2plus_unsorted_libraries": 26,
+   "units_kept": 19,
+   "donors": 15,
+   "median_abs_log2": 0.1590233412972805,
+   "max_abs_log2": 0.7711246572080759,
+   "n_interval_excludes_0": 5,
+   "n_subtypes": 49,
+   "median_sd_donor_null": 1.0268114190623467,
+   "median_sd_donor_paired": 0.7390980701925634
+  },
+  "pathology_donors": {
+   "low": 8,
+   "intermediate": 10,
+   "high": 14,
+   "": 0
+  },
+  "presence": {
+   "coverage": 0.973,
+   "jaccard": 0.875,
+   "n_unsorted_only": 0.42,
+   "n_sorted_only": 1.68,
+   "n_present_unsorted": 14.84,
+   "n_present_sorted": 16.1
+  }
+ },
+ "supertype_10x_frontal": {
+  "units": 15,
+  "donors": 15,
+  "units_set_aside": 0,
+  "assessable": 77,
+  "labels": 109,
+  "verdicts": {
+   "captured": 62,
+   "not assessable": 32,
+   "inconclusive": 12,
+   "inconclusive (estimators disagree)": 2,
+   "depleted": 1
+  },
+  "null": {
+   "units_with_2plus_unsorted_libraries": 0
+  },
+  "pathology_donors": {
+   "low": 7,
+   "intermediate": 4,
+   "high": 4,
+   "": 0
+  },
+  "presence": {
+   "coverage": 0.879,
+   "jaccard": 0.797,
+   "n_unsorted_only": 4.08,
+   "n_sorted_only": 3.45,
+   "n_present_unsorted": 33.42,
+   "n_present_sorted": 32.79
+  }
+ },
+ "supertype_strata_agreement": {
+  "agree": true,
+  "n_differ_bh": 0,
+  "n_opposite": 0,
+  "n_common": 46
+ }
+}

@@ -310,284 +310,284 @@ Source: F4 `summary_metrics_vs_authors.tsv`, subset `all` (by-fraction and by-ch
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | GSE138852 | clawbio | all_cells | agreement | 0.818 | 0.653 | 0.985 | 0.613 | 0.927 | 0.789 | 0.864 | 13,214 | 6 |
 | GSE138852 | custom_curated | all_cells | agreement | 0.793 | 0.579 | 1 | 0.535 | 0.927 | 0.757 | 0.853 | 13,214 | 6 |
-| GSE138852 | custom_mmc | all_cells | agreement | 0.774 | 0.519 | 1 | 0.477 | 0.928 | 0.731 | 0.848 | 13,214 | 6 |
+| GSE138852 | custom_mmc | all_cells | agreement | 0.772 | 0.517 | 1 | 0.476 | 0.927 | 0.729 | 0.845 | 13,214 | 6 |
 | GSE138852 | fable | all_cells | agreement | 0.794 | 0.632 | 0.958 | 0.601 | 0.908 | 0.766 | 0.840 | 13,214 | 6 |
 | GSE138852 | mapped | all_cells | agreement | 0.830 | 0.668 | 0.995 | 0.623 | 0.935 | 0.802 | 0.875 | 13,214 | 6 |
 | GSE138852 | clawbio | all_cells | kappa | 0.715 | 0.447 | 0.997 |  |  | 0.656 | 0.791 | 13,214 | 6 |
 | GSE138852 | custom_curated | all_cells | kappa | 0.688 | 0.375 | 1 |  |  | 0.626 | 0.780 | 13,214 | 6 |
-| GSE138852 | custom_mmc | all_cells | kappa | 0.657 | 0.280 | 1 |  |  | 0.582 | 0.769 | 13,214 | 6 |
+| GSE138852 | custom_mmc | all_cells | kappa | 0.654 | 0.278 | 1 |  |  | 0.579 | 0.766 | 13,214 | 6 |
 | GSE138852 | fable | all_cells | kappa | 0.681 | 0.413 | 0.966 |  |  | 0.624 | 0.758 | 13,214 | 6 |
 | GSE138852 | mapped | all_cells | kappa | 0.730 | 0.461 | 1 |  |  | 0.672 | 0.806 | 13,214 | 6 |
 | GSE138852 | clawbio | all_cells | pooled_jaccard | 0.883 | 0.740 | 1 | 0.674 | 0.965 | 0.859 | 0.922 | 13,214 | 6 |
 | GSE138852 | custom_curated | all_cells | pooled_jaccard | 0.882 | 0.724 | 1 | 0.645 | 0.969 | 0.859 | 0.931 | 13,214 | 6 |
-| GSE138852 | custom_mmc | all_cells | pooled_jaccard | 0.836 | 0.594 | 1 | 0.513 | 0.961 | 0.799 | 0.911 | 13,214 | 6 |
+| GSE138852 | custom_mmc | all_cells | pooled_jaccard | 0.834 | 0.593 | 1 | 0.514 | 0.960 | 0.798 | 0.909 | 13,214 | 6 |
 | GSE138852 | fable | all_cells | pooled_jaccard | 0.853 | 0.689 | 1 | 0.631 | 0.952 | 0.828 | 0.901 | 13,214 | 6 |
 | GSE138852 | mapped | all_cells | pooled_jaccard | 0.877 | 0.714 | 1 | 0.640 | 0.966 | 0.853 | 0.924 | 13,214 | 6 |
 | GSE138852 | clawbio | both_labelled | agreement | 0.993 | 0.982 | 1 | 0.969 | 0.999 | 0.992 | 0.997 | 10,881 | 6 |
 | GSE138852 | custom_curated | both_labelled | agreement | 0.993 | 0.984 | 1 | 0.978 | 0.998 | 0.991 | 0.995 | 10,555 | 6 |
-| GSE138852 | custom_mmc | both_labelled | agreement | 0.977 | 0.938 | 1 | 0.893 | 0.995 | 0.971 | 0.989 | 10,467 | 6 |
+| GSE138852 | custom_mmc | both_labelled | agreement | 0.977 | 0.938 | 1 | 0.892 | 0.995 | 0.971 | 0.989 | 10,438 | 6 |
 | GSE138852 | fable | both_labelled | agreement | 0.998 | 0.993 | 1 | 0.980 | 1.000 | 0.998 | 1 | 10,513 | 6 |
 | GSE138852 | mapped | both_labelled | agreement | 0.991 | 0.983 | 0.999 | 0.978 | 0.996 | 0.989 | 0.993 | 11,069 | 6 |
 | GSE138852 | clawbio | both_labelled | ami | 0.959 | 0.890 | 1 |  |  | 0.948 | 0.981 | 10,881 | 6 |
 | GSE138852 | custom_curated | both_labelled | ami | 0.958 | 0.913 | 1 |  |  | 0.952 | 0.973 | 10,555 | 6 |
-| GSE138852 | custom_mmc | both_labelled | ami | 0.881 | 0.702 | 1 |  |  | 0.854 | 0.936 | 10,467 | 6 |
+| GSE138852 | custom_mmc | both_labelled | ami | 0.880 | 0.699 | 1 |  |  | 0.853 | 0.936 | 10,438 | 6 |
 | GSE138852 | fable | both_labelled | ami | 0.988 | 0.951 | 1 |  |  | 0.983 | 1 | 10,513 | 6 |
 | GSE138852 | mapped | both_labelled | ami | 0.947 | 0.902 | 0.990 |  |  | 0.942 | 0.961 | 11,069 | 6 |
 | GSE138852 | clawbio | both_labelled | ari | 0.979 | 0.942 | 1 |  |  | 0.974 | 0.992 | 10,881 | 6 |
 | GSE138852 | custom_curated | both_labelled | ari | 0.979 | 0.954 | 1 |  |  | 0.976 | 0.988 | 10,555 | 6 |
-| GSE138852 | custom_mmc | both_labelled | ari | 0.941 | 0.834 | 1 |  |  | 0.924 | 0.974 | 10,467 | 6 |
+| GSE138852 | custom_mmc | both_labelled | ari | 0.940 | 0.833 | 1 |  |  | 0.924 | 0.973 | 10,438 | 6 |
 | GSE138852 | fable | both_labelled | ari | 0.994 | 0.978 | 1 |  |  | 0.992 | 1 | 10,513 | 6 |
 | GSE138852 | mapped | both_labelled | ari | 0.974 | 0.951 | 0.999 |  |  | 0.970 | 0.981 | 11,069 | 6 |
 | GSE138852 | clawbio | both_labelled | kappa | 0.987 | 0.963 | 1 |  |  | 0.982 | 0.995 | 10,881 | 6 |
 | GSE138852 | custom_curated | both_labelled | kappa | 0.986 | 0.969 | 1 |  |  | 0.983 | 0.991 | 10,555 | 6 |
-| GSE138852 | custom_mmc | both_labelled | kappa | 0.956 | 0.877 | 1 |  |  | 0.941 | 0.980 | 10,467 | 6 |
+| GSE138852 | custom_mmc | both_labelled | kappa | 0.956 | 0.876 | 1 |  |  | 0.940 | 0.980 | 10,438 | 6 |
 | GSE138852 | fable | both_labelled | kappa | 0.996 | 0.986 | 1 |  |  | 0.995 | 1 | 10,513 | 6 |
 | GSE138852 | mapped | both_labelled | kappa | 0.983 | 0.967 | 1 |  |  | 0.980 | 0.988 | 11,069 | 6 |
 | GSE138852 | clawbio | both_labelled | pooled_jaccard | 0.987 | 0.964 | 1 | 0.940 | 0.997 | 0.984 | 0.994 | 10,881 | 6 |
 | GSE138852 | custom_curated | both_labelled | pooled_jaccard | 0.985 | 0.969 | 1 | 0.957 | 0.995 | 0.982 | 0.990 | 10,555 | 6 |
-| GSE138852 | custom_mmc | both_labelled | pooled_jaccard | 0.955 | 0.880 | 1 | 0.807 | 0.991 | 0.943 | 0.978 | 10,467 | 6 |
+| GSE138852 | custom_mmc | both_labelled | pooled_jaccard | 0.955 | 0.880 | 1 | 0.806 | 0.991 | 0.943 | 0.978 | 10,438 | 6 |
 | GSE138852 | fable | both_labelled | pooled_jaccard | 0.996 | 0.985 | 1 | 0.961 | 1.000 | 0.995 | 1 | 10,513 | 6 |
 | GSE138852 | mapped | both_labelled | pooled_jaccard | 0.982 | 0.966 | 0.998 | 0.958 | 0.993 | 0.979 | 0.986 | 11,069 | 6 |
 | GSE243292 | azimuth | all_cells | agreement | 0.781 | 0.745 | 0.815 | 0.744 | 0.813 | 0.774 | 0.790 | 122,606 | 15 |
 | GSE243292 | clawbio | all_cells | agreement | 0.919 | 0.908 | 0.930 | 0.908 | 0.929 | 0.917 | 0.922 | 122,606 | 15 |
 | GSE243292 | custom_curated | all_cells | agreement | 0.948 | 0.942 | 0.955 | 0.941 | 0.954 | 0.947 | 0.950 | 122,606 | 15 |
-| GSE243292 | custom_mmc | all_cells | agreement | 0.923 | 0.912 | 0.935 | 0.911 | 0.934 | 0.921 | 0.926 | 122,606 | 15 |
+| GSE243292 | custom_mmc | all_cells | agreement | 0.922 | 0.910 | 0.933 | 0.910 | 0.932 | 0.920 | 0.925 | 122,606 | 15 |
 | GSE243292 | fable | all_cells | agreement | 0.859 | 0.843 | 0.874 | 0.843 | 0.873 | 0.856 | 0.864 | 122,606 | 15 |
 | GSE243292 | mapped | all_cells | agreement | 0.973 | 0.970 | 0.976 | 0.969 | 0.976 | 0.972 | 0.974 | 122,606 | 15 |
 | GSE243292 | azimuth | all_cells | kappa | 0.722 | 0.677 | 0.766 |  |  | 0.711 | 0.733 | 122,606 | 15 |
 | GSE243292 | clawbio | all_cells | kappa | 0.892 | 0.877 | 0.907 |  |  | 0.889 | 0.896 | 122,606 | 15 |
 | GSE243292 | custom_curated | all_cells | kappa | 0.931 | 0.922 | 0.940 |  |  | 0.928 | 0.932 | 122,606 | 15 |
-| GSE243292 | custom_mmc | all_cells | kappa | 0.895 | 0.878 | 0.913 |  |  | 0.891 | 0.900 | 122,606 | 15 |
+| GSE243292 | custom_mmc | all_cells | kappa | 0.894 | 0.877 | 0.911 |  |  | 0.889 | 0.898 | 122,606 | 15 |
 | GSE243292 | fable | all_cells | kappa | 0.816 | 0.794 | 0.839 |  |  | 0.811 | 0.822 | 122,606 | 15 |
 | GSE243292 | mapped | all_cells | kappa | 0.963 | 0.958 | 0.968 |  |  | 0.961 | 0.964 | 122,606 | 15 |
 | GSE243292 | azimuth | all_cells | pooled_jaccard | 0.765 | 0.729 | 0.800 | 0.729 | 0.798 | 0.758 | 0.775 | 122,606 | 15 |
 | GSE243292 | clawbio | all_cells | pooled_jaccard | 0.914 | 0.902 | 0.924 | 0.902 | 0.924 | 0.912 | 0.917 | 122,606 | 15 |
 | GSE243292 | custom_curated | all_cells | pooled_jaccard | 0.940 | 0.933 | 0.946 | 0.933 | 0.946 | 0.938 | 0.941 | 122,606 | 15 |
-| GSE243292 | custom_mmc | all_cells | pooled_jaccard | 0.869 | 0.848 | 0.889 | 0.848 | 0.888 | 0.865 | 0.874 | 122,606 | 15 |
+| GSE243292 | custom_mmc | all_cells | pooled_jaccard | 0.868 | 0.848 | 0.888 | 0.847 | 0.887 | 0.864 | 0.873 | 122,606 | 15 |
 | GSE243292 | fable | all_cells | pooled_jaccard | 0.855 | 0.838 | 0.871 | 0.838 | 0.870 | 0.852 | 0.860 | 122,606 | 15 |
 | GSE243292 | mapped | all_cells | pooled_jaccard | 0.952 | 0.946 | 0.958 | 0.946 | 0.957 | 0.950 | 0.954 | 122,606 | 15 |
-| GSE243292 | azimuth | both_labelled | agreement | 0.974 | 0.970 | 0.979 | 0.969 | 0.979 | 0.974 | 0.976 | 98,257 | 15 |
+| GSE243292 | azimuth | both_labelled | agreement | 0.974 | 0.970 | 0.979 | 0.969 | 0.979 | 0.974 | 0.976 | 98,258 | 15 |
 | GSE243292 | clawbio | both_labelled | agreement | 0.994 | 0.992 | 0.995 | 0.992 | 0.995 | 0.993 | 0.994 | 113,373 | 15 |
 | GSE243292 | custom_curated | both_labelled | agreement | 0.991 | 0.988 | 0.993 | 0.988 | 0.993 | 0.990 | 0.991 | 117,365 | 15 |
-| GSE243292 | custom_mmc | both_labelled | agreement | 0.937 | 0.925 | 0.949 | 0.924 | 0.948 | 0.934 | 0.940 | 120,823 | 15 |
+| GSE243292 | custom_mmc | both_labelled | agreement | 0.937 | 0.925 | 0.949 | 0.924 | 0.948 | 0.934 | 0.940 | 120,642 | 15 |
 | GSE243292 | fable | both_labelled | agreement | 0.994 | 0.992 | 0.997 | 0.991 | 0.996 | 0.994 | 0.995 | 105,903 | 15 |
 | GSE243292 | mapped | both_labelled | agreement | 0.978 | 0.975 | 0.981 | 0.975 | 0.981 | 0.977 | 0.979 | 121,939 | 15 |
-| GSE243292 | azimuth | both_labelled | ami | 0.907 | 0.892 | 0.921 |  |  | 0.905 | 0.911 | 98,257 | 15 |
+| GSE243292 | azimuth | both_labelled | ami | 0.907 | 0.892 | 0.921 |  |  | 0.905 | 0.911 | 98,258 | 15 |
 | GSE243292 | clawbio | both_labelled | ami | 0.971 | 0.963 | 0.978 |  |  | 0.970 | 0.973 | 113,373 | 15 |
 | GSE243292 | custom_curated | both_labelled | ami | 0.958 | 0.949 | 0.967 |  |  | 0.957 | 0.961 | 117,365 | 15 |
-| GSE243292 | custom_mmc | both_labelled | ami | 0.799 | 0.766 | 0.832 |  |  | 0.792 | 0.809 | 120,823 | 15 |
+| GSE243292 | custom_mmc | both_labelled | ami | 0.799 | 0.766 | 0.832 |  |  | 0.792 | 0.809 | 120,642 | 15 |
 | GSE243292 | fable | both_labelled | ami | 0.975 | 0.965 | 0.984 |  |  | 0.973 | 0.977 | 105,903 | 15 |
 | GSE243292 | mapped | both_labelled | ami | 0.919 | 0.910 | 0.929 |  |  | 0.916 | 0.921 | 121,939 | 15 |
-| GSE243292 | azimuth | both_labelled | ari | 0.948 | 0.940 | 0.957 |  |  | 0.946 | 0.950 | 98,257 | 15 |
+| GSE243292 | azimuth | both_labelled | ari | 0.948 | 0.940 | 0.957 |  |  | 0.946 | 0.950 | 98,258 | 15 |
 | GSE243292 | clawbio | both_labelled | ari | 0.986 | 0.982 | 0.990 |  |  | 0.985 | 0.987 | 113,373 | 15 |
 | GSE243292 | custom_curated | both_labelled | ari | 0.979 | 0.973 | 0.985 |  |  | 0.978 | 0.981 | 117,365 | 15 |
-| GSE243292 | custom_mmc | both_labelled | ari | 0.859 | 0.829 | 0.887 |  |  | 0.853 | 0.866 | 120,823 | 15 |
+| GSE243292 | custom_mmc | both_labelled | ari | 0.859 | 0.829 | 0.887 |  |  | 0.853 | 0.866 | 120,642 | 15 |
 | GSE243292 | fable | both_labelled | ari | 0.987 | 0.981 | 0.992 |  |  | 0.986 | 0.988 | 105,903 | 15 |
 | GSE243292 | mapped | both_labelled | ari | 0.947 | 0.938 | 0.955 |  |  | 0.944 | 0.949 | 121,939 | 15 |
-| GSE243292 | azimuth | both_labelled | kappa | 0.965 | 0.958 | 0.972 |  |  | 0.964 | 0.967 | 98,257 | 15 |
+| GSE243292 | azimuth | both_labelled | kappa | 0.965 | 0.958 | 0.972 |  |  | 0.964 | 0.967 | 98,258 | 15 |
 | GSE243292 | clawbio | both_labelled | kappa | 0.991 | 0.989 | 0.994 |  |  | 0.991 | 0.992 | 113,373 | 15 |
 | GSE243292 | custom_curated | both_labelled | kappa | 0.987 | 0.984 | 0.990 |  |  | 0.987 | 0.988 | 117,365 | 15 |
-| GSE243292 | custom_mmc | both_labelled | kappa | 0.914 | 0.895 | 0.932 |  |  | 0.909 | 0.918 | 120,823 | 15 |
+| GSE243292 | custom_mmc | both_labelled | kappa | 0.914 | 0.895 | 0.932 |  |  | 0.909 | 0.918 | 120,642 | 15 |
 | GSE243292 | fable | both_labelled | kappa | 0.992 | 0.989 | 0.996 |  |  | 0.991 | 0.993 | 105,903 | 15 |
 | GSE243292 | mapped | both_labelled | kappa | 0.970 | 0.966 | 0.975 |  |  | 0.969 | 0.971 | 121,939 | 15 |
-| GSE243292 | azimuth | both_labelled | pooled_jaccard | 0.950 | 0.941 | 0.959 | 0.940 | 0.958 | 0.948 | 0.953 | 98,257 | 15 |
+| GSE243292 | azimuth | both_labelled | pooled_jaccard | 0.950 | 0.941 | 0.959 | 0.940 | 0.958 | 0.948 | 0.953 | 98,258 | 15 |
 | GSE243292 | clawbio | both_labelled | pooled_jaccard | 0.987 | 0.984 | 0.991 | 0.984 | 0.990 | 0.987 | 0.988 | 113,373 | 15 |
 | GSE243292 | custom_curated | both_labelled | pooled_jaccard | 0.981 | 0.977 | 0.986 | 0.976 | 0.985 | 0.981 | 0.983 | 117,365 | 15 |
-| GSE243292 | custom_mmc | both_labelled | pooled_jaccard | 0.881 | 0.860 | 0.902 | 0.859 | 0.901 | 0.877 | 0.887 | 120,823 | 15 |
+| GSE243292 | custom_mmc | both_labelled | pooled_jaccard | 0.881 | 0.860 | 0.902 | 0.859 | 0.901 | 0.877 | 0.887 | 120,642 | 15 |
 | GSE243292 | fable | both_labelled | pooled_jaccard | 0.989 | 0.984 | 0.993 | 0.983 | 0.992 | 0.988 | 0.990 | 105,903 | 15 |
 | GSE243292 | mapped | both_labelled | pooled_jaccard | 0.957 | 0.951 | 0.963 | 0.951 | 0.962 | 0.955 | 0.959 | 121,939 | 15 |
 | GSE263468 | azimuth | all_cells | agreement | 0.801 | 0.778 | 0.825 | 0.777 | 0.823 | 0.798 | 0.805 | 424,528 | 46 |
 | GSE263468 | clawbio | all_cells | agreement | 0.919 | 0.887 | 0.952 | 0.880 | 0.947 | 0.916 | 0.930 | 424,528 | 46 |
 | GSE263468 | custom_curated | all_cells | agreement | 0.904 | 0.869 | 0.939 | 0.863 | 0.934 | 0.899 | 0.915 | 424,528 | 46 |
-| GSE263468 | custom_mmc | all_cells | agreement | 0.901 | 0.866 | 0.936 | 0.860 | 0.930 | 0.896 | 0.912 | 424,528 | 46 |
-| GSE263468 | f2_mmc | all_cells | agreement | 0.968 | 0.960 | 0.976 | 0.958 | 0.975 | 0.966 | 0.969 | 424,528 | 46 |
+| GSE263468 | custom_mmc | all_cells | agreement | 0.900 | 0.866 | 0.936 | 0.859 | 0.930 | 0.895 | 0.912 | 424,528 | 46 |
+| GSE263468 | f2_mmc | all_cells | agreement | 0.967 | 0.959 | 0.976 | 0.958 | 0.975 | 0.966 | 0.969 | 424,528 | 46 |
 | GSE263468 | fable | all_cells | agreement | 0.885 | 0.870 | 0.900 | 0.869 | 0.899 | 0.881 | 0.887 | 424,528 | 46 |
 | GSE263468 | mapped | all_cells | agreement | 0.995 | 0.994 | 0.996 | 0.994 | 0.996 | 0.995 | 0.995 | 424,528 | 46 |
 | GSE263468 | azimuth | all_cells | kappa | 0.660 | 0.627 | 0.693 |  |  | 0.654 | 0.664 | 424,528 | 46 |
 | GSE263468 | clawbio | all_cells | kappa | 0.854 | 0.797 | 0.912 |  |  | 0.847 | 0.873 | 424,528 | 46 |
 | GSE263468 | custom_curated | all_cells | kappa | 0.830 | 0.771 | 0.891 |  |  | 0.820 | 0.849 | 424,528 | 46 |
-| GSE263468 | custom_mmc | all_cells | kappa | 0.823 | 0.764 | 0.885 |  |  | 0.813 | 0.843 | 424,528 | 46 |
-| GSE263468 | f2_mmc | all_cells | kappa | 0.939 | 0.922 | 0.957 |  |  | 0.935 | 0.941 | 424,528 | 46 |
+| GSE263468 | custom_mmc | all_cells | kappa | 0.823 | 0.763 | 0.884 |  |  | 0.813 | 0.842 | 424,528 | 46 |
+| GSE263468 | f2_mmc | all_cells | kappa | 0.938 | 0.921 | 0.956 |  |  | 0.934 | 0.940 | 424,528 | 46 |
 | GSE263468 | fable | all_cells | kappa | 0.800 | 0.771 | 0.830 |  |  | 0.792 | 0.804 | 424,528 | 46 |
 | GSE263468 | mapped | all_cells | kappa | 0.990 | 0.988 | 0.993 |  |  | 0.990 | 0.991 | 424,528 | 46 |
 | GSE263468 | azimuth | all_cells | pooled_jaccard | 0.799 | 0.776 | 0.823 | 0.775 | 0.822 | 0.796 | 0.803 | 424,528 | 46 |
 | GSE263468 | clawbio | all_cells | pooled_jaccard | 0.917 | 0.885 | 0.950 | 0.879 | 0.945 | 0.914 | 0.928 | 424,528 | 46 |
 | GSE263468 | custom_curated | all_cells | pooled_jaccard | 0.902 | 0.867 | 0.938 | 0.861 | 0.932 | 0.897 | 0.913 | 424,528 | 46 |
 | GSE263468 | custom_mmc | all_cells | pooled_jaccard | 0.876 | 0.840 | 0.913 | 0.835 | 0.908 | 0.870 | 0.887 | 424,528 | 46 |
-| GSE263468 | f2_mmc | all_cells | pooled_jaccard | 0.938 | 0.922 | 0.954 | 0.920 | 0.952 | 0.935 | 0.940 | 424,528 | 46 |
+| GSE263468 | f2_mmc | all_cells | pooled_jaccard | 0.937 | 0.922 | 0.954 | 0.920 | 0.951 | 0.935 | 0.940 | 424,528 | 46 |
 | GSE263468 | fable | all_cells | pooled_jaccard | 0.883 | 0.868 | 0.898 | 0.867 | 0.897 | 0.879 | 0.885 | 424,528 | 46 |
 | GSE263468 | mapped | all_cells | pooled_jaccard | 0.990 | 0.988 | 0.993 | 0.987 | 0.992 | 0.990 | 0.991 | 424,528 | 46 |
 | GSE263468 | azimuth | both_labelled | agreement | 0.997 | 0.996 | 0.998 | 0.996 | 0.998 | 0.997 | 0.997 | 341,118 | 46 |
 | GSE263468 | clawbio | both_labelled | agreement | 0.998 | 0.997 | 0.998 | 0.997 | 0.998 | 0.997 | 0.998 | 391,305 | 46 |
 | GSE263468 | custom_curated | both_labelled | agreement | 0.998 | 0.997 | 0.998 | 0.997 | 0.998 | 0.998 | 0.998 | 384,528 | 46 |
-| GSE263468 | custom_mmc | both_labelled | agreement | 0.970 | 0.962 | 0.978 | 0.960 | 0.977 | 0.968 | 0.971 | 394,229 | 46 |
-| GSE263468 | f2_mmc | both_labelled | agreement | 0.968 | 0.960 | 0.977 | 0.958 | 0.975 | 0.967 | 0.969 | 424,399 | 46 |
+| GSE263468 | custom_mmc | both_labelled | agreement | 0.970 | 0.962 | 0.978 | 0.960 | 0.977 | 0.968 | 0.971 | 394,046 | 46 |
+| GSE263468 | f2_mmc | both_labelled | agreement | 0.968 | 0.960 | 0.977 | 0.959 | 0.975 | 0.967 | 0.969 | 424,187 | 46 |
 | GSE263468 | fable | both_labelled | agreement | 0.998 | 0.997 | 0.998 | 0.997 | 0.998 | 0.998 | 0.998 | 376,581 | 46 |
-| GSE263468 | mapped | both_labelled | agreement | 0.995 | 0.994 | 0.996 | 0.994 | 0.996 | 0.995 | 0.995 | 424,494 | 46 |
+| GSE263468 | mapped | both_labelled | agreement | 0.995 | 0.994 | 0.996 | 0.994 | 0.996 | 0.995 | 0.995 | 424,485 | 46 |
 | GSE263468 | azimuth | both_labelled | ami | 0.978 | 0.971 | 0.984 |  |  | 0.977 | 0.979 | 341,118 | 46 |
 | GSE263468 | clawbio | both_labelled | ami | 0.983 | 0.978 | 0.988 |  |  | 0.982 | 0.984 | 391,305 | 46 |
 | GSE263468 | custom_curated | both_labelled | ami | 0.985 | 0.981 | 0.989 |  |  | 0.985 | 0.986 | 384,528 | 46 |
-| GSE263468 | custom_mmc | both_labelled | ami | 0.870 | 0.840 | 0.902 |  |  | 0.864 | 0.874 | 394,229 | 46 |
-| GSE263468 | f2_mmc | both_labelled | ami | 0.861 | 0.831 | 0.893 |  |  | 0.855 | 0.866 | 424,399 | 46 |
+| GSE263468 | custom_mmc | both_labelled | ami | 0.870 | 0.840 | 0.902 |  |  | 0.864 | 0.874 | 394,046 | 46 |
+| GSE263468 | f2_mmc | both_labelled | ami | 0.861 | 0.831 | 0.894 |  |  | 0.855 | 0.866 | 424,187 | 46 |
 | GSE263468 | fable | both_labelled | ami | 0.984 | 0.980 | 0.989 |  |  | 0.984 | 0.985 | 376,581 | 46 |
-| GSE263468 | mapped | both_labelled | ami | 0.969 | 0.962 | 0.977 |  |  | 0.967 | 0.970 | 424,494 | 46 |
+| GSE263468 | mapped | both_labelled | ami | 0.969 | 0.962 | 0.977 |  |  | 0.968 | 0.970 | 424,485 | 46 |
 | GSE263468 | azimuth | both_labelled | ari | 0.992 | 0.989 | 0.995 |  |  | 0.992 | 0.993 | 341,118 | 46 |
 | GSE263468 | clawbio | both_labelled | ari | 0.993 | 0.991 | 0.995 |  |  | 0.993 | 0.994 | 391,305 | 46 |
 | GSE263468 | custom_curated | both_labelled | ari | 0.994 | 0.993 | 0.996 |  |  | 0.994 | 0.995 | 384,528 | 46 |
-| GSE263468 | custom_mmc | both_labelled | ari | 0.912 | 0.888 | 0.937 |  |  | 0.907 | 0.915 | 394,229 | 46 |
-| GSE263468 | f2_mmc | both_labelled | ari | 0.907 | 0.882 | 0.932 |  |  | 0.902 | 0.910 | 424,399 | 46 |
+| GSE263468 | custom_mmc | both_labelled | ari | 0.912 | 0.888 | 0.937 |  |  | 0.907 | 0.915 | 394,046 | 46 |
+| GSE263468 | f2_mmc | both_labelled | ari | 0.907 | 0.882 | 0.932 |  |  | 0.902 | 0.910 | 424,187 | 46 |
 | GSE263468 | fable | both_labelled | ari | 0.993 | 0.991 | 0.996 |  |  | 0.993 | 0.994 | 376,581 | 46 |
-| GSE263468 | mapped | both_labelled | ari | 0.986 | 0.982 | 0.990 |  |  | 0.985 | 0.987 | 424,494 | 46 |
+| GSE263468 | mapped | both_labelled | ari | 0.986 | 0.982 | 0.990 |  |  | 0.985 | 0.987 | 424,485 | 46 |
 | GSE263468 | azimuth | both_labelled | kappa | 0.994 | 0.992 | 0.996 |  |  | 0.993 | 0.994 | 341,118 | 46 |
 | GSE263468 | clawbio | both_labelled | kappa | 0.995 | 0.994 | 0.997 |  |  | 0.995 | 0.996 | 391,305 | 46 |
 | GSE263468 | custom_curated | both_labelled | kappa | 0.996 | 0.995 | 0.997 |  |  | 0.996 | 0.996 | 384,528 | 46 |
-| GSE263468 | custom_mmc | both_labelled | kappa | 0.943 | 0.927 | 0.961 |  |  | 0.940 | 0.946 | 394,229 | 46 |
-| GSE263468 | f2_mmc | both_labelled | kappa | 0.939 | 0.922 | 0.957 |  |  | 0.936 | 0.942 | 424,399 | 46 |
+| GSE263468 | custom_mmc | both_labelled | kappa | 0.943 | 0.927 | 0.961 |  |  | 0.940 | 0.946 | 394,046 | 46 |
+| GSE263468 | f2_mmc | both_labelled | kappa | 0.939 | 0.922 | 0.957 |  |  | 0.936 | 0.942 | 424,187 | 46 |
 | GSE263468 | fable | both_labelled | kappa | 0.996 | 0.994 | 0.997 |  |  | 0.995 | 0.996 | 376,581 | 46 |
-| GSE263468 | mapped | both_labelled | kappa | 0.990 | 0.988 | 0.993 |  |  | 0.990 | 0.991 | 424,494 | 46 |
+| GSE263468 | mapped | both_labelled | kappa | 0.990 | 0.988 | 0.993 |  |  | 0.990 | 0.991 | 424,485 | 46 |
 | GSE263468 | azimuth | both_labelled | pooled_jaccard | 0.994 | 0.993 | 0.996 | 0.992 | 0.996 | 0.994 | 0.995 | 341,118 | 46 |
 | GSE263468 | clawbio | both_labelled | pooled_jaccard | 0.995 | 0.994 | 0.996 | 0.993 | 0.996 | 0.995 | 0.995 | 391,305 | 46 |
 | GSE263468 | custom_curated | both_labelled | pooled_jaccard | 0.996 | 0.995 | 0.997 | 0.994 | 0.997 | 0.996 | 0.996 | 384,528 | 46 |
-| GSE263468 | custom_mmc | both_labelled | pooled_jaccard | 0.941 | 0.926 | 0.957 | 0.924 | 0.955 | 0.939 | 0.944 | 394,229 | 46 |
-| GSE263468 | f2_mmc | both_labelled | pooled_jaccard | 0.938 | 0.923 | 0.954 | 0.920 | 0.952 | 0.935 | 0.940 | 424,399 | 46 |
+| GSE263468 | custom_mmc | both_labelled | pooled_jaccard | 0.941 | 0.926 | 0.957 | 0.924 | 0.955 | 0.939 | 0.944 | 394,046 | 46 |
+| GSE263468 | f2_mmc | both_labelled | pooled_jaccard | 0.938 | 0.923 | 0.954 | 0.920 | 0.952 | 0.935 | 0.941 | 424,187 | 46 |
 | GSE263468 | fable | both_labelled | pooled_jaccard | 0.995 | 0.994 | 0.997 | 0.994 | 0.997 | 0.995 | 0.996 | 376,581 | 46 |
-| GSE263468 | mapped | both_labelled | pooled_jaccard | 0.990 | 0.988 | 0.993 | 0.987 | 0.992 | 0.990 | 0.991 | 424,494 | 46 |
-| GSE284141 | azimuth | all_cells | agreement | 0.309 | 0.260 | 0.358 | 0.263 | 0.360 | 0.301 | 0.322 | 178,406 | 16 |
+| GSE263468 | mapped | both_labelled | pooled_jaccard | 0.990 | 0.988 | 0.993 | 0.987 | 0.992 | 0.990 | 0.991 | 424,485 | 46 |
+| GSE284141 | azimuth | all_cells | agreement | 0.309 | 0.260 | 0.358 | 0.263 | 0.360 | 0.302 | 0.322 | 178,406 | 16 |
 | GSE284141 | clawbio | all_cells | agreement | 0.411 | 0.338 | 0.482 | 0.342 | 0.483 | 0.399 | 0.432 | 178,406 | 16 |
 | GSE284141 | custom_curated | all_cells | agreement | 0.394 | 0.334 | 0.453 | 0.337 | 0.454 | 0.384 | 0.410 | 178,406 | 16 |
-| GSE284141 | custom_mmc | all_cells | agreement | 0.389 | 0.331 | 0.446 | 0.334 | 0.447 | 0.378 | 0.404 | 178,406 | 16 |
+| GSE284141 | custom_mmc | all_cells | agreement | 0.387 | 0.330 | 0.444 | 0.332 | 0.445 | 0.377 | 0.402 | 178,406 | 16 |
 | GSE284141 | fable | all_cells | agreement | 0.403 | 0.341 | 0.463 | 0.344 | 0.464 | 0.391 | 0.420 | 178,406 | 16 |
 | GSE284141 | mapped | all_cells | agreement | 0.449 | 0.386 | 0.510 | 0.388 | 0.511 | 0.438 | 0.467 | 178,406 | 16 |
-| GSE284141 | azimuth | all_cells | kappa | 0.258 | 0.213 | 0.303 |  |  | 0.252 | 0.270 | 178,406 | 16 |
+| GSE284141 | azimuth | all_cells | kappa | 0.259 | 0.214 | 0.303 |  |  | 0.252 | 0.270 | 178,406 | 16 |
 | GSE284141 | clawbio | all_cells | kappa | 0.359 | 0.290 | 0.427 |  |  | 0.348 | 0.379 | 178,406 | 16 |
 | GSE284141 | custom_curated | all_cells | kappa | 0.340 | 0.284 | 0.396 |  |  | 0.330 | 0.356 | 178,406 | 16 |
-| GSE284141 | custom_mmc | all_cells | kappa | 0.329 | 0.272 | 0.386 |  |  | 0.319 | 0.345 | 178,406 | 16 |
+| GSE284141 | custom_mmc | all_cells | kappa | 0.328 | 0.270 | 0.385 |  |  | 0.317 | 0.344 | 178,406 | 16 |
 | GSE284141 | fable | all_cells | kappa | 0.350 | 0.288 | 0.411 |  |  | 0.338 | 0.368 | 178,406 | 16 |
 | GSE284141 | mapped | all_cells | kappa | 0.389 | 0.325 | 0.453 |  |  | 0.379 | 0.409 | 178,406 | 16 |
-| GSE284141 | azimuth | all_cells | pooled_jaccard | 0.355 | 0.311 | 0.397 | 0.313 | 0.398 | 0.347 | 0.364 | 178,406 | 16 |
+| GSE284141 | azimuth | all_cells | pooled_jaccard | 0.355 | 0.311 | 0.397 | 0.313 | 0.399 | 0.347 | 0.364 | 178,406 | 16 |
 | GSE284141 | clawbio | all_cells | pooled_jaccard | 0.469 | 0.411 | 0.526 | 0.412 | 0.527 | 0.457 | 0.485 | 178,406 | 16 |
 | GSE284141 | custom_curated | all_cells | pooled_jaccard | 0.435 | 0.381 | 0.488 | 0.383 | 0.490 | 0.425 | 0.450 | 178,406 | 16 |
-| GSE284141 | custom_mmc | all_cells | pooled_jaccard | 0.402 | 0.334 | 0.468 | 0.338 | 0.470 | 0.391 | 0.421 | 178,406 | 16 |
+| GSE284141 | custom_mmc | all_cells | pooled_jaccard | 0.401 | 0.333 | 0.466 | 0.336 | 0.469 | 0.390 | 0.419 | 178,406 | 16 |
 | GSE284141 | fable | all_cells | pooled_jaccard | 0.458 | 0.385 | 0.528 | 0.388 | 0.529 | 0.444 | 0.477 | 178,406 | 16 |
 | GSE284141 | mapped | all_cells | pooled_jaccard | 0.444 | 0.375 | 0.510 | 0.378 | 0.511 | 0.432 | 0.463 | 178,406 | 16 |
-| GSE284141 | azimuth | both_labelled | agreement | 0.956 | 0.939 | 0.972 | 0.936 | 0.969 | 0.952 | 0.961 | 57,715 | 16 |
+| GSE284141 | azimuth | both_labelled | agreement | 0.955 | 0.939 | 0.972 | 0.936 | 0.969 | 0.952 | 0.960 | 57,747 | 16 |
 | GSE284141 | clawbio | both_labelled | agreement | 0.940 | 0.908 | 0.973 | 0.900 | 0.965 | 0.935 | 0.952 | 77,932 | 16 |
 | GSE284141 | custom_curated | both_labelled | agreement | 0.964 | 0.937 | 0.991 | 0.926 | 0.983 | 0.960 | 0.975 | 72,956 | 16 |
-| GSE284141 | custom_mmc | both_labelled | agreement | 0.917 | 0.877 | 0.958 | 0.867 | 0.949 | 0.911 | 0.928 | 75,642 | 16 |
+| GSE284141 | custom_mmc | both_labelled | agreement | 0.917 | 0.877 | 0.958 | 0.867 | 0.949 | 0.911 | 0.928 | 75,351 | 16 |
 | GSE284141 | fable | both_labelled | agreement | 0.934 | 0.898 | 0.970 | 0.888 | 0.961 | 0.927 | 0.944 | 76,956 | 16 |
-| GSE284141 | mapped | both_labelled | agreement | 0.919 | 0.883 | 0.955 | 0.875 | 0.948 | 0.912 | 0.928 | 87,138 | 16 |
-| GSE284141 | azimuth | both_labelled | ami | 0.880 | 0.841 | 0.914 |  |  | 0.874 | 0.892 | 57,715 | 16 |
+| GSE284141 | mapped | both_labelled | agreement | 0.919 | 0.883 | 0.955 | 0.875 | 0.948 | 0.912 | 0.928 | 87,136 | 16 |
+| GSE284141 | azimuth | both_labelled | ami | 0.880 | 0.840 | 0.914 |  |  | 0.874 | 0.892 | 57,747 | 16 |
 | GSE284141 | clawbio | both_labelled | ami | 0.882 | 0.834 | 0.925 |  |  | 0.874 | 0.898 | 77,932 | 16 |
 | GSE284141 | custom_curated | both_labelled | ami | 0.921 | 0.873 | 0.963 |  |  | 0.916 | 0.939 | 72,956 | 16 |
-| GSE284141 | custom_mmc | both_labelled | ami | 0.800 | 0.728 | 0.866 |  |  | 0.790 | 0.820 | 75,642 | 16 |
+| GSE284141 | custom_mmc | both_labelled | ami | 0.800 | 0.727 | 0.866 |  |  | 0.789 | 0.820 | 75,351 | 16 |
 | GSE284141 | fable | both_labelled | ami | 0.862 | 0.806 | 0.914 |  |  | 0.853 | 0.876 | 76,956 | 16 |
-| GSE284141 | mapped | both_labelled | ami | 0.834 | 0.777 | 0.887 |  |  | 0.825 | 0.849 | 87,138 | 16 |
-| GSE284141 | azimuth | both_labelled | ari | 0.904 | 0.857 | 0.949 |  |  | 0.898 | 0.921 | 57,715 | 16 |
+| GSE284141 | mapped | both_labelled | ami | 0.834 | 0.777 | 0.887 |  |  | 0.825 | 0.849 | 87,136 | 16 |
+| GSE284141 | azimuth | both_labelled | ari | 0.904 | 0.857 | 0.949 |  |  | 0.898 | 0.921 | 57,747 | 16 |
 | GSE284141 | clawbio | both_labelled | ari | 0.872 | 0.783 | 0.957 |  |  | 0.862 | 0.907 | 77,932 | 16 |
 | GSE284141 | custom_curated | both_labelled | ari | 0.921 | 0.836 | 1 |  |  | 0.915 | 0.957 | 72,956 | 16 |
-| GSE284141 | custom_mmc | both_labelled | ari | 0.828 | 0.736 | 0.916 |  |  | 0.816 | 0.851 | 75,642 | 16 |
+| GSE284141 | custom_mmc | both_labelled | ari | 0.827 | 0.735 | 0.916 |  |  | 0.816 | 0.851 | 75,351 | 16 |
 | GSE284141 | fable | both_labelled | ari | 0.849 | 0.758 | 0.936 |  |  | 0.837 | 0.878 | 76,956 | 16 |
-| GSE284141 | mapped | both_labelled | ari | 0.825 | 0.734 | 0.913 |  |  | 0.813 | 0.852 | 87,138 | 16 |
-| GSE284141 | azimuth | both_labelled | kappa | 0.945 | 0.925 | 0.967 |  |  | 0.941 | 0.952 | 57,715 | 16 |
+| GSE284141 | mapped | both_labelled | ari | 0.825 | 0.734 | 0.913 |  |  | 0.813 | 0.852 | 87,136 | 16 |
+| GSE284141 | azimuth | both_labelled | kappa | 0.945 | 0.924 | 0.967 |  |  | 0.941 | 0.952 | 57,747 | 16 |
 | GSE284141 | clawbio | both_labelled | kappa | 0.926 | 0.885 | 0.969 |  |  | 0.919 | 0.941 | 77,932 | 16 |
 | GSE284141 | custom_curated | both_labelled | kappa | 0.956 | 0.921 | 0.991 |  |  | 0.951 | 0.970 | 72,956 | 16 |
-| GSE284141 | custom_mmc | both_labelled | kappa | 0.898 | 0.847 | 0.950 |  |  | 0.890 | 0.912 | 75,642 | 16 |
+| GSE284141 | custom_mmc | both_labelled | kappa | 0.898 | 0.847 | 0.950 |  |  | 0.889 | 0.911 | 75,351 | 16 |
 | GSE284141 | fable | both_labelled | kappa | 0.918 | 0.872 | 0.964 |  |  | 0.909 | 0.931 | 76,956 | 16 |
-| GSE284141 | mapped | both_labelled | kappa | 0.900 | 0.855 | 0.947 |  |  | 0.891 | 0.912 | 87,138 | 16 |
-| GSE284141 | azimuth | both_labelled | pooled_jaccard | 0.915 | 0.884 | 0.946 | 0.879 | 0.941 | 0.909 | 0.924 | 57,715 | 16 |
+| GSE284141 | mapped | both_labelled | kappa | 0.900 | 0.855 | 0.947 |  |  | 0.891 | 0.912 | 87,136 | 16 |
+| GSE284141 | azimuth | both_labelled | pooled_jaccard | 0.914 | 0.884 | 0.945 | 0.879 | 0.940 | 0.909 | 0.924 | 57,747 | 16 |
 | GSE284141 | clawbio | both_labelled | pooled_jaccard | 0.887 | 0.829 | 0.945 | 0.817 | 0.933 | 0.877 | 0.908 | 77,932 | 16 |
 | GSE284141 | custom_curated | both_labelled | pooled_jaccard | 0.930 | 0.879 | 0.981 | 0.863 | 0.966 | 0.924 | 0.951 | 72,956 | 16 |
-| GSE284141 | custom_mmc | both_labelled | pooled_jaccard | 0.847 | 0.777 | 0.916 | 0.765 | 0.904 | 0.836 | 0.866 | 75,642 | 16 |
+| GSE284141 | custom_mmc | both_labelled | pooled_jaccard | 0.847 | 0.777 | 0.916 | 0.765 | 0.904 | 0.836 | 0.866 | 75,351 | 16 |
 | GSE284141 | fable | both_labelled | pooled_jaccard | 0.875 | 0.812 | 0.939 | 0.799 | 0.926 | 0.864 | 0.893 | 76,956 | 16 |
-| GSE284141 | mapped | both_labelled | pooled_jaccard | 0.850 | 0.787 | 0.912 | 0.777 | 0.901 | 0.838 | 0.865 | 87,138 | 16 |
+| GSE284141 | mapped | both_labelled | pooled_jaccard | 0.850 | 0.787 | 0.912 | 0.777 | 0.901 | 0.838 | 0.865 | 87,136 | 16 |
 | GSE303823 | azimuth | all_cells | agreement | 0.820 | 0.750 | 0.894 | 0.737 | 0.881 | 0.807 | 0.835 | 87,470 | 20 |
 | GSE303823 | clawbio | all_cells | agreement | 0.613 | 0.332 | 0.916 | 0.332 | 0.835 | 0.562 | 0.664 | 87,470 | 20 |
 | GSE303823 | custom_curated | all_cells | agreement | 0.825 | 0.679 | 0.981 | 0.633 | 0.928 | 0.803 | 0.859 | 87,470 | 20 |
-| GSE303823 | custom_mmc | all_cells | agreement | 0.878 | 0.787 | 0.975 | 0.755 | 0.944 | 0.863 | 0.898 | 87,470 | 20 |
+| GSE303823 | custom_mmc | all_cells | agreement | 0.877 | 0.786 | 0.974 | 0.754 | 0.943 | 0.862 | 0.897 | 87,470 | 20 |
 | GSE303823 | fable | all_cells | agreement | 0.802 | 0.682 | 0.929 | 0.654 | 0.896 | 0.782 | 0.835 | 87,470 | 20 |
 | GSE303823 | mapped | all_cells | agreement | 0.879 | 0.776 | 0.988 | 0.735 | 0.950 | 0.863 | 0.904 | 87,470 | 20 |
 | GSE303823 | azimuth | all_cells | kappa | 0.774 | 0.695 | 0.863 |  |  | 0.760 | 0.792 | 87,470 | 20 |
 | GSE303823 | clawbio | all_cells | kappa | 0.542 | 0.248 | 0.857 |  |  | 0.484 | 0.595 | 87,470 | 20 |
 | GSE303823 | custom_curated | all_cells | kappa | 0.781 | 0.611 | 0.963 |  |  | 0.752 | 0.821 | 87,470 | 20 |
-| GSE303823 | custom_mmc | all_cells | kappa | 0.840 | 0.726 | 0.964 |  |  | 0.819 | 0.865 | 87,470 | 20 |
+| GSE303823 | custom_mmc | all_cells | kappa | 0.839 | 0.724 | 0.963 |  |  | 0.817 | 0.864 | 87,470 | 20 |
 | GSE303823 | fable | all_cells | kappa | 0.748 | 0.605 | 0.903 |  |  | 0.721 | 0.787 | 87,470 | 20 |
 | GSE303823 | mapped | all_cells | kappa | 0.841 | 0.713 | 0.980 |  |  | 0.819 | 0.874 | 87,470 | 20 |
 | GSE303823 | azimuth | all_cells | pooled_jaccard | 0.822 | 0.760 | 0.888 | 0.749 | 0.878 | 0.810 | 0.838 | 87,470 | 20 |
 | GSE303823 | clawbio | all_cells | pooled_jaccard | 0.619 | 0.343 | 0.918 | 0.339 | 0.837 | 0.568 | 0.670 | 87,470 | 20 |
 | GSE303823 | custom_curated | all_cells | pooled_jaccard | 0.819 | 0.673 | 0.975 | 0.629 | 0.924 | 0.796 | 0.852 | 87,470 | 20 |
-| GSE303823 | custom_mmc | all_cells | pooled_jaccard | 0.802 | 0.659 | 0.949 | 0.630 | 0.905 | 0.779 | 0.835 | 87,470 | 20 |
+| GSE303823 | custom_mmc | all_cells | pooled_jaccard | 0.801 | 0.658 | 0.948 | 0.629 | 0.905 | 0.778 | 0.834 | 87,470 | 20 |
 | GSE303823 | fable | all_cells | pooled_jaccard | 0.746 | 0.588 | 0.911 | 0.566 | 0.869 | 0.721 | 0.789 | 87,470 | 20 |
 | GSE303823 | mapped | all_cells | pooled_jaccard | 0.791 | 0.624 | 0.962 | 0.593 | 0.907 | 0.766 | 0.833 | 87,470 | 20 |
-| GSE303823 | azimuth | both_labelled | agreement | 0.988 | 0.983 | 0.993 | 0.982 | 0.992 | 0.986 | 0.989 | 72,594 | 20 |
+| GSE303823 | azimuth | both_labelled | agreement | 0.988 | 0.983 | 0.993 | 0.982 | 0.992 | 0.986 | 0.989 | 72,595 | 20 |
 | GSE303823 | clawbio | both_labelled | agreement | 0.995 | 0.991 | 0.999 | 0.990 | 0.998 | 0.994 | 0.996 | 53,881 | 8 |
 | GSE303823 | custom_curated | both_labelled | agreement | 0.991 | 0.986 | 0.997 | 0.984 | 0.995 | 0.990 | 0.992 | 72,816 | 20 |
-| GSE303823 | custom_mmc | both_labelled | agreement | 0.901 | 0.818 | 0.990 | 0.782 | 0.959 | 0.888 | 0.922 | 85,202 | 20 |
+| GSE303823 | custom_mmc | both_labelled | agreement | 0.901 | 0.818 | 0.991 | 0.782 | 0.959 | 0.888 | 0.922 | 85,113 | 20 |
 | GSE303823 | fable | both_labelled | agreement | 0.915 | 0.836 | 1 | 0.793 | 0.968 | 0.902 | 0.935 | 76,623 | 20 |
 | GSE303823 | mapped | both_labelled | agreement | 0.888 | 0.787 | 0.995 | 0.744 | 0.955 | 0.872 | 0.913 | 86,598 | 20 |
-| GSE303823 | azimuth | both_labelled | ami | 0.956 | 0.941 | 0.973 |  |  | 0.952 | 0.959 | 72,594 | 20 |
+| GSE303823 | azimuth | both_labelled | ami | 0.956 | 0.941 | 0.973 |  |  | 0.952 | 0.959 | 72,595 | 20 |
 | GSE303823 | clawbio | both_labelled | ami | 0.981 | 0.970 | 0.992 |  |  | 0.978 | 0.983 | 53,881 | 8 |
 | GSE303823 | custom_curated | both_labelled | ami | 0.971 | 0.959 | 0.985 |  |  | 0.968 | 0.974 | 72,816 | 20 |
-| GSE303823 | custom_mmc | both_labelled | ami | 0.840 | 0.761 | 0.914 |  |  | 0.826 | 0.857 | 85,202 | 20 |
+| GSE303823 | custom_mmc | both_labelled | ami | 0.839 | 0.760 | 0.914 |  |  | 0.825 | 0.857 | 85,113 | 20 |
 | GSE303823 | fable | both_labelled | ami | 0.889 | 0.831 | 0.940 |  |  | 0.880 | 0.903 | 76,623 | 20 |
 | GSE303823 | mapped | both_labelled | ami | 0.865 | 0.797 | 0.925 |  |  | 0.856 | 0.881 | 86,598 | 20 |
-| GSE303823 | azimuth | both_labelled | ari | 0.974 | 0.963 | 0.986 |  |  | 0.972 | 0.976 | 72,594 | 20 |
+| GSE303823 | azimuth | both_labelled | ari | 0.974 | 0.963 | 0.986 |  |  | 0.972 | 0.976 | 72,595 | 20 |
 | GSE303823 | clawbio | both_labelled | ari | 0.990 | 0.980 | 1 |  |  | 0.987 | 0.993 | 53,881 | 8 |
 | GSE303823 | custom_curated | both_labelled | ari | 0.983 | 0.973 | 0.996 |  |  | 0.981 | 0.986 | 72,816 | 20 |
-| GSE303823 | custom_mmc | both_labelled | ari | 0.817 | 0.658 | 0.973 |  |  | 0.786 | 0.854 | 85,202 | 20 |
+| GSE303823 | custom_mmc | both_labelled | ari | 0.816 | 0.658 | 0.973 |  |  | 0.785 | 0.854 | 85,113 | 20 |
 | GSE303823 | fable | both_labelled | ari | 0.860 | 0.721 | 0.994 |  |  | 0.829 | 0.890 | 76,623 | 20 |
 | GSE303823 | mapped | both_labelled | ari | 0.808 | 0.629 | 0.975 |  |  | 0.768 | 0.849 | 86,598 | 20 |
-| GSE303823 | azimuth | both_labelled | kappa | 0.984 | 0.977 | 0.991 |  |  | 0.982 | 0.985 | 72,594 | 20 |
+| GSE303823 | azimuth | both_labelled | kappa | 0.984 | 0.977 | 0.991 |  |  | 0.982 | 0.985 | 72,595 | 20 |
 | GSE303823 | clawbio | both_labelled | kappa | 0.993 | 0.988 | 0.998 |  |  | 0.991 | 0.994 | 53,881 | 8 |
 | GSE303823 | custom_curated | both_labelled | kappa | 0.988 | 0.981 | 0.996 |  |  | 0.986 | 0.989 | 72,816 | 20 |
-| GSE303823 | custom_mmc | both_labelled | kappa | 0.869 | 0.761 | 0.986 |  |  | 0.849 | 0.896 | 85,202 | 20 |
+| GSE303823 | custom_mmc | both_labelled | kappa | 0.869 | 0.760 | 0.986 |  |  | 0.849 | 0.896 | 85,113 | 20 |
 | GSE303823 | fable | both_labelled | kappa | 0.886 | 0.782 | 1 |  |  | 0.866 | 0.912 | 76,623 | 20 |
 | GSE303823 | mapped | both_labelled | kappa | 0.852 | 0.725 | 0.989 |  |  | 0.830 | 0.885 | 86,598 | 20 |
-| GSE303823 | azimuth | both_labelled | pooled_jaccard | 0.976 | 0.966 | 0.986 | 0.964 | 0.984 | 0.973 | 0.978 | 72,594 | 20 |
+| GSE303823 | azimuth | both_labelled | pooled_jaccard | 0.976 | 0.966 | 0.986 | 0.964 | 0.984 | 0.973 | 0.978 | 72,595 | 20 |
 | GSE303823 | clawbio | both_labelled | pooled_jaccard | 0.990 | 0.982 | 0.997 | 0.979 | 0.995 | 0.988 | 0.992 | 53,881 | 8 |
 | GSE303823 | custom_curated | both_labelled | pooled_jaccard | 0.982 | 0.973 | 0.993 | 0.969 | 0.990 | 0.980 | 0.985 | 72,816 | 20 |
-| GSE303823 | custom_mmc | both_labelled | pooled_jaccard | 0.821 | 0.679 | 0.967 | 0.642 | 0.921 | 0.798 | 0.856 | 85,202 | 20 |
+| GSE303823 | custom_mmc | both_labelled | pooled_jaccard | 0.820 | 0.679 | 0.967 | 0.641 | 0.921 | 0.798 | 0.856 | 85,113 | 20 |
 | GSE303823 | fable | both_labelled | pooled_jaccard | 0.844 | 0.706 | 0.989 | 0.657 | 0.938 | 0.822 | 0.878 | 76,623 | 20 |
 | GSE303823 | mapped | both_labelled | pooled_jaccard | 0.798 | 0.632 | 0.969 | 0.592 | 0.915 | 0.773 | 0.841 | 86,598 | 20 |
 | GSE327289 | clawbio | all_cells | agreement | 0.411 | 0.284 | 0.543 | 0.292 | 0.541 | 0.390 | 0.421 | 37,265 | 71 |
-| GSE327289 | custom_curated | all_cells | agreement | 0.680 | 0.652 | 0.708 | 0.651 | 0.707 | 0.675 | 0.686 | 37,265 | 71 |
-| GSE327289 | custom_mmc | all_cells | agreement | 0.734 | 0.709 | 0.759 | 0.708 | 0.758 | 0.730 | 0.738 | 37,265 | 71 |
+| GSE327289 | custom_curated | all_cells | agreement | 0.684 | 0.655 | 0.713 | 0.654 | 0.712 | 0.679 | 0.690 | 37,265 | 71 |
+| GSE327289 | custom_mmc | all_cells | agreement | 0.886 | 0.871 | 0.902 | 0.870 | 0.901 | 0.885 | 0.890 | 37,265 | 71 |
 | GSE327289 | fable | all_cells | agreement | 0.729 | 0.693 | 0.766 | 0.691 | 0.764 | 0.721 | 0.735 | 37,265 | 71 |
-| GSE327289 | mapped | all_cells | agreement | 0.707 | 0.680 | 0.734 | 0.679 | 0.733 | 0.703 | 0.712 | 37,265 | 71 |
+| GSE327289 | mapped | all_cells | agreement | 0.711 | 0.684 | 0.739 | 0.683 | 0.738 | 0.707 | 0.716 | 37,265 | 71 |
 | GSE327289 | clawbio | all_cells | kappa | 0.350 | 0.232 | 0.472 |  |  | 0.329 | 0.359 | 37,265 | 71 |
-| GSE327289 | custom_curated | all_cells | kappa | 0.621 | 0.595 | 0.648 |  |  | 0.617 | 0.626 | 37,265 | 71 |
-| GSE327289 | custom_mmc | all_cells | kappa | 0.682 | 0.658 | 0.707 |  |  | 0.679 | 0.686 | 37,265 | 71 |
+| GSE327289 | custom_curated | all_cells | kappa | 0.625 | 0.598 | 0.653 |  |  | 0.621 | 0.631 | 37,265 | 71 |
+| GSE327289 | custom_mmc | all_cells | kappa | 0.860 | 0.841 | 0.879 |  |  | 0.858 | 0.864 | 37,265 | 71 |
 | GSE327289 | fable | all_cells | kappa | 0.678 | 0.639 | 0.719 |  |  | 0.669 | 0.684 | 37,265 | 71 |
-| GSE327289 | mapped | all_cells | kappa | 0.651 | 0.626 | 0.677 |  |  | 0.647 | 0.656 | 37,265 | 71 |
+| GSE327289 | mapped | all_cells | kappa | 0.656 | 0.629 | 0.683 |  |  | 0.652 | 0.660 | 37,265 | 71 |
 | GSE327289 | clawbio | all_cells | pooled_jaccard | 0.434 | 0.300 | 0.574 | 0.307 | 0.571 | 0.412 | 0.445 | 37,265 | 71 |
-| GSE327289 | custom_curated | all_cells | pooled_jaccard | 0.850 | 0.830 | 0.870 | 0.829 | 0.869 | 0.846 | 0.855 | 37,265 | 71 |
-| GSE327289 | custom_mmc | all_cells | pooled_jaccard | 0.753 | 0.727 | 0.779 | 0.726 | 0.778 | 0.749 | 0.757 | 37,265 | 71 |
+| GSE327289 | custom_curated | all_cells | pooled_jaccard | 0.688 | 0.659 | 0.717 | 0.658 | 0.716 | 0.683 | 0.695 | 37,265 | 71 |
+| GSE327289 | custom_mmc | all_cells | pooled_jaccard | 0.908 | 0.895 | 0.921 | 0.894 | 0.920 | 0.907 | 0.911 | 37,265 | 71 |
 | GSE327289 | fable | all_cells | pooled_jaccard | 0.763 | 0.726 | 0.800 | 0.724 | 0.798 | 0.756 | 0.769 | 37,265 | 71 |
-| GSE327289 | mapped | all_cells | pooled_jaccard | 0.711 | 0.684 | 0.739 | 0.683 | 0.738 | 0.707 | 0.717 | 37,265 | 71 |
+| GSE327289 | mapped | all_cells | pooled_jaccard | 0.715 | 0.687 | 0.744 | 0.686 | 0.743 | 0.711 | 0.721 | 37,265 | 71 |
 | GSE327289 | clawbio | both_labelled | agreement | 1.000 | 0.999 | 1 | 0.999 | 1.000 | 1.000 | 1.000 | 15,307 | 23 |
-| GSE327289 | custom_curated | both_labelled | agreement | 0.978 | 0.973 | 0.983 | 0.972 | 0.983 | 0.978 | 0.979 | 25,896 | 71 |
-| GSE327289 | custom_mmc | both_labelled | agreement | 0.997 | 0.996 | 0.997 | 0.996 | 0.997 | 0.996 | 0.997 | 27,433 | 71 |
+| GSE327289 | custom_curated | both_labelled | agreement | 0.977 | 0.971 | 0.982 | 0.971 | 0.981 | 0.976 | 0.978 | 26,095 | 71 |
+| GSE327289 | custom_mmc | both_labelled | agreement | 0.997 | 0.996 | 0.998 | 0.996 | 0.998 | 0.997 | 0.997 | 33,130 | 71 |
 | GSE327289 | fable | both_labelled | agreement | 0.992 | 0.990 | 0.994 | 0.990 | 0.994 | 0.992 | 0.993 | 27,373 | 71 |
-| GSE327289 | mapped | both_labelled | agreement | 0.977 | 0.972 | 0.982 | 0.972 | 0.982 | 0.977 | 0.979 | 26,963 | 71 |
+| GSE327289 | mapped | both_labelled | agreement | 0.978 | 0.972 | 0.983 | 0.972 | 0.982 | 0.977 | 0.979 | 27,117 | 71 |
 | GSE327289 | clawbio | both_labelled | ami | 0.998 | 0.997 | 1 |  |  | 0.998 | 0.999 | 15,307 | 23 |
-| GSE327289 | custom_curated | both_labelled | ami | 0.934 | 0.922 | 0.946 |  |  | 0.932 | 0.937 | 25,896 | 71 |
-| GSE327289 | custom_mmc | both_labelled | ami | 0.985 | 0.981 | 0.988 |  |  | 0.984 | 0.985 | 27,433 | 71 |
+| GSE327289 | custom_curated | both_labelled | ami | 0.930 | 0.918 | 0.943 |  |  | 0.928 | 0.934 | 26,095 | 71 |
+| GSE327289 | custom_mmc | both_labelled | ami | 0.986 | 0.983 | 0.989 |  |  | 0.986 | 0.987 | 33,130 | 71 |
 | GSE327289 | fable | both_labelled | ami | 0.976 | 0.970 | 0.981 |  |  | 0.975 | 0.977 | 27,373 | 71 |
-| GSE327289 | mapped | both_labelled | ami | 0.932 | 0.921 | 0.944 |  |  | 0.931 | 0.935 | 26,963 | 71 |
+| GSE327289 | mapped | both_labelled | ami | 0.933 | 0.921 | 0.945 |  |  | 0.931 | 0.936 | 27,117 | 71 |
 | GSE327289 | clawbio | both_labelled | ari | 0.999 | 0.998 | 1 |  |  | 0.999 | 1.000 | 15,307 | 23 |
-| GSE327289 | custom_curated | both_labelled | ari | 0.956 | 0.944 | 0.968 |  |  | 0.954 | 0.958 | 25,896 | 71 |
-| GSE327289 | custom_mmc | both_labelled | ari | 0.993 | 0.992 | 0.995 |  |  | 0.993 | 0.994 | 27,433 | 71 |
+| GSE327289 | custom_curated | both_labelled | ari | 0.954 | 0.941 | 0.966 |  |  | 0.952 | 0.956 | 26,095 | 71 |
+| GSE327289 | custom_mmc | both_labelled | ari | 0.993 | 0.991 | 0.995 |  |  | 0.993 | 0.993 | 33,130 | 71 |
 | GSE327289 | fable | both_labelled | ari | 0.987 | 0.983 | 0.991 |  |  | 0.986 | 0.988 | 27,373 | 71 |
-| GSE327289 | mapped | both_labelled | ari | 0.956 | 0.945 | 0.968 |  |  | 0.954 | 0.959 | 26,963 | 71 |
+| GSE327289 | mapped | both_labelled | ari | 0.956 | 0.945 | 0.968 |  |  | 0.954 | 0.959 | 27,117 | 71 |
 | GSE327289 | clawbio | both_labelled | kappa | 1.000 | 0.999 | 1 |  |  | 1.000 | 1.000 | 15,307 | 23 |
-| GSE327289 | custom_curated | both_labelled | kappa | 0.969 | 0.962 | 0.976 |  |  | 0.968 | 0.971 | 25,896 | 71 |
-| GSE327289 | custom_mmc | both_labelled | kappa | 0.995 | 0.994 | 0.996 |  |  | 0.995 | 0.995 | 27,433 | 71 |
+| GSE327289 | custom_curated | both_labelled | kappa | 0.967 | 0.960 | 0.975 |  |  | 0.966 | 0.969 | 26,095 | 71 |
+| GSE327289 | custom_mmc | both_labelled | kappa | 0.996 | 0.995 | 0.997 |  |  | 0.996 | 0.996 | 33,130 | 71 |
 | GSE327289 | fable | both_labelled | kappa | 0.990 | 0.987 | 0.993 |  |  | 0.989 | 0.990 | 27,373 | 71 |
-| GSE327289 | mapped | both_labelled | kappa | 0.968 | 0.961 | 0.975 |  |  | 0.967 | 0.970 | 26,963 | 71 |
+| GSE327289 | mapped | both_labelled | kappa | 0.969 | 0.962 | 0.976 |  |  | 0.968 | 0.970 | 27,117 | 71 |
 | GSE327289 | clawbio | both_labelled | pooled_jaccard | 0.999 | 0.999 | 1 | 0.998 | 1.000 | 0.999 | 1.000 | 15,307 | 23 |
-| GSE327289 | custom_curated | both_labelled | pooled_jaccard | 0.957 | 0.948 | 0.967 | 0.946 | 0.966 | 0.956 | 0.960 | 25,896 | 71 |
-| GSE327289 | custom_mmc | both_labelled | pooled_jaccard | 0.993 | 0.991 | 0.995 | 0.991 | 0.995 | 0.993 | 0.993 | 27,433 | 71 |
+| GSE327289 | custom_curated | both_labelled | pooled_jaccard | 0.954 | 0.944 | 0.965 | 0.943 | 0.963 | 0.953 | 0.957 | 26,095 | 71 |
+| GSE327289 | custom_mmc | both_labelled | pooled_jaccard | 0.994 | 0.993 | 0.996 | 0.993 | 0.996 | 0.994 | 0.994 | 33,130 | 71 |
 | GSE327289 | fable | both_labelled | pooled_jaccard | 0.985 | 0.981 | 0.988 | 0.980 | 0.988 | 0.984 | 0.985 | 27,373 | 71 |
-| GSE327289 | mapped | both_labelled | pooled_jaccard | 0.956 | 0.946 | 0.966 | 0.945 | 0.964 | 0.955 | 0.958 | 26,963 | 71 |
+| GSE327289 | mapped | both_labelled | pooled_jaccard | 0.956 | 0.946 | 0.966 | 0.945 | 0.965 | 0.955 | 0.958 | 27,117 | 71 |
 
 ## A6. F4: per-class Jaccard against the authors (both labelled, whole studies)
 
@@ -607,7 +607,7 @@ Source: F4 `per_class_jaccard_vs_authors.tsv`, subset `all`, denominator `both_l
 | GSE138852 | endothelial | mapped | 25 | 26 | 25 | 26 | 5 |  |  |  |  |  |  |  | inconclusive | True |
 | GSE138852 | microglia | clawbio | 436 | 447 | 434 | 449 | 6 | 0.967 | 0.925 | 0.985 | 0.937 | 0.994 | 0.571 | 0.998 | concordant | False |
 | GSE138852 | microglia | custom_curated | 430 | 457 | 429 | 458 | 6 | 0.937 | 0.814 | 0.980 | 0.850 | 1 | 0.538 | 0.995 | concordant | False |
-| GSE138852 | microglia | custom_mmc | 429 | 427 | 416 | 440 | 6 | 0.945 | 0.840 | 0.983 | 0.890 | 1 | 0.547 | 0.996 | concordant | False |
+| GSE138852 | microglia | custom_mmc | 400 | 398 | 387 | 411 | 6 | 0.942 | 0.823 | 0.982 | 0.881 | 1 | 0.543 | 0.995 | concordant | False |
 | GSE138852 | microglia | fable | 389 | 389 | 389 | 389 | 6 | 1 | 0.610 | 1 |  |  | 0.610 | 1 | inconclusive | False |
 | GSE138852 | microglia | mapped | 444 | 471 | 443 | 472 | 6 | 0.939 | 0.819 | 0.981 | 0.854 | 1 | 0.540 | 0.995 | concordant | False |
 | GSE138852 | oligodendrocyte | clawbio | 7,269 | 7,210 | 7,204 | 7,275 | 6 | 0.990 | 0.954 | 0.998 | 0.972 | 1 | 0.598 | 1.000 | concordant | False |
@@ -623,50 +623,50 @@ Source: F4 `per_class_jaccard_vs_authors.tsv`, subset `all`, denominator `both_l
 | GSE243292 | astrocyte | azimuth | 13,329 | 13,853 | 13,048 | 14,134 | 15 | 0.923 | 0.893 | 0.945 | 0.898 | 0.949 | 0.689 | 0.985 | concordant | False |
 | GSE243292 | astrocyte | clawbio | 13,033 | 13,035 | 12,970 | 13,098 | 15 | 0.990 | 0.978 | 0.996 | 0.982 | 0.998 | 0.781 | 1.000 | concordant | False |
 | GSE243292 | astrocyte | custom_curated | 13,984 | 13,916 | 13,842 | 14,058 | 15 | 0.985 | 0.971 | 0.992 | 0.975 | 0.995 | 0.772 | 0.999 | concordant | False |
-| GSE243292 | astrocyte | custom_mmc | 15,444 | 13,861 | 13,492 | 15,813 | 15 | 0.853 | 0.802 | 0.893 | 0.808 | 0.899 | 0.606 | 0.956 | concordant | False |
+| GSE243292 | astrocyte | custom_mmc | 15,438 | 13,861 | 13,492 | 15,807 | 15 | 0.854 | 0.802 | 0.893 | 0.808 | 0.900 | 0.606 | 0.957 | concordant | False |
 | GSE243292 | astrocyte | fable | 12,356 | 12,290 | 12,259 | 12,387 | 15 | 0.990 | 0.974 | 0.996 | 0.980 | 1.000 | 0.780 | 1.000 | concordant | False |
 | GSE243292 | astrocyte | mapped | 15,662 | 14,791 | 14,680 | 15,773 | 15 | 0.931 | 0.902 | 0.951 | 0.907 | 0.956 | 0.698 | 0.987 | concordant | False |
-| GSE243292 | endothelial | azimuth | 343 | 325 | 297 | 371 | 15 | 0.801 | 0.746 | 0.846 | 0.754 | 0.850 | 0.549 | 0.930 | inconclusive | False |
+| GSE243292 | endothelial | azimuth | 344 | 326 | 298 | 372 | 15 | 0.801 | 0.747 | 0.846 | 0.754 | 0.850 | 0.549 | 0.930 | inconclusive | False |
 | GSE243292 | endothelial | clawbio | 401 | 397 | 377 | 421 | 15 | 0.895 | 0.835 | 0.935 | 0.848 | 0.946 | 0.655 | 0.975 | concordant | False |
 | GSE243292 | endothelial | custom_curated | 441 | 420 | 418 | 443 | 15 | 0.944 | 0.902 | 0.968 | 0.913 | 0.977 | 0.715 | 0.991 | concordant | False |
-| GSE243292 | endothelial | custom_mmc | 436 | 392 | 341 | 487 | 15 | 0.700 | 0.628 | 0.764 | 0.635 | 0.768 | 0.449 | 0.870 | inconclusive | False |
+| GSE243292 | endothelial | custom_mmc | 435 | 392 | 341 | 486 | 15 | 0.702 | 0.629 | 0.765 | 0.636 | 0.769 | 0.450 | 0.871 | inconclusive | False |
 | GSE243292 | endothelial | fable | 337 | 327 | 326 | 338 | 15 | 0.964 | 0.922 | 0.984 | 0.936 | 0.995 | 0.744 | 0.996 | concordant | False |
 | GSE243292 | endothelial | mapped | 443 | 420 | 418 | 445 | 15 | 0.939 | 0.899 | 0.964 | 0.909 | 0.972 | 0.710 | 0.990 | concordant | False |
 | GSE243292 | excitatory_neuron | azimuth | 35,060 | 35,806 | 35,000 | 35,866 | 15 | 0.976 | 0.969 | 0.981 | 0.970 | 0.982 | 0.760 | 0.998 | concordant | False |
 | GSE243292 | excitatory_neuron | clawbio | 36,244 | 36,318 | 36,112 | 36,450 | 15 | 0.991 | 0.987 | 0.993 | 0.988 | 0.994 | 0.782 | 1.000 | concordant | False |
 | GSE243292 | excitatory_neuron | custom_curated | 37,139 | 37,511 | 37,018 | 37,632 | 15 | 0.984 | 0.977 | 0.988 | 0.978 | 0.989 | 0.771 | 0.999 | concordant | False |
-| GSE243292 | excitatory_neuron | custom_mmc | 38,406 | 37,673 | 36,479 | 39,600 | 15 | 0.921 | 0.900 | 0.938 | 0.902 | 0.941 | 0.686 | 0.984 | concordant | False |
+| GSE243292 | excitatory_neuron | custom_mmc | 38,403 | 37,673 | 36,479 | 39,597 | 15 | 0.921 | 0.900 | 0.938 | 0.902 | 0.941 | 0.686 | 0.984 | concordant | False |
 | GSE243292 | excitatory_neuron | fable | 32,858 | 32,855 | 32,772 | 32,941 | 15 | 0.995 | 0.991 | 0.997 | 0.992 | 0.998 | 0.788 | 1.000 | concordant | False |
 | GSE243292 | excitatory_neuron | mapped | 39,132 | 39,274 | 38,634 | 39,772 | 15 | 0.971 | 0.965 | 0.977 | 0.966 | 0.977 | 0.753 | 0.997 | concordant | False |
 | GSE243292 | inhibitory_neuron | azimuth | 10,865 | 10,886 | 10,665 | 11,086 | 15 | 0.962 | 0.956 | 0.967 | 0.957 | 0.968 | 0.740 | 0.996 | concordant | False |
 | GSE243292 | inhibitory_neuron | clawbio | 10,983 | 10,858 | 10,822 | 11,019 | 15 | 0.982 | 0.972 | 0.988 | 0.975 | 0.990 | 0.769 | 0.999 | concordant | False |
 | GSE243292 | inhibitory_neuron | custom_curated | 11,742 | 11,426 | 11,365 | 11,803 | 15 | 0.963 | 0.953 | 0.971 | 0.955 | 0.972 | 0.741 | 0.996 | concordant | False |
-| GSE243292 | inhibitory_neuron | custom_mmc | 12,198 | 12,497 | 11,391 | 13,304 | 15 | 0.856 | 0.822 | 0.885 | 0.825 | 0.889 | 0.609 | 0.958 | concordant | False |
+| GSE243292 | inhibitory_neuron | custom_mmc | 12,197 | 12,497 | 11,391 | 13,303 | 15 | 0.856 | 0.822 | 0.885 | 0.826 | 0.889 | 0.609 | 0.958 | concordant | False |
 | GSE243292 | inhibitory_neuron | fable | 10,389 | 10,282 | 10,272 | 10,399 | 15 | 0.988 | 0.978 | 0.993 | 0.981 | 0.995 | 0.777 | 0.999 | concordant | False |
 | GSE243292 | inhibitory_neuron | mapped | 12,283 | 11,735 | 11,655 | 12,363 | 15 | 0.943 | 0.925 | 0.956 | 0.928 | 0.959 | 0.714 | 0.991 | concordant | False |
 | GSE243292 | microglia | azimuth | 2,887 | 2,441 | 2,436 | 2,892 | 15 | 0.842 | 0.742 | 0.908 | 0.765 | 0.927 | 0.594 | 0.951 | inconclusive | False |
 | GSE243292 | microglia | clawbio | 3,553 | 3,361 | 3,350 | 3,564 | 15 | 0.940 | 0.870 | 0.973 | 0.892 | 0.991 | 0.710 | 0.990 | concordant | False |
 | GSE243292 | microglia | custom_curated | 3,939 | 3,806 | 3,765 | 3,980 | 15 | 0.946 | 0.908 | 0.969 | 0.918 | 0.977 | 0.718 | 0.992 | concordant | False |
-| GSE243292 | microglia | custom_mmc | 3,953 | 3,112 | 3,047 | 4,018 | 15 | 0.758 | 0.641 | 0.847 | 0.658 | 0.863 | 0.505 | 0.906 | inconclusive | False |
+| GSE243292 | microglia | custom_mmc | 3,786 | 2,931 | 2,880 | 3,837 | 15 | 0.751 | 0.632 | 0.840 | 0.648 | 0.857 | 0.498 | 0.901 | inconclusive | False |
 | GSE243292 | microglia | fable | 2,854 | 2,640 | 2,630 | 2,864 | 15 | 0.918 | 0.798 | 0.970 | 0.841 | 1 | 0.683 | 0.983 | concordant | False |
 | GSE243292 | microglia | mapped | 3,977 | 3,818 | 3,776 | 4,019 | 15 | 0.940 | 0.897 | 0.965 | 0.908 | 0.973 | 0.710 | 0.990 | concordant | False |
 | GSE243292 | oligodendrocyte | azimuth | 32,867 | 32,045 | 31,723 | 33,189 | 15 | 0.956 | 0.941 | 0.967 | 0.943 | 0.969 | 0.732 | 0.994 | concordant | False |
 | GSE243292 | oligodendrocyte | clawbio | 43,134 | 43,430 | 43,059 | 43,505 | 15 | 0.990 | 0.986 | 0.992 | 0.987 | 0.993 | 0.780 | 1.000 | concordant | False |
 | GSE243292 | oligodendrocyte | custom_curated | 43,318 | 43,624 | 43,200 | 43,742 | 15 | 0.988 | 0.982 | 0.991 | 0.983 | 0.992 | 0.777 | 0.999 | concordant | False |
-| GSE243292 | oligodendrocyte | custom_mmc | 43,613 | 47,286 | 42,956 | 47,943 | 15 | 0.896 | 0.871 | 0.917 | 0.873 | 0.919 | 0.655 | 0.975 | concordant | False |
+| GSE243292 | oligodendrocyte | custom_mmc | 43,611 | 47,286 | 42,956 | 47,941 | 15 | 0.896 | 0.871 | 0.917 | 0.873 | 0.919 | 0.656 | 0.975 | concordant | False |
 | GSE243292 | oligodendrocyte | fable | 41,378 | 41,830 | 41,360 | 41,848 | 15 | 0.988 | 0.983 | 0.992 | 0.984 | 0.993 | 0.778 | 1.000 | concordant | False |
 | GSE243292 | oligodendrocyte | mapped | 43,594 | 45,183 | 43,442 | 45,335 | 15 | 0.958 | 0.951 | 0.965 | 0.951 | 0.965 | 0.735 | 0.995 | concordant | False |
 | GSE243292 | oligodendrocyte_precursor | azimuth | 2,906 | 2,901 | 2,561 | 3,246 | 15 | 0.789 | 0.681 | 0.867 | 0.697 | 0.884 | 0.537 | 0.923 | inconclusive | False |
 | GSE243292 | oligodendrocyte_precursor | clawbio | 6,025 | 5,974 | 5,968 | 6,031 | 15 | 0.990 | 0.981 | 0.994 | 0.984 | 0.996 | 0.780 | 1.000 | concordant | False |
 | GSE243292 | oligodendrocyte_precursor | custom_curated | 6,802 | 6,662 | 6,643 | 6,821 | 15 | 0.974 | 0.960 | 0.983 | 0.963 | 0.985 | 0.757 | 0.998 | concordant | False |
-| GSE243292 | oligodendrocyte_precursor | custom_mmc | 6,773 | 6,002 | 5,485 | 7,290 | 15 | 0.752 | 0.696 | 0.801 | 0.700 | 0.805 | 0.499 | 0.903 | inconclusive | False |
+| GSE243292 | oligodendrocyte_precursor | custom_mmc | 6,772 | 6,002 | 5,485 | 7,289 | 15 | 0.753 | 0.696 | 0.801 | 0.700 | 0.805 | 0.499 | 0.903 | inconclusive | False |
 | GSE243292 | oligodendrocyte_precursor | fable | 5,731 | 5,679 | 5,678 | 5,732 | 15 | 0.991 | 0.978 | 0.996 | 0.983 | 0.999 | 0.781 | 1.000 | concordant | False |
 | GSE243292 | oligodendrocyte_precursor | mapped | 6,848 | 6,718 | 6,662 | 6,904 | 15 | 0.965 | 0.951 | 0.975 | 0.953 | 0.977 | 0.744 | 0.996 | concordant | False |
 | GSE263468 | astrocyte | azimuth | 10,436 | 10,473 | 10,421 | 10,488 | 45 | 0.994 | 0.990 | 0.996 | 0.991 | 0.996 | 0.910 | 1.000 | concordant | False |
 | GSE263468 | astrocyte | clawbio | 14,120 | 14,146 | 14,112 | 14,154 | 45 | 0.997 | 0.995 | 0.998 | 0.996 | 0.999 | 0.916 | 1.000 | concordant | False |
 | GSE263468 | astrocyte | custom_curated | 14,534 | 14,548 | 14,521 | 14,561 | 45 | 0.997 | 0.996 | 0.998 | 0.996 | 0.998 | 0.916 | 1.000 | concordant | False |
-| GSE263468 | astrocyte | custom_mmc | 14,550 | 14,943 | 14,176 | 15,317 | 46 | 0.926 | 0.898 | 0.946 | 0.903 | 0.950 | 0.813 | 0.973 | concordant | False |
-| GSE263468 | astrocyte | f2_mmc | 14,691 | 15,281 | 14,317 | 15,655 | 46 | 0.915 | 0.884 | 0.937 | 0.889 | 0.942 | 0.799 | 0.967 | concordant | False |
+| GSE263468 | astrocyte | custom_mmc | 14,549 | 14,943 | 14,176 | 15,316 | 46 | 0.926 | 0.898 | 0.946 | 0.903 | 0.950 | 0.813 | 0.973 | concordant | False |
+| GSE263468 | astrocyte | f2_mmc | 14,690 | 15,281 | 14,317 | 15,654 | 46 | 0.915 | 0.884 | 0.937 | 0.889 | 0.942 | 0.799 | 0.967 | concordant | False |
 | GSE263468 | astrocyte | fable | 14,075 | 14,108 | 14,068 | 14,115 | 45 | 0.997 | 0.995 | 0.998 | 0.995 | 0.998 | 0.915 | 1.000 | concordant | False |
 | GSE263468 | astrocyte | mapped | 14,686 | 14,774 | 14,669 | 14,791 | 45 | 0.992 | 0.988 | 0.994 | 0.989 | 0.995 | 0.907 | 0.999 | concordant | False |
 | GSE263468 | endothelial | azimuth | 25 | 57 | 24 | 58 | 20 | 0.414 | 0.200 | 0.665 | 0.161 | 0.687 | 0.229 | 0.626 | discordant | False |
@@ -679,10 +679,10 @@ Source: F4 `per_class_jaccard_vs_authors.tsv`, subset `all`, denominator `both_l
 | GSE263468 | excitatory_neuron | azimuth | 242,988 | 242,574 | 242,417 | 243,145 | 46 | 0.997 | 0.996 | 0.998 | 0.996 | 0.998 | 0.917 | 1.000 | concordant | False |
 | GSE263468 | excitatory_neuron | clawbio | 259,717 | 259,587 | 259,247 | 260,057 | 46 | 0.997 | 0.996 | 0.998 | 0.996 | 0.998 | 0.917 | 1.000 | concordant | False |
 | GSE263468 | excitatory_neuron | custom_curated | 250,784 | 250,500 | 250,325 | 250,959 | 46 | 0.997 | 0.997 | 0.998 | 0.997 | 0.998 | 0.918 | 1.000 | concordant | False |
-| GSE263468 | excitatory_neuron | custom_mmc | 259,918 | 250,355 | 249,742 | 260,531 | 46 | 0.959 | 0.946 | 0.968 | 0.948 | 0.970 | 0.858 | 0.989 | concordant | False |
-| GSE263468 | excitatory_neuron | f2_mmc | 282,835 | 271,978 | 271,251 | 283,562 | 46 | 0.957 | 0.944 | 0.966 | 0.946 | 0.968 | 0.855 | 0.988 | concordant | False |
+| GSE263468 | excitatory_neuron | custom_mmc | 259,905 | 250,355 | 249,742 | 260,518 | 46 | 0.959 | 0.946 | 0.968 | 0.948 | 0.970 | 0.858 | 0.989 | concordant | False |
+| GSE263468 | excitatory_neuron | f2_mmc | 282,816 | 271,978 | 271,251 | 283,543 | 46 | 0.957 | 0.944 | 0.966 | 0.946 | 0.968 | 0.855 | 0.988 | concordant | False |
 | GSE263468 | excitatory_neuron | fable | 246,468 | 246,071 | 245,902 | 246,637 | 46 | 0.997 | 0.996 | 0.998 | 0.996 | 0.998 | 0.918 | 1.000 | concordant | False |
-| GSE263468 | excitatory_neuron | mapped | 282,927 | 281,752 | 281,432 | 283,247 | 46 | 0.994 | 0.992 | 0.995 | 0.992 | 0.995 | 0.912 | 1.000 | concordant | False |
+| GSE263468 | excitatory_neuron | mapped | 282,926 | 281,752 | 281,432 | 283,246 | 46 | 0.994 | 0.992 | 0.995 | 0.992 | 0.995 | 0.912 | 1.000 | concordant | False |
 | GSE263468 | fibroblast | azimuth | 13 | 16 | 13 | 16 | 10 |  |  |  |  |  |  |  | inconclusive | True |
 | GSE263468 | fibroblast | clawbio | 22 | 41 | 20 | 43 | 17 | 0.465 | 0.306 | 0.632 | 0.299 | 0.641 | 0.257 | 0.686 | discordant | False |
 | GSE263468 | fibroblast | custom_curated | 21 | 2 | 0 | 23 | 13 |  |  |  |  |  |  |  | inconclusive | True |
@@ -694,28 +694,28 @@ Source: F4 `per_class_jaccard_vs_authors.tsv`, subset `all`, denominator `both_l
 | GSE263468 | inhibitory_neuron | clawbio | 70,945 | 71,037 | 70,659 | 71,323 | 46 | 0.991 | 0.987 | 0.993 | 0.988 | 0.994 | 0.907 | 0.999 | concordant | False |
 | GSE263468 | inhibitory_neuron | custom_curated | 72,755 | 72,954 | 72,580 | 73,129 | 46 | 0.992 | 0.989 | 0.995 | 0.990 | 0.995 | 0.910 | 0.999 | concordant | False |
 | GSE263468 | inhibitory_neuron | custom_mmc | 73,138 | 80,809 | 72,588 | 81,359 | 46 | 0.892 | 0.857 | 0.920 | 0.862 | 0.925 | 0.771 | 0.953 | concordant | False |
-| GSE263468 | inhibitory_neuron | f2_mmc | 79,291 | 87,502 | 78,546 | 88,247 | 46 | 0.890 | 0.856 | 0.917 | 0.860 | 0.921 | 0.768 | 0.952 | concordant | False |
+| GSE263468 | inhibitory_neuron | f2_mmc | 79,288 | 87,502 | 78,546 | 88,244 | 46 | 0.890 | 0.856 | 0.917 | 0.860 | 0.921 | 0.768 | 0.952 | concordant | False |
 | GSE263468 | inhibitory_neuron | fable | 70,645 | 70,993 | 70,500 | 71,138 | 46 | 0.991 | 0.987 | 0.994 | 0.988 | 0.994 | 0.907 | 0.999 | concordant | False |
 | GSE263468 | inhibitory_neuron | mapped | 79,294 | 80,195 | 79,009 | 80,480 | 46 | 0.982 | 0.975 | 0.987 | 0.976 | 0.987 | 0.892 | 0.997 | concordant | False |
 | GSE263468 | microglia | azimuth | 2,763 | 2,752 | 2,744 | 2,771 | 42 | 0.990 | 0.980 | 0.995 | 0.984 | 0.998 | 0.899 | 0.999 | concordant | False |
 | GSE263468 | microglia | clawbio | 4,931 | 4,943 | 4,910 | 4,964 | 42 | 0.989 | 0.983 | 0.993 | 0.985 | 0.994 | 0.897 | 0.999 | concordant | False |
 | GSE263468 | microglia | custom_curated | 4,785 | 4,823 | 4,769 | 4,839 | 42 | 0.986 | 0.970 | 0.993 | 0.975 | 0.997 | 0.891 | 0.998 | concordant | False |
-| GSE263468 | microglia | custom_mmc | 4,784 | 4,768 | 4,701 | 4,851 | 42 | 0.969 | 0.943 | 0.984 | 0.950 | 0.991 | 0.866 | 0.993 | concordant | False |
-| GSE263468 | microglia | f2_mmc | 5,059 | 5,115 | 4,983 | 5,191 | 44 | 0.960 | 0.930 | 0.977 | 0.939 | 0.985 | 0.856 | 0.990 | concordant | False |
+| GSE263468 | microglia | custom_mmc | 4,618 | 4,585 | 4,535 | 4,668 | 42 | 0.972 | 0.944 | 0.986 | 0.953 | 0.993 | 0.870 | 0.994 | concordant | False |
+| GSE263468 | microglia | f2_mmc | 4,880 | 4,903 | 4,804 | 4,979 | 43 | 0.965 | 0.936 | 0.981 | 0.945 | 0.988 | 0.862 | 0.992 | concordant | False |
 | GSE263468 | microglia | fable | 4,642 | 4,665 | 4,629 | 4,678 | 42 | 0.990 | 0.982 | 0.994 | 0.984 | 0.996 | 0.898 | 0.999 | concordant | False |
-| GSE263468 | microglia | mapped | 5,057 | 5,109 | 5,034 | 5,132 | 43 | 0.981 | 0.965 | 0.990 | 0.970 | 0.993 | 0.886 | 0.997 | concordant | False |
+| GSE263468 | microglia | mapped | 5,052 | 5,100 | 5,029 | 5,123 | 43 | 0.982 | 0.966 | 0.990 | 0.971 | 0.994 | 0.887 | 0.997 | concordant | False |
 | GSE263468 | mural | azimuth | 60 | 38 | 31 | 67 | 23 | 0.463 | 0.302 | 0.631 | 0.291 | 0.633 | 0.279 | 0.657 | discordant | False |
 | GSE263468 | mural | clawbio | 97 | 18 | 13 | 102 | 30 | 0.127 | 0.053 | 0.278 | 0.019 | 0.235 | 0.050 | 0.290 | discordant | False |
 | GSE263468 | mural | custom_curated | 84 | 97 | 39 | 142 | 32 | 0.275 | 0.169 | 0.414 | 0.151 | 0.402 | 0.151 | 0.447 | discordant | False |
-| GSE263468 | mural | custom_mmc | 94 | 405 | 32 | 467 | 44 | 0.069 | 0.039 | 0.117 | 0.030 | 0.106 | 0.024 | 0.183 | discordant | False |
-| GSE263468 | mural | f2_mmc | 124 | 573 | 38 | 659 | 45 | 0.058 | 0.033 | 0.098 | 0.026 | 0.089 | 0.018 | 0.167 | discordant | False |
+| GSE263468 | mural | custom_mmc | 91 | 405 | 32 | 464 | 44 | 0.069 | 0.039 | 0.118 | 0.030 | 0.107 | 0.024 | 0.183 | discordant | False |
+| GSE263468 | mural | f2_mmc | 115 | 573 | 38 | 650 | 45 | 0.058 | 0.034 | 0.100 | 0.026 | 0.090 | 0.019 | 0.168 | discordant | False |
 | GSE263468 | mural | fable | 82 | 52 | 27 | 107 | 30 | 0.252 | 0.143 | 0.405 | 0.122 | 0.386 | 0.131 | 0.429 | discordant | False |
-| GSE263468 | mural | mapped | 122 | 128 | 42 | 208 | 37 | 0.202 | 0.131 | 0.298 | 0.120 | 0.288 | 0.104 | 0.356 | discordant | False |
+| GSE263468 | mural | mapped | 119 | 128 | 42 | 205 | 37 | 0.205 | 0.134 | 0.301 | 0.122 | 0.291 | 0.106 | 0.359 | discordant | False |
 | GSE263468 | oligodendrocyte | azimuth | 13,102 | 12,869 | 12,869 | 13,102 | 41 | 0.982 | 0.973 | 0.988 | 0.975 | 0.990 | 0.884 | 0.998 | concordant | False |
 | GSE263468 | oligodendrocyte | clawbio | 35,746 | 35,749 | 35,660 | 35,835 | 43 | 0.995 | 0.991 | 0.997 | 0.993 | 0.998 | 0.909 | 1.000 | concordant | False |
 | GSE263468 | oligodendrocyte | custom_curated | 35,831 | 35,792 | 35,736 | 35,887 | 44 | 0.996 | 0.993 | 0.997 | 0.994 | 0.998 | 0.912 | 1.000 | concordant | False |
 | GSE263468 | oligodendrocyte | custom_mmc | 35,992 | 36,195 | 35,634 | 36,553 | 45 | 0.975 | 0.959 | 0.985 | 0.963 | 0.988 | 0.880 | 0.995 | concordant | False |
-| GSE263468 | oligodendrocyte | f2_mmc | 36,584 | 36,703 | 36,161 | 37,126 | 45 | 0.974 | 0.959 | 0.984 | 0.963 | 0.987 | 0.879 | 0.995 | concordant | False |
+| GSE263468 | oligodendrocyte | f2_mmc | 36,583 | 36,703 | 36,161 | 37,125 | 45 | 0.974 | 0.959 | 0.984 | 0.963 | 0.987 | 0.879 | 0.995 | concordant | False |
 | GSE263468 | oligodendrocyte | fable | 35,004 | 34,977 | 34,931 | 35,050 | 43 | 0.997 | 0.994 | 0.998 | 0.995 | 0.998 | 0.912 | 1.000 | concordant | False |
 | GSE263468 | oligodendrocyte | mapped | 36,588 | 36,552 | 36,423 | 36,717 | 44 | 0.992 | 0.988 | 0.995 | 0.989 | 0.996 | 0.906 | 0.999 | concordant | False |
 | GSE263468 | oligodendrocyte_precursor | azimuth | 830 | 843 | 796 | 877 | 38 | 0.908 | 0.867 | 0.937 | 0.875 | 0.942 | 0.775 | 0.966 | concordant | False |
@@ -728,25 +728,25 @@ Source: F4 `per_class_jaccard_vs_authors.tsv`, subset `all`, denominator `both_l
 | GSE284141 | astrocyte | azimuth | 8,014 | 8,319 | 7,978 | 8,355 | 16 | 0.955 | 0.915 | 0.976 | 0.927 | 0.986 | 0.740 | 0.994 | concordant | False |
 | GSE284141 | astrocyte | clawbio | 9,700 | 10,090 | 9,627 | 10,163 | 16 | 0.947 | 0.890 | 0.975 | 0.909 | 0.988 | 0.730 | 0.992 | concordant | False |
 | GSE284141 | astrocyte | custom_curated | 9,591 | 9,671 | 9,524 | 9,738 | 16 | 0.978 | 0.946 | 0.991 | 0.959 | 0.999 | 0.773 | 0.998 | concordant | False |
-| GSE284141 | astrocyte | custom_mmc | 9,774 | 9,886 | 9,408 | 10,252 | 16 | 0.918 | 0.850 | 0.956 | 0.869 | 0.971 | 0.691 | 0.982 | concordant | False |
+| GSE284141 | astrocyte | custom_mmc | 9,772 | 9,886 | 9,408 | 10,250 | 16 | 0.918 | 0.851 | 0.956 | 0.869 | 0.971 | 0.692 | 0.982 | concordant | False |
 | GSE284141 | astrocyte | fable | 9,391 | 10,180 | 9,379 | 10,192 | 16 | 0.920 | 0.825 | 0.966 | 0.856 | 0.989 | 0.695 | 0.983 | concordant | False |
-| GSE284141 | astrocyte | mapped | 10,434 | 11,170 | 10,326 | 11,278 | 16 | 0.916 | 0.839 | 0.957 | 0.861 | 0.974 | 0.689 | 0.982 | concordant | False |
-| GSE284141 | endothelial | azimuth | 2,074 | 1,965 | 1,817 | 2,222 | 16 | 0.818 | 0.768 | 0.859 | 0.773 | 0.863 | 0.576 | 0.937 | concordant | False |
+| GSE284141 | astrocyte | mapped | 10,433 | 11,170 | 10,326 | 11,277 | 16 | 0.916 | 0.839 | 0.958 | 0.861 | 0.974 | 0.689 | 0.982 | concordant | False |
+| GSE284141 | endothelial | azimuth | 2,092 | 1,980 | 1,832 | 2,240 | 16 | 0.818 | 0.768 | 0.859 | 0.773 | 0.863 | 0.576 | 0.937 | concordant | False |
 | GSE284141 | endothelial | clawbio | 3,492 | 5,099 | 3,435 | 5,156 | 16 | 0.666 | 0.580 | 0.743 | 0.583 | 0.746 | 0.424 | 0.844 | discordant | False |
 | GSE284141 | endothelial | custom_curated | 2,443 | 2,535 | 2,328 | 2,650 | 16 | 0.878 | 0.827 | 0.916 | 0.835 | 0.923 | 0.644 | 0.967 | concordant | False |
-| GSE284141 | endothelial | custom_mmc | 2,544 | 1,991 | 1,821 | 2,714 | 16 | 0.671 | 0.571 | 0.757 | 0.574 | 0.768 | 0.428 | 0.847 | inconclusive | False |
+| GSE284141 | endothelial | custom_mmc | 2,538 | 1,991 | 1,821 | 2,708 | 16 | 0.672 | 0.572 | 0.759 | 0.575 | 0.770 | 0.430 | 0.848 | inconclusive | False |
 | GSE284141 | endothelial | fable | 2,913 | 3,611 | 2,807 | 3,717 | 16 | 0.755 | 0.664 | 0.828 | 0.675 | 0.836 | 0.510 | 0.901 | inconclusive | False |
 | GSE284141 | endothelial | mapped | 3,695 | 4,844 | 3,498 | 5,041 | 16 | 0.694 | 0.608 | 0.768 | 0.612 | 0.773 | 0.450 | 0.863 | inconclusive | False |
-| GSE284141 | excitatory_neuron | azimuth | 13,972 | 13,110 | 12,840 | 14,242 | 16 | 0.902 | 0.781 | 0.959 | 0.818 | 0.991 | 0.671 | 0.976 | concordant | False |
+| GSE284141 | excitatory_neuron | azimuth | 13,974 | 13,110 | 12,840 | 14,244 | 16 | 0.901 | 0.781 | 0.959 | 0.818 | 0.991 | 0.671 | 0.976 | concordant | False |
 | GSE284141 | excitatory_neuron | clawbio | 13,759 | 10,210 | 10,187 | 13,782 | 16 | 0.739 | 0.494 | 0.891 | 0.524 | 0.964 | 0.494 | 0.892 | inconclusive | False |
 | GSE284141 | excitatory_neuron | custom_curated | 13,973 | 12,478 | 12,332 | 14,119 | 16 | 0.873 | 0.635 | 0.965 | 0.710 | 1 | 0.638 | 0.964 | inconclusive | False |
-| GSE284141 | excitatory_neuron | custom_mmc | 15,848 | 13,045 | 12,487 | 16,406 | 16 | 0.761 | 0.558 | 0.889 | 0.587 | 0.939 | 0.516 | 0.905 | inconclusive | False |
+| GSE284141 | excitatory_neuron | custom_mmc | 15,844 | 13,045 | 12,487 | 16,402 | 16 | 0.761 | 0.559 | 0.889 | 0.587 | 0.939 | 0.516 | 0.905 | inconclusive | False |
 | GSE284141 | excitatory_neuron | fable | 15,342 | 11,474 | 11,333 | 15,483 | 16 | 0.732 | 0.528 | 0.869 | 0.551 | 0.919 | 0.487 | 0.887 | inconclusive | False |
-| GSE284141 | excitatory_neuron | mapped | 19,387 | 14,700 | 14,386 | 19,701 | 16 | 0.730 | 0.562 | 0.851 | 0.579 | 0.885 | 0.485 | 0.886 | inconclusive | False |
-| GSE284141 | fibroblast | azimuth | 191 | 151 | 147 | 195 | 16 | 0.754 | 0.640 | 0.841 | 0.645 | 0.856 | 0.509 | 0.901 | inconclusive | False |
+| GSE284141 | excitatory_neuron | mapped | 19,386 | 14,700 | 14,386 | 19,700 | 16 | 0.730 | 0.562 | 0.851 | 0.579 | 0.885 | 0.485 | 0.886 | inconclusive | False |
+| GSE284141 | fibroblast | azimuth | 191 | 152 | 147 | 196 | 16 | 0.750 | 0.639 | 0.836 | 0.644 | 0.850 | 0.505 | 0.898 | inconclusive | False |
 | GSE284141 | fibroblast | clawbio | 603 | 583 | 534 | 652 | 16 | 0.819 | 0.769 | 0.861 | 0.775 | 0.862 | 0.577 | 0.938 | concordant | False |
 | GSE284141 | fibroblast | custom_curated | 432 | 6 | 3 | 435 | 16 | 0.007 | 0.002 | 0.029 | 0.000 | 0.017 | 0.00019 | 0.205 | discordant | False |
-| GSE284141 | fibroblast | custom_mmc | 460 | 509 | 355 | 614 | 16 | 0.578 | 0.478 | 0.672 | 0.483 | 0.674 | 0.345 | 0.781 | discordant | False |
+| GSE284141 | fibroblast | custom_mmc | 457 | 509 | 355 | 611 | 16 | 0.581 | 0.480 | 0.676 | 0.485 | 0.678 | 0.348 | 0.783 | discordant | False |
 | GSE284141 | fibroblast | fable | 568 | 349 | 338 | 579 | 16 | 0.584 | 0.478 | 0.682 | 0.474 | 0.687 | 0.350 | 0.785 | discordant | False |
 | GSE284141 | fibroblast | mapped | 660 | 83 | 55 | 688 | 16 | 0.080 | 0.043 | 0.143 | 0.030 | 0.127 | 0.017 | 0.306 | discordant | False |
 | GSE284141 | inhibitory_neuron | azimuth | 8,708 | 9,252 | 8,690 | 9,270 | 16 | 0.937 | 0.869 | 0.971 | 0.890 | 0.986 | 0.717 | 0.989 | concordant | False |
@@ -755,34 +755,34 @@ Source: F4 `per_class_jaccard_vs_authors.tsv`, subset `all`, denominator `both_l
 | GSE284141 | inhibitory_neuron | custom_mmc | 9,235 | 10,656 | 9,068 | 10,823 | 16 | 0.838 | 0.687 | 0.924 | 0.716 | 0.959 | 0.598 | 0.947 | inconclusive | False |
 | GSE284141 | inhibitory_neuron | fable | 8,672 | 8,927 | 8,594 | 9,005 | 16 | 0.954 | 0.866 | 0.985 | 0.902 | 1 | 0.739 | 0.994 | concordant | False |
 | GSE284141 | inhibitory_neuron | mapped | 9,412 | 9,939 | 9,298 | 10,053 | 16 | 0.925 | 0.812 | 0.972 | 0.850 | 1 | 0.700 | 0.985 | concordant | False |
-| GSE284141 | lymphoid | azimuth | 234 | 566 | 214 | 586 | 16 | 0.365 | 0.198 | 0.573 | 0.158 | 0.579 | 0.178 | 0.605 | discordant | False |
+| GSE284141 | lymphoid | azimuth | 237 | 582 | 217 | 602 | 16 | 0.360 | 0.197 | 0.565 | 0.157 | 0.569 | 0.174 | 0.600 | discordant | False |
 | GSE284141 | lymphoid | clawbio | 306 | 252 | 244 | 314 | 15 | 0.777 | 0.620 | 0.881 | 0.649 | 0.916 | 0.524 | 0.917 | inconclusive | False |
 | GSE284141 | lymphoid | custom_curated | 219 | 177 | 175 | 221 | 16 | 0.792 | 0.680 | 0.872 | 0.698 | 0.879 | 0.548 | 0.923 | inconclusive | False |
 | GSE284141 | lymphoid | custom_mmc | 259 | 224 | 192 | 291 | 16 | 0.660 | 0.459 | 0.816 | 0.500 | 0.811 | 0.418 | 0.840 | inconclusive | False |
 | GSE284141 | lymphoid | fable | 286 | 231 | 213 | 304 | 16 | 0.701 | 0.552 | 0.816 | 0.567 | 0.832 | 0.457 | 0.867 | inconclusive | False |
 | GSE284141 | lymphoid | mapped | 360 | 326 | 255 | 431 | 16 | 0.592 | 0.408 | 0.753 | 0.412 | 0.781 | 0.357 | 0.791 | inconclusive | False |
-| GSE284141 | microglia | azimuth | 5,410 | 5,186 | 5,181 | 5,415 | 16 | 0.957 | 0.928 | 0.974 | 0.935 | 0.980 | 0.743 | 0.994 | concordant | False |
+| GSE284141 | microglia | azimuth | 5,416 | 5,186 | 5,181 | 5,421 | 16 | 0.956 | 0.927 | 0.974 | 0.934 | 0.980 | 0.741 | 0.994 | concordant | False |
 | GSE284141 | microglia | clawbio | 7,331 | 7,356 | 7,297 | 7,390 | 16 | 0.987 | 0.980 | 0.992 | 0.982 | 0.993 | 0.787 | 0.999 | concordant | False |
 | GSE284141 | microglia | custom_curated | 6,424 | 6,464 | 6,399 | 6,489 | 16 | 0.986 | 0.980 | 0.990 | 0.981 | 0.991 | 0.785 | 0.999 | concordant | False |
-| GSE284141 | microglia | custom_mmc | 6,460 | 6,193 | 6,104 | 6,549 | 16 | 0.932 | 0.907 | 0.951 | 0.911 | 0.954 | 0.710 | 0.987 | concordant | False |
+| GSE284141 | microglia | custom_mmc | 6,188 | 5,902 | 5,832 | 6,258 | 16 | 0.932 | 0.905 | 0.952 | 0.910 | 0.954 | 0.709 | 0.987 | concordant | False |
 | GSE284141 | microglia | fable | 6,870 | 6,849 | 6,796 | 6,923 | 16 | 0.982 | 0.961 | 0.991 | 0.968 | 0.996 | 0.778 | 0.999 | concordant | False |
-| GSE284141 | microglia | mapped | 7,677 | 7,733 | 7,605 | 7,805 | 16 | 0.974 | 0.960 | 0.984 | 0.963 | 0.986 | 0.767 | 0.998 | concordant | False |
+| GSE284141 | microglia | mapped | 7,677 | 7,731 | 7,605 | 7,803 | 16 | 0.975 | 0.960 | 0.984 | 0.963 | 0.986 | 0.768 | 0.998 | concordant | False |
 | GSE284141 | mural | azimuth | 1,485 | 1,487 | 1,377 | 1,595 | 16 | 0.863 | 0.825 | 0.894 | 0.831 | 0.897 | 0.626 | 0.960 | concordant | False |
 | GSE284141 | mural | clawbio | 2,030 | 1,701 | 1,619 | 2,112 | 16 | 0.767 | 0.707 | 0.817 | 0.714 | 0.821 | 0.522 | 0.908 | inconclusive | False |
 | GSE284141 | mural | custom_curated | 1,533 | 1,900 | 1,408 | 2,025 | 16 | 0.695 | 0.591 | 0.783 | 0.599 | 0.796 | 0.451 | 0.864 | inconclusive | False |
 | GSE284141 | mural | custom_mmc | 1,587 | 1,892 | 1,368 | 2,111 | 16 | 0.648 | 0.549 | 0.736 | 0.552 | 0.744 | 0.407 | 0.831 | discordant | False |
 | GSE284141 | mural | fable | 1,665 | 1,736 | 1,464 | 1,937 | 16 | 0.756 | 0.679 | 0.819 | 0.689 | 0.826 | 0.511 | 0.902 | inconclusive | False |
 | GSE284141 | mural | mapped | 2,219 | 2,598 | 1,894 | 2,923 | 16 | 0.648 | 0.561 | 0.726 | 0.567 | 0.732 | 0.407 | 0.831 | discordant | False |
-| GSE284141 | oligodendrocyte | azimuth | 16,136 | 16,048 | 15,478 | 16,706 | 16 | 0.926 | 0.874 | 0.958 | 0.883 | 0.968 | 0.702 | 0.985 | concordant | False |
+| GSE284141 | oligodendrocyte | azimuth | 16,139 | 16,048 | 15,478 | 16,709 | 16 | 0.926 | 0.874 | 0.958 | 0.882 | 0.968 | 0.702 | 0.985 | concordant | False |
 | GSE284141 | oligodendrocyte | clawbio | 26,152 | 28,009 | 25,804 | 28,357 | 16 | 0.910 | 0.802 | 0.962 | 0.825 | 0.989 | 0.682 | 0.979 | concordant | False |
 | GSE284141 | oligodendrocyte | custom_curated | 23,262 | 24,537 | 23,127 | 24,672 | 16 | 0.937 | 0.809 | 0.981 | 0.849 | 1 | 0.717 | 0.989 | concordant | False |
-| GSE284141 | oligodendrocyte | custom_mmc | 23,374 | 25,292 | 22,989 | 25,677 | 16 | 0.895 | 0.806 | 0.946 | 0.821 | 0.965 | 0.664 | 0.974 | concordant | False |
+| GSE284141 | oligodendrocyte | custom_mmc | 23,372 | 25,292 | 22,989 | 25,675 | 16 | 0.895 | 0.806 | 0.946 | 0.821 | 0.965 | 0.664 | 0.974 | concordant | False |
 | GSE284141 | oligodendrocyte | fable | 25,547 | 27,949 | 25,295 | 28,201 | 16 | 0.897 | 0.803 | 0.949 | 0.820 | 0.970 | 0.666 | 0.974 | concordant | False |
 | GSE284141 | oligodendrocyte | mapped | 26,916 | 29,359 | 26,439 | 29,836 | 16 | 0.886 | 0.794 | 0.940 | 0.809 | 0.959 | 0.653 | 0.970 | concordant | False |
 | GSE284141 | oligodendrocyte_precursor | azimuth | 1,491 | 1,631 | 1,427 | 1,695 | 16 | 0.842 | 0.785 | 0.886 | 0.791 | 0.893 | 0.602 | 0.949 | concordant | False |
 | GSE284141 | oligodendrocyte_precursor | clawbio | 5,899 | 5,928 | 5,897 | 5,930 | 16 | 0.994 | 0.990 | 0.997 | 0.991 | 0.998 | 0.798 | 1.000 | concordant | False |
 | GSE284141 | oligodendrocyte_precursor | custom_curated | 6,042 | 6,058 | 6,031 | 6,069 | 16 | 0.994 | 0.990 | 0.996 | 0.991 | 0.997 | 0.796 | 1.000 | concordant | False |
-| GSE284141 | oligodendrocyte_precursor | custom_mmc | 6,101 | 5,954 | 5,576 | 6,479 | 16 | 0.861 | 0.800 | 0.905 | 0.808 | 0.914 | 0.623 | 0.958 | concordant | False |
+| GSE284141 | oligodendrocyte_precursor | custom_mmc | 6,099 | 5,954 | 5,576 | 6,477 | 16 | 0.861 | 0.800 | 0.906 | 0.808 | 0.914 | 0.623 | 0.959 | concordant | False |
 | GSE284141 | oligodendrocyte_precursor | fable | 5,702 | 5,650 | 5,628 | 5,724 | 16 | 0.983 | 0.952 | 0.994 | 0.965 | 1 | 0.780 | 0.999 | concordant | False |
 | GSE284141 | oligodendrocyte_precursor | mapped | 6,378 | 6,386 | 6,299 | 6,465 | 16 | 0.974 | 0.936 | 0.990 | 0.950 | 0.999 | 0.767 | 0.998 | concordant | False |
 | GSE303823 | astrocyte | azimuth | 6,959 | 7,112 | 6,958 | 7,113 | 19 | 0.978 | 0.943 | 0.992 | 0.957 | 1 | 0.798 | 0.998 | concordant | False |
@@ -791,7 +791,7 @@ Source: F4 `per_class_jaccard_vs_authors.tsv`, subset `all`, denominator `both_l
 | GSE303823 | astrocyte | custom_mmc | 8,894 | 8,935 | 8,829 | 9,000 | 20 | 0.981 | 0.947 | 0.993 | 0.962 | 1 | 0.809 | 0.998 | concordant | False |
 | GSE303823 | astrocyte | fable | 7,734 | 7,772 | 7,726 | 7,780 | 20 | 0.993 | 0.942 | 0.999 | 0.976 | 1 | 0.827 | 1.000 | concordant | False |
 | GSE303823 | astrocyte | mapped | 8,606 | 8,663 | 8,593 | 8,676 | 20 | 0.990 | 0.969 | 0.997 | 0.979 | 1 | 0.823 | 1.000 | concordant | False |
-| GSE303823 | endothelial | azimuth | 442 | 434 | 434 | 442 | 19 | 0.982 | 0.926 | 0.996 | 0.954 | 1 | 0.803 | 0.999 | concordant | False |
+| GSE303823 | endothelial | azimuth | 443 | 435 | 435 | 443 | 19 | 0.982 | 0.926 | 0.996 | 0.954 | 1 | 0.803 | 0.999 | concordant | False |
 | GSE303823 | endothelial | clawbio | 236 | 253 | 232 | 257 | 8 | 0.903 | 0.802 | 0.955 | 0.826 | 0.979 | 0.559 | 0.986 | concordant | False |
 | GSE303823 | endothelial | custom_curated | 515 | 528 | 510 | 533 | 19 | 0.957 | 0.858 | 0.988 | 0.900 | 1 | 0.767 | 0.993 | concordant | False |
 | GSE303823 | endothelial | custom_mmc | 492 | 448 | 434 | 506 | 20 | 0.858 | 0.703 | 0.939 | 0.739 | 0.991 | 0.648 | 0.952 | inconclusive | False |
@@ -815,7 +815,7 @@ Source: F4 `per_class_jaccard_vs_authors.tsv`, subset `all`, denominator `both_l
 | GSE303823 | microglia | azimuth | 2,472 | 2,180 | 2,180 | 2,472 | 20 | 0.882 | 0.705 | 0.959 | 0.757 | 1 | 0.677 | 0.964 | inconclusive | False |
 | GSE303823 | microglia | clawbio | 1,929 | 1,943 | 1,920 | 1,952 | 8 | 0.984 | 0.958 | 0.994 | 0.969 | 1 | 0.654 | 0.999 | concordant | False |
 | GSE303823 | microglia | custom_curated | 3,593 | 3,446 | 3,413 | 3,626 | 20 | 0.941 | 0.810 | 0.984 | 0.862 | 1 | 0.752 | 0.988 | concordant | False |
-| GSE303823 | microglia | custom_mmc | 3,615 | 2,979 | 2,943 | 3,651 | 20 | 0.806 | 0.616 | 0.915 | 0.651 | 0.966 | 0.591 | 0.923 | inconclusive | False |
+| GSE303823 | microglia | custom_mmc | 3,526 | 2,890 | 2,854 | 3,562 | 20 | 0.801 | 0.607 | 0.913 | 0.642 | 0.965 | 0.585 | 0.920 | inconclusive | False |
 | GSE303823 | microglia | fable | 2,757 | 2,607 | 2,599 | 2,765 | 20 | 0.940 | 0.807 | 0.983 | 0.863 | 1 | 0.750 | 0.988 | concordant | False |
 | GSE303823 | microglia | mapped | 3,616 | 3,459 | 3,420 | 3,655 | 20 | 0.936 | 0.801 | 0.981 | 0.852 | 1 | 0.745 | 0.986 | concordant | False |
 | GSE303823 | oligodendrocyte | azimuth | 25,985 | 25,958 | 25,794 | 26,149 | 20 | 0.986 | 0.959 | 0.996 | 0.971 | 1 | 0.817 | 0.999 | concordant | False |
@@ -831,8 +831,8 @@ Source: F4 `per_class_jaccard_vs_authors.tsv`, subset `all`, denominator `both_l
 | GSE303823 | oligodendrocyte_precursor | fable | 3,611 | 3,594 | 3,594 | 3,611 | 20 | 0.995 | 0.989 | 0.998 | 0.992 | 0.999 | 0.831 | 1.000 | concordant | False |
 | GSE303823 | oligodendrocyte_precursor | mapped | 3,851 | 3,895 | 3,834 | 3,912 | 20 | 0.980 | 0.946 | 0.993 | 0.958 | 1 | 0.807 | 0.998 | concordant | False |
 | GSE327289 | endothelial | clawbio | 6,733 | 6,737 | 6,733 | 6,737 | 23 | 0.999 | 0.998 | 1.000 | 0.999 | 1 | 0.856 | 1.000 | concordant | False |
-| GSE327289 | endothelial | custom_curated | 10,593 | 10,473 | 10,467 | 10,599 | 71 | 0.988 | 0.981 | 0.992 | 0.982 | 0.993 | 0.927 | 0.998 | concordant | False |
-| GSE327289 | endothelial | custom_mmc | 10,589 | 10,598 | 10,566 | 10,621 | 71 | 0.995 | 0.993 | 0.996 | 0.993 | 0.996 | 0.939 | 1.000 | concordant | False |
+| GSE327289 | endothelial | custom_curated | 10,593 | 10,475 | 10,467 | 10,601 | 71 | 0.987 | 0.981 | 0.992 | 0.982 | 0.993 | 0.927 | 0.998 | concordant | False |
+| GSE327289 | endothelial | custom_mmc | 10,590 | 10,598 | 10,566 | 10,622 | 71 | 0.995 | 0.993 | 0.996 | 0.993 | 0.996 | 0.939 | 1.000 | concordant | False |
 | GSE327289 | endothelial | fable | 9,613 | 9,610 | 9,608 | 9,615 | 71 | 0.999 | 0.998 | 1.000 | 0.999 | 1.000 | 0.947 | 1.000 | concordant | False |
 | GSE327289 | endothelial | mapped | 10,635 | 10,517 | 10,509 | 10,643 | 71 | 0.987 | 0.981 | 0.992 | 0.982 | 0.993 | 0.927 | 0.998 | concordant | False |
 | GSE327289 | fibroblast | clawbio | 1,186 | 1,186 | 1,186 | 1,186 | 23 | 1 | 0.857 | 1 |  |  | 0.857 | 1 | concordant | False |
@@ -841,19 +841,20 @@ Source: F4 `per_class_jaccard_vs_authors.tsv`, subset `all`, denominator `both_l
 | GSE327289 | fibroblast | fable | 2,720 | 2,872 | 2,714 | 2,878 | 71 | 0.943 | 0.926 | 0.956 | 0.928 | 0.958 | 0.863 | 0.978 | concordant | False |
 | GSE327289 | fibroblast | mapped | 3,320 | 2,906 | 2,906 | 3,320 | 71 | 0.875 | 0.843 | 0.902 | 0.845 | 0.905 | 0.779 | 0.933 | concordant | False |
 | GSE327289 | lymphoid | clawbio | 3,292 | 3,292 | 3,292 | 3,292 | 23 | 1 | 0.857 | 1 |  |  | 0.857 | 1 | concordant | False |
-| GSE327289 | lymphoid | custom_curated | 5,958 | 5,939 | 5,939 | 5,958 | 71 | 0.997 | 0.990 | 0.999 | 0.993 | 1 | 0.943 | 1.000 | concordant | False |
+| GSE327289 | lymphoid | custom_curated | 5,958 | 5,940 | 5,939 | 5,959 | 71 | 0.997 | 0.990 | 0.999 | 0.993 | 1 | 0.942 | 1.000 | concordant | False |
 | GSE327289 | lymphoid | custom_mmc | 6,998 | 7,012 | 6,998 | 7,012 | 71 | 0.998 | 0.995 | 0.999 | 0.996 | 1.000 | 0.945 | 1.000 | concordant | False |
 | GSE327289 | lymphoid | fable | 6,270 | 6,310 | 6,270 | 6,310 | 71 | 0.994 | 0.984 | 0.997 | 0.988 | 1.000 | 0.937 | 0.999 | concordant | False |
 | GSE327289 | lymphoid | mapped | 6,854 | 6,836 | 6,835 | 6,855 | 71 | 0.997 | 0.992 | 0.999 | 0.994 | 1 | 0.943 | 1.000 | concordant | False |
 | GSE327289 | mural | clawbio | 1,960 | 1,957 | 1,957 | 1,960 | 23 | 0.998 | 0.992 | 1.000 | 0.996 | 1 | 0.854 | 1.000 | concordant | False |
-| GSE327289 | mural | custom_curated | 6,070 | 6,623 | 6,064 | 6,629 | 71 | 0.915 | 0.894 | 0.932 | 0.896 | 0.934 | 0.827 | 0.960 | concordant | False |
+| GSE327289 | mural | custom_curated | 6,070 | 6,665 | 6,064 | 6,671 | 71 | 0.909 | 0.887 | 0.927 | 0.889 | 0.929 | 0.820 | 0.956 | concordant | False |
 | GSE327289 | mural | custom_mmc | 6,071 | 6,103 | 6,065 | 6,109 | 71 | 0.993 | 0.989 | 0.995 | 0.990 | 0.996 | 0.936 | 0.999 | concordant | False |
 | GSE327289 | mural | fable | 5,233 | 5,080 | 5,072 | 5,241 | 71 | 0.968 | 0.961 | 0.973 | 0.962 | 0.974 | 0.897 | 0.990 | concordant | False |
 | GSE327289 | mural | mapped | 6,087 | 6,682 | 6,081 | 6,688 | 71 | 0.909 | 0.888 | 0.927 | 0.890 | 0.929 | 0.820 | 0.957 | concordant | False |
 | GSE327289 | other_myeloid | clawbio | 2,136 | 2,135 | 2,135 | 2,136 | 23 | 1.000 | 0.996 | 1.000 | 0.998 | 1 | 0.856 | 1.000 | concordant | False |
-| GSE327289 | other_myeloid | custom_mmc | 97 | 45 | 42 | 100 | 39 | 0.420 | 0.199 | 0.679 | 0.145 | 0.711 | 0.279 | 0.575 | discordant | False |
+| GSE327289 | other_myeloid | custom_curated | 199 | 154 | 154 | 199 | 39 | 0.774 | 0.570 | 0.898 | 0.613 | 0.957 | 0.622 | 0.877 | inconclusive | False |
+| GSE327289 | other_myeloid | custom_mmc | 5,793 | 5,742 | 5,738 | 5,797 | 71 | 0.990 | 0.984 | 0.994 | 0.985 | 0.994 | 0.931 | 0.999 | concordant | False |
 | GSE327289 | other_myeloid | fable | 3,537 | 3,501 | 3,498 | 3,540 | 71 | 0.988 | 0.973 | 0.995 | 0.979 | 0.998 | 0.928 | 0.998 | concordant | False |
-| GSE327289 | other_myeloid | mapped | 67 | 22 | 22 | 67 | 35 | 0.328 | 0.197 | 0.493 | 0.171 | 0.481 | 0.197 | 0.494 | discordant | False |
+| GSE327289 | other_myeloid | mapped | 221 | 176 | 176 | 221 | 44 | 0.796 | 0.624 | 0.902 | 0.661 | 0.947 | 0.656 | 0.889 | inconclusive | False |
 
 ## A7. F6: RBFOX3 by neuronal subclass, unsorted nuclei
 
@@ -880,308 +881,163 @@ Source: F6 `rbfox3_by_subtype.tsv` (README beside it). Unsorted nuclei only; fix
 | 17 | Pvalb | inhibitory_neuron | -0.773 | -1.035 | -0.433 | 17 | 0.208 | 0.116 | 0.147 | 0.195 |
 | 18 | Chandelier | inhibitory_neuron | -2.450 | -3.294 | -1.758 | 18 | 0.051 | 0.045 | 0.038 | 0.060 |
 
-## A8. F3: off-target share of the NeuN-sorted fraction
+## A8. F3: off-target share of the NeuN-sorted fraction, every labelling
 
-Source: `fasttrack/negative/tidy/ (F3)offtarget_share.tsv`.
+Source: F3 `tidy/offtarget_share.tsv`, denominator all deposited nuclei; shares are proportions (0.0082 = 0.82%). KG = Korn-Graubard (primary); KG-bm = its bias-reduced version. Labellings: cus/fab/cla curated teams; cus_mmc custom MapMyCells; *_ct_* the teams' CellTypist labels (fail the control, not used); az Azimuth (variants by confidence cut); f2_mmc our MapMyCells; X+f2 / X+az a team's labels with its QC-removed nuclei filled by ours; author the authors'.
 
-| study | labelling | labelling_kind | denominator | stratum | n_events | n_cells | n_donors | estimate | kg_lo | kg_hi | wilson_lo | wilson_hi | kg_bm_lo | kg_bm_hi | n_eff_kg |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| GSE263468 | az | ours blind (Azimuth) | all | all | 1,071 | 259,454 | 46 | 0.004 | 0.003 | 0.006 | 0.003 | 0.006 | 0.003 | 0.006 | 5997.180 |
-| GSE263468 | az | ours blind (Azimuth) | all | 10x | 910 | 175,399 | 25 | 0.005 | 0.003 | 0.008 | 0.003 | 0.008 | 0.003 | 0.008 | 3215.700 |
-| GSE263468 | az | ours blind (Azimuth) | all | dropseq | 161 | 84,055 | 37 | 0.002 | 0.001 | 0.003 | 0.001 | 0.003 | 0.001 | 0.003 | 20493.800 |
-| GSE263468 | az | ours blind (Azimuth) | all | chem:10x_3p_v2 | 226 | 32,575 | 6 | 0.007 | 0.002 | 0.016 | 0.003 | 0.016 | 0.002 | 0.017 | 724.375 |
-| GSE263468 | az | ours blind (Azimuth) | all | chem:10x_3p_v3 | 684 | 142,824 | 21 | 0.005 | 0.002 | 0.009 | 0.003 | 0.009 | 0.002 | 0.009 | 2271.340 |
-| GSE263468 | az | ours blind (Azimuth) | qc | all | 1,059 | 247,635 | 46 | 0.004 | 0.003 | 0.006 | 0.003 | 0.006 | 0.003 | 0.006 | 5823.200 |
-| GSE263468 | az | ours blind (Azimuth) | qc | 10x | 898 | 164,233 | 25 | 0.005 | 0.003 | 0.009 | 0.003 | 0.009 | 0.003 | 0.009 | 3046.890 |
-| GSE263468 | az | ours blind (Azimuth) | qc | dropseq | 161 | 83,402 | 37 | 0.002 | 0.001 | 0.003 | 0.001 | 0.003 | 0.001 | 0.003 | 20154.500 |
-| GSE263468 | az | ours blind (Azimuth) | qc | chem:10x_3p_v2 | 222 | 28,782 | 6 | 0.008 | 0.003 | 0.016 | 0.004 | 0.016 | 0.002 | 0.019 | 850.365 |
-| GSE263468 | az | ours blind (Azimuth) | qc | chem:10x_3p_v3 | 676 | 135,451 | 21 | 0.005 | 0.002 | 0.009 | 0.003 | 0.009 | 0.002 | 0.009 | 2155.110 |
-| GSE263468 | az_raw | ours blind (Azimuth) | all | all | 1,139 | 259,454 | 46 | 0.004 | 0.003 | 0.006 | 0.003 | 0.006 | 0.003 | 0.007 | 5676.360 |
-| GSE263468 | az_raw | ours blind (Azimuth) | all | 10x | 959 | 175,399 | 25 | 0.005 | 0.003 | 0.009 | 0.003 | 0.009 | 0.003 | 0.009 | 3019.620 |
-| GSE263468 | az_raw | ours blind (Azimuth) | all | dropseq | 180 | 84,055 | 37 | 0.002 | 0.002 | 0.003 | 0.002 | 0.003 | 0.001 | 0.003 | 17876.800 |
-| GSE263468 | az_raw | ours blind (Azimuth) | all | chem:10x_3p_v2 | 243 | 32,575 | 6 | 0.007 | 0.002 | 0.018 | 0.003 | 0.018 | 0.002 | 0.019 | 616.863 |
-| GSE263468 | az_raw | ours blind (Azimuth) | all | chem:10x_3p_v3 | 716 | 142,824 | 21 | 0.005 | 0.002 | 0.009 | 0.003 | 0.009 | 0.002 | 0.009 | 2174.650 |
-| GSE263468 | az_raw | ours blind (Azimuth) | qc | all | 1,126 | 247,635 | 46 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5515.850 |
-| GSE263468 | az_raw | ours blind (Azimuth) | qc | 10x | 946 | 164,233 | 25 | 0.006 | 0.003 | 0.009 | 0.004 | 0.009 | 0.003 | 0.009 | 2862.250 |
-| GSE263468 | az_raw | ours blind (Azimuth) | qc | dropseq | 180 | 83,402 | 37 | 0.002 | 0.002 | 0.003 | 0.002 | 0.003 | 0.001 | 0.003 | 17611.600 |
-| GSE263468 | az_raw | ours blind (Azimuth) | qc | chem:10x_3p_v2 | 239 | 28,782 | 6 | 0.008 | 0.003 | 0.018 | 0.004 | 0.018 | 0.002 | 0.021 | 710.825 |
-| GSE263468 | az_raw | ours blind (Azimuth) | qc | chem:10x_3p_v3 | 707 | 135,451 | 21 | 0.005 | 0.003 | 0.009 | 0.003 | 0.009 | 0.002 | 0.010 | 2061.990 |
-| GSE263468 | az_c0.3 | ours blind (Azimuth) | all | all | 1,131 | 259,454 | 46 | 0.004 | 0.003 | 0.006 | 0.003 | 0.006 | 0.003 | 0.007 | 5676.290 |
-| GSE263468 | az_c0.3 | ours blind (Azimuth) | all | 10x | 954 | 175,399 | 25 | 0.005 | 0.003 | 0.009 | 0.003 | 0.009 | 0.003 | 0.009 | 3024.790 |
-| GSE263468 | az_c0.3 | ours blind (Azimuth) | all | dropseq | 177 | 84,055 | 37 | 0.002 | 0.002 | 0.003 | 0.002 | 0.003 | 0.001 | 0.003 | 19085.400 |
-| GSE263468 | az_c0.3 | ours blind (Azimuth) | all | chem:10x_3p_v2 | 242 | 32,575 | 6 | 0.007 | 0.002 | 0.018 | 0.003 | 0.018 | 0.002 | 0.019 | 626.144 |
-| GSE263468 | az_c0.3 | ours blind (Azimuth) | all | chem:10x_3p_v3 | 712 | 142,824 | 21 | 0.005 | 0.002 | 0.009 | 0.003 | 0.009 | 0.002 | 0.009 | 2172.860 |
-| GSE263468 | az_c0.3 | ours blind (Azimuth) | qc | all | 1,118 | 247,635 | 46 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5515.160 |
-| GSE263468 | az_c0.3 | ours blind (Azimuth) | qc | 10x | 941 | 164,233 | 25 | 0.006 | 0.003 | 0.009 | 0.004 | 0.009 | 0.003 | 0.009 | 2867.370 |
-| GSE263468 | az_c0.3 | ours blind (Azimuth) | qc | dropseq | 177 | 83,402 | 37 | 0.002 | 0.002 | 0.003 | 0.002 | 0.003 | 0.001 | 0.003 | 18781.900 |
-| GSE263468 | az_c0.3 | ours blind (Azimuth) | qc | chem:10x_3p_v2 | 238 | 28,782 | 6 | 0.008 | 0.003 | 0.018 | 0.004 | 0.018 | 0.002 | 0.021 | 723.517 |
-| GSE263468 | az_c0.3 | ours blind (Azimuth) | qc | chem:10x_3p_v3 | 703 | 135,451 | 21 | 0.005 | 0.003 | 0.009 | 0.003 | 0.009 | 0.002 | 0.010 | 2060.590 |
-| GSE263468 | az_c0.7 | ours blind (Azimuth) | all | all | 897 | 259,454 | 46 | 0.003 | 0.002 | 0.005 | 0.002 | 0.005 | 0.002 | 0.005 | 6964.330 |
-| GSE263468 | az_c0.7 | ours blind (Azimuth) | all | 10x | 768 | 175,399 | 25 | 0.004 | 0.003 | 0.007 | 0.003 | 0.007 | 0.002 | 0.007 | 3735.420 |
-| GSE263468 | az_c0.7 | ours blind (Azimuth) | all | dropseq | 129 | 84,055 | 37 | 0.002 | 0.001 | 0.002 | 0.001 | 0.002 | 0.001 | 0.002 | 23475.200 |
-| GSE263468 | az_c0.7 | ours blind (Azimuth) | all | chem:10x_3p_v2 | 190 | 32,575 | 6 | 0.006 | 0.002 | 0.012 | 0.003 | 0.012 | 0.002 | 0.013 | 1091.790 |
-| GSE263468 | az_c0.7 | ours blind (Azimuth) | all | chem:10x_3p_v3 | 578 | 142,824 | 21 | 0.004 | 0.002 | 0.007 | 0.002 | 0.007 | 0.002 | 0.008 | 2541.040 |
-| GSE263468 | az_c0.7 | ours blind (Azimuth) | qc | all | 887 | 247,635 | 46 | 0.004 | 0.002 | 0.005 | 0.002 | 0.005 | 0.002 | 0.005 | 6732.650 |
-| GSE263468 | az_c0.7 | ours blind (Azimuth) | qc | 10x | 758 | 164,233 | 25 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.008 | 3517.970 |
-| GSE263468 | az_c0.7 | ours blind (Azimuth) | qc | dropseq | 129 | 83,402 | 37 | 0.002 | 0.001 | 0.002 | 0.001 | 0.002 | 0.001 | 0.002 | 23081.900 |
-| GSE263468 | az_c0.7 | ours blind (Azimuth) | qc | chem:10x_3p_v2 | 187 | 28,782 | 6 | 0.006 | 0.003 | 0.012 | 0.003 | 0.012 | 0.002 | 0.014 | 1400.810 |
-| GSE263468 | az_c0.7 | ours blind (Azimuth) | qc | chem:10x_3p_v3 | 571 | 135,451 | 21 | 0.004 | 0.002 | 0.008 | 0.002 | 0.008 | 0.002 | 0.008 | 2398.640 |
-| GSE263468 | cus_mmc | team per-cell MapMyCells | all | all | 3,788 | 259,454 | 46 | 0.015 | 0.011 | 0.018 | 0.012 | 0.018 | 0.011 | 0.019 | 4601.300 |
-| GSE263468 | cus_mmc | team per-cell MapMyCells | all | 10x | 1,915 | 175,399 | 25 | 0.011 | 0.007 | 0.016 | 0.007 | 0.016 | 0.007 | 0.016 | 2150.570 |
-| GSE263468 | cus_mmc | team per-cell MapMyCells | all | dropseq | 1,873 | 84,055 | 37 | 0.022 | 0.020 | 0.025 | 0.020 | 0.025 | 0.020 | 0.025 | 11333.100 |
-| GSE263468 | cus_mmc | team per-cell MapMyCells | all | chem:10x_3p_v2 | 404 | 32,575 | 6 | 0.012 | 0.005 | 0.024 | 0.006 | 0.024 | 0.005 | 0.026 | 673.631 |
-| GSE263468 | cus_mmc | team per-cell MapMyCells | all | chem:10x_3p_v3 | 1,511 | 142,824 | 21 | 0.011 | 0.006 | 0.017 | 0.006 | 0.017 | 0.006 | 0.018 | 1471.520 |
-| GSE263468 | cus_mmc | team per-cell MapMyCells | final | all | 3,788 | 238,902 | 46 | 0.016 | 0.012 | 0.020 | 0.013 | 0.020 | 0.012 | 0.020 | 4474.870 |
-| GSE263468 | cus_mmc | team per-cell MapMyCells | final | 10x | 1,915 | 157,350 | 25 | 0.012 | 0.008 | 0.018 | 0.008 | 0.018 | 0.008 | 0.018 | 2016.700 |
-| GSE263468 | cus_mmc | team per-cell MapMyCells | final | dropseq | 1,873 | 81,552 | 37 | 0.023 | 0.020 | 0.026 | 0.020 | 0.026 | 0.020 | 0.026 | 10819.400 |
-| GSE263468 | cus_mmc | team per-cell MapMyCells | final | chem:10x_3p_v2 | 404 | 28,357 | 6 | 0.014 | 0.008 | 0.024 | 0.009 | 0.024 | 0.007 | 0.026 | 1024.640 |
-| GSE263468 | cus_mmc | team per-cell MapMyCells | final | chem:10x_3p_v3 | 1,511 | 128,993 | 21 | 0.012 | 0.007 | 0.019 | 0.007 | 0.019 | 0.007 | 0.019 | 1360.250 |
-| GSE263468 | cus_mmc | team per-cell MapMyCells | qc | all | 3,788 | 247,635 | 46 | 0.015 | 0.012 | 0.019 | 0.012 | 0.019 | 0.012 | 0.020 | 4514.600 |
-| GSE263468 | cus_mmc | team per-cell MapMyCells | qc | 10x | 1,915 | 164,233 | 25 | 0.012 | 0.007 | 0.017 | 0.008 | 0.017 | 0.007 | 0.018 | 2062.360 |
-| GSE263468 | cus_mmc | team per-cell MapMyCells | qc | dropseq | 1,873 | 83,402 | 37 | 0.022 | 0.020 | 0.025 | 0.020 | 0.025 | 0.020 | 0.026 | 11209.400 |
-| GSE263468 | cus_mmc | team per-cell MapMyCells | qc | chem:10x_3p_v2 | 404 | 28,782 | 6 | 0.014 | 0.008 | 0.023 | 0.008 | 0.023 | 0.007 | 0.026 | 1006.110 |
-| GSE263468 | cus_mmc | team per-cell MapMyCells | qc | chem:10x_3p_v3 | 1,511 | 135,451 | 21 | 0.011 | 0.006 | 0.018 | 0.007 | 0.018 | 0.006 | 0.019 | 1405.820 |
-| GSE263468 | f2_mmc | ours blind (MapMyCells) | all | all | 4,369 | 259,454 | 46 | 0.017 | 0.013 | 0.021 | 0.013 | 0.021 | 0.013 | 0.021 | 4559.130 |
-| GSE263468 | f2_mmc | ours blind (MapMyCells) | all | 10x | 2,099 | 175,399 | 25 | 0.012 | 0.008 | 0.017 | 0.008 | 0.017 | 0.008 | 0.018 | 2273.980 |
-| GSE263468 | f2_mmc | ours blind (MapMyCells) | all | dropseq | 2,270 | 84,055 | 37 | 0.027 | 0.024 | 0.031 | 0.024 | 0.031 | 0.024 | 0.031 | 8881.460 |
-| GSE263468 | f2_mmc | ours blind (MapMyCells) | all | chem:10x_3p_v2 | 432 | 32,575 | 6 | 0.013 | 0.006 | 0.024 | 0.007 | 0.024 | 0.006 | 0.026 | 775.179 |
-| GSE263468 | f2_mmc | ours blind (MapMyCells) | all | chem:10x_3p_v3 | 1,667 | 142,824 | 21 | 0.012 | 0.007 | 0.018 | 0.007 | 0.018 | 0.007 | 0.019 | 1555.570 |
-| GSE263468 | f2_mmc | ours blind (MapMyCells) | qc | all | 4,272 | 247,635 | 46 | 0.017 | 0.014 | 0.022 | 0.014 | 0.022 | 0.013 | 0.022 | 4371.790 |
-| GSE263468 | f2_mmc | ours blind (MapMyCells) | qc | 10x | 2,020 | 164,233 | 25 | 0.012 | 0.008 | 0.018 | 0.008 | 0.018 | 0.008 | 0.018 | 2104.480 |
-| GSE263468 | f2_mmc | ours blind (MapMyCells) | qc | dropseq | 2,252 | 83,402 | 37 | 0.027 | 0.024 | 0.031 | 0.024 | 0.031 | 0.024 | 0.031 | 8897.120 |
-| GSE263468 | f2_mmc | ours blind (MapMyCells) | qc | chem:10x_3p_v2 | 418 | 28,782 | 6 | 0.015 | 0.008 | 0.023 | 0.009 | 0.023 | 0.007 | 0.026 | 1121.530 |
-| GSE263468 | f2_mmc | ours blind (MapMyCells) | qc | chem:10x_3p_v3 | 1,602 | 135,451 | 21 | 0.012 | 0.007 | 0.019 | 0.007 | 0.019 | 0.007 | 0.019 | 1432.440 |
-| GSE263468 | cus | team curated | all | all | 2,140 | 259,454 | 46 | 0.008 | 0.006 | 0.012 | 0.006 | 0.012 | 0.006 | 0.012 | 3892.680 |
-| GSE263468 | cus | team curated | all | 10x | 1,713 | 175,399 | 25 | 0.010 | 0.006 | 0.015 | 0.006 | 0.015 | 0.006 | 0.015 | 1965.420 |
-| GSE263468 | cus | team curated | all | dropseq | 427 | 84,055 | 37 | 0.005 | 0.004 | 0.007 | 0.004 | 0.007 | 0.003 | 0.007 | 6528.770 |
-| GSE263468 | cus | team curated | all | chem:10x_3p_v2 | 340 | 32,575 | 6 | 0.010 | 0.004 | 0.023 | 0.005 | 0.023 | 0.003 | 0.024 | 571.031 |
-| GSE263468 | cus | team curated | all | chem:10x_3p_v3 | 1,373 | 142,824 | 21 | 0.010 | 0.005 | 0.016 | 0.006 | 0.016 | 0.005 | 0.017 | 1354.120 |
-| GSE263468 | cus | team curated | final | all | 2,140 | 238,902 | 46 | 0.009 | 0.006 | 0.013 | 0.006 | 0.013 | 0.006 | 0.013 | 3740.080 |
-| GSE263468 | cus | team curated | final | 10x | 1,713 | 157,350 | 25 | 0.011 | 0.007 | 0.017 | 0.007 | 0.017 | 0.007 | 0.017 | 1837.240 |
-| GSE263468 | cus | team curated | final | dropseq | 427 | 81,552 | 37 | 0.005 | 0.004 | 0.007 | 0.004 | 0.007 | 0.004 | 0.007 | 6320.270 |
-| GSE263468 | cus | team curated | final | chem:10x_3p_v2 | 340 | 28,357 | 6 | 0.012 | 0.006 | 0.023 | 0.006 | 0.023 | 0.004 | 0.026 | 756.728 |
-| GSE263468 | cus | team curated | final | chem:10x_3p_v3 | 1,373 | 128,993 | 21 | 0.011 | 0.006 | 0.018 | 0.006 | 0.018 | 0.006 | 0.018 | 1,252 |
-| GSE263468 | cus | team curated | qc | all | 2,140 | 247,635 | 46 | 0.009 | 0.006 | 0.012 | 0.006 | 0.012 | 0.006 | 0.012 | 3814.140 |
-| GSE263468 | cus | team curated | qc | 10x | 1,713 | 164,233 | 25 | 0.010 | 0.006 | 0.016 | 0.007 | 0.016 | 0.006 | 0.016 | 1882.020 |
-| GSE263468 | cus | team curated | qc | dropseq | 427 | 83,402 | 37 | 0.005 | 0.004 | 0.007 | 0.004 | 0.007 | 0.003 | 0.007 | 6472.280 |
-| GSE263468 | cus | team curated | qc | chem:10x_3p_v2 | 340 | 28,782 | 6 | 0.012 | 0.005 | 0.022 | 0.006 | 0.022 | 0.004 | 0.026 | 751.170 |
-| GSE263468 | cus | team curated | qc | chem:10x_3p_v3 | 1,373 | 135,451 | 21 | 0.010 | 0.005 | 0.017 | 0.006 | 0.017 | 0.005 | 0.018 | 1294.360 |
-| GSE263468 | fab | team curated | all | all | 1,822 | 259,454 | 46 | 0.007 | 0.005 | 0.010 | 0.005 | 0.010 | 0.005 | 0.010 | 4021.350 |
-| GSE263468 | fab | team curated | all | 10x | 1,445 | 175,399 | 25 | 0.008 | 0.005 | 0.013 | 0.005 | 0.013 | 0.005 | 0.013 | 2096.890 |
-| GSE263468 | fab | team curated | all | dropseq | 377 | 84,055 | 37 | 0.004 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5667.660 |
-| GSE263468 | fab | team curated | all | chem:10x_3p_v2 | 310 | 32,575 | 6 | 0.010 | 0.003 | 0.022 | 0.004 | 0.022 | 0.003 | 0.024 | 532.978 |
-| GSE263468 | fab | team curated | all | chem:10x_3p_v3 | 1,135 | 142,824 | 21 | 0.008 | 0.004 | 0.014 | 0.005 | 0.014 | 0.004 | 0.014 | 1450.870 |
-| GSE263468 | fab | team curated | final | all | 1,822 | 233,700 | 46 | 0.008 | 0.005 | 0.011 | 0.005 | 0.011 | 0.005 | 0.011 | 3695.560 |
-| GSE263468 | fab | team curated | final | 10x | 1,445 | 155,219 | 25 | 0.009 | 0.006 | 0.015 | 0.006 | 0.015 | 0.005 | 0.015 | 1904.300 |
-| GSE263468 | fab | team curated | final | dropseq | 377 | 78,481 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5292.680 |
-| GSE263468 | fab | team curated | final | chem:10x_3p_v2 | 310 | 29,998 | 6 | 0.010 | 0.004 | 0.023 | 0.005 | 0.023 | 0.003 | 0.025 | 519.473 |
-| GSE263468 | fab | team curated | final | chem:10x_3p_v3 | 1,135 | 125,221 | 21 | 0.009 | 0.005 | 0.016 | 0.005 | 0.016 | 0.004 | 0.016 | 1294.330 |
-| GSE263468 | fab | team curated | qc | all | 1,819 | 247,635 | 46 | 0.007 | 0.005 | 0.011 | 0.005 | 0.011 | 0.005 | 0.011 | 3895.210 |
-| GSE263468 | fab | team curated | qc | 10x | 1,442 | 164,233 | 25 | 0.009 | 0.005 | 0.014 | 0.006 | 0.014 | 0.005 | 0.014 | 1985.010 |
-| GSE263468 | fab | team curated | qc | dropseq | 377 | 83,402 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5617.460 |
-| GSE263468 | fab | team curated | qc | chem:10x_3p_v2 | 309 | 28,782 | 6 | 0.011 | 0.004 | 0.022 | 0.005 | 0.022 | 0.003 | 0.026 | 641.858 |
-| GSE263468 | fab | team curated | qc | chem:10x_3p_v3 | 1,133 | 135,451 | 21 | 0.008 | 0.004 | 0.015 | 0.005 | 0.015 | 0.004 | 0.015 | 1375.460 |
-| GSE263468 | cla | team curated | all | all | 1,844 | 259,454 | 46 | 0.007 | 0.005 | 0.010 | 0.005 | 0.010 | 0.005 | 0.010 | 3928.950 |
-| GSE263468 | cla | team curated | all | 10x | 1,461 | 175,399 | 25 | 0.008 | 0.005 | 0.013 | 0.005 | 0.013 | 0.005 | 0.013 | 2049.600 |
-| GSE263468 | cla | team curated | all | dropseq | 383 | 84,055 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5351.180 |
-| GSE263468 | cla | team curated | all | chem:10x_3p_v2 | 311 | 32,575 | 6 | 0.010 | 0.003 | 0.022 | 0.004 | 0.022 | 0.003 | 0.024 | 516.399 |
-| GSE263468 | cla | team curated | all | chem:10x_3p_v3 | 1,150 | 142,824 | 21 | 0.008 | 0.004 | 0.014 | 0.005 | 0.014 | 0.004 | 0.014 | 1419.900 |
-| GSE263468 | cla | team curated | final | all | 1,844 | 236,156 | 46 | 0.008 | 0.005 | 0.011 | 0.005 | 0.011 | 0.005 | 0.011 | 3686.230 |
-| GSE263468 | cla | team curated | final | 10x | 1,461 | 154,745 | 25 | 0.009 | 0.006 | 0.015 | 0.006 | 0.015 | 0.005 | 0.015 | 1864.630 |
-| GSE263468 | cla | team curated | final | dropseq | 383 | 81,411 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5179.030 |
-| GSE263468 | cla | team curated | final | chem:10x_3p_v2 | 311 | 28,062 | 6 | 0.011 | 0.004 | 0.023 | 0.005 | 0.023 | 0.003 | 0.027 | 634.567 |
-| GSE263468 | cla | team curated | final | chem:10x_3p_v3 | 1,150 | 126,683 | 21 | 0.009 | 0.005 | 0.016 | 0.005 | 0.016 | 0.004 | 0.016 | 1275.070 |
-| GSE263468 | cla | team curated | qc | all | 1,844 | 247,635 | 46 | 0.007 | 0.005 | 0.011 | 0.005 | 0.011 | 0.005 | 0.011 | 3811.740 |
-| GSE263468 | cla | team curated | qc | 10x | 1,461 | 164,233 | 25 | 0.009 | 0.005 | 0.014 | 0.006 | 0.014 | 0.005 | 0.014 | 1945.190 |
-| GSE263468 | cla | team curated | qc | dropseq | 383 | 83,402 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5304.590 |
-| GSE263468 | cla | team curated | qc | chem:10x_3p_v2 | 311 | 28,782 | 6 | 0.011 | 0.004 | 0.022 | 0.005 | 0.022 | 0.003 | 0.026 | 628.251 |
-| GSE263468 | cla | team curated | qc | chem:10x_3p_v3 | 1,150 | 135,451 | 21 | 0.008 | 0.004 | 0.015 | 0.005 | 0.015 | 0.004 | 0.015 | 1348.320 |
-| GSE263468 | author | authors (comparator) | all | all | 2,220 | 259,454 | 46 | 0.009 | 0.006 | 0.012 | 0.006 | 0.012 | 0.006 | 0.012 | 3813.730 |
-| GSE263468 | author | authors (comparator) | all | 10x | 1,798 | 175,399 | 25 | 0.010 | 0.006 | 0.016 | 0.007 | 0.016 | 0.006 | 0.016 | 1945.630 |
-| GSE263468 | author | authors (comparator) | all | dropseq | 422 | 84,055 | 37 | 0.005 | 0.003 | 0.007 | 0.004 | 0.007 | 0.003 | 0.007 | 6348.850 |
-| GSE263468 | author | authors (comparator) | all | chem:10x_3p_v2 | 359 | 32,575 | 6 | 0.011 | 0.004 | 0.023 | 0.005 | 0.023 | 0.004 | 0.024 | 626.773 |
-| GSE263468 | author | authors (comparator) | all | chem:10x_3p_v3 | 1,439 | 142,824 | 21 | 0.010 | 0.005 | 0.017 | 0.006 | 0.017 | 0.005 | 0.017 | 1329.470 |
-| GSE263468 | author | authors (comparator) | qc | all | 2,190 | 247,635 | 46 | 0.009 | 0.006 | 0.012 | 0.006 | 0.012 | 0.006 | 0.013 | 3682.160 |
-| GSE263468 | author | authors (comparator) | qc | 10x | 1,769 | 164,233 | 25 | 0.011 | 0.007 | 0.017 | 0.007 | 0.017 | 0.006 | 0.017 | 1836.110 |
-| GSE263468 | author | authors (comparator) | qc | dropseq | 421 | 83,402 | 37 | 0.005 | 0.003 | 0.007 | 0.004 | 0.007 | 0.003 | 0.007 | 6268.730 |
-| GSE263468 | author | authors (comparator) | qc | chem:10x_3p_v2 | 348 | 28,782 | 6 | 0.012 | 0.006 | 0.023 | 0.006 | 0.023 | 0.005 | 0.026 | 776.512 |
-| GSE263468 | author | authors (comparator) | qc | chem:10x_3p_v3 | 1,421 | 135,451 | 21 | 0.010 | 0.006 | 0.018 | 0.006 | 0.018 | 0.005 | 0.018 | 1258.980 |
-| GSE263468 | cus_ct_mtg | team per-cell CellTypist | all | all | 8,672 | 259,454 | 46 | 0.033 | 0.026 | 0.042 | 0.027 | 0.042 | 0.026 | 0.042 | 2107.150 |
-| GSE263468 | cus_ct_mtg | team per-cell CellTypist | all | 10x | 2,518 | 175,399 | 25 | 0.014 | 0.010 | 0.020 | 0.010 | 0.020 | 0.010 | 0.020 | 2634.970 |
-| GSE263468 | cus_ct_mtg | team per-cell CellTypist | all | dropseq | 6,154 | 84,055 | 37 | 0.073 | 0.067 | 0.080 | 0.067 | 0.080 | 0.066 | 0.081 | 5712.030 |
-| GSE263468 | cus_ct_mtg | team per-cell CellTypist | all | chem:10x_3p_v2 | 649 | 32,575 | 6 | 0.020 | 0.011 | 0.032 | 0.012 | 0.032 | 0.011 | 0.034 | 772.302 |
-| GSE263468 | cus_ct_mtg | team per-cell CellTypist | all | chem:10x_3p_v3 | 1,869 | 142,824 | 21 | 0.013 | 0.008 | 0.019 | 0.009 | 0.019 | 0.008 | 0.020 | 1849.990 |
-| GSE263468 | cus_ct_mtg | team per-cell CellTypist | final | all | 8,672 | 238,902 | 46 | 0.036 | 0.029 | 0.045 | 0.029 | 0.045 | 0.028 | 0.046 | 2000.110 |
-| GSE263468 | cus_ct_mtg | team per-cell CellTypist | final | 10x | 2,518 | 157,350 | 25 | 0.016 | 0.011 | 0.022 | 0.012 | 0.022 | 0.011 | 0.022 | 2412.740 |
-| GSE263468 | cus_ct_mtg | team per-cell CellTypist | final | dropseq | 6,154 | 81,552 | 37 | 0.075 | 0.069 | 0.083 | 0.069 | 0.083 | 0.068 | 0.083 | 5530.120 |
-| GSE263468 | cus_ct_mtg | team per-cell CellTypist | final | chem:10x_3p_v2 | 649 | 28,357 | 6 | 0.023 | 0.015 | 0.034 | 0.015 | 0.034 | 0.013 | 0.037 | 1071.900 |
-| GSE263468 | cus_ct_mtg | team per-cell CellTypist | final | chem:10x_3p_v3 | 1,869 | 128,993 | 21 | 0.014 | 0.009 | 0.021 | 0.010 | 0.021 | 0.009 | 0.022 | 1688.310 |
-| GSE263468 | cus_ct_mtg | team per-cell CellTypist | qc | all | 8,672 | 247,635 | 46 | 0.035 | 0.027 | 0.044 | 0.028 | 0.044 | 0.027 | 0.044 | 2,026 |
-| GSE263468 | cus_ct_mtg | team per-cell CellTypist | qc | 10x | 2,518 | 164,233 | 25 | 0.015 | 0.011 | 0.021 | 0.011 | 0.021 | 0.011 | 0.021 | 2462.770 |
-| GSE263468 | cus_ct_mtg | team per-cell CellTypist | qc | dropseq | 6,154 | 83,402 | 37 | 0.074 | 0.067 | 0.081 | 0.067 | 0.081 | 0.067 | 0.081 | 5656.180 |
-| GSE263468 | cus_ct_mtg | team per-cell CellTypist | qc | chem:10x_3p_v2 | 649 | 28,782 | 6 | 0.023 | 0.015 | 0.033 | 0.015 | 0.033 | 0.013 | 0.036 | 1073.750 |
-| GSE263468 | cus_ct_mtg | team per-cell CellTypist | qc | chem:10x_3p_v3 | 1,869 | 135,451 | 21 | 0.014 | 0.009 | 0.020 | 0.009 | 0.020 | 0.009 | 0.021 | 1747.860 |
-| GSE263468 | cus_ct_pfc | team per-cell CellTypist | all | all | 22,929 | 259,454 | 46 | 0.088 | 0.069 | 0.111 | 0.070 | 0.111 | 0.068 | 0.112 | 735.217 |
-| GSE263468 | cus_ct_pfc | team per-cell CellTypist | all | 10x | 5,399 | 175,399 | 25 | 0.031 | 0.024 | 0.038 | 0.025 | 0.038 | 0.024 | 0.039 | 2429.120 |
-| GSE263468 | cus_ct_pfc | team per-cell CellTypist | all | dropseq | 17,530 | 84,055 | 37 | 0.209 | 0.191 | 0.227 | 0.191 | 0.227 | 0.190 | 0.228 | 1976.600 |
-| GSE263468 | cus_ct_pfc | team per-cell CellTypist | all | chem:10x_3p_v2 | 1,605 | 32,575 | 6 | 0.049 | 0.029 | 0.077 | 0.031 | 0.077 | 0.028 | 0.081 | 358.250 |
-| GSE263468 | cus_ct_pfc | team per-cell CellTypist | all | chem:10x_3p_v3 | 3,794 | 142,824 | 21 | 0.027 | 0.021 | 0.033 | 0.021 | 0.033 | 0.021 | 0.034 | 2702.760 |
-| GSE263468 | cus_ct_pfc | team per-cell CellTypist | final | all | 22,929 | 238,902 | 46 | 0.096 | 0.075 | 0.120 | 0.076 | 0.120 | 0.074 | 0.122 | 687.877 |
-| GSE263468 | cus_ct_pfc | team per-cell CellTypist | final | 10x | 5,399 | 157,350 | 25 | 0.034 | 0.027 | 0.043 | 0.027 | 0.043 | 0.027 | 0.043 | 2059.390 |
-| GSE263468 | cus_ct_pfc | team per-cell CellTypist | final | dropseq | 17,530 | 81,552 | 37 | 0.215 | 0.197 | 0.234 | 0.197 | 0.234 | 0.196 | 0.235 | 1888.830 |
-| GSE263468 | cus_ct_pfc | team per-cell CellTypist | final | chem:10x_3p_v2 | 1,605 | 28,357 | 6 | 0.057 | 0.036 | 0.085 | 0.038 | 0.084 | 0.032 | 0.092 | 387.149 |
-| GSE263468 | cus_ct_pfc | team per-cell CellTypist | final | chem:10x_3p_v3 | 3,794 | 128,993 | 21 | 0.029 | 0.023 | 0.037 | 0.023 | 0.037 | 0.023 | 0.038 | 2331.440 |
-| GSE263468 | cus_ct_pfc | team per-cell CellTypist | qc | all | 22,929 | 247,635 | 46 | 0.093 | 0.072 | 0.116 | 0.073 | 0.116 | 0.071 | 0.118 | 703.642 |
-| GSE263468 | cus_ct_pfc | team per-cell CellTypist | qc | 10x | 5,399 | 164,233 | 25 | 0.033 | 0.026 | 0.041 | 0.026 | 0.041 | 0.026 | 0.042 | 2170.070 |
-| GSE263468 | cus_ct_pfc | team per-cell CellTypist | qc | dropseq | 17,530 | 83,402 | 37 | 0.210 | 0.192 | 0.229 | 0.193 | 0.229 | 0.191 | 0.230 | 1941.030 |
-| GSE263468 | cus_ct_pfc | team per-cell CellTypist | qc | chem:10x_3p_v2 | 1,605 | 28,782 | 6 | 0.056 | 0.036 | 0.083 | 0.037 | 0.083 | 0.032 | 0.090 | 405.183 |
-| GSE263468 | cus_ct_pfc | team per-cell CellTypist | qc | chem:10x_3p_v3 | 3,794 | 135,451 | 21 | 0.028 | 0.022 | 0.035 | 0.022 | 0.035 | 0.022 | 0.036 | 2533.850 |
-| GSE263468 | fab_ct_mtg | team per-cell CellTypist | all | all | 8,175 | 259,454 | 46 | 0.032 | 0.024 | 0.040 | 0.025 | 0.040 | 0.024 | 0.040 | 2084.140 |
-| GSE263468 | fab_ct_mtg | team per-cell CellTypist | all | 10x | 2,266 | 175,399 | 25 | 0.013 | 0.009 | 0.018 | 0.009 | 0.018 | 0.009 | 0.018 | 2434.330 |
-| GSE263468 | fab_ct_mtg | team per-cell CellTypist | all | dropseq | 5,909 | 84,055 | 37 | 0.070 | 0.064 | 0.077 | 0.064 | 0.077 | 0.064 | 0.078 | 5870.320 |
-| GSE263468 | fab_ct_mtg | team per-cell CellTypist | all | chem:10x_3p_v2 | 725 | 32,575 | 6 | 0.022 | 0.013 | 0.035 | 0.014 | 0.035 | 0.012 | 0.037 | 811.876 |
-| GSE263468 | fab_ct_mtg | team per-cell CellTypist | all | chem:10x_3p_v3 | 1,541 | 142,824 | 21 | 0.011 | 0.007 | 0.017 | 0.007 | 0.017 | 0.007 | 0.017 | 1902.060 |
-| GSE263468 | fab_ct_mtg | team per-cell CellTypist | final | all | 8,175 | 233,700 | 46 | 0.035 | 0.027 | 0.044 | 0.028 | 0.044 | 0.027 | 0.045 | 1971.800 |
-| GSE263468 | fab_ct_mtg | team per-cell CellTypist | final | 10x | 2,266 | 155,219 | 25 | 0.015 | 0.010 | 0.021 | 0.010 | 0.021 | 0.010 | 0.021 | 2209.230 |
-| GSE263468 | fab_ct_mtg | team per-cell CellTypist | final | dropseq | 5,909 | 78,481 | 37 | 0.075 | 0.068 | 0.083 | 0.069 | 0.083 | 0.068 | 0.083 | 5437.890 |
-| GSE263468 | fab_ct_mtg | team per-cell CellTypist | final | chem:10x_3p_v2 | 725 | 29,998 | 6 | 0.024 | 0.014 | 0.038 | 0.015 | 0.038 | 0.014 | 0.040 | 764.568 |
-| GSE263468 | fab_ct_mtg | team per-cell CellTypist | final | chem:10x_3p_v3 | 1,541 | 125,221 | 21 | 0.012 | 0.008 | 0.019 | 0.008 | 0.019 | 0.007 | 0.019 | 1682.950 |
-| GSE263468 | fab_ct_mtg | team per-cell CellTypist | qc | all | 7,990 | 247,635 | 46 | 0.032 | 0.025 | 0.041 | 0.025 | 0.041 | 0.025 | 0.041 | 1981.130 |
-| GSE263468 | fab_ct_mtg | team per-cell CellTypist | qc | 10x | 2,082 | 164,233 | 25 | 0.013 | 0.009 | 0.018 | 0.009 | 0.018 | 0.008 | 0.018 | 2352.820 |
-| GSE263468 | fab_ct_mtg | team per-cell CellTypist | qc | dropseq | 5,908 | 83,402 | 37 | 0.071 | 0.064 | 0.078 | 0.065 | 0.078 | 0.064 | 0.078 | 5773.870 |
-| GSE263468 | fab_ct_mtg | team per-cell CellTypist | qc | chem:10x_3p_v2 | 601 | 28,782 | 6 | 0.021 | 0.012 | 0.033 | 0.013 | 0.033 | 0.011 | 0.036 | 865.364 |
-| GSE263468 | fab_ct_mtg | team per-cell CellTypist | qc | chem:10x_3p_v3 | 1,481 | 135,451 | 21 | 0.011 | 0.007 | 0.017 | 0.007 | 0.017 | 0.006 | 0.017 | 1780.520 |
-| GSE263468 | fab_ct_pfc | team per-cell CellTypist | all | all | 22,423 | 259,454 | 46 | 0.086 | 0.066 | 0.110 | 0.068 | 0.110 | 0.066 | 0.111 | 682.912 |
-| GSE263468 | fab_ct_pfc | team per-cell CellTypist | all | 10x | 5,226 | 175,399 | 25 | 0.030 | 0.020 | 0.042 | 0.021 | 0.042 | 0.020 | 0.043 | 1006.130 |
-| GSE263468 | fab_ct_pfc | team per-cell CellTypist | all | dropseq | 17,197 | 84,055 | 37 | 0.205 | 0.187 | 0.223 | 0.187 | 0.223 | 0.186 | 0.224 | 1956.840 |
-| GSE263468 | fab_ct_pfc | team per-cell CellTypist | all | chem:10x_3p_v2 | 2,123 | 32,575 | 6 | 0.065 | 0.027 | 0.129 | 0.032 | 0.128 | 0.024 | 0.138 | 108.442 |
-| GSE263468 | fab_ct_pfc | team per-cell CellTypist | all | chem:10x_3p_v3 | 3,103 | 142,824 | 21 | 0.022 | 0.016 | 0.029 | 0.016 | 0.029 | 0.016 | 0.029 | 2246.570 |
-| GSE263468 | fab_ct_pfc | team per-cell CellTypist | final | all | 22,423 | 233,700 | 46 | 0.096 | 0.074 | 0.122 | 0.075 | 0.121 | 0.073 | 0.123 | 634.628 |
-| GSE263468 | fab_ct_pfc | team per-cell CellTypist | final | 10x | 5,226 | 155,219 | 25 | 0.034 | 0.023 | 0.048 | 0.024 | 0.048 | 0.022 | 0.048 | 882.812 |
-| GSE263468 | fab_ct_pfc | team per-cell CellTypist | final | dropseq | 17,197 | 78,481 | 37 | 0.219 | 0.200 | 0.239 | 0.201 | 0.239 | 0.199 | 0.240 | 1783.260 |
-| GSE263468 | fab_ct_pfc | team per-cell CellTypist | final | chem:10x_3p_v2 | 2,123 | 29,998 | 6 | 0.071 | 0.028 | 0.142 | 0.034 | 0.140 | 0.025 | 0.153 | 95.757 |
-| GSE263468 | fab_ct_pfc | team per-cell CellTypist | final | chem:10x_3p_v3 | 3,103 | 125,221 | 21 | 0.025 | 0.018 | 0.033 | 0.019 | 0.033 | 0.018 | 0.033 | 1854.330 |
-| GSE263468 | fab_ct_pfc | team per-cell CellTypist | qc | all | 21,684 | 247,635 | 46 | 0.088 | 0.067 | 0.112 | 0.068 | 0.112 | 0.066 | 0.113 | 663.505 |
-| GSE263468 | fab_ct_pfc | team per-cell CellTypist | qc | 10x | 4,489 | 164,233 | 25 | 0.027 | 0.020 | 0.037 | 0.020 | 0.037 | 0.020 | 0.037 | 1583.890 |
-| GSE263468 | fab_ct_pfc | team per-cell CellTypist | qc | dropseq | 17,195 | 83,402 | 37 | 0.206 | 0.188 | 0.225 | 0.189 | 0.225 | 0.187 | 0.226 | 1917.450 |
-| GSE263468 | fab_ct_pfc | team per-cell CellTypist | qc | chem:10x_3p_v2 | 1,512 | 28,782 | 6 | 0.053 | 0.030 | 0.084 | 0.033 | 0.083 | 0.026 | 0.092 | 309.760 |
-| GSE263468 | fab_ct_pfc | team per-cell CellTypist | qc | chem:10x_3p_v3 | 2,977 | 135,451 | 21 | 0.022 | 0.016 | 0.029 | 0.017 | 0.029 | 0.016 | 0.030 | 2097.540 |
-| GSE263468 | cla_ct_mtg | team per-cell CellTypist | all | all | 10,004 | 259,454 | 46 | 0.039 | 0.030 | 0.049 | 0.030 | 0.049 | 0.029 | 0.050 | 1634.330 |
-| GSE263468 | cla_ct_mtg | team per-cell CellTypist | all | 10x | 2,500 | 175,399 | 25 | 0.014 | 0.010 | 0.020 | 0.010 | 0.020 | 0.010 | 0.020 | 2384.970 |
-| GSE263468 | cla_ct_mtg | team per-cell CellTypist | all | dropseq | 7,504 | 84,055 | 37 | 0.089 | 0.081 | 0.098 | 0.081 | 0.098 | 0.081 | 0.098 | 4632.400 |
-| GSE263468 | cla_ct_mtg | team per-cell CellTypist | all | chem:10x_3p_v2 | 774 | 32,575 | 6 | 0.024 | 0.012 | 0.042 | 0.014 | 0.041 | 0.011 | 0.044 | 486.983 |
-| GSE263468 | cla_ct_mtg | team per-cell CellTypist | all | chem:10x_3p_v3 | 1,726 | 142,824 | 21 | 0.012 | 0.008 | 0.018 | 0.008 | 0.018 | 0.008 | 0.018 | 2068.320 |
-| GSE263468 | cla_ct_mtg | team per-cell CellTypist | final | all | 10,004 | 236,156 | 46 | 0.042 | 0.033 | 0.054 | 0.033 | 0.054 | 0.032 | 0.054 | 1535.360 |
-| GSE263468 | cla_ct_mtg | team per-cell CellTypist | final | 10x | 2,500 | 154,745 | 25 | 0.016 | 0.011 | 0.022 | 0.012 | 0.022 | 0.011 | 0.023 | 2109.420 |
-| GSE263468 | cla_ct_mtg | team per-cell CellTypist | final | dropseq | 7,504 | 81,411 | 37 | 0.092 | 0.084 | 0.101 | 0.084 | 0.101 | 0.083 | 0.102 | 4411.280 |
-| GSE263468 | cla_ct_mtg | team per-cell CellTypist | final | chem:10x_3p_v2 | 774 | 28,062 | 6 | 0.028 | 0.016 | 0.044 | 0.017 | 0.044 | 0.014 | 0.049 | 616.877 |
-| GSE263468 | cla_ct_mtg | team per-cell CellTypist | final | chem:10x_3p_v3 | 1,726 | 126,683 | 21 | 0.014 | 0.009 | 0.020 | 0.009 | 0.020 | 0.009 | 0.020 | 1796.680 |
-| GSE263468 | cla_ct_mtg | team per-cell CellTypist | qc | all | 10,004 | 247,635 | 46 | 0.040 | 0.031 | 0.051 | 0.032 | 0.051 | 0.031 | 0.052 | 1560.840 |
-| GSE263468 | cla_ct_mtg | team per-cell CellTypist | qc | 10x | 2,500 | 164,233 | 25 | 0.015 | 0.011 | 0.021 | 0.011 | 0.021 | 0.010 | 0.022 | 2184.890 |
-| GSE263468 | cla_ct_mtg | team per-cell CellTypist | qc | dropseq | 7,504 | 83,402 | 37 | 0.090 | 0.082 | 0.099 | 0.082 | 0.099 | 0.081 | 0.099 | 4565.700 |
-| GSE263468 | cla_ct_mtg | team per-cell CellTypist | qc | chem:10x_3p_v2 | 774 | 28,782 | 6 | 0.027 | 0.015 | 0.043 | 0.017 | 0.043 | 0.013 | 0.048 | 598.497 |
-| GSE263468 | cla_ct_mtg | team per-cell CellTypist | qc | chem:10x_3p_v3 | 1,726 | 135,451 | 21 | 0.013 | 0.008 | 0.019 | 0.009 | 0.019 | 0.008 | 0.019 | 1911.170 |
-| GSE263468 | cla_ct_pfc | team per-cell CellTypist | all | all | 21,930 | 259,454 | 46 | 0.085 | 0.065 | 0.108 | 0.066 | 0.108 | 0.064 | 0.109 | 687.041 |
-| GSE263468 | cla_ct_pfc | team per-cell CellTypist | all | 10x | 4,499 | 175,399 | 25 | 0.026 | 0.019 | 0.034 | 0.019 | 0.034 | 0.019 | 0.034 | 1812.690 |
-| GSE263468 | cla_ct_pfc | team per-cell CellTypist | all | dropseq | 17,431 | 84,055 | 37 | 0.207 | 0.189 | 0.226 | 0.190 | 0.226 | 0.188 | 0.227 | 1924.490 |
-| GSE263468 | cla_ct_pfc | team per-cell CellTypist | all | chem:10x_3p_v2 | 1,517 | 32,575 | 6 | 0.047 | 0.026 | 0.077 | 0.028 | 0.077 | 0.024 | 0.081 | 298.645 |
-| GSE263468 | cla_ct_pfc | team per-cell CellTypist | all | chem:10x_3p_v3 | 2,982 | 142,824 | 21 | 0.021 | 0.016 | 0.027 | 0.016 | 0.027 | 0.015 | 0.028 | 2361.410 |
-| GSE263468 | cla_ct_pfc | team per-cell CellTypist | final | all | 21,930 | 236,156 | 46 | 0.093 | 0.071 | 0.118 | 0.073 | 0.118 | 0.071 | 0.119 | 638.219 |
-| GSE263468 | cla_ct_pfc | team per-cell CellTypist | final | 10x | 4,499 | 154,745 | 25 | 0.029 | 0.021 | 0.039 | 0.022 | 0.039 | 0.021 | 0.039 | 1516.920 |
-| GSE263468 | cla_ct_pfc | team per-cell CellTypist | final | dropseq | 17,431 | 81,411 | 37 | 0.214 | 0.196 | 0.234 | 0.196 | 0.233 | 0.195 | 0.235 | 1835.960 |
-| GSE263468 | cla_ct_pfc | team per-cell CellTypist | final | chem:10x_3p_v2 | 1,517 | 28,062 | 6 | 0.054 | 0.032 | 0.085 | 0.034 | 0.085 | 0.028 | 0.094 | 320.334 |
-| GSE263468 | cla_ct_pfc | team per-cell CellTypist | final | chem:10x_3p_v3 | 2,982 | 126,683 | 21 | 0.024 | 0.017 | 0.031 | 0.018 | 0.031 | 0.017 | 0.032 | 1944.250 |
-| GSE263468 | cla_ct_pfc | team per-cell CellTypist | qc | all | 21,930 | 247,635 | 46 | 0.089 | 0.068 | 0.113 | 0.069 | 0.113 | 0.067 | 0.114 | 654.264 |
-| GSE263468 | cla_ct_pfc | team per-cell CellTypist | qc | 10x | 4,499 | 164,233 | 25 | 0.027 | 0.020 | 0.037 | 0.020 | 0.037 | 0.020 | 0.037 | 1600.770 |
-| GSE263468 | cla_ct_pfc | team per-cell CellTypist | qc | dropseq | 17,431 | 83,402 | 37 | 0.209 | 0.191 | 0.228 | 0.191 | 0.228 | 0.190 | 0.229 | 1894.420 |
-| GSE263468 | cla_ct_pfc | team per-cell CellTypist | qc | chem:10x_3p_v2 | 1,517 | 28,782 | 6 | 0.053 | 0.031 | 0.083 | 0.033 | 0.083 | 0.027 | 0.092 | 317.330 |
-| GSE263468 | cla_ct_pfc | team per-cell CellTypist | qc | chem:10x_3p_v3 | 2,982 | 135,451 | 21 | 0.022 | 0.016 | 0.029 | 0.017 | 0.029 | 0.016 | 0.029 | 2149.370 |
-| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | all | 2,360 | 259,454 | 46 | 0.009 | 0.006 | 0.012 | 0.007 | 0.012 | 0.006 | 0.013 | 4194.770 |
-| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | 10x | 1,865 | 175,399 | 25 | 0.011 | 0.007 | 0.016 | 0.007 | 0.016 | 0.007 | 0.016 | 2074.090 |
-| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | dropseq | 495 | 84,055 | 37 | 0.006 | 0.004 | 0.008 | 0.004 | 0.008 | 0.004 | 0.008 | 6909.660 |
-| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | chem:10x_3p_v2 | 358 | 32,575 | 6 | 0.011 | 0.005 | 0.022 | 0.005 | 0.022 | 0.004 | 0.024 | 658.301 |
-| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | chem:10x_3p_v3 | 1,507 | 142,824 | 21 | 0.011 | 0.006 | 0.017 | 0.006 | 0.017 | 0.006 | 0.018 | 1427.740 |
-| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | all | 2,263 | 247,635 | 46 | 0.009 | 0.006 | 0.013 | 0.007 | 0.013 | 0.006 | 0.013 | 3924.710 |
-| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | 10x | 1,786 | 164,233 | 25 | 0.011 | 0.007 | 0.017 | 0.007 | 0.017 | 0.007 | 0.017 | 1896.760 |
-| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | dropseq | 477 | 83,402 | 37 | 0.006 | 0.004 | 0.008 | 0.004 | 0.008 | 0.004 | 0.008 | 6814.520 |
-| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | chem:10x_3p_v2 | 344 | 28,782 | 6 | 0.012 | 0.006 | 0.022 | 0.006 | 0.022 | 0.004 | 0.026 | 778.619 |
-| GSE263468 | cus+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | chem:10x_3p_v3 | 1,442 | 135,451 | 21 | 0.011 | 0.006 | 0.018 | 0.006 | 0.018 | 0.006 | 0.018 | 1306.290 |
-| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | all | all | 2,171 | 259,454 | 46 | 0.008 | 0.006 | 0.012 | 0.006 | 0.012 | 0.006 | 0.012 | 3868.950 |
-| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | all | 10x | 1,742 | 175,399 | 25 | 0.010 | 0.006 | 0.015 | 0.006 | 0.015 | 0.006 | 0.016 | 1954.740 |
-| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | all | dropseq | 429 | 84,055 | 37 | 0.005 | 0.004 | 0.007 | 0.004 | 0.007 | 0.003 | 0.007 | 6548.470 |
-| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | all | chem:10x_3p_v2 | 344 | 32,575 | 6 | 0.011 | 0.004 | 0.023 | 0.005 | 0.023 | 0.003 | 0.024 | 591.647 |
-| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | all | chem:10x_3p_v3 | 1,398 | 142,824 | 21 | 0.010 | 0.005 | 0.017 | 0.006 | 0.017 | 0.005 | 0.017 | 1344.130 |
-| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | qc | all | 2,159 | 247,635 | 46 | 0.009 | 0.006 | 0.012 | 0.006 | 0.012 | 0.006 | 0.012 | 3771.560 |
-| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | qc | 10x | 1,730 | 164,233 | 25 | 0.011 | 0.006 | 0.016 | 0.007 | 0.016 | 0.006 | 0.017 | 1860.870 |
-| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | qc | dropseq | 429 | 83,402 | 37 | 0.005 | 0.004 | 0.007 | 0.004 | 0.007 | 0.003 | 0.007 | 6489.730 |
-| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | qc | chem:10x_3p_v2 | 340 | 28,782 | 6 | 0.012 | 0.005 | 0.022 | 0.006 | 0.022 | 0.004 | 0.026 | 751.170 |
-| GSE263468 | cus+az | team, QC-dropped nuclei filled by Azimuth | qc | chem:10x_3p_v3 | 1,390 | 135,451 | 21 | 0.010 | 0.005 | 0.017 | 0.006 | 0.017 | 0.005 | 0.018 | 1280.050 |
-| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | all | 4,008 | 259,454 | 46 | 0.015 | 0.012 | 0.019 | 0.012 | 0.019 | 0.012 | 0.020 | 4685.540 |
-| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | 10x | 2,067 | 175,399 | 25 | 0.012 | 0.008 | 0.017 | 0.008 | 0.017 | 0.008 | 0.017 | 2245.470 |
-| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | dropseq | 1,941 | 84,055 | 37 | 0.023 | 0.020 | 0.026 | 0.020 | 0.026 | 0.020 | 0.026 | 10670.300 |
-| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | chem:10x_3p_v2 | 422 | 32,575 | 6 | 0.013 | 0.006 | 0.024 | 0.007 | 0.024 | 0.006 | 0.025 | 757.304 |
-| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | chem:10x_3p_v3 | 1,645 | 142,824 | 21 | 0.012 | 0.007 | 0.018 | 0.007 | 0.018 | 0.007 | 0.019 | 1536.080 |
-| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | all | 3,911 | 247,635 | 46 | 0.016 | 0.012 | 0.020 | 0.013 | 0.020 | 0.012 | 0.020 | 4496.210 |
-| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | 10x | 1,988 | 164,233 | 25 | 0.012 | 0.008 | 0.018 | 0.008 | 0.018 | 0.008 | 0.018 | 2072.590 |
-| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | dropseq | 1,923 | 83,402 | 37 | 0.023 | 0.020 | 0.026 | 0.020 | 0.026 | 0.020 | 0.026 | 10,727 |
-| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | chem:10x_3p_v2 | 408 | 28,782 | 6 | 0.014 | 0.008 | 0.023 | 0.009 | 0.023 | 0.007 | 0.026 | 1050.060 |
-| GSE263468 | cus_mmc+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | chem:10x_3p_v3 | 1,580 | 135,451 | 21 | 0.012 | 0.007 | 0.019 | 0.007 | 0.019 | 0.007 | 0.019 | 1413.080 |
-| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | all | all | 3,819 | 259,454 | 46 | 0.015 | 0.011 | 0.019 | 0.012 | 0.019 | 0.011 | 0.019 | 4556.270 |
-| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | all | 10x | 1,944 | 175,399 | 25 | 0.011 | 0.007 | 0.016 | 0.007 | 0.016 | 0.007 | 0.017 | 2133.300 |
-| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | all | dropseq | 1,875 | 84,055 | 37 | 0.022 | 0.020 | 0.025 | 0.020 | 0.025 | 0.020 | 0.025 | 11332.600 |
-| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | all | chem:10x_3p_v2 | 408 | 32,575 | 6 | 0.013 | 0.006 | 0.024 | 0.006 | 0.024 | 0.005 | 0.026 | 680.317 |
-| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | all | chem:10x_3p_v3 | 1,536 | 142,824 | 21 | 0.011 | 0.006 | 0.017 | 0.007 | 0.017 | 0.006 | 0.018 | 1459.120 |
-| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | qc | all | 3,807 | 247,635 | 46 | 0.015 | 0.012 | 0.019 | 0.012 | 0.019 | 0.012 | 0.020 | 4470.620 |
-| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | qc | 10x | 1,932 | 164,233 | 25 | 0.012 | 0.008 | 0.017 | 0.008 | 0.017 | 0.007 | 0.018 | 2038.630 |
-| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | qc | dropseq | 1,875 | 83,402 | 37 | 0.022 | 0.020 | 0.025 | 0.020 | 0.025 | 0.020 | 0.026 | 11202.700 |
-| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | qc | chem:10x_3p_v2 | 404 | 28,782 | 6 | 0.014 | 0.008 | 0.023 | 0.008 | 0.023 | 0.007 | 0.026 | 1006.110 |
-| GSE263468 | cus_mmc+az | team, QC-dropped nuclei filled by Azimuth | qc | chem:10x_3p_v3 | 1,528 | 135,451 | 21 | 0.011 | 0.006 | 0.018 | 0.007 | 0.018 | 0.006 | 0.019 | 1389.410 |
-| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | all | 2,420 | 259,454 | 46 | 0.009 | 0.007 | 0.013 | 0.007 | 0.013 | 0.007 | 0.013 | 4174.460 |
-| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | 10x | 1,913 | 175,399 | 25 | 0.011 | 0.007 | 0.016 | 0.007 | 0.016 | 0.007 | 0.017 | 2075.560 |
-| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | dropseq | 507 | 84,055 | 37 | 0.006 | 0.004 | 0.008 | 0.005 | 0.008 | 0.004 | 0.008 | 7594.860 |
-| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | chem:10x_3p_v2 | 370 | 32,575 | 6 | 0.011 | 0.005 | 0.022 | 0.006 | 0.022 | 0.004 | 0.024 | 682.352 |
-| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | chem:10x_3p_v3 | 1,543 | 142,824 | 21 | 0.011 | 0.006 | 0.018 | 0.007 | 0.018 | 0.006 | 0.018 | 1421.760 |
-| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | all | 2,337 | 247,635 | 46 | 0.009 | 0.007 | 0.013 | 0.007 | 0.013 | 0.007 | 0.013 | 3952.130 |
-| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | 10x | 1,848 | 164,233 | 25 | 0.011 | 0.007 | 0.017 | 0.007 | 0.017 | 0.007 | 0.017 | 1919.800 |
-| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | dropseq | 489 | 83,402 | 37 | 0.006 | 0.004 | 0.008 | 0.004 | 0.008 | 0.004 | 0.008 | 7445.880 |
-| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | chem:10x_3p_v2 | 357 | 28,782 | 6 | 0.012 | 0.006 | 0.022 | 0.007 | 0.022 | 0.005 | 0.025 | 855.381 |
-| GSE263468 | fab+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | chem:10x_3p_v3 | 1,491 | 135,451 | 21 | 0.011 | 0.006 | 0.018 | 0.007 | 0.018 | 0.006 | 0.019 | 1314.890 |
-| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | all | all | 1,952 | 259,454 | 46 | 0.008 | 0.005 | 0.011 | 0.005 | 0.011 | 0.005 | 0.011 | 4083.040 |
-| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | all | 10x | 1,556 | 175,399 | 25 | 0.009 | 0.005 | 0.014 | 0.006 | 0.014 | 0.005 | 0.014 | 2107.720 |
-| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | all | dropseq | 396 | 84,055 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 6044.900 |
-| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | all | chem:10x_3p_v2 | 331 | 32,575 | 6 | 0.010 | 0.004 | 0.022 | 0.005 | 0.022 | 0.003 | 0.024 | 587.277 |
-| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | all | chem:10x_3p_v3 | 1,225 | 142,824 | 21 | 0.009 | 0.004 | 0.015 | 0.005 | 0.015 | 0.004 | 0.015 | 1449.480 |
-| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | qc | all | 1,938 | 247,635 | 46 | 0.008 | 0.005 | 0.011 | 0.006 | 0.011 | 0.005 | 0.011 | 3950.920 |
-| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | qc | 10x | 1,542 | 164,233 | 25 | 0.009 | 0.006 | 0.015 | 0.006 | 0.015 | 0.006 | 0.015 | 1,991 |
-| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | qc | dropseq | 396 | 83,402 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5989.940 |
-| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | qc | chem:10x_3p_v2 | 326 | 28,782 | 6 | 0.011 | 0.005 | 0.022 | 0.006 | 0.022 | 0.004 | 0.026 | 710.651 |
-| GSE263468 | fab+az | team, QC-dropped nuclei filled by Azimuth | qc | chem:10x_3p_v3 | 1,216 | 135,451 | 21 | 0.009 | 0.005 | 0.016 | 0.005 | 0.016 | 0.005 | 0.016 | 1372.970 |
-| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | all | 2,444 | 259,454 | 46 | 0.009 | 0.007 | 0.013 | 0.007 | 0.013 | 0.007 | 0.013 | 4228.980 |
-| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | 10x | 1,935 | 175,399 | 25 | 0.011 | 0.007 | 0.016 | 0.007 | 0.016 | 0.007 | 0.017 | 2103.960 |
-| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | dropseq | 509 | 84,055 | 37 | 0.006 | 0.004 | 0.008 | 0.004 | 0.008 | 0.004 | 0.008 | 6904.870 |
-| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | chem:10x_3p_v2 | 372 | 32,575 | 6 | 0.011 | 0.005 | 0.023 | 0.006 | 0.023 | 0.004 | 0.024 | 683.106 |
-| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | all | chem:10x_3p_v3 | 1,563 | 142,824 | 21 | 0.011 | 0.006 | 0.018 | 0.007 | 0.018 | 0.006 | 0.018 | 1445.240 |
-| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | all | 2,347 | 247,635 | 46 | 0.009 | 0.007 | 0.013 | 0.007 | 0.013 | 0.007 | 0.013 | 3969.230 |
-| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | 10x | 1,856 | 164,233 | 25 | 0.011 | 0.007 | 0.017 | 0.007 | 0.017 | 0.007 | 0.017 | 1930.060 |
-| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | dropseq | 491 | 83,402 | 37 | 0.006 | 0.004 | 0.008 | 0.004 | 0.008 | 0.004 | 0.008 | 6783.490 |
-| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | chem:10x_3p_v2 | 358 | 28,782 | 6 | 0.012 | 0.006 | 0.023 | 0.007 | 0.023 | 0.005 | 0.026 | 828.460 |
-| GSE263468 | cla+f2 | team, QC-dropped nuclei filled by F2 MapMyCells | qc | chem:10x_3p_v3 | 1,498 | 135,451 | 21 | 0.011 | 0.006 | 0.018 | 0.007 | 0.018 | 0.006 | 0.019 | 1325.410 |
-| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | all | all | 1,977 | 259,454 | 46 | 0.008 | 0.005 | 0.011 | 0.005 | 0.011 | 0.005 | 0.011 | 3998.490 |
-| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | all | 10x | 1,574 | 175,399 | 25 | 0.009 | 0.005 | 0.014 | 0.006 | 0.014 | 0.005 | 0.014 | 2064.160 |
-| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | all | dropseq | 403 | 84,055 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5743.580 |
-| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | all | chem:10x_3p_v2 | 332 | 32,575 | 6 | 0.010 | 0.004 | 0.022 | 0.005 | 0.022 | 0.003 | 0.024 | 568.702 |
-| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | all | chem:10x_3p_v3 | 1,242 | 142,824 | 21 | 0.009 | 0.005 | 0.015 | 0.005 | 0.015 | 0.004 | 0.015 | 1421.770 |
-| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | qc | all | 1,965 | 247,635 | 46 | 0.008 | 0.005 | 0.011 | 0.006 | 0.011 | 0.005 | 0.011 | 3870.990 |
-| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | qc | 10x | 1,562 | 164,233 | 25 | 0.010 | 0.006 | 0.015 | 0.006 | 0.015 | 0.006 | 0.015 | 1952.080 |
-| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | qc | dropseq | 403 | 83,402 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 5691.910 |
-| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | qc | chem:10x_3p_v2 | 328 | 28,782 | 6 | 0.011 | 0.005 | 0.022 | 0.006 | 0.022 | 0.004 | 0.026 | 695.602 |
-| GSE263468 | cla+az | team, QC-dropped nuclei filled by Azimuth | qc | chem:10x_3p_v3 | 1,234 | 135,451 | 21 | 0.009 | 0.005 | 0.016 | 0.005 | 0.016 | 0.005 | 0.016 | 1346.850 |
+| labelling | stratum | off-target | nuclei | donors | share | KG lo | KG hi | Wilson lo | Wilson hi | KG-bm lo | KG-bm hi | top donor | ratio | ratio lo | ratio hi | tenfold control |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| az | all | 1,071 | 259,454 | 46 | 0.004 | 0.003 | 0.006 | 0.003 | 0.006 | 0.003 | 0.006 | 0.170 | 0.021 | 0.016 | 0.027 | passes |
+| az | 10x | 910 | 175,399 | 25 | 0.005 | 0.003 | 0.008 | 0.003 | 0.008 | 0.003 | 0.008 | 0.200 | 0.024 | 0.016 | 0.035 | passes |
+| az | dropseq | 161 | 84,055 | 37 | 0.002 | 0.001 | 0.003 | 0.001 | 0.003 | 0.001 | 0.003 | 0.143 | 0.022 | 0.015 | 0.031 | passes |
+| az_raw | all | 1,139 | 259,454 | 46 | 0.004 | 0.003 | 0.006 | 0.003 | 0.006 | 0.003 | 0.007 | 0.166 | 0.021 | 0.016 | 0.028 | passes |
+| az_raw | 10x | 959 | 175,399 | 25 | 0.005 | 0.003 | 0.009 | 0.003 | 0.009 | 0.003 | 0.009 | 0.197 | 0.024 | 0.016 | 0.036 | passes |
+| az_raw | dropseq | 180 | 84,055 | 37 | 0.002 | 0.002 | 0.003 | 0.002 | 0.003 | 0.001 | 0.003 | 0.144 | 0.021 | 0.014 | 0.031 | passes |
+| az_c0.3 | all | 1,131 | 259,454 | 46 | 0.004 | 0.003 | 0.006 | 0.003 | 0.006 | 0.003 | 0.007 | 0.167 | 0.021 | 0.016 | 0.028 | passes |
+| az_c0.3 | 10x | 954 | 175,399 | 25 | 0.005 | 0.003 | 0.009 | 0.003 | 0.009 | 0.003 | 0.009 | 0.198 | 0.024 | 0.016 | 0.036 | passes |
+| az_c0.3 | dropseq | 177 | 84,055 | 37 | 0.002 | 0.002 | 0.003 | 0.002 | 0.003 | 0.001 | 0.003 | 0.136 | 0.021 | 0.015 | 0.031 | passes |
+| az_c0.7 | all | 897 | 259,454 | 46 | 0.003 | 0.002 | 0.005 | 0.002 | 0.005 | 0.002 | 0.005 | 0.176 | 0.021 | 0.016 | 0.029 | passes |
+| az_c0.7 | 10x | 768 | 175,399 | 25 | 0.004 | 0.003 | 0.007 | 0.003 | 0.007 | 0.002 | 0.007 | 0.206 | 0.024 | 0.016 | 0.035 | passes |
+| az_c0.7 | dropseq | 129 | 84,055 | 37 | 0.002 | 0.001 | 0.002 | 0.001 | 0.002 | 0.001 | 0.002 | 0.155 | 0.023 | 0.016 | 0.033 | passes |
+| cus_mmc | all | 3,788 | 259,454 | 46 | 0.015 | 0.011 | 0.018 | 0.012 | 0.018 | 0.011 | 0.019 | 0.085 | 0.055 | 0.042 | 0.071 | passes |
+| cus_mmc | 10x | 1,915 | 175,399 | 25 | 0.011 | 0.007 | 0.016 | 0.007 | 0.016 | 0.007 | 0.016 | 0.169 | 0.025 | 0.018 | 0.033 | passes |
+| cus_mmc | dropseq | 1,873 | 84,055 | 37 | 0.022 | 0.020 | 0.025 | 0.020 | 0.025 | 0.020 | 0.025 | 0.077 | 0.099 | 0.080 | 0.124 | passes on point estimate only |
+| f2_mmc | all | 4,369 | 259,454 | 46 | 0.017 | 0.013 | 0.021 | 0.013 | 0.021 | 0.013 | 0.021 | 0.084 | 0.062 | 0.048 | 0.081 | passes |
+| f2_mmc | 10x | 2,099 | 175,399 | 25 | 0.012 | 0.008 | 0.017 | 0.008 | 0.017 | 0.008 | 0.018 | 0.157 | 0.028 | 0.021 | 0.037 | passes |
+| f2_mmc | dropseq | 2,270 | 84,055 | 37 | 0.027 | 0.024 | 0.031 | 0.024 | 0.031 | 0.024 | 0.031 | 0.077 | 0.116 | 0.095 | 0.143 | fails |
+| cus | all | 2,140 | 259,454 | 46 | 0.008 | 0.006 | 0.012 | 0.006 | 0.012 | 0.006 | 0.012 | 0.148 | 0.018 | 0.014 | 0.024 | passes |
+| cus | 10x | 1,713 | 175,399 | 25 | 0.010 | 0.006 | 0.015 | 0.006 | 0.015 | 0.006 | 0.015 | 0.185 | 0.020 | 0.014 | 0.028 | passes |
+| cus | dropseq | 427 | 84,055 | 37 | 0.005 | 0.004 | 0.007 | 0.004 | 0.007 | 0.003 | 0.007 | 0.183 | 0.017 | 0.013 | 0.023 | passes |
+| fab | all | 1,822 | 259,454 | 46 | 0.007 | 0.005 | 0.010 | 0.005 | 0.010 | 0.005 | 0.010 | 0.164 | 0.016 | 0.012 | 0.020 | passes |
+| fab | 10x | 1,445 | 175,399 | 25 | 0.008 | 0.005 | 0.013 | 0.005 | 0.013 | 0.005 | 0.013 | 0.207 | 0.018 | 0.013 | 0.024 | passes |
+| fab | dropseq | 377 | 84,055 | 37 | 0.004 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 0.207 | 0.015 | 0.011 | 0.021 | passes |
+| cla | all | 1,844 | 259,454 | 46 | 0.007 | 0.005 | 0.010 | 0.005 | 0.010 | 0.005 | 0.010 | 0.165 | 0.016 | 0.013 | 0.021 | passes |
+| cla | 10x | 1,461 | 175,399 | 25 | 0.008 | 0.005 | 0.013 | 0.005 | 0.013 | 0.005 | 0.013 | 0.209 | 0.017 | 0.013 | 0.024 | passes |
+| cla | dropseq | 383 | 84,055 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 0.211 | 0.016 | 0.012 | 0.022 | passes |
+| author | all | 2,220 | 259,454 | 46 | 0.009 | 0.006 | 0.012 | 0.006 | 0.012 | 0.006 | 0.012 | 0.147 | 0.019 | 0.014 | 0.024 | passes |
+| author | 10x | 1,798 | 175,399 | 25 | 0.010 | 0.006 | 0.016 | 0.007 | 0.016 | 0.006 | 0.016 | 0.181 | 0.021 | 0.015 | 0.030 | passes |
+| author | dropseq | 422 | 84,055 | 37 | 0.005 | 0.003 | 0.007 | 0.004 | 0.007 | 0.003 | 0.007 | 0.187 | 0.017 | 0.012 | 0.023 | passes |
+| cus_ct_mtg | all | 8,672 | 259,454 | 46 | 0.033 | 0.026 | 0.042 | 0.027 | 0.042 | 0.026 | 0.042 | 0.071 | 0.128 | 0.092 | 0.177 | fails |
+| cus_ct_mtg | 10x | 2,518 | 175,399 | 25 | 0.014 | 0.010 | 0.020 | 0.010 | 0.020 | 0.010 | 0.020 | 0.129 | 0.038 | 0.028 | 0.052 | passes |
+| cus_ct_mtg | dropseq | 6,154 | 84,055 | 37 | 0.073 | 0.067 | 0.080 | 0.067 | 0.080 | 0.066 | 0.081 | 0.080 | 0.282 | 0.236 | 0.338 | fails |
+| cus_ct_pfc | all | 22,929 | 259,454 | 46 | 0.088 | 0.069 | 0.111 | 0.070 | 0.111 | 0.068 | 0.112 | 0.083 | 0.252 | 0.188 | 0.340 | fails |
+| cus_ct_pfc | 10x | 5,399 | 175,399 | 25 | 0.031 | 0.024 | 0.038 | 0.025 | 0.038 | 0.024 | 0.039 | 0.101 | 0.074 | 0.054 | 0.102 | passes on point estimate only |
+| cus_ct_pfc | dropseq | 17,530 | 84,055 | 37 | 0.209 | 0.191 | 0.227 | 0.191 | 0.227 | 0.190 | 0.228 | 0.088 | 0.519 | 0.466 | 0.577 | fails |
+| fab_ct_mtg | all | 8,175 | 259,454 | 46 | 0.032 | 0.024 | 0.040 | 0.025 | 0.040 | 0.024 | 0.040 | 0.075 | 0.120 | 0.085 | 0.171 | fails |
+| fab_ct_mtg | 10x | 2,266 | 175,399 | 25 | 0.013 | 0.009 | 0.018 | 0.009 | 0.018 | 0.009 | 0.018 | 0.133 | 0.033 | 0.022 | 0.049 | passes |
+| fab_ct_mtg | dropseq | 5,909 | 84,055 | 37 | 0.070 | 0.064 | 0.077 | 0.064 | 0.077 | 0.064 | 0.078 | 0.083 | 0.279 | 0.232 | 0.336 | fails |
+| fab_ct_pfc | all | 22,423 | 259,454 | 46 | 0.086 | 0.066 | 0.110 | 0.068 | 0.110 | 0.066 | 0.111 | 0.084 | 0.241 | 0.174 | 0.332 | fails |
+| fab_ct_pfc | 10x | 5,226 | 175,399 | 25 | 0.030 | 0.020 | 0.042 | 0.021 | 0.042 | 0.020 | 0.043 | 0.140 | 0.063 | 0.042 | 0.095 | passes |
+| fab_ct_pfc | dropseq | 17,197 | 84,055 | 37 | 0.205 | 0.187 | 0.223 | 0.187 | 0.223 | 0.186 | 0.224 | 0.091 | 0.521 | 0.468 | 0.581 | fails |
+| cla_ct_mtg | all | 10,004 | 259,454 | 46 | 0.039 | 0.030 | 0.049 | 0.030 | 0.049 | 0.029 | 0.050 | 0.080 | 0.140 | 0.098 | 0.199 | fails |
+| cla_ct_mtg | 10x | 2,500 | 175,399 | 25 | 0.014 | 0.010 | 0.020 | 0.010 | 0.020 | 0.010 | 0.020 | 0.122 | 0.035 | 0.025 | 0.048 | passes |
+| cla_ct_mtg | dropseq | 7,504 | 84,055 | 37 | 0.089 | 0.081 | 0.098 | 0.081 | 0.098 | 0.081 | 0.098 | 0.081 | 0.331 | 0.279 | 0.393 | fails |
+| cla_ct_pfc | all | 21,930 | 259,454 | 46 | 0.085 | 0.065 | 0.108 | 0.066 | 0.108 | 0.064 | 0.109 | 0.085 | 0.235 | 0.169 | 0.327 | fails |
+| cla_ct_pfc | 10x | 4,499 | 175,399 | 25 | 0.026 | 0.019 | 0.034 | 0.019 | 0.034 | 0.019 | 0.034 | 0.117 | 0.056 | 0.041 | 0.078 | passes |
+| cla_ct_pfc | dropseq | 17,431 | 84,055 | 37 | 0.207 | 0.189 | 0.226 | 0.190 | 0.226 | 0.188 | 0.227 | 0.088 | 0.524 | 0.468 | 0.586 | fails |
+| cus+f2 | all | 2,360 | 259,454 | 46 | 0.009 | 0.006 | 0.012 | 0.007 | 0.012 | 0.006 | 0.013 | 0.137 | 0.021 | 0.016 | 0.027 | passes |
+| cus+f2 | 10x | 1,865 | 175,399 | 25 | 0.011 | 0.007 | 0.016 | 0.007 | 0.016 | 0.007 | 0.016 | 0.174 | 0.023 | 0.017 | 0.031 | passes |
+| cus+f2 | dropseq | 495 | 84,055 | 37 | 0.006 | 0.004 | 0.008 | 0.004 | 0.008 | 0.004 | 0.008 | 0.158 | 0.019 | 0.014 | 0.026 | passes |
+| cus+az | all | 2,171 | 259,454 | 46 | 0.008 | 0.006 | 0.012 | 0.006 | 0.012 | 0.006 | 0.012 | 0.148 | 0.019 | 0.014 | 0.024 | passes |
+| cus+az | 10x | 1,742 | 175,399 | 25 | 0.010 | 0.006 | 0.015 | 0.006 | 0.015 | 0.006 | 0.016 | 0.184 | 0.020 | 0.014 | 0.029 | passes |
+| cus+az | dropseq | 429 | 84,055 | 37 | 0.005 | 0.004 | 0.007 | 0.004 | 0.007 | 0.003 | 0.007 | 0.182 | 0.017 | 0.013 | 0.023 | passes |
+| cus_mmc+f2 | all | 4,008 | 259,454 | 46 | 0.015 | 0.012 | 0.019 | 0.012 | 0.019 | 0.012 | 0.020 | 0.083 | 0.056 | 0.044 | 0.073 | passes |
+| cus_mmc+f2 | 10x | 2,067 | 175,399 | 25 | 0.012 | 0.008 | 0.017 | 0.008 | 0.017 | 0.008 | 0.017 | 0.160 | 0.027 | 0.020 | 0.036 | passes |
+| cus_mmc+f2 | dropseq | 1,941 | 84,055 | 37 | 0.023 | 0.020 | 0.026 | 0.020 | 0.026 | 0.020 | 0.026 | 0.074 | 0.101 | 0.081 | 0.126 | fails |
+| cus_mmc+az | all | 3,819 | 259,454 | 46 | 0.015 | 0.011 | 0.019 | 0.012 | 0.019 | 0.011 | 0.019 | 0.086 | 0.055 | 0.042 | 0.071 | passes |
+| cus_mmc+az | 10x | 1,944 | 175,399 | 25 | 0.011 | 0.007 | 0.016 | 0.007 | 0.016 | 0.007 | 0.017 | 0.168 | 0.025 | 0.019 | 0.034 | passes |
+| cus_mmc+az | dropseq | 1,875 | 84,055 | 37 | 0.022 | 0.020 | 0.025 | 0.020 | 0.025 | 0.020 | 0.025 | 0.077 | 0.099 | 0.080 | 0.124 | passes on point estimate only |
+| fab+f2 | all | 2,420 | 259,454 | 46 | 0.009 | 0.007 | 0.013 | 0.007 | 0.013 | 0.007 | 0.013 | 0.136 | 0.022 | 0.017 | 0.027 | passes |
+| fab+f2 | 10x | 1,913 | 175,399 | 25 | 0.011 | 0.007 | 0.016 | 0.007 | 0.016 | 0.007 | 0.017 | 0.171 | 0.024 | 0.017 | 0.032 | passes |
+| fab+f2 | dropseq | 507 | 84,055 | 37 | 0.006 | 0.004 | 0.008 | 0.005 | 0.008 | 0.004 | 0.008 | 0.156 | 0.021 | 0.015 | 0.028 | passes |
+| fab+az | all | 1,952 | 259,454 | 46 | 0.008 | 0.005 | 0.011 | 0.005 | 0.011 | 0.005 | 0.011 | 0.156 | 0.017 | 0.013 | 0.021 | passes |
+| fab+az | 10x | 1,556 | 175,399 | 25 | 0.009 | 0.005 | 0.014 | 0.006 | 0.014 | 0.005 | 0.014 | 0.196 | 0.020 | 0.014 | 0.026 | passes |
+| fab+az | dropseq | 396 | 84,055 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 0.197 | 0.016 | 0.012 | 0.022 | passes |
+| cla+f2 | all | 2,444 | 259,454 | 46 | 0.009 | 0.007 | 0.013 | 0.007 | 0.013 | 0.007 | 0.013 | 0.134 | 0.023 | 0.018 | 0.028 | passes |
+| cla+f2 | 10x | 1,935 | 175,399 | 25 | 0.011 | 0.007 | 0.016 | 0.007 | 0.016 | 0.007 | 0.017 | 0.170 | 0.025 | 0.018 | 0.033 | passes |
+| cla+f2 | dropseq | 509 | 84,055 | 37 | 0.006 | 0.004 | 0.008 | 0.004 | 0.008 | 0.004 | 0.008 | 0.161 | 0.021 | 0.016 | 0.028 | passes |
+| cla+az | all | 1,977 | 259,454 | 46 | 0.008 | 0.005 | 0.011 | 0.005 | 0.011 | 0.005 | 0.011 | 0.157 | 0.017 | 0.014 | 0.022 | passes |
+| cla+az | 10x | 1,574 | 175,399 | 25 | 0.009 | 0.005 | 0.014 | 0.006 | 0.014 | 0.005 | 0.014 | 0.198 | 0.019 | 0.014 | 0.027 | passes |
+| cla+az | dropseq | 403 | 84,055 | 37 | 0.005 | 0.003 | 0.007 | 0.003 | 0.007 | 0.003 | 0.007 | 0.201 | 0.017 | 0.012 | 0.023 | passes |
 
-## A9. Provenance of this build
+## A9. F3: GSE327289, nuclei outside the authors' vascular and immune selection
 
-- Built: 2026-11-13 13:38 UTC by `report/build_report.py`.
-- `REPORT.md` SHA-256: `be453ccccc02a096`.
-- Package commit: `50bb4d8 2026-11-13 13:32:21 +0000 sort-audit: first HTML and PDF report; F3 negative test landed` on branch `sort-audit-package` of FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot (the clone that carries this package). The report folder may be newer than that commit.
+Source: F3 `tidy/gse327289_composition.tsv`. `off_target_secondary` counts microglia as on-target (the meaningful set); `off_target` counts them off-target.
+
+| labelling | category | nuclei | of | donors | share | KG lo | KG hi | donors with any |
+|---|---|---|---|---|---|---|---|---|
+| cus_mmc | astrocyte | 764 | 37,265 | 71 | 0.021 | 0.012 | 0.032 | 59 |
+| cus_mmc | oligodendrocyte | 69 | 37,265 | 71 | 0.002 | 0.001 | 0.003 | 35 |
+| cus_mmc | microglia | 1,420 | 37,265 | 71 | 0.038 | 0.028 | 0.050 | 68 |
+| cus_mmc | not_in_object | 307 | 37,265 | 71 | 0.008 | 0.007 | 0.009 | 71 |
+| cus_mmc | off_target | 2,294 | 37,265 | 71 | 0.062 | 0.050 | 0.075 | 71 |
+| cus_mmc | off_target_secondary | 874 | 37,265 | 71 | 0.023 | 0.015 | 0.034 | 63 |
+| cus | astrocyte | 555 | 37,265 | 71 | 0.015 | 0.012 | 0.018 | 67 |
+| cus | oligodendrocyte | 45 | 37,265 | 71 | 0.001 | 0.00079 | 0.002 | 26 |
+| cus | microglia | 7,501 | 37,265 | 71 | 0.201 | 0.175 | 0.230 | 71 |
+| cus | not_in_object | 307 | 37,265 | 71 | 0.008 | 0.007 | 0.009 | 71 |
+| cus | off_target | 8,143 | 37,265 | 71 | 0.219 | 0.191 | 0.248 | 71 |
+| cus | off_target_secondary | 642 | 37,265 | 71 | 0.017 | 0.014 | 0.021 | 69 |
+| fab | astrocyte | 1,251 | 37,265 | 71 | 0.034 | 0.024 | 0.045 | 69 |
+| fab | oligodendrocyte | 222 | 37,265 | 71 | 0.006 | 0.004 | 0.009 | 30 |
+| fab | microglia | 3,740 | 37,265 | 71 | 0.100 | 0.074 | 0.131 | 66 |
+| fab | not_in_object | 2,020 | 37,265 | 71 | 0.054 | 0.047 | 0.062 | 71 |
+| fab | off_target | 5,222 | 37,265 | 71 | 0.140 | 0.108 | 0.177 | 70 |
+| fab | off_target_secondary | 1,482 | 37,265 | 71 | 0.040 | 0.030 | 0.052 | 70 |
+| cla | astrocyte | 855 | 37,265 | 71 | 0.023 | 0.014 | 0.036 | 23 |
+| cla | oligodendrocyte | 121 | 37,265 | 71 | 0.003 | 0.002 | 0.005 | 19 |
+| cla | microglia | 333 | 37,265 | 71 | 0.009 | 0.004 | 0.016 | 20 |
+| cla | not_in_object | 20,110 | 37,265 | 71 | 0.540 | 0.393 | 0.682 | 71 |
+| cla | off_target | 1,359 | 37,265 | 71 | 0.036 | 0.025 | 0.052 | 23 |
+| cla | off_target_secondary | 1,026 | 37,265 | 71 | 0.028 | 0.017 | 0.041 | 23 |
+| author | astrocyte | 0 | 37,265 | 71 | 0.000 |  |  | 0.000 |
+| author | oligodendrocyte | 0 | 37,265 | 71 | 0.000 |  |  | 0.000 |
+| author | microglia | 0 | 37,265 | 71 | 0.000 |  |  | 0.000 |
+| author | not_in_object | 0 | 37,265 | 71 | 0.000 |  |  | 0.000 |
+| author | off_target | 0 | 37,265 | 71 | 0.000 |  |  | 0.000 |
+| author | off_target_secondary | 0 | 37,265 | 71 | 0.000 |  |  | 0.000 |
+| cus_ct_mtg | astrocyte | 723 | 37,265 | 71 | 0.019 | 0.013 | 0.028 | 56 |
+| cus_ct_mtg | oligodendrocyte | 180 | 37,265 | 71 | 0.005 | 0.004 | 0.006 | 55 |
+| cus_ct_mtg | microglia | 9,956 | 37,265 | 71 | 0.267 | 0.225 | 0.312 | 71 |
+| cus_ct_mtg | not_in_object | 307 | 37,265 | 71 | 0.008 | 0.007 | 0.009 | 71 |
+| cus_ct_mtg | off_target | 12,390 | 37,265 | 71 | 0.332 | 0.293 | 0.374 | 71 |
+| cus_ct_mtg | off_target_secondary | 2,434 | 37,265 | 71 | 0.065 | 0.055 | 0.077 | 71 |
+| cus_ct_pfc | astrocyte | 696 | 37,265 | 71 | 0.019 | 0.011 | 0.030 | 50 |
+| cus_ct_pfc | oligodendrocyte | 47 | 37,265 | 71 | 0.001 | 0.00088 | 0.002 | 28 |
+| cus_ct_pfc | microglia | 342 | 37,265 | 71 | 0.009 | 0.007 | 0.012 | 58 |
+| cus_ct_pfc | not_in_object | 307 | 37,265 | 71 | 0.008 | 0.007 | 0.009 | 71 |
+| cus_ct_pfc | off_target | 1,167 | 37,265 | 71 | 0.031 | 0.022 | 0.043 | 68 |
+| cus_ct_pfc | off_target_secondary | 825 | 37,265 | 71 | 0.022 | 0.014 | 0.034 | 60 |
+| fab_ct_mtg | astrocyte | 622 | 37,265 | 71 | 0.017 | 0.011 | 0.024 | 54 |
+| fab_ct_mtg | oligodendrocyte | 162 | 37,265 | 71 | 0.004 | 0.004 | 0.005 | 52 |
+| fab_ct_mtg | microglia | 9,406 | 37,265 | 71 | 0.252 | 0.212 | 0.296 | 71 |
+| fab_ct_mtg | not_in_object | 2,020 | 37,265 | 71 | 0.054 | 0.047 | 0.062 | 71 |
+| fab_ct_mtg | off_target | 12,078 | 37,265 | 71 | 0.324 | 0.285 | 0.365 | 71 |
+| fab_ct_mtg | off_target_secondary | 2,672 | 37,265 | 71 | 0.072 | 0.062 | 0.083 | 71 |
+| fab_ct_pfc | astrocyte | 564 | 37,265 | 71 | 0.015 | 0.009 | 0.024 | 50 |
+| fab_ct_pfc | oligodendrocyte | 33 | 37,265 | 71 | 0.00089 | 0.00058 | 0.001 | 23 |
+| fab_ct_pfc | microglia | 284 | 37,265 | 71 | 0.008 | 0.005 | 0.011 | 52 |
+| fab_ct_pfc | not_in_object | 2,020 | 37,265 | 71 | 0.054 | 0.047 | 0.062 | 71 |
+| fab_ct_pfc | off_target | 964 | 37,265 | 71 | 0.026 | 0.019 | 0.035 | 67 |
+| fab_ct_pfc | off_target_secondary | 680 | 37,265 | 71 | 0.018 | 0.012 | 0.027 | 61 |
+| cla_ct_mtg | astrocyte | 566 | 37,265 | 71 | 0.015 | 0.009 | 0.024 | 23 |
+| cla_ct_mtg | oligodendrocyte | 84 | 37,265 | 71 | 0.002 | 0.001 | 0.003 | 21 |
+| cla_ct_mtg | microglia | 4,004 | 37,265 | 71 | 0.107 | 0.059 | 0.176 | 23 |
+| cla_ct_mtg | not_in_object | 20,110 | 37,265 | 71 | 0.540 | 0.393 | 0.682 | 71 |
+| cla_ct_mtg | off_target | 5,315 | 37,265 | 71 | 0.143 | 0.088 | 0.214 | 23 |
+| cla_ct_mtg | off_target_secondary | 1,311 | 37,265 | 71 | 0.035 | 0.023 | 0.051 | 23 |
+| cla_ct_pfc | astrocyte | 606 | 37,265 | 71 | 0.016 | 0.008 | 0.028 | 23 |
+| cla_ct_pfc | oligodendrocyte | 22 | 37,265 | 71 | 0.00059 | 0.00031 | 0.001 | 12 |
+| cla_ct_pfc | microglia | 137 | 37,265 | 71 | 0.004 | 0.002 | 0.006 | 18 |
+| cla_ct_pfc | not_in_object | 20,110 | 37,265 | 71 | 0.540 | 0.393 | 0.682 | 71 |
+| cla_ct_pfc | off_target | 806 | 37,265 | 71 | 0.022 | 0.013 | 0.034 | 23 |
+| cla_ct_pfc | off_target_secondary | 669 | 37,265 | 71 | 0.018 | 0.010 | 0.030 | 23 |
+
+## A10. Provenance of this build
+
+- Built: 2026-11-13 13:41 UTC by `report/build_report.py`.
+- `REPORT.md` SHA-256: `4ea05235a2cc5989`.
+- Package commit: `76c0598 2026-11-13 13:40:34 +0000 sort-audit: F4 rerun, F6 finished, one-slide key findings` on branch `sort-audit-package` of FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot (the clone that carries this package). The report folder may be newer than that commit.
 - NEMO job IDs: section 7.3 of the report. Analysis folders on NEMO: `/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/<folder>/`.
 
 **Data files read by the figures and this appendix**
@@ -1202,15 +1058,20 @@ Source: `fasttrack/negative/tidy/ (F3)offtarget_share.tsv`.
 | `data/f3/ratio_by_class.tsv` | 538,360 | `4e4d2d2eabc4490a` | fasttrack/negative/tidy/ (F3) |
 | `data/f3/ratio_by_donor.tsv` | 131,630 | `2d539641d2f09331` | fasttrack/negative/tidy/ (F3) |
 | `data/f3/what_moved_f1_to_a13.tsv` | 69,404 | `eae4d945fa428dff` | fasttrack/negative/tidy/ (F3) |
-| `data/f4/cell_accounting_vs_authors.tsv` | 31,180 | `92f538568ae8d49c` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
-| `data/f4/cell_mapping_summary.tsv` | 20,065 | `4495ab5aa98fdefe` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
-| `data/f4/contrasts_vs_authors.tsv` | 160,323 | `16137c60a47bfd94` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
-| `data/f4/per_class_jaccard_vs_authors.tsv` | 615,387 | `85019efb1d9b4a49` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
-| `data/f4/sensitivity_azimuth_unplaced_kept_summary.tsv` | 49,233 | `6deba925d4a9251b` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
-| `data/f4/source_coverage.tsv` | 11,451 | `4215366d85b54bfc` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
-| `data/f4/summary_metrics_between_labellings.tsv` | 792,925 | `790e3169b845913e` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
-| `data/f4/summary_metrics_vs_authors.tsv` | 400,656 | `0521893023d475b0` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
-| `data/f4/transitions_author_label.tsv` | 3,815,564 | `edb61d6a4dc84bab` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
+| `data/f4/REPORT.md` | 32,267 | `6ad5df83145c07b2` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
+| `data/f4/cell_accounting_vs_authors.tsv` | 31,179 | `6fae77c3bbe10672` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
+| `data/f4/cell_mapping_summary.tsv` | 20,120 | `2f1e510e06bb6e47` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
+| `data/f4/class_changes.tsv` | 2,671 | `895c829ec262716c` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
+| `data/f4/contrasts_vs_authors.tsv` | 160,479 | `fe3f2d46b09b2a47` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
+| `data/f4/diff_summary_vs_f1_provisional.tsv` | 191,388 | `7c391befa7f1ac94` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
+| `data/f4/diff_vs_f1_provisional.tsv` | 463,401 | `5335781e244de489` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
+| `data/f4/microglia_readings.tsv` | 1,085 | `eaab5c6363e34fc3` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
+| `data/f4/per_class_jaccard_vs_authors.tsv` | 616,695 | `d153e1cec7bf4f16` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
+| `data/f4/sensitivity_azimuth_unplaced_kept_summary.tsv` | 49,319 | `301c8f6f1e00e350` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
+| `data/f4/source_coverage.tsv` | 11,473 | `1956da3b389e94b8` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
+| `data/f4/summary_metrics_between_labellings.tsv` | 793,664 | `d9be5210663f18d7` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
+| `data/f4/summary_metrics_vs_authors.tsv` | 400,902 | `9b5b404a6b860aeb` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
+| `data/f4/transitions_author_label.tsv` | 3,817,617 | `471b622b33b07366` | fasttrack/concordance/ (F4, run real_r1; source_coverage.tsv from results/real_r1/) |
 | `data/f5/headline_paired_subclass.tsv` | 135,369 | `86052862b5e28837` | fasttrack/positive/ (F5; headline table, or tables/cus|f2/g300/...) |
 | `data/f5/known_answer_frontal_10x_subclass_vs_paired_10x.tsv` | 6,703 | `600044afb944f3d4` | fasttrack/positive/ (F5; headline table, or tables/cus|f2/g300/...) |
 | `data/f5/pathology_subclass_10x_cus_g300.tsv` | 9,239 | `a66b76bfffe1a249` | fasttrack/positive/ (F5; headline table, or tables/cus|f2/g300/...) |
@@ -1230,13 +1091,13 @@ Source: `fasttrack/negative/tidy/ (F3)offtarget_share.tsv`.
 
 | File | Bytes | SHA-256 (first 16) | Made by |
 |---|---|---|---|
-| `figures/fig1_overview.png` | 246,748 | `e6191ba9831ffc3b` | `figures/scripts/fig1_overview.py` |
+| `figures/fig1_overview.png` | 246,886 | `5fcca7a6b320d85b` | `figures/scripts/fig1_overview.py` |
 | `figures/fig2a_mapping_heatmap_GSE263468.png` | 525,657 | `818544691f1e1ff7` | `figures/scripts/fig2_mapping.py` |
 | `figures/fig2b_mapping_heatmap_GSE243292.png` | 166,689 | `ad060540448137e9` | `figures/scripts/fig2_mapping.py` |
 | `figures/fig2c_mapping_heatmap_GSE303823.png` | 189,206 | `45b7d8c38e03c204` | `figures/scripts/fig2_mapping.py` |
 | `figures/fig2d_mapping_heatmap_GSE284141.png` | 345,255 | `af8b8d0fd471edc3` | `figures/scripts/fig2_mapping.py` |
-| `figures/fig2e_alluvial_GSE263468.png` | 744,749 | `3cc05b42a93ce58e` | `figures/scripts/fig2_mapping.py` |
-| `figures/fig3_jaccard_forest.png` | 447,458 | `c2a8694cb9264d32` | `figures/scripts/fig3_jaccard.py` |
+| `figures/fig2e_alluvial_GSE263468.png` | 745,262 | `d9d3484a080a94a1` | `figures/scripts/fig2_mapping.py` |
+| `figures/fig3_jaccard_forest.png` | 448,106 | `c2130c3d411c4d06` | `figures/scripts/fig3_jaccard.py` |
 | `figures/fig4_negative_test.png` | 394,349 | `ca1701ea07267126` | `figures/scripts/fig4_negative.py` |
 | `figures/fig5_positive_test.png` | 402,564 | `709d6ca449140d36` | `figures/scripts/fig5_positive.py` |
 | `figures/fig6_rbfox3_vs_capture.png` | 125,006 | `ed377e8fd2eeba37` | `figures/scripts/fig6_marker.py` |

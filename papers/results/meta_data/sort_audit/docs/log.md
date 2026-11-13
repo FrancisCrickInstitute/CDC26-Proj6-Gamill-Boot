@@ -120,6 +120,13 @@ Kept by the orchestrating agent. Times are given only where they were observed. 
 43. **F6 finished.** RBFOX3 is neuronal: glia sit a median 17 to 20-fold below neurons. Chandelier cells, at 5.5-fold below the average neuronal subclass, are the one neuronal subclass in that range. The prespecified test that RBFOX3 predicts capture across subclasses did not reach significance (Spearman 0.35, one-sided permutation p = 0.083; 0.22 without chandelier). Sorted chandelier nuclei carry about twice the transcript of unsorted ones (donor-paired log2 +0.89, 95% 0.43 to 1.36, 14 of 15 donors), consistent with a gate that keeps the NeuN-higher part of a NeuN-low population. Every subclass's profile matches itself between fractions; the sort leaves no gene-level mark within the study.
 44. **Mrinal's request: one slide of key findings for the team.** `slides/sort_audit_key_findings.pptx`, built by `slides/build_key_findings.js` (pptxgenjs; validated), with four findings, F6's RBFOX3-against-capture figure and the pending label-free check. Every number's source is in the speaker notes.
 
+45. **F5's recheck under A13's tables** (job 63973534): nothing material moved.
+    - **10x positive control:** still passes; microglia moved by about one fold (54 → 55).
+    - **Neuronal tables:** all 54 are identical to the first run; chandelier is still 0.34 (0.26 to 0.44).
+    - **Drop-seq microglia:** still above the tenfold line. The Drop-seq stratum still fails on precursors, so Drop-seq stays description only.
+    - **Reading:** F5 had not read the labels by subclass alone, because F1's and F2's broad columns already read the supertype inside the mixed groups.
+    - **Files:** new outputs in `fasttrack/positive/tables/a13/`, old ones in `f1_provisional/`.
+
 ## What the Azimuth run changes in the spec
 
 Applied in the second draft, together with the independent reviewer's findings.
