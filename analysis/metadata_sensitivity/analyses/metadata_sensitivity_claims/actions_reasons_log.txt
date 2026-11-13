@@ -175,3 +175,27 @@ in a reply section of report.md; superseded tables under superseded/; log each c
   methods.md: section 8 appended (v2 changes and the post hoc sensitivity definitions); sections 1-7 kept as written.
   No effect-size agreement analysis (as instructed). Review file not modified.
 14:05  SYNC to NEMO: report.md, methods.md, actions_reasons_log.txt, tables/ (-> tables/local_copies/), scripts/, superseded/.
+
+==== v3: reviewer's follow-up (addendum at the end of analyses/review/B5_claims_review.md, read 14:10) ====
+Verdict on v2: sound. One new caveat: tissue composition of Chia's DLB/PDD donors (B3: striatal MSN-like nuclei in 10 of 12
+DLB/PDD donors, none in AD/control; all recorded as prefrontal cortex). Instruction: add S6 (striatal fraction covariate;
+low-striatal DLB/PDD donors only), both rules, labelled post hoc; keep C04-C06 counted under the registry rule if they still
+pass, with the qualification beside them; update report.md and the side-by-side table.
+14:11  CHANGE 0  v2 kept: report.md, methods.md, report_template_v2.md and all assembled tables copied to
+  superseded/v2_2026-11-13T1405/ (local; on NEMO by cp, below).
+14:11  INPUT  B3's tables/gse303823_neuron_check.tsv copied (read-only source) to tables/gse303823_neuron_check_from_B3.tsv and
+  NEMO inputs/v2/gse303823_neuron_check.tsv. Fraction = n_hit / n, source cus_exc (custom team's "MSN-like" cell state).
+14:11  JOB  bash scripts/submit.sh v3_chia_striatal 2 16G 00:20:00 -- scripts/08_chia_striatal.R      job 63973902 COMPLETED
+  OUT: tables/sensitivity_chia_striatal_v3.tsv (NEMO tables/ and local tables/, tables/nemo_v2/).
+  FOUND (ran): S6a (covariate): C03 +2.15 P 0.087 direction only; C04 +1.96 P 0.051 direction only (primary +2.95, 0.0035);
+    C05 +2.23 P 0.002 reproduced; C06 +1.85 P 0.11 direction only (primary +2.90, 0.017).
+    S6b (< 20% striatal): DLB has only DLB_4, DLB_6 -> C03, C04 untestable; PDD (PDD_1, _2, _4, _9 vs 4 controls): C05 +2.00
+    P 0.008 reproduced; C06 +2.22 P 0.023 reproduced.
+    Counts: registry 10 -> 8 (S6a) / 9 of 43 tested (S6b); claim-level 40 -> 39 / 38.
+14:12  CHANGE 1  claim_mapping.tsv: Chia C03-C06 notes record that the DLB/PDD donors' nuclear composition does not match their
+  recorded region (same text added to scripts/00_map_claims.py; that script was not rerun, to keep donors.tsv fixed).
+14:13  CHANGE 2  05_report_v2.py: S6a/S6b scenarios, `qualification` column for C03-C06; rerun -> tables (canonical names
+  updated). 06_write_report_v3.py + report_template_v3.md -> report.md (v3): "what changed in v3", S6 section, qualified
+  verdicts beside C03-C06 in the lead and full tables, side-by-side counts with S6a/S6b, reply items 11-12. methods.md §9.
+  Primary unchanged: 10 reproduced under the registry rule, C04-C06 counted with the qualification.
+14:14  SYNC to NEMO: v2 report/methods/local_copies copied (cp -rp) to NEMO superseded/v2_2026-11-13T1405/; then report.md, methods.md, log, tables/ (-> tables/local_copies/), scripts/, superseded/ rsynced. No job of mine running.

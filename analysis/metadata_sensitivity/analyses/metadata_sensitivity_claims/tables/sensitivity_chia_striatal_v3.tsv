@@ -1,0 +1,9 @@
+analysis	claim_id	n_case	n_control	logFC	PValue	FDR	p_used	verdict	note
+S6a striatal fraction as covariate	chia2025_C03	6	4	2.15289786392241	0.0870437019761284	0.999651410947602	0.0870437019761284	direction_only	
+S6b DLB/PDD donors with striatal fraction < 20%	chia2025_C03	2	4	NA	NA	NA	NA	untestable	only 2 case donors below 20%
+S6a striatal fraction as covariate	chia2025_C04	6	4	1.95940030112656	0.0509066453899455	0.949696004071675	0.0509066453899455	direction_only	
+S6b DLB/PDD donors with striatal fraction < 20%	chia2025_C04	2	4	NA	NA	NA	NA	untestable	only 2 case donors below 20%
+S6a striatal fraction as covariate	chia2025_C05	6	4	2.22616057917301	0.00207082188478184	0.37833015477623	0.00207082188478184	reproduced	
+S6b DLB/PDD donors with striatal fraction < 20%	chia2025_C05	4	4	2.00062848347201	0.00790962586901038	0.439335180821724	0.00790962586901038	reproduced	
+S6a striatal fraction as covariate	chia2025_C06	6	4	1.8498725101427	0.105650933250856	0.649239692085029	0.105650933250856	direction_only	
+S6b DLB/PDD donors with striatal fraction < 20%	chia2025_C06	4	4	2.21567828348758	0.0234683410084958	0.415332153262774	0.0234683410084958	reproduced	

@@ -1,0 +1,67 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn088
+2026-11-13T13:51:32Z
+threads=8 job=none
+edgeR 4.10.7 cores 8 n_random 200 min_cells 2 mapping inputs/v2/claim_mapping.tsv 
+sample exclusions: inputs/v2/sample_exclusions.tsv 0 
+
+######## unit nguyen_ARM_vs_Homeostatic ( 1 claims )
+pseudobulk GSE243292 from work/pb 
+eligible donors: 7 case 7 control 0 
+        claim_id    logFC      PValue          FDR       p_used    verdict
+1 nguyen2020_C01 5.150925 2.30542e-05 0.0006685719 0.0006685719 reproduced
+  n_case n_control reason n_genes_tested
+1      7        NA                    29
+  apoe4=e4_carrier: case 3 control 0, 35 random sets (all)
+  apoe4=no_e4: case 4 control 0, 35 random sets (all)
+
+######## unit nguyen_Motile_vs_Homeostatic ( 8 claims )
+eligible donors: 7 case 7 control 0 
+        claim_id       logFC     PValue       FDR    p_used        verdict
+1 nguyen2020_C02  0.47276162 0.11232885 0.3840976 0.3840976 direction_only
+2 nguyen2020_C03  0.36894061 0.06952578 0.3840976 0.3840976 direction_only
+3 nguyen2020_C04  0.37888735 0.21843103 0.5133129 0.5133129 direction_only
+4 nguyen2020_C05  0.93521523 0.01548028 0.1818933 0.1818933 direction_only
+5 nguyen2020_C06 -0.03722184 0.91240983 0.9322448 0.9322448 not_reproduced
+6 nguyen2020_C07  0.02580757 0.94131451 0.9413145 0.9413145 direction_only
+7 nguyen2020_C08  0.31087223 0.31896696 0.5931381 0.5931381 direction_only
+8 nguyen2020_C09  0.52227212 0.18960748 0.4942702 0.4942702 direction_only
+  n_case n_control reason n_genes_tested
+1      7        NA                    47
+2      7        NA                    47
+3      7        NA                    47
+4      7        NA                    47
+5      7        NA                    47
+6      7        NA                    47
+7      7        NA                    47
+8      7        NA                    47
+  apoe4=e4_carrier: case 3 control 0, 35 random sets (all)
+  apoe4=no_e4: case 4 control 0, 35 random sets (all)
+
+######## unit nguyen_Dystrophic_vs_Homeostatic ( 2 claims )
+eligible donors: 4 case 4 control 0 
+        claim_id    logFC       PValue          FDR       p_used    verdict
+1 nguyen2020_C10 2.353570 6.039781e-08 1.751537e-06 1.751537e-06 reproduced
+2 nguyen2020_C11 1.962354 7.708881e-06 7.451918e-05 7.451918e-05 reproduced
+  n_case n_control reason n_genes_tested
+1      4        NA                    29
+2      4        NA                    29
+  apoe4=e4_carrier: case 3 control 0, 4 random sets (all)
+
+######## unit grubman_endo_AD_vs_Control ( 3 claims )
+pseudobulk GSE138852 from work/pb 
+eligible donors: 6 case 3 control 3 
+         claim_id    logFC      PValue        FDR     p_used        verdict
+1 grubman2019_C01 2.371331 0.001621020 0.01090504 0.01090504 direction_only
+2 grubman2019_C02 2.173545 0.002903739 0.01652898 0.01652898 direction_only
+3 grubman2019_C03 2.400688 0.001564964 0.01090504 0.01090504 direction_only
+  n_case n_control reason n_genes_tested
+1      3         3                    74
+2      3         3                    74
+3      3         3                    74
+DONE
+2026-11-13T13:51:36Z
+STEP_DONE

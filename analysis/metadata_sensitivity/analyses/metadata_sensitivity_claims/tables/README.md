@@ -1,7 +1,9 @@
 # B5 tables (current version: v2, 2026-11-13 ~14:00 UTC, after the independent review)
 
 Unversioned names hold the **current** version (identical to the `_v2` file of the same name). v1 (13:23 UTC) is in
-`../superseded/v1_2026-11-13T1323/tables/`. On NEMO the same assembled files are in `tables/local_copies/`; the raw
+`../superseded/v1_2026-11-13T1323/tables/`, v2 (14:05 UTC) in `../superseded/v2_2026-11-13T1405/tables/`. v3 changed
+only: the Chia C03-C06 mapping notes, a `qualification` column in `claims_full_data.tsv`, and the S6 rows of the
+scenario and count tables (file names keep the `_v2` suffix). On NEMO the same assembled files are in `tables/local_copies/`; the raw
 step-04 outputs are in `tables/` there (tags `v2primary`, `v2sens_*`; files tagged `primary`, `explore_min3`, `test`
 are v1 or the smoke test and are superseded).
 
@@ -19,6 +21,8 @@ are v1 or the smoke test and are superseded).
 | `summary_by_study.tsv`, `summary_by_flag.tsv` | study / flag | the summaries in `report.md` |
 | `claims_by_half_S4_estrella_one_batch_v2.tsv`, `claims_interactions_S4_estrella_one_batch_v2.tsv` | | S4 halves and interactions |
 | `claims_by_half_S5_floor2_v2.tsv`, `claims_interactions_S5_floor2_v2.tsv` | | S5 halves and interactions |
+| `sensitivity_chia_striatal_v3.tsv` | Chia claim x S6 variant | S6a (striatal fraction as covariate) and S6b (DLB/PDD donors < 20% striatal) estimates and registry verdicts |
+| `gse303823_neuron_check_from_B3.tsv` | GSE303823 library x label source | B3's per-donor striatal (MSN-like) nucleus counts; fraction = n_hit / n (source cus_exc) |
 | `nemo_v2/` | | raw v2 outputs of steps 04 and 07 copied from NEMO, including every random draw |
 
 On NEMO, `tables/local_copies/claim_mapping_exploratory.tsv` and `tables/local_copies/report_fragments.md` are v1

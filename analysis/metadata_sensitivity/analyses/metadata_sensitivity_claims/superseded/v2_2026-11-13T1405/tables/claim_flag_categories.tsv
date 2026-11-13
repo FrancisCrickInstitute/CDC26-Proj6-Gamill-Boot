@@ -1,0 +1,79 @@
+claim_id	flag	study	verdict_registry	verdict_claimlevel	n_assessable_halves	halves	random_share_reproduced	random_p_lower	min_random_p_lower	interaction_log2FC	interaction_PValue	interaction_assessable	mde80_log2	category_registry_rule
+chia2025_C01	sex	GSE303823	reproduced	reproduced	0					2.20390074952279	0.0272777222371505	False	2.796991464179207	no assessable half
+chia2025_C02	sex	GSE303823	reproduced	reproduced	0					-3.56648681064989	0.00151039062653851	False	3.1493304457477533	no assessable half
+chia2025_C03	sex	GSE303823	direction_only	reproduced	0					-3.07974450417164	0.0190317626164288	False	3.6795327504014006	no assessable half
+chia2025_C04	sex	GSE303823	reproduced	reproduced	0					-0.822504057294466	0.528903311536666	False	3.659496131479129	no assessable half
+chia2025_C05	sex	GSE303823	reproduced	reproduced	0					1.89361513069304	0.036607574444433	False	2.538198661481363	no assessable half
+chia2025_C06	sex	GSE303823	reproduced	reproduced	0					-2.25383650532931	0.136426687167755	False	4.239985094869254	no assessable half
+estrella2026_C01	age	GSE327289	direction_only	reproduced	1	ge_median:direction_only	ge_median:0.01	ge_median:0.383	0.383084577114428	2.82922656666786	0.312396656524554	False	7.846241427632724	not reproduced in full data (direction_only)
+estrella2026_C01	apoe4	GSE327289	direction_only	reproduced	1	no_e4:direction_only	no_e4:0.09	no_e4:0.761	0.761194029850746			False		not reproduced in full data (direction_only)
+estrella2026_C01	sex	GSE327289	direction_only	reproduced	2	female:direction_only;male:direction_only	female:0.01;male:0.01	female:0.945;male:0.214	0.213930348258706	-2.11990628985342	0.147109049222247	True	4.09644159209188	not reproduced in full data (direction_only)
+estrella2026_C02	age	GSE327289	direction_only	reproduced	1	ge_median:direction_only	ge_median:0.00	ge_median:0.368	0.368159203980099	3.02965231907357	0.2974590937778	False	8.146508872916215	not reproduced in full data (direction_only)
+estrella2026_C02	apoe4	GSE327289	direction_only	reproduced	1	no_e4:direction_only	no_e4:0.05	no_e4:0.806	0.805970149253731			False		not reproduced in full data (direction_only)
+estrella2026_C02	sex	GSE327289	direction_only	reproduced	2	female:direction_only;male:direction_only	female:0.00;male:0.01	female:0.985;male:0.134	0.134328358208955	-2.27913144767412	0.132541693023905	True	4.245031125737846	not reproduced in full data (direction_only)
+estrella2026_C03	age	GSE327289	direction_only	reproduced	1	ge_median:direction_only	ge_median:0.04	ge_median:0.478	0.477611940298507	1.46810368398132	0.486578984439582	False	5.911544326944562	not reproduced in full data (direction_only)
+estrella2026_C03	apoe4	GSE327289	direction_only	reproduced	1	no_e4:direction_only	no_e4:0.14	no_e4:0.861	0.860696517412935			False		not reproduced in full data (direction_only)
+estrella2026_C03	sex	GSE327289	direction_only	reproduced	2	female:direction_only;male:direction_only	female:0.03;male:0.01	female:0.766;male:0.483	0.482587064676617	-0.547173071490203	0.658297343649924	True	3.4661378494503965	not reproduced in full data (direction_only)
+estrella2026_C04	age	GSE327289	direction_only	reproduced	1	ge_median:direction_only	ge_median:0.09	ge_median:0.308	0.308457711442786	1.06247522308887	0.520683998893345	False	4.634368282419712	not reproduced in full data (direction_only)
+estrella2026_C04	apoe4	GSE327289	direction_only	reproduced	1	no_e4:direction_only	no_e4:0.14	no_e4:0.891	0.890547263681592			False		not reproduced in full data (direction_only)
+estrella2026_C04	sex	GSE327289	direction_only	reproduced	2	female:direction_only;male:direction_only	female:0.03;male:0.01	female:0.851;male:0.149	0.149253731343284	-1.08731867139702	0.283139296884031	True	2.8381937876704626	not reproduced in full data (direction_only)
+estrella2026_C05	age	GSE327289	direction_only	reproduced	1	ge_median:direction_only	ge_median:0.05	ge_median:0.333	0.333333333333333	0.0425403554165401	0.949102124851707	False	1.867026555817646	not reproduced in full data (direction_only)
+estrella2026_C05	apoe4	GSE327289	direction_only	reproduced	1	no_e4:direction_only	no_e4:0.04	no_e4:0.423	0.422885572139304			False		not reproduced in full data (direction_only)
+estrella2026_C05	sex	GSE327289	direction_only	reproduced	2	female:direction_only;male:direction_only	female:0.03;male:0.03	female:0.403;male:0.537	0.402985074626866	0.292122792593782	0.534556959895059	True	1.3177479077821244	not reproduced in full data (direction_only)
+estrella2026_C06	age	GSE327289	direction_only	reproduced	1	ge_median:direction_only	ge_median:0.00	ge_median:0.338	0.338308457711443	0.414813089944589	0.642354348134034	False	2.502390868664842	not reproduced in full data (direction_only)
+estrella2026_C06	apoe4	GSE327289	direction_only	reproduced	1	no_e4:direction_only	no_e4:0.01	no_e4:0.129	0.129353233830846			False		not reproduced in full data (direction_only)
+estrella2026_C06	sex	GSE327289	direction_only	reproduced	2	female:direction_only;male:direction_only	female:0.01;male:0.02	female:0.408;male:0.527	0.407960199004975	0.245989021925557	0.689282320222104	True	1.7236339995154288	not reproduced in full data (direction_only)
+estrella2026_C07	age	GSE327289	direction_only	reproduced	1	ge_median:direction_only	ge_median:0.04	ge_median:0.209	0.208955223880597	0.511616627653247	0.61230874975729	False	2.8283195929692613	not reproduced in full data (direction_only)
+estrella2026_C07	apoe4	GSE327289	direction_only	reproduced	1	no_e4:direction_only	no_e4:0.06	no_e4:0.189	0.189054726368159			False		not reproduced in full data (direction_only)
+estrella2026_C07	sex	GSE327289	direction_only	reproduced	2	female:direction_only;male:direction_only	female:0.01;male:0.03	female:0.687;male:0.328	0.328358208955224	0.126908652331076	0.853095444462308	True	1.9200992711425533	not reproduced in full data (direction_only)
+estrella2026_C08	age	GSE327289	direction_only	reproduced	1	ge_median:direction_only	ge_median:0.00	ge_median:0.353	0.353233830845771	0.33807943924131	0.711174372717635	False	2.5579563338962834	not reproduced in full data (direction_only)
+estrella2026_C08	apoe4	GSE327289	direction_only	reproduced	1	no_e4:direction_only	no_e4:0.00	no_e4:0.234	0.233830845771144			False		not reproduced in full data (direction_only)
+estrella2026_C08	sex	GSE327289	direction_only	reproduced	2	female:direction_only;male:direction_only	female:0.01;male:0.02	female:0.522;male:0.448	0.447761194029851	0.174705406388294	0.781760304949167	True	1.7668105483503047	not reproduced in full data (direction_only)
+estrella2026_C09	age	GSE327289	direction_only	direction_only	1	ge_median:direction_only	ge_median:0.00	ge_median:0.378	0.378109452736318	0.21989692698112	0.802492480738169	False	2.46303130690757	not reproduced in full data (direction_only)
+estrella2026_C09	apoe4	GSE327289	direction_only	direction_only	1	no_e4:direction_only	no_e4:0.00	no_e4:0.308	0.308457711442786			False		not reproduced in full data (direction_only)
+estrella2026_C09	sex	GSE327289	direction_only	direction_only	2	female:direction_only;male:direction_only	female:0.00;male:0.01	female:0.323;male:0.632	0.323383084577114	0.273633845334307	0.654379192737421	True	1.7123766028881175	not reproduced in full data (direction_only)
+estrella2026_C10	age	GSE327289	direction_only	reproduced	1	ge_median:direction_only	ge_median:0.02	ge_median:0.368	0.368159203980099	0.225288174239864	0.792041865702764	False	2.3938551490116176	not reproduced in full data (direction_only)
+estrella2026_C10	apoe4	GSE327289	direction_only	reproduced	1	no_e4:direction_only	no_e4:0.04	no_e4:0.174	0.174129353233831			False		not reproduced in full data (direction_only)
+estrella2026_C10	sex	GSE327289	direction_only	reproduced	2	female:direction_only;male:direction_only	female:0.01;male:0.03	female:0.348;male:0.577	0.348258706467662	0.205815746608143	0.728837578803694	True	1.66327242728183	not reproduced in full data (direction_only)
+estrella2026_C11	age	GSE327289	direction_only	reproduced	1	ge_median:direction_only	ge_median:0.01	ge_median:0.338	0.338308457711443	0.607791776897145	0.489994735627884	False	2.466663825363018	not reproduced in full data (direction_only)
+estrella2026_C11	apoe4	GSE327289	direction_only	reproduced	1	no_e4:direction_only	no_e4:0.04	no_e4:0.169	0.169154228855721			False		not reproduced in full data (direction_only)
+estrella2026_C11	sex	GSE327289	direction_only	reproduced	2	female:direction_only;male:direction_only	female:0.01;male:0.02	female:0.433;male:0.493	0.432835820895522	0.107160598616109	0.859337979878487	True	1.6940791725483513	not reproduced in full data (direction_only)
+estrella2026_C12	age	GSE327289	direction_only	reproduced	1	ge_median:direction_only	ge_median:0.00	ge_median:0.214	0.213930348258706	1.34424670746809	0.286092686925239	False	3.5304277487808973	not reproduced in full data (direction_only)
+estrella2026_C12	apoe4	GSE327289	direction_only	reproduced	1	no_e4:direction_only	no_e4:0.00	no_e4:0.184	0.18407960199005			False		not reproduced in full data (direction_only)
+estrella2026_C12	sex	GSE327289	direction_only	reproduced	2	female:direction_only;male:direction_only	female:0.01;male:0.03	female:0.697;male:0.358	0.358208955223881	0.00977360587211832	0.990383790089882	True	2.271874157394979	not reproduced in full data (direction_only)
+estrella2026_C13	age	GSE327289	direction_only	reproduced	1	ge_median:direction_only	ge_median:0.00	ge_median:0.473	0.472636815920398	0.0516709506892522	0.953165826246279	False	2.464778340342596	not reproduced in full data (direction_only)
+estrella2026_C13	apoe4	GSE327289	direction_only	reproduced	1	no_e4:direction_only	no_e4:0.00	no_e4:0.259	0.258706467661692			False		not reproduced in full data (direction_only)
+estrella2026_C13	sex	GSE327289	direction_only	reproduced	2	female:direction_only;male:direction_only	female:0.00;male:0.00	female:0.542;male:0.512	0.512437810945274	0.119897238492147	0.849789087655646	True	1.773624215794851	not reproduced in full data (direction_only)
+estrella2026_C14	age	GSE327289	direction_only	reproduced	1	ge_median:direction_only	ge_median:0.01	ge_median:0.209	0.208955223880597	0.8161309750063	0.208518231670903	False	1.8180414419491202	not reproduced in full data (direction_only)
+estrella2026_C14	apoe4	GSE327289	direction_only	reproduced	1	no_e4:direction_only	no_e4:0.00	no_e4:0.488	0.487562189054726			False		not reproduced in full data (direction_only)
+estrella2026_C14	sex	GSE327289	direction_only	reproduced	2	female:direction_only;male:direction_only	female:0.01;male:0.03	female:0.731;male:0.254	0.253731343283582	-0.310665207726208	0.502956494426949	True	1.2993376538916581	not reproduced in full data (direction_only)
+farrell2025_C01	pmi	GSE284141	reproduced	reproduced	1	ge_median:direction_only	ge_median:0.12	ge_median:0.478	0.477611940298507	0.169164576884968	0.833922691717952	False	2.2603214287402817	lost in a half, explained by donor loss
+farrell2025_C01	sex	GSE284141	reproduced	reproduced	1	female:direction_only	female:0.12	female:0.090	0.0895522388059701	0.870020364434019	0.32787920242852	False	2.4912609034149726	lost in a half, explained by donor loss
+farrell2025_C02	pmi	GSE284141	direction_only	reproduced	1	ge_median:direction_only	ge_median:0.11	ge_median:0.119	0.119402985074627	1.4763797580106	0.115952094970475	False	2.631183982738284	not reproduced in full data (direction_only)
+farrell2025_C02	sex	GSE284141	direction_only	reproduced	1	female:direction_only	female:0.14	female:0.741	0.741293532338308	-0.713958055664136	0.342615739566907	False	2.107686135826369	not reproduced in full data (direction_only)
+farrell2025_C03	pmi	GSE284141	not_reproduced	not_reproduced	1	ge_median:not_reproduced	ge_median:0.00	ge_median:0.144	0.144278606965174	0.618373357504279	0.457280579990526	False	2.3306210232384066	not reproduced in full data (not_reproduced)
+farrell2025_C03	sex	GSE284141	not_reproduced	not_reproduced	1	female:not_reproduced	female:0.00	female:0.294	0.293532338308458	0.64643309446902	0.48743267458212	False	2.6080684478738814	not reproduced in full data (not_reproduced)
+farrell2025_C04	pmi	GSE284141	direction_only	direction_only	1	ge_median:direction_only	ge_median:0.00	ge_median:0.617	0.616915422885572	0.382638110464152	0.567453723228532	False	1.8747514634695508	not reproduced in full data (direction_only)
+farrell2025_C04	sex	GSE284141	direction_only	direction_only	1	female:direction_only	female:0.00	female:0.612	0.611940298507463	0.273695714847365	0.730152478294217	False	2.223054181373481	not reproduced in full data (direction_only)
+farrell2025_C05	pmi	GSE284141	not_reproduced	not_reproduced	1	lt_median:direction_only	lt_median:0.00	lt_median:0.677	0.676616915422886	-0.364163575502177	0.659207431591121	False	2.3134183799812646	not reproduced in full data (not_reproduced)
+farrell2025_C05	sex	GSE284141	not_reproduced	not_reproduced	1	male:direction_only	male:0.00	male:0.905	0.90547263681592	2.01229722807619	0.0264384549646412	False	2.53980114316362	not reproduced in full data (not_reproduced)
+grubman2019_C04	sex	GSE138852	direction_only	reproduced	0					-0.455125380833769	0.626622215653811	False	2.6209819208067207	no assessable half
+grubman2019_C05	sex	GSE138852	direction_only	reproduced	0					-1.47312518146004	0.104022959335595	False	2.5387209692349386	no assessable half
+grubman2019_C06	sex	GSE138852	direction_only	reproduced	0					-2.62275421942129	0.0919415231516361	False	4.360122248980115	no assessable half
+grubman2019_C07	sex	GSE138852	direction_only	direction_only	0					-2.23539057294627	0.0402447800071695	False	3.0531165617805325	no assessable half
+grubman2019_C08	sex	GSE138852	direction_only	reproduced	0					1.77519730996086	0.439422543977859	False	6.432446767871562	no assessable half
+grubman2019_C09	sex	GSE138852	direction_only	reproduced	0					-0.576248649354382	0.46943183358916	False	2.231685380294622	no assessable half
+grubman2019_C10	sex	GSE138852	direction_only	reproduced	0					-1.29161579799678	0.316891608755317	False	3.6154408504829028	no assessable half
+grubman2019_C11	sex	GSE138852	direction_only	reproduced	0					-3.21961142628377	0.0216402631229496	False	3.9275119364550237	no assessable half
+grubman2019_C12	sex	GSE138852	direction_only	reproduced	0					1.11433549833418	0.22401961241301	False	2.5675490650824426	no assessable half
+rodriguez2025_C01	sex	GSE287652	reproduced	reproduced	0					-0.0858504858108432	0.800553124540297	False	0.9520492209565798	no assessable half
+rodriguez2025_C02	sex	GSE287652	direction_only	reproduced	0					-0.0582903926521401	0.907585042019458	False	1.40677316915865	no assessable half
+rodriguez2025_C03	sex	GSE287652	reproduced	reproduced	0					0.744111668173309	0.26920597107918	False	1.8867820830242445	no assessable half
+rodriguez2025_C04	sex	GSE287652	direction_only	reproduced	0					0.127671688616845	0.872171123682489	False	2.2229967941546205	no assessable half
+rodriguez2025_C05	sex	GSE287652	direction_only	reproduced	0					-0.998947129967506	0.0729928488781674	False	1.560976019534252	no assessable half
+rodriguez2025_C06	sex	GSE287652	direction_only	reproduced	0					0.427908814274315	0.825294517530656	False	5.43091624585243	no assessable half
+rodriguez2025_C07	sex	GSE287652	direction_only	reproduced	0					-0.189142933102043	0.864985316039884	False	3.116480509531786	no assessable half
+rodriguez2025_C08	sex	GSE287652	direction_only	reproduced	0					-0.172149857240128	0.861475394033456	False	2.7639115530329184	no assessable half
+rodriguez2025_C09	sex	GSE287652	reproduced	reproduced	0					0.355183664866631	0.436082021881245	False	1.2776626309025236	no assessable half
+rodriguez2025_C10	sex	GSE287652	direction_only	reproduced	0					-0.997406768154851	0.0720650470557014	False	1.553516007366815	no assessable half
+rodriguez2025_C11	sex	GSE287652	reproduced	reproduced	0					-0.405057806569521	0.593083676260964	False	2.1236187431210056	no assessable half

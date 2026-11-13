@@ -1,0 +1,70 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn083
+2026-11-13T13:51:32Z
+threads=4 job=none
+converting counts to integer mode
+converting counts to integer mode
+converting counts to integer mode
+converting counts to integer mode
+converting counts to integer mode
+converting counts to integer mode
+          claim_id                                            analysis n_case
+      chia2025_C01         Chia with sex (edgeR QL, ~ sex + condition)      4
+      chia2025_C02         Chia with sex (edgeR QL, ~ sex + condition)      4
+      chia2025_C03         Chia with sex (edgeR QL, ~ sex + condition)      6
+      chia2025_C04         Chia with sex (edgeR QL, ~ sex + condition)      6
+      chia2025_C05         Chia with sex (edgeR QL, ~ sex + condition)      6
+      chia2025_C06         Chia with sex (edgeR QL, ~ sex + condition)      6
+ rodriguez2025_C01 Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)      4
+ rodriguez2025_C02 Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)      4
+ rodriguez2025_C03 Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)      4
+ rodriguez2025_C04 Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)      4
+ rodriguez2025_C05 Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)      4
+ rodriguez2025_C07 Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)      4
+ rodriguez2025_C06 Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)      4
+ rodriguez2025_C08 Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)      4
+ rodriguez2025_C09 Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)      4
+ rodriguez2025_C10 Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)      4
+ rodriguez2025_C11 Rodriguez-Rodriguez with DESeq2 (Wald, ~ condition)      4
+ n_control                     sexes      logFC       PValue          FDR
+         4 case F3/M1, control F2/M2  1.3154035 2.973239e-02 8.030092e-01
+         4 case F3/M1, control F2/M2  0.8908147 2.629451e-01 9.879437e-01
+         4 case F3/M3, control F2/M2  0.8467197 3.078098e-01 9.958860e-01
+         4 case F3/M3, control F2/M2  2.7613069 2.243137e-03 2.683129e-01
+         4 case F3/M3, control F2/M2  1.4707420 9.435085e-03 2.525237e-01
+         4 case F3/M3, control F2/M2  2.2099779 2.234179e-02 2.097510e-01
+         4                            0.6792756 9.252962e-05 3.870759e-03
+         4                            1.4440248 1.124689e-08 1.430605e-05
+         4                           -1.0102014 2.416201e-03 5.263056e-02
+         4                           -1.6443647 4.352560e-05 3.873822e-03
+         4                           -1.1072641 3.539627e-04 1.503935e-02
+         4                            2.2235991 2.598874e-06 6.869129e-04
+         4                           -4.3481062 7.928144e-06 8.291316e-04
+         4                            2.6388908 1.127341e-07 4.736614e-05
+         4                            1.2861938 6.043058e-10 4.212012e-06
+         4                            1.4443504 2.417234e-06 2.710649e-03
+         4                           -2.0419703 5.784706e-06 1.085139e-03
+       p_used        verdict
+ 2.973239e-02     reproduced
+ 2.629451e-01 direction_only
+ 3.078098e-01 direction_only
+ 2.243137e-03     reproduced
+ 9.435085e-03     reproduced
+ 2.234179e-02     reproduced
+ 3.870759e-03     reproduced
+ 1.430605e-05     reproduced
+ 2.416201e-03     reproduced
+ 3.873822e-03     reproduced
+ 1.503935e-02     reproduced
+ 6.869129e-04     reproduced
+ 8.291316e-04     reproduced
+ 4.736614e-05     reproduced
+ 4.212012e-06     reproduced
+ 2.710649e-03     reproduced
+ 1.085139e-03     reproduced
+DONE
+2026-11-13T13:52:31Z
+STEP_DONE

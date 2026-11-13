@@ -57,7 +57,8 @@ GROUP_COVS = {"condition": "condition", "AD_vs_Control": "AD against control", "
 
 def b1_values(V):
     """The summary's statements about B1, computed here from B1's tables (independent of section 3's script)."""
-    from rcommon import analysis_dir, f_p, words_list
+    from rcommon import ANALYSES, analysis_dir, f_p, f_range, words_list
+    ANALYSES_REVIEW = ANALYSES / "review"
     t = analysis_dir("metadata_structure") / "tables"
     c = read_tsv(t / "covariate_ranking.tsv")
     d = read_tsv(t / "clusters_defined_by_metadata.tsv")
@@ -96,6 +97,24 @@ def b1_values(V):
             parts.append(f"{team}'s {pool} cluster {r.cluster} ({r.team_label}, {int(r.n_cells):,} nuclei), "
                          f"{GROUP_COVS[r.covariate]} = {r.value}, top study {r.top_study} "
                          f"({r.top_study_share * 100:.0f}%){rec}")
+    # the review of B1 (analyses/review/B1_checks/): the design held fixed, and the cluster rule under chance
+    rv = ANALYSES_REVIEW / "B1_checks"
+    if (rv / "rv_perm_all_objects.tsv").exists():
+        r = read_tsv(rv / "rv_perm_all_objects.tsv")
+        fx = r[r["variant"] == "strata study x design cell; donors within study"]
+        ad = fx[(fx["covariate"] == "AD_vs_Control") & (fx["p"] < 0.05)]
+        V["rv_ad_objects"] = words_list([f"{B1_OBJ[o][0]}'s {B1_OBJ[o][1]} object" for o in ad["object"]]) or "no object"
+        also = fx[fx["object"].isin(ad["object"]) & fx["covariate"].isin(["age", "age_flag", "pmi_flag", "pmi"])
+                  & (fx["p"] < 0.05)]
+        nm = {"age": "age", "age_flag": "the age split", "pmi_flag": "the PMI split", "pmi": "PMI"}
+        V["rv_ad_also"] = words_list(list(dict.fromkeys(nm[c] for c in also["covariate"]))) or "nothing else"
+        cond = fx[fx["covariate"] == "condition"]
+        V["rv_cond"] = f"{int((cond['p'] < 0.05).sum())} of {len(cond)}"
+    if (rv / "cluster_rule_null.tsv").exists():
+        n = read_tsv(rv / "cluster_rule_null.tsv")
+        n = n[n["covariate"] != "(cluster sizes)"]
+        V["rv_chance_range"] = f_range(n["null_mean_after_nesting"], 1)
+        V["rv_chance_obj_range"] = f_range(n.groupby("object")["null_mean_after_nesting"].sum(), 1)
     V["b1_n_group_cov_clusters"] = str(len(g))
     V["b1_group_cov_clusters"] = "; ".join(parts) if parts else "none"
     # the mixing test, where the variance test does not flag the covariate
@@ -150,7 +169,7 @@ def main():
         ax.tick_params(length=0)
         ax.spines[:].set_visible(False)
         ax.set_title(S.POOL_LABELS[pool], fontsize=7.2)
-    cats = ["matters", "no detectable effect", "not separable", "not assessable", "awaiting result"]
+    cats = ["matters", "candidate", "no detectable effect", "not separable", "not assessable", "awaiting result"]
     handles = [S.verdict_patch(c) for c in cats]
     handles.append(plt.Line2D([], [], marker="$†$", color="black", linestyle="", markersize=6,
                               label="independent review qualifies this cell"))

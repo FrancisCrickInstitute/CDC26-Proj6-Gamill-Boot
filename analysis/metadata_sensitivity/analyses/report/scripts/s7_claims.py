@@ -20,7 +20,8 @@ KEY = "B5"
 D = analysis_dir("metadata_sensitivity_claims")
 T = tables_of("B5")
 P = {n: T / f"{n}.tsv" for n in ["claims_full_data", "claims_by_half", "claims_interactions", "claim_mapping",
-                                 "summary_by_study", "claim_mapping_exploratory"]}
+                                 "summary_by_study", "claim_mapping_exploratory", "counts_side_by_side_v2"]}
+REPORT_MD = D / "report.md"
 P_EXPL = T / "nemo" / "full_results_explore_min3_nguyen.tsv"
 
 STUDY_PAPER = {}
@@ -44,12 +45,26 @@ def write_plotdata():
 
 def load():
     f = read_tsv(P["claims_full_data"])
+    if "verdict_full" not in f.columns:  # version 2: registry rule in verdict_registry, tier, claim-level rule
+        f["verdict_full"] = f["verdict_registry"]
+        f["reason_full"] = f["reason_untestable"].fillna(f["reason"]) if "reason" in f.columns else f["reason_untestable"]
     f["v"] = f["verdict_full"].map(V_NORM)
-    f["adapted"] = f["label_source"].str.startswith("adapted")
+    f["adapted"] = f["label_source"].fillna("").str.startswith("adapted") | \
+        (f["status"].fillna("") == "adapted" if "status" in f.columns else False)
     # reproduced only at the registry's uncorrected threshold: the claim's p is nominal and its BH FDR misses alpha
-    f["nominal_only"] = (f["v"] == "reproduced") & (f["p_type"] == "nominal") & ~(f["FDR"] < f["alpha"])
+    if "tier" in f.columns:
+        f["nominal_only"] = (f["v"] == "reproduced") & f["tier"].fillna("").str.startswith("nominal")
+        f["genome_wide"] = (f["v"] == "reproduced") & f["tier"].fillna("").str.startswith("genome-wide")
+    else:
+        f["nominal_only"] = (f["v"] == "reproduced") & (f["p_type"] == "nominal") & ~(f["FDR"] < f["alpha"])
+        f["genome_wide"] = (f["v"] == "reproduced") & ~f["nominal_only"]
     h = read_tsv(P["claims_by_half"])
     i = read_tsv(P["claims_interactions"])
+    if "interaction_BH" not in i.columns and "interaction_BH_assessable" in i.columns:
+        i["interaction_BH"] = i["interaction_BH_assessable"]
+    if "interaction_assessable" not in i.columns:
+        i["interaction_assessable"] = True
+    i["interaction_assessable"] = i["interaction_assessable"].astype(str).str.lower() == "true"
     m = read_tsv(P["claim_mapping"])
     return f, h, i, m
 
@@ -279,8 +294,12 @@ def table_headline(f, h, i):
         it = i[(i["claim_id"] == cid) & (i["flag"] == flag)]
         if len(it) and np.isfinite(it["interaction_log2FC"].iloc[0]):
             x = it.iloc[0]
-            itxt = f"{f_num(x['interaction_log2FC'], 2, True)} (p {f_p(x['interaction_PValue'])}; BH " \
-                   f"{f_p(x['interaction_BH'])})" + (", weak" if str(x["note"]).startswith("weak") else "")
+            mde = f"; detectable ≥ {f_num(x['mde80_log2'], 1)}" if "mde80_log2" in x and np.isfinite(x["mde80_log2"]) else ""
+            if x["interaction_assessable"]:
+                itxt = f"{f_num(x['interaction_log2FC'], 2, True)} (p {f_p(x['interaction_PValue'])}; BH " \
+                       f"{f_p(x['interaction_BH'])}{mde})"
+            else:
+                itxt = f"not assessable (a cell < 3 donors): {f_num(x['interaction_log2FC'], 2, True)}{mde}"
         else:
             itxt = "not estimable (no donor in a cell)"
         full = V_NORM[r["verdict_full"]] + (" (uncorrected threshold only)" if r["nominal_only"] else "")
@@ -356,6 +375,11 @@ def table_summary(f, h, i, V):
     by = no.groupby("paper").size()
     V["nominal_only_by_paper"] = words_list([f"{n} {PAPER_LABEL[p]}" for p, n in by.items()])
     V["n_reproduced_corrected"] = str(len(rep) - len(no))
+    V["n_genome_wide"] = str(int(rep["genome_wide"].sum()))
+    V["genome_wide_list"] = words_list([c.replace("2025_", " ").replace("rodriguez", "Rodriguez-Rodriguez")
+                                        .replace("farrell", "Farrell") for c in rep[rep["genome_wide"]]["claim_id"]])
+    if "verdict_claimlevel" in f.columns:
+        V["n_claimlevel"] = str(int((f["verdict_claimlevel"] == "reproduced").sum()))
     V["reproduced_corrected_list"] = words_list([c.split("_")[-1] for c in rep[~rep["nominal_only"]]["claim_id"]])
     V["n_direction_only"] = str(int((f["v"] == "direction only").sum()))
     V["n_not_reproduced"] = str(int((f["v"] == "not reproduced").sum()))
@@ -386,15 +410,27 @@ def table_summary(f, h, i, V):
     V["n_crs_split"] = str(int((crs["split"] == "split").sum()))
     # interactions
     est = i[i["interaction_PValue"].notna()]
+    ia = est[est["interaction_assessable"]]
     V["n_int_rows"] = str(len(i))
     V["n_int_estimable"] = str(len(est))
-    V["n_int_nominal"] = str(int((est["interaction_PValue"] < 0.05).sum()))
-    V["n_int_bh"] = str(int((est["interaction_BH"] < 0.05).sum()))
-    V["int_expected"] = f_num(len(est) * 0.05, 1)
-    nom = est[est["interaction_PValue"] < 0.05]
-    V["n_int_nominal_weak"] = str(int(nom["note"].fillna("").str.startswith("weak").sum()))
-    V["int_min_bh"] = f_p(est["interaction_BH"].min())
-    V["int_nominal_flags"] = words_list(sorted(set(nom["flag"].map(S.FLAG_LABELS))))
+    V["n_int_assessable"] = str(len(ia))
+    V["int_assessable_desc"] = words_list(sorted({f"{r.claim_id.split('_')[0]} by {S.FLAG_LABELS[r.flag].lower()}"
+                                                  for r in ia.itertuples()}))
+    V["n_int_nominal"] = str(int((ia["interaction_PValue"] < 0.05).sum()))
+    V["n_int_bh"] = str(int((ia["interaction_BH"] < 0.05).sum()))
+    if "mde80_log2" in ia.columns and len(ia):
+        V["int_mde_range"] = f_range(ia["mde80_log2"], 1)
+    else:
+        V["int_mde_range"] = "not available"
+    # the reproduced claims: which can be split, and what their halves show
+    rep_ids = f[f["v"] == "reproduced"]["claim_id"]
+    hr = h[h["claim_id"].isin(rep_ids) & (h["assessable"] == True)]  # noqa: E712
+    V["rep_split_list"] = words_list(sorted(set(hr["claim_id"])))
+    V["rep_split_halves_reproduced"] = str(int((hr["verdict"] == "reproduced").sum()))
+    V["rep_split_n_halves"] = str(len(hr))
+    V["rep_split_random_share"] = f_range(hr["random_share_reproduced"] * 100, 0) + "%" if len(hr) else "–"
+    V["rep_split_p_weaker"] = f_range(hr["random_p_lower"], 2) if len(hr) else "–"
+    V["n_rep_unsplittable"] = str(len(rep_ids) - hr["claim_id"].nunique())
     return t
 
 
@@ -433,6 +469,42 @@ def table_untestable(f, m, V):
                "subpopulation not mapped in the registry": "unmapped"}.get(g, "other")
         V[f"untestable_{key}"] = str(len(x))
         V[f"untestable_{key}_which"] = words_list([c.replace("_", " ") for c in x["claim_id"]])
+
+
+def table_scenarios(V):
+    """The reproduced counts under both rules, primary and post hoc sensitivity analyses (B5 version 2)."""
+    import re
+    p = P["counts_side_by_side_v2"]
+    if not p.exists():
+        return
+    c = read_tsv(p)
+    show = pd.DataFrame({
+        "Analysis": c["analysis"], "Tested of registered": [f"{t} of {r}" for t, r in zip(c["tested"], c["registered"])],
+        "Reproduced, registry rule": c["reproduced_registry_rule"],
+        "… of which uncorrected tier only": c["of_which_nominal_tier"],
+        "Reproduced, claim-level rule (review)": c["reproduced_claim_level_rule"],
+        "Direction only (registry)": c["direction_only_registry"],
+        "Against the claim (registry)": c["against_claim_registry"]})
+    holm = re.search(r"Holm instead of BH,\s*(\d+) of\s*(\d+)", REPORT_MD.read_text()) if REPORT_MD.exists() else None
+    note_holm = (f" With Holm instead of BH in the claim-level rule, B5's report gives {holm.group(1)} of "
+                 f"{holm.group(2)} for the primary analysis (stated in its report, not in its tables).") if holm else ""
+    table_block("claims-scenarios", show, "Claims: how many reproduce depends on the rule and the analysis "
+                "(B5 version 2).", [p, REPORT_MD], notes=(
+                    "Registry rule (primary): claimed direction, the claim's own p below its threshold (BH-adjusted, "
+                    "or nominal where the registry says so) and |log2FC| above its minimum. Claim-level rule (the "
+                    "reviewer's): the claim gene's one-sided p, BH-corrected across the tested claims. Every "
+                    "sensitivity analysis (S2 to S5) was chosen after the primary results were seen: S2 adds sex as "
+                    "a covariate for Chia; S3 uses DESeq2 for Rodriguez-Rodriguez, as the paper did; S4 keeps one "
+                    "library per Estrella donor (removing the controls' second, other-batch library); S5 lowers the "
+                    "nucleus floor to 2, which makes every claim testable." + note_holm),
+                widths=[26, 10, 10, 10, 12, 10, 10])
+    prim = c[c["analysis"].str.startswith("Primary")].iloc[0]
+    V["sc_tested"] = str(int(prim["tested"]))
+    V["sc_claimlevel"] = str(int(prim["reproduced_claim_level_rule"]))
+    V["sc_against"] = str(int(prim["against_claim_registry"]))
+    V["sc_registry_range"] = f_range(c["reproduced_registry_rule"], 0)
+    V["sc_claimlevel_range"] = f_range(c["reproduced_claim_level_rule"], 0)
+    V["holm"] = f"{holm.group(1)} of {holm.group(2)}" if holm else "not stated"
 
 
 def exploratory_values(V):
@@ -492,7 +564,7 @@ def main():
     table_headline(f, h, i)
     table_summary(f, h, i, V)
     table_untestable(f, m, V)
-    exploratory_values(V)
+    table_scenarios(V)
     sex_source_values(V)
     write_verdicts(f, h, i)
     write_plotdata()

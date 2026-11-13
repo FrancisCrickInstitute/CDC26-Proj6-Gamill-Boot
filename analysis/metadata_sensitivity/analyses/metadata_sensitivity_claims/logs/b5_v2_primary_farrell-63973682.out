@@ -1,0 +1,58 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn087
+2026-11-13T13:51:32Z
+threads=8 job=none
+edgeR 4.10.7 cores 8 n_random 200 min_cells 10 mapping inputs/v2/claim_mapping.tsv 
+sample exclusions: inputs/v2/sample_exclusions.tsv 0 
+
+######## unit farrell_End_DSAD_vs_EOAD ( 1 claims )
+pseudobulk GSE284141 from work/pb_v2 
+eligible donors: 12 case 8 control 4 
+         claim_id   logFC      PValue        FDR     p_used    verdict n_case
+1 farrell2025_C01 1.65456 0.001000631 0.04612197 0.04612197 reproduced      8
+  n_control reason n_genes_tested
+1         4                  7017
+  sex=female: case 4 control 3, 200 random sets (sampled)
+  pmi=ge_median: case 4 control 3, 200 random sets (sampled)
+
+######## unit farrell_Per_DSAD_vs_EOAD ( 1 claims )
+eligible donors: 12 case 8 control 4 
+         claim_id    logFC      PValue        FDR     p_used        verdict
+1 farrell2025_C02 1.571088 0.003183053 0.06025324 0.06025324 direction_only
+  n_case n_control reason n_genes_tested
+1      8         4                  3904
+  sex=female: case 4 control 3, 200 random sets (sampled)
+  pmi=ge_median: case 4 control 3, 200 random sets (sampled)
+
+######## unit farrell_Ast_DSAD_vs_EOAD ( 1 claims )
+eligible donors: 12 case 8 control 4 
+         claim_id       logFC    PValue       FDR    p_used        verdict
+1 farrell2025_C03 -0.03198308 0.9397864 0.9841529 0.9841529 not_reproduced
+  n_case n_control reason n_genes_tested
+1      8         4                 13850
+  sex=female: case 4 control 3, 200 random sets (sampled)
+  pmi=ge_median: case 4 control 3, 200 random sets (sampled)
+
+######## unit farrell_Mic_DSAD_vs_EOAD ( 1 claims )
+eligible donors: 12 case 8 control 4 
+         claim_id      logFC    PValue       FDR    p_used        verdict
+1 farrell2025_C04 -0.1475202 0.6465602 0.8436787 0.8436787 direction_only
+  n_case n_control reason n_genes_tested
+1      8         4                  8864
+  sex=female: case 4 control 3, 200 random sets (sampled)
+  pmi=ge_median: case 4 control 3, 200 random sets (sampled)
+
+######## unit farrell_Ast_DSAD_vs_Control ( 1 claims )
+eligible donors: 12 case 8 control 4 
+         claim_id       logFC    PValue       FDR    p_used        verdict
+1 farrell2025_C05 -0.05896654 0.8994303 0.9725236 0.9725236 not_reproduced
+  n_case n_control reason n_genes_tested
+1      8         4                 12452
+  sex=male: case 4 control 3, 200 random sets (sampled)
+  pmi=lt_median: case 4 control 3, 200 random sets (sampled)
+DONE
+2026-11-13T13:53:44Z
+STEP_DONE

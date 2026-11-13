@@ -358,6 +358,7 @@ cols = ["donor_id", "study", "donor_pooled", "n_libraries", "condition", "contro
        ["batch", "barcode_whitelist", "sex_gene_counts"]  # appended 2026-11-13 after the review (additions only)
 don[cols].to_csv(os.path.join(OUTD, "donor_flags.tsv"), sep="\t", index=False)
 lib_out = lib_out.merge(don[["donor_id", "condition"]], on="donor_id", how="left")
+lib_out = lib_out[[c for c in lib_out.columns if c != "barcode_whitelist"] + ["barcode_whitelist"]]  # appended column (post-review)
 lib_out.to_csv(os.path.join(OUTD, "library_flags.tsv"), sep="\t", index=False)
 medians = {k: v for k, v in don.attrs.items()}
 json.dump(medians, open(os.path.join(OUTD, "flag_medians.json"), "w"), indent=1)

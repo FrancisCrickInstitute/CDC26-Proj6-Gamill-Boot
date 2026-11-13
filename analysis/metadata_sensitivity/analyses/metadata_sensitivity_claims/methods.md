@@ -199,3 +199,21 @@ The review is `analyses/review/B5_claims_review.md`. Every change is logged in `
 - **S5, 2-nucleus floor.** Applied to every unit where the 10-nucleus floor binds: Nguyen, and Grubman endothelial.
   This replaces v1's 3-nucleus Nguyen exploratory run. It is one floor rule rather than one per study.
 - **Counts.** Each scenario replaces only the affected claims' estimates, then rescores every claim under both rules.
+
+## 9. Version 3 (about 14:10 to 14:15 UTC): sensitivity S6, chosen after the reviewer's follow-up
+
+**Why.** B3 found medium-spiny-neuron-like (striatal) nuclei in 10 of the 12 DLB/PDD donors of GSE303823, and none in
+its AD or control donors. Every donor is recorded as prefrontal cortex. The source is B3's
+`tables/gse303823_neuron_check.tsv`, source `cus_exc`, giving each donor's fraction of nuclei in the custom team's
+"MSN-like" state.
+
+**The two variants.** Both use the primary edgeR quasi-likelihood test and the registry rule, and both were scored
+under both rules as in section 8.
+
+- **S6a.** Design `~ striatal fraction + condition`, on all donors of each DLB or PDD comparison.
+- **S6b.** Design `~ condition`, keeping only DLB/PDD donors with a striatal fraction under 0.20 (the reviewer's cut).
+  The 3-donor rule applies, so DLB, with only 2 such donors, is untestable.
+
+**Scope.** C01 and C02 (AD against control) are unaffected: every AD and control donor has a fraction of 0.
+
+**Effect on the primary.** The primary is unchanged. C03-C06 carry a qualification in the mapping and in every table.

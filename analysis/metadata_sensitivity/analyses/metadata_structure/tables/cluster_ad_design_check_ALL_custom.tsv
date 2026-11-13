@@ -1,0 +1,23 @@
+cluster	majority_class	scheme	diff_AD_minus_Control	p	n_units	per_study
+4	QC_unresolved	B1: unit donor; strata study; donors within study	0.12595893722545776	0.0012	82	GSE243292 +0.260; GSE263468 +0.095; GSE284141 +0.218; GSE327289 +0.000
+4	QC_unresolved	design: unit donor x design cell; strata study x design; donors within study x batch	-0.0061825701790969335	0.849	140	GSE243292 +0.260; GSE263468 -0.077; GSE284141 +0.218; GSE327289 +0.000
+4	QC_unresolved	design, GSE243292 only	0.26035157952920107	0.087	140	
+4	QC_unresolved	design, leave out GSE243292	-0.026953435548805835	0.3558	140	
+4	QC_unresolved	design, GSE263468 only	-0.0771433031653741	0.016	140	
+4	QC_unresolved	design, leave out GSE263468	0.16539867699969243	0.009	140	
+4	QC_unresolved	design, GSE284141 only	0.21813130210876222	0.0128	140	
+4	QC_unresolved	design, leave out GSE284141	-0.04135731612487774	0.1766	140	
+4	QC_unresolved	design, GSE327289 only	0.0	1.0	140	
+4	QC_unresolved	design, leave out GSE327289	-0.006754849928162507	0.8356	140	
+25	Inh	B1: unit donor; strata study; donors within study	0.04490156899703779	0.0032	83	GSE138852 +0.295; GSE243292 +0.056; GSE263468 +0.007; GSE284141 +0.034; GSE303823 +0.061
+25	Inh	design: unit donor x design cell; strata study x design; donors within study x batch	0.039021838652278575	0.0006	162	GSE138852 +0.295; GSE243292 +0.056; GSE263468 +0.023; GSE284141 +0.034; GSE303823 +0.061
+25	Inh	design, GSE138852 only	0.2949971226656748	0.1006	162	
+25	Inh	design, leave out GSE138852	0.028589987141017147	0.0058	162	
+25	Inh	design, GSE243292 only	0.05642588196394516	0.2844	162	
+25	Inh	design, leave out GSE243292	0.038063117419391744	0.0018	162	
+25	Inh	design, GSE263468 only	0.023002878222886568	0.073	162	
+25	Inh	design, leave out GSE263468	0.08593978990475634	0.0016	162	
+25	Inh	design, GSE284141 only	0.03442887754815528	0.0394	162	
+25	Inh	design, leave out GSE284141	0.03952025317922817	0.0022	162	
+25	Inh	design, GSE303823 only	0.061382885135755766	0.3654	162	
+25	Inh	design, leave out GSE303823	0.03746060899515581	0.002	162	

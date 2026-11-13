@@ -36,7 +36,11 @@ for cid, ct, cmp_ in [("chia2025_C01", "Microglia", "AD"), ("chia2025_C02", "Oli
     M[cid] = dict(unit=f"chia_{ct[:3]}_{cmp_}_vs_Control", type="condition", group=ct, ref_group="", case=cmp_,
                   control="Control", status="testable",
                   note=f"authors' cell.type == {ct} (sidecar); diagnosis {cmp_} vs Control (deposited group CTRL/ADD/DLB/PDD). "
-                       "Registered criterion: nominal P < 0.05 (article).")
+                       "Registered criterion: nominal P < 0.05 (article)."
+                       + (" v3: the recorded region of every GSE303823 donor is prefrontal cortex, but 10 of the 12 DLB/PDD "
+                          "donors hold medium-spiny-neuron-like (striatal) nuclei (up to 55% of a donor's nuclei; none in AD "
+                          "or control donors; B3's gse303823_neuron_check.tsv), so their nuclear composition does not match "
+                          "the recorded region. See sensitivity S6." if cmp_ != "AD" else ""))
 REG = {"endothelial cell": "Endothelial", "pericyte": "Mural cell", "astrocyte": "Astrocyte",
        "microglial cell": "Microglia/PVM"}
 for cid, cls, case, ctrl, unit in [("farrell2025_C01", "endothelial cell", "DSAD", "EOAD", "farrell_End_DSAD_vs_EOAD"),

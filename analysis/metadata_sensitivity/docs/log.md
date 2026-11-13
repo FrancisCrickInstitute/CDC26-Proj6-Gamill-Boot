@@ -75,6 +75,9 @@ Mrinal, about 12:15: on the pooled Tier 1 and Tier 2 data, (1) which metadata af
       - B5 is adding a striatal-content sensitivity analysis (S6).
     - **Passed on:** wording to B3; both points to BR.
 
+27. **Mrinal asked how to present the slide.** Gave a three-minute walk-through, the caveats to say up front and likely questions, including the Chia tissue caveat.
+28. **B5 version 3: S6, the Chia striatal check.** The primary count is unchanged at 10 of 45, with C03–C06 qualified. With striatal fraction as a covariate (S6a): 8 of 45 under the registry rule, 39 under the claim-level rule. On DLB/PDD donors under 20% striatal (S6b): 9 of 43 and 38. MSR1 is not explained by tissue (its effect grows). HSPA1A keeps its direction but drops about 1 log2; C04 is reproduced only without the adjustment. Sent to BR.
+
 ## Agents
 
 | Agent | Session | Task | Local folder |

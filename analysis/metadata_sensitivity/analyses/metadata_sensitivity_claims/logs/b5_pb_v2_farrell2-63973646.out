@@ -1,0 +1,60 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn080
+2026-11-13T13:50:06Z
+threads=2 job=none
+== GSE284141: 178406 cells, 36601 genes
+GSE284141 author cluster -> Azimuth majority class
+                    n                        majority  share                           named
+seurat_clusters                                                                             
+28               1055                       astrocyte  0.991                       astrocyte
+11               3401                       astrocyte  0.819                       astrocyte
+22               1887                       astrocyte  1.000                       astrocyte
+4                4230                       astrocyte  0.949                       astrocyte
+10               3483                 microglial cell  0.875                 microglial cell
+9                3509                          neuron  0.980                          neuron
+3                4246                          neuron  0.999                          neuron
+33                680                          neuron  0.999                          neuron
+19               2343                          neuron  0.999                          neuron
+36                265                          neuron  1.000                          neuron
+26               1388                          neuron  0.992                          neuron
+16               2584                          neuron  1.000                          neuron
+15               2656                          neuron  0.998                          neuron
+13               3025                          neuron  0.706                          neuron
+12               3131                          neuron  0.998                          neuron
+27               1321                          neuron  0.998                          neuron
+35                343                 oligodendrocyte  0.746                 oligodendrocyte
+29                990                 oligodendrocyte  0.817                 oligodendrocyte
+6                3901                 oligodendrocyte  0.917                 oligodendrocyte
+37                244                 oligodendrocyte  1.000                 oligodendrocyte
+25               1422                 oligodendrocyte  0.798                 oligodendrocyte
+23               1781                 oligodendrocyte  0.947                 oligodendrocyte
+1                5103                 oligodendrocyte  0.776                 oligodendrocyte
+14               2706                 oligodendrocyte  0.880                 oligodendrocyte
+20               1989                 oligodendrocyte  0.755                 oligodendrocyte
+17               2439                 oligodendrocyte  0.942                 oligodendrocyte
+5                4034  oligodendrocyte precursor cell  0.731  oligodendrocyte precursor cell
+18               2364  oligodendrocyte precursor cell  0.788  oligodendrocyte precursor cell
+24               1500                        pericyte  0.623                      unassigned
+7                3831                endothelial cell  0.607                      unassigned
+2                4247                 microglial cell  0.603                      unassigned
+34                384                          T cell  0.523                      unassigned
+32                692                      fibroblast  0.377                      unassigned
+31                701                          neuron  0.381                      unassigned
+30                830              smooth muscle cell  0.377                      unassigned
+21               1893                          neuron  0.592                      unassigned
+8                3577                 oligodendrocyte  0.544                      unassigned
+0                5474                          neuron  0.640                      unassigned
+                     count      mean         std    min     25%    50%      75%     max
+group                                                                                  
+cls:astrocyte         16.0  660.8125  378.169489   62.0  439.25  608.0   831.25  1525.0
+cls:microglial cell   16.0  217.6875  213.503074   21.0   79.50  190.0   270.75   877.0
+reg:Astrocyte         16.0  821.2500  394.027156  342.0  493.00  873.5  1003.75  1780.0
+reg:Endothelial       16.0  278.2500  185.560592  101.0  158.00  236.5   324.50   803.0
+reg:Microglia/PVM     16.0  495.4375  239.399518   75.0  363.00  481.0   614.50   930.0
+reg:Mural cell        16.0  131.8750   96.417063   29.0   72.00  106.0   136.75   412.0
+claim genes missing: ['LOC101926941']
+2026-11-13T13:50:27Z
+STEP_DONE

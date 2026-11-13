@@ -602,9 +602,39 @@ def fig_flag_study(d, lib):
               [P_DONORS, P_LIBS])
 
 
+def metadata_facts(d, lib, V):
+    """Facts from B1's tables that every analysis depends on (corrected after the review of B1)."""
+    g = lib[lib["study"] == "GSE327289"]
+    bt = g.groupby(["condition", "batch"])["donor_id"].nunique()
+    ad_batches = sorted(g[g["condition"] == "AD"]["batch"].unique())
+    ctrl = g[g["condition"] == "Control"]
+    n_ctrl = ctrl["donor_id"].nunique()
+    other = ctrl[~ctrl["batch"].isin(ad_batches)]["donor_id"].nunique()
+    short = lambda b: b.split("_")[-1]  # noqa: E731
+    V["g327_ad_batch"] = words_list([short(b) for b in ad_batches])
+    V["g327_n_ad_batches"] = str(len(ad_batches))
+    V["g327_ctrl_other"] = f"{other} of its {n_ctrl} control donors"
+    nad = g[g["condition"] == "Non-AD dementia"]
+    V["g327_nonad_batch"] = words_list(sorted({short(b) for b in nad["batch"]}))
+    sx = read_tsv(B1 / "sex_gene_detection_by_library.tsv", dtype={"XIST_measured": str})
+    x = sx[sx["study"] == "GSE243292"]
+    V["g243_xist_measured"] = "yes" if (x["XIST_measured"].str.lower() == "true").all() else "no"
+    V["g243_xist_median"] = f"{x['frac_XIST'].median() * 100:.2f}%"
+    V["g243_chry_range"] = f"{x['frac_any_chrY'].min() * 100:.0f}% to {x['frac_any_chrY'].max() * 100:.0f}%"
+    V["g243_n_libs"] = str(len(x))
+    inv = read_tsv(P_INV, dtype=str)
+    fields = ["ad_path_stage", "ad_stage", "ad_pathology_stage", "disease_group"]
+    parts = []
+    for obj in OBJECTS:
+        have = [f for f in fields if ((inv["object"] == obj) & (inv["column"] == f)).any()]
+        parts.append(f"{obj.replace('_', ' ')}: {', '.join('`' + h + '`' for h in have) or 'none of these'}")
+    V["condition_fields"] = "; ".join(parts)
+
+
 def main():
     V = Values("s1")
     d, lib, counts, med, keys = load()
+    metadata_facts(d, lib, V)
     table_objects(d, keys, V)
     t_st = table_studies(d, lib, V)
     table_flags(d, lib, med, V)

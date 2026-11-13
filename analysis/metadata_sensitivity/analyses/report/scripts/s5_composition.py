@@ -360,6 +360,8 @@ def fig_sort(V):
               f"{int(nn['n_ctrl'])} control donors): the difference in the AD effect, for log2(glutamatergic/"
               f"GABAergic) and each core class; 95% t intervals. Source: B3 `corr_gse327289.tsv`, "
               f"`neun_paired.tsv`, version 2.", [P["corr_gse327289"], P["neun_paired"]])
+    al = g[g["what"] == "GSE327289 alone"]
+    V["g327_alone_range"] = f_range(al["estimate"], 2, True)
     d = g[g["what"] == "GSE327289 minus the unsorted studies"]
     V["g327_int_range"] = f_range(d["estimate"], 1, True)
     V["g327_p_range"] = f_range(d["p"], 3)
@@ -461,6 +463,8 @@ def table_robust(V):
     V["pmi_est"] = f_num(pm["estimate_log2"], 2, True)
     g138 = r[(r["flag"] == "study:GSE138852")].iloc[0]
     V["g138_loo_qmax"] = f_p(g138["loo_q_within_max"])
+    V["g138_loo_share"] = f"{g138['loo_share_q_lt_005'] * 100:.0f}%"
+    V["pmi_loo_share"] = f"{pm['loo_share_q_lt_005'] * 100:.0f}%"
     V["n_robust_fail"] = str(int((r["loo_q_within_max"] >= ALPHA).sum()))
     V["n_robust"] = str(len(r))
 

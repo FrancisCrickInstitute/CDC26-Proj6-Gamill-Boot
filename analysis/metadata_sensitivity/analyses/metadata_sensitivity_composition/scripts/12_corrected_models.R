@@ -9,6 +9,11 @@ suppressPackageStartupMessages({ .libPaths(c(Sys.getenv("R_LIBS_USER"), .libPath
 args <- commandArgs(trailingOnly = TRUE)
 OUT <- if (length(args)) args[1] else
   "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_composition"
+# optional second argument (post hoc, after the review's follow-up, 14:40Z): minimum nuclei of a class in a unit.
+# A (unit, class) cell below it is missing for that class (the CLR is still computed over all six classes); outputs
+# then carry the suffix _min<N>. Without it, version 2 exactly.
+MINC <- if (length(args) >= 2) as.numeric(args[2]) else 0
+SUF <- if (MINC > 0) paste0("_min", MINC) else ""
 CORE <- c("glut", "gaba", "astro", "oligo", "opc", "micro")
 ALLC <- c(CORE, "endo", "vasc", "tcell", "epend")
 rd <- function(f, num) { x <- read.delim(gzfile(file.path(OUT, f)), colClasses = "character", na.strings = character(0))
@@ -20,7 +25,7 @@ gl <- rd("work/g63_libgroups.tsv.gz", c("n_classed", CORE))
 don <- read.delim(file.path(OUT, "work/b1/donor_flags.tsv"), colClasses = "character", na.strings = character(0))
 MIN <- 3
 
-clr <- function(m) { l <- log(m + 0.5); sweep(l, 2, colMeans(l)) }
+clr <- function(m) { l <- log(m + 0.5); z <- sweep(l, 2, colMeans(l)); if (MINC > 0) z[m < MINC] <- NA; z }
 cntm <- function(d, cls = CORE) { m <- t(as.matrix(d[, cls])); colnames(m) <- d$unit_id; m }
 logitp <- function(m) { p <- sweep(m + 0.5, 2, colSums(m + 0.5), "/"); log(p / (1 - p)) }
 reduce <- function(X, keep) { q <- qr(X); ok <- sort(q$pivot[seq_len(q$rank)])
@@ -64,7 +69,7 @@ for (key in unique(paste(cu$source, cu$pool))) {
     full_rows[[length(full_rows) + 1]] <- r
   }
 }
-write.table(do.call(rbind, full_rows), file.path(OUT, "tables/corr_full.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+write.table(do.call(rbind, full_rows), file.path(OUT, paste0("tables/corr_full", SUF, ".tsv")), sep = "\t", quote = FALSE, row.names = FALSE)
 
 # ---------------------------------------------------------------- B. halves (description), core basis
 half_rows <- list()
@@ -77,7 +82,7 @@ for (key in unique(paste(h$source, h$pool, h$flag, h$level))) {
   r$n_ad <- sum(d$condition == "AD"); r$n_ctrl <- sum(d$condition == "Control")
   half_rows[[length(half_rows) + 1]] <- r
 }
-write.table(do.call(rbind, half_rows), file.path(OUT, "tables/corr_halves.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+write.table(do.call(rbind, half_rows), file.path(OUT, paste0("tables/corr_halves", SUF, ".tsv")), sep = "\t", quote = FALSE, row.names = FALSE)
 
 # ---------------------------------------------------------------- C. interactions
 LEV <- list(sex = c("female", "male"), apoe4 = c("no_e4", "e4_carrier"), chemistry = c("10x_v3", "other"),
@@ -152,7 +157,7 @@ for (key in unique(paste(IR$source, IR$pool))) {   # pool-wide BH over every tes
   i <- which(paste(IR$source, IR$pool) == key & !is.na(IR$p) & IR$separable %in% TRUE)
   IR$q_pool[i] <- p.adjust(IR$p[i], "BH")
 }
-write.table(IR, file.path(OUT, "tables/corr_interactions.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+write.table(IR, file.path(OUT, paste0("tables/corr_interactions", SUF, ".tsv")), sep = "\t", quote = FALSE, row.names = FALSE)
 
 # ---------------------------------------------------------------- D. labelling differences (shared donors, core basis)
 lab_rows <- list()
@@ -172,7 +177,7 @@ for (pool in c("exc", "all")) {
     lab_rows[[length(lab_rows) + 1]] <- r
   }
 }
-write.table(do.call(rbind, lab_rows), file.path(OUT, "tables/corr_labelling.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+write.table(do.call(rbind, lab_rows), file.path(OUT, paste0("tables/corr_labelling", SUF, ".tsv")), sep = "\t", quote = FALSE, row.names = FALSE)
 
 # ---------------------------------------------------------------- E. meta-analysis, Hartung-Knapp-Sidik-Jonkman
 meta_rows <- list()
@@ -188,7 +193,7 @@ for (key in unique(paste(cu$source, cu$pool))) {
   P <- do.call(rbind, per)
   cov <- full_rows[[which(sapply(full_rows, function(z) paste(z$source[1], z$pool[1]) == key & z$model[1] == "clr"))]]
   for (k in CORE) {
-    z <- P[P$cls == k, ]; y <- z$estimate; v <- z$se^2; w <- 1 / v; kk <- length(y)
+    z <- P[P$cls == k & !is.na(P$estimate), ]; if (nrow(z) < 2) next; y <- z$estimate; v <- z$se^2; w <- 1 / v; kk <- length(y)
     mu_f <- sum(w * y) / sum(w); Q <- sum(w * (y - mu_f)^2)
     tau2 <- max(0, (Q - (kk - 1)) / (sum(w) - sum(w^2) / sum(w)))
     ws <- 1 / (v + tau2); mu <- sum(ws * y) / sum(ws)
@@ -200,7 +205,7 @@ for (key in unique(paste(cu$source, cu$pool))) {
       covariate_estimate = cov$estimate[cov$cls == k], covariate_q = cov$q_within[cov$cls == k])
   }
 }
-write.table(do.call(rbind, meta_rows), file.path(OUT, "tables/corr_meta.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+write.table(do.call(rbind, meta_rows), file.path(OUT, paste0("tables/corr_meta", SUF, ".tsv")), sep = "\t", quote = FALSE, row.names = FALSE)
 
 # ---------------------------------------------------------------- F. GSE327289: log(microglia/astrocyte) only
 g_rows <- list()
@@ -222,7 +227,7 @@ for (src in unique(bu$source)) {
     g_rows[[length(g_rows) + 1]] <- r
   }
 }
-write.table(do.call(rbind, g_rows), file.path(OUT, "tables/corr_gse327289.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+write.table(do.call(rbind, g_rows), file.path(OUT, paste0("tables/corr_gse327289", SUF, ".tsv")), sep = "\t", quote = FALSE, row.names = FALSE)
 
 # ---------------------------------------------------------------- G. GSE263468 region and chemistry (library groups)
 s_rows <- list()
@@ -248,7 +253,7 @@ for (src in unique(gl$source)) {
   rD$fit <- "ALL pool, GSE263468 as library groups + its region + chemistry, donor block"
   for (r in list(rA, rB, rC, rD)) { r$source <- src; s_rows[[length(s_rows) + 1]] <- r }
 }
-write.table(do.call(rbind, s_rows), file.path(OUT, "tables/corr_g63_sensitivity.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+write.table(do.call(rbind, s_rows), file.path(OUT, paste0("tables/corr_g63_sensitivity", SUF, ".tsv")), sep = "\t", quote = FALSE, row.names = FALSE)
 
 # ---------------------------------------------------------------- H. astrocyte GFAP-high: within-study interactions
 a_rows <- list()
@@ -280,5 +285,5 @@ for (src in c("cus_exc", "fab_exc")) {
   }
 }
 fillA <- function(L) { cols <- unique(unlist(lapply(L, names))); do.call(rbind, lapply(L, function(x) { for (k in cols) if (!k %in% names(x)) x[[k]] <- NA; x[, cols] })) }
-write.table(fillA(a_rows), file.path(OUT, "tables/astro_within_study.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+write.table(fillA(a_rows), file.path(OUT, paste0("tables/astro_within_study", SUF, ".tsv")), sep = "\t", quote = FALSE, row.names = FALSE)
 cat("DONE\n")

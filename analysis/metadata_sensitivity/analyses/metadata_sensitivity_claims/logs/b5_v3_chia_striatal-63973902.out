@@ -1,0 +1,53 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn088
+2026-11-13T14:11:07Z
+threads=2 job=none
+
+== chia_Mic_AD_vs_Control: donors 8 (case 4, control 4); case striatal fractions: ADD_4 0.00, ADD_5 0.00, ADD_6 0.00, ADD_7 0.00
+
+== chia_Oli_AD_vs_Control: donors 8 (case 4, control 4); case striatal fractions: ADD_4 0.00, ADD_5 0.00, ADD_6 0.00, ADD_7 0.00
+
+== chia_Mic_DLB_vs_Control: donors 10 (case 6, control 4); case striatal fractions: DLB_2 0.32, DLB_4 0.00, DLB_5 0.35, DLB_6 0.01, DLB_7 0.54, DLB_8 0.41
+   low-striatal subset: case 2 (DLB_4,DLB_6), control 4
+
+== chia_Oli_DLB_vs_Control: donors 10 (case 6, control 4); case striatal fractions: DLB_2 0.32, DLB_4 0.00, DLB_5 0.35, DLB_6 0.01, DLB_7 0.54, DLB_8 0.41
+   low-striatal subset: case 2 (DLB_4,DLB_6), control 4
+
+== chia_Mic_PDD_vs_Control: donors 10 (case 6, control 4); case striatal fractions: PDD_1 0.08, PDD_2 0.12, PDD_4 0.09, PDD_5 0.34, PDD_7 0.50, PDD_9 0.00
+   low-striatal subset: case 4 (PDD_1,PDD_2,PDD_4,PDD_9), control 4
+
+== chia_Oli_PDD_vs_Control: donors 10 (case 6, control 4); case striatal fractions: PDD_1 0.08, PDD_2 0.12, PDD_4 0.09, PDD_5 0.34, PDD_7 0.50, PDD_9 0.00
+   low-striatal subset: case 4 (PDD_1,PDD_2,PDD_4,PDD_9), control 4
+                                        analysis     claim_id n_case n_control
+              S6a striatal fraction as covariate chia2025_C03      6         4
+ S6b DLB/PDD donors with striatal fraction < 20% chia2025_C03      2         4
+              S6a striatal fraction as covariate chia2025_C04      6         4
+ S6b DLB/PDD donors with striatal fraction < 20% chia2025_C04      2         4
+              S6a striatal fraction as covariate chia2025_C05      6         4
+ S6b DLB/PDD donors with striatal fraction < 20% chia2025_C05      4         4
+              S6a striatal fraction as covariate chia2025_C06      6         4
+ S6b DLB/PDD donors with striatal fraction < 20% chia2025_C06      4         4
+    logFC      PValue       FDR      p_used        verdict
+ 2.152898 0.087043702 0.9996514 0.087043702 direction_only
+       NA          NA        NA          NA     untestable
+ 1.959400 0.050906645 0.9496960 0.050906645 direction_only
+       NA          NA        NA          NA     untestable
+ 2.226161 0.002070822 0.3783302 0.002070822     reproduced
+ 2.000628 0.007909626 0.4393352 0.007909626     reproduced
+ 1.849873 0.105650933 0.6492397 0.105650933 direction_only
+ 2.215678 0.023468341 0.4153322 0.023468341     reproduced
+                         note
+                             
+ only 2 case donors below 20%
+                             
+ only 2 case donors below 20%
+                             
+                             
+                             
+                             
+DONE
+2026-11-13T14:11:11Z
+STEP_DONE

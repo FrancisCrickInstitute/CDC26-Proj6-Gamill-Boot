@@ -50,3 +50,7 @@ go go
 ## 2026-11-13T13:59Z (message 3239)
 
 kick stalled subagents back off
+
+## 2026-11-13T14:10Z (message 3691)
+
+quickly explain the slide and how I should present it

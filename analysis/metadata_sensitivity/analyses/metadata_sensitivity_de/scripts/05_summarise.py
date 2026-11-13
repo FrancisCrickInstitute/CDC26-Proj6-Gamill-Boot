@@ -36,6 +36,23 @@ RUNS_SETS = {
                      "all": (["all2_A", "all2_B"], [(["all_sex"], {"sex"}), (["all_lib_A", "all_lib_B"], {"chemistry", "region", "sort"})])},
 }
 RUNS = RUNS_SETS["primary"]
+STUDY_NULL = {"primary": {"exc": "exc3_studynull", "all": "all3_studynull"},
+              "unrestricted": {"exc": "exc_studynull", "all": "all_studynull"}}
+SN = STUDY_NULL["primary"]
+
+
+def study_null(res, pool):
+    f = res / SN[pool] / "study_interaction_null.tsv"
+    if not f.exists():
+        return {}
+    d = pd.read_csv(f, sep="\t", dtype={"draws": str})
+    out = {}
+    for _, r in d.iterrows():
+        if r.get("status") != "tested" or not isinstance(r.get("draws"), str):
+            continue
+        x = np.array([float(v) for v in r["draws"].split(",") if v not in ("NA", "")])
+        out[(r["class"], r["study"])] = x
+    return out
 
 
 def load(res, pool):
@@ -58,7 +75,8 @@ def fmt(x, d=2):
     return "" if pd.isna(x) else f"{x:.{d}f}"
 
 
-def verdict_rows(pool, D):
+def verdict_rows(pool, D, SNULL=None):
+    SNULL = SNULL or {}
     sub, it, full = D["summary_subsets"], D["summary_interactions"], D["summary_full"]
     rows = []
     tested_classes = set(full.loc[full["status"] == "tested", "class"])
@@ -79,6 +97,10 @@ def verdict_rows(pool, D):
                              null_used="size-matched")
                     nsig = ir["n_sig_int"].iloc[0] if len(ir) else np.nan
                     r.update(int_nsig=nsig, int_pi1_ref=ir["pi1_int_ref"].iloc[0] if len(ir) else np.nan)
+                    x = SNULL.get((cl, st))
+                    if x is not None and len(x) and pd.notna(nsig):
+                        r.update(int_perm_q95=float(np.quantile(x, 0.95)), int_p_nsig=(1 + (x >= nsig).sum()) / (1 + len(x)),
+                                 int_null="pseudo-study")
                     a = s["p_size_r"] < 0.05
                     b = (nsig >= 1) if pd.notna(nsig) else False
                     r["crit_a"], r["crit_b"] = a, b
@@ -142,7 +164,7 @@ def headline_md(V, pool):
         if r["flag"] == "study":
             don = f"{int(r['AD_A'])}/{int(r['C_A'])}"
             rr = fmt(r.get("r_A")); nul = f"{fmt(r.get('null_med_A'))} [{fmt(r.get('null_q05_A'))}]" if pd.notna(r.get("null_med_A")) else ""
-            pp = fmt(r.get("p_A"), 3); it = "" if pd.isna(r.get("int_nsig")) else f"{int(r['int_nsig'])} (no perm.)"
+            pp = fmt(r.get("p_A"), 3); it = "" if pd.isna(r.get("int_nsig")) else (f"{int(r['int_nsig'])} (no perm.)" if pd.isna(r.get("int_perm_q95")) else f"{int(r['int_nsig'])} ({fmt(r['int_perm_q95'], 0)} pseudo-study)")
             pi = fmt(r.get("int_pi1_ref"))
             fl = f"study: {r['contrast']}"
         else:
@@ -227,8 +249,9 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--set", choices=list(RUNS_SETS), default="primary")
     a = ap.parse_args()
-    global RUNS
+    global RUNS, SN
     RUNS = RUNS_SETS[a.set]
+    SN = STUDY_NULL[a.set]
     sfx = "" if a.set == "primary" else f"_{a.set}"
     res, out = Path(a.res), Path(a.out)
     (out / "tables").mkdir(parents=True, exist_ok=True); (out / "figures").mkdir(parents=True, exist_ok=True)
@@ -236,7 +259,7 @@ def main():
         D = load(res, pool)
         if D["summary_full"].empty:
             continue
-        V = verdict_rows(pool, D)
+        V = verdict_rows(pool, D, study_null(res, pool))
         V.to_csv(out / "tables" / f"verdicts_{pool}{sfx}.tsv", sep="\t", index=False)
         D["summary_full"].to_csv(out / "tables" / f"full_de_{pool}{sfx}.tsv", sep="\t", index=False)
         D["summary_subsets"].to_csv(out / "tables" / f"subsets_{pool}{sfx}.tsv", sep="\t", index=False)

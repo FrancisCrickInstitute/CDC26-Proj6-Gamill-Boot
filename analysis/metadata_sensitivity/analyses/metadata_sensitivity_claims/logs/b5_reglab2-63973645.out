@@ -1,0 +1,26 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn080
+2026-11-13T13:49:56Z
+threads=2 job=none
+fable GSE284141 nuclei: 137182 examples: ['GSE284141:AAACCCAAGCATTTCG-1', 'GSE284141:AAACCCAAGTATGGCG-1', 'GSE284141:AAACCCACACTAGTAC-1'] {'sample': ['GSE284141_01', 'GSE284141_01'], 'donor_id': ['GSE284141_01', 'GSE284141_01'], 'orig_barcode': ['AAACCCAAGCATTTCG-1', 'AAACCCAAGTATGGCG-1']}
+join rates: {'as_is': 0.0, 'colon_to_underscore': 1.0, 'prefix': 0.0, 'prefix_strip_study': 1.0}
+joined with colon_to_underscore : 137182
+cell_type_coarse
+Oligodendrocyte        49308
+Excitatory neuron      34929
+Inhibitory neuron      16989
+Astrocyte              13140
+Microglia/PVM           7927
+OPC                     6295
+Endothelial             4452
+Mural cell              2110
+Neuron (unresolved)      997
+Fibroblast               744
+T/NK cell                287
+Ependymal                  4
+written /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_claims/work/labels/GSE284141_registry_cell_type_coarse.csv.gz
+2026-11-13T13:49:59Z
+STEP_DONE

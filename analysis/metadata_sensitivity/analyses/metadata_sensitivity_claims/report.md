@@ -1,8 +1,12 @@
 # B5: do the published claims hold when the data are filtered by a metadata flag?
 
-**Version 2**, 2026-11-13, about 14:05 UTC, revised after an independent statistical review
-(`analyses/review/B5_claims_review.md`; verdict "sound with corrections"). Version 1 (13:23 UTC) is in
-`superseded/v1_2026-11-13T1323/`. Written by the B5 agent for Mrinal Joshi, Crick Data Challenge 2026, Project 6.
+**Version 3**, 2026-11-13, about 14:15 UTC.
+
+- Version 2 was revised after an independent statistical review (`analyses/review/B5_claims_review.md`; verdict "sound
+  with corrections").
+- Version 3 adds sensitivity S6 after the reviewer's follow-up (verdict on version 2: "sound"; one new caveat, tissue
+  composition in Chia's DLB and PDD donors).
+- Versions 1 (13:23 UTC) and 2 (14:05 UTC) are in `superseded/`. Written by the B5 agent for Mrinal Joshi, Crick Data Challenge 2026, Project 6.
 
 Mrinal's question: filter by a flag such as sex and see "whether or not we can recapitulate the findings of the data
 set just on one filtered set". The findings here are the authors' own: the 59 claims a teammate registered from the six
@@ -11,6 +15,13 @@ studies of the excGSE263468 pool.
 **Not blind.** The authors' cell labels and claims are used by design. Seven claims are **adaptations**, marked
 "adapted" everywhere: the five Farrell claims use the registry's label column (the fable5.1 team's labels; the authors
 deposited none), and Grubman C11 and C12 are tested on the authors' broad astrocyte and OPC classes.
+
+## What changed in version 3
+
+| Change | Why | Effect |
+|---|---|---|
+| Sensitivity S6 for Chia C03-C06 (DLB, PDD against control): S6a with each donor's striatal fraction as a covariate; S6b with only the DLB/PDD donors under 20% striatal | B3 found medium-spiny-neuron-like (striatal) nuclei in 10 of the 12 DLB/PDD donors (up to 55% of a donor's nuclei) and in none of the AD or control donors. Every donor's recorded region is prefrontal cortex | **C05 still passes both variants. C06 passes S6b only. C04 passes neither** (S6a P 0.051; S6b untestable, with only 2 low-striatal DLB donors). Registry count 10 → 8 (S6a) or 9 of 43 tested (S6b); claim-level count 40 → 39 or 38 |
+| C03-C06 qualified wherever they appear; the mapping records that these donors' composition does not match their recorded region | The reviewer's follow-up | The primary count stays 10, with C04-C06 qualified |
 
 ## What changed from version 1
 
@@ -87,9 +98,9 @@ Rows reproduced under the registry rule come first, then those reproduced only u
 | rodriguez2025_C11 | FGF1, Inh_s1, preclinical AD vs control | **reproduced** / reproduced | sex | women (2/2): not assessable | men (2/2): not assessable | not assessable (F:case:2, M:case:2, F:control:2, M:control:2) |
 | chia2025_C01 | MSR1, Microglia, AD vs control | **reproduced** / reproduced | sex | women (3/2): not assessable | men (1/2): not assessable | not assessable (F:case:3, M:case:1, F:control:2, M:control:2) |
 | chia2025_C02 | HSPA1A, Oligodendrocyte, AD vs control | **reproduced** / reproduced | sex | women (3/2): not assessable | men (1/2): not assessable | not assessable (F:case:3, M:case:1, F:control:2, M:control:2) |
-| chia2025_C04 | HSPA1A, Oligodendrocyte, DLB vs control | **reproduced** / reproduced | sex | women (3/2): not assessable | men (3/2): not assessable | not assessable (F:case:3, M:case:3, F:control:2, M:control:2) |
-| chia2025_C05 | MSR1, Microglia, PDD vs control | **reproduced** / reproduced | sex | women (3/2): not assessable | men (3/2): not assessable | not assessable (F:case:3, M:case:3, F:control:2, M:control:2) |
-| chia2025_C06 | HSPA1A, Oligodendrocyte, PDD vs control | **reproduced** / reproduced | sex | women (3/2): not assessable | men (3/2): not assessable | not assessable (F:case:3, M:case:3, F:control:2, M:control:2) |
+| chia2025_C04 | HSPA1A, Oligodendrocyte, DLB vs control | **reproduced** / reproduced (qualified: striatal tissue in DLB/PDD donors, S6) | sex | women (3/2): not assessable | men (3/2): not assessable | not assessable (F:case:3, M:case:3, F:control:2, M:control:2) |
+| chia2025_C05 | MSR1, Microglia, PDD vs control | **reproduced** / reproduced (qualified: striatal tissue in DLB/PDD donors, S6) | sex | women (3/2): not assessable | men (3/2): not assessable | not assessable (F:case:3, M:case:3, F:control:2, M:control:2) |
+| chia2025_C06 | HSPA1A, Oligodendrocyte, PDD vs control | **reproduced** / reproduced (qualified: striatal tissue in DLB/PDD donors, S6) | sex | women (3/2): not assessable | men (3/2): not assessable | not assessable (F:case:3, M:case:3, F:control:2, M:control:2) |
 | grubman2019_C04 | CX3CR1, Microglia, AD vs control | direction only / reproduced | sex | women (1/1): not assessable | men (2/2): not assessable | not assessable (F:case:1, M:case:2, F:control:1, M:control:2) |
 | grubman2019_C05 | P2RY12, Microglia, AD vs control | direction only / reproduced | sex | women (1/1): not assessable | men (2/2): not assessable | not assessable (F:case:1, M:case:2, F:control:1, M:control:2) |
 | grubman2019_C06 | P2RY13, Microglia, AD vs control | direction only / reproduced | sex | women (1/1): not assessable | men (2/2): not assessable | not assessable (F:case:1, M:case:2, F:control:1, M:control:2) |
@@ -107,7 +118,7 @@ Rows reproduced under the registry rule come first, then those reproduced only u
 | rodriguez2025_C07 | SNX31, Inhibitory neuron, preclinical AD vs control | direction only / reproduced | sex | women (2/2): not assessable | men (2/2): not assessable | not assessable (F:case:2, M:case:2, F:control:2, M:control:2) |
 | rodriguez2025_C08 | SNX31, Excitatory neuron, preclinical AD vs control | direction only / reproduced | sex | women (2/2): not assessable | men (2/2): not assessable | not assessable (F:case:2, M:case:2, F:control:2, M:control:2) |
 | rodriguez2025_C10 | ENC1, Inh_s0, preclinical AD vs control | direction only / reproduced | sex | women (2/2): not assessable | men (2/2): not assessable | not assessable (F:case:2, M:case:2, F:control:2, M:control:2) |
-| chia2025_C03 | MSR1, Microglia, DLB vs control | direction only / reproduced | sex | women (3/2): not assessable | men (3/2): not assessable | not assessable (F:case:3, M:case:3, F:control:2, M:control:2) |
+| chia2025_C03 | MSR1, Microglia, DLB vs control | direction only / reproduced (qualified: striatal tissue in DLB/PDD donors, S6) | sex | women (3/2): not assessable | men (3/2): not assessable | not assessable (F:case:3, M:case:3, F:control:2, M:control:2) |
 | estrella2026_C01 | HSPA1A, Capillary EC, AD vs control | direction only / reproduced | age | >= 72 y (14/6): direction only; random 0.01, p<sub>weaker</sub> 0.38 | < 72 y (2/1): not assessable | not assessable (ge:case:14, lt:case:2, ge:control:6, lt:control:1) |
 | estrella2026_C01 | HSPA1A, Capillary EC, AD vs control | direction only / reproduced | apoe4 | APOE4 carriers (7/0): not assessable | no APOE4 (9/7): direction only; random 0.09, p<sub>weaker</sub> 0.76 | not estimable (a cell has no donor) |
 | estrella2026_C01 | HSPA1A, Capillary EC, AD vs control | direction only / reproduced | sex | women (10/4): direction only; random 0.01, p<sub>weaker</sub> 0.95 | men (6/3): direction only; random 0.01, p<sub>weaker</sub> 0.21 | -2.12 (p 0.15); detectable >= 4.1 |
@@ -178,23 +189,25 @@ Chia 2025 and Rodriguez-Rodriguez C03.
 
 | Analysis | Tested (of 59) | Untestable | Reproduced, registry rule | of which nominal-P tier | Reproduced, claim-level rule | Direction only (registry) | Against the claim (registry) |
 |---|---|---|---|---|---|---|---|
-| **Primary** (registry rule; S1 = the claim-level column) | 45 | 14 | 10 | 6 | 40 | 33 | 2 |
+| **Primary** (registry rule; S1 = the claim-level column; C03-C06 qualified, see S6) | 45 | 14 | 10 | 6 | 40 | 33 | 2 |
 | S2 Chia with sex (post hoc) | 45 | 14 | 9 | 5 | 38 | 34 | 2 |
 | S3 Rodriguez-Rodriguez with DESeq2 (post hoc) | 45 | 14 | 17 | 6 | 40 | 26 | 2 |
 | S4 Estrella one batch (post hoc) | 45 | 14 | 10 | 6 | 33 | 33 | 2 |
 | S2+S3+S4 together (post hoc) | 45 | 14 | 16 | 5 | 32 | 27 | 2 |
 | S5 2-nucleus floor (post hoc) | 59 | 0 | 13 | 6 | 46 | 43 | 3 |
+| S6a Chia, striatal fraction as covariate (post hoc) | 45 | 14 | 8 | 4 | 39 | 35 | 2 |
+| S6b Chia, DLB/PDD donors < 20% striatal (post hoc) | 43 | 16 | 9 | 5 | 38 | 32 | 2 |
 
 Per paper, reproduced under the registry rule / under the claim-level rule:
 
-| Paper | tested (primary) | Primary (v2) | S2 Chia with sex | S3 Rodr. with DESeq2 | S4 Estrella one batch | S2+S3+S4 together | S5 2-nucleus floor |
-|---|---|---|---|---|---|---|---|
-| nguyen2020 | 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 3 / 5 |
-| chia2025 | 6 | 5 / 6 | 4 / 4 | 5 / 6 | 5 / 5 | 4 / 4 | 5 / 5 |
-| farrell2025 | 5 | 1 / 2 | 1 / 2 | 1 / 2 | 1 / 2 | 1 / 2 | 1 / 2 |
-| estrella2026 | 14 | 0 / 13 | 0 / 13 | 0 / 13 | 0 / 8 | 0 / 8 | 0 / 12 |
-| grubman2019 | 9 | 0 / 8 | 0 / 8 | 0 / 8 | 0 / 7 | 0 / 7 | 0 / 11 |
-| rodriguez2025 | 11 | 4 / 11 | 4 / 11 | 11 / 11 | 4 / 11 | 11 / 11 | 4 / 11 |
+| Paper | tested (primary) | Primary | S2 Chia with sex | S3 Rodr. with DESeq2 | S4 Estrella one batch | S2+S3+S4 together | S5 2-nucleus floor | S6a striatal covariate | S6b < 20% striatal |
+|---|---|---|---|---|---|---|---|---|---|
+| nguyen2020 | 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 3 / 5 | 0 / 0 | 0 / 0 |
+| chia2025 | 6 | 5 / 6 | 4 / 4 | 5 / 6 | 5 / 5 | 4 / 4 | 5 / 5 | 3 / 5 | 4 / 4 |
+| farrell2025 | 5 | 1 / 2 | 1 / 2 | 1 / 2 | 1 / 2 | 1 / 2 | 1 / 2 | 1 / 2 | 1 / 2 |
+| estrella2026 | 14 | 0 / 13 | 0 / 13 | 0 / 13 | 0 / 8 | 0 / 8 | 0 / 12 | 0 / 13 | 0 / 13 |
+| grubman2019 | 9 | 0 / 8 | 0 / 8 | 0 / 8 | 0 / 7 | 0 / 7 | 0 / 11 | 0 / 8 | 0 / 8 |
+| rodriguez2025 | 11 | 4 / 11 | 4 / 11 | 11 / 11 | 4 / 11 | 11 / 11 | 4 / 11 | 4 / 11 | 4 / 11 |
 
 How to read it:
 
@@ -213,6 +226,14 @@ How to read it:
   man).
 - **Estrella's batch** (S4) does not change the registry count, which is zero for Estrella either way. Under the
   claim-level rule it lowers Estrella from 13 to 8: RPS13, RPS27A, RPL41, HLA-B and CLDN5 drop out.
+- **Chia's tissue confound** (S6, version 3) affects C03-C06, the DLB and PDD comparisons. With the striatal fraction
+  as a covariate (S6a), the HSPA1A fold changes in oligodendrocytes fall from +2.95 to +1.96 (DLB, C04) and from +2.90
+  to +1.85 (PDD, C06). Both then miss P < 0.05 (0.051, 0.11).
+  - MSR1 in microglia is not reduced: C05 goes from +1.76 to +2.23 (P 0.002), and C03 stays direction only.
+  - Using only the DLB/PDD donors under 20% striatal (S6b) leaves 2 DLB donors, too few, so C03 and C04 are
+    untestable. Among the 4 PDD donors, C05 (+2.00, P 0.008) and C06 (+2.22, P 0.023) are reproduced.
+  - So the HSPA1A claims hold in direction but their size depends on how the tissue is handled. **C04 is reproduced
+    only without the tissue adjustment.**
 - **The low floor** (S5) makes all 59 testable. Nguyen CD163 (ARM), FTL and FTH1 (dystrophic) are reproduced with 7 and
   4 donors. The 2-nucleus pseudobulks are fragile (Grubman endothelial: 74 genes pass the filter).
 
@@ -254,7 +275,7 @@ The one "lost by donor loss" claim is Farrell C01 (adapted), counted once per fl
 | Study (paper) | Cells used | Comparison | Donors (case/control) |
 |---|---|---|---|
 | GSE243292 (Nguyen 2020) | the authors' microglial states, from the deposited microglia object | ARM, Motile, Dystrophic against Homeostatic, within donors | 2 (ARM, Motile) or 1 (Dystrophic) donors with at least 10 nuclei in both states: untestable. S5: 7 and 4 |
-| GSE303823 (Chia 2025) | sidecar `cell.type`: Microglia, Oligodendrocyte | AD, DLB, PDD against Control | 4/4, 6/4, 6/4 |
+| GSE303823 (Chia 2025) | sidecar `cell.type`: Microglia, Oligodendrocyte. **Caveat (v3):** every donor is recorded as prefrontal cortex, but 10 of the 12 DLB/PDD donors hold striatal-like nuclei (B3); see S6 | AD, DLB, PDD against Control | 4/4, 6/4, 6/4 |
 | GSE284141 (Farrell 2025) | **adapted**: registry label column `cell_type_coarse` (fable5.1): Endothelial, Mural cell (for "Pericyte", absent from that column), Astrocyte, Microglia/PVM | DSAD against EOAD; DSAD against Control | 8/4; 8/4 |
 | GSE327289 (Estrella 2026) | sidecar `CellTypeFinalAll`: Capillary EC | AD against Control | 16/7 |
 | GSE138852 (Grubman 2019) | sidecar `oupSample.cellType`: mg, endo; **adapted**: astro (C11), OPC (C12). Units: pooled libraries of two donors | AD against Control | 3/3; endothelial 1/3 at the 10-nucleus floor: untestable. S5: 3/3 |
@@ -316,10 +337,10 @@ one-sided p.
 | rodriguez2025_C11 | FGF1 | Inh_s1 | preclinical AD vs control | 4/4 | -2.11 | 0.0086 | **reproduced** | 0.0006 | reproduced |
 | chia2025_C01 | MSR1 | Microglia | AD vs control | 4/4 | +1.40 | 0.035 (nominal) | **reproduced** | 0.021 | reproduced |
 | chia2025_C02 | HSPA1A | Oligodendrocyte | AD vs control | 4/4 | +1.88 | 0.037 (nominal) | **reproduced** | 0.022 | reproduced |
-| chia2025_C03 | MSR1 | Microglia | DLB vs control | 6/4 | +1.72 | 0.087 (nominal) | direction only | 0.048 | reproduced |
-| chia2025_C04 | HSPA1A | Oligodendrocyte | DLB vs control | 6/4 | +2.95 | 0.0035 (nominal) | **reproduced** | 0.0034 | reproduced |
-| chia2025_C05 | MSR1 | Microglia | PDD vs control | 6/4 | +1.76 | 0.0064 (nominal) | **reproduced** | 0.0057 | reproduced |
-| chia2025_C06 | HSPA1A | Oligodendrocyte | PDD vs control | 6/4 | +2.90 | 0.017 (nominal) | **reproduced** | 0.012 | reproduced |
+| chia2025_C03 | MSR1 | Microglia | DLB vs control | 6/4 | +1.72 | 0.087 (nominal) | direction only (qualified: striatal tissue in DLB/PDD donors, S6) | 0.048 | reproduced |
+| chia2025_C04 | HSPA1A | Oligodendrocyte | DLB vs control | 6/4 | +2.95 | 0.0035 (nominal) | **reproduced** (qualified: striatal tissue in DLB/PDD donors, S6) | 0.0034 | reproduced |
+| chia2025_C05 | MSR1 | Microglia | PDD vs control | 6/4 | +1.76 | 0.0064 (nominal) | **reproduced** (qualified: striatal tissue in DLB/PDD donors, S6) | 0.0057 | reproduced |
+| chia2025_C06 | HSPA1A | Oligodendrocyte | PDD vs control | 6/4 | +2.90 | 0.017 (nominal) | **reproduced** (qualified: striatal tissue in DLB/PDD donors, S6) | 0.012 | reproduced |
 | estrella2026_C01 | HSPA1A | Capillary EC | AD vs control | 16/7 | +2.53 | 0.1 | direction only | 0.006 | reproduced |
 | estrella2026_C02 | HSPA1B | Capillary EC | AD vs control | 16/7 | +2.35 | 0.13 | direction only | 0.0097 | reproduced |
 | estrella2026_C03 | HSPH1 | Capillary EC | AD vs control | 16/7 | +2.28 | 0.076 | direction only | 0.0034 | reproduced |
@@ -367,6 +388,35 @@ p is nominal (the registry's criterion for Chia). Donors: AD 3 women, 1 man; DLB
 | rodriguez2025_C11 | FGF1 | -2.11, 0.0086 | -2.04, 0.0011 | reproduced → reproduced | reproduced → reproduced |
 
 p is DESeq2's BH padj (nominal for C03).
+
+**S6, Chia with the striatal confound (version 3; post hoc).**
+
+- **Striatal fraction.** Each donor's share of nuclei in the custom team's "MSN-like" (medium-spiny-neuron-like) state,
+  from B3's `tables/gse303823_neuron_check.tsv` (copied here as `tables/gse303823_neuron_check_from_B3.tsv`).
+  - DLB: DLB_2 0.32, DLB_4 0.00, DLB_5 0.35, DLB_6 0.01, DLB_7 0.54, DLB_8 0.41.
+  - PDD: PDD_1 0.08, PDD_2 0.12, PDD_4 0.09, PDD_5 0.34, PDD_7 0.50, PDD_9 0.00.
+  - Every AD and control donor: 0. C01 and C02 (AD against control) are therefore unaffected.
+- **S6a.** The primary edgeR test with design `~ striatal fraction + condition`. The condition effect is estimated at
+  a striatal fraction of 0, which is a linear extrapolation.
+- **S6b.** `~ condition` on the DLB/PDD donors under 20% only (the reviewer's cut). The 3-donor rule applies.
+
+| Claim | Gene | Primary log2FC, p | S6a log2FC, p | Registry rule: primary → sensitivity | Claim-level rule: primary → sensitivity |
+|---|---|---|---|---|---|
+| chia2025_C01 | MSR1 | +1.40, 0.035 | +1.40, 0.035 | reproduced → reproduced | reproduced → reproduced |
+| chia2025_C02 | HSPA1A | +1.88, 0.037 | +1.88, 0.037 | reproduced → reproduced | reproduced → reproduced |
+| chia2025_C03 | MSR1 | +1.72, 0.087 | +2.15, 0.087 | direction only → direction only | reproduced → reproduced |
+| chia2025_C04 | HSPA1A | +2.95, 0.0035 | +1.96, 0.051 | reproduced → direction only | reproduced → reproduced |
+| chia2025_C05 | MSR1 | +1.76, 0.0064 | +2.23, 0.0021 | reproduced → reproduced | reproduced → reproduced |
+| chia2025_C06 | HSPA1A | +2.90, 0.017 | +1.85, 0.11 | reproduced → direction only | reproduced → direction only |
+
+| Claim | Gene | Primary log2FC, p | S6b log2FC, p | Registry rule: primary → sensitivity | Claim-level rule: primary → sensitivity |
+|---|---|---|---|---|---|
+| chia2025_C01 | MSR1 | +1.40, 0.035 | +1.40, 0.035 | reproduced → reproduced | reproduced → reproduced |
+| chia2025_C02 | HSPA1A | +1.88, 0.037 | +1.88, 0.037 | reproduced → reproduced | reproduced → reproduced |
+| chia2025_C05 | MSR1 | +1.76, 0.0064 | +2.00, 0.0079 | reproduced → reproduced | reproduced → reproduced |
+| chia2025_C06 | HSPA1A | +2.90, 0.017 | +2.22, 0.023 | reproduced → reproduced | reproduced → reproduced |
+
+p is nominal (the registry's criterion for Chia). C01 and C02 (AD against control) are unchanged: every AD and control donor has a striatal fraction of 0. S6b leaves DLB_4 and DLB_6 as the only DLB donors under 20%, so C03 and C04 are untestable there (2 < 3 donors); PDD keeps PDD_1, PDD_2, PDD_4 and PDD_9 against the 4 controls.
 
 **S4, Estrella with one library per donor.** The five "...MG" tauopathy-batch libraries of controls D1669, D1703,
 D2018, D2068 and D2097 were dropped. The same halves, random subsets and interactions were rerun.
@@ -422,6 +472,8 @@ method.
 - **One method throughout:** edgeR quasi-likelihood, no covariates. The papers' choices are tested only as S2 and S3.
 - **Adaptations.** The seven adapted claims test broad classes, not the papers' subtypes. Farrell's labels are the
   fable5.1 team's, not the authors'.
+- **Chia DLB/PDD (v3).** The DLB and PDD donors' nuclear composition does not match their recorded region. C04-C06
+  are counted as reproduced under the registry rule with that qualification; see S6.
 - **Estrella.** The primary keeps the summed libraries, as instructed; S4 removes the batch. The ribosomal, HLA-B and
   CLDN5 results lean partly on the batch.
 - **Gene filter.** `filterByExpr` is redone in every subset, so the genome-wide BH set changes slightly between
@@ -437,9 +489,9 @@ The same paths are used locally (`analyses/metadata_sensitivity_claims/`) and on
 - **`report.md`, `methods.md`, `actions_reasons_log.txt`:** this report, the methods (section 8 for v2), and the step
   log with job IDs.
 - **`tables/README.md`:** every table, current version (v2) under unversioned names.
-- **`superseded/v1_2026-11-13T1323/`:** v1 report, methods and tables.
+- **`superseded/v1_2026-11-13T1323/`, `superseded/v2_2026-11-13T1405/`:** v1 and v2 report, methods and tables.
 - **`scripts/`:** v1 steps 00-06, plus v2 `03b`, `05_report_v2.py`, `06_write_report_v2.py`, `07_paper_method_checks.R`
-  and `00b_install_deseq2.R`.
+  and `00b_install_deseq2.R`; v3 `08_chia_striatal.R`.
 
 ## Reply to the review
 
@@ -475,3 +527,11 @@ The review's findings are accepted except where noted. The review file is unchan
 10. **Within-study age and PMI splits (4). Not done.** The context file defines the age and PMI flags by the pool
     median, and B2 to B4 use the same definition. A within-study split would be a different flag. It would only add
     an Estrella age half, whose interactions are already underpowered, so it could not change the conclusion.
+11. **Follow-up, Chia tissue composition (addendum, point 3).** Accepted. It is added as S6 with both of the
+    reviewer's options (covariate; low-striatal donors only). The result matches the reviewer's indicative check:
+    - MSR1 is not explained by striatal content: C05 passes both variants.
+    - The HSPA1A fold changes shrink by about 1 log2 with the covariate: C04 and C06 fall to P 0.051 and 0.11.
+    - C06 passes on the low-striatal PDD donors; C04 cannot be tested there.
+    The primary count is unchanged at 10, with C03-C06 qualified, as instructed.
+12. **Follow-up, detectable differences (addendum, point 4).** Agreed that the model's own standard error would be
+    better than abs(estimate) / z(p). Not redone in this pass; the conclusion does not depend on it.

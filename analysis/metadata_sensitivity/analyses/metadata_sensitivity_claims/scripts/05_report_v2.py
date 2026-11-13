@@ -42,6 +42,7 @@ s4_int = cat("interaction_results_v2sens_estrella_one_batch_*.tsv")
 s5_full = cat("full_results_v2sens_floor2_*.tsv")
 s5_half = cat("half_results_v2sens_floor2_*.tsv")
 s5_int = cat("interaction_results_v2sens_floor2_*.tsv")
+s6 = pd.read_csv(N / "sensitivity_chia_striatal_v3.tsv", sep="\t")  # v3: S6, Chia striatal confound
 
 # ---------- full data, primary
 f = mp.merge(full, on="claim_id", how="left")
@@ -73,10 +74,13 @@ def claim_level(df, lfc="logFC", p="PValue"):
 
 
 f = claim_level(f)
+QUAL = ("v3: DLB/PDD donors hold striatal (medium-spiny-like) nuclei that AD and control donors lack, all recorded as "
+        "prefrontal cortex (B3); see S6")
+f["qualification"] = np.where(f.claim_id.isin(["chia2025_C03", "chia2025_C04", "chia2025_C05", "chia2025_C06"]), QUAL, "")
 cols = ["claim_id", "study", "paper", "gene", "claim_cell_type", "direction", "comparison", "label_source", "status",
         "unit", "n_case", "n_control", "logFC", "PValue", "FDR", "p_type", "p_used", "alpha", "min_abs_logfc",
-        "verdict_registry", "tier", "p_one_sided", "q_claimset", "verdict_claimlevel", "reason", "reason_untestable",
-        "paper_effect"]
+        "verdict_registry", "tier", "p_one_sided", "q_claimset", "verdict_claimlevel", "qualification", "reason",
+        "reason_untestable", "paper_effect"]
 f[cols].to_csv(T / "claims_full_data_v2.tsv", sep="\t", index=False)
 
 
@@ -100,6 +104,10 @@ scen["S3 Rodriguez-Rodriguez with DESeq2"] = scenario("S3 Rodriguez-Rodriguez wi
 scen["S4 Estrella one batch"] = scenario("S4 Estrella one batch", s4_full)
 scen["S2+S3+S4 together"] = scenario("S2+S3+S4 together", pd.concat([pm, s4_full], ignore_index=True))
 scen["S5 2-nucleus floor"] = scenario("S5 2-nucleus floor", s5_full)
+scen["S6a Chia, striatal fraction as covariate"] = scenario("S6a Chia, striatal fraction as covariate",
+                                                         s6[s6.analysis.str.startswith("S6a")])
+scen["S6b Chia, DLB/PDD donors < 20% striatal"] = scenario("S6b Chia, DLB/PDD donors < 20% striatal",
+                                                        s6[s6.analysis.str.startswith("S6b")])
 rows = []
 for k, d in scen.items():
     tested = d[d.verdict_registry != "untestable"]

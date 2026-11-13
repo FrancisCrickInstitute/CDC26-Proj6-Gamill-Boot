@@ -1,0 +1,16 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn083
+2026-11-13T13:48:27Z
+threads=2 job=none
+Traceback (most recent call last):
+  File "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/analyses/metadata_sensitivity_claims/scripts/03b_registry_labels_farrell.py", line 37, in <module>
+    idx = dec(obs[obs.attrs["_index"]][:])
+              ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "h5py/_objects.pyx", line 54, in h5py._objects.with_phil.wrapper
+  File "h5py/_objects.pyx", line 55, in h5py._objects.with_phil.wrapper
+  File "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/azimuth_panhuman/env/venv/lib/python3.12/site-packages/h5py/_hl/group.py", line 362, in __getitem__
+    raise TypeError("Accessing a group is done with bytes or str, "
+TypeError: Accessing a group is done with bytes or str, not <class 'slice'>

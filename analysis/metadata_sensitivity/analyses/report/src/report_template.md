@@ -5,7 +5,7 @@ date: "Provisional version, built {{v:build.date_utc}} UTC · Track B repository
 ---
 
 ::: {.caveat}
-**Provisional.** {{v:build.n_included}} of the {{v:build.n_analyses}} analyses are in this version ({{v:build.included_list}}); the others ({{v:build.awaiting_list}}) are still running and their sections are placeholders. An independent statistical review has qualified B3 (composition) and B5 (claims); both are correcting their analyses, and their corrected tables will replace the results shown here. Where the review qualifies a result, this report says so beside it.
+**Provisional.** {{v:build.n_included}} of the {{v:build.n_analyses}} analyses are in this version ({{v:build.included_list}}); the others ({{v:build.awaiting_list}}) are still running and their sections are placeholders. B3 (composition) and B5 (claims) appear in their corrected second versions, which the independent reviewer has since judged sound. B1 (metadata structure) is being corrected after its review, which found two major problems; until its corrected tables arrive, the report states the review's qualifications beside B1's results. Where a review qualifies a result, this report says so next to it.
 :::
 
 # Summary
@@ -14,10 +14,10 @@ date: "Provisional version, built {{v:build.date_utc}} UTC · Track B repository
 
 **What the answer is so far.**
 
-{{if:B1}}- **The donor is the largest structure in every team's embedding; sex barely structures any.** Donor (or library) explains {{v:s0.b1_donor_range}} of the within-class variance of the embeddings, depending on the team's integration; then nuclear depth, within-study batch, study and region. On the variance test, AD against control exceeds a within-study permutation null only with {{v:s0.b1_ad_sig_teams}}'s integration, and sex in {{v:s0.b1_n_sex_sig}} of {{v:s0.b1_n_sex_objects}} objects; the neighbour-mixing test is below its null in {{v:s0.b1_n_mixing_only}} further cases ({{v:s0.b1_mixing_only}}). PMI structures the embedding in {{v:s0.b1_pmi_flag_sig_pools}} only, through its median split in {{v:s0.b1_pmi_flag_sig}}; numeric PMI is {{v:s0.b1_pmi_numeric}}, and in ALL PMI is recorded for only {{v:s1.pmi_ALL_donors}} donors of {{v:s1.pmi_ALL_studies}}. Of the {{v:s0.b1_n_defined}} clusters that one metadata value defines, none is defined by {{v:s0.b1_group_covs_absent}}; every one is a donor, a study or a design variable, except {{v:s0.b1_n_group_cov_clusters}} defined by the PMI split: {{v:s0.b1_group_cov_clusters}}. That reflects that study, not PMI as a property of donors across studies (section 3).{{endif:B1}}
-- **The composition finding: fewer GABAergic neurons and more microglia in AD, the microglia increase the weaker of the two.** With sorted material excluded and study as a covariate, the GABAergic share is lower in AD with all three teams' labels (log2 {{v:s5.full_gaba_all_range}} in ALL) and the microglial share higher ({{v:s5.full_micro_all_range}}); the GABAergic change passes BH q < 0.05 with {{v:s5.full_gaba_all_nsig}} of three labellings in ALL, microglia with {{v:s5.full_micro_all_nsig}}. The independent review confirms the computation; with its corrected intervals the microglia increase is not established under a random-effects meta-analysis, while the GABAergic decrease holds (section 5).
-- **No flag meets B3's rule for changing that finding, but this is a statement about power, not an absence of effect.** The review finds that only an interaction large enough to reverse the effect could have been detected, and that a within-study interaction model makes the post-mortem interval cross the rule for microglia, on one study and fragilely. The sorted-material results are mostly an artefact of the log-ratio method and are not findings (section 5).
-- **The published claims: whether they hold in each half cannot be answered with these claims.** {{v:s7.n_tested}} of {{v:s7.n_claims}} claims are testable; under the registry's rule {{v:s7.n_reproduced}} are reproduced in the full data, {{v:s7.n_nominal_only}} of them only at an uncorrected threshold. None of the {{v:s7.n_reproduced}} has a half with at least three donors of each group, and the interaction tests detect only very large differences (section 7).
+{{if:B1}}- **The donor is the largest structure in every team's embedding; whether disease or sex structures it is not settled.** Donor (or library) explains {{v:s0.b1_donor_range}} of the within-class variance of the embeddings, depending on the team's integration; then nuclear depth, within-study batch, study and region. AD against control exceeded B1's within-study null only with {{v:s0.b1_ad_sig_teams}}'s integration; the review of B1, holding the library design fixed, finds it beyond the null only in {{v:s0.rv_ad_objects}}, where {{v:s0.rv_ad_also}} exceed their nulls too, and the four-level condition in {{v:s0.rv_cond}} objects. Sex explains no more within-study variance than the null in any object, but the neighbour-mixing test finds sex, AD and other donor covariates segregating in {{v:s0.b1_n_mixing_only}} cases ({{v:s0.b1_mixing_only}}). Of the {{v:s0.b1_n_defined}} clusters that one metadata value defines, none is defined by {{v:s0.b1_group_covs_absent}}, but that absence carries little weight: by the review's check, B1's rule would define only {{v:s0.rv_chance_range}} such clusters per object and covariate by chance. The one cluster defined by the PMI split ({{v:s0.b1_group_cov_clusters}}) reflects that study, not PMI. B1 is correcting its analysis (section 3).{{endif:B1}}
+- **Composition: lower GABAergic and higher microglial share in AD, solid for these donors, not established across studies.** Measured over the six classes present in every unit, with study as a fixed covariate, the GABAergic share is lower in AD ({{v:s5.full_gaba_range}} log2) and the microglial share higher ({{v:s5.full_micro_range}}), at BH q ≤ {{v:s5.full_both_qmax}} with every team's labels in both pools. With study treated as random, {{v:s5.re_any_excl0}} of the {{v:s5.re_n_fits}} intervals for the two classes exclude 0, and modelling GSE263468's region and chemistry mix shrinks the ALL microglia effect to {{v:s5.g63_micro_all}} (not significant with {{v:s5.g63_micro_ns_teams}} labels) (section 5).
+- **No flag robustly modifies the composition finding, at a power that sees only large modifications.** Within-study interactions give {{v:s5.n_matters}} "matters" verdicts, both with {{v:s5.matters_teams}} labels only, and neither survives B3's leave-one-donor-out check or rests on more than one labelling; the design could detect only interactions of about {{v:s5.mde_cat_all}} log2 or more for the categorical flags in ALL. Sorted material: GSE327289 shows the opposite AD effect on microglia relative to astrocytes, inseparable from that study and dependent on whose labels are used; NeuN+ sorting, compared within donor and region, changes nothing (section 5).
+- **The published claims: whether they hold in each half cannot be answered with these claims.** Under the registry's rule {{v:s7.n_reproduced}} of {{v:s7.n_tested}} tested claims reproduce in the full data ({{v:s7.n_nominal_only}} only at an uncorrected threshold); under the reviewer's claim-level rule, {{v:s7.sc_claimlevel}}. {{v:s7.n_rep_unsplittable}} of the {{v:s7.n_reproduced}} cannot be split by any flag, the tenth fails in both halves as often as donor loss predicts, the testable interactions could detect only {{v:s7.int_mde_range}} log2, and the study with the most splittable donors has a batch present only in its controls (section 7).
 - **Several flags cannot be tested at all.** In the excGSE263468 pool, {{v:s1.not_separable_excGSE263468}} split along study lines (not separable from study); in ALL they become testable only through GSE263468's donors (section 1).
 
 {{insert:fig:summary-matrix}}
@@ -48,10 +48,11 @@ date: "Provisional version, built {{v:build.date_utc}} UTC · Track B repository
 
 {{insert:tab:flags}}
 
-**Metadata facts that affect every analysis** (B1, from the deposits and the barcodes):
+**Metadata facts that affect every analysis** (from B1's tables, corrected after the review of B1):
 
-- **GSE243292 is 10x v2 and male-only.** Its chemistry is stated nowhere; all its barcodes are in the 10x v2 whitelist. Its sex comes from chrY detection alone: the deposit has no XIST counts.
-- **In GSE327289, condition coincides with sequencing batch for the tauopathies.** Every non-AD dementia donor was sequenced in one batch and every AD donor in another; controls are in both. AD against control is clean there; the non-AD dementia contrast is not.
+- **GSE243292 is 10x v2 and male-only.** Its chemistry is stated nowhere; all its barcodes are in the 10x v2 whitelist. Its male call rests on both XIST and chrY: XIST is measured in its {{v:s1.g243_n_libs}} libraries but detected in a median of {{v:s1.g243_xist_median}} of nuclei, while {{v:s1.g243_chry_range}} of nuclei carry a chrY transcript.
+- **In GSE327289, condition is entangled with sequencing batch.** Every AD donor was sequenced in {{v:s1.g327_n_ad_batches}} batch ({{v:s1.g327_ad_batch}}), every non-AD dementia donor in another ({{v:s1.g327_nonad_batch}}), and {{v:s1.g327_ctrl_other}} also have a library in that other batch. AD against control is therefore not clean there either.
+- **The condition field differs between the pooled objects** ({{v:s1.condition_fields}}), with different values. Every analysis takes condition from B1's `donor_flags.tsv`, not from an object.
 - **The PMI and APOE flags are thin in the excGSE263468 pool**, as above.
 
 **Assessability.** A half with fewer than three donors of a condition cannot test AD against control ({{fig:assessability}}, {{tab:assessability}}). On the deposited donors, the halves that cannot are, in excGSE263468: {{v:s1.not_assessable_excGSE263468}}; in ALL: {{v:s1.not_assessable_ALL}}. Leaving a study out always leaves enough donors, but the study alone cannot be tested for {{v:s1.not_assessable_study_ALL}}. Each analysis then applies its own filters (a minimum number of nuclei per donor, sorted libraries removed), so its own counts can be smaller; its section gives them.
@@ -74,9 +75,9 @@ date: "Provisional version, built {{v:build.date_utc}} UTC · Track B repository
 
 - **Metadata structure (B1).** Share of each team's embedding variance explained by each covariate within cell class (cell-type-adjusted principal component regression, scIB definition), tested against a restricted permutation null that shuffles donors within study or libraries within donor; neighbour mixing on the teams' own graphs; clusters in which one metadata value makes up at least 90% of the nuclei.
 - **Cell populations (B4).** Running; see section 4.
-- **Composition (B3).** Per donor, each class's centred log-ratio; AD against control with study as a covariate (limma, robust empirical Bayes; propeller as a cross-check); the flag-by-condition interaction; each half against 1,000 random subsets matched on donors per study and condition. A flag "matters" for a class only if the interaction has BH q < 0.05 and a half departs from the full data beyond the matched subsets. Three teams' labels in turn.
+- **Composition (B3, version 2).** Per donor, each class's log-ratio to the geometric mean of the six classes present in every unit; AD against control with study as a fixed covariate (limma, robust empirical Bayes), cross-checked with study as random (Hartung–Knapp intervals) and with propeller; the flag-by-condition interaction fitted only within studies that hold every level-by-condition cell (age and PMI continuous); a flag "matters" for a class if its interaction has BH q < 0.05 within the flag and pool-wide. Three teams' labels in turn.
 - **Differential expression (B2).** Running; see section 6.
-- **Published claims (B5).** Each of the registered claims tested within its own study on donor pseudobulk (edgeR quasi-likelihood; paired within donors for state-against-reference claims), in each half with at least three donors per group, against 200 matched random subsets, and with a flag-by-condition interaction; verdicts by the team's `ad-sc-claim-reproducer` rule.
+- **Published claims (B5, version 2).** Each of the registered claims tested within its own study on donor pseudobulk (edgeR quasi-likelihood; paired within donors for state-against-reference claims), under the registry's rule and, as a post hoc sensitivity, the reviewer's claim-level rule; in each half with at least three donors per group, against 200 matched random subsets; and with a flag-by-condition interaction, assessable only with at least three donors in every cell.
 
 {{insert:tab:analyses}}
 
@@ -90,68 +91,69 @@ date: "Provisional version, built {{v:build.date_utc}} UTC · Track B repository
 
 # 5. Does cell-type composition hold? (B3)
 
-::: {.caveat}
-**Under correction.** An independent statistical review (`analyses/review/B3_composition_review.md`) found B3's primary computation correct and two of its conclusions not supported as written: the sorted-material results, and the headline that no flag matters. B3 is correcting them; this section reads the tables B3 first handed back, which it has since moved to `analyses/metadata_sensitivity_composition/superseded/`, and its corrected tables will replace them. Until then this section gives the primary finding as a finding, and the sorted-material results and the null verdicts only with the reviewer's caveats beside them. **Not blind:** the labels are the three teams' own.
+::: {.callout}
+**What the review changed.** This section reads B3's second version, corrected after an independent statistical review (`analyses/review/B3_composition_review.md`); the first version is kept in `analyses/metadata_sensitivity_composition/superseded/`. The log-ratio is now built over the six classes present in every unit, so that classes absent from a unit no longer turn sequencing depth into "effects"; intervals are moderated-t, not the too-narrow bootstrap; study is also treated as random; the flag interaction is fitted within study; calibration against random subsets is dropped from the rule; the first version's sorted-material shifts are withdrawn. **Not blind:** the labels are the three teams' own.
 :::
 
-**The finding being tested** ({{fig:comp-full}}). With sorted material excluded ({{v:s5.units_all}} units in ALL; {{v:s5.units_exc}} in excGSE263468) and study as a covariate, AD donors have a lower share of GABAergic interneurons and a higher share of microglia than control donors, with all three teams' labels. The effect is the change in the class's log-ratio to the geometric mean of the ten classes:
+**The finding** ({{fig:comp-full}}). With sorted material excluded ({{v:s5.units_all}} units in ALL; {{v:s5.units_exc}} in excGSE263468) and study as a fixed covariate, AD donors have a lower share of GABAergic interneurons and a higher share of microglia, with every team's labels in both pools:
 
-- **GABAergic** (ALL): custom {{v:s5.full_gaba_all_custom}}, fable5.1 {{v:s5.full_gaba_all_fable5.1}}, ClawBio {{v:s5.full_gaba_all_ClawBio}}; BH q < 0.05 with {{v:s5.full_gaba_all_sig}}. In excGSE263468 the effect is {{v:s5.full_gaba_exc_range}}, with q < 0.05 for {{v:s5.full_gaba_exc_sig}} only.
-- **Microglia** (ALL): custom {{v:s5.full_micro_all_custom}}, fable5.1 {{v:s5.full_micro_all_fable5.1}}, ClawBio {{v:s5.full_micro_all_ClawBio}}; q < 0.05 with {{v:s5.full_micro_all_sig}}. In excGSE263468, {{v:s5.full_micro_exc_range}}, with q < 0.05 for {{v:s5.full_micro_exc_sig}} only.
-- **The microglia increase is the weaker of the two.** The review found B3's bootstrap intervals too narrow, and with intervals suited to four or five studies (Hartung–Knapp–Sidik–Jonkman) the random-effects meta-analysis no longer establishes the microglia increase in any labelling; the GABAergic decrease holds. No other class changes with q < 0.05 in either pool.
+- **GABAergic**, ALL: custom {{v:s5.full_gaba_all_custom}}, fable5.1 {{v:s5.full_gaba_all_fable5.1}}, ClawBio {{v:s5.full_gaba_all_ClawBio}} (log2, 95% interval); BH q ≤ {{v:s5.full_gaba_all_qmax}}. excGSE263468: {{v:s5.full_gaba_exc_range}}, q ≤ {{v:s5.full_gaba_exc_qmax}}.
+- **Microglia**, ALL: custom {{v:s5.full_micro_all_custom}}, fable5.1 {{v:s5.full_micro_all_fable5.1}}, ClawBio {{v:s5.full_micro_all_ClawBio}}; q ≤ {{v:s5.full_micro_all_qmax}}. excGSE263468: {{v:s5.full_micro_exc_range}}, q ≤ {{v:s5.full_micro_exc_qmax}}.
+- **No other core class changes** at q < 0.05 in either pool.
+
+**How far it generalises.** It is solid for these donors under a fixed-study model, and not established across studies:
+
+- With study treated as random (four or five studies, Hartung–Knapp intervals), {{v:s5.re_any_excl0}} of the {{v:s5.re_n_fits}} intervals for GABAergic and microglia exclude 0 (I² up to {{v:s5.re_I2_max}}).
+- Modelling GSE263468's mix of regions and chemistries, which differs between its AD and control donors, shrinks the ALL microglia effect to {{v:s5.g63_micro_all}}, no longer significant with {{v:s5.g63_micro_ns_teams}} labels; the GABAergic effect stays significant with {{v:s5.g63_gaba_all_nsig}} of three labellings.
+- **The microglia increase is the weaker of the two.**
 
 {{insert:fig:comp-full}}
 
-**Does any flag change it?** ({{fig:comp-verdicts}}, {{tab:comp-headline}}). B3's rule: a flag matters for a class only if the flag-by-condition interaction has BH q < 0.05 across the ten classes **and** a half departs from the full data more than 1,000 random subsets matched on donors per study and condition. B3 says it wrote the rule down after seeing the full-data effects and before reading any interaction or calibration result; the review found that B3's scratch files do not show this order, so pre-specification cannot be confirmed. Under that rule, {{v:s5.n_matters}} of the {{v:s5.n_flag_class_cells}} flag-by-class cells "matter", in either pool, with any team's labels, and the three labellings give the same verdict in every cell ({{v:s5.n_verdict_disagreements}} disagreements). In excGSE263468, {{v:s5.flags_ns_exc}} are not separable from study and {{v:s5.flags_na_exc}} are not assessable; only {{v:s5.flags_tested_exc}} can be tested. In ALL, {{v:s5.flags_na_all}} are not assessable.
+**Does any flag modify it?** ({{fig:comp-verdicts}}, {{tab:comp-headline}}). The interaction is now fitted only within studies that hold every level-by-condition cell, so that differences between studies cannot leak into it. In excGSE263468, {{v:s5.flags_ns_exc}} are not separable from study and {{v:s5.flags_na_exc}} are not assessable; {{v:s5.flags_tested_exc}} can be tested. In ALL, {{v:s5.flags_na_all}} are not assessable. Of the {{v:s5.n_cells}} flag-by-class-by-labelling cells, {{v:s5.n_matters}} are "matters" ({{v:s5.matters_list}}) and {{v:s5.n_candidate}} "candidate" ({{v:s5.candidate_list}}). **Neither "matters" verdict holds up** ({{tab:comp-robust}}): the PMI result loses q < 0.05 when one donor is left out (largest q {{v:s5.pmi_loo_qmax}}); the GSE138852 glutamatergic result keeps it in {{v:s5.g138_loo_share}} of leave-outs but rests on very few glutamatergic nuclei per library and on one labelling only.
 
 {{insert:fig:comp-verdicts}}
 
 {{insert:tab:comp-headline}}
 
-**One criterion only** ({{tab:comp-one-criterion}}). Several flags and classes meet one criterion of the rule and not the other; they are listed, not promoted. With all three labellings (which share donors, so this is not independent replication): in excGSE263468, {{v:s5.partial3_exc}}; in ALL, {{v:s5.partial3_all}}. Across all labellings, {{v:s5.n_partial_any_exc}} such flag-class cells in excGSE263468 and {{v:s5.n_partial_any_all}} in ALL; {{v:s5.n_partial_interaction_only}} meet the interaction criterion alone. Over all assessable, separable tests, calibration p < 0.05 occurred in {{v:s5.global_pcal_range}} of tests per labelling and pool, against 5% if nothing mattered.
-
-{{insert:tab:comp-one-criterion}}
+{{insert:tab:comp-robust}}
 
 ::: {.caveat}
-**What the null verdicts can and cannot say (the review's findings 2 to 4).**
+**What "no detectable modification" means.** The design detects only large modifications: for the categorical flags in ALL, interactions of about {{v:s5.mde_cat_all}} log2 at 80% power, against a finding of {{v:s5.full_gaba_range}} (GABAergic) and {{v:s5.full_micro_range}} (microglia); across all flags and pools, {{v:s5.mde_any}}. A flag would have to roughly cancel or reverse the effect to be seen. No equivalence margin was set, so no flag is shown to be irrelevant.
 
-- **Power.** The review computed the smallest interaction the design could detect: for the classes that carry the finding, only an interaction large enough to reverse the AD effect. "No detectable effect" here means that no flag reverses the effect, not that no flag modifies it.
-- **The interaction is not a within-study test.** B3's model has one AD effect common to all studies, so the interaction also absorbs differences in the AD effect between studies. Refitted within study, nothing changes for sex, APOE4, chemistry, region or sort, but the PMI interaction in ALL crosses B3's rule for microglia with all three labellings (and for oligodendrocytes with custom labels). That signal comes entirely from GSE263468, where high- and low-PMI controls also differ in chemistry; it does not survive a correction across all flags and classes, nor leaving single donors out. The review's reading, adopted here: an unresolved, chemistry-confounded candidate, neither "matters" nor "no detectable effect".
-- **Calibration for library-level flags is not valid.** For chemistry, region and sort the halves are parts of donors while the random subsets are whole donors, so the calibration criterion fires by construction. Its hits for those flags in {{fig:comp-calibration}} and {{tab:comp-one-criterion}} are not evidence.
-- **Multiplicity** was corrected only across the ten classes of each flag.
+**Pre-specification, stated plainly.** B3's first-version rule was logged as written before any interaction or calibration result was read; the review found that its scratch files do not show that order, and B3 agrees its logged time was wrong. The revised rule, and the threshold that defines the six core classes (non-zero in at least 80% of units), were set after the first version's results were known, though before any corrected result was computed.
 :::
 
-{{insert:fig:comp-halves-exc}}
+{{insert:fig:comp-int-exc}}
 
-{{insert:fig:comp-halves-all}}
+{{insert:fig:comp-int-all}}
 
-{{insert:fig:comp-calibration}}
+**Sorted material, corrected** ({{fig:comp-sort}}). B3 withdraws the first version's sort shifts: they were the log-ratio turning absent classes into "effects", or came from a few donors with only NeuN+ libraries.
 
-**What including sorted material does: not a finding** ({{fig:comp-sort}}). B3 reported that adding sorted material moves the microglia effect by {{v:s5.sort_shift_exc_micro}} log2 in excGSE263468 (sorted material there is {{v:s5.sorted_studies_exc}} alone) and the GABAergic effect by {{v:s5.sort_shift_exc_gaba}}, and that in ALL it flips the sign of the OPC effect ({{v:s5.sort_shift_all_opc}}). The review found these to be mostly artefacts or misattributed:
-
-- GSE327289's vascular-selected nuclei contain essentially none of five of the ten classes (glutamatergic, GABAergic, oligodendrocyte, OPC, ependymal). For an absent class the log-ratio "effect" is minus the change in the geometric mean, whatever the class, so the shifts for those classes carry no information about them.
-- For microglia, which the fraction does contain, the shift overstates what the study contributes; what remains is a property of one gated fraction of one study, not separable from that study.
-- In ALL, the OPC sign flip comes from a few control donors with only NeuN+ libraries and from GSE327289, not from comparing a donor's NeuN+ and all-nuclei material. Compared within donor and region, the NeuN+ fraction does not change the AD effect of any class.
+- **GSE327289** (NeuN−/OLIG2− selected) is now compared only on what it contains, log2(microglia/astrocyte). Its AD effect there runs opposite to the unsorted studies: the difference is {{v:s5.g327_int_range}} log2 (p {{v:s5.g327_p_range}}; p < 0.05 in {{v:s5.g327_n_sig}} of {{v:s5.g327_n_fits}} labelling-by-pool fits; weakest {{v:s5.g327_weakest}}). It is one study of another region and cohort, so it is not separable from study. It also depends on whose labels are used: GSE327289's own AD effect ranges from {{v:s5.g327_alone_range}} log2 on the same donors (review addendum).
+- **GSE263468's NeuN+ fraction**, compared with the all-nuclei fraction within donor and region, changes the AD effect of no class (q ≥ {{v:s5.neun_min_q}}), nor log2(glutamatergic/GABAergic) (difference {{v:s5.neun_gg_diff}}, p {{v:s5.neun_gg_p}}).
 
 {{insert:fig:comp-sort}}
 
-**Whose labels** ({{tab:comp-labelling}}). On the same donors the ten effects correlate at r = {{v:s5.lab_r_range_primary}} between labellings with sorted material excluded ({{v:s5.lab_r_range_all}} including it); the largest difference is {{v:s5.lab_maxdiff_primary}} log2. In excGSE263468 the custom labels give GABAergic and microglia effects {{v:s5.custom_stronger_exc}} log2 stronger than the other two ({{v:s5.custom_stronger_exc_ci_excl0}} of B3's intervals exclude 0), which is why only the custom labels reach q < 0.05 there: a difference in significance that is partly, not wholly, a difference in effect. With the review's wider intervals, fewer of the between-labelling differences exclude 0 than B3's table shows. The rare classes (T cells, ependymal, the vascular classes) are measured mostly as sequencing depth (review finding 5): ClawBio has no ependymal label at all, so its ependymal "effects" are an identity, not a measurement.
+**Whose labels** ({{tab:comp-labelling}}). In ALL the three labellings agree (r = {{v:s5.lab_r_all}}; {{v:s5.n_all_diff}} classes differ at q < 0.05). In excGSE263468 the custom labels make the two main effects {{v:s5.custom_stronger_exc}} log2 stronger than the other teams' labels do. The direction never depends on the labelling.
 
 {{insert:tab:comp-labelling}}
 
-**Units and power** ({{tab:comp-units}}). Studies with few control units: {{v:s5.few_control_units}}. Power to detect an interaction is low everywhere outside GSE263468.
-
 {{insert:tab:comp-units}}
 
-**Other caveats specific to B3.**
+**Addendum: astrocytes** ({{tab:comp-astro}}). B1 saw AD donors put a larger share of their astrocytes in a GFAP-high cluster with the custom and fable5.1 clusterings. B3 re-estimated it at donor level with study as covariate: custom {{v:s5.astro_custom}}, fable5.1 {{v:s5.astro_fable5.1}}. **This is a re-estimate in the same data, not a confirmation, and its p-values are not confirmatory** (review addendum): the test was chosen after the signal was seen, the two teams' estimates come from the same donors, and the review of B1 found the signal not robust to leaving out a study and reversed in an exploratory check in GSE263468's independent donors. Treat it as a candidate. B3 is re-testing it; the result will replace this paragraph.
 
-- **Classes merged** for comparability across teams: pericytes, smooth muscle cells and fibroblasts as "mural/fibroblast"; perivascular macrophages with microglia; NK cells with T cells.
-- **propeller** was re-implemented from its source, not run from its package; the review ran the package's own functions and found identical results.
-- **Sex** is inferred from expression for two studies (B1's table, as B3 used it); B1 has since also assigned a sex to GSE138852's pooled libraries (section 1).
-- **Condition** mixes pathological and clinical criteria across studies (section 1).
-- **GSE303823 is prefrontal cortex**, not striatal tissue as B3's report says (review finding 5).
-- **Units in B3's tables.** B3's `effects.tsv` gives the effects in natural-log units without saying so (ratio to `verdicts.tsv` {{v:s5.effects_tsv_unit_ratio}}); this report uses the log2 values of `verdicts.tsv`, as B3's report does.
-- **A rounding in B3's report:** "shrinks the GABAergic effect by two-thirds or more" is {{v:s5.sort_gaba_reduction_exc}} in the tables ({{v:s5.sort_gaba_reduction_min_team}} is the lowest); moot after the review's finding on sorted material.
+{{insert:tab:comp-astro}}
+
+::: {.callout}
+**Independent review of B3 version 2: sound** (addendum to `analyses/review/B3_composition_review.md`). Points that remain:
+
+- The astrocyte test is a donor-level re-estimate, not a confirmation; its p-values are not confirmatory.
+- The GSE138852 glutamatergic result survives leaving one donor out but rests on very few nuclei per library and on one labelling.
+- The GSE327289 microglia/astrocyte effect depends on whose labels are used ({{v:s5.g327_alone_range}} log2 on the same donors).
+- The reviewer accepts B3's three disagreements with the first review (B3 `report.md`, "Reply to the review").
+:::
+
+**Other caveats specific to B3.** Classes merged for comparability (perivascular macrophages with microglia, NK with T cells, mural cells with fibroblasts); the four rare classes (endothelial, mural/fibroblast, T cells, ependymal) are outside the log-ratio and reported only descriptively in B3's report, as they are zero in many units (ClawBio has no ependymal label); propeller re-implemented, and found identical to the package by the review; condition mixes pathological and clinical criteria across studies (section 1); B3's tables give most effects in natural-log units without saying so (ratio {{v:s5.unit_ratio}} to the log2 values), and this report converts them to log2, as B3's report does.
 
 # 6. Does cell-type differential expression hold? (B2)
 
@@ -160,47 +162,62 @@ date: "Provisional version, built {{v:build.date_utc}} UTC · Track B repository
 # 7. Do the published claims hold? (B5)
 
 ::: {.caveat}
-**The main limitation first.** Whether the published claims hold in each half of a flag **cannot be answered with these claims.** None of the {{v:s7.n_reproduced}} claims reproduced in the full data has a half with at least three donors of each group: in the two studies they come from, a sex split leaves {{v:s7.sex_split_GSE303823}} case/control donors (GSE303823) and {{v:s7.sex_split_GSE287652}} (GSE287652), and no other flag varies inside those studies. The interaction tests that could be run detect only very large differences (review). B5 is correcting its analysis after an independent review (`analyses/review/B5_claims_review.md`); this section reads the tables B5 first handed back, which it has since moved to `analyses/metadata_sensitivity_claims/superseded/v1_2026-11-13T1323/`, and its corrected tables will replace them. **Not blind:** the authors' own labels and claims are used throughout, by design.
-:::
+**The flag question cannot be answered with these claims.** That is a statement about the design, not a finding that the claims are robust. Four reasons, from B5's corrected tables:
 
-**The claims in the full data** ({{fig:claims-grid}}, {{tab:claims-summary}}). Of the {{v:s7.n_claims}} registered claims from the six studies of the excGSE263468 pool, {{v:s7.n_tested}} are testable ({{v:s7.n_tested_authors}} on the authors' own labels, {{v:s7.n_adapted}} Farrell 2025 claims in adapted form) and {{v:s7.n_untestable}} are not ({{tab:claims-untestable}}). **Under the registry's rule**, {{v:s7.n_reproduced}} are reproduced in the full data, all from {{v:s7.reproduced_studies}}; {{v:s7.n_direction_only}} point in the paper's direction but miss its threshold; {{v:s7.n_not_reproduced}} go the other way and {{v:s7.n_contradicted}} are contradicted. {{v:s7.n_nominal_only}} of the {{v:s7.n_reproduced}} pass only the registry's uncorrected threshold, with BH FDR {{v:s7.nominal_only_fdr_range}} ({{v:s7.nominal_only_list}}); {{v:s7.n_reproduced_corrected}} survive correction. The hand-back said five; the tables give {{v:s7.n_nominal_only}}, because Rodriguez-Rodriguez's RELN claim also passes at an uncorrected threshold only.
+1. **The claims that reproduce cannot be split.** {{v:s7.n_rep_unsplittable}} of the {{v:s7.n_reproduced}} claims reproduced under the registry's rule have no half with at least three donors of each group: in their studies a sex split leaves {{v:s7.sex_split_GSE303823}} case/control donors (GSE303823) or {{v:s7.sex_split_GSE287652}} (GSE287652), and no other flag varies inside them.
+2. **The tenth** ({{v:s7.rep_split_list}}) is reproduced in {{v:s7.rep_split_halves_reproduced}} of its {{v:s7.rep_split_n_halves}} assessable halves, but random subsets of the same size reproduce it in only {{v:s7.rep_split_random_share}} of draws (p(weaker) {{v:s7.rep_split_p_weaker}}): failing in a half is what losing donors predicts.
+3. **The interaction tests cannot see a plausible flag effect.** Only {{v:s7.n_int_assessable}} of the {{v:s7.n_int_estimable}} estimated interactions have at least three donors in every cell ({{v:s7.int_assessable_desc}}); {{v:s7.n_int_nominal}} has p < 0.05, and the smallest difference they could detect with 80% power is {{v:s7.int_mde_range}} log2, larger than every effect tested.
+4. **The study with the most splittable donors has a batch present only in its controls** (Estrella 2026: most controls carry a summed second library from another sub-study, and no AD donor does).
+
+**Not blind:** the authors' labels and claims are used by design.
+:::
 
 ::: {.callout}
-**How much "reproduced" depends on the test** (review of B5). The count is the registry's rule, applied with one donor-level method for all claims. Under a claim-level rule (the claim gene's one-sided p, corrected across the tested claims) the review counts many more claims as passing, and the Rodriguez-Rodriguez paper's own method reproduces all of its claims. Estrella 2026's claims are confounded with a batch: most of its controls carry a summed second library from another sub-study, and no AD donor does. B5 keeps the registry rule as primary and is adding the reviewer's rule, labelled post hoc.
+**What the review changed.** This section reads B5's second version, corrected after an independent review (`analyses/review/B5_claims_review.md`); the first version is in `analyses/metadata_sensitivity_claims/superseded/v1_2026-11-13T1323/`. Two Grubman claims are now tested at broad class and all five Farrell claims on the registry's label column, as adaptations ("mural cell" stands in for pericyte and also includes smooth muscle cells); the claims reproduced only at an uncorrected threshold are counted apart; interactions with a cell of fewer than three donors are "not assessable"; and post hoc sensitivity analyses report every count under both the registry's rule and the reviewer's claim-level rule. "Direction is stable" is no longer a conclusion.
 :::
+
+**The claims in the full data** ({{fig:claims-grid}}, {{tab:claims-summary}}). Of the {{v:s7.n_claims}} registered claims, {{v:s7.n_tested}} are tested ({{v:s7.n_tested_authors}} on the authors' own labels, {{v:s7.n_adapted}} in adapted form) and {{v:s7.n_untestable}} are untestable ({{tab:claims-untestable}}). **Under the registry's rule**, {{v:s7.n_reproduced}} reproduce, from {{v:s7.reproduced_studies}}: {{v:s7.n_genome_wide}} at a corrected threshold ({{v:s7.genome_wide_list}}) and {{v:s7.n_nominal_only}} only at the registry's uncorrected threshold ({{v:s7.nominal_only_list}}; their BH FDR is {{v:s7.nominal_only_fdr_range}}). {{v:s7.n_direction_only}} point the paper's way but miss its threshold, {{v:s7.n_not_reproduced}} go the other way (near zero), and {{v:s7.n_contradicted}} are contradicted.
 
 {{insert:fig:claims-grid}}
 
 {{insert:tab:claims-summary}}
 
-**What the halves can say** ({{fig:claims-summary}}). Halves with at least three donors of each group exist only for {{v:s7.assessable_studies}}: {{v:s7.n_assessable_halves}} claim-halves of {{v:s7.n_assessable_claims}} claims, none of them reproduced in the full data. In {{v:s7.n_assessable_direction_held}} of those {{v:s7.n_assessable_halves}} the claimed direction held. Matched random subsets of a half's size reproduce these claims in {{v:s7.random_share_range}} of draws, so no half was expected to reproduce them; no half did worse than its matched subsets (smallest p(weaker) {{v:s7.min_p_weaker}}). **Chemistry, region and sort never vary within a study**, so they cannot split any claim ({{v:s7.n_crs_split}} splits). Of {{v:s7.n_int_estimable}} estimable interaction tests, {{v:s7.n_int_nominal}} have uncorrected p < 0.05 (about {{v:s7.int_expected}} expected by chance), all {{v:s7.n_int_nominal_weak}} with fewer than three donors in a cell, and {{v:s7.n_int_bh}} survive correction (smallest BH {{v:s7.int_min_bh}}). This is not evidence that no claim depends on a flag: these tests could detect only very large differences.
+**How many reproduce depends on the rule and the analysis** ({{tab:claims-scenarios}}). Under the reviewer's claim-level rule (the gene's one-sided p, corrected across the tested claims) {{v:s7.sc_claimlevel}} of {{v:s7.sc_tested}} pass; with Holm instead of BH in that rule, {{v:s7.holm}}. Across the primary and the post hoc sensitivity analyses, the registry rule gives {{v:s7.sc_registry_range}} reproduced claims and the claim-level rule {{v:s7.sc_claimlevel_range}}. Every sensitivity analysis was chosen after the primary results were seen.
+
+{{insert:tab:claims-scenarios}}
 
 {{insert:fig:claims-summary}}
 
+**What the halves can say.** Halves with at least three donors of each group exist only for {{v:s7.assessable_studies}}: {{v:s7.n_assessable_halves}} claim-halves of {{v:s7.n_assessable_claims}} claims. Matched random subsets of a half's size reproduce these claims in {{v:s7.random_share_range}} of draws, and no half did worse than its matched subsets (smallest p(weaker) {{v:s7.min_p_weaker}}); the halves share most of their donors with those subsets, so this check can only flag a gross departure. **Chemistry, region and sort never vary within a study**, so they cannot split any claim ({{v:s7.n_crs_split}} splits).
+
 {{insert:tab:claims-untestable}}
 
-**Reported separately, outside every count.** A post hoc rerun of the {{v:s7.expl_n}} Nguyen 2020 claims with a lower nucleus floor ({{v:s7.expl_floor_note}} per state per donor), decided after seeing the per-donor counts, reproduces {{v:s7.expl_reproduced}} of them ({{v:s7.expl_reproduced_list}}); two of those genes were used by the authors to define the state, so they are partly circular. The three adapted Farrell claims are inside the counts above but rest on labels that are not the authors' (the authors' clusters named by our Azimuth labels).
+::: {.callout}
+**Independent review of B5 version 2: sound** (addendum to `analyses/review/B5_claims_review.md`). A point that remains: **Chia 2025 claims C03 to C06 carry a tissue confound.** GSE303823's DLB and PDD donors contain striatal-like nuclei and its AD and control donors do not. The MSR1 increase holds in donors with little striatal content; HSPA1A's direction holds, but the fold changes of C04 and C06 are probably inflated. B5 is adding a sensitivity analysis (S6) for this. B5's disagreements with the first review are set out in its `report.md`, section "Reply to the review".
+:::
 
-**Other caveats specific to B5.** Sex is inferred from expression for {{v:s7.n_sex_inferred_studies}} studies ({{v:s7.sex_inferred_studies}}). One method for all claims means no covariates (Chia's paper adjusted for sex) and pseudobulk instead of cell-level tests for Nguyen, Grubman and Estrella; B5's `methods.md` lists where it differs from each paper.
+**Other caveats specific to B5.** Sex is inferred from expression for {{v:s7.n_sex_inferred_studies}} studies ({{v:s7.sex_inferred_studies}}). One method for all claims means no covariates in the primary analysis and pseudobulk instead of cell-level tests for Nguyen, Grubman and Estrella; B5's `methods.md` lists where it differs from each paper.
 
 {{insert:tab:claims-headline}}
 
 # 8. Synthesis (provisional)
 
-With three of five analyses in, the flag-by-finding matrix ({{fig:summary-matrix}}, {{tab:summary-matrix}}) reads as follows.
+With three of five analyses in, and two of them corrected after review, the flag-by-finding matrix ({{fig:summary-matrix}}, {{tab:summary-matrix}}) reads as follows.
 
-- **Which metadata matters.** For the embedding, donor and library dominate; region and chemistry structure nuclei of the same donor inside GSE263468; on the variance test sex, APOE and age structure no embedding, while the neighbour-mixing test is below its null in {{v:s0.b1_n_mixing_only}} cases ({{v:s0.b1_mixing_only}}); PMI does so in {{v:s0.b1_pmi_flag_sig_pools}} only, on few donors. For composition, no flag meets B3's rule, at a power that detects only a reversal, and the PMI interaction is an unresolved candidate (section 5). For the published claims the question cannot be answered.
-- **What is robust so far.** The lower GABAergic share in AD holds with every team's labels, in both pools and under the reviewer's corrected intervals. The higher microglial share has the same direction everywhere but is weaker. No metadata-defined cluster carries AD, sex, APOE or age.
-- **Where the teams' pipelines disagree.** Integration strength decides how much donor and disease structure remains in an embedding (section 3); label choice moves composition effects by up to {{v:s5.lab_maxdiff_primary}} log2 but not the verdicts (section 5).
+- **Which metadata matters.** For the embedding, donor and library dominate, and region and chemistry structure nuclei of the same donor inside GSE263468. Whether disease, sex, APOE, age or PMI structure it depends on the test and on how the library design is held: the variance test with B1's null finds sex in no object, the neighbour test finds sex segregating in one, and the review's design-fixed test leaves AD beyond the null in one object only, alongside age and PMI there (section 3; B1 is correcting). For composition, no flag robustly modifies the finding, at a power that sees only large modifications (section 5). For the published claims, the question cannot be answered (section 7).
+- **What is robust so far.** The lower GABAergic share in AD holds with every team's labels, in both pools and under every model B3 tried except study treated as random. The higher microglial share has the same direction everywhere but is weaker. No metadata-defined cluster carries AD, sex, APOE or age, though by chance few would be expected to.
+- **Where the teams' pipelines disagree.** Integration strength decides how much donor and disease structure remains in an embedding (section 3); labels change composition effect sizes in the smaller pool and GSE327289's microglia/astrocyte effect, but not the direction of the finding (section 5).
+- **Candidates, not findings.** The GFAP-high astrocyte shift (B1, B3 addendum); the PMI-by-condition interaction for microglia (B3); GSE327289's opposite microglia/astrocyte effect (one study).
 - **What cannot be said yet.** Whether the cell populations themselves (B4) and differential expression (B2) hold; both are running.
 
 # 9. Limitations
 
 - **Not blind, and after quality control.** See the summary. A composition difference that a team's annotation created would pass through every analysis unchanged.
 - **Power.** Most studies have few donors of a condition, and most flags vary inside one study at most. Null verdicts are statements about large effects only.
-- **Confounding with study.** Chemistry, region and sort are not separable from study in excGSE263468, and are separable in ALL only through GSE263468, where region, chemistry and age are themselves entangled with condition (review of B3, finding 6).
+- **Confounding with study.** Chemistry, region and sort are not separable from study in excGSE263468, and are separable in ALL only through GSE263468, where region, chemistry and age are themselves entangled with condition. In GSE327289 condition is entangled with sequencing batch (section 1).
 - **The condition definition** mixes pathological and clinical criteria across studies, and "control" includes low-pathology donors without a control diagnosis.
-- **Provisional results.** B3 and B5 are correcting their analyses after the independent review; B2 and B4 have not handed back. The review's findings are summarised beside each result they qualify; the reviews themselves are `analyses/review/B3_composition_review.md` and `analyses/review/B5_claims_review.md`.
+- **Decisions made after results.** B3's revised rule and core-class threshold, B5's sensitivity analyses and B3's astrocyte test were set after earlier results were known; each section says which.
+- **Independent review.** B3 and B5: sound after correction (reviews `analyses/review/B3_composition_review.md`, `B5_claims_review.md`, with addenda). B1: sound with corrections, two of them major; B1 is correcting (`analyses/review/B1_structure_review.md`). B2 and B4 not yet reviewed.
 - **What the design cannot see.** Anything below the broad cell classes for composition; any effect the teams' quality control removed; anything in the ClawBio ALL object, which did not exist.
 
 # Appendix
@@ -213,4 +230,4 @@ This report was built on {{v:build.date_utc}} UTC by `analyses/report/scripts/bu
 
 {{insert:tab:sources}}
 
-{{insert:tab:comp-full-table}}
+{{if:B3}}{{insert:tab:comp-full-table}}{{endif:B3}}

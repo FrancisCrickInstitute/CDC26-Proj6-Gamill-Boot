@@ -86,3 +86,16 @@ Labels used here are the teams' (not blind in the sense of the full pipeline). T
   ~4.6 tasks/min per job. methods.md s.4.
 [~13:59] JOB 63973771 b4_tasks_ALL0 (16 CPU, 80G): scripts/04_tasks.py ALL_custom chunk 0 of 4, --max-rep 50.
   Progress at that time: EXC_custom 157 of 1,080 tasks, EXC_fable 67 of 212; no task failed.
+[~14:10] B1 REVIEW points passed on by the orchestrator, checked:
+  (1) condition field names differ by object (ad_path_stage only in custom ALL; ad_stage in custom EXC; disease_group in
+      fable ALL). B4 never reads condition from an object: cells get B1's donor_flags.tsv `condition` through the
+      harmonised library -> donor map (01_prepare.py, 01b_update_flags.py). No change.
+  (2) GSE327289: all AD donors in one sequencing batch, 5 of 12 controls in the other. Bears on arm H, whose Harmony
+      key `batch` includes GSE327289's within-study batch, so Harmony removes part of what separates AD from control
+      there. The matched draws stratify on study x condition, so halves and their random subsets carry the same
+      confound; it changes no verdict. Noted in the report. No change to jobs.
+  (3) chance gives 0-0.4 metadata-defined clusters per object under B1's rule: B4 uses B1's rule only to label
+      reference clusters (one- or two-donor clusters), never to count them against B1's 48. No change.
+  The orchestrator asked for tables/<object>/ copied to the local tables/ folder and a top_donor_frac column in
+  reference_clusters.tsv: 05_aggregate.py already writes top_donor, top_donor_frac, donors_for_90pct,
+  one_or_two_donor_cluster, defining_donors, team_cluster_best, team_cluster_jaccard, b1_defined_by.

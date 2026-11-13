@@ -1,4 +1,13 @@
 {
+ "g327_ad_batch": "ADprogression",
+ "g327_n_ad_batches": "1",
+ "g327_ctrl_other": "5 of its 7 control donors",
+ "g327_nonad_batch": "Tauopathy",
+ "g243_xist_measured": "yes",
+ "g243_xist_median": "0.03%",
+ "g243_chry_range": "36% to 55%",
+ "g243_n_libs": "15",
+ "condition_fields": "EXC custom: `ad_stage`; EXC fable: `ad_pathology_stage`; EXC clawbio: none of these; ALL custom: `ad_path_stage`; ALL fable: `disease_group`",
  "nuclei_EXC_custom": "401,767",
  "donors_EXC_custom": "138",
  "nuclei_EXC_fable": "396,375",
@@ -76,6 +85,6 @@
  "not_separable_excGSE263468": "Chemistry, Region, Sort and APOE4",
  "n_not_separable_excGSE263468": "4",
  "one_study_only_excGSE263468": "Age (GSE327289) and PMI (GSE284141)",
- "b1_flags_sha": "e010fa2815df",
- "b1_flags_time": "2026-11-13 13:18"
+ "b1_flags_sha": "2dfa51fd3b8c",
+ "b1_flags_time": "2026-11-13 14:10"
 }

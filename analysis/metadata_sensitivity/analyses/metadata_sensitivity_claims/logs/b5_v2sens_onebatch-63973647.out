@@ -1,0 +1,50 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn085
+2026-11-13T13:49:54Z
+threads=16 job=none
+edgeR 4.10.7 cores 16 n_random 200 min_cells 10 mapping inputs/v2/claim_mapping.tsv 
+sample exclusions: inputs/v2/sample_exclusions_estrella_one_batch.tsv 5 
+
+######## unit estrella_CapEC_AD_vs_Control ( 14 claims )
+pseudobulk GSE327289 from work/pb 
+eligible donors: 23 case 16 control 7 
+           claim_id     logFC      PValue       FDR    p_used        verdict
+1  estrella2026_C01 2.3463500 0.010078774 0.1846531 0.1846531 direction_only
+2  estrella2026_C02 2.0115316 0.032885642 0.2671996 0.2671996 direction_only
+3  estrella2026_C03 2.2583296 0.002833800 0.1362867 0.1362867 direction_only
+4  estrella2026_C04 1.7582664 0.003013236 0.1362867 0.1362867 direction_only
+5  estrella2026_C05 0.4786479 0.027816374 0.2553362 0.2553362 direction_only
+6  estrella2026_C06 0.4796438 0.102744112 0.3948511 0.3948511 direction_only
+7  estrella2026_C07 0.8557905 0.015296452 0.2106918 0.2106918 direction_only
+8  estrella2026_C08 0.4674710 0.123965485 0.4264530 0.4264530 direction_only
+9  estrella2026_C09 0.2242659 0.437505554 0.7143241 0.7143241 direction_only
+10 estrella2026_C10 0.6008600 0.047812763 0.2979345 0.2979345 direction_only
+11 estrella2026_C11 0.6596656 0.036598004 0.2742597 0.2742597 direction_only
+12 estrella2026_C12 0.6231246 0.124817672 0.4270579 0.4270579 direction_only
+13 estrella2026_C13 0.3422366 0.252382169 0.5633025 0.5633025 direction_only
+14 estrella2026_C14 0.3284725 0.132520663 0.4348774 0.4348774 direction_only
+   n_case n_control reason n_genes_tested
+1      16         7                  8962
+2      16         7                  8962
+3      16         7                  8962
+4      16         7                  8962
+5      16         7                  8962
+6      16         7                  8962
+7      16         7                  8962
+8      16         7                  8962
+9      16         7                  8962
+10     16         7                  8962
+11     16         7                  8962
+12     16         7                  8962
+13     16         7                  8962
+14     16         7                  8962
+  sex=female: case 10 control 4, 200 random sets (sampled)
+  sex=male: case 6 control 3, 200 random sets (sampled)
+  apoe4=no_e4: case 9 control 7, 200 random sets (sampled)
+  age=ge_median: case 14 control 6, 200 random sets (sampled)
+DONE
+2026-11-13T13:50:36Z
+STEP_DONE

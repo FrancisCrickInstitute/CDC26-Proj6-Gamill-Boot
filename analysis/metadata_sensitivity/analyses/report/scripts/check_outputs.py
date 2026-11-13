@@ -193,6 +193,8 @@ def check_plotdata() -> dict:
         from rcommon import tables_of
         t = tables_of("B5")
         f = read_tsv(t / "claims_full_data.tsv").set_index("claim_id")
+        if "verdict_full" not in f.columns:
+            f["verdict_full"] = f["verdict_registry"]
         h = read_tsv(t / "claims_by_half.tsv")
         norm = {"reproduced": "reproduced", "direction_only": "direction only", "not_reproduced": "not reproduced",
                 "contradicted": "contradicted", "untestable": "untestable"}
