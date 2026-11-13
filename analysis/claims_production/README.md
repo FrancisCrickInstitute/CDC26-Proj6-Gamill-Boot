@@ -61,3 +61,19 @@ The saved scripts are implementation and provenance records. Do not re-run
 `results/claim_layers.csv` contains all 59 claims across three layers. Unrun
 comparisons remain `not_run`; they are not scored as failed. Rebuild the figure
 and summary with `python report.py` after collecting verified receipts.
+
+## Why the Chia MSR1 claim changes category
+
+![MSR1 effect size and statistical evidence](results/chia_msr1_dlb.png)
+
+For DLB versus control microglia, the estimated log2 fold change increases from
+0.877 to 1.150 (about 1.84-fold to 2.22-fold), while the standard error falls from
+0.708 to 0.480. The approximate 95% Wald interval includes zero in the original
+input and excludes zero in the retained input. Both analyses use six DLB donors
+and four control donors, with 1,712 and 1,146 microglia respectively.
+
+Nominal P changes from 0.2156 to 0.01656. This crosses the registered nominal
+P<0.05 criterion, which changes the verdict. The adjusted P-values are 0.9999
+and 0.6095: neither passes FDR<0.05. This is a within-study sensitivity result,
+not independent replication or evidence that filtering necessarily improves
+biological validity. Recreate the figure with `python plot_msr1.py`.
