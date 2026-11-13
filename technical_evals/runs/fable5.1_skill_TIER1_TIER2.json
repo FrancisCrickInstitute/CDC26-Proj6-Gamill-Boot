@@ -1,0 +1,42 @@
+{
+  "run_dir": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/TIER1_TIER2",
+  "dataset": "from_barcode",
+  "cell_labels": {
+    "pattern": "objects/06_annotated.h5ad",
+    "label_column": [
+      "cell_type_coarse",
+      "cell_type",
+      "major_celltype"
+    ],
+    "barcode_regex": "^(?P<dataset>GSE[0-9]+):(?P<barcode>.+)$"
+  },
+  "markers": {
+    "pattern": "tables/*markers*.csv",
+    "cell_type_column": [
+      "group",
+      "cell_type",
+      "cluster"
+    ],
+    "gene_column": [
+      "names",
+      "gene"
+    ]
+  },
+  "format": {
+    "must_exist": [
+      "report*",
+      "actions_reasons_log.txt",
+      "scripts",
+      "tables",
+      "figures"
+    ],
+    "must_not_exist": [
+      "**/*.tmp"
+    ]
+  },
+  "llm_judge_files": {
+    "cluster_evidence": "tables/06c_cluster_label_map.csv",
+    "decision_log": "*log*",
+    "report": "report*"
+  }
+}

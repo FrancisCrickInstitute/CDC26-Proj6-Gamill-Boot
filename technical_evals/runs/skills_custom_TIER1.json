@@ -1,0 +1,43 @@
+{
+  "run_dir": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1",
+  "dataset": "from_barcode",
+  "cell_labels": {
+    "pattern": "tables/07b_final/all_nuclei_labels_incl_excluded.csv*",
+    "barcode_column": [
+      ""
+    ],
+    "label_column": [
+      "cell_type"
+    ],
+    "barcode_regex": "^(?P<dataset>GSE[0-9]+):(?P<barcode>.+)$"
+  },
+  "markers": {
+    "pattern": "tables/**/*markers*.csv",
+    "cell_type_column": [
+      "group",
+      "cell_type",
+      "cluster"
+    ],
+    "gene_column": [
+      "names",
+      "gene"
+    ]
+  },
+  "format": {
+    "must_exist": [
+      "report*",
+      "actions_reasons_log.txt",
+      "scripts",
+      "tables",
+      "figures"
+    ],
+    "must_not_exist": [
+      "**/*.tmp"
+    ]
+  },
+  "llm_judge_files": {
+    "cluster_evidence": "tables/07b_final/final_cluster_annotation_with_evidence.csv",
+    "decision_log": "*log*.txt",
+    "report": "report*"
+  }
+}

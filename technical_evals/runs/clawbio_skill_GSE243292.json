@@ -1,0 +1,57 @@
+{
+  "run_dir": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/clawbio_skill/GSE243292",
+  "dataset": "GSE243292",
+  "cell_labels": {
+    "pattern": "data/*_annotated.h5ad",
+    "label_column": [
+      "cell_type"
+    ]
+  },
+  "markers": {
+    "pattern": "tables/**/*markers_top*.csv",
+    "cell_type_column": [
+      "group",
+      "cell_type"
+    ],
+    "gene_column": [
+      "names",
+      "gene"
+    ]
+  },
+  "qc": {
+    "pattern": "tables/**/qc_filter_summary.json",
+    "values": {
+      "fraction_of_nuclei_kept": {
+        "numerator": "n_final_after_fallback",
+        "denominator": "n_input"
+      },
+      "doublet_rate": {
+        "numerator": "n_predicted_doublets_total",
+        "denominator": "n_after_cell_qc"
+      },
+      "min_genes_per_nucleus": {
+        "field": "params.min_genes"
+      },
+      "max_mito_percent": {
+        "field": "params.max_mt_pct"
+      }
+    }
+  },
+  "format": {
+    "must_exist": [
+      "report*",
+      "actions_reasons_log.txt",
+      "scripts",
+      "tables",
+      "figures"
+    ],
+    "must_not_exist": [
+      "**/*.tmp"
+    ]
+  },
+  "llm_judge_files": {
+    "cluster_evidence": "tables/**/*cluster*celltype*.csv",
+    "decision_log": "*log*.txt",
+    "report": "report*"
+  }
+}

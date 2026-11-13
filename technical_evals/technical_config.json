@@ -1,0 +1,42 @@
+{
+  "run_configs_dir": "runs",
+  "datasets_file": "datasets.json",
+  "cell_type_names_file": "cell_type_names.json",
+  "marker_panel_file": "marker_panel.json",
+  "outputs_dir": "outputs",
+  "temp_dir": null,
+  "min_coverage": 0.9,
+
+  "markers": {
+    "top_n": 25,
+    "min_found": 2
+  },
+
+  "qc_ranges": {
+    "fraction_of_nuclei_kept": [0.8, 1.0],
+    "doublet_rate": [0.02, 0.12],
+    "min_genes_per_nucleus": [100, 500],
+    "max_mito_percent": [1, 10]
+  },
+
+  "levels": {
+    "proportion_max_diff": {
+      "level_5": [0, 0.02],
+      "level_4": [0, 0.04],
+      "level_3": [0, 0.06],
+      "level_2": [0, 0.10]
+    },
+    "cell_agreement": {
+      "level_5": [0.95, 1],
+      "level_4": [0.90, 1],
+      "level_3": [0.80, 1],
+      "level_2": [0.70, 1]
+    },
+    "markers_supported_share": {
+      "level_5": [1, 1],
+      "level_4": [0.85, 1],
+      "level_3": [0.70, 1],
+      "level_2": [0.50, 1]
+    }
+  }
+}
