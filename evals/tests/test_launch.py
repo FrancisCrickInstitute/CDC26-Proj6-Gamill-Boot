@@ -818,14 +818,41 @@ def test_agent_whose_subagent_keeps_working_is_not_stopped_as_idle(tmp_path, stu
     assert read_json(trial_dir(out, "c1", "baseline", 1) / "trial.json")["stopped"] == ""
 
 
-def test_a_job_directory_outside_the_suite_is_hidden_from_the_agent(tmp_path, stubs):
+def test_the_results_directory_outside_the_suite_is_hidden_from_the_agent(tmp_path, stubs):
+    # Earlier jobs under the same --out hold their runs, evidence and scores.
     out = tmp_path / "elsewhere"
 
     assert run(agent_suite(tmp_path, agent()), out) == 0
     settings = read_json(trial_dir(out, "c1", "baseline", 1) / "settings.json")
-    job = (out / JOB).resolve()
-    assert f"Read(/{job}/**)" in settings["permissions"]["deny"]
-    assert str(job) in settings["sandbox"]["filesystem"]["denyRead"]
+    results = out.resolve()
+    assert f"Read(/{results}/**)" in settings["permissions"]["deny"]
+    assert str(results) in settings["sandbox"]["filesystem"]["denyRead"]
+    assert str(results) in settings["sandbox"]["filesystem"]["denyWrite"]
+
+
+def test_earlier_session_transcripts_are_hidden_from_the_agent(tmp_path, stubs):
+    out = tmp_path / "out"
+
+    assert run(agent_suite(tmp_path, agent()), out) == 0
+    settings = read_json(trial_dir(out, "c1", "baseline", 1) / "settings.json")
+    projects = (stubs.config_dir / "projects").resolve()
+    assert f"Read(/{projects}/**)" in settings["permissions"]["deny"]
+    assert str(projects) in settings["sandbox"]["filesystem"]["denyRead"]
+
+
+def test_a_hidden_file_is_denied_by_its_own_path(tmp_path, stubs):
+    suite = agent_suite(tmp_path, agent())
+    answer = tmp_path / "answer.toml"
+    answer.write_text("")
+    config = json.loads((suite / "suite.json").read_text())
+    (suite / "suite.json").write_text(json.dumps({**config, "hidden_paths": [str(answer)]}))
+    out = tmp_path / "out"
+
+    assert run(suite, out) == 0
+    deny = read_json(trial_dir(out, "c1", "baseline", 1) / "settings.json")["permissions"]["deny"]
+    file = answer.resolve()
+    assert f"Read(/{file})" in deny and f"Edit(/{file})" in deny
+    assert f"Read(/{file}/**)" not in deny
 
 
 def test_subagent_transcripts_are_kept_with_the_trial(tmp_path, stubs):

@@ -37,6 +37,8 @@ DEFAULT_WORKSPACE = "/tmp/cdc-eval"
 # Seconds between the lines that show a running agent is alive.
 CHECK_IN_S = 300
 POLL_S = 0.2
+# Seconds between looks at the session logs; the process itself is polled every POLL_S.
+ACTIVITY_S = 5
 # Without these the sandbox, and with it the hiding of answers from Bash, can be switched off or skipped.
 SANDBOX_REQUIRED = {"enabled": True, "failIfUnavailable": True, "allowUnsandboxedCommands": False}
 
@@ -165,8 +167,17 @@ def _require_sandbox(settings: dict, helper: Path | None, where: Path) -> None:
         _extend(settings, ("permissions", "allow"), [f"Bash({helper} *)"], where)
 
 
+def _config_dir() -> Path:
+    return Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude").resolve()
+
+
+def _rule(tool: str, path: Path) -> str:
+    # An absolute path in a permission rule starts with '//'; '/**' matches only what lies below a directory.
+    return f"{tool}(/{path})" if path.is_file() else f"{tool}(/{path}/**)"
+
+
 def settings_rules(
-    settings: dict, suite: Suite, workspace: Path, helper: Path | None, job_dir: Path | None = None
+    settings: dict, suite: Suite, workspace: Path, helper: Path | None, out_dir: Path | None = None
 ) -> dict:
     """The variant's settings with the suite's hidden paths and every case's graders and reference hidden, and the
     workspace writable.
@@ -174,15 +185,15 @@ def settings_rules(
     Permission rules cover the Read and Edit tools; the sandbox entries cover what Bash commands reach.
     """
     answers = [case.dir.resolve() / name for case in suite.cases for name in HIDDEN]
-    # Earlier trials of the job hold their runs and scores; outside the suite only this rule hides them.
-    hidden = [*suite.hidden_paths, *([job_dir] if job_dir else [])]
+    # Earlier trials and jobs hold their runs and scores; earlier sessions' transcripts, the developers' included,
+    # may quote the published results.
+    hidden = [*suite.hidden_paths, *([out_dir] if out_dir else []), _config_dir() / "projects"]
     # Plugin versions that keep guard registrations beside the session would let the agent widen its own.
     # Every logs/*.jsonl is read as transcript, so the agent may not add to the copy of its own.
     protected = [workspace / ".nemo", workspace / "logs"]
     _require_sandbox(settings, helper, workspace)
-    # An absolute path in a permission rule starts with '//'.
-    deny = [f"Read(/{path}/**)" for path in [*answers, *hidden]]
-    deny += [f"Edit(/{path}/**)" for path in [*hidden, *protected]]
+    deny = [_rule("Read", path) for path in [*answers, *hidden]]
+    deny += [_rule("Edit", path) for path in [*hidden, *protected]]
     _extend(settings, ("permissions", "deny"), deny, workspace)
     _extend(settings, ("sandbox", "filesystem", "denyRead"), [str(p) for p in [*answers, *hidden]], workspace)
     _extend(settings, ("sandbox", "filesystem", "denyWrite"), [str(p) for p in [*hidden, *protected]], workspace)
@@ -252,8 +263,7 @@ def _stop(process: subprocess.Popen) -> None:
 
 
 def _session_log(session_id: str) -> Path | None:
-    config_dir = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
-    found = sorted((config_dir / "projects").glob(f"*/{session_id}.jsonl"))
+    found = sorted((_config_dir() / "projects").glob(f"*/{session_id}.jsonl"))
     return found[0] if found else None
 
 
@@ -272,6 +282,7 @@ class _Watch:
     active: float
     checked_in: float
     log: Path | None = None
+    scanned: float = float("-inf")
 
     def _last_write(self) -> float | None:
         """Wall-clock time of the latest write to the session log or to a subagent transcript kept beside it."""
@@ -282,14 +293,23 @@ class _Watch:
         paths = [self.log, *(self.log.parent / self.session_id).rglob("*.jsonl")]
         return max(path.stat().st_mtime for path in paths if path.is_file())
 
-    def stop_reason(self, now: float) -> str:
+    def _refresh(self, now: float) -> None:
+        self.scanned = now
         written = self._last_write()
         if written is not None:
             # The log's own clock is not the harness's, so growth is judged by the harness's.
             self.active = max(self.active, now - max(0.0, time.time() - written))
+
+    def _idle(self, now: float) -> bool:
+        return bool(self.variant.idle_timeout) and now - self.active >= float(self.variant.idle_timeout or 0)
+
+    def stop_reason(self, now: float) -> str:
+        # The logs are looked at every ACTIVITY_S, and again before an agent is judged idle on a stale look.
+        if now - self.scanned >= ACTIVITY_S or self._idle(now):
+            self._refresh(now)
         if self.variant.timeout is not None and now - self.started >= self.variant.timeout:
             return f"agent timed out after {self.variant.timeout:g} s"
-        if self.variant.idle_timeout and now - self.active >= self.variant.idle_timeout:
+        if self._idle(now):
             return f"agent stopped as idle: its session log did not grow for {self.variant.idle_timeout:g} s"
         if now - self.checked_in >= CHECK_IN_S:
             self.checked_in = now
@@ -378,8 +398,9 @@ def _move(workspace: Path, session_id: str, run_dir: Path) -> bool:
     return log is not None
 
 
-def launch(suite: Suite, case: Case, variant: Variant, trial: Trial, job_id: str) -> Launch:
+def launch(suite: Suite, case: Case, variant: Variant, trial: Trial, job_dir: Path) -> Launch:
     """Register, launch and wait for one agent trial; its stdout and stderr go to `claude-output.txt`."""
+    job_id = job_dir.name
     session_id = str(uuid.uuid4())
     run_dir = (trial.dir / "run").resolve()
     workspace = _workspace(job_id, case, variant, trial.repeat)
@@ -392,8 +413,7 @@ def launch(suite: Suite, case: Case, variant: Variant, trial: Trial, job_id: str
 
     settings_file = trial.dir / "settings.json"
     helper = nemo_helper(suite) if cluster_dir else None
-    job_dir = trial.dir.resolve().parents[2]
-    settings = settings_rules(_own_settings(variant), suite, workspace, helper, job_dir)
+    settings = settings_rules(_own_settings(variant), suite, workspace, helper, job_dir.resolve().parent)
     settings_file.write_text(json.dumps(settings, indent=2) + "\n")
     command = _command(variant, session_id, settings_file.resolve())
     try:

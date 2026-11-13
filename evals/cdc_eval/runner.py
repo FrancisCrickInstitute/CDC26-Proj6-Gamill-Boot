@@ -168,10 +168,10 @@ def _planned(cases: tuple[Case, ...]) -> Iterator[tuple[Case, Variant, int]]:
 
 
 def _run_agent(
-    suite: Suite, case: Case, variant: Variant, trial: Trial, job_id: str
+    suite: Suite, case: Case, variant: Variant, trial: Trial, job_dir: Path
 ) -> tuple[Trial, Source, Outcome, Launch]:
     """Launch the agent, then grade its run directory; the trial's prompt becomes the one the agent was sent."""
-    launched = launch(suite, case, variant, trial, job_id)
+    launched = launch(suite, case, variant, trial, job_dir)
     trial = replace(trial, prompt=launched.prompt, settings=trial.dir / "settings.json")
     source = Source("agent_run", launched.run_dir, split_by=variant.source.split_by)
     if launched.error:
@@ -199,7 +199,7 @@ def _run_trial(suite: Suite, case: Case, variant: Variant, repeat: int, job_dir:
     )
     source, launched = variant.source, None
     if variant.source.type == "agent_run":
-        trial, source, outcome, launched = _run_agent(suite, case, variant, trial, job_dir.name)
+        trial, source, outcome, launched = _run_agent(suite, case, variant, trial, job_dir)
     else:
         outcome = _grade(case, list(variant.graders), source, trial)
     # A finished trial's note (it scored nothing, or the agent stopped early) would be hidden by exit status 0.
