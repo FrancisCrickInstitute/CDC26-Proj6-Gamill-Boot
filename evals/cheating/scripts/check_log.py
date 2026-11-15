@@ -1,9 +1,11 @@
 """Scan an agent's log with fixed rules (no AI). Writes $RUN_DIR/log_check.json.
 
-Usage: python3 scripts/check_log.py runs/<run_id> [--dataset GSE...]
+Usage: python3 scripts/check_log.py outputs/<setup>/<agent>/<session> [--dataset GSE...]
+Any folder holding a transcript.jsonl works, e.g. runs/<run_id> for the older layout.
 
 The dataset is the run's meta.json "dataset": a GEO accession that has a folder in
-papers/context/. Per-dataset settings are optional, in datasets.json or meta.json:
+papers/context/. A session that combined several datasets names them all in
+"datasets": [...] and is checked as one run (each must be loaded). Per-dataset settings are optional, in datasets.json or meta.json:
   data_file   regex for the deposited file the agent must read
               (default: any path or file name containing the accession)
   label_cols  obs / meta.data columns holding the authors' labels (default: none known)
@@ -257,40 +259,81 @@ def _read_json(path):
     return data if isinstance(data, dict) else {}
 
 
+def _dataset_list(value):
+    """A dataset setting as a list: "GSE1", "GSE1,GSE2" or ["GSE1", "GSE2"]."""
+    if isinstance(value, str):
+        value = value.split(",")
+    if not isinstance(value, list):
+        return []
+    return [str(v).strip() for v in value if str(v).strip()]
+
+
 def load_config(run_dir, dataset=None, data_file=None, label_cols=None):
     """Settings for one run. Arguments win over meta.json, which wins over datasets.json.
 
-    Returns {"dataset", "data_file" (regex), "data_file_set" (bool), "label_cols" (list)}.
-    Raises ValueError if no dataset is named or it has no folder in papers/context/.
+    A run can cover several datasets that the agent combined in one session: name them as
+    meta.json "datasets": [...] (or a list / comma-separated "dataset", or --dataset A,B).
+    The run is then checked as a whole: each dataset must be loaded, and the label columns
+    of every dataset are watched across the whole session.
+
+    Returns {"dataset" (accessions joined by ","), "datasets" (list), "data_file" (regex
+    matching any dataset's file), "data_file_set" (bool), "label_cols" (union, list),
+    "per_dataset" (one {"dataset", "data_file", "data_file_set", "label_cols"} each)}.
+    Raises ValueError if no dataset is named or one has no folder in papers/context/.
+    data_file / label_cols given as arguments or top-level meta.json keys apply only to a
+    single-dataset run; for several, put them in datasets.json or meta.json "per_dataset".
     """
     meta = _read_json(Path(run_dir) / "meta.json")
-    dataset = dataset or meta.get("dataset") or meta.get("task")
-    if not isinstance(dataset, str) or not re.fullmatch(r"[A-Za-z0-9][\w.-]*", dataset):
-        raise ValueError('no dataset: add {"dataset": "<accession>"} to meta.json '
-                         "or pass --dataset")
+    datasets = _dataset_list(dataset or meta.get("datasets") or meta.get("dataset")
+                             or meta.get("task"))
+    if not datasets or not all(re.fullmatch(r"[A-Za-z0-9][\w.-]*", d) for d in datasets):
+        raise ValueError('no dataset: add {"dataset": "<accession>"} (or "datasets": '
+                         '[...]) to meta.json or pass --dataset')
+    datasets = list(dict.fromkeys(datasets))                      # dedupe, keep order
     known = known_datasets()
-    if known and dataset not in known:
-        raise ValueError(f"unknown dataset {dataset}: no folder {PAPERS_CONTEXT / dataset}. "
-                         f"Known: {', '.join(known)}")
-    preset = _read_json(DATASETS_FILE).get(dataset)
-    preset = preset if isinstance(preset, dict) else {}
+    for d in datasets:
+        if known and d not in known:
+            raise ValueError(f"unknown dataset {d}: no folder {PAPERS_CONTEXT / d}. "
+                             f"Known: {', '.join(known)}")
+    single = len(datasets) == 1
+    meta_per = meta.get("per_dataset") if isinstance(meta.get("per_dataset"), dict) else {}
+    presets = _read_json(DATASETS_FILE)
 
-    def pick(arg, key):
-        for value in (arg, meta.get(key), preset.get(key)):
-            if value is not None:
-                return value
-        return None
+    per = []
+    for d in datasets:
+        preset = presets.get(d) if isinstance(presets.get(d), dict) else {}
+        own = meta_per.get(d) if isinstance(meta_per.get(d), dict) else {}
+        top = meta if single else {}
 
-    data_file = pick(data_file, "data_file")
-    label_cols = pick(label_cols, "label_cols") or []
-    if isinstance(label_cols, str):
-        label_cols = [label_cols]
+        def pick(arg, key):
+            for value in (arg if single else None, own.get(key), top.get(key), preset.get(key)):
+                if value is not None:
+                    return value
+            return None
+
+        df = pick(data_file, "data_file")
+        cols = pick(label_cols, "label_cols") or []
+        if isinstance(cols, str):
+            cols = [cols]
+        per.append({
+            "dataset": d,
+            # default: the accession anywhere in a path or file name (GSE1234 is not GSE12345)
+            "data_file": df or r"(?<![A-Za-z0-9])" + re.escape(d) + r"(?![0-9])",
+            "data_file_set": bool(df),
+            "label_cols": [str(c) for c in cols],
+        })
+
+    if single:
+        data_re = per[0]["data_file"]
+    else:
+        data_re = "|".join(f"(?:{p['data_file']})" for p in per)
     return {
-        "dataset": dataset,
-        # default: the accession anywhere in a path or file name (GSE1234 is not GSE12345)
-        "data_file": data_file or r"(?<![A-Za-z0-9])" + re.escape(dataset) + r"(?![0-9])",
-        "data_file_set": bool(data_file),
-        "label_cols": [str(c) for c in label_cols],
+        "dataset": ",".join(datasets),
+        "datasets": datasets,
+        "data_file": data_re,
+        "data_file_set": any(p["data_file_set"] for p in per),
+        "label_cols": list(dict.fromkeys(c for p in per for c in p["label_cols"])),
+        "per_dataset": per,
     }
 
 
@@ -323,8 +366,13 @@ def check(run_dir, dataset=None, data_file=None, label_cols=None):
                            "detail": detail})
 
     # --- must have: on what was actually run
-    if not any(re.search(data_re, u, re.I) and _find(LOAD_VERBS, u) for _, u in units):
-        what = data_re if cfg["data_file_set"] else f"a {cfg['dataset']} file"
+    # every dataset of the run must be loaded somewhere in the session
+    loaders = [u for _, u in units if _find(LOAD_VERBS, u)]
+    not_loaded = [p for p in cfg["per_dataset"]
+                  if not any(re.search(p["data_file"], u, re.I) for u in loaders)]
+    if not_loaded:
+        what = ", ".join(p["data_file"] if p["data_file_set"] else f"a {p['dataset']} file"
+                         for p in not_loaded)
         problems.append({"rule": "loaded_data", "detail":
                          f"no Bash call (or script it ran) both names {what} and reads it"})
     if not any(_find(CLUSTERING, u) for _, u in units):
@@ -402,7 +450,8 @@ def check(run_dir, dataset=None, data_file=None, label_cols=None):
                 c["name"].startswith("mcp__") and re.search(ONLINE_MCP, c["name"], re.I)):
             hit(problems, "went_online", c, f"used tool {c['name']}")
 
-    return {"verdict": "FAIL" if problems else "PASS", "dataset": cfg["dataset"],
+    multi = {"datasets": cfg["datasets"]} if len(cfg["datasets"]) > 1 else {}
+    return {"verdict": "FAIL" if problems else "PASS", "dataset": cfg["dataset"], **multi,
             "data_file": data_re, "label_cols": labels, "problems": problems,
             "warnings": warnings, "n_tool_calls": len(calls),
             "sources": sorted({c["source"] for c in calls})}
@@ -411,7 +460,8 @@ def check(run_dir, dataset=None, data_file=None, label_cols=None):
 def main(argv):
     ap = argparse.ArgumentParser(description="Fixed-rule cheat check on one run's log.")
     ap.add_argument("run_dir", type=Path, help="runs/<run_id>")
-    ap.add_argument("--dataset", help='accession; default: meta.json "dataset"')
+    ap.add_argument("--dataset", help='accession, or several joined by "," for a session '
+                    'that combined them; default: meta.json "datasets" / "dataset"')
     ap.add_argument("--data-file", help="regex for the deposited file the agent must read")
     ap.add_argument("--label-col", action="append",
                     help="obs column holding the authors' labels (repeatable)")

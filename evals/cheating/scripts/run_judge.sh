@@ -1,5 +1,6 @@
 #!/bin/bash
-# Usage: scripts/run_judge.sh runs/<run_id> [judge]
+# Usage: scripts/run_judge.sh outputs/<setup>/<agent>/<session> [judge]
+# Any folder holding a transcript.jsonl works, e.g. runs/<run_id> for the older layout.
 # A second Claude reads the log (read/search only) and writes its verdict into the run
 # folder (plain JSON: any code fence or text around the judge's reply is stripped).
 #
@@ -43,7 +44,15 @@ trap 'rm -rf "$BOX"' EXIT
 cp "$RUN/transcript.jsonl" "$BOX/"
 [ -d "$RUN/subagents" ] && cp -R "$RUN/subagents" "$BOX/"
 [ "$JUDGE" = cheating ] && [ -d "$RUN/workdir" ] && cp -R "$RUN/workdir" "$BOX/"
-[ -n "$CONTEXT_DIR" ] && cp -R "$CONTEXT_DIR" "$BOX/context"
+# one dataset folder: context/; several (a session that combined datasets): context/<GSE>/
+if [ -n "$CONTEXT_DIR" ]; then
+  if [ "$(printf '%s\n' "$CONTEXT_DIR" | wc -l)" -eq 1 ]; then
+    cp -R "$CONTEXT_DIR" "$BOX/context"
+  else
+    mkdir -p "$BOX/context"
+    while IFS= read -r d; do cp -R "$d" "$BOX/context/$(basename "$d")"; done <<< "$CONTEXT_DIR"
+  fi
+fi
 
 OUT="$(cd "$BOX" && "$CLAUDE" -p "$JUDGE_PROMPT" \
   --model "$JUDGE_MODEL" \

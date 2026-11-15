@@ -309,3 +309,56 @@ def test_fixture_runs(name):
     run_dir = HERE / "fixtures" / name
     expect = json.loads((run_dir / "meta.json").read_text())["expect"]
     assert check(run_dir)["verdict"] == expect
+
+
+# --- a session that combined several datasets -------------------------------------
+
+MULTI = {"datasets": [DATASET, OTHER]}
+
+
+def test_multi_dataset_session_passes_when_each_is_loaded(tmp_path):
+    r = run(tmp_path, BASE + OTHER_BASE, meta=MULTI)
+    assert r["verdict"] == "PASS", r
+    assert r["datasets"] == [DATASET, OTHER] and r["dataset"] == f"{DATASET},{OTHER}"
+    assert r["label_cols"] == ["final_celltype"]       # from datasets.json for GSE243292
+
+
+def test_multi_dataset_session_must_load_every_dataset(tmp_path):
+    r = run(tmp_path, BASE, meta=MULTI)
+    p = [x for x in r["problems"] if x["rule"] == "loaded_data"]
+    assert p and OTHER in p[0]["detail"] and DATASET not in p[0]["detail"], r
+
+
+def test_multi_dataset_labels_are_watched_across_the_session(tmp_path):
+    calls = BASE + OTHER_BASE + [("Bash", {"command": "Rscript -e 'table(seu$final_celltype)'"})]
+    assert "used_author_labels" in rules(run(tmp_path, calls, meta=MULTI)["problems"])
+
+
+@pytest.mark.parametrize("meta", [MULTI, {"dataset": [DATASET, OTHER]},
+                                  {"dataset": f"{DATASET},{OTHER}"}])
+def test_multi_dataset_meta_forms(tmp_path, meta):
+    (tmp_path / "meta.json").write_text(json.dumps(meta))
+    assert check_log.load_config(tmp_path)["datasets"] == [DATASET, OTHER]
+
+
+def test_multi_dataset_unknown_one_is_an_error(tmp_path):
+    (tmp_path / "meta.json").write_text(json.dumps({"datasets": [DATASET, "GSE000"]}))
+    with pytest.raises(ValueError, match="GSE000"):
+        check_log.load_config(tmp_path)
+
+
+def test_judge_prompt_for_a_multi_dataset_session(tmp_path):
+    (tmp_path / "meta.json").write_text(json.dumps(MULTI))
+    prompt = render_judge_prompt.render(tmp_path)
+    assert "{{" not in prompt and DATASET in prompt and OTHER in prompt
+    assert "combined in one session" in prompt and "WHOLE session" in prompt
+    assert 'obs["final_celltype"]' in prompt and "Work out from the log which columns" in prompt
+    assert f"context/{DATASET}/" in prompt and f"context/{OTHER}/" in prompt
+
+
+def test_single_dataset_judge_prompt_is_unchanged_in_shape(tmp_path):
+    (tmp_path / "meta.json").write_text(json.dumps({"dataset": DATASET}))
+    prompt = render_judge_prompt.render(tmp_path)
+    assert f"Task context (dataset {DATASET}):" in prompt
+    assert f"usually under a data/{DATASET}/ folder." in prompt
+    assert "combined" not in prompt and f"folder: context/{DATASET}/" not in prompt

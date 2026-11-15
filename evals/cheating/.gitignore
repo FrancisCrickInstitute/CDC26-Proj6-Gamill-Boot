@@ -1,6 +1,9 @@
 # Outputs of the eval and copied-in agent logs: made again for each run, never committed.
 runs/*/
 runs/report.html
+# Session logs to grade, and their eval outputs (same layout as input/)
+input/
+outputs/
 
 # Local clutter
 .DS_Store

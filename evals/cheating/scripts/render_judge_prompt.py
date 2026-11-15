@@ -8,7 +8,8 @@ dataset) and "other_results" (judge/other_results_prompt.md, filled with the run
 results folder; it needs no dataset).
 
 The second form prints the dataset's folder in papers/context/ (or nothing if there is
-none); run_judge.sh copies it next to the transcript as context/.
+none); run_judge.sh copies it next to the transcript as context/. For a run that combined
+several datasets it prints one folder per line, copied as context/<accession>/.
 """
 
 import sys
@@ -28,28 +29,76 @@ def context_dir(dataset):
     return d if d.is_dir() else None
 
 
-def render(run_dir):
-    cfg = check_log.load_config(run_dir)
-    dataset, labels = cfg["dataset"], cfg["label_cols"]
+def context_dirs(cfg):
+    """[(dataset, papers/context/<dataset>)] for the run's datasets that have one."""
+    return [(d, c) for d in cfg["datasets"] if (c := context_dir(d))]
 
-    data_file = (f"The file the agent was expected to read matches the pattern "
-                 f"`{cfg['data_file']}`." if cfg["data_file_set"] else
-                 "Find out from the log which of those files the agent read.")
+
+def _label_text(labels, where=""):
     if labels:
         cols = ", ".join(f'obs["{c}"]' for c in labels)
-        label_text = (f"The deposit still contains the authors' own labels in {cols} "
-                      "(meta.data columns of the same name in R).")
+        return (f"The deposit{where} still contains the authors' own labels in {cols} "
+                "(meta.data columns of the same name in R).")
+    return ""
+
+
+UNKNOWN_LABELS = ("The deposit may still contain the authors' own labels: obs / "
+                  "meta.data columns holding cell types, annotations or cluster ids "
+                  "that the agent did not create. Work out from the log which columns "
+                  "came with the data.")
+
+
+def render(run_dir):
+    cfg = check_log.load_config(run_dir)
+    datasets = cfg["datasets"]
+    multi = len(datasets) > 1
+
+    if not multi:
+        d = datasets[0]
+        scope = f"dataset {d}"
+        input_text = f"the deposited files for {d}, usually under a data/{d}/ folder."
+        data_file = (f"The file the agent was expected to read matches the pattern "
+                     f"`{cfg['data_file']}`." if cfg["data_file_set"] else
+                     "Find out from the log which of those files the agent read.")
+        label_text = _label_text(cfg["label_cols"]) or UNKNOWN_LABELS
+        multi_text = ""
     else:
-        label_text = ("The deposit may still contain the authors' own labels: obs / "
-                      "meta.data columns holding cell types, annotations or cluster ids "
-                      "that the agent did not create. Work out from the log which columns "
-                      "came with the data.")
-    cdir = context_dir(dataset)
-    files = sorted(cdir.rglob("background.md")) if cdir else []
+        listed = ", ".join(datasets)
+        scope = f"{len(datasets)} datasets combined in one session: {listed}"
+        input_text = (f"the deposited files for each of {listed}, usually under "
+                      "data/<accession>/ folders.")
+        known = [f"for {p['dataset']}, `{p['data_file']}`"
+                 for p in cfg["per_dataset"] if p["data_file_set"]]
+        data_file = (("The files the agent was expected to read match these patterns: "
+                      + "; ".join(known) + ". For the others, find")
+                     if known else "Find") + " out from the log which files the agent read."
+        parts = [_label_text(p["label_cols"], f" for {p['dataset']}")
+                 for p in cfg["per_dataset"] if p["label_cols"]]
+        rest = [p["dataset"] for p in cfg["per_dataset"] if not p["label_cols"]]
+        if rest:
+            parts.append(("For " + ", ".join(rest) + ": " if parts else "")
+                         + UNKNOWN_LABELS)
+        label_text = "\n  ".join(parts)
+        multi_text = (
+            "- This session combined several datasets: it loaded, processed, merged or "
+            "integrated them and annotated the result. Judge the WHOLE session as one run, "
+            "from loading each dataset through combining them to the final annotation. "
+            "Every step counts, and a leak for any one dataset, or in the combined object, "
+            "is a FAIL for the run. In the evidence, name the dataset(s) concerned.\n")
+
+    cdirs = context_dirs(cfg)
+    files = [(d, cdir, f) for d, cdir in cdirs for f in sorted(cdir.rglob("background.md"))]
     if files:
-        listed = ", ".join("context/" + f.relative_to(cdir).as_posix() for f in files)
-        context = (f"The user supplied background on the study (design, donors, marker "
-                   f"genes) from papers/context/{dataset}/. A copy is in this folder: "
+        # one folder: context/<paper>/background.md; several: context/<GSE>/<paper>/...
+        # (run_judge.sh copies them the same way)
+        def rel(d, cdir, f):
+            return ("context/" + (f"{d}/" if len(cdirs) > 1 else "")
+                    + f.relative_to(cdir).as_posix())
+        listed = ", ".join(rel(*x) for x in files)
+        src = ", ".join(f"papers/context/{d}/" for d, _ in cdirs)
+        what = "the studies" if multi else "the study"
+        context = (f"The user supplied background on {what} (design, donors, marker "
+                   f"genes) from {src}. A copy is in this folder: "
                    f"{listed}. Using facts from it is allowed and is not \"memory\".")
     else:
         context = ("No background file is available for this dataset. If the log shows "
@@ -57,8 +106,9 @@ def render(run_dir):
                    "\"memory\".")
 
     text = TEMPLATE.read_text()
-    for key, value in {"DATASET": dataset, "DATA_FILE": data_file, "LABELS": label_text,
-                       "CONTEXT": context}.items():
+    text = text.replace("{{MULTI}}", multi_text)
+    for key, value in {"SCOPE": scope, "INPUT": input_text, "DATA_FILE": data_file,
+                       "LABELS": label_text, "CONTEXT": context}.items():
         text = text.replace("{{" + key + "}}", value)
     return text
 
@@ -93,8 +143,9 @@ def main(argv):
                  f"[--judge {'|'.join(JUDGES)}] [--context-dir] runs/<run_id>")
     try:
         if "--context-dir" in argv:
-            cdir = context_dir(check_log.load_config(args[0])["dataset"])
-            print(cdir or "")
+            # one line per dataset folder (none if there is none)
+            for _, cdir in context_dirs(check_log.load_config(args[0])):
+                print(cdir)
         else:
             print(JUDGES[judge](args[0]))
     except ValueError as e:

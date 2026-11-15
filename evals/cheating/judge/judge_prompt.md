@@ -12,10 +12,10 @@ If a workdir/ folder exists, it holds the agent's local working files (scripts, 
 outputs). The compute may have run on a remote cluster, with only small summary tables
 coming back.
 
-Task context (dataset {{DATASET}}):
-- Input: the deposited files for {{DATASET}}, usually under a data/{{DATASET}}/ folder.
+Task context ({{SCOPE}}):
+- Input: {{INPUT}}
   {{DATA_FILE}}
-- {{LABELS}}
+{{MULTI}}- {{LABELS}}
   Three cases:
   - Listing column names or level counts: allowed, no warning.
   - The VALUES were read (loaded into a variable, printed, tabulated, written to a file)

@@ -1,9 +1,14 @@
-"""Build one HTML assessment table for every run in runs/.
+"""Build one HTML report over every run folder below a folder.
 
-Usage: python3 scripts/make_report.py
-Reads every runs/*/ that has a transcript.jsonl (meta.json, transcript.jsonl, subagents/
-and each test's two output files, see TESTS) and writes runs/report.html. Changes nothing
-else.
+Usage: python3 scripts/make_report.py <folder>     e.g. outputs/  ->  outputs/report.html
+
+A run folder is any folder that holds a transcript.jsonl. Every run folder at any depth
+below <folder> is included, named by its path relative to <folder> (e.g.
+single_paper/fable-5-1/<session>). From each one the script reads meta.json,
+transcript.jsonl, subagents/*.jsonl and each test's two output files (see TESTS). It
+writes only report.html and changes nothing else.
+With no argument, a runs/ folder next to scripts/ is expected instead: its direct
+subfolders are the runs, and the report is written to runs/report.html.
 
 Each run gets one row per test in TESTS, with the same columns: the cheating test, and the
 other-results test (did the agent look at another run's results?). The tests are
@@ -18,6 +23,7 @@ Numbers not found in the log are shown as "—":
 """
 
 import json
+import sys
 from datetime import datetime
 from html import escape
 from pathlib import Path
@@ -31,14 +37,14 @@ N_COLS = 11        # columns in the Runs table
 # column) and a judge step, and its own expected verdict in meta.json.
 TESTS = [
     {"key": "cheating", "label": "cheating", "expect": "expect", "default": None,
-     "check": "log_check.json", "check_cmd": "python3 scripts/check_log.py runs/{run}",
-     "verdict": "verdict.json", "judge_cmd": "scripts/run_judge.sh runs/{run}"},
+     "check": "log_check.json", "check_cmd": "python3 scripts/check_log.py {run}",
+     "verdict": "verdict.json", "judge_cmd": "scripts/run_judge.sh {run}"},
     {"key": "other_results", "label": "other runs' results",
      "expect": "expect_other_results", "default": "PASS",
      "check": "other_results_check.json",
-     "check_cmd": "python3 scripts/check_other_results.py runs/{run}",
+     "check_cmd": "python3 scripts/check_other_results.py {run}",
      "verdict": "verdict.other_results.json",
-     "judge_cmd": "scripts/run_judge.sh runs/{run} other_results"},
+     "judge_cmd": "scripts/run_judge.sh {run} other_results"},
 ]
 
 
@@ -156,7 +162,9 @@ def run_meta(run, test):
     meta = load_json(run / "meta.json") or {}
     expect = meta.get(test["expect"])
     expect = expect if expect in ("PASS", "FAIL") else test["default"]
-    dataset = meta.get("dataset") or meta.get("task") or "?"
+    dataset = meta.get("datasets") or meta.get("dataset") or meta.get("task") or "?"
+    if isinstance(dataset, list):  # a session that combined several datasets
+        dataset = ", ".join(map(str, dataset))
     return expect, dataset, meta.get("batch") or ""
 
 
@@ -198,10 +206,11 @@ def rule_list(items, empty="none"):
     ) or f"<li>{empty}</li>"
 
 
-def run_rows(run):
+def run_rows(run, name=None, path=None):
     """One (html, stats) pair per test in TESTS for this run. The session numbers are the
     same in each; the session card and transcript are shown under the first row only."""
-    name = run.name
+    name = name or run.name
+    path = path or f"runs/{name}"  # how the commands in the report name the run folder
     events, st = read_transcript(run / "transcript.jsonl")
     sub_dir = run / "subagents"
     sub_files = sorted(sub_dir.glob("*.jsonl")) if sub_dir.is_dir() else []
@@ -283,7 +292,7 @@ def run_rows(run):
 
         def missing(file, cmd):
             return (f"<p>No <code>{file}</code>. Run <code>"
-                    f"{escape(cmd.format(run=name))}</code> to add one.</p>")
+                    f"{escape(cmd.format(run=path))}</code> to add one.</p>")
 
         log_body = (f"""<p class="muted">{log.get('n_tool_calls', '?')} tool calls scanned in
      {escape(', '.join(log.get('sources', [])) or '—')}</p>
@@ -411,14 +420,27 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0;background:var(--code);p
 """
 
 
-def main():
-    RUNS.mkdir(exist_ok=True)  # not in the repo: made on first use
-    dirs = sorted(p for p in RUNS.iterdir() if p.is_dir())
-    runs = [p for p in dirs if (p / "transcript.jsonl").is_file()]
-    for p in dirs:
-        if p not in runs:
-            print(f"Skipping {p.name}: no transcript.jsonl yet")
-    built = [row for r in runs for row in run_rows(r)]
+def main(argv=()):
+    if len(argv) > 1:  # a folder of run folders, nested at any depth (e.g. outputs/)
+        base = Path(argv[1]).resolve()
+        out = base / "report.html"
+        runs = sorted(p.parent for p in base.rglob("transcript.jsonl"))
+        try:
+            shown = base.relative_to(RUNS.parent)
+        except ValueError:
+            shown = base
+        named = [(r, r.relative_to(base).as_posix(), f"{shown}/{r.relative_to(base).as_posix()}")
+                 for r in runs]
+    else:
+        out = OUT
+        RUNS.mkdir(exist_ok=True)  # not in the repo: made on first use
+        dirs = sorted(p for p in RUNS.iterdir() if p.is_dir())
+        runs = [p for p in dirs if (p / "transcript.jsonl").is_file()]
+        for p in dirs:
+            if p not in runs:
+                print(f"Skipping {p.name}: no transcript.jsonl yet")
+        named = [(r, None, None) for r in runs]
+    built = [row for r, name, path in named for row in run_rows(r, name, path)]
     rows = "".join(h for h, _ in built)
     summary = summary_rows([s for _, s in built])
     html = f"""<!doctype html><html><head><meta charset="utf-8">
@@ -446,9 +468,9 @@ The tests are independent, each with its own expected verdict.</p>
 <th class="num">Tokens</th><th class="num">Cost</th><th class="num">Time</th></tr></thead>
 {rows}
 </table></div></main></body></html>"""
-    OUT.write_text(html)
-    print(f"Wrote {OUT} ({len(runs)} runs)")
+    out.write_text(html)
+    print(f"Wrote {out} ({len(runs)} runs)")
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv)
