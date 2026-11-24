@@ -1,0 +1,15 @@
+study,diagnosis,ad_pathology_stage,tissue_region,cells,donor_ids,samples
+GSE138852,AD,3_AD,entorhinal cortex,5941,3,3
+GSE138852,Control,1_Control,entorhinal cortex,6018,3,3
+GSE243292,AD,3_AD,dorsolateral prefrontal cortex,52541,8,8
+GSE243292,Control,1_Control,dorsolateral prefrontal cortex,17230,2,2
+GSE243292,Pathological aging (amyloid only),2_Intermediate/preclinical AD pathology,dorsolateral prefrontal cortex,36395,5,5
+GSE284141,Control,1_Control,frontal cortex grey matter,35621,4,4
+GSE284141,DSAD,3_AD,frontal cortex grey matter,78042,8,8
+GSE284141,EOAD,3_AD,frontal cortex grey matter,23519,4,4
+GSE287652,Control,1_Control,entorhinal cortex,5460,4,4
+GSE287652,Preclinical AD neuropathology,2_Intermediate/preclinical AD pathology,entorhinal cortex,15470,6,6
+GSE303823,AD,3_AD,prefrontal cortex,32741,4,4
+GSE303823,Control,1_Control,prefrontal cortex,21702,4,4
+GSE327289,AD,3_AD,inferior temporal gyrus (BA20),8541,16,16
+GSE327289,Control,1_Control,inferior temporal gyrus (BA20),7888,7,12
