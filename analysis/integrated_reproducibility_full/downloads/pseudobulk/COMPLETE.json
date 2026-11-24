@@ -1,0 +1,22 @@
+{
+  "source": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1n2excGSE263468/final/TIER1n2excGSE263468_annotated.h5ad",
+  "source_size": 10364498122,
+  "source_mtime_ns": 1794520621978123510,
+  "count_layer": "layers/counts",
+  "seed": null,
+  "cap": null,
+  "strata": [
+    "study",
+    "donor_id",
+    "brain_region",
+    "cell_type"
+  ],
+  "input_cells": 401767,
+  "selected_cells": 384354,
+  "pseudobulks": 1090,
+  "genes": 35707,
+  "count_sum": 1803942013,
+  "qc_filter": "qc_recommended_keep == True",
+  "duplicate_gene_symbols": "summed",
+  "scope": "full QC-passing integrated dataset; exploratory cross-study comparisons"
+}
