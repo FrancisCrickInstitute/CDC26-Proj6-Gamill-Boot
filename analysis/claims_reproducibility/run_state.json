@@ -1,0 +1,82 @@
+{
+  "remote_run": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/jay_20261113T101009Z",
+  "inventory_submission": "63968630",
+  "returncode": 0,
+  "host": "ext-moorej@login.nemo.thecrick.org",
+  "source_submissions": [
+    "63968663",
+    "63968664"
+  ],
+  "aggregate_job": "63968674",
+  "source_v2_job": "63968677",
+  "analysis_jobs": [
+    "63968722",
+    "63968723"
+  ],
+  "followup_jobs": [
+    "63968816",
+    "63968817"
+  ],
+  "cd163_status": "complete; cell-level reproduction; paired donor test untestable at 10 cells/state",
+  "de_status": "Tier1 complete",
+  "cross_study_status": "complete",
+  "tier12_inventory_job": "63968881",
+  "claim_packages_job": "63968884",
+  "sources_tier12_job": "63969022",
+  "prepare_tier12_job": "63969033",
+  "lme4_job": "63969058",
+  "prepare_tier12_v2_job": "63969085",
+  "nguyen_panel_job": "63969101",
+  "rodriguez_deposited_job": "63969122",
+  "prepare_grubman_job": "63969221",
+  "grubman_deposited_job": "63969245",
+  "rodriguez_deposited_v2_job": "63969279",
+  "nguyen_panel_v2_job": "63969292",
+  "chia_methods_job": "63969299",
+  "test_mast_job": "63969354",
+  "recover_chia_job": "63969467",
+  "test_mast_v2_job": "63969520",
+  "tier12_prepare_status": "complete",
+  "panel_jobs": {
+    "GSE263468": "63969540",
+    "GSE303823": "63969541",
+    "GSE284141": "63969542",
+    "GSE327289": "63969543",
+    "GSE138852": "63969544",
+    "GSE287652": "63969545"
+  },
+  "mast_screen_jobs": {
+    "BA9": "63969546",
+    "BA17": "63969548"
+  },
+  "mast_full_jobs": {
+    "BA9": "63969547",
+    "BA17": "63969549"
+  },
+  "failed_arrays": [
+    "63969170",
+    "63969270"
+  ],
+  "cancelled_stale_dependency": "63969271",
+  "failure_reason": "Container launcher removes SLURM_ARRAY_TASK_ID. Resubmitted as explicit argument jobs.",
+  "claim_snapshot": {
+    "nguyen": "11 reproduced / 11",
+    "grubman": "7 reproduced; 3 direction only; 2 untestable",
+    "rodriguez": "7 reproduced; 4 direction only",
+    "chia": "4 reproduced; 2 direction only; stated raw-sum sex-adjusted method on retained cells"
+  },
+  "mast_BA9_screen_v2_job": "63969578",
+  "mast_BA9_full_v2_job": "63969580",
+  "recover_mast_export_job": "63969624",
+  "mast_BA9_full_v3_job": "63969627",
+  "mast_BA17_full_v3_job": "63969631",
+  "active_scope": "TIER1_TIER2_nobig only; excludes GSE263468",
+  "cancelled_after_scope_change": [
+    "63969627",
+    "63969631",
+    "63969580",
+    "63969549"
+  ],
+  "cancellation_command_exit_code": 0,
+  "github_delivery_status": "Not committed or pushed; must rebuild restricted six-study delivery"
+}

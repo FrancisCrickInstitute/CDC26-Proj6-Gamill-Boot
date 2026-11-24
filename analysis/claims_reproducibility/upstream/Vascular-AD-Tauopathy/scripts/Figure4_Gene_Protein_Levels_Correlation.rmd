@@ -1,0 +1,225 @@
+---
+title: "endothelial_protein_gene_correlation"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+The following code chunk was run on a GPU cluster.
+
+Load libraries
+```{r}
+library(Seurat)
+library(tidyverse)
+library(data.table)
+library(ggplot2)
+library(readxl)
+library(pheatmap)
+library(ComplexHeatmap)
+library(circlize)
+library(grid)
+library(ggtext)
+```
+
+Directories (Update these paths to match directory structure)
+```{r}
+plots_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Results/Figure4"
+data_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Data"
+```
+
+Read in Vascular cells object and subset Endothelial Cells
+```{r}
+bbb <- readRDS(file.path(data_dir, "Vascular_Cells.rds"))
+ec_obj <- subset(bbb, subset = MajorCellType == "Endothelial")
+
+protein_levels <- fread(file.path(data_dir, "Average_ID_Expression_Protein_EC.csv"))
+
+# Ensure Donor is character and not numeric
+ec_obj$Donor <- as.character(ec_obj$Donor)
+```
+
+QC checks
+```{r}
+head(protein_levels)
+head(protein_levels$CaseID)
+length(protein_levels$CaseID)
+
+head(ec_obj@meta.data$Donor)
+dim(ec_obj)
+```
+
+Subset to genes of interest
+```{r}
+# Genes
+genes <- c("HSP90AA1", "PLCG2", "HLA-A")
+
+# Make syntax match
+protein_levels[,CaseID:=as.character(CaseID)]
+protein_levels[, CaseID := gsub("^g", "", CaseID)]
+
+# Subset to shared donors
+shared_caseids <- intersect(unique(protein_levels$CaseID),unique(ec_obj$Donor))
+ec_obj_sub <- subset(ec_obj, subset = Donor%in%shared_caseids)
+
+# Ensure each donor appears only once per diagnosis
+donor_group <- ec_obj_sub@meta.data %>%
+  dplyr::select(Donor, Diagnosis) %>%
+  distinct()
+
+# Checks
+#length(shared_caseids)
+#table(donor_group$Donor) 
+#table(ec_obj_sub$Donor)
+```
+
+Create donor level expression matrices
+```{r}
+# Extract donor level expression for 3 genes of interest
+DefaultAssay(ec_obj_sub)<-"RNA"
+
+avg_rna<-AverageExpression(
+  ec_obj_sub,
+  features=genes,
+  group.by="Donor",
+  assays="RNA",
+  slot="data"
+)$RNA
+
+avg_rna<-as.data.frame(t(avg_rna))%>%
+  rownames_to_column("Donor")
+
+avg_rna$Donor <- gsub("^g", "", avg_rna$Donor)
+head(avg_rna)
+
+avg_rna <- avg_rna %>%
+  left_join(donor_group, by = "Donor")
+```
+
+```{r}
+# Ensure expression data is numeric and log1p transformed
+expr_cols <- names(avg_rna)[sapply(avg_rna, is.numeric)]
+avg_rna[expr_cols] <- log1p(avg_rna[expr_cols])
+```
+
+```{r}
+# Rename for clean merge
+setnames(protein_levels, "CaseID", "Donor")
+
+# Ensure Donor and Protein levels are character
+avg_rna$Donor <- as.character(avg_rna$Donor)
+protein_levels$Donor <- as.character(protein_levels$Donor)
+
+setdiff(avg_rna$Donor, protein_levels$Donor)
+setdiff(protein_levels$Donor, avg_rna$Donor)
+```
+
+Join the expression data and the protein levels by Donor
+```{r}
+merged_df<-inner_join(avg_rna, protein_levels, by="Donor")
+
+# Checks
+dim(merged_df)
+head(merged_df)
+merged_df$Donor
+merged_df
+```
+
+Check if data follows normality using Shapiro-Wilk
+```{r}
+normality_tests <- tibble(
+  Gene = c("HSP90AA1", "PLCG2", "HLA-A"),
+  Gene_pvalue = c(
+    shapiro.test(merged_df$HSP90AA1)$p.value,
+    shapiro.test(merged_df$PLCG2)$p.value,
+    shapiro.test(merged_df$`HLA-A`)$p.value
+  ),
+  Protein_pvalue = c(
+    shapiro.test(merged_df$Vascular_HSP90A1AA_Expression)$p.value,
+    shapiro.test(merged_df$Vascular_PLCG2_Expression)$p.value,
+    shapiro.test(merged_df$Vascular_HLA_A_Expression)$p.value
+  )
+)
+
+print(normality_tests)
+```
+
+
+Since data is doesn't follow normality, perform Spearman correlation
+```{r}
+# Spearman test
+ct_hsp90<-cor.test(merged_df$HSP90AA1,merged_df$Vascular_HSP90A1AA_Expression,method="spearman",exact=FALSE)
+ct_plcg2<-cor.test(merged_df$PLCG2,merged_df$Vascular_PLCG2_Expression,method="spearman",exact=FALSE)
+ct_hla<-cor.test(merged_df$`HLA-A`,merged_df$Vascular_HLA_A_Expression,method="spearman",exact=FALSE)
+```
+
+Create a correlation table
+```{r}
+cor_summary <- tibble(
+  Gene = c("HSP90AA1", "PLCG2", "HLA-A"),
+  Spearman_rho = c(ct_hsp90$estimate, ct_plcg2$estimate, ct_hla$estimate),
+  p_value = c(ct_hsp90$p.value, ct_plcg2$p.value, ct_hla$p.value),
+  Pearson_r = c(
+    cor(merged_df$HSP90AA1, merged_df$Vascular_HSP90A1AA_Expression, method = "pearson"),
+    cor(merged_df$PLCG2, merged_df$Vascular_PLCG2_Expression, method = "pearson"),
+    cor(merged_df$`HLA-A`, merged_df$Vascular_HLA_A_Expression, method = "pearson")
+  )
+)
+cor_summary
+```
+
+Create the correlation plots
+```{r}
+# Create a map to have gene and protein 
+plot_map<-tibble(
+  gene=c("HSP90AA1","PLCG2", "HLA-A"),
+  protein=c("Vascular_HSP90A1AA_Expression",
+            "Vascular_PLCG2_Expression",
+            "Vascular_HLA_A_Expression"
+)
+)
+
+# Create the correlation plots
+plot_list<-list()
+for(i in seq_len(nrow(plot_map))){
+  g<-plot_map$gene[i]
+  pcol<-plot_map$protein[i]
+  ct<-cor.test(merged_df[[g]],merged_df[[pcol]],method="spearman",exact=FALSE)
+  lab <- paste0(
+  "Spearman rho = ", round(as.numeric(ct$estimate), 2),
+  "\n",
+  "p = ", formatC(ct$p.value, format = "e", digits = 2)
+)
+  p<-ggplot(merged_df,aes(x=.data[[g]],y=.data[[pcol]]))+
+    geom_point(size=1.5,alpha=0.9)+
+    geom_smooth(method="lm", se=FALSE, linewidth=0.8, color="red")+
+    labs(
+      x="log1p(Expression)",
+      y="Protein levels",
+      title=paste0("***", g, "***")
+    )+
+    annotate("text",x=Inf,y=Inf,hjust=1.1,vjust=1.5,label=lab,size=3)+
+    theme_classic()+
+    theme(
+  plot.title=element_markdown(size=12,hjust=0.5),
+  axis.title.x=element_text(size=12),
+  axis.title.y=element_text(size=12),
+  axis.text.x=element_text(size=12),
+  axis.text.y=element_text(size=12),
+  panel.border=element_rect(color="black", fill=NA, linewidth=0.6),
+  axis.line=element_blank()
+)
+  plot_list[[g]]<-p
+  ggsave(
+    filename=file.path(plots_dir,paste0("Endothelial_protein_gene_",g,".pdf")),
+    plot=p,
+    width=2.34,
+    height=2.34,
+    dpi=300
+  )
+}
+```
+
+
+

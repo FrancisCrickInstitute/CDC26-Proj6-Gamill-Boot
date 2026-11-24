@@ -1,0 +1,32 @@
+Recorded UTC: 2026-11-13T10:22:15.042489+00:00
+Remote run: /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/jay_20261113T101009Z
+
+User approved direct SSH/sbatch after the nemo-guardrails exception question. No PBS commands were used.
+
+Downloaded final overview and fine-label UMAP PNGs from the Fable Tier 1 annotation figures.
+
+Ran inventory job 63968630 on SLURM. Final object: 660135 nuclei, 25724 genes, 97 donor IDs.
+
+Ran aggregation job 63968674. Validated all count-layer values. Conserved 2817111412 counts. Aggregated sample x coarse cell type and selected author claim populations.
+
+Source metadata audit 63968663 used a reader that did not decode legacy categorical metadata. Superseded by 63968677 using anndata; the old outputs remain for audit. No analysis used the incorrect categorical codes.
+
+Environment job 63968664: edgeR and limma available; MAST, DESeq2, hdf5r, optparse unavailable. Chose an explicitly labelled limma-voom donor-level robustness analysis; this is not literal MAST/DESeq2 reproduction.
+
+Filled missing donor age, sex and PMI only from the local source-background donor tables; 61 source-backed records in donor_enrichment.csv. GSE263468 pathology agrees with the paper donor table.
+
+Submitted 63968722: planted-signal smoke test then donor-level DE and metadata sensitivity. The smoke test passed direction, FDR, confidence-interval and rank-deficiency checks.
+
+Submitted 63968723: CD163 preparation failed before statistical testing because scipy sparse indexing received a pandas Series. Fixed with a numpy boolean array; regression test checks exact retained microglia and count-source selection. Rerun 63968816 uses new input directory cd163_inputs_v2.
+
+Submitted 63968817 afterok:63968722: cross-study broad-cell effect comparison and exact-claim coverage. No pooled meta-analysis until cohort independence is verified.
+
+The initial running R job writes exploratory KCNIP4 rows for late stages and BA7. compare_studies.py retains only early BA9/BA17 rows as source claims and strips verdicts from exploratory rows. The local R source now applies that eligibility rule at evaluation time.
+
+No new subtype labels were inferred. CD163 uses deposited ARM/Homeostatic labels. Ex5 uses deposited author labels. Cross-study exact subtype claims without validated mappings remain untestable.
+
+All output paths and exact submission commands are in run_state.json and submit_*.sh. No source files were moved or deleted.
+
+2026-11-13T10:24:53.271735+00:00 CD163 rerun completed. Deposited Wilcoxon log2FC 5.06, adjusted p 2.75e-7; Fable-retained 4.82, 3.80e-6. Paired donor test untestable: 2 and 1 eligible donors at 10 cells/state. Support audit saved; threshold not relaxed for inference.
+
+2026-11-13 Expanded to 81 claims across seven Tier1/Tier2 papers. Retrieved Dharshini Zenodo code V1.0.1; source contrasts and normalization differ from article. Deposited Nguyen, Grubman, Rodriguez and Chia stated-method results scored separately. Fixed sparse symbol NA mapping; preserved initial failed preparation. Fixed Rodriguez Assay5 count access; preserved v1. Restored Nguyen >=10-cell gene filtering in v2. Recovered Chia combined table from 18 validated full DE tables after mismatched-column assembly error. Array jobs failed because container environment removes task ID; resubmitted explicit study/region argument jobs and cancelled only the stale dependent full-MAST array. User then requested a slide plot/analysis plan, not deck creation. No deck was created. New integration and cross-study biological discovery remain planned, not accomplished.

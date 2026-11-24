@@ -1,0 +1,177 @@
+---
+title: "Tau and IR3D6 Assay Box Plots per Disease"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+The following code chunk was run on a GPU cluster.
+
+Load libraries
+```{r}
+library(Seurat)
+library(ggplot2)
+library(dplyr)
+library(readr)
+library(ggpubr)
+library(tibble)
+library(patchwork)
+library(tidyr)
+
+set.seed(1234)
+```
+
+Directories (Update these paths to match directory structure)
+```{r}
+plots_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Results/Figure1"
+data_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Data"
+```
+
+Read vascular cells object
+```{r}
+bbb_obj <- readRDS(file = file.path(data_dir, "Vascular_Cells.rds"))
+colnames(bbb_obj@meta.data)
+```
+
+```{r}
+# Check to see all donors have HT7 SIMOA and IR 3D6 values
+donor_table <- bbb_obj@meta.data %>% 
+  group_by(Donor) %>% 
+  dplyr::select(Donor, HT7_SIMOA_Aggregated_Tau, IR_3D6_Averaged) %>% 
+  distinct(Donor, HT7_SIMOA_Aggregated_Tau, IR_3D6_Averaged)
+donor_table
+```
+
+```{r}
+# Extract metadata
+meta_data <- bbb_obj@meta.data
+colnames(meta_data)
+
+plot_colors <- c(
+  "CTRL" = "#00CCAA",
+  "AD"   = "#7B2FFF",
+  "CBD"  = "#FF7F00",
+  "PiD"  = "#0072B2",
+  "PSP"  = "#FF6EFF"
+)
+
+legend_order <- c("CTRL", "AD", "CBD", "PiD", "PSP")
+
+# Aggregate data by donor
+donor_summary <- meta_data %>%
+  group_by(Donor, Diagnosis) %>%
+  summarize(
+    HT7_SIMOA_Aggregated_Tau = mean(HT7_SIMOA_Aggregated_Tau, na.rm = TRUE),
+    IR_3D6_Averaged = mean(IR_3D6_Averaged, na.rm = TRUE),
+    .groups = 'drop'
+  ) %>%
+  mutate(Diagnosis = factor(Diagnosis, levels = legend_order))
+
+# Pivot to long format
+donor_long <- donor_summary %>%
+  pivot_longer(cols = c(HT7_SIMOA_Aggregated_Tau, IR_3D6_Averaged),
+               names_to = "Marker",
+               values_to = "Value") %>%
+  mutate(Marker = recode(Marker,
+    "HT7_SIMOA_Aggregated_Tau" = "Aggregated Tau",
+    "IR_3D6_Averaged" = "% 3D6"
+  ))
+
+# Pre-compute significant comparisons per marker using Wilcoxon test so that brackets are only shown for significant comparisons
+comparisons_to_test <- list(c("CTRL", "AD"), c("CTRL", "CBD"), c("CTRL", "PiD"), c("CTRL", "PSP"))
+
+sig_comparisons_by_marker <- donor_long %>%
+  group_by(Marker) %>%
+  group_split() %>%
+  lapply(function(df) {
+    marker_name <- unique(df$Marker)
+    sig <- Filter(function(comp) {
+      g1 <- df %>% filter(Diagnosis == comp[1]) %>% pull(Value)
+      g2 <- df %>% filter(Diagnosis == comp[2]) %>% pull(Value)
+      if (length(g1) < 2 | length(g2) < 2) return(FALSE)
+      wilcox.test(g1, g2)$p.value < 0.05
+    }, comparisons_to_test)
+    list(marker = marker_name, comparisons = sig)
+  })
+
+# Extract significant comparisons for each marker
+tau_comparisons <- sig_comparisons_by_marker[[which(sapply(sig_comparisons_by_marker, function(x) x$marker) == "Aggregated Tau")]]$comparisons
+ir_comparisons  <- sig_comparisons_by_marker[[which(sapply(sig_comparisons_by_marker, function(x) x$marker) == "% 3D6")]]$comparisons
+
+# Plot
+make_panel <- function(data, marker_label, sig_comps, y_label, is_first = TRUE) {
+  p <- ggplot(data %>% filter(Marker == marker_label),
+              aes(x = Diagnosis, y = Value, color = Diagnosis)) +
+    theme_bw(base_size = 14) +
+    theme(
+      panel.border = element_rect(color = "black", fill = NA, size = 0.5),
+      axis.line = element_blank(),
+      axis.title.x = element_blank(),
+      axis.title.y = element_text(face = "bold", size = 22),
+      axis.text.x = element_text(size = 20),
+      axis.text.y = element_text(size = 20),
+      legend.title = element_text(face = "bold", size = 22),
+      legend.text = element_text(size = 20),
+      legend.position = "right",
+      panel.grid.major = element_line(color = "gray90"),
+      panel.grid.minor = element_line(color = "gray90"),
+      plot.margin = if(is_first) margin(20, 5, 20, 20) else margin(20, 20, 20, 5),
+      aspect.ratio = 2.0,
+      strip.background = element_rect(fill = "gray90", color = "black"),
+      strip.text = element_text(size = 22, face = "bold")
+    ) +
+    geom_boxplot(outlier.shape = NA, fill = NA) +
+    geom_point(position = position_jitter(width = 0.15), size = 3, alpha = 0.8) +
+    scale_x_discrete(limits = legend_order) +
+    scale_color_manual(values = plot_colors, breaks = legend_order) +
+    scale_y_continuous(expand = expansion(mult = c(0.05, 0.10))) +
+    labs(y = y_label, x = NULL, color = "Diagnosis") + 
+    facet_wrap(~Marker)  
+  
+  if (length(sig_comps) > 0) {
+    p <- p + stat_compare_means(
+      comparisons = sig_comps,
+      method = "wilcox.test",
+      label = "p.signif",
+      tip.length = 0.03,
+      size = 10,
+      vjust = 0.5  
+    )
+  }
+  return(p)
+}
+
+p_tau <- make_panel(donor_long, "Aggregated Tau", tau_comparisons, "Aggregated Tau (ng/ml)", is_first = TRUE)
+p_ir  <- make_panel(donor_long, "% 3D6", ir_comparisons, "3D6 (% tissue area)", is_first = FALSE)
+
+# Combine with patchwork
+p_combined <- (p_tau | p_ir) +
+  plot_annotation(
+    caption = "* p < 5e-2, ** p < 1e-2, *** p < 1e-3, **** p < 1e-4",
+    theme = theme(
+      plot.caption = element_text(size = 18, hjust = 0.4),  
+      plot.caption.position = "plot"  
+    )
+  ) +
+  plot_layout(guides = "collect")
+
+ggsave(file = file.path(plots_dir, "HT7_SIMOA_and_IR3D6.pdf"), p_combined, width = 11, height = 8.25, dpi = 300)
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

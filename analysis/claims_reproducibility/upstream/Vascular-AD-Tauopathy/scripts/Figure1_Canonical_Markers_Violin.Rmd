@@ -1,0 +1,104 @@
+---
+title: "Vascular Cells Violin Plot of Canonical Marker Genes"
+output: html_document
+---
+
+The following code chunk was run on a GPU cluster.
+
+Load libraries
+```{r}
+library(Seurat)
+library(tidyverse)
+library(ggplot2)
+```
+
+Directories (Update these paths to match directory structure)
+```{r}
+plots_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Results/Figure1"
+data_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Data"
+```
+
+Read vascular cells object
+```{r}
+bbb <- readRDS(file = file.path(data_dir, "Vascular_Cells.rds"))
+```
+
+Violin Plot
+```{r}
+color_map <- c(
+  "Endothelial" = "#74add1",  
+  "Pericytes"   = "#8e0152",  
+  "SMC"         = "#c13887",  
+  "Fibroblasts" = "#fd8d3c",  
+  "PVM"         = "#fee090"
+)
+
+# Canonical marker genes 
+marker_genes <- c("CLDN5", "VWF", # Endothelial
+                  "ABCC9", "SLC6A12",  # Pericytes
+                  "MYH11", "SLIT3", # SMC
+                  "CD163", "F13A1", # PVM
+                  "PDGFRA", "FBLN1" # Fibroblasts
+                  ) 
+
+# Get single cell expression data for each gene and each of the cell types
+expr_data <- FetchData(bbb, vars = c(marker_genes, "MajorCellType"))
+expr_long <- expr_data %>%
+  pivot_longer(cols = all_of(marker_genes), names_to = "Gene", values_to = "Expression")
+expr_long$Gene <- factor(expr_long$Gene, levels = marker_genes)
+
+# Remove Immune and Unknown from expression data (Immune cells annotated using Azimuth)
+expr_long <- expr_long %>%
+  filter(MajorCellType != "Immune") %>%
+  filter(MajorCellType != "Unknown")
+
+# Set levels to maintain order
+expr_long$MajorCellType <- factor(expr_long$MajorCellType, levels = c(
+  "Endothelial", "Pericytes", "SMC", "PVM", "Fibroblasts"
+))
+
+# Plot
+p <- ggplot(expr_long, aes(x = MajorCellType, y = Expression, fill = MajorCellType)) +
+  geom_violin(scale = "width", trim = TRUE, width = 0.7, position = position_nudge(x = 0.05)) +
+  facet_wrap(~ Gene, ncol = 1, strip.position = "right") +
+  scale_fill_manual(values = color_map) +
+  scale_x_discrete(expand = expansion(mult = c(0.1, 0.05))) + 
+  scale_y_continuous(
+    breaks = c(0, 2, 4, 6),
+    labels = c("", "", "", "6")
+  ) +
+  coord_cartesian(clip = "off") +
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1, size = 15, color = "black"),
+    strip.text.y.right = element_text(angle = 0, face = "italic", size = 18, hjust = 0),
+    strip.background = element_blank(),
+    axis.title.x = element_blank(),
+    axis.title.y = element_text(size = 18, face = "bold"),
+    axis.text.y  = element_text(size = 9, color = "black"),
+    axis.ticks.y = element_line(),
+    axis.ticks.x = element_line(),
+    panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.5),
+    panel.grid = element_blank(),
+    legend.position = "none",
+    plot.title = element_blank(),
+    plot.margin = margin(t = 5, r = 10, b = 15, l = 10),
+    panel.spacing = unit(0, "lines")
+  ) +
+  ylab("log1p(Expression)")
+
+# Save the plot
+ggsave(
+  filename = file.path(plots_dir, "Violin.pdf"),  
+  plot = p,
+  width = 5.2,
+  height = 7.19,
+  dpi = 300,
+  useDingbats = FALSE
+)
+```
+
+
+
+
+

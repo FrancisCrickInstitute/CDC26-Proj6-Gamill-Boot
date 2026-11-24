@@ -1,0 +1,257 @@
+---
+title: "Figure3_Pathways"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+The following code chunk was run on a GPU cluster.
+
+Load libraries
+```{r}
+library(tidyverse)
+library(patchwork)
+library(cowplot)
+library(ggtext)
+```
+
+Directories (Update these paths to match directory structure)
+```{r}
+# Paths
+base_path <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Results/Disease_vs_Control_DEGs/Capillary_EC/Pathways"
+results_path <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Results/Figure3"
+summary_csv <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Results/Figure3/CapillaryEC_Selected_Pathways_Summary_Curated.csv"
+genes_csv   <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Results/Figure3/CapillaryEC_Union_Genes_Per_Pathway_Curated.csv"
+```
+
+Filter for pathways in pathway groups
+```{r}
+# Select keywords for each pathway group
+pathway_config <- list(
+  list(name = "Heat Shock",       keyword = "\\bheat\\b",                                                                     exclude = "chemiosmotic"),
+  list(name = "Ribosomal",        keyword = "ribosom",                                                                        exclude = NA),
+  list(name = "Metallothioneins", keyword = "metallothion|metal ion|heavy metal|zinc|copper|cadmium|response to metal|detoxification", exclude = NA),
+  list(name = "Immune Signaling", keyword = "immune|MHC|antigen",                                                             exclude = NA)
+)
+
+pathway_map <- c(
+  "Heat_Shock"       = "Heat Shock",
+  "Ribosomal"        = "Ribosomal",
+  "Metallothioneins" = "Metallothioneins",
+  "Immune_Signaling" = "Immune Signaling"
+)
+
+
+# Keyword filter
+# Read in pathway files, filter using keywords, and output one CSV per pathway group 
+# with a Selected column defaulting to the most significant pathway per disease.
+extract_pathway_rows <- function(csv_files, direction, keyword, exclude = NA) {
+  lapply(csv_files, function(f) {
+    df <- read.csv(f, stringsAsFactors = FALSE)
+    if (!"Description" %in% colnames(df)) return(NULL)
+    rows <- df[grepl(keyword, df$Description, ignore.case = TRUE), , drop = FALSE]
+    if (!is.na(exclude) && nrow(rows) > 0)
+      rows <- rows[!grepl(exclude, rows$Description, ignore.case = TRUE), , drop = FALSE]
+    if (nrow(rows) == 0) return(NULL)
+    rows$Direction   <- direction
+    rows$Source_File <- basename(f)
+    rows
+  })
+}
+
+disease_dirs <- list.dirs(base_path, recursive = FALSE)
+
+for (pw in pathway_config) {
+  results_list <- list()
+
+  for (disease_dir in disease_dirs) {
+    disease_name <- basename(disease_dir)
+    all_csvs  <- list.files(disease_dir, pattern = "\\.csv$", full.names = TRUE)
+    up_csvs   <- all_csvs[grepl("Upregulated",   all_csvs, ignore.case = TRUE) & !grepl("simplified", all_csvs, ignore.case = TRUE)]
+    down_csvs <- all_csvs[grepl("Downregulated", all_csvs, ignore.case = TRUE) & !grepl("simplified", all_csvs, ignore.case = TRUE)]
+
+    combined <- bind_rows(Filter(Negate(is.null), c(
+      extract_pathway_rows(up_csvs,   "Upregulated",   pw$keyword, pw$exclude),
+      extract_pathway_rows(down_csvs, "Downregulated", pw$keyword, pw$exclude)
+    )))
+    if (nrow(combined) > 0) combined$Disease <- disease_name
+    results_list <- c(results_list, list(combined))
+  }
+
+  master_df <- bind_rows(Filter(Negate(is.null), results_list))
+  if (nrow(master_df) == 0) { cat("No data for:", pw$name, "\n"); next }
+
+  master_df <- master_df %>%
+    group_by(Disease) %>%
+    mutate(Selected = if_else(row_number() == which.min(p.adjust), "Yes", "No")) %>%
+    ungroup()
+
+  write.csv(master_df, file.path(results_path, paste0(gsub(" ", "_", pw$name), ".csv")), row.names = FALSE)
+}
+```
+
+Manual curation of pathways and genes
+```{r}
+# Overrides the default Selected pathways and genes before making the summary CSVs.
+
+# Change pathways for AD and PiD
+immune_selections <- c(
+  "AD_vs_Control"  = "Antigen Presentation: Folding, assembly and peptide loading of class I MHC",
+  "PiD_vs_Control" = "myeloid cell activation involved in immune response"
+)
+
+immune_signaling <- read.csv(file.path(results_path, "Immune_Signaling.csv"), stringsAsFactors = FALSE) %>%
+  mutate(Selected = case_when(
+    Disease == "AD_vs_Control"  & Description == immune_selections["AD_vs_Control"]                                          ~ "Yes",
+    Disease == "PiD_vs_Control" & Description == immune_selections["PiD_vs_Control"] & geneID == "IFI35/PTGDS"             ~ "Yes",
+    Disease %in% names(immune_selections)                                                                                    ~ "No",
+    TRUE                                                                                                                     ~ Selected
+  ))
+
+write.csv(immune_signaling, file.path(results_path, "Immune_Signaling.csv"), row.names = FALSE)
+
+# Build summary and union genes CSVs
+summary_rows <- list()
+union_rows   <- list()
+
+for (file_stem in names(pathway_map)) {
+  pw_name <- pathway_map[file_stem]
+  in_file <- file.path(results_path, paste0(file_stem, ".csv"))
+
+  if (!file.exists(in_file)) { cat("File not found:", basename(in_file), "\n"); next }
+
+  df <- read.csv(in_file, stringsAsFactors = FALSE)
+  selected_df <- df %>% filter(Selected == "Yes")
+  if (nrow(selected_df) == 0) { cat("No selected rows in:", basename(in_file), "\n"); next }
+
+  summary_rows[[pw_name]] <- selected_df %>%
+    mutate(Pathway_Group = pw_name) %>%
+    select(Pathway_Group, Disease, Direction, Description, p.adjust, geneID)
+
+  genes <- unique(unlist(strsplit(selected_df$geneID, "/")))
+  union_rows[[pw_name]] <- data.frame(
+    Pathway_Group = pw_name,
+    Union_Genes   = paste(genes, collapse = ", ")
+  )
+}
+
+write.csv(bind_rows(summary_rows), summary_csv, row.names = FALSE)
+write.csv(bind_rows(union_rows),   genes_csv,   row.names = FALSE)
+cat("Summary and union genes CSVs saved\n")
+
+
+# Gene curation overrides
+# Replaces union gene lists for specific pathway groups before plotting.
+gene_overrides <- list(
+  "Heat Shock" = c("DNAJB1", "HSP90AA1", "HSP90AB1", "HSPA1A", "HSPA1B", "HSPA5", "HSPH1"),
+  "Ribosomal"  = c("RPL29", "RPL30", "RPL34", "RPL35A", "RPL37A", "RPS23", "RPS4X", "RPS4Y1")
+)
+
+genes_df <- read.csv(genes_csv, stringsAsFactors = FALSE)
+
+for (pw_name in names(gene_overrides)) {
+  genes_df <- genes_df %>%
+    mutate(Union_Genes = if_else(
+      Pathway_Group == pw_name,
+      paste(gene_overrides[[pw_name]], collapse = ", "),
+      Union_Genes
+    ))
+}
+write.csv(genes_df, genes_csv, row.names = FALSE)
+```
+
+Plotting
+```{r}
+# Plot
+summary_df <- read.csv(summary_csv, stringsAsFactors = FALSE)
+genes_df   <- read.csv(genes_csv,   stringsAsFactors = FALSE)
+
+sig_line      <- -log10(0.05)
+pathway_order <- unique(summary_df$Pathway_Group)
+
+plot_list <- list()
+
+for (pw_name in pathway_order) {
+  plot_df <- summary_df %>%
+    filter(Pathway_Group == pw_name) %>%
+    mutate(
+      Disease  = factor(gsub("_vs_Control", "", Disease), levels = c("PSP", "PiD", "CBD", "AD")),
+      log_padj = -log10(p.adjust)
+    )
+
+  gene_row      <- genes_df %>% filter(Pathway_Group == pw_name)
+  gene_subtitle <- if (nrow(gene_row) > 0) {
+    str_wrap(paste(strsplit(gene_row$Union_Genes[1], ",\\s*")[[1]], collapse = ", "), width = 38)
+  } else { "" }
+
+  plot_list[[pw_name]] <- ggplot(plot_df, aes(x = Disease, y = log_padj, fill = Direction)) +
+    geom_bar(stat = "identity", width = 0.6, color = "black", linewidth = 0.3) +
+    geom_hline(yintercept = sig_line, linetype = "dashed", color = "grey40", linewidth = 0.4) +
+    scale_fill_manual(
+      values = c("Upregulated" = "#d73027", "Downregulated" = "#4575B4"),
+      limits = c("Upregulated", "Downregulated"),
+      drop   = FALSE
+    ) +
+    scale_y_continuous(
+      expand = expansion(mult = c(0, 0.15)),
+      labels = scales::number_format(accuracy = 0.1)
+    ) +
+    labs(title = pw_name, subtitle = gene_subtitle, x = "", y = "-log10(padj)", fill = "") +
+    coord_flip(clip = "off") +
+    theme_classic(base_size = 12) +
+    theme(
+      plot.title      = element_text(hjust = 0.5, face = "bold", size = 13),
+      plot.subtitle   = element_textbox_simple(
+        size = 10, color = "grey20", face = "italic", halign = 0.5,
+        fill = "grey95", box.colour = "grey70",
+        padding    = margin(4, 6, 4, 6),
+        margin     = margin(1, 0, 10, 0),
+        lineheight = 1.3,
+        width      = unit(1, "npc")
+      ),
+      axis.text.x     = element_text(size = 10),
+      axis.text.y     = element_text(size = 11),
+      axis.title.x    = element_text(size = 11, face = "bold"),
+      legend.position = "top",
+      legend.text     = element_text(size = 11),
+      panel.border    = element_rect(color = "black", fill = NA, linewidth = 0.3),
+      axis.line       = element_blank(),
+      plot.margin     = margin(1, 2, 1, 2, "mm")
+    )
+}
+
+shared_legend <- get_legend(
+  ggplot(data.frame(Direction = c("Upregulated", "Downregulated")),
+         aes(x = Direction, y = 1, fill = Direction)) +
+    geom_bar(stat = "identity") +
+    scale_fill_manual(
+      values = c("Upregulated" = "#d73027", "Downregulated" = "#4575b4"),
+      limits = c("Upregulated", "Downregulated")
+    ) +
+    labs(fill = "") +
+    theme_void() +
+    theme(
+      legend.position = "top",
+      legend.text     = element_text(size = 12),
+      legend.key.size = unit(0.5, "cm"),
+      legend.key      = element_rect(color = "black", linewidth = 0.5)
+    )
+)
+
+final_plot <- plot_grid(
+  ggdraw() + draw_label("Capillary EC", fontface = "bold", size = 14, hjust = 0.5),
+  ggdraw(),
+  shared_legend,
+  wrap_plots(plot_list, ncol = 2, nrow = 2) & theme(legend.position = "none"),
+  ncol = 1,
+  rel_heights = c(0.08, 0.03, 0.08, 1)
+)
+
+out_pdf <- file.path(results_path, "CapillaryEC_Pathways.pdf")
+pdf(out_pdf, width = 6.5, height = 5.7)
+print(final_plot)
+dev.off()
+```
+

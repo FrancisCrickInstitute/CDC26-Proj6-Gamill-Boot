@@ -1,0 +1,5 @@
+# Analysis provenance
+
+No authors' analysis repository was identified in the article, correction, supplement, or title search. Methods reconstructed: counts, 200–4000 detected genes, mitochondrial fraction <5%, genes detected in >=10 cells, total normalization to 10,000, log1p, Scanpy Wilcoxon with BH, padj<.05 and log2FC>.1. Use deposited sampleID and microglia_subpopulations labels. Whole deposited microglia object provides the gene-filter background, then each named state is compared with Homeostatic. Fable retained uses the prior Tier1 exact-cell subset and the same inherited subtype labels; it is not a Tier1+Tier2 reannotation. Current Scanpy replaces 1.4.2. All tested genes are saved. Initial panel v1 lacked the >=10-cell gene filter and is superseded by v2. Marker-defined states are not independent validation of their naming. Paired donor tests require >=10 cells per state and >=3 paired donors; CD163 fails coverage at that threshold.
+
+No original cluster output or shared package library was modified. All compute runs through NEMO sbatch. Source and output receipts are retained.

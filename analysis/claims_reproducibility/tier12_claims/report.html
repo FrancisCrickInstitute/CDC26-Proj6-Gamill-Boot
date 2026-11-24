@@ -1,0 +1,994 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Claims-to-code reproduction</title><style>body{font:15px system-ui;margin:35px;max-width:1500px;color:#17232b}table{border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}th{background:#eef3f5;position:sticky;top:0}p{max-width:1000px}</style></head><body><h1>Claims-to-code reproduction</h1><p>81 claims · 7 papers · 2026-11-13T10:57:37.850284+00:00</p><p>Within-study results. Paper-method reconstruction, retained-cell checks, and donor robustness are separate. Untestable means the required label, contrast, or identifiable model is unavailable. Pending results are not scored.</p><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>verdict</th>
+      <th>reproduced</th>
+      <th>direction_only</th>
+      <th>not_reproduced</th>
+      <th>contradicted</th>
+      <th>untestable</th>
+      <th>pending</th>
+    </tr>
+    <tr>
+      <th>paper</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>chia2025</th>
+      <td>4</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>dharshini2026</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <th>estrella2026</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>14</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>farrell2025</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>5</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>grubman2019</th>
+      <td>7</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>nguyen2020</th>
+      <td>11</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>rodriguez2025</th>
+      <td>7</td>
+      <td>4</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table><h2>Claim table</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>paper</th>
+      <th>gene</th>
+      <th>cell_type</th>
+      <th>comparison</th>
+      <th>brain_region</th>
+      <th>logFC</th>
+      <th>padj</th>
+      <th>verdict</th>
+      <th>reason</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>dharshini2026</td>
+      <td>KCNIP4</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA9</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>CSMD1</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA9</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>GRIN2A</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA9</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>GRM7</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA9</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>PTPRT</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA9</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>SLC24A2</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA9</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>UBE2E2</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA9</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>LINGO2</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA9</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>TAFA1</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA9</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>TAFA2</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA9</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>AUTS2</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA9</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>KCNIP4</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA17</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>CSMD1</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA17</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>GRIN2A</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA17</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>GRM7</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA17</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>PTPRT</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA17</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>SLC24A2</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA17</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>UBE2E2</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA17</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>LINGO2</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA17</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>TAFA1</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA17</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>TAFA2</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA17</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>dharshini2026</td>
+      <td>AUTS2</td>
+      <td>Ex5</td>
+      <td>intermediate vs low pathology</td>
+      <td>BA17</td>
+      <td>—</td>
+      <td>—</td>
+      <td>pending</td>
+      <td>Full MAST and published consensus not yet resolved. Donor-level and archived-code estimates are separate.</td>
+    </tr>
+    <tr>
+      <td>nguyen2020</td>
+      <td>CD163</td>
+      <td>ARM</td>
+      <td>ARM vs homeostatic</td>
+      <td>Dorsolateral prefrontal cortex</td>
+      <td>5.06</td>
+      <td>2.75e-07</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>nguyen2020</td>
+      <td>ARHGAP15</td>
+      <td>Motile</td>
+      <td>Motile vs homeostatic</td>
+      <td>—</td>
+      <td>1.34</td>
+      <td>4.96e-06</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>nguyen2020</td>
+      <td>ARHGAP24</td>
+      <td>Motile</td>
+      <td>Motile vs homeostatic</td>
+      <td>—</td>
+      <td>0.886</td>
+      <td>0.000921</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>nguyen2020</td>
+      <td>BMP2K</td>
+      <td>Motile</td>
+      <td>Motile vs homeostatic</td>
+      <td>—</td>
+      <td>1.07</td>
+      <td>0.00447</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>nguyen2020</td>
+      <td>CSGALNACT1</td>
+      <td>Motile</td>
+      <td>Motile vs homeostatic</td>
+      <td>—</td>
+      <td>1.67</td>
+      <td>2.11e-05</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>nguyen2020</td>
+      <td>FGD4</td>
+      <td>Motile</td>
+      <td>Motile vs homeostatic</td>
+      <td>—</td>
+      <td>1.07</td>
+      <td>0.0346</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>nguyen2020</td>
+      <td>FOXP1</td>
+      <td>Motile</td>
+      <td>Motile vs homeostatic</td>
+      <td>—</td>
+      <td>1.21</td>
+      <td>0.0141</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>nguyen2020</td>
+      <td>N4BP2L2</td>
+      <td>Motile</td>
+      <td>Motile vs homeostatic</td>
+      <td>—</td>
+      <td>1.03</td>
+      <td>0.0355</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>nguyen2020</td>
+      <td>USP39</td>
+      <td>Motile</td>
+      <td>Motile vs homeostatic</td>
+      <td>—</td>
+      <td>1.31</td>
+      <td>0.0171</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>nguyen2020</td>
+      <td>FTL</td>
+      <td>Dystrophic</td>
+      <td>Dystrophic vs homeostatic</td>
+      <td>—</td>
+      <td>3.92</td>
+      <td>3.61e-50</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>nguyen2020</td>
+      <td>FTH1</td>
+      <td>Dystrophic</td>
+      <td>Dystrophic vs homeostatic</td>
+      <td>—</td>
+      <td>2.99</td>
+      <td>1.57e-27</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>chia2025</td>
+      <td>MSR1</td>
+      <td>Microglia</td>
+      <td>AD vs control</td>
+      <td>—</td>
+      <td>1.26</td>
+      <td>1</td>
+      <td>reproduced</td>
+      <td>Published pseudobulk criterion uses nominal P&lt;.05; retained author-labelled nuclei.</td>
+    </tr>
+    <tr>
+      <td>chia2025</td>
+      <td>HSPA1A</td>
+      <td>Oligodendrocyte</td>
+      <td>AD vs control</td>
+      <td>—</td>
+      <td>0.829</td>
+      <td>1</td>
+      <td>direction_only</td>
+      <td>Published pseudobulk criterion uses nominal P&lt;.05; retained author-labelled nuclei.</td>
+    </tr>
+    <tr>
+      <td>chia2025</td>
+      <td>MSR1</td>
+      <td>Microglia</td>
+      <td>DLB vs control</td>
+      <td>—</td>
+      <td>1.05</td>
+      <td>0.911</td>
+      <td>direction_only</td>
+      <td>Published pseudobulk criterion uses nominal P&lt;.05; retained author-labelled nuclei.</td>
+    </tr>
+    <tr>
+      <td>chia2025</td>
+      <td>HSPA1A</td>
+      <td>Oligodendrocyte</td>
+      <td>DLB vs control</td>
+      <td>—</td>
+      <td>2.72</td>
+      <td>0.00234</td>
+      <td>reproduced</td>
+      <td>Published pseudobulk criterion uses nominal P&lt;.05; retained author-labelled nuclei.</td>
+    </tr>
+    <tr>
+      <td>chia2025</td>
+      <td>MSR1</td>
+      <td>Microglia</td>
+      <td>PDD vs control</td>
+      <td>—</td>
+      <td>1.39</td>
+      <td>0.195</td>
+      <td>reproduced</td>
+      <td>Published pseudobulk criterion uses nominal P&lt;.05; retained author-labelled nuclei.</td>
+    </tr>
+    <tr>
+      <td>chia2025</td>
+      <td>HSPA1A</td>
+      <td>Oligodendrocyte</td>
+      <td>PDD vs control</td>
+      <td>—</td>
+      <td>2.06</td>
+      <td>0.204</td>
+      <td>reproduced</td>
+      <td>Published pseudobulk criterion uses nominal P&lt;.05; retained author-labelled nuclei.</td>
+    </tr>
+    <tr>
+      <td>farrell2025</td>
+      <td>APOE</td>
+      <td>Endothelial cell</td>
+      <td>DSAD vs EOAD</td>
+      <td></td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Exact published subtypes are unavailable. Broad Fable cell tests are adaptations.</td>
+    </tr>
+    <tr>
+      <td>farrell2025</td>
+      <td>APOE</td>
+      <td>Pericyte</td>
+      <td>DSAD vs EOAD</td>
+      <td></td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Exact published subtypes are unavailable. Broad Fable cell tests are adaptations.</td>
+    </tr>
+    <tr>
+      <td>farrell2025</td>
+      <td>APOE</td>
+      <td>Astrocyte</td>
+      <td>DSAD vs EOAD</td>
+      <td></td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Exact published subtypes are unavailable. Broad Fable cell tests are adaptations.</td>
+    </tr>
+    <tr>
+      <td>farrell2025</td>
+      <td>APOE</td>
+      <td>Microglia</td>
+      <td>DSAD vs EOAD</td>
+      <td></td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Exact published subtypes are unavailable. Broad Fable cell tests are adaptations.</td>
+    </tr>
+    <tr>
+      <td>farrell2025</td>
+      <td>APOE</td>
+      <td>Astrocyte</td>
+      <td>DSAD vs control</td>
+      <td></td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Exact published subtypes are unavailable. Broad Fable cell tests are adaptations.</td>
+    </tr>
+    <tr>
+      <td>estrella2026</td>
+      <td>HSPA1A</td>
+      <td>Capillary EC</td>
+      <td>AD vs control</td>
+      <td>Inferior temporal gyrus (BA20)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Published fixed-donor MAST design confounds donor and disease. Separate donor tests are available.</td>
+    </tr>
+    <tr>
+      <td>estrella2026</td>
+      <td>HSPA1B</td>
+      <td>Capillary EC</td>
+      <td>AD vs control</td>
+      <td>Inferior temporal gyrus (BA20)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Published fixed-donor MAST design confounds donor and disease. Separate donor tests are available.</td>
+    </tr>
+    <tr>
+      <td>estrella2026</td>
+      <td>HSPH1</td>
+      <td>Capillary EC</td>
+      <td>AD vs control</td>
+      <td>Inferior temporal gyrus (BA20)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Published fixed-donor MAST design confounds donor and disease. Separate donor tests are available.</td>
+    </tr>
+    <tr>
+      <td>estrella2026</td>
+      <td>HSP90AA1</td>
+      <td>Capillary EC</td>
+      <td>AD vs control</td>
+      <td>Inferior temporal gyrus (BA20)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Published fixed-donor MAST design confounds donor and disease. Separate donor tests are available.</td>
+    </tr>
+    <tr>
+      <td>estrella2026</td>
+      <td>RPS11</td>
+      <td>Capillary EC</td>
+      <td>AD vs control</td>
+      <td>Inferior temporal gyrus (BA20)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Published fixed-donor MAST design confounds donor and disease. Separate donor tests are available.</td>
+    </tr>
+    <tr>
+      <td>estrella2026</td>
+      <td>RPS13</td>
+      <td>Capillary EC</td>
+      <td>AD vs control</td>
+      <td>Inferior temporal gyrus (BA20)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Published fixed-donor MAST design confounds donor and disease. Separate donor tests are available.</td>
+    </tr>
+    <tr>
+      <td>estrella2026</td>
+      <td>RPS27</td>
+      <td>Capillary EC</td>
+      <td>AD vs control</td>
+      <td>Inferior temporal gyrus (BA20)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Published fixed-donor MAST design confounds donor and disease. Separate donor tests are available.</td>
+    </tr>
+    <tr>
+      <td>estrella2026</td>
+      <td>RPS27A</td>
+      <td>Capillary EC</td>
+      <td>AD vs control</td>
+      <td>Inferior temporal gyrus (BA20)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Published fixed-donor MAST design confounds donor and disease. Separate donor tests are available.</td>
+    </tr>
+    <tr>
+      <td>estrella2026</td>
+      <td>RPL3</td>
+      <td>Capillary EC</td>
+      <td>AD vs control</td>
+      <td>Inferior temporal gyrus (BA20)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Published fixed-donor MAST design confounds donor and disease. Separate donor tests are available.</td>
+    </tr>
+    <tr>
+      <td>estrella2026</td>
+      <td>RPL9</td>
+      <td>Capillary EC</td>
+      <td>AD vs control</td>
+      <td>Inferior temporal gyrus (BA20)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Published fixed-donor MAST design confounds donor and disease. Separate donor tests are available.</td>
+    </tr>
+    <tr>
+      <td>estrella2026</td>
+      <td>RPL23A</td>
+      <td>Capillary EC</td>
+      <td>AD vs control</td>
+      <td>Inferior temporal gyrus (BA20)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Published fixed-donor MAST design confounds donor and disease. Separate donor tests are available.</td>
+    </tr>
+    <tr>
+      <td>estrella2026</td>
+      <td>RPL41</td>
+      <td>Capillary EC</td>
+      <td>AD vs control</td>
+      <td>Inferior temporal gyrus (BA20)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Published fixed-donor MAST design confounds donor and disease. Separate donor tests are available.</td>
+    </tr>
+    <tr>
+      <td>estrella2026</td>
+      <td>HLA-B</td>
+      <td>Capillary EC</td>
+      <td>AD vs control</td>
+      <td>Inferior temporal gyrus (BA20)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Published fixed-donor MAST design confounds donor and disease. Separate donor tests are available.</td>
+    </tr>
+    <tr>
+      <td>estrella2026</td>
+      <td>CLDN5</td>
+      <td>Capillary EC</td>
+      <td>AD vs control</td>
+      <td>Inferior temporal gyrus (BA20)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Published fixed-donor MAST design confounds donor and disease. Separate donor tests are available.</td>
+    </tr>
+    <tr>
+      <td>grubman2019</td>
+      <td>HLA-E</td>
+      <td>Endothelial</td>
+      <td>AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>1.77</td>
+      <td>0.014</td>
+      <td>direction_only</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>grubman2019</td>
+      <td>MEF2C</td>
+      <td>Endothelial</td>
+      <td>AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>1.55</td>
+      <td>0.0413</td>
+      <td>direction_only</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>grubman2019</td>
+      <td>NFKBIA</td>
+      <td>Endothelial</td>
+      <td>AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>1.63</td>
+      <td>0.0308</td>
+      <td>direction_only</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>grubman2019</td>
+      <td>CX3CR1</td>
+      <td>Microglia</td>
+      <td>AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>-1.63</td>
+      <td>7.41e-12</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>grubman2019</td>
+      <td>P2RY12</td>
+      <td>Microglia</td>
+      <td>AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>-1.25</td>
+      <td>1.23e-08</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>grubman2019</td>
+      <td>P2RY13</td>
+      <td>Microglia</td>
+      <td>AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>-1.28</td>
+      <td>5.61e-07</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>grubman2019</td>
+      <td>CD86</td>
+      <td>Microglia</td>
+      <td>AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>-1.24</td>
+      <td>1.62e-07</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>grubman2019</td>
+      <td>CD83</td>
+      <td>Microglia</td>
+      <td>AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>-1.95</td>
+      <td>5.78e-15</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>grubman2019</td>
+      <td>LPAR6</td>
+      <td>Microglia</td>
+      <td>AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>-1.5</td>
+      <td>7.06e-16</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>grubman2019</td>
+      <td>GPR183</td>
+      <td>Microglia</td>
+      <td>AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>-1.26</td>
+      <td>2.31e-06</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>grubman2019</td>
+      <td>C3</td>
+      <td>a2</td>
+      <td>AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>1.58</td>
+      <td>0.882</td>
+      <td>untestable</td>
+      <td>Exact subtype reference comparison is unspecified or ambiguous; do not substitute a broad or within-subtype contrast.</td>
+    </tr>
+    <tr>
+      <td>grubman2019</td>
+      <td>APOE</td>
+      <td>OPC subpopulations</td>
+      <td>AD vs control</td>
+      <td></td>
+      <td>—</td>
+      <td>—</td>
+      <td>untestable</td>
+      <td>Exact subtype reference comparison is unspecified or ambiguous; do not substitute a broad or within-subtype contrast.</td>
+    </tr>
+    <tr>
+      <td>rodriguez2025</td>
+      <td>BIN1</td>
+      <td>Oligodendrocyte</td>
+      <td>preclinical AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>0.609</td>
+      <td>0.00598</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>rodriguez2025</td>
+      <td>FBN2</td>
+      <td>Inhibitory neuron</td>
+      <td>preclinical AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>0.859</td>
+      <td>0.239</td>
+      <td>direction_only</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>rodriguez2025</td>
+      <td>RELN</td>
+      <td>Inhibitory neuron</td>
+      <td>preclinical AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>-0.907</td>
+      <td>0.0673</td>
+      <td>reproduced</td>
+      <td>Reproduction uses the paper's nominal P criterion; FDR is shown separately.</td>
+    </tr>
+    <tr>
+      <td>rodriguez2025</td>
+      <td>SPRY4-AS1</td>
+      <td>Inhibitory neuron</td>
+      <td>preclinical AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>-1.47</td>
+      <td>0.0213</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>rodriguez2025</td>
+      <td>FGF1</td>
+      <td>Inhibitory neuron</td>
+      <td>preclinical AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>-1.15</td>
+      <td>0.0364</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>rodriguez2025</td>
+      <td>RELN</td>
+      <td>Excitatory neuron</td>
+      <td>preclinical AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>-2.75</td>
+      <td>0.22</td>
+      <td>direction_only</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>rodriguez2025</td>
+      <td>SNX31</td>
+      <td>Inhibitory neuron</td>
+      <td>preclinical AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>2.12</td>
+      <td>0.00124</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>rodriguez2025</td>
+      <td>SNX31</td>
+      <td>Excitatory neuron</td>
+      <td>preclinical AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>2.04</td>
+      <td>0.0123</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>rodriguez2025</td>
+      <td>AQP4</td>
+      <td>Astro_s2</td>
+      <td>preclinical AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>0.782</td>
+      <td>0.344</td>
+      <td>direction_only</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>rodriguez2025</td>
+      <td>ENC1</td>
+      <td>Inh_s0</td>
+      <td>preclinical AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>1.08</td>
+      <td>0.18</td>
+      <td>direction_only</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>rodriguez2025</td>
+      <td>FGF1</td>
+      <td>Inh_s1</td>
+      <td>preclinical AD vs control</td>
+      <td>Entorhinal cortex</td>
+      <td>-1.93</td>
+      <td>0.00388</td>
+      <td>reproduced</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table></body></html>

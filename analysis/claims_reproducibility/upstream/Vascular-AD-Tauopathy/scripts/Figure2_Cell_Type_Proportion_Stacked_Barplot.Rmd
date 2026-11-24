@@ -1,0 +1,109 @@
+---
+title: "Cell Type Proportion Stacked Bar Plot"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+The following code chunk was run on a GPU cluster.
+
+Load libraries
+```{r}
+library(Seurat)
+library(tidyverse)
+```
+
+Directories (Update these paths to match directory structure)
+```{r}
+data_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Data"
+plots_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Results/Figure2"
+```
+
+Read in vascular cells object
+```{r}
+bbb <- readRDS(file = file.path(data_dir, "Vascular_Cells.rds"))
+```
+
+CellTypeFinalAll has Immune subtypes 
+```{r}
+# Check cell types and cell counts
+unique(bbb$CellTypeFinalAll)
+table(bbb$CellTypeFinalAll)
+table(bbb$Diagnosis, bbb$CellTypeFinalAll)
+```
+
+Stacked bar plot of cell type proportions by diagnosis
+```{r}
+# Custom theme
+my_theme <- theme(
+  axis.title = element_text(size = 27, face = "bold", color = "black"),
+  axis.text.x = element_text(size = 27, angle = 45, hjust = 1, color = "black"),
+  axis.text.y = element_text(size = 27, color = "black"),
+  legend.title = element_text(size = 20, face = "bold", color = "black"),
+  legend.text = element_text(size = 20, color = "black"),
+  panel.grid.major.y = element_line(color = "gray90"),
+  panel.grid.major.x = element_blank(),
+  panel.background = element_rect(fill = "white"),
+  panel.border = element_rect(color = "black", fill = NA)
+)
+
+# Color map
+color_map <- c(
+  "Capillary EC" = "#08519c",
+  "Venous EC"    = "#abd9e9",
+  "Arterial EC"  = "#08306b",
+  "SMC"          = "#C13887",
+  "Pericytes"    = "#8E0152",
+  "PVM"          = "#FEE090",
+  "Fibroblasts"  = "#FD8D3C",
+  "CD4 T"        = "#a6dba0",
+  "CD8 T"        = "#1b7837",
+  "NK"           = "#013616",
+  "other T"      = "#e6f5d0",
+  "Unknown"      = "#BABABA"
+)
+
+# Cell type stack order
+celltype_order <- c(
+  "Capillary EC", "Venous EC", "Arterial EC",
+  "SMC", "Pericytes", "PVM", "Fibroblasts",
+  "CD4 T", "CD8 T", "other T", "NK",
+  "Unknown"
+)
+
+# Combine metadata from both objects, excluding immune clusters from BBB object
+metadata <- bbb@meta.data %>% 
+    dplyr::select(Sample, Diagnosis, CellTypeFinalAll)
+
+
+# Calculate cell type proportions by diagnosis
+proportions <- metadata %>%
+  group_by(Diagnosis) %>%
+  mutate(total_cells = n()) %>%
+  ungroup() %>%
+  group_by(Diagnosis, CellTypeFinalAll) %>%
+  summarise(
+    proportion = n() / unique(total_cells) * 100,
+    .groups = "drop"
+  ) %>%
+  mutate(
+    Diagnosis = factor(Diagnosis, levels = c("CTRL", "AD", "CBD", "PiD", "PSP")),
+    CellTypeFinalAll = factor(CellTypeFinalAll, levels = celltype_order)
+  )
+
+# Plot
+p <- ggplot(proportions, aes(x = Diagnosis, y = proportion, fill = CellTypeFinalAll)) +
+  geom_bar(stat = "identity", position = "stack", width = 0.7) +
+  scale_fill_manual(values = color_map[names(color_map) %in% unique(proportions$CellTypeFinalAll)], 
+                    name = "Cell Type") +
+  labs(x = "Diagnosis", y = "Proportion (%)") +
+  theme_minimal() +
+  my_theme
+
+print(p)
+
+ggsave(file = file.path(plots_dir, "CellType_Proportions_StackedBarplot.pdf"), 
+       p, width = 8.54, height = 10.16, dpi = 300)
+```

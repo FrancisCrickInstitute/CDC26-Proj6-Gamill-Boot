@@ -1,0 +1,208 @@
+---
+title: "AD GWAS Genes as Disease vs. Control DEGs in Capillary EC LogFC Heatmap"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+The following code chunk was run on a GPU cluster.
+
+Load libraries
+```{r}
+library(tidyverse)
+library(ggplot2)
+library(readxl)
+library(pheatmap)
+library(ComplexHeatmap)
+library(circlize)
+library(grid)
+```
+
+Directories (Update these paths to match directory structure)
+```{r}
+plots_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Results/Figure5"
+data_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Data"
+deg_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Results/Disease_vs_Control_DEGs/Capillary_EC"
+```
+
+Load AD GWAS genes and Disease vs. Control DEGs for Capillary EC
+```{r}
+# Load AD GWAS genes
+ad_gwas_genes <- read_excel("/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Data/eQTL_analysis/GWAS_Complete_GeneList.xlsx")
+
+# Load the DEG results for Capillary EC
+deg_ad_full <- read.csv(file.path(deg_dir, "Capillary_EC_AD_vs_Control_DEGs.csv"))
+deg_cbd_full <- read.csv(file.path(deg_dir, "Capillary_EC_CBD_vs_Control_DEGs.csv"))
+deg_pid_full <- read.csv(file.path(deg_dir, "Capillary_EC_PiD_vs_Control_DEGs.csv"))
+deg_psp_full <- read.csv(file.path(deg_dir, "Capillary_EC_PSP_vs_Control_DEGs.csv"))
+
+# Filter the DEGs for significance
+filter_gwas_degs <- function(deg_df, gwas_genes) {
+  deg_df %>%
+    filter(gene %in% gwas_genes) %>%
+    filter(p_val_adj < 0.05 & abs(avg_log2FC) > 0.25)
+}
+
+# Get significant DEGs for each disease
+gwas_deg_ad <- filter_gwas_degs(deg_ad_full, ad_gwas_genes$Gene)
+gwas_deg_cbd <- filter_gwas_degs(deg_cbd_full, ad_gwas_genes$Gene)
+gwas_deg_pid <- filter_gwas_degs(deg_pid_full, ad_gwas_genes$Gene)
+gwas_deg_psp <- filter_gwas_degs(deg_psp_full, ad_gwas_genes$Gene)
+
+# Get union of all significant DEGs across all diseases
+union_genes <- unique(c(gwas_deg_ad$gene, gwas_deg_cbd$gene, 
+                        gwas_deg_pid$gene, gwas_deg_psp$gene))
+```
+
+Extract fold change for the genes across all four diagnoses in Capillary EC and create a matrix
+```{r}
+
+# Function to extract FC and significance for union genes
+extract_fc_sig <- function(deg_full, sig_genes, union_genes) {
+  # Filter to retain AD GWAS genes only
+  deg_gwas <- deg_full %>% 
+    filter(gene %in% ad_gwas_genes$Gene) %>%
+    filter(gene %in% union_genes)
+  
+  # Add significance flag
+  deg_gwas <- deg_gwas %>%
+    mutate(
+      is_significant = (p_val_adj < 0.05 & abs(avg_log2FC) > 0.25),
+      # Convert log2fc to FC
+      fc = 2^avg_log2FC 
+    )
+  
+  return(deg_gwas %>% dplyr::select(gene, fc, avg_log2FC, p_val_adj, is_significant))
+}
+
+# Extract data for each diagnosis
+ad_data <- extract_fc_sig(deg_ad_full, gwas_deg_ad$gene, union_genes) %>% 
+  dplyr::rename(FC_AD = fc, log2FC_AD = avg_log2FC, padj_AD = p_val_adj, sig_AD = is_significant)
+
+cbd_data <- extract_fc_sig(deg_cbd_full, gwas_deg_cbd$gene, union_genes) %>% 
+  dplyr::rename(FC_CBD = fc, log2FC_CBD = avg_log2FC, padj_CBD = p_val_adj, sig_CBD = is_significant)
+
+pid_data <- extract_fc_sig(deg_pid_full, gwas_deg_pid$gene, union_genes) %>% 
+  dplyr::rename(FC_PiD = fc, log2FC_PiD = avg_log2FC, padj_PiD = p_val_adj, sig_PiD = is_significant)
+
+psp_data <- extract_fc_sig(deg_psp_full, gwas_deg_psp$gene, union_genes) %>% 
+  dplyr::rename(FC_PSP = fc, log2FC_PSP = avg_log2FC, padj_PSP = p_val_adj, sig_PSP = is_significant)
+
+# Merge all data
+heatmap_df <- data.frame(gene = union_genes) %>%
+  left_join(ad_data, by = "gene") %>%
+  left_join(cbd_data, by = "gene") %>%
+  left_join(pid_data, by = "gene") %>%
+  left_join(psp_data, by = "gene")
+
+# Create the fold change matrix
+fc_matrix <- heatmap_df %>%
+  dplyr::select(gene, FC_AD, FC_CBD, FC_PiD, FC_PSP) %>%
+  column_to_rownames("gene") %>%
+  as.matrix()
+
+colnames(fc_matrix) <- c("AD", "CBD", "PiD", "PSP")
+
+# Scale FC for visualization; this makes up/down regulation symmetric
+# FC < 1 (down) becomes -(1/FC)
+# FC > 1 (up) is kept as is
+scale_fc <- function(fc) {
+  scaled <- ifelse(fc < 1, -(1/fc), fc)
+  return(scaled)
+}
+
+scaled_fc_matrix <- apply(fc_matrix, c(1, 2), scale_fc)
+
+
+#  Calculate mean scaled FC across all 4 diagnoses for each gene and sort the genes for the heatmap by this metric
+gene_order <- heatmap_df %>%
+  mutate(
+    scaled_AD = ifelse(FC_AD < 1, -(1/FC_AD), FC_AD),
+    scaled_CBD = ifelse(FC_CBD < 1, -(1/FC_CBD), FC_CBD),
+    scaled_PiD = ifelse(FC_PiD < 1, -(1/FC_PiD), FC_PiD),
+    scaled_PSP = ifelse(FC_PSP < 1, -(1/FC_PSP), FC_PSP),
+    mean_scaled_FC = rowMeans(cbind(scaled_AD, scaled_CBD, scaled_PiD, scaled_PSP), na.rm = TRUE)
+  ) %>%
+  arrange(desc(mean_scaled_FC)) %>%
+  pull(gene)
+
+# Reorder the matrices
+scaled_fc_matrix <- scaled_fc_matrix[gene_order, ]
+fc_matrix <- fc_matrix[gene_order, ]
+heatmap_df <- heatmap_df[match(gene_order, heatmap_df$gene), ]
+
+
+# Function to create annotation text: "scaled_FC*" if significant, "scaled_FC" if not
+create_annotation_with_scaled_fc <- function(fc, sig) {
+  # Calculate scaled FC
+  scaled <- ifelse(fc < 1, -(1/fc), fc)
+  # Format annotation
+  annotation <- sprintf("%.2f", scaled)
+  annotation[sig] <- paste0(annotation[sig], "*")
+  annotation[is.na(fc)] <- ""
+  return(annotation)
+}
+
+# Create annotation matrix
+annot_matrix <- matrix("", nrow = nrow(heatmap_df), ncol = 4)
+rownames(annot_matrix) <- heatmap_df$gene
+colnames(annot_matrix) <- c("AD", "CBD", "PiD", "PSP")
+
+annot_matrix[, "AD"] <- create_annotation_with_scaled_fc(heatmap_df$FC_AD, heatmap_df$sig_AD)
+annot_matrix[, "CBD"] <- create_annotation_with_scaled_fc(heatmap_df$FC_CBD, heatmap_df$sig_CBD)
+annot_matrix[, "PiD"] <- create_annotation_with_scaled_fc(heatmap_df$FC_PiD, heatmap_df$sig_PiD)
+annot_matrix[, "PSP"] <- create_annotation_with_scaled_fc(heatmap_df$FC_PSP, heatmap_df$sig_PSP)
+```
+
+Plot heatmap
+```{r}
+
+# Create color function with FIXED -4 to 4 range
+col_fun <- colorRamp2(
+  c(-4, 0, 4),
+  c("#4575B4", "white", "#D73027")
+)
+
+# Heatmap
+pdf(file.path(plots_dir, "CapillaryEC_GWAS_DEGs_FC_heatmap.pdf"),
+    width = 6, height = 7)
+
+ht <- Heatmap(
+  scaled_fc_matrix,
+  name = " ",
+  col = col_fun,
+  cluster_rows = FALSE,
+  cluster_columns = FALSE,
+  show_row_names = TRUE,
+  show_column_names = TRUE,
+  row_names_side = "right",
+  column_names_side = "bottom",
+  column_title = "Fold Change of AD GWAS genes in Capillary EC",
+  column_title_gp = gpar(fontsize = 14, fontface = "bold"),
+  row_names_gp = gpar(fontsize = 9, fontface = "italic"),
+  column_names_gp = gpar(fontsize = 11),
+  column_names_rot = 45, 
+  rect_gp = gpar(col = "grey60", lwd = 0.5),
+  na_col = "grey90",
+  cell_fun = function(j, i, x, y, width, height, fill) {
+    grid.text(annot_matrix[i, j], x, y, 
+              gp = gpar(fontsize = 8, col = "black"),
+              vjust = 0.5, hjust = 0.5)
+  },
+  heatmap_legend_param = list(
+    title = " ",
+    at = c(-4, -2, 0, 2, 4),
+    labels = c("-4", "-2", "0", "2", "4"),
+    legend_height = unit(4, "cm"),
+    title_gp = gpar(fontsize = 0)
+  ),
+  width = ncol(scaled_fc_matrix) * unit(11, "mm"),
+  height = nrow(scaled_fc_matrix) * unit(5, "mm")
+)
+
+draw(ht)
+dev.off()
+```
+

@@ -1,0 +1,204 @@
+---
+title: "CLDN5 and PLCG2 Capillary EC Expression Boxplots"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+The following code chunk was run on a GPU cluster.
+
+Load libraries
+```{r}
+# Load required libraries
+library(Seurat)
+library(ggplot2)
+library(dplyr)
+library(ggpubr)
+library(tibble)
+library(tidyverse)
+library(patchwork)
+
+set.seed(1234)
+```
+
+Directories (Update these paths to match directory structure)
+```{r}
+plots_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Results/Figure3"
+data_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Data"
+deg_base_path <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Results/Disease_vs_Control_DEGs/Capillary_EC"
+```
+
+Read in vascular cells object
+```{r}
+bbb <- readRDS(file = file.path(data_dir, "Vascular_Cells.rds"))
+colnames(bbb@meta.data)
+unique(bbb@meta.data$CellTypeFinalAll)
+
+# Subset Capillary ECs
+capEC <- subset(bbb, subset = CellTypeFinalAll == "Capillary EC" & Diagnosis %in% c("CTRL", "AD", "PSP", "PiD", "CBD"))
+factor_cols <- sapply(capEC@meta.data, is.factor)
+capEC@meta.data[factor_cols] <- lapply(capEC@meta.data[factor_cols], droplevels)
+```
+
+Donor level expression boxplots for CLDN5 and PLCG2
+```{r}
+genes_of_interest <- c("CLDN5", "PLCG2")
+
+plot_colors <- c(
+  "CTRL" = "#00CCAA",
+  "AD"   = "#7B2FFF",
+  "CBD"  = "#FF7F00",
+  "PiD"  = "#0072B2",
+  "PSP"  = "#FF6EFF"
+)
+
+legend_order <- c("CTRL", "AD", "CBD", "PiD", "PSP")
+
+# Calculate donor level average expression
+avg_expr <- AverageExpression(
+  object        = capEC,
+  group.by      = "Donor",
+  assays        = "RNA",
+  slot          = "data",
+  features      = genes_of_interest,
+  return.seurat = FALSE
+)$RNA
+
+colnames(avg_expr) <- gsub("^g", "", colnames(avg_expr))
+
+donor_avg_expr <- as.data.frame(t(avg_expr))
+donor_avg_expr$Donor <- rownames(donor_avg_expr)
+
+# Donor -> diagnosis mapping
+donor_diag <- capEC@meta.data %>%
+  dplyr::select(Donor, Diagnosis) %>%
+  distinct()
+
+# Pivot long
+donor_expr_long <- donor_avg_expr %>%
+  pivot_longer(cols = -Donor, names_to = "Gene", values_to = "Expression") %>%
+  left_join(donor_diag, by = "Donor") %>%
+  mutate(
+    Expression = log1p(Expression),
+    Diagnosis  = factor(Diagnosis, levels = legend_order),
+    Gene       = factor(Gene, levels = genes_of_interest)
+  )
+
+# Padj significance from  MAST DEG files
+diseases <- c("AD", "CBD", "PiD", "PSP")
+
+deg_sig <- bind_rows(lapply(diseases, function(dis) {
+  
+  f <- file.path(deg_base_path, paste0("Capillary_EC_", dis, "_vs_Control_DEGs.csv"))
+  df <- read.csv(f, stringsAsFactors = FALSE)
+  
+  df %>%
+    filter(gene %in% genes_of_interest) %>%
+    dplyr::select(gene, p_val_adj) %>%
+    mutate(Disease = dis)
+})) %>%
+  group_by(gene, Disease) %>%
+  slice_min(p_val_adj, n = 1, with_ties = FALSE) %>%
+  ungroup() %>%
+  mutate(
+    asterisk = case_when(
+      p_val_adj < 0.0001 ~ "****",
+      p_val_adj < 0.001  ~ "***",
+      p_val_adj < 0.01   ~ "**",
+      p_val_adj < 0.05   ~ "*",
+      TRUE               ~ ""
+    )
+  )
+
+print(deg_sig)
+
+# Plotting function
+make_gene_panel <- function(data, gene_name, is_first = TRUE) {
+  
+  y_max <- max(data %>% filter(Gene == gene_name) %>% pull(Expression), na.rm = TRUE)
+  y_ast <- y_max * 1.05
+  
+  ast_data <- deg_sig %>%
+    filter(gene == gene_name, asterisk != "" & !is.na(asterisk)) %>%
+    dplyr::rename(Diagnosis = Disease) %>%
+    mutate(
+      Gene       = gene_name,
+      Expression = y_ast,
+      Diagnosis  = factor(Diagnosis, levels = legend_order)
+    )
+  
+  p <- ggplot(data %>% filter(Gene == gene_name),
+              aes(x = Diagnosis, y = Expression, color = Diagnosis)) +
+    theme_bw(base_size = 10) +
+    theme(
+      panel.border     = element_rect(color = "black", fill = NA, size = 0.5),
+      axis.line        = element_blank(),
+      axis.title.x     = element_blank(),
+      axis.title.y     = element_text(face = "bold", size = 14),
+      axis.text.x      = element_text(size = 12, color = "black"),
+      axis.text.y      = element_text(size = 12, color = "black"),
+      legend.position  = "none",
+      panel.grid.major = element_line(color = "gray90"),
+      panel.grid.minor = element_line(color = "gray90"),
+      plot.margin      = if (is_first) margin(10, 3, 10, 10) else margin(10, 10, 10, 3),
+      aspect.ratio     = 2.0,
+      strip.background = element_rect(fill = "gray90", color = "black"),
+      strip.text       = element_text(size = 12, face = "bold")
+    ) +
+    geom_boxplot(outlier.shape = NA, fill = NA) +
+    geom_point(position = position_jitter(width = 0.15), size = 3, alpha = 0.8) +
+    scale_x_discrete(limits = legend_order) +
+    scale_color_manual(values = plot_colors, breaks = legend_order) +
+    scale_y_continuous(expand = expansion(mult = c(0.05, 0.07))) +
+    labs(y = if (is_first) "log1p(Expression)" else NULL, x = NULL) +
+    facet_wrap(~Gene)
+  
+  if (nrow(ast_data) > 0) {
+    sig_comparisons <- lapply(
+      as.character(ast_data %>%
+        mutate(Diagnosis = factor(Diagnosis, levels = c("AD", "CBD", "PiD", "PSP"))) %>%
+        arrange(Diagnosis) %>%
+        pull(Diagnosis)),
+      function(d) c("CTRL", d)
+    )
+    sig_labels <- ast_data %>%
+      mutate(Diagnosis = factor(Diagnosis, levels = c("AD", "CBD", "PiD", "PSP"))) %>%
+      arrange(Diagnosis) %>%
+      pull(asterisk)
+    
+    p <- p + geom_signif(
+      comparisons   = sig_comparisons,
+      annotations   = sig_labels,
+      step_increase = 0.08,
+      tip_length    = 0.02,
+      textsize      = 6,
+      vjust         = 0.5,
+      size          = 0.3,
+      color         = "black"
+    )
+  }
+  
+  return(p)
+}
+
+# Combine plots
+p_cldn5 <- make_gene_panel(donor_expr_long, "CLDN5", is_first = TRUE)
+p_plcg2 <- make_gene_panel(donor_expr_long, "PLCG2", is_first = FALSE)
+
+p_combined <- (p_cldn5 | p_plcg2) +
+  plot_annotation(
+    caption = "* p < 0.05  ** p < 0.01  *** p < 0.001  **** p < 0.0001  (MAST padj)",
+    theme   = theme(
+      plot.caption          = element_text(size = 11),
+      plot.caption.position = "plot"
+    )
+  )
+
+print(p_combined)
+
+ggsave(file.path(plots_dir, "CapillaryEC_CLDN5_PLCG2_Expression_MASTasterisks.pdf"),
+       p_combined, width = 5.38, height = 6.93, dpi = 300)
+```
+

@@ -1,0 +1,10 @@
+args<-commandArgs(TRUE)
+dir.create(args[1],recursive=TRUE,showWarnings=FALSE)
+.libPaths(c(args[1],.libPaths()))
+options(repos=c(CRAN="https://cloud.r-project.org"),Ncpus=4,timeout=600)
+needed<-c("MAST","DESeq2","hdf5r","optparse")
+missing<-needed[!vapply(needed,requireNamespace,logical(1),quietly=TRUE)]
+if(length(missing)) BiocManager::install(missing,lib=args[1],ask=FALSE,update=FALSE,Ncpus=4)
+for(p in c(needed,"Seurat","lme4"))cat(p,requireNamespace(p,quietly=TRUE),"\n")
+if(!all(vapply(needed,requireNamespace,logical(1),quietly=TRUE)))stop("Required packages still missing")
+writeLines(capture.output(sessionInfo()),file.path(args[1],"sessionInfo.txt"))

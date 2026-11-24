@@ -1,0 +1,5 @@
+# Analysis provenance
+
+Authors' code: https://github.com/JinmiaoChenLab/NNI_paper commit 74a1a4c0eb987b6004d1471d68244027b2f7ca5f. Existing source zip extracted locally. 07_DEG_bulk.R applies NormalizeData then AverageExpression, rounds normalized means, fits DESeq2 ~0+group, and calls results() without a disease-control contrast. This default coefficient is not the requested disease-control contrast and is not scored as reproduction. Save it for audit, alongside an explicit-contrast variant. Article Methods describe raw donor pseudobulk ~sex+condition with nominal P<.05; that stated-method route is run separately. Article MAST uses sex+sample as fixed covariates, confounded with disease. Rank audit marks its disease coefficient unidentifiable. Original author-labelled cells retained by Fable are used. Methods/code discrepancies prevent claiming an exact complete published-pipeline rerun. DLB/PDD claims are within-paper checks, not AD replication.
+
+No original cluster output or shared package library was modified. All compute runs through NEMO sbatch. Source and output receipts are retained.
