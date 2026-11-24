@@ -1,0 +1,11 @@
+cell_type,meta_tested,meta_hits,joint_tested,joint_hits,shared_tested,meta_hits_shared,joint_hits_shared,hits_both,hits_both_same_direction,meta_k_min,meta_k_max
+Astrocyte,13797,0.0,9453,816,9213,0,805,0,0,2.0,6.0
+Endothelial,6737,0.0,10183,655,6441,0,460,0,0,2.0,3.0
+Excitatory neuron,20887,0.0,19322,1570,18082,0,1515,0,0,2.0,4.0
+Fibroblast,1109,0.0,7278,0,1088,0,0,0,0,2.0,2.0
+Inhibitory neuron,16367,0.0,9601,566,9465,0,561,0,0,2.0,4.0
+Microglia/PVM,8215,0.0,7201,504,6390,0,456,0,0,2.0,5.0
+Mural cell,3011,0.0,7425,17,2948,0,7,0,0,2.0,3.0
+OPC,10604,0.0,8849,124,8212,0,121,0,0,2.0,5.0
+Oligodendrocyte,15707,0.0,9666,597,9488,0,592,0,0,2.0,5.0
+T/NK cell,0,,6458,0,0,0,0,0,0,,

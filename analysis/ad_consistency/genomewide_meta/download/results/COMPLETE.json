@@ -1,0 +1,7 @@
+{
+  "cases": ["AD", "EOAD", "DSAD", "Preclinical AD neuropathology"],
+  "complete": [true],
+  "unit": ["donor/pool"],
+  "model": ["within-study TMM/limma-voom; region adjusted where identifiable"],
+  "input": ["/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/all_cell_types_20261113T134206Z/inputs"]
+}

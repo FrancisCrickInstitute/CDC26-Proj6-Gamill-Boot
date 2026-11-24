@@ -1,0 +1,17 @@
+{
+  "earlier_model_checks": [
+    {
+      "cell_type": "Endothelial",
+      "max_effect_difference": 4.3021142204224816e-14
+    },
+    {
+      "cell_type": "Oligodendrocyte",
+      "max_effect_difference": 3.9968028886505635e-14
+    }
+  ],
+  "gene_cell_tests": 95436,
+  "hits": 4849,
+  "unique_hit_genes": 3675,
+  "global_FDR_hits": 4325,
+  "shortlist": 385
+}

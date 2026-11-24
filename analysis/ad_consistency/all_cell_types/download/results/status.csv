@@ -1,0 +1,90 @@
+"id","cell_type","variant","state","reason","studies","k","n_case","n_control","n_cells"
+"001","Astrocyte","all","complete","","GSE138852;GSE243292;GSE284141;GSE287652;GSE303823;GSE327289",6,41,23,31184
+"002","Astrocyte","strict_AD","complete","","GSE138852;GSE243292;GSE303823;GSE327289",4,23,15,15614
+"003","Astrocyte","age_sex","complete","","GSE284141;GSE327289",2,20,10,13757
+"004","Astrocyte","omit:GSE138852","complete","","GSE243292;GSE284141;GSE287652;GSE303823;GSE327289",5,38,20,28911
+"005","Astrocyte","omit:GSE243292","complete","","GSE138852;GSE284141;GSE287652;GSE303823;GSE327289",5,33,21,23604
+"006","Astrocyte","omit:GSE284141","complete","","GSE138852;GSE243292;GSE287652;GSE303823;GSE327289",5,29,19,18044
+"007","Astrocyte","omit:GSE287652","complete","","GSE138852;GSE243292;GSE284141;GSE303823;GSE327289",5,35,19,28754
+"008","Astrocyte","omit:GSE303823","complete","","GSE138852;GSE243292;GSE284141;GSE287652;GSE327289",5,37,19,26040
+"009","Astrocyte","omit:GSE327289","complete","","GSE138852;GSE243292;GSE284141;GSE287652;GSE303823",5,33,17,30567
+"010","Endothelial","all","complete","","GSE243292;GSE284141;GSE287652;GSE303823;GSE327289",5,40,16,11781
+"011","Endothelial","strict_AD","complete","","GSE243292;GSE303823;GSE327289",3,25,9,7003
+"012","Endothelial","age_sex","complete","","GSE284141;GSE327289",2,28,11,11063
+"013","Endothelial","omit:GSE243292","complete","","GSE284141;GSE287652;GSE303823;GSE327289",4,34,15,11568
+"014","Endothelial","omit:GSE284141","complete","","GSE243292;GSE287652;GSE303823;GSE327289",4,28,12,7329
+"015","Endothelial","omit:GSE287652","complete","","GSE243292;GSE284141;GSE303823;GSE327289",4,37,13,11455
+"016","Endothelial","omit:GSE303823","complete","","GSE243292;GSE284141;GSE287652;GSE327289",4,37,15,11602
+"017","Endothelial","omit:GSE327289","complete","","GSE243292;GSE284141;GSE287652;GSE303823",4,24,9,5170
+"018","Ependymal","all","untestable","No study-region stratum has both AD and Control","",0,0,0,0
+"019","Ependymal","strict_AD","untestable","No study-region stratum has both AD and Control","",0,0,0,0
+"020","Ependymal","age_sex","untestable","Age or sex unavailable or constant","",0,0,0,0
+"021","Ependymal","omit:","untestable","No study-region stratum has both AD and Control","",0,0,0,0
+"022","Excitatory neuron","all","complete","","GSE243292;GSE284141;GSE287652;GSE303823",4,30,14,72800
+"023","Excitatory neuron","strict_AD","complete","","GSE243292;GSE303823",2,12,6,33149
+"024","Excitatory neuron","age_sex","complete","","GSE284141",1,12,4,34929
+"025","Excitatory neuron","omit:GSE243292","complete","","GSE284141;GSE287652;GSE303823",3,22,12,54939
+"026","Excitatory neuron","omit:GSE284141","complete","","GSE243292;GSE287652;GSE303823",3,18,10,37871
+"027","Excitatory neuron","omit:GSE287652","complete","","GSE243292;GSE284141;GSE303823",3,24,10,68078
+"028","Excitatory neuron","omit:GSE303823","complete","","GSE243292;GSE284141;GSE287652",3,26,10,57512
+"029","Fibroblast","all","complete","","GSE243292;GSE284141;GSE287652;GSE327289",4,30,11,2165
+"030","Fibroblast","strict_AD","complete","","GSE243292;GSE327289",2,17,7,1345
+"031","Fibroblast","age_sex","complete","","GSE284141;GSE327289",2,24,9,1943
+"032","Fibroblast","omit:GSE138852","complete","","GSE243292;GSE284141;GSE287652;GSE327289",4,30,11,2165
+"033","Fibroblast","omit:GSE243292","complete","","GSE284141;GSE287652;GSE327289",3,26,10,2039
+"034","Fibroblast","omit:GSE284141","complete","","GSE243292;GSE287652;GSE327289",3,19,8,1441
+"035","Fibroblast","omit:GSE287652","complete","","GSE243292;GSE284141;GSE327289",3,28,10,2069
+"036","Fibroblast","omit:GSE303823","complete","","GSE243292;GSE284141;GSE287652;GSE327289",4,30,11,2165
+"037","Fibroblast","omit:GSE327289","complete","","GSE243292;GSE284141;GSE287652",3,17,5,946
+"038","Inhibitory neuron","all","complete","","GSE138852;GSE243292;GSE284141;GSE287652;GSE303823",5,32,17,31874
+"039","Inhibitory neuron","strict_AD","complete","","GSE138852;GSE243292;GSE303823",3,14,9,12448
+"040","Inhibitory neuron","age_sex","complete","","GSE284141",1,12,4,16989
+"041","Inhibitory neuron","omit:GSE138852","complete","","GSE243292;GSE284141;GSE287652;GSE303823",4,30,14,31381
+"042","Inhibitory neuron","omit:GSE243292","complete","","GSE138852;GSE284141;GSE287652;GSE303823",4,24,15,26398
+"043","Inhibitory neuron","omit:GSE284141","complete","","GSE138852;GSE243292;GSE287652;GSE303823",4,20,13,14885
+"044","Inhibitory neuron","omit:GSE287652","complete","","GSE138852;GSE243292;GSE284141;GSE303823",4,26,13,29437
+"045","Inhibitory neuron","omit:GSE303823","complete","","GSE138852;GSE243292;GSE284141;GSE287652",4,28,13,25395
+"046","Microglia/PVM","all","complete","","GSE138852;GSE243292;GSE284141;GSE287652;GSE303823;GSE327289",6,48,22,15694
+"047","Microglia/PVM","strict_AD","complete","","GSE138852;GSE243292;GSE303823;GSE327289",4,30,14,6359
+"048","Microglia/PVM","age_sex","complete","","GSE284141;GSE327289",2,27,11,10360
+"049","Microglia/PVM","omit:GSE138852","complete","","GSE243292;GSE284141;GSE287652;GSE303823;GSE327289",5,45,19,15206
+"050","Microglia/PVM","omit:GSE243292","complete","","GSE138852;GSE284141;GSE287652;GSE303823;GSE327289",5,40,21,13991
+"051","Microglia/PVM","omit:GSE284141","complete","","GSE138852;GSE243292;GSE287652;GSE303823;GSE327289",5,36,18,7767
+"052","Microglia/PVM","omit:GSE287652","complete","","GSE138852;GSE243292;GSE284141;GSE303823;GSE327289",5,42,18,14286
+"053","Microglia/PVM","omit:GSE303823","complete","","GSE138852;GSE243292;GSE284141;GSE287652;GSE327289",5,44,19,13959
+"054","Microglia/PVM","omit:GSE327289","complete","","GSE138852;GSE243292;GSE284141;GSE287652;GSE303823",5,33,15,13261
+"055","Mural cell","all","complete","","GSE284141;GSE287652;GSE303823;GSE327289",4,33,16,4577
+"056","Mural cell","strict_AD","complete","","GSE303823;GSE327289",2,18,10,2235
+"057","Mural cell","age_sex","complete","","GSE284141;GSE327289",2,27,11,4147
+"058","Mural cell","omit:GSE243292","complete","","GSE284141;GSE287652;GSE303823;GSE327289",4,33,16,4577
+"059","Mural cell","omit:GSE284141","complete","","GSE287652;GSE303823;GSE327289",3,21,12,2467
+"060","Mural cell","omit:GSE287652","complete","","GSE284141;GSE303823;GSE327289",3,30,14,4345
+"061","Mural cell","omit:GSE303823","complete","","GSE284141;GSE287652;GSE327289",3,30,13,4379
+"062","Mural cell","omit:GSE327289","complete","","GSE284141;GSE287652;GSE303823",3,18,9,2540
+"063","Neuron (unresolved)","all","untestable","Need six replicate units total and two per group","GSE287652",1,2,2,382
+"064","Neuron (unresolved)","strict_AD","untestable","No study-region stratum has both AD and Control","",0,0,0,0
+"065","Neuron (unresolved)","age_sex","untestable","Age or sex unavailable or constant","GSE284141",1,2,0,964
+"066","Neuron (unresolved)","omit:GSE243292","untestable","Need six replicate units total and two per group","GSE287652",1,2,2,382
+"067","Neuron (unresolved)","omit:GSE284141","untestable","Need six replicate units total and two per group","GSE287652",1,2,2,382
+"068","Neuron (unresolved)","omit:GSE287652","untestable","No study-region stratum has both AD and Control","",0,0,0,0
+"069","Oligodendrocyte","all","complete","","GSE138852;GSE243292;GSE284141;GSE287652;GSE303823",5,33,17,119865
+"070","Oligodendrocyte","strict_AD","complete","","GSE138852;GSE243292;GSE303823",3,15,9,63024
+"071","Oligodendrocyte","age_sex","complete","","GSE284141",1,12,4,49308
+"072","Oligodendrocyte","omit:GSE138852","complete","","GSE243292;GSE284141;GSE287652;GSE303823",4,30,14,112633
+"073","Oligodendrocyte","omit:GSE243292","complete","","GSE138852;GSE284141;GSE287652;GSE303823",4,25,15,87093
+"074","Oligodendrocyte","omit:GSE284141","complete","","GSE138852;GSE243292;GSE287652;GSE303823",4,21,13,70557
+"075","Oligodendrocyte","omit:GSE287652","complete","","GSE138852;GSE243292;GSE284141;GSE303823",4,27,13,112332
+"076","Oligodendrocyte","omit:GSE303823","complete","","GSE138852;GSE243292;GSE284141;GSE287652",4,29,13,96845
+"077","OPC","all","complete","","GSE138852;GSE243292;GSE284141;GSE287652;GSE303823",5,33,17,14672
+"078","OPC","strict_AD","complete","","GSE138852;GSE243292;GSE303823",3,15,9,7224
+"079","OPC","age_sex","complete","","GSE284141",1,12,4,6295
+"080","OPC","omit:GSE138852","complete","","GSE243292;GSE284141;GSE287652;GSE303823",4,30,14,13381
+"081","OPC","omit:GSE243292","complete","","GSE138852;GSE284141;GSE287652;GSE303823",4,25,15,10943
+"082","OPC","omit:GSE284141","complete","","GSE138852;GSE243292;GSE287652;GSE303823",4,21,13,8377
+"083","OPC","omit:GSE287652","complete","","GSE138852;GSE243292;GSE284141;GSE303823",4,27,13,13519
+"084","OPC","omit:GSE303823","complete","","GSE138852;GSE243292;GSE284141;GSE287652",4,29,13,12468
+"085","T/NK cell","all","complete","","GSE284141;GSE327289",2,16,9,3465
+"086","T/NK cell","strict_AD","complete","","GSE327289",1,14,7,3313
+"087","T/NK cell","age_sex","complete","","GSE284141;GSE327289",2,16,9,3465
+"088","T/NK cell","omit:GSE284141","complete","","GSE327289",1,14,7,3313
+"089","T/NK cell","omit:GSE327289","untestable","Need six replicate units total and two per group","GSE284141",1,2,2,152

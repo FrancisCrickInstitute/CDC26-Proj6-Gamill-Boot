@@ -1,0 +1,14 @@
+{
+  "inputs": [
+    {
+      "path": "results/nfkbia_focus/original/de_results.csv.gz",
+      "sha256": "d0ca5816f9d7a185e7664f124f9af029ae0cde40b99a7075976953407e4d9062"
+    },
+    {
+      "path": "results/results/all_AD_related/de/017.csv.gz",
+      "sha256": "d016aef5bae4e8295c9e9ce453a07bf5995c482b1ae8e3966829733385105ce3"
+    }
+  ],
+  "original_remote": "claims_production_20261113T114044Z/original_grubman/grubman2019/contrast_000/de_results.csv.gz",
+  "note": "Existing full-gene tables; no models refitted; common FDR 0.05 display threshold."
+}
