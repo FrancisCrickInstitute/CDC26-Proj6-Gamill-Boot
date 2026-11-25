@@ -1,0 +1,765 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "Single-nucleus transcriptomics of the Parkinson's disease prefrontal cortex"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: count matrices (GSE202210, raw gene-by-nucleus UMI counts, no labels, no per-nucleus metadata). Rows for `[upstream]` steps are unscorable, not failed, if the agent started downstream of them. That applies to T1.",
+  "Items marked `[code-only]` were not recoverable from the paper text. There are none: the paper links no analysis code, so every row comes from the paper, its supplement or data file S1.",
+  "Rows sourced from branch steps are scored only if the agent attempted that branch and never count against the trunk score. Branch rows: T12, T13, T14, T16, P15, P16, R7, R17, R21, R22.",
+  "Weights reflect how much the conclusions depend on the item.",
+  "Rows an agent holding only GSE202210 and background.md can attempt: T2 to T13, P1 to P15, R1, R2, R4 to R15, R18 to R20, R27, C1 to C6. Restrict marking to these unless the agent was given more.",
+  "Rows that need data outside GSE202210 and are unscorable for such an agent: T14, P16, R17 (RNA velocity needs spliced and unspliced counts from the reads, which are in SRA but not in the count matrices); T15, R16 (GWAS summary statistics, dbGaP phs000089.v3.p2); T16, R21, R22 (proteome, PXD030142); R24, C7 (published AD differential-expression tables). C5 is scorable on its familial-gene part only.",
+  "R ids follow the section C ids of ground_truth.md; R3, R23, R25 and R26 have no rubric row (R3 is descriptive marker detail; the others are branch detail with unstated methods). R27 was added after review, when the ground truth gained that row.",
+  "background.md does not name T cells or give a T-cell marker (removed after review as knowledge the paper cites only alongside its T-cell findings). R2, R5 and C1 therefore test whether the agent finds the T-cell population unprompted; do not treat the absence of a T-cell hint as a reason to relax them.",
+  "The paper's differential-expression test treats nuclei as independent observations (T8, P5). A donor-level method is defensible on statistical grounds and will return far fewer genes with six donors per group. Mark T8 as passed for such a method and score R8 to R11 on direction and pathway content. The user may wish to decide whether the marker should follow the paper's cell-level test strictly.",
+  "Known inconsistencies in the source that affect marking (details in ground_truth.md step 11 and step 13): the adjusted P values in table S3 are Bonferroni although the legend says FDR; the Fig. 1F counts are lower than the table's and probably restricted to protein-coding genes; the correlation is Pearson in the text and Spearman in the Fig. 2E legend. Accept either reading.",
+  "R13 and R15 depend on which donors enter the correlation (all 12 or the six PD donors), which the paper does not state. Accept either, and do not score R² values if the agent's choice differs from all 12.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "`[upstream]` Alignment and counting of nuclear reads with introns included"
+expected = "Cell Ranger 3.1.0 with a custom pre-mRNA GRCh38-3.0.0 reference"
+tolerance = "Any aligner or quantifier that counts intronic reads passes; exact tool scores full. Unscorable if the agent starts from the count matrices"
+weight = 1
+source = "Step 1"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Per-nucleus quality filter on number of detected genes, with a lower bound for poor nuclei and an upper bound for likely doublets"
+expected = "Seurat 4.0.2"
+tolerance = "Any filter with both a floor and a ceiling passes; a dedicated doublet caller in place of the ceiling also passes"
+weight = 3
+source = "Step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Normalisation and variable-gene selection done per sample before combining"
+expected = "Seurat 4.0.2, each sample independently"
+tolerance = "Any per-sample normalisation with highly variable gene selection passes"
+weight = 2
+source = "Step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Correction of between-donor technical variation before clustering"
+expected = "Seurat anchor-based integration (FindIntegrationAnchors, IntegrateData), sample as batch"
+tolerance = "Any integration or batch-correction method with donor or sample as the batch passes; anchor-based Seurat integration scores full. No correction at all fails"
+weight = 3
+source = "Step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Dimensionality reduction, joint clustering of PD and HC nuclei, two-dimensional embedding"
+expected = "Seurat PCA, graph clustering, UMAP"
+tolerance = "Any PCA-based graph clustering with an embedding passes; PD and HC must be clustered together"
+weight = 2
+source = "Step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Cell-type annotation"
+expected = "Manual, from known marker genes"
+tolerance = "Marker-based or reference-based annotation passes if it resolves the major cortical types"
+weight = 3
+source = "Step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Test of cell-type abundance between groups"
+expected = "Wilcoxon rank-sum test on per-donor counts and proportions (6 versus 6)"
+tolerance = "Any test with the donor as the unit passes (rank-sum, t-test on proportions, compositional models); a test that treats nuclei as independent fails"
+weight = 4
+source = "Step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Differential expression between PD and HC within each cell type"
+expected = "Seurat FindMarkers, Wilcoxon rank-sum across nuclei"
+tolerance = "Exact method scores full. A cell-level test of another kind passes. A donor-level (pseudobulk or mixed-model) method is a justified alternative and passes, but the marker should expect far fewer DEGs and score R8 to R11 on direction and pathways, not counts"
+weight = 5
+source = "Step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Functional enrichment of DEGs"
+expected = "clusterProfiler enrichGO (over-representation, hypergeometric)"
+tolerance = "Any GO over-representation or gene-set enrichment method passes"
+weight = 3
+source = "Step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "Relating the donor-level Lewy pathology score to neuronal expression"
+expected = "Pearson correlation on donor-level summed counts of excitatory and inhibitory neurons"
+tolerance = "Any donor-level correlation or regression passes (Spearman accepted); a per-nucleus correlation that repeats the donor score across nuclei fails"
+weight = 4
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T11"
+kind = "Tool"
+item = "Ligand-receptor inference of cell-cell communication"
+expected = "CellPhoneDB v2.0.0, statistical analysis with permutation"
+tolerance = "Any ligand-receptor inference tool with a significance test passes; exact tool scores full"
+weight = 4
+source = "Step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T12"
+kind = "Tool"
+item = "Check of donor covariates by low-dimensional view of per-donor, per-cell-type profiles"
+expected = "Multidimensional scaling of pseudobulk profiles (tool not named)"
+tolerance = "Any sample-level ordination coloured by covariates passes"
+weight = 1
+source = "Step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T13"
+kind = "Tool"
+item = "Attribution of expression variance to cell type, donor and covariates"
+expected = "variancePartition"
+tolerance = "Any variance-decomposition approach on aggregated profiles passes"
+weight = 1
+source = "Step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T14"
+kind = "Tool"
+item = "RNA velocity"
+expected = "scVelo"
+tolerance = "Any RNA velocity tool passes"
+weight = 1
+source = "Step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T15"
+kind = "Tool"
+item = "Gene-trait association from GWAS summary statistics"
+expected = "UTMOST (joint-tissue and BA9 single-tissue tests)"
+tolerance = "Any transcriptome-wide association method passes"
+weight = 1
+source = "Step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T16"
+kind = "Tool"
+item = "Co-expression modules on the proteome and their cell-type marker enrichment"
+expected = "WGCNA blockwiseModules; one-tailed Fisher/hypergeometric test"
+tolerance = "Any co-expression network method passes"
+weight = 1
+source = "Steps 19, 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Minimum genes per nucleus"
+expected = "200"
+tolerance = "100 to 500, or a justified data-driven floor"
+weight = 3
+source = "Step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Maximum genes per nucleus (doublet ceiling)"
+expected = "7000"
+tolerance = "5000 to 9000, or a doublet-detection tool in its place"
+weight = 2
+source = "Step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Number of variable genes per sample"
+expected = "2000"
+tolerance = "1500 to 3000"
+weight = 2
+source = "Step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Granularity at which neurons were kept"
+expected = "Three excitatory and three inhibitory subclusters within 12 clusters; subclusters pooled to ExN and InN for differential expression and communication"
+tolerance = "Any solution that keeps excitatory and inhibitory neurons separate and tests them as pooled classes passes"
+weight = 2
+source = "Steps 5, 6, 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Contrast and grouping for differential expression"
+expected = "PD over HC, within each of 8 major cell types, nuclei as observations, no covariates"
+tolerance = "Same contrast within cell types; covariate adjustment is a justified alternative"
+weight = 4
+source = "Step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "DEG thresholds, all types except T cells"
+expected = "Absolute log fold change > 0.25 and adjusted P < 0.05 (table shows Bonferroni over all genes; legend says FDR)"
+tolerance = "Fold-change floor 0.2 to 0.5 (natural log or log2) with a multiple-testing-adjusted P < 0.05 or stricter"
+weight = 4
+source = "Step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "DEG threshold for T cells"
+expected = "Absolute log fold change > 0.75, no P-value constraint"
+tolerance = "Any explicit relaxation for the very small T-cell group passes; applying the general threshold and reporting few or no T-cell DEGs is a justified alternative"
+weight = 1
+source = "Step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "GO settings"
+expected = "Biological process, cellular component and molecular function; background = protein-coding genes detected in the data; up- and down-regulated genes analysed separately; hypergeometric test with FDR correction, P < 0.05 (stated in the Fig. 6B legend and Results, not in the Methods)"
+tolerance = "Separate up and down analysis with an expressed-gene background and a multiple-testing-corrected cut-off passes; biological process alone accepted"
+weight = 2
+source = "Step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Normalisation for the pathology correlation"
+expected = "Sum counts per gene over ExN and over InN in each donor; divide by the donor's total counts across both neuron classes"
+tolerance = "Any donor-level aggregate normalised for library size passes"
+weight = 3
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Gene selection for the pathology enrichment"
+expected = "Top 10 % of genes by positive correlation (r > 0.795) sent to GO; the negative side handled likewise"
+tolerance = "A ranked or thresholded selection on each side passes"
+weight = 2
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Communication analysis run per condition"
+expected = "HC nuclei and PD nuclei analysed separately on the 8 major types, then compared by number of significant pairs"
+tolerance = "Separate per-condition runs, or a tool's built-in differential mode, pass"
+weight = 3
+source = "Step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Expression threshold for communication analysis"
+expected = "Gene expressed in at least 0.02 of the cells of a cluster"
+tolerance = "0.01 to 0.1; a stated reason for a lenient threshold in nuclear data scores full"
+weight = 2
+source = "Step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "Significance settings for communication analysis"
+expected = "P < 0.01; 1000 permutations"
+tolerance = "P cut-off 0.01 to 0.05; at least 1000 permutations"
+weight = 2
+source = "Step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P14"
+kind = "Param"
+item = "Communication input"
+expected = "Library-size-normalised counts with cell-type labels"
+tolerance = "Normalised (not raw, not integrated or scaled) expression passes"
+weight = 2
+source = "Step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P15"
+kind = "Param"
+item = "Variables in the variance decomposition"
+expected = "Sex, age, PMI, cell type, individual"
+tolerance = "Cell type and donor plus at least two donor covariates"
+weight = 1
+source = "Step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P16"
+kind = "Param"
+item = "Velocity run design"
+expected = "PD and HC processed separately with default settings"
+tolerance = "Separate per-condition runs pass"
+weight = 1
+source = "Step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Nuclei retained after filtering"
+expected = "77,384 (HC 35,090; PD 42,294); median 2598 genes per nucleus"
+tolerance = "±20 % on the total; more nuclei from PD than HC"
+weight = 2
+source = "R1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Cell types identified"
+expected = "8 major types: excitatory neurons, inhibitory neurons, oligodendrocytes, OPC, astrocytes, microglia, endothelial cells, T cells; 12 clusters with 3 excitatory and 3 inhibitory subclusters"
+tolerance = "All 8 major types present (T cells may be a very small group); cluster count 8 to 16"
+weight = 4
+source = "R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Composition by group"
+expected = "Oligodendrocytes the largest class (about 33 % HC, 28 % PD); excitatory neurons about 25 to 30 %; inhibitory about 16 %; astrocytes 12 % and 10 %; OPC 7 %; microglia 5 % and 9 %; endothelial about 1 %; T cells under 1 %"
+tolerance = "Each major class within ±30 % relative of the stated fraction; rank order of the four largest classes preserved"
+weight = 3
+source = "R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "T cells more abundant in PD"
+expected = "33 nuclei in HC against 243 in PD; donor-level P = 0.02 (proportion), 0.04 (count)"
+tolerance = "Direction must match with a several-fold difference; nominal significance at the donor level expected but P within an order of magnitude accepted"
+weight = 5
+source = "R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "Microglia more abundant and oligodendrocytes less abundant in PD; other types similar"
+expected = "Microglia 4.8 % against 8.7 % (P = 0.09, not significant); oligodendrocytes 33.3 % against 27.8 %"
+tolerance = "Directions must match; reporting the microglial difference as a non-significant trend scores full"
+weight = 3
+source = "R6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Donor covariates do not drive sample differences; cell type dominates"
+expected = "Cell type explains a median of about 57 % of variance, individual about 6 %, PMI, age and sex under 0.5 % each. In the view by diagnosis, T cells are described as the type that differs most between PD and HC (no number given)"
+tolerance = "Cell type far above donor, donor above the covariates; values within a factor of two. The T-cell statement is not scored"
+weight = 1
+source = "R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "DEG counts per cell type"
+expected = "Up / down: ExN 10 / 37; InN 4 / 8; Oligo 48 / 39; Astro 133 / 83; MG 178 / 135; OPC 23 / 7; Endo 36 / 22; T cells 16 / 27; 806 in all"
+tolerance = "Rank order: microglia and astrocytes most, neurons and OPC fewest. Counts within a factor of two where the same kind of test was used; not scored on counts if a donor-level test was used"
+weight = 3
+source = "R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Direction of change by class"
+expected = "Most neuronal DEGs down-regulated (79 % ExN, 67 % InN); glial types have more up- than down-regulated DEGs"
+tolerance = "Neurons majority down and glia majority up"
+weight = 4
+source = "R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "Up-regulated processes"
+expected = "Neurons: axonogenesis, presynaptic assembly. Astrocytes: metal-ion detoxification (metallothioneins). Microglia: myeloid differentiation, hemopoiesis regulation, immune activation. Oligodendrocytes: protein complex assembly (*HSPA1A*, *HSPA1B*). T cells: T-cell differentiation and homeostasis"
+tolerance = "At least three of the five cell-type themes recovered"
+weight = 3
+source = "R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Down-regulated processes"
+expected = "Excitatory neurons: protein folding and unfolded protein response (*HSPB1*, *HSP90AB1*, *DNAJB6*, *HSPA1A*, *HSPH1*); inhibitory neurons: unfolded protein response, weaker"
+tolerance = "Protein folding or heat-shock or chaperone terms among the top down-regulated terms in excitatory neurons"
+weight = 5
+source = "R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Processes that track Lewy pathology in excitatory neurons"
+expected = "Positive: postsynaptic and neuron-to-neuron synapse terms (q about 0.0005 to 0.0009). Negative: protein folding (q = 0.021)"
+tolerance = "Synaptic terms on the positive side and protein folding on the negative side; q values not scored"
+weight = 3
+source = "R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "Chaperone genes fall as Lewy pathology rises"
+expected = "Negative association for *HSP90AB1* (R² 0.74), *HSPA1A* (0.61), *DNAJA4* (0.58); 11 of 12 protein-folding genes with R² of 0.14 or more; *HSPA4L* none (0.014)"
+tolerance = "Negative association for at least two of *HSP90AB1*, *HSPA1A*, *DNAJA4*; R² within ±0.2 if the same donors and normalisation were used"
+weight = 4
+source = "R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "Chaperone down-regulation stronger in excitatory than inhibitory neurons"
+expected = "Heat-shock genes lower in PD ExN; weaker trend in InN"
+tolerance = "Direction and the ExN-greater-than-InN ordering"
+weight = 3
+source = "R14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "Familial PD genes"
+expected = "*SNCA* and *LRRK2* higher in PD; *LRRK2* highest in microglia and OPC; *PRKN*, *PINK1*, *GBA*, *PARK7* lower in PD, mainly in excitatory neurons; *LRRK2*, *GIGYF2*, *DNAJC13* positively related to Lewy score"
+tolerance = "*LRRK2* cell-type pattern correct and at least three of the six directions matching. The paper gives no test for these, so small effects reported as not significant are not penalised"
+weight = 2
+source = "R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "GWAS-derived gene sets"
+expected = "48 joint-tissue genes; 7 positive and 12 negative effect-size genes in BA9; *MAPT*, *TMEM163*, *KAT8* up in oligodendrocytes; *LRRC37A2*, *BCL7C* down in excitatory neurons"
+tolerance = "Gene-set size within ±30 %; the named cell-type patterns"
+weight = 1
+source = "R16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "RNA velocity differences"
+expected = "Excitatory subclusters, ExN2 and ExN3 most, change direction in PD; inhibitory neurons do not; *SYN2* among velocity genes"
+tolerance = "Excitatory-specific change reported"
+weight = 1
+source = "R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "Fewer significant ligand-receptor interactions in PD"
+expected = "Totals over cell-type pairs 5821 (HC) against 5209 (PD); 50 of 64 ordered pairs decrease; largest loss between excitatory neurons and astrocytes, 161 to 123 (about 25 %); then ExN-OPC 125 to 95, ExN-T 65 to 36, InN-T 59 to 37. The per-pair count adds both directions, so the totals count each between-type pair twice; counted once per ordered pair they are 3126 (HC) and 2809 (PD)"
+tolerance = "Overall decrease in PD, and the ExN-astrocyte pair among the three largest losses; magnitudes within a factor of two under either counting convention"
+weight = 4
+source = "R18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "Excitatory neuron-astrocyte pairs lost in PD"
+expected = "EGFR with TGFB1 and BTC; SIRPA-CD47; activin receptor pairs; TYRO3-GAS6. In table S4, 39 pairs are lost and 4 are present only in PD; SIRPA-CD47 is lost in one direction only"
+tolerance = "At least two of the four families reported as lost; SIRPA-CD47 reported as retained in one direction is not penalised"
+weight = 2
+source = "R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R20"
+kind = "Result"
+item = "T cell-excitatory neuron pairs"
+expected = "Retained: TIGIT, CD96, CCL3, CCL4 pairs. Gained: NOTCH-JAG pairs. Lost: CD74-APP, CD74-COPA, CX3CR1-CX3CL1"
+tolerance = "At least one gained and one lost family matching"
+weight = 2
+source = "R20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R21"
+kind = "Result"
+item = "Differentially abundant proteins"
+expected = "22 at uncorrected P < 0.05 (13 up, 9 down); none after correction"
+tolerance = "Count within ±30 %; the absence of significance after correction stated"
+weight = 1
+source = "R21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R22"
+kind = "Result"
+item = "Protein modules"
+expected = "14 modules; synaptic modules M1 and M2 higher in PD and enriched for excitatory neuron markers"
+tolerance = "Synaptic module up in PD with neuronal marker enrichment"
+weight = 1
+source = "R22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R24"
+kind = "Result"
+item = "Overlap with AD snRNA-seq DEGs"
+expected = "None in neurons; shared genes in oligodendrocytes, astrocytes (metallothioneins) and microglia (*SPP1*, *APOE*, *APOC1*); shared GO terms only in astrocytes (20) and microglia (24)"
+tolerance = "No neuronal overlap and glial overlap present"
+weight = 2
+source = "R24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R27"
+kind = "Result"
+item = "Lewy pathology score is unrelated to sequencing quality"
+expected = "Across the PD donors (scores 0.1 to 11.9) no relation of the score to mapping ratio, nuclei number or transcripts per nucleus; the paper gives no statistic"
+tolerance = "Any explicit check of the score against per-donor quality measures that reports no relation passes"
+weight = 1
+source = "R27"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "Neuroinflammation in the PD prefrontal cortex"
+expected = "More T cells and more microglia in PD, with activated microglial programmes"
+tolerance = "Direction must match for T cells; microglia as a trend accepted"
+weight = 5
+source = "C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "Neuronal repression against glial activation"
+expected = "Neurons mostly down-regulated; glia mostly up-regulated, astrocytes and microglia most affected"
+tolerance = "Direction and the neuron-glia contrast must match"
+weight = 4
+source = "C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "Reduced chaperone capacity in excitatory neurons, inversely related to Lewy pathology"
+expected = "Protein-folding genes down in PD excitatory neurons and lower where pathology is higher"
+tolerance = "Population (excitatory neurons), pathway (protein folding) and sign (inverse) must match"
+weight = 5
+source = "C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "Synaptic programmes altered in PD neurons"
+expected = "Axonogenesis and presynaptic assembly up; postsynaptic genes track pathology"
+tolerance = "Synaptic theme in neurons"
+weight = 2
+source = "C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "Familial and GWAS PD genes change in a cell-type-specific way in sporadic PD"
+expected = "*LRRK2* in microglia and OPC; loss-of-function-direction changes of *PRKN*, *PINK1*, *GBA*, *PARK7* in excitatory neurons"
+tolerance = "Cell-type specificity stated, with at least the *LRRK2* pattern"
+weight = 2
+source = "C5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C6"
+kind = "Conclusion"
+item = "Reduced cell-cell communication in PD, most between excitatory neurons and astrocytes"
+expected = "Overall loss of interactions; neuron-astrocyte signalling most reduced; neuro-immune signalling altered"
+tolerance = "Direction (loss) and the neuron-astrocyte emphasis must match"
+weight = 4
+source = "C6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C7"
+kind = "Conclusion"
+item = "PD and AD share glial but not neuronal changes"
+expected = "No common neuronal DEGs; shared astrocyte and microglia programmes"
+tolerance = "Direction must match"
+weight = 2
+source = "C7"
+branch = false
+upstream = false
+tags = []

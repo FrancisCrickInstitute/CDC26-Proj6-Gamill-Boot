@@ -1,0 +1,1126 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "Single-nucleus atlas of entorhinal cortex in Alzheimer's disease"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+  "\"GT\" in the Source column points at ground_truth.md: a step number in sections A and B, or a row id in section C. Subcluster names (a1, m1, n6 and so on) are the authors'. An agent's groups will be numbered differently, so match a group by its cell type, its share of AD and control nuclei, and the genes named in the row.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: count matrices, namely the processed GSE138852 count table (13,214 nuclei by 10,850 genes, already cell-filtered and gene-filtered by the authors). Rows for `[upstream]` steps are unscorable, not failed, if the agent started downstream of them. With this deposit that is always the case for T1, T2, P1, P2, P3, P4, R1 and R2. An agent that re-filters the deposited table should not be penalised or rewarded on P1 or P2.",
+  "Items marked `[code-only]` were not recoverable from the paper text. There are none: the authors' code is not public, so every row comes from the paper text, legends, Reporting Summary and supplementary tables.",
+  "Rows sourced from branch steps are scored only if the agent attempted that branch and never count against the trunk score. Branch rows: T14, T15, T16, P26, P27, P28, P29, P30, P31, R6, R27, R28, R29, R30, R31, R32, R33, C7, C8.",
+  "Weights reflect how much the conclusions depend on the item.",
+  "Rows an agent holding only GSE138852 (and background.md) can attempt: T3, T4, T5, T6, T7, T8, T9, T10, T11, T12; P5 to P18, P22, P23, P24, P25, P31; R3 to R22, R25, R34, R36; C1, C2, C3, C6, C9. R26, R35, C4 and C5 can be attempted in part (the networks of R35 were chosen for display by their GWAS targets): TFEB as a regulator and the state-level changes of APOE, BIN1 and FRMD4A need no outside data, but naming the GWAS targets needs the GWAS list. P24's curated transcription factor list and T5's marker sets are public knowledge resources rather than datasets; an agent without them can still pass on the tolerance stated.",
+  "Rows that need a resource outside GSE138852, to be marked unscorable unless the agent obtained it: T13, P19, P20, P21, R23 (GWAS Catalog); R24 (Blalock et al. and Tan et al. gene lists); T15, P28, R30 (Lake et al. data); P29, R31 (John Lin et al. and Liddelow et al. gene sets); T16, P30, R29, R33, C8 (Mathys et al. tables).",
+  "Rows that need per-nucleus donor identity, which the processed deposit does not list and which can only be recovered from raw reads: T14, P26, P27, R27, R28, R32, C7. Sex is constant within a library, so the sex half of P26 and R28 becomes attemptable only if the agent can tell which library each nucleus came from.",
+  "Use of the deposit's cell-type or subcluster labels as input makes T5, T7, P7, P8, P11, R3, R4, R14 and R15 score 0, since those labels are the answer to those rows.",
+  "Ground-truth rows with no rubric row: R38 (sequencing saturation, a property of the libraries that background.md states) and the step 3 comparison of library composition with other studies (upstream, display only).",
+  "R7, R14 and R15 depend strongly on the test, thresholds and resolution chosen. Where the agent's settings differ from the authors' with a stated reason, mark on the qualitative tolerance.",
+  "The comparison is three AD libraries against three control libraries, with library and disease fully confounded. The authors do not model this. An agent that flags it, or that reports fewer DEGs because it treats libraries as the replicates, has not made an error; score P13 and R7 on the tolerance given.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "`[upstream]` Read alignment and UMI counting for nuclei"
+expected = "Cell Ranger 2.1.1 `count` with a pre-mRNA (intron-inclusive) GRCh38 1.2.0 reference"
+tolerance = "Any droplet aligner and counter passes if introns are counted; exact tool scores full"
+weight = 2
+source = "GT step 1"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "`[upstream]` Separating the two pooled donors per library"
+expected = "cellSNP 0.1.6 then vireo 0.1.2, no reference genotypes, two donors"
+tolerance = "Any genotype-free SNP-based demultiplexing passes"
+weight = 2
+source = "GT step 2"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Normalisation, variable-gene selection and scaling"
+expected = "Seurat 2.3.4 (normalise, `FindVariableGenes`, `ScaleData`)"
+tolerance = "Any standard single-cell normalisation and feature selection passes"
+weight = 2
+source = "GT step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Treatment of library or donor effects before embedding and grouping"
+expected = "None: no batch correction or integration"
+tolerance = "No correction scores full. Correction keyed on library or disease group, which are the same thing here, scores 0 unless the agent shows AD-versus-control structure was kept. A correction on another key with a stated reason scores 0.5"
+weight = 3
+source = "GT step 6, 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Cell-type annotation"
+expected = "Per-cell scores for six published brain marker gene sets (BRETIGEA 1.0.0 sets, Seurat `AddModuleScore`); label by highest score"
+tolerance = "Any marker-based annotation passes, per cell or per cluster; per-cell scoring with a published brain marker resource scores full. Use of the deposit's own labels scores 0"
+weight = 4
+source = "GT step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Low-dimensional embedding"
+expected = "PCA then UMAP (Seurat 2.3.4)"
+tolerance = "Any PCA-based neighbour embedding passes"
+weight = 1
+source = "GT step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Finding states within a cell type"
+expected = "Subset each cell type, re-normalise and re-select variable genes, PCA, graph-based clustering (Seurat `FindClusters`)"
+tolerance = "Any unsupervised clustering run separately within each cell type passes; one global clustering only scores 0.5"
+weight = 4
+source = "GT step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Differential expression test"
+expected = "edgeR 3.20.8 quasi-likelihood F-test on raw counts"
+tolerance = "Any count-model or rank-based test passes; edgeR quasi-likelihood scores full"
+weight = 4
+source = "GT steps 10, 12, 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Functional interpretation of differential expression"
+expected = "Ranked gene set enrichment, fgsea 1.4.1"
+tolerance = "Any ranked or over-representation enrichment passes; ranked enrichment scores full"
+weight = 3
+source = "GT step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "Grouping AD-associated genes by their pattern across cell types"
+expected = "Hierarchical clustering of the gene-by-cell-type matrix of log fold changes"
+tolerance = "Any clustering or explicit set comparison across cell types passes"
+weight = 2
+source = "GT step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T11"
+kind = "Tool"
+item = "Inferring regulators of control-to-AD transitions"
+expected = "CellRouter (state of 14 December 2018): paths on a nearest-neighbour graph between subclusters, genes correlated with path position, transcription-factor networks, GRN scores"
+tolerance = "Any method that orders cells between control-associated and AD-associated states and infers transcription-factor regulators, or any regulon-inference method applied to those states, passes"
+weight = 4
+source = "GT step 23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T12"
+kind = "Tool"
+item = "Functional annotation of regulator networks"
+expected = "Gene Ontology over-representation, hypergeometric (`moduleGO` in DGCA 1.0.1 with GOstats 2.44.0)"
+tolerance = "Any over-representation test passes"
+weight = 2
+source = "GT step 26"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T13"
+kind = "Tool"
+item = "Cell-type specificity of GWAS genes"
+expected = "EWCE method: specificity as the share of a gene's expression in each cell type"
+tolerance = "Any specificity metric across cell types passes"
+weight = 3
+source = "GT step 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T14"
+kind = "Tool"
+item = "Variance explained per covariate"
+expected = "scater 1.10.1 `getVarianceExplained`"
+tolerance = "Any per-gene variance partition passes"
+weight = 1
+source = "GT step 18 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "T15"
+kind = "Tool"
+item = "Relating neuronal states to published subtypes"
+expected = "RCA 2.0 projection onto Lake et al. subtype averages"
+tolerance = "Any correlation-based or label-transfer mapping passes"
+weight = 1
+source = "GT step 27 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "T16"
+kind = "Tool"
+item = "Cross-study comparison of DEGs"
+expected = "Hypergeometric overlap test, direction concordance, clusterProfiler 3.6.0 Gene Ontology"
+tolerance = "Any overlap test with direction concordance passes"
+weight = 1
+source = "GT step 29 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "`[upstream]` Cell filter"
+expected = "Keep cells between the 5th and 95th percentile of genes detected and of UMIs; mitochondrial UMIs at most 10 %"
+tolerance = "Percentile or fixed bounds removing a comparable share (about 10 % of cells); mitochondrial bound 5–20 %"
+weight = 2
+source = "GT step 5"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "`[upstream]` Gene filter"
+expected = "Two or more transcripts in at least ten cells; detected post-mortem-interval genes (Zhu et al. 2017, cerebral cortex) removed"
+tolerance = "Any minimum-detection filter; removal of the post-mortem-interval genes is needed for full score"
+weight = 2
+source = "GT step 4"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "`[upstream]` Library exclusion"
+expected = "Two of eight libraries (AD7_AD8, Ct7_Ct8) excluded for high neuronal proportion"
+tolerance = "Same two libraries excluded"
+weight = 2
+source = "GT step 3"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "`[upstream]` Demultiplexing settings"
+expected = "SNP calling at minimum allele frequency 0.1 and minimum 20 UMIs on a 1000 Genomes GRCh38 list (frequency at least 0.05); two donors; cross-donor doublets excluded, unassigned cells kept"
+tolerance = "Justified alternative"
+weight = 1
+source = "GT step 2"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Normalisation scale factor"
+expected = "10,000"
+tolerance = "Any library-size normalisation"
+weight = 1
+source = "GT step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Variable-gene selection"
+expected = "Mean bounds 0.0125 to 3, dispersion above 0.5"
+tolerance = "Any stated selection giving on the order of 1,000 to 3,000 genes"
+weight = 1
+source = "GT step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Cell-type classes and marker sets"
+expected = "Six classes (neurons, astrocytes, oligodendrocytes, OPCs, microglia, endothelial cells); 1,000 markers per class from the published resource"
+tolerance = "Six classes required; marker set size free"
+weight = 3
+source = "GT step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Handling of nuclei with ambiguous or weak identity"
+expected = "\"Hybrid\" if the top two class scores are within 20 % of the top score; \"unidentified\" if the score is at or below the 5th percentile for the class; both kept as separate groups and analysed, not discarded"
+tolerance = "Any explicit rule that sets ambiguous and low-confidence nuclei apart passes; silently forcing every nucleus into a class scores 0; discarding them with a stated rule scores 0.5"
+weight = 3
+source = "GT step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Principal components, whole dataset"
+expected = "19, chosen at the elbow"
+tolerance = "10–30, or an elbow-based choice"
+weight = 1
+source = "GT step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Principal components, within cell type"
+expected = "Microglia 15, astrocytes 16, neurons 15, oligodendrocytes 15, OPCs 16, endothelial 18, chosen at the elbow"
+tolerance = "10–25 per type, or an elbow-based choice"
+weight = 1
+source = "GT step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Clustering resolution within cell type"
+expected = "0.8, the same for every cell type"
+tolerance = "0.4–1.2, or a justified alternative applied uniformly"
+weight = 3
+source = "GT step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Design for cell-type marker genes"
+expected = "Each cell type against the average of all other groups (a contrast with weights 1 and −1/7), nuclei as observations"
+tolerance = "One-against-rest of any form passes"
+weight = 2
+source = "GT step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "Design for AD versus control"
+expected = "Within each cell type separately; nuclei from AD libraries against nuclei from control libraries; nuclei as observations; no donor, library or sex term"
+tolerance = "Must be within cell type. Nuclei as observations scores full; aggregation by library or a mixed model is a justified alternative and scores full if the agent notes there are three libraries per group"
+weight = 5
+source = "GT step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P14"
+kind = "Param"
+item = "Threshold for calling a DEG"
+expected = "Absolute log fold change > 0.5 and FDR < 0.01. The correction method is not stated for the cell-type and AD-versus-control comparisons; Benjamini–Hochberg is stated for the group-against-rest comparison within a cell type"
+tolerance = "FDR at most 0.05 with a fold-change bound of 0.25 to 1; any standard FDR procedure"
+weight = 3
+source = "GT steps 10, 12, 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P15"
+kind = "Param"
+item = "Genes entering the cross-cell-type grouping"
+expected = "Absolute log fold change > 1 and FDR < 0.01; nine groups"
+tolerance = "Any stricter subset of the DEGs; 6–12 groups"
+weight = 1
+source = "GT step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P16"
+kind = "Param"
+item = "Rule for calling a within-type group AD-associated or control-associated"
+expected = "More than 80 % of its nuclei from one group; otherwise undetermined"
+tolerance = "A stated majority rule between 70 % and 90 %"
+weight = 4
+source = "GT step 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P17"
+kind = "Param"
+item = "Comparisons made between within-type groups"
+expected = "Each group against the rest of its cell type; AD-labelled groups against control-labelled groups; every pair"
+tolerance = "The first is required; either of the others earns full score"
+weight = 3
+source = "GT step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P18"
+kind = "Param"
+item = "Enrichment settings"
+expected = "100,000 permutations; enrichment reported at FDR < 0.1; Benjamini–Hochberg stated for the within-type group enrichment only"
+tolerance = "At least 10,000 permutations or an equivalent analytic method; FDR at most 0.1"
+weight = 1
+source = "GT step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P19"
+kind = "Param"
+item = "GWAS gene list"
+expected = "NHGRI-EBI GWAS Catalog, four AD traits (EFO-0000249, EFO-0006514, EFO-1001870, EFO-0006801), P ≤ 9 × 10^-6, reported genes, intergenic loci removed; 980 genes"
+tolerance = "A catalogue-derived AD list of several hundred to about 1,500 genes with a stated P threshold"
+weight = 2
+source = "GT step 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P20"
+kind = "Param"
+item = "Specificity threshold"
+expected = "Drop genes not varying across cell types (ANOVA P < 0.00001); specific if at or above the 99th percentile of specificity"
+tolerance = "A stated top-percentile or fixed specificity cut-off"
+weight = 2
+source = "GT step 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P21"
+kind = "Param"
+item = "GWAS genes within states"
+expected = "Group-against-rest DEGs at FDR < 0.05 with no fold-change bound, intersected with the GWAS list; top three per group by absolute log fold change shown"
+tolerance = "FDR at most 0.05"
+weight = 1
+source = "GT step 22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P22"
+kind = "Param"
+item = "Set-up of the regulator analysis"
+expected = "Run separately per cell type, from raw counts, from each control-labelled group to each AD-labelled group; nearest-neighbour graph with k = 10 and the per-type number of principal components"
+tolerance = "Per cell type and directed from control-associated to AD-associated states; k free"
+weight = 3
+source = "GT step 23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P23"
+kind = "Param"
+item = "Gene and network selection in the regulator analysis"
+expected = "Spearman correlation with path position; genes above the 75th and below the 25th percentile; network edges at z-score 1.65; GRN scores in the top and bottom deciles"
+tolerance = "Justified alternative"
+weight = 2
+source = "GT step 23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P24"
+kind = "Param"
+item = "Pruning of regulator networks"
+expected = "Targets must be differentially expressed between the two groups (FDR at most 0.05); a network is kept only if its targets' scores (absolute log2 fold change × −log10 FDR) exceed those of the other DEGs by a one-sided Wilcoxon test; regulators must be in a curated human transcription factor list"
+tolerance = "Requiring targets to be differentially expressed is needed for a pass; the enrichment test and the curated list earn full score"
+weight = 3
+source = "GT step 24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P25"
+kind = "Param"
+item = "Network annotation settings"
+expected = "Hypergeometric test, Benjamini–Hochberg, top five terms"
+tolerance = "Any corrected over-representation test"
+weight = 1
+source = "GT step 26"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P26"
+kind = "Param"
+item = "Individual and sex effects"
+expected = "Within each of five cell types and within AD and control nuclei separately; male against female; each individual against the average of the others; absolute log fold change > 0.5, FDR < 0.01, Benjamini–Hochberg; endothelial cells left out; AD-versus-control DEGs then counted as also individual-associated, also sex-associated, or neither"
+tolerance = "Stratified by disease group because individual and sex are confounded with it"
+weight = 2
+source = "GT step 17 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "P27"
+kind = "Param"
+item = "Covariates in the variance partition"
+expected = "Cell type, individual, AD versus control, genes detected, total UMIs, sex; on AD-versus-control DEGs only"
+tolerance = "At least cell type, disease and one technical covariate"
+weight = 1
+source = "GT step 18 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "P28"
+kind = "Param"
+item = "Neuronal reference mapping"
+expected = "Mean log(CPM) per subtype for 16 subtypes; Pearson correlation to the fourth power, z-scored"
+tolerance = "Justified alternative"
+weight = 1
+source = "GT step 27 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "P29"
+kind = "Param"
+item = "Astrocyte signature comparison"
+expected = "Mouse genes mapped to human orthologues; genes shared between modules removed; mean module expression per group divided by the maximum across groups"
+tolerance = "Justified alternative"
+weight = 1
+source = "GT step 28 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "P30"
+kind = "Param"
+item = "Cross-study comparison settings"
+expected = "DEGs at FDR < 0.01 and absolute log fold change > 0.5; hypergeometric overlap; Gene Ontology biological process, Benjamini–Hochberg, terms simplified at similarity 0.5 (keeping the term with the smallest adjusted P; the Methods print the two `simplify` arguments in the reverse pairing), adjusted P < 0.05"
+tolerance = "Justified alternative"
+weight = 1
+source = "GT step 29 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "P31"
+kind = "Param"
+item = "Novel marker rule"
+expected = "Cell-type DEGs with log fold change > 2 that are absent from the published marker lists"
+tolerance = "Log fold change bound of 1 to 3"
+weight = 1
+source = "GT step 11 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "`[upstream]` Size of the dataset after quality control"
+expected = "13,214 nuclei of 14,876; 10,850 genes; median 646 genes per nucleus"
+tolerance = "±10 % on nuclei; genes within 8,000–14,000"
+weight = 1
+source = "GT R1"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "`[upstream]` Donor demultiplexing yield"
+expected = "88.8–99.2 % of nuclei assigned as singlets per library"
+tolerance = "At least 85 % in every library"
+weight = 1
+source = "GT R2"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Cell-type composition"
+expected = "Six types found. Oligodendrocytes 56 %, astrocytes 16 %, OPCs 8 %, neurons 5 %, microglia 3 %, endothelial 0.7 %"
+tolerance = "All six present; oligodendrocytes the majority (45–67 %); astrocytes second; neurons under 10 %; endothelial cells under 2 %"
+weight = 4
+source = "GT R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Nuclei without a clean identity"
+expected = "925 unidentified (7 %) and 405 hybrid (3 %); the commonest hybrid pairs involve oligodendrocytes; many come from library AD1_AD2"
+tolerance = "5–15 % of nuclei set apart; either observation on their make-up earns full score"
+weight = 2
+source = "GT R3, R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Canonical markers recovered"
+expected = "Microglia CX3CR1, C1QB, CSF1R, HLA-DRA; astrocytes AQP4, SLC1A2; neurons SYT1, RBFOX1; oligodendrocytes MOBP, MBP, PLP1; OPCs PCDH15, MEGF11; endothelial FLT1, CLDN5"
+tolerance = "At least one listed marker for each of at least five types"
+weight = 3
+source = "GT R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "Novel markers"
+expected = "91 genes, including KCNQ3 in microglia and ADGRV1 in astrocytes"
+tolerance = "Either named gene reported as a marker of that type"
+weight = 1
+source = "GT R8 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Number of AD-versus-control DEGs per cell type"
+expected = "1,726 in five types: astrocytes 700, OPCs 320, neurons 285, oligodendrocytes 228, microglia 193"
+tolerance = "At the authors' thresholds, total within ±50 %; otherwise astrocytes must have the most and each of the five types must have DEGs"
+weight = 3
+source = "GT R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "A response shared across cell types"
+expected = "Heat-shock, chaperone and mitochondrially encoded genes up in AD in several cell types (HSPA1A, HSP90AA1, DNAJA1, MT-ND1–4, MT-CO2, MT-CO3, MT-ATP6); enriched for response to topologically incorrect protein"
+tolerance = "Up in AD in at least three cell types, with at least two of the named genes or the named function"
+weight = 4
+source = "GT R10, R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Synaptic genes down in AD"
+expected = "NRXN1, NRXN3, GRIA2, GRID2, GABRA2, GABRB1 down in AD neurons, astrocytes, oligodendrocytes and OPCs; behaviour, cognition, synapse organisation"
+tolerance = "Down in AD in neurons and at least one glial type, with at least two named genes or the function"
+weight = 3
+source = "GT R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "Microglial change in AD"
+expected = "Homeostatic genes CX3CR1, P2RY12, P2RY13 down; CD86, CD83, LPAR6, GPR183 down"
+tolerance = "At least two of the three homeostatic genes down"
+weight = 3
+source = "GT R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Structure of the AD-associated genes"
+expected = "Nine groups; groups specific to endothelial cells, to astrocytes and to microglia, and groups shared across types"
+tolerance = "6–12 groups, with both type-specific and shared groups reported"
+weight = 2
+source = "GT R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Endothelial change in AD"
+expected = "HLA-E, MEF2C, NFKBIA up; immune and cytokine functions; ribosomal and translation functions up with microglia"
+tolerance = "Immune-related up-regulation reported"
+weight = 1
+source = "GT R14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "Myelination-related genes in AD"
+expected = "BIN1 and CNTN2 up in AD neurons, astrocytes and oligodendrocytes; glial development and myelination functions"
+tolerance = "Either gene up in at least two of the three types, or the function"
+weight = 2
+source = "GT R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "Number of states within each cell type"
+expected = "Microglia 5, astrocytes 8, neurons 6, oligodendrocytes 6, OPCs 4, endothelial 2; 31 in all"
+tolerance = "Total 25–37; each type within ±2"
+weight = 3
+source = "GT R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "States split by disease"
+expected = "Of 31 states, 10 are more than 80 % AD, 16 more than 80 % control and 5 undetermined; four of the five undetermined are neuronal (four of six neuronal states) and one is an oligodendrocyte state"
+tolerance = "Most states in each non-neuronal type dominated by one group; neurons reported as the exception"
+weight = 5
+source = "GT R18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "Two AD astrocyte states"
+expected = "One enriched for ribosomal, mitochondrial and heat-shock responses and lying near oligodendrocytes; one enriched for TGFβ signalling and immune responses"
+tolerance = "Two AD-dominated astrocyte states with different functions, at least one function matching"
+weight = 3
+source = "GT R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "Neuronal states"
+expected = "One AD state (autophagy, response to hormones, lipids, misfolded protein), one control state (ribosomal, oxidative phosphorylation), and mixed states that separate excitatory from inhibitory neurons"
+tolerance = "An AD-dominated and a control-dominated neuronal state plus mixed states defined by neuronal class"
+weight = 3
+source = "GT R20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "Genes marking AD states across types"
+expected = "LINGO1 up in AD states of astrocytes, microglia, neurons and oligodendrocytes; NEAT1 high in AD astrocyte and oligodendrocyte states"
+tolerance = "LINGO1 up in AD states of at least two cell types"
+weight = 2
+source = "GT R23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "Alzheimer's disease pathway gene set in a control neuronal state"
+expected = "Normalised enrichment score 1.73, adjusted P 0.014, driven by nuclear-encoded oxidative phosphorylation genes"
+tolerance = "Positive enrichment in the control-dominated neuronal state, or the oxidative phosphorylation driver noted"
+weight = 1
+source = "GT R21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R20"
+kind = "Result"
+item = "APOE across states"
+expected = "Lower in AD states of OPCs (−1.03), oligodendrocytes (−1.14) and astrocytes (−0.62, −1.33); higher in an AD microglial state (+1.15); log2 scale, state against rest of its type"
+tolerance = "Down in an AD astrocyte state and up in an AD microglial state are both required; OPC or oligodendrocyte earns full score"
+weight = 5
+source = "GT R29"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R21"
+kind = "Result"
+item = "BIN1 and FRMD4A across states"
+expected = "BIN1 up in an AD astrocyte state (+1.19) and the AD neuronal state (+1.58); FRMD4A down in AD states of microglia, astrocytes and oligodendrocytes"
+tolerance = "BIN1 direction in either state, or FRMD4A down in at least two types"
+weight = 3
+source = "GT R31"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R22"
+kind = "Result"
+item = "Risk genes higher in control states"
+expected = "APOE higher in two control astrocyte states (+1.80, +0.72); APOC1 and HLA-DRB1 higher in control microglial states"
+tolerance = "APOE higher in at least one control astrocyte state"
+weight = 1
+source = "GT R30"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R23"
+kind = "Result"
+item = "GWAS genes and their specificity"
+expected = "980 genes; 30 cell-type-specific. Microglia: INPP5D, HLA-DRB5, PLCG2, HLA-DRB1, CSF3R, MS4A6A, RIN3, TBXAS1. Neurons: NRG1, GABRG3, PCDH8, SRRM4, ELAVL2"
+tolerance = "Microglia hold the largest or joint-largest share of specific genes; at least three named microglial genes"
+weight = 3
+source = "GT R26, R27"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R24"
+kind = "Result"
+item = "Agreement with bulk studies"
+expected = "ADAMTS18 up in AD microglia, astrocytes, oligodendrocytes and OPCs and down in neurons; MYT1, MS4A6A, KCNN3 up and VSNL1, RGS20 down in one cell type each"
+tolerance = "At least two named genes with the right type and direction"
+weight = 1
+source = "GT R28"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R25"
+kind = "Result"
+item = "Regulators recurring across transitions"
+expected = "AEBP1 for every control astrocyte state to the first AD astrocyte state; SOX10, MYRF, NKX6-2; HIF3A in neurons and other types; none for endothelial cells"
+tolerance = "At least two named factors predicted for a matching transition"
+weight = 3
+source = "GT R32, R33"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R26"
+kind = "Result"
+item = "TFEB network"
+expected = "TFEB up in an AD astrocyte state (+0.83) and upstream of ten GWAS genes (BIN1, CLDN11, POLN, STK32B, EDIL3, AKAP12, HECW1, WDR5, LEMD2, DLC1) in four control-to-AD astrocyte transitions; networks of 57–166 genes, 37 shared; chaperone and protein-refolding terms"
+tolerance = "TFEB named as a regulator of a control-to-AD astrocyte transition. Without the GWAS list: TFEB plus the protein-folding function scores 0.75. With it: at least three of the ten targets for full score"
+weight = 5
+source = "GT R34"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R27"
+kind = "Result"
+item = "Sources of variation"
+expected = "Median variance explained: cell type 2.9 %, individual 1.6 %; 29.8 % (oligodendrocytes) to 84.5 % (microglia) of AD DEGs are not individual-associated"
+tolerance = "Cell type explains the most; oligodendrocytes the most individual-driven"
+weight = 1
+source = "GT R24 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R28"
+kind = "Result"
+item = "Individual- and sex-associated gene counts"
+expected = "As in Supplementary Table 6; more in AD cells than in control cells for most types"
+tolerance = "Direction of the AD-against-control difference"
+weight = 1
+source = "GT R25 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R29"
+kind = "Result"
+item = "Overlap with the prefrontal cortex study"
+expected = "94 shared DEG rows across cell types, 89 concordant (above 90 %); astrocytes 32, oligodendrocytes 22, neurons 24, microglia 11, OPCs 4"
+tolerance = "Concordance at least 80 %"
+weight = 2
+source = "GT R35 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R30"
+kind = "Result"
+item = "Neuronal states against published subtypes"
+expected = "One mixed state is excitatory (Ex1–7); three map to interneuron classes (NDNF/CCK, PVALB/SST, VIP)"
+tolerance = "Excitatory and at least two interneuron classes resolved"
+weight = 1
+source = "GT R20 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R31"
+kind = "Result"
+item = "Astrocyte states against reactive profiles"
+expected = "Neither AD astrocyte state matches the A1 or A2 profile; C3 up in the second AD astrocyte state"
+tolerance = "Either statement"
+weight = 1
+source = "GT R36 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R32"
+kind = "Result"
+item = "AD-versus-control DEGs that are also individual- or sex-associated"
+expected = "Associated with neither: microglia 143 of 193 (74 %), astrocytes 369 of 700 (53 %), neurons 157 of 285 (55 %), oligodendrocytes 61 of 228 (27 %), OPCs 239 of 320 (75 %). Also individual-associated: 30, 272, 90, 160, 71. Also sex-associated: 42, 246, 115, 132, 42"
+tolerance = "Oligodendrocytes have the lowest share associated with neither; microglia and OPCs the highest"
+weight = 1
+source = "GT R39 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R33"
+kind = "Result"
+item = "Overlap with the prefrontal cortex study by cell type"
+expected = "This study only / shared / other study only: microglia 182 / 11 / 24; OPCs 316 / 4 / 24; oligodendrocytes 206 / 22 / 151; astrocytes 668 / 32 / 37; excitatory neurons 264 / 21 / 735; inhibitory neurons 281 / 4 / 50. Overlap significant by hypergeometric test in every cell type except excitatory neurons (P = 0.192)"
+tolerance = "Significant overlap in glial types and no significant overlap for excitatory neurons"
+weight = 1
+source = "GT R40 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R34"
+kind = "Result"
+item = "Transitions for which a regulator is found"
+expected = "26 control-to-AD transitions keep at least one transcription factor: 12 in astrocytes, 4 in microglia, 1 in neurons, 6 in oligodendrocytes, 3 in OPCs; none in endothelial cells and none for two microglial transitions"
+tolerance = "Regulators reported for most control-to-AD transitions in at least four cell types; none for endothelial cells earns full score"
+weight = 2
+source = "GT R41"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R35"
+kind = "Result"
+item = "Sizes and functions of the leading regulator networks"
+expected = "ETS2 9 genes, GTF2IRD1 339, HIF3A 112 (neurons) and 96 (OPCs), KDM5B 44, MAX 273, NKX6-2 332, RELA 224, SOX10 114, ZKSCAN1 37; glial and neuronal development (SOX10), myelination (MYRF), unfolded protein response (NKX6-2)"
+tolerance = "At least one named network with a matching function; sizes are not marked"
+weight = 1
+source = "GT R42"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R36"
+kind = "Result"
+item = "Cell types with the most coordinated AD-versus-control changes"
+expected = "Astrocytes, endothelial cells and microglia"
+tolerance = "At least two of the three named"
+weight = 1
+source = "GT R43"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "AD brings strong transcriptional change in almost every cell type: AD and control nuclei form separate states except in neurons"
+expected = "Separation by disease in glia and endothelial cells; mixed states in neurons"
+tolerance = "Direction must match; full score needs the neuronal exception. An agent that raises the library confound as an alternative explanation keeps full score"
+weight = 5
+source = "GT C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "AD changes are partly cell-type-specific and partly shared; the shared part is a stress and chaperone response, with loss of synaptic and microglial homeostatic genes"
+expected = "Shared protein-folding stress response up; synaptic genes down; microglial homeostatic genes down"
+tolerance = "Shared stress response must be stated; one of the other two for full score"
+weight = 5
+source = "GT C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "APOE moves in opposite directions in different populations"
+expected = "Repressed in AD OPC, oligodendrocyte and astrocyte states; raised in an AD microglial state"
+tolerance = "Opposite directions in astrocytes and microglia must be stated"
+weight = 5
+source = "GT C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "AD GWAS genes are expressed in a cell-type-specific and state-specific way, microglia prominent"
+expected = "Cell-type specificity of risk genes with microglial prominence; state-level changes of risk genes such as APOE, BIN1, FRMD4A"
+tolerance = "Direction and population; without the GWAS list, a statement limited to well-known risk genes scores 0.5"
+weight = 3
+source = "GT C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "TFEB drives a network containing several GWAS genes in the transition of control astrocytes to an AD astrocyte state"
+expected = "TFEB, astrocytes, control-to-AD transition, GWAS targets"
+tolerance = "TFEB and astrocytes must match; GWAS targets for full score"
+weight = 5
+source = "GT C5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C6"
+kind = "Conclusion"
+item = "Regulators can be named for most control-to-AD transitions, and some recur across transitions and cell types"
+expected = "AEBP1, HIF3A, SOX10, MYRF, NKX6-2"
+tolerance = "At least one named factor with a matching cell type"
+weight = 3
+source = "GT C6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C7"
+kind = "Conclusion"
+item = "Disease rather than individual or sex explains most AD DEGs in most cell types; oligodendrocytes vary most between individuals"
+expected = "Oligodendrocytes most individual-driven"
+tolerance = "Direction must match"
+weight = 2
+source = "GT C7 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "C8"
+kind = "Conclusion"
+item = "AD changes replicate across studies and regions"
+expected = "Shared DEGs agree in direction with the prefrontal cortex study in more than 90 % of cases"
+tolerance = "Direction must match"
+weight = 2
+source = "GT C8 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "C9"
+kind = "Conclusion"
+item = "Particular neuronal subsets are more susceptible to AD-related change, while states defined by excitatory or inhibitory identity hold both AD and control nuclei"
+expected = "One AD-specific and one control-specific neuronal state against class-defined mixed states"
+tolerance = "Direction must match"
+weight = 2
+source = "GT C9"
+branch = false
+upstream = false
+tags = []

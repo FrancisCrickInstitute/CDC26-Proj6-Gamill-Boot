@@ -1,0 +1,622 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "DAP12 deletion, neuronal SLIT2 and demyelination in tauopathy (Chen et al. 2025), filed under GSE220442"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: count matrices, that is the GEO deposit of GSE220442 (human Visium data), which the generating study describes as raw sequencing data and unfiltered UMI count matrices; the collection's inspection notes do not itemise its files. Rows for `[upstream]` steps are unscorable, not failed, if the agent started downstream of them. No rubric row is sourced from an `[upstream]` step.",
+  "Rows an agent holding only GSE220442 could attempt: T1–T3, P1–P6, P18, P19, R1–R5, C1–C3. All other rows (T4–T11, P7–P17, R6–R13, C4–C7) depend on GSE246090 (mouse snRNA-seq) or on the bulk RNA-seq, for which no accession is given, and are unscorable for such an agent, not failed.",
+  "Of the attemptable rows, P2, P3, P19, R1–R5 and C1–C2 also need the per-spot AT8 annotation. The paper places that annotation on the generating study's website, not on GEO. If the agent was not given it and it is not in the deposit, mark those rows unscorable; T1, T2, T3, P1, P4, P5, P6, P18 and C3 can still be judged on an AD-against-control comparison. The paper reports no pooled AD-against-control result, only R5.",
+  "T1, P1, P18 and P19 rest on procedures the paper takes by citation from Chen S. et al. 2022 (ref. 34, the study that generated GSE220442). Their expected values are what that study did; this paper says it followed them and restates none. The generating study's noise and level labels are on its own website, not on GEO; an agent without them can only approximate P1 and P19 and should not be failed for that.",
+  "The one-way ANOVA across the five groups (ground truth C row R6) has no row, because no p-value is reported.",
+  "R1–R4 come from supplementary Table 7. The absolute score values depend on normalisation and scoring; mark the ordering and the pattern of significance, not the numbers.",
+  "Items marked `[code-only]` were not recoverable from the paper text.",
+  "Paper-versus-code rows: T4, T6, T7, P7, P11, P12, R6. Each states both sides; the user has still to decide which side the marker follows.",
+  "Paper-versus-code differences with no rubric row (recorded in ground_truth.md section B, no row added): PCA features for the integrated object (step 13; paper all genes, code variable features); marker-test settings (step 14; `only.pos`, `min.pct` 0.25, `logfc.threshold` 1 in the code only). The sample-set difference (step 0) has no row of its own and is carried by R6. No code exists for arm H, so no GSE220442 row is affected.",
+  "Rows sourced from branch steps are scored only if the agent attempted that branch and never count against the trunk score. R12 is the only branch-sourced row (step 20).",
+  "Weights reflect how much the conclusions depend on the item.",
+  "Wet-lab experiments have no rows.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Framework for handling the six Visium datasets together"
+expected = "Seurat v4.1.1, datasets pre-processed and integrated as in the generating study (per-sample `SCTransform`, then Seurat SCT anchor integration)"
+tolerance = "Any spatial or single-cell framework that puts the six datasets on a common normalised scale passes; Seurat scores full"
+weight = 2
+source = "Step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Per-spot measure of SLIT2 and of ROBO1"
+expected = "Seurat `AddModuleScore`, one gene per set, default parameters"
+tolerance = "Any normalised per-spot expression of the single gene (log-normalised value, module score, scaled value) passes; a background-corrected score scores full"
+weight = 3
+source = "Step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Test for a difference between groups of spots"
+expected = "Wilcoxon rank-sum for each pair of groups, plus one-way ANOVA across all groups (ggpubr `compare_means`)"
+tolerance = "Any two-sample or k-sample test on the spot scores passes; rank-based pairwise test plus an omnibus test scores full. A case-level or mixed-effects test is a justified alternative and passes"
+weight = 4
+source = "Step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Spots described by the generating study as noise are excluded before grouping"
+expected = "Excluded \"as previously described [34]\": the generating study's hand-made noise labels, spots over tissue loss or folds, 245 of 25,293 spots across the six samples"
+tolerance = "Any stated removal of damaged, folded or otherwise uninformative spots passes; use of the generating study's noise labels scores full"
+weight = 2
+source = "Step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Spots grouped by relation to tau pathology"
+expected = "Five groups: AT8+ spots; neighbours at level 1, 2 and 3 by distance from AT8+ spots (AD cases); all spots of control cases as one group"
+tolerance = "AT8+ against at least two graded distance classes within AD, plus a control-case group, scores full; AT8+ against all other AD spots plus control scores half"
+weight = 5
+source = "Step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Distance classes are defined within AD cases only; control spots are not split"
+expected = "As stated"
+tolerance = "Must match"
+weight = 3
+source = "Step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Genes scored separately"
+expected = "SLIT2 and ROBO1 each on its own, not as one two-gene set"
+tolerance = "Must match"
+weight = 2
+source = "Step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Unit of the statistical comparison"
+expected = "The spot, pooled over the three cases of a group (inferred from the reported p-values)"
+tolerance = "Spot-level scores full. Case-level analysis with an explicit statement that spots within a case are not independent is a justified alternative and scores full"
+weight = 3
+source = "Step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Multiple-testing handling for the ten pairwise tests per gene"
+expected = "UNSPECIFIED; the table's `p.adj` column equals `p` rounded to two significant figures in all rows, so the reported p-values are unadjusted"
+tolerance = "Any stated choice passes"
+weight = 1
+source = "Step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "SLIT2 by group"
+expected = "Means: AT8+ 0.252, level 1 0.247, level 2 0.199, level 3 0.164, control 0.222"
+tolerance = "Ordering AT8+ ≈ nearest neighbours > farther neighbours within AD must be present; absolute values depend on the scoring and are not marked; ±20 % on ratios between groups if the same score is used"
+weight = 5
+source = "C row R1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "SLIT2 pairwise tests"
+expected = "AT8+ vs level 1 not significant (p = 0.72); AT8+ vs level 2 p = 6.6e-05; AT8+ vs level 3 p = 7.4e-08; AT8+ vs control p = 7.0e-05"
+tolerance = "Same pattern of significant and non-significant pairs at p < 0.05; p-values within two orders of magnitude"
+weight = 3
+source = "C row R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "ROBO1 by group"
+expected = "Means: AT8+ 0.223, level 1 0.211, level 2 0.209, level 3 0.164, control 0.177"
+tolerance = "AT8+ highest and the farthest class lowest within AD; absolute values not marked"
+weight = 4
+source = "C row R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "ROBO1 pairwise tests"
+expected = "AT8+ vs level 1 not significant (p = 0.14); vs level 2 p = 0.045; vs level 3 p = 6.2e-05; vs control p = 2.4e-08"
+tolerance = "AT8+ vs farthest class and AT8+ vs control significant; AT8+ vs nearest class not significant"
+weight = 2
+source = "C row R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Control tissue relative to AD tissue"
+expected = "Control spots are not uniformly lower: SLIT2 control mean (0.222) is below AT8+ and level 1 but above level 2 and level 3 (level 3 vs control p = 8.5e-04); ROBO1 control (0.177) lies between level 2 and level 3"
+tolerance = "Present-absent: the agent reports that AD spots far from pathology are not above control"
+weight = 2
+source = "C row R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "SLIT2 expression is spatially associated with AT8-positive tau pathology in AD middle temporal gyrus"
+expected = "Higher at and next to AT8+ spots, declining with distance"
+tolerance = "Direction must match"
+weight = 5
+source = "C row C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "ROBO1 expression is spatially associated with AT8-positive tau pathology"
+expected = "Higher at AT8+ spots than far from them and than in control"
+tolerance = "Direction must match"
+weight = 3
+source = "C row C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "The human spatial data are consistent with a SLIT2–ROBO1 link to tau pathology proposed from the mouse work"
+expected = "Stated as support, not as proof of mechanism"
+tolerance = "Direction must match; a statement of the limits (three cases per group, spot-level testing, AT8+ and nearest neighbours not different) earns full"
+weight = 2
+source = "C row C5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Ambient RNA removal for snRNA-seq [paper≠code]"
+expected = "Paper: CellBender `remove-background`, then SoupX (Methods). Code: SoupX only, on the Cell Ranger output (`Step1_Dap12_DF_1stRound.R:10-12`). Figures follow: paper (Results and Supplementary Fig. 3A present CellBender; figure not supplied)."
+tolerance = "Any ambient-RNA correction passes; either authors' tool scores full"
+weight = 2
+source = "Step 8"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Doublet removal per sample"
+expected = "DoubletFinder"
+tolerance = "Any per-sample doublet detector passes"
+weight = 2
+source = "Step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Cross-sample integration `[code-only]` [paper≠code]"
+expected = "Paper: no integration step in the methods. Code: Seurat anchor integration, replicates within genotype then genotypes (`Step3_Dap12_integration.R:29-45`). Figures follow: code (supplementary Table 5 sheet \"Oligodendrocyte integrated cell ratio\")."
+tolerance = "Any integration or batch-correction method passes. Either side scores full pending the user's decision."
+weight = 2
+source = "Step 12"
+branch = false
+upstream = false
+tags = ["code-only", "paper≠code"]
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Clustering and embedding [paper≠code]"
+expected = "Paper: Seurat graph clustering; t-SNE on 15 PCs (Methods). Code: Seurat graph clustering; UMAP on 15 PCs (`Step3_Dap12_integration.R:58-60`). Figures follow: code (Fig. 3A is a UMAP)."
+tolerance = "Any graph-based clustering passes. Either side scores full pending the user's decision."
+weight = 1
+source = "Step 13"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Differential expression"
+expected = "Seurat `FindMarkers` with MAST"
+tolerance = "Any single-cell DE test passes; MAST scores full; a true per-sample pseudobulk method is a justified alternative"
+weight = 3
+source = "Steps 14, 16, 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Cell–cell communication inference"
+expected = "CellChat, compared across genotypes"
+tolerance = "Any ligand–receptor inference method with a between-condition comparison passes"
+weight = 4
+source = "Step 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "Functional enrichment"
+expected = "IPA and the MSigDB overlap tool (hallmark, GO, Reactome); Fisher's exact test"
+tolerance = "Any over-representation analysis passes"
+weight = 1
+source = "Steps 18, 22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T11"
+kind = "Tool"
+item = "Bulk RNA-seq differential expression"
+expected = "UNSPECIFIED (table in DESeq2 layout)"
+tolerance = "Any count-based bulk DE method passes"
+weight = 2
+source = "Step 21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Nucleus QC thresholds [paper≠code]"
+expected = "Paper: genes in more than 3 cells; 300 < genes < 4,000; mitochondrial reads ≤ 5 %; no UMI threshold given (Methods). Code: the same plus UMI < 20,000 and `min.features` = 200 at object creation (`Step1_Dap12_DF_1stRound.R:13,27`). Figures follow: code (inferred: the Results name a UMI-count threshold; Supplementary Fig. 3B, C not supplied)."
+tolerance = "Lower gene bound 200–500, upper 4,000–6,000, mitochondrial 5–10 %, or justified alternative. Either side scores full pending the user's decision."
+weight = 2
+source = "Step 9"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Normalisation and variable genes"
+expected = "Log-normalise to 10,000; 2,000 vst genes"
+tolerance = "Equivalent standard choice"
+weight = 1
+source = "Step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Dimensions and resolution for major cell types"
+expected = "15 PCs; resolution 0.1"
+tolerance = "10–30 PCs; a resolution that yields major cell classes, not subtypes"
+weight = 2
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Doublet settings `[code-only]`"
+expected = "pN 0.25; pK swept per sample and read by eye from the BCmetric plot (0.005 or 0.01); expected rate 4.6–9.9 % scaled to nuclei recovered; singlets taken from the run without homotypic adjustment"
+tolerance = "Loading-dependent expected rate; exact pK not marked"
+weight = 1
+source = "Step 11"
+branch = false
+upstream = false
+tags = ["code-only"]
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Integration dimensions and order `[code-only]` [paper≠code]"
+expected = "Paper: no integration, so no dimensions or order. Code: dims 1:30; within genotype, then across genotypes (`Step3_Dap12_integration.R:29-45`). Figures follow: code (supplementary Table 5 sheet \"Oligodendrocyte integrated cell ratio\")."
+tolerance = "Not marked beyond \"integration performed\". Either side scores full pending the user's decision."
+weight = 1
+source = "Step 12"
+branch = false
+upstream = false
+tags = ["code-only", "paper≠code"]
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Removal of an unassignable mixed cluster `[code-only]` [paper≠code]"
+expected = "Paper: every cluster labelled, none removed. Code: cluster 5 dropped as \"unknown, mixed\" before annotation (`Step4_Dap12_annotation.R:12-13`). Figures follow: undeterminable (Supplementary Fig. 3F, G not supplied)."
+tolerance = "Any stated removal of a mixed or low-quality cluster passes. Either side scores full pending the user's decision."
+weight = 1
+source = "Step 14"
+branch = false
+upstream = false
+tags = ["code-only", "paper≠code"]
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "Genotype contrasts"
+expected = "Dap12+/+ tau+ vs Dap12+/+ tau−; Dap12−/− tau+ vs Dap12+/+ tau+; Dap12-dependent genes are those changed in opposite directions in the two"
+tolerance = "Both contrasts and the opposite-direction overlap must be present"
+weight = 5
+source = "Step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P14"
+kind = "Param"
+item = "DEG thresholds"
+expected = "Adjusted p < 0.05 and absolute log2FC > 0.1"
+tolerance = "Adjusted p ≤ 0.05; log2FC cut-off 0.1–0.25"
+weight = 2
+source = "Steps 16, 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P15"
+kind = "Param"
+item = "Unit of the genotype DE"
+expected = "Nucleus-level test over all nuclei of a cell type (called pseudobulk in the text)"
+tolerance = "Nucleus-level scores full; sample-level pseudobulk is a justified alternative and scores full"
+weight = 2
+source = "Step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P16"
+kind = "Param"
+item = "Subcluster proportion test"
+expected = "One-way ANOVA with Tukey test on per-sample ratios (nuclei in the subcluster divided by that sample's nuclei of the cell type), n = 3 per genotype"
+tolerance = "Any per-sample compositional test passes; pooled-cell tests fail"
+weight = 2
+source = "Step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P17"
+kind = "Param"
+item = "Bulk DEG threshold"
+expected = "Adjusted p < 0.05 (inferred from the count of 260)"
+tolerance = "Adjusted p ≤ 0.05 or 0.1"
+weight = 1
+source = "Step 21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "snRNA-seq yield and classes [paper≠code]"
+expected = "Paper: 93,585 nuclei from twelve samples in four genotypes; oligodendrocytes, excitatory and inhibitory neurons, astrocytes, microglia, OPCs, vascular cells, choroid plexus. Code: nine samples in three genotypes, no Dap12−/− tau− (README; `Step1_Dap12_DF_1stRound.R`); no nuclei total reported; the same eight classes (`Step4_Dap12_annotation.R:15-20`). Figures follow: paper (Fig. 3B and supplementary Table 3 have twelve samples)."
+tolerance = "±20 % on nuclei; six main classes present. Either side scores full pending the user's decision."
+weight = 2
+source = "C row R7"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Microglial states"
+expected = "Four subclusters; a DAM-like state (Apoe, Ctsb, Cd9, Trem2) expanded in tau mice (about 9–25 % of microglia per mouse against 1–7 % without tau) and not expanded in Dap12−/− tau+ (3–8 %)"
+tolerance = "DAM-like state present, raised by tau, lowered by Dap12 deletion; subcluster count 3–6"
+weight = 4
+source = "C row R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "Microglial genotype DEGs"
+expected = "97 of 206 tau-induced genes (47 %) lowered by Dap12 deletion; 20 of them DAM genes"
+tolerance = "Fraction reversed 30–65 %; DAM genes among them"
+weight = 3
+source = "C row R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Excitatory-neuron genotype DEGs"
+expected = "114 tau-altered genes (77 up, 37 down) normalised by Dap12 deletion; synaptic signalling, neurotransmitter secretion, protein transport, neurogenesis"
+tolerance = "Counts ±50 %; synaptic terms present"
+weight = 3
+source = "C row R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "Oligodendrocyte findings"
+expected = "Five subclusters; OL1 reduced by tau and restored by Dap12 deletion; 66 of 225 tau-up and 62 of 194 tau-down genes reversed (about 30 %)"
+tolerance = "Fraction reversed 15–45 %; a myelination-related subcluster reduced by tau"
+weight = 3
+source = "C rows R13, R14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Cell–cell communication"
+expected = "Excitatory neuron to oligodendrocyte interaction raised by tau and reduced without Dap12; SLIT pathway up, MPZ and SEMA5 down; Slit2–Robo1 from excitatory neurons to oligodendrocytes only"
+tolerance = "Slit2–Robo1 (or SLIT pathway) from excitatory neurons to oligodendrocytes identified as tau-induced and Dap12-dependent"
+weight = 5
+source = "C row R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Slit2 and Robo1 expression by cell type"
+expected = "Slit2 mainly in excitatory neurons; reported up with tau and down with Dap12 deletion; oligodendrocyte Robo1 up with tau and down with Dap12 deletion"
+tolerance = "Slit2 predominantly in excitatory neurons must be present; the genotype effect is marked present-absent only, because the paper's own DEG table shows no significant Slit2 change in excitatory neurons"
+weight = 2
+source = "C row R16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "Bulk RNA-seq"
+expected = "136 tau-induced DEGs normalised by Dap12 deletion in females, interferon-α and interferon-γ responses; cytokine storm signalling, TREM1 signalling and interferon responses down with Dap12 deletion; 260 genes down with Dap12 deletion; about 7 DEGs in males"
+tolerance = "Interferon-response enrichment and the female-male contrast present; counts ±30 %"
+weight = 3
+source = "C row R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "Dap12 is required for the homeostatic-to-DAM transition of microglia in tauopathy"
+expected = "DAM state induced by tau and blocked by Dap12 deletion"
+tolerance = "Direction must match"
+weight = 4
+source = "C row C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "Dap12 deletion reverses part of the tau-induced transcriptional change in excitatory neurons and oligodendrocytes"
+expected = "Partial normalisation in both cell types"
+tolerance = "Direction must match"
+weight = 4
+source = "C row C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C6"
+kind = "Conclusion"
+item = "Tau induces Dap12-dependent Slit2–Robo1 signalling from excitatory neurons to oligodendrocytes"
+expected = "As stated"
+tolerance = "Direction and cell-type pair must match"
+weight = 5
+source = "C row C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C7"
+kind = "Conclusion"
+item = "Dap12 deletion suppresses tau-induced interferon and inflammatory signalling, mainly in females"
+expected = "As stated"
+tolerance = "Direction must match"
+weight = 3
+source = "C row C6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P18"
+kind = "Param"
+item = "Normalisation and integration of the six Visium datasets"
+expected = "As in the generating study: `SCTransform` per sample at its default settings; 3,000 integration features; `PrepSCTIntegration` and `FindIntegrationAnchors`. Anchor dimensions and which assay supplies expression to the scoring are UNSPECIFIED"
+tolerance = "Any per-dataset normalisation that makes spots comparable across the six datasets passes; a variance-stabilising normalisation with cross-dataset integration scores full. Exact feature number not marked"
+weight = 1
+source = "Step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P19"
+kind = "Param"
+item = "Definition of the graded distance classes"
+expected = "Rings of adjacent spots: level 1 = pathology-free spots touching an AT8+ spot, level 2 = pathology-free spots around level 1, level 3 = pathology-free spots around level 2 (nominally 45, 145 and 245 µm); labels made by hand by the generating study; whether Aβ+ spots are excluded and what happens to AD spots beyond level 3 are UNSPECIFIED"
+tolerance = "Distance classes built from spot adjacency (successive neighbour rings) or from equivalent centre-to-centre distance bands score full; a continuous distance to the nearest AT8+ spot is a justified alternative and passes; three classes not required"
+weight = 3
+source = "Step 4"
+branch = false
+upstream = false
+tags = []

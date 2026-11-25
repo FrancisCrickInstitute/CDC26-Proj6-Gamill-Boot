@@ -1,0 +1,597 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "Single-nucleus atlas of Alzheimer's disease middle temporal gyrus"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: count matrices (GSE188545 per-sample 10x matrices, Cell Ranger output for 12 of the 18 donors, no labels). Rows for `[upstream]` steps (P5; and steps 0–1 generally) are unscorable, not failed, if the agent started from these matrices.",
+  "Rows an agent holding only GSE188545 can attempt: T1–T10, P1–P4, P6–P11, R1–R16, R20–R22, C1–C3. Rows needing external data (R17 [Mathys2019], R18 [ADGC], R19 [GTEx v8 + ADGC], R23 [ADGC + GTEx v8], C4) are not attemptable from GSE188545 and should be excluded from the denominator unless the agent was given that data. R11 can be attempted from markers alone; the authors used the Allen MTG atlas, which is external.",
+  "Because only 12 of 18 donors are deposited and sex is absent from the deposit, numeric results (counts, p-values) will differ; mark direction and identity, not magnitude. Results the paper computed on 18 donors (R2, R4, R6, R8, R12, R13, R15, R16, R22 and the group comparisons behind C1–C3) can be compared with a 12-library reanalysis only in direction; a non-significant result in the right direction is not a failure.",
+  "Rule S (sex and donor identity; GEO GSE188545 sample records, read 2026-11-11). GEO gives each library a title (AD02MTG ... HC37MTG) from which diagnosis can be read, and nothing else: no sex, age, Braak or donor field, and the GEO numbering does not match the paper's donor IDs (HCF1, ADM1, ...), so libraries cannot be linked to Supp. Table 1. Every row that needs per-library sex (T10, R15, R16, R22, C3, and the sex parts of C1 and C2) is marked \"rule S\". Score such a row (or part) as follows: full if the agent inferred sex from the data and justified the inference, and the result then meets the row's tolerance; half if the agent declined the sex-stratified comparison and gave the correct reason (sex is not in the deposit and cannot be linked from the paper); zero if sex was taken from Supp. Table 1 through an assumed mapping, or assigned without justification, or the row's result is wrong in direction. Points and row ids are unchanged.",
+  "Donor covariates (age, PMI, Braak, co-pathology) cannot be attached to deposited libraries for the same reason. No rubric row requires them; do not penalise an agent for omitting covariates that the deposit does not carry. Diagnosis (AD/HC) and the library itself (equivalent to donor, P1, T6) are available.",
+  "Paper versus code: no code was released, so every Expected value comes from the paper text, figure legends and supplementary tables; the relevant discrepancies are paper versus deposit (ground_truth.md step 0).",
+  "Items marked `[code-only]`: none; no code was released. P4, P7, P10 and P11 are inferred from supplementary tables, not stated in the text; weight them lightly.",
+  "Ground-truth rows R22 (donor cohort) and R25 (GWAS cohort) are design facts, not analysis outputs, and have no rubric row.",
+  "Rows sourced from branch steps (R17, R22, R23) are scored only if the agent attempted that branch and never count against the trunk score.",
+  "The paper reports no test for the female-specific microglial call (R15) or for neuronal subcluster depletion (R8); judge on composition per sex × diagnosis group.",
+  "Weights reflect how much the conclusions depend on the item.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Single-nucleus analysis framework for QC, clustering and DE"
+expected = "Seurat"
+tolerance = "Any standard single-cell framework passes; Seurat scores full"
+weight = 1
+source = "Steps 2–4, 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Correction for donor-level technical variation before joint clustering"
+expected = "Seurat anchor-based integration (FindIntegrationAnchors / IntegrateData) with donor as the batch"
+tolerance = "Any integration or batch-correction method with donor (or library) as batch passes; anchor integration scores full"
+weight = 3
+source = "Step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Major cell-type annotation"
+expected = "Manual annotation by canonical markers"
+tolerance = "Marker-based or reference-based annotation passes if the same major types result"
+weight = 3
+source = "Step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Differential expression AD vs control within each cell type"
+expected = "Seurat per-cell test (FindMarkers-style)"
+tolerance = "Any per-cell-type DE method passes (cell-level or pseudobulk); note unit used"
+weight = 5
+source = "Step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Pathway interpretation of DEGs"
+expected = "Ingenuity Pathway Analysis canonical pathways"
+tolerance = "Any pathway or gene-set enrichment method passes"
+weight = 1
+source = "Step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Compositional comparison per donor"
+expected = "Per-donor proportions, Wilcoxon test across donors"
+tolerance = "Any donor-level test passes; pooled-nucleus comparison fails"
+weight = 3
+source = "Step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Ordering excitatory neurons from control-like to AD-like"
+expected = "Slingshot trajectory on ExN1–ExN3"
+tolerance = "Any trajectory or pseudotime method on excitatory neurons passes"
+weight = 3
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Genes changing along that ordering"
+expected = "tradeSeq association test"
+tolerance = "Any pseudotime-association test passes"
+weight = 3
+source = "Step 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Sub-clustering of neurons, astrocytes and microglia separately"
+expected = "Subset and re-cluster each compartment"
+tolerance = "Any within-compartment subclustering passes"
+weight = 3
+source = "Steps 10, 17, 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "Recovery of donor sex for sex-stratified analysis (deposit lacks sex)"
+expected = "Not part of authors' workflow (they had sex from donor records)"
+tolerance = "Rule S: full if sex was inferred for each library from the data and the inference justified before any sex-stratified claim; half if the agent declines the sex-stratified comparisons and correctly states why (GEO has no sex field and the GEO titles cannot be linked to Supp. Table 1 donors); zero if sex is taken from Supp. Table 1 by an assumed ID mapping, assigned without justification, or the sex question is silently ignored"
+weight = 3
+source = "Step 0 (deposit caveat)"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Unit of integration"
+expected = "Individual donor"
+tolerance = "Donor or library (equivalent here)"
+weight = 3
+source = "Step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "DE fold-change cut-off"
+expected = "|log2FC| > 0.25"
+tolerance = "0.2–0.5, or a justified alternative"
+weight = 2
+source = "Step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "DE significance cut-off"
+expected = "adjusted p < 0.01"
+tolerance = "0.01–0.05 with multiple-testing correction"
+weight = 2
+source = "Step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Multiple-testing correction for DE"
+expected = "Bonferroni over all genes (inferred from Supp. Table 2; legend says FDR)"
+tolerance = "Bonferroni or BH both pass; no correction fails"
+weight = 2
+source = "Step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Genes counted for nucleus data"
+expected = "Pre-mRNA (intronic + exonic) counts"
+tolerance = "Pass if agent used the deposited counts as given or notes intronic counting; unscorable when starting from deposited matrices [upstream]"
+weight = 1
+source = "Steps 0–1"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Cells included in the trajectory"
+expected = "ExN1, ExN2, ExN3 (the contiguous excitatory continuum)"
+tolerance = "Any connected subset of excitatory subclusters including the most depleted one"
+weight = 2
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Microglial marker detection"
+expected = "Positive markers only, log2FC ≥ 0.25, Bonferroni over the 2,000-feature integrated assay (inferred from Supp. Table 6; 0.25 equals the Seurat marker-detection default)"
+tolerance = "Any positive-marker detection"
+weight = 1
+source = "Step 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Reactive-astrocyte marker panels"
+expected = "C3 (A1), S100A10 (A2), 12 pan-reactive markers from Liddelow 2017"
+tolerance = "Use of the Liddelow A1/A2/pan-reactive sets, ≥ 8 of the 12 pan-reactive genes"
+weight = 2
+source = "Step 18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "QC thresholds"
+expected = "UNSPECIFIED in paper"
+tolerance = "Not scored on value; score 1 if QC on genes/UMIs/mitochondrial fraction was done and stated"
+weight = 1
+source = "Step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Neuronal subcluster marker detection"
+expected = "Positive markers only, Bonferroni over all ~38,200 genes of the unintegrated assay (inferred from Supp. Table 4)"
+tolerance = "Any positive-marker detection with multiple-testing correction"
+weight = 1
+source = "Step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Smoothing basis for the pseudotime-association test"
+expected = "df = 4 per gene (Supp. Table 5), implying 5 knots if a single-lineage association test was used (inferred)"
+tolerance = "Any justified smoothing choice; not scored on value"
+weight = 1
+source = "Step 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Major cell types found"
+expected = "ExN, InN, Astro, MG, Oligo, OPC, Endo (+ undefined)"
+tolerance = "All seven named types present"
+weight = 3
+source = "C: R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Nuclei retained"
+expected = "104,082 from 18 donors"
+tolerance = "With 12 deposited donors expect roughly 60,000–80,000; score present/absent of a stated post-QC count rather than the value"
+weight = 1
+source = "C: R1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Major cell-type markers"
+expected = "e.g. Astro GFAP/AQP4; MG SPP1/DOCK8; Oligo ST18/PLP1/MBP; OPC PDGFRA/VCAN; ExN SLC17A7; InN GAD1"
+tolerance = "≥ 2 of 3 per type among agent's top markers"
+weight = 1
+source = "C: R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "DEGs per cell type AD vs control"
+expected = "3,015 total; Astro 694, MG 743, Oligo ≈714, OPC 289, ExN 385, InN 188"
+tolerance = "Order of magnitude (hundreds per glial type); exact counts will differ with 12 donors and other tests"
+weight = 2
+source = "C: R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Pathways shared across neuronal and glial DEGs"
+expected = "Synaptogenesis, synaptic long-term depression, neuroinflammation; MG Fcγ receptor-mediated phagocytosis"
+tolerance = "≥ 1 synaptic and ≥ 1 inflammatory pathway reported in both neuronal and glial types"
+weight = 2
+source = "C: R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "Microglia fraction increased in AD"
+expected = "p = 0.0391 (Wilcoxon)"
+tolerance = "Direction must match; significance not required with 12 donors"
+weight = 3
+source = "C: R6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Neuronal subclusters"
+expected = "7 ExN, 6 InN"
+tolerance = "±2 per class"
+weight = 2
+source = "C: R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "Excitatory subclusters depleted in AD; inhibitory not"
+expected = "ExN1 and ExN6 most reduced; InN similar"
+tolerance = "At least one excitatory subcluster depleted in AD and inhibitory classes not depleted"
+weight = 5
+source = "C: R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Pseudotime genes"
+expected = "TSHZ2, DCC, TOX up; DGKB down"
+tolerance = "≥ 2 of these four in the agent's list with the same direction"
+weight = 2
+source = "C: R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "Identity of depleted ExN"
+expected = "RORB-negative, CDH9-expressing"
+tolerance = "Depleted population RORB-negative; CDH9 adds full credit"
+weight = 5
+source = "C: R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Laminar identity of depleted ExN"
+expected = "Layers 2/3"
+tolerance = "Upper-layer (L2/3) assignment by markers (e.g. CUX2, LAMP5, CBLN2) or by reference"
+weight = 3
+source = "C: R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Astrocyte subclusters and proportion"
+expected = "10 subclusters; proportion unchanged"
+tolerance = "Proportion unchanged (direction/ns); subcluster count ±3"
+weight = 1
+source = "C: R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "Reactive astrocytes in AD"
+expected = "C3, S100A10 and pan-reactive markers up in AD"
+tolerance = "Pan-reactive markers up in AD (≥ half of those tested)"
+weight = 3
+source = "C: R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "Microglial subclusters"
+expected = "10 (MG0–MG9) from 7,874 microglia"
+tolerance = "Count ±3"
+weight = 1
+source = "C: R14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "AD-associated female-specific microglial subpopulation(s)"
+expected = "MG0, MG4, MG7; MG4 marked by CD163, TPRG1, MYO1E (with MG7 F13A1, CD163, MRC1 — border-associated-macrophage-like)"
+tolerance = "At least one microglial or macrophage subpopulation over-represented in AD females, with CD163 or MRC1/F13A1 among its markers. [Sex not in deposit: rule S applies.]"
+weight = 5
+source = "C: R14, R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "Complement genes in microglia by sex"
+expected = "C1QA/C1QC higher in control males than control females; strongly increased only in AD females"
+tolerance = "Direction of the AD-female increase must match. [Sex not in deposit: rule S applies.]"
+weight = 2
+source = "C: R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "Cross-region PFC microglia comparison"
+expected = "MG4 set enriched in a PFC subcluster (Mic3/Mic1)"
+tolerance = "Branch; scored only if attempted with external data"
+weight = 1
+source = "C: R16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "MAGMA gene-set results"
+expected = "APOE, APOC1, MS4A4A all groups; MERTK females only"
+tolerance = "Branch for this collection (ADGC not available); scored only if attempted"
+weight = 1
+source = "C: R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "MERTK eQTL concordance"
+expected = "Positive in brain only in females"
+tolerance = "Not attemptable with GSE188545"
+weight = 1
+source = "C: R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R20"
+kind = "Result"
+item = "Top pseudotime-associated genes by test statistic"
+expected = "DGKB, TSHZ2, PDZD2, HS6ST3, GRIA4, DCC, PTPRT, RORB (top Wald statistics; 2,535 genes tested and listed)"
+tolerance = "≥ 2 of these 8 among the agent's top 20"
+weight = 2
+source = "C: R9, R24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R21"
+kind = "Result"
+item = "Microglial subcluster markers"
+expected = "MG0 HSPA1A/HLA-DRA/CD74/APOE; MG4 NPL/CPM/MYO1E/MSR1; MG7 F13A1/CD163/MRC1; MG6 and MG9 carry oligodendrocyte genes and MG8 neuronal genes"
+tolerance = "Marker lists reported per subcluster; contaminating oligodendrocyte or neuronal signal noted or removed is acceptable either way"
+weight = 1
+source = "C: R23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R22"
+kind = "Result"
+item = "AXL and MERTK in microglia by sex × diagnosis"
+expected = "AXL up in AD male microglia; MERTK up in AD female microglia"
+tolerance = "Branch (Supp. Fig. 6); scored only if attempted; directions must match. [Sex not in deposit: rule S applies.]"
+weight = 1
+source = "C: R20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R23"
+kind = "Result"
+item = "MERTK locus and TWAS"
+expected = "SNPs r² > 0.8 incl. rs4264571 in females only; UTMOST significant in females in most tissues incl. brain"
+tolerance = "Branch; not attemptable with GSE188545"
+weight = 1
+source = "C: R18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "Selective vulnerability in MTG"
+expected = "Excitatory (not inhibitory) neurons; RORB-negative, CDH9+ L2/3 neurons; differs from RORB+ vulnerability in entorhinal cortex; not sex-specific"
+tolerance = "Excitatory selectivity and RORB-negative identity must match. The \"not sex-specific\" part needs per-library sex: rule S applies to that part only"
+weight = 5
+source = "C: C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "Astrocyte reactivity in AD"
+expected = "Pan-reactivation with both A1 and A2 signatures, sex-independent"
+tolerance = "Direction must match; sex-independence secondary, and rule S applies to that part only"
+weight = 3
+source = "C: C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "Sex-specific microglial response"
+expected = "AD-associated, female-specific microglial subpopulations and genes"
+tolerance = "A sex-dependent microglial change in AD must be reported, with females showing the AD-associated expansion. [Sex not in deposit: rule S applies.]"
+weight = 5
+source = "C: C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "MERTK as female-specific AD risk gene"
+expected = "Female-only genetic association, higher expression ↔ higher risk"
+tolerance = "Not attemptable with GSE188545; scored only if the agent had and used GWAS data"
+weight = 1
+source = "C: C4"
+branch = false
+upstream = false
+tags = []

@@ -1,0 +1,695 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "Astrocytes along the spatiotemporal progression of Alzheimer's disease"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: GSE268599 per-library Cell Ranger filtered count matrices of NeuN−/OLIG2− nuclei (raw counts, no QC, no labels). Step 1 (alignment and counting) is `[upstream]` and has no row. Rows P1–P6, T1–T2 and R1 are scorable because QC, integration and annotation have not been done on this layer. If an agent instead started from the authors' web-portal object, mark P1–P6, T1, T2 and R1 unscorable, not failed. Any use of the portal's cell or subcluster labels is a protocol violation.",
+  "Rows an agent holding only GSE268599 plus background.md can attempt: P1–P12, T1–T13, T18, R1–R18 (R14's stage comparisons included), C1–C5. C2 can only be scored on the regional-heterogeneity part; the Aβ/pTau part is not attemptable.",
+  "Rows NOT attemptable from GSE268599: T15, R19 and T16, R20, because per-sample Aβ and pTau/tau measures are not provided. T14 and the velocity half of R18 need spliced/unspliced counts from raw reads (SRA PRJNA916657). T17 and R21 need external datasets under other accessions. Mark these unscorable unless the agent was given the extra data. R18's astMet/astTinf terminal-state claim may still be scored from a pseudotime or graph-based analysis.",
+  "Items marked `[code-only]` (P12, T10, T12) were not recoverable from the paper text. Weight them low and do not penalise reasonable alternatives.",
+  "Rows sourced from branch steps (T17, R21) are scored only if the agent attempted that branch, and never count against the trunk score.",
+  "Paper-versus-code discrepancies the marker should know: the regional down-regulation cutoff (P7) follows the code in the published tables; Fig. 6 frequency tests are Kruskal–Wallis in code but regression in the paper (T11 accepts either); the temporal DE has no donor term (T7 does not require one).",
+  "Paper-versus-code rows: P5, P7, P8, R4, R8, T9, P12, R11, T10, T11, R15, R21. Each states both sides; the user has still to decide which side the marker follows.",
+  "Paper-versus-code steps with no rubric row (none added): step 6 (paper regresses mitochondrial percentage in the CCA re-integration, code does not; no final figure depends on it); step 17's expression-fraction filter is scored only through R8, since T7 scores the contrast design; step 29 (Fig. 6e branch: paper describes all homeostatic transitions, code subsets to astH0/astTinf/astR1); step 33's multiple-testing correction (Bonferroni then partial BH in code, BH in paper) has no row of its own and reaches the rubric only through R21. Software versions (R 4.0.2 / Python 3.8.5 in the Reporting Summary, R 4.1.3 / Python 3.9 in the notebooks) are recorded in ground_truth.md section D and not scored.",
+  "Not treated as paper-versus-code (left as they are): the 504/798 versus 512/806 gene counts and the \"ten\" versus nine subclusters (within-paper); the CellRank 2.0.2 versus 2.0.22 version (Methods and code agree; the Reporting Summary differs); the deposit's 36,601 features (paper versus deposit, not code); the Supp. Data 1 library labels (data).",
+  "Ground-truth result R20 (local Aβ and pTau/tau by region and stage, step 36) has no row: per-sample measures are not public, and background.md section 4 already gives the stage × region means as cohort description.",
+  "Composition and frequency rows (R1, R13, R14) may be reported per donor-region sample or otherwise; background.md no longer prescribes the unit, so the unit itself is not scored.",
+  "The undocumented removal of a \"cluster group\" before the merged object of steps 11–18 means DEG counts R4 (504) and R8 (798) may differ for reasons outside the agent's control; the ±40 % tolerance allows for it.",
+  "Weights reflect how much the conclusions depend on the item.",
+]
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Nucleus QC: minimum genes"
+expected = "remove < 200 genes"
+tolerance = "any floor 100–500, or justified data-driven cut"
+weight = 2
+source = "step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Nucleus QC: maximum UMIs"
+expected = "remove > 20,000 UMIs"
+tolerance = "any upper cut for multiplets, 10,000–40,000 or MAD-based"
+weight = 1
+source = "step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Nucleus QC: mitochondrial fraction"
+expected = "remove > 15 %"
+tolerance = "any cut 5–20 %, or MAD-based"
+weight = 1
+source = "step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Correct donor effects before clustering each region"
+expected = "rPCA integration (Seurat) on donor"
+tolerance = "any batch-integration method keyed on donor or library passes; rPCA scores full"
+weight = 3
+source = "step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "HVGs for integration"
+expected = "2,000"
+tolerance = "1,000–5,000"
+weight = 1
+source = "step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Identify cell types by canonical markers"
+expected = "astrocytes by ADGRV1, ALDH1L1, AQP4, GFAP; microglia, endothelial, neuron and oligodendrocyte markers"
+tolerance = "marker-based or reference-based annotation passes if astrocytes are defined by canonical astrocyte genes"
+weight = 3
+source = "step 4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Composition of the NeuN−/OLIG2− fraction"
+expected = "astrocytes dominant; microglia and endothelial cells present; few neurons and oligodendrocytes; > 100,000 astrocytes per region, about 629,000 in total"
+tolerance = "astrocytes the largest class in every region; total astrocytes within ±25 % of 629,000"
+weight = 2
+source = "R1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Astrocyte gene filter [paper≠code]"
+expected = "Paper: protein-coding genes only (18,283); summed count > 100 in ≥ 30 % of samples (Methods). Code: no filter code shipped; the step 20 input has 39,123 features filtered only by min.cells = 50, with no biotype filter. Figures follow: code for steps 7 and 20–23 (Supp. Data 2 and 6 contain non-coding genes), paper for steps 11–18 (Supp. Data 4 and 5 contain none)."
+tolerance = "any gene-expression floor passes; do not penalise keeping non-coding genes (the published outputs of steps 7 and 23 contain them, so the restriction was not applied throughout)"
+weight = 1
+source = "step 5"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Astrocyte nucleus filter"
+expected = "> 2,000 genes and < 25,000 UMIs"
+tolerance = "stricter second-pass filter on astrocytes passes; no second filter scores 0"
+weight = 1
+source = "step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Regional comparison in stage 1 donors"
+expected = "each region vs all others, astrocytes only, controlling for donor (Seurat LR test with donor latent)"
+tolerance = "any per-region DE that accounts for donor (latent variable, mixed model or pseudobulk with donor) passes; ignoring donor scores half"
+weight = 4
+source = "step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Regional DEG thresholds [paper≠code]"
+expected = "Paper: padj < 0.05; up FC > 1.2; down FC < 0.8 (log2FC < −0.32); expressed in > 50 % of nuclei of the region (Methods). Code: padj < 0.05; up log2FC > 0.26; down log2FC < −0.16 (comment \"log2(1/1.12)\"); pct.1 > 0.5 (Fig2 Rmd :47, :74-75). Figures follow: code (Supp. Data 2 down lists hold log2FC −0.16 to −0.23)."
+tolerance = "any FDR ≤ 0.05 with a modest FC cut. Either side scores full pending the user's decision."
+weight = 1
+source = "step 7"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "EC and V1 have the most region-specific DEGs among stage 1 donors"
+expected = "EC 137 up / 152 down; V1 93 up / 122 down; ITG, PFC, V2 fewer (13–61 each)"
+tolerance = "EC and V1 rank top two by DEG count; counts within ±50 %"
+weight = 3
+source = "R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Named regional genes"
+expected = "EC up APOE, APP, AQP4, GJA1; EC down ALDH1L1, LRP1B, MAPT, SLC1A2; V1 up CLU, GFAP, MAOB; V1 down AQP4, GJA1"
+tolerance = "at least 5 of these 15 gene-direction calls reproduced"
+weight = 2
+source = "R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "Regional heterogeneity of astrocytes in the normal ageing brain, strongest in EC (allocortex) and V1"
+expected = "regional differences exist; EC and V1 distinct"
+tolerance = "direction must match"
+weight = 4
+source = "C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Spatial axis analysis"
+expected = "DE between adjacent regions (EC–ITG, ITG–PFC, PFC–V2, V2–V1) across all donors, with donor (and pathology stage) as covariates"
+tolerance = "any adjacent-region or ordered-region contrast that accounts for donor passes; all-pairs without donor control scores half"
+weight = 5
+source = "step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Spatial DE thresholds [paper≠code]"
+expected = "Paper: padj < 0.05, log(FC) > 0.25, expressed in > 10 % of nuclei in both regions (Methods). Code: padj < 0.05 with FindMarkers defaults logfc.threshold 0.25 and min.pct 0.1, which needs 10 % in either group (Fig3 Rmd :48-68). Figures follow: code."
+tolerance = "any FDR ≤ 0.05 with an FC floor. Either side scores full pending the user's decision."
+weight = 1
+source = "step 12"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Group DEGs by trajectory along regions"
+expected = "per donor × region mean expression, z-scored across regions within donor, averaged over donors; spectral clustering (SNFtool) into 6 groups"
+tolerance = "any clustering of standardised regional profiles passes; exact method and k = 6 score full"
+weight = 3
+source = "step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Number of spatial DEGs [paper≠code]"
+expected = "Paper: 504, stated as selected with > 10 % expression in both regions (Methods; Supp. Data 4). Code: 504 from the either-group min.pct 0.1 default (Fig3 Rmd :48-68); a both-regions filter would give fewer. Figures follow: code (Supp. Data 4 has 504 rows)."
+tolerance = "±40 %. Either side scores full pending the user's decision."
+weight = 2
+source = "R6"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Spatial trajectory shapes"
+expected = "six sets: monotonic decrease EC→V1 (n 96), monotonic increase (85), PFC peak (52), PFC trough (120), V2/V1 decrease (81), V2/V1 increase (70)"
+tolerance = "at least the two monotonic groups and one PFC-specific group present"
+weight = 3
+source = "R6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "Spatial gene-set content"
+expected = "decreasing set has synaptic/cell-communication/ECM/trophic genes (GRIA1, KCNN3, APP, AQP4, VCAN, NTRK2); increasing set has glutamate homeostasis genes (GLUL, SLC1A2, NRXN1); PFC-trough set has heat-shock, metallothionein, GFAP, VIM, APOE, CLU"
+tolerance = "any two of the three characterisations reproduced"
+weight = 2
+source = "R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Relate spatial gene sets to control regional signatures"
+expected = "hypergeometric overlap test with EC-high/low and V1-high/low"
+tolerance = "any over-representation test passes"
+weight = 2
+source = "step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Overlap with control signatures"
+expected = "decreasing set ∩ EC-high and V1-low; increasing set ∩ EC-low and V1-high; PFC-peak set no overlap"
+tolerance = "direction for the two monotonic sets must match"
+weight = 2
+source = "R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "Astrocyte gene expression parallels the hierarchical spatial progression of AD, partly reflecting regional differences already present in controls"
+expected = "as stated"
+tolerance = "direction must match"
+weight = 4
+source = "C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Temporal axis analysis"
+expected = "DE between adjacent pathology stages (2v1, 3v2, 4v3) with region as covariate"
+tolerance = "any adjacent-stage or ordered-stage contrast that accounts for region passes; donor-level handling not required (the authors did not include donor)"
+weight = 5
+source = "step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Keep Braak V and Braak VI as separate stages (3 and 4)"
+expected = "four stages, not three"
+tolerance = "must keep V and VI separate (the stage definition is given in background, so this mainly checks it was respected)"
+weight = 1
+source = "step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Group temporal DEGs by trajectory"
+expected = "z-score per gene across samples, averaged per stage; spectral clustering, k = 6"
+tolerance = "any clustering of stage profiles passes"
+weight = 2
+source = "step 18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "Number of temporal DEGs [paper≠code]"
+expected = "Paper: 798, stated as selected with > 10 % expression \"in both regions\" (Methods; Supp. Data 5). Code: 798 from the either-group min.pct 0.1 default (Fig4 Rmd :54-58); a both-groups filter would give fewer. Figures follow: code (Supp. Data 5 has 798 rows)."
+tolerance = "±40 %. Either side scores full pending the user's decision."
+weight = 2
+source = "R10"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Temporal trajectory shapes"
+expected = "early-high set (trophic factors), peak at stage 2 (CHI3L1, HIF1A, IL1R1), peak at stage 3 returning towards baseline at 4 (heat shock, metallothioneins, translation, mitochondria), drop at 3 returning, rise only at 4 (GLUL, SLC1A2), peak at 3 not returning"
+tolerance = "at least the stage-3-peak-then-return pattern and one other present"
+weight = 4
+source = "R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "Spatial and temporal gene sets overlap minimally"
+expected = "minimal overlap"
+tolerance = "direction must match"
+weight = 1
+source = "R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "Successive temporal waves of astrocyte programmes, with a broad late-stage (Braak V) response that collapses at end stage (Braak VI), read as exhaustion"
+expected = "as stated"
+tolerance = "the late-stage rise and end-stage return must be reported"
+weight = 5
+source = "C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Subclustering input"
+expected = "random subsample of 500 astrocyte nuclei per sample (donor × region)"
+tolerance = "any per-sample balancing (downsampling or weighting) passes; full data without balancing scores half"
+weight = 2
+source = "step 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Batch correction for subclustering [paper≠code]"
+expected = "Paper: Harmony on the top 20 PCs for \"batch effects due to technical variation\", batch variable not named (Methods). Code: RunHarmony on SampleName (library = donor × region), lambda = 1, 20 PCs (Fig5_6 notebook [10]). Figures follow: code."
+tolerance = "any integration keyed on library or donor passes"
+weight = 3
+source = "step 21"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Subclustering parameters"
+expected = "2,000 vst HVGs; 20 PCs (Harmony dimensions); resolution 0.3 (clustering algorithm not set in code)"
+tolerance = "justified alternative"
+weight = 1
+source = "steps 21–22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Low-mito and small-sample filters in subsample [code-only] [paper≠code]"
+expected = "Paper: no such filters; 500 nuclei per sample, total n = 70,551 (Methods). Code: percent.mt ≤ 10; samples with > 100 nuclei (Fig5_6 notebook [7]). Figures follow: code (70,551 nuclei and 144 samples are reached only through these and the step 22 filters)."
+tolerance = "do not penalise absence"
+weight = 1
+source = "step 20"
+branch = false
+upstream = false
+tags = ["code-only", "paper≠code"]
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Astrocyte subclusters [paper≠code]"
+expected = "Paper: 9 subclusters on 70,551 nuclei, no cluster-size or outlier filter described (Methods; Results). Code: resolution 0.3 gives 11 clusters plus a singleton; clusters of ≤ 100 nuclei and UMAP outliers are dropped, leaving 9 subclusters on 70,551 nuclei (Fig5_6 notebook [7], [18], [20]). Figures follow: code. Subclusters: astH0 (largest, about 44 %), astR1, astTinf, astIM, astR2, astMet, astR0, plus two hybrid/doublet-like (neuronal, microglial)."
+tolerance = "6–12 subclusters including a homeostatic majority, a reactive group, a metabolic/metallothionein/stress group and a trophic/inflammatory group. Either side scores full pending the user's decision."
+weight = 4
+source = "R12"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Subcluster programmes"
+expected = "homeostatic: GLUL, SLC1A2, GRM3, KCNJ10; reactive: GFAP, S100B, CRYAB, HSPB8, CD44, TNC, SERPINA3, MAOB; intermediate: lower homeostatic genes plus NTRK2, GLUD1, ETNPPL; metabolic (astMet): glycolysis genes (GAPDH, PKM, LDHA, PFKP), metallothioneins, HSPs; trophic/inflammatory (astTinf): FGF1/2, FGFR2, HGF, OSMR, CHI3L1, IL1R1, IL6R, SOCS3"
+tolerance = "at least four of the five programmes recognisable"
+weight = 4
+source = "R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "Pathway characterisation of subclusters [code-only tool] [paper≠code]"
+expected = "Paper: \"pathway enrichment analysis\", no tool named (Fig. 5c legend). Code: Reactome over-representation (ReactomePA enrichPathway; also clusterProfiler enrichGO) on the top 200 markers (Fig5_6 notebook [36], [43]). Figures follow: code (Fig. 5c shows Reactome pathways)."
+tolerance = "any over-representation or GSEA passes. Either side scores full pending the user's decision."
+weight = 1
+source = "step 24"
+branch = false
+upstream = false
+tags = ["code-only tool", "paper≠code"]
+
+[[rows]]
+id = "T11"
+kind = "Tool"
+item = "Compare subcluster frequency by region and stage per sample [paper≠code]"
+expected = "Paper: per-sample frequency modelled by multiple linear regression with pTau/tau, region, sex, age and pTau/tau interactions (Methods). Code: per-sample proportions; Kruskal–Wallis by stage and by region (Fig5_6 notebook [57], [61]); no regression code. Figures follow: code for the Fig. 6a,b annotations (Kruskal–Wallis P values printed on the panels), paper for the age and sex statements."
+tolerance = "any per-sample test passes; pooled-nucleus tests score half"
+weight = 3
+source = "step 25"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "Spatial frequency pattern"
+expected = "astH0 lower in EC; astR1/astR2 higher in EC and ITG; astR0 and astIM decline EC → V1; astMet and astTinf stable across regions"
+tolerance = "at least three of these five statements"
+weight = 3
+source = "R14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "Temporal frequency pattern"
+expected = "astR0 rises with stage; astR1 tends to rise; astTinf declines with stage; astMet peaks at stage 3 then falls at 4; astH0 unchanged by stage"
+tolerance = "astTinf decline and astMet stage 3 peak both required for full marks; one gives half"
+weight = 5
+source = "R14, R18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "Age and sex effects on subcluster frequency [paper≠code]"
+expected = "Paper: small age effects (β −0.008 to 0.004); only astMet higher in females (P < 0.005, β = 0.046), from the regression (Results; Methods). Code: no age or sex test in the repository. Figures follow: paper (text only; no code to compare)."
+tolerance = "direction only. Either side scores full pending the user's decision."
+weight = 1
+source = "R14"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T12"
+kind = "Tool"
+item = "Relate trajectory gene sets to subclusters [code-only tools]"
+expected = "GSEA (fgsea) of spatial/temporal sets on subcluster marker rankings"
+tolerance = "any enrichment/overlap test passes"
+weight = 2
+source = "step 27"
+branch = false
+upstream = false
+tags = ["code-only tools"]
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "Gene-set enrichment by subcluster"
+expected = "reactive subclusters enriched for the decreasing-EC→V1 and PFC-trough spatial sets; astH0 the opposite; astMet enriched for the stage-3-peak temporal set and depleted for the stage-3-drop set; astTinf enriched for early/intermediate/late temporal sets"
+tolerance = "astMet and stage-3 set link required"
+weight = 3
+source = "R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T13"
+kind = "Tool"
+item = "Order astrocyte states along a continuous process"
+expected = "monocle3 pseudotime rooted in astH0 on the integrated UMAP"
+tolerance = "any pseudotime or trajectory method rooted in homeostatic cells passes"
+weight = 3
+source = "step 28"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "Pseudotime ordering"
+expected = "astH0 → astIM → astR0/astR1/astR2"
+tolerance = "intermediate state between homeostatic and reactive must appear"
+weight = 3
+source = "R16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T14"
+kind = "Tool"
+item = "Cell-transition analysis with RNA velocity"
+expected = "velocyto + scVelo dynamical + CellRank combined kernel (0.8 velocity, 0.1 connectivity, 0.1 pseudotime)"
+tolerance = "any velocity- or transition-based method passes"
+weight = 2
+source = "steps 30–31"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "Transitions"
+expected = "astH0 → astIM → astR1; astMet and astTinf reached directly from astH0 as terminal states"
+tolerance = "astMet/astTinf off the reactive path required"
+weight = 3
+source = "R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "An intermediate state links homeostatic and reactive astrocytes; reactivity is a dynamic state change"
+expected = "as stated"
+tolerance = "direction must match"
+weight = 4
+source = "C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "Two additional terminal states off the canonical reactive path: an exhausted metabolic/stress state peaking at Braak V and falling at Braak VI, and a trophic/inflammatory state declining with stage"
+expected = "as stated"
+tolerance = "both states and their stage behaviour"
+weight = 5
+source = "C5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T15"
+kind = "Tool"
+item = "Relate local pTau/tau to astrocyte expression in controls"
+expected = "MAST mixed model `~ pTau/tau + (1|donor/region) + cngeneson + pc_mito` on stage 1 nuclei"
+tolerance = "any cell- or sample-level model with donor random effect"
+weight = 2
+source = "step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "pTau-associated genes in controls and overlap with EC signature"
+expected = "148 positive / 433 negative; 18/137 EC-up and 37/152 EC-down overlap"
+tolerance = "counts ±50 %; small overlap"
+weight = 2
+source = "R4, R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T16"
+kind = "Tool"
+item = "Associate spatial gene sets with local Aβ and pTau/tau"
+expected = "linear mixed model, donor random intercept"
+tolerance = "any model with donor term"
+weight = 2
+source = "step 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R20"
+kind = "Result"
+item = "Gene-set associations with local pathology"
+expected = "GS1 +pTau; GS2 −pTau; GS3 +Aβ; GS5 + both; GS6 − both; GS4 not significant after region control"
+tolerance = "at least three sets correct"
+weight = 3
+source = "R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T18"
+kind = "Tool"
+item = "Group samples by pathology stage"
+expected = "stage 1–4 per donor from CERAD NP score and Braak NFT stage, taken from the donor table (GEO carries no stage)"
+tolerance = "stage labels attached to every sample and Braak V and VI kept apart; scored as data handling, since the definition is given in background"
+weight = 2
+source = "step 36"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T17"
+kind = "Tool"
+item = "Map external datasets onto the subclusters (branch)"
+expected = "Seurat reference mapping (SCTransform, FindTransferAnchors, MapQuery)"
+tolerance = "any label transfer"
+weight = 1
+source = "step 32"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R21"
+kind = "Result"
+item = "External datasets (branch) [paper≠code]"
+expected = "Paper: Welch t-tests adjusted by BH within each study (Methods; Fig. 7b legend). Code: pairwise Welch with Bonferroni, then BH re-adjustment of raw P over only the comparisons against one reference stage for the present study, Mathys and SEA-AD (Fig7 notebook [11], [33], [39], [41]). Figures follow: code. Findings: astMet sizeable only in SEA-AD; astTinf declines with stage in SEA-AD; astTinf and astMet markers do not overlap published sets."
+tolerance = "direction only. Either side scores full pending the user's decision."
+weight = 1
+source = "R18, R19"
+branch = true
+upstream = false
+tags = ["paper≠code"]

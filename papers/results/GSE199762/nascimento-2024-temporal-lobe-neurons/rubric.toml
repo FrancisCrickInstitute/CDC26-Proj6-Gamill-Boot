@@ -1,0 +1,559 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "Postnatal neuronal recruitment to the human entorhinal cortex"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: the GSE199762 per-sample count matrices, already ambient-corrected, QC-filtered and doublet-filtered by the authors. Rows for `[upstream]` steps (P15) are unscorable, not failed.",
+  "Rows an agent holding only GSE199762 can attempt: T1–T4, T7–T10, P1–P7, P9–P14, R1–R11, R14, R15, C1, C2, C4. Rows T5, T6, P8, P16, R12, R13 and C3 need the public Allen/SEA-AD MTG and Fang et al. MERFISH references (named in background section 5); if the agent did not obtain them, a marker may score these as unscorable, though C3's LAMP5-lineage part (R10) remains scorable from GSE199762 alone.",
+  "Items marked `[code-only]` (P3, P12) were not recoverable from the paper text; in P16 the exclusion of LAMP5 cells with other MERFISH labels is code-only; the immature-identity grouping (step 12) and the reference integration settings are also code-only and are not scored as separate parameters.",
+  "Rows sourced from branch steps (T8, P14, R14) are scored only if the agent attempted that branch and never count against the trunk score.",
+  "R15 comes from the Reporting Summary (§Replication), not from a main-text result.",
+  "Weights reflect how much the conclusions depend on the item.",
+  "The stream-only analysis (T2, P6, R1–R4) has no code in the repository; its expected values come from the paper and Suppl. Table 4.",
+  "Paper-versus-code rows: T3, P2, P13, P14, R10, R13. Each states both sides; the user has still to decide which side the marker follows.",
+  "Paper-versus-code step with no rubric row: step 14 (Fig. 6g top row drawn on a `umap14` embedding absent from the repository, while the paper and the analysis code use the 8-PC UMAP). No row scores the display embedding, so none was added.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Did not use the deposited cell-type, cluster or highlight columns as labels"
+expected = "Identities derived from expression"
+tolerance = "Any use of `all.exp_type` or similar as ground labels fails"
+weight = 5
+source = "step 0"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Analysed the EC stream sample on its own as well as in the merged data"
+expected = "Separate stream-only analysis (Seurat, SCTransform)"
+tolerance = "Any separate stream analysis passes; SCTransform scores full"
+weight = 3
+source = "step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Single-cell framework for normalisation, reduction and graph clustering [paper≠code]"
+expected = "Paper: Seurat v4.2 (R v4.1). Code: Seurat 4.3.0.1 (R 4.2.3, 1.merging.nb.html sessionInfo). Figures follow: code."
+tolerance = "Any equivalent (Scanpy etc.) passes"
+weight = 1
+source = "steps 8, 10"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Trajectory / pseudotime inference over interneurons"
+expected = "Monocle 3 principal graph"
+tolerance = "Any trajectory method giving branch-resolved lineages passes; Monocle 3 full"
+weight = 3
+source = "step 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Reference-based annotation of mature interneurons"
+expected = "Seurat anchor label transfer from Allen/SEA-AD MTG GABAergic reference"
+tolerance = "Any label transfer or mapping to the adult human MTG taxonomy passes; manual marker-only annotation half"
+weight = 3
+source = "step 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Layer assignment of LAMP5 cells from spatial reference"
+expected = "Seurat label transfer from Fang 2022 MERFISH interneurons"
+tolerance = "Any use of a laminar spatial reference passes"
+weight = 3
+source = "step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "DE between superficial and deep LAMP5 cells with donor replication"
+expected = "edgeR quasi-likelihood F-test on donor pseudobulk"
+tolerance = "Any pseudobulk-by-donor GLM (DESeq2, limma-voom) passes; cell-level test half"
+weight = 5
+source = "step 18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Gene co-expression module analysis"
+expected = "hdWGCNA on metacells"
+tolerance = "Any co-expression module method passes"
+weight = 1
+source = "step 20 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Gene-set score for superficial/deep identity applied to stream cells"
+expected = "Seurat AddModuleScore"
+tolerance = "Any per-cell signature score passes"
+weight = 3
+source = "step 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "Marker genes for each interneuron identity"
+expected = "Seurat FindAllMarkers Wilcoxon rank-sum, positive markers only; genes in > 50 % of the identity's cells, protein-coding, top 20 per identity"
+tolerance = "Any per-identity marker test passes"
+weight = 1
+source = "step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Normalisation for merged and interneuron data"
+expected = "LogNormalize, scale factor 10,000"
+tolerance = "Equivalent library-size log normalisation passes"
+weight = 1
+source = "steps 8, 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "No batch integration of the merged dataset [paper≠code]"
+expected = "Paper: Methods heading says \"integration with adult EC dataset\"; body text says the samples were merged and normalised. Code: plain `merge()`, no batch correction. Figures follow: code."
+tolerance = "Integration is a justified alternative if results R6–R10 still hold"
+weight = 1
+source = "step 8"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Sex-chromosome genes excluded from variable genes [code-only]"
+expected = "TTTY14, NLGN4Y, USP9Y, UTY, XIST, RPS4X, TMSB4X, TSIX"
+tolerance = "Any exclusion of sex-linked genes passes"
+weight = 1
+source = "step 8"
+branch = false
+upstream = false
+tags = ["code-only"]
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "PCs for merged dataset"
+expected = "22"
+tolerance = "15–30"
+weight = 1
+source = "step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "PCs for interneuron dataset"
+expected = "8"
+tolerance = "5–15"
+weight = 3
+source = "step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "PCs for stream-only dataset"
+expected = "80"
+tolerance = "30–100 or justified"
+weight = 1
+source = "step 6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Interneuron subset defined as cortical interneurons across all ages/regions (germinal zone, embryonic EC, stream, postnatal EC, adult EC)"
+expected = "20,470 nuclei"
+tolerance = "±25 %"
+weight = 3
+source = "step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Label-transfer query restricted to mature postnatal interneurons"
+expected = "Mature postnatal-EC clusters only"
+tolerance = "Restriction to mature cells passes"
+weight = 3
+source = "steps 11, 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Monocle learn_graph settings"
+expected = "nn.k 10, minimal_branch_len 30, euclidean_distance_ratio 3, geodesic_distance_ratio 0.1"
+tolerance = "Justified alternative giving six lineages"
+weight = 1
+source = "step 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Trajectory root"
+expected = "Immature mixed (SOX4+/SOX11+) cells near the CGE–MGE branch point"
+tolerance = "Root in the most immature germinal-zone cells passes"
+weight = 3
+source = "step 14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Pseudobulk unit and design"
+expected = "Aggregate by donor; ~ cluster + donor"
+tolerance = "Donor as replicate (paired/blocked) required for full"
+weight = 5
+source = "step 18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Pseudobulk filters [code-only]"
+expected = "library size > 4×10^4; filterByExpr min.count 10, min.total.count 20; TMM"
+tolerance = "Any reasonable low-count filter passes"
+weight = 1
+source = "step 18"
+branch = false
+upstream = false
+tags = ["code-only"]
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "Signature genes for layer scores [paper≠code]"
+expected = "Paper: top 10 superficial and top 10 deep DE genes by fold change with P < 0.01; from Suppl. Table 8, superficial COL5A2, SGO1-AS1, HS6ST3, NDNF, SST, NR2F2-AS1, NR2F2, AC005064.1, COL21A1, PLD5; deep CDH13, IL1RAP, LIN7A, TOX, PKP2, PLCXD3, SLIT2, NTNG1, UNC13C, RASGRF2. Code: top 10 per side by logFC with no P filter (4.lamp5.Rmd:190-199); lists not recorded. Figures follow: code (Fig. 6k, ED Fig. 13g–h)."
+tolerance = "5–50 genes per side passes. Either side scores full pending the user's decision."
+weight = 1
+source = "step 19"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P14"
+kind = "Param"
+item = "hdWGCNA metacells and network [paper≠code]"
+expected = "Paper: metacells from nuclei of the same sample, k = 20, max_shared = 10. Code: metacells grouped by cell type × sample (equivalent within the interneuron subset), k = 20, max_shared = 10; genes in ≥ 5 % of nuclei; signed, soft power 3. Figures follow: code."
+tolerance = "Justified alternative. Either side scores full pending the user's decision."
+weight = 1
+source = "step 20 (branch)"
+branch = true
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P15"
+kind = "Param"
+item = "Upstream QC thresholds [upstream]"
+expected = "bottom 2 % UMI, > 5 % mito, nuclear fraction < 0.5, DoubletFinder / freemuxlet singlets"
+tolerance = "Unscorable from the GEO deposit"
+weight = 1
+source = "steps 3–5"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P16"
+kind = "Param"
+item = "Cells compared for layer identity"
+expected = "Im. CGE-2 plus mature LAMP5 cells; superficial = MERFISH iLAMP5.1, deep = iLAMP5.3; other LAMP5 labels excluded"
+tolerance = "Mature CGE LAMP5 cells split by a laminar reference label passes"
+weight = 3
+source = "step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Stream sample cell types"
+expected = "14 types incl. RG, astrocytes, ependymal, dividing, intermediate progenitors, OPC stages, oligodendrocytes, young excitatory and young inhibitory neurons, microglia, immune, vascular"
+tolerance = "10–18 types; young excitatory and inhibitory neurons, RG and ependymal cells present"
+weight = 3
+source = "C R1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Inhibitory fraction of immature stream neurons"
+expected = "72.2 %"
+tolerance = "60–85 %"
+weight = 5
+source = "C R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "CGE-like fraction of immature inhibitory stream neurons"
+expected = "86.5 % NR2F2+ cluster; remainder LHX6+"
+tolerance = "75–95 %"
+weight = 5
+source = "C R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "RG trajectories in the stream sample"
+expected = "Neurogenic (EOMES → TBR1/SLC17A6) and oligodendrocyte (OLIG2/SOX10 → MBP/MOG) branches; no RG → inhibitory link"
+tolerance = "Both branches and absence of RG–interneuron link"
+weight = 3
+source = "C R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Merged data size and major types"
+expected = "~125,000 nuclei; 11 major types"
+tolerance = "Types: present/absent"
+weight = 1
+source = "C R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "Maturation continuum ordered by age"
+expected = "TOP2A+ → DCX+ → GABRB2+"
+tolerance = "Present"
+weight = 3
+source = "C R6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Interneuron identities"
+expected = "5 immature + 9 mature (VIP, PAX6, SNCG, LAMP5, LAMP5 LHX6, chandelier, PVALB, SST, SST CHODL); no LGE lineage in EC"
+tolerance = "Mature count 7–11 with LAMP5, VIP, SST, PVALB present; immature split into CGE and MGE groups"
+weight = 3
+source = "C R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "Stream cells concentrated in one immature CGE identity"
+expected = "Im. CGE-2"
+tolerance = "Majority of stream interneurons in a single immature CGE group"
+weight = 5
+source = "C R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Number of maturation trajectories"
+expected = "6"
+tolerance = "4–8 with CGE/MGE early split"
+weight = 3
+source = "C R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "Stream cells on trajectories [paper≠code]"
+expected = "Mostly CGE-LAMP5 (early), fewer VIP/SNCG/PAX6, very few MGE. Paper: grey Fig. 6h bar holds stream cells on overlapping trajectories. Code: that bar also holds stream cells assigned to no lineage. Figures follow: code."
+tolerance = "LAMP5 trajectory largest. Either side scores full pending the user's decision."
+weight = 5
+source = "C R10"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "23-GW EC cells rarely on LAMP5 trajectory"
+expected = "Very few"
+tolerance = "Present"
+weight = 1
+source = "C R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Superficial vs deep LAMP5 genes"
+expected = "Superficial RELN, NDNF, NCAM2 (COL5A2, ROBO1, CDH9, NR2F2); deep RASGRF2, FBXL7, CDH13 (PRELID2, PKP2, CCK)"
+tolerance = "≥ 2 of 3 named genes per side in same direction"
+weight = 3
+source = "C R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "Stream cells on layer scores [paper≠code]"
+expected = "Mostly ambiguous; small subset upper-layer. Paper: scores built from top-10 genes with P < 0.01. Code: scores built from top-10 genes by logFC, no P filter. Figures follow: code (Fig. 6k)."
+tolerance = "Direction must match. Either side scores full pending the user's decision."
+weight = 3
+source = "C R13"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "Co-expression modules"
+expected = "5 modules; M1, M2, M4 correlate with pseudotime and age; M2 immature (SOX4/SOX11), M4 ribosomal declining with age, M1 synaptic mature"
+tolerance = "4–8 modules with immature, mature and ribosomal programmes"
+weight = 1
+source = "C R14 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "Batch effect between the two wells of the multiplexed run"
+expected = "Minimal"
+tolerance = "Present/absent; scored only if the agent examined it"
+weight = 1
+source = "C R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "Postnatal stream neurons are mainly CGE-derived inhibitory interneurons, not locally generated"
+expected = "CGE origin, inhibitory"
+tolerance = "Direction must match"
+weight = 5
+source = "C C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "Low-level local excitatory neurogenesis from RG persists postnatally"
+expected = "Present"
+tolerance = "Direction must match"
+weight = 3
+source = "C C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "Stream supplies LAMP5+ CGE interneurons primed for upper-layer LAMP5+ RELN+ identity"
+expected = "LAMP5, upper layer"
+tolerance = "LAMP5 lineage required; layer secondary"
+weight = 5
+source = "C C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "LAMP5 CGE interneurons arrive in EC mostly after mid-gestation"
+expected = "After 23 GW"
+tolerance = "Direction must match"
+weight = 1
+source = "C C4"
+branch = false
+upstream = false
+tags = []

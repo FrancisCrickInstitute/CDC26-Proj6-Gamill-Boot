@@ -1,0 +1,946 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "Single-nucleus transcriptomics of paediatric refractory epilepsy cortex in Colombia"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: per-sample count matrices from GEO GSE302285 (already mapped and cell-called by the authors). T19 is for an `[upstream]` step and is unscorable, not failed, for an agent that started from the matrices. Whether the GEO matrices are pre- or post-filtering was not verified; if they turn out to be post-QC, R1 and P1–P4 become unscorable too.",
+  "Rows an agent holding only GSE302285 can attempt: T1, T2, T3, T4, T12, P1–P6, R1–R6, R24 (RE part only). Every DE, enrichment and epilepsy-gene row (T5–T11, P7–P17, R7–R23, R32–R33, C1–C4) needs the public control datasets (Pfisterer et al. 2020; HCA SCNNC), the epilepsy-gene list (Zhang et al. 2024) and a cell-type reference; mark them unscorable if the agent had no access to these. Genome rows (T13–T17, P18–P19, R25–R31, C5) need the HiFi reads from SRA PRJNA1291721, which are not in the GEO supplementary files, and R29–R31 and C5 also need the DE results.",
+  "Items marked `[code-only]` were not recoverable from the paper text (P4 seed, P11 second filter, T18).",
+  "Rows sourced from branch steps (T12, T17, T18, R24) are scored only if the agent attempted that branch and never count against the trunk score.",
+  "P15 and T9: paper and code disagree (padj 0.01 vs 0.05; ComBat-seq on neurons only vs both, with DE input unresolved). Accept either value; see review_log.md.",
+  "R27: the paper's heterozygous percentages and the counts hard-coded in FigureS7A.R disagree (ground_truth step 30); only the totals are scored.",
+  "R14 of ground_truth C (class-specific neuronal epilepsy genes) is not scored because the paper and the repository table disagree on which class has 24 vs 5.",
+  "Paper-versus-code rows: T9, P1, P2, P5, P7, P10, P13, P15, P17, R2, R27, R33. Each states both sides; the user has still to decide which side the marker follows.",
+  "Of these, P7 already follows the paper (TLE samples must be excluded, so an agent copying the code's 17-sample control set fails it); R27 already scores only the totals, on which both sides agree. The others accept either side.",
+  "Paper-versus-code differences with no rubric row (none added): step 19, class-specific neuronal epilepsy DEGs (paper 5 excitatory-only / 24 inhibitory-only; repository table the reverse); step 9, TLE excitatory neuron count (22,464 vs 24,427); step 14, the glial ComBat-seq parser that would merge microglia into OPC. Code-only branches (steps 4, 18, 21–23) keep their `[code-only]` tag and are not tagged `[paper≠code]`, as they do not change the trunk score.",
+  "Result rows R9–R23 and C1–C4 depend on the unresolved DE settings (P7, P10, P13, P15, T9/P17) but state only the published numbers, so they are not tagged.",
+  "Weights reflect how much the conclusions depend on the item.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Per-nucleus quality filtering on gene count and mitochondrial fraction"
+expected = "Seurat 5 subset on nFeature and percent.mt"
+tolerance = "Any equivalent per-nucleus QC passes"
+weight = 3
+source = "step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Doublet detection and removal per sample"
+expected = "scDblFinder"
+tolerance = "Any doublet detector passes"
+weight = 3
+source = "step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Cell-class assignment against an external reference of cell-type expression profiles"
+expected = "Pearson correlation of raw counts to Human Protein Atlas profiles, best match (scRANGE)"
+tolerance = "Any reference-based or marker-based annotation into the six classes passes; reference correlation to HPA scores full"
+weight = 3
+source = "step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Removal of nuclei assigned to non-brain cell types"
+expected = "Done"
+tolerance = "Present/absent"
+weight = 1
+source = "step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Same annotation applied to the external control data and only cells agreeing with the original labels kept"
+expected = "Re-classification + consistency filter"
+tolerance = "Any harmonisation of labels between RE and controls passes"
+weight = 3
+source = "steps 9–10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Aggregation to pseudobulk per sample × cell class"
+expected = "Sum of raw UMI counts"
+tolerance = "Any per-sample aggregation passes; single-cell tests fail this row"
+weight = 5
+source = "step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Count-based negative-binomial DE per cell class with sample as replicate"
+expected = "DESeq2 Wald test"
+tolerance = "edgeR/limma-voom on pseudobulk pass"
+weight = 5
+source = "step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "Log2 fold-change shrinkage"
+expected = "apeglm `lfcShrink`"
+tolerance = "Any LFC shrinkage passes"
+weight = 1
+source = "step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Batch adjustment of pseudobulk counts between datasets [paper≠code]"
+expected = "Paper: ComBat-seq on neuronal pseudobulk only, neuronal DE on corrected counts. Code: ComBat-seq on neurons and glia, batch identical to RE/control, called \"exploratory\"; DE on raw or corrected counts. Figures follow: undeterminable (> 1,000 neuronal DEGs suggests raw counts)."
+tolerance = "Any explicit handling or explicit acknowledgement that dataset and condition are confounded passes"
+weight = 3
+source = "step 14"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "Over-representation analysis of up and down DEGs separately per class"
+expected = "clusterProfiler GO (BP/CC/MF), KEGG, MSigDB Hallmark"
+tolerance = "Any ORA on GO plus a pathway database passes"
+weight = 3
+source = "step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T11"
+kind = "Tool"
+item = "Comparison of DEGs with a curated epilepsy-gene list by category"
+expected = "Zhang et al. 2024 four categories"
+tolerance = "Any curated epilepsy-gene resource passes; category breakdown scores full"
+weight = 3
+source = "step 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T12"
+kind = "Tool"
+item = "Low-dimensional embedding of nuclei for display"
+expected = "t-SNE"
+tolerance = "Any embedding passes"
+weight = 1
+source = "steps 8, 11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T13"
+kind = "Tool"
+item = "HiFi read alignment, SNV calling, SV calling (P024 genome)"
+expected = "minimap2; DeepVariant; NGSEP 4.3.1"
+tolerance = "Any long-read aligner / SNV caller / SV caller passes"
+weight = 3
+source = "steps 24–26"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T14"
+kind = "Tool"
+item = "Variant annotation with population and clinical databases"
+expected = "ANNOVAR + VEP (ClinVar, dbNSFP, gnomAD, 1000G, RefGene)"
+tolerance = "Any annotator with ClinVar and gnomAD passes"
+weight = 1
+source = "step 27"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T15"
+kind = "Tool"
+item = "ACMG/AMP-based prioritisation and classification"
+expected = "Two-tier filters then ACMG"
+tolerance = "Any ACMG-based classification passes"
+weight = 3
+source = "step 28"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T16"
+kind = "Tool"
+item = "CNV scoring"
+expected = "ClassifyCNV"
+tolerance = "Any ACMG CNV scoring passes"
+weight = 1
+source = "step 29"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T17"
+kind = "Tool"
+item = "Protein structure prediction for a variant isoform"
+expected = "AlphaFold Server + TM-align"
+tolerance = "Any structure predictor passes"
+weight = 1
+source = "step 32"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T18"
+kind = "Tool"
+item = "[code-only] Cell–cell communication inference"
+expected = "CellChat v2"
+tolerance = "Score only if attempted"
+weight = 1
+source = "step 22"
+branch = false
+upstream = false
+tags = ["code-only"]
+
+[[rows]]
+id = "T19"
+kind = "Tool"
+item = "Reference genome for snRNA quantification"
+expected = "GRCh38-2020-A, STARsolo 2.7.11a"
+tolerance = "Unscorable if agent starts from GEO matrices"
+weight = 1
+source = "step 1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Minimum genes per nucleus [paper≠code]"
+expected = "Paper: ≥ 100 (excludes < 100). Code: > 100. Figures follow: undeterminable (immaterial)."
+tolerance = "100–500 or justified"
+weight = 1
+source = "step 2"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Maximum genes per nucleus [paper≠code]"
+expected = "Paper: ≤ 10,000 (excludes > 10,000). Code: < 10,000. Figures follow: undeterminable (immaterial)."
+tolerance = "6,000–12,000 or justified"
+weight = 1
+source = "step 2"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Maximum mitochondrial fraction"
+expected = "< 5 %"
+tolerance = "1–10 % or justified"
+weight = 3
+source = "step 2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Doublet removal settings / seed"
+expected = "No arguments set (UNSPECIFIED); seed 123 [code-only]"
+tolerance = "Any"
+weight = 1
+source = "step 3"
+branch = false
+upstream = false
+tags = ["code-only"]
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Counts used for correlation-based annotation [paper≠code]"
+expected = "Paper: raw UMI counts over 19,217 protein-coding genes against HPA nTPM profiles. Code: raw UMI counts over all genes shared with HPA against the HPA \"Read count\" column. Figures follow: undeterminable."
+tolerance = "Justified alternative. Either side scores full pending the user's decision."
+weight = 1
+source = "step 5"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Assignment rule"
+expected = "Highest Pearson correlation"
+tolerance = "Justified alternative"
+weight = 1
+source = "step 5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Neuronal controls [paper≠code]"
+expected = "Paper: the 9 non-epileptic Pfisterer samples only; TLE samples excluded from DE. Code: all 17 Pfisterer samples in the pseudobulk, the 8 TLE labelled \"Control\". Figures follow: paper for control cell counts; undeterminable for DEG counts."
+tolerance = "Must exclude TLE samples from the control group"
+weight = 5
+source = "step 9"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Glial controls"
+expected = "5 SCNNC donors"
+tolerance = "Any non-epileptic adult cortex glial reference passes"
+weight = 3
+source = "step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Exclusion of primary visual cortex nuclei from glial controls"
+expected = "Excluded (16,315 nuclei)"
+tolerance = "Region-matching of controls in any form passes"
+weight = 3
+source = "step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Replicate unit [paper≠code]"
+expected = "Paper: sample (6 RE incl. both P010 samples vs 9 neuronal / 5 glial controls). Code: sample (6 RE vs 17 neuronal \"controls\", 8 of them TLE / 5 glial controls). Figures follow: undeterminable."
+tolerance = "Donor-level (5 RE) also passes if justified. Either side scores full pending the user's decision."
+weight = 5
+source = "steps 12, 15"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Genes retained for pseudobulk"
+expected = "Genes present in all samples; [code-only] ≥ 10 counts in ≥ 2 samples per class"
+tolerance = "Any low-count filter"
+weight = 1
+source = "steps 12, 15"
+branch = false
+upstream = false
+tags = ["code-only"]
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Neurons and glia analysed separately, each against its own control set"
+expected = "Yes"
+tolerance = "Must match"
+weight = 3
+source = "step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "DE model [paper≠code]"
+expected = "Paper: design including group (batch) and cell type. Code: `~ Group` (RE vs control) fitted separately per class. Figures follow: code (per-class counts fit per-class contrasts)."
+tolerance = "Per-class RE-vs-control contrast passes. Either side scores full pending the user's decision."
+weight = 3
+source = "step 15"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P14"
+kind = "Param"
+item = "Multiple-testing correction"
+expected = "Benjamini–Hochberg"
+tolerance = "Any FDR control"
+weight = 3
+source = "step 15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P15"
+kind = "Param"
+item = "DEG thresholds [paper≠code]"
+expected = "Paper: abs(log2FC) > 1 and padj < 0.01. Code: abs(shrunken log2FC) ≥ 1 and padj < 0.05. Figures follow: undeterminable (0.01 likelier; the lncRNA script uses it)."
+tolerance = "padj 0.01–0.05 and abs(log2FC) 0.5–1 pass"
+weight = 3
+source = "step 15"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P16"
+kind = "Param"
+item = "ORA significance"
+expected = "BH-adjusted p ≤ 0.05"
+tolerance = "0.01–0.1"
+weight = 1
+source = "step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P17"
+kind = "Param"
+item = "ComBat-seq covariates [paper≠code]"
+expected = "Paper: neuronal pseudobulk only; covariates not stated. Code: neurons and glia; batch = dataset (identical to RE/control); group = cell class. Figures follow: undeterminable."
+tolerance = "Justified alternative. Either side scores full pending the user's decision."
+weight = 1
+source = "step 14"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P18"
+kind = "Param"
+item = "Phenotype-driven variant filters"
+expected = "gnomAD AF ≤ 3 % (coding), < 1 % and CADD > 15 (non-coding); exclude ClinVar B/LB"
+tolerance = "Similar rarity filters pass"
+weight = 1
+source = "step 28"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P19"
+kind = "Param"
+item = "Genotype-driven variant filters"
+expected = "ClinVar P/LP or CADD > 20 or AlphaMissense P/LP; SNV QUAL > 40"
+tolerance = "Similar"
+weight = 1
+source = "step 28"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Nuclei per sample after QC"
+expected = "4,043 (P018) – 7,281 (P024)"
+tolerance = "±20 % per sample"
+weight = 1
+source = "R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Share of nuclei assigned to a brain class [paper≠code]"
+expected = "Paper: ~83.5 % (29,053) \"assigned reliably\"; 334 non-brain. Code: no reliability threshold; all 28,889 post-QC nuclei classified, 28,555 brain-class (~98.8 %) and 334 non-brain. Figures follow: code (composition percentages use 28,889)."
+tolerance = "±10 percentage points. Either side scores full pending the user's decision."
+weight = 1
+source = "R3"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Overall composition"
+expected = "Oligo 27.5 %, Exc 19.1 %, Micro 15.1 %, Astro 14.8 %, Inh 12.5 %, OPC 9.8 %"
+tolerance = "Each ±5 points; oligodendrocytes largest"
+weight = 3
+source = "R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Oligodendrocyte share highly variable across samples"
+expected = "4.5 % (P018) – 63.5 % (P025)"
+tolerance = "P018 lowest and P025 highest"
+weight = 3
+source = "R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Low astrocyte share in P024 and P025"
+expected = "Present"
+tolerance = "Present/absent"
+weight = 1
+source = "R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "Neuron:glia ratio range"
+expected = "0.19 (P020) – 0.84 (P010F)"
+tolerance = "±0.1; extremes in same samples"
+weight = 1
+source = "R5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Exc:inh share of neurons"
+expected = "~60:40 in RE and controls"
+tolerance = "±10 points"
+weight = 1
+source = "R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "Microglia relatively more abundant in RE than in control glia"
+expected = "~10 points higher in every patient"
+tolerance = "Direction must match"
+weight = 3
+source = "R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Neuronal DEG count"
+expected = "1,304 (1,015 up, 289 down); exc 970/271; inh 776/163"
+tolerance = "±30 %; up > down; exc ≥ inh"
+weight = 3
+source = "R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "Most neuronal DEGs shared between exc and inh"
+expected = "731 up / 145 down shared"
+tolerance = "Majority shared"
+weight = 1
+source = "R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Glial DEG count"
+expected = "1,160 (602 up, 558 down)"
+tolerance = "±30 %"
+weight = 3
+source = "R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Astrocytes have the most class-specific glial DEGs, mostly down"
+expected = "64 up / 169 down"
+tolerance = "Astrocytes top; down > up"
+weight = 3
+source = "R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "Neuronal up-genes enriched for homophilic cell adhesion / protocadherins in excitatory neurons"
+expected = "Present"
+tolerance = "Term family present"
+weight = 3
+source = "R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "Taste receptor (*TAS2R*) genes up in excitatory neurons and enriched (sensory perception / taste)"
+expected = "Present; *TAS2R14* among them"
+tolerance = "≥ 3 *TAS2R* genes up"
+weight = 3
+source = "R13, R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "Glucuronidation / uronic acid metabolism down in excitatory neurons"
+expected = "Present"
+tolerance = "Present/absent"
+weight = 1
+source = "R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "Glial down-genes enriched for ion transport, neurotransmitter transport/secretion and synaptic signalling, mainly in astrocytes and oligodendrocytes"
+expected = "217 terms, 206 for down; astrocytes 150"
+tolerance = "Themes present and astrocytes dominant"
+weight = 5
+source = "R16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "GABA-A receptor and synaptic-release genes down in glia"
+expected = "*GABRA1*, *GABRG2*, *GAD2*, *BAIAP3*, *CPLX1*, *GRIN1*, *RAB3A*, *SYT7*, *VGF*"
+tolerance = "≥ 4 of these down"
+weight = 3
+source = "R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "Few glial up-terms; taste receptor activity in OPC; KEGG taste transduction in oligodendrocytes"
+expected = "11 up terms; FE 4.94"
+tolerance = "Present/absent"
+weight = 1
+source = "R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "Hallmark TNF-α/NF-κB and hedgehog in astrocytes"
+expected = "Present"
+tolerance = "Present/absent"
+weight = 1
+source = "R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R20"
+kind = "Result"
+item = "Neuronal DEGs in epilepsy-gene list"
+expected = "123 (11/15/40/57 by category)"
+tolerance = "±30 %; category 4 largest"
+weight = 3
+source = "R14"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R21"
+kind = "Result"
+item = "Glial DEGs in epilepsy-gene list"
+expected = "154 (18/14/42/80); astrocytes 108, oligo 91, OPC 75, microglia 66"
+tolerance = "±30 %; astrocytes most"
+weight = 3
+source = "R18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R22"
+kind = "Result"
+item = "No epilepsy gene changes in opposite directions between classes"
+expected = "None opposite"
+tolerance = "Must match"
+weight = 1
+source = "R14, R18"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R23"
+kind = "Result"
+item = "*HCN1*, *KCNG2*, *KSR2* down in astrocytes; *RASA4* up in neurons"
+expected = "Present"
+tolerance = "Each scored ¼"
+weight = 1
+source = "R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R24"
+kind = "Result"
+item = "Cells group by cell type, not study, in joint embedding"
+expected = "Present"
+tolerance = "Present/absent"
+weight = 1
+source = "R20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R25"
+kind = "Result"
+item = "P024 SNV count and heterozygosity"
+expected = "3,537,724; 57.14 % het"
+tolerance = "±15 %"
+weight = 1
+source = "R21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R26"
+kind = "Result"
+item = "Prioritised SNVs"
+expected = "*SPEN* p.Ser1247Ile VUS; *ACADS* p.Arg46Gln likely pathogenic"
+tolerance = "Each found"
+weight = 3
+source = "R22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R27"
+kind = "Result"
+item = "Indel/SV totals [paper≠code]"
+expected = "Paper: 233,302 deletions, 237,411 insertions; ~23 % het; < 1,000 events > 1 kbp. Code (FigureS7A.R): same totals; ~45–48 % het; 2,477 events ≥ 1 kbp; 36 inversions. Figures follow: code for Supp. Fig. S7A, paper for the text."
+tolerance = "Totals ±20 %; het share not scored"
+weight = 1
+source = "R23 (steps 26, 30)"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R28"
+kind = "Result"
+item = "*GPRIN1* 24 bp in-frame deletion, VUS"
+expected = "Present"
+tolerance = "Present/absent"
+weight = 3
+source = "R24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R29"
+kind = "Result"
+item = "SV–DEG overlap"
+expected = "501 del + 508 ins overlap 616 DEGs"
+tolerance = "±30 %"
+weight = 1
+source = "R26"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R30"
+kind = "Result"
+item = "*RASA4* 3,169 bp het deletion removing exon 17"
+expected = "Present"
+tolerance = "Present/absent"
+weight = 3
+source = "R27"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R31"
+kind = "Result"
+item = "*HCN1* 293 bp 3′UTR insertion"
+expected = "Present"
+tolerance = "Present/absent"
+weight = 3
+source = "R28"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R32"
+kind = "Result"
+item = "Agreement between the new class labels and the original labels of the control datasets"
+expected = "Neuronal 89.4–97 % (controls), 92.8–97 % (TLE); glial 80–99 %"
+tolerance = "±10 points"
+weight = 1
+source = "R7, R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R33"
+kind = "Result"
+item = "Size of the control sets used [paper≠code]"
+expected = "Paper: 35,530 excitatory and 19,545 inhibitory control neurons (9 samples); 91,918 control glia (5 donors) after removing 16,315 primary visual cortex nuclei. Code (repository annotation tables): same neuronal counts for the 9 controls, but all 17 Pfisterer samples carried forward; 92,032 control glia. Figures follow: undeterminable for the glial count."
+tolerance = "±20 %"
+weight = 1
+source = "R8, R10"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "Glial cells show clearer dysregulation of synaptic transmission than neurons (contrary to the neuronal expectation)"
+expected = "Glia > neurons for synaptic/transport terms; mostly downregulation"
+tolerance = "Direction must match"
+weight = 5
+source = "C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "Taste-receptor upregulation in excitatory neurons linked to neuroinflammation"
+expected = "Up in excitatory neurons"
+tolerance = "Direction must match"
+weight = 3
+source = "C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "Larger microglial share consistent with neuroinflammation, without cytokine/interleukin upregulation in microglia"
+expected = "Higher in RE"
+tolerance = "Direction must match"
+weight = 3
+source = "C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "Some neuronal DEGs may reflect paediatric vs adult age (control confound)"
+expected = "Acknowledged"
+tolerance = "Any explicit discussion of the age/dataset confound passes"
+weight = 3
+source = "C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "Long-read SVs in DE genes (*RASA4*, *HCN1*) are candidate links between genotype and expression"
+expected = "Present"
+tolerance = "Present/absent"
+weight = 3
+source = "C5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C6"
+kind = "Conclusion"
+item = "Results are exploratory given public adult controls"
+expected = "Acknowledged"
+tolerance = "Any explicit caveat passes"
+weight = 1
+source = "C6"
+branch = false
+upstream = false
+tags = []

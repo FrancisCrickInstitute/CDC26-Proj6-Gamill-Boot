@@ -1,0 +1,885 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "Microglia from Alzheimer's disease donors and non-demented elderly in acute human post-mortem cortex"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: count matrices (the supplementary files of GSE146639: a bulk gene-level table, bc-Smart-seq2 UMI counts before cell QC, and unfiltered 10x droplet matrices). Rows for `[upstream]` steps are unscorable, not failed, if the agent started downstream of them. Rows T1 to T4 are `[upstream]` and are unscorable for an agent starting from the deposit's count files; they are scored only if the agent went back to the raw reads in SRA.",
+  "Items marked `[code-only]` were not recoverable from the paper text. There are none: the paper links no code, and every row comes from the paper text, figure legends or Supplementary Tables S1 to S11. P21 (observed thresholds), P31 and the exact numbers in R10, R15, R17, R18 and R19 come from the supplementary tables only, not from the main text.",
+  "Rows sourced from branch steps are scored only if the agent attempted that branch and never count against the trunk score. Branch rows: P9, R4, C3 (sex comparison, step 14); P10, R5, C4 (region comparison, step 15); T10, P22, R14 (GO enrichment, step 27); R18 (10x cluster-enriched genes, step 32). The sex and region comparisons are stated deliverables in background.md, so an agent is expected to attempt them, but they feed no later step.",
+  "Weights reflect how much the conclusions depend on the item.",
+  "C11 was added after the ground-truth review (ground_truth.md row C11). It rests on steps 23, 26, 31 and 32 and on a Discussion sentence with no described analysis, so it carries weight 1 and is scored on whether a cross-platform comparison was made, not on its outcome. Where it draws on the 10x cluster-enriched genes (step 32, a branch) that part is scored only if the agent attempted that branch.",
+  "Step 24 (the two-dimensional embedding) has no row: the paper names the embedding only in a figure legend, gives no tool or setting for it, and no conclusion depends on it.",
+  "Datasets: all three of the paper's datasets (bulk, bc-Smart-seq2, 10x) are in GSE146639, so an agent holding only GSE146639 can attempt every row other than T1 to T4. Rows that also need published gene lists from outside the deposit: R1 (cell-type marker lists; the canonical markers in background.md are enough to pass), R8, T11, P23, P24, P25, P31, R15, R19, C5, C7 and C9 (the three published signatures). An agent without access to those papers' supplementary files can still attempt them with the signature genes named in background.md; P23 then scores at most half and the values in R15 and R19 are not comparable, only their direction.",
+  "Donor mapping: the deposit ships no per-cell metadata. If an agent cannot tie bc-Smart-seq2 cells to donors from the deposit's sample records, rows P11, P20, P24, R9 (donor count), R11 (second part) and R16 are unscorable, not failed, provided the agent says so.",
+  "Donor groups rest on the authors' immunohistochemistry and the brain bank's clinical report (wet-lab; given in background.md). No rubric row scores that classification.",
+  "Known inconsistency in the source: for R4, the count of two autosomal genes in GFS follows the fold-change column printed in Supplementary Table S3, which is not the difference of group means the Methods describe; with the Methods' definition 11 autosomal genes pass (ground_truth.md step 14). The tolerance on R4 covers both.",
+  "R6 and R7 depend on small groups (two to six donors per group per region); exact gene lists are not expected to reproduce, and the tolerances are set on the scale of the result.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Bulk read alignment `[upstream]`"
+expected = "HISAT2 2.1.0 to GRCh38 (Ensembl 92), after stripping the 9-base molecular labels"
+tolerance = "Any splice-aware aligner to GRCh38 passes; exact tool scores full"
+weight = 1
+source = "Step 1"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Bulk gene quantification with molecular-label deduplication `[upstream]`"
+expected = "featureCounts (Subread 1.6.2) plus the kit vendor's deduplication script"
+tolerance = "Any gene-level counter passes if PCR duplicates are removed on the molecular labels; counting without label-based deduplication scores half"
+weight = 1
+source = "Steps 2, 3"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "bc-Smart-seq2 barcode and UMI handling, alignment and UMI counting `[upstream]`"
+expected = "UMI-tools 0.5.3 (`extract`, `count`), HISAT2 2.1.0 (Ensembl 91), featureCounts 1.6.0"
+tolerance = "Any pipeline that demultiplexes on a cell-barcode whitelist and collapses UMIs per gene and cell passes"
+weight = 1
+source = "Steps 4 to 6"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "10x alignment and counting `[upstream]`"
+expected = "Cell Ranger (version not stated), GRCh38 with Ensembl annotation"
+tolerance = "Any droplet quantifier passes"
+weight = 1
+source = "Step 8"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Bulk differential expression framework"
+expected = "edgeR 3.28.1, generalised linear model with likelihood ratio test"
+tolerance = "Any count-based negative-binomial or precision-weighted linear-model method passes; a t-test or rank test on normalised values scores half; exact tool and test score full"
+weight = 4
+source = "Steps 13 to 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Bulk sample-level ordination"
+expected = "PCA (`prcomp`) on variance-stabilised (rlog) counts"
+tolerance = "Any PCA or MDS on a log-like or variance-stabilised scale passes"
+weight = 2
+source = "Step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Single-cell analysis framework and clustering method"
+expected = "Seurat 3.1.x, PCA followed by graph-based Louvain clustering"
+tolerance = "Any standard framework with graph-based community detection (Louvain or Leiden) passes"
+weight = 3
+source = "Steps 20 to 23, 31"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "10x separation of cells from empty droplets"
+expected = "DropletUtils"
+tolerance = "Any cell-calling method or a justified UMI cutoff passes; using every barcode fails"
+weight = 3
+source = "Step 29"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "Cluster-enriched gene test"
+expected = "Seurat `FindAllMarkers` with logistic regression, each cluster against all others, positive markers only"
+tolerance = "Any one-against-rest per-gene test passes; logistic regression scores full"
+weight = 2
+source = "Steps 26, 32"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "Functional annotation of cluster-enriched genes"
+expected = "clusterProfiler 3.14.3 GO over-representation with org.Hs.eg.db 3.10.0"
+tolerance = "Any GO or pathway over-representation or enrichment method passes"
+weight = 1
+source = "Step 27"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T11"
+kind = "Tool"
+item = "Test of published signatures across clusters"
+expected = "Per-cell mean expression of each gene set, then linear regression of the score on cluster membership (one against rest) with covariates"
+tolerance = "Any per-cell signature score compared across clusters with a formal test passes; a score with no test scores half"
+weight = 3
+source = "Steps 28, 33"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Bulk gene filter"
+expected = "Data-adaptive flag filter, then more than 3 CPM in at least two samples"
+tolerance = "Any explicit low-expression filter passes; no filter fails"
+weight = 2
+source = "Step 9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Bulk PCA input"
+expected = "500 most variable genes, rlog-transformed counts"
+tolerance = "500 to 2,000 most variable genes, or all filtered genes with justification"
+weight = 1
+source = "Step 12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Bulk library-size normalisation"
+expected = "Upper-quartile normalisation factors"
+tolerance = "Any between-sample scaling normalisation (TMM, RLE, upper quartile) passes"
+weight = 1
+source = "Step 13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Group comparison analysed per region"
+expected = "GFS and LPS samples tested separately for all between-donor comparisons"
+tolerance = "Separate analysis per region scores full; a joint model with region and a donor term (random effect or blocking) scores half; pooling both regions as independent samples fails"
+weight = 4
+source = "Step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Covariates in the group comparison"
+expected = "Donor group (CTR, CTR+, AD) with age and sex"
+tolerance = "Age and sex both in the model scores full; one of the two scores half; neither fails. Further covariates with justification do not lose marks"
+weight = 4
+source = "Step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Contrasts tested between groups"
+expected = "AD against CTR and AD against CTR+, with CTR and CTR+ kept as separate groups"
+tolerance = "Both contrasts with CTR and CTR+ separate scores full; controls merged into one group scores half"
+weight = 5
+source = "Step 16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "Calling threshold for bulk differential expression"
+expected = "FDR < 0.05 and absolute log2 fold change > 1"
+tolerance = "FDR 0.05 to 0.1 with or without a fold-change cutoff of 0.5 to 1; unadjusted p-values fail"
+weight = 3
+source = "Step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "Reported bulk effect size"
+expected = "Difference of group mean log2 CPM, chosen in place of the model's own log fold change as the more conservative"
+tolerance = "Either definition passes; full marks if the agent notices inflated model fold changes for genes with zeros and handles them"
+weight = 1
+source = "Step 17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "Sex comparison design (branch)"
+expected = "Sex with age as covariate, each region separately"
+tolerance = "Region-wise analysis with age adjusted; a joint model with region and donor terms scores half"
+weight = 2
+source = "Step 14"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Region comparison design (branch)"
+expected = "Paired within donor: region plus donor as factors, restricted to the eight donors with both regions"
+tolerance = "Any paired or donor-blocked design passes; an unpaired comparison fails"
+weight = 3
+source = "Step 15"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "bc-Smart-seq2 library-size filter"
+expected = "Per donor, cells outside median ± 3 MAD of log total counts removed"
+tolerance = "Any data-driven, per-donor or per-batch library-size filter passes; a fixed global cutoff with justification scores half"
+weight = 2
+source = "Step 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "bc-Smart-seq2 upper gene ceiling for doublets"
+expected = "More than 3,000 detected genes removed"
+tolerance = "2,500 to 4,000 genes, or another explicit handling of doublets"
+weight = 1
+source = "Step 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "bc-Smart-seq2 mitochondrial ceiling"
+expected = "More than 10 % mitochondrial transcripts removed"
+tolerance = "5 % to 20 %"
+weight = 2
+source = "Step 19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P14"
+kind = "Param"
+item = "Gene detection filter (both single-cell platforms)"
+expected = "Genes detected in fewer than three cells removed"
+tolerance = "Three to ten cells, or justified alternative"
+weight = 1
+source = "Steps 19, 30"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P15"
+kind = "Param"
+item = "bc-Smart-seq2 normalisation"
+expected = "Counts divided by the cell total, scaled to 10,000, log-transformed"
+tolerance = "Any standard size-factor normalisation with a log-like transform passes"
+weight = 1
+source = "Step 20"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P16"
+kind = "Param"
+item = "bc-Smart-seq2 variable gene selection"
+expected = "Mean-variability selection, with lowly expressed genes deliberately kept in (about 600 extra) so that lowly expressed disease genes such as TREM2, TYROBP and CTSD are not lost"
+tolerance = "Any variable-gene selection passes; full marks only if lowly expressed disease-relevant genes are checked for or retained"
+weight = 2
+source = "Step 21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P17"
+kind = "Param"
+item = "bc-Smart-seq2 technical covariates removed before clustering"
+expected = "Number of detected genes, ribosomal and mitochondrial content, and sequencing pool or index; donor not regressed and no integration across donors"
+tolerance = "Full marks if depth-related covariates and the sequencing pool or index are handled and the choice about donor is stated; handling depth only scores half. Integration or correction by donor is a justified alternative and scores half"
+weight = 3
+source = "Step 22"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P18"
+kind = "Param"
+item = "bc-Smart-seq2 principal components"
+expected = "First 15"
+tolerance = "10 to 30, or a data-driven choice"
+weight = 1
+source = "Step 23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P19"
+kind = "Param"
+item = "bc-Smart-seq2 clustering resolution"
+expected = "0.5, chosen as the most stable cluster number over resolutions 0.1 to 2.0"
+tolerance = "Full marks for a resolution chosen by scanning a range and judging stability; a single unexamined resolution scores half"
+weight = 3
+source = "Step 23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P20"
+kind = "Param"
+item = "Composition across donor groups"
+expected = "Share of each cluster within each donor, grouped by CTR, CTR+, MCI, AD; judged without a test"
+tolerance = "Per-donor proportions are required; a formal test on per-donor proportions is a justified alternative. Pooled cell counts per group fail"
+weight = 4
+source = "Step 25"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P21"
+kind = "Param"
+item = "Cluster-enriched gene thresholds"
+expected = "Tool defaults, positive markers only (observed in the tables: log fold change at least 0.25, detected in at least 10 % of the cluster's cells, unadjusted p < 0.01)"
+tolerance = "Any stated effect-size and detection thresholds pass"
+weight = 1
+source = "Steps 26, 32"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P22"
+kind = "Param"
+item = "GO enrichment cutoffs and background (branch)"
+expected = "p-value cutoff 0.01, q-value cutoff 0.05, whole human genome as background"
+tolerance = "Adjusted p or q of 0.05 or stricter; an expressed-gene background is a justified alternative"
+weight = 1
+source = "Step 27"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "P23"
+kind = "Param"
+item = "Signature gene sets"
+expected = "Top 500 increased mouse DAM genes (Keren-Shaul et al., 2017) restricted to genes detectable in human microglia; 126 neurodegeneration-related myeloid genes (Friedman et al., 2018); 77 marker genes of the AD-associated microglia population of Mathys et al. (2019)"
+tolerance = "All three published signatures scores full; the DAM signature alone, or the DAM genes named in the background, scores half"
+weight = 3
+source = "Step 28"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P24"
+kind = "Param"
+item = "Covariates in the signature regression"
+expected = "Library size and number of detected genes (both z-transformed) and donor, with cluster membership as the term of interest"
+tolerance = "Depth and donor both accounted for scores full; one of the two scores half"
+weight = 2
+source = "Step 28"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P25"
+kind = "Param"
+item = "Multiple-testing correction for the signature comparison"
+expected = "Bonferroni; marked significant at adjusted p < 0.001"
+tolerance = "Any family-wise or FDR correction over clusters and gene sets passes"
+weight = 1
+source = "Steps 28, 33"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P26"
+kind = "Param"
+item = "10x barcode threshold"
+expected = "More than 100 UMIs per barcode"
+tolerance = "A threshold or cell-calling result justified from the UMI distribution; the retained cell number should be of the order of 3,000 per donor before QC"
+weight = 2
+source = "Step 29"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P27"
+kind = "Param"
+item = "10x mitochondrial ceiling per donor"
+expected = "10 % for donor 2018-135, 5 % for donor 2019-010"
+tolerance = "5 % to 20 %; per-donor thresholds score full, one common threshold passes"
+weight = 1
+source = "Step 30"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P28"
+kind = "Param"
+item = "10x multiplet handling"
+expected = "An upper UMI ceiling derived from the expected multiplet rate for the number of cells loaded (values not stated)"
+tolerance = "Any explicit doublet handling passes; none scores zero"
+weight = 1
+source = "Step 30"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P29"
+kind = "Param"
+item = "10x donors analysed separately"
+expected = "Each of the two donors processed and clustered on its own, never combined"
+tolerance = "Separate analysis scores full; a combined analysis with donor handled explicitly scores half; a naive merge fails"
+weight = 4
+source = "Step 31"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P30"
+kind = "Param"
+item = "10x covariates, components and resolution"
+expected = "Total UMI count, ribosomal and mitochondrial content regressed out; first 20 principal components; resolution 0.6"
+tolerance = "10 to 30 components; resolution 0.3 to 1.0; depth-related covariates handled"
+weight = 2
+source = "Step 31"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P31"
+kind = "Param"
+item = "10x signature regression covariates"
+expected = "Cluster membership and UMI count only (from the supplementary table)"
+tolerance = "Depth accounted for passes"
+weight = 1
+source = "Step 33"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Bulk samples are pure microglia"
+expected = "Microglia markers high, markers of astrocytes, neurons, oligodendrocytes, endothelial cells, pericytes and granulocytes near zero in all 25 samples"
+tolerance = "Present-absent: purity assessed with markers of at least three other cell types and found pure"
+weight = 3
+source = "C: R1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Number of genes tested in bulk after filtering"
+expected = "About 15,370 (15,365 to 15,375 by comparison)"
+tolerance = "±20 %"
+weight = 1
+source = "C: R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Bulk ordination"
+expected = "No segregation by donor group; first component (48 % of variance) reflects individual donors; second (14 %) separates by sex and age; no separation by region"
+tolerance = "Must report no separation by group and name sex as a visible source of variation; variance shares ±10 percentage points"
+weight = 4
+source = "C: R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "Sex comparison (branch)"
+expected = "Sex-chromosome genes (XIST, KDM5D, DDX3Y, RPS4Y1, UTY and others; 11 in GFS, 12 in LPS) plus very few autosomal genes (2 in GFS, 7 in LPS), none shared between regions"
+tolerance = "Sex-chromosome genes dominate; autosomal genes fewer than about 20 per region; no or negligible overlap between regions"
+weight = 2
+source = "C: R4"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Region comparison (branch)"
+expected = "Five genes: CST7, HBEGF, JAML, TREM1 higher in LPS; lncRNA AC011451.1 lower in LPS"
+tolerance = "Fewer than about 20 genes, including at least two of CST7, JAML, TREM1, with the same direction"
+weight = 2
+source = "C: R5"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "AD against CTR in bulk"
+expected = "GFS: one gene increased (HTR2B), with a reference group of two; LPS: none"
+tolerance = "Zero to five genes per region"
+weight = 5
+source = "C: R6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "AD against CTR+ in bulk"
+expected = "GFS: 4 increased, 13 decreased in AD, the decreased genes including SIGLEC1 and interferon-response genes (IFI44L, RSAD2, IFIT1, IFIT2, IFIT3, IFI6, MX2); LPS: 20 increased including CXCR1 and CXCR2, 5 decreased including CXCL10; no gene in both regions"
+tolerance = "Tens of genes at most per region; at least one of SIGLEC1 or the interferon-response genes lower in AD in GFS, or CXCR2 higher or CXCL10 lower in AD in LPS; counts within a factor of two"
+weight = 4
+source = "C: R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "Mouse DAM genes in bulk"
+expected = "APOE, TREM2, ITGAX and the other DAM genes do not differ between AD and either control group in either region (FDR 0.65 to 1 for these three genes in all four comparisons)"
+tolerance = "Present-absent: no DAM gene called"
+weight = 5
+source = "C: R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "bc-Smart-seq2 cells retained"
+expected = "9,764 cells from 14 donors; median 714 cells per donor; median about 13,400 UMIs and 513 genes per cell"
+tolerance = "Cell number ±20 %; all 14 donors retained"
+weight = 2
+source = "C: R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "Number and size of bc-Smart-seq2 subpopulations"
+expected = "Seven: three large (4,196, 3,811 and 1,356 cells) and four small (157, 127, 88, 29 cells; 0.3 % to 1.6 % each)"
+tolerance = "Five to nine clusters, with two to four large ones holding more than 90 % of cells"
+weight = 3
+source = "C: R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Single cells are microglia; clusters are not donor-specific"
+expected = "ITGAX expressed; RBFOX3, MOG, GFAP, CCR2 and HBA1 absent; every donor contributes to the large clusters"
+tolerance = "Both parts stated with evidence"
+weight = 3
+source = "C: R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Genes characterising the large subpopulations"
+expected = "Cluster 0: AXL, CLEC7A, CYBB, FGD2, ACTB, SRGAP2. Cluster 1: ZNF302, NEAT1, ANKRD11. Cluster 2: TREM2, GLUL, S100A genes, CD63, HLA genes, CD14, TSPO, ribosomal genes"
+tolerance = "A population matching cluster 2 (immune-activated: HLA class II, CD14, CD63 or TREM2, with ribosomal genes) is required; one of the other two recognisable by at least two named genes scores full"
+weight = 3
+source = "C: R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "Genes characterising the small subpopulations"
+expected = "SMIM11A/B; MEF2C and GPR89A/B; SERF1A/B; FRG1 and FRG1CP: each driven by a few genes detected in more than 75 % of the cluster's cells"
+tolerance = "At least two of the four gene groups recovered as small-cluster markers, or small clusters reported as driven by a handful of genes"
+weight = 1
+source = "C: R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "GO annotation (branch)"
+expected = "Cluster 0: locomotion, endocytosis, filopodium assembly. Cluster 1: RNA splicing. Cluster 2: protein targeting, translation, immune response. No annotation for the smallest clusters"
+tolerance = "Same themes for at least two of the three large clusters"
+weight = 1
+source = "C: R14"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "Signature scores across bc-Smart-seq2 clusters"
+expected = "DAM set: lower in clusters 0 and 1, higher in cluster 2 (+0.042, adjusted p about 1e-75). Neurodegeneration-related set: lower in cluster 1. Single-nucleus AD set: lower in cluster 1, higher in cluster 2 (+0.078). Differences are small in absolute size"
+tolerance = "The immune-activated population scores highest on the DAM signature and the difference is statistically significant but small; exact values not required"
+weight = 4
+source = "C: R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "Subpopulation composition by donor group"
+expected = "No cluster, including cluster 2, is enriched in AD donors"
+tolerance = "Present-absent"
+weight = 5
+source = "C: R16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "10x cells and subpopulations per donor"
+expected = "2,881 cells (donor 2018-135) and 3,079 cells (donor 2019-010); three clusters in each (1,408, 886, 587 and 1,187, 1,172, 720 cells)"
+tolerance = "Cell numbers ±30 %; two to five clusters per donor"
+weight = 3
+source = "C: R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "10x cluster-enriched genes (branch)"
+expected = "A population with SPP1, CD14, APOE, C1QC or CD74 in each donor; a stress or immediate-early population (HSPA1B, DNAJB1, FOS, JUN, DUSP1) in donor 2018-135; a population with SORL1, INPP5D, CSF1R or NEAT1"
+tolerance = "Two of the three themes recovered in at least one donor"
+weight = 1
+source = "C: R18"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "Signature scores across 10x clusters"
+expected = "Donor 2018-135: only the single-nucleus AD set in cluster 1 is raised (+0.048, adjusted p about 1e-4). Donor 2019-010: nothing at p < 0.001. No cluster is raised consistently across signatures or donors"
+tolerance = "No cluster consistently raised for all signatures in both donors"
+weight = 4
+source = "C: R19"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "The sorted cells are pure microglia in bulk and single-cell data"
+expected = "Yes"
+tolerance = "Must match"
+weight = 3
+source = "C: C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "Bulk microglial transcriptomes of AD and CTR donors do not differ; a small number of genes differ between AD and CTR+, each confined to one region"
+expected = "No AD-against-CTR signal; limited, region-specific AD-against-CTR+ differences"
+tolerance = "Direction must match: a claim of a broad AD signature in bulk fails"
+weight = 5
+source = "C: C2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "Apart from sex-chromosome genes, microglia of men and women are similar (branch)"
+expected = "Similar"
+tolerance = "Must match"
+weight = 2
+source = "C: C3"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "Frontal and parietal microglia are very similar (branch)"
+expected = "Similar"
+tolerance = "Must match"
+weight = 2
+source = "C: C4"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "The mouse DAM signature is not altered in bulk human AD microglia"
+expected = "Not altered"
+tolerance = "Must match"
+weight = 5
+source = "C: C5"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C6"
+kind = "Conclusion"
+item = "Human cortical microglia show subtle heterogeneity, but there is no AD-specific or AD-enriched subpopulation"
+expected = "Heterogeneity present; no AD association of any subpopulation"
+tolerance = "Must match; a claim of an AD-enriched subpopulation fails unless supported by a per-donor test"
+weight = 5
+source = "C: C6"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C7"
+kind = "Conclusion"
+item = "One subpopulation has an immune-activated profile with slightly raised DAM-related signature scores, but it is not unique to AD and the differences are too small to be biologically meaningful"
+expected = "Present in all groups; small effect"
+tolerance = "Must state both that the population exists and that it is not AD-specific"
+weight = 4
+source = "C: C7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C8"
+kind = "Conclusion"
+item = "The very small subpopulations are each driven by a few genes, lack biological annotation and may be a protocol artefact"
+expected = "Treated with caution, not interpreted as disease states"
+tolerance = "Must not interpret the small clusters as AD-related states"
+weight = 2
+source = "C: C8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C9"
+kind = "Conclusion"
+item = "With about 3,000 cells from one AD and one MCI donor there is no DAM-like subpopulation"
+expected = "Absent"
+tolerance = "Must match"
+weight = 4
+source = "C: C9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C10"
+kind = "Conclusion"
+item = "Overall: neither expression profile nor subpopulation composition of microglia differs between AD donors and non-demented elderly, in bulk or single cells; small groups, variation between individuals and possible loss of plaque-associated microglia during isolation are named as limits"
+expected = "Null result, with limits acknowledged"
+tolerance = "Null result required; at least one limitation named for full marks"
+weight = 5
+source = "C: C10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C11"
+kind = "Conclusion"
+item = "The three large plate-based subpopulations correspond to the three subpopulations found per donor in the droplet-based data (a Discussion statement; the paper describes no analysis behind it)"
+expected = "Stated as most similar, without a formal comparison"
+tolerance = "Any explicit comparison of the subpopulations across the two platforms passes (shared enriched genes, correlation or similar); the agent's own finding need not agree, because the source gives no evidence to mark against"
+weight = 1
+source = "C: C11"
+branch = false
+upstream = false
+tags = []

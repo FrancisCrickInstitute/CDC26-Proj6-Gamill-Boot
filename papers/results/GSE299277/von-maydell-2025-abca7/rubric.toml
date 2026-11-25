@@ -1,0 +1,633 @@
+#:schema ../../rubric.schema.json
+# Generated from rubric.md by evaluation/rubric_to_toml.py. Edit rubric.md and re-run;
+# changes made here are overwritten.
+
+title = "ABCA7 loss of function in human neurons"
+preamble = [
+  "Derived from ground_truth.md. Never shown to the agent under test.",
+]
+notes = [
+  "Assumed starting layer for the agent under test: count matrix (GSE299277 `counts.txt`). Rows for `[upstream]` steps (T8, P6) are unscorable, not failed, if the agent started from `counts.txt`. They are scorable only if the agent re-processed the FASTQs.",
+  "Rows an agent holding only GSE299277 can attempt: T7 (as applied to iNs, step 24), T8, T9, T10, T11, T12, T13, P6–P12, R5–R15, C1–C3. All post-mortem rows (T1–T6, P1–P5, P13, R1–R4, R16–R20, C4, C5) need Synapse syn53461705 or syn52293417 (controlled access). Mark them unscorable for a GSE299277-only agent, never failed.",
+  "The iN-versus-post-mortem module overlap (Fig. 3d; 5 of 9 and 7 of 10 modules overlapping PM modules, T.10 with PM.1) needs the post-mortem modules and has no row of its own. If the agent was also given those, score it under R10 by analogy.",
+  "Items marked `[code-only]` (P9; the scope of the P7 filter) were not recoverable from the paper text. The CPM filter was computed on 26 libraries, 9 of them not deposited, so a GSE299277-only agent cannot match the gene set exactly. Accept close equivalents.",
+  "Rows sourced from branch steps (R4, R12, R17–R20, T13, C5) are scored only if the agent attempted that branch and never count against the trunk score.",
+  "Ground-truth results with no row: cohort balance (C R22) and the multi-cell-type gene heat map (C R21), which have no numbers in the text and are not agent deliverables.",
+  "Where paper and code disagree (P12, P13, T3, T5), score against either value; the figures follow the code.",
+  "Paper-versus-code rows: P13, T2, T3, T4, T5, P7, P9, P12. Each states both sides; the user has still to decide which side the marker follows.",
+  "Paper-versus-code disagreements with no rubric row: step 11 (post-mortem pathway threshold ≥ 4 vs > 4, and representative pathways by mean S vs intracluster link count; T7 scores the method only), step 14 (code adds `niareagansc` to the p.Ala1527Gly model; R4 and C5 score results only) and step 26 (iN representative pathways by link count). No rows were added; see the Paper vs code lines in ground_truth.md.",
+  "R6 counts were tabulated by the benchmark author from Supplementary Table 9 (MOESM8); the paper text gives no DE counts, so score with wide tolerance.",
+  "Weights reflect how much the conclusions depend on the item.",
+]
+
+[[rows]]
+id = "T1"
+kind = "Tool"
+item = "Aligned and counted the post-mortem snRNA-seq reads"
+expected = "Cell Ranger 6.1.2, GRCh38-2020-A, introns included"
+tolerance = "Any 10x-compatible aligner/counter with intronic reads counted passes"
+weight = 1
+source = "step 1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P1"
+kind = "Param"
+item = "Cell filter on detected genes"
+expected = "500–10,000 genes per nucleus"
+tolerance = "Lower bound 200–1,000 and an upper bound present"
+weight = 2
+source = "step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P2"
+kind = "Param"
+item = "Removal of high-mitochondrial nuclei"
+expected = "Data-driven: GMM on log mitochondrial fraction, highest component dropped"
+tolerance = "Any justified mitochondrial-fraction filter passes; a data-driven threshold scores full"
+weight = 2
+source = "step 3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T2"
+kind = "Tool"
+item = "Correction for batch and individual before clustering [paper≠code]"
+expected = "Harmony on 50 PCs. Paper: 50 PCs of the QC'd data, covariates batch and individual. Code: the 50 marker-gene PCs from step 4, covariate individual only (batch nested within individual). Figures follow: code."
+tolerance = "Any integration method passes; Harmony scores full. Either side scores full pending the user's decision."
+weight = 3
+source = "step 6"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T3"
+kind = "Tool"
+item = "Cell-type annotation [paper≠code]"
+expected = "Leiden clusters labelled by marker-gene enrichment (7 major types), with subclusters high in mitochondrial fraction or total counts removed. Paper: threshold > 2 s.d. above the type mean; one annotation round. Code: threshold > 1.5 s.d. above the mean of subcluster means; neighbours, Leiden and labels recomputed after the individual filter (step 7). Figures follow: code."
+tolerance = "Any marker-based annotation into the 6 major types passes"
+weight = 3
+source = "steps 6, 7"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P3"
+kind = "Param"
+item = "Minimum nuclei per individual"
+expected = "Individuals with < 500 cells dropped"
+tolerance = "Any explicit per-individual minimum"
+weight = 1
+source = "step 7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T4"
+kind = "Tool"
+item = "Post-mortem DE unit and method [paper≠code]"
+expected = "Pseudobulk per individual × cell type; edgeR TMM + limma-voom; SVA surrogate variables. Paper: no minimum number of cells per pseudobulk. Code: pseudobulks with fewer than 10 cells dropped. Figures follow: code."
+tolerance = "Any pseudobulk count-based method passes; cell-level tests fail. Either side scores full pending the user's decision."
+weight = 5
+source = "step 8"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P4"
+kind = "Param"
+item = "Post-mortem DE covariates"
+expected = "LoF + sex + NFT + amyloid + age at death + PMI + sequencing batch + APOE4 + SVs"
+tolerance = "Must include batch and AD pathology; others partial credit"
+weight = 4
+source = "step 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P5"
+kind = "Param"
+item = "Genes tested per cell type (post-mortem)"
+expected = "Detected in > 10 % of the type's cells; nuclear protein-coding only"
+tolerance = "5–20 % detection rule passes"
+weight = 2
+source = "steps 5, 8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T5"
+kind = "Tool"
+item = "Joint view of perturbations across cell types [paper≠code]"
+expected = "Signed −log10 P scores, UMAP of genes with abs(S) > 1.3 in at least 1 type, BIC-selected GMM gene clusters, GO BP 2023 enrichment per cluster, cluster × cell-type mean S tested by label permutation with BH. Paper: 100,000 permutations. Code: 1,000,000 permutations (seed 42). Figures follow: code."
+tolerance = "Any gene-module approach across cell types passes"
+weight = 2
+source = "step 9"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T6"
+kind = "Tool"
+item = "Pathway analysis in post-mortem excitatory neurons"
+expected = "fGSEA on S-ranked genes, WikiPathways 2019 Human, 5–1,000 genes, nominal P < 0.05"
+tolerance = "Any ranked GSEA passes"
+weight = 3
+source = "step 10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T7"
+kind = "Tool"
+item = "Non-redundant grouping of genes and pathways"
+expected = "Kernighan–Lin partition of the leading-edge gene × pathway bipartite graph (K = 50, best of 50,000 starts)"
+tolerance = "Any method grouping leading-edge genes and pathways into non-overlapping modules passes; KL or METIS scores full"
+weight = 3
+source = "steps 11, 24"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P13"
+kind = "Param"
+item = "Marker-space QC of nuclei [paper≠code]"
+expected = "Remove nuclei with GMM log-likelihood < −100 in 50-PC marker space and outlying GMM clusters → 118,668 nuclei. Paper: 10 GMM clusters, 2 removed. Code: 15 BIC-selected components, 3 removed. Figures follow: code."
+tolerance = "Any explicit outlier or low-quality-cluster removal passes"
+weight = 1
+source = "step 4"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "R1"
+kind = "Result"
+item = "Post-mortem atlas size"
+expected = "102,710 nuclei; 36 individuals; 6 major types"
+tolerance = "Nuclei ±20 %; all 6 types present"
+weight = 2
+source = "C R1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R2"
+kind = "Result"
+item = "Nominal post-mortem DE genes"
+expected = "2,389 genes with P < 0.05 across types"
+tolerance = "±30 %"
+weight = 1
+source = "C R2"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R3"
+kind = "Result"
+item = "Post-mortem excitatory-neuron themes"
+expected = "Lipid homeostasis down (PM.0: NR1H3, ACLY, PPARD); OXPHOS up (PM.1: COX7A2, NDUFV2); DNA damage/replication up; synaptic mixed; 8 clusters"
+tolerance = "At least 3 of the 4 themes with correct direction"
+weight = 4
+source = "C R4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R4"
+kind = "Result"
+item = "p.Ala1527Gly concordance"
+expected = "PM.0 down, PM.1/PM.3/PM.4 up in Gly1527 carriers"
+tolerance = "Direction for at least 3 of 4"
+weight = 2
+source = "C R5 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "T8"
+kind = "Tool"
+item = "iN read processing, if the agent starts from FASTQs"
+expected = "Trim Galore (Nextera, stringency 3), STAR, featureCounts exon/gene_id paired, GENCODE v47"
+tolerance = "Any adapter-aware trim plus splice-aware or pseudo-alignment to GRCh38 passes"
+weight = 1
+source = "steps 17–19 [upstream]"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P6"
+kind = "Param"
+item = "Counting mode for the unstranded paired libraries"
+expected = "Fragments, both ends mapped, same chromosome/strand; unstranded"
+tolerance = "Unstranded counting required; other choices free"
+weight = 1
+source = "step 19 [upstream]"
+branch = false
+upstream = true
+tags = ["upstream"]
+
+[[rows]]
+id = "P7"
+kind = "Param"
+item = "iN gene filter [paper≠code]"
+expected = "Protein-coding genes; CPM ≥ 1 in at least 1 sample. Paper: samples over which the rule is applied not stated. Code: applied across all 26 internal libraries, including 9 undeposited batch-2 libraries, before subsetting to batch 1. Figures follow: code."
+tolerance = "Any low-expression filter passes; restriction to protein-coding scores full. Either side scores full pending the user's decision."
+weight = 2
+source = "step 20"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "P8"
+kind = "Param"
+item = "iN contrasts and sample subsets"
+expected = "Three separate two-group fits: p.Tyr622\\* vs WT (H2O), p.Glu50fs\\*3 vs WT (H2O), p.Tyr622\\* CDP-choline vs H2O"
+tolerance = "One joint model with the same contrasts also passes; pooling the two LoF lines fails this item"
+weight = 5
+source = "step 21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T9"
+kind = "Tool"
+item = "iN differential expression"
+expected = "limma-voom with eBayes, BH correction"
+tolerance = "edgeR or DESeq2 pass; t-tests on log-CPM fail"
+weight = 4
+source = "step 21"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P9"
+kind = "Param"
+item = "iN normalisation [paper≠code]"
+expected = "voom, no covariates [code-only]. Paper: \"normalized counts\", method not named. Code: no calcNormFactors, so voom on raw library size only (no TMM). Figures follow: code."
+tolerance = "Any standard library-size or TMM/RLE normalisation passes"
+weight = 1
+source = "step 21"
+branch = false
+upstream = false
+tags = ["paper≠code", "code-only"]
+
+[[rows]]
+id = "P10"
+kind = "Param"
+item = "Gene-ranking statistic"
+expected = "S = sign(logFC) × −log10(P)"
+tolerance = "Any signed significance or t-statistic passes"
+weight = 2
+source = "steps 22, 23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T10"
+kind = "Tool"
+item = "iN pathway analysis"
+expected = "fGSEA, WikiPathways 2019 Human (472 sets), 5–1,000 genes, nPermSimple 10,000"
+tolerance = "Any pre-ranked GSEA passes; WikiPathways scores full; ORA on DE genes scores half"
+weight = 3
+source = "step 23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P11"
+kind = "Param"
+item = "Pathway significance threshold in iNs"
+expected = "BH-adjusted P < 0.05"
+tolerance = "FDR 0.05–0.1 passes"
+weight = 2
+source = "step 23"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "P12"
+kind = "Param"
+item = "Graph construction for grouping [paper≠code]"
+expected = "Leading-edge genes of significant pathways; about 50 nodes per module. Paper: pathways with ≥ 4 leading-edge genes. Code: pathways with more than 4 (at least 5) leading-edge genes. Figures follow: code."
+tolerance = "Any comparable size rule passes"
+weight = 1
+source = "step 24"
+branch = false
+upstream = false
+tags = ["paper≠code"]
+
+[[rows]]
+id = "T11"
+kind = "Tool"
+item = "Comparing modules between contrasts"
+expected = "Jaccard index of module members with permutation P (1,000, one-sided) and BH correction"
+tolerance = "Any overlap statistic with a null passes (hypergeometric, permutation)"
+weight = 3
+source = "step 25"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T12"
+kind = "Tool"
+item = "Mitochondrial gene analysis"
+expected = "Subset DE results to MitoCarta3.0 genes; volcano at BH < 0.05; correlate mitochondrial S across contrasts"
+tolerance = "Any MitoCarta- or GO-mitochondrion-based subset passes"
+weight = 2
+source = "step 27"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "T13"
+kind = "Tool"
+item = "MitoPathway enrichment"
+expected = "Over-representation of up and down mitochondrial DE genes in MitoCarta MitoPathways, background = mitochondrial genes tested"
+tolerance = "Any MitoPathway enrichment passes"
+weight = 1
+source = "step 28 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R5"
+kind = "Result"
+item = "Concordance of the two LoF lines"
+expected = "Pearson r = 0.84 between gene scores"
+tolerance = "r 0.6–0.95 and positive"
+weight = 5
+source = "C R7"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R6"
+kind = "Result"
+item = "DE gene counts per contrast (BH < 0.05)"
+expected = "p.Tyr622\\* 1,718 (mostly down: 501 up / 1,217 down); p.Glu50fs\\*3 127 (33 / 94); CDP-choline 4,952 (3,288 / 1,664)"
+tolerance = "Order of magnitude right and p.Tyr622\\* > p.Glu50fs\\*3; down > up for both LoF lines"
+weight = 3
+source = "C R8"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R7"
+kind = "Result"
+item = "Number of perturbed pathways"
+expected = "15 WikiPathways at FDR < 0.05 for each LoF variant"
+tolerance = "8–25 per variant"
+weight = 2
+source = "C R9"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R8"
+kind = "Result"
+item = "Number of gene–pathway modules"
+expected = "9 (p.Tyr622\\*), 10 (p.Glu50fs\\*3), 10 (CDP-choline)"
+tolerance = "±3 each"
+weight = 1
+source = "C R10"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R9"
+kind = "Result"
+item = "Overlap of the two variants' modules"
+expected = "8 of 9 p.Tyr622\\* modules overlap 8 of 10 p.Glu50fs\\*3 modules significantly"
+tolerance = "Most modules (> 50 %) overlap significantly"
+weight = 3
+source = "C R11"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R10"
+kind = "Result"
+item = "Themes perturbed in p.Tyr622\\*"
+expected = "Mitochondrial/OXPHOS module up (T.10); lipid/cholesterol (SREBP) and PPAR/adipogenesis modules down (T.9, T.13); cell-cycle and proteasome modules up (T.8, T.14)"
+tolerance = "Each theme present with correct direction; partial credit per theme"
+weight = 5
+source = "C R12"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R11"
+kind = "Result"
+item = "Mitochondrial genes in p.Tyr622\\*"
+expected = "Up: CASP3, BID, OXPHOS subunits. Down: CAT, β-oxidation (ACAD*, CPT*), SLC25 transporters"
+tolerance = "At least 2 named genes or groups per direction"
+weight = 3
+source = "C R13"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R12"
+kind = "Result"
+item = "Lipid-related genes in LoF"
+expected = "LPCAT3 and UCP2 reduced in both lines"
+tolerance = "Direction of either gene"
+weight = 1
+source = "C R14 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R13"
+kind = "Result"
+item = "CDP-choline signature opposes the LoF signature"
+expected = "Pearson r = −0.49 (S, p.Tyr622\\* vs WT against CDP-choline vs H2O)"
+tolerance = "Negative r, magnitude 0.25–0.7"
+weight = 5
+source = "C R15"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R14"
+kind = "Result"
+item = "CDP-choline at module level"
+expected = "7 of 9 T modules overlap CDP-choline modules, 5 reversed; proteasome and ribosome modules down; mitochondrial module reversed"
+tolerance = "Reversal of the mitochondrial and proteasome themes"
+weight = 4
+source = "C R16"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R15"
+kind = "Result"
+item = "CDP-choline on mitochondrial and choline genes"
+expected = "BID and CASP3 down; MFN2 and OPA1 up; mitochondrial ribosome/translation/OXPHOS pathways down; PCYT1B, SLC44 transporters and LPCATs up"
+tolerance = "At least 3 of these"
+weight = 2
+source = "C R17"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R16"
+kind = "Result"
+item = "Cross-cell-type perturbation modules"
+expected = "15 gene clusters; microglial stress-response cluster (HSPH1) down; neuronal DNA-repair cluster (FANCC) up and synaptic cluster (NLGN1, SHISA6) down; Ex respiration cluster (NDUFV2) up and triglyceride-synthesis cluster (PPARD) down; inflammatory clusters in OPC/Oli"
+tolerance = "At least 3 of these themes with correct cell type and direction"
+weight = 2
+source = "C R3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "R17"
+kind = "Result"
+item = "ABCA7 expression by cell type"
+expected = "Highest detection in excitatory neurons; neuronal > glial"
+tolerance = "Ex highest"
+weight = 1
+source = "C R6 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R18"
+kind = "Result"
+item = "Choice of gene–pathway partitioning method"
+expected = "KL and METIS give the lowest, comparable losses (Rand index about 0.9 between them); spectral clustering gives one large cluster"
+tolerance = "Agent justifies its method by comparing losses or stability"
+weight = 1
+source = "C R18 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R19"
+kind = "Result"
+item = "Layer-resolved Ex perturbation"
+expected = "PM-cluster perturbation patterns consistent across cortical layers (L5/L6 merged)"
+tolerance = "Consistency reported"
+weight = 1
+source = "C R19 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "R20"
+kind = "Result"
+item = "Batch sensitivity of post-mortem DE"
+expected = "S from all individuals correlates positively with S from batch 1 only, per cell type"
+tolerance = "Positive correlation in every type"
+weight = 1
+source = "C R20 (branch)"
+branch = true
+upstream = false
+tags = []
+
+[[rows]]
+id = "C1"
+kind = "Conclusion"
+item = "ABCA7 LoF causes neuronal transcriptional changes shared by two independent alleles"
+expected = "Positive, strong cross-allele agreement in iNs"
+tolerance = "Direction must match"
+weight = 5
+source = "C C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C2"
+kind = "Conclusion"
+item = "LoF iNs show disrupted mitochondrial, lipid-metabolic, cell-cycle and proteostasis programmes"
+expected = "Mitochondrial up, lipid-synthesis down, cell-cycle/proteasome up"
+tolerance = "Direction must match for mitochondrial and lipid themes"
+weight = 5
+source = "C C3"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C3"
+kind = "Conclusion"
+item = "CDP-choline partially reverses the LoF expression signature"
+expected = "Partial reversal, including mitochondrial genes"
+tolerance = "Direction must match; \"full\" reversal claims lose partial credit"
+weight = 5
+source = "C C4"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C4"
+kind = "Conclusion"
+item = "Post-mortem ABCA7 LoF carriers show cell-type-specific changes, strongest themes in excitatory neurons (lipid, mitochondrial, DNA repair, synaptic)"
+expected = "As stated"
+tolerance = "Direction must match"
+weight = 4
+source = "C C1"
+branch = false
+upstream = false
+tags = []
+
+[[rows]]
+id = "C5"
+kind = "Conclusion"
+item = "The common p.Ala1527Gly variant converges on LoF neuronal signatures"
+expected = "Concordant direction in Ex"
+tolerance = "Direction must match"
+weight = 2
+source = "C C2 (branch)"
+branch = true
+upstream = false
+tags = []
