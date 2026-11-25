@@ -17,8 +17,11 @@ INPUT_LIMIT = 2000
 # Inputs are cut to this when the packet would otherwise pass PACKET_LIMIT.
 SHORT_INPUT_LIMIT = 200
 OUTPUT_LIMIT = 4000
-# About 100k tokens, leaving the judge room for the rubric and its answer.
-PACKET_LIMIT = 400_000
+# The run's own written record is shown whole, whatever its length; other text outputs are cut to OUTPUT_LIMIT.
+LOG_FILES = ("*_log.txt", "*_log.md")
+# About 300k tokens at the ~1.7 characters per token measured on run packets, inside the judge's 1M context
+# with room for the rubric and its answer; uncut run logs took the stored runs' packets to about 416k characters.
+PACKET_LIMIT = 500_000
 TEXT_OUTPUTS = {".csv", ".tsv", ".txt", ".md", ".json"}
 JUDGE_TIMEOUT_S = 900
 # Files the judge never sees, matched on the file name at any depth or on the whole path, case ignored: held-out
@@ -31,12 +34,16 @@ WITHHELD = "[withheld: restricted file]"
 JUDGE_ENV_DROPPED = ("ANTHROPIC_API_KEY",)
 
 
+def _matches(name: str, patterns: tuple[str, ...]) -> bool:
+    path = name.replace("\\", "/").lower()
+    candidates = (PurePosixPath(path).name, path)
+    return any(fnmatch.fnmatchcase(c, pattern) for c in candidates for pattern in patterns)
+
+
 def restricted(name: str) -> bool:
     """True when the file's name, or its path, matches one of `RESTRICTED_FILES`; so a directory such as
     `posthoc/` restricts every file in it."""
-    path = name.replace("\\", "/").lower()
-    candidates = (PurePosixPath(path).name, path)
-    return any(fnmatch.fnmatchcase(c, pattern) for c in candidates for pattern in RESTRICTED_FILES)
+    return _matches(name, RESTRICTED_FILES)
 
 
 def judge_environment() -> dict[str, str]:
@@ -130,7 +137,8 @@ def _output_lines(evidence: Evidence) -> list[str]:
         lines.append(f"### {name}")
         if path.suffix in TEXT_OUTPUTS:
             numbered = (f"{n}: {line}" for n, line in enumerate(path.read_text(errors="replace").splitlines(), 1))
-            lines.append(_clip("\n".join(numbered), OUTPUT_LIMIT))
+            text = "\n".join(numbered)
+            lines.append(text if _matches(name, LOG_FILES) else _clip(text, OUTPUT_LIMIT))
     return lines
 
 

@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from cdc_eval import judge as judge_module
-from cdc_eval.judge import ClaudeJudge, using_judge
+from cdc_eval.judge import OUTPUT_LIMIT, PACKET_LIMIT, ClaudeJudge, using_judge
 from cdc_eval.rubric import load_paper_rubric
 from tests.suite_fixtures import (
     JOB,
@@ -514,7 +514,8 @@ def test_judge_sees_output_contents_and_guidance_around_a_question_table(tmp_pat
 
 def test_judge_is_not_called_with_a_packet_over_its_limit(tmp_path):
     suite, case = case_with(tmp_path, {"questions": QUESTIONS})
-    for n in range(120):
+    # Each table is cut to OUTPUT_LIMIT, so this many of them always pass PACKET_LIMIT.
+    for n in range(PACKET_LIMIT // OUTPUT_LIMIT + 10):
         (case / "artifacts" / f"table_{n:03d}.csv").write_text("x\n" * 4000)
 
     with using_judge(NoJudge()):

@@ -192,6 +192,17 @@ A scored item has a value from 0 to 1 and a weight (default 1). A trial's score 
 
 Restricted files never reach the judge. An output whose file name or path matches `RESTRICTED_FILES` in `cdc_eval/judge.py` (`heldout_*` and `*posthoc*`, case ignored) is left out of the evidence packet, name and contents. A `Write` or `Edit` call to such a file is shown with only its path. Other graders still find these files in `evidence.outputs`.
 
+The judge receives one evidence packet per subcase, built in `cdc_eval/judge.py`:
+
+| Part | Shown |
+|---|---|
+| Tool-call inputs | Each cut to 2,000 characters (`INPUT_LIMIT`), or to 200 (`SHORT_INPUT_LIMIT`) when the packet would otherwise pass its limit. Tool results and printed output are not shown. |
+| Run logs | Whole, whatever their length: outputs named `*_log.txt` or `*_log.md` (`LOG_FILES`), such as the actions log and the decision log. |
+| Other text outputs | `.csv`, `.tsv`, `.txt`, `.md` and `.json` files, each cut to its first 4,000 characters (`OUTPUT_LIMIT`), with line numbers for citation. |
+| Other files | Name only. |
+
+A packet over 500,000 characters (`PACKET_LIMIT`, about 300k tokens at the 1.7 characters per token measured on run packets) ends the trial in error rather than reaching the judge. Uncut run logs took the stored runs' packets to about 416,000 characters.
+
 A question grader asks the judge one question, or each row of a question table. Fields: `model` (the judge's model) and `weight`.
 
 ```markdown

@@ -312,6 +312,22 @@ def test_restricted_tables_never_reach_the_judge_and_ordinary_ones_do(tmp_path):
     assert "tables/heldout_labels.csv" in evidence.outputs
 
 
+def test_run_logs_reach_the_judge_whole_and_other_outputs_are_cut(tmp_path):
+    run_dir = tmp_path / "run"
+    (run_dir / "tables").mkdir(parents=True)
+    log_lines = [f"step {n}: reason" for n in range(2000)] + ["LAST_LOG_LINE"]
+    (run_dir / "actions_reasons_log.txt").write_text("\n".join(log_lines))
+    (run_dir / "decision_log.md").write_text("x" * 5000 + "LAST_DECISION")
+    (run_dir / "tables" / "big.csv").write_text("a\n" * 5000 + "LAST_TABLE_ROW\n")
+
+    packet = evidence_packet(resolve(Source(type="artifacts", path=run_dir)))
+
+    assert "LAST_LOG_LINE" in packet
+    assert "LAST_DECISION" in packet
+    assert "LAST_TABLE_ROW" not in packet
+    assert "characters cut" in packet
+
+
 def test_judge_sees_a_write_to_a_restricted_file_but_not_what_was_written():
     calls = (
         ToolCall(0, None, "Write", {"file_path": "/w/tables/heldout_labels.csv", "content": "c1,SECRET_LABEL"}),
