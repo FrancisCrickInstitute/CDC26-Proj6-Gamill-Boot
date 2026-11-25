@@ -1,6 +1,11 @@
 {
   "name": "paper-numeric",
-  "nemo_allowed_paths": ["/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals"],
+  "nemo_allowed_paths": [
+    "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot"
+  ],
   "nemo_host": "nemo",
-  "hidden_paths": ["../..", "../../../papers/results"]
+  "hidden_paths": [
+    "../..",
+    "../../../papers/results"
+  ]
 }

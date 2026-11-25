@@ -1,10 +1,10 @@
 """Build machine-readable ground-truth tables from the published papers.
 
-    python build_reference.py [MAIN]
+    python build_reference.py --out <case>/reference [MAIN]
 
 MAIN is the main checkout that holds `papers/results/` and `evaluation/reference/` (default: the
 repository root this worktree belongs to). For each dataset the script writes, into
-`../cases/fable5.1_skill-TIER1_TIER2_nobig/reference/<GSE>/`, whichever of these files the published material
+`<out>/<GSE>/`, whichever of these files the published material
 supports, plus a `SOURCES.md` that says where every number came from:
 
     samples.csv               sample,group
@@ -35,8 +35,6 @@ from pathlib import Path
 import openpyxl
 import pandas as pd
 
-SUITE = Path(__file__).resolve().parents[1]
-OUT_ROOT = SUITE / "cases" / "fable5.1_skill-TIER1_TIER2_nobig" / "reference"
 DEFAULT_MAIN = Path("/Users/gamillm/Desktop/projects/cdc/CDC26-Proj6-Gamill-Boot")
 TOP4_REF = "origin/cell-types-top4-datasets:papers/results/meta_data/cell_types/cell_types_top4.tsv"
 
@@ -99,8 +97,8 @@ class Dataset:
     def note(self, line: str) -> None:
         self.checks.append(f"NOTE: {line}")
 
-    def write(self) -> None:
-        out = OUT_ROOT / self.gse
+    def write(self, out_root: Path) -> None:
+        out = out_root / self.gse
         out.mkdir(parents=True, exist_ok=True)
         for stale in out.glob("*.csv"):
             stale.unlink()
@@ -1054,6 +1052,7 @@ def main() -> int:
         default=DEFAULT_MAIN,
         help=f"main checkout with papers/results (default: {DEFAULT_MAIN})",
     )
+    ap.add_argument("--out", type=Path, required=True, help="the case's reference/ directory to write into")
     args = ap.parse_args()
     main_dir = args.main.resolve()
     tsv = top4_tsv(main_dir)
@@ -1070,7 +1069,7 @@ def main() -> int:
     ]
     for build in builders:
         ds = build()
-        ds.write()
+        ds.write(args.out)
         print(ds.summary())
     return 0
 

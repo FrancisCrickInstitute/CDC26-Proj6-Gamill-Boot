@@ -1,4 +1,4 @@
-"""The scRNA self-review rubric: the shared file loads, the example case and the self-review suite use it, and the
+"""The scRNA self-review rubric: the shared file loads, the example case uses it, and the
 example case is marked criterion by criterion by a stubbed judge. No test here reaches the `claude` CLI."""
 
 import json
@@ -8,7 +8,6 @@ from pathlib import Path
 import pytest
 
 from cdc_eval.judge import using_judge
-from cdc_eval.loader import load_suite
 from cdc_eval.model import SHARED_DIR, HarnessError, inside_suite
 from cdc_eval.rubric import load_criteria
 from tests.suite_fixtures import read_json, read_scores, run_only, trial_dir
@@ -16,7 +15,6 @@ from tests.suite_fixtures import read_json, read_scores, run_only, trial_dir
 EVALS = Path(__file__).resolve().parents[1]
 RUBRIC = SHARED_DIR / "rubrics" / "scrna-self-review.toml"
 CASE = EVALS / "examples" / "example-suite" / "cases" / "self-review"
-SUITE = EVALS / "suites" / "self-review"
 CRITERIA = [
     "tools_fit_for_purpose",
     "tools_used_as_intended",
@@ -62,19 +60,6 @@ def self_review_suite(tmp_path: Path) -> Path:
 
 def test_rubric_holds_the_eleven_ported_criteria_in_order():
     assert [criterion["name"] for criterion in load_criteria(RUBRIC)] == CRITERIA
-
-
-@pytest.mark.skipif(
-    not all((EVALS / "runs" / case.name).is_dir() for case in (SUITE / "cases").iterdir()),
-    reason="stored runs are not committed; stage them as README.md describes",
-)
-def test_self_review_suite_loads_one_case_per_stored_run_on_the_shared_rubric():
-    suite = load_suite(SUITE)
-    assert {case.id for case in suite.cases} == {"GSE243292-a3eac38f", "TIER1_TIER2_nobig-e7d5dbef"}
-    for case in suite.cases:
-        [variant] = case.variants
-        assert variant.source.path == EVALS / "runs" / case.id
-        assert "criteria: shared:rubrics/scrna-self-review.toml" in (case.dir / "graders" / "review.md").read_text()
 
 
 def test_shared_paths_stay_inside_the_shared_directory(tmp_path):

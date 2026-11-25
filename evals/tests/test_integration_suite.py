@@ -13,11 +13,10 @@ ad = pytest.importorskip("anndata")
 scib_metrics = pytest.importorskip("scib_metrics")
 
 from cdc_eval.graders import load_case_graders
-from cdc_eval.loader import load_suite
 from tests.suite_fixtures import new_suite, read_json, run, set_variants, trial_dir
 
 SUITE = Path(__file__).resolve().parents[1] / "suites" / "integration"
-CASE = SUITE / "cases" / "integration-quality"
+CASE = SUITE / "template"
 RUN = "run"
 TYPES = ["T1", "T2", "T3"]
 BATCHES = ["b1", "b2", "b3"]
@@ -198,13 +197,18 @@ def test_vectorised_sbee_equals_the_scib_metrics_reference():
     assert module.sbee(neighbours, X, batches, labels) == pytest.approx(expected, abs=1e-9)
 
 
-def test_the_integration_suite_loads_with_its_graders():
-    suite = load_suite(SUITE)
+def test_graders_needing_a_label_map_record_it_missing_without_ground_truth(tmp_path):
+    suite = graded_case(
+        tmp_path,
+        {"good": scib_grader("X_good"), "own": scib_grader("X_good").replace(", map: label_map.csv, by: study", "")},
+    )
+    shutil.rmtree(suite / "cases" / "integration" / "reference")
+    assert run(suite, tmp_path / "out") == 0
 
-    (case,) = suite.cases
-    assert case.id == "integration-quality"
-    assert {"scib-author-labels", "gates-author-labels", "clusters-author-labels"} <= set(case.variants[0].graders)
-    assert (CASE / "reference" / "author_label_map.csv").is_file()
+    trial = trial_dir(tmp_path / "out", "integration", "baseline", 1)
+    good = [json.loads(line) for line in (trial / "scores.jsonl").read_text().splitlines() if '"good"' in line]
+    assert [(s["item"], s["verdict"]) for s in good] == [("reference", "missing")]
+    assert read_json(trial / "reward.json")["own"] > 0
 
 
 def test_a_single_batch_ends_the_trial_with_a_named_error(tmp_path, capsys):

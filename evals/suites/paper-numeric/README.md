@@ -1,6 +1,6 @@
 # paper-numeric
 
-This suite compares, stage by stage, the numbers an agent's combined snRNA-seq run produced with the numbers each dataset's paper published. It has one case per run, named after the run as in the other suites: `fable5.1_skill-TIER1_TIER2_nobig` (NEMO `results/fable5.1_skill/TIER1_TIER2_nobig`), split per dataset on `obs/study`. Its graders are of type `numeric_output`. The graders only report metrics; none of them sets a pass threshold (no `pass_when`).
+This suite compares, stage by stage, the numbers an agent's combined snRNA-seq run produced with the numbers each dataset's paper published. A case grades one run, split per dataset on `obs/study`. Its graders are of type `numeric_output`. The graders only report metrics; none of them sets a pass threshold (no `pass_when`).
 
 | Stage | Grader | Run data | Paper data | Metrics |
 |---|---|---|---|---|
@@ -13,33 +13,33 @@ This suite compares, stage by stage, the numbers an agent's combined snRNA-seq r
 | 06 annotation | `celltype-composition-pooled` | `obs/cell_type` | `composition_total.csv` | difference in each class's fraction, JSD, total variation |
 | 06 annotation | `marker-overlap` | `markers_top12_effectsize_leiden_int_r1.0.csv` and the run's cluster map | `markers.csv` | Jaccard of the top 12 markers per major class, and their mean |
 
-A dataset whose paper does not publish a table gets `reference: missing` for that grader. It does not end the trial in error.
+The grader files name the output paths and `obs` columns of the scRNA-seq skill's run layout. For a run laid out differently, edit `observed` in each grader of the case.
 
 Reading the Mann-Whitney results: a high p-value means the test found no difference. It does not show that the two distributions are equivalent. Each paper has 15–20 donors, so the test has little power. Read the effect sizes reported beside it.
 
-To grade another run on the same datasets, copy the case directory under the new run's id, point `variants.json` at `../../../../runs/<run-id>`, and add the run's labels to `AGENT_LABELS` in `tools/agent_maps.py`.
-
 ## Ground truth
 
-`cases/fable5.1_skill-TIER1_TIER2_nobig/reference/<GSE>/` holds one folder per dataset. Each folder's `SOURCES.md` cites, for every number, the file and sheet (or ground-truth row) it came from. Regenerate the folders in this order, because the first script rewrites every CSV:
+Ground truth is optional. Only datasets with a folder under the case's `reference/<GSE>/` are scored; the others are listed in `trial.json` as `unscored_datasets`, and with no folder at all the trial finishes with no scores. A dataset whose folder lacks one table gets `reference: missing` for that grader.
+
+`tools/build_reference.py` writes one folder per dataset from the papers' published material in `papers/results/`, with a `SOURCES.md` citing, for every number, the file and sheet (or ground-truth row) it came from:
 
 ```bash
-uv run python suites/paper-numeric/tools/build_reference.py   # paper side, from papers/results/
-uv run python suites/paper-numeric/tools/agent_maps.py        # agent side of label_map.csv, sample_map.csv
+uv run python suites/paper-numeric/tools/build_reference.py --out suites/paper-numeric/cases/<run-id>/reference
 ```
 
-`agent_maps.py` maps this run's `cell_type` labels to major classes. A run with other labels needs entries added to `AGENT_LABELS`. Samples are matched only for GSE243292 (checked) and GSE287652 (by number, unverified); the other datasets get only the unpaired metrics.
+It writes the paper side of each `label_map.csv` (`side,label,major_class`, `side` = `paper`). Add the run's own `cell_type` labels as rows with `side` = `agent`, mapping each to a major class, and roll the run's classes up where the paper's are coarser (GSE138852 names one `Neuron` class; GSE327289 puts perivascular macrophages and T/NK cells in `Other immune`). Add a `sample_map.csv` (`agent_sample,paper_sample`) only where the correspondence is published or checked:
+
+| Dataset | Correspondence |
+|---|---|
+| GSE243292 | GEO S1 to S15 are the paper's sample IDs 1 to 15; AT score, APOE and TREM2 agree row by row with Table S3. |
+| GSE287652 | Controls share IDs (`C1` to `C5`). AD donors `AD1`, `AD2b`, `AD3b`, `AD4` and `AD5` in GEO are `ADN1` to `ADN5` in the paper, matched by number and unverified. |
+| GSE138852, GSE284141, GSE303823, GSE327289 | None: pooled two-donor libraries, no published donor key, differing group numbering, or no donor IDs. |
 
 Known limits of the published data:
-- GSE138852: the agent's samples are pooled two-donor libraries, and the paper reports per-donor results. The markers are the authors' novel markers, with the canonical ones excluded.
+- GSE138852: the libraries are pooled two-donor libraries, and the paper reports per-donor results. The markers are the authors' novel markers, with the canonical ones excluded.
 - GSE287652: only subcluster-against-subcluster markers are published (`subcluster_markers.csv`), so no cell-type markers are compared.
 - GSE303823: the paper prints two totals (87,470 assigned, 90,733 with unassigned).
 
 ## Run data
 
-The stage objects are 8–9 GB each. A job on NEMO wrote obs-only copies of them (`tools/extract_obs.py`, job 63971927) to `/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals/extracts/fable5.1_skill/TIER1_TIER2_nobig`. `fetch` copies about 1 GB of these into the stored run, `evals/runs/fable5.1_skill-TIER1_TIER2_nobig/objects/`, with the two marker tables into its `tables/`. `runs/` is git-ignored: run data and analysis outputs are never committed.
-
-```bash
-NEMO_SSH_HELPER=<nemo-guardrails>/scripts/nemo_ssh.sh uv run cdc-eval fetch suites/paper-numeric
-uv run cdc-eval run suites/paper-numeric
-```
+The stage objects of a combined run are 8–9 GB each. `tools/extract_obs.py <run dir> <out dir>` writes obs-only copies, about 1 GB in all. Run it as a SLURM job on NEMO and point the case's source `path` at its output, or `fetch` from it.

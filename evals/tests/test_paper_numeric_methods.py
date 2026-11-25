@@ -6,15 +6,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-METHODS = (
-    Path(__file__).parents[1]
-    / "suites"
-    / "paper-numeric"
-    / "cases"
-    / "fable5.1_skill-TIER1_TIER2_nobig"
-    / "graders"
-    / "methods.py"
-)
+METHODS = Path(__file__).parents[1] / "suites" / "paper-numeric" / "template" / "graders" / "methods.py"
 
 
 @pytest.fixture(scope="module")

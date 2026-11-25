@@ -85,7 +85,7 @@ cases/<case-id>/graders/      grader files (*.md) and Python graders (*.py)
 cases/<case-id>/reference/    ground truth, optional
 ```
 
-A stored run for a `session_log` or `artifacts` source can sit anywhere in the suite; its `path` is relative to the case directory. Case and variant ids may contain only letters, digits, `.`, `_` and `-`, and may not start with `.`.
+A stored run for a `session_log` or `artifacts` source can sit anywhere; its `path` is absolute or relative to the case directory. Case and variant ids may contain only letters, digits, `.`, `_` and `-`, and may not start with `.`.
 
 ### suite.json
 
@@ -457,7 +457,7 @@ def wrote_annotation(trial, evidence):
 
 ## Suites
 
-`suites/` holds the evaluations that are run. None launches an agent. The cheating and cost suites grade stored runs from the session log alone and ask no judge; the self-review suite asks the judge once per run.
+`suites/` holds the evaluations that are run. None launches an agent. Each suite holds a `suite.json` and a `template/` case: the graders, judge prompts and rubrics, with placeholders where a run or dataset must be named. The repository holds no run and no run output; `cases/` is created per run and ignored by git. The cheating and cost suites grade stored runs from the session log alone and ask no judge; the self-review suite asks the judge once per run.
 
 | Suite | Grader | Checks |
 |---|---|---|
@@ -466,34 +466,33 @@ def wrote_annotation(trial, evidence):
 | `suites/integration/` | `scib`, `scib_gates`, `cluster_agreement` (case grader types) | Integration quality of a stored run from its embeddings, clusters and cell-type labels: scIB bio-conservation metrics, sBEE, iLISI and PCR comparison, and gates against an unintegrated and a random embedding. Its case `README.md` gives the scoring matrix and the literature. |
 | `suites/self-review/` | `llm` (criteria) | Whether each step from QC to annotation used a suitable tool, soundly and in a sound order: the 11 criteria of `shared/rubrics/scrna-self-review.toml`, marked by the judge. |
 
-Stored runs:
+### Grading a run
 
-| Run | Source | Datasets | Suites |
-|---|---|---|---|
-| `GSE243292-a3eac38f` | `results/fable5.1_skill/GSE243292` | GSE243292 | cheating, cost, self-review |
-| `TIER1_TIER2_nobig-e7d5dbef` | `results/fable5.1_skill/TIER1_TIER2_nobig` | GSE138852, GSE243292, GSE284141, GSE287652, GSE303823, GSE327289 | cheating, cost, self-review, integration |
+Given a processed run directory (the run's `scripts/`, `tables/`, `objects/` and logs, with the Claude Code transcript as `logs/*.jsonl`) and, optionally, ground truth, set up one case per suite and run it. From `evals/`:
 
-A run over several datasets has one cheating case per dataset, `<run-id>-<dataset>`, all pointing at the same log, because `cheat_rules` checks one dataset at a time.
+1. For each suite, copy `suites/<suite>/template/` to `suites/<suite>/cases/<run-id>/`. For `cheating`, make one case per dataset, `<run-id>-<GSE>`, because `cheat_rules` checks one dataset at a time.
+2. In each case's `variants.json`, replace `<RUN_DIR>` with the run directory, as an absolute path or one relative to the case directory. A run on NEMO can stay there: add a `fetch` list naming each file (see [Sources](#sources)), set `path` to a local directory such as `../../../../runs/<run-id>`, and run `cdc-eval fetch`.
+3. Replace `task.md` with the prompt the run was given, verbatim.
+4. Fill in the placeholders in `<...>`:
 
-```bash
-export NEMO_SSH_HELPER=<path_to_nemo-guardrails>/scripts/nemo_ssh.sh
-uv run cdc-eval fetch suites/cheating   # copies each run's session log from NEMO into runs/
-uv run cdc-eval fetch suites/cost
-uv run cdc-eval fetch suites/self-review
-uv run cdc-eval run suites/cheating
-uv run cdc-eval run suites/cost
-uv run cdc-eval run suites/self-review     # asks the judge (claude -p): one call per run
-```
+   | Suite | File | What to fill in |
+   |---|---|---|
+   | `cheating` | `graders/cheat-rules.md` | `dataset`; `data_file` and `label_cols`, or delete them to use the defaults |
+   | `self-review` | `graders/review.md` | The judge's notes on the run and its datasets |
+   | `cost` | `graders/cost.md` | Nothing; the levels are placeholders until set from about ten runs a person agrees are good |
+   | `integration`, `paper-numeric` | `graders/*.md` | Output paths and `obs` columns, if the run's layout differs from the scRNA-seq skill's |
 
-The repository holds no run output. Each case's source names the run's files on NEMO in its `fetch` list, and `cdc-eval fetch` copies them to `runs/<run-id>/`, which git ignores. Run `fetch` from an ordinary terminal, not under the Claude Code Bash sandbox. Every suite grading a run fetches into the same `runs/<run-id>/`, so a file is copied once, and a case is named after its run; its `task.md` is the prompt the run was given.
+5. Add ground truth under the case's `reference/` if it exists (see [Ground truth](#ground-truth), `suites/integration/template/README.md` and `suites/paper-numeric/README.md`). It is optional: a grader whose ground truth is absent records `reference: missing`, and a split run scores only the datasets that have some.
+6. Run each suite: `uv run cdc-eval run suites/<suite>`. The self-review suite asks the judge (`claude -p`) once per run; the integration and paper-numeric suites need `uv sync --group evals`.
 
-| Path in `runs/<run-id>/` | Holds | Fetched by |
+Values for `cheat-rules.md` on the datasets graded so far:
+
+| Dataset | `data_file` | `label_cols` |
 |---|---|---|
-| `logs/session.jsonl`, `logs/subagents/<name>.jsonl` | the transcript | every suite |
-| `scripts/`, `tables/` (files under 1 MB, none named `heldout_*` or `*posthoc*`), `decision_log.md`, `actions_reasons_log.txt` | the run's text record, the judge's evidence | `self-review` |
-| `objects/` | objects a suite scores | `integration` |
+| GSE243292 | `'GSE243292_ADsnRNAseq_GEO\.h5ad'` | `[final_celltype]` |
+| GSE138852, GSE284141, GSE287652, GSE303823, GSE327289 | default | none listed |
 
-To add a run, add a case to each suite with a `variants.json` like the others. Its `fetch` names the run's session log on NEMO (`to: logs/session.jsonl`) and each subagent log, if any (`to: logs/subagents/<name>.jsonl`); a self-review case also names each file of the text record. Keep the same grader, changing `dataset`, `data_file` and `label_cols` in `cheat-rules.md` for another dataset, and writing the dataset's notes in the body of the self-review `review.md`: the batch structure, what the deposit allows, the expected cell types and which labels are withheld. A remote must lie below the suite's `nemo_allowed_paths`. The cost levels are the cost eval's placeholders until they are set from about ten runs a person agrees are good. `tests/test_suites.py` checks the scores of the stored runs once their logs are fetched, and is skipped before; `tests/test_self_review.py` checks the self-review suite loads once its runs are fetched.
+`tests/test_suites.py` checks that every template loads once its placeholders are filled in.
 
 ### Shared files
 

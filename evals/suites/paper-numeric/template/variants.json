@@ -1,0 +1,20 @@
+[
+  {
+    "id": "baseline",
+    "source": {
+      "type": "artifacts",
+      "path": "<RUN_DIR>",
+      "split_by": "study"
+    },
+    "graders": [
+      "samples-recovered",
+      "qc-cells-total",
+      "qc-cells-per-sample",
+      "cluster-count",
+      "celltype-set",
+      "celltype-composition",
+      "celltype-composition-pooled",
+      "marker-overlap"
+    ]
+  }
+]
