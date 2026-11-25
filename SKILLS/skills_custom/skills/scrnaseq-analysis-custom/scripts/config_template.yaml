@@ -1,0 +1,137 @@
+# Configuration for the scrnaseq-analysis-custom workflow. Copy, edit, keep under version control.
+# Every value here is a decision; the scripts record the values used in adata.uns["pipeline"].
+
+project: ad_snrna_example
+outdir: results/ad_snrna_example
+sample_sheet: metadata/sample_sheet.csv      # see assets/sample_sheet_template.csv
+species: human                               # human | mouse (drives mt-/ribo prefixes and symbol case)
+assay: sn                                    # sc | sn  (drives QC floors/caps defaults)
+sample_key: sample_id                        # capture/library unit (QC, doublets are per sample)
+batch_key: batch                             # technical batch for HVG selection / integration; null if none
+condition_key: condition                     # biological contrast (e.g. AD vs control)
+seed: 0
+n_jobs: 8
+
+load:
+  join: inner                                # inner | outer: gene handling across datasets
+  min_cells_per_sample: 50
+  allow_non_integer: false                   # refuse normalised matrices unless explicitly allowed
+
+qc:                                          # null -> assay defaults (sc: 600/1200/10, sn: 500/1000/5)
+  min_genes: null
+  min_counts: null
+  max_pct_mt: null
+  quantile_high: 0.995                       # per-sample upper cap on counts and genes
+  nmads: 5                                   # per-sample MAD rule on log counts, log genes, top-20 %
+  nmads_mt: 3                                # reported per sample (median + 3 MAD of pct_mt), not applied
+  min_cells_per_gene: 4                      # thesis: genes in < 4 cells removed
+  apply_rules: [floor, mt, quantile_high]    # add "mad" to enforce the MAD rule; all rules are always flagged
+  per_sample_overrides: {}                   # e.g. {AD01_PFC: {max_pct_mt: 3, min_genes: 400}}
+  require_any_markers: []                    # optional lineage sanity filter (thesis: pan-epithelial genes)
+  sex_check: true
+  doublets:
+    run: true
+    expected_rate_per_1000: 0.008            # 10x rule of thumb; scaled by cells recovered per sample
+    max_expected_rate: 0.3
+    min_cells: 100
+    threshold: null                          # null = Scrublet's automatic threshold (needs scikit-image); or e.g. 0.25
+    remove: false                            # flag only (thesis practice); decide after clustering
+
+norm:
+  target_sum: 10000                          # fixed for cross-dataset consistency (thesis value)
+  n_top_genes: 3000
+  hvg_flavor: auto                           # auto -> seurat_v3_paper (with batch_key) / seurat_v3
+  exclude_from_hvg: [mt, ribo, hb]           # add "sex" for mixed-sex cohorts
+  cell_cycle:
+    gene_set: assets/cell_cycle_cardoso_thesis_mouse.tsv   # or assets/cell_cycle_tirosh2016.csv
+  regress_keys: [pct_counts_mt, cc_diff]     # thesis; [] keeps cell cycle; [S_score, G2M_score] removes all
+  scale_max_value: 10
+
+pca:
+  n_comps: 100
+
+graph:
+  use_rep: X_pca                             # X_pca | X_pca_harmony | X_scVI (after step 06)
+  n_pcs: 50                                  # only used with X_pca (thesis: 48)
+  n_neighbors: 20                            # thesis k.param
+  metric: euclidean
+
+phate:
+  mode: graph                                # graph = precomputed affinity from the kNN graph; pca = fallback
+  t: auto
+  knn: 5                                     # fallback mode only (thesis defaults)
+  decay: 40
+  n_landmark: 2000
+umap: true                                   # optional cross-check on the same graph
+
+cluster:
+  resolutions: [0.1, 0.2, 0.4, 0.6, 0.8, 1.0, 1.5]
+  working_resolution: 1.0                    # start high, merge down with clustree + markers
+  outlier_fraction: 0.01                     # clusters below this fraction are flagged (thesis: excluded)
+  markers:
+    n_genes: 100
+    min_in_group_fraction: 0.25
+    max_out_group_fraction: 0.5
+    min_fold_change: 1.0
+  merge: {}                                  # e.g. {"Oligodendrocyte": ["0","3"], "Microglia": ["5"]}
+
+integration:
+  methods: [harmony]                         # harmony | scvi (GPU recommended)
+  batch_key: null                            # null -> top-level batch_key (else sample_key)
+  label_key: null                            # provisional labels for scib-metrics; null -> working Leiden
+  benchmark: true
+  scvi:
+    n_latent: 30
+    n_layers: 2
+    max_epochs: null
+    continuous_covariates: [pct_counts_mt]
+
+annotation:
+  marker_table: assets/markers_human_brain.csv
+  mapmycells:                                # PRIMARY cell typing (Allen MapMyCells / cell_type_mapper); see references/07_annotation.md
+    enabled: true                            # set false only when no matching taxonomy exists, and say why in REPORT.md
+    mode: on_the_fly                         # specified_markers (WMB, WHB: needs marker_lookup) | on_the_fly (SEA-AD MTG: stats file only)
+    # Files: s3://allen-brain-cell-atlas/mapmycells/<taxonomy>/20240831/ (or abc_atlas_access); download once, keep on shared storage
+    #   SEA-AD MTG (human cortex, AD):  SEAAD/       precomputed_stats.20231120.sea_ad.MTG.h5                      mode on_the_fly
+    #   Whole Human Brain (Siletti):     WHB-10Xv3/   precomputed_stats.siletti.training.h5 + query_markers.n10.20240221800.json
+    #   Whole Mouse Brain (CCN20230722): WMB-10X/     precomputed_stats_ABC_revision_230821.h5 + mouse_markers_230821.json
+    precomputed_stats: null                  # path to the taxonomy's precomputed_stats .h5
+    marker_lookup: null                      # path to the marker lookup .json (mode specified_markers only)
+    drop_level: null                         # e.g. CCN20230722_SUPT for WMB, per the Allen examples
+    gene_id_column: ensembl_id               # var column holding Ensembl IDs (written by 01_load.py); null -> var_names
+    bootstrap_iteration: 100
+    bootstrap_factor: 0.9                    # Allen WHB example uses 0.5
+    n_processors: 4
+    min_prob: 0.5                            # report fraction of cells below this bootstrap probability per level
+    auto_label_level: subclass               # MapMyCells level used for obs['cell_type_auto'] before curation
+    python: null                             # interpreter with cell_type_mapper installed; null -> current env
+    extra_args: [--query_markers.n_per_utility, 15, --reference_markers.log2_fold_min_th, 0.5]  # on_the_fly defaults (Allen SEA-AD example)
+    # extra_args for specified_markers (Allen WMB example): [--cloud_safe, "False"]
+  celltypist:
+    models: [Adult_Human_MTG.pkl]            # see references/07_annotation.md for the model table
+    over_clustering: leiden_r1.5             # our own high-resolution clusters for majority voting
+  reference:                                 # optional scANVI/scArches mapping (e.g. SEA-AD)
+    enabled: false
+    model_dir: null                          # directory of a trained scANVI reference model
+    h5ad: null                               # or: reference h5ad to train one (slow; GPU)
+    labels_key: Subclass
+    batch_key: null
+    counts_layer: null                       # layer with raw counts in the reference ("raw" for cellxgene exports)
+    max_epochs_query: 100
+  cluster_key: cluster
+  cluster_labels: {}                         # curated: {"0": {cell_class: Glia, cell_type: Oligodendrocyte, cell_state: Oligo}}
+
+de:
+  celltype_key: cell_type
+  sample_col: donor                          # unit of replication for pseudobulk
+  condition_key: null                        # null -> top-level condition_key
+  contrast: [AD, control]                    # [test level, reference level]
+  design: "~ sex + age_z + condition"        # formulaic formula; numeric covariates are z-scored (<name>_z)
+  numeric_covariates: [age]
+  min_samples_per_group: 3
+  pseudobulk: {min_cells: 10, min_counts: 1000}
+  filter_by_expr: {min_count: 10, min_total_count: 15, large_n: 10, min_prop: 0.7}
+  filter_by_prop: {min_prop: 0.1, min_smpls: 2}
+  markers: true                              # Wilcoxon markers per cell type (descriptive)
+  padj: 0.05
+  lfc: 0.25

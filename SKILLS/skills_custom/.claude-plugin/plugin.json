@@ -1,0 +1,21 @@
+{
+  "name": "scrnaseq-custom",
+  "displayName": "scRNA-seq custom workflow",
+  "version": "0.1.0",
+  "description": "Opinionated scverse (Python) workflow for scRNA-seq and snRNA-seq following Ferran Cardoso's approach: loading, per-sample QC, light-touch normalisation, PCA diagnostics, one shared kNN graph for Leiden and PHATE, conditional integration, marker + CellTypist annotation and pseudobulk differential expression.",
+  "author": {
+    "name": "Ferran Cardoso and Ahsan Arif"
+  },
+  "repository": "https://github.com/FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot",
+  "keywords": [
+    "single-cell",
+    "scrna-seq",
+    "snrna-seq",
+    "scanpy",
+    "scverse",
+    "pseudobulk",
+    "differential-expression",
+    "alzheimers",
+    "bioinformatics"
+  ]
+}

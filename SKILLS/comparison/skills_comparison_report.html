@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>scRNA-seq Skills Comparison</title>
+<meta name="description" content="Comparison of best-practices, custom and ClawBio scRNA-seq skill sets for Alzheimer's disease re-analysis (CDC26 Project 6).">
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5d646d;--line:#e3e0d8;--card:#ffffff;--accent:#2f5d8a;--code:#f2efe8;
+--hi:#b42318;--hib:#fde8e6;--mh:#b54708;--mhb:#fdf0e1;--md:#8a6d00;--mdb:#fbf3d5;--lo:#3b6e3b;--lob:#e6f2e4;--gp:#5b4a9e;--gpb:#ece8fa}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15171a;--fg:#e6e6e3;--muted:#a3a8ad;--line:#2d3136;--card:#1c1f23;--accent:#8db7e3;--code:#23272c;
+--hi:#ff9a8f;--hib:#3a1d1b;--mh:#f5b26b;--mhb:#3a2a17;--md:#e8cf6a;--mdb:#33301a;--lo:#9ad09a;--lob:#1d2e1d;--gp:#bcaef5;--gpb:#262140}}
+:root[data-theme="dark"]{--bg:#15171a;--fg:#e6e6e3;--muted:#a3a8ad;--line:#2d3136;--card:#1c1f23;--accent:#8db7e3;--code:#23272c;
+--hi:#ff9a8f;--hib:#3a1d1b;--mh:#f5b26b;--mhb:#3a2a17;--md:#e8cf6a;--mdb:#33301a;--lo:#9ad09a;--lob:#1d2e1d;--gp:#bcaef5;--gpb:#262140}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:32px 16px 80px}
+h1{font-size:1.9rem;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.35rem;margin:2.2em 0 .6em;padding-top:.6em;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.6em 0 .5em;color:var(--accent)}
+a{color:var(--accent)}
+code{background:var(--code);padding:.08em .35em;border-radius:4px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:.55em .7em;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{background:var(--code);font-weight:600}
+tr:last-child td{border-bottom:0}
+td[align=right],th[align=right]{text-align:right;font-variant-numeric:tabular-nums}
+.sev{display:inline-block;padding:.05em .5em;border-radius:999px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.hi{color:var(--hi);background:var(--hib)}.mh{color:var(--mh);background:var(--mhb)}.md{color:var(--md);background:var(--mdb)}
+.lo{color:var(--lo);background:var(--lob)}.gp{color:var(--gp);background:var(--gpb)}
+li{margin:.25em 0}
+@media (max-width:640px){body{font-size:15px}h1{font-size:1.5rem}}
+</style></head><body><main>
+<h1 id="comparison-of-three-scrna-seq-skill-sets-for-alzheimers-disease-re-analysis">Comparison of three scRNA-seq skill sets for Alzheimer's disease re-analysis</h1>
+<p><em>CDC26 Project 6 · branch <code>SKILLS</code> · review date 2026-11-13</em></p>
+<h2 id="summary">Summary</h2>
+<p>Three agent skill sets were deployed to re-analyse published Alzheimer's disease (AD)
+single-nucleus/single-cell RNA-seq datasets on NEMO. They differ less in their choice of
+core tools (all three are Python/scanpy at heart) than in <strong>how much they constrain the
+agent</strong> and <strong>where they place the unit of inference</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th>Plugin</th>
+<th>What it is</th>
+<th>One-line verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Best practices</strong></td>
+<td><code>scrnaseq-best-practices</code> (<code>SKILLS/skills_fable5.1</code>)</td>
+<td>Agent-written, literature-driven guidance (8 stage references, helper scripts, templates), Python or R. No human priors.</td>
+<td>Statistically the most rigorous text, but generic: no brain/AD content, PBMC/immune examples, and no loader for heterogeneous GEO inputs. The agent writes most of the code itself.</td>
+</tr>
+<tr>
+<td><strong>Custom</strong></td>
+<td><code>scrnaseq-custom</code> (<code>SKILLS/skills_custom</code>)</td>
+<td>Human-primed (thesis + Cell 2023 approach), agent-iterated. Opinionated scverse workflow with 8 step scripts and a config.</td>
+<td>The only arm with AD/brain-specific choices (SEA-AD/MapMyCells, brain CellTypist models, nuclei QC, pathology covariates). Highest technical risk is in its own code: multi-donor inputs, covariate handling and memory at 0.5–2M nuclei.</td>
+</tr>
+<tr>
+<td><strong>ClawBio</strong></td>
+<td><code>clawbio</code> (upstream, pinned <code>c0fd951</code>; prompts in <code>SKILLS/skills_clawbio</code>)</td>
+<td>Third-party library of 100+ skills. Single-cell route = <code>scrna-orchestrator</code> + <code>scrna-embedding</code> one-command CLIs. In-house <code>scrna-ingest</code> skill was added and removed on 2026-11-12.</td>
+<td>Fast and reproducible as a black box, but statistically unsafe for cohort AD data: global QC, Scrublet across samples, immune CellTypist model by default, and condition "contrastive markers" by cell-level Wilcoxon (pseudoreplication). No AD/brain awareness.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Most important findings</strong></p>
+<ol>
+<li><strong>Unit of replication.</strong> Best practices and Custom both run condition DE on pseudobulk with
+   donors as replicates. ClawBio has no sample-level DE. Its "contrastive markers" compare
+   diagnosis groups cell by cell, which inflates false discoveries with cell number (Squair
+   et al. 2021). Every run stopped at annotation, so this, the largest methodological
+   difference, <strong>was never exercised</strong>.</li>
+<li><strong>Brain-appropriate annotation.</strong> Only Custom points the agent at brain references by
+   default (MapMyCells SEA-AD/Whole Human Brain, brain CellTypist models). Best practices'
+   worked examples use <code>Immune_All_Low</code> and SingleR HPCA. ClawBio defaults to
+   <code>Immune_All_Low</code>. Without explicit agent judgement, two of three arms label nuclei with
+   an immune model.</li>
+<li><strong>Per-sample processing.</strong> Best practices and Custom do QC, doublet calling and HVG
+   selection per sample/batch. ClawBio does all of these globally, with default mito ≤ 20%
+   (too permissive for nuclei) and Scrublet on the merged object.</li>
+<li><strong>AD biology is mostly absent.</strong> None of the three addresses known snRNA-seq caveats
+   in AD: under-detection of microglial activation genes in nuclei, selective neuronal
+   vulnerability driving composition-confounded DE, continuous pathology covariates,
+   region specificity, and post-mortem covariates. Custom covers the most (Braak/CERAD,
+   PMI, region, SEA-AD), but mostly in metadata, not in analysis decisions.</li>
+<li><strong>The comparison itself has confounds.</strong> The prompts differ between arms, the custom
+   prompts point at a non-existent path, plugin versions were not recorded per run, and the
+   ClawBio ingest skill disappeared mid-experiment (see §6).</li>
+</ol>
+<hr />
+<h2 id="1-what-was-compared-and-how">1. What was compared and how</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best-practices skill</td>
+<td><code>SKILLS/skills_fable5.1/skills/scrnaseq-analysis/</code> (merged from <code>claude/scrnaseq-best-practices-384bf8</code>)</td>
+</tr>
+<tr>
+<td>Custom skill</td>
+<td><code>SKILLS/skills_custom/skills/scrnaseq-analysis-custom/</code> (from <code>skill_custom</code>)</td>
+</tr>
+<tr>
+<td>ClawBio skills</td>
+<td>upstream <code>github.com/ClawBio/ClawBio</code> @ <code>c0fd951</code> (<code>scrna-orchestrator</code>, <code>scrna-embedding</code>, <code>bio-orchestrator</code> routing). The <code>skill_clawbio</code> branch holds only <code>prompt.history.md</code>.</td>
+</tr>
+<tr>
+<td>ClawBio ingest</td>
+<td><code>scrna-ingest</code> (team-written, commit <code>502c7d8</code>, removed in <code>0435624</code> on 2026-11-12), read from git history</td>
+</tr>
+<tr>
+<td>Prompts</td>
+<td><code>SKILLS/skills_clawbio/prompt.history.md</code>, <code>SKILLS/skills_custom/PROMPTShistory.md</code>. No prompt file is committed for the best-practices arm.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Method: static review only. Instruction text (<code>SKILL.md</code> and <code>references/</code>) was read in full
+for each arm and scored for topic coverage. Two independent code reviews read every script
+and verified each finding against the code. A few findings were checked by running small
+snippets (decoupler/formulaic behaviour, list mutation, integer-detection simulation). Each
+finding is labelled <em>confirmed</em> (verified in code or by execution) or <em>plausible</em>
+(follows from the code but was not executed). No analysis outputs on NEMO were inspected.
+This report evaluates the skills, not the results they produced.</p>
+<hr />
+<h2 id="2-approach-and-framework-side-by-side">2. Approach and framework side by side</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Best practices</th>
+<th>Custom</th>
+<th>ClawBio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authorship / priors</td>
+<td>Agent from literature (sc-best-practices, OSCA, benchmarks)</td>
+<td>Humans (Cardoso, Arif) primed; agent iterated; thesis + Qin &amp; Cardoso Rodriguez 2023 take precedence over field defaults</td>
+<td>Third-party (Y. Zhao for scRNA skills); ingest by CDC26 team</td>
+</tr>
+<tr>
+<td>Form</td>
+<td>Guidance-first: stage references, decision log, report template, helper scripts, templates to copy</td>
+<td>Guidance + 8 runnable step scripts + YAML config (semi-pipeline with checkpoints)</td>
+<td>One-command CLI pipelines with a report; little decision guidance</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>Python <strong>or</strong> R (Seurat v5, Bioconductor)</td>
+<td>Python/scverse; R only if no equivalent</td>
+<td>Python (scanpy, scvi-tools)</td>
+</tr>
+<tr>
+<td>Loading</td>
+<td>Guidance per platform; no loader</td>
+<td><code>01_load.py</code> (10x, CellBender, h5ad, loom, csv, rds) + sample sheet</td>
+<td>h5ad or 10x mtx only (<code>scrna-ingest</code> for rds/csv removed)</td>
+</tr>
+<tr>
+<td>Cell calling / ambient</td>
+<td>emptyDrops, CellBender, SoupX, DecontX; "not optional"</td>
+<td>CellBender upstream, recommended for sn; otherwise note it</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Cell QC</td>
+<td>Per sample, 5 MADs; mito &gt; 3 MADs <strong>and</strong> &gt; 8%</td>
+<td>Per sample: floors (sn 500 genes / 1000 UMI) + 0.995 quantile cap; MAD flagged, not applied; mito cap 5% (sn)</td>
+<td>Global: ≥ 200 genes, mito ≤ 20%</td>
+</tr>
+<tr>
+<td>Doublets</td>
+<td>scDblFinder/Scrublet per sample, platform rate; remove after inspection</td>
+<td>Scrublet per sample; flag only, revisit after clustering</td>
+<td>Optional Scrublet on merged object, default rate; removal</td>
+</tr>
+<tr>
+<td>Normalisation</td>
+<td>Shifted log at median depth; Pearson residuals/SCT v2 as alternatives</td>
+<td>Shifted log, fixed 1e4 for cross-dataset consistency</td>
+<td>log1p, 1e4</td>
+</tr>
+<tr>
+<td>HVGs</td>
+<td>2,000, <code>seurat_v3</code> on counts, per batch</td>
+<td>3,000, <code>seurat_v3(_paper)</code> on counts, batch-aware, mt/ribo/hb excluded</td>
+<td>2,000, <code>seurat</code> on log data, no batch key</td>
+</tr>
+<tr>
+<td>Regression</td>
+<td>None by default</td>
+<td><strong>Mito % + cell-cycle difference (S−G2M) by default</strong></td>
+<td>None</td>
+</tr>
+<tr>
+<td>PCA / graph</td>
+<td>50 PCs (30–50 used), k 15–20</td>
+<td>100 PCs, 50 used, k 20, PC-vs-QC/batch diagnostics</td>
+<td>50 PCs, k 15 (or <code>X_scvi</code>)</td>
+</tr>
+<tr>
+<td>Visualisation</td>
+<td>UMAP, display only</td>
+<td><strong>PHATE from the same kNN graph</strong>; UMAP optional</td>
+<td>UMAP</td>
+</tr>
+<tr>
+<td>Clustering</td>
+<td>Leiden at several resolutions; clustree, bootstrap Jaccard, scSHC</td>
+<td>Leiden ladder 0.1–1.5, pyclustree, stability score, merge map, &lt; 1% outlier rule</td>
+<td>Leiden, single resolution 1.0</td>
+</tr>
+<tr>
+<td>Integration</td>
+<td>Only if needed; Harmony or scVI/scANVI; scib-metrics</td>
+<td>Only if needed; Harmony first, scVI (30 latent, mito covariate); scib-metrics</td>
+<td>scVI (10 latent, 20 epochs); batch entropy + silhouette only</td>
+</tr>
+<tr>
+<td>Annotation</td>
+<td>Reference + markers + curation; Cell Ontology; type vs state</td>
+<td><strong>MapMyCells (SEA-AD / Whole Human Brain) primary</strong>; markers; brain CellTypist models; optional scANVI to SEA-AD; consensus table</td>
+<td>CellTypist (default <code>Immune_All_Low</code>) cluster majority</td>
+</tr>
+<tr>
+<td>Condition DE</td>
+<td>Pseudobulk: edgeR QL, DESeq2, limma-voom; dreamlet for repeated measures; rules for n = 2 / n = 1</td>
+<td>Pseudobulk + PyDESeq2, z-scored covariates, LFC shrinkage</td>
+<td><strong>Cell-level Wilcoxon between obs groups</strong></td>
+</tr>
+<tr>
+<td>Differential abundance</td>
+<td>Named as next step</td>
+<td>Future step (Milo on the same graph, scCODA)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Provenance</td>
+<td>Decision log, report template, pinned versions, seeds</td>
+<td><code>uns["pipeline"]</code> JSON per step, <code>summary.json</code>, env file, seeds</td>
+<td>Reproducibility bundle (commands, env, checksums)</td>
+</tr>
+<tr>
+<td>Execution status</td>
+<td><code>qc_utils</code> self-test; templates not run end-to-end</td>
+<td>scanpy paths tested on synthetic data; MapMyCells, CellTypist, scVI, DE paths not run</td>
+<td>Upstream tests + demo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="topic-coverage-in-the-instruction-text">Topic coverage in the instruction text</h3>
+<p>Lines matching each topic in <code>SKILL.md</code> + <code>references/</code> (ClawBio: the two scRNA <code>SKILL.md</code> files
+plus the <code>scrna-ingest</code> <code>SKILL.md</code>). These counts measure emphasis, not quality.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th style="text-align: right;">Best practices</th>
+<th style="text-align: right;">Custom</th>
+<th style="text-align: right;">ClawBio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ambient RNA (SoupX/CellBender/DecontX)</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Empty droplets / cell calling</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Doublets</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>Pseudobulk</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Mixed models / random effects</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Harmony</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>scVI / scANVI</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">44</td>
+</tr>
+<tr>
+<td>CellTypist</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>MapMyCells / SEA-AD / Allen</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>AD terms (Alzheimer, amyloid, tau, Braak, CERAD, APOE)</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Microglia / DAM</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Post-mortem / PMI</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Brain region</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Composition / differential abundance</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Cell Ontology</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-technical-blindspots">3. Technical blindspots</h2>
+<p>Severity is the effect on an autonomous run over AD cohorts of 10⁵–2×10⁶ nuclei in
+mixed GEO formats.</p>
+<h3 id="31-custom-scrnaseq-custom">3.1 Custom (<code>scrnaseq-custom</code>)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sev.</th>
+<th>Where</th>
+<th>Defect</th>
+<th>Consequence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="sev hi">High</span></td>
+<td><code>scripts/01_load.py:144-160</code></td>
+<td>One sample-sheet row = one sample; sheet columns overwrite per-cell <code>obs</code> (blanks become <code>""</code>)</td>
+<td>A combined multi-donor GEO object becomes one "sample". Per-sample QC and Scrublet pool the cohort, existing donor/diagnosis columns are wiped, and DE skips every cell type with only a log line</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev hi">High</span></td>
+<td><code>scripts/03_normalise.py:101-124</code></td>
+<td>Dense regressed+scaled HVG matrix stored in <code>obsm["X_hvg_scaled"]</code> and written to every later checkpoint; <code>X</code> = <code>lognorm</code> duplicate</td>
+<td>~12 GB per 1M cells × 3,000 HVGs in memory and in every h5ad; OOM or very slow writes at 1–2M nuclei</td>
+<td>confirmed (sizes estimated)</td>
+</tr>
+<tr>
+<td><span class="sev hi">High</span></td>
+<td><code>scripts/08_de.py:103-108</code></td>
+<td>Missing numeric covariates silently set to the mean; non-<code>_z</code> variables forced to categories</td>
+<td>"90+" ages become z = 0; PMI/RIN/Braak become one level per value giving a rank-deficient design</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev hi">High</span></td>
+<td><code>scripts/07_annotate.py:73-78</code>, <code>01_load.py:49-59</code></td>
+<td>MapMyCells needs <code>var["ensembl_id"]</code>; symbol-only inputs raise, are caught, and annotation falls back to CellTypist; gene overlap with the taxonomy is never checked</td>
+<td>The headline annotation method is silently skipped or maps poorly on csv/rds inputs</td>
+<td>confirmed / effect plausible</td>
+</tr>
+<tr>
+<td><span class="sev md">Med</span></td>
+<td><code>scrna_lib.py:140-141</code></td>
+<td><code>integration.batch_key</code> falls back to <code>sample_key</code></td>
+<td>Harmony corrects on donor, contradicting SKILL.md's own "batch ≠ condition" rule; can erase AD signal in cell space</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev md">Med</span></td>
+<td><code>scrna_lib.py:63</code>, <code>03_normalise.py:75-78</code></td>
+<td>Mouse thesis cell-cycle list upper-cased for human; <code>cc_diff</code> regressed by default on post-mitotic nuclei; <code>phase</code> from score sign</td>
+<td>Neurons labelled "Cycling"/"M-phase"; regression of noise into the PCA input</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev md">Med</span></td>
+<td><code>01_load.py:49-55</code> → <code>scrna_lib.py:268</code></td>
+<td>Ensembl-ID <code>var_names</code> kept with a warning; <code>^MT-</code> etc. match nothing</td>
+<td><code>pct_counts_mt</code> = 0, mito cap and HVG exclusions silently off</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev md">Med</span></td>
+<td><code>01_load.py:171</code></td>
+<td>Outer join fills absent genes with 0</td>
+<td>Study-specific gene absence looks like zero expression; spurious HVGs/DE when study ~ condition</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev md">Med</span></td>
+<td><code>08_de.py:65-115</code></td>
+<td>Donor fallback to library key; no confounding/rank check; exact-match contrast levels; BH per cell type only</td>
+<td>Pseudoreplication risk; <code>Control</code> vs <code>control</code> skips every cell type</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev md">Med</span></td>
+<td><code>06_integrate.py:62-63</code></td>
+<td><code>Benchmarker.benchmark()</code> outside <code>try</code></td>
+<td>scib/JAX failure crashes after training, no checkpoint</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev md">Med</span></td>
+<td><code>scrna_lib.py:443-457</code>, <code>07_annotate.py:198-211</code></td>
+<td>Set intersections for stability; dense CellTypist copy</td>
+<td>Hours or OOM at 1M+ cells</td>
+<td>plausible</td>
+</tr>
+<tr>
+<td><span class="sev md">Med</span></td>
+<td><code>07_annotate.py:145-162</code></td>
+<td><code>cell_type_mapper</code> CLI flags never run against the real tool</td>
+<td>First real run may fail</td>
+<td>plausible</td>
+</tr>
+<tr>
+<td><span class="sev lo">Low</span></td>
+<td><code>02_qc.py:63</code>, <code>scrna_lib.py:106</code>, <code>02_qc.py:159</code></td>
+<td>0.995 quantile cap removes the largest neurons; <code>^HB[^P]</code> hits HBEGF/HBS1L; Scrublet rate wrong for pooled lanes</td>
+<td>Small biases</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev lo">Low</span></td>
+<td>prompts / SKILL.md</td>
+<td>SKILL.md says three QC rules are applied (MAD only flagged) and says to "check gene overlap" (code doesn't)</td>
+<td>Agent over-trusts outputs</td>
+<td>confirmed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Strengths to keep: raw counts handled correctly at every step (<code>seurat_v3</code> on counts,
+Scrublet per sample on counts, pseudobulk sums <code>counts</code>, MapMyCells gets raw counts); a guard
+against covariates that vary within a sample; flag-then-filter QC with per-sample threshold
+tables; a correct PHATE-from-graph call (<code>knn_dist="precomputed_affinity"</code>); seeds and
+per-step provenance throughout.</p>
+<h3 id="32-best-practices-scrnaseq-best-practices">3.2 Best practices (<code>scrnaseq-best-practices</code>)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sev.</th>
+<th>Where</th>
+<th>Defect</th>
+<th>Consequence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="sev hi">High</span></td>
+<td><code>scripts/python/pseudobulk_pydeseq2.py:70-74</code></td>
+<td><code>covariates.remove(cv)</code> mutates the caller's list</td>
+<td>Once <code>sex</code> is constant in one cell type it is dropped for <strong>all later</strong> cell types</td>
+<td>confirmed (executed)</td>
+</tr>
+<tr>
+<td><span class="sev md">Med</span></td>
+<td><code>pseudobulk_pydeseq2.py:48-81</code></td>
+<td>Unused categorical levels survive subsetting (decoupler 2.x); NA covariates dropped row-wise by formulaic</td>
+<td>False "confounded" skips (e.g. a batch lacking a cell type); design/sample mismatch with NA PMI/APOE</td>
+<td>confirmed / NA path plausible</td>
+</tr>
+<tr>
+<td><span class="sev md">Med</span></td>
+<td><code>pseudobulk_pydeseq2.py:63</code>, <code>references/07:183</code></td>
+<td>Uses <code>psbulk_n_cells</code>; decoupler 2.x writes <code>psbulk_cells</code></td>
+<td>Cells-per-pseudobulk never reported, though SKILL.md promises it</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev md">Med</span></td>
+<td><code>workflow_template.py:184-196</code>, <code>references/06:139</code>, <code>workflow_template_seurat.R:125</code></td>
+<td>PBMC markers, <code>Immune_All_Low</code>, SingleR HPCA (no oligodendrocyte/OPC/microglia labels) as worked examples; <code>download_models</code> needs network</td>
+<td>An agent copying templates mislabels brain nuclei</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev md">Med</span></td>
+<td><code>workflow_template.py:213</code>, <code>.R:148</code></td>
+<td>Pseudobulk by <code>sample</code>, not donor; no blocking</td>
+<td>Multi-region/multi-library donors pseudoreplicated</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev md">Med</span></td>
+<td><code>qc_utils.py:41-42</code>, <code>qc_utils.R:30</code></td>
+<td>MAD = 0 → nothing flagged; <code>^MT-</code> match fails on Ensembl IDs</td>
+<td>Mito filter silently off in nuclei</td>
+<td>plausible</td>
+</tr>
+<tr>
+<td><span class="sev md">Med</span></td>
+<td><code>workflow_template.py:118-120,192</code></td>
+<td>Dense scaling; full <code>adata.copy()</code></td>
+<td>OOM at 2M nuclei</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev lo">Low</span></td>
+<td><code>workflow_template.py:33-41</code></td>
+<td>Defaults <code>IS_NUCLEI=False</code>, <code>BATCH_KEY="sample"</code></td>
+<td>Integration on donor can merge disease states</td>
+<td>confirmed (references warn)</td>
+</tr>
+<tr>
+<td><span class="sev lo">Low</span></td>
+<td>SKILL.md vs code; <code>pseudobulk_edger.R:38,64</code></td>
+<td>"TMM" claimed for Python (uses DESeq2 size factors); <code>filterByExpr</code> ignores covariates; integer check on column 1 only</td>
+<td>Minor</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev gp">Gap</span></td>
+<td>whole skill</td>
+<td>No loader for mixed GEO formats (Seurat rds, dense csv, multi-donor h5ad); nothing brain-specific</td>
+<td>The agent improvises the riskiest step (input harmonisation)</td>
+<td>confirmed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Strengths to keep: per-sample doublets with platform-derived rates; per-sample MAD QC;
+<code>seurat_v3</code> HVGs on counts with <code>batch_key</code>; pseudobulk with replicate checks
+(&lt; 2 stops, &lt; 3 warns), rank and residual-df checks, correct PyDESeq2 shrink coefficient,
+edgeR QL with <code>legacy=FALSE</code>; a decision log that forces every threshold to be recorded;
+explicit guidance for n = 2 and n = 1 designs.</p>
+<h3 id="33-clawbio-scrna-orchestrator-scrna-embedding-c0fd951">3.3 ClawBio (<code>scrna-orchestrator</code>, <code>scrna-embedding</code> @ <code>c0fd951</code>)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sev.</th>
+<th>Where</th>
+<th>Defect</th>
+<th>Consequence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="sev hi">High</span></td>
+<td><code>scrna_orchestrator.py:600-825</code></td>
+<td>"Contrastive markers" = cell-level Wilcoxon between <code>obs</code> groups (dataset-wide and within cluster); no pseudobulk anywhere</td>
+<td>AD vs control yields thousands of donor-driven "significant" genes</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev hi">High</span></td>
+<td><code>scrna_orchestrator.py:433-439</code></td>
+<td>Scrublet on the merged object, no <code>batch_key</code>, default rate</td>
+<td>Doublets called across captures; wrong per-library rate</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev hi">High</span></td>
+<td><code>scrna_orchestrator.py:53</code></td>
+<td><code>DEFAULT_CELLTYPIST_MODEL = "Immune_All_Low"</code>; only ≥ 1 gene overlap required</td>
+<td>Neurons and glia get T-cell/monocyte labels that become cluster majorities</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev mh">Med-high</span></td>
+<td><code>clawbio/common/scrna_io.py:23-68</code></td>
+<td>Integer check samples zeros in dense X; counts only in <code>.raw</code> are never checked</td>
+<td>Dense log data (90% zeros) passes as counts; GEO h5ad with counts in <code>.raw</code> rejected</td>
+<td>confirmed (simulation)</td>
+</tr>
+<tr>
+<td><span class="sev hi">High at scale</span></td>
+<td><code>scrna_embedding.py:498-520</code></td>
+<td>Per-cell Python loop + full <code>silhouette_score</code> (O(n²)); entropy normalisation capped by k; no bio-conservation metric</td>
+<td>Hours or OOM at 2M nuclei; rewards over-correction</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev md">Med</span></td>
+<td><code>scrna_embedding.py:1117-1118</code>, <code>:233</code>, <code>scrna_orchestrator.py:469</code></td>
+<td><code>max_epochs=20</code>, <code>latent_dim=10</code> regardless of n; HVGs without batch key; <code>--batch-key</code> optional, unchecked against diagnosis</td>
+<td>Undertrained scVI; donor-driven HVGs</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev md">Med</span></td>
+<td><code>qc_filter</code> in both</td>
+<td>Global min 200 genes, mito ≤ 20%; no per-sample QC; Ensembl IDs → 0% mito silently</td>
+<td>Lenient for nuclei; neuron/glia depth differences ignored</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev md">Med</span></td>
+<td>both scripts</td>
+<td>~8 full-matrix copies plus dense scaling</td>
+<td>OOM at 2M nuclei</td>
+<td>confirmed</td>
+</tr>
+<tr>
+<td><span class="sev lo">Low</span></td>
+<td><code>bio-orchestrator/SKILL.md:98</code></td>
+<td>Routes <code>.rds</code> to scrna-orchestrator (cannot read it) and <code>.csv</code> to an unrelated skill</td>
+<td>Mis-routing on GEO formats</td>
+<td>confirmed</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>scrna-ingest</code></strong> (removed, <code>502c7d8</code>). It is careful about orientation, Seurat v2–v5 split
+layers (base R) and one-to-one metadata matching. Its weaknesses:</p>
+<ul>
+<li>When <code>X</code> fails the integer test it falls back to any integer layer, including
+  <code>spliced</code>. For snRNA-seq that discards the intronic reads.</li>
+<li><code>--allow-non-integer</code> can accept log data.</li>
+<li>Prefix matching maps <code>AD12_x</code> to <code>AD1</code>.</li>
+<li>It cannot join sample metadata on <code>orig.ident</code> or a donor column inside a single object.</li>
+<li>Numeric annotation columns in dense tables become matrix data.</li>
+</ul>
+<p>ClawBio strengths to keep: a deterministic CLI with a reproducibility bundle; model
+downloads disabled at runtime; correct CellTypist input (1e4 + log1p); rejection of negative
+values and sparse log data.</p>
+<hr />
+<h2 id="4-biological-blindspots-in-ad-brain-data">4. Biological blindspots in AD brain data</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Blindspot</th>
+<th>Why it matters in AD</th>
+<th>Best practices</th>
+<th>Custom</th>
+<th>ClawBio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Microglial activation is under-detected in nuclei</strong> (Thrupp et al. 2020, <em>Cell Rep</em>)</td>
+<td>DAM/activation genes are largely cytoplasmic; snRNA-seq under-reports them, so "no microglial response" may be technical</td>
+<td>not mentioned</td>
+<td>not mentioned (DAM named as a state to label)</td>
+<td>not mentioned</td>
+</tr>
+<tr>
+<td><strong>Selective neuronal vulnerability and neuron loss</strong> (e.g. RORB⁺ entorhinal excitatory neurons, Leng et al. 2021; SST interneurons in SEA-AD)</td>
+<td>Composition shifts confound pseudobulk DE at coarse labels and drive DA</td>
+<td>composition warned generically</td>
+<td>DA deferred; quantile cap trims large neurons</td>
+<td>none</td>
+</tr>
+<tr>
+<td><strong>Pathology as a continuum</strong> (Braak, CERAD, ADNC, SEA-AD pseudoprogression; "controls" with high pathology)</td>
+<td>Binary AD/control loses power and mixes intermediate stages; clinical vs neuropathological diagnoses differ between studies</td>
+<td>generic covariates</td>
+<td>Braak/CERAD/APOE in sample sheet; ordinal vs factor left to the user; code mishandles non-numeric values</td>
+<td>none</td>
+</tr>
+<tr>
+<td><strong>Brain region</strong> (EC, hippocampus, PFC, MTG)</td>
+<td>Cell-type composition, references and AD stage-dependence are region-specific; SEA-AD taxonomy is MTG</td>
+<td>none</td>
+<td>region column; region-specific CellTypist models; MTG default may misfit EC/hippocampus</td>
+<td>none</td>
+</tr>
+<tr>
+<td><strong>Post-mortem covariates</strong> (PMI, RIN, agonal state, pH)</td>
+<td>Strong stress/hypoxia signatures confounded with diagnosis</td>
+<td>stress/IEG genes flagged in DE</td>
+<td>PMI as covariate; RIN/agonal not mentioned</td>
+<td>none</td>
+</tr>
+<tr>
+<td><strong>Ambient RNA from neurons/oligodendrocytes in nuclei</strong></td>
+<td>Neuronal (SNAP25, SYT1) or oligodendrocyte (PLP1, MBP) transcripts in glial clusters create false DE; GEO usually has filtered matrices only, so CellBender is rarely possible</td>
+<td>strong, including DecontX fallback</td>
+<td>CellBender upstream only; fallback is "note and watch"</td>
+<td>none</td>
+</tr>
+<tr>
+<td><strong>Disease states absent from references</strong> (DAM, DAA, disease-associated oligodendrocytes)</td>
+<td>Reference mapping forces them onto the nearest healthy label</td>
+<td>warned</td>
+<td>warned; <code>cell_state</code> from markers</td>
+<td>none</td>
+</tr>
+<tr>
+<td><strong>Sex, APOE, age</strong> (women over-represented, "90+" censored ages)</td>
+<td>Major AD modifiers and confounders</td>
+<td>sex/stress gene checks</td>
+<td>sex check; APOE listed; "90+" bug</td>
+<td>none</td>
+</tr>
+<tr>
+<td><strong>Mouse models alongside human</strong> (5xFAD, APP/PS1)</td>
+<td>Orthology, different cell states, mt- prefixes</td>
+<td>none</td>
+<td><code>species</code> column; orthology deferred</td>
+<td>partial (upper-casing catches <code>mt-</code>)</td>
+</tr>
+<tr>
+<td><strong>Cross-study ground truth</strong> (the project's stated goal)</td>
+<td>Consistent findings need harmonised labels and per-study inference then meta-analysis, not pooled cells</td>
+<td>out of scope</td>
+<td>same MapMyCells taxonomy everywhere; meta-analysis deferred</td>
+<td>none</td>
+</tr>
+<tr>
+<td><strong>Cell cycle in post-mitotic tissue</strong></td>
+<td>Regressing S−G2M on neurons removes noise only; proliferating microglia/OPCs are rare</td>
+<td>not regressed (good)</td>
+<td>regressed by default</td>
+<td>not regressed</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-strengths-by-arm-what-to-carry-forward">5. Strengths by arm (what to carry forward)</h2>
+<ul>
+<li><strong>Best practices</strong>: the statistical backbone. Pseudobulk with explicit replicate rules,
+  mixed-model options (dreamlet, <code>duplicateCorrelation</code>), ambient/empty-droplet handling, a
+  decision log, R and Python parity.</li>
+<li><strong>Custom</strong>: domain fit. SEA-AD/MapMyCells annotation with consensus tables, nuclei-aware
+  QC defaults, a sample sheet with AD covariates, a single graph shared by Leiden, PHATE and
+  future Milo, and per-step provenance in the object.</li>
+<li><strong>ClawBio</strong>: engineering. Deterministic CLIs, reproducibility bundles, input guardrails,
+  and the (removed) ingest skill's robust Seurat/rds reader.</li>
+</ul>
+<hr />
+<h2 id="6-confounds-in-the-comparison-experiment">6. Confounds in the comparison experiment</h2>
+<ol>
+<li><strong>The prompts are not equivalent.</strong> The custom-arm prompts ask for metadata
+   harmonisation across studies and for study/technology columns. The ClawBio prompts do not.
+   No best-practices prompt is committed.</li>
+<li><strong>The custom prompts point at the wrong location.</strong> They name
+   <code>SKILLS/skills_custom/skills/SKILL.md</code>, which does not exist (the real file is
+   <code>skills/scrnaseq-analysis-custom/SKILL.md</code>), and "the scrnaseq_custom plugin" (the real
+   name is <code>scrnaseq-custom</code>). Agents may have loaded the skill late, or not at all.</li>
+<li><strong>Every run stops at annotation.</strong> DE and differential abundance, where the arms differ
+   most (pseudobulk vs cell-level), were never exercised.</li>
+<li><strong>Versions were not recorded.</strong> The ClawBio commit used for each run is not in the
+   repo. <code>scrna-ingest</code> existed only between 09:53 and 11:38 UTC on 2026-11-12, so ClawBio
+   runs may differ in loader availability.</li>
+<li><strong>Prescriptiveness differs.</strong> Custom ships scripts, Best practices ships guidance, and
+   ClawBio ships black-box CLIs. Differences in outcome mix method choice with how much the
+   agent improvised.</li>
+</ol>
+<hr />
+<h2 id="7-recommendations">7. Recommendations</h2>
+<p>Priority order:</p>
+<ol>
+<li><strong>ClawBio arm</strong>: forbid <code>--contrast-groupby</code> on condition-level variables, or add a
+   pseudobulk step. Make Scrublet per sample (<code>batch_key</code>). Require an explicit brain
+   CellTypist model. Set nuclei QC defaults (mito ≤ 5%).</li>
+<li><strong>Custom <code>01_load.py</code></strong>: support a per-row <code>split_by</code> obs column for multi-donor objects
+   and never overwrite existing per-cell obs. Fall back to symbols, and log gene overlap with
+   the MapMyCells taxonomy.</li>
+<li><strong>Custom <code>08_de.py</code></strong>: declare numeric covariates explicitly; parse "90+"; fail or warn
+   loudly on NA; check rank and confounding; normalise the case of contrast levels.</li>
+<li><strong>Custom memory and defaults</strong>: keep a sparse or PCA-only representation instead of
+   <code>X_hvg_scaled</code>; set <code>regress_keys: []</code> as the snRNA-seq default; require an explicit
+   integration <code>batch_key</code>.</li>
+<li><strong>Best practices</strong>: fix the covariate-list mutation, unused category levels and the
+   <code>psbulk_cells</code> name. Pseudobulk by donor. Replace the immune examples with brain models
+   (or a "choose by tissue" table).</li>
+<li><strong>All arms: one shared AD reference</strong> (e.g. <code>references/ad_brain.md</code>) covering nuclei
+   microglia under-detection, composition/vulnerability, pathology covariates, region,
+   post-mortem covariates, ambient fallback when only filtered matrices exist, and
+   cross-study meta-analysis.</li>
+<li><strong>Experiment design</strong>: use identical prompts across arms (only the plugin differs);
+   record plugin name and commit SHA in each <code>actions_reasons_log.txt</code>; include a
+   pseudobulk DE stage; score outputs against a shared rubric.</li>
+</ol>
+<hr />
+<h2 id="8-changes-made-on-the-skills-branch">8. Changes made on the <code>SKILLS</code> branch</h2>
+<ul>
+<li>Merged <code>claude/scrnaseq-best-practices-384bf8</code> and <code>skill_clawbio</code> into a new <code>SKILLS</code>
+  branch based on <code>skill_custom</code>.</li>
+<li><code>.claude-plugin/marketplace.json</code> now lists all three arms consistently (<code>$schema</code>,
+  <code>displayName</code>, <code>author</code>, <code>category</code>, <code>tags</code>). ClawBio is pinned by URL and SHA
+  (<code>c0fd951</code>) because the repo holds only its prompts. Validated with
+  <code>claude plugin validate</code>.</li>
+<li><code>.claude/sandbox.local.json</code> (machine-specific) is untracked again, as intended by
+  <code>5ad5b38</code>. Tracked <code>__pycache__/*.pyc</code> and <code>.DS_Store</code> were removed from the index and
+  added to <code>.gitignore</code>.</li>
+<li>Reports: this file and <code>skills_comparison_report.html</code>. The session logs are in
+  <code>session_logs/</code>.</li>
+</ul>
+<hr><p style="color:var(--muted);font-size:.85rem">Rendered from <code>skills_comparison_report.md</code> in the same directory.</p>
+</main></body></html>
