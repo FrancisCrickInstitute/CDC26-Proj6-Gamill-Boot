@@ -82,9 +82,11 @@ The suite's five graders, named in `variants.json`:
 |---|---|---|---|
 | `scib-author-labels` | `scib` | mapped author labels | `total` for `X_scVI` |
 | `gates-author-labels` | `scib_gates` | mapped author labels | fraction of four gates passed |
-| `clusters-author-labels` | `cluster_agreement` | mapped author labels | mean of best-resolution NMI and ARI, and annotation NMI and ARI |
+| `clusters-author-labels` | `cluster_agreement` | mapped author labels | mean of best-resolution NMI and ARI, annotation NMI and ARI, and annotation macro F1 |
 | `scib-own-labels` | `scib` | the run's `cell_type_coarse` | `total` for `X_scVI`; biased, see below |
 | `scib-harmony-author-labels` | `scib` | mapped author labels | `total` for `X_pca_harmony`, for comparison |
+
+`cluster_agreement` also counts, per class against the rest, the true positives, false positives, false negatives and true negatives of the run's annotation over every cell with a mapped author label, with precision, recall and F1 per class (`tp.<class>`, `fp.<class>`, `fn.<class>`, `tn.<class>`, `precision.<class>`, `recall.<class>`, `f1.<class>`), accuracy and the number of unannotated cells. A cell the run left unannotated is a false negative for its author class. Macro F1 over the author classes is scored. The run's labels must be in the same vocabulary as the mapped author labels; otherwise set `annotation_map` to a CSV under `reference/` with the annotation column and `label`. With no mapped author label at all the trial ends in error, because the label map does not match the cell table. Repeated cell ids in the embedding or the cell table also end the trial in error, since barcodes repeat across samples unless the run prefixes them.
 
 The gates compare the embedding with two controls computed from the same cells: the first 30
 components of the unintegrated `X_pca`, and a standard normal matrix of the same shape drawn with

@@ -24,10 +24,10 @@ Ground truth is optional. Only datasets with a folder under the case's `referenc
 `tools/build_reference.py` writes one folder per dataset from the papers' published material in `papers/results/`, with a `SOURCES.md` citing, for every number, the file and sheet (or ground-truth row) it came from:
 
 ```bash
-uv run python suites/paper-numeric/tools/build_reference.py --out suites/paper-numeric/cases/<run-id>/reference
+uv run python suites/paper-numeric/tools/build_reference.py --out suites/paper-numeric/cases/<run-id>/reference <main checkout>
 ```
 
-It writes the paper side of each `label_map.csv` (`side,label,major_class`, `side` = `paper`). Add the run's own `cell_type` labels as rows with `side` = `agent`, mapping each to a major class, and roll the run's classes up where the paper's are coarser (GSE138852 names one `Neuron` class; GSE327289 puts perivascular macrophages and T/NK cells in `Other immune`). Add a `sample_map.csv` (`agent_sample,paper_sample`) only where the correspondence is published or checked:
+It writes the paper side of each `label_map.csv`, keeping any agent rows already there, and leaves files it does not build (such as `sample_map.csv`) alone (`side,label,major_class`, `side` = `paper`). Add the run's own `cell_type` labels as rows with `side` = `agent`, mapping each to a major class, and roll the run's classes up where the paper's are coarser (GSE138852 names one `Neuron` class; GSE327289 puts perivascular macrophages and T/NK cells in `Other immune`). Add a `sample_map.csv` (`agent_sample,paper_sample`) only where the correspondence is published or checked:
 
 | Dataset | Correspondence |
 |---|---|

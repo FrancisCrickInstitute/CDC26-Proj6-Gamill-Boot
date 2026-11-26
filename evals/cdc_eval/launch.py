@@ -33,6 +33,8 @@ REGISTER_TIMEOUT_S = 60
 # Time a stopped agent gets to write out its session log before it is killed.
 GRACE_S = 10
 HIDDEN = ("graders", "reference")
+# Set to the session id in the agent's environment, which every tool process it starts inherits.
+MARKER = "CDC_EVAL_TRIAL"
 DEFAULT_WORKSPACE = "/tmp/cdc-eval"
 # Seconds between the lines that show a running agent is alive.
 CHECK_IN_S = 300
@@ -253,14 +255,51 @@ def _signal_group(process: subprocess.Popen, signum: int) -> None:
         os.killpg(process.pid, signum)
 
 
-def _stop(process: subprocess.Popen) -> None:
-    # The agent's own tool processes share its session, so the whole group is stopped.
+def _marked_groups(session_id: str) -> set[int]:
+    """Process groups of every process whose environment carries the trial's marker, except the harness's own."""
+    token = f"{MARKER}={session_id}"
+    groups = set()
+    if Path("/proc/self/environ").is_file():
+        for entry in Path("/proc").iterdir():
+            # A process can end, or deny reading its environment, between listing and reading.
+            with contextlib.suppress(OSError, ValueError):
+                if token.encode() in (entry / "environ").read_bytes().split(b"\0"):
+                    groups.add(os.getpgid(int(entry.name)))
+    else:
+        # macOS: -E appends each process's environment to its command line.
+        listing = subprocess.run(
+            ["ps", "-Aww", "-E", "-o", "pid=,pgid=,command="], capture_output=True, text=True, check=False
+        ).stdout
+        for line in listing.splitlines():
+            fields = line.split(None, 2)
+            if len(fields) == 3 and token in fields[2].split():
+                groups.add(int(fields[1]))
+    groups.discard(os.getpgrp())
+    return groups
+
+
+def _stop_marked(session_id: str) -> None:
+    """Stop every process group holding one of the trial's processes, SIGKILL after GRACE_S."""
+    groups = _marked_groups(session_id)
+    deadline = time.monotonic() + GRACE_S
+    for signum in (signal.SIGTERM, signal.SIGKILL):
+        for group in groups:
+            with contextlib.suppress(ProcessLookupError, PermissionError):
+                os.killpg(group, signum)
+        while signum == signal.SIGTERM and groups and time.monotonic() < deadline:
+            time.sleep(POLL_S)
+            groups = _marked_groups(session_id)
+
+
+def _stop(process: subprocess.Popen, session_id: str) -> None:
     _signal_group(process, signal.SIGTERM)
     try:
         process.wait(GRACE_S)
     except subprocess.TimeoutExpired:
         _signal_group(process, signal.SIGKILL)
         process.wait()
+    # Claude Code starts each Bash tool call in a session of its own, outside the agent's group.
+    _stop_marked(session_id)
 
 
 def _session_log(session_id: str) -> Path | None:
@@ -327,7 +366,7 @@ def _wait(process: subprocess.Popen, watch: _Watch) -> str:
     while process.poll() is None:
         reason = watch.stop_reason(time.monotonic())
         if reason:
-            _stop(process)
+            _stop(process, watch.session_id)
             return reason
         time.sleep(POLL_S)
     return ""
@@ -354,6 +393,8 @@ def _run_claude(
             stderr=subprocess.STDOUT,
             text=True,
             start_new_session=True,
+            # Every tool process inherits the marker, so it can be found after it leaves the agent's group.
+            env={**os.environ, MARKER: session_id},
         )
         try:
             _send(process, prompt)
@@ -361,10 +402,11 @@ def _run_claude(
             reason = _wait(process, _Watch(variant, session_id, _label(trial), now, now, now))
         except BaseException:
             # An interrupted harness must not leave an agent writing on the cluster unattended.
-            _stop(process)
+            _stop(process, session_id)
             raise
-    # Background commands the agent started outlive it unless its group is stopped.
+    # Background commands the agent started outlive it, reparented to init, unless they are stopped.
     _signal_group(process, signal.SIGKILL)
+    _stop_marked(session_id)
     if reason:
         return reason
     return f"claude exited with status {process.returncode}" if process.returncode else ""

@@ -1,5 +1,7 @@
 import json
+import os
 import shutil
+import signal
 import sys
 import time
 import uuid
@@ -57,6 +59,11 @@ call = {
 with open(config["events"], "a") as handle:
     handle.write(json.dumps(call) + "\\n")
 Path("answer.txt").write_text("42\\n")
+if "detach" in config:
+    # As Claude Code runs a Bash tool call: in a session of its own, outside the agent's process group.
+    import subprocess
+    child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"], start_new_session=True)
+    Path(config["detach"]).write_text(str(child.pid))
 mode = config["mode"]
 if mode not in ("no_log", "silent"):
     session = argv[argv.index("--session-id") + 1]
@@ -274,6 +281,26 @@ def test_variant_timeout_kills_claude_and_the_trial_is_still_graded(tmp_path, st
     assert record["timeout"] == 1
     assert "time" in record["note"].lower()
     assert (trial / "reward.json").is_file()
+
+
+@pytest.mark.parametrize(("mode", "timeout"), [("ok", None), ("sleep", 1)])
+def test_tool_process_in_its_own_session_is_killed_when_the_agent_exits_or_is_stopped(tmp_path, stubs, mode, timeout):
+    pid_file = tmp_path / "child.pid"
+    stubs.configure(stubs.claude, mode=mode, detach=str(pid_file))
+    variant = agent(timeout=timeout) if timeout else agent()
+
+    assert run(agent_suite(tmp_path, variant), tmp_path / "out") == 0
+    pid = int(pid_file.read_text())
+    # The orphan is reaped by init, which may take a moment after the kill.
+    deadline = time.monotonic() + 5
+    while time.monotonic() < deadline:
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return
+        time.sleep(0.1)
+    os.kill(pid, signal.SIGKILL)
+    pytest.fail(f"tool process {pid} outlived the trial")
 
 
 @pytest.mark.parametrize(

@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-from cdc_eval.model import Evidence, HarnessError, Source, ToolCall
+from cdc_eval.model import Evidence, HarnessError, Source, ToolCall, clip
 
 # Top-level directories of a run that hold how it was made, not what it made.
 NOT_OUTPUTS = ("logs", "scripts", "env")
@@ -34,10 +34,6 @@ def _dotted(node: ast.AST) -> str | None:
     if isinstance(node, ast.Name):
         return ".".join([node.id, *reversed(parts)])
     return None
-
-
-def _clip(text: str, limit: int) -> str:
-    return text if len(text) <= limit else text[:limit] + f"... [{len(text) - limit} more chars]"
 
 
 def _import_aliases(node: ast.AST) -> dict[str, str]:
@@ -64,8 +60,8 @@ def _library_call(node: ast.Call, aliases: dict[str, str], limit: int) -> dict |
     return {
         "line": node.lineno,
         "call": aliases[root] + ("." + rest if rest else ""),
-        "args": [_clip(ast.unparse(a), limit) for a in node.args],
-        "kwargs": {k.arg or "**": _clip(ast.unparse(k.value), limit) for k in node.keywords},
+        "args": [clip(ast.unparse(a), limit) for a in node.args],
+        "kwargs": {k.arg or "**": clip(ast.unparse(k.value), limit) for k in node.keywords},
     }
 
 
@@ -80,7 +76,7 @@ def _assigned(node: ast.stmt) -> tuple[list[ast.expr], ast.expr] | None:
 def _constants(tree: ast.Module, limit: int) -> list[dict]:
     assignments = [(node.lineno, *found) for node in tree.body if (found := _assigned(node))]
     return [
-        {"line": line, "name": target.id, "value": _clip(ast.unparse(value), limit)}
+        {"line": line, "name": target.id, "value": clip(ast.unparse(value), limit)}
         for line, targets, value in assignments
         for target in targets
         if isinstance(target, ast.Name) and target.id.isupper()

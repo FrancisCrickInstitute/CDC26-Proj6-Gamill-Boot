@@ -1,5 +1,6 @@
 """The `numeric_output` grader type: data frames from `.h5ad` `obs` and ground-truth tables, cut to the subcase."""
 
+import shutil
 from pathlib import Path
 
 import h5py
@@ -187,3 +188,14 @@ def test_a_keyword_named_twice_is_a_harness_error(tmp_path):
     suite, _ = combined_case(tmp_path, grader)
 
     assert run(suite, tmp_path / "out") == 2
+
+
+def test_unsplit_run_without_any_ground_truth_is_reported_missing_not_an_error(tmp_path):
+    suite, case = combined_case(tmp_path)
+    shutil.rmtree(case / "reference")
+    write_obs(case / "run" / "objects" / "final.obs.h5ad", {"cell_type": ["Ast", "Mic"]})
+    out = tmp_path / "out"
+
+    assert run(suite, out) == 0
+    scores = read_scores(trial_dir(out, "c1", "baseline", 1))
+    assert [(s["item"], s["value"], s["verdict"]) for s in scores] == [("reference", None, "missing")]

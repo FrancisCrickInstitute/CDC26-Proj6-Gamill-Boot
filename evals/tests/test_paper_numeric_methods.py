@@ -62,8 +62,33 @@ def test_composition_mwu_flags_a_shifted_class(m):
     assert metrics["n_classes_p_holm_lt_0.05"] == 2
 
 
-def test_composition_mwu_without_label_map_reports_nothing(m):
-    assert m.composition_mwu(cells({"s": {"Mic": 3}}), pd.DataFrame(), label_map=None) == {}
+def test_without_agent_labels_only_that_is_reported(m):
+    paper_only = LABELS[LABELS["side"] == "paper"]
+    observed = cells({"s": {"Mic": 3}})
+    assert m.composition_mwu(observed, pd.DataFrame(), label_map=None) == {"agent_labels_mapped": 0.0}
+    assert m.celltype_set(observed, paper_only) == {"agent_labels_mapped": 0.0}
+
+
+def test_pooled_jsd_counts_a_class_only_the_paper_found(m):
+    observed = cells({f"s{i}": {"Mic": 100} for i in range(4)})
+    reference = pd.DataFrame(
+        [(f"p{i}", t, n) for i in range(4) for t, n in (("Astro", 80), ("Micro", 20))],
+        columns=["sample", "cell_type", "n_cells"],
+    )
+
+    metrics = m.composition_mwu(observed, reference, label_map=LABELS, min_cells=10)
+
+    assert metrics["n_classes_compared"] == 1
+    assert metrics["jsd_pooled"] > 0.5
+
+
+def test_cells_per_sample_pairs_samples_only_through_a_sample_map(m):
+    observed = cells({f"S{i}": {"Mic": 10 * i} for i in range(1, 5)})
+    reference = pd.DataFrame({"sample": [f"S{i}" for i in range(1, 5)], "n_cells": [10, 20, 30, 40]})
+    sample_map = pd.DataFrame({"agent_sample": [f"S{i}" for i in range(1, 5)], "paper_sample": reference["sample"]})
+
+    assert "lin_ccc" not in m.cells_per_sample(observed, reference)
+    assert m.cells_per_sample(observed, reference, sample_map=sample_map)["lin_ccc"] == pytest.approx(1.0)
 
 
 def test_celltype_set_and_unmapped_fraction(m):

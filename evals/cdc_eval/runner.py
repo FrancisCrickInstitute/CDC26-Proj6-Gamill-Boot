@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import math
 import sys
 from collections.abc import Iterator
@@ -17,7 +16,6 @@ from cdc_eval.loader import load_suite
 from cdc_eval.model import (
     ERROR,
     FINISHED,
-    SKIPPED,
     Case,
     FetchItem,
     HarnessError,
@@ -28,7 +26,15 @@ from cdc_eval.model import (
     Variant,
 )
 from cdc_eval.report import write_reports
-from cdc_eval.results import EVIDENCE_FILE, Scores, write_evidence, write_json, write_summary, write_trial_scores
+from cdc_eval.results import (
+    EVIDENCE_FILE,
+    Scores,
+    load_json,
+    write_evidence,
+    write_json,
+    write_summary,
+    write_trial_scores,
+)
 from cdc_eval.subcases import Split, split_by_dataset
 
 SCORE_FILES = ("scores.jsonl", "reward.json")
@@ -203,7 +209,7 @@ def _run_trial(suite: Suite, case: Case, variant: Variant, repeat: int, job_dir:
     else:
         outcome = _grade(case, list(variant.graders), source, trial)
     # A finished trial's note (it scored nothing, or the agent stopped early) would be hidden by exit status 0.
-    if outcome.note and outcome.status != SKIPPED:
+    if outcome.note:
         print(f"{case.id}/{variant.id}/{repeat:02d}: {outcome.note}", file=sys.stderr)
     write_json(trial_dir / "trial.json", _trial_record(suite.dir, variant, trial, source, outcome, launched))
     return outcome
@@ -261,13 +267,8 @@ def _read_record(trial_dir: Path) -> dict:
     record_file = trial_dir / "trial.json"
     if not record_file.is_file():
         raise HarnessError(f"{trial_dir} is not a trial directory: no trial.json")
-    try:
-        record = json.loads(record_file.read_text())
-    except json.JSONDecodeError as error:
-        raise HarnessError(f"{record_file} is not valid JSON: {error}") from error
+    record = load_json(record_file)
     _check_record(record, record_file)
-    if record.get("status") == SKIPPED:
-        raise HarnessError(f"{trial_dir} was skipped and has nothing to grade")
     return record
 
 

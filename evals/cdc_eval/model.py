@@ -2,12 +2,21 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 SOURCE_TYPES = ("agent_run", "session_log", "artifacts")
-FINISHED, SKIPPED, ERROR = "finished", "skipped", "error"
+FINISHED, ERROR = "finished", "error"
+
+
+def is_number(value: object) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def clip(text: str, limit: int) -> str:
+    return text if len(text) <= limit else text[:limit] + f" ... [{len(text) - limit} characters cut]"
 
 
 class HarnessError(Exception):

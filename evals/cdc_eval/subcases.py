@@ -109,10 +109,9 @@ def _write_subset(name: str, table: Path, column: str, dataset: str, directory: 
 def _holding(
     outputs: dict[str, Path], columns: dict[str, list[str]], column: str
 ) -> tuple[dict[str, Path], list[set[str]]]:
-    """The tables that have the column, and the datasets it names in each `.h5ad` that has it."""
+    """The tables (compressed ones included) that have the column, and the datasets it names in each `.h5ad`."""
     holding = {name: outputs[name] for name, names in columns.items() if column in names}
-    # A compressed table is listed but not cut down: it would have to be rewritten whole for every subcase.
-    tables = {name: path for name, path in holding.items() if path.suffix in DELIMITERS}
+    tables = {name: path for name, path in holding.items() if _delimiter(path)}
     return tables, [_object_datasets(path, column) for path in holding.values() if path.suffix == ".h5ad"]
 
 
@@ -133,7 +132,12 @@ def split_by_dataset(evidence: Evidence, case_dir: Path, trial_dir: Path, column
     evidences = []
     for dataset in scored:
         directory = subcases_dir / dataset
-        subsets = {name: _write_subset(name, path, column, dataset, directory) for name, path in tables.items()}
+        # A compressed table names datasets but is not cut down: it would be rewritten whole for every subcase.
+        subsets = {
+            name: _write_subset(name, path, column, dataset, directory)
+            for name, path in tables.items()
+            if path.suffix in DELIMITERS
+        }
         evidences.append(
             replace(
                 evidence,

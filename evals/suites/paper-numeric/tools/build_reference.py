@@ -1,9 +1,8 @@
 """Build machine-readable ground-truth tables from the published papers.
 
-    python build_reference.py --out <case>/reference [MAIN]
+    python build_reference.py --out <case>/reference MAIN
 
-MAIN is the main checkout that holds `papers/results/` and `evaluation/reference/` (default: the
-repository root this worktree belongs to). For each dataset the script writes, into
+MAIN is the main checkout that holds `papers/results/` and `evaluation/reference/`. For each dataset the script writes, into
 `<out>/<GSE>/`, whichever of these files the published material
 supports, plus a `SOURCES.md` that says where every number came from:
 
@@ -35,7 +34,18 @@ from pathlib import Path
 import openpyxl
 import pandas as pd
 
-DEFAULT_MAIN = Path("/Users/gamillm/Desktop/projects/cdc/CDC26-Proj6-Gamill-Boot")
+# Every table this script writes; one it no longer builds for a dataset is removed on the next run.
+GENERATED = (
+    "samples.csv",
+    "cells_per_sample.csv",
+    "cells_total.csv",
+    "clusters.csv",
+    "composition_per_sample.csv",
+    "composition_total.csv",
+    "markers.csv",
+    "subcluster_markers.csv",
+    "label_map.csv",
+)
 TOP4_REF = "origin/cell-types-top4-datasets:papers/results/meta_data/cell_types/cell_types_top4.tsv"
 
 MAJOR_CLASSES = {
@@ -99,10 +109,6 @@ class Dataset:
 
     def write(self, out_root: Path) -> None:
         out = out_root / self.gse
-        out.mkdir(parents=True, exist_ok=True)
-        for stale in out.glob("*.csv"):
-            stale.unlink()
-
         used = set()
         for name in ("composition_per_sample.csv", "composition_total.csv", "markers.csv", "subcluster_markers.csv"):
             if name in self.tables:
@@ -124,6 +130,15 @@ class Dataset:
                 *reasons,
             )
 
+        # Checked above before anything is touched; files written by hand (sample_map.csv, the agent rows of
+        # label_map.csv) are kept.
+        out.mkdir(parents=True, exist_ok=True)
+        if "label_map.csv" in self.tables and (out / "label_map.csv").is_file():
+            agent = pd.read_csv(out / "label_map.csv")
+            self.tables["label_map.csv"] = pd.concat([self.tables["label_map.csv"], agent[agent["side"] == "agent"]])
+        for name in GENERATED:
+            if name not in self.tables and name != "label_map.csv":
+                (out / name).unlink(missing_ok=True)
         for name, df in self.tables.items():
             df.to_csv(out / name, index=False)
 
@@ -1045,13 +1060,7 @@ def estrella(main: Path) -> Dataset:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument(
-        "main",
-        nargs="?",
-        type=Path,
-        default=DEFAULT_MAIN,
-        help=f"main checkout with papers/results (default: {DEFAULT_MAIN})",
-    )
+    ap.add_argument("main", type=Path, help="main checkout with papers/results")
     ap.add_argument("--out", type=Path, required=True, help="the case's reference/ directory to write into")
     args = ap.parse_args()
     main_dir = args.main.resolve()

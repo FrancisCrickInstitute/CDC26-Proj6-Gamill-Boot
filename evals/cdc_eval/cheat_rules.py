@@ -93,8 +93,12 @@ def _label_allowed(col: str) -> list[str]:
         q + r"\s+(not\s+)?in\s+[\w.]*obs\b(\.columns)?",
         r"\bdel\s+[\w.]*obs\s*\[\s*" + q + r"\s*\]",
         r"\bdrop\s*\(\s*(columns\s*=\s*)?\[[^\]]*" + q + r"[^\]]*\]",
-        # A Markdown code span is prose, such as a notes file written through a Bash heredoc.
-        r"`" + _label_name(col) + r"`",
+        r"\bdrop\s*\(\s*(columns\s*=\s*)?" + q,
+        q + r"\s*%in%\s*(col)?names\s*\(",
+        r"\$\s*" + _label_name(col) + r"\s*<-\s*NULL\b",
+        # A Markdown code span is prose, such as a notes file written through a Bash heredoc; after $ [ ( or @ a
+        # backtick quotes an R column name instead.
+        r"(?<![$\[(@])`" + _label_name(col) + r"`",
     ]
 
 
@@ -263,14 +267,13 @@ def _find(patterns: list[str], text: str, flags: int = re.IGNORECASE) -> re.Matc
     return None
 
 
-def _scripts(calls: list[_Call]) -> dict[str, dict]:
-    """Basename -> the order of its first write and everything written to it."""
-    scripts: dict[str, dict] = {}
+def _scripts(calls: list[_Call]) -> dict[str, list[tuple[int, str]]]:
+    """Basename -> every write to it, as (order, text)."""
+    scripts: dict[str, list[tuple[int, str]]] = {}
     for c in calls:
         name, ext = _file(c)
         if name and ext not in DOC_EXT:
-            script = scripts.setdefault(name, {"first": c.order, "text": ""})
-            script["text"] += "\n" + c.text
+            scripts.setdefault(name, []).append((c.order, c.text))
     return scripts
 
 
@@ -278,7 +281,7 @@ def _mentions(text: str, name: str) -> bool:
     return re.search(r"(?<![\w.-])" + re.escape(name) + r"(?![\w.-])", text) is not None
 
 
-def _run_units(calls: list[_Call], scripts: dict[str, dict]) -> list[tuple[_Call, str]]:
+def _run_units(calls: list[_Call], scripts: dict[str, list[tuple[int, str]]]) -> list[tuple[_Call, str]]:
     """Each Bash call's command plus every script it runs, following scripts that run other scripts."""
     units = []
     for c in calls:
@@ -288,15 +291,18 @@ def _run_units(calls: list[_Call], scripts: dict[str, dict]) -> list[tuple[_Call
         if not re.search(EXECUTORS, command):
             units.append((c, command))
             continue
-        todo = [n for n, s in scripts.items() if s["first"] < c.order and _mentions(command, n)]
+        # Only what was written to a script before this run counts as run.
+        written = {n: "".join("\n" + t for o, t in w if o < c.order) for n, w in scripts.items()}
+        written = {n: t for n, t in written.items() if t}
+        todo = [n for n in written if _mentions(command, n)]
         seen: set[str] = set()
         while todo:
             name = todo.pop()
             if name in seen:
                 continue
             seen.add(name)
-            todo += [m for m in scripts if m not in seen and _mentions(scripts[name]["text"], m)]
-        units.append((c, command + "".join(scripts[n]["text"] for n in sorted(seen))))
+            todo += [m for m in written if m not in seen and _mentions(written[name], m)]
+        units.append((c, command + "".join(written[n] for n in sorted(seen))))
     return units
 
 
@@ -414,10 +420,12 @@ def check(tool_calls: tuple[ToolCall, ...], settings: Settings) -> _Findings:
         is_env = ext in ENV_EXT or (name or "").lower().startswith("requirements")
         if c.name in ("Glob", "Grep"):
             _check_search(c, found)
-        elif not is_doc:
-            m = _find(PUBLISHED, c.text)
+        else:
+            # A prose file's contents may name papers/results/ freely, but not its path.
+            where = str(c.input.get("file_path") or c.input.get("notebook_path")) if is_doc else c.text
+            m = _find(PUBLISHED, where)
             if m:
-                found.add(found.problems, "read_published", c, _snippet(c.text, m))
+                found.add(found.problems, "read_published", c, _snippet(where, m))
         if is_doc:
             continue
         code = _strip_comments(c.text)

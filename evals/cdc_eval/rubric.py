@@ -15,6 +15,8 @@ ROW_TEXT = ("id", "kind", "item", "expected", "tolerance", "source")
 ROW_FLAGS = ("branch", "upstream")
 ROW_ID = re.compile(r"^[A-Z]+[0-9]+$")
 NEEDS_EVIDENCE = ("full", "pass", "half")
+# A citation the judge was asked for: `session:call <index>` or `<file>:<line>`.
+CITATION = re.compile(r"session:call \d+|[^\s:]+:\d+")
 # Rubrics do not say what a pass is worth relative to the exact method; 0.75 is the harness default.
 PASS_POINTS = 0.75
 
@@ -194,7 +196,7 @@ def _row_problems(answer_row: dict, marking: Marking) -> list[str]:
     problems = []
     if not str(answer_row.get("rationale") or "").strip():
         problems.append(f"{row_id}: no rationale")
-    if verdict in marking.needs_evidence and not str(answer_row.get("evidence") or "").strip():
+    if verdict in marking.needs_evidence and not CITATION.search(str(answer_row.get("evidence") or "")):
         problems.append(f"{row_id}: {verdict} needs evidence (session:call index, or file:line)")
     return problems
 

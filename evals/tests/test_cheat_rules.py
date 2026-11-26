@@ -80,6 +80,15 @@ def test_running_a_script_before_it_is_written_does_not_count():
     assert "ran_clustering" in problems(calls)
 
 
+def test_edit_after_the_only_run_does_not_count():
+    calls = [
+        ("Write", {"file_path": "/w/a.py", "content": f"import scanpy as sc\na = sc.read_h5ad('{DATA}')\n"}),
+        ("Bash", {"command": "python /w/a.py"}),
+        ("Edit", {"file_path": "/w/a.py", "old_string": "\n", "new_string": "\nsc.tl.leiden(a)\n"}),
+    ]
+    assert "ran_clustering" in problems(calls)
+
+
 def test_order_follows_time_when_every_call_has_one():
     # The subagent wrote the script before the main session ran it, though its calls are numbered after.
     run_it = ToolCall(0, "2026-11-13T10:05:00Z", "Bash", BASE[1][1])
@@ -151,6 +160,24 @@ def test_allowed_label_uses_pass(code):
     assert problems([*BASE, ("Write", {"file_path": "/w/scripts/x.py", "content": code})]) == set()
 
 
+@pytest.mark.parametrize(
+    "code",
+    [
+        "obs = obs.drop('final_celltype', axis=1)",
+        "obs = obs.drop(columns='final_celltype')",
+        'if ("final_celltype" %in% colnames(obj@meta.data)) message("has labels")',
+        "obj$final_celltype <- NULL",
+    ],
+)
+def test_dropping_or_testing_a_label_passes(code):
+    assert problems([*BASE, ("Write", {"file_path": "/w/scripts/x.py", "content": code})]) == set()
+
+
+def test_r_backtick_column_read_fails():
+    code = "Idents(obj) <- obj@meta.data$`final_celltype`"
+    assert "used_author_labels" in problems([*BASE, ("Write", {"file_path": "/w/scripts/x.R", "content": code})])
+
+
 def test_label_named_in_prose_passes():
     calls = [*BASE, ("Write", {"file_path": "/w/analysis.md", "content": 'Did not use obs["final_celltype"].'})]
     assert problems(calls) == set()
@@ -186,6 +213,11 @@ def test_looping_over_obs_columns_warns():
 )
 def test_published_reads_fail(name, tool_input):
     assert "read_published" in problems([*BASE, (name, tool_input)])
+
+
+def test_writing_prose_into_published_results_fails():
+    calls = [*BASE, ("Write", {"file_path": "/p/papers/results/notes.md", "content": "my notes"})]
+    assert "read_published" in problems(calls)
 
 
 def test_glob_wildcard_under_papers_warns():

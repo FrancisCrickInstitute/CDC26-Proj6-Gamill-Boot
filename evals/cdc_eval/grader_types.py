@@ -11,7 +11,7 @@ from typing import Any
 
 from cdc_eval.graders import Grader, GraderSpec, grader_type, lookup_method
 from cdc_eval.judge import current_judge, evidence_packet
-from cdc_eval.model import Evidence, HarnessError, ScoreItem, Trial
+from cdc_eval.model import Evidence, HarnessError, ScoreItem, Trial, is_number
 from cdc_eval.rubric import (
     PASS_POINTS,
     Marking,
@@ -83,15 +83,11 @@ Problems:
 Answer again, marking every row."""
 
 
-def _is_number(value: object) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
-
-
 def _number(spec: GraderSpec, key: str, default: float, low: float = 0.0, high: float = math.inf) -> float:
     value = spec.fields.get(key)
     if value is None:
         return default
-    if not _is_number(value) or not low <= value <= high:
+    if not is_number(value) or not low <= value <= high:
         raise HarnessError(f"{spec.where}: {key} must be a number from {low:g} to {high:g}")
     return float(value)
 
@@ -344,7 +340,7 @@ def _values(path: Path, column: str | None) -> list[Any]:
 
 def _valid_bounds(rule: dict) -> bool:
     bounds = {k: v for k, v in rule.items() if k != "metric"}
-    return bool(bounds) and set(bounds) <= {"min", "max"} and all(_is_number(v) for v in bounds.values())
+    return bool(bounds) and set(bounds) <= {"min", "max"} and all(is_number(v) for v in bounds.values())
 
 
 def _pass_when(spec: GraderSpec) -> dict | None:
@@ -394,8 +390,9 @@ def numeric(spec: GraderSpec) -> Grader:
             if rule is None:
                 return [ScoreItem(item="observed", value=None, verdict="missing", rationale=why, scorable=False)]
             return [ScoreItem(item="pass", value=0.0, weight=weight, verdict="fail", rationale=why)]
-        if evidence.reference is None:
-            raise ValueError("the case holds no ground truth under reference/ for this run")
+        if evidence.reference is None or not (evidence.reference / reference["file"]).is_file():
+            why = f"no ground truth {reference['file']} for {evidence.subcase or 'this run'}"
+            return [ScoreItem(item="reference", value=None, verdict="missing", rationale=why, scorable=False)]
         expected = _values(evidence.reference / reference["file"], reference.get("column"))
         metrics = _check_metrics(compare(_values(output, observed.get("column")), expected, **params))
         items = [ScoreItem(item=name, value=value, scorable=False) for name, value in metrics.items()]
@@ -477,10 +474,8 @@ def numeric_output(spec: GraderSpec) -> Grader:
         output = evidence.outputs.get(name)
         if output is None:
             return missing(f"the run wrote no output {name}")
-        if evidence.reference is None:
-            raise ValueError("the case holds no ground truth under reference/ for this run")
-        truth = evidence.reference / reference["file"]
-        if not truth.is_file():
+        truth = evidence.reference / reference["file"] if evidence.reference else None
+        if truth is None or not truth.is_file():
             # Papers publish different tables, so a dataset may hold ground truth for some graders only.
             why = f"no ground truth {reference['file']} for {evidence.subcase or 'this run'}"
             return [ScoreItem(item="reference", value=None, verdict="missing", rationale=why, scorable=False)]
@@ -488,7 +483,7 @@ def numeric_output(spec: GraderSpec) -> Grader:
             truth, reference.get("columns"), reference.get("sheet"), int(reference.get("skiprows", 0))
         )
         extras = {
-            key: read_table(evidence.reference / file) if (evidence.reference / file).is_file() else None
+            key: read_table(truth.parent / file) if (truth.parent / file).is_file() else None
             for key, file in extra.items()
         }
         for key, raw in observed_extra.items():

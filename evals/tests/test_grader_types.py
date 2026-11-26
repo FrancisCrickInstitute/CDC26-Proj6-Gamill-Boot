@@ -251,7 +251,7 @@ def test_llm_marks_each_row_of_a_question_rubric(tmp_path):
 
 def test_llm_body_without_a_table_is_one_question(tmp_path):
     suite, _ = case_with(tmp_path, {"reports-count": SINGLE_QUESTION})
-    judge = FakeJudge({"rows": [row("Q1", "pass", "final message")]})
+    judge = FakeJudge({"rows": [row("Q1", "pass", "session:call 3")]})
     out = tmp_path / "out"
 
     with using_judge(judge):
@@ -266,6 +266,7 @@ BAD_ANSWERS = {
     "full without evidence": {"rows": [row("T1", "full", ""), row("T2", "fail"), row("P1", "fail")]},
     "pass without evidence": {"rows": [row("T1", "fail"), row("T2", "fail"), row("P1", "pass", " ")]},
     "half without evidence": {"rows": [row("T1", "half", ""), row("T2", "fail"), row("P1", "fail")]},
+    "full with an uncited evidence": {"rows": [row("T1", "full", "see above"), row("T2", "fail"), row("P1", "fail")]},
     "missing row": {"rows": [row("T1", "full"), row("T2", "fail")]},
     "unknown verdict": {"rows": [row("T1", "great"), row("T2", "fail"), row("P1", "fail")]},
     "no rationale": {"rows": [row("T1", "full", rationale=""), row("T2", "fail"), row("P1", "fail")]},

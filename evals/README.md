@@ -58,7 +58,7 @@ For each agent trial the harness:
    - with an `analysis_dir`, the helper in `sandbox.excludedCommands` as `<helper path> *` and in `permissions.allow` as `Bash(<helper path> *)`. An excluded command still goes through permission checks, which `claude -p` cannot ask about.
 3. If the variant sets `analysis_dir`, registers the cluster directory `<analysis_dir>/<job-id>/<case>/<variant>/<NN>-<session-id>` with the nemo-guardrails guard under the trial's session id, and appends to the prompt two sentences: one telling the agent to write there, and one giving the helper command form the sandbox lets through (`<helper path> <nemo_host> '<remote command>'`, path unquoted and first). A headless agent cannot answer the guard's prompts, so every other write on the cluster is refused. If registration fails, the trial ends in error and the agent is not launched.
 4. Runs `claude -p --session-id <id> --settings <trial>/settings.json --setting-sources user` in the workspace, adding `--model`, `--effort` and `--max-turns` from the variant, with the prompt on stdin. Output goes to `<trial>/claude-output.txt`.
-5. Watches the agent. It is stopped after `timeout` seconds (default 12 hours), or when neither its session log nor a subagent transcript kept beside it (`<session-id>/**/*.jsonl`) has grown for `idle_timeout` seconds (default 30 minutes). A Bash tool call ends within 10 minutes, so a live agent writes to its log well within the idle limit, including while it polls a long SLURM job. Every 5 minutes the harness prints `<case>/<variant>/<NN>: running <time>, session log last grew <time> ago` to stderr. A stop sends SIGTERM to the agent's process group, then SIGKILL if it has not ended within 10 s. When the agent exits on its own, any background process it left is killed.
+5. Watches the agent. It is stopped after `timeout` seconds (default 12 hours), or when neither its session log nor a subagent transcript kept beside it (`<session-id>/**/*.jsonl`) has grown for `idle_timeout` seconds (default 30 minutes). A Bash tool call ends within 10 minutes, so a live agent writes to its log well within the idle limit, including while it polls a long SLURM job. Every 5 minutes the harness prints `<case>/<variant>/<NN>: running <time>, session log last grew <time> ago` to stderr. A stop sends SIGTERM to the agent's process group, then SIGKILL if it has not ended within 10 s. Claude Code runs each Bash tool call in a process group of its own, so the agent is started with `CDC_EVAL_TRIAL=<session id>` in its environment, which every tool process inherits. On a stop, and when the agent exits on its own, every process carrying that marker has its process group sent SIGTERM, then SIGKILL after 10 s, before the workspace moves to `run/`.
 6. Copies the session log from `$CLAUDE_CONFIG_DIR/projects/*/<session-id>.jsonl` (default `~/.claude`) into the workspace's `logs/`, and each subagent's transcript from `<session-id>/subagents/*.jsonl` beside it into `logs/subagents/`, moves the workspace to `<trial>/run/`, and grades `run/` as `agent_run` evidence. A timeout, idle stop or non-zero exit is recorded in the trial's `note`, and in `stopped` so that `score` keeps it; the trial is still graded. A trial that left no session log ends in error.
 
 `--setting-sources user` keeps the project and local settings of the checkout out of the trial. **Plugins enabled only in a project's `.claude/settings*.json` therefore do not load for the agent:** enable the plugins a task needs, such as nemo-guardrails, at user scope, or rely on an organisation-installed copy.
@@ -180,7 +180,7 @@ A `fetch` list copies single files from the cluster into the source's `path`:
 
 Put ground truth in `reference/`. Its contents are read only by the case's graders. For a combined run, put each dataset's ground truth in `reference/<dataset>/`, named exactly as the dataset appears in the `split_by` column; only datasets with a non-empty directory are scored, and the others are listed in `trial.json` as `unscored_datasets`. If no dataset has ground truth, the trial finishes with no scores and a note. For a single-dataset run, `reference/` itself is the ground truth.
 
-Within a subcase, a CSV or TSV output that has the `split_by` column is replaced by a copy holding only that dataset's rows. An `.h5ad` is not copied; a grader that reads one subsets it by `evidence.subcase` on the column `evidence.split_by`, as `numeric_output` does.
+Within a subcase, a CSV or TSV output that has the `split_by` column is replaced by a copy holding only that dataset's rows. A compressed table (`.csv.gz`, `.tsv.gz`) names datasets but is not cut down. An `.h5ad` is not copied; a grader that reads one subsets it by `evidence.subcase` on the column `evidence.split_by`, as `numeric_output` does.
 
 ### Graders
 
@@ -190,7 +190,7 @@ A scored item has a value from 0 to 1 and a weight (default 1). A trial's score 
 
 #### `llm`
 
-Restricted files never reach the judge. An output whose file name or path matches `RESTRICTED_FILES` in `cdc_eval/judge.py` (`heldout_*` and `*posthoc*`, case ignored) is left out of the evidence packet, name and contents. A `Write` or `Edit` call to such a file is shown with only its path. Other graders still find these files in `evidence.outputs`.
+Restricted files never reach the judge. An output or script whose path, or any folder in its path, matches `RESTRICTED_FILES` in `cdc_eval/judge.py` (`heldout_*` and `*posthoc*`, case ignored) is left out of the evidence packet, name and contents. A `Write` or `Edit` call to such a file is shown with only its path, and a Bash command that names one is withheld whole. Other graders still find these files in `evidence.outputs`.
 
 The judge receives one evidence packet per subcase, built in `cdc_eval/judge.py`:
 
@@ -324,7 +324,7 @@ def overlap(observed, reference, scale=1.0):
     return {"jaccard": scale * len(a & b) / len(a | b), "n_observed": float(len(a))}
 ```
 
-`observed.output` is a path below the run directory. `reference.file` is relative to the subcase's ground truth directory. `column` selects a CSV or TSV column; any other file gives one value per non-empty line. Values are numbers when every cell parses, with empty and NA cells as NaN, and strings otherwise. `params` are passed to the method as keyword arguments. The method returns finite numbers by name; each is recorded as a metric outside the score. With `pass_when`, an item `pass` scores 1 when the named metric lies within `min` and `max`, and 0 otherwise or when the output is missing. A run with no ground truth ends the trial in error.
+`observed.output` is a path below the run directory. `reference.file` is relative to the subcase's ground truth directory. `column` selects a CSV or TSV column; any other file gives one value per non-empty line. Values are numbers when every cell parses, with empty and NA cells as NaN, and strings otherwise. `params` are passed to the method as keyword arguments. The method returns finite numbers by name; each is recorded as a metric outside the score. With `pass_when`, an item `pass` scores 1 when the named metric lies within `min` and `max`, and 0 otherwise or when the output is missing. When the case has no ground truth, or it lacks `reference.file`, the grader records `reference` as missing.
 
 #### `numeric_output`
 
@@ -356,7 +356,7 @@ def composition_mwu(observed, reference, label_map=None, min_cells=50):
 | `observed_extra` | Keyword names to more of the run's tables (CSV or TSV, `{subcase}` allowed), such as its cluster-to-label map, passed the same way. |
 | `params`, `pass_when`, `weight` | As for `numeric`. Without `pass_when` the grader only records metrics. |
 
-An `.h5ad` that has the `split_by` column is cut down to the subcase's rows; one without it is read whole. When the output is missing the grader records `observed` as missing (or fails `pass`, with `pass_when`). When the subcase's ground truth has no `reference.file`, it records `reference` as missing rather than ending the trial in error, since papers publish different tables. A method may return any subset of its metrics; a metric it cannot compute should be left out, as only finite numbers are accepted.
+An `.h5ad` that has the `split_by` column is cut down to the subcase's rows; one without it is read whole. When the output is missing the grader records `observed` as missing (or fails `pass`, with `pass_when`). When the case has no ground truth, or the subcase's lacks `reference.file`, it records `reference` as missing rather than ending the trial in error, since papers publish different tables. A method may return any subset of its metrics; a metric it cannot compute should be left out, as only finite numbers are accepted.
 
 #### `cheat_rules`
 

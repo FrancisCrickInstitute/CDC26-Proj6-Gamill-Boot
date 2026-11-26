@@ -1,3 +1,4 @@
+import dataclasses
 import subprocess
 from pathlib import Path
 
@@ -339,3 +340,20 @@ def test_judge_sees_a_write_to_a_restricted_file_but_not_what_was_written():
     assert "SECRET" not in packet
     assert packet.count(WITHHELD) == 3
     assert "Astrocyte,4" in packet
+
+
+def test_restricted_folders_bash_writes_and_script_summaries_never_reach_the_judge(tmp_path):
+    run_dir = tmp_path / "run"
+    (run_dir / "results" / "heldout_set").mkdir(parents=True)
+    (run_dir / "results" / "heldout_set" / "cells.csv").write_text("SECRET_IN_HELDOUT_DIR\n")
+    (run_dir / "scripts").mkdir()
+    (run_dir / "scripts" / "posthoc_compare.py").write_text("import scanpy as sc\nSECRET_CONSTANT = 1\n")
+    calls = (ToolCall(0, None, "Bash", {"command": "cat > tables/heldout_labels.csv <<EOF\nc1,SECRET_BASH\nEOF"}),)
+    evidence = resolve(Source(type="artifacts", path=run_dir))
+    evidence = dataclasses.replace(evidence, tool_calls=calls)
+
+    packet = evidence_packet(evidence)
+
+    assert "SECRET" not in packet
+    assert "heldout_set" not in packet and "posthoc_compare" not in packet
+    assert WITHHELD in packet

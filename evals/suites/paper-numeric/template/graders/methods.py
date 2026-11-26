@@ -17,6 +17,8 @@ import math
 import numpy as np
 import pandas as pd
 from scipy import stats
+from scipy.spatial.distance import jensenshannon
+from sklearn.metrics import adjusted_rand_score
 
 from cdc_eval.graders import method
 
@@ -32,6 +34,10 @@ def _mapping(label_map: pd.DataFrame | None, side: str) -> dict[str, str] | None
         return None
     rows = label_map[label_map["side"] == side]
     return dict(zip(rows["label"].astype(str), rows["major_class"].astype(str)))
+
+
+# Reported instead of comparisons when the label map has no agent rows, so the run's labels cannot be rolled up.
+NO_AGENT_LABELS = {"agent_labels_mapped": 0.0}
 
 
 def _major(labels: pd.Series, label_map: pd.DataFrame | None, side: str) -> pd.Series:
@@ -56,14 +62,7 @@ def jaccard(a: set, b: set) -> float:
 
 def jensen_shannon(p: np.ndarray, q: np.ndarray) -> float:
     """Jensen-Shannon divergence in bits: 0 for identical distributions, 1 for disjoint ones."""
-    p, q = np.asarray(p, float) / np.sum(p), np.asarray(q, float) / np.sum(q)
-    m = (p + q) / 2
-
-    def kl(a: np.ndarray) -> float:
-        nz = a > 0
-        return float(np.sum(a[nz] * np.log2(a[nz] / m[nz])))
-
-    return (kl(p) + kl(q)) / 2
+    return float(jensenshannon(np.asarray(p, float), np.asarray(q, float), base=2) ** 2)
 
 
 def lin_ccc(x: np.ndarray, y: np.ndarray) -> float:
@@ -84,20 +83,6 @@ def holm(pvalues: list[float]) -> list[float]:
         running = max(running, min(1.0, (len(order) - rank) * p[i]))
         out[i] = running
     return out.tolist()
-
-
-def adjusted_rand_index(a: pd.Series, b: pd.Series) -> float:
-    c = pd.crosstab(a, b).to_numpy(float)
-
-    def pairs(x: np.ndarray) -> float:
-        return float((x * (x - 1) / 2).sum())
-
-    both, rows, cols, total = pairs(c), pairs(c.sum(axis=1)), pairs(c.sum(axis=0)), pairs(np.array([c.sum()]))
-    if total == 0:
-        return float("nan")
-    expected = rows * cols / total
-    maximum = (rows + cols) / 2
-    return float((both - expected) / (maximum - expected)) if maximum != expected else 1.0
 
 
 def _proportions(samples: pd.Series, labels: pd.Series, min_cells: int) -> pd.DataFrame:
@@ -161,7 +146,8 @@ def cells_per_sample(observed, reference, sample_map=None, column="sample", keep
     }
     if len(unpaired) >= 3 and len(paper) >= 3:
         metrics["mwu_p"] = stats.mannwhitneyu(unpaired, paper, alternative="two-sided").pvalue
-    if len(both) >= 3:
+    # Samples pair by name only through a sample map: the same name can be a different donor in the paper.
+    if sample_map is not None and len(both) >= 3:
         metrics["lin_ccc"] = lin_ccc(both["run"], both["paper"])
         metrics["spearman"] = stats.spearmanr(both["run"], both["paper"]).statistic
         metrics["median_abs_rel_diff"] = float(((both["run"] - both["paper"]).abs() / both["paper"]).median())
@@ -193,7 +179,9 @@ def cluster_count(observed, reference, column="leiden", levels=("cluster", "majo
     if author_column and author_column in observed:
         labelled = observed[observed[author_column].notna()]
         if len(labelled):
-            metrics["ari_vs_author"] = adjusted_rand_index(labelled[column].astype(str), labelled[author_column])
+            metrics["ari_vs_author"] = adjusted_rand_score(
+                labelled[author_column].astype(str), labelled[column].astype(str)
+            )
             metrics["n_author_labels"] = labelled[author_column].nunique()
     return _finite(metrics)
 
@@ -208,6 +196,8 @@ def celltype_set(observed, reference, column="cell_type", min_fraction=0.001):
     `reference` is the dataset's `label_map.csv`: its `paper` rows are every population the paper names, and its
     `agent` rows roll the run's labels up to the same classes.
     """
+    if not _mapping(reference, "agent"):
+        return NO_AGENT_LABELS
     run = _major(observed[column], reference, "agent")
     shares = run.value_counts(normalize=True, dropna=False)
     found = {c for c, share in shares.items() if isinstance(c, str) and share >= min_fraction}
@@ -232,8 +222,8 @@ def composition_mwu(observed, reference, label_map=None, sample_column="sample",
     means no detectable difference, not equivalence: with ~15 donors per side the test has little power, so
     effect sizes are reported beside it (median difference per class, mean absolute difference, pooled JSD).
     """
-    if label_map is None:
-        return {}
+    if not _mapping(label_map, "agent"):
+        return NO_AGENT_LABELS
     run_major = _major(observed[column], label_map, "agent")
     run = _proportions(observed[sample_column].astype(str), run_major, min_cells)
     ref = reference.assign(major=_major(reference["cell_type"], label_map, "paper")).dropna(subset=["major"])
@@ -262,8 +252,10 @@ def composition_mwu(observed, reference, label_map=None, sample_column="sample",
         metrics[f"mwu_p_holm.{name}"] = p
     metrics["n_classes_p_holm_lt_0.05"] = sum(p < 0.05 for p in adjusted)
     metrics["mean_abs_median_diff"] = float(np.mean(np.abs(deltas)))
-    pooled_run = run_major.value_counts().reindex(classes, fill_value=0).to_numpy()
-    pooled_paper = counts[classes].sum().to_numpy()
+    # Pooled over every class either side has, so a class only one side found counts against the run.
+    pooled = sorted(set(run_major.dropna()) | set(counts.columns))
+    pooled_run = run_major.value_counts().reindex(pooled, fill_value=0).to_numpy()
+    pooled_paper = counts.sum().reindex(pooled, fill_value=0).to_numpy()
     metrics["jsd_pooled"] = jensen_shannon(pooled_run, pooled_paper)
     return _finite(metrics)
 
@@ -271,8 +263,8 @@ def composition_mwu(observed, reference, label_map=None, sample_column="sample",
 @method("composition_pooled")
 def composition_pooled(observed, reference, label_map=None, column="cell_type"):
     """Pooled class fractions against the paper's, for datasets that publish no per-sample counts."""
-    if label_map is None:
-        return {}
+    if not _mapping(label_map, "agent"):
+        return NO_AGENT_LABELS
     run = _major(observed[column], label_map, "agent").value_counts(normalize=True)
     ref = reference.assign(major=_major(reference["cell_type"], label_map, "paper")).dropna(subset=["major"])
     weights = ref["n_cells"] if ref["n_cells"].notna().all() else ref["fraction"]
@@ -308,8 +300,8 @@ def marker_overlap(
     `group`) turns clusters into its `cluster_label` labels before the label map rolls them up. Groups that roll
     up to one class pool their genes, best first. The paper's `markers.csv` is ranked 1, 2, ... per cell type.
     """
-    if label_map is None:
-        return {}
+    if not _mapping(label_map, "agent"):
+        return NO_AGENT_LABELS
     frame = observed.copy()
     if rank is None:
         frame[gene] = frame[gene].astype(str).str.split(",")

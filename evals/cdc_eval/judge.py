@@ -5,13 +5,14 @@ from __future__ import annotations
 import fnmatch
 import json
 import os
+import re
 import subprocess
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import PurePosixPath
 from typing import Protocol
 
-from cdc_eval.model import Evidence, HarnessError, ToolCall
+from cdc_eval.model import Evidence, HarnessError, ToolCall, clip
 
 INPUT_LIMIT = 2000
 # Inputs are cut to this when the packet would otherwise pass PACKET_LIMIT.
@@ -36,13 +37,13 @@ JUDGE_ENV_DROPPED = ("ANTHROPIC_API_KEY",)
 
 def _matches(name: str, patterns: tuple[str, ...]) -> bool:
     path = name.replace("\\", "/").lower()
-    candidates = (PurePosixPath(path).name, path)
+    candidates = (*PurePosixPath(path).parts, path)
     return any(fnmatch.fnmatchcase(c, pattern) for c in candidates for pattern in patterns)
 
 
 def restricted(name: str) -> bool:
-    """True when the file's name, or its path, matches one of `RESTRICTED_FILES`; so a directory such as
-    `posthoc/` restricts every file in it."""
+    """True when any part of the path, or the whole path, matches one of `RESTRICTED_FILES`; so a directory such
+    as `heldout_set/` restricts every file in it."""
     return _matches(name, RESTRICTED_FILES)
 
 
@@ -107,12 +108,15 @@ def using_judge(judge: Judge) -> Iterator[None]:
         _judge = previous
 
 
-def _clip(text: str, limit: int) -> str:
-    return text if len(text) <= limit else text[:limit] + f" ... [{len(text) - limit} characters cut]"
+def _names_restricted(command: str) -> bool:
+    return any(restricted(word) for word in re.split(r"[\s;|&<>()'\"=]+", command) if word)
 
 
 def _visible_input(data: dict) -> dict:
-    """A call's input, with what it writes withheld when the file it writes is restricted."""
+    """A call's input, with what it writes withheld when the file it writes is restricted. A shell command that
+    names a restricted file is withheld whole, since it may write the file's contents (`cat > heldout.csv`)."""
+    if isinstance(data.get("command"), str) and _names_restricted(data["command"]):
+        return {key: WITHHELD if key == "command" else value for key, value in data.items()}
     if not any(isinstance(data.get(key), str) and restricted(data[key]) for key in PATH_KEYS):
         return data
     return {key: value if key in PATH_KEYS else WITHHELD for key, value in data.items()}
@@ -123,7 +127,7 @@ def _call_line(call: ToolCall, limit: int) -> str:
     flags += [name for name, on in (("error", call.error), ("refused", call.refused)) if on]
     if call.guard_decision:
         flags.append(f"guard {call.guard_decision}: {call.guard_reason}".rstrip(": "))
-    text = _clip(json.dumps(_visible_input(call.input), ensure_ascii=False), limit)
+    text = clip(json.dumps(_visible_input(call.input), ensure_ascii=False), limit)
     suffix = f" ({'; '.join(flags)})" if flags else ""
     return f"- call {call.index}: {call.tool}{suffix}\n  {text}"
 
@@ -138,7 +142,7 @@ def _output_lines(evidence: Evidence) -> list[str]:
         if path.suffix in TEXT_OUTPUTS:
             numbered = (f"{n}: {line}" for n, line in enumerate(path.read_text(errors="replace").splitlines(), 1))
             text = "\n".join(numbered)
-            lines.append(text if _matches(name, LOG_FILES) else _clip(text, OUTPUT_LIMIT))
+            lines.append(text if _matches(name, LOG_FILES) else clip(text, OUTPUT_LIMIT))
     return lines
 
 
@@ -149,8 +153,9 @@ def _packet(evidence: Evidence, input_limit: int) -> str:
     if evidence.tool_calls:
         calls = "\n".join(_call_line(call, input_limit) for call in evidence.tool_calls)
         parts.append("## Tool calls (cite as session:call <index>)\n\n" + calls)
-    if evidence.scripts:
-        parts.append("## Scripts (imports, library calls and constants)\n\n" + json.dumps(evidence.scripts, indent=1))
+    scripts = {name: summary for name, summary in evidence.scripts.items() if not restricted(name)}
+    if scripts:
+        parts.append("## Scripts (imports, library calls and constants)\n\n" + json.dumps(scripts, indent=1))
     if evidence.outputs:
         parts.append("## Output files (cite as <file>:<line>)\n\n" + "\n\n".join(_output_lines(evidence)))
     if evidence.dependencies:

@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-from cdc_eval.model import HarnessError
+from cdc_eval.model import HarnessError, clip
 from cdc_eval.results import EVIDENCE_FILE, Spread, load_json, reward_series, spread
 
 STYLE = (Path(__file__).parent / "report.css").read_text()
@@ -85,10 +85,6 @@ def _grader(score: dict) -> str:
 
 def _text(value: Any) -> str:
     return escape("" if value is None else str(value))
-
-
-def _clip(text: str) -> str:
-    return text if len(text) <= INPUT_LIMIT else text[:INPUT_LIMIT] + f"\n... [{len(text) - INPUT_LIMIT} more chars]"
 
 
 def _table(head: list[str], rows: list[str]) -> str:
@@ -169,9 +165,9 @@ def _guard(call: dict) -> str:
 def _input_text(raw: Any) -> str:
     """A tool input as `key: value` lines, strings unquoted, so a command reads as it was run."""
     if not isinstance(raw, dict):
-        return _clip(json.dumps(raw, ensure_ascii=False))
+        return clip(json.dumps(raw, ensure_ascii=False), INPUT_LIMIT)
     lines = [f"{k}: {v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)}" for k, v in raw.items()]
-    return _clip("\n".join(lines))
+    return clip("\n".join(lines), INPUT_LIMIT)
 
 
 def _transcript(evidence: dict) -> str:

@@ -268,3 +268,15 @@ def test_evidence_and_trial_list_the_columns_each_output_could_be_split_by(tmp_p
     [row] = read_scores(trial)
     assert json.loads(row["rationale"]) == expected
     assert read_json(trial / "columns.json") == expected
+
+
+def test_compressed_table_names_the_datasets_without_being_cut_down(tmp_path):
+    suite, case = combined_case(tmp_path, {"GSE1": 1}, table="cell_type,n\nAstrocyte,4\n")
+    with gzip.open(case / "combined" / "tables" / "per_cell.csv.gz", "wt") as handle:
+        handle.write("cell,dataset\nc1,GSE1\nc2,GSE2\n")
+    out = tmp_path / "out"
+
+    assert run(suite, out) == 0
+
+    record = read_json(trial_dir(out, "c1", "baseline", 1) / "trial.json")
+    assert (record["subcases"], record["unscored_datasets"]) == (["GSE1"], ["GSE2"])

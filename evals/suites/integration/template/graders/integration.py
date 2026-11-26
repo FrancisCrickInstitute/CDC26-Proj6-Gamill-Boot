@@ -7,6 +7,7 @@ iLISI and PCR comparison, after Myradov et al. 2026. README.md beside this direc
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -185,7 +186,14 @@ def _read_obs(path: Path) -> pd.DataFrame:
 
 @lru_cache(maxsize=2)
 def _embedding_index(path: Path) -> pd.Index:
-    return _read_obs(path).index
+    return _unique(_read_obs(path).index, path)
+
+
+def _unique(ids: pd.Index, path: Path) -> pd.Index:
+    # Barcodes repeat across samples; a combined run that did not prefix them cannot be matched cell by cell.
+    if ids.has_duplicates:
+        raise HarnessError(f"{path.name} repeats {ids.duplicated().sum()} cell ids; they must be unique")
+    return ids
 
 
 @lru_cache(maxsize=4)
@@ -200,7 +208,10 @@ def _embedding(path: Path, key: str) -> np.ndarray:
 def _cell_table(path: Path, columns: tuple[str, ...], index: str | None) -> pd.DataFrame:
     """Selected columns of a CSV cell table, as strings, indexed by `index` when given."""
     table = pd.read_csv(_require(path), usecols=list(columns), dtype=str)
-    return table.set_index(index) if index else table
+    if index:
+        table = table.set_index(index)
+        _unique(table.index, path)
+    return table
 
 
 def _h5ad_obs(path: Path, columns: list[str]) -> pd.DataFrame:
@@ -462,12 +473,62 @@ def agreement(observed: pd.Series, reference: pd.Series) -> tuple[float, float]:
     )
 
 
+def _key(label: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]+", "_", label).strip("_")
+
+
+def confusion_items(predicted: pd.Series, truth: pd.Series) -> list[ScoreItem]:
+    """Per class, one against the rest: TP, FP, FN and TN counts, precision, recall and F1, over every cell with a
+    reference label. A cell the run left unannotated is a false negative for its reference class, never a positive.
+    The score is macro F1 over the reference classes."""
+    truth, predicted = truth.astype(str), predicted.astype("string")
+    total = len(truth)
+    items, f1s = [], []
+    for label in sorted(set(truth) | set(predicted.dropna())):
+        tp = int(((predicted == label) & (truth == label)).sum())
+        fp = int(((predicted == label) & (truth != label)).sum())
+        fn = int((truth == label).sum()) - tp
+        precision = tp / (tp + fp) if tp + fp else 0.0
+        recall = tp / (tp + fn) if tp + fn else 0.0
+        f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+        if tp + fn:
+            f1s.append(f1)
+        counts = {"tp": tp, "fp": fp, "fn": fn, "tn": total - tp - fp - fn, "precision": precision, "recall": recall}
+        items += [ScoreItem(item=f"{name}.{_key(label)}", value=float(v), scorable=False) for name, v in counts.items()]
+        items.append(ScoreItem(item=f"f1.{_key(label)}", value=f1, scorable=False))
+    correct = int((predicted == truth).fillna(False).sum())
+    return [
+        ScoreItem(item="macro_f1", value=float(np.mean(f1s)), rationale=f"{len(f1s)} reference classes"),
+        ScoreItem(item="accuracy", value=correct / total, scorable=False),
+        ScoreItem(item="unannotated", value=float(predicted.isna().sum()), scorable=False),
+        *items,
+    ]
+
+
 def cluster_items(
-    table: pd.DataFrame, labels: pd.Series, clusters: list[str], annotated: str, annotation: str
+    table: pd.DataFrame,
+    labels: pd.Series,
+    clusters: list[str],
+    annotated: str,
+    annotation: str,
+    annotation_labels: pd.Series | None = None,
 ) -> list[ScoreItem]:
-    """Agreement of the run's clusters and cell types with the reference labels."""
-    # A cell without a cluster or cell type (removed after integration) is left out, not pooled as "NA".
-    keep = labels.notna().to_numpy() & table[[*clusters, annotation]].notna().all(axis=1).to_numpy()
+    """Agreement of the run's clusters and cell types with the reference labels. `annotation_labels` is the run's
+    annotation in the reference vocabulary, when the case maps it."""
+    labelled = labels.notna().to_numpy()
+    if not labelled.any():
+        raise HarnessError("no cell has a reference label; check the label map against the cell table")
+    predicted = (table[annotation] if annotation_labels is None else annotation_labels)[labelled]
+    confusion = confusion_items(predicted, labels[labelled])
+    # NMI and ARI need both labellings: a cell without a cluster or cell type counts only in the confusion counts.
+    keep = labelled & table[[*clusters, annotation]].notna().all(axis=1).to_numpy()
+    if keep.sum() < 2:
+        none = "fewer than two labelled cells have a cluster and a cell type"
+        agree = [
+            ScoreItem(item=item, value=0.0, rationale=none)
+            for item in ("nmi_best", "ari_best", "nmi_annotation", "ari_annotation")
+        ]
+        return agree + [ScoreItem(item="n_cells", value=float(keep.sum()), scorable=False), *confusion]
     table, labels = table[keep], labels[keep]
     sweep = {column: agreement(table[column], labels) for column in clusters}
     best = max(sweep, key=lambda column: sweep[column][0])
@@ -481,13 +542,19 @@ def cluster_items(
         ScoreItem(item="nmi_annotated", value=sweep[annotated][0], scorable=False),
         ScoreItem(item="ari_annotated", value=sweep[annotated][1], scorable=False),
         ScoreItem(item="n_cells", value=float(keep.sum()), scorable=False),
+        *confusion,
     ]
 
 
 @grader_type("cluster_agreement")
 def cluster_agreement(spec: GraderSpec) -> Grader:
-    """NMI and ARI of the run's cluster sweep and cell-type annotation against reference labels."""
-    spec.check_fields({"obs_file", "clusters", "annotated", "annotation", "labels"})
+    """NMI and ARI of the run's cluster sweep, and per-class confusion counts of its annotation, against reference
+    labels. `annotation_map` (a CSV under `reference/` with the annotation column and `label`) maps the run's cell types to
+    the reference vocabulary; without it they are compared as they are."""
+    spec.check_fields({"obs_file", "clusters", "annotated", "annotation", "labels", "annotation_map"})
+    annotation_map = spec.fields.get("annotation_map")
+    if annotation_map is not None:
+        _relative(spec, "annotation_map", annotation_map)
     obs_file = _relative(spec, "obs_file", spec.fields.get("obs_file"))
     clusters = _field(spec, spec.fields, "clusters", list)
     annotated = _field(spec, spec.fields, "annotated", str)
@@ -504,6 +571,12 @@ def cluster_agreement(spec: GraderSpec) -> Grader:
         labels = _bind_labels(raw_labels, evidence)
         columns = tuple(dict.fromkeys([*clusters, annotation, *labels.columns()]))
         table = _cell_table(evidence.path / obs_file, columns, None)
-        return cluster_items(table, mapped_labels(table, labels), clusters, annotated, annotation)
+        annotation_labels = None
+        if annotation_map is not None:
+            if evidence.reference is None or not (evidence.reference / annotation_map).is_file():
+                why = f"no {annotation_map} under reference/"
+                return [ScoreItem(item="reference", value=None, verdict="missing", rationale=why, scorable=False)]
+            annotation_labels = mapped_labels(table, Labels(annotation, evidence.reference / annotation_map))
+        return cluster_items(table, mapped_labels(table, labels), clusters, annotated, annotation, annotation_labels)
 
     return grade

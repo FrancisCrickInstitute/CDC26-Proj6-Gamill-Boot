@@ -11,22 +11,17 @@ The spread over repeats of one task, which the cost eval reported as `across_run
 from __future__ import annotations
 
 import itertools
-import math
 from collections import Counter
 
 from cdc_eval.evidence import TOKEN_TYPES
 from cdc_eval.graders import Grader, GraderSpec, grader_type
-from cdc_eval.model import Evidence, HarnessError, ScoreItem, Trial
+from cdc_eval.model import Evidence, HarnessError, ScoreItem, Trial, is_number
 
 METRICS = ("total_tokens", "turns", "tool_calls")
 # Level 1 is anything outside the level_2 range.
 LEVELS = ("level_5", "level_4", "level_3", "level_2")
 ERROR_KINDS = ("command_failed", "permission_denied", "tool_rejected", "other")
 ERROR_FIELDS = ("error_tool_calls", "error_rate", "error_turns", "error_turn_tokens", "error_turn_share")
-
-
-def _is_number(value: object) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
 def _ranges(spec: GraderSpec, metric: str, raw: object) -> dict[str, list[float]] | None:
@@ -37,7 +32,7 @@ def _ranges(spec: GraderSpec, metric: str, raw: object) -> dict[str, list[float]
         raise HarnessError(f"{where} must be null or have exactly {', '.join(LEVELS)}")
     for name in LEVELS:
         r = raw[name]
-        if not (isinstance(r, list) and len(r) == 2 and all(_is_number(x) for x in r) and r[0] <= r[1]):
+        if not (isinstance(r, list) and len(r) == 2 and all(is_number(x) for x in r) and r[0] <= r[1]):
             raise HarnessError(f"{where}.{name} must be [min, max] with min <= max")
     for higher, lower in itertools.pairwise(LEVELS):
         if raw[lower][0] > raw[higher][0] or raw[lower][1] < raw[higher][1]:
@@ -95,10 +90,10 @@ def cost(spec: GraderSpec) -> Grader:
     levels = {m: _ranges(spec, m, r) for m, r in _per_metric(spec, "levels").items()}
     limits = _per_metric(spec, "limits")
     for metric, limit in limits.items():
-        if limit is not None and not _is_number(limit):
+        if limit is not None and not is_number(limit):
             raise HarnessError(f"{spec.where}: limits.{metric} must be a number or null")
     weight = spec.fields.get("weight", 1.0)
-    if not _is_number(weight) or weight < 0:
+    if not is_number(weight) or weight < 0:
         raise HarnessError(f"{spec.where}: weight must be a number >= 0")
 
     def grade(trial: Trial, evidence: Evidence) -> list[ScoreItem]:

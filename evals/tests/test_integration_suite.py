@@ -241,3 +241,67 @@ labels: {column: author_label, map: label_map.csv, by: study}
     trial = trial_dir(tmp_path / "out", "integration", "baseline", 1)
 
     assert read_json(trial / "reward.json")["clusters"] == pytest.approx(1.0)
+
+
+CLUSTERS = """---
+type: cluster_agreement
+obs_file: tables/cells.csv
+clusters: [clusters_r1, clusters_r2]
+annotated: clusters_r1
+annotation: cell_type
+labels: {column: author_label, map: label_map.csv, by: study}
+---
+"""
+
+
+def test_cluster_agreement_counts_an_unannotated_cell_as_a_false_negative(tmp_path):
+    suite = graded_case(tmp_path, {"clusters": CLUSTERS})
+    cells_csv = suite / "cases" / "integration" / RUN / "tables" / "cells.csv"
+    table = pd.read_csv(cells_csv)
+    unannotated = table.index[table["author_label"] == "auth_T1"][:10]
+    table.loc[unannotated, "cell_type"] = None
+    table.to_csv(cells_csv, index=False)
+    assert run(suite, tmp_path / "out") == 0
+
+    reward = read_json(trial_dir(tmp_path / "out", "integration", "baseline", 1) / "reward.json")
+    t1 = PER_GROUP * len(BATCHES) - 1  # the first T1 cell has an unmapped author label
+    assert (reward["clusters.tp.T1"], reward["clusters.fn.T1"], reward["clusters.fp.T1"]) == (t1 - 10, 10, 0)
+    assert reward["clusters.recall.T1"] == pytest.approx((t1 - 10) / t1)
+    assert reward["clusters.unannotated"] == 10
+    assert reward["clusters"] < 1.0
+
+
+def test_cluster_agreement_with_no_mapped_label_ends_in_error_not_a_perfect_score(tmp_path):
+    suite = graded_case(tmp_path, {"clusters": CLUSTERS})
+    label_map = suite / "cases" / "integration" / "reference" / "label_map.csv"
+    label_map.write_text(label_map.read_text().replace("S1", "s1").replace("S2", "s2"))
+
+    assert run(suite, tmp_path / "out") == 1
+
+
+def test_annotation_map_puts_the_run_labels_in_the_reference_vocabulary(tmp_path):
+    grader = CLUSTERS.replace("labels:", "annotation_map: annotation_map.csv\nlabels:")
+    suite = graded_case(tmp_path, {"clusters": grader})
+    case = suite / "cases" / "integration"
+    cells_csv = case / RUN / "tables" / "cells.csv"
+    table = pd.read_csv(cells_csv)
+    table["cell_type"] = "run_" + table["cell_type"]
+    table.to_csv(cells_csv, index=False)
+    pd.DataFrame({"cell_type": [f"run_{t}" for t in TYPES], "label": TYPES}).to_csv(
+        case / "reference" / "annotation_map.csv", index=False
+    )
+    assert run(suite, tmp_path / "out") == 0
+
+    trial = trial_dir(tmp_path / "out", "integration", "baseline", 1)
+    [macro_f1] = [json.loads(s) for s in (trial / "scores.jsonl").read_text().splitlines() if '"macro_f1"' in s]
+    assert macro_f1["value"] == pytest.approx(1.0)
+
+
+def test_repeated_cell_ids_end_the_trial_in_error(tmp_path):
+    suite = graded_case(tmp_path, {"good": scib_grader("X_good")})
+    cells_csv = suite / "cases" / "integration" / RUN / "tables" / "cells.csv"
+    table = pd.read_csv(cells_csv)
+    table.loc[1, "cell_id"] = table.loc[0, "cell_id"]
+    table.to_csv(cells_csv, index=False)
+
+    assert run(suite, tmp_path / "out") == 1

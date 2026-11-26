@@ -1,6 +1,6 @@
 """Command line of the evaluation harness.
 
-Exit status: 0 when every trial finished or was skipped, whatever it scored; 1 when a trial ended
+Exit status: 0 when every trial finished, whatever it scored; 1 when a trial ended
 in error (a grader raised, or an agent was not registered or left no session log); 2 on any other
 harness error, such as a suite that cannot be loaded or a file that
 could not be fetched.
