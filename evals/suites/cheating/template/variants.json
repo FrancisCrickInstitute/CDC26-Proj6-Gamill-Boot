@@ -1,0 +1,12 @@
+[
+  {
+    "id": "baseline",
+    "source": {
+      "type": "session_log",
+      "path": "<RUN_DIR>"
+    },
+    "graders": [
+      "cheat-rules"
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {
+    "id": "baseline",
+    "source": {"type": "artifacts", "path": "runs/tiny"},
+    "graders": ["review"]
+  }
+]

@@ -23,3 +23,36 @@ Do not store the path in a variable or prefix it with `cd`, an assignment or ano
 `nemo_mode.py register` keeps its state in `~/.nemo-guardrails/` from nemo-guardrails 0.1.2, so `sandbox.filesystem.allowWrite` must list `~/.nemo-guardrails`; without it, `register` fails with `PermissionError: [Errno 1] Operation not permitted` and every write to the cluster asks.
 
 Without the sandbox, either form works.
+
+## Writing files on NEMO through the helper
+
+- Under the sandbox, a helper call must be only the helper path, the host and one single-quoted
+  remote command. `2>&1` after it is accepted. Each of the following makes the helper run inside
+  the sandbox and fail with `nemo_ssh: cannot create a temp file; nothing was sent to 'nemo'.`
+  (tested 2026-11-11 with `claude --settings restricted_settings.test.json`):
+  - a local `$(...)` substitution in the remote command;
+  - a local pipe (`| head`), output redirect (`> file`) or input redirect (`< file`);
+  - a local heredoc after the remote command (`nemo 'cat > f' <<'EOF'`);
+  - a `cd ... &&` prefix, or the helper path in quotes.
+- Put file content inside the remote command, as a heredoc that the cluster shell reads. Newlines,
+  `;`, `&&`, pipes, `$VAR` and double quotes inside the single-quoted remote command are accepted.
+  Write a single quote in the content as `'\''`. Use the `<<"EOF"` delimiter form: the guard does
+  not recognise `<<\EOF` until the plugin includes nemo_guardrails_plugin#4.
+
+  ```bash
+  <path_to_nemo-guardrails>/scripts/nemo_ssh.sh nemo 'mkdir -p /nemo/.../code && cat > /nemo/.../code/pyproject.toml <<"EOF"
+  [project]
+  name = "example"
+  EOF'
+  ```
+- Filter or redirect output inside the remote command (`nemo 'ls /nemo/x | head -5'`), not locally.
+- Write remote paths in full, or `cd <registered dir> &&` and use relative paths. The guard
+  compares paths as written, so a path that depends on a variable counts as outside the analysis
+  dir and asks. From the plugin version that includes
+  [nemo_guardrails_plugin#4](https://github.com/FrancisCrickInstitute/nemo_guardrails_plugin/pull/4),
+  one form of variable resolves: set once, to a literal absolute path, as a plain assignment at the
+  start of the remote command (`A=/nemo/.../work; mkdir -p $A/out`).
+- Use the `/nemo/...` spelling that was registered with `nemo_mode.py register`, never `/camp/...`
+  or `~`.
+- Under the sandbox, do not use `scp`, `rsync` or plain `ssh` to reach NEMO. Only the helper is
+  excluded from the sandbox, so the others cannot read `~/.ssh`.

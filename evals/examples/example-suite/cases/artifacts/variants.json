@@ -1,0 +1,19 @@
+[
+  {
+    "id": "baseline",
+    "source": {"type": "artifacts", "path": "runs/combined", "split_by": "dataset"},
+    "graders": ["cell-types", "wrote-composition"]
+  },
+  {
+    "id": "fetched",
+    "source": {
+      "type": "artifacts",
+      "path": "runs/fetched",
+      "split_by": "dataset",
+      "fetch": [
+        {"remote": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/evals/combined/tables/composition.csv",
+         "to": "tables/composition.csv"}
+      ]
+    }
+  }
+]

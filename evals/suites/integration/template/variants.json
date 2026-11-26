@@ -1,0 +1,16 @@
+[
+  {
+    "id": "baseline",
+    "source": {
+      "type": "artifacts",
+      "path": "<RUN_DIR>"
+    },
+    "graders": [
+      "scib-author-labels",
+      "gates-author-labels",
+      "clusters-author-labels",
+      "scib-own-labels",
+      "scib-harmony-author-labels"
+    ]
+  }
+]
