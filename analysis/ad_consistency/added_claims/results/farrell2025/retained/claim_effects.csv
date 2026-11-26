@@ -1,0 +1,6 @@
+"claim_id","paper","layer","gene","direction","comparison","cell_type","logFC","P.Value","FDR","n_case","n_control","cells","k","studies","reason"
+"farrell2025_C01","farrell2025","retained","APOE","up","DSAD vs EOAD","Endothelial",1.92276494728786,0.00207650336326836,0.0725861993273305,8,4,2779,1,"GSE284141",""
+"farrell2025_C02","farrell2025","retained","APOE","up","DSAD vs EOAD","Pericytes",2.60503842704079,0.000319184512719276,0.0124715106548606,8,4,1046,1,"GSE284141",""
+"farrell2025_C03","farrell2025","retained","APOE","up","DSAD vs EOAD","Astro_2",1.37523685646404,0.0559486030716279,0.48915762669446,8,4,2555,1,"GSE284141",""
+"farrell2025_C04","farrell2025","retained","APOE","down","DSAD vs EOAD","Micro_2",-0.226349733572835,0.50227802185368,0.780988890150361,8,4,3134,1,"GSE284141",""
+"farrell2025_C05","farrell2025","retained","APOE","up","DSAD vs control","Astro_1",0.169220999360284,0.756174312734321,0.946118387571911,4,3,2107,1,"GSE284141",""

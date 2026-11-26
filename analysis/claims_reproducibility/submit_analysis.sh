@@ -1,0 +1,7 @@
+set -e
+cd /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/jay_20261113T101009Z
+export BABS_DOTENV=/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/.env BABS_PROJECT_ROOT=/nemo/project/proj-datachallenge/2026/proj6-gamill-boot BABS_LAUNCHER_DIR=/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/jay_20261113T101009Z/.babs-launchers BABS_CMD=bash
+export SINGULARITYENV_R_LIBS_USER=/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/TIER1/env/Rlib
+export SINGULARITYENV_OMP_NUM_THREADS=4 SINGULARITYENV_OPENBLAS_NUM_THREADS=4
+sbatch --parsable --dependency=afterok:63968674 --partition=ncpu --cpus-per-task=4 --mem=32G --time=04:00:00 --output=/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/jay_20261113T101009Z/logs/analysis_%j.out /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/R-4.6.0 /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/jay_20261113T101009Z/scripts/run_analysis.sh
+sbatch --parsable --partition=ncpu --cpus-per-task=4 --mem=16G --time=02:00:00 --output=/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/jay_20261113T101009Z/logs/cd163_%j.out /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/R-4.6.0 /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/jay_20261113T101009Z/scripts/run_cd163.sh

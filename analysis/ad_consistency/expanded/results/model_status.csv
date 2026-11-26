@@ -1,0 +1,25 @@
+study,contrast,cell_type,region,model,id,state,reason,n_case,n_control,n_cells,unit
+GSE284141,EOAD vs Control,Microglia,unavailable,unadjusted,1,untestable,Need six replicate units total and two per group,0,0,0,donor
+GSE284141,EOAD vs Control,Microglia,unavailable,age_sex,2,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE284141,EOAD vs Control,Oligodendrocyte,frontal cortex grey matter,unadjusted,3,complete,,4,4,17850,donor
+GSE284141,EOAD vs Control,Oligodendrocyte,frontal cortex grey matter,age_sex,4,complete,,4,4,17850,donor
+GSE284141,EOAD vs Control,Endothelial cell,frontal cortex grey matter,unadjusted,5,complete,,4,4,1946,donor
+GSE284141,EOAD vs Control,Endothelial cell,frontal cortex grey matter,age_sex,6,complete,,4,4,1946,donor
+GSE284141,EOAD vs Control,Capillary EC,unavailable,unadjusted,7,untestable,Need six replicate units total and two per group,0,0,0,donor
+GSE284141,EOAD vs Control,Capillary EC,unavailable,age_sex,8,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE284141,DSAD vs Control,Microglia,unavailable,unadjusted,1,untestable,Need six replicate units total and two per group,0,0,0,donor
+GSE284141,DSAD vs Control,Microglia,unavailable,age_sex,2,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE284141,DSAD vs Control,Oligodendrocyte,frontal cortex grey matter,unadjusted,3,complete,,8,4,43264,donor
+GSE284141,DSAD vs Control,Oligodendrocyte,frontal cortex grey matter,age_sex,4,complete,,8,4,43264,donor
+GSE284141,DSAD vs Control,Endothelial cell,frontal cortex grey matter,unadjusted,5,complete,,8,4,3113,donor
+GSE284141,DSAD vs Control,Endothelial cell,frontal cortex grey matter,age_sex,6,complete,,8,4,3113,donor
+GSE284141,DSAD vs Control,Capillary EC,unavailable,unadjusted,7,untestable,Need six replicate units total and two per group,0,0,0,donor
+GSE284141,DSAD vs Control,Capillary EC,unavailable,age_sex,8,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE287652,Preclinical AD neuropathology vs Control,Microglia,entorhinal cortex,unadjusted,1,complete,,6,4,1406,donor
+GSE287652,Preclinical AD neuropathology vs Control,Microglia,entorhinal cortex,age_sex,2,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE287652,Preclinical AD neuropathology vs Control,Oligodendrocyte,entorhinal cortex,unadjusted,3,complete,,6,4,7533,donor
+GSE287652,Preclinical AD neuropathology vs Control,Oligodendrocyte,entorhinal cortex,age_sex,4,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE287652,Preclinical AD neuropathology vs Control,Endothelial cell,entorhinal cortex,unadjusted,5,complete,,3,3,326,donor
+GSE287652,Preclinical AD neuropathology vs Control,Endothelial cell,entorhinal cortex,age_sex,6,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE287652,Preclinical AD neuropathology vs Control,Capillary EC,unavailable,unadjusted,7,untestable,Need six replicate units total and two per group,0,0,0,donor
+GSE287652,Preclinical AD neuropathology vs Control,Capillary EC,unavailable,age_sex,8,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor

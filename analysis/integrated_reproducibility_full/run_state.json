@@ -1,0 +1,48 @@
+{
+  "remote_run": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/integrated_full_20261113_v1",
+  "input": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1n2excGSE263468/final/TIER1n2excGSE263468_annotated.h5ad",
+  "host": "ext-moorej@login.nemo.thecrick.org",
+  "prepare_job": "63970115",
+  "analysis_job": "63970116",
+  "compare_pilot_job": "63970120",
+  "preparation_status": "complete",
+  "preparation_receipt": {
+    "source": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1n2excGSE263468/final/TIER1n2excGSE263468_annotated.h5ad",
+    "source_size": 10364498122,
+    "source_mtime_ns": 1794520621978123510,
+    "count_layer": "layers/counts",
+    "seed": null,
+    "cap": null,
+    "strata": [
+      "study",
+      "donor_id",
+      "brain_region",
+      "cell_type"
+    ],
+    "input_cells": 401767,
+    "selected_cells": 384354,
+    "pseudobulks": 1090,
+    "genes": 35707,
+    "count_sum": 1803942013,
+    "qc_filter": "qc_recommended_keep == True",
+    "duplicate_gene_symbols": "summed",
+    "scope": "full QC-passing integrated dataset; exploratory cross-study comparisons"
+  },
+  "source_unchanged_from_pilot": true,
+  "profile_validation": "All 1090 replicate profiles match the pilot; every full profile has at least its pilot cell count",
+  "analysis_status": "complete",
+  "comparison_status": "complete",
+  "models_complete": 73,
+  "models_untestable": 91,
+  "study_pair_comparisons": 21,
+  "pilot_comparison": {
+    "matched_complete_models": 73,
+    "newly_testable_models": 0,
+    "newly_untestable_models": 0,
+    "median_spearman": 0.840214022947693,
+    "minimum_spearman": 0.615737681412469,
+    "median_direction_agreement": 0.8245758524131115,
+    "scope": "sampling sensitivity; pilot is a subset of full data, not independent replication"
+  },
+  "download_validation": "All 73 full gene tables and 21 pairwise comparisons verified"
+}

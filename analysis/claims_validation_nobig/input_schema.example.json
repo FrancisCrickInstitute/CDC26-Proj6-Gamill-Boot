@@ -1,0 +1,16 @@
+{
+  "counts": "layers/counts",
+  "gene_col": "gene_symbol",
+  "columns": {
+    "study": "study",
+    "donor_id": "donor_id",
+    "diagnosis": "diagnosis",
+    "brain_region": "tissue_region",
+    "age": "age_at_death",
+    "sex": "sex"
+  },
+  "value_maps": {},
+  "gene_aliases": {
+    "LOC101926941": "SPRY4-AS1"
+  }
+}

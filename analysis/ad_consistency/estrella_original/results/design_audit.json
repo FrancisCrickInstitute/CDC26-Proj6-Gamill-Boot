@@ -1,0 +1,9 @@
+{
+  "cells": [5723],
+  "donors": [23],
+  "full_columns": [24],
+  "full_rank": [23],
+  "null_rank": [23],
+  "disease_estimable": [false],
+  "method": ["Published MAST fixed Donor covariate: rank test of ~group + Donor against ~Donor"]
+}

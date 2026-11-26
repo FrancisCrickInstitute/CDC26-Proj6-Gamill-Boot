@@ -1,0 +1,19 @@
+{
+  "source": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/data/GSE327289/GSE327289_Vascular_Cells.rds",
+  "source_sha256": "bd4ed66dbbadf593e52bc287ee3ae1cb28af9232721840bfeb9a543ee0daf34c",
+  "code": {
+    "run.py": "7baf967ecb4ea79b015f197acde874cfc250f1e95cc1582da1ec1d55ea193b6d",
+    "claims.csv": "f8fe8d164fde61a739af00a9f521640dcd615ea6a1f4515dd7c73cd60bcc4b22",
+    "fit.R": "c2afd8634dedac6312cf27fbdcd8808ebad325325cf460af6653bd22ceb9d048",
+    "analyse.R": "0fd3e7729ce2f568928f6e8ee64ec35e97aef81e928001a0815f4da0b11a1989"
+  },
+  "outputs": {
+    "design_audit.json": "bc2da4edcbbb5487f83543a462cc3822b29f7c8da8a15b0af9509c0d9d18c22b",
+    "COMPLETE.json": "c7d8cbfe57596360c2f58444b3988c6a669ced91b2fd17d3d7197f72ab2c4fca",
+    "donor_DE.csv.gz": "a2dfb8aba0950cc08139767916eb2318a7e086c06a386fb074de1001f9cb57c9",
+    "paper_method_verdicts.csv": "e5296f174510bde72bd36b6ef20f3f7c194dc25ed300078e3c13ef7b441fd673",
+    "metadata_audit.json": "240b1a8e68baaa40a4248b13ae325dca4538402a1ca9d9bd229bf125d18f6201",
+    "claim_effects.csv": "8fe3890e06e5e145df22f452fded844aef5ff9cc76e0257b2c6aedaf1edbbed9",
+    "sessionInfo.txt": "f2f4c481b74f891c278f49f8c14d8909bc5dc111dc90fb7c271c8191e6fe2cbf"
+  }
+}

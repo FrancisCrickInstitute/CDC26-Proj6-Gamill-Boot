@@ -1,0 +1,27 @@
+claim_id,gene,cell_type,expected_direction,studies_estimated,other_studies_estimated,estimates_matching_direction,estimates_opposing_direction,min_log2FC,max_log2FC,regions,interpretation
+chia2025_C01,MSR1,Microglia,up,2,1,1,1,-0.362355650845242,0.734641035556136,entorhinal cortex; prefrontal cortex,Mixed estimated directions; inspect intervals
+chia2025_C02,HSPA1A,Oligodendrocyte,up,3,2,3,0,1.22401448453788,2.0668766282706,dorsolateral prefrontal cortex; entorhinal cortex; prefrontal cortex,Same estimated direction across studies
+estrella2026_C01,HSPA1A,Capillary EC,up,1,0,1,0,1.75477652876157,1.75477652876157,inferior temporal gyrus (BA20),Fewer than two studies; consistency not assessable
+estrella2026_C02,HSPA1B,Capillary EC,up,1,0,1,0,1.52733132415452,1.52733132415452,inferior temporal gyrus (BA20),Fewer than two studies; consistency not assessable
+estrella2026_C03,HSPH1,Capillary EC,up,1,0,1,0,1.64049294839256,1.64049294839256,inferior temporal gyrus (BA20),Fewer than two studies; consistency not assessable
+estrella2026_C04,HSP90AA1,Capillary EC,up,1,0,1,0,1.48648945153333,1.48648945153333,inferior temporal gyrus (BA20),Fewer than two studies; consistency not assessable
+estrella2026_C05,RPS11,Capillary EC,up,1,0,1,0,0.737365594202176,0.737365594202176,inferior temporal gyrus (BA20),Fewer than two studies; consistency not assessable
+estrella2026_C06,RPS13,Capillary EC,up,1,0,1,0,0.738945111359636,0.738945111359636,inferior temporal gyrus (BA20),Fewer than two studies; consistency not assessable
+estrella2026_C07,RPS27,Capillary EC,up,1,0,1,0,1.07753167267416,1.07753167267416,inferior temporal gyrus (BA20),Fewer than two studies; consistency not assessable
+estrella2026_C08,RPS27A,Capillary EC,up,1,0,1,0,0.662214487619962,0.662214487619962,inferior temporal gyrus (BA20),Fewer than two studies; consistency not assessable
+estrella2026_C09,RPL3,Capillary EC,up,1,0,1,0,0.294095480401911,0.294095480401911,inferior temporal gyrus (BA20),Fewer than two studies; consistency not assessable
+estrella2026_C10,RPL9,Capillary EC,up,1,0,1,0,0.783393231916815,0.783393231916815,inferior temporal gyrus (BA20),Fewer than two studies; consistency not assessable
+estrella2026_C11,RPL23A,Capillary EC,up,1,0,1,0,0.712388022003305,0.712388022003305,inferior temporal gyrus (BA20),Fewer than two studies; consistency not assessable
+estrella2026_C12,RPL41,Capillary EC,up,1,0,1,0,0.932500563909674,0.932500563909674,inferior temporal gyrus (BA20),Fewer than two studies; consistency not assessable
+estrella2026_C13,HLA-B,Capillary EC,up,1,0,1,0,0.511039228805303,0.511039228805303,inferior temporal gyrus (BA20),Fewer than two studies; consistency not assessable
+estrella2026_C14,CLDN5,Capillary EC,up,1,0,1,0,0.619800004855025,0.619800004855025,inferior temporal gyrus (BA20),Fewer than two studies; consistency not assessable
+grubman2019_C01,HLA-E,Endothelial cell,up,1,1,1,0,0.358647652954583,0.358647652954583,inferior temporal gyrus (BA20),Fewer than two studies; consistency not assessable
+grubman2019_C02,MEF2C,Endothelial cell,up,1,1,1,0,0.181218794216702,0.181218794216702,inferior temporal gyrus (BA20),Fewer than two studies; consistency not assessable
+grubman2019_C03,NFKBIA,Endothelial cell,up,1,1,1,0,0.891124824837154,0.891124824837154,inferior temporal gyrus (BA20),Fewer than two studies; consistency not assessable
+grubman2019_C04,CX3CR1,Microglia,down,2,1,2,0,-2.09731068089451,-0.452175595276625,entorhinal cortex; prefrontal cortex,Same estimated direction across studies
+grubman2019_C05,P2RY12,Microglia,down,2,1,2,0,-1.35728232544925,-0.582022824118065,entorhinal cortex; prefrontal cortex,Same estimated direction across studies
+grubman2019_C06,P2RY13,Microglia,down,1,1,0,1,0.204568881048907,0.204568881048907,prefrontal cortex,Fewer than two studies; consistency not assessable
+grubman2019_C07,CD86,Microglia,down,2,1,1,1,-1.3920890637794,0.409754557946874,entorhinal cortex; prefrontal cortex,Mixed estimated directions; inspect intervals
+grubman2019_C08,CD83,Microglia,down,0,0,0,0,,,,Fewer than two studies; consistency not assessable
+grubman2019_C09,LPAR6,Microglia,down,2,1,2,0,-1.41870104889891,-0.00750411770079755,entorhinal cortex; prefrontal cortex,Same estimated direction across studies
+grubman2019_C10,GPR183,Microglia,down,1,1,0,1,0.353671355989922,0.353671355989922,prefrontal cortex,Fewer than two studies; consistency not assessable

@@ -1,0 +1,49 @@
+study,cell_type,region,model,id,state,reason,n_case,n_control,n_cells,unit
+GSE243292,Microglia,dorsolateral prefrontal cortex,unadjusted,1,untestable,Need six replicate units total and two per group,8,1,1703,donor
+GSE243292,Microglia,dorsolateral prefrontal cortex,age_sex,2,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE243292,Oligodendrocyte,dorsolateral prefrontal cortex,unadjusted,3,complete,,8,2,32772,donor
+GSE243292,Oligodendrocyte,dorsolateral prefrontal cortex,age_sex,4,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE243292,Endothelial cell,dorsolateral prefrontal cortex,unadjusted,5,untestable,Need six replicate units total and two per group,6,1,213,donor
+GSE243292,Endothelial cell,dorsolateral prefrontal cortex,age_sex,6,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE243292,Capillary EC,unavailable,unadjusted,7,untestable,Need six replicate units total and two per group,0,0,0,donor
+GSE243292,Capillary EC,unavailable,age_sex,8,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE138852,Microglia,entorhinal cortex,unadjusted,1,complete,,3,3,429,deposited donor pool
+GSE138852,Microglia,entorhinal cortex,age_sex,2,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE138852,Oligodendrocyte,entorhinal cortex,unadjusted,3,complete,,3,3,7232,deposited donor pool
+GSE138852,Oligodendrocyte,entorhinal cortex,age_sex,4,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE138852,Endothelial cell,entorhinal cortex,unadjusted,5,untestable,Need six replicate units total and two per group,0,0,0,donor
+GSE138852,Endothelial cell,entorhinal cortex,age_sex,6,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE138852,Capillary EC,unavailable,unadjusted,7,untestable,Need six replicate units total and two per group,0,0,0,donor
+GSE138852,Capillary EC,unavailable,age_sex,8,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE303823,Microglia,prefrontal cortex,unadjusted,1,complete,,4,3,1730,donor
+GSE303823,Microglia,prefrontal cortex,age_sex,2,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE303823,Oligodendrocyte,prefrontal cortex,unadjusted,3,complete,,4,4,23020,donor
+GSE303823,Oligodendrocyte,prefrontal cortex,age_sex,4,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE303823,Endothelial cell,prefrontal cortex,unadjusted,5,untestable,Need six replicate units total and two per group,3,1,179,donor
+GSE303823,Endothelial cell,prefrontal cortex,age_sex,6,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE303823,Capillary EC,unavailable,unadjusted,7,untestable,Need six replicate units total and two per group,0,0,0,donor
+GSE303823,Capillary EC,unavailable,age_sex,8,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE327289,Microglia,unavailable,unadjusted,1,untestable,Need six replicate units total and two per group,0,0,0,donor
+GSE327289,Microglia,unavailable,age_sex,2,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE327289,Oligodendrocyte,inferior temporal gyrus (BA20),unadjusted,3,untestable,Need six replicate units total and two per group,0,0,0,donor
+GSE327289,Oligodendrocyte,inferior temporal gyrus (BA20),age_sex,4,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE327289,Endothelial cell,inferior temporal gyrus (BA20),unadjusted,5,complete,,16,7,6611,donor
+GSE327289,Endothelial cell,inferior temporal gyrus (BA20),age_sex,6,complete,,16,7,6611,donor
+GSE327289,Capillary EC,inferior temporal gyrus (BA20),unadjusted,7,complete,,16,7,5389,donor
+GSE327289,Capillary EC,inferior temporal gyrus (BA20),age_sex,8,complete,,16,7,5389,donor
+GSE284141,Microglia,unavailable,unadjusted,1,untestable,Need six replicate units total and two per group,0,0,0,donor
+GSE284141,Microglia,unavailable,age_sex,2,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE284141,Oligodendrocyte,frontal cortex grey matter,unadjusted,3,untestable,Need six replicate units total and two per group,0,4,11806,donor
+GSE284141,Oligodendrocyte,frontal cortex grey matter,age_sex,4,untestable,Need six replicate units total and two per group,0,4,11806,donor
+GSE284141,Endothelial cell,frontal cortex grey matter,unadjusted,5,untestable,Need six replicate units total and two per group,0,4,607,donor
+GSE284141,Endothelial cell,frontal cortex grey matter,age_sex,6,untestable,Need six replicate units total and two per group,0,4,607,donor
+GSE284141,Capillary EC,unavailable,unadjusted,7,untestable,Need six replicate units total and two per group,0,0,0,donor
+GSE284141,Capillary EC,unavailable,age_sex,8,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE287652,Microglia,entorhinal cortex,unadjusted,1,untestable,Need six replicate units total and two per group,0,4,299,donor
+GSE287652,Microglia,entorhinal cortex,age_sex,2,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE287652,Oligodendrocyte,entorhinal cortex,unadjusted,3,untestable,Need six replicate units total and two per group,0,4,1920,donor
+GSE287652,Oligodendrocyte,entorhinal cortex,age_sex,4,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE287652,Endothelial cell,entorhinal cortex,unadjusted,5,untestable,Need six replicate units total and two per group,0,3,116,donor
+GSE287652,Endothelial cell,entorhinal cortex,age_sex,6,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor
+GSE287652,Capillary EC,unavailable,unadjusted,7,untestable,Need six replicate units total and two per group,0,0,0,donor
+GSE287652,Capillary EC,unavailable,age_sex,8,untestable,Age or sex missing or constant; no automatic covariate removal,0,0,0,donor

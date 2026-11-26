@@ -1,0 +1,21 @@
+{
+  "paper": {
+    "chia2025": 2,
+    "estrella2026": 14,
+    "grubman2019": 10
+  },
+  "consistency": {
+    "Mixed directions": 2,
+    "Same direction": 4,
+    "Insufficient coverage": 20
+  },
+  "meta": {
+    "P \u2265 0.05": 6,
+    "Not estimable": 20
+  },
+  "joint": {
+    "Multi-study: P \u2265 0.05": 5,
+    "Multi-study: nominal only": 7,
+    "Single study only": 14
+  }
+}

@@ -1,0 +1,105 @@
+scenario,claim_id,gene,cell_type,expected_direction,studies,contrasts,k,logFC,SE,CI_low,CI_high,P,tau2,Q,Q_P,I2,HK_scale,df,state,same_direction,BH_FDR_tested_claims
+primary_AD,chia2025_C01,MSR1,Microglia,up,GSE138852;GSE303823,AD vs Control;AD vs Control,2,0.10611639588552754,0.5426289932976393,-6.788638688738643,7.000871480509697,0.8770544133689919,0.35419099675836707,2.431017781164563,0.11895564150333598,58.86496562271311,1.0000000175639934,1.0,estimated,False,0.877054413368992
+primary_AD,chia2025_C02,HSPA1A,Oligodendrocyte,up,GSE243292;GSE138852;GSE303823,AD vs Control;AD vs Control;AD vs Control,3,1.628659261485082,0.6749319720121966,-1.2753386302883827,4.532657153258547,0.13724810629841572,0.0,0.35134550590662966,0.8388924635043806,0.0,1.0,2.0,estimated,True,0.6574670421514707
+primary_AD,estrella2026_C01,HSPA1A,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,estrella2026_C02,HSPA1B,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,estrella2026_C03,HSPH1,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,estrella2026_C04,HSP90AA1,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,estrella2026_C05,RPS11,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,estrella2026_C06,RPS13,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,estrella2026_C07,RPS27,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,estrella2026_C08,RPS27A,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,estrella2026_C09,RPL3,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,estrella2026_C10,RPL9,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,estrella2026_C11,RPL23A,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,estrella2026_C12,RPL41,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,estrella2026_C13,HLA-B,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,estrella2026_C14,CLDN5,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,grubman2019_C01,HLA-E,Endothelial cell,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,grubman2019_C02,MEF2C,Endothelial cell,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,grubman2019_C03,NFKBIA,Endothelial cell,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,grubman2019_C04,CX3CR1,Microglia,down,GSE138852;GSE303823,AD vs Control;AD vs Control,2,-1.3692723995779446,0.8171178550424026,-11.751739159330628,9.013194360174738,0.34251978381891013,0.9759031538955059,3.586327707097396,0.058256846253236884,72.11632394828322,1.0,1.0,estimated,True,0.6850395676378204
+primary_AD,grubman2019_C05,P2RY12,Microglia,down,GSE138852;GSE303823,AD vs Control;AD vs Control,2,-1.054783647620764,0.37816600133897255,-5.859838284894263,3.7502709896527353,0.21915568071715688,0.07991624196908437,1.3622718969308296,0.24314412981108105,26.59321518318191,1.0,1.0,estimated,True,0.6574670421514707
+primary_AD,grubman2019_C06,P2RY13,Microglia,down,GSE303823,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+primary_AD,grubman2019_C07,CD86,Microglia,down,GSE138852;GSE303823,AD vs Control;AD vs Control,2,-0.41242633830887043,0.8974742262784884,-11.815917602843319,10.991064926225578,0.7257696917461021,1.2475782131411504,4.320305196575557,0.03766016714139282,76.85348709177677,1.0,1.0,estimated,False,0.8709236300953226
+primary_AD,grubman2019_C08,CD83,Microglia,down,,,0,,,,,,,,,,,,insufficient_studies,,
+primary_AD,grubman2019_C09,LPAR6,Microglia,down,GSE138852;GSE303823,AD vs Control;AD vs Control,2,-0.7140280230818868,0.7055978587105777,-9.679498877264953,8.251442831101178,0.49621960524300307,0.9249336760495733,14.063170175076941,0.0001767715681515804,92.88922776621006,1.0000000244577936,1.0,estimated,True,0.7443294078645046
+primary_AD,grubman2019_C10,GPR183,Microglia,down,GSE303823,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD,chia2025_C01,MSR1,Microglia,up,GSE138852;GSE303823,AD vs Control;AD vs Control,2,0.10611639588552754,0.5426289932976393,-6.788638688738643,7.000871480509697,0.8770544133689919,0.35419099675836707,2.431017781164563,0.11895564150333598,58.86496562271311,1.0000000175639934,1.0,estimated,False,0.8842685581645888
+AD_plus_EOAD,chia2025_C02,HSPA1A,Oligodendrocyte,up,GSE243292;GSE138852;GSE303823;GSE284141,AD vs Control;AD vs Control;AD vs Control;EOAD vs Control,4,1.7088172422133314,0.38964921787162005,0.4687795284411078,2.948854955985555,0.021955824122089816,0.0,0.3725017821779766,0.945862527191492,0.0,1.0,3.0,estimated,True,0.19760241709880835
+AD_plus_EOAD,estrella2026_C01,HSPA1A,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD,estrella2026_C02,HSPA1B,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD,estrella2026_C03,HSPH1,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD,estrella2026_C04,HSP90AA1,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD,estrella2026_C05,RPS11,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD,estrella2026_C06,RPS13,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD,estrella2026_C07,RPS27,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD,estrella2026_C08,RPS27A,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD,estrella2026_C09,RPL3,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD,estrella2026_C10,RPL9,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD,estrella2026_C11,RPL23A,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD,estrella2026_C12,RPL41,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD,estrella2026_C13,HLA-B,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD,estrella2026_C14,CLDN5,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD,grubman2019_C01,HLA-E,Endothelial cell,up,GSE327289;GSE284141,AD vs Control;EOAD vs Control,2,0.05967697981685987,0.32464909688863486,-4.06538091266435,4.18473487229807,0.8842685581645888,0.1569744776296425,3.8409585405747975,0.0500149204353358,73.96483223038511,1.0000000106645468,1.0,estimated,False,0.8842685581645888
+AD_plus_EOAD,grubman2019_C02,MEF2C,Endothelial cell,up,GSE327289;GSE284141,AD vs Control;EOAD vs Control,2,0.12069709537150675,0.11881725965253156,-1.3890193319647883,1.6304135227078018,0.49500357289464303,0.0,0.32103990904934887,0.5709833669372263,0.0,1.0,1.0,estimated,True,0.8842685581645888
+AD_plus_EOAD,grubman2019_C03,NFKBIA,Endothelial cell,up,GSE327289;GSE284141,AD vs Control;EOAD vs Control,2,0.38002173674363743,0.5217230418621769,-6.2490980487370225,7.009141522224298,0.5992277827722048,0.4819944380907626,8.696431157588563,0.0031883368307776463,88.50103011363008,1.0,1.0,estimated,False,0.8842685581645888
+AD_plus_EOAD,grubman2019_C04,CX3CR1,Microglia,down,GSE138852;GSE303823,AD vs Control;AD vs Control,2,-1.3692723995779446,0.8171178550424026,-11.751739159330628,9.013194360174738,0.34251978381891013,0.9759031538955059,3.586327707097396,0.058256846253236884,72.11632394828322,1.0,1.0,estimated,True,0.8842685581645888
+AD_plus_EOAD,grubman2019_C05,P2RY12,Microglia,down,GSE138852;GSE303823,AD vs Control;AD vs Control,2,-1.054783647620764,0.37816600133897255,-5.859838284894263,3.7502709896527353,0.21915568071715688,0.07991624196908437,1.3622718969308296,0.24314412981108105,26.59321518318191,1.0,1.0,estimated,True,0.8842685581645888
+AD_plus_EOAD,grubman2019_C06,P2RY13,Microglia,down,GSE303823,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD,grubman2019_C07,CD86,Microglia,down,GSE138852;GSE303823,AD vs Control;AD vs Control,2,-0.41242633830887043,0.8974742262784884,-11.815917602843319,10.991064926225578,0.7257696917461021,1.2475782131411504,4.320305196575557,0.03766016714139282,76.85348709177677,1.0,1.0,estimated,False,0.8842685581645888
+AD_plus_EOAD,grubman2019_C08,CD83,Microglia,down,,,0,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD,grubman2019_C09,LPAR6,Microglia,down,GSE138852;GSE303823,AD vs Control;AD vs Control,2,-0.7140280230818868,0.7055978587105777,-9.679498877264953,8.251442831101178,0.49621960524300307,0.9249336760495733,14.063170175076941,0.0001767715681515804,92.88922776621006,1.0000000244577936,1.0,estimated,True,0.8842685581645888
+AD_plus_EOAD,grubman2019_C10,GPR183,Microglia,down,GSE303823,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD_preclinical,chia2025_C01,MSR1,Microglia,up,GSE138852;GSE303823;GSE287652,AD vs Control;AD vs Control;Preclinical AD neuropathology vs Control,3,0.24052420790047363,0.34340280415184904,-1.2370188047870994,1.7180672205880467,0.5561822160621452,0.15398762027218216,3.501577624754407,0.17363692246204657,42.88288839119265,1.0,2.0,estimated,False,0.6562504455669912
+AD_plus_EOAD_preclinical,chia2025_C02,HSPA1A,Oligodendrocyte,up,GSE243292;GSE138852;GSE303823;GSE284141;GSE287652,AD vs Control;AD vs Control;AD vs Control;EOAD vs Control;Preclinical AD neuropathology vs Control,5,1.7014867713658626,0.3785636793846898,0.6504254967325738,2.752548045999151,0.01086753809203614,0.0,0.3788117239802985,0.9841746034063374,0.0,1.0,4.0,estimated,True,0.11954291901239754
+AD_plus_EOAD_preclinical,estrella2026_C01,HSPA1A,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD_preclinical,estrella2026_C02,HSPA1B,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD_preclinical,estrella2026_C03,HSPH1,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD_preclinical,estrella2026_C04,HSP90AA1,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD_preclinical,estrella2026_C05,RPS11,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD_preclinical,estrella2026_C06,RPS13,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD_preclinical,estrella2026_C07,RPS27,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD_preclinical,estrella2026_C08,RPS27A,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD_preclinical,estrella2026_C09,RPL3,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD_preclinical,estrella2026_C10,RPL9,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD_preclinical,estrella2026_C11,RPL23A,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD_preclinical,estrella2026_C12,RPL41,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD_preclinical,estrella2026_C13,HLA-B,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD_preclinical,estrella2026_C14,CLDN5,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD_preclinical,grubman2019_C01,HLA-E,Endothelial cell,up,GSE327289;GSE284141;GSE287652,AD vs Control;EOAD vs Control;Preclinical AD neuropathology vs Control,3,0.13923512499779006,0.22331562424696833,-0.8216144552641333,1.1000847052597134,0.5965913141518102,0.07688649476252786,4.119963550644934,0.12745629272348868,51.45588121315,1.0,2.0,estimated,False,0.6562504455669912
+AD_plus_EOAD_preclinical,grubman2019_C02,MEF2C,Endothelial cell,up,GSE327289;GSE284141;GSE287652,AD vs Control;EOAD vs Control;Preclinical AD neuropathology vs Control,3,0.1383860313123241,0.11237020876549643,-0.345103954175056,0.6218760167997043,0.3432846140692916,0.0,0.5309716130228477,0.7668333268484537,0.0,1.0,2.0,estimated,True,0.6293551257937012
+AD_plus_EOAD_preclinical,grubman2019_C03,NFKBIA,Endothelial cell,up,GSE327289;GSE284141;GSE287652,AD vs Control;EOAD vs Control;Preclinical AD neuropathology vs Control,3,0.5574413053994769,0.36160853874031706,-0.9984346609122623,2.113317271711216,0.2631118277137658,0.3117992800212387,10.30173800619098,0.005794367215306088,80.58580019412189,1.0,2.0,estimated,False,0.6293551257937012
+AD_plus_EOAD_preclinical,grubman2019_C04,CX3CR1,Microglia,down,GSE138852;GSE303823;GSE287652,AD vs Control;AD vs Control;Preclinical AD neuropathology vs Control,3,-1.222245873557508,0.5703639735637407,-3.6763239813622866,1.231832234247271,0.16536993377969705,0.5423041800749611,4.595621467640868,0.10047857745862339,56.480314706452816,1.0,2.0,estimated,True,0.6063564238588892
+AD_plus_EOAD_preclinical,grubman2019_C05,P2RY12,Microglia,down,GSE138852;GSE303823;GSE287652,AD vs Control;AD vs Control;Preclinical AD neuropathology vs Control,3,-1.0242586403852545,0.2769926363465131,-2.216061763282079,0.16754448251157017,0.06597811330154045,0.0,1.521157125879457,0.4673959308041714,0.0,1.0,2.0,estimated,True,0.3628796231584725
+AD_plus_EOAD_preclinical,grubman2019_C06,P2RY13,Microglia,down,GSE303823;GSE287652,AD vs Control;Preclinical AD neuropathology vs Control,2,-0.32266031338232154,0.3717971774456399,-5.046791370338495,4.401470743573851,0.5449695676853098,0.0,0.36732958271231597,0.544463484673607,0.0,1.0,1.0,estimated,False,0.6562504455669912
+AD_plus_EOAD_preclinical,grubman2019_C07,CD86,Microglia,down,GSE138852;GSE303823;GSE287652,AD vs Control;AD vs Control;Preclinical AD neuropathology vs Control,3,-0.09658668835406597,0.5138521533859193,-2.3075140588076306,2.1143406820994985,0.8682466848607007,0.40592762857397957,4.823972968794461,0.08963705498464002,58.54039786421499,1.2061960034872525,2.0,estimated,False,0.8682466848607007
+AD_plus_EOAD_preclinical,grubman2019_C08,CD83,Microglia,down,GSE287652,Preclinical AD neuropathology vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_EOAD_preclinical,grubman2019_C09,LPAR6,Microglia,down,GSE138852;GSE303823;GSE287652,AD vs Control;AD vs Control;Preclinical AD neuropathology vs Control,3,-0.5676058291260918,0.43115368859098324,-2.4227104242836353,1.2874987660314519,0.3186369646824427,0.4883364728312073,16.18512711401591,0.0003058048033794075,87.64297625893805,1.0048812817607096,2.0,estimated,True,0.6293551257937012
+AD_plus_EOAD_preclinical,grubman2019_C10,GPR183,Microglia,down,GSE303823;GSE287652,AD vs Control;Preclinical AD neuropathology vs Control,2,-0.4413426033707254,0.4979509601370134,-6.768409451446382,5.885724244704931,0.5383207808170911,0.0,0.5281700657095488,0.4673772194450332,0.0,1.0,1.0,estimated,False,0.6562504455669912
+AD_plus_DSAD_preclinical,chia2025_C01,MSR1,Microglia,up,GSE138852;GSE303823;GSE287652,AD vs Control;AD vs Control;Preclinical AD neuropathology vs Control,3,0.24052420790047363,0.34340280415184904,-1.2370188047870994,1.7180672205880467,0.5561822160621452,0.15398762027218216,3.501577624754407,0.17363692246204657,42.88288839119265,1.0,2.0,estimated,False,0.6118004376683597
+AD_plus_DSAD_preclinical,chia2025_C02,HSPA1A,Oligodendrocyte,up,GSE243292;GSE138852;GSE303823;GSE284141;GSE287652,AD vs Control;AD vs Control;AD vs Control;DSAD vs Control;Preclinical AD neuropathology vs Control,5,1.5760011781695673,0.525388317945019,0.11728935448301736,3.034713001856117,0.03995424811588539,0.0,0.370517312565386,0.9848187841969719,0.0,1.0,4.0,estimated,True,0.21981494629253695
+AD_plus_DSAD_preclinical,estrella2026_C01,HSPA1A,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_DSAD_preclinical,estrella2026_C02,HSPA1B,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_DSAD_preclinical,estrella2026_C03,HSPH1,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_DSAD_preclinical,estrella2026_C04,HSP90AA1,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_DSAD_preclinical,estrella2026_C05,RPS11,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_DSAD_preclinical,estrella2026_C06,RPS13,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_DSAD_preclinical,estrella2026_C07,RPS27,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_DSAD_preclinical,estrella2026_C08,RPS27A,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_DSAD_preclinical,estrella2026_C09,RPL3,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_DSAD_preclinical,estrella2026_C10,RPL9,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_DSAD_preclinical,estrella2026_C11,RPL23A,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_DSAD_preclinical,estrella2026_C12,RPL41,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_DSAD_preclinical,estrella2026_C13,HLA-B,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_DSAD_preclinical,estrella2026_C14,CLDN5,Capillary EC,up,GSE327289,AD vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_DSAD_preclinical,grubman2019_C01,HLA-E,Endothelial cell,up,GSE327289;GSE284141;GSE287652,AD vs Control;DSAD vs Control;Preclinical AD neuropathology vs Control,3,0.1541961579688778,0.20223240173942628,-0.7159396374190545,1.02433195335681,0.52543197745272,0.05674521666405407,3.6440196289252516,0.16170043625691247,45.11555360117888,1.0,2.0,estimated,False,0.6118004376683597
+AD_plus_DSAD_preclinical,grubman2019_C02,MEF2C,Endothelial cell,up,GSE327289;GSE284141;GSE287652,AD vs Control;DSAD vs Control;Preclinical AD neuropathology vs Control,3,0.24293231497418874,0.11608356026230167,-0.25653493246743975,0.7423995624158172,0.17144819689848453,0.0,0.3221870972661201,0.8512124376224242,0.0,1.0,2.0,estimated,True,0.377186033176666
+AD_plus_DSAD_preclinical,grubman2019_C03,NFKBIA,Endothelial cell,up,GSE327289;GSE284141;GSE287652,AD vs Control;DSAD vs Control;Preclinical AD neuropathology vs Control,3,0.8310965486896938,0.17132828003111136,0.09393045693055235,1.5682626404488353,0.039966353871370354,0.0,0.9516743270367467,0.6213646548441454,0.0,1.0,2.0,estimated,True,0.21981494629253695
+AD_plus_DSAD_preclinical,grubman2019_C04,CX3CR1,Microglia,down,GSE138852;GSE303823;GSE287652,AD vs Control;AD vs Control;Preclinical AD neuropathology vs Control,3,-1.222245873557508,0.5703639735637407,-3.6763239813622866,1.231832234247271,0.16536993377969705,0.5423041800749611,4.595621467640868,0.10047857745862339,56.480314706452816,1.0,2.0,estimated,True,0.377186033176666
+AD_plus_DSAD_preclinical,grubman2019_C05,P2RY12,Microglia,down,GSE138852;GSE303823;GSE287652,AD vs Control;AD vs Control;Preclinical AD neuropathology vs Control,3,-1.0242586403852545,0.2769926363465131,-2.216061763282079,0.16754448251157017,0.06597811330154045,0.0,1.521157125879457,0.4673959308041714,0.0,1.0,2.0,estimated,True,0.241919748772315
+AD_plus_DSAD_preclinical,grubman2019_C06,P2RY13,Microglia,down,GSE303823;GSE287652,AD vs Control;Preclinical AD neuropathology vs Control,2,-0.32266031338232154,0.3717971774456399,-5.046791370338495,4.401470743573851,0.5449695676853098,0.0,0.36732958271231597,0.544463484673607,0.0,1.0,1.0,estimated,False,0.6118004376683597
+AD_plus_DSAD_preclinical,grubman2019_C07,CD86,Microglia,down,GSE138852;GSE303823;GSE287652,AD vs Control;AD vs Control;Preclinical AD neuropathology vs Control,3,-0.09658668835406597,0.5138521533859193,-2.3075140588076306,2.1143406820994985,0.8682466848607007,0.40592762857397957,4.823972968794461,0.08963705498464002,58.54039786421499,1.2061960034872525,2.0,estimated,False,0.8682466848607007
+AD_plus_DSAD_preclinical,grubman2019_C08,CD83,Microglia,down,GSE287652,Preclinical AD neuropathology vs Control,1,,,,,,,,,,,,insufficient_studies,,
+AD_plus_DSAD_preclinical,grubman2019_C09,LPAR6,Microglia,down,GSE138852;GSE303823;GSE287652,AD vs Control;AD vs Control;Preclinical AD neuropathology vs Control,3,-0.5676058291260918,0.43115368859098324,-2.4227104242836353,1.2874987660314519,0.3186369646824427,0.4883364728312073,16.18512711401591,0.0003058048033794075,87.64297625893805,1.0048812817607096,2.0,estimated,True,0.5841677685844783
+AD_plus_DSAD_preclinical,grubman2019_C10,GPR183,Microglia,down,GSE303823;GSE287652,AD vs Control;Preclinical AD neuropathology vs Control,2,-0.4413426033707254,0.4979509601370134,-6.768409451446382,5.885724244704931,0.5383207808170911,0.0,0.5281700657095488,0.4673772194450332,0.0,1.0,1.0,estimated,False,0.6118004376683597

@@ -1,0 +1,8 @@
+set -e
+cd /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/jay_20261113T101009Z
+export BABS_DOTENV=/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/.env BABS_PROJECT_ROOT=/nemo/project/proj-datachallenge/2026/proj6-gamill-boot BABS_LAUNCHER_DIR=/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/jay_20261113T101009Z/.babs-launchers
+export SINGULARITYENV_R_LIBS_USER=/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/TIER1/env/Rlib
+export BABS_CMD=/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/TIER1/env/.venv/bin/python
+sbatch --parsable --partition=ncpu --cpus-per-task=2 --mem=8G --time=00:20:00 --output=/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/jay_20261113T101009Z/logs/source_%j.out /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/R-4.6.0 /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/jay_20261113T101009Z/scripts/source_metadata.py /nemo/project/proj-datachallenge/2026/proj6-gamill-boot /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/jay_20261113T101009Z/source_metadata
+export BABS_CMD=Rscript
+sbatch --parsable --partition=ncpu --cpus-per-task=1 --mem=4G --time=00:10:00 --output=/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/jay_20261113T101009Z/logs/environment_%j.out /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/R-4.6.0 /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/jay_20261113T101009Z/scripts/check_environment.R

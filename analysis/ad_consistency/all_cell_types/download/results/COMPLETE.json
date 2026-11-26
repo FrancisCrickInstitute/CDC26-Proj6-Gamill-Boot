@@ -1,0 +1,8 @@
+{
+  "scenario": ["all_AD_related"],
+  "cases": ["AD", "EOAD", "DSAD", "Preclinical AD neuropathology"],
+  "contrast": ["Explicit AD-related grouping vs Control"],
+  "input": ["/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/all_cell_types_20261113T134206Z/inputs"],
+  "model": ["TMM/limma-voom: study-region + AD; all measured genes common to contributing studies"],
+  "complete": [true]
+}

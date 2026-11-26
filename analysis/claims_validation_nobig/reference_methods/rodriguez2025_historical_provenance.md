@@ -1,0 +1,5 @@
+# Analysis provenance
+
+No authors' analysis repository identified in article code audit or title search. Reconstruct stated donor-summed raw RNA pseudobulk DESeq2, design ~condition, defaults and BH. Use original Oligo, Inh_neu, Astro and Exc_neu_integrated_with_Leng objects. Subtype labels map directly to deposited Seurat clusters: Astro_s2=2, Inh_s0=0, Inh_s1=1. No clusters are newly named. Only Rodriguez samples AD1,AD2b,AD3b,AD4,AD5,C1–C5 enter tests; imported Leng cells are excluded. Seurat5 RNA count layers are joined without using integrated expression. The paper does not specify a minimum cell count per donor for DE, so deposited route includes >=1 cell; retained Fable sensitivity requires >=20. RELN inhibitory neuron claim uses nominal P=.035 in the paper: report nominal reproduction separately and retain FDR value. Other claims use FDR<.05. Original source objects are already processed; no new QC is imposed. Full DE tables saved.
+
+No original cluster output or shared package library was modified. All compute runs through NEMO sbatch. Source and output receipts are retained.

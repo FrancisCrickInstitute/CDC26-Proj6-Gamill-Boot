@@ -1,0 +1,12 @@
+{
+  "GSE284141": {
+    "source": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/data/GSE284141/GSE284141_Farrell_seurat_object.rds.gz",
+    "sha256": "26e75deebee0918f5790286950d214967045e2f7468cf500783a536c406ca5d5",
+    "decoded": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/new_claim_inputs/GSE284141_decoded_2.rds"
+  },
+  "GSE287652": {
+    "source": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/data/GSE287652/GSE287652_General_clusters.RDS.gz",
+    "sha256": "ceeffc397e70de129138a1430404ecde3577c85dfdf70620e4e13595fda344c8",
+    "decoded": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/new_claim_inputs/GSE287652_decoded_2.rds"
+  }
+}

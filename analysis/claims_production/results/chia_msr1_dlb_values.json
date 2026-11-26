@@ -1,0 +1,24 @@
+{
+  "rows": {
+    "Original paper data": {
+      "logFC": 0.877034767250695,
+      "SE": 0.708226288905431,
+      "pval": 0.215584876503367,
+      "padj": 0.999932665704468,
+      "n_case": 6.0,
+      "n_control": 4.0,
+      "n_cells": 1712.0
+    },
+    "Retained study cells": {
+      "logFC": 1.14958776545611,
+      "SE": 0.479740692135274,
+      "pval": 0.0165629282703436,
+      "padj": 0.609503771099277,
+      "n_case": 6.0,
+      "n_control": 4.0,
+      "n_cells": 1146.0
+    }
+  },
+  "interval": "approximate Wald 95%, logFC +/- 1.96*SE",
+  "criterion": "positive logFC and nominal P<0.05; neither passes FDR<0.05"
+}

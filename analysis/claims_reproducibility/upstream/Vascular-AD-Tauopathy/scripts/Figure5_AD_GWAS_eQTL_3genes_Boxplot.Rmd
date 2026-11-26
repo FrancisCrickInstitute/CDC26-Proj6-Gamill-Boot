@@ -1,0 +1,338 @@
+---
+title: "AD_GWAS+DEG_in_Capillary_EC_eQTL_Boxplot"
+output: html_document
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+The following code chunk was run on a GPU cluster.
+
+Load libraries
+```{r}
+library(dplyr)
+library(readr)
+library(broom)
+library(ggplot2)
+library(Seurat)
+library(tidyverse)
+library(patchwork)
+```
+
+Directories (Update these paths to match directory structure)
+```{r}
+plots_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Results/Figure5"
+data_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Data"
+deg_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Results/Disease_vs_Control_DEGs/Capillary_EC"
+genotype_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Data/eQTL_analysis/eQTL_Data_Lin_Gen/extracted_snps"
+```
+
+Read in Vascular cells object and subset Capillary EC
+```{r}
+bbb_obj <- readRDS(file.path(data_dir, "Vascular_Cells.rds"))
+cap_ec_obj <- subset(bbb_obj, subset = CellTypeFinalAll == "Capillary EC")
+```
+
+
+Read genotype files
+```{r}
+# SNPs
+genotype_files <- list.files(genotype_dir, 
+                             pattern = "_71donors\\.csv$", 
+                             full.names = TRUE)
+length(genotype_files)
+```
+
+Extract gene name, chromosome number and position of the SNP
+```{r}
+# Function to extract gene name, chromosome number and SNP position
+parse_filename <- function(filename) {
+  base <- basename(filename)
+  base <- gsub("_71donors\\.csv$", "", base)
+  parts <- strsplit(base, "_")[[1]]
+  
+  gene <- parts[1]
+  chr <- parts[2]
+  pos <- parts[3]
+  
+  return(list(gene = gene, chr = chr, pos = pos))
+}
+
+# Apply the function
+file_info <- lapply(genotype_files, parse_filename)
+file_info_df <- do.call(rbind, lapply(file_info, as.data.frame))
+file_info_df$filepath <- genotype_files
+```
+
+Model: Expression ~ Dosage + Age + Sex_numeric + Diagnosis
+
+Donor metadata
+```{r}
+
+# Prepare donor metadata
+donor_metadata <- cap_ec_obj@meta.data %>%
+  dplyr::select(Donor, Age, Sex, Diagnosis) %>%
+  distinct(Donor, .keep_all = TRUE)
+
+# Checks
+class(donor_metadata$Donor)
+class(donor_metadata$Age)
+class(donor_metadata$Sex)
+class(donor_metadata$Sex_numeric)
+class(donor_metadata$Diagnosis)
+
+cat("Metadata for", nrow(donor_metadata), "donors\n")
+cat("Age range:", min(donor_metadata$Age, na.rm = TRUE), "-", 
+    max(donor_metadata$Age, na.rm = TRUE), "\n")
+cat("Sex distribution:\n")
+print(table(donor_metadata$Sex))
+cat("\nDiagnosis distribution:\n")
+print(table(donor_metadata$Diagnosis))
+
+```
+Prepare the data aggregated by Donor
+```{r}
+#Pseudobulk Counts Per Donor
+ec_pseudobulk <- AggregateExpression(
+  cap_ec_obj,
+  group.by = "Donor",
+  assays = "RNA",
+  slot = "counts",
+  return.seurat = FALSE
+)$RNA
+
+#Normalization
+ec_pseudobulk_cp10k <- sweep(
+  ec_pseudobulk,
+  2,
+  colSums(ec_pseudobulk),
+  FUN = "/"
+) * 10000
+
+#Log Transform
+ec_pseudobulk_norm <- log1p(ec_pseudobulk_cp10k)
+
+```
+
+Read in AD GWAS genes that Disease vs. Control DEGs in Capillary EC
+```{r}
+AD_GWAS_DEGs_csv <- read_csv(file.path(plots_dir, "CapillaryEC_GWAS_DEGs_all.csv"))
+AD_GWAS_DEGs <- unique(AD_GWAS_DEGs_csv$gene)
+```
+Run the model for each gene
+```{r}
+eqtl_results_list <- list()
+
+for (i in 1:nrow(file_info_df)) {
+  gene <- file_info_df$gene[i]
+  chr  <- file_info_df$chr[i]
+  pos  <- file_info_df$pos[i]
+  genotype_file <- file_info_df$filepath[i]
+
+  geno <- read_csv(genotype_file, show_col_types = FALSE)
+  geno$Donor <- as.character(geno$Donor)
+
+  gene_expr <- ec_pseudobulk_norm[gene, ]
+  gene_col <- paste0(gene, "_expression")
+  gene_expr_df <- data.frame(
+    Donor = gsub("^g", "", names(gene_expr)),
+    expression = as.numeric(gene_expr),
+    stringsAsFactors = FALSE
+  )
+  colnames(gene_expr_df)[2] <- gene_col
+
+  eqtl_data <- geno %>%
+    inner_join(gene_expr_df, by = "Donor") %>%
+    left_join(donor_metadata, by = "Donor") %>%
+    mutate(Sex_numeric = ifelse(Sex == "M", 1, 0)) %>%
+    filter(
+      !is.na(.data[[gene_col]]),
+      !is.na(Dosage),
+      !is.na(Age),
+      !is.na(Sex_numeric),
+      !is.na(Diagnosis)
+    )
+
+  eqtl_data$Diagnosis <- relevel(factor(eqtl_data$Diagnosis), ref = "CTRL")
+
+  geno_dist <- table(eqtl_data$Dosage)
+  valid_genotypes <- names(geno_dist)[geno_dist >= 3]
+  eqtl_data <- eqtl_data %>% filter(Dosage %in% as.numeric(valid_genotypes))
+
+  formula_str <- paste0(gene_col, " ~ Dosage + Age + Sex_numeric + Diagnosis")
+  fit <- lm(as.formula(formula_str), data = eqtl_data)
+
+  dosage_row <- broom::tidy(fit) %>% filter(term == "Dosage")
+
+  eqtl_results_list[[gene]] <- data.frame(
+    gene = gene,
+    chr = chr,
+    pos = pos,
+    cell_type = "Capillary_EC",
+    n_donors = nrow(eqtl_data),
+    beta = dosage_row$estimate,
+    se = dosage_row$std.error,
+    t_stat = dosage_row$statistic,
+    p_value = dosage_row$p.value,
+    model = formula_str,
+    genotype_file = basename(genotype_file),
+    stringsAsFactors = FALSE
+  )
+}
+
+if (length(eqtl_results_list) > 0) {
+  eqtl_results_combined <- do.call(rbind, eqtl_results_list)
+  rownames(eqtl_results_combined) <- NULL
+  # Perform multiple testing correction
+  eqtl_results_combined$p_adj_BH <- p.adjust(eqtl_results_combined$p_value, method = "BH")
+  eqtl_results_combined <- eqtl_results_combined %>% arrange(p_value)
+  write_csv(eqtl_results_combined, file.path(plots_dir, "eQTL_lm_results.csv"))
+}
+```
+
+
+From the 25 genes, 7 genes were biologically interesting. Of these 7 genes, 3 genes were pvalue significant eQTLS: BSG, EFNA1, HMCN1
+Make boxplots for the 3 genes: BSG, EFNA1, HMCN1
+
+```{r}
+#Pull eqtl results for the 3 genes
+eqtl_results <- read_csv(file.path(plots_dir, "eQTL_lm_results.csv"))
+
+genes_of_interest <- c("BSG", "EFNA1", "HMCN1")
+results_3genes <- eqtl_results %>% 
+  dplyr::filter(gene %in% genes_of_interest)
+
+results_3genes %>% 
+  dplyr::select(gene, p_value, beta, n_donors)
+```
+
+Pull genotype results
+```{r}
+# Load SNP info for Ref/Alt alleles
+snp_info <- read_csv(file.path(genotype_dir, "all_559_snp_positions_GRCh37_hg19.csv"))
+snp_3genes <- snp_info %>% filter(Gene %in% genes_of_interest)
+
+```
+
+
+Make boxplot
+```{r}
+# Load all 3 genotype files upfront
+genotype_data_list <- list()
+for (gene in genes_of_interest) {
+  genotype_file <- file_info_df %>% 
+    filter(gene == !!gene) %>% 
+    pull(filepath)
+  
+  genotypes <- read_csv(genotype_file, show_col_types = FALSE)
+  genotypes$Donor <- as.character(genotypes$Donor)
+  genotype_data_list[[gene]] <- genotypes
+}
+
+# Create plots for each gene
+plot_list <- list()
+for (i in seq_along(genes_of_interest)) {
+  gene <- genes_of_interest[i]
+  
+  # Get p-value and beta from results
+  gene_results <- results_3genes %>% filter(gene == !!gene)
+  
+  # Get Ref and Alt alleles
+  gene_snp <- snp_3genes %>% filter(Gene == !!gene)
+  ref_allele <- gene_snp$Ref
+  alt_allele <- gene_snp$Alt
+  
+  # Get preloaded genotypes
+  genotypes <- genotype_data_list[[gene]]
+  
+  # Get expression
+  gene_expr <- ec_pseudobulk_norm[gene, ]
+  gene_expr_df <- data.frame(
+    Donor = gsub("^g", "", names(gene_expr)),
+    expression = as.numeric(gene_expr)
+  )
+  
+  # Merge everything
+  plot_data <- genotypes %>%
+    inner_join(gene_expr_df, by = "Donor") %>%
+    left_join(donor_metadata, by = "Donor") %>%
+    filter(!is.na(Dosage), !is.na(expression), !is.na(Diagnosis), !is.na(Sex)) %>%
+    mutate(Diagnosis = factor(Diagnosis, levels = c("CTRL", "AD", "CBD", "PiD", "PSP")))
+  
+  # Create plot
+  p <- ggplot(plot_data, aes(x = factor(Dosage), y = expression)) +
+    geom_boxplot(aes(fill = factor(Dosage)), 
+                 alpha = 0.7, outlier.shape = NA, 
+                 linewidth = 0.8, color = "black") +
+    geom_point(aes(color = Diagnosis, shape = Sex), 
+               size = 6, alpha = 0.9,
+               position = position_jitter(width = 0.2, seed = 42)) +
+    labs(
+      title = gene,
+      subtitle = paste0("Beta = ", sprintf("%.2f", gene_results$beta), 
+                        " | p = ", formatC(gene_results$p_value, format = "e", digits = 2)),
+      x = if(i == 2) "",
+      y = if(i == 1) "log1p(Expression)" else ""
+    ) +
+    scale_fill_manual(
+      values = c("0" = "white", "1" = "white", "2" = "white"),
+      guide = "none"
+    ) +
+    scale_color_manual(
+      name = "Diagnosis",
+      values = c(
+        "CTRL" = "#00CCAA",
+        "AD"   = "#7B2FFF",
+        "CBD"  = "#FF7F00",
+        "PiD"  = "#0072B2",
+        "PSP"  = "#FF6EFF"
+      ),
+      breaks = c("CTRL", "AD", "CBD", "PiD", "PSP")
+    ) +
+    scale_shape_manual(
+      name = "Sex",
+      values = c("F" = 16, "M" = 17)
+    ) +
+    scale_x_discrete(
+      labels = c("0" = paste0(ref_allele, "/", ref_allele), 
+                 "1" = paste0(ref_allele, "/", alt_allele), 
+                 "2" = paste0(alt_allele, "/", alt_allele))
+    ) +
+    guides(color = guide_legend(order = 1),
+           shape = guide_legend(order = 2)) +
+    theme_classic(base_size = 24) +
+    theme(
+      plot.title = element_text(face = "bold.italic", size = 30, hjust = 0.5),
+      plot.subtitle = element_text(face = "bold", size = 28, hjust = 0.5),
+      axis.title = element_text(face = "bold", size = 30),
+      axis.text = element_text(size = 30, color = "black"),
+      axis.line = element_blank(), 
+      axis.ticks = element_line(linewidth = 1, color = "black"),
+      panel.border = element_rect(color = "black", fill = NA, linewidth = 2),
+      legend.position = "right",
+      legend.title = element_text(face = "bold", size = 28),
+      legend.text = element_text(size = 28)
+    )
+  
+  plot_list[[gene]] <- p
+}
+
+# Combine 3 panels into one figure
+combined_plot <- plot_list[[1]] + plot_list[[2]] + plot_list[[3]] +
+  plot_layout(ncol = 3, guides = "collect")
+
+# Save
+ggsave(
+  file.path(plots_dir, "AD_GWAS_3genes_boxplot.pdf"),
+  combined_plot,
+  width = 24,
+  height = 8
+)
+```
+
+
+
+
+
+
+

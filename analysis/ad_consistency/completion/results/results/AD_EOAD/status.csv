@@ -1,0 +1,24 @@
+"id","cell_type","variant","state","reason","studies","k","n_case","n_control","n_cells"
+"001","Microglia","all","complete","","GSE138852;GSE243292;GSE303823",3,15,7,3862
+"002","Microglia","age_sex","untestable","Age or sex unavailable or constant","",0,0,0,0
+"003","Microglia","omit:GSE138852","complete","","GSE243292;GSE303823",2,12,4,3433
+"004","Microglia","omit:GSE243292","complete","","GSE138852;GSE303823",2,7,6,2159
+"005","Microglia","omit:GSE303823","complete","","GSE138852;GSE243292",2,11,4,2132
+"006","Microglia","omit:GSE287652","complete","","GSE138852;GSE243292;GSE303823",3,15,7,3862
+"007","Oligodendrocyte","all","complete","","GSE138852;GSE243292;GSE284141;GSE303823",4,19,13,80874
+"008","Oligodendrocyte","age_sex","complete","","GSE284141",1,4,4,17850
+"009","Oligodendrocyte","omit:GSE138852","complete","","GSE243292;GSE284141;GSE303823",3,16,10,73642
+"010","Oligodendrocyte","omit:GSE243292","complete","","GSE138852;GSE284141;GSE303823",3,11,11,48102
+"011","Oligodendrocyte","omit:GSE303823","complete","","GSE138852;GSE243292;GSE284141",3,15,9,57854
+"012","Oligodendrocyte","omit:GSE284141","complete","","GSE138852;GSE243292;GSE303823",3,15,9,63024
+"013","Oligodendrocyte","omit:GSE287652","complete","","GSE138852;GSE243292;GSE284141;GSE303823",4,19,13,80874
+"014","Capillary EC","all","complete","","GSE327289",1,16,7,5389
+"015","Capillary EC","age_sex","complete","","GSE327289",1,16,7,5389
+"016","Capillary EC","omit:GSE327289","untestable","No study-region stratum has both AD and Control","",0,0,0,0
+"017","Endothelial cell","all","complete","","GSE243292;GSE284141;GSE303823;GSE327289",4,29,13,8949
+"018","Endothelial cell","age_sex","complete","","GSE284141;GSE327289",2,20,11,8557
+"019","Endothelial cell","omit:GSE243292","complete","","GSE284141;GSE303823;GSE327289",3,23,12,8736
+"020","Endothelial cell","omit:GSE303823","complete","","GSE243292;GSE284141;GSE327289",3,26,12,8770
+"021","Endothelial cell","omit:GSE327289","complete","","GSE243292;GSE284141;GSE303823",3,13,6,2338
+"022","Endothelial cell","omit:GSE284141","complete","","GSE243292;GSE303823;GSE327289",3,25,9,7003
+"023","Endothelial cell","omit:GSE287652","complete","","GSE243292;GSE284141;GSE303823;GSE327289",4,29,13,8949

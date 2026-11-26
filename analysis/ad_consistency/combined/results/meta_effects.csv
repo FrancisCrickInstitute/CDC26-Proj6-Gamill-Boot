@@ -1,0 +1,27 @@
+claim_id,gene,cell_type,expected_direction,k,logFC,SE,CI_low,CI_high,P,tau2,Q,Q_P,I2,HK_scale,df,state,BH_FDR_six_claims
+chia2025_C01,MSR1,Microglia,up,2,0.10611639588552754,0.5426289932976393,-6.788638688738643,7.000871480509697,0.8770544133689919,0.35419099675836707,2.431017781164563,0.11895564150333598,58.86496562271311,1.0000000175639934,1.0,estimated,0.877054413368992
+chia2025_C02,HSPA1A,Oligodendrocyte,up,3,1.628659261485082,0.6749319720121966,-1.2753386302883827,4.532657153258547,0.13724810629841572,0.0,0.35134550590662966,0.8388924635043806,0.0,1.0,2.0,estimated,0.6574670421514707
+estrella2026_C01,HSPA1A,Capillary EC,up,1,,,,,,,,,,,,insufficient_studies,
+estrella2026_C02,HSPA1B,Capillary EC,up,1,,,,,,,,,,,,insufficient_studies,
+estrella2026_C03,HSPH1,Capillary EC,up,1,,,,,,,,,,,,insufficient_studies,
+estrella2026_C04,HSP90AA1,Capillary EC,up,1,,,,,,,,,,,,insufficient_studies,
+estrella2026_C05,RPS11,Capillary EC,up,1,,,,,,,,,,,,insufficient_studies,
+estrella2026_C06,RPS13,Capillary EC,up,1,,,,,,,,,,,,insufficient_studies,
+estrella2026_C07,RPS27,Capillary EC,up,1,,,,,,,,,,,,insufficient_studies,
+estrella2026_C08,RPS27A,Capillary EC,up,1,,,,,,,,,,,,insufficient_studies,
+estrella2026_C09,RPL3,Capillary EC,up,1,,,,,,,,,,,,insufficient_studies,
+estrella2026_C10,RPL9,Capillary EC,up,1,,,,,,,,,,,,insufficient_studies,
+estrella2026_C11,RPL23A,Capillary EC,up,1,,,,,,,,,,,,insufficient_studies,
+estrella2026_C12,RPL41,Capillary EC,up,1,,,,,,,,,,,,insufficient_studies,
+estrella2026_C13,HLA-B,Capillary EC,up,1,,,,,,,,,,,,insufficient_studies,
+estrella2026_C14,CLDN5,Capillary EC,up,1,,,,,,,,,,,,insufficient_studies,
+grubman2019_C01,HLA-E,Endothelial cell,up,1,,,,,,,,,,,,insufficient_studies,
+grubman2019_C02,MEF2C,Endothelial cell,up,1,,,,,,,,,,,,insufficient_studies,
+grubman2019_C03,NFKBIA,Endothelial cell,up,1,,,,,,,,,,,,insufficient_studies,
+grubman2019_C04,CX3CR1,Microglia,down,2,-1.3692723995779446,0.8171178550424026,-11.751739159330628,9.013194360174738,0.34251978381891013,0.9759031538955059,3.586327707097396,0.058256846253236884,72.11632394828322,1.0,1.0,estimated,0.6850395676378204
+grubman2019_C05,P2RY12,Microglia,down,2,-1.054783647620764,0.37816600133897255,-5.859838284894263,3.7502709896527353,0.21915568071715688,0.07991624196908437,1.3622718969308296,0.24314412981108105,26.59321518318191,1.0,1.0,estimated,0.6574670421514707
+grubman2019_C06,P2RY13,Microglia,down,1,,,,,,,,,,,,insufficient_studies,
+grubman2019_C07,CD86,Microglia,down,2,-0.41242633830887043,0.8974742262784884,-11.815917602843319,10.991064926225578,0.7257696917461021,1.2475782131411504,4.320305196575557,0.03766016714139282,76.85348709177677,1.0,1.0,estimated,0.8709236300953226
+grubman2019_C08,CD83,Microglia,down,0,,,,,,,,,,,,insufficient_studies,
+grubman2019_C09,LPAR6,Microglia,down,2,-0.7140280230818868,0.7055978587105777,-9.679498877264953,8.251442831101178,0.49621960524300307,0.9249336760495733,14.063170175076941,0.0001767715681515804,92.88922776621006,1.0000000244577936,1.0,estimated,0.7443294078645046
+grubman2019_C10,GPR183,Microglia,down,1,,,,,,,,,,,,insufficient_studies,

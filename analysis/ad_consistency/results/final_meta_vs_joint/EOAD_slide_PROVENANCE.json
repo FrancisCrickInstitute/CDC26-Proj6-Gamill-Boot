@@ -1,0 +1,16 @@
+{
+  "inputs": {
+    "expanded/results/meta_sensitivity.csv": "9674d94d5ceb83d47acf7a427dd4f568f067febb45f05f1e0940a66594fb550e",
+    "completion/results/scenario_comparison.csv": "65064ac4605f0111dc04b586d146a0b55862736c1fe07b7b7e892269edb519a6",
+    "meta_vs_joint_eoad.py": "320904bd50c05424100e5064b063fe155d6b2ddc029cc577f1be844c69e9d725",
+    "plot_style.py": "fcca1d507fc330610340fdcfeaabf40741536309e12de319a84a597e46818475",
+    "added_claims/scoring.py": "5f190c8c6aff3cda1fd15eee2a761bfcf46689171062f1b510ff301e22a6d681"
+  },
+  "scenario": {
+    "meta": "AD_plus_EOAD_preclinical",
+    "joint": "AD_EOAD_preclinical"
+  },
+  "claims": 6,
+  "models_fitted": 0,
+  "axis_limit": 3.0
+}

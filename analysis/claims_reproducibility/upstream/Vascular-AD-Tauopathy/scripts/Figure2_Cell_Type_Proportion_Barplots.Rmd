@@ -1,0 +1,237 @@
+---
+title: "Cell Type Proportion Bar Plot"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+The following code chunk was run on a GPU cluster.
+
+Load libraries
+```{r}
+library(Seurat)
+library(tidyverse)
+library(FSA)  
+library(ggbeeswarm)
+library(ggsignif)
+library(patchwork)
+library(grid)
+library(gridExtra)
+
+set.seed(1234)
+```
+
+Directories (Update these paths to match directory structure)
+```{r}
+data_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Data"
+plots_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Results/Figure2"
+```
+
+Read in vascular cells object
+```{r}
+bbb <- readRDS(file = file.path(data_dir, "Vascular_Cells.rds"))
+```
+
+```{r}
+# Diagnosis levels
+diagnosis_levels <- c("CTRL", "AD", "CBD", "PiD", "PSP")
+
+# Theme
+my_theme <- theme(
+  axis.title = element_text(size = 20, face = "bold", colour = "black"),
+  axis.text.x = element_text(size = 20, angle = 45, hjust = 1, color = "black"),
+  axis.text.y = element_text(size = 20, color = "black"),
+  legend.title = element_text(size = 16, face = "bold"),
+  legend.text = element_text(size = 16),
+  plot.title = element_blank(),
+  panel.grid.major.y = element_line(color = "gray90"),
+  panel.grid.major.x = element_blank(),
+  panel.background = element_rect(fill = "white"),
+  panel.border = element_rect(color = "black", fill = NA),
+  strip.background = element_rect(fill = "gray90", color = "black"),
+  strip.text.y = element_text(size = 16, face = "bold", angle = 270)
+)
+
+color_map <- c(
+  "Capillary EC" = "#08519c",
+  "Venous EC"    = "#abd9e9",
+  "Arterial EC"  = "#08306b",
+  "SMC"          = "#C13887",
+  "Pericytes"    = "#8E0152",
+  "PVM"          = "#FEE090",
+  "Fibroblasts"  = "#FD8D3C",
+  "CD4 T"        = "#a6dba0",
+  "CD8 T"        = "#1b7837",
+  "NK"           = "#013616",
+  "other T"      = "#e6f5d0",
+  "Unknown"      = "#BABABA"
+)
+
+# Function to calculate proportions
+calculate_avg_celltype_proportion <- function(seurat_obj, celltype_name, diagnosis_levels) {
+  meta_all <- seurat_obj@meta.data %>%
+    dplyr::select(Donor, Diagnosis, CellTypeFinalAll)
+  total_cells_per_donor <- meta_all %>%
+    group_by(Donor) %>%
+    summarise(Diagnosis = dplyr::first(Diagnosis), total_cells = n(), .groups = "drop")
+  target_cells_per_donor <- meta_all %>%
+    filter(CellTypeFinalAll == celltype_name) %>%
+    group_by(Donor) %>%
+    summarise(target_cells = n(), .groups = "drop")
+  proportions <- left_join(total_cells_per_donor, target_cells_per_donor, by = "Donor") %>%
+    mutate(target_cells = ifelse(is.na(target_cells), 0, target_cells)) %>%
+    mutate(proportion = target_cells / total_cells * 100, CellType = celltype_name)
+  proportions$Diagnosis <- factor(proportions$Diagnosis, levels = diagnosis_levels)
+  return(proportions)
+}
+
+# Function to plot
+plot_single_celltype_beeswarm <- function(data, celltype, sig_table = NULL, show_x_axis = FALSE, bar_spacing = 2) {
+  data$Diagnosis <- factor(data$Diagnosis, levels = diagnosis_levels)
+  data$CellTypeLabel <- celltype
+
+  summary_df <- data %>%
+    group_by(Diagnosis) %>%
+    summarise(mean_prop = mean(proportion, na.rm = TRUE),
+              sem = sd(proportion, na.rm = TRUE) / sqrt(n()),
+              .groups = "drop")
+  summary_df$CellTypeLabel <- celltype
+
+  cell_color <- color_map[celltype]
+  data_max <- quantile(data$proportion, 0.95)
+  n_sig_bars <- if (!is.null(sig_table)) {
+    nrow(sig_table %>% filter(CellType == celltype & Significant != "NS"))
+  } else 0
+  spacing <- data_max * 0.05
+  y_top <- data_max + spacing * 0.2 + spacing * 2 * (n_sig_bars + 1)
+
+  p <- ggplot() +
+    geom_col(data = summary_df, aes(x = Diagnosis, y = mean_prop, fill = celltype),
+             width = 0.6, color = "black") +
+    scale_fill_manual(values = color_map) +
+    geom_errorbar(data = summary_df, aes(x = Diagnosis, ymin = mean_prop - sem, ymax = mean_prop + sem), width = 0.2) +
+    geom_beeswarm(data = data, aes(x = Diagnosis, y = proportion),
+                  size = 1.5, cex = 1.8, alpha = 1, shape = 21,
+                  fill = "black", stroke = 0.2) +
+    coord_cartesian(ylim = c(0, y_top)) +
+    facet_grid(CellTypeLabel ~ .) +
+    labs(x = NULL, y = NULL) +
+    theme_minimal() +
+    theme(
+      panel.grid.major = element_blank(),
+      panel.grid.minor = element_blank(),
+      legend.position = "none"
+    ) +
+    my_theme
+
+  if (!show_x_axis) {
+    p <- p + theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())
+  }
+
+  if (!is.null(sig_table)) {
+    sig_table <- sig_table %>% filter(CellType == celltype & Significant != "NS")
+    if (nrow(sig_table) > 0) {
+      spacing <- data_max * 0.05
+      start_y <- max(summary_df$mean_prop + summary_df$sem, na.rm = TRUE) + spacing * 0.2
+      sig_table$y_position <- start_y + spacing * bar_spacing * seq_len(nrow(sig_table))
+      sig_table$annotation <- sig_table$Significant
+
+      p <- p + geom_signif(
+        data = sig_table,
+        aes(xmin = groupA, xmax = groupB, annotations = annotation, y_position = y_position),
+        tip_length = 0.01, textsize = 8, manual = TRUE, parse = FALSE,
+        vjust = 0.5
+      )
+    }
+  }
+
+  return(p)
+}
+
+# Function to do Kruskal-Wallis test
+run_kruskal_test <- function(data, celltype) {
+  kw <- kruskal.test(proportion ~ Diagnosis, data = data)
+  cat(paste0("\nKruskal-Wallis test for ", celltype, ":\n"))
+  print(kw)
+}
+
+# Function to do Dunn's test when Kruskal-Wallis returns significant
+run_dunn_test <- function(data, celltype) {
+  dunn <- FSA::dunnTest(proportion ~ Diagnosis, data = data, method = "bh")$res
+  dunn <- dunn %>%
+    tidyr::separate(Comparison, into = c("group1", "group2"), sep = " - ") %>%
+    mutate(groupA = pmin(group1, group2), groupB = pmax(group1, group2),
+           Comparison_clean = paste(groupA, "vs", groupB),
+           Z = ifelse(group1 > group2, -Z, Z), CellType = celltype,
+           Significant = case_when(
+             P.adj < 0.001 ~ "***", P.adj < 0.01 ~ "**", P.adj < 0.05 ~ "*", TRUE ~ "NS")) %>%
+    dplyr::select(CellType, groupA, groupB, Comparison = Comparison_clean, Z, P.unadj, P.adj, Significant)
+  return(dunn)
+}
+
+# Calculate proportions
+capEC_props    <- calculate_avg_celltype_proportion(bbb, "Capillary EC", diagnosis_levels)
+pericyte_props <- calculate_avg_celltype_proportion(bbb, "Pericytes", diagnosis_levels)
+pvm_props      <- calculate_avg_celltype_proportion(bbb, "PVM", diagnosis_levels)
+
+# Run Kruskal-Wallis test
+run_kruskal_test(capEC_props, "Capillary EC")
+run_kruskal_test(pericyte_props, "Pericytes")
+run_kruskal_test(pvm_props, "PVM")
+
+# Run Dunn test
+dunn_capEC    <- run_dunn_test(capEC_props, "Capillary EC")
+dunn_pericyte <- run_dunn_test(pericyte_props, "Pericytes")
+dunn_pvm      <- run_dunn_test(pvm_props, "PVM")
+dunn_all      <- bind_rows(dunn_capEC, dunn_pericyte, dunn_pvm)
+
+# Plot
+plot_capEC    <- plot_single_celltype_beeswarm(capEC_props, "Capillary EC", dunn_all, show_x_axis = FALSE, bar_spacing = 2.5)
+plot_pericyte <- plot_single_celltype_beeswarm(pericyte_props, "Pericytes", dunn_all, show_x_axis = FALSE)
+plot_pvm      <- plot_single_celltype_beeswarm(pvm_props, "PVM", dunn_all, show_x_axis = TRUE, bar_spacing = 3.5)
+
+# Combine the plots
+combined_plot <- (plot_capEC / plot_pericyte / plot_pvm) +
+  plot_layout(heights = c(1, 1, 1)) &
+  theme(plot.margin = margin(10, 8, 2, 10))
+
+# Convert patchwork to grob
+combined_grob <- patchwork::patchworkGrob(combined_plot)
+
+# Add common axis labels
+combined_final <- gridExtra::arrangeGrob(
+  gridExtra::arrangeGrob(
+    combined_grob,
+    bottom = textGrob("Diagnosis", gp = gpar(fontsize = 20, fontface = "bold"),
+                      vjust = -0.5, hjust = 0.2)
+  ),
+  left = textGrob("Proportion (%)", rot = 90, gp = gpar(fontsize = 22, fontface = "bold"),
+                  vjust = 0.8, hjust = 0.25)
+)
+
+# Display
+grid.newpage()
+grid.draw(combined_final)
+
+# Save
+ggsave(file.path(plots_dir, "CellType_Proportions_Barplot.pdf"), combined_final, width = 5.1, height = 10.28)
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

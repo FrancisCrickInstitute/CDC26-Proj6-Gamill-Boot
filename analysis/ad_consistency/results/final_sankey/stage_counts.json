@@ -1,0 +1,21 @@
+{
+  "paper": {
+    "chia2025": 2,
+    "estrella2026": 14,
+    "grubman2019": 10,
+    "farrell2025": 5,
+    "rodriguez2025": 11
+  },
+  "original": {
+    "supported_nominal": 35,
+    "direction_only": 7
+  },
+  "retained": {
+    "supported_nominal": 34,
+    "direction_only": 8
+  },
+  "joint": {
+    "direction_only": 11,
+    "supported_nominal": 31
+  }
+}

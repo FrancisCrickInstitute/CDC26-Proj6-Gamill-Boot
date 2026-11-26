@@ -1,0 +1,3 @@
+# Preserve byte-exact worker snapshots and R session receipts for hash checks.
+results/code_snapshots/** -whitespace
+results/**/sessionInfo.txt -whitespace

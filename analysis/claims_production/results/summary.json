@@ -1,0 +1,80 @@
+[
+  {
+    "paper": "Nguyen",
+    "original": {
+      "reproduced": 11
+    },
+    "retained": {
+      "reproduced": 11
+    },
+    "pooled": {
+      "not_run": 11
+    }
+  },
+  {
+    "paper": "Grubman",
+    "original": {
+      "direction_only": 3,
+      "reproduced": 7,
+      "untestable": 2
+    },
+    "retained": {
+      "direction_only": 3,
+      "reproduced": 7,
+      "untestable": 2
+    },
+    "pooled": {
+      "not_run": 12
+    }
+  },
+  {
+    "paper": "Chia",
+    "original": {
+      "reproduced": 4,
+      "direction_only": 2
+    },
+    "retained": {
+      "reproduced": 5,
+      "direction_only": 1
+    },
+    "pooled": {
+      "not_run": 6
+    }
+  },
+  {
+    "paper": "Rodriguez",
+    "original": {
+      "not_run": 11
+    },
+    "retained": {
+      "not_run": 11
+    },
+    "pooled": {
+      "not_run": 11
+    }
+  },
+  {
+    "paper": "Farrell",
+    "original": {
+      "not_run": 5
+    },
+    "retained": {
+      "untestable": 5
+    },
+    "pooled": {
+      "not_run": 5
+    }
+  },
+  {
+    "paper": "Estrella",
+    "original": {
+      "not_run": 14
+    },
+    "retained": {
+      "untestable": 14
+    },
+    "pooled": {
+      "not_run": 14
+    }
+  }
+]

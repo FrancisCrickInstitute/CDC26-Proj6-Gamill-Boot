@@ -1,0 +1,15 @@
+{
+  "status": "Completed supported analyses; explicit method/data limitations retained",
+  "joint_scenarios": 4,
+  "completed_joint_models": 84,
+  "unsupported_model_slots": 8,
+  "estrella_original": "Design audit and separately labelled donor adaptation complete",
+  "outputs": {
+    "all_model_status.csv": "6c7eac99fb85e29288a0fe35ce75d36e081f087eeb0c746c93ee450ac5cd3651",
+    "study_sensitivity.csv": "13d32b3b16e31b9c2d1bb787237fe1cf421ddb7450c033a01efa0753b0396602",
+    "age_sex_sensitivity.csv": "d03c5bd2c808be79ab8cd457fc1ebf67f4aa4a582cff63201b40f44625170f00",
+    "scenario_comparison.csv": "65064ac4605f0111dc04b586d146a0b55862736c1fe07b7b7e892269edb519a6",
+    "all_joint_effects.csv": "d76392460a90b559f8148aa2733121a690256051864d1f7e72aed46de8b54905",
+    "headline.json": "f2f43d27ae8d4acbca9c553b7779c832247f65d39e1f580b9f4ff46b20a2d84f"
+  }
+}

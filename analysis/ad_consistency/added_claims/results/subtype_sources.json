@@ -1,0 +1,18 @@
+{
+  "Oligo": {
+    "path": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/data/GSE287652/GSE287652_Oligo.rds.gz",
+    "sha256": "73f0ae0d9259ddd388fb538b966fd8e1bcc28031461f31d1aab1484fde7922cc"
+  },
+  "Inh_neu": {
+    "path": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/data/GSE287652/GSE287652_Inh_neu.rds.gz",
+    "sha256": "1e1d5a4f81f37c5bec1f07bbc7fa36a709857f53385ada9527bdedc247f9e116"
+  },
+  "Astro": {
+    "path": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/data/GSE287652/GSE287652_Astro.rds.gz",
+    "sha256": "4e83db20c78e5f9204a211640787460b210d6e4b759b1a479076c6c8656424ec"
+  },
+  "Exc_neu_integrated_with_Leng": {
+    "path": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/data/GSE287652/GSE287652_Exc_neu_integrated_with_Leng.rds.gz",
+    "sha256": "da4c536dbe7c88221b3aa68f0c68f3c7a4ddea6d8d7dee8539073c6904a7bae5"
+  }
+}

@@ -1,0 +1,153 @@
+---
+title: "651 AD GWAS Genes Enrichment Heatmap (Plotting top 40)"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+The following code chunk was run on a GPU cluster.
+
+Load libraries
+```{r}
+# Load required libraries
+library(Seurat)
+library(ggplot2)
+library(ggpubr)
+library(tibble)
+library(tidyverse)
+library(patchwork)
+library(pheatmap)
+library(ComplexHeatmap)
+library(readxl)
+library(circlize)
+
+set.seed(1234)
+```
+
+Directories (Update these paths to match directory structure)
+```{r}
+plots_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Results/Figure5"
+data_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Data"
+```
+
+Read in Vascular-Astrocytes-Microglia merged object
+```{r}
+#Read in object
+combined_obj <- readRDS(file.path(data_dir, "Vascular_Astrocytes_Microglia.rds"))
+
+#Check all cell types
+cell_types <- combined_obj$cell_type
+table(cell_types)
+```
+
+Subset to retain cell types of interest
+```{r}
+# Filter out unwanted cell types
+combined_obj <- subset(combined_obj,
+                       subset = cell_type %in%
+                         c("Pericytes", "SMC", "Capillary EC", "Fibroblasts",
+                           "Arterial EC", "Venous EC",
+                           "Astrocytes", "PVM", "Microglia"))
+
+cell_types <- combined_obj$cell_type
+table(cell_types)
+```
+
+Read in 651 AD GWAS genes
+```{r}
+# Read 651 AD GWAS genes
+ad_gwas_genes <- read_excel(file.path(data_dir, "GWAS_Complete_GeneList.xlsx"))
+
+# Retain AD GWAS genes found in object = 588 genes
+ad_gwas_genes <- ad_gwas_genes$Gene[ad_gwas_genes$Gene %in% rownames(combined_obj)]
+
+# Calculate average expression
+avg_exp <- AverageExpression(combined_obj,
+                             features = ad_gwas_genes,
+                             group.by = "cell_type",
+                             assays = "RNA", 
+                             slot = "data")$RNA
+
+avg_exp_log <- log1p(avg_exp)
+
+# Calculate Z-scores for each gene across cell types
+enrichment_zscore <- t(scale(t(avg_exp_log)))
+
+# Reorder cell types
+celltype_order <- c("Capillary EC", "Arterial EC", "Venous EC",
+                    "Pericytes", "SMC", "Fibroblasts", "PVM", "Microglia",  
+                    "Astrocytes")
+celltype_order <- celltype_order[celltype_order %in% colnames(enrichment_zscore)]
+
+# Order the enrichment matrix to match cell type order
+enrichment_ordered <- enrichment_zscore[, celltype_order]
+
+# Select the top 40 AD GWAS genes based on highest enrichment in Capillary EC
+capec_zscore <- enrichment_ordered[, "Capillary EC"]
+top50_genes <- names(sort(capec_zscore, decreasing = TRUE))[1:40]
+
+top50_genes_df <- as.data.frame(top50_genes)
+#write.csv(top50_genes_df, file.path(data_dir, "top50_capEC_AD_GWAS_genes.csv"))
+```
+
+Plot heatmap 
+```{r}
+# Order enrichment gene list
+enrichment_top50 <- enrichment_ordered[top50_genes, ]
+enrichment_top50_alpha <- enrichment_top50[order(rownames(enrichment_top50)), ]
+
+# Create color function
+col_fun <- colorRamp2(
+  c(-2, 0, 2),
+  c("#4575B4", "white", "#D73027")
+)
+
+# Create annotation matrix with z-scores 
+annot_matrix <- matrix(
+  round(enrichment_top50_alpha, 1),
+  nrow = nrow(enrichment_top50_alpha),
+  ncol = ncol(enrichment_top50_alpha),
+  dimnames = dimnames(enrichment_top50_alpha)
+)
+
+pdf(file.path(plots_dir, "AD_GWAS_top50_CapEC_zscore_ComplexHeatmap_zscores.pdf"),
+    width = 6.5, height = 10)
+
+ht <- Heatmap(
+  enrichment_top50_alpha,
+  name = " ",
+  col = col_fun,
+  cluster_rows = FALSE,
+  cluster_columns = FALSE,
+  show_row_names = TRUE,
+  show_column_names = TRUE,
+  row_names_side = "right",
+  column_names_side = "bottom",
+  column_title_gp = gpar(fontsize = 14, fontface = "bold"),
+  row_names_gp = gpar(fontsize = 11, fontface = "italic"),
+  column_names_gp = gpar(fontsize = 13),
+  column_names_rot = 45,
+  rect_gp = gpar(col = "grey60", lwd = 0.5),
+  na_col = "grey90",
+  cell_fun = function(j, i, x, y, width, height, fill) {
+    grid.text(annot_matrix[i, j], x, y,
+              gp = gpar(fontsize = 9, col = "black"),
+              vjust = 0.5, hjust = 0.5)
+  },
+  heatmap_legend_param = list(
+    title = "Z-score",
+    at = c(-2, -1, 0, 1, 2),
+    labels = c("-2", "-1", "0", "1", "2"),
+    legend_height = unit(4, "cm"),
+    title_gp = gpar(fontsize = 11, fontface = "bold")
+  ),
+  width = ncol(enrichment_top50_alpha) * unit(10, "mm"),  
+  height = nrow(enrichment_top50_alpha) * unit(5, "mm")
+)
+
+draw(ht)
+dev.off()
+```
+

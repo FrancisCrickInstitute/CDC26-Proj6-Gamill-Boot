@@ -1,0 +1,11 @@
+{
+  "host": "ext-moorej@login.nemo.thecrick.org",
+  "remote_run": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/canonical_meta_20261113T151119Z",
+  "job": "63975007",
+  "submitted_utc": "2026-11-13T15:11:23.830015+00:00",
+  "scope_change": {
+    "reason": "User requested original paper claims instead of exploratory leading findings",
+    "cancel_requested_utc": "2026-11-13T15:12:25.106189+00:00",
+    "scancel_returncode": 0
+  }
+}

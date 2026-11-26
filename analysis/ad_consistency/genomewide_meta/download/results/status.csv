@@ -1,0 +1,73 @@
+"id","cell_type","study","state","reason","n_case","n_control","n_cells"
+"001","Astrocyte","GSE138852","complete","",3,3,2273
+"002","Astrocyte","GSE243292","complete","",8,2,7580
+"003","Astrocyte","GSE284141","complete","",12,4,13140
+"004","Astrocyte","GSE287652","complete","",6,4,2430
+"005","Astrocyte","GSE303823","complete","",4,4,5144
+"006","Astrocyte","GSE327289","complete","",8,6,617
+"007","Endothelial","GSE138852","untestable","No supported region with both case and control",0,0,0
+"008","Endothelial","GSE243292","untestable","Need six replicate units total and two per group",6,1,213
+"009","Endothelial","GSE284141","complete","",12,4,4452
+"010","Endothelial","GSE287652","complete","",3,3,326
+"011","Endothelial","GSE303823","untestable","Need six replicate units total and two per group",3,1,179
+"012","Endothelial","GSE327289","complete","",16,7,6611
+"013","Ependymal","GSE138852","untestable","No supported region with both case and control",0,0,0
+"014","Ependymal","GSE243292","untestable","No supported region with both case and control",0,0,0
+"015","Ependymal","GSE284141","untestable","No supported region with both case and control",0,0,0
+"016","Ependymal","GSE287652","untestable","No supported region with both case and control",0,0,0
+"017","Ependymal","GSE303823","untestable","No supported region with both case and control",0,0,0
+"018","Ependymal","GSE327289","untestable","No supported region with both case and control",0,0,0
+"019","Excitatory neuron","GSE138852","untestable","No supported region with both case and control",0,0,0
+"020","Excitatory neuron","GSE243292","complete","",8,2,17861
+"021","Excitatory neuron","GSE284141","complete","",12,4,34929
+"022","Excitatory neuron","GSE287652","complete","",6,4,4722
+"023","Excitatory neuron","GSE303823","complete","",4,4,15288
+"024","Excitatory neuron","GSE327289","untestable","No supported region with both case and control",0,0,0
+"025","Fibroblast","GSE138852","untestable","No supported region with both case and control",0,0,0
+"026","Fibroblast","GSE243292","untestable","Need six replicate units total and two per group",4,1,126
+"027","Fibroblast","GSE284141","complete","",11,3,724
+"028","Fibroblast","GSE287652","untestable","Need six replicate units total and two per group",2,1,96
+"029","Fibroblast","GSE303823","untestable","No supported region with both case and control",0,0,0
+"030","Fibroblast","GSE327289","complete","",13,6,1219
+"031","Inhibitory neuron","GSE138852","untestable","Need six replicate units total and two per group",2,3,493
+"032","Inhibitory neuron","GSE243292","complete","",8,2,5476
+"033","Inhibitory neuron","GSE284141","complete","",12,4,16989
+"034","Inhibitory neuron","GSE287652","complete","",6,4,2437
+"035","Inhibitory neuron","GSE303823","complete","",4,4,6479
+"036","Inhibitory neuron","GSE327289","untestable","No supported region with both case and control",0,0,0
+"037","Microglia/PVM","GSE138852","complete","",3,3,488
+"038","Microglia/PVM","GSE243292","untestable","Need six replicate units total and two per group",8,1,1703
+"039","Microglia/PVM","GSE284141","complete","",12,4,7927
+"040","Microglia/PVM","GSE287652","complete","",6,4,1408
+"041","Microglia/PVM","GSE303823","complete","",4,3,1735
+"042","Microglia/PVM","GSE327289","complete","",15,7,2433
+"043","Mural cell","GSE138852","untestable","No supported region with both case and control",0,0,0
+"044","Mural cell","GSE243292","untestable","No supported region with both case and control",0,0,0
+"045","Mural cell","GSE284141","complete","",12,4,2110
+"046","Mural cell","GSE287652","untestable","Need six replicate units total and two per group",3,2,232
+"047","Mural cell","GSE303823","complete","",3,3,198
+"048","Mural cell","GSE327289","complete","",15,7,2037
+"049","Neuron (unresolved)","GSE138852","untestable","No supported region with both case and control",0,0,0
+"050","Neuron (unresolved)","GSE243292","untestable","No supported region with both case and control",0,0,0
+"051","Neuron (unresolved)","GSE284141","untestable","No supported region with both case and control",0,0,0
+"052","Neuron (unresolved)","GSE287652","untestable","Need six replicate units total and two per group",2,2,382
+"053","Neuron (unresolved)","GSE303823","untestable","No supported region with both case and control",0,0,0
+"054","Neuron (unresolved)","GSE327289","untestable","No supported region with both case and control",0,0,0
+"055","Oligodendrocyte","GSE138852","complete","",3,3,7232
+"056","Oligodendrocyte","GSE243292","complete","",8,2,32772
+"057","Oligodendrocyte","GSE284141","complete","",12,4,49308
+"058","Oligodendrocyte","GSE287652","complete","",6,4,7533
+"059","Oligodendrocyte","GSE303823","complete","",4,4,23020
+"060","Oligodendrocyte","GSE327289","untestable","No supported region with both case and control",0,0,0
+"061","OPC","GSE138852","complete","",3,3,1291
+"062","OPC","GSE243292","complete","",8,2,3729
+"063","OPC","GSE284141","complete","",12,4,6295
+"064","OPC","GSE287652","complete","",6,4,1153
+"065","OPC","GSE303823","complete","",4,4,2204
+"066","OPC","GSE327289","untestable","No supported region with both case and control",0,0,0
+"067","T/NK cell","GSE138852","untestable","No supported region with both case and control",0,0,0
+"068","T/NK cell","GSE243292","untestable","No supported region with both case and control",0,0,0
+"069","T/NK cell","GSE284141","untestable","Need six replicate units total and two per group",2,2,152
+"070","T/NK cell","GSE287652","untestable","No supported region with both case and control",0,0,0
+"071","T/NK cell","GSE303823","untestable","No supported region with both case and control",0,0,0
+"072","T/NK cell","GSE327289","complete","",14,7,3313

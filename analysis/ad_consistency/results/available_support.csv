@@ -1,0 +1,202 @@
+study,diagnosis,cell_type_coarse,cells
+GSE138852,AD,Astrocyte,645
+GSE138852,AD,Endothelial,27
+GSE138852,AD,Excitatory neuron,20
+GSE138852,AD,Fibroblast,13
+GSE138852,AD,Inhibitory neuron,201
+GSE138852,AD,Microglia/PVM,219
+GSE138852,AD,Mural cell,16
+GSE138852,AD,OPC,382
+GSE138852,AD,Oligodendrocyte,4415
+GSE138852,AD,T/NK cell,3
+GSE138852,Control,Astrocyte,1628
+GSE138852,Control,Endothelial,12
+GSE138852,Control,Excitatory neuron,15
+GSE138852,Control,Fibroblast,48
+GSE138852,Control,Inhibitory neuron,298
+GSE138852,Control,Microglia/PVM,269
+GSE138852,Control,Mural cell,17
+GSE138852,Control,Neuron (unresolved),3
+GSE138852,Control,OPC,909
+GSE138852,Control,Oligodendrocyte,2817
+GSE138852,Control,T/NK cell,2
+GSE243292,AD,Astrocyte,6484
+GSE243292,AD,Endothelial,222
+GSE243292,AD,Excitatory neuron,14194
+GSE243292,AD,Fibroblast,118
+GSE243292,AD,Inhibitory neuron,3726
+GSE243292,AD,Microglia/PVM,1510
+GSE243292,AD,Mural cell,144
+GSE243292,AD,Neuron (unresolved),52
+GSE243292,AD,OPC,2971
+GSE243292,AD,Oligodendrocyte,23118
+GSE243292,AD,T/NK cell,2
+GSE243292,Control,Astrocyte,1096
+GSE243292,Control,Endothelial,40
+GSE243292,Control,Excitatory neuron,3667
+GSE243292,Control,Fibroblast,34
+GSE243292,Control,Inhibitory neuron,1750
+GSE243292,Control,Microglia/PVM,208
+GSE243292,Control,Mural cell,17
+GSE243292,Control,Neuron (unresolved),6
+GSE243292,Control,OPC,758
+GSE243292,Control,Oligodendrocyte,9654
+GSE243292,Pathological aging (amyloid only),Astrocyte,4508
+GSE243292,Pathological aging (amyloid only),Endothelial,88
+GSE243292,Pathological aging (amyloid only),Excitatory neuron,15689
+GSE243292,Pathological aging (amyloid only),Fibroblast,59
+GSE243292,Pathological aging (amyloid only),Inhibitory neuron,4762
+GSE243292,Pathological aging (amyloid only),Microglia/PVM,1137
+GSE243292,Pathological aging (amyloid only),Mural cell,65
+GSE243292,Pathological aging (amyloid only),Neuron (unresolved),57
+GSE243292,Pathological aging (amyloid only),OPC,1927
+GSE243292,Pathological aging (amyloid only),Oligodendrocyte,8103
+GSE284141,Control,Astrocyte,3297
+GSE284141,Control,Endothelial,607
+GSE284141,Control,Excitatory neuron,11008
+GSE284141,Control,Fibroblast,116
+GSE284141,Control,Inhibitory neuron,4354
+GSE284141,Control,Microglia/PVM,2098
+GSE284141,Control,Mural cell,344
+GSE284141,Control,Neuron (unresolved),9
+GSE284141,Control,OPC,1904
+GSE284141,Control,Oligodendrocyte,11806
+GSE284141,Control,T/NK cell,78
+GSE284141,DSAD,Astrocyte,5907
+GSE284141,DSAD,Endothelial,2506
+GSE284141,DSAD,Ependymal,4
+GSE284141,DSAD,Excitatory neuron,16814
+GSE284141,DSAD,Fibroblast,393
+GSE284141,DSAD,Inhibitory neuron,10671
+GSE284141,DSAD,Microglia/PVM,4674
+GSE284141,DSAD,Mural cell,1043
+GSE284141,DSAD,Neuron (unresolved),977
+GSE284141,DSAD,OPC,3441
+GSE284141,DSAD,Oligodendrocyte,31458
+GSE284141,DSAD,T/NK cell,154
+GSE284141,EOAD,Astrocyte,3936
+GSE284141,EOAD,Endothelial,1339
+GSE284141,EOAD,Excitatory neuron,7107
+GSE284141,EOAD,Fibroblast,235
+GSE284141,EOAD,Inhibitory neuron,1964
+GSE284141,EOAD,Microglia/PVM,1155
+GSE284141,EOAD,Mural cell,723
+GSE284141,EOAD,Neuron (unresolved),11
+GSE284141,EOAD,OPC,950
+GSE284141,EOAD,Oligodendrocyte,6044
+GSE284141,EOAD,T/NK cell,55
+GSE287652,Control,Astrocyte,574
+GSE287652,Control,Endothelial,127
+GSE287652,Control,Excitatory neuron,1018
+GSE287652,Control,Fibroblast,46
+GSE287652,Control,Inhibitory neuron,712
+GSE287652,Control,Microglia/PVM,300
+GSE287652,Control,Mural cell,126
+GSE287652,Control,Neuron (unresolved),315
+GSE287652,Control,OPC,306
+GSE287652,Control,Oligodendrocyte,1920
+GSE287652,Control,T/NK cell,16
+GSE287652,Preclinical AD neuropathology,Astrocyte,1856
+GSE287652,Preclinical AD neuropathology,Endothelial,222
+GSE287652,Preclinical AD neuropathology,Ependymal,16
+GSE287652,Preclinical AD neuropathology,Excitatory neuron,3704
+GSE287652,Preclinical AD neuropathology,Fibroblast,90
+GSE287652,Preclinical AD neuropathology,Inhibitory neuron,1725
+GSE287652,Preclinical AD neuropathology,Microglia/PVM,1108
+GSE287652,Preclinical AD neuropathology,Mural cell,138
+GSE287652,Preclinical AD neuropathology,Neuron (unresolved),131
+GSE287652,Preclinical AD neuropathology,OPC,847
+GSE287652,Preclinical AD neuropathology,Oligodendrocyte,5613
+GSE287652,Preclinical AD neuropathology,T/NK cell,20
+GSE303823,AD,Astrocyte,3135
+GSE303823,AD,Endothelial,144
+GSE303823,AD,Ependymal,2
+GSE303823,AD,Excitatory neuron,6192
+GSE303823,AD,Fibroblast,34
+GSE303823,AD,Inhibitory neuron,2562
+GSE303823,AD,Microglia/PVM,1362
+GSE303823,AD,Mural cell,131
+GSE303823,AD,Neuron (unresolved),22
+GSE303823,AD,OPC,1411
+GSE303823,AD,Oligodendrocyte,17744
+GSE303823,AD,T/NK cell,2
+GSE303823,Control,Astrocyte,2009
+GSE303823,Control,Endothelial,72
+GSE303823,Control,Ependymal,1
+GSE303823,Control,Excitatory neuron,9096
+GSE303823,Control,Fibroblast,62
+GSE303823,Control,Inhibitory neuron,3917
+GSE303823,Control,Microglia/PVM,389
+GSE303823,Control,Mural cell,73
+GSE303823,Control,Neuron (unresolved),11
+GSE303823,Control,OPC,793
+GSE303823,Control,Oligodendrocyte,5276
+GSE303823,Control,T/NK cell,3
+GSE303823,DLB,Astrocyte,2310
+GSE303823,DLB,Endothelial,398
+GSE303823,DLB,Ependymal,1097
+GSE303823,DLB,Excitatory neuron,379
+GSE303823,DLB,Fibroblast,76
+GSE303823,DLB,Inhibitory neuron,858
+GSE303823,DLB,Microglia/PVM,733
+GSE303823,DLB,Mural cell,131
+GSE303823,DLB,Neuron (unresolved),8274
+GSE303823,DLB,OPC,1255
+GSE303823,DLB,Oligodendrocyte,5079
+GSE303823,DLB,T/NK cell,22
+GSE303823,PDD,Astrocyte,389
+GSE303823,PDD,Endothelial,151
+GSE303823,PDD,Ependymal,24
+GSE303823,PDD,Excitatory neuron,2430
+GSE303823,PDD,Fibroblast,18
+GSE303823,PDD,Inhibitory neuron,583
+GSE303823,PDD,Microglia/PVM,371
+GSE303823,PDD,Mural cell,35
+GSE303823,PDD,Neuron (unresolved),2262
+GSE303823,PDD,OPC,356
+GSE303823,PDD,Oligodendrocyte,3122
+GSE303823,PDD,T/NK cell,7
+GSE327289,AD,Astrocyte,333
+GSE327289,AD,Endothelial,4065
+GSE327289,AD,Ependymal,2
+GSE327289,AD,Fibroblast,741
+GSE327289,AD,Inhibitory neuron,9
+GSE327289,AD,Microglia/PVM,921
+GSE327289,AD,Mural cell,1066
+GSE327289,AD,OPC,2
+GSE327289,AD,Oligodendrocyte,2
+GSE327289,AD,T/NK cell,1400
+GSE327289,CBD,Astrocyte,52
+GSE327289,CBD,Endothelial,292
+GSE327289,CBD,Ependymal,20
+GSE327289,CBD,Fibroblast,355
+GSE327289,CBD,Inhibitory neuron,1
+GSE327289,CBD,Microglia/PVM,511
+GSE327289,CBD,Mural cell,464
+GSE327289,CBD,OPC,1
+GSE327289,CBD,T/NK cell,533
+GSE327289,Control,Astrocyte,371
+GSE327289,Control,Endothelial,2546
+GSE327289,Control,Fibroblast,516
+GSE327289,Control,Microglia/PVM,1531
+GSE327289,Control,Mural cell,990
+GSE327289,Control,T/NK cell,1934
+GSE327289,PSP,Astrocyte,87
+GSE327289,PSP,Endothelial,3227
+GSE327289,PSP,Ependymal,3
+GSE327289,PSP,Fibroblast,1883
+GSE327289,PSP,Inhibitory neuron,4
+GSE327289,PSP,Microglia/PVM,3636
+GSE327289,PSP,Mural cell,2451
+GSE327289,PSP,OPC,3
+GSE327289,PSP,Oligodendrocyte,5
+GSE327289,PSP,T/NK cell,2470
+GSE327289,PiD,Astrocyte,4
+GSE327289,PiD,Endothelial,370
+GSE327289,PiD,Ependymal,6
+GSE327289,PiD,Fibroblast,409
+GSE327289,PiD,Inhibitory neuron,2
+GSE327289,PiD,Microglia/PVM,826
+GSE327289,PiD,Mural cell,546
+GSE327289,PiD,Oligodendrocyte,1
+GSE327289,PiD,T/NK cell,744

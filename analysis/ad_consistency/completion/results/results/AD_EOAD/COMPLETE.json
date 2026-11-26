@@ -1,0 +1,8 @@
+{
+  "scenario": ["AD_EOAD"],
+  "cases": ["AD", "EOAD"],
+  "contrast": ["Explicit AD-related grouping vs Control"],
+  "input": ["/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/claims_production_20261113T114044Z/ad_complete_v1/ad_inputs"],
+  "model": ["TMM/limma-voom: study-region + AD; all measured genes common to contributing studies"],
+  "complete": [true]
+}
