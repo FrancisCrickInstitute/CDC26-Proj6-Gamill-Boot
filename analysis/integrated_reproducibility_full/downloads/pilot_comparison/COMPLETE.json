@@ -1,9 +1,0 @@
-{
-  "matched_complete_models": 73,
-  "newly_testable_models": 0,
-  "newly_untestable_models": 0,
-  "median_spearman": 0.840214022947693,
-  "minimum_spearman": 0.615737681412469,
-  "median_direction_agreement": 0.8245758524131115,
-  "scope": "sampling sensitivity; pilot is a subset of full data, not independent replication"
-}

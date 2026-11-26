@@ -1,6 +1,0 @@
-field,values,study,donor_id,brain_region,cell_type,diagnosis,ad_subtype,ad_stage,age,sex,donor_pooled
-amyloid_status,"['A-', 'A+']",GSE327289,GSE327289:2018,ITG (BA20),Endothelial,Control,,Control,93.0,F,False
-amyloid_status,"['A-', 'A+']",GSE327289,GSE327289:2018,ITG (BA20),Microglia/PVM,Control,,Control,93.0,F,False
-amyloid_status,"['A-', 'A+']",GSE327289,GSE327289:2018,ITG (BA20),Pericyte/SMC,Control,,Control,93.0,F,False
-amyloid_status,"['A-', 'A+']",GSE327289,GSE327289:2018,ITG (BA20),T/NK lymphocyte,Control,,Control,93.0,F,False
-amyloid_status,"['A-', 'A+']",GSE327289,GSE327289:2018,ITG (BA20),VLMC/Fibroblast,Control,,Control,93.0,F,False
