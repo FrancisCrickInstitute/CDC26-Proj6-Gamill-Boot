@@ -1,0 +1,16 @@
+{
+  "inputs": {
+    "six_study_effects.csv": "36dc42d1795083bcf20ce7dea0caa94e3bf23d27559850ce4d82ea77576e1da5",
+    "meta_sensitivity.csv": "9674d94d5ceb83d47acf7a427dd4f568f067febb45f05f1e0940a66594fb550e",
+    "method_comparison.csv": "d152f83a85058ee0733b603af29268057006fe18e5dbe07c956be427785abb36"
+  },
+  "claims": [
+    "grubman2019_C03",
+    "chia2025_C02",
+    "grubman2019_C04",
+    "grubman2019_C05",
+    "grubman2019_C09",
+    "chia2025_C01"
+  ],
+  "note": "No model refits. Inverse-variance weights reconstructed from saved SE and tau2; weighted effects checked against saved meta-estimates. Shared Farrell controls never counted twice."
+}

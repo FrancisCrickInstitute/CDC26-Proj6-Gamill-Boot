@@ -1,0 +1,5 @@
+# Analysis provenance
+
+Authors state code is available on reasonable request. Title search found third-party reanalyses, not original authors' analysis code. Reconstruct stated edgeR quasi-likelihood F tests with abslogFC>.5 and BH FDR<.01. Use original deposited count CSV and exact author metadata. TMM normalization, unfiltered nonzero genes, and cell-level independent observations are explicit assumptions where the paper lacks executable detail. No claim that these choices exactly match the unpublished implementation. Separate pseudobulk DESeq2 uses six pooled libraries, each containing two donors; these are not 12 independently resolved donor profiles. Original label and retained-label routes are separate. APOE OPC subtype reference is unspecified and untestable. C3 in a2 has an ambiguous comparison (AD-specific cluster versus control clusters or within-a2 disease contrast); the within-a2 estimate is exploratory and not a reproduction verdict.
+
+No original cluster output or shared package library was modified. All compute runs through NEMO sbatch. Source and output receipts are retained.

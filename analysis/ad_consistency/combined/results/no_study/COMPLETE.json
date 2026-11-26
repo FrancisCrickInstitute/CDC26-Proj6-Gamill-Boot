@@ -1,0 +1,5 @@
+{
+  "complete": [true],
+  "contrast": ["AD vs Control"],
+  "comparison": ["Identical profiles, genes and TMM normalization; refit voom and limma for each design"]
+}

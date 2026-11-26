@@ -1,0 +1,39 @@
+{
+  "remote_run": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/biology_reproducibility/integrated_pilot_20261113_v1",
+  "input": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1n2excGSE263468/final/TIER1n2excGSE263468_annotated.h5ad",
+  "host": "ext-moorej@login.nemo.thecrick.org",
+  "inventory_job": "63969840",
+  "prepare_job": "63969885",
+  "test_fit_job": "63969894",
+  "prepare_v2_job": "63969901",
+  "analysis_job": "63969930",
+  "preparation_status": "complete",
+  "preparation_receipt": {
+    "source": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1n2excGSE263468/final/TIER1n2excGSE263468_annotated.h5ad",
+    "source_size": 10364498122,
+    "source_mtime_ns": 1794520621978123510,
+    "count_layer": "layers/counts",
+    "seed": 20261113,
+    "cap": 100,
+    "strata": [
+      "study",
+      "donor_id",
+      "brain_region",
+      "cell_type"
+    ],
+    "input_cells": 401767,
+    "selected_cells": 65621,
+    "pseudobulks": 1090,
+    "genes": 35707,
+    "count_sum": 338593024,
+    "qc_filter": "qc_recommended_keep == True",
+    "duplicate_gene_symbols": "summed",
+    "scope": "development pilot; not final replication evidence"
+  },
+  "validation": "3 Python tests passed; R planted effect and confounded-design test passed",
+  "analysis_status": "complete",
+  "models_complete": 73,
+  "models_untestable": 91,
+  "study_pair_comparisons": 21,
+  "download_validation": "73 full gene tables verified; 21 pairwise summaries; completion receipts present"
+}

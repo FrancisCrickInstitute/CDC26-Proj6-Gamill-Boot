@@ -1,0 +1,1091 @@
+study,donor_id,brain_region,cell_type,diagnosis,ad_subtype,ad_stage,age,sex,donor_pooled,amyloid_status,tau_status,n_cells,pb_id
+GSE138852,GSE138852:pool_AD1_AD2,Entorhinal cortex,Astrocyte,AD,AD (onset not stated),AD,,,True,,,196,pb_0
+GSE138852,GSE138852:pool_AD1_AD2,Entorhinal cortex,Endothelial,AD,AD (onset not stated),AD,,,True,,,2,pb_1
+GSE138852,GSE138852:pool_AD1_AD2,Entorhinal cortex,Ependymal,AD,AD (onset not stated),AD,,,True,,,1,pb_2
+GSE138852,GSE138852:pool_AD1_AD2,Entorhinal cortex,Excitatory neuron,AD,AD (onset not stated),AD,,,True,,,8,pb_3
+GSE138852,GSE138852:pool_AD1_AD2,Entorhinal cortex,Inhibitory neuron,AD,AD (onset not stated),AD,,,True,,,61,pb_4
+GSE138852,GSE138852:pool_AD1_AD2,Entorhinal cortex,Microglia/PVM,AD,AD (onset not stated),AD,,,True,,,45,pb_5
+GSE138852,GSE138852:pool_AD1_AD2,Entorhinal cortex,OPC,AD,AD (onset not stated),AD,,,True,,,194,pb_6
+GSE138852,GSE138852:pool_AD1_AD2,Entorhinal cortex,Oligodendrocyte,AD,AD (onset not stated),AD,,,True,,,1284,pb_7
+GSE138852,GSE138852:pool_AD1_AD2,Entorhinal cortex,Pericyte/SMC,AD,AD (onset not stated),AD,,,True,,,7,pb_8
+GSE138852,GSE138852:pool_AD1_AD2,Entorhinal cortex,VLMC/Fibroblast,AD,AD (onset not stated),AD,,,True,,,14,pb_9
+GSE138852,GSE138852:pool_AD3_AD4,Entorhinal cortex,Astrocyte,AD,AD (onset not stated),AD,,,True,,,235,pb_10
+GSE138852,GSE138852:pool_AD3_AD4,Entorhinal cortex,Excitatory neuron,AD,AD (onset not stated),AD,,,True,,,7,pb_11
+GSE138852,GSE138852:pool_AD3_AD4,Entorhinal cortex,Inhibitory neuron,AD,AD (onset not stated),AD,,,True,,,97,pb_12
+GSE138852,GSE138852:pool_AD3_AD4,Entorhinal cortex,Microglia/PVM,AD,AD (onset not stated),AD,,,True,,,88,pb_13
+GSE138852,GSE138852:pool_AD3_AD4,Entorhinal cortex,OPC,AD,AD (onset not stated),AD,,,True,,,67,pb_14
+GSE138852,GSE138852:pool_AD3_AD4,Entorhinal cortex,Oligodendrocyte,AD,AD (onset not stated),AD,,,True,,,2062,pb_15
+GSE138852,GSE138852:pool_AD3_AD4,Entorhinal cortex,Pericyte/SMC,AD,AD (onset not stated),AD,,,True,,,2,pb_16
+GSE138852,GSE138852:pool_AD3_AD4,Entorhinal cortex,T/NK lymphocyte,AD,AD (onset not stated),AD,,,True,,,1,pb_17
+GSE138852,GSE138852:pool_AD5_AD6,Entorhinal cortex,Astrocyte,AD,AD (onset not stated),AD,,,True,,,102,pb_18
+GSE138852,GSE138852:pool_AD5_AD6,Entorhinal cortex,Endothelial,AD,AD (onset not stated),AD,,,True,,,13,pb_19
+GSE138852,GSE138852:pool_AD5_AD6,Entorhinal cortex,Excitatory neuron,AD,AD (onset not stated),AD,,,True,,,8,pb_20
+GSE138852,GSE138852:pool_AD5_AD6,Entorhinal cortex,Inhibitory neuron,AD,AD (onset not stated),AD,,,True,,,3,pb_21
+GSE138852,GSE138852:pool_AD5_AD6,Entorhinal cortex,Microglia/PVM,AD,AD (onset not stated),AD,,,True,,,37,pb_22
+GSE138852,GSE138852:pool_AD5_AD6,Entorhinal cortex,OPC,AD,AD (onset not stated),AD,,,True,,,97,pb_23
+GSE138852,GSE138852:pool_AD5_AD6,Entorhinal cortex,Oligodendrocyte,AD,AD (onset not stated),AD,,,True,,,442,pb_24
+GSE138852,GSE138852:pool_AD5_AD6,Entorhinal cortex,Pericyte/SMC,AD,AD (onset not stated),AD,,,True,,,9,pb_25
+GSE138852,GSE138852:pool_AD5_AD6,Entorhinal cortex,T/NK lymphocyte,AD,AD (onset not stated),AD,,,True,,,2,pb_26
+GSE138852,GSE138852:pool_AD5_AD6,Entorhinal cortex,VLMC/Fibroblast,AD,AD (onset not stated),AD,,,True,,,1,pb_27
+GSE138852,GSE138852:pool_Ct1_Ct2,Entorhinal cortex,Astrocyte,Control,,Control,,,True,,,152,pb_28
+GSE138852,GSE138852:pool_Ct1_Ct2,Entorhinal cortex,Excitatory neuron,Control,,Control,,,True,,,4,pb_29
+GSE138852,GSE138852:pool_Ct1_Ct2,Entorhinal cortex,Inhibitory neuron,Control,,Control,,,True,,,43,pb_30
+GSE138852,GSE138852:pool_Ct1_Ct2,Entorhinal cortex,Microglia/PVM,Control,,Control,,,True,,,43,pb_31
+GSE138852,GSE138852:pool_Ct1_Ct2,Entorhinal cortex,OPC,Control,,Control,,,True,,,89,pb_32
+GSE138852,GSE138852:pool_Ct1_Ct2,Entorhinal cortex,Oligodendrocyte,Control,,Control,,,True,,,295,pb_33
+GSE138852,GSE138852:pool_Ct1_Ct2,Entorhinal cortex,Pericyte/SMC,Control,,Control,,,True,,,3,pb_34
+GSE138852,GSE138852:pool_Ct1_Ct2,Entorhinal cortex,VLMC/Fibroblast,Control,,Control,,,True,,,5,pb_35
+GSE138852,GSE138852:pool_Ct3_Ct4,Entorhinal cortex,Astrocyte,Control,,Control,,,True,,,845,pb_36
+GSE138852,GSE138852:pool_Ct3_Ct4,Entorhinal cortex,Endothelial,Control,,Control,,,True,,,4,pb_37
+GSE138852,GSE138852:pool_Ct3_Ct4,Entorhinal cortex,Ependymal,Control,,Control,,,True,,,1,pb_38
+GSE138852,GSE138852:pool_Ct3_Ct4,Entorhinal cortex,Excitatory neuron,Control,,Control,,,True,,,2,pb_39
+GSE138852,GSE138852:pool_Ct3_Ct4,Entorhinal cortex,Inhibitory neuron,Control,,Control,,,True,,,119,pb_40
+GSE138852,GSE138852:pool_Ct3_Ct4,Entorhinal cortex,Microglia/PVM,Control,,Control,,,True,,,159,pb_41
+GSE138852,GSE138852:pool_Ct3_Ct4,Entorhinal cortex,OPC,Control,,Control,,,True,,,442,pb_42
+GSE138852,GSE138852:pool_Ct3_Ct4,Entorhinal cortex,Oligodendrocyte,Control,,Control,,,True,,,1398,pb_43
+GSE138852,GSE138852:pool_Ct3_Ct4,Entorhinal cortex,Pericyte/SMC,Control,,Control,,,True,,,10,pb_44
+GSE138852,GSE138852:pool_Ct3_Ct4,Entorhinal cortex,T/NK lymphocyte,Control,,Control,,,True,,,2,pb_45
+GSE138852,GSE138852:pool_Ct3_Ct4,Entorhinal cortex,VLMC/Fibroblast,Control,,Control,,,True,,,32,pb_46
+GSE138852,GSE138852:pool_Ct5_Ct6,Entorhinal cortex,Astrocyte,Control,,Control,,,True,,,681,pb_47
+GSE138852,GSE138852:pool_Ct5_Ct6,Entorhinal cortex,Endothelial,Control,,Control,,,True,,,3,pb_48
+GSE138852,GSE138852:pool_Ct5_Ct6,Entorhinal cortex,Excitatory neuron,Control,,Control,,,True,,,4,pb_49
+GSE138852,GSE138852:pool_Ct5_Ct6,Entorhinal cortex,Inhibitory neuron,Control,,Control,,,True,,,114,pb_50
+GSE138852,GSE138852:pool_Ct5_Ct6,Entorhinal cortex,Microglia/PVM,Control,,Control,,,True,,,96,pb_51
+GSE138852,GSE138852:pool_Ct5_Ct6,Entorhinal cortex,OPC,Control,,Control,,,True,,,424,pb_52
+GSE138852,GSE138852:pool_Ct5_Ct6,Entorhinal cortex,Oligodendrocyte,Control,,Control,,,True,,,923,pb_53
+GSE138852,GSE138852:pool_Ct5_Ct6,Entorhinal cortex,Pericyte/SMC,Control,,Control,,,True,,,2,pb_54
+GSE138852,GSE138852:pool_Ct5_Ct6,Entorhinal cortex,VLMC/Fibroblast,Control,,Control,,,True,,,18,pb_55
+GSE243292,GSE243292:sample1,DLPFC,Astrocyte,Control,,Control,,,False,A-,T-,480,pb_56
+GSE243292,GSE243292:sample1,DLPFC,Endothelial,Control,,Control,,,False,A-,T-,20,pb_57
+GSE243292,GSE243292:sample1,DLPFC,Excitatory neuron,Control,,Control,,,False,A-,T-,2540,pb_58
+GSE243292,GSE243292:sample1,DLPFC,Inhibitory neuron,Control,,Control,,,False,A-,T-,1182,pb_59
+GSE243292,GSE243292:sample1,DLPFC,Microglia/PVM,Control,,Control,,,False,A-,T-,267,pb_60
+GSE243292,GSE243292:sample1,DLPFC,OPC,Control,,Control,,,False,A-,T-,378,pb_61
+GSE243292,GSE243292:sample1,DLPFC,Oligodendrocyte,Control,,Control,,,False,A-,T-,5004,pb_62
+GSE243292,GSE243292:sample1,DLPFC,Pericyte/SMC,Control,,Control,,,False,A-,T-,16,pb_63
+GSE243292,GSE243292:sample1,DLPFC,VLMC/Fibroblast,Control,,Control,,,False,A-,T-,32,pb_64
+GSE243292,GSE243292:sample10,DLPFC,Astrocyte,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,1414,pb_65
+GSE243292,GSE243292:sample10,DLPFC,Endothelial,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,32,pb_66
+GSE243292,GSE243292:sample10,DLPFC,Excitatory neuron,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,3074,pb_67
+GSE243292,GSE243292:sample10,DLPFC,Inhibitory neuron,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,581,pb_68
+GSE243292,GSE243292:sample10,DLPFC,Microglia/PVM,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,664,pb_69
+GSE243292,GSE243292:sample10,DLPFC,OPC,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,576,pb_70
+GSE243292,GSE243292:sample10,DLPFC,Oligodendrocyte,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,3611,pb_71
+GSE243292,GSE243292:sample10,DLPFC,Pericyte/SMC,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,31,pb_72
+GSE243292,GSE243292:sample10,DLPFC,VLMC/Fibroblast,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,25,pb_73
+GSE243292,GSE243292:sample11,DLPFC,Astrocyte,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,578,pb_74
+GSE243292,GSE243292:sample11,DLPFC,Endothelial,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,19,pb_75
+GSE243292,GSE243292:sample11,DLPFC,Excitatory neuron,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,596,pb_76
+GSE243292,GSE243292:sample11,DLPFC,Inhibitory neuron,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,144,pb_77
+GSE243292,GSE243292:sample11,DLPFC,Microglia/PVM,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,102,pb_78
+GSE243292,GSE243292:sample11,DLPFC,OPC,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,367,pb_79
+GSE243292,GSE243292:sample11,DLPFC,Oligodendrocyte,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,1252,pb_80
+GSE243292,GSE243292:sample11,DLPFC,Pericyte/SMC,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,30,pb_81
+GSE243292,GSE243292:sample11,DLPFC,VLMC/Fibroblast,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,5,pb_82
+GSE243292,GSE243292:sample12,DLPFC,Astrocyte,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,832,pb_83
+GSE243292,GSE243292:sample12,DLPFC,Endothelial,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,80,pb_84
+GSE243292,GSE243292:sample12,DLPFC,Excitatory neuron,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,1387,pb_85
+GSE243292,GSE243292:sample12,DLPFC,Inhibitory neuron,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,426,pb_86
+GSE243292,GSE243292:sample12,DLPFC,Microglia/PVM,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,171,pb_87
+GSE243292,GSE243292:sample12,DLPFC,OPC,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,502,pb_88
+GSE243292,GSE243292:sample12,DLPFC,Oligodendrocyte,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,3406,pb_89
+GSE243292,GSE243292:sample12,DLPFC,Pericyte/SMC,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,26,pb_90
+GSE243292,GSE243292:sample12,DLPFC,VLMC/Fibroblast,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,7,pb_91
+GSE243292,GSE243292:sample13,DLPFC,Astrocyte,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,812,pb_92
+GSE243292,GSE243292:sample13,DLPFC,Endothelial,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,22,pb_93
+GSE243292,GSE243292:sample13,DLPFC,Excitatory neuron,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,645,pb_94
+GSE243292,GSE243292:sample13,DLPFC,Inhibitory neuron,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,346,pb_95
+GSE243292,GSE243292:sample13,DLPFC,Microglia/PVM,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,258,pb_96
+GSE243292,GSE243292:sample13,DLPFC,OPC,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,541,pb_97
+GSE243292,GSE243292:sample13,DLPFC,Oligodendrocyte,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,1645,pb_98
+GSE243292,GSE243292:sample13,DLPFC,Pericyte/SMC,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,38,pb_99
+GSE243292,GSE243292:sample13,DLPFC,VLMC/Fibroblast,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,6,pb_100
+GSE243292,GSE243292:sample14,DLPFC,Astrocyte,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,522,pb_101
+GSE243292,GSE243292:sample14,DLPFC,Endothelial,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,16,pb_102
+GSE243292,GSE243292:sample14,DLPFC,Excitatory neuron,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,204,pb_103
+GSE243292,GSE243292:sample14,DLPFC,Inhibitory neuron,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,45,pb_104
+GSE243292,GSE243292:sample14,DLPFC,Microglia/PVM,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,60,pb_105
+GSE243292,GSE243292:sample14,DLPFC,OPC,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,281,pb_106
+GSE243292,GSE243292:sample14,DLPFC,Oligodendrocyte,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,1305,pb_107
+GSE243292,GSE243292:sample14,DLPFC,Pericyte/SMC,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,14,pb_108
+GSE243292,GSE243292:sample14,DLPFC,VLMC/Fibroblast,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,23,pb_109
+GSE243292,GSE243292:sample15,DLPFC,Astrocyte,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,1185,pb_110
+GSE243292,GSE243292:sample15,DLPFC,Endothelial,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,28,pb_111
+GSE243292,GSE243292:sample15,DLPFC,Excitatory neuron,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,1923,pb_112
+GSE243292,GSE243292:sample15,DLPFC,Inhibitory neuron,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,751,pb_113
+GSE243292,GSE243292:sample15,DLPFC,Microglia/PVM,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,312,pb_114
+GSE243292,GSE243292:sample15,DLPFC,OPC,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,404,pb_115
+GSE243292,GSE243292:sample15,DLPFC,Oligodendrocyte,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,5209,pb_116
+GSE243292,GSE243292:sample15,DLPFC,Pericyte/SMC,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,15,pb_117
+GSE243292,GSE243292:sample15,DLPFC,VLMC/Fibroblast,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,55,pb_118
+GSE243292,GSE243292:sample2,DLPFC,Astrocyte,Control,,Control,,,False,A-,T-,1041,pb_119
+GSE243292,GSE243292:sample2,DLPFC,Endothelial,Control,,Control,,,False,A-,T-,25,pb_120
+GSE243292,GSE243292:sample2,DLPFC,Excitatory neuron,Control,,Control,,,False,A-,T-,1632,pb_121
+GSE243292,GSE243292:sample2,DLPFC,Inhibitory neuron,Control,,Control,,,False,A-,T-,878,pb_122
+GSE243292,GSE243292:sample2,DLPFC,Microglia/PVM,Control,,Control,,,False,A-,T-,20,pb_123
+GSE243292,GSE243292:sample2,DLPFC,OPC,Control,,Control,,,False,A-,T-,503,pb_124
+GSE243292,GSE243292:sample2,DLPFC,Oligodendrocyte,Control,,Control,,,False,A-,T-,5585,pb_125
+GSE243292,GSE243292:sample2,DLPFC,Pericyte/SMC,Control,,Control,,,False,A-,T-,7,pb_126
+GSE243292,GSE243292:sample2,DLPFC,VLMC/Fibroblast,Control,,Control,,,False,A-,T-,5,pb_127
+GSE243292,GSE243292:sample3,DLPFC,Astrocyte,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,2021,pb_128
+GSE243292,GSE243292:sample3,DLPFC,Endothelial,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,28,pb_129
+GSE243292,GSE243292:sample3,DLPFC,Excitatory neuron,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,4423,pb_130
+GSE243292,GSE243292:sample3,DLPFC,Inhibitory neuron,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,1289,pb_131
+GSE243292,GSE243292:sample3,DLPFC,Microglia/PVM,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,535,pb_132
+GSE243292,GSE243292:sample3,DLPFC,OPC,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,695,pb_133
+GSE243292,GSE243292:sample3,DLPFC,Oligodendrocyte,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,868,pb_134
+GSE243292,GSE243292:sample3,DLPFC,Pericyte/SMC,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,23,pb_135
+GSE243292,GSE243292:sample3,DLPFC,T/NK lymphocyte,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,1,pb_136
+GSE243292,GSE243292:sample3,DLPFC,VLMC/Fibroblast,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,18,pb_137
+GSE243292,GSE243292:sample4,DLPFC,Astrocyte,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,385,pb_138
+GSE243292,GSE243292:sample4,DLPFC,Endothelial,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,2,pb_139
+GSE243292,GSE243292:sample4,DLPFC,Excitatory neuron,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,3498,pb_140
+GSE243292,GSE243292:sample4,DLPFC,Inhibitory neuron,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,1342,pb_141
+GSE243292,GSE243292:sample4,DLPFC,Microglia/PVM,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,42,pb_142
+GSE243292,GSE243292:sample4,DLPFC,OPC,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,270,pb_143
+GSE243292,GSE243292:sample4,DLPFC,Oligodendrocyte,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,599,pb_144
+GSE243292,GSE243292:sample4,DLPFC,Pericyte/SMC,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,3,pb_145
+GSE243292,GSE243292:sample4,DLPFC,VLMC/Fibroblast,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,1,pb_146
+GSE243292,GSE243292:sample5,DLPFC,Astrocyte,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,559,pb_147
+GSE243292,GSE243292:sample5,DLPFC,Endothelial,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,17,pb_148
+GSE243292,GSE243292:sample5,DLPFC,Excitatory neuron,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,4386,pb_149
+GSE243292,GSE243292:sample5,DLPFC,Inhibitory neuron,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,1360,pb_150
+GSE243292,GSE243292:sample5,DLPFC,Microglia/PVM,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,311,pb_151
+GSE243292,GSE243292:sample5,DLPFC,OPC,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,409,pb_152
+GSE243292,GSE243292:sample5,DLPFC,Oligodendrocyte,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,829,pb_153
+GSE243292,GSE243292:sample5,DLPFC,Pericyte/SMC,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,23,pb_154
+GSE243292,GSE243292:sample5,DLPFC,VLMC/Fibroblast,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,26,pb_155
+GSE243292,GSE243292:sample6,DLPFC,Astrocyte,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,986,pb_156
+GSE243292,GSE243292:sample6,DLPFC,Endothelial,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,13,pb_157
+GSE243292,GSE243292:sample6,DLPFC,Excitatory neuron,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,3421,pb_158
+GSE243292,GSE243292:sample6,DLPFC,Inhibitory neuron,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,938,pb_159
+GSE243292,GSE243292:sample6,DLPFC,Microglia/PVM,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,248,pb_160
+GSE243292,GSE243292:sample6,DLPFC,OPC,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,372,pb_161
+GSE243292,GSE243292:sample6,DLPFC,Oligodendrocyte,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,3976,pb_162
+GSE243292,GSE243292:sample6,DLPFC,Pericyte/SMC,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,15,pb_163
+GSE243292,GSE243292:sample6,DLPFC,VLMC/Fibroblast,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,8,pb_164
+GSE243292,GSE243292:sample7,DLPFC,Astrocyte,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,1235,pb_165
+GSE243292,GSE243292:sample7,DLPFC,Endothelial,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,45,pb_166
+GSE243292,GSE243292:sample7,DLPFC,Excitatory neuron,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,1195,pb_167
+GSE243292,GSE243292:sample7,DLPFC,Inhibitory neuron,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,327,pb_168
+GSE243292,GSE243292:sample7,DLPFC,Microglia/PVM,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,218,pb_169
+GSE243292,GSE243292:sample7,DLPFC,OPC,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,429,pb_170
+GSE243292,GSE243292:sample7,DLPFC,Oligodendrocyte,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,2409,pb_171
+GSE243292,GSE243292:sample7,DLPFC,Pericyte/SMC,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,32,pb_172
+GSE243292,GSE243292:sample7,DLPFC,VLMC/Fibroblast,Pathological aging (A+T-),,Early AD pathology,,,False,A+,T-,9,pb_173
+GSE243292,GSE243292:sample8,DLPFC,Astrocyte,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,1434,pb_174
+GSE243292,GSE243292:sample8,DLPFC,Endothelial,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,33,pb_175
+GSE243292,GSE243292:sample8,DLPFC,Excitatory neuron,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,4605,pb_176
+GSE243292,GSE243292:sample8,DLPFC,Inhibitory neuron,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,968,pb_177
+GSE243292,GSE243292:sample8,DLPFC,Microglia/PVM,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,302,pb_178
+GSE243292,GSE243292:sample8,DLPFC,OPC,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,282,pb_179
+GSE243292,GSE243292:sample8,DLPFC,Oligodendrocyte,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,4617,pb_180
+GSE243292,GSE243292:sample8,DLPFC,Pericyte/SMC,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,20,pb_181
+GSE243292,GSE243292:sample8,DLPFC,VLMC/Fibroblast,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,35,pb_182
+GSE243292,GSE243292:sample9,DLPFC,Astrocyte,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,1870,pb_183
+GSE243292,GSE243292:sample9,DLPFC,Endothelial,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,22,pb_184
+GSE243292,GSE243292:sample9,DLPFC,Excitatory neuron,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,2453,pb_185
+GSE243292,GSE243292:sample9,DLPFC,Inhibitory neuron,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,1040,pb_186
+GSE243292,GSE243292:sample9,DLPFC,Microglia/PVM,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,179,pb_187
+GSE243292,GSE243292:sample9,DLPFC,OPC,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,622,pb_188
+GSE243292,GSE243292:sample9,DLPFC,Oligodendrocyte,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,4091,pb_189
+GSE243292,GSE243292:sample9,DLPFC,Pericyte/SMC,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,20,pb_190
+GSE243292,GSE243292:sample9,DLPFC,VLMC/Fibroblast,AD,"AD (late-onset/sporadic, assumed)",AD,,,False,A+,T+,2,pb_191
+GSE284141,GSE284141:S1,Frontal cortex,Astrocyte,DSAD,Down syndrome AD,AD,55.0,M,False,,,383,pb_192
+GSE284141,GSE284141:S1,Frontal cortex,Endothelial,DSAD,Down syndrome AD,AD,55.0,M,False,,,58,pb_193
+GSE284141,GSE284141:S1,Frontal cortex,Excitatory neuron,DSAD,Down syndrome AD,AD,55.0,M,False,,,1435,pb_194
+GSE284141,GSE284141:S1,Frontal cortex,Inhibitory neuron,DSAD,Down syndrome AD,AD,55.0,M,False,,,655,pb_195
+GSE284141,GSE284141:S1,Frontal cortex,Microglia/PVM,DSAD,Down syndrome AD,AD,55.0,M,False,,,239,pb_196
+GSE284141,GSE284141:S1,Frontal cortex,OPC,DSAD,Down syndrome AD,AD,55.0,M,False,,,235,pb_197
+GSE284141,GSE284141:S1,Frontal cortex,Oligodendrocyte,DSAD,Down syndrome AD,AD,55.0,M,False,,,2099,pb_198
+GSE284141,GSE284141:S1,Frontal cortex,Pericyte/SMC,DSAD,Down syndrome AD,AD,55.0,M,False,,,39,pb_199
+GSE284141,GSE284141:S1,Frontal cortex,T/NK lymphocyte,DSAD,Down syndrome AD,AD,55.0,M,False,,,14,pb_200
+GSE284141,GSE284141:S1,Frontal cortex,VLMC/Fibroblast,DSAD,Down syndrome AD,AD,55.0,M,False,,,11,pb_201
+GSE284141,GSE284141:S10,Frontal cortex,Astrocyte,EOAD,Early-onset AD,AD,58.0,F,False,,,655,pb_202
+GSE284141,GSE284141:S10,Frontal cortex,Endothelial,EOAD,Early-onset AD,AD,58.0,F,False,,,296,pb_203
+GSE284141,GSE284141:S10,Frontal cortex,Excitatory neuron,EOAD,Early-onset AD,AD,58.0,F,False,,,1736,pb_204
+GSE284141,GSE284141:S10,Frontal cortex,Inhibitory neuron,EOAD,Early-onset AD,AD,58.0,F,False,,,403,pb_205
+GSE284141,GSE284141:S10,Frontal cortex,Microglia/PVM,EOAD,Early-onset AD,AD,58.0,F,False,,,255,pb_206
+GSE284141,GSE284141:S10,Frontal cortex,OPC,EOAD,Early-onset AD,AD,58.0,F,False,,,137,pb_207
+GSE284141,GSE284141:S10,Frontal cortex,Oligodendrocyte,EOAD,Early-onset AD,AD,58.0,F,False,,,2179,pb_208
+GSE284141,GSE284141:S10,Frontal cortex,Pericyte/SMC,EOAD,Early-onset AD,AD,58.0,F,False,,,216,pb_209
+GSE284141,GSE284141:S10,Frontal cortex,T/NK lymphocyte,EOAD,Early-onset AD,AD,58.0,F,False,,,7,pb_210
+GSE284141,GSE284141:S10,Frontal cortex,VLMC/Fibroblast,EOAD,Early-onset AD,AD,58.0,F,False,,,11,pb_211
+GSE284141,GSE284141:S11,Frontal cortex,Astrocyte,DSAD,Down syndrome AD,AD,63.0,M,False,,,958,pb_212
+GSE284141,GSE284141:S11,Frontal cortex,Endothelial,DSAD,Down syndrome AD,AD,63.0,M,False,,,221,pb_213
+GSE284141,GSE284141:S11,Frontal cortex,Excitatory neuron,DSAD,Down syndrome AD,AD,63.0,M,False,,,2094,pb_214
+GSE284141,GSE284141:S11,Frontal cortex,Inhibitory neuron,DSAD,Down syndrome AD,AD,63.0,M,False,,,1036,pb_215
+GSE284141,GSE284141:S11,Frontal cortex,Microglia/PVM,DSAD,Down syndrome AD,AD,63.0,M,False,,,375,pb_216
+GSE284141,GSE284141:S11,Frontal cortex,OPC,DSAD,Down syndrome AD,AD,63.0,M,False,,,308,pb_217
+GSE284141,GSE284141:S11,Frontal cortex,Oligodendrocyte,DSAD,Down syndrome AD,AD,63.0,M,False,,,716,pb_218
+GSE284141,GSE284141:S11,Frontal cortex,Pericyte/SMC,DSAD,Down syndrome AD,AD,63.0,M,False,,,80,pb_219
+GSE284141,GSE284141:S11,Frontal cortex,T/NK lymphocyte,DSAD,Down syndrome AD,AD,63.0,M,False,,,2,pb_220
+GSE284141,GSE284141:S11,Frontal cortex,VLMC/Fibroblast,DSAD,Down syndrome AD,AD,63.0,M,False,,,9,pb_221
+GSE284141,GSE284141:S12,Frontal cortex,Astrocyte,DSAD,Down syndrome AD,AD,48.0,F,False,,,874,pb_222
+GSE284141,GSE284141:S12,Frontal cortex,Endothelial,DSAD,Down syndrome AD,AD,48.0,F,False,,,341,pb_223
+GSE284141,GSE284141:S12,Frontal cortex,Ependymal,DSAD,Down syndrome AD,AD,48.0,F,False,,,1,pb_224
+GSE284141,GSE284141:S12,Frontal cortex,Excitatory neuron,DSAD,Down syndrome AD,AD,48.0,F,False,,,2958,pb_225
+GSE284141,GSE284141:S12,Frontal cortex,Inhibitory neuron,DSAD,Down syndrome AD,AD,48.0,F,False,,,1381,pb_226
+GSE284141,GSE284141:S12,Frontal cortex,Microglia/PVM,DSAD,Down syndrome AD,AD,48.0,F,False,,,269,pb_227
+GSE284141,GSE284141:S12,Frontal cortex,OPC,DSAD,Down syndrome AD,AD,48.0,F,False,,,579,pb_228
+GSE284141,GSE284141:S12,Frontal cortex,Oligodendrocyte,DSAD,Down syndrome AD,AD,48.0,F,False,,,1347,pb_229
+GSE284141,GSE284141:S12,Frontal cortex,Pericyte/SMC,DSAD,Down syndrome AD,AD,48.0,F,False,,,238,pb_230
+GSE284141,GSE284141:S12,Frontal cortex,T/NK lymphocyte,DSAD,Down syndrome AD,AD,48.0,F,False,,,7,pb_231
+GSE284141,GSE284141:S12,Frontal cortex,VLMC/Fibroblast,DSAD,Down syndrome AD,AD,48.0,F,False,,,31,pb_232
+GSE284141,GSE284141:S13,Frontal cortex,Astrocyte,Control,,Control,47.0,M,False,,,1460,pb_233
+GSE284141,GSE284141:S13,Frontal cortex,Endothelial,Control,,Control,47.0,M,False,,,54,pb_234
+GSE284141,GSE284141:S13,Frontal cortex,Excitatory neuron,Control,,Control,47.0,M,False,,,4375,pb_235
+GSE284141,GSE284141:S13,Frontal cortex,Inhibitory neuron,Control,,Control,47.0,M,False,,,1688,pb_236
+GSE284141,GSE284141:S13,Frontal cortex,Microglia/PVM,Control,,Control,47.0,M,False,,,38,pb_237
+GSE284141,GSE284141:S13,Frontal cortex,OPC,Control,,Control,47.0,M,False,,,797,pb_238
+GSE284141,GSE284141:S13,Frontal cortex,Oligodendrocyte,Control,,Control,47.0,M,False,,,1819,pb_239
+GSE284141,GSE284141:S13,Frontal cortex,Pericyte/SMC,Control,,Control,47.0,M,False,,,42,pb_240
+GSE284141,GSE284141:S13,Frontal cortex,T/NK lymphocyte,Control,,Control,47.0,M,False,,,4,pb_241
+GSE284141,GSE284141:S14,Frontal cortex,Astrocyte,DSAD,Down syndrome AD,AD,58.0,F,False,,,607,pb_242
+GSE284141,GSE284141:S14,Frontal cortex,Endothelial,DSAD,Down syndrome AD,AD,58.0,F,False,,,62,pb_243
+GSE284141,GSE284141:S14,Frontal cortex,Excitatory neuron,DSAD,Down syndrome AD,AD,58.0,F,False,,,1830,pb_244
+GSE284141,GSE284141:S14,Frontal cortex,Inhibitory neuron,DSAD,Down syndrome AD,AD,58.0,F,False,,,477,pb_245
+GSE284141,GSE284141:S14,Frontal cortex,Microglia/PVM,DSAD,Down syndrome AD,AD,58.0,F,False,,,187,pb_246
+GSE284141,GSE284141:S14,Frontal cortex,OPC,DSAD,Down syndrome AD,AD,58.0,F,False,,,313,pb_247
+GSE284141,GSE284141:S14,Frontal cortex,Oligodendrocyte,DSAD,Down syndrome AD,AD,58.0,F,False,,,6338,pb_248
+GSE284141,GSE284141:S14,Frontal cortex,Pericyte/SMC,DSAD,Down syndrome AD,AD,58.0,F,False,,,36,pb_249
+GSE284141,GSE284141:S14,Frontal cortex,T/NK lymphocyte,DSAD,Down syndrome AD,AD,58.0,F,False,,,5,pb_250
+GSE284141,GSE284141:S14,Frontal cortex,VLMC/Fibroblast,DSAD,Down syndrome AD,AD,58.0,F,False,,,7,pb_251
+GSE284141,GSE284141:S15,Frontal cortex,Astrocyte,Control,,Control,59.0,F,False,,,478,pb_252
+GSE284141,GSE284141:S15,Frontal cortex,Endothelial,Control,,Control,59.0,F,False,,,98,pb_253
+GSE284141,GSE284141:S15,Frontal cortex,Excitatory neuron,Control,,Control,59.0,F,False,,,3332,pb_254
+GSE284141,GSE284141:S15,Frontal cortex,Inhibitory neuron,Control,,Control,59.0,F,False,,,791,pb_255
+GSE284141,GSE284141:S15,Frontal cortex,Microglia/PVM,Control,,Control,59.0,F,False,,,211,pb_256
+GSE284141,GSE284141:S15,Frontal cortex,OPC,Control,,Control,59.0,F,False,,,415,pb_257
+GSE284141,GSE284141:S15,Frontal cortex,Oligodendrocyte,Control,,Control,59.0,F,False,,,1350,pb_258
+GSE284141,GSE284141:S15,Frontal cortex,Pericyte/SMC,Control,,Control,59.0,F,False,,,54,pb_259
+GSE284141,GSE284141:S15,Frontal cortex,T/NK lymphocyte,Control,,Control,59.0,F,False,,,2,pb_260
+GSE284141,GSE284141:S15,Frontal cortex,VLMC/Fibroblast,Control,,Control,59.0,F,False,,,25,pb_261
+GSE284141,GSE284141:S16,Frontal cortex,Astrocyte,EOAD,Early-onset AD,AD,63.0,F,False,,,101,pb_262
+GSE284141,GSE284141:S16,Frontal cortex,Endothelial,EOAD,Early-onset AD,AD,63.0,F,False,,,175,pb_263
+GSE284141,GSE284141:S16,Frontal cortex,Excitatory neuron,EOAD,Early-onset AD,AD,63.0,F,False,,,195,pb_264
+GSE284141,GSE284141:S16,Frontal cortex,Inhibitory neuron,EOAD,Early-onset AD,AD,63.0,F,False,,,106,pb_265
+GSE284141,GSE284141:S16,Frontal cortex,Microglia/PVM,EOAD,Early-onset AD,AD,63.0,F,False,,,143,pb_266
+GSE284141,GSE284141:S16,Frontal cortex,OPC,EOAD,Early-onset AD,AD,63.0,F,False,,,67,pb_267
+GSE284141,GSE284141:S16,Frontal cortex,Oligodendrocyte,EOAD,Early-onset AD,AD,63.0,F,False,,,282,pb_268
+GSE284141,GSE284141:S16,Frontal cortex,Pericyte/SMC,EOAD,Early-onset AD,AD,63.0,F,False,,,111,pb_269
+GSE284141,GSE284141:S16,Frontal cortex,T/NK lymphocyte,EOAD,Early-onset AD,AD,63.0,F,False,,,15,pb_270
+GSE284141,GSE284141:S16,Frontal cortex,VLMC/Fibroblast,EOAD,Early-onset AD,AD,63.0,F,False,,,16,pb_271
+GSE284141,GSE284141:S2,Frontal cortex,Astrocyte,EOAD,Early-onset AD,AD,59.0,M,False,,,823,pb_272
+GSE284141,GSE284141:S2,Frontal cortex,Endothelial,EOAD,Early-onset AD,AD,59.0,M,False,,,111,pb_273
+GSE284141,GSE284141:S2,Frontal cortex,Excitatory neuron,EOAD,Early-onset AD,AD,59.0,M,False,,,1503,pb_274
+GSE284141,GSE284141:S2,Frontal cortex,Inhibitory neuron,EOAD,Early-onset AD,AD,59.0,M,False,,,341,pb_275
+GSE284141,GSE284141:S2,Frontal cortex,Microglia/PVM,EOAD,Early-onset AD,AD,59.0,M,False,,,58,pb_276
+GSE284141,GSE284141:S2,Frontal cortex,OPC,EOAD,Early-onset AD,AD,59.0,M,False,,,132,pb_277
+GSE284141,GSE284141:S2,Frontal cortex,Oligodendrocyte,EOAD,Early-onset AD,AD,59.0,M,False,,,374,pb_278
+GSE284141,GSE284141:S2,Frontal cortex,Pericyte/SMC,EOAD,Early-onset AD,AD,59.0,M,False,,,87,pb_279
+GSE284141,GSE284141:S2,Frontal cortex,T/NK lymphocyte,EOAD,Early-onset AD,AD,59.0,M,False,,,3,pb_280
+GSE284141,GSE284141:S2,Frontal cortex,VLMC/Fibroblast,EOAD,Early-onset AD,AD,59.0,M,False,,,44,pb_281
+GSE284141,GSE284141:S3,Frontal cortex,Astrocyte,DSAD,Down syndrome AD,AD,60.0,F,False,,,683,pb_282
+GSE284141,GSE284141:S3,Frontal cortex,Endothelial,DSAD,Down syndrome AD,AD,60.0,F,False,,,45,pb_283
+GSE284141,GSE284141:S3,Frontal cortex,Excitatory neuron,DSAD,Down syndrome AD,AD,60.0,F,False,,,1637,pb_284
+GSE284141,GSE284141:S3,Frontal cortex,Inhibitory neuron,DSAD,Down syndrome AD,AD,60.0,F,False,,,1446,pb_285
+GSE284141,GSE284141:S3,Frontal cortex,Microglia/PVM,DSAD,Down syndrome AD,AD,60.0,F,False,,,335,pb_286
+GSE284141,GSE284141:S3,Frontal cortex,OPC,DSAD,Down syndrome AD,AD,60.0,F,False,,,376,pb_287
+GSE284141,GSE284141:S3,Frontal cortex,Oligodendrocyte,DSAD,Down syndrome AD,AD,60.0,F,False,,,1278,pb_288
+GSE284141,GSE284141:S3,Frontal cortex,Pericyte/SMC,DSAD,Down syndrome AD,AD,60.0,F,False,,,22,pb_289
+GSE284141,GSE284141:S3,Frontal cortex,T/NK lymphocyte,DSAD,Down syndrome AD,AD,60.0,F,False,,,1,pb_290
+GSE284141,GSE284141:S3,Frontal cortex,VLMC/Fibroblast,DSAD,Down syndrome AD,AD,60.0,F,False,,,9,pb_291
+GSE284141,GSE284141:S4,Frontal cortex,Astrocyte,DSAD,Down syndrome AD,AD,53.0,M,False,,,1251,pb_292
+GSE284141,GSE284141:S4,Frontal cortex,Endothelial,DSAD,Down syndrome AD,AD,53.0,M,False,,,71,pb_293
+GSE284141,GSE284141:S4,Frontal cortex,Excitatory neuron,DSAD,Down syndrome AD,AD,53.0,M,False,,,1510,pb_294
+GSE284141,GSE284141:S4,Frontal cortex,Inhibitory neuron,DSAD,Down syndrome AD,AD,53.0,M,False,,,1476,pb_295
+GSE284141,GSE284141:S4,Frontal cortex,Microglia/PVM,DSAD,Down syndrome AD,AD,53.0,M,False,,,467,pb_296
+GSE284141,GSE284141:S4,Frontal cortex,OPC,DSAD,Down syndrome AD,AD,53.0,M,False,,,467,pb_297
+GSE284141,GSE284141:S4,Frontal cortex,Oligodendrocyte,DSAD,Down syndrome AD,AD,53.0,M,False,,,2642,pb_298
+GSE284141,GSE284141:S4,Frontal cortex,Pericyte/SMC,DSAD,Down syndrome AD,AD,53.0,M,False,,,39,pb_299
+GSE284141,GSE284141:S4,Frontal cortex,T/NK lymphocyte,DSAD,Down syndrome AD,AD,53.0,M,False,,,3,pb_300
+GSE284141,GSE284141:S4,Frontal cortex,VLMC/Fibroblast,DSAD,Down syndrome AD,AD,53.0,M,False,,,13,pb_301
+GSE284141,GSE284141:S5,Frontal cortex,Astrocyte,Control,,Control,53.0,M,False,,,672,pb_302
+GSE284141,GSE284141:S5,Frontal cortex,Endothelial,Control,,Control,53.0,M,False,,,34,pb_303
+GSE284141,GSE284141:S5,Frontal cortex,Excitatory neuron,Control,,Control,53.0,M,False,,,2246,pb_304
+GSE284141,GSE284141:S5,Frontal cortex,Inhibitory neuron,Control,,Control,53.0,M,False,,,1013,pb_305
+GSE284141,GSE284141:S5,Frontal cortex,Microglia/PVM,Control,,Control,53.0,M,False,,,453,pb_306
+GSE284141,GSE284141:S5,Frontal cortex,OPC,Control,,Control,53.0,M,False,,,449,pb_307
+GSE284141,GSE284141:S5,Frontal cortex,Oligodendrocyte,Control,,Control,53.0,M,False,,,3647,pb_308
+GSE284141,GSE284141:S5,Frontal cortex,Pericyte/SMC,Control,,Control,53.0,M,False,,,27,pb_309
+GSE284141,GSE284141:S5,Frontal cortex,T/NK lymphocyte,Control,,Control,53.0,M,False,,,4,pb_310
+GSE284141,GSE284141:S5,Frontal cortex,VLMC/Fibroblast,Control,,Control,53.0,M,False,,,22,pb_311
+GSE284141,GSE284141:S6,Frontal cortex,Astrocyte,DSAD,Down syndrome AD,AD,45.0,F,False,,,440,pb_312
+GSE284141,GSE284141:S6,Frontal cortex,Endothelial,DSAD,Down syndrome AD,AD,45.0,F,False,,,50,pb_313
+GSE284141,GSE284141:S6,Frontal cortex,Excitatory neuron,DSAD,Down syndrome AD,AD,45.0,F,False,,,2117,pb_314
+GSE284141,GSE284141:S6,Frontal cortex,Inhibitory neuron,DSAD,Down syndrome AD,AD,45.0,F,False,,,1410,pb_315
+GSE284141,GSE284141:S6,Frontal cortex,Microglia/PVM,DSAD,Down syndrome AD,AD,45.0,F,False,,,657,pb_316
+GSE284141,GSE284141:S6,Frontal cortex,OPC,DSAD,Down syndrome AD,AD,45.0,F,False,,,592,pb_317
+GSE284141,GSE284141:S6,Frontal cortex,Oligodendrocyte,DSAD,Down syndrome AD,AD,45.0,F,False,,,5578,pb_318
+GSE284141,GSE284141:S6,Frontal cortex,Pericyte/SMC,DSAD,Down syndrome AD,AD,45.0,F,False,,,37,pb_319
+GSE284141,GSE284141:S6,Frontal cortex,T/NK lymphocyte,DSAD,Down syndrome AD,AD,45.0,F,False,,,5,pb_320
+GSE284141,GSE284141:S6,Frontal cortex,VLMC/Fibroblast,DSAD,Down syndrome AD,AD,45.0,F,False,,,25,pb_321
+GSE284141,GSE284141:S7,Frontal cortex,Astrocyte,Control,,Control,46.0,M,False,,,608,pb_322
+GSE284141,GSE284141:S7,Frontal cortex,Endothelial,Control,,Control,46.0,M,False,,,40,pb_323
+GSE284141,GSE284141:S7,Frontal cortex,Excitatory neuron,Control,,Control,46.0,M,False,,,2652,pb_324
+GSE284141,GSE284141:S7,Frontal cortex,Inhibitory neuron,Control,,Control,46.0,M,False,,,1362,pb_325
+GSE284141,GSE284141:S7,Frontal cortex,Microglia/PVM,Control,,Control,46.0,M,False,,,135,pb_326
+GSE284141,GSE284141:S7,Frontal cortex,OPC,Control,,Control,46.0,M,False,,,454,pb_327
+GSE284141,GSE284141:S7,Frontal cortex,Oligodendrocyte,Control,,Control,46.0,M,False,,,985,pb_328
+GSE284141,GSE284141:S7,Frontal cortex,Pericyte/SMC,Control,,Control,46.0,M,False,,,33,pb_329
+GSE284141,GSE284141:S7,Frontal cortex,T/NK lymphocyte,Control,,Control,46.0,M,False,,,1,pb_330
+GSE284141,GSE284141:S7,Frontal cortex,VLMC/Fibroblast,Control,,Control,46.0,M,False,,,4,pb_331
+GSE284141,GSE284141:S8,Frontal cortex,Astrocyte,EOAD,Early-onset AD,AD,67.0,F,False,,,1652,pb_332
+GSE284141,GSE284141:S8,Frontal cortex,Endothelial,EOAD,Early-onset AD,AD,67.0,F,False,,,50,pb_333
+GSE284141,GSE284141:S8,Frontal cortex,Excitatory neuron,EOAD,Early-onset AD,AD,67.0,F,False,,,4320,pb_334
+GSE284141,GSE284141:S8,Frontal cortex,Inhibitory neuron,EOAD,Early-onset AD,AD,67.0,F,False,,,998,pb_335
+GSE284141,GSE284141:S8,Frontal cortex,Microglia/PVM,EOAD,Early-onset AD,AD,67.0,F,False,,,276,pb_336
+GSE284141,GSE284141:S8,Frontal cortex,OPC,EOAD,Early-onset AD,AD,67.0,F,False,,,414,pb_337
+GSE284141,GSE284141:S8,Frontal cortex,Oligodendrocyte,EOAD,Early-onset AD,AD,67.0,F,False,,,1212,pb_338
+GSE284141,GSE284141:S8,Frontal cortex,Pericyte/SMC,EOAD,Early-onset AD,AD,67.0,F,False,,,71,pb_339
+GSE284141,GSE284141:S8,Frontal cortex,T/NK lymphocyte,EOAD,Early-onset AD,AD,67.0,F,False,,,1,pb_340
+GSE284141,GSE284141:S8,Frontal cortex,VLMC/Fibroblast,EOAD,Early-onset AD,AD,67.0,F,False,,,4,pb_341
+GSE284141,GSE284141:S9,Frontal cortex,Astrocyte,DSAD,Down syndrome AD,AD,67.0,M,False,,,258,pb_342
+GSE284141,GSE284141:S9,Frontal cortex,Endothelial,DSAD,Down syndrome AD,AD,67.0,M,False,,,173,pb_343
+GSE284141,GSE284141:S9,Frontal cortex,Excitatory neuron,DSAD,Down syndrome AD,AD,67.0,M,False,,,4639,pb_344
+GSE284141,GSE284141:S9,Frontal cortex,Inhibitory neuron,DSAD,Down syndrome AD,AD,67.0,M,False,,,2498,pb_345
+GSE284141,GSE284141:S9,Frontal cortex,Microglia/PVM,DSAD,Down syndrome AD,AD,67.0,M,False,,,911,pb_346
+GSE284141,GSE284141:S9,Frontal cortex,OPC,DSAD,Down syndrome AD,AD,67.0,M,False,,,602,pb_347
+GSE284141,GSE284141:S9,Frontal cortex,Oligodendrocyte,DSAD,Down syndrome AD,AD,67.0,M,False,,,3200,pb_348
+GSE284141,GSE284141:S9,Frontal cortex,Pericyte/SMC,DSAD,Down syndrome AD,AD,67.0,M,False,,,65,pb_349
+GSE284141,GSE284141:S9,Frontal cortex,T/NK lymphocyte,DSAD,Down syndrome AD,AD,67.0,M,False,,,49,pb_350
+GSE284141,GSE284141:S9,Frontal cortex,VLMC/Fibroblast,DSAD,Down syndrome AD,AD,67.0,M,False,,,53,pb_351
+GSE287652,GSE287652:AD1,Entorhinal cortex,Astrocyte,Preclinical AD pathology,,Early AD pathology,,,False,,,222,pb_352
+GSE287652,GSE287652:AD1,Entorhinal cortex,Endothelial,Preclinical AD pathology,,Early AD pathology,,,False,,,49,pb_353
+GSE287652,GSE287652:AD1,Entorhinal cortex,Excitatory neuron,Preclinical AD pathology,,Early AD pathology,,,False,,,286,pb_354
+GSE287652,GSE287652:AD1,Entorhinal cortex,Inhibitory neuron,Preclinical AD pathology,,Early AD pathology,,,False,,,235,pb_355
+GSE287652,GSE287652:AD1,Entorhinal cortex,Microglia/PVM,Preclinical AD pathology,,Early AD pathology,,,False,,,44,pb_356
+GSE287652,GSE287652:AD1,Entorhinal cortex,OPC,Preclinical AD pathology,,Early AD pathology,,,False,,,189,pb_357
+GSE287652,GSE287652:AD1,Entorhinal cortex,Oligodendrocyte,Preclinical AD pathology,,Early AD pathology,,,False,,,620,pb_358
+GSE287652,GSE287652:AD1,Entorhinal cortex,Pericyte/SMC,Preclinical AD pathology,,Early AD pathology,,,False,,,48,pb_359
+GSE287652,GSE287652:AD1,Entorhinal cortex,T/NK lymphocyte,Preclinical AD pathology,,Early AD pathology,,,False,,,7,pb_360
+GSE287652,GSE287652:AD1,Entorhinal cortex,VLMC/Fibroblast,Preclinical AD pathology,,Early AD pathology,,,False,,,11,pb_361
+GSE287652,GSE287652:AD2b,Entorhinal cortex,Astrocyte,Preclinical AD pathology,,Early AD pathology,,,False,,,138,pb_362
+GSE287652,GSE287652:AD2b,Entorhinal cortex,Excitatory neuron,Preclinical AD pathology,,Early AD pathology,,,False,,,298,pb_363
+GSE287652,GSE287652:AD2b,Entorhinal cortex,Inhibitory neuron,Preclinical AD pathology,,Early AD pathology,,,False,,,128,pb_364
+GSE287652,GSE287652:AD2b,Entorhinal cortex,Microglia/PVM,Preclinical AD pathology,,Early AD pathology,,,False,,,102,pb_365
+GSE287652,GSE287652:AD2b,Entorhinal cortex,OPC,Preclinical AD pathology,,Early AD pathology,,,False,,,79,pb_366
+GSE287652,GSE287652:AD2b,Entorhinal cortex,Oligodendrocyte,Preclinical AD pathology,,Early AD pathology,,,False,,,337,pb_367
+GSE287652,GSE287652:AD2b,Entorhinal cortex,Pericyte/SMC,Preclinical AD pathology,,Early AD pathology,,,False,,,1,pb_368
+GSE287652,GSE287652:AD2b,Entorhinal cortex,T/NK lymphocyte,Preclinical AD pathology,,Early AD pathology,,,False,,,1,pb_369
+GSE287652,GSE287652:AD3b,Entorhinal cortex,Astrocyte,Preclinical AD pathology,,Early AD pathology,,,False,,,224,pb_370
+GSE287652,GSE287652:AD3b,Entorhinal cortex,Endothelial,Preclinical AD pathology,,Early AD pathology,,,False,,,5,pb_371
+GSE287652,GSE287652:AD3b,Entorhinal cortex,Excitatory neuron,Preclinical AD pathology,,Early AD pathology,,,False,,,874,pb_372
+GSE287652,GSE287652:AD3b,Entorhinal cortex,Inhibitory neuron,Preclinical AD pathology,,Early AD pathology,,,False,,,316,pb_373
+GSE287652,GSE287652:AD3b,Entorhinal cortex,Microglia/PVM,Preclinical AD pathology,,Early AD pathology,,,False,,,142,pb_374
+GSE287652,GSE287652:AD3b,Entorhinal cortex,OPC,Preclinical AD pathology,,Early AD pathology,,,False,,,120,pb_375
+GSE287652,GSE287652:AD3b,Entorhinal cortex,Oligodendrocyte,Preclinical AD pathology,,Early AD pathology,,,False,,,977,pb_376
+GSE287652,GSE287652:AD3b,Entorhinal cortex,T/NK lymphocyte,Preclinical AD pathology,,Early AD pathology,,,False,,,2,pb_377
+GSE287652,GSE287652:AD3b,Entorhinal cortex,VLMC/Fibroblast,Preclinical AD pathology,,Early AD pathology,,,False,,,3,pb_378
+GSE287652,GSE287652:AD4,Entorhinal cortex,Astrocyte,Preclinical AD pathology,,Early AD pathology,,,False,,,447,pb_379
+GSE287652,GSE287652:AD4,Entorhinal cortex,Endothelial,Preclinical AD pathology,,Early AD pathology,,,False,,,57,pb_380
+GSE287652,GSE287652:AD4,Entorhinal cortex,Ependymal,Preclinical AD pathology,,Early AD pathology,,,False,,,9,pb_381
+GSE287652,GSE287652:AD4,Entorhinal cortex,Excitatory neuron,Preclinical AD pathology,,Early AD pathology,,,False,,,729,pb_382
+GSE287652,GSE287652:AD4,Entorhinal cortex,Inhibitory neuron,Preclinical AD pathology,,Early AD pathology,,,False,,,288,pb_383
+GSE287652,GSE287652:AD4,Entorhinal cortex,Microglia/PVM,Preclinical AD pathology,,Early AD pathology,,,False,,,258,pb_384
+GSE287652,GSE287652:AD4,Entorhinal cortex,OPC,Preclinical AD pathology,,Early AD pathology,,,False,,,170,pb_385
+GSE287652,GSE287652:AD4,Entorhinal cortex,Oligodendrocyte,Preclinical AD pathology,,Early AD pathology,,,False,,,1575,pb_386
+GSE287652,GSE287652:AD4,Entorhinal cortex,Pericyte/SMC,Preclinical AD pathology,,Early AD pathology,,,False,,,48,pb_387
+GSE287652,GSE287652:AD4,Entorhinal cortex,T/NK lymphocyte,Preclinical AD pathology,,Early AD pathology,,,False,,,4,pb_388
+GSE287652,GSE287652:AD4,Entorhinal cortex,VLMC/Fibroblast,Preclinical AD pathology,,Early AD pathology,,,False,,,37,pb_389
+GSE287652,GSE287652:AD5,Entorhinal cortex,Astrocyte,Preclinical AD pathology,,Early AD pathology,,,False,,,91,pb_390
+GSE287652,GSE287652:AD5,Entorhinal cortex,Endothelial,Preclinical AD pathology,,Early AD pathology,,,False,,,5,pb_391
+GSE287652,GSE287652:AD5,Entorhinal cortex,Ependymal,Preclinical AD pathology,,Early AD pathology,,,False,,,7,pb_392
+GSE287652,GSE287652:AD5,Entorhinal cortex,Excitatory neuron,Preclinical AD pathology,,Early AD pathology,,,False,,,328,pb_393
+GSE287652,GSE287652:AD5,Entorhinal cortex,Inhibitory neuron,Preclinical AD pathology,,Early AD pathology,,,False,,,121,pb_394
+GSE287652,GSE287652:AD5,Entorhinal cortex,Microglia/PVM,Preclinical AD pathology,,Early AD pathology,,,False,,,84,pb_395
+GSE287652,GSE287652:AD5,Entorhinal cortex,OPC,Preclinical AD pathology,,Early AD pathology,,,False,,,51,pb_396
+GSE287652,GSE287652:AD5,Entorhinal cortex,Oligodendrocyte,Preclinical AD pathology,,Early AD pathology,,,False,,,957,pb_397
+GSE287652,GSE287652:AD5,Entorhinal cortex,Pericyte/SMC,Preclinical AD pathology,,Early AD pathology,,,False,,,8,pb_398
+GSE287652,GSE287652:AD5,Entorhinal cortex,VLMC/Fibroblast,Preclinical AD pathology,,Early AD pathology,,,False,,,3,pb_399
+GSE287652,GSE287652:C1,Entorhinal cortex,Astrocyte,Control,,Control,,,False,,,193,pb_400
+GSE287652,GSE287652:C1,Entorhinal cortex,Endothelial,Control,,Control,,,False,,,36,pb_401
+GSE287652,GSE287652:C1,Entorhinal cortex,Excitatory neuron,Control,,Control,,,False,,,142,pb_402
+GSE287652,GSE287652:C1,Entorhinal cortex,Inhibitory neuron,Control,,Control,,,False,,,270,pb_403
+GSE287652,GSE287652:C1,Entorhinal cortex,Microglia/PVM,Control,,Control,,,False,,,113,pb_404
+GSE287652,GSE287652:C1,Entorhinal cortex,OPC,Control,,Control,,,False,,,155,pb_405
+GSE287652,GSE287652:C1,Entorhinal cortex,Oligodendrocyte,Control,,Control,,,False,,,816,pb_406
+GSE287652,GSE287652:C1,Entorhinal cortex,Pericyte/SMC,Control,,Control,,,False,,,78,pb_407
+GSE287652,GSE287652:C1,Entorhinal cortex,T/NK lymphocyte,Control,,Control,,,False,,,8,pb_408
+GSE287652,GSE287652:C1,Entorhinal cortex,VLMC/Fibroblast,Control,,Control,,,False,,,10,pb_409
+GSE287652,GSE287652:C2,Entorhinal cortex,Astrocyte,Control,,Control,,,False,,,81,pb_410
+GSE287652,GSE287652:C2,Entorhinal cortex,Endothelial,Control,,Control,,,False,,,22,pb_411
+GSE287652,GSE287652:C2,Entorhinal cortex,Excitatory neuron,Control,,Control,,,False,,,11,pb_412
+GSE287652,GSE287652:C2,Entorhinal cortex,Inhibitory neuron,Control,,Control,,,False,,,45,pb_413
+GSE287652,GSE287652:C2,Entorhinal cortex,Microglia/PVM,Control,,Control,,,False,,,56,pb_414
+GSE287652,GSE287652:C2,Entorhinal cortex,OPC,Control,,Control,,,False,,,46,pb_415
+GSE287652,GSE287652:C2,Entorhinal cortex,Oligodendrocyte,Control,,Control,,,False,,,441,pb_416
+GSE287652,GSE287652:C2,Entorhinal cortex,Pericyte/SMC,Control,,Control,,,False,,,25,pb_417
+GSE287652,GSE287652:C2,Entorhinal cortex,T/NK lymphocyte,Control,,Control,,,False,,,4,pb_418
+GSE287652,GSE287652:C2,Entorhinal cortex,VLMC/Fibroblast,Control,,Control,,,False,,,17,pb_419
+GSE287652,GSE287652:C3,Entorhinal cortex,Astrocyte,Control,,Control,,,False,,,122,pb_420
+GSE287652,GSE287652:C3,Entorhinal cortex,Endothelial,Control,,Control,,,False,,,11,pb_421
+GSE287652,GSE287652:C3,Entorhinal cortex,Excitatory neuron,Control,,Control,,,False,,,338,pb_422
+GSE287652,GSE287652:C3,Entorhinal cortex,Inhibitory neuron,Control,,Control,,,False,,,192,pb_423
+GSE287652,GSE287652:C3,Entorhinal cortex,Microglia/PVM,Control,,Control,,,False,,,28,pb_424
+GSE287652,GSE287652:C3,Entorhinal cortex,OPC,Control,,Control,,,False,,,41,pb_425
+GSE287652,GSE287652:C3,Entorhinal cortex,Oligodendrocyte,Control,,Control,,,False,,,241,pb_426
+GSE287652,GSE287652:C3,Entorhinal cortex,Pericyte/SMC,Control,,Control,,,False,,,4,pb_427
+GSE287652,GSE287652:C3,Entorhinal cortex,T/NK lymphocyte,Control,,Control,,,False,,,2,pb_428
+GSE287652,GSE287652:C3,Entorhinal cortex,VLMC/Fibroblast,Control,,Control,,,False,,,1,pb_429
+GSE287652,GSE287652:C4,Entorhinal cortex,Astrocyte,Control,,Control,,,False,,,92,pb_430
+GSE287652,GSE287652:C4,Entorhinal cortex,Endothelial,Control,,Control,,,False,,,34,pb_431
+GSE287652,GSE287652:C4,Entorhinal cortex,Excitatory neuron,Control,,Control,,,False,,,301,pb_432
+GSE287652,GSE287652:C4,Entorhinal cortex,Inhibitory neuron,Control,,Control,,,False,,,129,pb_433
+GSE287652,GSE287652:C4,Entorhinal cortex,Microglia/PVM,Control,,Control,,,False,,,55,pb_434
+GSE287652,GSE287652:C4,Entorhinal cortex,OPC,Control,,Control,,,False,,,50,pb_435
+GSE287652,GSE287652:C4,Entorhinal cortex,Oligodendrocyte,Control,,Control,,,False,,,229,pb_436
+GSE287652,GSE287652:C4,Entorhinal cortex,Pericyte/SMC,Control,,Control,,,False,,,11,pb_437
+GSE287652,GSE287652:C4,Entorhinal cortex,T/NK lymphocyte,Control,,Control,,,False,,,3,pb_438
+GSE287652,GSE287652:C4,Entorhinal cortex,VLMC/Fibroblast,Control,,Control,,,False,,,9,pb_439
+GSE287652,GSE287652:C5,Entorhinal cortex,Astrocyte,Control,,Control,,,False,,,638,pb_440
+GSE287652,GSE287652:C5,Entorhinal cortex,Endothelial,Control,,Control,,,False,,,64,pb_441
+GSE287652,GSE287652:C5,Entorhinal cortex,Excitatory neuron,Control,,Control,,,False,,,1029,pb_442
+GSE287652,GSE287652:C5,Entorhinal cortex,Inhibitory neuron,Control,,Control,,,False,,,459,pb_443
+GSE287652,GSE287652:C5,Entorhinal cortex,Microglia/PVM,Control,,Control,,,False,,,350,pb_444
+GSE287652,GSE287652:C5,Entorhinal cortex,OPC,Control,,Control,,,False,,,193,pb_445
+GSE287652,GSE287652:C5,Entorhinal cortex,Oligodendrocyte,Control,,Control,,,False,,,578,pb_446
+GSE287652,GSE287652:C5,Entorhinal cortex,Pericyte/SMC,Control,,Control,,,False,,,37,pb_447
+GSE287652,GSE287652:C5,Entorhinal cortex,T/NK lymphocyte,Control,,Control,,,False,,,3,pb_448
+GSE287652,GSE287652:C5,Entorhinal cortex,VLMC/Fibroblast,Control,,Control,,,False,,,25,pb_449
+GSE303823,GSE303823:ADD_4,PFC,Astrocyte,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,1878,pb_450
+GSE303823,GSE303823:ADD_4,PFC,Endothelial,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,43,pb_451
+GSE303823,GSE303823:ADD_4,PFC,Ependymal,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,1,pb_452
+GSE303823,GSE303823:ADD_4,PFC,Excitatory neuron,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,3691,pb_453
+GSE303823,GSE303823:ADD_4,PFC,Inhibitory neuron,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,1446,pb_454
+GSE303823,GSE303823:ADD_4,PFC,Microglia/PVM,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,419,pb_455
+GSE303823,GSE303823:ADD_4,PFC,OPC,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,541,pb_456
+GSE303823,GSE303823:ADD_4,PFC,Oligodendrocyte,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,2180,pb_457
+GSE303823,GSE303823:ADD_4,PFC,Pericyte/SMC,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,44,pb_458
+GSE303823,GSE303823:ADD_4,PFC,T/NK lymphocyte,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,1,pb_459
+GSE303823,GSE303823:ADD_4,PFC,VLMC/Fibroblast,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,7,pb_460
+GSE303823,GSE303823:ADD_5,PFC,Astrocyte,AD,AD (clinical dementia; onset not stated),AD,,M,False,,,951,pb_461
+GSE303823,GSE303823:ADD_5,PFC,Endothelial,AD,AD (clinical dementia; onset not stated),AD,,M,False,,,31,pb_462
+GSE303823,GSE303823:ADD_5,PFC,Excitatory neuron,AD,AD (clinical dementia; onset not stated),AD,,M,False,,,412,pb_463
+GSE303823,GSE303823:ADD_5,PFC,Inhibitory neuron,AD,AD (clinical dementia; onset not stated),AD,,M,False,,,346,pb_464
+GSE303823,GSE303823:ADD_5,PFC,Microglia/PVM,AD,AD (clinical dementia; onset not stated),AD,,M,False,,,282,pb_465
+GSE303823,GSE303823:ADD_5,PFC,OPC,AD,AD (clinical dementia; onset not stated),AD,,M,False,,,437,pb_466
+GSE303823,GSE303823:ADD_5,PFC,Oligodendrocyte,AD,AD (clinical dementia; onset not stated),AD,,M,False,,,3177,pb_467
+GSE303823,GSE303823:ADD_5,PFC,Pericyte/SMC,AD,AD (clinical dementia; onset not stated),AD,,M,False,,,22,pb_468
+GSE303823,GSE303823:ADD_5,PFC,VLMC/Fibroblast,AD,AD (clinical dementia; onset not stated),AD,,M,False,,,7,pb_469
+GSE303823,GSE303823:ADD_6,PFC,Astrocyte,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,547,pb_470
+GSE303823,GSE303823:ADD_6,PFC,Endothelial,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,33,pb_471
+GSE303823,GSE303823:ADD_6,PFC,Excitatory neuron,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,1677,pb_472
+GSE303823,GSE303823:ADD_6,PFC,Inhibitory neuron,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,729,pb_473
+GSE303823,GSE303823:ADD_6,PFC,Microglia/PVM,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,222,pb_474
+GSE303823,GSE303823:ADD_6,PFC,OPC,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,265,pb_475
+GSE303823,GSE303823:ADD_6,PFC,Oligodendrocyte,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,5861,pb_476
+GSE303823,GSE303823:ADD_6,PFC,Pericyte/SMC,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,17,pb_477
+GSE303823,GSE303823:ADD_6,PFC,VLMC/Fibroblast,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,6,pb_478
+GSE303823,GSE303823:ADD_7,PFC,Astrocyte,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,83,pb_479
+GSE303823,GSE303823:ADD_7,PFC,Endothelial,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,2,pb_480
+GSE303823,GSE303823:ADD_7,PFC,Excitatory neuron,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,263,pb_481
+GSE303823,GSE303823:ADD_7,PFC,Inhibitory neuron,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,72,pb_482
+GSE303823,GSE303823:ADD_7,PFC,Microglia/PVM,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,190,pb_483
+GSE303823,GSE303823:ADD_7,PFC,OPC,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,128,pb_484
+GSE303823,GSE303823:ADD_7,PFC,Oligodendrocyte,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,6195,pb_485
+GSE303823,GSE303823:ADD_7,PFC,Pericyte/SMC,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,2,pb_486
+GSE303823,GSE303823:ADD_7,PFC,VLMC/Fibroblast,AD,AD (clinical dementia; onset not stated),AD,,F,False,,,6,pb_487
+GSE303823,GSE303823:CTRL_4,PFC,Astrocyte,Control,,Control,,F,False,,,1272,pb_488
+GSE303823,GSE303823:CTRL_4,PFC,Endothelial,Control,,Control,,F,False,,,29,pb_489
+GSE303823,GSE303823:CTRL_4,PFC,Excitatory neuron,Control,,Control,,F,False,,,3335,pb_490
+GSE303823,GSE303823:CTRL_4,PFC,Inhibitory neuron,Control,,Control,,F,False,,,1425,pb_491
+GSE303823,GSE303823:CTRL_4,PFC,Microglia/PVM,Control,,Control,,F,False,,,136,pb_492
+GSE303823,GSE303823:CTRL_4,PFC,OPC,Control,,Control,,F,False,,,344,pb_493
+GSE303823,GSE303823:CTRL_4,PFC,Oligodendrocyte,Control,,Control,,F,False,,,902,pb_494
+GSE303823,GSE303823:CTRL_4,PFC,Pericyte/SMC,Control,,Control,,F,False,,,22,pb_495
+GSE303823,GSE303823:CTRL_4,PFC,T/NK lymphocyte,Control,,Control,,F,False,,,2,pb_496
+GSE303823,GSE303823:CTRL_4,PFC,VLMC/Fibroblast,Control,,Control,,F,False,,,21,pb_497
+GSE303823,GSE303823:CTRL_5,PFC,Astrocyte,Control,,Control,,M,False,,,147,pb_498
+GSE303823,GSE303823:CTRL_5,PFC,Endothelial,Control,,Control,,M,False,,,6,pb_499
+GSE303823,GSE303823:CTRL_5,PFC,Excitatory neuron,Control,,Control,,M,False,,,873,pb_500
+GSE303823,GSE303823:CTRL_5,PFC,Inhibitory neuron,Control,,Control,,M,False,,,405,pb_501
+GSE303823,GSE303823:CTRL_5,PFC,Microglia/PVM,Control,,Control,,M,False,,,20,pb_502
+GSE303823,GSE303823:CTRL_5,PFC,OPC,Control,,Control,,M,False,,,74,pb_503
+GSE303823,GSE303823:CTRL_5,PFC,Oligodendrocyte,Control,,Control,,M,False,,,1290,pb_504
+GSE303823,GSE303823:CTRL_5,PFC,Pericyte/SMC,Control,,Control,,M,False,,,16,pb_505
+GSE303823,GSE303823:CTRL_5,PFC,T/NK lymphocyte,Control,,Control,,M,False,,,1,pb_506
+GSE303823,GSE303823:CTRL_5,PFC,VLMC/Fibroblast,Control,,Control,,M,False,,,1,pb_507
+GSE303823,GSE303823:CTRL_6,PFC,Astrocyte,Control,,Control,,M,False,,,711,pb_508
+GSE303823,GSE303823:CTRL_6,PFC,Endothelial,Control,,Control,,M,False,,,10,pb_509
+GSE303823,GSE303823:CTRL_6,PFC,Excitatory neuron,Control,,Control,,M,False,,,4445,pb_510
+GSE303823,GSE303823:CTRL_6,PFC,Inhibitory neuron,Control,,Control,,M,False,,,1984,pb_511
+GSE303823,GSE303823:CTRL_6,PFC,Microglia/PVM,Control,,Control,,M,False,,,138,pb_512
+GSE303823,GSE303823:CTRL_6,PFC,OPC,Control,,Control,,M,False,,,304,pb_513
+GSE303823,GSE303823:CTRL_6,PFC,Oligodendrocyte,Control,,Control,,M,False,,,1517,pb_514
+GSE303823,GSE303823:CTRL_6,PFC,Pericyte/SMC,Control,,Control,,M,False,,,14,pb_515
+GSE303823,GSE303823:CTRL_6,PFC,VLMC/Fibroblast,Control,,Control,,M,False,,,18,pb_516
+GSE303823,GSE303823:CTRL_7,PFC,Astrocyte,Control,,Control,,F,False,,,88,pb_517
+GSE303823,GSE303823:CTRL_7,PFC,Endothelial,Control,,Control,,F,False,,,14,pb_518
+GSE303823,GSE303823:CTRL_7,PFC,Ependymal,Control,,Control,,F,False,,,1,pb_519
+GSE303823,GSE303823:CTRL_7,PFC,Excitatory neuron,Control,,Control,,F,False,,,298,pb_520
+GSE303823,GSE303823:CTRL_7,PFC,Inhibitory neuron,Control,,Control,,F,False,,,109,pb_521
+GSE303823,GSE303823:CTRL_7,PFC,Microglia/PVM,Control,,Control,,F,False,,,25,pb_522
+GSE303823,GSE303823:CTRL_7,PFC,OPC,Control,,Control,,F,False,,,52,pb_523
+GSE303823,GSE303823:CTRL_7,PFC,Oligodendrocyte,Control,,Control,,F,False,,,480,pb_524
+GSE303823,GSE303823:CTRL_7,PFC,Pericyte/SMC,Control,,Control,,F,False,,,4,pb_525
+GSE303823,GSE303823:CTRL_7,PFC,VLMC/Fibroblast,Control,,Control,,F,False,,,7,pb_526
+GSE303823,GSE303823:DLB_2,PFC,Astrocyte,DLB,,Other neurodegeneration,,M,False,,,956,pb_527
+GSE303823,GSE303823:DLB_2,PFC,Endothelial,DLB,,Other neurodegeneration,,M,False,,,35,pb_528
+GSE303823,GSE303823:DLB_2,PFC,Ependymal,DLB,,Other neurodegeneration,,M,False,,,132,pb_529
+GSE303823,GSE303823:DLB_2,PFC,Excitatory neuron,DLB,,Other neurodegeneration,,M,False,,,2,pb_530
+GSE303823,GSE303823:DLB_2,PFC,Inhibitory neuron,DLB,,Other neurodegeneration,,M,False,,,2507,pb_531
+GSE303823,GSE303823:DLB_2,PFC,Microglia/PVM,DLB,,Other neurodegeneration,,M,False,,,213,pb_532
+GSE303823,GSE303823:DLB_2,PFC,OPC,DLB,,Other neurodegeneration,,M,False,,,429,pb_533
+GSE303823,GSE303823:DLB_2,PFC,Oligodendrocyte,DLB,,Other neurodegeneration,,M,False,,,2243,pb_534
+GSE303823,GSE303823:DLB_2,PFC,Pericyte/SMC,DLB,,Other neurodegeneration,,M,False,,,3,pb_535
+GSE303823,GSE303823:DLB_2,PFC,T/NK lymphocyte,DLB,,Other neurodegeneration,,M,False,,,2,pb_536
+GSE303823,GSE303823:DLB_2,PFC,VLMC/Fibroblast,DLB,,Other neurodegeneration,,M,False,,,24,pb_537
+GSE303823,GSE303823:DLB_4,PFC,Astrocyte,DLB,,Other neurodegeneration,,F,False,,,40,pb_538
+GSE303823,GSE303823:DLB_4,PFC,Endothelial,DLB,,Other neurodegeneration,,F,False,,,1,pb_539
+GSE303823,GSE303823:DLB_4,PFC,Ependymal,DLB,,Other neurodegeneration,,F,False,,,2,pb_540
+GSE303823,GSE303823:DLB_4,PFC,Excitatory neuron,DLB,,Other neurodegeneration,,F,False,,,7,pb_541
+GSE303823,GSE303823:DLB_4,PFC,Inhibitory neuron,DLB,,Other neurodegeneration,,F,False,,,2,pb_542
+GSE303823,GSE303823:DLB_4,PFC,Microglia/PVM,DLB,,Other neurodegeneration,,F,False,,,23,pb_543
+GSE303823,GSE303823:DLB_4,PFC,OPC,DLB,,Other neurodegeneration,,F,False,,,3,pb_544
+GSE303823,GSE303823:DLB_4,PFC,Oligodendrocyte,DLB,,Other neurodegeneration,,F,False,,,158,pb_545
+GSE303823,GSE303823:DLB_4,PFC,VLMC/Fibroblast,DLB,,Other neurodegeneration,,F,False,,,1,pb_546
+GSE303823,GSE303823:DLB_5,PFC,Astrocyte,DLB,,Other neurodegeneration,,M,False,,,48,pb_547
+GSE303823,GSE303823:DLB_5,PFC,Endothelial,DLB,,Other neurodegeneration,,M,False,,,17,pb_548
+GSE303823,GSE303823:DLB_5,PFC,Ependymal,DLB,,Other neurodegeneration,,M,False,,,1,pb_549
+GSE303823,GSE303823:DLB_5,PFC,Inhibitory neuron,DLB,,Other neurodegeneration,,M,False,,,358,pb_550
+GSE303823,GSE303823:DLB_5,PFC,Microglia/PVM,DLB,,Other neurodegeneration,,M,False,,,55,pb_551
+GSE303823,GSE303823:DLB_5,PFC,OPC,DLB,,Other neurodegeneration,,M,False,,,62,pb_552
+GSE303823,GSE303823:DLB_5,PFC,Oligodendrocyte,DLB,,Other neurodegeneration,,M,False,,,245,pb_553
+GSE303823,GSE303823:DLB_5,PFC,Pericyte/SMC,DLB,,Other neurodegeneration,,M,False,,,12,pb_554
+GSE303823,GSE303823:DLB_5,PFC,T/NK lymphocyte,DLB,,Other neurodegeneration,,M,False,,,13,pb_555
+GSE303823,GSE303823:DLB_5,PFC,VLMC/Fibroblast,DLB,,Other neurodegeneration,,M,False,,,10,pb_556
+GSE303823,GSE303823:DLB_6,PFC,Astrocyte,DLB,,Other neurodegeneration,,F,False,,,672,pb_557
+GSE303823,GSE303823:DLB_6,PFC,Endothelial,DLB,,Other neurodegeneration,,F,False,,,31,pb_558
+GSE303823,GSE303823:DLB_6,PFC,Ependymal,DLB,,Other neurodegeneration,,F,False,,,953,pb_559
+GSE303823,GSE303823:DLB_6,PFC,Excitatory neuron,DLB,,Other neurodegeneration,,F,False,,,123,pb_560
+GSE303823,GSE303823:DLB_6,PFC,Inhibitory neuron,DLB,,Other neurodegeneration,,F,False,,,1439,pb_561
+GSE303823,GSE303823:DLB_6,PFC,Microglia/PVM,DLB,,Other neurodegeneration,,F,False,,,305,pb_562
+GSE303823,GSE303823:DLB_6,PFC,OPC,DLB,,Other neurodegeneration,,F,False,,,282,pb_563
+GSE303823,GSE303823:DLB_6,PFC,Oligodendrocyte,DLB,,Other neurodegeneration,,F,False,,,923,pb_564
+GSE303823,GSE303823:DLB_6,PFC,Pericyte/SMC,DLB,,Other neurodegeneration,,F,False,,,7,pb_565
+GSE303823,GSE303823:DLB_6,PFC,T/NK lymphocyte,DLB,,Other neurodegeneration,,F,False,,,3,pb_566
+GSE303823,GSE303823:DLB_6,PFC,VLMC/Fibroblast,DLB,,Other neurodegeneration,,F,False,,,2,pb_567
+GSE303823,GSE303823:DLB_7,PFC,Astrocyte,DLB,,Other neurodegeneration,,M,False,,,224,pb_568
+GSE303823,GSE303823:DLB_7,PFC,Endothelial,DLB,,Other neurodegeneration,,M,False,,,32,pb_569
+GSE303823,GSE303823:DLB_7,PFC,Ependymal,DLB,,Other neurodegeneration,,M,False,,,1,pb_570
+GSE303823,GSE303823:DLB_7,PFC,Inhibitory neuron,DLB,,Other neurodegeneration,,M,False,,,3348,pb_571
+GSE303823,GSE303823:DLB_7,PFC,Microglia/PVM,DLB,,Other neurodegeneration,,M,False,,,151,pb_572
+GSE303823,GSE303823:DLB_7,PFC,OPC,DLB,,Other neurodegeneration,,M,False,,,316,pb_573
+GSE303823,GSE303823:DLB_7,PFC,Oligodendrocyte,DLB,,Other neurodegeneration,,M,False,,,651,pb_574
+GSE303823,GSE303823:DLB_7,PFC,Pericyte/SMC,DLB,,Other neurodegeneration,,M,False,,,17,pb_575
+GSE303823,GSE303823:DLB_7,PFC,T/NK lymphocyte,DLB,,Other neurodegeneration,,M,False,,,1,pb_576
+GSE303823,GSE303823:DLB_7,PFC,VLMC/Fibroblast,DLB,,Other neurodegeneration,,M,False,,,24,pb_577
+GSE303823,GSE303823:DLB_8,PFC,Astrocyte,DLB,,Other neurodegeneration,,F,False,,,304,pb_578
+GSE303823,GSE303823:DLB_8,PFC,Endothelial,DLB,,Other neurodegeneration,,F,False,,,10,pb_579
+GSE303823,GSE303823:DLB_8,PFC,Inhibitory neuron,DLB,,Other neurodegeneration,,F,False,,,1672,pb_580
+GSE303823,GSE303823:DLB_8,PFC,Microglia/PVM,DLB,,Other neurodegeneration,,F,False,,,185,pb_581
+GSE303823,GSE303823:DLB_8,PFC,OPC,DLB,,Other neurodegeneration,,F,False,,,167,pb_582
+GSE303823,GSE303823:DLB_8,PFC,Oligodendrocyte,DLB,,Other neurodegeneration,,F,False,,,10,pb_583
+GSE303823,GSE303823:DLB_8,PFC,Pericyte/SMC,DLB,,Other neurodegeneration,,F,False,,,6,pb_584
+GSE303823,GSE303823:DLB_8,PFC,VLMC/Fibroblast,DLB,,Other neurodegeneration,,F,False,,,8,pb_585
+GSE303823,GSE303823:PDD_1,PFC,Astrocyte,PDD,,Other neurodegeneration,,F,False,,,31,pb_586
+GSE303823,GSE303823:PDD_1,PFC,Endothelial,PDD,,Other neurodegeneration,,F,False,,,1,pb_587
+GSE303823,GSE303823:PDD_1,PFC,Ependymal,PDD,,Other neurodegeneration,,F,False,,,1,pb_588
+GSE303823,GSE303823:PDD_1,PFC,Excitatory neuron,PDD,,Other neurodegeneration,,F,False,,,53,pb_589
+GSE303823,GSE303823:PDD_1,PFC,Inhibitory neuron,PDD,,Other neurodegeneration,,F,False,,,42,pb_590
+GSE303823,GSE303823:PDD_1,PFC,Microglia/PVM,PDD,,Other neurodegeneration,,F,False,,,12,pb_591
+GSE303823,GSE303823:PDD_1,PFC,OPC,PDD,,Other neurodegeneration,,F,False,,,14,pb_592
+GSE303823,GSE303823:PDD_1,PFC,Oligodendrocyte,PDD,,Other neurodegeneration,,F,False,,,200,pb_593
+GSE303823,GSE303823:PDD_1,PFC,Pericyte/SMC,PDD,,Other neurodegeneration,,F,False,,,1,pb_594
+GSE303823,GSE303823:PDD_2,PFC,Astrocyte,PDD,,Other neurodegeneration,,M,False,,,37,pb_595
+GSE303823,GSE303823:PDD_2,PFC,Endothelial,PDD,,Other neurodegeneration,,M,False,,,1,pb_596
+GSE303823,GSE303823:PDD_2,PFC,Ependymal,PDD,,Other neurodegeneration,,M,False,,,3,pb_597
+GSE303823,GSE303823:PDD_2,PFC,Inhibitory neuron,PDD,,Other neurodegeneration,,M,False,,,49,pb_598
+GSE303823,GSE303823:PDD_2,PFC,Microglia/PVM,PDD,,Other neurodegeneration,,M,False,,,21,pb_599
+GSE303823,GSE303823:PDD_2,PFC,OPC,PDD,,Other neurodegeneration,,M,False,,,7,pb_600
+GSE303823,GSE303823:PDD_2,PFC,Oligodendrocyte,PDD,,Other neurodegeneration,,M,False,,,149,pb_601
+GSE303823,GSE303823:PDD_2,PFC,VLMC/Fibroblast,PDD,,Other neurodegeneration,,M,False,,,1,pb_602
+GSE303823,GSE303823:PDD_4,PFC,Astrocyte,PDD,,Other neurodegeneration,,F,False,,,4,pb_603
+GSE303823,GSE303823:PDD_4,PFC,Excitatory neuron,PDD,,Other neurodegeneration,,F,False,,,142,pb_604
+GSE303823,GSE303823:PDD_4,PFC,Inhibitory neuron,PDD,,Other neurodegeneration,,F,False,,,42,pb_605
+GSE303823,GSE303823:PDD_4,PFC,Microglia/PVM,PDD,,Other neurodegeneration,,F,False,,,16,pb_606
+GSE303823,GSE303823:PDD_4,PFC,OPC,PDD,,Other neurodegeneration,,F,False,,,11,pb_607
+GSE303823,GSE303823:PDD_4,PFC,Oligodendrocyte,PDD,,Other neurodegeneration,,F,False,,,91,pb_608
+GSE303823,GSE303823:PDD_4,PFC,Pericyte/SMC,PDD,,Other neurodegeneration,,F,False,,,2,pb_609
+GSE303823,GSE303823:PDD_4,PFC,T/NK lymphocyte,PDD,,Other neurodegeneration,,F,False,,,2,pb_610
+GSE303823,GSE303823:PDD_4,PFC,VLMC/Fibroblast,PDD,,Other neurodegeneration,,F,False,,,2,pb_611
+GSE303823,GSE303823:PDD_5,PFC,Astrocyte,PDD,,Other neurodegeneration,,M,False,,,63,pb_612
+GSE303823,GSE303823:PDD_5,PFC,Endothelial,PDD,,Other neurodegeneration,,M,False,,,12,pb_613
+GSE303823,GSE303823:PDD_5,PFC,Ependymal,PDD,,Other neurodegeneration,,M,False,,,1,pb_614
+GSE303823,GSE303823:PDD_5,PFC,Excitatory neuron,PDD,,Other neurodegeneration,,M,False,,,295,pb_615
+GSE303823,GSE303823:PDD_5,PFC,Inhibitory neuron,PDD,,Other neurodegeneration,,M,False,,,1167,pb_616
+GSE303823,GSE303823:PDD_5,PFC,Microglia/PVM,PDD,,Other neurodegeneration,,M,False,,,124,pb_617
+GSE303823,GSE303823:PDD_5,PFC,OPC,PDD,,Other neurodegeneration,,M,False,,,133,pb_618
+GSE303823,GSE303823:PDD_5,PFC,Oligodendrocyte,PDD,,Other neurodegeneration,,M,False,,,1169,pb_619
+GSE303823,GSE303823:PDD_5,PFC,Pericyte/SMC,PDD,,Other neurodegeneration,,M,False,,,3,pb_620
+GSE303823,GSE303823:PDD_5,PFC,VLMC/Fibroblast,PDD,,Other neurodegeneration,,M,False,,,5,pb_621
+GSE303823,GSE303823:PDD_7,PFC,Astrocyte,PDD,,Other neurodegeneration,,F,False,,,157,pb_622
+GSE303823,GSE303823:PDD_7,PFC,Endothelial,PDD,,Other neurodegeneration,,F,False,,,5,pb_623
+GSE303823,GSE303823:PDD_7,PFC,Ependymal,PDD,,Other neurodegeneration,,F,False,,,12,pb_624
+GSE303823,GSE303823:PDD_7,PFC,Excitatory neuron,PDD,,Other neurodegeneration,,F,False,,,1,pb_625
+GSE303823,GSE303823:PDD_7,PFC,Inhibitory neuron,PDD,,Other neurodegeneration,,F,False,,,1202,pb_626
+GSE303823,GSE303823:PDD_7,PFC,Microglia/PVM,PDD,,Other neurodegeneration,,F,False,,,85,pb_627
+GSE303823,GSE303823:PDD_7,PFC,OPC,PDD,,Other neurodegeneration,,F,False,,,87,pb_628
+GSE303823,GSE303823:PDD_7,PFC,Oligodendrocyte,PDD,,Other neurodegeneration,,F,False,,,442,pb_629
+GSE303823,GSE303823:PDD_7,PFC,Pericyte/SMC,PDD,,Other neurodegeneration,,F,False,,,4,pb_630
+GSE303823,GSE303823:PDD_7,PFC,VLMC/Fibroblast,PDD,,Other neurodegeneration,,F,False,,,6,pb_631
+GSE303823,GSE303823:PDD_9,PFC,Astrocyte,PDD,,Other neurodegeneration,,M,False,,,408,pb_632
+GSE303823,GSE303823:PDD_9,PFC,Endothelial,PDD,,Other neurodegeneration,,M,False,,,142,pb_633
+GSE303823,GSE303823:PDD_9,PFC,Excitatory neuron,PDD,,Other neurodegeneration,,M,False,,,1837,pb_634
+GSE303823,GSE303823:PDD_9,PFC,Inhibitory neuron,PDD,,Other neurodegeneration,,M,False,,,301,pb_635
+GSE303823,GSE303823:PDD_9,PFC,Microglia/PVM,PDD,,Other neurodegeneration,,M,False,,,150,pb_636
+GSE303823,GSE303823:PDD_9,PFC,OPC,PDD,,Other neurodegeneration,,M,False,,,99,pb_637
+GSE303823,GSE303823:PDD_9,PFC,Oligodendrocyte,PDD,,Other neurodegeneration,,M,False,,,964,pb_638
+GSE303823,GSE303823:PDD_9,PFC,Pericyte/SMC,PDD,,Other neurodegeneration,,M,False,,,14,pb_639
+GSE303823,GSE303823:PDD_9,PFC,T/NK lymphocyte,PDD,,Other neurodegeneration,,M,False,,,2,pb_640
+GSE303823,GSE303823:PDD_9,PFC,VLMC/Fibroblast,PDD,,Other neurodegeneration,,M,False,,,3,pb_641
+GSE327289,GSE327289:1020,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,63.0,F,False,,,44,pb_642
+GSE327289,GSE327289:1020,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,63.0,F,False,,,25,pb_643
+GSE327289,GSE327289:1020,ITG (BA20),Oligodendrocyte,PSP,,Other neurodegeneration,63.0,F,False,,,1,pb_644
+GSE327289,GSE327289:1020,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,63.0,F,False,,,36,pb_645
+GSE327289,GSE327289:1020,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,63.0,F,False,,,36,pb_646
+GSE327289,GSE327289:1020,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,63.0,F,False,,,5,pb_647
+GSE327289,GSE327289:1152,ITG (BA20),Astrocyte,CBD,,Other neurodegeneration,58.0,M,False,,,10,pb_648
+GSE327289,GSE327289:1152,ITG (BA20),Endothelial,CBD,,Other neurodegeneration,58.0,M,False,,,56,pb_649
+GSE327289,GSE327289:1152,ITG (BA20),Inhibitory neuron,CBD,,Other neurodegeneration,58.0,M,False,,,1,pb_650
+GSE327289,GSE327289:1152,ITG (BA20),Microglia/PVM,CBD,,Other neurodegeneration,58.0,M,False,,,82,pb_651
+GSE327289,GSE327289:1152,ITG (BA20),Pericyte/SMC,CBD,,Other neurodegeneration,58.0,M,False,,,97,pb_652
+GSE327289,GSE327289:1152,ITG (BA20),T/NK lymphocyte,CBD,,Other neurodegeneration,58.0,M,False,,,165,pb_653
+GSE327289,GSE327289:1152,ITG (BA20),VLMC/Fibroblast,CBD,,Other neurodegeneration,58.0,M,False,,,115,pb_654
+GSE327289,GSE327289:1162,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,72.0,F,False,,,161,pb_655
+GSE327289,GSE327289:1162,ITG (BA20),Ependymal,PSP,,Other neurodegeneration,72.0,F,False,,,1,pb_656
+GSE327289,GSE327289:1162,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,72.0,F,False,,,77,pb_657
+GSE327289,GSE327289:1162,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,72.0,F,False,,,81,pb_658
+GSE327289,GSE327289:1162,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,72.0,F,False,,,134,pb_659
+GSE327289,GSE327289:1162,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,72.0,F,False,,,50,pb_660
+GSE327289,GSE327289:1289,ITG (BA20),Endothelial,PiD,,Other neurodegeneration,71.0,F,False,,,25,pb_661
+GSE327289,GSE327289:1289,ITG (BA20),Inhibitory neuron,PiD,,Other neurodegeneration,71.0,F,False,,,1,pb_662
+GSE327289,GSE327289:1289,ITG (BA20),Microglia/PVM,PiD,,Other neurodegeneration,71.0,F,False,,,41,pb_663
+GSE327289,GSE327289:1289,ITG (BA20),Pericyte/SMC,PiD,,Other neurodegeneration,71.0,F,False,,,92,pb_664
+GSE327289,GSE327289:1289,ITG (BA20),T/NK lymphocyte,PiD,,Other neurodegeneration,71.0,F,False,,,17,pb_665
+GSE327289,GSE327289:1289,ITG (BA20),VLMC/Fibroblast,PiD,,Other neurodegeneration,71.0,F,False,,,10,pb_666
+GSE327289,GSE327289:1375,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,72.0,F,False,,,7,pb_667
+GSE327289,GSE327289:1375,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,72.0,F,False,,,152,pb_668
+GSE327289,GSE327289:1375,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,72.0,F,False,,,95,pb_669
+GSE327289,GSE327289:1375,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,72.0,F,False,,,173,pb_670
+GSE327289,GSE327289:1375,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,72.0,F,False,,,151,pb_671
+GSE327289,GSE327289:1375,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,72.0,F,False,,,62,pb_672
+GSE327289,GSE327289:1382,ITG (BA20),Endothelial,PiD,,Other neurodegeneration,90.0,F,False,,,65,pb_673
+GSE327289,GSE327289:1382,ITG (BA20),Microglia/PVM,PiD,,Other neurodegeneration,90.0,F,False,,,179,pb_674
+GSE327289,GSE327289:1382,ITG (BA20),Pericyte/SMC,PiD,,Other neurodegeneration,90.0,F,False,,,94,pb_675
+GSE327289,GSE327289:1382,ITG (BA20),T/NK lymphocyte,PiD,,Other neurodegeneration,90.0,F,False,,,92,pb_676
+GSE327289,GSE327289:1382,ITG (BA20),VLMC/Fibroblast,PiD,,Other neurodegeneration,90.0,F,False,,,31,pb_677
+GSE327289,GSE327289:1628,ITG (BA20),Astrocyte,AD,AD (onset not stated),AD,60.0,F,False,A+,,18,pb_678
+GSE327289,GSE327289:1628,ITG (BA20),Endothelial,AD,AD (onset not stated),AD,60.0,F,False,A+,,298,pb_679
+GSE327289,GSE327289:1628,ITG (BA20),Inhibitory neuron,AD,AD (onset not stated),AD,60.0,F,False,A+,,1,pb_680
+GSE327289,GSE327289:1628,ITG (BA20),Microglia/PVM,AD,AD (onset not stated),AD,60.0,F,False,A+,,56,pb_681
+GSE327289,GSE327289:1628,ITG (BA20),Pericyte/SMC,AD,AD (onset not stated),AD,60.0,F,False,A+,,66,pb_682
+GSE327289,GSE327289:1628,ITG (BA20),T/NK lymphocyte,AD,AD (onset not stated),AD,60.0,F,False,A+,,142,pb_683
+GSE327289,GSE327289:1628,ITG (BA20),VLMC/Fibroblast,AD,AD (onset not stated),AD,60.0,F,False,A+,,77,pb_684
+GSE327289,GSE327289:1636,ITG (BA20),Astrocyte,AD,AD (onset not stated),AD,86.0,M,False,A+,,4,pb_685
+GSE327289,GSE327289:1636,ITG (BA20),Endothelial,AD,AD (onset not stated),AD,86.0,M,False,A+,,281,pb_686
+GSE327289,GSE327289:1636,ITG (BA20),Ependymal,AD,AD (onset not stated),AD,86.0,M,False,A+,,2,pb_687
+GSE327289,GSE327289:1636,ITG (BA20),Microglia/PVM,AD,AD (onset not stated),AD,86.0,M,False,A+,,44,pb_688
+GSE327289,GSE327289:1636,ITG (BA20),Pericyte/SMC,AD,AD (onset not stated),AD,86.0,M,False,A+,,58,pb_689
+GSE327289,GSE327289:1636,ITG (BA20),T/NK lymphocyte,AD,AD (onset not stated),AD,86.0,M,False,A+,,98,pb_690
+GSE327289,GSE327289:1636,ITG (BA20),VLMC/Fibroblast,AD,AD (onset not stated),AD,86.0,M,False,A+,,83,pb_691
+GSE327289,GSE327289:1663,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,78.0,M,False,,,3,pb_692
+GSE327289,GSE327289:1663,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,78.0,M,False,,,7,pb_693
+GSE327289,GSE327289:1663,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,78.0,M,False,,,71,pb_694
+GSE327289,GSE327289:1663,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,78.0,M,False,,,23,pb_695
+GSE327289,GSE327289:1663,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,78.0,M,False,,,24,pb_696
+GSE327289,GSE327289:1663,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,78.0,M,False,,,65,pb_697
+GSE327289,GSE327289:1668,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,69.0,M,False,,,43,pb_698
+GSE327289,GSE327289:1668,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,69.0,M,False,,,15,pb_699
+GSE327289,GSE327289:1668,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,69.0,M,False,,,27,pb_700
+GSE327289,GSE327289:1668,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,69.0,M,False,,,33,pb_701
+GSE327289,GSE327289:1668,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,69.0,M,False,,,42,pb_702
+GSE327289,GSE327289:1669,ITG (BA20),Astrocyte,Control,,Control,86.0,M,False,A-,,28,pb_703
+GSE327289,GSE327289:1669,ITG (BA20),Endothelial,Control,,Control,86.0,M,False,A-,,261,pb_704
+GSE327289,GSE327289:1669,ITG (BA20),Excitatory neuron,Control,,Control,86.0,M,False,A-,,1,pb_705
+GSE327289,GSE327289:1669,ITG (BA20),Inhibitory neuron,Control,,Control,86.0,M,False,A-,,4,pb_706
+GSE327289,GSE327289:1669,ITG (BA20),Microglia/PVM,Control,,Control,86.0,M,False,A-,,417,pb_707
+GSE327289,GSE327289:1669,ITG (BA20),Pericyte/SMC,Control,,Control,86.0,M,False,A-,,221,pb_708
+GSE327289,GSE327289:1669,ITG (BA20),T/NK lymphocyte,Control,,Control,86.0,M,False,A-,,579,pb_709
+GSE327289,GSE327289:1669,ITG (BA20),VLMC/Fibroblast,Control,,Control,86.0,M,False,A-,,103,pb_710
+GSE327289,GSE327289:1691,ITG (BA20),Astrocyte,PiD,,Other neurodegeneration,33.0,M,False,,,2,pb_711
+GSE327289,GSE327289:1691,ITG (BA20),Endothelial,PiD,,Other neurodegeneration,33.0,M,False,,,50,pb_712
+GSE327289,GSE327289:1691,ITG (BA20),Microglia/PVM,PiD,,Other neurodegeneration,33.0,M,False,,,43,pb_713
+GSE327289,GSE327289:1691,ITG (BA20),Pericyte/SMC,PiD,,Other neurodegeneration,33.0,M,False,,,99,pb_714
+GSE327289,GSE327289:1691,ITG (BA20),T/NK lymphocyte,PiD,,Other neurodegeneration,33.0,M,False,,,128,pb_715
+GSE327289,GSE327289:1691,ITG (BA20),VLMC/Fibroblast,PiD,,Other neurodegeneration,33.0,M,False,,,48,pb_716
+GSE327289,GSE327289:1703,ITG (BA20),Astrocyte,Control,,Control,73.0,F,False,A-,,17,pb_717
+GSE327289,GSE327289:1703,ITG (BA20),Endothelial,Control,,Control,73.0,F,False,A-,,459,pb_718
+GSE327289,GSE327289:1703,ITG (BA20),Inhibitory neuron,Control,,Control,73.0,F,False,A-,,1,pb_719
+GSE327289,GSE327289:1703,ITG (BA20),Microglia/PVM,Control,,Control,73.0,F,False,A-,,213,pb_720
+GSE327289,GSE327289:1703,ITG (BA20),Pericyte/SMC,Control,,Control,73.0,F,False,A-,,258,pb_721
+GSE327289,GSE327289:1703,ITG (BA20),T/NK lymphocyte,Control,,Control,73.0,F,False,A-,,149,pb_722
+GSE327289,GSE327289:1703,ITG (BA20),VLMC/Fibroblast,Control,,Control,73.0,F,False,A-,,70,pb_723
+GSE327289,GSE327289:1789,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,63.0,F,False,A-,,1,pb_724
+GSE327289,GSE327289:1789,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,63.0,F,False,A-,,83,pb_725
+GSE327289,GSE327289:1789,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,63.0,F,False,A-,,74,pb_726
+GSE327289,GSE327289:1789,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,63.0,F,False,A-,,64,pb_727
+GSE327289,GSE327289:1789,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,63.0,F,False,A-,,41,pb_728
+GSE327289,GSE327289:1789,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,63.0,F,False,A-,,30,pb_729
+GSE327289,GSE327289:1821,ITG (BA20),Astrocyte,Control,,Control,92.0,M,False,A-,,3,pb_730
+GSE327289,GSE327289:1821,ITG (BA20),Endothelial,Control,,Control,92.0,M,False,A-,,156,pb_731
+GSE327289,GSE327289:1821,ITG (BA20),Microglia/PVM,Control,,Control,92.0,M,False,A-,,284,pb_732
+GSE327289,GSE327289:1821,ITG (BA20),Oligodendrocyte,Control,,Control,92.0,M,False,A-,,1,pb_733
+GSE327289,GSE327289:1821,ITG (BA20),Pericyte/SMC,Control,,Control,92.0,M,False,A-,,66,pb_734
+GSE327289,GSE327289:1821,ITG (BA20),T/NK lymphocyte,Control,,Control,92.0,M,False,A-,,824,pb_735
+GSE327289,GSE327289:1821,ITG (BA20),VLMC/Fibroblast,Control,,Control,92.0,M,False,A-,,84,pb_736
+GSE327289,GSE327289:1845,ITG (BA20),Astrocyte,AD,AD (onset not stated),AD,93.0,F,False,A+,,8,pb_737
+GSE327289,GSE327289:1845,ITG (BA20),Endothelial,AD,AD (onset not stated),AD,93.0,F,False,A+,,107,pb_738
+GSE327289,GSE327289:1845,ITG (BA20),Microglia/PVM,AD,AD (onset not stated),AD,93.0,F,False,A+,,59,pb_739
+GSE327289,GSE327289:1845,ITG (BA20),Pericyte/SMC,AD,AD (onset not stated),AD,93.0,F,False,A+,,89,pb_740
+GSE327289,GSE327289:1845,ITG (BA20),T/NK lymphocyte,AD,AD (onset not stated),AD,93.0,F,False,A+,,130,pb_741
+GSE327289,GSE327289:1845,ITG (BA20),VLMC/Fibroblast,AD,AD (onset not stated),AD,93.0,F,False,A+,,60,pb_742
+GSE327289,GSE327289:1886,ITG (BA20),Astrocyte,Control,,Control,58.0,F,False,A-,,133,pb_743
+GSE327289,GSE327289:1886,ITG (BA20),Endothelial,Control,,Control,58.0,F,False,A-,,310,pb_744
+GSE327289,GSE327289:1886,ITG (BA20),Microglia/PVM,Control,,Control,58.0,F,False,A-,,46,pb_745
+GSE327289,GSE327289:1886,ITG (BA20),Pericyte/SMC,Control,,Control,58.0,F,False,A-,,60,pb_746
+GSE327289,GSE327289:1886,ITG (BA20),T/NK lymphocyte,Control,,Control,58.0,F,False,A-,,38,pb_747
+GSE327289,GSE327289:1886,ITG (BA20),VLMC/Fibroblast,Control,,Control,58.0,F,False,A-,,6,pb_748
+GSE327289,GSE327289:1895,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,81.0,F,False,A-,,4,pb_749
+GSE327289,GSE327289:1895,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,81.0,F,False,A-,,70,pb_750
+GSE327289,GSE327289:1895,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,81.0,F,False,A-,,108,pb_751
+GSE327289,GSE327289:1895,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,81.0,F,False,A-,,118,pb_752
+GSE327289,GSE327289:1895,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,81.0,F,False,A-,,46,pb_753
+GSE327289,GSE327289:1895,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,81.0,F,False,A-,,70,pb_754
+GSE327289,GSE327289:19,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,64.0,M,False,,,34,pb_755
+GSE327289,GSE327289:19,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,64.0,M,False,,,46,pb_756
+GSE327289,GSE327289:19,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,64.0,M,False,,,48,pb_757
+GSE327289,GSE327289:19,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,64.0,M,False,,,44,pb_758
+GSE327289,GSE327289:19,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,64.0,M,False,,,27,pb_759
+GSE327289,GSE327289:1926,ITG (BA20),Astrocyte,AD,AD (onset not stated),AD,82.0,F,False,A+,,8,pb_760
+GSE327289,GSE327289:1926,ITG (BA20),Endothelial,AD,AD (onset not stated),AD,82.0,F,False,A+,,425,pb_761
+GSE327289,GSE327289:1926,ITG (BA20),Microglia/PVM,AD,AD (onset not stated),AD,82.0,F,False,A+,,44,pb_762
+GSE327289,GSE327289:1926,ITG (BA20),Pericyte/SMC,AD,AD (onset not stated),AD,82.0,F,False,A+,,55,pb_763
+GSE327289,GSE327289:1926,ITG (BA20),T/NK lymphocyte,AD,AD (onset not stated),AD,82.0,F,False,A+,,35,pb_764
+GSE327289,GSE327289:1926,ITG (BA20),VLMC/Fibroblast,AD,AD (onset not stated),AD,82.0,F,False,A+,,6,pb_765
+GSE327289,GSE327289:1988,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,77.0,F,False,A-,,3,pb_766
+GSE327289,GSE327289:1988,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,77.0,F,False,A-,,152,pb_767
+GSE327289,GSE327289:1988,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,77.0,F,False,A-,,209,pb_768
+GSE327289,GSE327289:1988,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,77.0,F,False,A-,,110,pb_769
+GSE327289,GSE327289:1988,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,77.0,F,False,A-,,98,pb_770
+GSE327289,GSE327289:1988,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,77.0,F,False,A-,,126,pb_771
+GSE327289,GSE327289:1991,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,78.0,M,False,,,7,pb_772
+GSE327289,GSE327289:1991,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,78.0,M,False,,,113,pb_773
+GSE327289,GSE327289:1991,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,78.0,M,False,,,95,pb_774
+GSE327289,GSE327289:1991,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,78.0,M,False,,,127,pb_775
+GSE327289,GSE327289:1991,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,78.0,M,False,,,129,pb_776
+GSE327289,GSE327289:1991,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,78.0,M,False,,,27,pb_777
+GSE327289,GSE327289:2013,ITG (BA20),Astrocyte,CBD,,Other neurodegeneration,64.0,M,False,A-,,10,pb_778
+GSE327289,GSE327289:2013,ITG (BA20),Endothelial,CBD,,Other neurodegeneration,64.0,M,False,A-,,105,pb_779
+GSE327289,GSE327289:2013,ITG (BA20),Microglia/PVM,CBD,,Other neurodegeneration,64.0,M,False,A-,,35,pb_780
+GSE327289,GSE327289:2013,ITG (BA20),Pericyte/SMC,CBD,,Other neurodegeneration,64.0,M,False,A-,,46,pb_781
+GSE327289,GSE327289:2013,ITG (BA20),T/NK lymphocyte,CBD,,Other neurodegeneration,64.0,M,False,A-,,18,pb_782
+GSE327289,GSE327289:2013,ITG (BA20),VLMC/Fibroblast,CBD,,Other neurodegeneration,64.0,M,False,A-,,3,pb_783
+GSE327289,GSE327289:2018,ITG (BA20),Astrocyte,Control,,Control,93.0,F,False,A-,,10,pb_784
+GSE327289,GSE327289:2018,ITG (BA20),Endothelial,Control,,Control,93.0,F,False,,,544,pb_785
+GSE327289,GSE327289:2018,ITG (BA20),Microglia/PVM,Control,,Control,93.0,F,False,,,156,pb_786
+GSE327289,GSE327289:2018,ITG (BA20),Pericyte/SMC,Control,,Control,93.0,F,False,,,270,pb_787
+GSE327289,GSE327289:2018,ITG (BA20),T/NK lymphocyte,Control,,Control,93.0,F,False,,,220,pb_788
+GSE327289,GSE327289:2018,ITG (BA20),VLMC/Fibroblast,Control,,Control,93.0,F,False,,,62,pb_789
+GSE327289,GSE327289:2019,ITG (BA20),Astrocyte,AD,AD (onset not stated),AD,84.0,F,False,A+,,9,pb_790
+GSE327289,GSE327289:2019,ITG (BA20),Endothelial,AD,AD (onset not stated),AD,84.0,F,False,A+,,156,pb_791
+GSE327289,GSE327289:2019,ITG (BA20),Inhibitory neuron,AD,AD (onset not stated),AD,84.0,F,False,A+,,2,pb_792
+GSE327289,GSE327289:2019,ITG (BA20),Microglia/PVM,AD,AD (onset not stated),AD,84.0,F,False,A+,,29,pb_793
+GSE327289,GSE327289:2019,ITG (BA20),Pericyte/SMC,AD,AD (onset not stated),AD,84.0,F,False,A+,,20,pb_794
+GSE327289,GSE327289:2019,ITG (BA20),T/NK lymphocyte,AD,AD (onset not stated),AD,84.0,F,False,A+,,18,pb_795
+GSE327289,GSE327289:2019,ITG (BA20),VLMC/Fibroblast,AD,AD (onset not stated),AD,84.0,F,False,A+,,8,pb_796
+GSE327289,GSE327289:2021,ITG (BA20),Astrocyte,AD,AD (onset not stated),AD,85.0,F,False,A+,,11,pb_797
+GSE327289,GSE327289:2021,ITG (BA20),Endothelial,AD,AD (onset not stated),AD,85.0,F,False,A+,,285,pb_798
+GSE327289,GSE327289:2021,ITG (BA20),Microglia/PVM,AD,AD (onset not stated),AD,85.0,F,False,A+,,28,pb_799
+GSE327289,GSE327289:2021,ITG (BA20),Oligodendrocyte,AD,AD (onset not stated),AD,85.0,F,False,A+,,1,pb_800
+GSE327289,GSE327289:2021,ITG (BA20),Pericyte/SMC,AD,AD (onset not stated),AD,85.0,F,False,A+,,51,pb_801
+GSE327289,GSE327289:2021,ITG (BA20),T/NK lymphocyte,AD,AD (onset not stated),AD,85.0,F,False,A+,,8,pb_802
+GSE327289,GSE327289:2021,ITG (BA20),VLMC/Fibroblast,AD,AD (onset not stated),AD,85.0,F,False,A+,,17,pb_803
+GSE327289,GSE327289:2034,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,69.0,M,False,A-,,9,pb_804
+GSE327289,GSE327289:2034,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,69.0,M,False,A-,,81,pb_805
+GSE327289,GSE327289:2034,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,69.0,M,False,A-,,16,pb_806
+GSE327289,GSE327289:2034,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,69.0,M,False,A-,,62,pb_807
+GSE327289,GSE327289:2034,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,69.0,M,False,A-,,49,pb_808
+GSE327289,GSE327289:2034,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,69.0,M,False,A-,,18,pb_809
+GSE327289,GSE327289:2041,ITG (BA20),Endothelial,PiD,,Other neurodegeneration,73.0,F,False,A-,,60,pb_810
+GSE327289,GSE327289:2041,ITG (BA20),Ependymal,PiD,,Other neurodegeneration,73.0,F,False,A-,,5,pb_811
+GSE327289,GSE327289:2041,ITG (BA20),Microglia/PVM,PiD,,Other neurodegeneration,73.0,F,False,A-,,36,pb_812
+GSE327289,GSE327289:2041,ITG (BA20),Pericyte/SMC,PiD,,Other neurodegeneration,73.0,F,False,A-,,15,pb_813
+GSE327289,GSE327289:2041,ITG (BA20),T/NK lymphocyte,PiD,,Other neurodegeneration,73.0,F,False,A-,,37,pb_814
+GSE327289,GSE327289:2041,ITG (BA20),VLMC/Fibroblast,PiD,,Other neurodegeneration,73.0,F,False,A-,,8,pb_815
+GSE327289,GSE327289:2043,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,73.0,M,False,A-,,4,pb_816
+GSE327289,GSE327289:2043,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,73.0,M,False,A-,,71,pb_817
+GSE327289,GSE327289:2043,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,73.0,M,False,A-,,64,pb_818
+GSE327289,GSE327289:2043,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,73.0,M,False,A-,,99,pb_819
+GSE327289,GSE327289:2043,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,73.0,M,False,A-,,57,pb_820
+GSE327289,GSE327289:2043,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,73.0,M,False,A-,,29,pb_821
+GSE327289,GSE327289:2045,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,61.0,F,False,A-,,17,pb_822
+GSE327289,GSE327289:2045,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,61.0,F,False,A-,,27,pb_823
+GSE327289,GSE327289:2045,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,61.0,F,False,A-,,32,pb_824
+GSE327289,GSE327289:2045,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,61.0,F,False,A-,,54,pb_825
+GSE327289,GSE327289:2045,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,61.0,F,False,A-,,5,pb_826
+GSE327289,GSE327289:2047,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,63.0,F,False,,,1,pb_827
+GSE327289,GSE327289:2047,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,63.0,F,False,,,84,pb_828
+GSE327289,GSE327289:2047,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,63.0,F,False,,,134,pb_829
+GSE327289,GSE327289:2047,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,63.0,F,False,,,168,pb_830
+GSE327289,GSE327289:2047,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,63.0,F,False,,,61,pb_831
+GSE327289,GSE327289:2047,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,63.0,F,False,,,11,pb_832
+GSE327289,GSE327289:2057,ITG (BA20),Astrocyte,AD,AD (onset not stated),AD,85.0,M,False,A+,,12,pb_833
+GSE327289,GSE327289:2057,ITG (BA20),Endothelial,AD,AD (onset not stated),AD,85.0,M,False,A+,,625,pb_834
+GSE327289,GSE327289:2057,ITG (BA20),Inhibitory neuron,AD,AD (onset not stated),AD,85.0,M,False,A+,,1,pb_835
+GSE327289,GSE327289:2057,ITG (BA20),Microglia/PVM,AD,AD (onset not stated),AD,85.0,M,False,A+,,30,pb_836
+GSE327289,GSE327289:2057,ITG (BA20),Pericyte/SMC,AD,AD (onset not stated),AD,85.0,M,False,A+,,169,pb_837
+GSE327289,GSE327289:2057,ITG (BA20),T/NK lymphocyte,AD,AD (onset not stated),AD,85.0,M,False,A+,,92,pb_838
+GSE327289,GSE327289:2057,ITG (BA20),VLMC/Fibroblast,AD,AD (onset not stated),AD,85.0,M,False,A+,,55,pb_839
+GSE327289,GSE327289:2068,ITG (BA20),Astrocyte,Control,,Control,79.0,F,False,A-,,19,pb_840
+GSE327289,GSE327289:2068,ITG (BA20),Endothelial,Control,,Control,79.0,F,False,A-,,364,pb_841
+GSE327289,GSE327289:2068,ITG (BA20),Inhibitory neuron,Control,,Control,79.0,F,False,A-,,2,pb_842
+GSE327289,GSE327289:2068,ITG (BA20),Microglia/PVM,Control,,Control,79.0,F,False,A-,,350,pb_843
+GSE327289,GSE327289:2068,ITG (BA20),Oligodendrocyte,Control,,Control,79.0,F,False,A-,,1,pb_844
+GSE327289,GSE327289:2068,ITG (BA20),Pericyte/SMC,Control,,Control,79.0,F,False,A-,,192,pb_845
+GSE327289,GSE327289:2068,ITG (BA20),T/NK lymphocyte,Control,,Control,79.0,F,False,A-,,174,pb_846
+GSE327289,GSE327289:2068,ITG (BA20),VLMC/Fibroblast,Control,,Control,79.0,F,False,A-,,126,pb_847
+GSE327289,GSE327289:2086,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,65.0,M,False,,,11,pb_848
+GSE327289,GSE327289:2086,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,65.0,M,False,,,117,pb_849
+GSE327289,GSE327289:2086,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,65.0,M,False,,,117,pb_850
+GSE327289,GSE327289:2086,ITG (BA20),Oligodendrocyte,PSP,,Other neurodegeneration,65.0,M,False,,,1,pb_851
+GSE327289,GSE327289:2086,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,65.0,M,False,,,73,pb_852
+GSE327289,GSE327289:2086,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,65.0,M,False,,,53,pb_853
+GSE327289,GSE327289:2086,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,65.0,M,False,,,26,pb_854
+GSE327289,GSE327289:2097,ITG (BA20),Astrocyte,Control,,Control,93.0,M,False,A-,,66,pb_855
+GSE327289,GSE327289:2097,ITG (BA20),Endothelial,Control,,Control,93.0,M,False,A-,,608,pb_856
+GSE327289,GSE327289:2097,ITG (BA20),Microglia/PVM,Control,,Control,93.0,M,False,A-,,106,pb_857
+GSE327289,GSE327289:2097,ITG (BA20),Pericyte/SMC,Control,,Control,93.0,M,False,A-,,82,pb_858
+GSE327289,GSE327289:2097,ITG (BA20),T/NK lymphocyte,Control,,Control,93.0,M,False,A-,,41,pb_859
+GSE327289,GSE327289:2097,ITG (BA20),VLMC/Fibroblast,Control,,Control,93.0,M,False,A-,,49,pb_860
+GSE327289,GSE327289:2112,ITG (BA20),Astrocyte,AD,AD (onset not stated),AD,78.0,M,False,A+,,7,pb_861
+GSE327289,GSE327289:2112,ITG (BA20),Endothelial,AD,AD (onset not stated),AD,78.0,M,False,A+,,193,pb_862
+GSE327289,GSE327289:2112,ITG (BA20),Inhibitory neuron,AD,AD (onset not stated),AD,78.0,M,False,A+,,1,pb_863
+GSE327289,GSE327289:2112,ITG (BA20),Microglia/PVM,AD,AD (onset not stated),AD,78.0,M,False,A+,,109,pb_864
+GSE327289,GSE327289:2112,ITG (BA20),Pericyte/SMC,AD,AD (onset not stated),AD,78.0,M,False,A+,,59,pb_865
+GSE327289,GSE327289:2112,ITG (BA20),T/NK lymphocyte,AD,AD (onset not stated),AD,78.0,M,False,A+,,62,pb_866
+GSE327289,GSE327289:2112,ITG (BA20),VLMC/Fibroblast,AD,AD (onset not stated),AD,78.0,M,False,A+,,32,pb_867
+GSE327289,GSE327289:2122,ITG (BA20),Astrocyte,AD,AD (onset not stated),AD,85.0,M,False,A+,,5,pb_868
+GSE327289,GSE327289:2122,ITG (BA20),Endothelial,AD,AD (onset not stated),AD,85.0,M,False,A+,,158,pb_869
+GSE327289,GSE327289:2122,ITG (BA20),Inhibitory neuron,AD,AD (onset not stated),AD,85.0,M,False,A+,,1,pb_870
+GSE327289,GSE327289:2122,ITG (BA20),Microglia/PVM,AD,AD (onset not stated),AD,85.0,M,False,A+,,58,pb_871
+GSE327289,GSE327289:2122,ITG (BA20),Pericyte/SMC,AD,AD (onset not stated),AD,85.0,M,False,A+,,90,pb_872
+GSE327289,GSE327289:2122,ITG (BA20),T/NK lymphocyte,AD,AD (onset not stated),AD,85.0,M,False,A+,,161,pb_873
+GSE327289,GSE327289:2122,ITG (BA20),VLMC/Fibroblast,AD,AD (onset not stated),AD,85.0,M,False,A+,,37,pb_874
+GSE327289,GSE327289:2132,ITG (BA20),Astrocyte,AD,AD (onset not stated),AD,93.0,F,False,A+,,34,pb_875
+GSE327289,GSE327289:2132,ITG (BA20),Endothelial,AD,AD (onset not stated),AD,93.0,F,False,A+,,323,pb_876
+GSE327289,GSE327289:2132,ITG (BA20),Ependymal,AD,AD (onset not stated),AD,93.0,F,False,A+,,1,pb_877
+GSE327289,GSE327289:2132,ITG (BA20),Inhibitory neuron,AD,AD (onset not stated),AD,93.0,F,False,A+,,1,pb_878
+GSE327289,GSE327289:2132,ITG (BA20),Microglia/PVM,AD,AD (onset not stated),AD,93.0,F,False,A+,,45,pb_879
+GSE327289,GSE327289:2132,ITG (BA20),Pericyte/SMC,AD,AD (onset not stated),AD,93.0,F,False,A+,,53,pb_880
+GSE327289,GSE327289:2132,ITG (BA20),T/NK lymphocyte,AD,AD (onset not stated),AD,93.0,F,False,A+,,48,pb_881
+GSE327289,GSE327289:2132,ITG (BA20),VLMC/Fibroblast,AD,AD (onset not stated),AD,93.0,F,False,A+,,63,pb_882
+GSE327289,GSE327289:2152,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,80.0,F,False,,,4,pb_883
+GSE327289,GSE327289:2152,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,80.0,F,False,,,115,pb_884
+GSE327289,GSE327289:2152,ITG (BA20),Ependymal,PSP,,Other neurodegeneration,80.0,F,False,,,1,pb_885
+GSE327289,GSE327289:2152,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,80.0,F,False,,,84,pb_886
+GSE327289,GSE327289:2152,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,80.0,F,False,,,65,pb_887
+GSE327289,GSE327289:2152,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,80.0,F,False,,,12,pb_888
+GSE327289,GSE327289:2152,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,80.0,F,False,,,30,pb_889
+GSE327289,GSE327289:2183,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,69.0,M,False,,,137,pb_890
+GSE327289,GSE327289:2183,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,69.0,M,False,,,98,pb_891
+GSE327289,GSE327289:2183,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,69.0,M,False,,,92,pb_892
+GSE327289,GSE327289:2183,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,69.0,M,False,,,38,pb_893
+GSE327289,GSE327289:2183,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,69.0,M,False,,,66,pb_894
+GSE327289,GSE327289:2196,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,90.0,M,False,A-,,81,pb_895
+GSE327289,GSE327289:2196,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,90.0,M,False,A-,,114,pb_896
+GSE327289,GSE327289:2196,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,90.0,M,False,A-,,75,pb_897
+GSE327289,GSE327289:2196,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,90.0,M,False,A-,,93,pb_898
+GSE327289,GSE327289:2196,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,90.0,M,False,A-,,81,pb_899
+GSE327289,GSE327289:2203,ITG (BA20),Astrocyte,AD,AD (onset not stated),AD,75.0,F,False,A+,,5,pb_900
+GSE327289,GSE327289:2203,ITG (BA20),Endothelial,AD,AD (onset not stated),AD,75.0,F,False,A+,,79,pb_901
+GSE327289,GSE327289:2203,ITG (BA20),Microglia/PVM,AD,AD (onset not stated),AD,75.0,F,False,A+,,57,pb_902
+GSE327289,GSE327289:2203,ITG (BA20),Oligodendrocyte,AD,AD (onset not stated),AD,75.0,F,False,A+,,1,pb_903
+GSE327289,GSE327289:2203,ITG (BA20),Pericyte/SMC,AD,AD (onset not stated),AD,75.0,F,False,A+,,39,pb_904
+GSE327289,GSE327289:2203,ITG (BA20),T/NK lymphocyte,AD,AD (onset not stated),AD,75.0,F,False,A+,,79,pb_905
+GSE327289,GSE327289:2203,ITG (BA20),VLMC/Fibroblast,AD,AD (onset not stated),AD,75.0,F,False,A+,,56,pb_906
+GSE327289,GSE327289:2219,ITG (BA20),Astrocyte,AD,AD (onset not stated),AD,82.0,M,False,A+,,18,pb_907
+GSE327289,GSE327289:2219,ITG (BA20),Endothelial,AD,AD (onset not stated),AD,82.0,M,False,A+,,256,pb_908
+GSE327289,GSE327289:2219,ITG (BA20),Inhibitory neuron,AD,AD (onset not stated),AD,82.0,M,False,A+,,9,pb_909
+GSE327289,GSE327289:2219,ITG (BA20),Microglia/PVM,AD,AD (onset not stated),AD,82.0,M,False,A+,,55,pb_910
+GSE327289,GSE327289:2219,ITG (BA20),Pericyte/SMC,AD,AD (onset not stated),AD,82.0,M,False,A+,,59,pb_911
+GSE327289,GSE327289:2219,ITG (BA20),T/NK lymphocyte,AD,AD (onset not stated),AD,82.0,M,False,A+,,24,pb_912
+GSE327289,GSE327289:2219,ITG (BA20),VLMC/Fibroblast,AD,AD (onset not stated),AD,82.0,M,False,A+,,49,pb_913
+GSE327289,GSE327289:2223,ITG (BA20),Astrocyte,AD,AD (onset not stated),AD,93.0,M,False,A+,,20,pb_914
+GSE327289,GSE327289:2223,ITG (BA20),Endothelial,AD,AD (onset not stated),AD,93.0,M,False,A+,,743,pb_915
+GSE327289,GSE327289:2223,ITG (BA20),Inhibitory neuron,AD,AD (onset not stated),AD,93.0,M,False,A+,,1,pb_916
+GSE327289,GSE327289:2223,ITG (BA20),Microglia/PVM,AD,AD (onset not stated),AD,93.0,M,False,A+,,139,pb_917
+GSE327289,GSE327289:2223,ITG (BA20),Pericyte/SMC,AD,AD (onset not stated),AD,93.0,M,False,A+,,157,pb_918
+GSE327289,GSE327289:2223,ITG (BA20),T/NK lymphocyte,AD,AD (onset not stated),AD,93.0,M,False,A+,,62,pb_919
+GSE327289,GSE327289:2223,ITG (BA20),VLMC/Fibroblast,AD,AD (onset not stated),AD,93.0,M,False,A+,,60,pb_920
+GSE327289,GSE327289:2225,ITG (BA20),Astrocyte,AD,AD (onset not stated),AD,93.0,F,False,A+,,5,pb_921
+GSE327289,GSE327289:2225,ITG (BA20),Endothelial,AD,AD (onset not stated),AD,93.0,F,False,A+,,53,pb_922
+GSE327289,GSE327289:2225,ITG (BA20),Inhibitory neuron,AD,AD (onset not stated),AD,93.0,F,False,A+,,2,pb_923
+GSE327289,GSE327289:2225,ITG (BA20),Microglia/PVM,AD,AD (onset not stated),AD,93.0,F,False,A+,,31,pb_924
+GSE327289,GSE327289:2225,ITG (BA20),Pericyte/SMC,AD,AD (onset not stated),AD,93.0,F,False,A+,,50,pb_925
+GSE327289,GSE327289:2225,ITG (BA20),T/NK lymphocyte,AD,AD (onset not stated),AD,93.0,F,False,A+,,46,pb_926
+GSE327289,GSE327289:2225,ITG (BA20),VLMC/Fibroblast,AD,AD (onset not stated),AD,93.0,F,False,A+,,49,pb_927
+GSE327289,GSE327289:2232,ITG (BA20),Astrocyte,AD,AD (onset not stated),AD,65.0,F,False,A+,,33,pb_928
+GSE327289,GSE327289:2232,ITG (BA20),Endothelial,AD,AD (onset not stated),AD,65.0,F,False,A+,,212,pb_929
+GSE327289,GSE327289:2232,ITG (BA20),Ependymal,AD,AD (onset not stated),AD,65.0,F,False,A+,,1,pb_930
+GSE327289,GSE327289:2232,ITG (BA20),Inhibitory neuron,AD,AD (onset not stated),AD,65.0,F,False,A+,,2,pb_931
+GSE327289,GSE327289:2232,ITG (BA20),Microglia/PVM,AD,AD (onset not stated),AD,65.0,F,False,A+,,104,pb_932
+GSE327289,GSE327289:2232,ITG (BA20),Pericyte/SMC,AD,AD (onset not stated),AD,65.0,F,False,A+,,88,pb_933
+GSE327289,GSE327289:2232,ITG (BA20),T/NK lymphocyte,AD,AD (onset not stated),AD,65.0,F,False,A+,,257,pb_934
+GSE327289,GSE327289:2232,ITG (BA20),VLMC/Fibroblast,AD,AD (onset not stated),AD,65.0,F,False,A+,,44,pb_935
+GSE327289,GSE327289:2233,ITG (BA20),Astrocyte,AD,AD (onset not stated),AD,72.0,F,False,A+,,13,pb_936
+GSE327289,GSE327289:2233,ITG (BA20),Endothelial,AD,AD (onset not stated),AD,72.0,F,False,A+,,176,pb_937
+GSE327289,GSE327289:2233,ITG (BA20),Microglia/PVM,AD,AD (onset not stated),AD,72.0,F,False,A+,,94,pb_938
+GSE327289,GSE327289:2233,ITG (BA20),Pericyte/SMC,AD,AD (onset not stated),AD,72.0,F,False,A+,,77,pb_939
+GSE327289,GSE327289:2233,ITG (BA20),T/NK lymphocyte,AD,AD (onset not stated),AD,72.0,F,False,A+,,166,pb_940
+GSE327289,GSE327289:2233,ITG (BA20),VLMC/Fibroblast,AD,AD (onset not stated),AD,72.0,F,False,A+,,64,pb_941
+GSE327289,GSE327289:2296,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,78.0,F,False,,,250,pb_942
+GSE327289,GSE327289:2296,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,78.0,F,False,,,158,pb_943
+GSE327289,GSE327289:2296,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,78.0,F,False,,,108,pb_944
+GSE327289,GSE327289:2296,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,78.0,F,False,,,73,pb_945
+GSE327289,GSE327289:2296,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,78.0,F,False,,,72,pb_946
+GSE327289,GSE327289:2320,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,71.0,F,False,,,4,pb_947
+GSE327289,GSE327289:2320,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,71.0,F,False,,,231,pb_948
+GSE327289,GSE327289:2320,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,71.0,F,False,,,151,pb_949
+GSE327289,GSE327289:2320,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,71.0,F,False,,,208,pb_950
+GSE327289,GSE327289:2320,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,71.0,F,False,,,96,pb_951
+GSE327289,GSE327289:2320,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,71.0,F,False,,,137,pb_952
+GSE327289,GSE327289:2325,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,70.0,F,False,A+,,2,pb_953
+GSE327289,GSE327289:2325,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,70.0,F,False,A+,,141,pb_954
+GSE327289,GSE327289:2325,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,70.0,F,False,A+,,108,pb_955
+GSE327289,GSE327289:2325,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,70.0,F,False,A+,,79,pb_956
+GSE327289,GSE327289:2325,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,70.0,F,False,A+,,57,pb_957
+GSE327289,GSE327289:2325,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,70.0,F,False,A+,,61,pb_958
+GSE327289,GSE327289:2326,ITG (BA20),Endothelial,CBD,,Other neurodegeneration,61.0,M,False,A-,,33,pb_959
+GSE327289,GSE327289:2326,ITG (BA20),Microglia/PVM,CBD,,Other neurodegeneration,61.0,M,False,A-,,105,pb_960
+GSE327289,GSE327289:2326,ITG (BA20),Pericyte/SMC,CBD,,Other neurodegeneration,61.0,M,False,A-,,30,pb_961
+GSE327289,GSE327289:2326,ITG (BA20),T/NK lymphocyte,CBD,,Other neurodegeneration,61.0,M,False,A-,,67,pb_962
+GSE327289,GSE327289:2326,ITG (BA20),VLMC/Fibroblast,CBD,,Other neurodegeneration,61.0,M,False,A-,,36,pb_963
+GSE327289,GSE327289:2346,ITG (BA20),Endothelial,PiD,,Other neurodegeneration,69.0,M,False,,,66,pb_964
+GSE327289,GSE327289:2346,ITG (BA20),Microglia/PVM,PiD,,Other neurodegeneration,69.0,M,False,,,45,pb_965
+GSE327289,GSE327289:2346,ITG (BA20),Oligodendrocyte,PiD,,Other neurodegeneration,69.0,M,False,,,1,pb_966
+GSE327289,GSE327289:2346,ITG (BA20),Pericyte/SMC,PiD,,Other neurodegeneration,69.0,M,False,,,37,pb_967
+GSE327289,GSE327289:2346,ITG (BA20),T/NK lymphocyte,PiD,,Other neurodegeneration,69.0,M,False,,,193,pb_968
+GSE327289,GSE327289:2346,ITG (BA20),VLMC/Fibroblast,PiD,,Other neurodegeneration,69.0,M,False,,,38,pb_969
+GSE327289,GSE327289:2350,ITG (BA20),Astrocyte,PiD,,Other neurodegeneration,62.0,M,False,,,2,pb_970
+GSE327289,GSE327289:2350,ITG (BA20),Endothelial,PiD,,Other neurodegeneration,62.0,M,False,,,38,pb_971
+GSE327289,GSE327289:2350,ITG (BA20),Microglia/PVM,PiD,,Other neurodegeneration,62.0,M,False,,,356,pb_972
+GSE327289,GSE327289:2350,ITG (BA20),Oligodendrocyte,PiD,,Other neurodegeneration,62.0,M,False,,,1,pb_973
+GSE327289,GSE327289:2350,ITG (BA20),Pericyte/SMC,PiD,,Other neurodegeneration,62.0,M,False,,,141,pb_974
+GSE327289,GSE327289:2350,ITG (BA20),T/NK lymphocyte,PiD,,Other neurodegeneration,62.0,M,False,,,137,pb_975
+GSE327289,GSE327289:2350,ITG (BA20),VLMC/Fibroblast,PiD,,Other neurodegeneration,62.0,M,False,,,231,pb_976
+GSE327289,GSE327289:2355,ITG (BA20),Astrocyte,PiD,,Other neurodegeneration,72.0,M,False,,,1,pb_977
+GSE327289,GSE327289:2355,ITG (BA20),Endothelial,PiD,,Other neurodegeneration,72.0,M,False,,,68,pb_978
+GSE327289,GSE327289:2355,ITG (BA20),Microglia/PVM,PiD,,Other neurodegeneration,72.0,M,False,,,87,pb_979
+GSE327289,GSE327289:2355,ITG (BA20),Pericyte/SMC,PiD,,Other neurodegeneration,72.0,M,False,,,92,pb_980
+GSE327289,GSE327289:2355,ITG (BA20),T/NK lymphocyte,PiD,,Other neurodegeneration,72.0,M,False,,,78,pb_981
+GSE327289,GSE327289:2355,ITG (BA20),VLMC/Fibroblast,PiD,,Other neurodegeneration,72.0,M,False,,,26,pb_982
+GSE327289,GSE327289:2384,ITG (BA20),Endothelial,CBD,,Other neurodegeneration,64.0,M,False,A-,,29,pb_983
+GSE327289,GSE327289:2384,ITG (BA20),Microglia/PVM,CBD,,Other neurodegeneration,64.0,M,False,A-,,124,pb_984
+GSE327289,GSE327289:2384,ITG (BA20),Pericyte/SMC,CBD,,Other neurodegeneration,64.0,M,False,A-,,76,pb_985
+GSE327289,GSE327289:2384,ITG (BA20),T/NK lymphocyte,CBD,,Other neurodegeneration,64.0,M,False,A-,,112,pb_986
+GSE327289,GSE327289:2384,ITG (BA20),VLMC/Fibroblast,CBD,,Other neurodegeneration,64.0,M,False,A-,,33,pb_987
+GSE327289,GSE327289:2396,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,75.0,M,False,A+,,6,pb_988
+GSE327289,GSE327289:2396,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,75.0,M,False,A+,,112,pb_989
+GSE327289,GSE327289:2396,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,75.0,M,False,A+,,194,pb_990
+GSE327289,GSE327289:2396,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,75.0,M,False,A+,,104,pb_991
+GSE327289,GSE327289:2396,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,75.0,M,False,A+,,80,pb_992
+GSE327289,GSE327289:2396,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,75.0,M,False,A+,,215,pb_993
+GSE327289,GSE327289:2423,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,77.0,F,False,A-,,2,pb_994
+GSE327289,GSE327289:2423,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,77.0,F,False,A-,,173,pb_995
+GSE327289,GSE327289:2423,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,77.0,F,False,A-,,146,pb_996
+GSE327289,GSE327289:2423,ITG (BA20),OPC,PSP,,Other neurodegeneration,77.0,F,False,A-,,1,pb_997
+GSE327289,GSE327289:2423,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,77.0,F,False,A-,,122,pb_998
+GSE327289,GSE327289:2423,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,77.0,F,False,A-,,233,pb_999
+GSE327289,GSE327289:2423,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,77.0,F,False,A-,,175,pb_1000
+GSE327289,GSE327289:2462,ITG (BA20),Astrocyte,CBD,,Other neurodegeneration,70.0,F,False,A-,,1,pb_1001
+GSE327289,GSE327289:2462,ITG (BA20),Endothelial,CBD,,Other neurodegeneration,70.0,F,False,A-,,69,pb_1002
+GSE327289,GSE327289:2462,ITG (BA20),Microglia/PVM,CBD,,Other neurodegeneration,70.0,F,False,A-,,36,pb_1003
+GSE327289,GSE327289:2462,ITG (BA20),OPC,CBD,,Other neurodegeneration,70.0,F,False,A-,,1,pb_1004
+GSE327289,GSE327289:2462,ITG (BA20),Pericyte/SMC,CBD,,Other neurodegeneration,70.0,F,False,A-,,70,pb_1005
+GSE327289,GSE327289:2462,ITG (BA20),T/NK lymphocyte,CBD,,Other neurodegeneration,70.0,F,False,A-,,59,pb_1006
+GSE327289,GSE327289:2462,ITG (BA20),VLMC/Fibroblast,CBD,,Other neurodegeneration,70.0,F,False,A-,,90,pb_1007
+GSE327289,GSE327289:281,ITG (BA20),Astrocyte,CBD,,Other neurodegeneration,76.0,F,False,,,2,pb_1008
+GSE327289,GSE327289:281,ITG (BA20),Endothelial,CBD,,Other neurodegeneration,76.0,F,False,,,19,pb_1009
+GSE327289,GSE327289:281,ITG (BA20),Ependymal,CBD,,Other neurodegeneration,76.0,F,False,,,23,pb_1010
+GSE327289,GSE327289:281,ITG (BA20),Inhibitory neuron,CBD,,Other neurodegeneration,76.0,F,False,,,1,pb_1011
+GSE327289,GSE327289:281,ITG (BA20),Microglia/PVM,CBD,,Other neurodegeneration,76.0,F,False,,,19,pb_1012
+GSE327289,GSE327289:281,ITG (BA20),Pericyte/SMC,CBD,,Other neurodegeneration,76.0,F,False,,,74,pb_1013
+GSE327289,GSE327289:281,ITG (BA20),T/NK lymphocyte,CBD,,Other neurodegeneration,76.0,F,False,,,110,pb_1014
+GSE327289,GSE327289:281,ITG (BA20),VLMC/Fibroblast,CBD,,Other neurodegeneration,76.0,F,False,,,21,pb_1015
+GSE327289,GSE327289:325,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,70.0,M,False,,,1,pb_1016
+GSE327289,GSE327289:325,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,70.0,M,False,,,39,pb_1017
+GSE327289,GSE327289:325,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,70.0,M,False,,,74,pb_1018
+GSE327289,GSE327289:325,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,70.0,M,False,,,45,pb_1019
+GSE327289,GSE327289:325,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,70.0,M,False,,,182,pb_1020
+GSE327289,GSE327289:325,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,70.0,M,False,,,18,pb_1021
+GSE327289,GSE327289:501,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,75.0,M,False,,,212,pb_1022
+GSE327289,GSE327289:501,ITG (BA20),Ependymal,PSP,,Other neurodegeneration,75.0,M,False,,,1,pb_1023
+GSE327289,GSE327289:501,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,75.0,M,False,,,117,pb_1024
+GSE327289,GSE327289:501,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,75.0,M,False,,,61,pb_1025
+GSE327289,GSE327289:501,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,75.0,M,False,,,20,pb_1026
+GSE327289,GSE327289:501,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,75.0,M,False,,,98,pb_1027
+GSE327289,GSE327289:520,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,68.0,M,False,,,1,pb_1028
+GSE327289,GSE327289:520,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,68.0,M,False,,,85,pb_1029
+GSE327289,GSE327289:520,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,68.0,M,False,,,230,pb_1030
+GSE327289,GSE327289:520,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,68.0,M,False,,,58,pb_1031
+GSE327289,GSE327289:520,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,68.0,M,False,,,113,pb_1032
+GSE327289,GSE327289:520,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,68.0,M,False,,,29,pb_1033
+GSE327289,GSE327289:557,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,58.0,F,False,,,2,pb_1034
+GSE327289,GSE327289:557,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,58.0,F,False,,,38,pb_1035
+GSE327289,GSE327289:557,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,58.0,F,False,,,105,pb_1036
+GSE327289,GSE327289:557,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,58.0,F,False,,,81,pb_1037
+GSE327289,GSE327289:557,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,58.0,F,False,,,42,pb_1038
+GSE327289,GSE327289:557,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,58.0,F,False,,,34,pb_1039
+GSE327289,GSE327289:626,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,81.0,F,False,,,35,pb_1040
+GSE327289,GSE327289:626,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,81.0,F,False,,,122,pb_1041
+GSE327289,GSE327289:626,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,81.0,F,False,,,101,pb_1042
+GSE327289,GSE327289:626,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,81.0,F,False,,,68,pb_1043
+GSE327289,GSE327289:626,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,81.0,F,False,,,48,pb_1044
+GSE327289,GSE327289:628,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,81.0,F,False,,,3,pb_1045
+GSE327289,GSE327289:628,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,81.0,F,False,,,177,pb_1046
+GSE327289,GSE327289:628,ITG (BA20),Ependymal,PSP,,Other neurodegeneration,81.0,F,False,,,1,pb_1047
+GSE327289,GSE327289:628,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,81.0,F,False,,,96,pb_1048
+GSE327289,GSE327289:628,ITG (BA20),Oligodendrocyte,PSP,,Other neurodegeneration,81.0,F,False,,,1,pb_1049
+GSE327289,GSE327289:628,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,81.0,F,False,,,58,pb_1050
+GSE327289,GSE327289:628,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,81.0,F,False,,,181,pb_1051
+GSE327289,GSE327289:628,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,81.0,F,False,,,21,pb_1052
+GSE327289,GSE327289:669,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,75.0,M,False,,,3,pb_1053
+GSE327289,GSE327289:669,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,75.0,M,False,,,50,pb_1054
+GSE327289,GSE327289:669,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,75.0,M,False,,,276,pb_1055
+GSE327289,GSE327289:669,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,75.0,M,False,,,51,pb_1056
+GSE327289,GSE327289:669,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,75.0,M,False,,,81,pb_1057
+GSE327289,GSE327289:669,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,75.0,M,False,,,95,pb_1058
+GSE327289,GSE327289:709,ITG (BA20),Astrocyte,CBD,,Other neurodegeneration,73.0,M,False,,,1,pb_1059
+GSE327289,GSE327289:709,ITG (BA20),Endothelial,CBD,,Other neurodegeneration,73.0,M,False,,,13,pb_1060
+GSE327289,GSE327289:709,ITG (BA20),Inhibitory neuron,CBD,,Other neurodegeneration,73.0,M,False,,,1,pb_1061
+GSE327289,GSE327289:709,ITG (BA20),Microglia/PVM,CBD,,Other neurodegeneration,73.0,M,False,,,97,pb_1062
+GSE327289,GSE327289:709,ITG (BA20),Pericyte/SMC,CBD,,Other neurodegeneration,73.0,M,False,,,111,pb_1063
+GSE327289,GSE327289:709,ITG (BA20),T/NK lymphocyte,CBD,,Other neurodegeneration,73.0,M,False,,,26,pb_1064
+GSE327289,GSE327289:709,ITG (BA20),VLMC/Fibroblast,CBD,,Other neurodegeneration,73.0,M,False,,,50,pb_1065
+GSE327289,GSE327289:731,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,80.0,M,False,,,4,pb_1066
+GSE327289,GSE327289:731,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,80.0,M,False,,,43,pb_1067
+GSE327289,GSE327289:731,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,80.0,M,False,,,225,pb_1068
+GSE327289,GSE327289:731,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,80.0,M,False,,,72,pb_1069
+GSE327289,GSE327289:731,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,80.0,M,False,,,67,pb_1070
+GSE327289,GSE327289:731,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,80.0,M,False,,,30,pb_1071
+GSE327289,GSE327289:749,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,74.0,M,False,,,20,pb_1072
+GSE327289,GSE327289:749,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,74.0,M,False,,,30,pb_1073
+GSE327289,GSE327289:749,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,74.0,M,False,,,37,pb_1074
+GSE327289,GSE327289:749,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,74.0,M,False,,,13,pb_1075
+GSE327289,GSE327289:749,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,74.0,M,False,,,23,pb_1076
+GSE327289,GSE327289:903,ITG (BA20),Astrocyte,PSP,,Other neurodegeneration,76.0,M,False,,,3,pb_1077
+GSE327289,GSE327289:903,ITG (BA20),Endothelial,PSP,,Other neurodegeneration,76.0,M,False,,,143,pb_1078
+GSE327289,GSE327289:903,ITG (BA20),Microglia/PVM,PSP,,Other neurodegeneration,76.0,M,False,,,90,pb_1079
+GSE327289,GSE327289:903,ITG (BA20),Pericyte/SMC,PSP,,Other neurodegeneration,76.0,M,False,,,96,pb_1080
+GSE327289,GSE327289:903,ITG (BA20),T/NK lymphocyte,PSP,,Other neurodegeneration,76.0,M,False,,,104,pb_1081
+GSE327289,GSE327289:903,ITG (BA20),VLMC/Fibroblast,PSP,,Other neurodegeneration,76.0,M,False,,,46,pb_1082
+GSE327289,GSE327289:933,ITG (BA20),Astrocyte,PiD,,Other neurodegeneration,53.0,M,False,,,1,pb_1083
+GSE327289,GSE327289:933,ITG (BA20),Endothelial,PiD,,Other neurodegeneration,53.0,M,False,,,2,pb_1084
+GSE327289,GSE327289:933,ITG (BA20),Ependymal,PiD,,Other neurodegeneration,53.0,M,False,,,1,pb_1085
+GSE327289,GSE327289:933,ITG (BA20),Microglia/PVM,PiD,,Other neurodegeneration,53.0,M,False,,,36,pb_1086
+GSE327289,GSE327289:933,ITG (BA20),Pericyte/SMC,PiD,,Other neurodegeneration,53.0,M,False,,,27,pb_1087
+GSE327289,GSE327289:933,ITG (BA20),T/NK lymphocyte,PiD,,Other neurodegeneration,53.0,M,False,,,88,pb_1088
+GSE327289,GSE327289:933,ITG (BA20),VLMC/Fibroblast,PiD,,Other neurodegeneration,53.0,M,False,,,11,pb_1089

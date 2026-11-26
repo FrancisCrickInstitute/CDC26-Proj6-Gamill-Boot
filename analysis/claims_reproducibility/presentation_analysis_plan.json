@@ -1,0 +1,104 @@
+{
+  "status": "planning only; no deck created",
+  "requested_by_user": "plan plots and analyses",
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Dozens of Alzheimer\u2019s single-cell studies. Which ones agree?",
+      "plot": "Paper thumbnails around one central question.",
+      "analysis": "Show catalogue scope, seven selected studies, and separate within-study reproduction from cross-study replication."
+    },
+    {
+      "slide": 2,
+      "title": "A growing burden, an ageing population",
+      "plot": "Global and UK dementia totals, with a separate age-standardised comparison.",
+      "analysis": "Use GBD 2019/2050 57.4/152.8 million and age-standardised change 0.1% (UI -7.5 to 10.8); UK 2025/2040 1.003/1.4 million. Label dementia, not AD-only."
+    },
+    {
+      "slide": 3,
+      "title": "Alzheimer\u2019s disease changes a cellular ecosystem",
+      "plot": "Healthy versus AD coronal section; region sampling; major brain cell types.",
+      "analysis": "Source NIA images, DeTure/Dickson gross-anatomy Figure 1, Mathys2024 Figure1a, and DeStrooper/Karran cellular-phase review. Distinguish gross atrophy from cell-level mechanism."
+    },
+    {
+      "slide": 4,
+      "title": "More nuclei, fragmented evidence",
+      "plot": "Seven-paper thumbnail schematic; six-study cumulative nucleus count bars by publication year.",
+      "analysis": "Use final_counts_per_study in TIER1_TIER2_nobig. Count unique nuclei once; identify correction/reused cohorts. Not a census of the whole field."
+    },
+    {
+      "slide": 5,
+      "title": "Connect the studies without erasing their differences",
+      "plot": "Editable graph of studies joined through shared cell types, metadata and claims.",
+      "analysis": "List region, pathology, donor age/sex, genotype, chemistry, sorting, QC, annotations and gene coverage. Define comparable contrasts."
+    },
+    {
+      "slide": 6,
+      "title": "Evaluate existing pipelines",
+      "plot": "Paired claim-by-pipeline heatmap plus a compact integration-quality comparison.",
+      "analysis": "Compare Fable, custom and ClawBio only where complete on identical inputs. Measure retention, annotation agreement, batch mixing conditional on cell type, and biological preservation."
+    },
+    {
+      "slide": 7,
+      "title": "Test which claims generalise",
+      "plot": "Claim-by-study effect heatmap and forest plot.",
+      "analysis": "Donor pseudobulk within study/region; effect and uncertainty; comparable studies only; overlap audit; leave-one-study-out; random-effects pooling when supported."
+    },
+    {
+      "slide": 8,
+      "title": "Find biology that survives independent testing",
+      "plot": "Discovery-to-held-out-validation diagram with candidate module plots.",
+      "analysis": "Freeze discovery/test cohorts; test shared versus region-specific programs and disease-subtype interactions; control multiplicity and report null outcomes."
+    },
+    {
+      "slide": 9,
+      "title": "An integrated map of seven studies",
+      "plot": "Full TIER1_TIER2 UMAP by cell type, with study overlay.",
+      "analysis": "Same coordinates and mask. Object has 795981 nuclei; keep_downstream selects 767481. Display exact plotted denominator. UMAP is descriptive."
+    },
+    {
+      "slide": 10,
+      "title": "Which published claims reproduce?",
+      "plot": "One consistent pie/donut per paper, with counts.",
+      "analysis": "Use 81-claim registry. Show reproduced, direction-only, contradicted, not reproduced, untestable and pending. Preserve method/threshold and deposited-versus-retained scope."
+    },
+    {
+      "slide": 11,
+      "title": "Metadata divides the same cell populations",
+      "plot": "Fixed-coordinate UMAP facets plus donor-level metadata coverage/confounding heatmap.",
+      "analysis": "Study, assay, region, diagnosis/pathology, donor, age, sex, APOE, PMI/RIN and sorting. Show missing values; balance donors in visual summaries."
+    },
+    {
+      "slide": 12,
+      "title": "Which choices change the conclusions?",
+      "plot": "Before/after integration matched UMAPs; claim-verdict transition plot; paired effect-size forest plot.",
+      "analysis": "Separate integration-only, annotation-only, cell-inclusion and model-adjustment experiments. Fixed-cell complete-case comparisons. Assess technical mixing and biological preservation. Do not promise improved reproducibility."
+    }
+  ],
+  "verified_paths": {
+    "six_study": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/TIER1_TIER2_nobig",
+    "seven_study": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/TIER1_TIER2"
+  },
+  "six_study_final_counts": {
+    "GSE138852": 11959,
+    "GSE243292": 106166,
+    "GSE284141": 137182,
+    "GSE287652": 20930,
+    "GSE303823": 84803,
+    "GSE327289": 35335
+  },
+  "cumulative_cells_by_publication_year": {
+    "2019": 11959,
+    "2020": 118125,
+    "2025": 361040,
+    "2026": 396375
+  },
+  "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8810394/",
+    "https://www.dementiastatistics.org/about-dementia/prevalence-and-incidence/",
+    "https://www.nia.nih.gov/aging-alzheimers-resources-multimedia/alzheimers-press-kit",
+    "https://pubmed.ncbi.nlm.nih.gov/31375134/",
+    "https://www.nature.com/articles/s41586-024-07606-7",
+    "https://pubmed.ncbi.nlm.nih.gov/26871627/"
+  ]
+}

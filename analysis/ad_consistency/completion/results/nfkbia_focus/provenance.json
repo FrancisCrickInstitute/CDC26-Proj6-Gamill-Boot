@@ -1,0 +1,7 @@
+{
+  "source": "results/all_joint_effects.csv",
+  "source_sha256": "d76392460a90b559f8148aa2733121a690256051864d1f7e72aed46de8b54905",
+  "claim_id": "grubman2019_C03",
+  "script": "plot_nfkbia.py",
+  "note": "Existing estimates only; no models refitted."
+}

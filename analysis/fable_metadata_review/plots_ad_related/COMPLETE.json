@@ -1,0 +1,45 @@
+{
+  "created_utc": "2026-11-13T12:09:24.275456+00:00",
+  "metadata_source": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/TIER1_TIER2_nobig/objects/06_annotation/06_final_annotated_metadata.csv",
+  "coordinate_source": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/fable5.1_skill/TIER1_TIER2_nobig/objects/06_annotation/06_final_annotated_umap_integrated.csv",
+  "cells_before_filter": 396375,
+  "excluded_diagnoses": {
+    "DLB": 20612,
+    "PSP": 13769,
+    "PDD": 9748,
+    "PiD": 2908,
+    "CBD": 2229
+  },
+  "retained_diagnoses": {
+    "AD": 99764,
+    "Control": 93919,
+    "DSAD": 78042,
+    "Pathological aging (amyloid only)": 36395,
+    "EOAD": 23519,
+    "Preclinical AD neuropathology": 15470
+  },
+  "cells": 347109,
+  "plots": 25,
+  "embedding_refit": false,
+  "downsampled": false,
+  "display_seed": 20261113,
+  "coordinate_join": "exact cell IDs, one-to-one, all finite",
+  "sex_harmonisation": {
+    "created_utc": "2026-11-13T12:28:13.489784+00:00",
+    "mapping": {
+      "F": "Female",
+      "Female": "Female",
+      "M": "Male",
+      "Male": "Male"
+    },
+    "counts": {
+      "Missing": 139055,
+      "Female": 114011,
+      "Male": 94043
+    },
+    "cells": 347109,
+    "source_modified": false,
+    "missing_values_inferred": false,
+    "donor_consistency_checked": true
+  }
+}

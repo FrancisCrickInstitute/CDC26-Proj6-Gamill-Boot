@@ -1,0 +1,20 @@
+{
+  "inputs": {
+    "meta_sensitivity.csv": "9674d94d5ceb83d47acf7a427dd4f568f067febb45f05f1e0940a66594fb550e",
+    "method_comparison.csv": "d152f83a85058ee0733b603af29268057006fe18e5dbe07c956be427785abb36",
+    "plot_original_claims_meta_joint_slide.py": "24af7f6879908911e020c863127584f20f4743ab5a19141c929e4dfb7a722a0b",
+    "plot_style.py": "fcca1d507fc330610340fdcfeaabf40741536309e12de319a84a597e46818475",
+    "scoring.py": "5f190c8c6aff3cda1fd15eee2a761bfcf46689171062f1b510ff301e22a6d681"
+  },
+  "claims": [
+    "grubman2019_C03",
+    "chia2025_C02",
+    "grubman2019_C04",
+    "grubman2019_C05",
+    "grubman2019_C09",
+    "chia2025_C01"
+  ],
+  "models_fitted": 0,
+  "axis_limit": 3.0,
+  "note": "Restyle of plot_original_claims_meta_joint.py to match meta_vs_joint_eoad.py; study rows omitted."
+}

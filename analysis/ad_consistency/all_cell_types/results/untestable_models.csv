@@ -1,0 +1,12 @@
+id,cell_type,variant,state,reason,studies,k,n_case,n_control,n_cells
+18,Ependymal,all,untestable,No study-region stratum has both AD and Control,,0,0,0,0
+19,Ependymal,strict_AD,untestable,No study-region stratum has both AD and Control,,0,0,0,0
+20,Ependymal,age_sex,untestable,Age or sex unavailable or constant,,0,0,0,0
+21,Ependymal,omit:,untestable,No study-region stratum has both AD and Control,,0,0,0,0
+63,Neuron (unresolved),all,untestable,Need six replicate units total and two per group,GSE287652,1,2,2,382
+64,Neuron (unresolved),strict_AD,untestable,No study-region stratum has both AD and Control,,0,0,0,0
+65,Neuron (unresolved),age_sex,untestable,Age or sex unavailable or constant,GSE284141,1,2,0,964
+66,Neuron (unresolved),omit:GSE243292,untestable,Need six replicate units total and two per group,GSE287652,1,2,2,382
+67,Neuron (unresolved),omit:GSE284141,untestable,Need six replicate units total and two per group,GSE287652,1,2,2,382
+68,Neuron (unresolved),omit:GSE287652,untestable,No study-region stratum has both AD and Control,,0,0,0,0
+89,T/NK cell,omit:GSE327289,untestable,Need six replicate units total and two per group,GSE284141,1,2,2,152

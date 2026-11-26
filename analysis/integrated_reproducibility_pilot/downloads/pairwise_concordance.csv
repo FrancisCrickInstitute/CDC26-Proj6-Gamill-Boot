@@ -1,0 +1,22 @@
+cell_type,case,left,right,left_region,right_region,n_genes,spearman,direction_agreement,both_FDR05_same_direction,scope
+Astrocyte,AD,GSE138852,GSE243292,Entorhinal cortex,DLPFC,2640,0.11376386868951073,0.5287878787878788,0,cross-region exploratory concordance; not matched replication
+Astrocyte,AD,GSE138852,GSE303823,Entorhinal cortex,PFC,2700,0.41082005391526416,0.6422222222222222,0,cross-region exploratory concordance; not matched replication
+Astrocyte,AD,GSE138852,GSE327289,Entorhinal cortex,ITG (BA20),2641,0.22370084055107767,0.571753123816736,0,cross-region exploratory concordance; not matched replication
+Astrocyte,AD,GSE243292,GSE303823,DLPFC,PFC,3563,0.064303196966355,0.5164187482458602,0,cross-region exploratory concordance; not matched replication
+Astrocyte,AD,GSE243292,GSE327289,DLPFC,ITG (BA20),3394,0.15154163572507479,0.5456688273423689,0,cross-region exploratory concordance; not matched replication
+Astrocyte,AD,GSE303823,GSE327289,PFC,ITG (BA20),4864,0.10021189600712134,0.5287828947368421,0,cross-region exploratory concordance; not matched replication
+Endothelial,AD,GSE243292,GSE327289,DLPFC,ITG (BA20),529,-0.02794464781927777,0.4896030245746692,0,cross-region exploratory concordance; not matched replication
+Excitatory neuron,AD,GSE243292,GSE303823,DLPFC,PFC,6793,0.28447651989356243,0.6016487560724275,0,cross-region exploratory concordance; not matched replication
+Inhibitory neuron,AD,GSE243292,GSE303823,DLPFC,PFC,4336,0.08058507949122533,0.5447416974169742,0,cross-region exploratory concordance; not matched replication
+Microglia/PVM,AD,GSE138852,GSE243292,Entorhinal cortex,DLPFC,1103,0.20779682091959698,0.5611967361740707,0,cross-region exploratory concordance; not matched replication
+Microglia/PVM,AD,GSE138852,GSE303823,Entorhinal cortex,PFC,1032,0.1648186809547884,0.5784883720930233,0,cross-region exploratory concordance; not matched replication
+Microglia/PVM,AD,GSE138852,GSE327289,Entorhinal cortex,ITG (BA20),1056,0.13125991268077203,0.5236742424242424,0,cross-region exploratory concordance; not matched replication
+Microglia/PVM,AD,GSE243292,GSE303823,DLPFC,PFC,2560,0.2657535100179306,0.5640625,0,cross-region exploratory concordance; not matched replication
+Microglia/PVM,AD,GSE243292,GSE327289,DLPFC,ITG (BA20),2621,0.09688961107222224,0.5337657382678367,0,cross-region exploratory concordance; not matched replication
+Microglia/PVM,AD,GSE303823,GSE327289,PFC,ITG (BA20),3158,-0.09486962446281147,0.45440151994933503,0,cross-region exploratory concordance; not matched replication
+OPC,AD,GSE138852,GSE243292,Entorhinal cortex,DLPFC,2103,0.12171781827863247,0.5263908701854494,0,cross-region exploratory concordance; not matched replication
+OPC,AD,GSE138852,GSE303823,Entorhinal cortex,PFC,2012,0.240371221946177,0.5656063618290258,0,cross-region exploratory concordance; not matched replication
+OPC,AD,GSE243292,GSE303823,DLPFC,PFC,3161,0.054278077249530564,0.5270484024043024,0,cross-region exploratory concordance; not matched replication
+Oligodendrocyte,AD,GSE138852,GSE243292,Entorhinal cortex,DLPFC,1497,0.2605571161211755,0.593186372745491,0,cross-region exploratory concordance; not matched replication
+Oligodendrocyte,AD,GSE138852,GSE303823,Entorhinal cortex,PFC,1434,0.1542677949402876,0.5453277545327755,0,cross-region exploratory concordance; not matched replication
+Oligodendrocyte,AD,GSE243292,GSE303823,DLPFC,PFC,2531,0.1991730350261852,0.5689450809956539,0,cross-region exploratory concordance; not matched replication

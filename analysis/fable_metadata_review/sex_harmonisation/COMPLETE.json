@@ -1,0 +1,18 @@
+{
+  "created_utc": "2026-11-13T12:28:13.489784+00:00",
+  "mapping": {
+    "F": "Female",
+    "Female": "Female",
+    "M": "Male",
+    "Male": "Male"
+  },
+  "counts": {
+    "Missing": 139055,
+    "Female": 114011,
+    "Male": 94043
+  },
+  "cells": 347109,
+  "source_modified": false,
+  "missing_values_inferred": false,
+  "donor_consistency_checked": true
+}

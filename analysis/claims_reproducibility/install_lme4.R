@@ -1,0 +1,1 @@
+a<-commandArgs(TRUE);.libPaths(c(a[1],.libPaths()));options(repos=c(CRAN='https://cloud.r-project.org'),Ncpus=4,timeout=600);install.packages('lme4',lib=a[1]);library(lme4);writeLines(capture.output(sessionInfo()),file.path(a[1],'lme4_sessionInfo.txt'))

@@ -1,0 +1,15 @@
+# Exploratory joint analysis across broad cell types
+
+This analysis extends the registered-claim workflow to every final broad cell label in the canonical Fable `TIER1_TIER2_nobig` integration. It uses all eligible cells, without downsampling. It does not overwrite the registered claims or their verdicts.
+
+Cases are AD, EOAD, DSAD and preclinical AD neuropathology. Controls are counted once. Pathological aging and other neurodegenerative diagnoses are excluded. Raw counts are summed by study, donor/pool, brain region and final `cell_type_coarse`. Broad labels are disjoint. Microglia/PVM includes perivascular macrophages and has no author-label restriction; it therefore differs from the earlier exact-author microglia analysis. Capillary cells belong to broad endothelium and are not counted again as a separate model. Unresolved neurons retain their unresolved label.
+
+Each profile needs at least 20 cells. Only study–region strata with both case and control contribute. Models require at least six profiles, two per group and three residual degrees of freedom. Repeated donors across regions are rejected rather than treated as independent. Genes must be measured in every contributing study and pass edgeR expression filtering. TMM normalization and robust limma-voom estimate case versus control effects, adjusting for study–region. The primary model does not adjust for age or sex.
+
+Sensitivity models restrict cases to clinical AD, adjust for age and sex in complete cases, or remove one study at a time. Missing covariates and insufficient support are recorded as untestable models. The age/sex models also retain effects from the same complete-case profiles without age/sex adjustment. Gene filtering is repeated for each fit, so missing genes in an omission model do not qualify as stable hits.
+
+Two multiple-testing summaries are saved: BH FDR across tested genes within each cell-type model, and BH FDR across all primary gene–cell-type tests. The conservative exploratory shortlist requires the latter FDR < 0.05, at least three contributing studies, and same-direction FDR < 0.05 in every leave-one-study-out model. These overlapping sensitivity fits are robustness checks, not independent replications. Shortlist membership does not guarantee significance in the strict AD or age/sex analyses.
+
+Hallmark over-representation uses the `MSigDB_Hallmark_2020` library downloaded from [Enrichr](https://maayanlab.cloud/Enrichr/). Up- and downregulated FDR < 0.05 genes are tested separately with a one-sided hypergeometric test. The background is all tested genes in that cell type. BH correction covers every cell-type, direction and Hallmark combination together. This is exploratory functional interpretation; enriched signatures do not establish pathway activation, causation or disease specificity.
+
+`run_state.json` records the isolated NEMO compute job. Input and output hashes are recorded in worker receipts. `fetch.py` verifies downloaded output hashes. `report.py` checks that broad endothelial and oligodendrocyte effects reproduce the earlier joint models within 1e-8. No scheduler polling is used.

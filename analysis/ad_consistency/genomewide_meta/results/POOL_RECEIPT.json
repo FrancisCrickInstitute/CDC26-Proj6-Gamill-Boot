@@ -1,0 +1,21 @@
+{
+  "method": "REML random effects, modified Hartung\u2013Knapp with variance scale >= 1, t(k-1) intervals; BH within cell type across all eligible meta genes",
+  "validation": "42 downloaded worker outputs verified by SHA256; input receipt matches all_cell_types; one estimate per study/cell type; unique genes and finite positive SEs checked",
+  "inputs": {
+    "/Users/jaymoore/Documents/CDC26-Proj6-Gamill-Boot/analysis/ad_consistency/genomewide_meta/download/VERIFIED_OUTPUTS.json": "582c2798615d12c28d27642ab5e11ed6fdb06cfc5300ed4ce887e21607158b1c",
+    "/Users/jaymoore/Documents/CDC26-Proj6-Gamill-Boot/analysis/ad_consistency/all_cell_types/results/all_tested_genes.csv.gz": "d2752443d7db18b5b9106e02c060ec922459d6046300ad66be2c8f3df595dcfd"
+  },
+  "code": {
+    "/Users/jaymoore/Documents/CDC26-Proj6-Gamill-Boot/analysis/ad_consistency/genomewide_meta/pool_and_compare.py": "b219f592300582d45ecb43314e5533b9f2fd3e6f90c132d60170050c3253023e",
+    "/Users/jaymoore/Documents/CDC26-Proj6-Gamill-Boot/analysis/ad_consistency/combined/meta.py": "79b67c7d8a914e31ad9457725e41aa1a9783ba8ad6fb424716b13d04045a30ed",
+    "/Users/jaymoore/Documents/CDC26-Proj6-Gamill-Boot/analysis/ad_consistency/genomewide_meta/summarize_comparison.py": "ca89b8017ed352da34edf962969cbe4ac62f5a48ce5feb957b4ba10fc2936ac5"
+  },
+  "outputs": {
+    "headline.json": "d287dae419d8d17ca272afe8c8ed8ca08788e420f56376e4894adb0dd2d2e973",
+    "meta_vs_joint_all_genes.csv.gz": "e5a15f183b9a1e765b711978d535a9f817e51d45c1621c17f2a1b985d65baf8f",
+    "full_and_shared_hit_counts.csv": "c5bee3f7dd6ae07650f7e71b48faf140a74717f7968e859ed599de277038303e",
+    "meta_all_genes.csv.gz": "35daf065628349df061507fcb42a889dbf8873cd11b020ae88e6a487373ee543",
+    "meta_vs_joint_hits.csv": "ffd03424674350bc8ebb0296f03ff1959f5a950008069580e8c9615e68df8b7f",
+    "meta_FDR_hits.csv": "764157441572f6cdb548d2b359ac90305b132067a6efd990407697775ca9ba47"
+  }
+}

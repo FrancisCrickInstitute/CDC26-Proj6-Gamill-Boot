@@ -1,0 +1,137 @@
+---
+title: "UpSet Plots by Cell Type for Disease vs Control Comparisons"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+The following code chunk was run on a GPU cluster.
+
+Load libraries
+```{r}
+library(tidyverse)
+library(ComplexUpset)
+library(ComplexHeatmap)
+```
+
+Directories (Update these paths to match directory structure)
+```{r}
+plots_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Results/Figure3/UpSet_by_CellType"
+deg_path <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Results/Disease_vs_Control_DEGs"
+```
+
+Make UpSet plots by cell type
+```{r}
+color_map <- c(
+  "Capillary_EC" = "#08519c",
+  "Pericytes"    = "#8E0152",
+  "PVM"          = "#FEE090",
+  "Fibroblasts"  = "#FD8D3C"
+)
+
+disease_colors <- c(
+  "AD"  = "#7B2FFF",
+  "CBD" = "#FF7F00",
+  "PiD" = "#0072B2",
+  "PSP" = "#FF6EFF"
+)
+
+cell_types <- list(
+  "Capillary_EC" = "Capillary_EC",
+  "Pericytes"    = "Pericytes",
+  "PVM"          = "PVM",
+  "Fibroblasts"  = "Fibroblasts"
+)
+diseases <- c("AD", "CBD", "PiD", "PSP")
+
+for (ct_key in names(cell_types)) {
+  ct_folder <- cell_types[[ct_key]]
+  ct_label  <- gsub("_", " ", ct_key)
+  ct_color  <- color_map[ct_key]
+  
+  gene_list <- list()
+  
+  for (disease in diseases) {
+    file_path <- file.path(
+      deg_path, ct_folder, "Significant",
+      paste0(ct_folder, "_", disease, "_vs_Control_DEGs_Significant.csv")
+    )
+    
+    if (file.exists(file_path)) {
+      degs <- read.csv(file_path)
+      gene_list[[disease]] <- degs[[1]]
+    } else {
+      gene_list[[disease]] <- character(0)
+    }
+  }
+  
+  # Create combination matrix
+  m <- make_comb_mat(gene_list)
+  
+  # Match colors to internal set order
+  internal_sets  <- rownames(m)
+  bar_colors_matched <- disease_colors[internal_sets]
+  
+  out_pdf <- file.path(plots_dir, paste0("UpSet_", ct_key, ".pdf"))
+  pdf(out_pdf, width = 6.95, height = 4.90)
+
+  # Make the UpSet plot
+  ht <- UpSet(
+    m,
+    set_order  = diseases,
+    comb_order = order(comb_size(m), decreasing = TRUE),
+    gap        = unit(9, "mm"),
+    row_names_gp = gpar(fontsize = 16),
+
+    top_annotation = upset_top_annotation (
+      m,
+      add_numbers        = TRUE,
+      height             = unit(6, "cm"),
+      gp                 = gpar(fill = ct_color),
+      numbers_gp         = gpar(fontsize = 16),
+      annotation_name_rot = 90,
+      annotation_name_gp = gpar(fontsize = 16),
+      axis_param         = list(gp = gpar(fontsize = 14)),
+      annotation_name_offset = unit(11, "mm"), 
+    ),
+    
+    right_annotation = upset_right_annotation (
+      m,
+      gp                 = gpar(fill = bar_colors_matched),
+      add_numbers        = TRUE,
+      numbers_gp         = gpar(fontsize = 14),
+      annotation_name_gp = gpar(fontsize = 14),
+      axis_param         = list(gp = gpar(fontsize = 14)) 
+    ),
+    
+    column_title    = ct_label,
+    column_title_gp = gpar(fontsize = 20, fontface = "bold")
+  )
+  
+  draw(ht)
+  dev.off()
+}
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

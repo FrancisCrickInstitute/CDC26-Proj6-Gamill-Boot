@@ -1,0 +1,133 @@
+---
+title: "Vascular Cells UMAP"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+The following code chunk was run on a GPU cluster.
+
+Load libraries
+```{r}
+library(Seurat)
+library(tidyverse)
+library(ggrepel)
+library(ggplot2)
+```
+
+Directories (Update these paths to match directory structure)
+```{r}
+plots_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Results/Figure1"
+data_dir <- "/autofs/space/mindds2_001/projects/AbbvieSnRNASeq/Tauopathy/BBB/Paper/Data"
+```
+
+```{r}
+bbb <- readRDS(file = file.path(data_dir, "Vascular_Cells.rds"))
+table(bbb$CellTypeFinal)
+table(bbb$MajorCellType) # Use this
+```
+
+Plot UMAP
+```{r}
+# Update legend order for MajorCellType
+legend_order <- c(
+  "Endothelial", "Pericytes", "SMC", "Fibroblasts", "PVM", "Immune", "Unknown"
+)
+
+color_map <- c(
+  "Endothelial" = "#74add1",  
+  "Pericytes"   = "#8e0152",  
+  "SMC"         = "#c13887",  
+  "Fibroblasts" = "#fd8d3c",  
+  "PVM"         = "#fee090",  
+  "Immune"      = "#00441b",  
+  "Unknown"     = "#bababa"
+)
+
+# Function to plot the UMAP with cell counts
+create_umap_with_counts <- function(seurat_obj, title_prefix, filename_suffix) {
+  
+  seurat_obj$MajorCellType <- factor(seurat_obj$MajorCellType, levels=legend_order)
+  umap_coords <- as.data.frame(Embeddings(seurat_obj, "umap"))
+  umap_coords$MajorCellType <- seurat_obj$MajorCellType
+  celltype_counts <- table(seurat_obj$MajorCellType)
+  
+  cluster_centers <- umap_coords %>%
+    dplyr::group_by(MajorCellType) %>%
+    dplyr::summarize(
+      x = mean(.data[[colnames(umap_coords)[1]]]),
+      y = mean(.data[[colnames(umap_coords)[2]]]),
+      count = paste0("n=", celltype_counts[MajorCellType][1])
+    ) %>%
+    dplyr::mutate(
+      x = ifelse(MajorCellType == "Unknown", x + 1.5, x),
+      y = ifelse(MajorCellType == "Unknown", y - 2, y)
+    )
+  
+  p <- DimPlot(
+    seurat_obj,
+    group.by="MajorCellType",
+    label=FALSE,
+    reduction="umap",
+    pt.size=0.4,
+    raster=FALSE,
+    cols=color_map
+  ) +
+    ggtitle(NULL) +
+    scale_color_manual(values=color_map, breaks=legend_order, limits=legend_order, drop=FALSE) +
+    ggrepel::geom_label_repel(
+      data=cluster_centers,
+      aes(x=x, y=y, label=count),
+      inherit.aes=FALSE,
+      size=8,
+      fontface="bold",
+      fill=scales::alpha("white", 0.7),
+      color="black",
+      label.padding=unit(0.2, "lines"),
+      box.padding=unit(0.8, "lines"),
+      point.padding=unit(0.5, "lines"),
+      segment.color="black",
+      min.segment.length=0,
+      force=5,
+      max.overlaps=Inf
+    ) +
+    coord_equal() +
+    theme_classic() +
+    theme(
+      legend.position="right",
+      legend.title=element_blank(),
+      legend.spacing.x=unit(0, "cm"),
+      axis.text=element_text(size=22),
+      axis.title=element_text(size=22, face="bold"),
+      axis.title.y=element_text(size=22, face="bold", vjust=0.1),
+      legend.text=element_text(size=22),
+      panel.border=element_blank(),  
+      axis.line=element_line(color="black")  
+    ) +
+    xlab("UMAP 1") + ylab("UMAP 2")
+  
+  ggsave(
+    file=file.path(plots_dir, "UMAP.pdf"),
+    plot=p,
+    width=9.71, height=7.83,
+    dpi=300,
+    useDingbats=FALSE
+  )
+  
+  return(p)
+}
+
+p1 <- create_umap_with_counts(bbb, "", "BBB")
+```
+
+
+
+
+
+
+
+
+
+
