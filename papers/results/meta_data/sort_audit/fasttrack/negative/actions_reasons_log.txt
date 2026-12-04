@@ -1,0 +1,111 @@
+F3 — negative sort test on existing labels (fast track). Actions and reasons log.
+Folder: /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/negative
+Local copy of every script: /Users/mj/Documents/Opencode/cdc26-sort-audit/fasttrack/negative/
+Scripts are written on the Mac, copied with rsync, and verified by md5 on both sides.
+Python: results/azimuth_panhuman/env/venv (read-only use; numpy 1.26.4, pandas 2.2.3, scipy 1.15.2),
+run inside the project container through env/R-4.6.0 with BABS_CMD=bash, partition ncpu.
+
+[2026-11-13T11:43Z] START. harvest/READY absent (fasttrack/ folder did not exist yet).
+  Read: fast-track brief, project context, nemo facts, spec 2, 3.1, 6; R2; R1 (GSE263468, GSE327289).
+
+[2026-11-13T11:47Z] THRESHOLDS.md written (sections 1-9) before any real data were read.
+[2026-11-13T11:50Z] THRESHOLDS.md section 10 added (per-cell statuses from F7's evidence), on Mrinal's
+  instruction, before the evidence file existed.
+
+[2026-11-13T11:50-12:00Z] Code written and tested on the Mac against synthetic tables in the brief's format
+  (make_synthetic.py; known truth incl. one donor with a failed sort):
+  f3_stats.py (intervals; wilson, clopper_pearson, donor_design copied from the celltype-concordance
+  skill's stats module), f3_io.py (loading, categories), f3_negative.py (sections 1-9),
+  f3_status.py (section 10), test_f3.py (hand-computed Korn-Graubard, zero bound, log-ratio, floor,
+  AUROC; pipeline checks: categories partition the cells, truth inside the interval, positive control).
+  All tests pass.
+
+[2026-11-13T11:58Z] Folder created: scripts/ logs/ out/ test/. Scripts and synthetic tables copied; md5 equal.
+[2026-11-13T11:59Z] SMOKE TEST on synthetic tables (test/), two jobs:
+  Command: cd $OUT && BABS_DOTENV=<proj>/env/.env BABS_PROJECT_ROOT=<proj> BABS_CMD=bash sbatch --parsable
+           --account=u_datachallenge --partition=ncpu --cpus-per-task=2 --mem=8G --time=00:30:00
+           --job-name=f3smoke-neg --output=logs/%x-%j.out <proj>/env/R-4.6.0 scripts/run_step.sh
+           scripts/f3_negative.py --cells test/cells.tsv.gz --vocab test/vocab_to_class.tsv
+           --f2 test/f2_labels.tsv.gz --outdir test/out
+           (and the same with f3_status.py --evidence test/evidence.tsv.gz --outdir test/out_status)
+  Jobs: 63971629 (f3smoke-neg) COMPLETED 00:00:17, MaxRSS 0.3 GB. 63971630 (f3smoke-status) see below.
+[2026-11-13T12:02Z] f3_io.py updated after reading F1's 01_build_table.py (read-only): vocab_to_class.tsv
+  is keyed by (source, column); pct_mito is 100 x counts on the 13 genes / n_counts (percent).
+  Real runs pass --mito-scale percent.
+  63971630 (f3smoke-status) COMPLETED 00:02:35, MaxRSS 0.36 GB. Both smoke outputs as on the Mac.
+[2026-11-13T12:03Z] SIMULATION of interval coverage (sim_intervals.py; no data; spec 6.6 "interval simulation").
+  Command: as above with --cpus-per-task=2 --mem=4G --time=01:00:00 --job-name=f3sim
+           scripts/run_step.sh scripts/sim_intervals.py --out out/sim/interval_coverage.tsv --reps 2000
+  Job 63971681 COMPLETED 00:02:27. Output out/sim/interval_coverage.tsv.
+[2026-11-13T12:04Z] harvest/READY seen (version 1, 12:02Z, md5 d78803b5...). F2 labels.tsv.gz complete
+  (checks.json all_passed, 424,528 rows). F7 evidence not yet READY.
+[2026-11-13T12:05Z] RUN 1, label analysis. Job 63971824 (f3labels): f3_negative.py on harvest v1 -> out/labels.
+  COMPLETED 00:00:40, MaxRSS 1.0 GB, 0 warnings. 10 labellings present for GSE263468, 5 for GSE327289.
+  Output NOT OPENED: superseded (see below).
+[~12:10-12:55Z] Paused by a provider rate limit.
+[2026-11-13T12:57Z] Mrinal's decision: teams' labels lead. THRESHOLDS.md section 11 written (team agreement sets,
+  composites <team>+f2 / <team>+az filling the nuclei a team's QC dropped, dropped-nuclei table), before any
+  output was opened. Code changed: f3_io.py, f3_negative.py, f3_status.py, f3_tables.py; tested on synthetic data.
+[2026-11-13T12:59Z] harvest/READY now version 2 (12:56Z, 65 columns, md5 ec285d08...): F1's log says the 45
+  version-1 columns are unchanged cell for cell; 20 columns added (teams' per-cell CellTypist labels, finest labels).
+  RUN 2: job 63973095 (f3labels2) on v2 -> out/labels_v2, COMPLETED 00:00:54. Output NOT OPENED: superseded.
+[2026-11-13T13:02Z] THRESHOLDS.md section 12: the teams' per-cell CellTypist labels added as labellings (not used
+  as the "other labelling" of anyone's rule 4). Code changed and tested on synthetic data.
+[2026-11-13T13:05Z] RUN 3 (definitive), label analysis. Job 63973191 (f3labels3):
+  scripts/run_step.sh scripts/f3_negative.py --cells $FT/harvest/cells.tsv.gz --vocab $FT/harvest/vocab_to_class.tsv
+  --f2 $FT/mmc_gse263468/labels.tsv.gz --outdir out/labels_v3 --mito-scale percent   (4 CPU, 48G, 2h)
+  Inputs: cells.tsv.gz md5 ec285d089894e2fc8028f80a2db5169d; F2 labels.tsv.gz md5 d7278f61aba0b7084568b4a2321171dc.
+[2026-11-13T13:06Z] evidence/READY seen (13:00:29Z, all seven studies, sha256 33b268cb...).
+  STATUS RUN (spec 6.4). Job 63973193 (f3status):
+  scripts/run_step.sh scripts/f3_status.py --cells $FT/harvest/cells.tsv.gz --evidence $FT/evidence/evidence.tsv.gz
+  --vocab $FT/harvest/vocab_to_class.tsv --f2 $FT/mmc_gse263468/labels.tsv.gz --outdir out/status (4 CPU, 64G, 3h)
+  Job 63973191 COMPLETED 00:01:10, MaxRSS 1.2 GB, 0 warnings. 24 labellings for GSE263468, 11 for GSE327289.
+[2026-11-13T13:06Z] THRESHOLDS.md section 13 (what the interval simulation changes): headline stays the brief's
+  Korn-Graubard; bias-reduced KG printed beside it; second concentration flag at 0.25 for description. Written
+  before any real output was opened.
+[2026-11-13T13:06Z] Tables: job 63973204 (f3tables) scripts/make_tables.sh out/labels_v3 - out/tables_labels.md. COMPLETED.
+  First look at real outputs after this point.
+[2026-11-13T13:09Z] GSE327289 extras: job 63973235 (f3g327) scripts/f3_gse327289_extra.py -> out/gse327289_extra/.
+  COMPLETED 00:00:14. Authors' labels x team classes; team agreement on nuclei outside the secondary target set.
+[2026-11-13T13:10Z] Tidy extracts for the report agent: job 63973253 FAILED (bug: duplicate 'study' column); fixed;
+  job 63973255 (f3tidy) scripts/run_tidy.sh out/labels_v3 - out/tidy COMPLETED. Copied to the Mac (tidy/).
+[2026-11-13T13:12Z] Status, primary configuration only, to deliver sooner: job 63973286 (f3statusP)
+  scripts/f3_status_v2.py --primary-only ... --outdir out/status_primary. f3_status_v2.py = f3_status.py plus the
+  --primary-only flag (quantiles 5/95; internal reference for GSE263468, pool for GSE327289); identical counts to
+  the full run on the synthetic data (24,780 rows, 0 differences). Full job 63973193 keeps running.
+[2026-11-13T13:16Z] REPORT.md drafted (labels part); status section pending.
+  Job 63973286 (f3statusP, F1 mapping) COMPLETED 00:09:18 -> out/status_primary; tidy 63973332 -> out/tidy_status,
+  tables 63973333 -> out/tables_status.md. These are now the F1-provisional status results.
+[2026-11-13T13:20Z] Mrinal: use A13's label-to-class tables (C8 readers; Micro-PVM_1 -> other_myeloid); unspecified
+  neurons are on-target for the NeuN gate; RBFOX3 per cell from F6 to be cross-tabulated with statuses.
+  Full F1-mapping status job 63973193 CANCELLED by me (superseded; no output).
+  THRESHOLDS.md section 14 written. Code: f3_io.py (load_a13, C8 readers for Azimuth paths, SEA-AD supertype,
+  custom cell_state>cell_type>cell_class, fable fine>type>coarse, CellTypist MTG via SEA-AD supertypes; category
+  neuron_unspecified), f3_negative.py / f3_status.py / f3_gse327289_extra.py (--a13), f3_status.py (--per-cell-out),
+  f3_rbfox3.py, f3_what_moved.py. Tested on synthetic data built from A13's own labels (make_synthetic.py --a13).
+  F1-provisional outputs kept: on NEMO indexed by symlinks in out/f1_provisional/ (no mv, team rule); scripts copied
+  to scripts/f1_provisional/. On the Mac in f1_provisional/.
+  A13 tables copied to a13/{panhuman_azimuth,seaad_mtg,team_labels}/label_to_class.tsv; md5 d4334d2b..., 571fc234...,
+  fa80be5c... (equal on both sides).
+[2026-11-13T13:27Z] A13 runs: 63973395 (f3labA) f3_negative.py --a13 a13 -> out/a13/labels: COMPLETED 00:01:28,
+  0 warnings (every label found in A13's tables); 63973397 (f3g327A) -> out/a13/gse327289_extra COMPLETED;
+  63973398 (f3tidyA) -> out/a13/tidy COMPLETED; 63973396 (status) CANCELLED by me to add --per-cell-out;
+  63973433 (f3statA) f3_status.py --primary-only --a13 a13 --per-cell-out out/a13/status_primary/per_cell_status.tsv.gz
+  -> out/a13/status_primary; dependents 63973438 (f3rbfox: f3_rbfox3.py with F6's profiles/rbfox3_per_cell.tsv.gz ->
+  out/a13/rbfox3_by_status.tsv), 63973439 (tidy with status -> out/a13/tidy_status), 63973440 (tables).
+  63973434 (tables, labels) -> out/a13/tables_labels.md; 63973442 (f3moved) -> out/a13/what_moved.tsv: 194 of 882
+  (study x fraction x labelling x category) rows changed.
+  63973433 COMPLETED 00:09:36 (per-cell statuses written); 63973438 (f3rbfox) COMPLETED: 424,528 of 424,528 nuclei
+  joined to F6's RBFOX3; 63973439/63973440 COMPLETED.
+[2026-11-13T13:40Z] Full status run under A13 (second reference = unsorted studies; quantiles 1/99, 10/90): job
+  63973544 (f3statFull) scripts/f3_status.py --a13 a13 ... --outdir out/a13/status_full (4 CPU, 64G, 3h). Running
+  when the report was written.
+[2026-11-13T13:50Z] REPORT.md rewritten on A13's tables (teams first; statuses; RBFOX3; what moved), numbers checked
+  against the tables; copied to NEMO. tidy/ (A13, with status_counts, status_detection, rbfox3_by_status,
+  what_moved_f1_to_a13) copied to NEMO as out/a13/tidy_final/ and to the Mac as tidy/.
+[2026-11-13T14:25Z] Job 63973544 (f3statFull) COMPLETED 00:40:58, exit 0:0, MaxRSS 2.5 GB, no warnings.
+  Outputs out/a13/status_full/ copied to the Mac (results/a13/status_full/). Summarised on the Mac with
+  f3_sensitivity.py (selection and comparison only; nothing new submitted, as instructed) -> tidy/status_sensitivity.tsv,
+  tidy/status_sensitivity_detection.tsv, tidy/status_full_vs_primary_check.tsv (primary rows: 0 of 24,780 differ).
+  REPORT.md section 3.2 added. No headline or tenfold verdict changes; 14 detection calls change in some setting
+  (listed in section 3.2).

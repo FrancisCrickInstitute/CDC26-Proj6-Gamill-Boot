@@ -1,0 +1,7 @@
+level	stratum	statistic	estimate	jk_se	jk_lo	jk_hi	jk_bias_corrected	loo_min	loo_max	n_donors_sorted	n_donors_unsorted	rarefy_n	draws
+subclass	10x_frontal	coverage	1.0				1.0	1.0	1.0	14	12	1000	100
+subclass	10x_frontal	jaccard	0.9946153846153846	0.0055221830370339115	0.9826854334669358	1.0	0.9796153846153844	0.9946153846153846	0.9992307692307691	14	12	1000	100
+subclass	10x_frontal	n_unsorted_only	0.0				0.0	0.0	0.0	14	12	1000	100
+subclass	10x_frontal	n_sorted_only	0.07	0.07178837948144136	0.0	0.2250893649298348	0.26499999999999996	0.01	0.07	14	12	1000	100
+subclass	10x_frontal	n_present_unsorted	12.0				12.0	12.0	12.0	14	12	1000	100
+subclass	10x_frontal	n_present_sorted	12.07	0.07178837948144239	11.914910635070163	12.225089364929838	12.265000000000025	12.01	12.07	14	12	1000	100

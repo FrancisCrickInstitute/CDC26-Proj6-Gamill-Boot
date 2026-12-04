@@ -1,0 +1,19 @@
+level	stratum	label	freq_present_sorted	freq_present_unsorted	n_sorted	n_unsorted	call
+subclass	dropseq	Chandelier	0.0	0.0	420.0	302.0	neither
+subclass	dropseq	L2/3 IT	1.0	1.0	22649.0	10040.0	both
+subclass	dropseq	L4 IT	1.0	1.0	11198.0	4995.0	both
+subclass	dropseq	L5 ET	0.04	0.04	1017.0	489.0	neither
+subclass	dropseq	L5 IT	1.0	1.0	7360.0	2827.0	both
+subclass	dropseq	L5/6 NP	1.0	0.94	1818.0	764.0	both
+subclass	dropseq	L6 CT	1.0	1.0	3433.0	1471.0	both
+subclass	dropseq	L6 IT	1.0	1.0	3661.0	1548.0	both
+subclass	dropseq	L6 IT Car3	1.0	0.95	2059.0	800.0	both
+subclass	dropseq	L6b	1.0	1.0	2678.0	1200.0	both
+subclass	dropseq	Lamp5	1.0	1.0	1804.0	841.0	both
+subclass	dropseq	Lamp5 Lhx6	0.0	0.01	806.0	377.0	neither
+subclass	dropseq	Pax6	0.0	0.0	491.0	270.0	neither
+subclass	dropseq	Pvalb	1.0	1.0	5312.0	2367.0	both
+subclass	dropseq	Sncg	0.47	0.51	1296.0	634.0	not assessable
+subclass	dropseq	Sst	1.0	1.0	3359.0	1773.0	both
+subclass	dropseq	Sst Chodl	0.0	0.0	308.0	161.0	neither
+subclass	dropseq	Vip	1.0	1.0	3153.0	1720.0	both

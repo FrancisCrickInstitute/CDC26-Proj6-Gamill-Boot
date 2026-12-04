@@ -1,0 +1,14 @@
+level	stratum	label	n_donors	mean_prob_sorted	mean_prob_unsorted	diff	diff_lo	diff_hi	lowprob_frac_sorted	lowprob_frac_unsorted	lowprob_diff	lowprob_diff_lo	lowprob_diff_hi
+subclass	10x_frontal	L2/3 IT	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x_frontal	L4 IT	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x_frontal	L5 ET	4	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x_frontal	L5 IT	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x_frontal	L5/6 NP	14	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x_frontal	L6 CT	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x_frontal	L6 IT	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x_frontal	L6 IT Car3	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x_frontal	L6b	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x_frontal	Lamp5	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x_frontal	Pvalb	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x_frontal	Sst	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	10x_frontal	Vip	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0

@@ -1,0 +1,14 @@
+level	stratum	label	n_donors	mean_prob_sorted	mean_prob_unsorted	diff	diff_lo	diff_hi	lowprob_frac_sorted	lowprob_frac_unsorted	lowprob_diff	lowprob_diff_lo	lowprob_diff_hi
+subclass	dropseq	InN ADARB2	26	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	dropseq	InN LAMP5	27	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	dropseq	InN LAMP5 LHX6	21	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	dropseq	InN PVALB	32	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	dropseq	InN SST	31	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	dropseq	InN VIP	31	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	dropseq	L2-3 CUX2	32	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	dropseq	L2-4 CUX2	31	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	dropseq	L3-5 RORB	32	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	dropseq	L5 FEZF2	3	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	dropseq	L5-6 FEZF2	24	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	dropseq	L6 FEZF2	32	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+subclass	dropseq	L6 OPRK1	32	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0

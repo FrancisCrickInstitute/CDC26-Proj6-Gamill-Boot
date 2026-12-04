@@ -1,0 +1,112 @@
+F5 - positive sort test (spec section 7) for GSE263468, fast track
+NEMO folder: /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/positive
+Local folder: /Users/mj/Documents/Opencode/cdc26-sort-audit/fasttrack/positive
+Scripts are written on the Mac and copied with rsync; md5 sums are printed on NEMO after each copy.
+Python: results/azimuth_panhuman/env/venv (read-only use; pandas 2.2.3, numpy 1.26.4, scipy 1.15.2), run in the
+project container through env/R-4.6.0 with BABS_CMD=bash, partition ncpu, account u_datachallenge.
+
+[2026-11-13T11:44Z] START. Read the fast-track plan, project context, NEMO facts, spec sections 2, 3, 7 and the
+  first half of 5-6, and R3 in full. harvest/ and mmc_gse263468/ did not exist yet.
+
+[2026-11-13T11:47Z] METADATA ONLY (no labels): read results/skills_custom/TIER1n2/tables/00_metadata/
+  harmonisation_dictionary_technology_region.csv and sample_metadata_harmonised.csv to learn the design.
+  Why: to fix the units, strata and pool matching before any data. Found:
+  - GSE263468 paired units: 10x 26 (20 v3 in 17 donors, 6 v2 in 6 donors; 21 donors), Drop-seq 56 (33 donors).
+  - Units with >= 2 unsorted libraries: 26, ALL Drop-seq. So the null of spec 7.5 has no 10x unit.
+  - 10x donors by pathology stage: 7 low, 6 intermediate, 8 high.
+  - Pool, frontal 10x: GSE243292 (DLPFC, 10x 3' chemistry not stated), GSE303823 (PFC, v3), GSE284141 (frontal
+    grey matter, v3): K = 3. Entorhinal 10x: GSE138852 (v2, two donors per library), GSE287652 (v3).
+    GSE263468's own regions are BA9 (frontal), BA7 (parietal), BA17 (occipital); only frontal has comparators.
+    No unsorted Drop-seq study exists besides GSE263468's own fraction.
+
+[2026-11-13T11:49Z] STEP 00 - does the container hold crumblr? (SLURM job 63971452)
+  Command: cd $OUT && STEP=r bash scripts/submit.sh checkr 1 4G 00:15:00 -- scripts/00_check_r.R
+  Result : COMPLETED 4 s. R 4.6.0; libPaths /usr/local/lib/R/site-library, /usr/local/lib/R/library.
+           crumblr, variancePartition, lme4, limma, edgeR, remaCor: all NOT available.
+  Decision: nothing installed (brief). The mixed-model estimator is not run; the simple estimator is reported alone.
+
+[2026-11-13T11:56Z] RULES.md written (every threshold, the margin, the half-count, the reference, the unit and
+  subtype minimums, the presence rule, the pool design), before any label was read.
+
+[2026-11-13T11:50-12:05Z] Code written and tested on the Mac against synthetic tables in the format of plan
+  section 3 (test/make_synthetic.py; design copied from the sample table; planted capture Vip 0.30, Pvalb 0.45,
+  L4 IT 0.70, Sst Chodl 0.25, glia 0.01; study effects sd 0.3 in log space for the pool studies).
+  Planted scenario, 10x subclass: recovered log2 relative capture Vip -1.75 (truth -1.74), Sst Chodl -1.73
+  (truth -2.00, pulled towards 0 by the half-count), Pvalb -1.11 (truth -1.15), L4 IT -0.44 (truth -0.51);
+  verdicts Vip and Sst Chodl depleted, Pvalb inconclusive (its truth sits at the margin), everything else captured.
+  Null scenario: all 18 subclasses captured, positive control passes. Pool: Vip, Sst Chodl, Pvalb "outside the range
+  and beyond the margin"; known-answer correlation with the paired result 0.88.
+  Fixes found by the tests: (1) the subtype that is itself the weighted median has a degenerate jackknife (its
+  leave-one-out value is 0 by definition); its verdict then rests on the t interval and it is flagged
+  is_reference_subtype. (2) The presence statistics only fall when a sorted donor is removed, so the jackknife
+  bias correction extrapolates past 1; the presence interval is centred on the plug-in estimate (jackknife se,
+  clipped), and the bias-corrected value is kept in its own column.
+
+[2026-11-13T12:03Z] Rule received from the orchestrator: never read, list, open or copy META_DATA.xlsx without
+  asking Mrinal; never write in analyses/ or results/sort_audit/analyses/. Neither had been touched.
+
+[2026-11-13T12:04Z] SMOKE TEST on NEMO with the synthetic table (SLURM job 63971680)
+  Command: cd $OUT && bash scripts/submit_bash.sh smoke 2 16G 00:30:00 -- scripts/run_smoke.sh
+  Result : COMPLETED 35 s (MaxRSS 0.8 GB). numpy/pandas/scipy load in the container; all four scripts ran on the
+           synthetic table; F2 path ran.
+
+[2026-11-13T12:02Z] harvest/READY seen (F1, 12:02:14Z; cells.tsv.gz md5 d78803b5648e90ac4e249bbe2638910b).
+  Read harvest/README.md and the custom rows of vocab_to_class.tsv: pct_mito is a percentage on the 13 protein-coding
+  genes; cus_mmc_broad maps Microglia-PVM to microglia (Lymphocyte/Monocyte supertypes elsewhere).
+
+[2026-11-13T12:02Z] STEP 1-3, custom team's labels (SLURM job 63971712)
+  Command: cd $OUT && bash scripts/submit_bash.sh cus 4 32G 01:30:00 -- scripts/run_cus.sh
+  Result : COMPLETED 53 s, MaxRSS 0.85 GB. tables/cus/{counts.tsv.gz, qc_accounting.tsv, <qc>/paired, <qc>/pool}.
+           Positive control read first: 10x passes (oligodendrocyte 156x, OPC 62x, microglia 54x, astrocyte 37x;
+           every upper limit beyond tenfold). Drop-seq: OPC only 7.5x (fails its own line; stratum is secondary).
+           Paired 10x subclass: Chandelier 0.34 (0.26-0.44) depleted; 16 subclasses captured; Sst Chodl not assessable.
+
+[2026-11-13T12:20-12:55Z] Paused by a provider rate limit (orchestrator's note). On resuming, checked every job
+  (all COMPLETED) and the files on both sides before using them.
+
+[2026-11-13T12:55Z] Mrinal's decision via the orchestrator: teams' labels wherever possible; custom MapMyCells stays
+  primary; fable5.1 / clawbio subtype labels repeat the paired comparison as a check; F2 as secondary check.
+  F2's READY seen (12:06Z; labels.tsv.gz md5 d7278f61aba0b7084568b4a2321171dc). Read F2's REPORT.md: bootstrap
+  probability recommended at subclass level, which is what rule 2's sensitivity uses.
+  RULES.md addendum (rules 22-25) written before the team labels were tabulated by fraction.
+  01_counts.py extended with sources fab and cla (rules 22, 23).
+
+[2026-11-13T12:58Z] STEP 1-2, fable5.1 and clawbio labels (SLURM job 63972993)
+  Command: cd $OUT && bash scripts/submit_bash.sh teams 4 32G 01:00:00 -- scripts/run_teams.sh
+  Result : COMPLETED 58 s. tables/fab/, tables/cla/. Positive control passes in both strata for both.
+           No Chandelier/Sncg/Pax6 label in either; Vip, Sst, Lamp5 agree with the primary; Pvalb 0.85 / 0.87.
+
+[2026-11-13T12:58Z] STEP 1-2, F2's labels (SLURM job 63972994)
+  Command: cd $OUT && bash scripts/submit_bash.sh f2 4 32G 01:00:00 -- scripts/run_f2.sh
+  Result : COMPLETED 46 s. tables/f2/. 0 GSE263468 nuclei without an F2 label. Chandelier 0.35 (0.27-0.45)
+           depleted; every verdict as in the primary; Sst Chodl assessable (0.74, captured). Drop-seq OPC 5.7x.
+
+[2026-11-13T13:05Z] STEP 5, cross-tabulation of custom MapMyCells interneurons against fab_fine, cla_fine and F2
+  (SLURM job 63973093). Command: cd $OUT && bash scripts/submit.sh xtab 2 16G 00:20:00 -- scripts/05_crosstab.py
+  --cells ../harvest/cells.tsv.gz --f2-labels ../mmc_gse263468/labels.tsv.gz --out tables/crosstab_interneurons.tsv
+  Why    : the curated labellings have no Chandelier class, so the check has to go through what they call those cells.
+  Result : COMPLETED 11 s. Chandelier -> fable5.1 Pvalb 80% sorted / 92% unsorted; clawbio InN PVALB 83% / 92%;
+           F2 Chandelier 99.5% / 100%. Predicted merged Pvalb+Chandelier capture 0.87; fable5.1 0.85, clawbio 0.87.
+
+[2026-11-13T13:10-13:25Z] STEP 4, report. scripts/04_report_tables.py -> report_tables.md;
+  headline_paired_subclass.tsv; REPORT.md written by hand from the tables. Copied to NEMO with rsync.
+  No threshold was changed after a result was seen. Nothing written outside this folder. META_DATA.xlsx not touched.
+
+[2026-11-13T13:35Z] Orchestrator's note: A13's definitive label-to-class tables (SEA-AD read through the supertype;
+  Micro-PVM_1 -> other_myeloid by Mrinal's decision); F4 found the Drop-seq microglia depletion depends on the reading.
+  Checked: F5's positive control read cus_mmc_broad (F1 provisional) and F2's mmc_broad, both supertype-based inside
+  Microglia-PVM and VLMC; neither was subclass-only. Copied decisions/label_to_class/seaad_mtg/label_to_class.tsv
+  (md5 571fc2345ca4f94d47ca4fa1c16cb189) to ref/a13_seaad_mtg_label_to_class.tsv. 01_counts.py: new --a13-table
+  option (deepest of supertype, subclass, class that maps to one of the twelve). New 06_compare_a13.py and run_a13.sh.
+  Tested on the synthetic table first.
+
+[2026-11-13T13:39Z] STEP A13 rerun (SLURM job 63973534)
+  Command: cd $OUT && bash scripts/submit_bash.sh a13 4 32G 01:00:00 -- scripts/run_a13.sh
+  Result : COMPLETED 1 min 26 s, MaxRSS 0.9 GB. First copied tables/{cus,f2}/<qc>/paired/* to f1_provisional/tables/
+           (cp -p; originals left in place). Read harvest cells.tsv.gz version 2 (md5 ec285d089894e2fc8028f80a2db5169d).
+           Custom: 6,702 cells change broad class, all microglia -> other_myeloid (GSE263468: 18 sorted, 165 unsorted);
+           F2: 212 (30 sorted, 182 unsorted). 0 cells cross the neuron boundary.
+           Positive control 10x passes as before (microglia 54.3 -> 55.0 custom, 51.3 -> 52.3 F2). Drop-seq microglia
+           19.0 -> 20.3 (custom), 15.7 -> 17.3 (F2), both above the line at g300. Drop-seq still fails for OPC.
+           54 neuronal paired tables identical to the first run (0 verdicts differ, max |difference| 0).
+           Outputs: tables/a13/. REPORT.md section 9 added.

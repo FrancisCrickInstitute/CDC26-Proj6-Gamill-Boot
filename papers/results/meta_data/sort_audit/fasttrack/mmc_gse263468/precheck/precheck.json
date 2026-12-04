@@ -1,0 +1,61 @@
+{
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "platform": "Linux-4.18.0-553.126.1.el8_10.x86_64-x86_64-with-glibc2.39",
+  "executable": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1n2/env/.venv/bin/python",
+  "cell_type_mapper": "1.7.5",
+  "anndata": "0.13.4",
+  "h5py": "3.16.0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "pandas": "2.3.3",
+  "cell_type_mapper_source": {
+    "url": "https://github.com/AllenInstitute/cell_type_mapper",
+    "vcs_info": {
+      "vcs": "git",
+      "commit_id": "5c4998810ea64b98f0bb45834508e8d8a53e0ab2",
+      "requested_revision": "v1.7.5"
+    }
+  },
+  "ref_stats": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1/env/references/mapmycells/precomputed_stats.20231120.sea_ad.MTG.h5",
+  "ref_stats_md5": "60ee2e7e19b34d40ff91841777b34c9d",
+  "ref_stats_team_run": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1n2/env/references/mapmycells/precomputed_stats.20231120.sea_ad.MTG.h5",
+  "ref_stats_team_run_md5": "60ee2e7e19b34d40ff91841777b34c9d",
+  "ref_stats_identical_to_team_run": true,
+  "ref_stats_keys": [
+    "cluster_to_row",
+    "col_names",
+    "ge1",
+    "gt0",
+    "gt1",
+    "metadata",
+    "n_cells",
+    "sum",
+    "sumsq",
+    "taxonomy_tree"
+  ],
+  "n_reference_genes": 36601,
+  "hierarchy": [
+    "CCN20230505_CLAS",
+    "CCN20230505_SUBC",
+    "CCN20230505_SUPT"
+  ],
+  "n_nodes_per_level": {
+    "CCN20230505_CLAS": 3,
+    "CCN20230505_SUBC": 24,
+    "CCN20230505_SUPT": 139
+  },
+  "prepared_n_genes": 61541,
+  "prepared_var_columns": [
+    "symbol",
+    "ensembl_id",
+    "ensembl_source"
+  ],
+  "prepared_n_ensembl_unique": 61541,
+  "prepared_index_equals_ensembl_id": true,
+  "query_genes_in_reference": 36476,
+  "reference_genes_absent_from_query": 125,
+  "team_query_n_genes": 43692,
+  "team_query_genes_in_reference": 34764,
+  "team_query_subset_of_ours": true,
+  "reference_genes_ours_not_team": 1712
+}

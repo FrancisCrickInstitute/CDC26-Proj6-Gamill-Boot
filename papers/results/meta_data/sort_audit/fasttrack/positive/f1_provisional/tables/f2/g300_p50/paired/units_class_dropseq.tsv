@@ -1,0 +1,67 @@
+donor	region	chemistry	neun_sorted	unsorted	paired_and_kept	pathology_group
+GSE263468_D103	Primary visual cortex (BA17)	dropseq	54.0		False	low
+GSE263468_D110	Prefrontal cortex (BA9)	dropseq	673.0	260.0	True	low
+GSE263468_D114	Prefrontal cortex (BA9)	dropseq	588.0	279.0	True	intermediate
+GSE263468_D115	Prefrontal cortex (BA9)	dropseq	994.0	391.0	True	low
+GSE263468_D116	Prefrontal cortex (BA9)	dropseq	967.0	561.0	True	low
+GSE263468_D117	Prefrontal cortex (BA9)	dropseq	168.0		False	low
+GSE263468_D12	Primary visual cortex (BA17)	dropseq	763.0	906.0	True	high
+GSE263468_D123	Prefrontal cortex (BA9)	dropseq	249.0		False	low
+GSE263468_D124	Prefrontal cortex (BA9)	dropseq	944.0	322.0	True	intermediate
+GSE263468_D126	Prefrontal cortex (BA9)	dropseq	984.0	436.0	True	low
+GSE263468_D14	Prefrontal cortex (BA9)	dropseq	2149.0	544.0	True	high
+GSE263468_D18	Prefrontal cortex (BA9)	dropseq	1160.0	762.0	True	high
+GSE263468_D18	Primary visual cortex (BA17)	dropseq	1136.0	547.0	True	high
+GSE263468_D19	Prefrontal cortex (BA9)	dropseq	2477.0	976.0	True	intermediate
+GSE263468_D24	Precuneus (BA7)	dropseq	2446.0	561.0	True	high
+GSE263468_D24	Prefrontal cortex (BA9)	dropseq	935.0	920.0	True	high
+GSE263468_D24	Primary visual cortex (BA17)	dropseq	1350.0	395.0	True	high
+GSE263468_D30	Precuneus (BA7)	dropseq	1954.0	505.0	True	intermediate
+GSE263468_D30	Prefrontal cortex (BA9)	dropseq	1431.0	1070.0	True	intermediate
+GSE263468_D30	Primary visual cortex (BA17)	dropseq	2118.0	1339.0	True	intermediate
+GSE263468_D32	Precuneus (BA7)	dropseq	633.0	289.0	True	high
+GSE263468_D32	Prefrontal cortex (BA9)	dropseq	2594.0	688.0	True	high
+GSE263468_D33	Prefrontal cortex (BA9)	dropseq	543.0		False	high
+GSE263468_D35	Precuneus (BA7)	dropseq	574.0	615.0	True	high
+GSE263468_D35	Prefrontal cortex (BA9)	dropseq	1506.0	291.0	True	high
+GSE263468_D35	Primary visual cortex (BA17)	dropseq	2130.0	615.0	True	high
+GSE263468_D42	Precuneus (BA7)	dropseq	409.0	316.0	True	high
+GSE263468_D42	Prefrontal cortex (BA9)	dropseq	978.0	418.0	True	high
+GSE263468_D42	Primary visual cortex (BA17)	dropseq	1779.0	717.0	True	high
+GSE263468_D44	Precuneus (BA7)	dropseq	337.0	274.0	True	intermediate
+GSE263468_D44	Prefrontal cortex (BA9)	dropseq	1377.0		False	intermediate
+GSE263468_D44	Primary visual cortex (BA17)	dropseq	764.0	929.0	True	intermediate
+GSE263468_D45	Prefrontal cortex (BA9)	dropseq	978.0	377.0	True	low
+GSE263468_D45	Primary visual cortex (BA17)	dropseq	2006.0	1429.0	True	low
+GSE263468_D46	Prefrontal cortex (BA9)	dropseq	1783.0	292.0	True	intermediate
+GSE263468_D46	Primary visual cortex (BA17)	dropseq	1536.0	687.0	True	intermediate
+GSE263468_D49	Precuneus (BA7)	dropseq		882.0	False	low
+GSE263468_D49	Prefrontal cortex (BA9)	dropseq	1012.0		False	low
+GSE263468_D49	Primary visual cortex (BA17)	dropseq	747.0	551.0	True	low
+GSE263468_D50	Prefrontal cortex (BA9)	dropseq	2801.0	839.0	True	low
+GSE263468_D50	Primary visual cortex (BA17)	dropseq	1013.0	474.0	True	low
+GSE263468_D52	Prefrontal cortex (BA9)	dropseq	1170.0	487.0	True	intermediate
+GSE263468_D57	Prefrontal cortex (BA9)	dropseq	1534.0	626.0	True	intermediate
+GSE263468_D57	Primary visual cortex (BA17)	dropseq	360.0	210.0	True	intermediate
+GSE263468_D59	Prefrontal cortex (BA9)	dropseq	1649.0	676.0	True	high
+GSE263468_D59	Primary visual cortex (BA17)	dropseq	1095.0	755.0	True	high
+GSE263468_D60	Prefrontal cortex (BA9)	dropseq	3044.0	859.0	True	high
+GSE263468_D68	Prefrontal cortex (BA9)	dropseq	2214.0	698.0	True	high
+GSE263468_D68	Primary visual cortex (BA17)	dropseq	1271.0	947.0	True	high
+GSE263468_D69	Prefrontal cortex (BA9)	dropseq	2369.0	849.0	True	high
+GSE263468_D69	Primary visual cortex (BA17)	dropseq	1345.0	612.0	True	high
+GSE263468_D71	Precuneus (BA7)	dropseq	1390.0	504.0	True	low
+GSE263468_D71	Prefrontal cortex (BA9)	dropseq	247.0		False	low
+GSE263468_D71	Primary visual cortex (BA17)	dropseq	200.0	126.0	False	low
+GSE263468_D73	Precuneus (BA7)	dropseq	1186.0	1214.0	True	high
+GSE263468_D73	Prefrontal cortex (BA9)	dropseq	1229.0	652.0	True	high
+GSE263468_D74	Precuneus (BA7)	dropseq	994.0	360.0	True	high
+GSE263468_D74	Prefrontal cortex (BA9)	dropseq	872.0	714.0	True	high
+GSE263468_D74	Primary visual cortex (BA17)	dropseq		615.0	False	high
+GSE263468_D76	Prefrontal cortex (BA9)	dropseq	1676.0	681.0	True	high
+GSE263468_D76	Primary visual cortex (BA17)	dropseq	492.0		False	high
+GSE263468_D92	Prefrontal cortex (BA9)	dropseq	2672.0	375.0	True	intermediate
+GSE263468_D92	Primary visual cortex (BA17)	dropseq	1564.0	848.0	True	intermediate
+GSE263468_D94	Prefrontal cortex (BA9)	dropseq	984.0	338.0	True	intermediate
+GSE263468_D94	Primary visual cortex (BA17)	dropseq	730.0	462.0	True	intermediate
+GSE263468_D95	Primary visual cortex (BA17)	dropseq	208.0	153.0	False	low

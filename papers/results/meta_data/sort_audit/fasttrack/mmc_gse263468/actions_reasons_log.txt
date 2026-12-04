@@ -1,0 +1,98 @@
+F2 actions and reasons log: MapMyCells per-cell labels for GSE263468 (fast track, 2026-11-13)
+Agent F2. Folder on NEMO: results/sort_audit/fasttrack/mmc_gse263468/ ; scripts kept locally under
+/Users/mj/Documents/Opencode/cdc26-sort-audit/fasttrack/mmc_gse263468/ and copied with rsync.
+Times are UTC.
+
+== 11:40 Read the brief, project context, NEMO facts; read the custom team's 07_annotate.py and 07_annotation.md.
+
+== 11:45 Inspected the custom team's MapMyCells runs (read only).
+- Their per-study script results/skills_custom/TIER1n2/scripts/07a_mapmycells_per_study.py ran
+  cell_type_mapper 1.7.5 (git 5c4998810ea64b98f0bb45834508e8d8a53e0ab2) from results/skills_custom/TIER1n2/env/.venv:
+  map_to_on_the_fly_markers, precomputed_stats.20231120.sea_ad.MTG.h5, normalization raw, --n_processors 32,
+  bootstrap_iteration 100, bootstrap_factor 0.9, rng_seed 0, query_markers.n_per_utility 15,
+  reference_markers.log2_fold_min_th 0.5. For GSE263468 they mapped 394,349 QC-passed nuclei x 43,692 genes
+  (genes left after their gene QC on the merged object), 848 s with 32 processors.
+- Reading the tool's code (cli/map_to_on_the_fly_markers.py, cli/query_markers.py, cli/reference_markers.py,
+  type_assignment/election.py, hierarchical_mapping.py):
+  * reference and query markers are chosen from the precomputed stats and the query's GENE LIST only
+    (var); the query's expression values are not used to choose markers;
+  * bootstrapping draws one random marker subset per iteration per parent node per chunk of cells, from an
+    RNG seeded per chunk (rng.integers from the master seed, in chunk order); chunk size is
+    min(10000, ceil(n_cells / n_processors)).
+  So by design a cell's label can depend on the rest of the file only through the random bootstrap draws,
+  provided the gene list is the same. The independence check below measures this.
+
+== Decisions recorded before any result
+- Environment: the custom team's TIER1n2/env/.venv, used read only (PYTHONDONTWRITEBYTECODE=1, caches in our
+  folder). Same version and settings as the team; rng_seed 0 as the team. OMP/MKL/OPENBLAS threads = 1
+  (the tool recommends it; it does not change the settings). 16 processors per fraction job.
+- verbose_csv True: adds avg_correlation and aggregate_probability columns to the CSV; no effect on mapping.
+- Query genes: every gene of the prepared object with an Ensembl ID, first occurrence kept (no expression
+  filter), identical for every query file. This differs from the team's GSE263468 query (43,692 genes after
+  their gene QC across seven studies); the precheck counts how many reference genes differ.
+- Query cells: all nuclei of the fraction, no QC filter (the brief asks for every nucleus).
+- Query content: X raw counts (CSR), var index Ensembl ID, obs index cell_key; nothing else.
+- cell_key = "GSE263468:" + obs["orig_barcode"] of the prepared object (= the deposit's obs index).
+- Independence check: 5,000 NeuN-sorted nuclei drawn with numpy default_rng(20261113) from the sorted
+  fraction's rows (no other criterion), written to their own query file with the same genes, mapped three
+  times with 8 processors: seed 0 (compared with the full run, as asked), seed 1 (noise floor of the bootstrap
+  on an unchanged file), seed 0 again (determinism; expected identical).
+  Reported per level (class, subclass, supertype): share of the 5,000 with the same label, with a Wilson 95%
+  interval (treats nuclei as independent; this is a technical check, not a donor-level estimate), and
+  by band of the full run's bootstrapping probability at that level: [0,0.5), [0.5,0.9), [0.9,1), 1.
+  Marker lookups of all runs compared for identity.
+- Quality measures: for each level, distribution (quantiles, share >= 0.5, >= 0.9, = 1) of
+  bootstrapping_probability and avg_correlation over all 424,528 nuclei pooled (not by fraction);
+  Spearman correlation of each with the nucleus's total counts; AUC of each (full-run value) for
+  predicting that the label is reproduced in the seed-1 rerun and in the subset run. "More informative"
+  is judged on spread (ceiling effect) and these AUCs, stated with the caveat that reproducibility under
+  re-sampling is what the bootstrap probability estimates by construction and is not correctness.
+- mmc_broad: from the subclass name, mapping written from the taxonomy before any label is read.
+- Not done, by instruction: no author labels opened; no tabulation of labels by fraction or metadata.
+
+== 11:52 Submitted (scripts/submit.sh; launcher env/R-4.6.0, BABS_CMD=bash, --partition=ncpu, account u_datachallenge)
+- f2_map_neun_sorted 63971510: job_fraction.sh neun_sorted 16 (16 CPU, 128G, 2h)
+- f2_map_unsorted    63971511: job_fraction.sh unsorted 16 (16 CPU, 128G, 2h)
+- f2_subset          63971512: job_subset.sh 5000 20261113 8 (8 CPU, 64G, 1.5h)
+- f2_precheck        63971513: job_precheck.sh (2 CPU, 16G, 30 min)
+
+== 11:53 precheck 63971513 COMPLETED (46 s). cell_type_mapper 1.7.5 git 5c49988; anndata 0.13.4; numpy 2.5.4.
+  Reference md5 60ee2e7e19b34d40ff91841777b34c9d, identical to the copy the team mapped with (TIER1n2/env/references).
+  Taxonomy CCN20230505: 3 classes, 24 subclasses, 139 supertypes (precheck/taxonomy_sea_ad_mtg.tsv).
+  Prepared var: 61,541 genes, all with unique Ensembl IDs; 36,476 of the reference's 36,601 genes present (125 absent).
+  Team's GSE263468 query: 43,692 genes, 34,764 in the reference; ours has 1,712 reference genes theirs lacks.
+- Taxonomy read: VLMC subclass holds SMC-SEAAD, Pericyte_1, Pericyte_2-SEAAD, VLMC_1; Microglia-PVM holds Monocyte,
+  Lymphocyte and Micro-PVM_*. Decided (before reading any label) mmc_broad = class from subclass, with supertype
+  overrides SMC/Pericyte -> mural, Monocyte -> other_myeloid, Lymphocyte -> lymphoid (spec 6.2 definitions);
+  scripts/supertype_to_broad.tsv also carries the subclass-only alternative.
+
+== 11:56-11:58 Mapping jobs COMPLETED.
+- 63971511 unsorted: 4:04 elapsed; query 165,074 x 61,541 written in 64 s; mapper 175 s (type assignment 113 s);
+  MaxRSS 16,050,628 K.
+- 63971510 neun_sorted: 5:09 elapsed; query 259,454 x 61,541 written in 70 s; mapper 235 s (type assignment 157 s);
+  MaxRSS 19,775,008 K.
+- 63971512 subset: 3:23 elapsed; 5,000 nuclei; three runs of 47-49 s each; MaxRSS 7,320,648 K.
+- The in-job memory sampler recorded nothing (ps in the container returned no RSS) and the cgroup peak was not readable;
+  memory figures are Slurm MaxRSS of the batch step.
+
+== 11:58 f2_assemble 63971586 FAILED after 22 s: with verbose_csv the CSV names avg_correlation
+  "<level>_correlation_coefficient" (cell_type_mapper utils/write_hierarchical_results.py). Fixed scripts/mmc_io.py to
+  rename it; synthetic test updated; resubmitted.
+== 11:59 f2_assemble 63971642 COMPLETED (57 s, MaxRSS 11,255,408 K). checks.json all_passed = true:
+  424,528 rows, keys unique and equal to the deposit's, rule GSE263468:<orig_barcode>, no empty values,
+  every label path in the taxonomy, every supertype mapped to a broad class.
+  Independence (independence/): same label full vs subset 99.80 / 99.18 / 98.18% (class/subclass/supertype);
+  seed 0 vs seed 1 on the subset 99.88 / 99.12 / 97.64%; repeat 100%. Marker genes identical in all five runs
+  (1,996 genes, 28 parent nodes). Composition shift (TVD) full vs subset 0.0016 / 0.0022 / 0.0086.
+  Quality: bootstrap prob >= 0.9 for 95.3 / 88.1 / 74.0% of nuclei; avg_correlation tracks depth
+  (Spearman with n_genes 0.67 / 0.56 / 0.59). AUC for label reproduced: bootstrap 0.999 / 0.964 / 0.833,
+  avg_correlation 0.963 / 0.859 / 0.667, aggregate probability 0.999 / 0.987 / 0.962.
+
+== 12:02 f2_crosscheck 63971711 COMPLETED (16 s). labels cell_key set == our Azimuth GSE263468 cell_id set (424,528;
+  only the cell_id column read). Markers vs the team's GSE263468 run: 1,949 shared of 1,996 (ours) / 1,998 (theirs),
+  Jaccard 0.953; per-node median 0.933, min 0.579.
+== 12:03 Checked the team's venv: no file in it newer than this log (nothing written into it).
+== 12:04 Wrote REPORT.md; copied small outputs to the local folder; wrote READY.
+- Kept on NEMO: query/ (6.6 GB of query files), runs/ (CSV, JSON, logs; 614 MB). Nothing deleted.
+- Rule added by the orchestrator at 12:01: never read/list/open/copy META_DATA.xlsx without asking Mrinal; do not
+  write in analyses/ (local) or results/sort_audit/analyses/ (NEMO). Neither was touched.

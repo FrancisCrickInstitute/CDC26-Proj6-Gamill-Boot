@@ -1,0 +1,129 @@
+{
+ "harvest_libraries": 386,
+ "harvest_libraries_multi_donor": 0,
+ "libraries_unmatched_in_harvest": [],
+ "disagreements": 0,
+ "classmap": "copied from work/classmap_harvest.tsv",
+ "n_libraries": 310,
+ "libraries_by_study_fraction_chem_region": [
+  {
+   "study": "GSE138852",
+   "fraction": "unsorted",
+   "chem_family": "10x",
+   "region_group": "entorhinal",
+   "n": 6
+  },
+  {
+   "study": "GSE243292",
+   "fraction": "unsorted",
+   "chem_family": "10x",
+   "region_group": "frontal",
+   "n": 15
+  },
+  {
+   "study": "GSE263468",
+   "fraction": "neun_sorted",
+   "chem_family": "10x",
+   "region_group": "frontal",
+   "n": 20
+  },
+  {
+   "study": "GSE263468",
+   "fraction": "neun_sorted",
+   "chem_family": "10x",
+   "region_group": "occipital",
+   "n": 4
+  },
+  {
+   "study": "GSE263468",
+   "fraction": "neun_sorted",
+   "chem_family": "10x",
+   "region_group": "parietal",
+   "n": 7
+  },
+  {
+   "study": "GSE263468",
+   "fraction": "neun_sorted",
+   "chem_family": "dropseq",
+   "region_group": "frontal",
+   "n": 53
+  },
+  {
+   "study": "GSE263468",
+   "fraction": "neun_sorted",
+   "chem_family": "dropseq",
+   "region_group": "occipital",
+   "n": 32
+  },
+  {
+   "study": "GSE263468",
+   "fraction": "neun_sorted",
+   "chem_family": "dropseq",
+   "region_group": "parietal",
+   "n": 12
+  },
+  {
+   "study": "GSE263468",
+   "fraction": "unsorted",
+   "chem_family": "10x",
+   "region_group": "frontal",
+   "n": 17
+  },
+  {
+   "study": "GSE263468",
+   "fraction": "unsorted",
+   "chem_family": "10x",
+   "region_group": "occipital",
+   "n": 4
+  },
+  {
+   "study": "GSE263468",
+   "fraction": "unsorted",
+   "chem_family": "10x",
+   "region_group": "parietal",
+   "n": 7
+  },
+  {
+   "study": "GSE263468",
+   "fraction": "unsorted",
+   "chem_family": "dropseq",
+   "region_group": "frontal",
+   "n": 46
+  },
+  {
+   "study": "GSE263468",
+   "fraction": "unsorted",
+   "chem_family": "dropseq",
+   "region_group": "occipital",
+   "n": 27
+  },
+  {
+   "study": "GSE263468",
+   "fraction": "unsorted",
+   "chem_family": "dropseq",
+   "region_group": "parietal",
+   "n": 14
+  },
+  {
+   "study": "GSE284141",
+   "fraction": "unsorted",
+   "chem_family": "10x",
+   "region_group": "frontal",
+   "n": 16
+  },
+  {
+   "study": "GSE287652",
+   "fraction": "unsorted",
+   "chem_family": "10x",
+   "region_group": "entorhinal",
+   "n": 10
+  },
+  {
+   "study": "GSE303823",
+   "fraction": "unsorted",
+   "chem_family": "10x",
+   "region_group": "frontal",
+   "n": 20
+  }
+ ]
+}

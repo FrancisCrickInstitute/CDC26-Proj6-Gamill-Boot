@@ -1,0 +1,133 @@
+analysis	comparison	primary_category	direction	n_gene_subtype_pairs	n_genes
+dropseq	within_paired_dropseq	neuronal_ambient(other-neuron marker)	higher_in_A	34	33
+dropseq	within_paired_dropseq	neuronal_ambient(other-neuron marker)	lower_in_A	6	6
+dropseq	within_paired_dropseq	non_neuronal_ambient(glial marker)	higher_in_A	94	94
+dropseq	within_paired_dropseq	non_neuronal_ambient(glial marker)	lower_in_A	217	204
+dropseq	within_paired_dropseq	non_nuclear_ambient(mito/ribo)	higher_in_A	3	3
+dropseq	within_paired_dropseq	non_nuclear_ambient(mito/ribo)	lower_in_A	6	6
+dropseq	within_paired_dropseq	other	higher_in_A	486	461
+dropseq	within_paired_dropseq	other	lower_in_A	340	335
+dropseq	within_paired_dropseq	sex_linked	higher_in_A	19	19
+dropseq	within_paired_dropseq	sex_linked	lower_in_A	20	19
+entorhinal	cross_frontal_vs_U138852	gate_marker	higher_in_A	1	1
+entorhinal	cross_frontal_vs_U138852	non_neuronal_ambient(glial marker)	higher_in_A	8	8
+entorhinal	cross_frontal_vs_U138852	non_neuronal_ambient(glial marker)	lower_in_A	5	5
+entorhinal	cross_frontal_vs_U138852	other	higher_in_A	36	36
+entorhinal	cross_frontal_vs_U138852	other	lower_in_A	22	22
+entorhinal	cross_frontal_vs_U138852	sex_linked	higher_in_A	1	1
+entorhinal	cross_frontal_vs_U138852	stress_or_immediate_early	lower_in_A	1	1
+entorhinal	cross_frontal_vs_U138852	study_difference(also U263_frontal10x vs B)	higher_in_A	142	142
+entorhinal	cross_frontal_vs_U138852	study_difference(also U263_frontal10x vs B)	lower_in_A	245	245
+entorhinal	cross_frontal_vs_U287652	gate_marker	higher_in_A	2	1
+entorhinal	cross_frontal_vs_U287652	neuronal_ambient(other-neuron marker)	higher_in_A	13	13
+entorhinal	cross_frontal_vs_U287652	neuronal_ambient(other-neuron marker)	lower_in_A	2	2
+entorhinal	cross_frontal_vs_U287652	non_neuronal_ambient(glial marker)	higher_in_A	91	85
+entorhinal	cross_frontal_vs_U287652	non_neuronal_ambient(glial marker)	lower_in_A	141	118
+entorhinal	cross_frontal_vs_U287652	non_nuclear_ambient(mito/ribo)	higher_in_A	7	5
+entorhinal	cross_frontal_vs_U287652	non_nuclear_ambient(mito/ribo)	lower_in_A	11	9
+entorhinal	cross_frontal_vs_U287652	other	higher_in_A	333	299
+entorhinal	cross_frontal_vs_U287652	other	lower_in_A	586	490
+entorhinal	cross_frontal_vs_U287652	sex_linked	higher_in_A	26	26
+entorhinal	cross_frontal_vs_U287652	sex_linked	lower_in_A	24	21
+entorhinal	cross_frontal_vs_U287652	stress_or_immediate_early	lower_in_A	1	1
+entorhinal	cross_frontal_vs_U287652	study_difference(also U263_frontal10x vs B)	higher_in_A	225	151
+entorhinal	cross_frontal_vs_U287652	study_difference(also U263_frontal10x vs B)	lower_in_A	890	337
+main	cross_allregions_vs_U243292	gate_marker	higher_in_A	14	1
+main	cross_allregions_vs_U243292	neuronal_ambient(other-neuron marker)	higher_in_A	25	25
+main	cross_allregions_vs_U243292	neuronal_ambient(other-neuron marker)	lower_in_A	15	13
+main	cross_allregions_vs_U243292	non_neuronal_ambient(glial marker)	higher_in_A	214	155
+main	cross_allregions_vs_U243292	non_neuronal_ambient(glial marker)	lower_in_A	399	319
+main	cross_allregions_vs_U243292	non_nuclear_ambient(mito/ribo)	higher_in_A	2	2
+main	cross_allregions_vs_U243292	non_nuclear_ambient(mito/ribo)	lower_in_A	42	23
+main	cross_allregions_vs_U243292	other	higher_in_A	908	705
+main	cross_allregions_vs_U243292	other	lower_in_A	999	764
+main	cross_allregions_vs_U243292	sex_linked	higher_in_A	42	39
+main	cross_allregions_vs_U243292	sex_linked	lower_in_A	43	32
+main	cross_allregions_vs_U243292	stress_or_immediate_early	lower_in_A	2	2
+main	cross_allregions_vs_U243292	study_difference(also U263_frontal10x vs B)	higher_in_A	807	398
+main	cross_allregions_vs_U243292	study_difference(also U263_frontal10x vs B)	lower_in_A	3675	836
+main	cross_allregions_vs_U284141	neuronal_ambient(other-neuron marker)	higher_in_A	27	25
+main	cross_allregions_vs_U284141	neuronal_ambient(other-neuron marker)	lower_in_A	7	7
+main	cross_allregions_vs_U284141	non_neuronal_ambient(glial marker)	higher_in_A	77	66
+main	cross_allregions_vs_U284141	non_neuronal_ambient(glial marker)	lower_in_A	362	303
+main	cross_allregions_vs_U284141	non_nuclear_ambient(mito/ribo)	higher_in_A	1	1
+main	cross_allregions_vs_U284141	non_nuclear_ambient(mito/ribo)	lower_in_A	26	19
+main	cross_allregions_vs_U284141	other	higher_in_A	374	348
+main	cross_allregions_vs_U284141	other	lower_in_A	890	717
+main	cross_allregions_vs_U284141	sex_linked	higher_in_A	23	22
+main	cross_allregions_vs_U284141	sex_linked	lower_in_A	22	22
+main	cross_allregions_vs_U284141	stress_or_immediate_early	lower_in_A	4	3
+main	cross_allregions_vs_U284141	study_difference(also U263_frontal10x vs B)	higher_in_A	124	43
+main	cross_allregions_vs_U284141	study_difference(also U263_frontal10x vs B)	lower_in_A	1291	393
+main	cross_allregions_vs_U303823	gate_marker	higher_in_A	7	1
+main	cross_allregions_vs_U303823	neuronal_ambient(other-neuron marker)	higher_in_A	62	59
+main	cross_allregions_vs_U303823	neuronal_ambient(other-neuron marker)	lower_in_A	7	7
+main	cross_allregions_vs_U303823	non_neuronal_ambient(glial marker)	higher_in_A	330	271
+main	cross_allregions_vs_U303823	non_neuronal_ambient(glial marker)	lower_in_A	216	188
+main	cross_allregions_vs_U303823	non_nuclear_ambient(mito/ribo)	higher_in_A	9	8
+main	cross_allregions_vs_U303823	non_nuclear_ambient(mito/ribo)	lower_in_A	10	5
+main	cross_allregions_vs_U303823	other	higher_in_A	1296	1029
+main	cross_allregions_vs_U303823	other	lower_in_A	566	467
+main	cross_allregions_vs_U303823	sex_linked	higher_in_A	56	44
+main	cross_allregions_vs_U303823	sex_linked	lower_in_A	22	20
+main	cross_allregions_vs_U303823	stress_or_immediate_early	lower_in_A	1	1
+main	cross_allregions_vs_U303823	study_difference(also U263_frontal10x vs B)	higher_in_A	1725	862
+main	cross_allregions_vs_U303823	study_difference(also U263_frontal10x vs B)	lower_in_A	1490	644
+main	cross_frontal_vs_U243292	gate_marker	higher_in_A	15	1
+main	cross_frontal_vs_U243292	neuronal_ambient(other-neuron marker)	higher_in_A	24	24
+main	cross_frontal_vs_U243292	neuronal_ambient(other-neuron marker)	lower_in_A	17	16
+main	cross_frontal_vs_U243292	non_neuronal_ambient(glial marker)	higher_in_A	232	168
+main	cross_frontal_vs_U243292	non_neuronal_ambient(glial marker)	lower_in_A	428	342
+main	cross_frontal_vs_U243292	non_nuclear_ambient(mito/ribo)	higher_in_A	1	1
+main	cross_frontal_vs_U243292	non_nuclear_ambient(mito/ribo)	lower_in_A	38	26
+main	cross_frontal_vs_U243292	other	higher_in_A	1079	771
+main	cross_frontal_vs_U243292	other	lower_in_A	986	802
+main	cross_frontal_vs_U243292	sex_linked	higher_in_A	51	43
+main	cross_frontal_vs_U243292	sex_linked	lower_in_A	54	40
+main	cross_frontal_vs_U243292	stress_or_immediate_early	lower_in_A	2	2
+main	cross_frontal_vs_U243292	study_difference(also U263_frontal10x vs B)	higher_in_A	1039	454
+main	cross_frontal_vs_U243292	study_difference(also U263_frontal10x vs B)	lower_in_A	3354	793
+main	cross_frontal_vs_U263	neuronal_ambient(other-neuron marker)	higher_in_A	5	5
+main	cross_frontal_vs_U263	non_neuronal_ambient(glial marker)	higher_in_A	14	14
+main	cross_frontal_vs_U263	non_neuronal_ambient(glial marker)	lower_in_A	9	9
+main	cross_frontal_vs_U263	other	higher_in_A	34	34
+main	cross_frontal_vs_U263	other	lower_in_A	20	20
+main	cross_frontal_vs_U263	sex_linked	higher_in_A	2	2
+main	cross_frontal_vs_U263	sex_linked	lower_in_A	1	1
+main	cross_frontal_vs_U284141	neuronal_ambient(other-neuron marker)	higher_in_A	20	20
+main	cross_frontal_vs_U284141	neuronal_ambient(other-neuron marker)	lower_in_A	8	8
+main	cross_frontal_vs_U284141	non_neuronal_ambient(glial marker)	higher_in_A	60	56
+main	cross_frontal_vs_U284141	non_neuronal_ambient(glial marker)	lower_in_A	393	335
+main	cross_frontal_vs_U284141	non_nuclear_ambient(mito/ribo)	higher_in_A	2	2
+main	cross_frontal_vs_U284141	non_nuclear_ambient(mito/ribo)	lower_in_A	26	21
+main	cross_frontal_vs_U284141	other	higher_in_A	387	363
+main	cross_frontal_vs_U284141	other	lower_in_A	911	773
+main	cross_frontal_vs_U284141	sex_linked	higher_in_A	25	25
+main	cross_frontal_vs_U284141	sex_linked	lower_in_A	27	27
+main	cross_frontal_vs_U284141	stress_or_immediate_early	lower_in_A	4	3
+main	cross_frontal_vs_U284141	study_difference(also U263_frontal10x vs B)	higher_in_A	133	44
+main	cross_frontal_vs_U284141	study_difference(also U263_frontal10x vs B)	lower_in_A	1188	376
+main	cross_frontal_vs_U303823	gate_marker	higher_in_A	9	1
+main	cross_frontal_vs_U303823	neuronal_ambient(other-neuron marker)	higher_in_A	50	50
+main	cross_frontal_vs_U303823	neuronal_ambient(other-neuron marker)	lower_in_A	7	7
+main	cross_frontal_vs_U303823	non_neuronal_ambient(glial marker)	higher_in_A	337	268
+main	cross_frontal_vs_U303823	non_neuronal_ambient(glial marker)	lower_in_A	229	199
+main	cross_frontal_vs_U303823	non_nuclear_ambient(mito/ribo)	higher_in_A	14	12
+main	cross_frontal_vs_U303823	non_nuclear_ambient(mito/ribo)	lower_in_A	11	6
+main	cross_frontal_vs_U303823	other	higher_in_A	1556	1173
+main	cross_frontal_vs_U303823	other	lower_in_A	594	516
+main	cross_frontal_vs_U303823	sex_linked	higher_in_A	62	55
+main	cross_frontal_vs_U303823	sex_linked	lower_in_A	26	23
+main	cross_frontal_vs_U303823	stress_or_immediate_early	lower_in_A	2	2
+main	cross_frontal_vs_U303823	study_difference(also U263_frontal10x vs B)	higher_in_A	2023	948
+main	cross_frontal_vs_U303823	study_difference(also U263_frontal10x vs B)	lower_in_A	1389	596
+main	within_paired_10x	neuronal_ambient(other-neuron marker)	higher_in_A	8	8
+main	within_paired_10x	neuronal_ambient(other-neuron marker)	lower_in_A	6	6
+main	within_paired_10x	non_neuronal_ambient(glial marker)	higher_in_A	137	136
+main	within_paired_10x	non_neuronal_ambient(glial marker)	lower_in_A	98	98
+main	within_paired_10x	non_nuclear_ambient(mito/ribo)	higher_in_A	19	19
+main	within_paired_10x	non_nuclear_ambient(mito/ribo)	lower_in_A	1	1
+main	within_paired_10x	other	higher_in_A	553	552
+main	within_paired_10x	other	lower_in_A	325	325
+main	within_paired_10x	sex_linked	higher_in_A	43	42
+main	within_paired_10x	sex_linked	lower_in_A	14	14

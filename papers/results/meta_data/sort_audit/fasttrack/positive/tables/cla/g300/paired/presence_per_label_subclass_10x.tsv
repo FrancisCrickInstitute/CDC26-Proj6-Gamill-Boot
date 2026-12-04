@@ -1,0 +1,15 @@
+level	stratum	label	freq_present_sorted	freq_present_unsorted	n_sorted	n_unsorted	call
+subclass	10x	InN ADARB2	1.0	1.0	1670.0	894.0	both
+subclass	10x	InN LAMP5	1.0	1.0	3202.0	1560.0	both
+subclass	10x	InN LAMP5 LHX6	1.0	1.0	1575.0	694.0	both
+subclass	10x	InN LHX6	0.0	0.0	207.0	98.0	neither
+subclass	10x	InN PVALB	1.0	1.0	8292.0	4285.0	both
+subclass	10x	InN SST	1.0	1.0	5218.0	3157.0	both
+subclass	10x	InN VIP	1.0	1.0	6049.0	3335.0	both
+subclass	10x	L2-3 CUX2	1.0	1.0	39091.0	17195.0	both
+subclass	10x	L2-4 CUX2	1.0	1.0	5019.0	2475.0	both
+subclass	10x	L3-5 RORB	1.0	1.0	26632.0	11784.0	both
+subclass	10x	L5 FEZF2	0.01	0.01	478.0	193.0	neither
+subclass	10x	L5-6 FEZF2	1.0	1.0	2144.0	856.0	both
+subclass	10x	L6 FEZF2	1.0	1.0	7766.0	3305.0	both
+subclass	10x	L6 OPRK1	1.0	1.0	10607.0	4195.0	both

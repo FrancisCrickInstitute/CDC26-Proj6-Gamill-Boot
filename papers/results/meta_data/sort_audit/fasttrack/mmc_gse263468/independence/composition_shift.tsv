@@ -1,0 +1,10 @@
+comparison	level	n	total_variation_distance	max_abs_share_change
+A_full_vs_subset_seed0	class	5000	0.00160	0.00160
+A_full_vs_subset_seed0	subclass	5000	0.00220	0.00060
+A_full_vs_subset_seed0	supertype	5000	0.00860	0.00080
+B_subset_seed0_vs_seed1	class	5000	0.00040	0.00040
+B_subset_seed0_vs_seed1	subclass	5000	0.00240	0.00080
+B_subset_seed0_vs_seed1	supertype	5000	0.00960	0.00220
+C_subset_seed0_vs_repeat	class	5000	0.00000	0.00000
+C_subset_seed0_vs_repeat	subclass	5000	0.00000	0.00000
+C_subset_seed0_vs_repeat	supertype	5000	0.00000	0.00000

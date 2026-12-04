@@ -1,0 +1,3 @@
+level	stratum	label	n_donors	mean_prob_sorted	mean_prob_unsorted	diff	diff_lo	diff_hi	lowprob_frac_sorted	lowprob_frac_unsorted	lowprob_diff	lowprob_diff_lo	lowprob_diff_hi
+class	10x	excitatory_neuron	21	0.9786225354484434	0.9782623862156269	0.00036014923281651746	-0.0025873587002608585	0.0033076571658938935	0.0	0.0	0.0	0.0	0.0
+class	10x	inhibitory_neuron	21	0.9927409017351827	0.9918877040086779	0.0008531977265049554	-0.0019085532423086962	0.003614948695318607	0.0	0.0	0.0	0.0	0.0

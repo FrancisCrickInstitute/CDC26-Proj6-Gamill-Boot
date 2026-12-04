@@ -1,0 +1,79 @@
+level	stratum	label	n_donors	mean_prob_sorted	mean_prob_unsorted	diff	diff_lo	diff_hi	lowprob_frac_sorted	lowprob_frac_unsorted	lowprob_diff	lowprob_diff_lo	lowprob_diff_hi
+supertype	10x_frontal	InN ADARB2 CADPS2	4	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN ADARB2 COL5A2	9	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN ADARB2 FAM19A1	11	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN ADARB2 RGS10	7	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN ADARB2 SFRP2	8	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN LAMP5 ADAMTS20	13	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN LAMP5 BMP7	14	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN LAMP5 LHX6 PROX1	13	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN LAMP5 LHX6 TAC1	12	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN LAMP5 MEIS2	5	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN LAMP5 RELN	13	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN LHX6 HGF STON2	4	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN PVALB ANOS1	14	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN PVALB GRIN2C	11	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN PVALB HPSE	14	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN PVALB PDE3A	9	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN PVALB PIEZO2	14	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN PVALB PRKCH	8	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN PVALB SNTB1	12	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN PVALB SYT2	11	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN SST ADAMTSL1	4	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN SST ADRA1D	3	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN SST ANKRD33B	3	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN SST FREM1	13	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN SST HGF GABRQ	4	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN SST HS3ST5	5	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN SST HTR2C	11	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN SST KLHL14	9	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN SST NPY	5	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN SST PLPP4	12	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN SST STK32A	13	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN SST THSD7B	11	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN SST TRPC7	12	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN VIP ADAM12	12	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN VIP CLSTN2	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN VIP EGF	12	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN VIP EXPH5	13	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN VIP FREM2	11	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN VIP HS3ST3B1	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN VIP MEGF11 LHFP	14	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN VIP PENK	3	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	InN VIP SCML4	12	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L2-3 CUX2 ACVR1C INHBA	14	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L2-3 CUX2 ACVR1C THSD7A	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L2-3 CUX2 NTNG1 COL5A2	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L2-3 CUX2 NTNG1 PALMD	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L2-3 CUX2 NTNG1 PLCH1	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L2-4 CUX2 RORB CLMN	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L3-5 RORB GABRG1 KCNH7	14	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L3-5 RORB GABRG1 PLCH1	13	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L3-5 RORB GABRG1 PTPRO	14	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L3-5 RORB MKX DCC	14	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L3-5 RORB MKX GALR1	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L3-5 RORB MKX GRIN3A	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L3-5 RORB MKX SCN5A	13	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L3-5 RORB PCBP3 ARHGAP15	9	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L3-5 RORB PCBP3 IL1RAPL2	13	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L3-5 RORB PCBP3 LINGO2	13	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L3-5 RORB TNNT2 PRRX1	10	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L3-5 RORB TNNT2 TSHZ2	14	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L5 FEZF2 BCL11B POU3F1	11	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L5-6 FEZF2 NXPH2 CDH8	13	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L5-6 FEZF2 NXPH2 GPC5	11	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L5-6 FEZF2 NXPH2 GRIK1	10	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L5-6 FEZF2 NXPH2 SORCS3	9	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L6 FEZF2 AMOTL1 CDH6	10	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L6 FEZF2 DCBLD1 MITF	12	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L6 FEZF2 HCRTR2 THSD7B	4	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L6 FEZF2 NPFFR2 KCNK2	14	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L6 FEZF2 NPFFR2 TPD52L1	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L6 FEZF2 SYT6 CDH9	14	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L6 FEZF2 SYT6 ERBB4	9	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L6 FEZF2 SYT6 PTPRT	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L6 OPRK1 SMYD1 ADAMTS17	5	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L6 OPRK1 SMYD1 KCND2	12	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L6 OPRK1 SMYD1 SNTB1	12	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L6 OPRK1 SMYD1 TSHZ2	9	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+supertype	10x_frontal	L6 OPRK1 THEMIS RGS6	15	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0

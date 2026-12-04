@@ -1,0 +1,15 @@
+level	stratum	label	freq_present_sorted	freq_present_unsorted	n_sorted	n_unsorted	call
+subclass	dropseq	InN ADARB2	0.04	0.08	650.0	337.0	neither
+subclass	dropseq	InN LAMP5	0.75	1.0	1098.0	568.0	both
+subclass	dropseq	InN LAMP5 LHX6	0.0	0.0	595.0	262.0	neither
+subclass	dropseq	InN LHX6	0.0	0.0	57.0	17.0	neither
+subclass	dropseq	InN PVALB	1.0	1.0	3414.0	1750.0	both
+subclass	dropseq	InN SST	1.0	1.0	2174.0	1163.0	both
+subclass	dropseq	InN VIP	1.0	1.0	2047.0	1163.0	both
+subclass	dropseq	L2-3 CUX2	1.0	1.0	19884.0	8124.0	both
+subclass	dropseq	L2-4 CUX2	1.0	1.0	2667.0	1388.0	both
+subclass	dropseq	L3-5 RORB	1.0	1.0	11065.0	4826.0	both
+subclass	dropseq	L5 FEZF2	0.0	0.0	189.0	66.0	neither
+subclass	dropseq	L5-6 FEZF2	0.04	0.0	752.0	308.0	neither
+subclass	dropseq	L6 FEZF2	1.0	1.0	3658.0	1544.0	both
+subclass	dropseq	L6 OPRK1	1.0	1.0	4876.0	2009.0	both

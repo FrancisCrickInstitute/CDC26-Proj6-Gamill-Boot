@@ -1,0 +1,3 @@
+label	reference_label	log2_rc	verdict	differs_from_primary
+inhibitory_neuron	excitatory_neuron	-0.30781337113885415	captured	False
+excitatory_neuron	inhibitory_neuron	0.30781337113885415	captured	False

@@ -1,0 +1,357 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn087
+2026-11-13T09:21:14Z
+threads=8
+2026-11-13 09:21:18.554300: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:485] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-11-13 09:21:18.607638: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:8454] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-11-13 09:21:18.620040: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1452] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-11-13 09:21:21.858283: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+[   12.6s] study GSE303823 | input /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1/data_prep/GSE303823/GSE303823_prepared.h5ad
+[   13.7s] input bytes 1,169,746,206 sha256 e43c380dadcf10212becc61a064280ba283447509ffc3b377d5b911b9bc2be56
+[   13.9s] counts at X: {'encoding': 'csr_matrix', 'shape': (87470, 33089), 'nnz': 226067942, 'data_dtype': 'float32', 'indices_dtype': 'int32', 'indptr_dtype': 'int32'}
+[   13.9s] model feature panel: 5055 genes | found in query 4991 | missing 64 | found but symbol duplicated in query 0
+[   13.9s] marker genes found (rows in var): {'SNAP25': 1, 'RBFOX3': 1, 'SLC17A7': 1, 'GAD1': 1, 'GAD2': 1, 'AQP4': 1, 'GFAP': 1, 'MBP': 1, 'PLP1': 1, 'MOG': 1, 'PDGFRA': 1, 'VCAN': 1, 'CSF1R': 1, 'P2RY12': 1, 'CLDN5': 1, 'FLT1': 1, 'PDGFRB': 1}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794561704.187402      45 service.cc:146] XLA service 0x7f9e68010830 initialized for platform Host (this does not guarantee that XLA will be used). Devices:
+I0000 00:00:1794561704.187609      45 service.cc:154]   StreamExecutor device (0): Host, Default Version
+I0000 00:00:1794561704.653861      45 device_compiler.h:188] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+[  124.3s] panhumanpy output for the first chunk:
+Integer counts detected by panhumanpy.ANNotate : True
+Log-normalization performed by panhumanpy.ANNotate: True
+To override log-normalization, set normalization_override=False
+Query object:
+    Total number of cells: 50000
+    Total number of features: 33089
+    Overlap w. feature reference: 4991 (~98%)
+
+Splitting query data into 7 evaluation batch(es) of up to 
+8192 cells.
+
+Interpreting label predictions for consistent granularity at broad, medium, fine level(s).
+
+Running model:
+[1m  1/256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m2:56[0m 692ms/step[1m  9/256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 7ms/step    [1m 18/256[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 27/256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 36/256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 45/256[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 54/256[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 63/256[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 72/256[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 81/256[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 90/256[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m 99/256[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m108/256[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m117/256[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m126/256[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m135/256[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m144/256[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m0s[0m 6ms/step[1m153/256[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m0s[0m 6ms/step[1m162/256[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m0s[0m 6ms/step[1m171/256[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 6ms/step[1m180/256[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m0s[0m 6ms/step[1m189/256[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m0s[0m 6ms/step[1m198/256[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m0s[0m 6ms/step[1m207/256[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 6ms/step[1m216/256[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 6ms/step[1m225/256[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 6ms/step[1m234/256[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 6ms/step[1m244/256[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 6ms/step[1m253/256[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 6ms/step[1m256/256[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 6ms/step
+[1m  1/256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m5s[0m 20ms/step[1m  9/256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 7ms/step [1m 18/256[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 28/256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 38/256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 48/256[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 58/256[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 68/256[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 78/256[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m 88/256[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m 98/256[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m108/256[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m118/256[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m128/256[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m0s[0m 5ms/step[1m138/256[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m0s[0m 5ms/step[1m148/256[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m0s[0m 5ms/step[1m158/256[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m0s[0m 5ms/step[1m168/256[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 5ms/step[1m178/256[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 5ms/step[1m188/256[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m0s[0m 5ms/step[1m198/256[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m0s[0m 5ms/step[1m208/256[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 5ms/step[1m218/256[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 5ms/step[1m228/256[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 5ms/step[1m237/256[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 5ms/step[1m246/256[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 5ms/step[1m256/256[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 5ms/step[1m256/256[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 6ms/step
+[1m  1/256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m5s[0m 20ms/step[1m  9/256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 7ms/step [1m 18/256[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 28/256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 38/256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 48/256[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 58/256[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 68/256[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 78/256[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m 88/256[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m 98/256[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m108/256[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m118/256[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m0s[0m 5ms/step[1m128/256[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m0s[0m 5ms/step[1m138/256[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m0s[0m 5ms/step[1m148/256[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m0s[0m 5ms/step[1m158/256[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m0s[0m 5ms/step[1m168/256[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 5ms/step[1m178/256[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 5ms/step[1m188/256[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m0s[0m 5ms/step[1m198/256[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m0s[0m 5ms/step[1m208/256[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 5ms/step[1m217/256[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 5ms/step[1m227/256[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 5ms/step[1m237/256[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 5ms/step[1m246/256[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 5ms/step[1m256/256[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 5ms/step[1m256/256[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 5ms/step
+[1m  1/256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m4s[0m 19ms/step[1m  9/256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 7ms/step [1m 19/256[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 29/256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 39/256[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 49/256[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 59/256[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 69/256[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 79/256[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m 89/256[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m 99/256[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m109/256[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m119/256[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m129/256[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m139/256[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m0s[0m 5ms/step[1m149/256[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m0s[0m 5ms/step[1m159/256[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m0s[0m 5ms/step[1m169/256[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 5ms/step[1m179/256[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 5ms/step[1m189/256[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m0s[0m 5ms/step[1m199/256[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m0s[0m 5ms/step[1m209/256[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 5ms/step[1m219/256[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 5ms/step[1m229/256[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 5ms/step[1m239/256[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 5ms/step[1m249/256[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 5ms/step[1m256/256[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 5ms/step
+[1m  1/256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m4s[0m 20ms/step[1m  9/256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 7ms/step [1m 18/256[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 27/256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 37/256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 47/256[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 57/256[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 67/256[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 77/256[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 87/256[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m 97/256[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m107/256[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m116/256[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m126/256[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m136/256[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m0s[0m 6ms/step[1m146/256[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m0s[0m 6ms/step[1m155/256[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m0s[0m 6ms/step[1m165/256[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m0s[0m 6ms/step[1m175/256[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 6ms/step[1m185/256[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m0s[0m 6ms/step[1m195/256[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m0s[0m 6ms/step[1m205/256[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 6ms/step[1m215/256[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 6ms/step[1m225/256[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 6ms/step[1m234/256[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 6ms/step[1m244/256[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 6ms/step[1m254/256[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 6ms/step[1m256/256[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 6ms/step
+[1m  1/256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m5s[0m 20ms/step[1m  9/256[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step [1m 18/256[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 28/256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 38/256[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 48/256[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1s[0m 6ms/step[1m 58/256[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m1s[0m 5ms/step[1m 68/256[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m1s[0m 5ms/step[1m 78/256[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m0s[0m 5ms/step[1m 88/256[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m0s[0m 5ms/step[1m 98/256[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m0s[0m 5ms/step[1m108/256[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m0s[0m 5ms/step[1m118/256[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m0s[0m 5ms/step[1m128/256[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m0s[0m 5ms/step[1m138/256[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m0s[0m 5ms/step[1m148/256[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m0s[0m 5ms/step[1m158/256[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m0s[0m 5ms/step[1m168/256[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 5ms/step[1m178/256[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 5ms/step[1m188/256[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m0s[0m 5ms/step[1m198/256[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m0s[0m 5ms/step[1m208/256[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 5ms/step[1m218/256[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 5ms/step[1m228/256[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 5ms/step[1m238/256[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 5ms/step[1m248/256[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 5ms/step[1m256/256[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 5ms/step
+[1m 1/27[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 22ms/step[1m 9/27[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m0s[0m 7ms/step [1m19/27[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m0s[0m 6ms/step[1m27/27[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 24ms/step[1m27/27[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 25ms/step
+[  124.3s] chunk 0: rows 0-50,000 nnz 115,593,396 | pkg integer=True lognorm=True overlap=4991 | 110.4s | peak RSS 6.4 GB
+[  195.8s] chunk 1: rows 50,000-87,470 nnz 110,474,546 | pkg integer=True lognorm=True overlap=4991 | 71.4s | peak RSS 6.4 GB
+[  195.8s] package warning: UserWarning: The following labels could not be mapped to Cell Ontology terms and have been set to 'unmapped': ['False', 'Unassigned', '__no_label_returned_by_panhumanpy__']
+[  195.8s] package warning: UserWarning: The following labels could not be mapped to Cell Ontology terms and have been set to 'unmapped': ['False', 'Unassigned']
+[  195.8s] package warning: UserWarning: The following labels could not be mapped to Cell Ontology terms and have been set to 'unmapped': ['NA']
+[  195.8s] package warning: UserWarning: The following labels could not be mapped to Cell Ontology terms and have been set to 'unmapped': ['Unassigned']
+[  195.8s] crosswalk fallback used (label column -> cells with a None label): {'azimuth_medium': 26133}
+[  196.2s] cells for which the package returned no label, by level: {'azimuth_broad': 11346, 'azimuth_medium': 45965, 'azimuth_fine': 11346, 'final_level_labels': 0}
+[  196.2s] levels without a label, by the cell's final-level label (top 25):
+    study level_without_label value_returned              final_level_labels                                                                                                full_hierarchical_labels  full_consistent_hierarchy    n
+GSE303823       azimuth_broad          False Oligodendrocyte progenitor cell                                              Neuron|Glial cell of brain|Oligodendrocyte|Oligodendrocyte progenitor cell                      False 1494
+GSE303823       azimuth_broad          False                 Oligodendrocyte                                                                              Neuron|Glial cell of brain|Oligodendrocyte                      False 1238
+GSE303823       azimuth_broad          False                 Oligodendrocyte                                                                          Glial cell|Glial cell of brain|Oligodendrocyte                      False  949
+GSE303823       azimuth_broad          False               Fibrous astrocyte                                              Epithelial cell|Epithelial cell of eye|Ciliary body cell|Fibrous astrocyte                      False  357
+GSE303823       azimuth_broad          False                 Oligodendrocyte                                                                                  Neuron|Neuron of brain|Oligodendrocyte                      False  343
+GSE303823       azimuth_broad          False Oligodendrocyte progenitor cell                                                  Neuron|Neuron of brain|Oligodendrocyte|Oligodendrocyte progenitor cell                      False  331
+GSE303823       azimuth_broad          False               Fibrous astrocyte                                                         Epithelial cell|Glial cell of brain|Astrocyte|Fibrous astrocyte                      False  324
+GSE303823       azimuth_broad          False          L2/3 excitatory neuron Neuron|Neuron of brain|Excitatory neuron|Cortical excitatory neuron|Deep-layer excitatory neuron|L2/3 excitatory neuron                      False  236
+GSE303823       azimuth_broad          False               Fibrous astrocyte                                                 Epithelial cell|Glial cell of brain|Ciliary body cell|Fibrous astrocyte                      False  215
+GSE303823       azimuth_broad          False                       Astrocyte                                                                                Glial cell|Glial cell of brain|Astrocyte                      False  156
+GSE303823       azimuth_broad          False                 Splatter neuron                                                             Neuron|Neuron of brain|Miscellaneous neuron|Splatter neuron                      False  140
+GSE303823       azimuth_broad          False               Ciliary body cell                                                             Epithelial cell|Epithelial cell of kidney|Ciliary body cell                      False  130
+GSE303823       azimuth_broad          False               Fibrous astrocyte                                                              Glial cell|Glial cell of brain|Astrocyte|Fibrous astrocyte                      False  129
+GSE303823       azimuth_broad          False          Protoplasmic astrocyte                                                         Glial cell|Glial cell of brain|Astrocyte|Protoplasmic astrocyte                      False  128
+GSE303823       azimuth_broad          False                             cDC                                                                                 Immune cell|Myeloid cell|Macrophage|cDC                      False  127
+GSE303823       azimuth_broad          False               Fibrous astrocyte                    Epithelial cell|Epithelial cell of kidney|Renal epithelial cell - proximal tubules|Fibrous astrocyte                      False  118
+GSE303823       azimuth_broad          False                 Splatter neuron                                                              Neuron|Glial cell of brain|Oligodendrocyte|Splatter neuron                      False  117
+GSE303823       azimuth_broad          False                 Splatter neuron                                                         Neuron|Glial cell of brain|Miscellaneous neuron|Splatter neuron                      False  116
+GSE303823       azimuth_broad          False            Miscellaneous neuron                                                                             Neuron|Neuron of brain|Miscellaneous neuron                      False  115
+GSE303823       azimuth_broad          False               Ciliary body cell                                                                        Glial cell|Glial cell of brain|Ciliary body cell                      False  109
+GSE303823       azimuth_broad          False Oligodendrocyte progenitor cell                                             Neuron|Neuron of brain|Miscellaneous neuron|Oligodendrocyte progenitor cell                      False   97
+GSE303823       azimuth_broad          False                  Eye melanocyte                                                                           Glial cell|Glial cell of brain|Eye melanocyte                      False   96
+GSE303823       azimuth_broad          False                       Astrocyte                                                                                    Neuron|Glial cell of brain|Astrocyte                      False   93
+GSE303823       azimuth_broad          False               Fibrous astrocyte                                                      Glial cell|Glial cell of brain|Ciliary body cell|Fibrous astrocyte                      False   88
+GSE303823       azimuth_broad          False                       Microglia                                                Immune cell|Myeloid cell|Macrophage|Tissue resident macrophage|Microglia                      False   86
+[  198.6s] round trip of the written tables: {'csv_rows': 87470, 'csv_ids_identical_to_input_in_order': True, 'parquet_rows': 87470, 'parquet_ids_identical_to_input_in_order': True, 'ids_unique': True}
+[  201.0s] marker check, random subsample n=20000 seed=0, fraction of cells expressing, by azimuth_medium:
+marker                                            SNAP25  RBFOX3  SLC17A7  GAD1  GAD2  AQP4  GFAP   MBP  PLP1   MOG  PDGFRA  VCAN  CSF1R  P2RY12  CLDN5  FLT1  PDGFRB
+label                                    n_cells                                                                                                                     
+None                                     6006       0.18    0.02     0.05  0.02  0.02  0.04  0.09  0.99  0.98  0.69    0.00  0.03   0.01    0.02   0.00  0.00    0.01
+False                                    4562       0.33    0.05     0.06  0.10  0.03  0.38  0.34  0.46  0.41  0.14    0.10  0.34   0.03    0.04   0.02  0.01    0.15
+Inhibitory neuron                        4088       0.94    0.76     0.03  0.69  0.80  0.05  0.08  0.31  0.27  0.03    0.03  0.05   0.01    0.02   0.00  0.02    0.01
+Excitatory neuron                        3981       0.99    0.92     0.75  0.04  0.02  0.14  0.09  0.59  0.27  0.03    0.01  0.03   0.00    0.02   0.01  0.01    0.10
+Macrophage                               597        0.17    0.02     0.04  0.02  0.02  0.05  0.09  0.55  0.31  0.04    0.00  0.03   0.61    0.57   0.00  0.09    0.01
+Miscellaneous neuron                     295        0.77    0.46     0.00  0.60  0.49  0.03  0.10  0.52  0.32  0.05    0.08  0.18   0.00    0.02   0.00  0.00    0.01
+Epithelial cell of eye                   208        0.13    0.01     0.00  0.03  0.03  0.33  0.46  0.29  0.17  0.08    0.00  0.32   0.02    0.02   0.01  0.00    0.13
+Endothelial cell                         94         0.30    0.04     0.05  0.02  0.04  0.14  0.34  0.33  0.24  0.05    0.03  0.09   0.11    0.03   0.93  0.93    0.31
+Pericyte                                 30         0.27    0.00     0.07  0.07  0.03  0.10  0.23  0.37  0.20  0.13    0.00  0.03   0.03    0.00   0.23  0.23    0.70
+Renal epithelial cell - proximal tubules 22         0.05    0.00     0.00  0.05  0.00  0.55  0.23  0.14  0.23  0.00    0.00  0.45   0.00    0.05   0.05  0.00    0.00
+Fibroblast                               21         0.10    0.00     0.05  0.00  0.05  0.00  0.05  0.43  0.19  0.10    0.38  0.10   0.00    0.00   0.00  0.14    0.38
+[  201.0s] marker check, random subsample n=20000 seed=0, fraction of cells expressing, by final_level_labels:
+marker                                            SNAP25  RBFOX3  SLC17A7  GAD1  GAD2  AQP4  GFAP   MBP  PLP1   MOG  PDGFRA  VCAN  CSF1R  P2RY12  CLDN5  FLT1  PDGFRB
+label                                    n_cells                                                                                                                     
+Oligodendrocyte                          6650       0.18    0.02     0.05  0.02  0.02  0.04  0.09  0.99  0.97  0.68    0.00  0.03   0.01    0.01   0.00  0.00    0.01
+L2/3 excitatory neuron                   1737       0.99    0.94     0.71  0.04  0.02  0.15  0.10  0.55  0.25  0.03    0.01  0.02   0.00    0.02   0.01  0.01    0.08
+Fibrous astrocyte                        1477       0.23    0.02     0.04  0.03  0.01  0.78  0.68  0.19  0.28  0.02    0.00  0.39   0.01    0.02   0.02  0.00    0.27
+D2 medium spiny neuron                   1333       0.98    0.83     0.00  0.64  0.92  0.05  0.07  0.23  0.31  0.03    0.01  0.02   0.01    0.03   0.01  0.01    0.00
+PLCH1 L4/5 excitatory neuron             1013       0.99    0.91     0.81  0.04  0.02  0.14  0.08  0.63  0.28  0.03    0.01  0.03   0.00    0.02   0.00  0.00    0.09
+D1 medium spiny neuron                   949        0.95    0.84     0.00  0.62  0.93  0.05  0.07  0.19  0.27  0.03    0.02  0.01   0.01    0.02   0.00  0.01    0.00
+Oligodendrocyte progenitor cell          829        0.55    0.03     0.03  0.36  0.03  0.06  0.13  0.61  0.40  0.10    0.51  0.90   0.01    0.06   0.00  0.01    0.05
+Microglia                                547        0.18    0.02     0.04  0.03  0.02  0.05  0.09  0.56  0.35  0.05    0.00  0.03   0.60    0.58   0.00  0.07    0.01
+Protoplasmic astrocyte                   473        0.42    0.04     0.09  0.03  0.01  0.78  0.47  0.13  0.19  0.02    0.00  0.14   0.02    0.02   0.01  0.00    0.42
+VIP inhibitory neuron                    461        0.80    0.54     0.09  0.71  0.41  0.07  0.09  0.38  0.24  0.03    0.02  0.20   0.01    0.01   0.00  0.10    0.02
+L4 excitatory neuron                     443        0.99    0.95     0.84  0.03  0.01  0.10  0.08  0.88  0.27  0.05    0.00  0.02   0.00    0.02   0.00  0.00    0.18
+Splatter neuron                          436        0.65    0.33     0.01  0.47  0.36  0.03  0.10  0.57  0.41  0.13    0.12  0.23   0.01    0.02   0.00  0.00    0.01
+PVALB inhibitory neuron                  431        0.93    0.59     0.09  0.86  0.74  0.05  0.08  0.57  0.29  0.05    0.00  0.01   0.00    0.01   0.00  0.05    0.00
+TSHZ2 L4/5 excitatory neuron             411        0.97    0.87     0.70  0.04  0.01  0.16  0.11  0.47  0.23  0.03    0.00  0.07   0.00    0.01   0.00  0.01    0.16
+SST inhibitory neuron                    259        0.90    0.64     0.07  0.77  0.63  0.05  0.09  0.27  0.25  0.03    0.00  0.03   0.01    0.03   0.00  0.02    0.02
+Eccentric medium spiny neuron            245        0.94    0.78     0.01  0.64  0.74  0.04  0.08  0.27  0.27  0.01    0.02  0.01   0.01    0.02   0.00  0.00    0.00
+CXCL14 inhibitory neuron                 232        0.84    0.70     0.09  0.65  0.63  0.07  0.11  0.26  0.17  0.02    0.02  0.06   0.00    0.00   0.00  0.00    0.03
+SV2C inhibitory neuron                   222        0.93    0.85     0.09  0.77  0.91  0.08  0.11  0.80  0.25  0.04    0.28  0.22   0.01    0.04   0.00  0.01    0.03
+L5/6 excitatory neuron                   214        0.98    0.93     0.76  0.03  0.03  0.06  0.06  0.59  0.43  0.05    0.01  0.11   0.00    0.01   0.01  0.00    0.08
+Ciliary body cell                        211        0.15    0.01     0.02  0.02  0.02  0.48  0.64  0.35  0.28  0.10    0.00  0.42   0.02    0.03   0.03  0.00    0.20
+Eye melanocyte                           192        0.16    0.02     0.02  0.03  0.04  0.04  0.07  0.48  0.31  0.18    0.00  0.03   0.02    0.00   0.01  0.01    0.02
+L6 excitatory neuron                     142        0.98    0.92     0.80  0.03  0.02  0.15  0.13  0.48  0.29  0.07    0.01  0.03   0.00    0.02   0.01  0.01    0.06
+Astrocyte                                102        0.30    0.03     0.01  0.02  0.05  0.25  0.29  0.70  0.65  0.33    0.00  0.07   0.10    0.13   0.03  0.03    0.10
+Macrophage                               81         0.15    0.04     0.02  0.02  0.01  0.05  0.11  0.56  0.21  0.01    0.00  0.04   0.62    0.47   0.00  0.17    0.00
+L5b excitatory neuron                    76         0.95    0.74     0.62  0.01  0.00  0.03  0.08  0.41  0.28  0.05    0.00  0.04   0.00    0.01   0.00  0.03    0.00
+Endothelial cell                         63         0.33    0.03     0.06  0.00  0.00  0.14  0.40  0.33  0.29  0.03    0.05  0.13   0.14    0.05   0.97  0.92    0.40
+CCSER1 mammary basal cell                54         0.17    0.02     0.00  0.02  0.07  0.00  0.00  0.11  0.00  0.04    0.00  0.02   0.00    0.00   0.00  0.02    0.00
+cDC                                      53         0.19    0.02     0.04  0.02  0.02  0.02  0.19  0.47  0.28  0.02    0.00  0.00   0.38    0.32   0.00  0.02    0.00
+Renal epithelial cell - proximal tubules 47         0.09    0.00     0.02  0.04  0.02  0.51  0.28  0.23  0.21  0.00    0.00  0.49   0.02    0.04   0.09  0.00    0.00
+Luminal cell                             44         0.09    0.02     0.02  0.00  0.00  0.61  0.32  0.32  0.34  0.02    0.00  0.70   0.00    0.02   0.14  0.00    0.02
+Miscellaneous neuron                     43         0.28    0.05     0.09  0.09  0.00  0.05  0.09  0.98  0.81  0.51    0.00  0.07   0.00    0.02   0.00  0.00    0.00
+Pericyte                                 42         0.21    0.00     0.05  0.05  0.02  0.10  0.33  0.36  0.21  0.10    0.00  0.05   0.07    0.00   0.40  0.40    0.71
+Red blood cell                           32         0.28    0.00     0.03  0.12  0.06  0.00  0.03  0.25  0.03  0.00    0.00  0.00   0.00    0.00   0.00  0.03    0.00
+Arterial EC                              31         0.19    0.10     0.06  0.03  0.13  0.06  0.26  0.42  0.26  0.13    0.00  0.00   0.03    0.00   0.90  0.90    0.10
+Vascular smooth muscle cell              20         0.15    0.10     0.00  0.05  0.00  0.10  0.25  0.25  0.35  0.05    0.05  0.00   0.00    0.00   0.00  0.00    0.35
+L5 excitatory neuron                     20         1.00    1.00     0.90  0.00  0.00  0.15  0.00  0.75  0.35  0.05    0.00  0.00   0.00    0.00   0.00  0.00    0.20
+CFD+MGP+ fibroblast                      20         0.10    0.00     0.05  0.00  0.00  0.05  0.15  0.50  0.25  0.15    0.30  0.15   0.10    0.05   0.05  0.20    0.35
+[  201.0s] label mix, azimuth_broad:
+azimuth_broad
+Neuron               36804
+Glial cell           34616
+False                11346
+Immune cell           2656
+Epithelial cell       1225
+Endothelial cell       435
+Perivascular cell      236
+Fibroblast             129
+Muscle cell             13
+Unassigned               9
+Adipocyte                1
+[  201.0s] label mix, azimuth_medium:
+azimuth_medium
+None                                        26133
+False                                       19832
+Inhibitory neuron                           17909
+Excitatory neuron                           17477
+Macrophage                                   2555
+Miscellaneous neuron                         1353
+Epithelial cell of eye                        923
+Endothelial cell                              435
+Pericyte                                      169
+Renal epithelial cell - proximal tubules      138
+Fibroblast                                    129
+Epithelial cell of breast                      79
+Vascular smooth muscle cell                    67
+Dendritic cell                                 61
+Amacrine cell                                  49
+Epithelial cell of testis                      41
+T cell                                         24
+Epithelial cell of skin                        15
+Mesothelial cell                               14
+Skeletal muscle cell                           13
+Unassigned                                      9
+Horizontal cell                                 8
+Glial cell                                      7
+Ganglion cell                                   6
+NK cell                                         6
+B cell                                          6
+Epithelial cell of gingiva                      3
+Epithelial cell of ovary                        2
+PCP4L1+ bipolar cell                            2
+Adipocyte                                       1
+Monocyte                                        1
+Early SOX4+ erythroblast                        1
+Late hemoglobin+ erythroblast                   1
+Red blood cell                                  1
+[  201.0s] label mix, final_level_labels:
+final_level_labels
+Oligodendrocyte                                   28823
+L2/3 excitatory neuron                             7815
+Fibrous astrocyte                                  6501
+D2 medium spiny neuron                             5677
+PLCH1 L4/5 excitatory neuron                       4289
+D1 medium spiny neuron                             4268
+Oligodendrocyte progenitor cell                    3624
+Microglia                                          2422
+VIP inhibitory neuron                              2093
+Protoplasmic astrocyte                             2068
+Splatter neuron                                    1931
+L4 excitatory neuron                               1912
+TSHZ2 L4/5 excitatory neuron                       1842
+PVALB inhibitory neuron                            1736
+SST inhibitory neuron                              1183
+CXCL14 inhibitory neuron                           1105
+Eccentric medium spiny neuron                      1054
+SV2C inhibitory neuron                              980
+L5/6 excitatory neuron                              974
+Ciliary body cell                                   920
+Eye melanocyte                                      865
+L6 excitatory neuron                                619
+Astrocyte                                           443
+Endothelial cell                                    304
+Macrophage                                          290
+L5b excitatory neuron                               272
+Renal epithelial cell - proximal tubules            264
+CCSER1 mammary basal cell                           224
+Pericyte                                            208
+cDC                                                 188
+Miscellaneous neuron                                187
+Red blood cell                                      187
+Luminal cell                                        181
+Arterial EC                                         146
+CFD+MGP+ fibroblast                                 109
+L5 excitatory neuron                                 94
+Amacrine cell                                        94
+Thalamic excitatory neuron                           89
+Vascular smooth muscle cell                          81
+Cortical excitatory neuron                           75
+Erythroblast                                         69
+Skeletal muscle myoblast                             68
+Tissue resident macrophage                           66
+LYVE1 macrophage                                     66
+Podocyte                                             65
+Merkel cell carcinoma enriched epithelial cell       57
+Inhibitory neuron                                    46
+Neuron                                               45
+SCN7A fibroblast                                     35
+KRT6B mammary basal cell                             34
+Mammary basal cell                                   30
+Excitatory neuron                                    28
+Late hemoglobin+ erythroblast                        24
+T cell                                               24
+Hippocampal excitatory neurons                       23
+IL1RAPL1+ Leyding cell                               23
+DIAPH3+ macrophage                                   23
+Plasma cell                                          20
+Midbrain-derived inhibitory neuron                   20
+Deep-layer excitatory neuron                         20
+Amygdala excitatory neuron                           19
+Cerebellar inhibitory neuron                         19
+Glial cell of brain                                  19
+Melanocyte                                           18
+Hippocampal dentate gyrus neuron                     18
+Supporting-like PAX8+ cell                           17
+M1 macrophage                                        17
+B cell                                               16
+ProB cell                                            16
+Mesothelial cell                                     16
+MT2A+ granulosa cell                                 14
+PAX2 inhibitory neuron                               14
+cDC2                                                 14
+Hippocampal CA1-3 neuron                             13
+Neuron of retina                                     13
+Upper rhombic lip-derived neuron                     13
+Venous EC                                            13
+Upper-layer excitatory neuron                        12
+Erythrocyte/Megakaryocyte                            12
+CGE-derived inhibitory neuron                        11
+CLDN3+ epithelial cell                               11
+Epithelial cell of breast                            11
+Ganglion cell                                        10
+Horizontal cell                                      10
+Unassigned                                            9
+PCP4L1+ bipolar cell                                  9
+Glial cell                                            8
+Capillary EC                                          7
+Neuron of brain                                       7
+NK cell                                               7
+Perivascular cell                                     7
+Bipolar cell                                          6
+Cycling macrophage                                    6
+Renal intercalated cell                               6
+Memory CD4 T cell                                     6
+Lower rhombic lip-derived neuron                      5
+Epithelial cell of eye                                5
+AFP+ epithelial cell                                  5
+Epithelial cell                                       5
+Hippocampal CA4 neuron                                5
+NR4A3 fibroblast                                      4
+Multiciliated cell                                    3
+Fibroblast                                            3
+T/NK cell                                             3
+Immune cell                                           3
+B cell precursor                                      3
+PreB cell                                             3
+HSC                                                   3
+ROBO2+ fetal Sertoli cell                             3
+Lymphoid cell                                         3
+Pyramidal neuron                                      3
+Secretoglobin mammary luminal cell                    3
+Fetal MHC- Collagen+ arterial EC                      2
+Club cell                                             2
+Medium spiny neurons                                  2
+Endocrine cell                                        2
+PIP mammary luminal cell                              2
+Leydig cell                                           2
+Tuft cell                                             2
+SLAMF1+XCL- ILC                                       2
+Skeletal muscle cell                                  2
+Epithelial cell of skin                               2
+Naive CD4 T cell                                      2
+Myeloid cell                                          2
+SCGN inhibitory neuron                                2
+Type B intercalated cell                              1
+AT1                                                   1
+Cytotrophoblast                                       1
+DKK1+MMP1+ basal cell of bladder                      1
+Mesodermal cell                                       1
+Spermatogonial stem cell                              1
+MPP                                                   1
+mregDC                                                1
+Metallothionein+ smooth muscle cell                   1
+SPINK1+SGMS2+ cholangiocyte                           1
+Early SOX4+ erythroblast                              1
+Agonist T cell                                        1
+Granulosa cell                                        1
+Mammary luminal progenitor                            1
+Epithelial cell of ovary                              1
+Endocardial cell                                      1
+SLC13A4+ Syncytiotrophoblast                          1
+CD4 T cell                                            1
+CD16 monocyte                                         1
+CREB+MT1A+ vascular smooth muscle cell                1
+Cone-ON-bipolar cell                                  1
+Adipocyte                                             1
+MGE-derived inhibitory neuron                         1
+Lymphatic EC                                          1
+IGFBP6+APOD+ fibroblast                               1
+Enteroendocrine cell                                  1
+abT (entry) cell                                      1
+Muller glia                                           1
+Immature medullary thymic epithelial cell             1
+Epithelial cell of testis                             1
+Villous cytotrophoblast                               1
+Mast cell                                             1
+SCGB3A1 mammary luminal progenitor                    1
+Cycling glial cell                                    1
+Renal epithelial cell - Loop of Henle                 1
+[  201.0s] label_status:
+label_status
+labelled            87461
+model_unassigned        9
+[  201.0s] confidence (all cells):
+  grouping              group     n  conf_mean  conf_q05  conf_q25  conf_median  conf_q75  conf_q95  frac_conf_below_0_5  frac_conf_below_0_75  frac_model_unassigned  frac_inconsistent_hierarchy  median_n_counts  median_n_genes
+       all                all 87470      0.888     0.411     0.888        0.983     0.997       1.0                 0.07                 0.164                    0.0                         0.13           4493.5          2099.0
+technology 10x Chromium 3p v3 87470      0.888     0.411     0.888        0.983     0.997       1.0                 0.07                 0.164                    0.0                         0.13           4493.5          2099.0
+[  201.0s] verify-oneshot: one panhumanpy call on the whole object
+[  370.2s] chunked vs one-shot: {"n_cells": 87470, "chunk_size": 50000, "ids_identical": true, "n_cells_differing_by_column": {"azimuth_broad": 0, "azimuth_broad_CL": 0, "azimuth_broad_CL_ID": 0, "azimuth_medium": 0, "azimuth_medium_CL": 0, "azimuth_medium_CL_ID": 0, "azimuth_fine": 0, "azimuth_fine_CL": 0, "azimuth_fine_CL_ID": 0, "final_level_labels": 0, "final_level_labels_CL": 0, "final_level_labels_CL_ID": 0, "full_hierarchical_labels": 0, "full_consistent_hierarchy": 0, "level_1_labels": 0, "level_1_labels_CL": 0, "level_1_labels_CL_ID": 0, "level_2_labels": 0, "level_2_labels_CL": 0, "level_2_labels_CL_ID": 0, "level_3_labels": 0, "level_3_labels_CL": 0, "level_3_labels_CL_ID": 0, "level_4_labels": 0, "level_4_labels_CL": 0, "level_4_labels_CL_ID": 0, "level_5_labels": 0, "level_5_labels_CL": 0, "level_5_labels_CL_ID": 0, "level_6_labels": 0, "level_6_labels_CL": 0, "level_6_labels_CL_ID": 0, "level_7_labels": 0, "level_7_labels_CL": 0, "level_7_labels_CL_ID": 0, "level_8_labels": 0, "level_8_labels_CL": 0, "level_8_labels_CL_ID": 0}, "total_label_differences": 0, "confidence_max_abs_diff": 1.817941665649414e-06, "confidence_n_diff_gt_1e-4": 0, "pkg_messages": ["True", "True", 4991]}
+[  370.5s] wrote /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/azimuth_panhuman/GSE303823/GSE303823_panhuman_azimuth_labels.csv.gz (2,585,568 bytes), /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/azimuth_panhuman/GSE303823/GSE303823_panhuman_azimuth_labels.parquet, manifest. rows=87,470
+[  370.5s] ANNOTATION_DONE
+2026-11-13T09:27:28Z
+STEP_DONE

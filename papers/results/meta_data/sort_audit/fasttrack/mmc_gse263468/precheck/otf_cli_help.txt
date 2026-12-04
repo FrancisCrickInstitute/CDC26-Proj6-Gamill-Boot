@@ -1,0 +1,307 @@
+usage: map_to_on_the_fly_markers.py [-h] [--verbose_stdout VERBOSE_STDOUT]
+                                    [--query_path QUERY_PATH]
+                                    [--input_json INPUT_JSON]
+                                    [--output_json OUTPUT_JSON]
+                                    [--map_to_ensembl MAP_TO_ENSEMBL]
+                                    [--nodes_to_drop NODES_TO_DROP]
+                                    [--n_processors N_PROCESSORS]
+                                    [--extended_result_path EXTENDED_RESULT_PATH]
+                                    [--hdf5_result_path HDF5_RESULT_PATH]
+                                    [--csv_result_path CSV_RESULT_PATH]
+                                    [--summary_metadata_path SUMMARY_METADATA_PATH]
+                                    [--obsm_key OBSM_KEY]
+                                    [--obsm_clobber OBSM_CLOBBER]
+                                    [--verbose_csv VERBOSE_CSV]
+                                    [--query_gene_id_col QUERY_GENE_ID_COL]
+                                    [--drop_level DROP_LEVEL]
+                                    [--tmp_dir TMP_DIR]
+                                    [--extended_result_dir EXTENDED_RESULT_DIR]
+                                    [--flatten FLATTEN] [--max_gb MAX_GB]
+                                    [--cloud_safe CLOUD_SAFE]
+                                    [--log_path LOG_PATH]
+                                    [--log_level LOG_LEVEL]
+                                    [--type_assignment.normalization TYPE_ASSIGNMENT.NORMALIZATION]
+                                    [--type_assignment.input_json TYPE_ASSIGNMENT.INPUT_JSON]
+                                    [--type_assignment.output_json TYPE_ASSIGNMENT.OUTPUT_JSON]
+                                    [--type_assignment.bootstrap_iteration TYPE_ASSIGNMENT.BOOTSTRAP_ITERATION]
+                                    [--type_assignment.bootstrap_factor TYPE_ASSIGNMENT.BOOTSTRAP_FACTOR]
+                                    [--type_assignment.bootstrap_factor_lookup TYPE_ASSIGNMENT.BOOTSTRAP_FACTOR_LOOKUP]
+                                    [--type_assignment.chunk_size TYPE_ASSIGNMENT.CHUNK_SIZE]
+                                    [--type_assignment.rng_seed TYPE_ASSIGNMENT.RNG_SEED]
+                                    [--type_assignment.n_runners_up TYPE_ASSIGNMENT.N_RUNNERS_UP]
+                                    [--type_assignment.min_markers TYPE_ASSIGNMENT.MIN_MARKERS]
+                                    [--type_assignment.algorithm TYPE_ASSIGNMENT.ALGORITHM]
+                                    [--type_assignment.log_level TYPE_ASSIGNMENT.LOG_LEVEL]
+                                    [--precomputed_stats.path PRECOMPUTED_STATS.PATH]
+                                    [--precomputed_stats.input_json PRECOMPUTED_STATS.INPUT_JSON]
+                                    [--precomputed_stats.output_json PRECOMPUTED_STATS.OUTPUT_JSON]
+                                    [--precomputed_stats.log_level PRECOMPUTED_STATS.LOG_LEVEL]
+                                    [--query_markers.input_json QUERY_MARKERS.INPUT_JSON]
+                                    [--query_markers.output_json QUERY_MARKERS.OUTPUT_JSON]
+                                    [--query_markers.n_per_utility QUERY_MARKERS.N_PER_UTILITY]
+                                    [--query_markers.n_per_utility_override QUERY_MARKERS.N_PER_UTILITY_OVERRIDE]
+                                    [--query_markers.genes_at_a_time QUERY_MARKERS.GENES_AT_A_TIME]
+                                    [--query_markers.log_level QUERY_MARKERS.LOG_LEVEL]
+                                    [--reference_markers.precomputed_path_list REFERENCE_MARKERS.PRECOMPUTED_PATH_LIST]
+                                    [--reference_markers.input_json REFERENCE_MARKERS.INPUT_JSON]
+                                    [--reference_markers.output_json REFERENCE_MARKERS.OUTPUT_JSON]
+                                    [--reference_markers.n_valid REFERENCE_MARKERS.N_VALID]
+                                    [--reference_markers.p_th REFERENCE_MARKERS.P_TH]
+                                    [--reference_markers.q1_th REFERENCE_MARKERS.Q1_TH]
+                                    [--reference_markers.q1_min_th REFERENCE_MARKERS.Q1_MIN_TH]
+                                    [--reference_markers.qdiff_th REFERENCE_MARKERS.QDIFF_TH]
+                                    [--reference_markers.qdiff_min_th REFERENCE_MARKERS.QDIFF_MIN_TH]
+                                    [--reference_markers.log2_fold_th REFERENCE_MARKERS.LOG2_FOLD_TH]
+                                    [--reference_markers.log2_fold_min_th REFERENCE_MARKERS.LOG2_FOLD_MIN_TH]
+                                    [--reference_markers.exact_penetrance REFERENCE_MARKERS.EXACT_PENETRANCE]
+                                    [--reference_markers.cloud_safe REFERENCE_MARKERS.CLOUD_SAFE]
+                                    [--reference_markers.log_level REFERENCE_MARKERS.LOG_LEVEL]
+                                    [--gene_mapping.db_path GENE_MAPPING.DB_PATH]
+                                    [--gene_mapping.input_json GENE_MAPPING.INPUT_JSON]
+                                    [--gene_mapping.output_json GENE_MAPPING.OUTPUT_JSON]
+                                    [--gene_mapping.log_level GENE_MAPPING.LOG_LEVEL]
+
+options:
+  -h, --help            show this help message and exit
+
+MapperSchema_OTF:
+  --verbose_stdout VERBOSE_STDOUT
+                        Controls verbosity of output written to stdout (does
+                        not affect output recorded in log files)
+                        (default=True) (REQUIRED)
+  --query_path QUERY_PATH
+                        Path to the h5ad file containing the query dataset
+                        (default=None) (REQUIRED)
+  --input_json INPUT_JSON
+                        file path of input json file
+  --output_json OUTPUT_JSON
+                        file path to output json file
+  --map_to_ensembl MAP_TO_ENSEMBL
+                        OBSOLETE PARAMETER. Mapping of query genes to
+                        reference genes is now handled via the database
+                        specified in gene_mapping.db_path (default=False)
+  --nodes_to_drop NODES_TO_DROP
+                        Nodes to drop from the taxonomy before performing any
+                        operations. They are of the form (level, node) where
+                        level and node are strings referring to the level in
+                        the taxonomy and the node at that level to be dropped.
+                        Pass this to the CLI as a list in nested quotation
+                        marks like '[("level0", "node0"), ("level1",
+                        "node1")]' If None, the taxonomy will be used as read
+                        from the specified precomputed_stats files. Note:
+                        dropping a node from the taxonomy tree also drops all
+                        of the child nodes descended from it. If the resulting
+                        tree has parent nodes that are no longer connected to
+                        the leaf level of the taxonomy, those are dropped as
+                        well. (default=None)
+  --n_processors N_PROCESSORS
+                        Number of independent worker processes to spin up.
+                        (default=32)
+  --extended_result_path EXTENDED_RESULT_PATH
+                        Path to JSON file where extended results will be
+                        saved. (default=None)
+  --hdf5_result_path HDF5_RESULT_PATH
+                        Path to an hdf5 file where extended results will be
+                        saved. This can be a factor of 10 smaller than the
+                        extended results JSON file. (default=None)
+  --csv_result_path CSV_RESULT_PATH
+                        Path to CSV file where output file will be written (if
+                        None, no CSV will be produced). (default=None)
+  --summary_metadata_path SUMMARY_METADATA_PATH
+                        If not None, the path to a JSON file where summary
+                        metadata (e.g. number of mapped genes and number of
+                        mapped cells) will be stored (default=None)
+  --obsm_key OBSM_KEY   If not None, save the results of the mapping in
+                        query_path.obsm under this key (default=None)
+  --obsm_clobber OBSM_CLOBBER
+                        If True, allow the code to overwrite an existing
+                        element in query_path.obsm (default=False)
+  --verbose_csv VERBOSE_CSV
+                        If True, record all confidence metrics as separate
+                        columns in the CSV file. If False, only return one
+                        metric (bootstrapping_probability if available; else
+                        avg_correlation) (default=False)
+  --query_gene_id_col QUERY_GENE_ID_COL
+                        Column in the query h5ad file's var dataframe where
+                        you can find the gene identifiers. If None, use index
+                        of var. (default=None)
+  --drop_level DROP_LEVEL
+                        If this level exists in the taxonomy, drop it before
+                        doing type assignment (this is to accommmodate the
+                        fact that the official taxonomy includes the
+                        'supertype', even though that level is not used during
+                        hierarchical type assignment). Note: though we use the
+                        term 'drop', it is more accurate to say that the level
+                        is ignored. It still exists in the taxonomy, but it is
+                        not directly mapped to. Mapping values will be
+                        backfilled from lower levels in the taxonomy after the
+                        mapping is complete. (default=None)
+  --tmp_dir TMP_DIR     Temporary directory for writing out scratch files
+                        (default=None)
+  --extended_result_dir EXTENDED_RESULT_DIR
+                        Optional temporary directory into which assignment
+                        results will be saved from each process.
+                        (default=None)
+  --flatten FLATTEN     If true, flatten the taxonomy so that we are mapping
+                        directly to the leaf node (default=False)
+  --max_gb MAX_GB       In the event that a CSC matrix needs to be converted
+                        to a temporary on disk CSR matrix, how much memory (in
+                        gigabytes) can we use. (default=100.0)
+  --cloud_safe CLOUD_SAFE
+                        If True, full file paths not recorded in log
+                        (default=False)
+  --log_path LOG_PATH   Path to the log file to be written (default=None)
+  --log_level LOG_LEVEL
+                        set the logging level of the module (default=ERROR)
+
+type_assignment:
+  --type_assignment.normalization TYPE_ASSIGNMENT.NORMALIZATION
+                        Normalization of the query dataset. Must be 'raw' or
+                        'log2CPM'. If 'raw', the code will convert the data to
+                        log2(CPM+1) before mapping. If 'log2CPM', the code
+                        will use the query data as-is without applying further
+                        normalization. (default=None) (REQUIRED)
+  --type_assignment.input_json TYPE_ASSIGNMENT.INPUT_JSON
+                        file path of input json file
+  --type_assignment.output_json TYPE_ASSIGNMENT.OUTPUT_JSON
+                        file path to output json file
+  --type_assignment.bootstrap_iteration TYPE_ASSIGNMENT.BOOTSTRAP_ITERATION
+                        Number of bootstrap nearest neighbor iterations to run
+                        when assigning cell types. (default=100)
+  --type_assignment.bootstrap_factor TYPE_ASSIGNMENT.BOOTSTRAP_FACTOR
+                        Factor by which to downsample the number of genes when
+                        performing bootstrapped nearest neighbor cell type
+                        searches. (default=0.5)
+  --type_assignment.bootstrap_factor_lookup TYPE_ASSIGNMENT.BOOTSTRAP_FACTOR_LOOKUP
+                        A list of tuples (level_name, value) that indicate the
+                        bootstrapping_factor values to use at each level in
+                        the taxonomy. (default=None)
+  --type_assignment.chunk_size TYPE_ASSIGNMENT.CHUNK_SIZE
+                        Number of rows each worker process should load at a
+                        time from the query dataset (default=10000)
+  --type_assignment.rng_seed TYPE_ASSIGNMENT.RNG_SEED
+                        Seed value for random number generator used in
+                        bootstrapping (default=11235813)
+  --type_assignment.n_runners_up TYPE_ASSIGNMENT.N_RUNNERS_UP
+                        The number of runner up node assignments to record at
+                        each level of the taxonomy. (default=5)
+  --type_assignment.min_markers TYPE_ASSIGNMENT.MIN_MARKERS
+                        If a parent node has fewer marker genes than this,
+                        inherit the marker genes from its parent (and so on up
+                        the tree) until there are at least this many markers.
+                        (default=10)
+  --type_assignment.algorithm TYPE_ASSIGNMENT.ALGORITHM
+                        Either 'hierarchical' or 'hann'. Indicates which
+                        mapping algorithm to use. (default=hierarchical)
+                        (valid options are ('hierarchical', 'hann'))
+  --type_assignment.log_level TYPE_ASSIGNMENT.LOG_LEVEL
+                        set the logging level of the module (default=ERROR)
+
+precomputed_stats:
+  --precomputed_stats.path PRECOMPUTED_STATS.PATH
+                        The path to the file where the precomputed stats will
+                        be saved. If it already exists, this file will be read
+                        in and used as the precomputed stats file for this
+                        mapping job. (default=None) (REQUIRED)
+  --precomputed_stats.input_json PRECOMPUTED_STATS.INPUT_JSON
+                        file path of input json file
+  --precomputed_stats.output_json PRECOMPUTED_STATS.OUTPUT_JSON
+                        file path to output json file
+  --precomputed_stats.log_level PRECOMPUTED_STATS.LOG_LEVEL
+                        set the logging level of the module (default=ERROR)
+
+query_markers:
+  --query_markers.input_json QUERY_MARKERS.INPUT_JSON
+                        file path of input json file
+  --query_markers.output_json QUERY_MARKERS.OUTPUT_JSON
+                        file path to output json file
+  --query_markers.n_per_utility QUERY_MARKERS.N_PER_UTILITY
+                        Number of marker genes to find per (taxonomy_node_A,
+                        taxonomy_node_B, up/down) combination. (default=30)
+  --query_markers.n_per_utility_override QUERY_MARKERS.N_PER_UTILITY_OVERRIDE
+                        Optional override for n_per_utilty at specific parent
+                        nodes in the taxonomy tree. Encoded as a list of
+                        ('parent_node', n_per_utility) tuples. (default=None)
+  --query_markers.genes_at_a_time QUERY_MARKERS.GENES_AT_A_TIME
+                        Number of marker genes to choose in a single pass
+                        before updating the statistics governing marker gene
+                        selection. Higher numbers will cause the code to run
+                        faster, but may result in more markers being selected
+                        than are strictly necessary. (default=1)
+  --query_markers.log_level QUERY_MARKERS.LOG_LEVEL
+                        set the logging level of the module (default=ERROR)
+
+reference_markers:
+  --reference_markers.precomputed_path_list REFERENCE_MARKERS.PRECOMPUTED_PATH_LIST
+                        List of paths to precomputed stats files for which
+                        reference markers will be computed. If None, the
+                        precomputed_stats.path parameter will be used. You
+                        would specify many if there were multiple modalities
+                        whose markers needed to be calculated separately and
+                        aggregated, as in Whole Mouse Brain 10X.
+                        (default=None) (REQUIRED)
+  --reference_markers.input_json REFERENCE_MARKERS.INPUT_JSON
+                        file path of input json file
+  --reference_markers.output_json REFERENCE_MARKERS.OUTPUT_JSON
+                        file path to output json file
+  --reference_markers.n_valid REFERENCE_MARKERS.N_VALID
+                        Try to find this many marker genes per pair. Used only
+                        if exact_penetrance is False. (default=30)
+  --reference_markers.p_th REFERENCE_MARKERS.P_TH
+                        The corrected p-value that a gene's distribution
+                        differs between two clusters must be less than this
+                        for that gene to be considered a marker gene.
+                        (default=0.01)
+  --reference_markers.q1_th REFERENCE_MARKERS.Q1_TH
+                        Threshold on q1 (fraction of cells in at least one
+                        cluster of a pair that express a gene above 1 CPM) for
+                        a gene to be considered a marker (default=0.5)
+  --reference_markers.q1_min_th REFERENCE_MARKERS.Q1_MIN_TH
+                        If q1 less than this value, a gene cannot be
+                        considered a marker, even if exact_penetrance is False
+                        (default=0.1)
+  --reference_markers.qdiff_th REFERENCE_MARKERS.QDIFF_TH
+                        Threshold on qdiff (differential penetrance) above
+                        which a gene is considered a marker gene (default=0.7)
+  --reference_markers.qdiff_min_th REFERENCE_MARKERS.QDIFF_MIN_TH
+                        If qdiff less than this value, a gene cannot be
+                        considered a marker, even if exact_penetrance is False
+                        (default=0.1)
+  --reference_markers.log2_fold_th REFERENCE_MARKERS.LOG2_FOLD_TH
+                        The log2 fold change of a gene between two clusters
+                        should be above this for that gene to be considered a
+                        marker gene (default=1.0)
+  --reference_markers.log2_fold_min_th REFERENCE_MARKERS.LOG2_FOLD_MIN_TH
+                        If the log2 fold change of a gene between two clusters
+                        is less than this value, that gene cannot be a marker,
+                        even if exact_penetrance is False (default=0.8)
+  --reference_markers.exact_penetrance REFERENCE_MARKERS.EXACT_PENETRANCE
+                        If False, allow genes that technically fail penetrance
+                        and fold-change thresholds to pass through as
+                        reference genes. (default=False)
+  --reference_markers.cloud_safe REFERENCE_MARKERS.CLOUD_SAFE
+                        If True, full file paths not recorded in log
+                        (default=False)
+  --reference_markers.log_level REFERENCE_MARKERS.LOG_LEVEL
+                        set the logging level of the module (default=ERROR)
+
+gene_mapping:
+  Parameters used when mapping query data genes to reference data genes (if
+  so desired).
+
+  --gene_mapping.db_path GENE_MAPPING.DB_PATH
+                        Path to sqlite db file that mmc_gene_mapper will use
+                        when mapping query data genes to reference data genes.
+                        This can either be created as described in https://git
+                        hub.com/AllenInstitute/mmc_gene_mapper/blob/main/noteb
+                        ooks/gene_mapper_demo.ipynb or downloaded using the
+                        abc_atlas_access API as demonstrated in https://github
+                        .com/AllenInstitute/cell_type_mapper/blob/main/example
+                        s/cross_species_mapping.ipynb (default=None)
+                        (REQUIRED)
+  --gene_mapping.input_json GENE_MAPPING.INPUT_JSON
+                        file path of input json file
+  --gene_mapping.output_json GENE_MAPPING.OUTPUT_JSON
+                        file path to output json file
+  --gene_mapping.log_level GENE_MAPPING.LOG_LEVEL
+                        set the logging level of the module (default=ERROR)

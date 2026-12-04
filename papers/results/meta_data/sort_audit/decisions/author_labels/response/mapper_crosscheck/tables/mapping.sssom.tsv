@@ -1,0 +1,45 @@
+#curie_map:
+#  CL: http://purl.obolibrary.org/obo/CL_
+#  skos: http://www.w3.org/2004/02/skos/core#
+#  semapv: https://w3id.org/semapv/vocab/
+#  sssom: https://w3id.org/sssom/
+#  GSE138852: https://w3id.org/clawbio/local/GSE138852/
+#  GSE263468: https://w3id.org/clawbio/local/GSE263468/
+#  GSE327289: https://w3id.org/clawbio/local/GSE327289/
+#mapping_set_id: https://w3id.org/clawbio/celltype-ontology-mapper/cf67a3811b06
+#license: https://creativecommons.org/licenses/by/4.0/
+#object_source: http://purl.obolibrary.org/obo/cl/cl-basic.obo
+#object_source_version: cl/releases/2026-06-08/cl-basic.owl
+#mapping_tool: celltype-ontology-mapper
+#mapping_date: 2026-11-13
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	confidence	comment
+GSE138852:oupSample.cellType:OPC	OPC	skos:exactMatch	CL:0002453	oligodendrocyte precursor cell	semapv:LexicalMatching	0.95	
+GSE138852:oupSample.cellType:astro	astro	skos:exactMatch	CL:0002605	astrocyte of the cerebral cortex	semapv:LexicalMatching	0.95	tissue-refined from CL:0000127 astrocyte
+GSE138852:oupSample.cellType:doublet	doublet	skos:exactMatch	sssom:NoTermFound		semapv:LexicalMatching	1.00	not a cell type: label names a non-cell-type population (doublet)
+GSE138852:oupSample.cellType:endo	endo	skos:exactMatch	CL:1001602	cerebral cortex endothelial cell	semapv:LexicalMatching	0.95	tissue-refined from CL:0000115 endothelial cell
+GSE138852:oupSample.cellType:mg	mg	skos:exactMatch	sssom:NoTermFound		semapv:LexicalMatching	0.50	no candidate scored >= 0.5; none
+GSE138852:oupSample.cellType:neuron	neuron	skos:exactMatch	CL:0010012	cerebral cortex neuron	semapv:LexicalMatching	1.00	tissue-refined from CL:0000540 neuron
+GSE138852:oupSample.cellType:oligo	oligo	skos:exactMatch	CL:0000128	oligodendrocyte	semapv:LexicalMatching	0.95	
+GSE138852:oupSample.cellType:unID	unID	skos:exactMatch	sssom:NoTermFound		semapv:LexicalMatching	0.50	no candidate scored >= 0.5; none
+GSE263468:author_annotation:Endothelial	Endothelial	skos:exactMatch	CL:1001602	cerebral cortex endothelial cell	semapv:LexicalMatching	0.95	tissue-refined from CL:0000115 endothelial cell
+GSE263468:author_annotation:Pericytes	Pericytes	skos:exactMatch	CL:2000043	brain pericyte	semapv:LexicalMatching	1.00	tissue-refined from CL:0000669 pericyte
+GSE263468:author_annotation:VLMC	VLMC	skos:exactMatch	CL:4023051	vascular leptomeningeal cell	semapv:LexicalMatching	0.95	
+GSE327289:CellTypeFinalAll:Arterial EC	Arterial EC	skos:closeMatch	CL:4047006	fetal artery endothelial cell	semapv:LexicalMatching	0.80	
+GSE327289:CellTypeFinalAll:CD4 T	CD4 T	skos:broadMatch	CL:0000545	T-helper 1 cell	semapv:LexicalMatching	0.73	
+GSE327289:CellTypeFinalAll:CD8 T	CD8 T	skos:broadMatch	CL:0000795	CD8-positive, alpha-beta regulatory T cell	semapv:LexicalMatching	0.95	
+GSE327289:CellTypeFinalAll:Capillary EC	Capillary EC	skos:closeMatch	CL:0020023	effector chondrocyte	semapv:LexicalMatching	0.63	
+GSE327289:CellTypeFinalAll:Fibroblasts	Fibroblasts	skos:exactMatch	CL:0000057	fibroblast	semapv:LexicalMatching	1.00	
+GSE327289:CellTypeFinalAll:NK	NK	skos:broadMatch	CL:0000823	immature natural killer cell	semapv:LexicalMatching	0.76	
+GSE327289:CellTypeFinalAll:PVM	PVM	skos:exactMatch	sssom:NoTermFound		semapv:LexicalMatching	0.50	no candidate scored >= 0.5; none
+GSE327289:CellTypeFinalAll:Pericytes	Pericytes	skos:exactMatch	CL:2000043	brain pericyte	semapv:LexicalMatching	1.00	tissue-refined from CL:0000669 pericyte
+GSE327289:CellTypeFinalAll:SMC	SMC	skos:exactMatch	CL:0000192	smooth muscle cell	semapv:LexicalMatching	0.95	
+GSE327289:CellTypeFinalAll:Unknown	Unknown	skos:exactMatch	sssom:NoTermFound		semapv:LexicalMatching	1.00	not a cell type: label names a non-cell-type population (unknown)
+GSE327289:CellTypeFinalAll:Venous EC	Venous EC	skos:closeMatch	CL:4047011	fetal vein endothelial cell	semapv:LexicalMatching	0.80	
+GSE327289:CellTypeFinalAll:other T	other T	skos:closeMatch	CL:0002038	T follicular helper cell	semapv:LexicalMatching	0.62	
+GSE327289:MajorCellType:Endothelial	Endothelial	skos:exactMatch	CL:0000115	endothelial cell	semapv:LexicalMatching	0.95	CL definition restricts location ('layer'): confirm the authors' cells come from there
+GSE327289:MajorCellType:Fibroblasts	Fibroblasts	skos:exactMatch	CL:0000057	fibroblast	semapv:LexicalMatching	1.00	
+GSE327289:MajorCellType:Immune	Immune	skos:closeMatch	CL:0000738	leukocyte	semapv:LexicalMatching	0.77	
+GSE327289:MajorCellType:PVM	PVM	skos:exactMatch	sssom:NoTermFound		semapv:LexicalMatching	0.50	no candidate scored >= 0.5; none
+GSE327289:MajorCellType:Pericytes	Pericytes	skos:exactMatch	CL:2000043	brain pericyte	semapv:LexicalMatching	1.00	tissue-refined from CL:0000669 pericyte
+GSE327289:MajorCellType:SMC	SMC	skos:exactMatch	CL:0000192	smooth muscle cell	semapv:LexicalMatching	0.95	
+GSE327289:MajorCellType:Unknown	Unknown	skos:exactMatch	sssom:NoTermFound		semapv:LexicalMatching	1.00	not a cell type: label names a non-cell-type population (unknown)

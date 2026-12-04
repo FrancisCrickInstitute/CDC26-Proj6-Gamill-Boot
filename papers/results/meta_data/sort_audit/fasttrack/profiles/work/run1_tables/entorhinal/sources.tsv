@@ -1,0 +1,8 @@
+source	study	role	n_donors	n_libraries	n_paired_units	n_cells	spec
+S263_frontal10x	GSE263468	sorted	20	20		116656	"{""study"": ""GSE263468"", ""fraction"": ""neun_sorted"", ""chem"": ""10x"", ""regions"": [""frontal""], ""role"": ""sorted""}"
+U263_frontal10x	GSE263468	unsorted	17	17		78429	"{""study"": ""GSE263468"", ""fraction"": ""unsorted"", ""chem"": ""10x"", ""regions"": [""frontal""], ""role"": ""unsorted""}"
+U243292	GSE243292	unsorted	15	15		117976	"{""study"": ""GSE243292"", ""fraction"": ""unsorted"", ""chem"": ""10x"", ""role"": ""unsorted""}"
+U303823	GSE303823	unsorted	20	20		85217	"{""study"": ""GSE303823"", ""fraction"": ""unsorted"", ""chem"": ""10x"", ""role"": ""unsorted""}"
+U284141	GSE284141	unsorted	16	16		142292	"{""study"": ""GSE284141"", ""fraction"": ""unsorted"", ""chem"": ""10x"", ""role"": ""unsorted""}"
+U138852	GSE138852	unsorted	6	6		11763	"{""study"": ""GSE138852"", ""fraction"": ""unsorted"", ""chem"": ""10x"", ""role"": ""unsorted""}"
+U287652	GSE287652	unsorted	10	10		22414	"{""study"": ""GSE287652"", ""fraction"": ""unsorted"", ""chem"": ""10x"", ""role"": ""unsorted""}"

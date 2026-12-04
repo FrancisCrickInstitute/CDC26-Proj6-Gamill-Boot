@@ -1,0 +1,273 @@
+label	reference_label	log2_rc	verdict	differs_from_primary
+L2/3 IT	Chandelier	1.5221314664156946	captured	False
+L4 IT	Chandelier	1.602889908063126	captured	False
+L5 ET	Chandelier	1.6966823958607922	captured	False
+L5 IT	Chandelier	1.5523573197179783	captured	False
+L5/6 NP	Chandelier	1.7316738618884326	captured	False
+L6 CT	Chandelier	1.6194444249445157	captured	False
+L6 IT	Chandelier	1.6220623810502264	captured	False
+L6 IT Car3	Chandelier	1.690354085669759	captured	False
+L6b	Chandelier	1.5175910543102251	captured	False
+Lamp5	Chandelier	1.363657359247	captured	False
+Lamp5 Lhx6	Chandelier	1.524344756747256	captured	False
+Pax6	Chandelier	1.1135544975562333	captured	False
+Pvalb	Chandelier	1.442427513904585	captured	False
+Sncg	Chandelier	1.0339659208188146	captured	False
+Sst	Chandelier	1.1399442782944982	captured	False
+Vip	Chandelier	1.0471818011494411	captured	False
+Chandelier	L2/3 IT	-1.5221314664156946	depleted	False
+L4 IT	L2/3 IT	0.08075844164743143	captured	False
+L5 ET	L2/3 IT	0.17455092944509762	captured	False
+L5 IT	L2/3 IT	0.0302258533022837	captured	False
+L5/6 NP	L2/3 IT	0.20954239547273804	captured	False
+L6 CT	L2/3 IT	0.0973129585288208	captured	False
+L6 IT	L2/3 IT	0.09993091463453145	captured	False
+L6 IT Car3	L2/3 IT	0.16822261925406412	captured	False
+L6b	L2/3 IT	-0.00454041210546958	captured	False
+Lamp5	L2/3 IT	-0.1584741071686946	captured	False
+Lamp5 Lhx6	L2/3 IT	0.0022132903315611368	captured	False
+Pax6	L2/3 IT	-0.4085769688594615	captured	False
+Pvalb	L2/3 IT	-0.07970395251110983	captured	False
+Sncg	L2/3 IT	-0.4881655455968802	captured	False
+Sst	L2/3 IT	-0.3821871881211966	captured	False
+Vip	L2/3 IT	-0.4749496652662536	captured	False
+Chandelier	L4 IT	-1.602889908063126	depleted	False
+L2/3 IT	L4 IT	-0.08075844164743143	captured	False
+L5 ET	L4 IT	0.09379248779766618	captured	False
+L5 IT	L4 IT	-0.050532588345147726	captured	False
+L5/6 NP	L4 IT	0.1287839538253066	captured	False
+L6 CT	L4 IT	0.01655451688138937	captured	False
+L6 IT	L4 IT	0.019172472987100026	captured	False
+L6 IT Car3	L4 IT	0.08746417760663269	captured	False
+L6b	L4 IT	-0.085298853752901	captured	False
+Lamp5	L4 IT	-0.23923254881612602	captured	False
+Lamp5 Lhx6	L4 IT	-0.07854515131587028	captured	False
+Pax6	L4 IT	-0.48933541050689294	captured	False
+Pvalb	L4 IT	-0.16046239415854127	captured	False
+Sncg	L4 IT	-0.5689239872443116	inconclusive	True
+Sst	L4 IT	-0.462945629768628	captured	False
+Vip	L4 IT	-0.555708106913685	captured	False
+Chandelier	L5 ET	-1.6966823958607922	depleted	False
+L2/3 IT	L5 ET	-0.17455092944509762	captured	False
+L4 IT	L5 ET	-0.09379248779766618	captured	False
+L5 IT	L5 ET	-0.1443250761428139	captured	False
+L5/6 NP	L5 ET	0.03499146602764044	captured	False
+L6 CT	L5 ET	-0.07723797091627681	captured	False
+L6 IT	L5 ET	-0.07462001481056615	captured	False
+L6 IT Car3	L5 ET	-0.006328310191033493	captured	False
+L6b	L5 ET	-0.1790913415505672	captured	False
+Lamp5	L5 ET	-0.3330250366137922	captured	False
+Lamp5 Lhx6	L5 ET	-0.17233763911353647	captured	False
+Pax6	L5 ET	-0.583127898304559	inconclusive	True
+Pvalb	L5 ET	-0.25425488195620743	captured	False
+Sncg	L5 ET	-0.6627164750419777	inconclusive	True
+Sst	L5 ET	-0.5567381175662941	inconclusive	True
+Vip	L5 ET	-0.6495005947113511	inconclusive	True
+Chandelier	L5 IT	-1.5523573197179783	depleted	False
+L2/3 IT	L5 IT	-0.0302258533022837	captured	False
+L4 IT	L5 IT	0.050532588345147726	captured	False
+L5 ET	L5 IT	0.1443250761428139	captured	False
+L5/6 NP	L5 IT	0.17931654217045434	captured	False
+L6 CT	L5 IT	0.0670871052265371	captured	False
+L6 IT	L5 IT	0.06970506133224776	captured	False
+L6 IT Car3	L5 IT	0.13799676595178043	captured	False
+L6b	L5 IT	-0.03476626540775328	captured	False
+Lamp5	L5 IT	-0.18869996047097828	captured	False
+Lamp5 Lhx6	L5 IT	-0.028012562970722563	captured	False
+Pax6	L5 IT	-0.4388028221617451	captured	False
+Pvalb	L5 IT	-0.10992980581339354	captured	False
+Sncg	L5 IT	-0.5183913988991639	captured	False
+Sst	L5 IT	-0.41241304142348023	captured	False
+Vip	L5 IT	-0.5051755185685373	captured	False
+Chandelier	L5/6 NP	-1.7316738618884326	depleted	False
+L2/3 IT	L5/6 NP	-0.20954239547273804	captured	False
+L4 IT	L5/6 NP	-0.1287839538253066	captured	False
+L5 ET	L5/6 NP	-0.03499146602764044	captured	False
+L5 IT	L5/6 NP	-0.17931654217045434	captured	False
+L6 CT	L5/6 NP	-0.11222943694391725	captured	False
+L6 IT	L5/6 NP	-0.1096114808382066	captured	False
+L6 IT Car3	L5/6 NP	-0.04131977621867393	captured	False
+L6b	L5/6 NP	-0.21408280757820763	captured	False
+Lamp5	L5/6 NP	-0.3680165026414326	captured	False
+Lamp5 Lhx6	L5/6 NP	-0.20732910514117692	captured	False
+Pax6	L5/6 NP	-0.6181193643321995	inconclusive	True
+Pvalb	L5/6 NP	-0.2892463479838479	captured	False
+Sncg	L5/6 NP	-0.6977079410696182	inconclusive	True
+Sst	L5/6 NP	-0.5917295835939346	captured	False
+Vip	L5/6 NP	-0.6844920607389916	inconclusive	True
+Chandelier	L6 CT	-1.6194444249445157	depleted	False
+L2/3 IT	L6 CT	-0.0973129585288208	captured	False
+L4 IT	L6 CT	-0.01655451688138937	captured	False
+L5 ET	L6 CT	0.07723797091627681	captured	False
+L5 IT	L6 CT	-0.0670871052265371	captured	False
+L5/6 NP	L6 CT	0.11222943694391725	captured	False
+L6 IT	L6 CT	0.0026179561057106545	captured	False
+L6 IT Car3	L6 CT	0.07090966072524332	captured	False
+L6b	L6 CT	-0.10185337063429037	captured	False
+Lamp5	L6 CT	-0.2557870656975154	captured	False
+Lamp5 Lhx6	L6 CT	-0.09509966819725967	captured	False
+Pax6	L6 CT	-0.5058899273882823	captured	False
+Pvalb	L6 CT	-0.17701691103993064	captured	False
+Sncg	L6 CT	-0.585478504125701	captured	False
+Sst	L6 CT	-0.4795001466500174	captured	False
+Vip	L6 CT	-0.5722626237950744	captured	False
+Chandelier	L6 IT	-1.6220623810502264	depleted	False
+L2/3 IT	L6 IT	-0.09993091463453145	captured	False
+L4 IT	L6 IT	-0.019172472987100026	captured	False
+L5 ET	L6 IT	0.07462001481056615	captured	False
+L5 IT	L6 IT	-0.06970506133224776	captured	False
+L5/6 NP	L6 IT	0.1096114808382066	captured	False
+L6 CT	L6 IT	-0.0026179561057106545	captured	False
+L6 IT Car3	L6 IT	0.06829170461953267	captured	False
+L6b	L6 IT	-0.10447132674000104	captured	False
+Lamp5	L6 IT	-0.25840502180322605	captured	False
+Lamp5 Lhx6	L6 IT	-0.09771762430297032	captured	False
+Pax6	L6 IT	-0.508507883493993	captured	False
+Pvalb	L6 IT	-0.17963486714564128	captured	False
+Sncg	L6 IT	-0.5880964602314116	captured	False
+Sst	L6 IT	-0.48211810275572803	captured	False
+Vip	L6 IT	-0.574880579900785	captured	False
+Chandelier	L6 IT Car3	-1.690354085669759	depleted	False
+L2/3 IT	L6 IT Car3	-0.16822261925406412	captured	False
+L4 IT	L6 IT Car3	-0.08746417760663269	captured	False
+L5 ET	L6 IT Car3	0.006328310191033493	captured	False
+L5 IT	L6 IT Car3	-0.13799676595178043	captured	False
+L5/6 NP	L6 IT Car3	0.04131977621867393	captured	False
+L6 CT	L6 IT Car3	-0.07090966072524332	captured	False
+L6 IT	L6 IT Car3	-0.06829170461953267	captured	False
+L6b	L6 IT Car3	-0.1727630313595337	captured	False
+Lamp5	L6 IT Car3	-0.3266967264227587	captured	False
+Lamp5 Lhx6	L6 IT Car3	-0.16600932892250297	captured	False
+Pax6	L6 IT Car3	-0.5767995881135256	inconclusive	True
+Pvalb	L6 IT Car3	-0.24792657176517396	captured	False
+Sncg	L6 IT Car3	-0.6563881648509443	inconclusive	True
+Sst	L6 IT Car3	-0.5504098073752607	captured	False
+Vip	L6 IT Car3	-0.6431722845203177	captured	False
+Chandelier	L6b	-1.5175910543102251	depleted	False
+L2/3 IT	L6b	0.00454041210546958	captured	False
+L4 IT	L6b	0.085298853752901	captured	False
+L5 ET	L6b	0.1790913415505672	captured	False
+L5 IT	L6b	0.03476626540775328	captured	False
+L5/6 NP	L6b	0.21408280757820763	captured	False
+L6 CT	L6b	0.10185337063429037	captured	False
+L6 IT	L6b	0.10447132674000104	captured	False
+L6 IT Car3	L6b	0.1727630313595337	captured	False
+Lamp5	L6b	-0.15393369506322502	captured	False
+Lamp5 Lhx6	L6b	0.006753702437030717	captured	False
+Pax6	L6b	-0.4040365567539919	captured	False
+Pvalb	L6b	-0.07516354040564024	captured	False
+Sncg	L6b	-0.4836251334914106	captured	False
+Sst	L6b	-0.37764677601572705	captured	False
+Vip	L6b	-0.470409253160784	captured	False
+Chandelier	Lamp5	-1.363657359247	inconclusive	True
+L2/3 IT	Lamp5	0.1584741071686946	captured	False
+L4 IT	Lamp5	0.23923254881612602	captured	False
+L5 ET	Lamp5	0.3330250366137922	captured	False
+L5 IT	Lamp5	0.18869996047097828	captured	False
+L5/6 NP	Lamp5	0.3680165026414326	captured	False
+L6 CT	Lamp5	0.2557870656975154	captured	False
+L6 IT	Lamp5	0.25840502180322605	captured	False
+L6 IT Car3	Lamp5	0.3266967264227587	captured	False
+L6b	Lamp5	0.15393369506322502	captured	False
+Lamp5 Lhx6	Lamp5	0.16068739750025574	captured	False
+Pax6	Lamp5	-0.25010286169076684	captured	False
+Pvalb	Lamp5	0.07877015465758476	captured	False
+Sncg	Lamp5	-0.32969143842818555	captured	False
+Sst	Lamp5	-0.22371308095250197	captured	False
+Vip	Lamp5	-0.31647555809755895	captured	False
+Chandelier	Lamp5 Lhx6	-1.524344756747256	depleted	False
+L2/3 IT	Lamp5 Lhx6	-0.0022132903315611368	captured	False
+L4 IT	Lamp5 Lhx6	0.07854515131587028	captured	False
+L5 ET	Lamp5 Lhx6	0.17233763911353647	captured	False
+L5 IT	Lamp5 Lhx6	0.028012562970722563	captured	False
+L5/6 NP	Lamp5 Lhx6	0.20732910514117692	captured	False
+L6 CT	Lamp5 Lhx6	0.09509966819725967	captured	False
+L6 IT	Lamp5 Lhx6	0.09771762430297032	captured	False
+L6 IT Car3	Lamp5 Lhx6	0.16600932892250297	captured	False
+L6b	Lamp5 Lhx6	-0.006753702437030717	captured	False
+Lamp5	Lamp5 Lhx6	-0.16068739750025574	captured	False
+Pax6	Lamp5 Lhx6	-0.4107902591910226	captured	False
+Pvalb	Lamp5 Lhx6	-0.08191724284267096	captured	False
+Sncg	Lamp5 Lhx6	-0.4903788359284413	captured	False
+Sst	Lamp5 Lhx6	-0.3844004784527577	captured	False
+Vip	Lamp5 Lhx6	-0.4771629555978147	captured	False
+Chandelier	Pax6	-1.1135544975562333	inconclusive	True
+L2/3 IT	Pax6	0.4085769688594615	captured	False
+L4 IT	Pax6	0.48933541050689294	captured	False
+L5 ET	Pax6	0.583127898304559	captured	False
+L5 IT	Pax6	0.4388028221617451	captured	False
+L5/6 NP	Pax6	0.6181193643321995	captured	False
+L6 CT	Pax6	0.5058899273882823	captured	False
+L6 IT	Pax6	0.508507883493993	captured	False
+L6 IT Car3	Pax6	0.5767995881135256	captured	False
+L6b	Pax6	0.4040365567539919	captured	False
+Lamp5	Pax6	0.25010286169076684	captured	False
+Lamp5 Lhx6	Pax6	0.4107902591910226	captured	False
+Pvalb	Pax6	0.32887301634835164	captured	False
+Sncg	Pax6	-0.07958857673741868	captured	False
+Sst	Pax6	0.026389780738264902	captured	False
+Vip	Pax6	-0.06637269640679211	captured	False
+Chandelier	Pvalb	-1.442427513904585	depleted	False
+L2/3 IT	Pvalb	0.07970395251110983	captured	False
+L4 IT	Pvalb	0.16046239415854127	captured	False
+L5 ET	Pvalb	0.25425488195620743	captured	False
+L5 IT	Pvalb	0.10992980581339354	captured	False
+L5/6 NP	Pvalb	0.2892463479838479	captured	False
+L6 CT	Pvalb	0.17701691103993064	captured	False
+L6 IT	Pvalb	0.17963486714564128	captured	False
+L6 IT Car3	Pvalb	0.24792657176517396	captured	False
+L6b	Pvalb	0.07516354040564024	captured	False
+Lamp5	Pvalb	-0.07877015465758476	captured	False
+Lamp5 Lhx6	Pvalb	0.08191724284267096	captured	False
+Pax6	Pvalb	-0.32887301634835164	captured	False
+Sncg	Pvalb	-0.40846159308577035	captured	False
+Sst	Pvalb	-0.3024832356100867	captured	False
+Vip	Pvalb	-0.39524571275514375	captured	False
+Chandelier	Sncg	-1.0339659208188146	inconclusive	True
+L2/3 IT	Sncg	0.4881655455968802	captured	False
+L4 IT	Sncg	0.5689239872443116	captured	False
+L5 ET	Sncg	0.6627164750419777	captured	False
+L5 IT	Sncg	0.5183913988991639	captured	False
+L5/6 NP	Sncg	0.6977079410696182	captured	False
+L6 CT	Sncg	0.585478504125701	captured	False
+L6 IT	Sncg	0.5880964602314116	captured	False
+L6 IT Car3	Sncg	0.6563881648509443	captured	False
+L6b	Sncg	0.4836251334914106	captured	False
+Lamp5	Sncg	0.32969143842818555	captured	False
+Lamp5 Lhx6	Sncg	0.4903788359284413	captured	False
+Pax6	Sncg	0.07958857673741868	captured	False
+Pvalb	Sncg	0.40846159308577035	captured	False
+Sst	Sncg	0.10597835747568358	captured	False
+Vip	Sncg	0.013215880330626577	captured	False
+Chandelier	Sst	-1.1399442782944982	inconclusive	True
+L2/3 IT	Sst	0.3821871881211966	captured	False
+L4 IT	Sst	0.462945629768628	captured	False
+L5 ET	Sst	0.5567381175662941	captured	False
+L5 IT	Sst	0.41241304142348023	captured	False
+L5/6 NP	Sst	0.5917295835939346	captured	False
+L6 CT	Sst	0.4795001466500174	captured	False
+L6 IT	Sst	0.48211810275572803	captured	False
+L6 IT Car3	Sst	0.5504098073752607	captured	False
+L6b	Sst	0.37764677601572705	captured	False
+Lamp5	Sst	0.22371308095250197	captured	False
+Lamp5 Lhx6	Sst	0.3844004784527577	captured	False
+Pax6	Sst	-0.026389780738264902	captured	False
+Pvalb	Sst	0.3024832356100867	captured	False
+Sncg	Sst	-0.10597835747568358	captured	False
+Vip	Sst	-0.092762477145057	captured	False
+Chandelier	Vip	-1.0471818011494411	inconclusive	True
+L2/3 IT	Vip	0.4749496652662536	captured	False
+L4 IT	Vip	0.555708106913685	captured	False
+L5 ET	Vip	0.6495005947113511	captured	False
+L5 IT	Vip	0.5051755185685373	captured	False
+L5/6 NP	Vip	0.6844920607389916	captured	False
+L6 CT	Vip	0.5722626237950744	captured	False
+L6 IT	Vip	0.574880579900785	captured	False
+L6 IT Car3	Vip	0.6431722845203177	captured	False
+L6b	Vip	0.470409253160784	captured	False
+Lamp5	Vip	0.31647555809755895	captured	False
+Lamp5 Lhx6	Vip	0.4771629555978147	captured	False
+Pax6	Vip	0.06637269640679211	captured	False
+Pvalb	Vip	0.39524571275514375	captured	False
+Sncg	Vip	-0.013215880330626577	captured	False
+Sst	Vip	0.092762477145057	captured	False

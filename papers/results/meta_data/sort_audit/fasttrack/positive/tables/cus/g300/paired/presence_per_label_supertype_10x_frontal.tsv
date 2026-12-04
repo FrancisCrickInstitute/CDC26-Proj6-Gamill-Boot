@@ -1,0 +1,110 @@
+level	stratum	label	freq_present_sorted	freq_present_unsorted	n_sorted	n_unsorted	call
+supertype	10x_frontal	Chandelier_1	0.0	1.0	245.0	386.0	absent from sorted
+supertype	10x_frontal	Chandelier_2	0.0	0.0	215.0	98.0	neither
+supertype	10x_frontal	L2/3 IT_1	1.0	1.0	7698.0	3218.0	both
+supertype	10x_frontal	L2/3 IT_10	1.0	1.0	3172.0	1238.0	both
+supertype	10x_frontal	L2/3 IT_12	1.0	1.0	2564.0	1102.0	both
+supertype	10x_frontal	L2/3 IT_13	1.0	1.0	3149.0	1262.0	both
+supertype	10x_frontal	L2/3 IT_2	0.57	0.11	528.0	202.0	sorted only
+supertype	10x_frontal	L2/3 IT_3	1.0	1.0	1339.0	637.0	both
+supertype	10x_frontal	L2/3 IT_5	1.0	1.0	4129.0	1603.0	both
+supertype	10x_frontal	L2/3 IT_6	1.0	1.0	1177.0	523.0	both
+supertype	10x_frontal	L2/3 IT_7	1.0	1.0	1564.0	722.0	both
+supertype	10x_frontal	L2/3 IT_8	1.0	1.0	1597.0	686.0	both
+supertype	10x_frontal	L4 IT_1	1.0	1.0	1933.0	733.0	both
+supertype	10x_frontal	L4 IT_2	1.0	1.0	4365.0	1777.0	both
+supertype	10x_frontal	L4 IT_3	1.0	1.0	2178.0	789.0	both
+supertype	10x_frontal	L4 IT_4	1.0	1.0	2296.0	915.0	both
+supertype	10x_frontal	L5 ET_1	0.0	0.0	52.0	22.0	neither
+supertype	10x_frontal	L5 ET_2	0.08	0.02	383.0	136.0	neither
+supertype	10x_frontal	L5 IT_1	1.0	1.0	1411.0	559.0	both
+supertype	10x_frontal	L5 IT_2	1.0	1.0	3449.0	1465.0	both
+supertype	10x_frontal	L5 IT_3	0.97	0.82	703.0	286.0	both
+supertype	10x_frontal	L5 IT_5	1.0	1.0	2343.0	985.0	both
+supertype	10x_frontal	L5 IT_6	1.0	1.0	898.0	406.0	both
+supertype	10x_frontal	L5 IT_7	0.98	0.99	712.0	294.0	both
+supertype	10x_frontal	L5/6 NP_1	0.29	0.24	505.0	219.0	neither
+supertype	10x_frontal	L5/6 NP_2	0.57	0.0	589.0	192.0	sorted only
+supertype	10x_frontal	L5/6 NP_3	0.0	0.0	132.0	45.0	neither
+supertype	10x_frontal	L5/6 NP_4	0.01	0.01	378.0	164.0	neither
+supertype	10x_frontal	L5/6 NP_6	0.0	0.0	154.0	57.0	neither
+supertype	10x_frontal	L6 CT_1	1.0	1.0	872.0	337.0	both
+supertype	10x_frontal	L6 CT_2	1.0	1.0	1664.0	635.0	both
+supertype	10x_frontal	L6 CT_3	0.0	0.0	253.0	107.0	neither
+supertype	10x_frontal	L6 CT_4	0.0	0.0	133.0	48.0	neither
+supertype	10x_frontal	L6 IT Car3_1	0.0	0.0	289.0	92.0	neither
+supertype	10x_frontal	L6 IT Car3_2	0.0	0.0	98.0	45.0	neither
+supertype	10x_frontal	L6 IT Car3_3	1.0	1.0	1200.0	453.0	both
+supertype	10x_frontal	L6 IT_1	0.98	0.34	658.0	253.0	sorted only
+supertype	10x_frontal	L6 IT_2	1.0	1.0	5490.0	2089.0	both
+supertype	10x_frontal	L6b_1	0.0	0.0	191.0	78.0	neither
+supertype	10x_frontal	L6b_2	0.09	0.0	347.0	156.0	neither
+supertype	10x_frontal	L6b_3	0.0	0.0	64.0	21.0	neither
+supertype	10x_frontal	L6b_4	0.0	0.0	131.0	55.0	neither
+supertype	10x_frontal	L6b_5	0.0	0.0	234.0	88.0	neither
+supertype	10x_frontal	L6b_6	1.0	1.0	2338.0	968.0	both
+supertype	10x_frontal	Lamp5_1	0.44	0.35	550.0	251.0	neither
+supertype	10x_frontal	Lamp5_2	1.0	1.0	1169.0	466.0	both
+supertype	10x_frontal	Lamp5_3	0.0	0.0	344.0	175.0	neither
+supertype	10x_frontal	Lamp5_4	0.0	0.0	133.0	65.0	neither
+supertype	10x_frontal	Lamp5_5	0.01	0.14	332.0	191.0	neither
+supertype	10x_frontal	Lamp5_6	0.0	0.0	125.0	84.0	neither
+supertype	10x_frontal	Lamp5_Lhx6_1	1.0	1.0	1206.0	509.0	both
+supertype	10x_frontal	Pax6_1	0.0	0.0	235.0	131.0	neither
+supertype	10x_frontal	Pax6_2	0.0	0.0	81.0	49.0	neither
+supertype	10x_frontal	Pax6_3	0.0	0.0	87.0	37.0	neither
+supertype	10x_frontal	Pax6_4	0.0	0.0	138.0	57.0	neither
+supertype	10x_frontal	Pvalb_1	0.54	0.06	547.0	210.0	sorted only
+supertype	10x_frontal	Pvalb_10	0.0	0.0	332.0	158.0	neither
+supertype	10x_frontal	Pvalb_12	0.0	0.15	337.0	183.0	neither
+supertype	10x_frontal	Pvalb_13	0.0	0.0	167.0	70.0	neither
+supertype	10x_frontal	Pvalb_14	0.0	0.0	243.0	108.0	neither
+supertype	10x_frontal	Pvalb_15	1.0	1.0	1906.0	814.0	both
+supertype	10x_frontal	Pvalb_2	1.0	1.0	1376.0	608.0	both
+supertype	10x_frontal	Pvalb_3	0.0	0.0	294.0	143.0	neither
+supertype	10x_frontal	Pvalb_5	0.0	0.0	268.0	121.0	neither
+supertype	10x_frontal	Pvalb_6	0.01	0.22	426.0	195.0	neither
+supertype	10x_frontal	Pvalb_7	0.0	0.0	176.0	81.0	neither
+supertype	10x_frontal	Pvalb_8	0.0	0.0	101.0	49.0	neither
+supertype	10x_frontal	Pvalb_9	0.0	0.01	322.0	158.0	neither
+supertype	10x_frontal	Sncg_1	0.0	0.0	146.0	71.0	neither
+supertype	10x_frontal	Sncg_2	0.0	0.0	120.0	50.0	neither
+supertype	10x_frontal	Sncg_3	0.0	0.0	131.0	67.0	neither
+supertype	10x_frontal	Sncg_4	0.0	0.0	277.0	128.0	neither
+supertype	10x_frontal	Sncg_5	0.0	0.0	111.0	47.0	neither
+supertype	10x_frontal	Sncg_6	0.0	0.0	107.0	45.0	neither
+supertype	10x_frontal	Sncg_8	0.0	0.0	148.0	82.0	neither
+supertype	10x_frontal	Sst Chodl_1	0.0	0.0	80.0	42.0	neither
+supertype	10x_frontal	Sst Chodl_2	0.0	0.0	55.0	23.0	neither
+supertype	10x_frontal	Sst_1	0.0	0.0	217.0	63.0	neither
+supertype	10x_frontal	Sst_10	0.0	0.0	226.0	123.0	neither
+supertype	10x_frontal	Sst_11	0.0	0.0	75.0	57.0	neither
+supertype	10x_frontal	Sst_12	0.0	0.0	236.0	123.0	neither
+supertype	10x_frontal	Sst_13	0.0	0.26	370.0	224.0	neither
+supertype	10x_frontal	Sst_19	0.56	0.98	542.0	303.0	both
+supertype	10x_frontal	Sst_2	0.0	0.0	246.0	163.0	neither
+supertype	10x_frontal	Sst_20	0.0	0.0	88.0	56.0	neither
+supertype	10x_frontal	Sst_22	0.0	0.0	24.0	25.0	neither
+supertype	10x_frontal	Sst_23	0.0	0.0	116.0	70.0	neither
+supertype	10x_frontal	Sst_25	0.0	0.0	165.0	104.0	neither
+supertype	10x_frontal	Sst_3	0.56	1.0	532.0	370.0	both
+supertype	10x_frontal	Sst_4	0.0	0.0	185.0	82.0	neither
+supertype	10x_frontal	Sst_5	0.0	0.0	216.0	80.0	neither
+supertype	10x_frontal	Sst_7	0.0	0.0	155.0	54.0	neither
+supertype	10x_frontal	Sst_9	0.0	0.0	191.0	106.0	neither
+supertype	10x_frontal	Vip_1	0.0	0.0	251.0	150.0	neither
+supertype	10x_frontal	Vip_11	0.02	0.01	417.0	191.0	neither
+supertype	10x_frontal	Vip_12	0.0	0.0	248.0	151.0	neither
+supertype	10x_frontal	Vip_13	0.03	0.01	372.0	199.0	neither
+supertype	10x_frontal	Vip_14	0.0	0.0	89.0	34.0	neither
+supertype	10x_frontal	Vip_15	0.0	0.0	349.0	159.0	neither
+supertype	10x_frontal	Vip_16	0.0	0.0	138.0	53.0	neither
+supertype	10x_frontal	Vip_18	0.01	0.0	377.0	182.0	neither
+supertype	10x_frontal	Vip_19	0.17	0.34	512.0	257.0	neither
+supertype	10x_frontal	Vip_2	0.0	0.09	337.0	189.0	neither
+supertype	10x_frontal	Vip_21	0.0	0.0	196.0	108.0	neither
+supertype	10x_frontal	Vip_23	0.11	0.39	485.0	217.0	neither
+supertype	10x_frontal	Vip_4	0.03	0.43	466.0	257.0	neither
+supertype	10x_frontal	Vip_5	0.0	0.0	93.0	41.0	neither
+supertype	10x_frontal	Vip_6	0.0	0.0	167.0	47.0	neither
+supertype	10x_frontal	Vip_9	0.0	0.0	306.0	133.0	neither

@@ -1,0 +1,31 @@
+subject_id	label	tissue	species	context
+GSE138852:oupSample.cellType:OPC	OPC	entorhinal cortex	human	oupSample.cellType
+GSE138852:oupSample.cellType:astro	astro	entorhinal cortex	human	oupSample.cellType
+GSE138852:oupSample.cellType:doublet	doublet	entorhinal cortex	human	oupSample.cellType
+GSE138852:oupSample.cellType:endo	endo	entorhinal cortex	human	oupSample.cellType
+GSE138852:oupSample.cellType:mg	mg	entorhinal cortex	human	oupSample.cellType
+GSE138852:oupSample.cellType:neuron	neuron	entorhinal cortex	human	oupSample.cellType
+GSE138852:oupSample.cellType:oligo	oligo	entorhinal cortex	human	oupSample.cellType
+GSE138852:oupSample.cellType:unID	unID	entorhinal cortex	human	oupSample.cellType
+GSE263468:author_annotation:Endothelial	Endothelial	cerebral cortex	human	author_annotation
+GSE263468:author_annotation:Pericytes	Pericytes	cerebral cortex	human	author_annotation
+GSE263468:author_annotation:VLMC	VLMC	cerebral cortex	human	author_annotation
+GSE327289:CellTypeFinalAll:Arterial EC	Arterial EC	forebrain	human	CellTypeFinalAll
+GSE327289:CellTypeFinalAll:CD4 T	CD4 T	forebrain	human	CellTypeFinalAll
+GSE327289:CellTypeFinalAll:CD8 T	CD8 T	forebrain	human	CellTypeFinalAll
+GSE327289:CellTypeFinalAll:Capillary EC	Capillary EC	forebrain	human	CellTypeFinalAll
+GSE327289:CellTypeFinalAll:Fibroblasts	Fibroblasts	forebrain	human	CellTypeFinalAll
+GSE327289:CellTypeFinalAll:NK	NK	forebrain	human	CellTypeFinalAll
+GSE327289:CellTypeFinalAll:PVM	PVM	forebrain	human	CellTypeFinalAll
+GSE327289:CellTypeFinalAll:Pericytes	Pericytes	forebrain	human	CellTypeFinalAll
+GSE327289:CellTypeFinalAll:SMC	SMC	forebrain	human	CellTypeFinalAll
+GSE327289:CellTypeFinalAll:Unknown	Unknown	forebrain	human	CellTypeFinalAll
+GSE327289:CellTypeFinalAll:Venous EC	Venous EC	forebrain	human	CellTypeFinalAll
+GSE327289:CellTypeFinalAll:other T	other T	forebrain	human	CellTypeFinalAll
+GSE327289:MajorCellType:Endothelial	Endothelial	forebrain	human	MajorCellType
+GSE327289:MajorCellType:Fibroblasts	Fibroblasts	forebrain	human	MajorCellType
+GSE327289:MajorCellType:Immune	Immune	forebrain	human	MajorCellType
+GSE327289:MajorCellType:PVM	PVM	forebrain	human	MajorCellType
+GSE327289:MajorCellType:Pericytes	Pericytes	forebrain	human	MajorCellType
+GSE327289:MajorCellType:SMC	SMC	forebrain	human	MajorCellType
+GSE327289:MajorCellType:Unknown	Unknown	forebrain	human	MajorCellType

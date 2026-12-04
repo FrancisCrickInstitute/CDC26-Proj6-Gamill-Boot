@@ -1,0 +1,27 @@
+455 rows (447 labels + 8 placeholders)
+  excitatory_neuron: 19
+  inhibitory_neuron: 16
+  astrocyte: 3
+  oligodendrocyte: 1
+  oligodendrocyte_precursor: 1
+  microglia: 1
+  other_myeloid: 20
+  lymphoid: 41
+  endothelial: 10
+  mural: 11
+  fibroblast: 49
+  ependymal: 0
+  outside_vocabulary: 283
+classes with no label: ['ependymal']
+class-mapped labels whose CL term does not reach the anchor in the CL graph:
+   ('Vascular smooth muscle cell', 'mural', 'CL:0000359')
+   ('Dendritic cell', 'other_myeloid', 'CL:0000451')
+   ('CREB+MT1A+ vascular smooth muscle cell', 'mural', 'CL:0000359')
+   ('Metallothionein+ smooth muscle cell', 'mural', 'CL:0000359')
+   ('PCP4+ vascular smooth muscle cell', 'mural', 'CL:0000359')
+   ('ASDC', 'other_myeloid', 'CL:0017009')
+   ('cDC', 'other_myeloid', 'CL:0000990')
+   ('mregDC', 'other_myeloid', 'CL:0000451')
+   ('pDC', 'other_myeloid', 'CL:0000784')
+   ('Pyramidal neuron', 'excitatory_neuron', 'CL:0000598')
+   ('Midbrain-derived inhibitory neuron', 'inhibitory_neuron', 'CL:4023079')

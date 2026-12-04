@@ -1,0 +1,705 @@
+{
+ "frontal_10x_subclass": {
+  "controls": [
+   "GSE243292",
+   "GSE284141",
+   "GSE303823"
+  ],
+  "K": 3,
+  "donors": {
+   "GSE243292": 15,
+   "GSE263468|neun_sorted": 20,
+   "GSE263468|unsorted": 17,
+   "GSE284141": 16,
+   "GSE303823": 16
+  },
+  "regions": {
+   "GSE243292": "frontal",
+   "GSE263468|neun_sorted": "frontal",
+   "GSE263468|unsorted": "frontal",
+   "GSE284141": "frontal",
+   "GSE303823": "frontal"
+  },
+  "subtypes": 18,
+  "subtypes_left_out": [],
+  "whole": {
+   "sorted_aitchison": 3.1045885390741588,
+   "placebo_aitchison": [
+    3.202,
+    2.534,
+    5.247
+   ],
+   "sorted_weighted_jaccard": 0.7710477377215705,
+   "placebo_weighted_jaccard": [
+    0.716,
+    0.815,
+    0.618
+   ]
+  },
+  "known_answer": {
+   "10x": {
+    "n_subtypes": 17,
+    "pearson": 0.6388310162073512,
+    "spearman": 0.4803921568627451,
+    "median_abs_diff": 0.4333732476557797,
+    "paired_depleted": [
+     "Chandelier"
+    ],
+    "pool_lower_beyond_margin": [
+     "Chandelier",
+     "L5 ET",
+     "Pax6",
+     "Sncg"
+    ],
+    "median_abs_gate_effect_paired": 0.1252424964666094,
+    "median_abs_study_effect_own_unsorted": 0.424709937627081,
+    "median_abs_placebo": 0.49510706959201367,
+    "pearson_unpaired_vs_paired": 0.9852157233808232
+   },
+   "10x_frontal": {
+    "n_subtypes": 17,
+    "pearson": 0.5872344931451369,
+    "spearman": 0.47794117647058826,
+    "median_abs_diff": 0.40617852197676224,
+    "paired_depleted": [
+     "Chandelier"
+    ],
+    "pool_lower_beyond_margin": [
+     "Chandelier",
+     "L5 ET",
+     "Pax6",
+     "Sncg"
+    ],
+    "median_abs_gate_effect_paired": 0.1222675731859064,
+    "median_abs_study_effect_own_unsorted": 0.424709937627081,
+    "median_abs_placebo": 0.49510706959201367,
+    "pearson_unpaired_vs_paired": 0.9881432005740287
+   }
+  },
+  "wording_counts": {
+   "within the range": 11,
+   "lower: outside the range of the unsorted studies and beyond the margin": 5,
+   "outside the range, within the margin": 2
+  }
+ },
+ "frontal_10x_lowpath_subclass": {
+  "controls": [
+   "GSE284141",
+   "GSE303823"
+  ],
+  "K": 2,
+  "donors": {
+   "GSE243292": 2,
+   "GSE263468|neun_sorted": 10,
+   "GSE263468|unsorted": 7,
+   "GSE284141": 4,
+   "GSE303823": 4
+  },
+  "regions": {
+   "GSE243292": "frontal",
+   "GSE263468|neun_sorted": "frontal",
+   "GSE263468|unsorted": "frontal",
+   "GSE284141": "frontal",
+   "GSE303823": "frontal"
+  },
+  "subtypes": 18,
+  "subtypes_left_out": [],
+  "whole": {
+   "sorted_aitchison": 2.4443510989511035,
+   "placebo_aitchison": [
+    2.191,
+    2.191
+   ],
+   "sorted_weighted_jaccard": 0.8315615254759654,
+   "placebo_weighted_jaccard": [
+    0.78,
+    0.78
+   ]
+  },
+  "known_answer": {
+   "10x": {
+    "n_subtypes": 17,
+    "pearson": 0.8504117743585897,
+    "spearman": 0.8406862745098039,
+    "median_abs_diff": 0.33402799146679574,
+    "paired_depleted": [
+     "Chandelier"
+    ],
+    "pool_lower_beyond_margin": [
+     "Chandelier"
+    ],
+    "median_abs_gate_effect_paired": 0.1252424964666094,
+    "median_abs_study_effect_own_unsorted": 0.4254316217890537,
+    "median_abs_placebo": 0.5189118092885495,
+    "pearson_unpaired_vs_paired": 0.9165756935606225
+   },
+   "10x_frontal": {
+    "n_subtypes": 17,
+    "pearson": 0.7855767398554282,
+    "spearman": 0.7941176470588236,
+    "median_abs_diff": 0.33864917549422296,
+    "paired_depleted": [
+     "Chandelier"
+    ],
+    "pool_lower_beyond_margin": [
+     "Chandelier"
+    ],
+    "median_abs_gate_effect_paired": 0.1222675731859064,
+    "median_abs_study_effect_own_unsorted": 0.4254316217890537,
+    "median_abs_placebo": 0.5189118092885495,
+    "pearson_unpaired_vs_paired": 0.9221476352866356
+   }
+  },
+  "wording_counts": {
+   "within the range": 13,
+   "outside the range, within the margin": 4,
+   "lower: outside the range of the unsorted studies and beyond the margin": 1
+  }
+ },
+ "any_region_10x_subclass": {
+  "controls": [
+   "GSE243292",
+   "GSE284141",
+   "GSE287652",
+   "GSE303823"
+  ],
+  "K": 4,
+  "donors": {
+   "GSE138852": 1,
+   "GSE243292": 15,
+   "GSE263468|neun_sorted": 25,
+   "GSE263468|unsorted": 23,
+   "GSE284141": 16,
+   "GSE287652": 10,
+   "GSE303823": 16
+  },
+  "regions": {
+   "GSE138852": "entorhinal",
+   "GSE243292": "frontal",
+   "GSE263468|neun_sorted": "frontal,occipital,parietal",
+   "GSE263468|unsorted": "frontal,occipital,parietal",
+   "GSE284141": "frontal",
+   "GSE287652": "entorhinal",
+   "GSE303823": "frontal"
+  },
+  "subtypes": 18,
+  "subtypes_left_out": [],
+  "whole": {
+   "sorted_aitchison": 3.7664700264707176,
+   "placebo_aitchison": [
+    3.32,
+    2.801,
+    2.726,
+    4.305
+   ],
+   "sorted_weighted_jaccard": 0.7194101582778506,
+   "placebo_weighted_jaccard": [
+    0.723,
+    0.784,
+    0.71,
+    0.664
+   ]
+  },
+  "known_answer": {
+   "10x": {
+    "n_subtypes": 17,
+    "pearson": 0.5814497748310516,
+    "spearman": 0.5098039215686275,
+    "median_abs_diff": 0.5267892645204413,
+    "paired_depleted": [
+     "Chandelier"
+    ],
+    "pool_lower_beyond_margin": [
+     "Chandelier",
+     "L5 ET",
+     "Pax6",
+     "Sncg",
+     "Sst",
+     "Vip"
+    ],
+    "median_abs_gate_effect_paired": 0.1252424964666094,
+    "median_abs_study_effect_own_unsorted": 0.47428088632471566,
+    "median_abs_placebo": 0.478184544228512,
+    "pearson_unpaired_vs_paired": 0.9921224335460285
+   },
+   "10x_frontal": {
+    "n_subtypes": 17,
+    "pearson": 0.5130627519744675,
+    "spearman": 0.4803921568627451,
+    "median_abs_diff": 0.5849949502755757,
+    "paired_depleted": [
+     "Chandelier"
+    ],
+    "pool_lower_beyond_margin": [
+     "Chandelier",
+     "L5 ET",
+     "Pax6",
+     "Sncg",
+     "Sst",
+     "Vip"
+    ],
+    "median_abs_gate_effect_paired": 0.1222675731859064,
+    "median_abs_study_effect_own_unsorted": 0.47428088632471566,
+    "median_abs_placebo": 0.478184544228512,
+    "pearson_unpaired_vs_paired": 0.9726896586242999
+   }
+  },
+  "wording_counts": {
+   "within the range": 8,
+   "lower: outside the range of the unsorted studies and beyond the margin": 7,
+   "outside the range, within the margin": 3
+  }
+ },
+ "frontal_10x_class": {
+  "controls": [
+   "GSE243292",
+   "GSE284141",
+   "GSE303823"
+  ],
+  "K": 3,
+  "donors": {
+   "GSE243292": 15,
+   "GSE263468|neun_sorted": 20,
+   "GSE263468|unsorted": 17,
+   "GSE284141": 16,
+   "GSE303823": 16
+  },
+  "regions": {
+   "GSE243292": "frontal",
+   "GSE263468|neun_sorted": "frontal",
+   "GSE263468|unsorted": "frontal",
+   "GSE284141": "frontal",
+   "GSE303823": "frontal"
+  },
+  "subtypes": 2,
+  "subtypes_left_out": [],
+  "whole": {
+   "sorted_aitchison": 0.3147702356645047,
+   "placebo_aitchison": [
+    0.445,
+    0.187,
+    0.258
+   ],
+   "sorted_weighted_jaccard": 0.8741492237802566,
+   "placebo_weighted_jaccard": [
+    0.831,
+    0.926,
+    0.898
+   ]
+  },
+  "known_answer": {},
+  "wording_counts": {
+   "within the range": 2
+  }
+ },
+ "frontal_10x_lowpath_class": {
+  "controls": [
+   "GSE284141",
+   "GSE303823"
+  ],
+  "K": 2,
+  "donors": {
+   "GSE243292": 2,
+   "GSE263468|neun_sorted": 10,
+   "GSE263468|unsorted": 7,
+   "GSE284141": 4,
+   "GSE303823": 4
+  },
+  "regions": {
+   "GSE243292": "frontal",
+   "GSE263468|neun_sorted": "frontal",
+   "GSE263468|unsorted": "frontal",
+   "GSE284141": "frontal",
+   "GSE303823": "frontal"
+  },
+  "subtypes": 2,
+  "subtypes_left_out": [],
+  "whole": {
+   "sorted_aitchison": 0.24108643113470055,
+   "placebo_aitchison": [
+    0.06,
+    0.06
+   ],
+   "sorted_weighted_jaccard": 0.9125153690461748,
+   "placebo_weighted_jaccard": [
+    0.981,
+    0.981
+   ]
+  },
+  "known_answer": {},
+  "wording_counts": {
+   "within the range": 1,
+   "outside the range, within the margin": 1
+  }
+ },
+ "any_region_10x_class": {
+  "controls": [
+   "GSE243292",
+   "GSE284141",
+   "GSE287652",
+   "GSE303823"
+  ],
+  "K": 4,
+  "donors": {
+   "GSE138852": 1,
+   "GSE243292": 15,
+   "GSE263468|neun_sorted": 25,
+   "GSE263468|unsorted": 23,
+   "GSE284141": 16,
+   "GSE287652": 10,
+   "GSE303823": 16
+  },
+  "regions": {
+   "GSE138852": "entorhinal",
+   "GSE243292": "frontal",
+   "GSE263468|neun_sorted": "frontal,occipital,parietal",
+   "GSE263468|unsorted": "frontal,occipital,parietal",
+   "GSE284141": "frontal",
+   "GSE287652": "entorhinal",
+   "GSE303823": "frontal"
+  },
+  "subtypes": 2,
+  "subtypes_left_out": [],
+  "whole": {
+   "sorted_aitchison": 0.48240539267969273,
+   "placebo_aitchison": [
+    0.474,
+    0.088,
+    0.235,
+    0.151
+   ],
+   "sorted_weighted_jaccard": 0.8251858695974089,
+   "placebo_weighted_jaccard": [
+    0.822,
+    0.964,
+    0.909,
+    0.938
+   ]
+  },
+  "known_answer": {},
+  "wording_counts": {
+   "within the range": 1,
+   "outside the range, within the margin": 1
+  }
+ },
+ "frontal_10x_supertype": {
+  "controls": [
+   "GSE243292",
+   "GSE284141",
+   "GSE303823"
+  ],
+  "K": 3,
+  "donors": {
+   "GSE243292": 15,
+   "GSE263468|neun_sorted": 20,
+   "GSE263468|unsorted": 17,
+   "GSE284141": 16,
+   "GSE303823": 16
+  },
+  "regions": {
+   "GSE243292": "frontal",
+   "GSE263468|neun_sorted": "frontal",
+   "GSE263468|unsorted": "frontal",
+   "GSE284141": "frontal",
+   "GSE303823": "frontal"
+  },
+  "subtypes": 90,
+  "subtypes_left_out": [
+   "L6 CT_4",
+   "L6b_3",
+   "Lamp5_4",
+   "Lamp5_6",
+   "Pax6_3",
+   "Pvalb_8",
+   "Sncg_1",
+   "Sncg_5",
+   "Sncg_6",
+   "Sst Chodl_1",
+   "Sst Chodl_2",
+   "Sst_11",
+   "Sst_20",
+   "Sst_22",
+   "Sst_23",
+   "Sst_25",
+   "Sst_9",
+   "Vip_14",
+   "Vip_5"
+  ],
+  "whole": {
+   "sorted_aitchison": 7.510344761683836,
+   "placebo_aitchison": [
+    6.368,
+    6.545,
+    10.582
+   ],
+   "sorted_weighted_jaccard": 0.6912802967111484,
+   "placebo_weighted_jaccard": [
+    0.676,
+    0.698,
+    0.512
+   ]
+  },
+  "known_answer": {
+   "10x": {
+    "n_subtypes": 72,
+    "pearson": 0.5018100408781975,
+    "spearman": 0.42964177760627703,
+    "median_abs_diff": 0.4595752717459777,
+    "paired_depleted": [
+     "Chandelier_1"
+    ],
+    "pool_lower_beyond_margin": [
+     "Chandelier_1",
+     "Chandelier_2",
+     "Sncg_8",
+     "Vip_21"
+    ],
+    "median_abs_gate_effect_paired": 0.19545389087390713,
+    "median_abs_study_effect_own_unsorted": 0.38929324797925097,
+    "median_abs_placebo": 0.5711076041249094,
+    "pearson_unpaired_vs_paired": 0.909825940689822
+   },
+   "10x_frontal": {
+    "n_subtypes": 73,
+    "pearson": 0.49179577130999513,
+    "spearman": 0.44406392694063934,
+    "median_abs_diff": 0.4547433950521367,
+    "paired_depleted": [
+     "Chandelier_1"
+    ],
+    "pool_lower_beyond_margin": [
+     "Chandelier_1",
+     "Chandelier_2",
+     "Sncg_8",
+     "Vip_21"
+    ],
+    "median_abs_gate_effect_paired": 0.1903009417994661,
+    "median_abs_study_effect_own_unsorted": 0.4272837456366526,
+    "median_abs_placebo": 0.5711076041249094,
+    "pearson_unpaired_vs_paired": 0.9676580777008759
+   }
+  },
+  "wording_counts": {
+   "within the range": 57,
+   "outside the range, within the margin": 19,
+   "lower: outside the range of the unsorted studies and beyond the margin": 11,
+   "higher: outside the range of the unsorted studies and beyond the margin": 3
+  }
+ },
+ "frontal_10x_lowpath_supertype": {
+  "controls": [
+   "GSE284141",
+   "GSE303823"
+  ],
+  "K": 2,
+  "donors": {
+   "GSE243292": 2,
+   "GSE263468|neun_sorted": 10,
+   "GSE263468|unsorted": 7,
+   "GSE284141": 4,
+   "GSE303823": 4
+  },
+  "regions": {
+   "GSE243292": "frontal",
+   "GSE263468|neun_sorted": "frontal",
+   "GSE263468|unsorted": "frontal",
+   "GSE284141": "frontal",
+   "GSE303823": "frontal"
+  },
+  "subtypes": 102,
+  "subtypes_left_out": [
+   "L6 CT_4",
+   "L6 IT Car3_2",
+   "L6b_3",
+   "Pvalb_8",
+   "Sst Chodl_1",
+   "Sst Chodl_2",
+   "Vip_14"
+  ],
+  "whole": {
+   "sorted_aitchison": 6.914089213698956,
+   "placebo_aitchison": [
+    8.096,
+    8.096
+   ],
+   "sorted_weighted_jaccard": 0.747387982050145,
+   "placebo_weighted_jaccard": [
+    0.67,
+    0.67
+   ]
+  },
+  "known_answer": {
+   "10x": {
+    "n_subtypes": 75,
+    "pearson": 0.6004882470385601,
+    "spearman": 0.5518634423897582,
+    "median_abs_diff": 0.38244829073022446,
+    "paired_depleted": [
+     "Chandelier_1"
+    ],
+    "pool_lower_beyond_margin": [
+     "Chandelier_1",
+     "L4 IT_4",
+     "Pax6_1",
+     "Sncg_8",
+     "Vip_1",
+     "Vip_21",
+     "Vip_4"
+    ],
+    "median_abs_gate_effect_paired": 0.1978895324934588,
+    "median_abs_study_effect_own_unsorted": 0.47874364795288615,
+    "median_abs_placebo": 0.6364419813274912,
+    "pearson_unpaired_vs_paired": 0.7874725208073903
+   },
+   "10x_frontal": {
+    "n_subtypes": 76,
+    "pearson": 0.5599601084131605,
+    "spearman": 0.5458920027341081,
+    "median_abs_diff": 0.4021114768822909,
+    "paired_depleted": [
+     "Chandelier_1"
+    ],
+    "pool_lower_beyond_margin": [
+     "Chandelier_1",
+     "L4 IT_4",
+     "Lamp5_6",
+     "Pax6_1",
+     "Sncg_8",
+     "Vip_1",
+     "Vip_21",
+     "Vip_4"
+    ],
+    "median_abs_gate_effect_paired": 0.2154650837640465,
+    "median_abs_study_effect_own_unsorted": 0.4432242751598958,
+    "median_abs_placebo": 0.6364419813274912,
+    "pearson_unpaired_vs_paired": 0.8617337772642102
+   }
+  },
+  "wording_counts": {
+   "within the range": 51,
+   "outside the range, within the margin": 37,
+   "lower: outside the range of the unsorted studies and beyond the margin": 12,
+   "higher: outside the range of the unsorted studies and beyond the margin": 2
+  }
+ },
+ "any_region_10x_supertype": {
+  "controls": [
+   "GSE243292",
+   "GSE284141",
+   "GSE287652",
+   "GSE303823"
+  ],
+  "K": 4,
+  "donors": {
+   "GSE138852": 1,
+   "GSE243292": 15,
+   "GSE263468|neun_sorted": 25,
+   "GSE263468|unsorted": 23,
+   "GSE284141": 16,
+   "GSE287652": 10,
+   "GSE303823": 16
+  },
+  "regions": {
+   "GSE138852": "entorhinal",
+   "GSE243292": "frontal",
+   "GSE263468|neun_sorted": "frontal,occipital,parietal",
+   "GSE263468|unsorted": "frontal,occipital,parietal",
+   "GSE284141": "frontal",
+   "GSE287652": "entorhinal",
+   "GSE303823": "frontal"
+  },
+  "subtypes": 91,
+  "subtypes_left_out": [
+   "L6b_3",
+   "Lamp5_4",
+   "Lamp5_6",
+   "Pax6_3",
+   "Pvalb_8",
+   "Sncg_1",
+   "Sncg_5",
+   "Sncg_6",
+   "Sst Chodl_1",
+   "Sst Chodl_2",
+   "Sst_11",
+   "Sst_20",
+   "Sst_22",
+   "Sst_23",
+   "Sst_25",
+   "Sst_9",
+   "Vip_14",
+   "Vip_5"
+  ],
+  "whole": {
+   "sorted_aitchison": 8.8270852296595,
+   "placebo_aitchison": [
+    6.806,
+    7.09,
+    8.082,
+    9.032
+   ],
+   "sorted_weighted_jaccard": 0.6273278723191281,
+   "placebo_weighted_jaccard": [
+    0.631,
+    0.648,
+    0.543,
+    0.563
+   ]
+  },
+  "known_answer": {
+   "10x": {
+    "n_subtypes": 72,
+    "pearson": 0.5907426983430087,
+    "spearman": 0.5734452376358609,
+    "median_abs_diff": 0.5039537193511907,
+    "paired_depleted": [
+     "Chandelier_1"
+    ],
+    "pool_lower_beyond_margin": [
+     "Chandelier_1",
+     "Chandelier_2",
+     "L5 ET_2",
+     "Pax6_1",
+     "Sncg_8",
+     "Sst_10",
+     "Vip_1",
+     "Vip_2",
+     "Vip_21"
+    ],
+    "median_abs_gate_effect_paired": 0.19545389087390713,
+    "median_abs_study_effect_own_unsorted": 0.5293201135328978,
+    "median_abs_placebo": 0.5684333643516266,
+    "pearson_unpaired_vs_paired": 0.9688951894671247
+   },
+   "10x_frontal": {
+    "n_subtypes": 73,
+    "pearson": 0.5000019171505121,
+    "spearman": 0.5111069974083673,
+    "median_abs_diff": 0.5539580244049593,
+    "paired_depleted": [
+     "Chandelier_1"
+    ],
+    "pool_lower_beyond_margin": [
+     "Chandelier_1",
+     "Chandelier_2",
+     "L5 ET_2",
+     "Pax6_1",
+     "Sncg_8",
+     "Sst_10",
+     "Vip_1",
+     "Vip_2",
+     "Vip_21"
+    ],
+    "median_abs_gate_effect_paired": 0.1903009417994661,
+    "median_abs_study_effect_own_unsorted": 0.5403525842580229,
+    "median_abs_placebo": 0.5684333643516266,
+    "pearson_unpaired_vs_paired": 0.899535219655454
+   }
+  },
+  "wording_counts": {
+   "within the range": 52,
+   "lower: outside the range of the unsorted studies and beyond the margin": 20,
+   "outside the range, within the margin": 16,
+   "higher: outside the range of the unsorted studies and beyond the margin": 3
+  }
+ }
+}

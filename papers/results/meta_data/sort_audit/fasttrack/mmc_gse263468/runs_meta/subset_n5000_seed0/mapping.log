@@ -1,0 +1,27 @@
+2.78187e-03 seconds == starting to find reference markers
+2.47800e+01 seconds == found reference markers
+2.97184e+01 seconds == found query markers
+2.97261e+01 seconds == ENV: is_torch_available: False
+2.97262e+01 seconds == ENV: is_cuda_available: False
+2.97262e+01 seconds == ENV: use_torch: False
+2.97262e+01 seconds == ENV: multiprocessing start method: fork
+2.97262e+01 seconds == ENV: Python version: 3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]
+2.97353e+01 seconds == ENV: anndata version: 0.13.4
+2.97353e+01 seconds == ENV: numpy version: 2.5.4
+2.99792e+01 seconds == FILE TRACKER: copied ../query_subset_neun_sorted_n5000.h5ad to ../query_subset_neun_sorted_n5000_9cz_1bwy.h5ad
+3.06148e+01 seconds == FILE TRACKER: copied ../precomputed_stats.20231120.sea_ad.MTG.h5 to ../precomputed_stats.20231120.sea_ad.MTG_pjoqulki.h5
+3.06152e+01 seconds == BENCHMARK: spent 8.7986e-01 seconds validating config and copying data
+3.06153e+01 seconds == using ../precomputed_stats.20231120.sea_ad.MTG_pjoqulki.h5 for precomputed_stats
+3.06153e+01 seconds == reading taxonomy_tree from ../precomputed_stats.20231120.sea_ad.MTG_pjoqulki.h5
+3.20571e+01 seconds == No gene_mapper_db provided. Assuming that query genes have already been mapped to the same species/authority as reference genes.
+3.21028e+01 seconds == BENCHMARK: spent 4.3935e-02 seconds creating query marker cache
+3.21073e+01 seconds == Scanning unlabeled data to check that it is >= 0
+3.21354e+01 seconds == Verified that unlabeled data is >= 0
+3.21357e+01 seconds == Running CPU implementation of type assignment.
+3.22190e+01 seconds == Chunking through query data
+3.63542e+01 seconds == BENCHMARK: spent 4.2513e+00 seconds assigning cell types
+3.63542e+01 seconds == Writing marker genes to output file
+3.63686e+01 seconds == FILE TRACKER: cleaning up ../file_tracker_qxpk88vw
+3.64604e+01 seconds == MAPPING FROM SPECIFIED MARKERS RAN SUCCESSFULLY
+3.64604e+01 seconds == WRITING OUTPUT AND CLEANING UP
+3.66692e+01 seconds == MAPPING FROM ON-THE-FLY MARKERS RAN SUCCESSFULLY

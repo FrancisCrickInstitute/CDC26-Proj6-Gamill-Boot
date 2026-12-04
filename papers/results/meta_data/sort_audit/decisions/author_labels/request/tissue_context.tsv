@@ -1,0 +1,6 @@
+dataset	study	tissue	species	evidence
+GSE263468	dharshini-2026	cerebral cortex	human	"the tissue slices were dissected to remove the white matter and leptomeninges ... ~100 mg of cortical gray matter was utilized" (Methods)
+GSE243292	nguyen-2020	forebrain	human	Same nuclei as dai-2023: "gray matter and underlying white matter from donors' middle frontal gyrus (Broadmann area 9)" (Dai et al. 2023, Methods); Nguyen 2020 states "middle frontal neocortex"
+GSE243292	dai-2023	forebrain	human	"gray matter and underlying white matter from donors' middle frontal gyrus (Broadmann area 9) was dounce homogenized" (Methods)
+GSE303823	chia-2025	forebrain	human	"The human prefrontal cortex samples included both white matter and grey matter from the middle frontal gyrus region" (Additional file 1, Table S1)
+GSE284141	farrell-2025	forebrain	human	"made to source grey matter, but because of technical limitations of dissection, white matter may also have been included" (Methods)

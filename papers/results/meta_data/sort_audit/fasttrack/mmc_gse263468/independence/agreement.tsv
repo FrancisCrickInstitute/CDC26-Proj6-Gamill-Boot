@@ -1,0 +1,10 @@
+comparison	level	n	n_same	share_same	wilson_lo	wilson_hi	n_differ
+A_full_vs_subset_seed0	class	5000	4990	0.99800	0.99632	0.99891	10
+A_full_vs_subset_seed0	subclass	5000	4959	0.99180	0.98890	0.99395	41
+A_full_vs_subset_seed0	supertype	5000	4909	0.98180	0.97771	0.98515	91
+B_subset_seed0_vs_seed1	class	5000	4994	0.99880	0.99738	0.99945	6
+B_subset_seed0_vs_seed1	subclass	5000	4956	0.99120	0.98821	0.99344	44
+B_subset_seed0_vs_seed1	supertype	5000	4882	0.97640	0.97181	0.98026	118
+C_subset_seed0_vs_repeat	class	5000	5000	1.00000	0.99923	1.00000	0
+C_subset_seed0_vs_repeat	subclass	5000	5000	1.00000	0.99923	1.00000	0
+C_subset_seed0_vs_repeat	supertype	5000	5000	1.00000	0.99923	1.00000	0

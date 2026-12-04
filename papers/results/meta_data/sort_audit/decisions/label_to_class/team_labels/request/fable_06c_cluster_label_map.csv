@@ -1,0 +1,59 @@
+level,cluster,coarse,label,flag,CL,n
+leiden_r1.0,3,Excitatory neuron,Excitatory neuron,ok,CL:0000679,46298
+leiden_r1.0,4,Excitatory neuron,Excitatory neuron,ok,CL:0000679,34239
+leiden_r1.0,5,Excitatory neuron,Excitatory neuron,ok,CL:0000679,38974
+leiden_r1.0,7,Excitatory neuron,Excitatory neuron,ok,CL:0000679,27468
+leiden_r1.0,8,Excitatory neuron,Excitatory neuron,ok,CL:0000679,61178
+leiden_r1.0,9,Excitatory neuron,Excitatory neuron,ok,CL:0000679,66536
+leiden_r1.0,10,Excitatory neuron,Excitatory neuron,ok,CL:0000679,7952
+leiden_r1.0,26,Excitatory neuron,Excitatory neuron,ok,CL:0000679,27973
+leiden_r1.0,28,Excitatory neuron,Excitatory neuron,ok,CL:0000679,7295
+leiden_r1.0,30,Excitatory neuron,Excitatory neuron,ok,CL:0000679,8465
+leiden_r1.0,33,Excitatory neuron,Excitatory neuron,ok,CL:0000679,771
+leiden_r1.0,6,Excitatory neuron,Excitatory neuron,low_complexity,CL:0000679,17232
+leiden_r1.0,12,Inhibitory neuron,Inhibitory neuron,ok,CL:0000617,33845
+leiden_r1.0,13,Inhibitory neuron,Inhibitory neuron,ok,CL:0000617,19012
+leiden_r1.0,24,Inhibitory neuron,Inhibitory neuron,ok,CL:0000617,20320
+leiden_r1.0,25,Inhibitory neuron,Inhibitory neuron,ok,CL:0000617,35424
+leiden_r1.0,14,Neuron (unresolved),Neuron FOXP2+/PDE10A+ (GSE303823-specific),study_specific_unresolved,CL:0000540,24
+leiden_r1.0,22,Neuron (unresolved),Neuron FOXP2+/PDE10A+ (GSE303823-specific),study_specific_unresolved,CL:0000540,4837
+leiden_r1.0,23,Neuron (unresolved),Neuron FOXP2+/PDE10A+ (GSE303823-specific),study_specific_unresolved,CL:0000540,26
+leiden_r1.0,15,Oligodendrocyte,Oligodendrocyte,ok,CL:0000128,55456
+leiden_r1.0,16,Oligodendrocyte,Oligodendrocyte,ok,CL:0000128,70677
+leiden_r1.0,17,Oligodendrocyte,Oligodendrocyte,ok,CL:0000128,45695
+leiden_r1.0,32,Oligodendrocyte,Oligodendrocyte,ok,CL:0000128,1113
+leiden_r1.0,18,Oligodendrocyte,Oligodendrocyte,stress_high,CL:0000128,902
+leiden_r1.0,19,Astrocyte,Astrocyte,ok,CL:0000127,53072
+leiden_r1.0,35,Astrocyte,Astrocyte (GFAP-high),ok,CL:0000127,679
+leiden_r1.0,20,Ependymal cell,Ependymal cell,ok,CL:0000065,1111
+leiden_r1.0,27,OPC,Oligodendrocyte precursor cell,ok,CL:0002453,23497
+leiden_r1.0,1,Low quality,"Low quality (neuronal ambient, low genes, raised mito/stress)",low_quality,,21071
+leiden_r1.0,0,Endothelial cell,Endothelial cell,ok,CL:0000115,16285
+leiden_r1.0,2,Mural cell,Mural cell,ok,CL:0008034,9587
+leiden_r1.0,21,Unresolved,Mixed vascular/astrocyte (doublet-enriched),doublet_or_mixed,,1470
+leiden_r1.0,34,Fibroblast/VLMC,Fibroblast/VLMC,ok,CL:0000057,2487
+leiden_r1.0,11,Microglia,Microglia,ok,CL:0000129,25501
+leiden_r1.0,29,T cell,T cell,ok,CL:0000084,6838
+leiden_r1.0,31,Perivascular macrophage,Perivascular macrophage,ok,CL:0000881,2671
+subcluster,vascular_0,Endothelial cell,Endothelial cell,ok,CL:0000115,6434
+subcluster,vascular_1,Endothelial cell,Endothelial cell,ok,CL:0000115,2316
+subcluster,vascular_2,Endothelial cell,Endothelial cell,ok,CL:0000115,6550
+subcluster,vascular_6,Endothelial cell,Endothelial cell,ok,CL:0000115,652
+subcluster,vascular_3,Unresolved,Endothelial-mural doublet/mixed,doublet_or_mixed,,778
+subcluster,vascular_8,Unresolved,Vascular-oligodendrocyte doublet/mixed,doublet_or_mixed,,293
+subcluster,vascular_10,Unresolved,Endothelial-astrocyte mixed,doublet_or_mixed,,881
+subcluster,vascular_11,Unresolved,Ambient/mixed (oligodendrocyte-astrocyte),doublet_or_mixed,,109
+subcluster,vascular_4,Fibroblast/VLMC,Fibroblast/VLMC,ok,CL:0000057,1263
+subcluster,vascular_9,Fibroblast/VLMC,Fibroblast/VLMC,ok,CL:0000057,2485
+subcluster,vascular_5,Mural cell,Mural cell (pericyte/SMC mixed),ok,CL:0008034,2329
+subcluster,vascular_7,Pericyte,Pericyte,ok,CL:0000669,5226
+subcluster,vascular_12,Smooth muscle cell,Vascular smooth muscle cell,ok,CL:0000359,513
+subcluster,immune_0,Microglia,Microglia,ambient_high,CL:0000129,2975
+subcluster,immune_1,Microglia,Microglia,ok,CL:0000129,8527
+subcluster,immune_3,Microglia,Microglia,ok,CL:0000129,6554
+subcluster,immune_2,Microglia,"Microglia (PVM-like, CD163+/F13A1+)",ok,CL:0000129,4826
+subcluster,immune_5,Perivascular macrophage,Perivascular macrophage,ok,CL:0000881,1971
+subcluster,immune_6,Perivascular macrophage,Perivascular macrophage,ok,CL:0000881,2797
+subcluster,immune_4,T cell,T cell (T/NK not separable),ok,CL:0000084,5121
+subcluster,immune_8,T cell,T cell (T/NK not separable),ok,CL:0000084,1758
+subcluster,immune_7,Unresolved,Microglia-oligodendrocyte doublet/mixed,doublet_or_mixed,,481

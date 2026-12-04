@@ -1,0 +1,39 @@
+[44;97m i [0m Extra directories being bound to the container. This might affect reproducibility: 
+/tmp
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/renv
+/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/env/caches/uv
+cn083
+2026-11-13T09:15:02Z
+threads=8
+2026-11-13 09:15:05.556628: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:485] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-11-13 09:15:05.569902: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:8454] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-11-13 09:15:05.573620: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1452] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-11-13 09:15:08.636713: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+[   10.3s] study GSE303823 | input /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1/data_prep/GSE303823/GSE303823_prepared.h5ad
+[   12.6s] input bytes 1,169,746,206 sha256 e43c380dadcf10212becc61a064280ba283447509ffc3b377d5b911b9bc2be56
+[   12.8s] counts at X: {'encoding': 'csr_matrix', 'shape': (87470, 33089), 'nnz': 226067942, 'data_dtype': 'float32', 'indices_dtype': 'int32', 'indptr_dtype': 'int32'}
+[   12.9s] model feature panel: 5055 genes | found in query 4991 | missing 64 | found but symbol duplicated in query 0
+[   12.9s] marker genes found (rows in var): {'SNAP25': 1, 'RBFOX3': 1, 'SLC17A7': 1, 'GAD1': 1, 'GAD2': 1, 'AQP4': 1, 'GFAP': 1, 'MBP': 1, 'PLP1': 1, 'MOG': 1, 'PDGFRA': 1, 'VCAN': 1, 'CSF1R': 1, 'P2RY12': 1, 'CLDN5': 1, 'FLT1': 1, 'PDGFRB': 1}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794561329.302180      45 service.cc:146] XLA service 0x7f85f4010830 initialized for platform Host (this does not guarantee that XLA will be used). Devices:
+I0000 00:00:1794561329.302396      45 service.cc:154]   StreamExecutor device (0): Host, Default Version
+I0000 00:00:1794561330.123216      45 device_compiler.h:188] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+Traceback (most recent call last):
+  File "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/azimuth_panhuman/scripts/02_annotate.py", line 211, in <module>
+    meta, txt, msgs = run_panhumanpy(X, ids[s:e], var_df)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/azimuth_panhuman/scripts/02_annotate.py", line 127, in run_panhumanpy
+    az.map_to_cell_ontology(col, include_cl_id=True)
+  File "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/azimuth_panhuman/env/venv/lib/python3.12/site-packages/panhumanpy/ANNotate.py", line 1256, in map_to_cell_ontology
+    self.cells_meta = map_to_cell_ontology(
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/azimuth_panhuman/env/venv/lib/python3.12/site-packages/panhumanpy/ANNotate_tools.py", line 1301, in map_to_cell_ontology
+    return _apply_to_df(data)
+           ^^^^^^^^^^^^^^^^^^
+  File "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/azimuth_panhuman/env/venv/lib/python3.12/site-packages/panhumanpy/ANNotate_tools.py", line 1251, in _apply_to_df
+    cl_labels, cl_id_labels = _map_labels(
+                              ^^^^^^^^^^^^
+  File "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/azimuth_panhuman/env/venv/lib/python3.12/site-packages/panhumanpy/ANNotate_tools.py", line 1083, in _map_labels
+    unmapped_unique = sorted(set(
+                      ^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'str' and 'NoneType'

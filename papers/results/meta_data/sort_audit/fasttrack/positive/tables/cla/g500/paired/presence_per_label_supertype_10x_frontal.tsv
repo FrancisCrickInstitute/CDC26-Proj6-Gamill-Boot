@@ -1,0 +1,86 @@
+level	stratum	label	freq_present_sorted	freq_present_unsorted	n_sorted	n_unsorted	call
+supertype	10x_frontal	InN ADARB2 CADPS2	0.0	0.0	89.0	47.0	neither
+supertype	10x_frontal	InN ADARB2 CALCR	0.0	0.0	75.0	28.0	neither
+supertype	10x_frontal	InN ADARB2 COL5A2	0.0	0.01	313.0	146.0	neither
+supertype	10x_frontal	InN ADARB2 FAM19A1	0.02	0.2	418.0	208.0	neither
+supertype	10x_frontal	InN ADARB2 PALMD	0.0	0.0	65.0	41.0	neither
+supertype	10x_frontal	InN ADARB2 RGS10	0.0	0.0	168.0	75.0	neither
+supertype	10x_frontal	InN ADARB2 SFRP2	0.0	0.0	219.0	124.0	neither
+supertype	10x_frontal	InN LAMP5 ADAMTS20	0.08	0.44	448.0	228.0	neither
+supertype	10x_frontal	InN LAMP5 BMP7	1.0	1.0	1350.0	591.0	both
+supertype	10x_frontal	InN LAMP5 LHX6 PROX1	0.67	0.1	564.0	229.0	sorted only
+supertype	10x_frontal	InN LAMP5 LHX6 TAC1	0.86	0.84	599.0	266.0	both
+supertype	10x_frontal	InN LAMP5 MEIS2	0.0	0.0	195.0	77.0	neither
+supertype	10x_frontal	InN LAMP5 RELN	0.1	0.93	427.0	273.0	not assessable
+supertype	10x_frontal	InN LHX6 HGF STON2	0.0	0.0	158.0	79.0	neither
+supertype	10x_frontal	InN PVALB ANOS1	1.0	1.0	1651.0	762.0	both
+supertype	10x_frontal	InN PVALB GRIN2C	0.0	0.0	194.0	131.0	neither
+supertype	10x_frontal	InN PVALB HPSE	1.0	1.0	1382.0	623.0	both
+supertype	10x_frontal	InN PVALB PDE3A	0.0	0.97	179.0	321.0	absent from sorted
+supertype	10x_frontal	InN PVALB PIEZO2	1.0	1.0	1368.0	611.0	both
+supertype	10x_frontal	InN PVALB PRKCH	0.0	0.02	288.0	146.0	neither
+supertype	10x_frontal	InN PVALB SNTB1	0.0	0.0	281.0	139.0	neither
+supertype	10x_frontal	InN PVALB SYT2	0.7	0.36	505.0	207.0	sorted only
+supertype	10x_frontal	InN SST ADAMTSL1	0.0	0.0	108.0	80.0	neither
+supertype	10x_frontal	InN SST ADRA1D	0.0	0.0	77.0	58.0	neither
+supertype	10x_frontal	InN SST ANKRD33B	0.0	0.0	87.0	40.0	neither
+supertype	10x_frontal	InN SST FREM1	1.0	1.0	792.0	467.0	both
+supertype	10x_frontal	InN SST HGF GABRQ	0.0	0.0	165.0	49.0	neither
+supertype	10x_frontal	InN SST HS3ST5	0.0	0.0	132.0	100.0	neither
+supertype	10x_frontal	InN SST HTR2C	0.0	0.01	264.0	177.0	neither
+supertype	10x_frontal	InN SST KLHL14	0.0	0.0	240.0	127.0	neither
+supertype	10x_frontal	InN SST NPY	0.0	0.0	91.0	46.0	neither
+supertype	10x_frontal	InN SST PLPP4	0.01	0.05	319.0	190.0	neither
+supertype	10x_frontal	InN SST STK32A	0.49	0.99	483.0	286.0	not assessable
+supertype	10x_frontal	InN SST THSD7B	0.41	0.15	517.0	208.0	neither
+supertype	10x_frontal	InN SST TRPC7	0.04	0.99	391.0	300.0	not assessable
+supertype	10x_frontal	InN VIP ADAM12	0.21	0.25	480.0	235.0	neither
+supertype	10x_frontal	InN VIP CLSTN2	0.57	1.0	610.0	365.0	both
+supertype	10x_frontal	InN VIP EGF	0.0	0.0	306.0	144.0	neither
+supertype	10x_frontal	InN VIP EXPH5	0.94	1.0	654.0	358.0	both
+supertype	10x_frontal	InN VIP FREM2	0.0	0.0	315.0	165.0	neither
+supertype	10x_frontal	InN VIP HS3ST3B1	1.0	1.0	875.0	456.0	both
+supertype	10x_frontal	InN VIP MDGA1	0.0	0.0	74.0	30.0	neither
+supertype	10x_frontal	InN VIP MEGF11 LHFP	0.36	0.65	437.0	241.0	not assessable
+supertype	10x_frontal	InN VIP PENK	0.0	0.0	113.0	47.0	neither
+supertype	10x_frontal	InN VIP SCML4	0.81	0.04	591.0	225.0	sorted only
+supertype	10x_frontal	L2-3 CUX2 ACVR1C INHBA	1.0	1.0	879.0	317.0	both
+supertype	10x_frontal	L2-3 CUX2 ACVR1C THSD7A	1.0	1.0	12722.0	5424.0	both
+supertype	10x_frontal	L2-3 CUX2 ARHGAP18	0.0	0.0	36.0	21.0	neither
+supertype	10x_frontal	L2-3 CUX2 NTNG1 COL5A2	1.0	1.0	4620.0	2052.0	both
+supertype	10x_frontal	L2-3 CUX2 NTNG1 PALMD	1.0	1.0	4233.0	1653.0	both
+supertype	10x_frontal	L2-3 CUX2 NTNG1 PLCH1	1.0	1.0	2955.0	1146.0	both
+supertype	10x_frontal	L2-3 CUX2 PLCXD3	0.0	0.0	72.0	25.0	neither
+supertype	10x_frontal	L2-4 CUX2 RORB CLMN	1.0	1.0	2418.0	942.0	both
+supertype	10x_frontal	L3-5 RORB GABRG1 KCNH7	1.0	1.0	1972.0	848.0	both
+supertype	10x_frontal	L3-5 RORB GABRG1 PLCH1	1.0	1.0	1498.0	585.0	both
+supertype	10x_frontal	L3-5 RORB GABRG1 PTPRO	1.0	1.0	1933.0	769.0	both
+supertype	10x_frontal	L3-5 RORB MKX DCC	1.0	1.0	3155.0	1306.0	both
+supertype	10x_frontal	L3-5 RORB MKX GALR1	1.0	1.0	1138.0	460.0	both
+supertype	10x_frontal	L3-5 RORB MKX GRIN3A	1.0	1.0	4035.0	1726.0	both
+supertype	10x_frontal	L3-5 RORB MKX SCN5A	0.98	0.85	720.0	265.0	both
+supertype	10x_frontal	L3-5 RORB PCBP3 ARHGAP15	0.01	0.0	287.0	149.0	neither
+supertype	10x_frontal	L3-5 RORB PCBP3 IL1RAPL2	1.0	1.0	1019.0	397.0	both
+supertype	10x_frontal	L3-5 RORB PCBP3 LINGO2	0.8	0.58	537.0	237.0	both
+supertype	10x_frontal	L3-5 RORB TNNT2 PRRX1	0.18	0.0	437.0	176.0	neither
+supertype	10x_frontal	L3-5 RORB TNNT2 TSHZ2	1.0	1.0	928.0	439.0	both
+supertype	10x_frontal	L5 FEZF2 BCL11B POU3F1	0.16	0.03	427.0	168.0	neither
+supertype	10x_frontal	L5-6 FEZF2 NXPH2 CDH8	1.0	0.79	804.0	291.0	both
+supertype	10x_frontal	L5-6 FEZF2 NXPH2 GPC5	0.0	0.0	306.0	145.0	neither
+supertype	10x_frontal	L5-6 FEZF2 NXPH2 GRIK1	0.0	0.0	196.0	102.0	neither
+supertype	10x_frontal	L5-6 FEZF2 NXPH2 SORCS3	0.0	0.0	305.0	96.0	neither
+supertype	10x_frontal	L6 FEZF2 AMOTL1 CDH6	0.06	0.0	359.0	163.0	neither
+supertype	10x_frontal	L6 FEZF2 DCBLD1 MITF	0.48	0.02	484.0	182.0	neither
+supertype	10x_frontal	L6 FEZF2 EYA1	0.0	0.0	0.0	1.0	neither
+supertype	10x_frontal	L6 FEZF2 HCRTR2 THSD7B	0.0	0.0	94.0	42.0	neither
+supertype	10x_frontal	L6 FEZF2 NPFFR2 KCNK2	1.0	1.0	1116.0	455.0	both
+supertype	10x_frontal	L6 FEZF2 NPFFR2 TPD52L1	1.0	1.0	1069.0	447.0	both
+supertype	10x_frontal	L6 FEZF2 SYT6 CDH9	1.0	1.0	911.0	365.0	both
+supertype	10x_frontal	L6 FEZF2 SYT6 ERBB4	0.04	0.1	404.0	155.0	neither
+supertype	10x_frontal	L6 FEZF2 SYT6 PTPRT	1.0	1.0	1470.0	574.0	both
+supertype	10x_frontal	L6 FEZF2 SYT6 SULF1	0.0	0.0	66.0	21.0	neither
+supertype	10x_frontal	L6 OPRK1 SMYD1 ADAMTS17	0.0	0.0	273.0	89.0	neither
+supertype	10x_frontal	L6 OPRK1 SMYD1 KCND2	0.94	0.16	561.0	178.0	sorted only
+supertype	10x_frontal	L6 OPRK1 SMYD1 SNTB1	0.08	0.0	357.0	137.0	neither
+supertype	10x_frontal	L6 OPRK1 SMYD1 TSHZ2	0.0	0.0	257.0	104.0	neither
+supertype	10x_frontal	L6 OPRK1 THEMIS RGS6	1.0	1.0	6466.0	2460.0	both

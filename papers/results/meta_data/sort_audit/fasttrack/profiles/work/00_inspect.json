@@ -1,0 +1,981 @@
+{
+ "prepared": {
+  "GSE263468": {
+   "X": {
+    "encoding": "csr_matrix",
+    "shape": [
+     424528,
+     61541
+    ],
+    "nnz": 866586242,
+    "data_dtype": "float32",
+    "indices_dtype": "int32",
+    "indptr_dtype": "int32"
+   },
+   "layers": [],
+   "obs_n": 424528,
+   "obs_index_head": [
+    "GSE263468_AGTACCATCCATCTGC-C0060",
+    "GSE263468_ACATCAGTCTTTAGTC-C0018",
+    "GSE263468_CCAATCCAGAATAGGG-C0018"
+   ],
+   "obs_columns": {
+    "study": "categorical",
+    "technology": "categorical",
+    "chemistry": "categorical",
+    "batch": "categorical",
+    "seq_batch": "array:float64",
+    "sample_id": "categorical",
+    "donor_id": "categorical",
+    "donor_pooled": "array:bool",
+    "region": "categorical",
+    "region_broad": "categorical",
+    "region_orig": "categorical",
+    "sort_fraction": "categorical",
+    "sex": "categorical",
+    "age": "array:int64",
+    "age_orig": "categorical",
+    "pmi_h": "array:float64",
+    "rin": "array:float64",
+    "race": "categorical",
+    "apoe": "categorical",
+    "trem2": "array:float64",
+    "braak_stage": "categorical",
+    "braak_group": "categorical",
+    "cerad": "categorical",
+    "thal": "categorical",
+    "amyloid_orig": "categorical",
+    "adnc_orig": "array:float64",
+    "diagnosis_orig": "categorical",
+    "diagnosis": "categorical",
+    "ad_status": "categorical",
+    "disease_category": "categorical",
+    "ad_path_stage": "categorical",
+    "ad_path_stage_source": "categorical",
+    "orig_barcode": "categorical"
+   },
+   "var_columns": {
+    "symbol": "string-array:object",
+    "ensembl_id": "string-array:object",
+    "ensembl_source": "categorical"
+   },
+   "var_index_head": [
+    "ENSG00000186827",
+    "ENSG00000186891",
+    "ENSG00000160072",
+    "ENSG00000260179",
+    "ENSG00000234396"
+   ],
+   "var_symbol_head": [
+    "TNFRSF4",
+    "TNFRSF18",
+    "ATAD3B",
+    "ENSG00000260179",
+    "ENSG00000234396"
+   ],
+   "symbol_present": {
+    "RBFOX3": 1,
+    "SNAP25": 1,
+    "SYT1": 1,
+    "XIST": 1,
+    "MT-CO1": 1,
+    "RPL13": 1
+   },
+   "values": {
+    "sort_fraction": {
+     "NeuN+ (FANS)": 259454,
+     "All nuclei": 165074
+    },
+    "chemistry": {
+     "10x_3p_v3": 230350,
+     "dropseq": 132305,
+     "10x_3p_v2": 61873
+    },
+    "technology": {
+     "10x Chromium 3p v3": 230350,
+     "Drop-seq (modified)": 132305,
+     "10x Chromium 3p v2": 61873
+    },
+    "region": {
+     "Prefrontal cortex (BA9)": 288030,
+     "Precuneus (BA7)": 72088,
+     "Primary visual cortex (BA17)": 64410
+    },
+    "batch": {
+     "GSE263468_10x_3p_v3": 230350,
+     "GSE263468_dropseq": 132305,
+     "GSE263468_10x_3p_v2": 61873
+    },
+    "donor_pooled": {
+     "False": 424528
+    }
+   },
+   "n_unique": {
+    "sample_id": 243,
+    "donor_id": 46
+   }
+  },
+  "GSE243292": {
+   "X": {
+    "encoding": "csr_matrix",
+    "shape": [
+     122606,
+     26423
+    ],
+    "nnz": 138925244,
+    "data_dtype": "float32",
+    "indices_dtype": "int32",
+    "indptr_dtype": "int32"
+   },
+   "layers": [],
+   "obs_n": 122606,
+   "obs_index_head": [
+    "GSE243292_AAACCTGAGAGCTTCT-1-I2",
+    "GSE243292_AAACCTGAGGCAGGTT-1-I2",
+    "GSE243292_AAACCTGAGGTCGGAT-1-I2"
+   ],
+   "obs_columns": {
+    "study": "categorical",
+    "technology": "categorical",
+    "chemistry": "categorical",
+    "batch": "categorical",
+    "seq_batch": "array:float64",
+    "sample_id": "categorical",
+    "donor_id": "categorical",
+    "donor_pooled": "array:bool",
+    "region": "categorical",
+    "region_broad": "categorical",
+    "region_orig": "categorical",
+    "sort_fraction": "categorical",
+    "sex": "array:float64",
+    "age": "array:float64",
+    "age_orig": "array:float64",
+    "pmi_h": "array:float64",
+    "rin": "array:float64",
+    "race": "array:float64",
+    "apoe": "categorical",
+    "trem2": "categorical",
+    "braak_stage": "categorical",
+    "braak_group": "array:float64",
+    "cerad": "categorical",
+    "thal": "categorical",
+    "amyloid_orig": "categorical",
+    "adnc_orig": "categorical",
+    "diagnosis_orig": "categorical",
+    "diagnosis": "categorical",
+    "ad_status": "categorical",
+    "disease_category": "categorical",
+    "ad_path_stage": "categorical",
+    "ad_path_stage_source": "categorical",
+    "orig_barcode": "categorical"
+   },
+   "var_columns": {
+    "symbol": "string-array:object",
+    "ensembl_id": "string-array:object",
+    "ensembl_source": "categorical"
+   },
+   "var_index_head": [
+    "ENSG00000238009",
+    "ENSG00000235146",
+    "ENSG00000237491",
+    "ENSG00000177757",
+    "ENSG00000225880"
+   ],
+   "var_symbol_head": [
+    "AL627309.1",
+    "AC114498.1",
+    "AL669831.5",
+    "FAM87B",
+    "LINC00115"
+   ],
+   "symbol_present": {
+    "RBFOX3": 1,
+    "SNAP25": 1,
+    "SYT1": 1,
+    "XIST": 1,
+    "MT-CO1": 1,
+    "RPL13": 1
+   },
+   "values": {
+    "sort_fraction": {
+     "Unsorted": 122606
+    },
+    "chemistry": {
+     "10x_3p_unknown": 122606
+    },
+    "technology": {
+     "10x Chromium 3p (chemistry version not stated)": 122606
+    },
+    "region": {
+     "Prefrontal cortex (DLPFC)": 122606
+    },
+    "batch": {
+     "GSE243292_10x_3p_unknown": 122606
+    },
+    "donor_pooled": {
+     "False": 122606
+    }
+   },
+   "n_unique": {
+    "sample_id": 15,
+    "donor_id": 15
+   }
+  },
+  "GSE303823": {
+   "X": {
+    "encoding": "csr_matrix",
+    "shape": [
+     87470,
+     33492
+    ],
+    "nnz": 226208148,
+    "data_dtype": "float32",
+    "indices_dtype": "int32",
+    "indptr_dtype": "int32"
+   },
+   "layers": [],
+   "obs_n": 87470,
+   "obs_index_head": [
+    "GSE303823_AAACCCAAGGATTTAG-1--ADD_4",
+    "GSE303823_AAACCCAAGTTACTCG-1--ADD_4",
+    "GSE303823_AAACCCACACTGGCGT-1--ADD_4"
+   ],
+   "obs_columns": {
+    "study": "categorical",
+    "technology": "categorical",
+    "chemistry": "categorical",
+    "batch": "categorical",
+    "seq_batch": "array:float64",
+    "sample_id": "categorical",
+    "donor_id": "categorical",
+    "donor_pooled": "array:bool",
+    "region": "categorical",
+    "region_broad": "categorical",
+    "region_orig": "categorical",
+    "sort_fraction": "categorical",
+    "sex": "categorical",
+    "age": "array:float64",
+    "age_orig": "array:float64",
+    "pmi_h": "array:float64",
+    "rin": "array:float64",
+    "race": "array:float64",
+    "apoe": "array:float64",
+    "trem2": "array:float64",
+    "braak_stage": "categorical",
+    "braak_group": "array:float64",
+    "cerad": "categorical",
+    "thal": "categorical",
+    "amyloid_orig": "array:float64",
+    "adnc_orig": "array:float64",
+    "diagnosis_orig": "categorical",
+    "diagnosis": "categorical",
+    "ad_status": "categorical",
+    "disease_category": "categorical",
+    "ad_path_stage": "categorical",
+    "ad_path_stage_source": "categorical",
+    "orig_barcode": "categorical"
+   },
+   "var_columns": {
+    "symbol": "string-array:object",
+    "ensembl_id": "categorical",
+    "ensembl_source": "categorical"
+   },
+   "var_index_head": [
+    "ENSG00000243485",
+    "ENSG00000237613",
+    "ENSG00000186092",
+    "ENSG00000238009",
+    "ENSG00000239945"
+   ],
+   "var_symbol_head": [
+    "MIR1302-2HG",
+    "FAM138A",
+    "OR4F5",
+    "AL627309.1",
+    "AL627309.3"
+   ],
+   "symbol_present": {
+    "RBFOX3": 1,
+    "SNAP25": 1,
+    "SYT1": 1,
+    "XIST": 1,
+    "MT-CO1": 1,
+    "RPL13": 1
+   },
+   "values": {
+    "sort_fraction": {
+     "Unsorted": 87470
+    },
+    "chemistry": {
+     "10x_3p_v3": 87470
+    },
+    "technology": {
+     "10x Chromium 3p v3": 87470
+    },
+    "region": {
+     "Prefrontal cortex": 87470
+    },
+    "batch": {
+     "GSE303823_10x_3p_v3": 87470
+    },
+    "donor_pooled": {
+     "False": 87470
+    }
+   },
+   "n_unique": {
+    "sample_id": 20,
+    "donor_id": 20
+   }
+  },
+  "GSE284141": {
+   "X": {
+    "encoding": "csr_matrix",
+    "shape": [
+     178406,
+     36601
+    ],
+    "nnz": 285496298,
+    "data_dtype": "float32",
+    "indices_dtype": "int32",
+    "indptr_dtype": "int32"
+   },
+   "layers": [],
+   "obs_n": 178406,
+   "obs_index_head": [
+    "GSE284141_AAACCCAAGCATTTCG-1",
+    "GSE284141_AAACCCAAGTATGGCG-1",
+    "GSE284141_AAACCCACAACGATTC-1"
+   ],
+   "obs_columns": {
+    "study": "categorical",
+    "technology": "categorical",
+    "chemistry": "categorical",
+    "batch": "categorical",
+    "seq_batch": "categorical",
+    "sample_id": "categorical",
+    "donor_id": "categorical",
+    "donor_pooled": "array:bool",
+    "region": "categorical",
+    "region_broad": "categorical",
+    "region_orig": "categorical",
+    "sort_fraction": "categorical",
+    "sex": "categorical",
+    "age": "array:float64",
+    "age_orig": "categorical",
+    "pmi_h": "array:float64",
+    "rin": "array:float64",
+    "race": "array:float64",
+    "apoe": "array:float64",
+    "trem2": "array:float64",
+    "braak_stage": "categorical",
+    "braak_group": "array:float64",
+    "cerad": "categorical",
+    "thal": "categorical",
+    "amyloid_orig": "array:float64",
+    "adnc_orig": "array:float64",
+    "diagnosis_orig": "categorical",
+    "diagnosis": "categorical",
+    "ad_status": "categorical",
+    "disease_category": "categorical",
+    "ad_path_stage": "categorical",
+    "ad_path_stage_source": "categorical",
+    "orig_barcode": "categorical"
+   },
+   "var_columns": {
+    "symbol": "categorical",
+    "ensembl_id": "string-array:object",
+    "ensembl_source": "categorical"
+   },
+   "var_index_head": [
+    "ENSG00000243485",
+    "ENSG00000237613",
+    "ENSG00000186092",
+    "ENSG00000238009",
+    "ENSG00000239945"
+   ],
+   "var_symbol_head": [
+    "MIR1302-2HG",
+    "FAM138A",
+    "OR4F5",
+    "AL627309.1",
+    "AL627309.3"
+   ],
+   "symbol_present": {
+    "RBFOX3": 1,
+    "SNAP25": 1,
+    "SYT1": 1,
+    "XIST": 1,
+    "MT-CO1": 1,
+    "RPL13": 1
+   },
+   "values": {
+    "sort_fraction": {
+     "Unsorted": 178406
+    },
+    "chemistry": {
+     "10x_3p_v3": 178406
+    },
+    "technology": {
+     "10x Chromium 3p v3": 178406
+    },
+    "region": {
+     "Frontal cortex": 178406
+    },
+    "batch": {
+     "GSE284141_10x_3p_v3_Batch2": 89821,
+     "GSE284141_10x_3p_v3_Batch1": 88585
+    },
+    "donor_pooled": {
+     "False": 178406
+    }
+   },
+   "n_unique": {
+    "sample_id": 16,
+    "donor_id": 16
+   }
+  },
+  "GSE138852": {
+   "X": {
+    "encoding": "csr_matrix",
+    "shape": [
+     13214,
+     10850
+    ],
+    "nnz": 9275598,
+    "data_dtype": "float32",
+    "indices_dtype": "int32",
+    "indptr_dtype": "int32"
+   },
+   "layers": [],
+   "obs_n": 13214,
+   "obs_index_head": [
+    "GSE138852_AAACCTGGTAGAAAGG_AD5_AD6",
+    "GSE138852_AAACCTGGTAGCGATG_AD5_AD6",
+    "GSE138852_AAACCTGTCAGTCAGT_AD5_AD6"
+   ],
+   "obs_columns": {
+    "study": "categorical",
+    "technology": "categorical",
+    "chemistry": "categorical",
+    "batch": "categorical",
+    "seq_batch": "array:float64",
+    "sample_id": "categorical",
+    "donor_id": "categorical",
+    "donor_pooled": "array:bool",
+    "region": "categorical",
+    "region_broad": "categorical",
+    "region_orig": "categorical",
+    "sort_fraction": "categorical",
+    "sex": "array:float64",
+    "age": "array:float64",
+    "age_orig": "array:float64",
+    "pmi_h": "array:float64",
+    "rin": "array:float64",
+    "race": "array:float64",
+    "apoe": "array:float64",
+    "trem2": "array:float64",
+    "braak_stage": "categorical",
+    "braak_group": "array:float64",
+    "cerad": "categorical",
+    "thal": "categorical",
+    "amyloid_orig": "array:float64",
+    "adnc_orig": "array:float64",
+    "diagnosis_orig": "categorical",
+    "diagnosis": "categorical",
+    "ad_status": "categorical",
+    "disease_category": "categorical",
+    "ad_path_stage": "categorical",
+    "ad_path_stage_source": "categorical",
+    "orig_barcode": "categorical"
+   },
+   "var_columns": {
+    "symbol": "string-array:object",
+    "ensembl_id": "categorical",
+    "ensembl_source": "categorical"
+   },
+   "var_index_head": [
+    "FO538757.2",
+    "ENSG00000286448",
+    "RP5-857K21.4",
+    "RP11-206L10.9",
+    "ENSG00000188976"
+   ],
+   "var_symbol_head": [
+    "FO538757.2",
+    "AP006222.2",
+    "RP5-857K21.4",
+    "RP11-206L10.9",
+    "NOC2L"
+   ],
+   "symbol_present": {
+    "RBFOX3": 1,
+    "SNAP25": 1,
+    "SYT1": 1,
+    "XIST": 1,
+    "MT-CO1": 1,
+    "RPL13": 1
+   },
+   "values": {
+    "sort_fraction": {
+     "Unsorted": 13214
+    },
+    "chemistry": {
+     "10x_3p_v2": 13214
+    },
+    "technology": {
+     "10x Chromium 3p v2": 13214
+    },
+    "region": {
+     "Entorhinal cortex": 13214
+    },
+    "batch": {
+     "GSE138852_10x_3p_v2": 13214
+    },
+    "donor_pooled": {
+     "True": 13214
+    }
+   },
+   "n_unique": {
+    "sample_id": 6,
+    "donor_id": 6
+   }
+  },
+  "GSE287652": {
+   "X": {
+    "encoding": "csr_matrix",
+    "shape": [
+     27706,
+     36601
+    ],
+    "nnz": 79028693,
+    "data_dtype": "float32",
+    "indices_dtype": "int32",
+    "indptr_dtype": "int32"
+   },
+   "layers": [],
+   "obs_n": 27706,
+   "obs_index_head": [
+    "GSE287652_AAACCCAAGCATGGGT-1_AD1",
+    "GSE287652_AAACGAACAGCGTGCT-1_AD1",
+    "GSE287652_AAAGAACAGAATTGTG-1_AD1"
+   ],
+   "obs_columns": {
+    "study": "categorical",
+    "technology": "categorical",
+    "chemistry": "categorical",
+    "batch": "categorical",
+    "seq_batch": "array:float64",
+    "sample_id": "categorical",
+    "donor_id": "categorical",
+    "donor_pooled": "array:bool",
+    "region": "categorical",
+    "region_broad": "categorical",
+    "region_orig": "categorical",
+    "sort_fraction": "categorical",
+    "sex": "array:float64",
+    "age": "array:float64",
+    "age_orig": "array:float64",
+    "pmi_h": "array:float64",
+    "rin": "array:float64",
+    "race": "array:float64",
+    "apoe": "array:float64",
+    "trem2": "array:float64",
+    "braak_stage": "categorical",
+    "braak_group": "categorical",
+    "cerad": "categorical",
+    "thal": "categorical",
+    "amyloid_orig": "array:float64",
+    "adnc_orig": "array:float64",
+    "diagnosis_orig": "categorical",
+    "diagnosis": "categorical",
+    "ad_status": "categorical",
+    "disease_category": "categorical",
+    "ad_path_stage": "categorical",
+    "ad_path_stage_source": "categorical",
+    "orig_barcode": "categorical"
+   },
+   "var_columns": {
+    "symbol": "categorical",
+    "ensembl_id": "string-array:object",
+    "ensembl_source": "categorical"
+   },
+   "var_index_head": [
+    "ENSG00000243485",
+    "ENSG00000237613",
+    "ENSG00000186092",
+    "ENSG00000238009",
+    "ENSG00000239945"
+   ],
+   "var_symbol_head": [
+    "MIR1302-2HG",
+    "FAM138A",
+    "OR4F5",
+    "AL627309.1",
+    "AL627309.3"
+   ],
+   "symbol_present": {
+    "RBFOX3": 1,
+    "SNAP25": 1,
+    "SYT1": 1,
+    "XIST": 1,
+    "MT-CO1": 1,
+    "RPL13": 1
+   },
+   "values": {
+    "sort_fraction": {
+     "Unsorted (nuclei, DNA-dye sorted in some samples)": 27706
+    },
+    "chemistry": {
+     "10x_3p_v3": 27706
+    },
+    "technology": {
+     "10x Chromium 3p v3": 27706
+    },
+    "region": {
+     "Entorhinal cortex": 27706
+    },
+    "batch": {
+     "GSE287652_10x_3p_v3": 27706
+    },
+    "donor_pooled": {
+     "False": 27706
+    }
+   },
+   "n_unique": {
+    "sample_id": 10,
+    "donor_id": 10
+   }
+  },
+  "GSE327289": {
+   "X": {
+    "encoding": "csr_matrix",
+    "shape": [
+     37265,
+     17176
+    ],
+    "nnz": 76112671,
+    "data_dtype": "float32",
+    "indices_dtype": "int32",
+    "indptr_dtype": "int32"
+   },
+   "layers": [],
+   "obs_n": 37265,
+   "obs_index_head": [
+    "GSE327289_AD_AAACCCAGTCTCAAGT-1_6289-MW-0005",
+    "GSE327289_AD_AAAGTCCCAGGTGTGA-1_6289-MW-0005",
+    "GSE327289_AD_AACAAAGGTTGGAGAC-1_6289-MW-0005"
+   ],
+   "obs_columns": {
+    "study": "categorical",
+    "technology": "categorical",
+    "chemistry": "categorical",
+    "batch": "categorical",
+    "seq_batch": "categorical",
+    "sample_id": "categorical",
+    "donor_id": "categorical",
+    "donor_pooled": "array:bool",
+    "region": "categorical",
+    "region_broad": "categorical",
+    "region_orig": "categorical",
+    "sort_fraction": "categorical",
+    "sex": "categorical",
+    "age": "array:int64",
+    "age_orig": "categorical",
+    "pmi_h": "array:float64",
+    "rin": "array:float64",
+    "race": "array:float64",
+    "apoe": "categorical",
+    "trem2": "array:float64",
+    "braak_stage": "categorical",
+    "braak_group": "categorical",
+    "cerad": "categorical",
+    "thal": "categorical",
+    "amyloid_orig": "categorical",
+    "adnc_orig": "categorical",
+    "diagnosis_orig": "categorical",
+    "diagnosis": "categorical",
+    "ad_status": "categorical",
+    "disease_category": "categorical",
+    "ad_path_stage": "categorical",
+    "ad_path_stage_source": "categorical",
+    "orig_barcode": "categorical"
+   },
+   "var_columns": {
+    "symbol": "string-array:object",
+    "ensembl_id": "categorical",
+    "ensembl_source": "categorical"
+   },
+   "var_index_head": [
+    "ENSG00000238009",
+    "ENSG00000241860",
+    "ENSG00000237491",
+    "ENSG00000228794",
+    "ENSG00000225880"
+   ],
+   "var_symbol_head": [
+    "AL627309.1",
+    "AL627309.5",
+    "LINC01409",
+    "LINC01128",
+    "LINC00115"
+   ],
+   "symbol_present": {
+    "RBFOX3": 1,
+    "SNAP25": 1,
+    "SYT1": 1,
+    "XIST": 1,
+    "MT-CO1": 0,
+    "RPL13": 1
+   },
+   "values": {
+    "sort_fraction": {
+     "NeuN-/OLIG2- (vascular/immune enriched)": 37265
+    },
+    "chemistry": {
+     "10x_3p_v3": 37265
+    },
+    "technology": {
+     "10x Chromium 3p v3": 37265
+    },
+    "region": {
+     "Inferior temporal gyrus (BA20)": 37265
+    },
+    "batch": {
+     "GSE327289_10x_3p_v3_Tauopathy": 22095,
+     "GSE327289_10x_3p_v3_ADprogression": 15170
+    },
+    "donor_pooled": {
+     "False": 37265
+    }
+   },
+   "n_unique": {
+    "sample_id": 76,
+    "donor_id": 71
+   }
+  }
+ },
+ "custom": {
+  "obs_n": 831505,
+  "obs_index_head": [
+   "GSE263468_AGTACCATCCATCTGC-C0060",
+   "GSE263468_ACATCAGTCTTTAGTC-C0018",
+   "GSE263468_CCAATCCAGAATAGGG-C0018"
+  ],
+  "obs_columns": {
+   "study": "categorical",
+   "technology": "categorical",
+   "chemistry": "categorical",
+   "batch": "categorical",
+   "seq_batch": "categorical",
+   "sample_id": "categorical",
+   "donor_id": "categorical",
+   "donor_pooled": "array:bool",
+   "region": "categorical",
+   "region_broad": "categorical",
+   "region_orig": "categorical",
+   "sort_fraction": "categorical",
+   "sex": "categorical",
+   "age": "array:float64",
+   "age_orig": "categorical",
+   "pmi_h": "array:float64",
+   "rin": "array:float64",
+   "race": "categorical",
+   "apoe": "categorical",
+   "trem2": "categorical",
+   "braak_stage": "categorical",
+   "braak_group": "categorical",
+   "cerad": "categorical",
+   "thal": "categorical",
+   "amyloid_orig": "categorical",
+   "adnc_orig": "categorical",
+   "diagnosis_orig": "categorical",
+   "diagnosis": "categorical",
+   "ad_status": "categorical",
+   "disease_category": "categorical",
+   "ad_path_stage": "categorical",
+   "ad_path_stage_source": "categorical",
+   "orig_barcode": "categorical",
+   "n_genes_by_counts": "array:int32",
+   "log1p_n_genes_by_counts": "array:float64",
+   "total_counts": "array:float32",
+   "log1p_total_counts": "array:float32",
+   "pct_counts_in_top_20_genes": "array:float64",
+   "total_counts_mt": "array:float32",
+   "log1p_total_counts_mt": "array:float32",
+   "pct_counts_mt": "array:float32",
+   "total_counts_ribo": "array:float32",
+   "log1p_total_counts_ribo": "array:float32",
+   "pct_counts_ribo": "array:float32",
+   "total_counts_hb": "array:float32",
+   "log1p_total_counts_hb": "array:float32",
+   "pct_counts_hb": "array:float32",
+   "qc_fail_floor": "array:bool",
+   "qc_fail_mt": "array:bool",
+   "qc_fail_quantile_high": "array:bool",
+   "qc_fail_mad": "array:bool",
+   "qc_pass": "array:bool",
+   "doublet_score": "array:float64",
+   "predicted_doublet": "array:bool",
+   "S_score": "array:float64",
+   "G2M_score": "array:float64",
+   "phase": "categorical",
+   "cc_diff": "array:float64",
+   "cycle_state": "categorical",
+   "leiden_r0.1": "categorical",
+   "leiden_r0.2": "categorical",
+   "leiden_r0.4": "categorical",
+   "leiden_r0.6": "categorical",
+   "leiden_r0.8": "categorical",
+   "leiden_r1": "categorical",
+   "leiden_r1.5": "categorical",
+   "cluster": "categorical",
+   "cluster_outlier": "array:bool",
+   "cluster_doublet_flag": "array:bool",
+   "mmc_class": "categorical",
+   "mmc_subclass": "categorical",
+   "mmc_supertype": "categorical",
+   "mmc_class_prob": "array:float64",
+   "mmc_subclass_prob": "array:float64",
+   "mmc_supertype_prob": "array:float64",
+   "score_Astrocyte": "array:float64",
+   "score_Cycling": "array:float64",
+   "score_DAM_like_microglia": "array:float64",
+   "score_Endothelial": "array:float64",
+   "score_Ependymal_Choroid": "array:float64",
+   "score_Excitatory_neuron": "array:float64",
+   "score_Inhibitory_neuron": "array:float64",
+   "score_Microglia": "array:float64",
+   "score_Nuclear_ambient": "array:float64",
+   "score_OPC": "array:float64",
+   "score_Oligodendrocyte": "array:float64",
+   "score_Pan_neuronal": "array:float64",
+   "score_Pericyte_SMC": "array:float64",
+   "score_Reactive_astrocyte": "array:float64",
+   "score_Sex_female": "array:float64",
+   "score_Sex_male": "array:float64",
+   "score_Stress_IEG": "array:float64",
+   "score_T_cell": "array:float64",
+   "score_VLMC_Fibroblast": "array:float64",
+   "celltypist_Adult_Human_MTG_label": "categorical",
+   "celltypist_Adult_Human_MTG_mv": "categorical",
+   "celltypist_Adult_Human_MTG_conf": "array:float64",
+   "celltypist_Adult_Human_PrefrontalCortex_label": "categorical",
+   "celltypist_Adult_Human_PrefrontalCortex_mv": "categorical",
+   "celltypist_Adult_Human_PrefrontalCortex_conf": "array:float64",
+   "cell_type_auto": "categorical",
+   "cell_class": "categorical",
+   "cell_type": "categorical",
+   "cell_state": "categorical"
+  },
+  "study_counts": {
+   "GSE263468": 394349,
+   "GSE284141": 152281,
+   "GSE243292": 121693,
+   "GSE303823": 86930,
+   "GSE327289": 36958,
+   "GSE287652": 27027,
+   "GSE138852": 12267
+  },
+  "values": {
+   "mmc_class": {
+    "Neuronal: Glutamatergic": 363437,
+    "Non-neuronal and Non-neural": 336034,
+    "Neuronal: GABAergic": 132034
+   },
+   "mmc_subclass": {
+    "Oligodendrocyte": 185021,
+    "L2/3 IT": 153950,
+    "L4 IT": 69789,
+    "Astrocyte": 58261,
+    "L5 IT": 49263,
+    "Pvalb": 35391,
+    "Microglia-PVM": 35213,
+    "Vip": 30046,
+    "L6 IT": 27794,
+    "Sst": 26867,
+    "OPC": 26397,
+    "L6 CT": 17444,
+    "VLMC": 16166,
+    "L6b": 15910,
+    "Endothelial": 14976,
+    "Lamp5": 14780,
+    "L5/6 NP": 13156,
+    "L6 IT Car3": 11009,
+    "Sncg": 8524,
+    "Lamp5 Lhx6": 6108,
+    "L5 ET": 5122,
+    "Pax6": 4345,
+    "Chandelier": 4250,
+    "Sst Chodl": 1723
+   },
+   "cell_class": {
+    "Neuron (glutamatergic)": 355010,
+    "Glia": 253586,
+    "Neuron (GABAergic)": 112920,
+    "Immune": 36252,
+    "Exclude (QC)": 31332,
+    "Vascular": 30725,
+    "Neuron (unresolved)": 11680
+   },
+   "cell_type": {
+    "L2/3 IT": 188812,
+    "Oligodendrocyte": 171292,
+    "Astrocyte": 55011,
+    "L4 IT": 48209,
+    "L5 IT": 44056,
+    "Vip": 38208,
+    "Pvalb": 32516,
+    "Microglia-PVM": 29880,
+    "L6 IT": 28847,
+    "OPC": 26114,
+    "Low-quality / mixed": 22917,
+    "Sst": 22092,
+    "Lamp5": 16566,
+    "Endothelial": 15506,
+    "L6 CT": 14812,
+    "L6b": 14350,
+    "Neuron, unresolved (study-specific)": 11680,
+    "Pericyte": 10131,
+    "L5/6 NP": 8068,
+    "L6 IT Car3": 7856,
+    "Lymphocyte (T/NK)": 6372,
+    "Doublet (neuron-glia)": 4965,
+    "Chandelier": 3538,
+    "Doublet (astro-oligo)": 3450,
+    "VLMC": 3223,
+    "SMC": 1865,
+    "Ependymal-like": 1169
+   },
+   "sort_fraction": {
+    "Unsorted": 373171,
+    "NeuN+ (FANS)": 238902,
+    "All nuclei": 155447,
+    "NeuN-/OLIG2- (vascular/immune enriched)": 36958,
+    "Unsorted (nuclei, DNA-dye sorted in some samples)": 27027
+   },
+   "chemistry": {
+    "10x_3p_v3": 514275,
+    "dropseq": 128381,
+    "10x_3p_unknown": 121693,
+    "10x_3p_v2": 67156
+   }
+  },
+  "mmc_subclass_prob_quantiles": [
+   0.24,
+   0.74,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "prepared_ids_found": {
+   "GSE263468": 394349,
+   "GSE243292": 121693,
+   "GSE303823": 86930,
+   "GSE284141": 152281,
+   "GSE138852": 12267,
+   "GSE287652": 27027,
+   "GSE327289": 36958
+  }
+ }
+}

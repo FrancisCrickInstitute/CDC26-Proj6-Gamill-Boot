@@ -1,0 +1,28 @@
+{
+  "n_subset": 5000,
+  "subset_in_full": true,
+  "subset_runs_same_cells": true,
+  "markers": {
+    "runs": [
+      "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/runs/neun_sorted",
+      "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/runs/subset_n5000_seed0",
+      "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/runs/subset_n5000_seed1",
+      "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/runs/subset_n5000_seed0_repeat",
+      "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/runs/unsorted"
+    ],
+    "full_run_n_parent_nodes_with_markers": 28,
+    "full_run_n_distinct_marker_genes": 1996,
+    "full_run_markers_per_node_min_median_max": [
+      0,
+      115.5,
+      376
+    ],
+    "identical_to_full_run": {
+      "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/runs/neun_sorted": true,
+      "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/runs/subset_n5000_seed0": true,
+      "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/runs/subset_n5000_seed1": true,
+      "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/runs/subset_n5000_seed0_repeat": true,
+      "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/runs/unsorted": true
+    }
+  }
+}

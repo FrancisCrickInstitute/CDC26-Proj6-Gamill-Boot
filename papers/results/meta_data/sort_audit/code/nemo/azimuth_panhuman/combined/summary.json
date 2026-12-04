@@ -1,0 +1,376 @@
+{
+  "row_checks": [
+    {
+      "study": "GSE263468",
+      "expected_cells": 424528,
+      "cells_in_input_now": 424528,
+      "rows_parquet": 424528,
+      "rows_csv": 424528,
+      "rows_equal_expected": true,
+      "ids_unique": true,
+      "ids_identical_to_input_in_order_parquet": true,
+      "ids_identical_to_input_in_order_csv": true,
+      "all_ids_have_study_prefix": true,
+      "rows_with_a_final_level_label": 424528,
+      "n_columns": 44
+    },
+    {
+      "study": "GSE284141",
+      "expected_cells": 178406,
+      "cells_in_input_now": 178406,
+      "rows_parquet": 178406,
+      "rows_csv": 178406,
+      "rows_equal_expected": true,
+      "ids_unique": true,
+      "ids_identical_to_input_in_order_parquet": true,
+      "ids_identical_to_input_in_order_csv": true,
+      "all_ids_have_study_prefix": true,
+      "rows_with_a_final_level_label": 178406,
+      "n_columns": 44
+    },
+    {
+      "study": "GSE243292",
+      "expected_cells": 122606,
+      "cells_in_input_now": 122606,
+      "rows_parquet": 122606,
+      "rows_csv": 122606,
+      "rows_equal_expected": true,
+      "ids_unique": true,
+      "ids_identical_to_input_in_order_parquet": true,
+      "ids_identical_to_input_in_order_csv": true,
+      "all_ids_have_study_prefix": true,
+      "rows_with_a_final_level_label": 122606,
+      "n_columns": 44
+    },
+    {
+      "study": "GSE303823",
+      "expected_cells": 87470,
+      "cells_in_input_now": 87470,
+      "rows_parquet": 87470,
+      "rows_csv": 87470,
+      "rows_equal_expected": true,
+      "ids_unique": true,
+      "ids_identical_to_input_in_order_parquet": true,
+      "ids_identical_to_input_in_order_csv": true,
+      "all_ids_have_study_prefix": true,
+      "rows_with_a_final_level_label": 87470,
+      "n_columns": 44
+    }
+  ],
+  "label_status": {
+    "GSE263468": {
+      "labelled": 356230,
+      "labelled_inconsistent_hierarchy": 68288,
+      "model_unassigned": 10
+    },
+    "GSE284141": {
+      "labelled": 128110,
+      "labelled_inconsistent_hierarchy": 48221,
+      "model_unassigned": 2075
+    },
+    "GSE243292": {
+      "labelled": 100390,
+      "labelled_inconsistent_hierarchy": 22195,
+      "model_unassigned": 21
+    },
+    "GSE303823": {
+      "labelled": 76115,
+      "labelled_inconsistent_hierarchy": 11346,
+      "model_unassigned": 9
+    }
+  },
+  "studies": {
+    "GSE263468": {
+      "cells_in": 424528,
+      "rows_out": 424528,
+      "label_status_counts": {
+        "labelled": 356230,
+        "labelled_inconsistent_hierarchy": 68288,
+        "model_unassigned": 10
+      },
+      "cells_without_a_label_by_level": {
+        "azimuth_broad": 68288,
+        "azimuth_medium": 92481,
+        "azimuth_fine": 68288,
+        "final_level_labels": 0
+      },
+      "feature_panel_found": 4911,
+      "feature_panel_size": 5055,
+      "counts_check": {
+        "all_values_integer_and_non_negative": true,
+        "values_checked": 866586242,
+        "cells_with_zero_total_counts": 0,
+        "median_n_counts": 2956.0,
+        "median_n_genes_detected": 1643.0
+      },
+      "normalisation": {
+        "applied_by": "panhumanpy.ANNotate_tools.normalize (inside AzimuthNN)",
+        "what": "each cell scaled to 10,000 total counts over all genes in the query, then natural log1p",
+        "input_given": "raw integer counts",
+        "normalization_override": false,
+        "norm_check_batch_size": 100,
+        "package_reported_integer_counts_in_all_chunks": true,
+        "package_reported_log_normalisation_performed_in_all_chunks": true
+      },
+      "input": {
+        "path": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1/data_prep/GSE263468/GSE263468_prepared.h5ad",
+        "bytes": 4333493425,
+        "mtime_utc": "2026-11-12T13:56:50Z",
+        "sha256": "4edd2587c29defae40d457da07a94d4cacf7c52dab7928b654905e6daa920e55"
+      },
+      "job": {
+        "JobID": "63967925",
+        "JobName": "R-4.6.0",
+        "State": "COMPLETED",
+        "Start": "2026-11-13T09:35:02",
+        "End": "2026-11-13T09:47:18",
+        "Elapsed": "00:12:16",
+        "ExitCode": "0:0",
+        "NodeList": "cn083",
+        "AllocCPUS": "8",
+        "ReqMem": "32G",
+        "TotalCPU": "16:05.643",
+        "MaxRSS_batch": "8794704K",
+        "MaxRSS_GB": 8.39
+      },
+      "python_peak_rss_gb": 8.28,
+      "seconds_total": 724.7,
+      "weights_sha256": "fcbe1ecea36acf95e4189991bb5b6c1ace573b23c0e91b43499021fa0f7a8434",
+      "panhumanpy": "1.0.0",
+      "model_version": "v1",
+      "chunked_vs_oneshot": null
+    },
+    "GSE284141": {
+      "cells_in": 178406,
+      "rows_out": 178406,
+      "label_status_counts": {
+        "labelled": 128110,
+        "labelled_inconsistent_hierarchy": 48221,
+        "model_unassigned": 2075
+      },
+      "cells_without_a_label_by_level": {
+        "azimuth_broad": 48281,
+        "azimuth_medium": 92829,
+        "azimuth_fine": 48281,
+        "final_level_labels": 0
+      },
+      "feature_panel_found": 4976,
+      "feature_panel_size": 5055,
+      "counts_check": {
+        "all_values_integer_and_non_negative": true,
+        "values_checked": 285496298,
+        "cells_with_zero_total_counts": 0,
+        "median_n_counts": 1848.0,
+        "median_n_genes_detected": 1229.0
+      },
+      "normalisation": {
+        "applied_by": "panhumanpy.ANNotate_tools.normalize (inside AzimuthNN)",
+        "what": "each cell scaled to 10,000 total counts over all genes in the query, then natural log1p",
+        "input_given": "raw integer counts",
+        "normalization_override": false,
+        "norm_check_batch_size": 100,
+        "package_reported_integer_counts_in_all_chunks": true,
+        "package_reported_log_normalisation_performed_in_all_chunks": true
+      },
+      "input": {
+        "path": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1/data_prep/GSE284141/GSE284141_prepared.h5ad",
+        "bytes": 1381523390,
+        "mtime_utc": "2026-11-12T13:56:41Z",
+        "sha256": "f5dbb1ec44769dc21d0c3f840be49ea004be03beee22f321a9b8f50331a09a94"
+      },
+      "job": {
+        "JobID": "63967924",
+        "JobName": "R-4.6.0",
+        "State": "COMPLETED",
+        "Start": "2026-11-13T09:35:02",
+        "End": "2026-11-13T09:41:16",
+        "Elapsed": "00:06:14",
+        "ExitCode": "0:0",
+        "NodeList": "cn082",
+        "AllocCPUS": "8",
+        "ReqMem": "32G",
+        "TotalCPU": "07:47.072",
+        "MaxRSS_batch": "5442632K",
+        "MaxRSS_GB": 5.19
+      },
+      "python_peak_rss_gb": 5.1,
+      "seconds_total": 362.8,
+      "weights_sha256": "fcbe1ecea36acf95e4189991bb5b6c1ace573b23c0e91b43499021fa0f7a8434",
+      "panhumanpy": "1.0.0",
+      "model_version": "v1",
+      "chunked_vs_oneshot": null
+    },
+    "GSE243292": {
+      "cells_in": 122606,
+      "rows_out": 122606,
+      "label_status_counts": {
+        "labelled": 100390,
+        "labelled_inconsistent_hierarchy": 22195,
+        "model_unassigned": 21
+      },
+      "cells_without_a_label_by_level": {
+        "azimuth_broad": 22196,
+        "azimuth_medium": 70997,
+        "azimuth_fine": 22196,
+        "final_level_labels": 0
+      },
+      "feature_panel_found": 4698,
+      "feature_panel_size": 5055,
+      "counts_check": {
+        "all_values_integer_and_non_negative": true,
+        "values_checked": 138925244,
+        "cells_with_zero_total_counts": 0,
+        "median_n_counts": 1238.0,
+        "median_n_genes_detected": 861.0
+      },
+      "normalisation": {
+        "applied_by": "panhumanpy.ANNotate_tools.normalize (inside AzimuthNN)",
+        "what": "each cell scaled to 10,000 total counts over all genes in the query, then natural log1p",
+        "input_given": "raw integer counts",
+        "normalization_override": false,
+        "norm_check_batch_size": 100,
+        "package_reported_integer_counts_in_all_chunks": true,
+        "package_reported_log_normalisation_performed_in_all_chunks": true
+      },
+      "input": {
+        "path": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1/data_prep/GSE243292/GSE243292_prepared.h5ad",
+        "bytes": 628296569,
+        "mtime_utc": "2026-11-12T13:55:53Z",
+        "sha256": "34056e938b9bb46e7d754dc402ad0837991f568edbeab05f0813791829a4a6b9"
+      },
+      "job": {
+        "JobID": "63967923",
+        "JobName": "R-4.6.0",
+        "State": "COMPLETED",
+        "Start": "2026-11-13T09:35:02",
+        "End": "2026-11-13T09:39:37",
+        "Elapsed": "00:04:35",
+        "ExitCode": "0:0",
+        "NodeList": "cn079",
+        "AllocCPUS": "8",
+        "ReqMem": "32G",
+        "TotalCPU": "05:36.700",
+        "MaxRSS_batch": "4167392K",
+        "MaxRSS_GB": 3.97
+      },
+      "python_peak_rss_gb": 3.89,
+      "seconds_total": 264.5,
+      "weights_sha256": "fcbe1ecea36acf95e4189991bb5b6c1ace573b23c0e91b43499021fa0f7a8434",
+      "panhumanpy": "1.0.0",
+      "model_version": "v1",
+      "chunked_vs_oneshot": null
+    },
+    "GSE303823": {
+      "cells_in": 87470,
+      "rows_out": 87470,
+      "label_status_counts": {
+        "labelled": 76115,
+        "labelled_inconsistent_hierarchy": 11346,
+        "model_unassigned": 9
+      },
+      "cells_without_a_label_by_level": {
+        "azimuth_broad": 11346,
+        "azimuth_medium": 45965,
+        "azimuth_fine": 11346,
+        "final_level_labels": 0
+      },
+      "feature_panel_found": 4991,
+      "feature_panel_size": 5055,
+      "counts_check": {
+        "all_values_integer_and_non_negative": true,
+        "values_checked": 226067942,
+        "cells_with_zero_total_counts": 0,
+        "median_n_counts": 4493.5,
+        "median_n_genes_detected": 2099.0
+      },
+      "normalisation": {
+        "applied_by": "panhumanpy.ANNotate_tools.normalize (inside AzimuthNN)",
+        "what": "each cell scaled to 10,000 total counts over all genes in the query, then natural log1p",
+        "input_given": "raw integer counts",
+        "normalization_override": false,
+        "norm_check_batch_size": 100,
+        "package_reported_integer_counts_in_all_chunks": true,
+        "package_reported_log_normalisation_performed_in_all_chunks": true
+      },
+      "input": {
+        "path": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1/data_prep/GSE303823/GSE303823_prepared.h5ad",
+        "bytes": 1169746206,
+        "mtime_utc": "2026-11-12T13:56:22Z",
+        "sha256": "e43c380dadcf10212becc61a064280ba283447509ffc3b377d5b911b9bc2be56"
+      },
+      "job": {
+        "JobID": "63967922",
+        "JobName": "R-4.6.0",
+        "State": "COMPLETED",
+        "Start": "2026-11-13T09:28:39",
+        "End": "2026-11-13T09:35:01",
+        "Elapsed": "00:06:22",
+        "ExitCode": "0:0",
+        "NodeList": "cn084",
+        "AllocCPUS": "8",
+        "ReqMem": "48G",
+        "TotalCPU": "07:45.627",
+        "MaxRSS_batch": "13208808K",
+        "MaxRSS_GB": 12.6
+      },
+      "python_peak_rss_gb": 12.51,
+      "seconds_total": 366.6,
+      "weights_sha256": "fcbe1ecea36acf95e4189991bb5b6c1ace573b23c0e91b43499021fa0f7a8434",
+      "panhumanpy": "1.0.0",
+      "model_version": "v1",
+      "chunked_vs_oneshot": {
+        "n_cells": 87470,
+        "chunk_size": 50000,
+        "ids_identical": true,
+        "n_cells_differing_by_column": {
+          "azimuth_broad": 0,
+          "azimuth_broad_CL": 0,
+          "azimuth_broad_CL_ID": 0,
+          "azimuth_medium": 0,
+          "azimuth_medium_CL": 0,
+          "azimuth_medium_CL_ID": 0,
+          "azimuth_fine": 0,
+          "azimuth_fine_CL": 0,
+          "azimuth_fine_CL_ID": 0,
+          "final_level_labels": 0,
+          "final_level_labels_CL": 0,
+          "final_level_labels_CL_ID": 0,
+          "full_hierarchical_labels": 0,
+          "full_consistent_hierarchy": 0,
+          "level_1_labels": 0,
+          "level_1_labels_CL": 0,
+          "level_1_labels_CL_ID": 0,
+          "level_2_labels": 0,
+          "level_2_labels_CL": 0,
+          "level_2_labels_CL_ID": 0,
+          "level_3_labels": 0,
+          "level_3_labels_CL": 0,
+          "level_3_labels_CL_ID": 0,
+          "level_4_labels": 0,
+          "level_4_labels_CL": 0,
+          "level_4_labels_CL_ID": 0,
+          "level_5_labels": 0,
+          "level_5_labels_CL": 0,
+          "level_5_labels_CL_ID": 0,
+          "level_6_labels": 0,
+          "level_6_labels_CL": 0,
+          "level_6_labels_CL_ID": 0,
+          "level_7_labels": 0,
+          "level_7_labels_CL": 0,
+          "level_7_labels_CL_ID": 0,
+          "level_8_labels": 0,
+          "level_8_labels_CL": 0,
+          "level_8_labels_CL_ID": 0
+        },
+        "total_label_differences": 0,
+        "confidence_max_abs_diff": 1.817941665649414e-06,
+        "confidence_n_diff_gt_1e-4": 0,
+        "pkg_messages": [
+          "True",
+          "True",
+          4991
+        ]
+      }
+    }
+  }
+}

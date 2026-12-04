@@ -1,0 +1,477 @@
+study,level,label,CL_label,CL_ID,n,fraction
+GSE303823,azimuth_broad,Neuron,neuron,CL:0000540,36804,0.42076140390991196
+GSE303823,azimuth_broad,Glial cell,glial cell,CL:0000125,34616,0.3957471132959872
+GSE303823,azimuth_broad,False,unmapped,unmapped,11346,0.12971304447239054
+GSE303823,azimuth_broad,Immune cell,leukocyte,CL:0000738,2656,0.030364696467360237
+GSE303823,azimuth_broad,Epithelial cell,epithelial cell,CL:0000066,1225,0.014004801646278724
+GSE303823,azimuth_broad,Endothelial cell,endothelial cell,CL:0000115,435,0.004973133645821424
+GSE303823,azimuth_broad,Perivascular cell,perivascular cell,CL:4033054,236,0.0026980679089973706
+GSE303823,azimuth_broad,Fibroblast,fibroblast,CL:0000057,129,0.0014747913570366982
+GSE303823,azimuth_broad,Muscle cell,muscle cell,CL:0000187,13,0.00014862238481765176
+GSE303823,azimuth_broad,Unassigned,unmapped,unmapped,9,0.0001028924202583743
+GSE303823,azimuth_broad,Adipocyte,adipocyte,CL:0000136,1,1.1432491139819366e-05
+GSE303823,azimuth_fine,Oligodendrocyte,oligodendrocyte:brain,CL:0000128,27493,0.31431347890705386
+GSE303823,azimuth_fine,False,unmapped,unmapped,11346,0.12971304447239054
+GSE303823,azimuth_fine,L2/3 excitatory neuron,neuron:L2/3 excitatory,CL:0000540,7444,0.08510346404481536
+GSE303823,azimuth_fine,Astrocyte,astrocyte:brain,CL:0000127,7120,0.08139933691551389
+GSE303823,azimuth_fine,D2 medium spiny neuron,indirect pathway medium spiny neuron,CL:4023029,5661,0.06471933234251744
+GSE303823,azimuth_fine,PLCH1 L4/5 excitatory neuron,neuron:PLCH1 L4/5 excitatory,CL:0000540,4289,0.049033954498685264
+GSE303823,azimuth_fine,D1 medium spiny neuron,direct pathway medium spiny neuron,CL:4023026,4245,0.04853092488853321
+GSE303823,azimuth_fine,Microglia,microglial cell,CL:0000129,2371,0.02710643649251172
+GSE303823,azimuth_fine,VIP inhibitory neuron,VIP GABAergic cortical interneuron,CL:4023016,1995,0.022807819823939635
+GSE303823,azimuth_fine,L4 excitatory neuron,neuron:L4 excitatory,CL:0000540,1907,0.021801760603635534
+GSE303823,azimuth_fine,TSHZ2 L4/5 excitatory neuron,neuron:TSHZ2 L4/5 excitatory,CL:0000540,1817,0.02077283640105179
+GSE303823,azimuth_fine,PVALB inhibitory neuron,neuron:PVALB inhibitory,CL:0000540,1692,0.019343775008574367
+GSE303823,azimuth_fine,Splatter neuron,neuron:splatter,CL:0000540,1344,0.015365268091917229
+GSE303823,azimuth_fine,SST inhibitory neuron,sst GABAergic cortical interneuron,CL:4023017,1169,0.013364582142448839
+GSE303823,azimuth_fine,CXCL14 inhibitory neuron,neuron:CXCL14 inhibitory,CL:0000540,1105,0.0126329027095004
+GSE303823,azimuth_fine,Eccentric medium spiny neuron,eccentric medium spiny neuron,CL:4030057,1051,0.012015548187950155
+GSE303823,azimuth_fine,SV2C inhibitory neuron,caudal ganglionic eminence derived cortical interneuron:SV2C,CL:4023064,976,0.011158111352463702
+GSE303823,azimuth_fine,L5/6 excitatory neuron,neuron:l5/6 excitatory,CL:0000540,964,0.01102092145878587
+GSE303823,azimuth_fine,L6 excitatory neuron,neuron:L6 excitatory,CL:0000540,587,0.006710872299073968
+GSE303823,azimuth_fine,Ciliary body cell,epithelial cell:ciliary body,CL:0000066,495,0.005659083114210587
+GSE303823,azimuth_fine,Eye melanocyte,melanocyte:eye,CL:0000148,428,0.004893106207842689
+GSE303823,azimuth_fine,Arterial EC,endothelial cell of artery,CL:1000413,317,0.003624099691322739
+GSE303823,azimuth_fine,L5b excitatory neuron,neuron:L5b excitatory,CL:0000540,268,0.00306390762547159
+GSE303823,azimuth_fine,Pericyte,pericyte,CL:0000669,169,0.001932091002629473
+GSE303823,azimuth_fine,Renal epithelial cell - proximal tubules,epithelial cell of proximal tubule,CL:0002306,138,0.0015776837772950726
+GSE303823,azimuth_fine,CFD+MGP+ fibroblast,fibroblast:CFD+MGP+,CL:0000057,97,0.0011089516405624787
+GSE303823,azimuth_fine,LYVE1 macrophage,macrophage:LYVE1,CL:0000235,97,0.0011089516405624787
+GSE303823,azimuth_fine,L5 excitatory neuron,neuron:L5 excitatory,CL:0000540,87,0.000994626729164285
+GSE303823,azimuth_fine,Thalamic excitatory neuron,thalamic excitatory neuron,CL:4023068,80,0.0009145992911855493
+GSE303823,azimuth_fine,Mammary basal cell,basal-myoepithelial cell of mammary gland,CL:0002324,79,0.0009031668000457299
+GSE303823,azimuth_fine,Vascular smooth muscle cell,vascular associated smooth muscle cell,CL:0000359,67,0.0007659769063678975
+GSE303823,azimuth_fine,cDC2,CD1c-positive myeloid dendritic cell,CL:0002399,61,0.0006973819595289814
+GSE303823,azimuth_fine,M1 macrophage,inflammatory macrophage,CL:0000863,53,0.0006059220304104264
+GSE303823,azimuth_fine,Amacrine cell,amacrine cell,CL:0000561,50,0.0005716245569909683
+GSE303823,azimuth_fine,Luminal cell,epithelial cell:testis luminal,CL:0000066,39,0.0004458671544529553
+GSE303823,azimuth_fine,Capillary EC,capillary endothelial cell,CL:0002144,36,0.0004115696810334972
+GSE303823,azimuth_fine,Lymphatic EC,endothelial cell of lymphatic vessel,CL:0002138,34,0.00038870469875385846
+GSE303823,azimuth_fine,SCN7A fibroblast,fibroblast:SCN7A,CL:0000057,32,0.0003658397164742197
+GSE303823,azimuth_fine,DIAPH3+ macrophage,macrophage:DIAPH3+,CL:0000235,21,0.0002400823139362067
+GSE303823,azimuth_fine,Venous EC,vein endothelial cell,CL:0002543,20,0.00022864982279638732
+GSE303823,azimuth_fine,Amygdala excitatory neuron,amygdala excitatory neuron,CL:4023039,19,0.00021721733165656798
+GSE303823,azimuth_fine,Endothelial‑mesenchymal transition EC,endothelial cell:endothelial-mesenchymal transition,CL:0000115,18,0.0002057848405167486
+GSE303823,azimuth_fine,Merkel cell carcinoma enriched epithelial cell,Merkel cell,CL:0000242,15,0.0001714873670972905
+GSE303823,azimuth_fine,Skeletal muscle cell,cell of skeletal muscle,CL:0000188,13,0.00014862238481765176
+GSE303823,azimuth_fine,GATA4+ mesothelial cell,mesothelial cell:GATA4+,CL:0000077,10,0.00011432491139819366
+GSE303823,azimuth_fine,Midbrain-derived inhibitory neuron,midbrain-derived inhibitory neuron,CL:4023079,9,0.0001028924202583743
+GSE303823,azimuth_fine,Podocyte,podocyte,CL:0000653,9,0.0001028924202583743
+GSE303823,azimuth_fine,Tip EC,endothelial tip cell,CL:0000704,9,0.0001028924202583743
+GSE303823,azimuth_fine,Unassigned,unmapped,unmapped,9,0.0001028924202583743
+GSE303823,azimuth_fine,Cycling macrophage,cycling macrophage,CL:4033076,8,9.145992911855493e-05
+GSE303823,azimuth_fine,Horizontal cell,retina horizontal cell,CL:0000745,8,9.145992911855493e-05
+GSE303823,azimuth_fine,Memory T cell,memory T cell,CL:0000813,8,9.145992911855493e-05
+GSE303823,azimuth_fine,CD16 NK cell,"CD16-positive, CD56-dim natural killer cell, human",CL:0000939,6,6.85949468389162e-05
+GSE303823,azimuth_fine,Ganglion cell,retinal ganglion cell,CL:0000740,6,6.85949468389162e-05
+GSE303823,azimuth_fine,Hippocampal dentate gyrus neuron,neuron:hippocampal dentate gyrus excitatory,CL:0000540,6,6.85949468389162e-05
+GSE303823,azimuth_fine,Plasma cell,plasma cell,CL:0000786,6,6.85949468389162e-05
+GSE303823,azimuth_fine,Upper rhombic lip-derived neuron,neuron:upper rhombic lip-derived,CL:0000540,6,6.85949468389162e-05
+GSE303823,azimuth_fine,GZMK CD8 T cell,granzyme K-associated CD8 T cell,CL:4052021,5,5.716245569909683e-05
+GSE303823,azimuth_fine,Hippocampal CA1-3 neuron,neuron:hippocampal CA1-3 excitatory,CL:0000540,5,5.716245569909683e-05
+GSE303823,azimuth_fine,Hofbauer cell,Hofbauer cell,CL:3000001,5,5.716245569909683e-05
+GSE303823,azimuth_fine,Memory CD4 T cell,"CD4-positive, alpha-beta memory T cell",CL:0000897,5,5.716245569909683e-05
+GSE303823,azimuth_fine,CRABP1+ mesothelial cell,mesothelial cell:CRABP1+,CL:0000077,4,4.572996455927746e-05
+GSE303823,azimuth_fine,PAX2 inhibitory neuron,neuron:PAX2 cerebellar inhibitory,CL:0000540,4,4.572996455927746e-05
+GSE303823,azimuth_fine,Mammillary body neuron,mammillary body neuron,CL:4023074,3,3.42974734194581e-05
+GSE303823,azimuth_fine,Melanocyte,melanocyte:gingiva,CL:0000148,3,3.42974734194581e-05
+GSE303823,azimuth_fine,Pyramidal neuron,pyramidal neuron,CL:0000598,3,3.42974734194581e-05
+GSE303823,azimuth_fine,CLDN3+ epithelial cell,epithelial cell:CLDN3+ ovary,CL:0000066,2,2.286498227963873e-05
+GSE303823,azimuth_fine,Early SOX4+ erythroblast,erythroblast:early SOX4+,CL:0000765,2,2.286498227963873e-05
+GSE303823,azimuth_fine,GZMB CD8 T cell,"CD8-positive, alpha-beta memory T cell:GZMB",CL:0000909,2,2.286498227963873e-05
+GSE303823,azimuth_fine,Lower rhombic lip-derived neuron,neuron:lower rhombic lip-derived,CL:0000540,2,2.286498227963873e-05
+GSE303823,azimuth_fine,Muller glia,Mueller cell,CL:0000636,2,2.286498227963873e-05
+GSE303823,azimuth_fine,Naive CD4 T cell,"naive thymus-derived CD4-positive, alpha-beta T cell",CL:0000895,2,2.286498227963873e-05
+GSE303823,azimuth_fine,PCP4L1+ bipolar cell,retinal bipolar neuron:PCP4L1+,CL:0000748,2,2.286498227963873e-05
+GSE303823,azimuth_fine,Adipocyte,adipocyte,CL:0000136,1,1.1432491139819366e-05
+GSE303823,azimuth_fine,CD16 monocyte,monocyte:CD16,CL:0000576,1,1.1432491139819366e-05
+GSE303823,azimuth_fine,Endocardial cell,endocardial cell,CL:0002350,1,1.1432491139819366e-05
+GSE303823,azimuth_fine,Glial cell of intestine,glial cell:intestine,CL:0000125,1,1.1432491139819366e-05
+GSE303823,azimuth_fine,Late hemoglobin+ erythroblast,erythroblast:late hemoglobin+,CL:0000765,1,1.1432491139819366e-05
+GSE303823,azimuth_fine,Leydig cell,Leydig cell,CL:0000178,1,1.1432491139819366e-05
+GSE303823,azimuth_fine,Naive T cell,naive T cell,CL:0000898,1,1.1432491139819366e-05
+GSE303823,azimuth_fine,Supporting-like PAX8+ cell,epithelial cell:testis supporting-like PAX8+ cell,CL:0000066,1,1.1432491139819366e-05
+GSE303823,azimuth_fine,Treg cell,"CD4-positive, CD25-positive, alpha-beta regulatory T cell",CL:0000792,1,1.1432491139819366e-05
+GSE303823,azimuth_fine,Type B intercalated cell,renal beta-intercalated cell,CL:0002201,1,1.1432491139819366e-05
+GSE303823,azimuth_medium,,unmapped,unmapped,26133,0.2987652909568995
+GSE303823,azimuth_medium,False,unmapped,unmapped,19832,0.22672916428489767
+GSE303823,azimuth_medium,Inhibitory neuron,neuron:inhibitory,CL:0000540,17909,0.20474448382302504
+GSE303823,azimuth_medium,Excitatory neuron,neuron:excitatory,CL:0000540,17477,0.19980564765062306
+GSE303823,azimuth_medium,Macrophage,macrophage,CL:0000235,2555,0.02921001486223848
+GSE303823,azimuth_medium,Miscellaneous neuron,neuron:miscellaneous,CL:0000540,1353,0.015468160512175604
+GSE303823,azimuth_medium,Epithelial cell of eye,epithelial cell:liver,CL:0000066,923,0.010552189322053275
+GSE303823,azimuth_medium,Endothelial cell,endothelial cell,CL:0000115,435,0.004973133645821424
+GSE303823,azimuth_medium,Pericyte,pericyte,CL:0000669,169,0.001932091002629473
+GSE303823,azimuth_medium,Renal epithelial cell - proximal tubules,epithelial cell of proximal tubule,CL:0002306,138,0.0015776837772950726
+GSE303823,azimuth_medium,Fibroblast,fibroblast,CL:0000057,129,0.0014747913570366982
+GSE303823,azimuth_medium,Epithelial cell of breast,mammary gland epithelial cell,CL:0002327,79,0.0009031668000457299
+GSE303823,azimuth_medium,Vascular smooth muscle cell,vascular associated smooth muscle cell,CL:0000359,67,0.0007659769063678975
+GSE303823,azimuth_medium,Dendritic cell,dendritic cell,CL:0000451,61,0.0006973819595289814
+GSE303823,azimuth_medium,Amacrine cell,amacrine cell,CL:0000561,49,0.000560192065851149
+GSE303823,azimuth_medium,Epithelial cell of testis,epithelial cell:testis,CL:0000066,41,0.000468732136732594
+GSE303823,azimuth_medium,T cell,T cell,CL:0000084,24,0.0002743797873556648
+GSE303823,azimuth_medium,Epithelial cell of skin,epithelial cell:skin,CL:0000066,15,0.0001714873670972905
+GSE303823,azimuth_medium,Mesothelial cell,mesothelial cell,CL:0000077,14,0.00016005487595747113
+GSE303823,azimuth_medium,Skeletal muscle cell,cell of skeletal muscle,CL:0000188,13,0.00014862238481765176
+GSE303823,azimuth_medium,Unassigned,unmapped,unmapped,9,0.0001028924202583743
+GSE303823,azimuth_medium,Horizontal cell,retina horizontal cell,CL:0000745,8,9.145992911855493e-05
+GSE303823,azimuth_medium,Glial cell,glial cell,CL:0000125,7,8.002743797873557e-05
+GSE303823,azimuth_medium,B cell,B cell,CL:0000236,6,6.85949468389162e-05
+GSE303823,azimuth_medium,Ganglion cell,retinal ganglion cell,CL:0000740,6,6.85949468389162e-05
+GSE303823,azimuth_medium,NK cell,natural killer cell,CL:0000623,6,6.85949468389162e-05
+GSE303823,azimuth_medium,Epithelial cell of gingiva,gingival epithelial cell,CL:0002621,3,3.42974734194581e-05
+GSE303823,azimuth_medium,Epithelial cell of ovary,epithelial cell:ovary,CL:0000066,2,2.286498227963873e-05
+GSE303823,azimuth_medium,PCP4L1+ bipolar cell,retinal bipolar neuron:PCP4L1+,CL:0000748,2,2.286498227963873e-05
+GSE303823,azimuth_medium,Adipocyte,adipocyte,CL:0000136,1,1.1432491139819366e-05
+GSE303823,azimuth_medium,Early SOX4+ erythroblast,erythroblast:early SOX4+,CL:0000765,1,1.1432491139819366e-05
+GSE303823,azimuth_medium,Late hemoglobin+ erythroblast,erythroblast:late hemoglobin+,CL:0000765,1,1.1432491139819366e-05
+GSE303823,azimuth_medium,Monocyte,monocyte,CL:0000576,1,1.1432491139819366e-05
+GSE303823,azimuth_medium,Red blood cell,erythrocyte,CL:0000232,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Oligodendrocyte,oligodendrocyte:brain,CL:0000128,28823,0.3295186921230136
+GSE303823,final_level_labels,L2/3 excitatory neuron,neuron:L2/3 excitatory,CL:0000540,7815,0.08934491825768835
+GSE303823,final_level_labels,Fibrous astrocyte,fibrous astrocyte:brain,CL:4042008,6501,0.0743226248999657
+GSE303823,final_level_labels,D2 medium spiny neuron,indirect pathway medium spiny neuron,CL:4023029,5677,0.06490225220075455
+GSE303823,final_level_labels,PLCH1 L4/5 excitatory neuron,neuron:PLCH1 L4/5 excitatory,CL:0000540,4289,0.049033954498685264
+GSE303823,final_level_labels,D1 medium spiny neuron,direct pathway medium spiny neuron,CL:4023026,4268,0.04879387218474906
+GSE303823,final_level_labels,Oligodendrocyte progenitor cell,oligodendrocyte precursor cell,CL:0002453,3624,0.041431347890705385
+GSE303823,final_level_labels,Microglia,microglial cell,CL:0000129,2422,0.027689493540642506
+GSE303823,final_level_labels,VIP inhibitory neuron,VIP GABAergic cortical interneuron,CL:4023016,2093,0.023928203955641936
+GSE303823,final_level_labels,Protoplasmic astrocyte,protoplasmic astrocyte:brain,CL:4042007,2068,0.02364239167714645
+GSE303823,final_level_labels,Splatter neuron,neuron:splatter,CL:0000540,1931,0.022076140390991195
+GSE303823,final_level_labels,L4 excitatory neuron,neuron:L4 excitatory,CL:0000540,1912,0.02185892305933463
+GSE303823,final_level_labels,TSHZ2 L4/5 excitatory neuron,neuron:TSHZ2 L4/5 excitatory,CL:0000540,1842,0.021058648679547272
+GSE303823,final_level_labels,PVALB inhibitory neuron,neuron:PVALB inhibitory,CL:0000540,1736,0.01984680461872642
+GSE303823,final_level_labels,SST inhibitory neuron,sst GABAergic cortical interneuron,CL:4023017,1183,0.01352463701840631
+GSE303823,final_level_labels,CXCL14 inhibitory neuron,neuron:CXCL14 inhibitory,CL:0000540,1105,0.0126329027095004
+GSE303823,final_level_labels,Eccentric medium spiny neuron,eccentric medium spiny neuron,CL:4030057,1054,0.012049845661369612
+GSE303823,final_level_labels,SV2C inhibitory neuron,caudal ganglionic eminence derived cortical interneuron:SV2C,CL:4023064,980,0.01120384131702298
+GSE303823,final_level_labels,L5/6 excitatory neuron,neuron:l5/6 excitatory,CL:0000540,974,0.011135246370184064
+GSE303823,final_level_labels,Ciliary body cell,epithelial cell:ciliary body,CL:0000066,920,0.010517891848633817
+GSE303823,final_level_labels,Eye melanocyte,melanocyte:eye,CL:0000148,865,0.009889104835943753
+GSE303823,final_level_labels,L6 excitatory neuron,neuron:L6 excitatory,CL:0000540,619,0.007076712015548188
+GSE303823,final_level_labels,Astrocyte,astrocyte:brain,CL:0000127,443,0.005064593574939979
+GSE303823,final_level_labels,Endothelial cell,endothelial cell,CL:0000115,304,0.0034754773065050876
+GSE303823,final_level_labels,Macrophage,macrophage,CL:0000235,290,0.0033154224305476164
+GSE303823,final_level_labels,L5b excitatory neuron,neuron:L5b excitatory,CL:0000540,272,0.0031096375900308676
+GSE303823,final_level_labels,Renal epithelial cell - proximal tubules,epithelial cell of proximal tubule,CL:0002306,264,0.0030181776609123127
+GSE303823,final_level_labels,CCSER1 mammary basal cell,basal-myoepithelial cell of mammary gland:CCSER1,CL:0002324,224,0.002560878015319538
+GSE303823,final_level_labels,Pericyte,pericyte,CL:0000669,208,0.002377958157082428
+GSE303823,final_level_labels,cDC,conventional dendritic cell,CL:0000990,188,0.002149308334286041
+GSE303823,final_level_labels,Miscellaneous neuron,neuron:miscellaneous,CL:0000540,187,0.0021378758431462217
+GSE303823,final_level_labels,Red blood cell,erythrocyte,CL:0000232,187,0.0021378758431462217
+GSE303823,final_level_labels,Luminal cell,epithelial cell:testis luminal,CL:0000066,181,0.0020692808963073054
+GSE303823,final_level_labels,Arterial EC,endothelial cell of artery,CL:1000413,146,0.0016691437064136276
+GSE303823,final_level_labels,CFD+MGP+ fibroblast,fibroblast:CFD+MGP+,CL:0000057,109,0.001246141534240311
+GSE303823,final_level_labels,Amacrine cell,amacrine cell,CL:0000561,94,0.0010746541671430205
+GSE303823,final_level_labels,L5 excitatory neuron,neuron:L5 excitatory,CL:0000540,94,0.0010746541671430205
+GSE303823,final_level_labels,Thalamic excitatory neuron,thalamic excitatory neuron,CL:4023068,89,0.0010174917114439237
+GSE303823,final_level_labels,Vascular smooth muscle cell,vascular associated smooth muscle cell,CL:0000359,81,0.0009260317823253687
+GSE303823,final_level_labels,Cortical excitatory neuron,neuron:cortical excitatory,CL:0000540,75,0.0008574368354864525
+GSE303823,final_level_labels,Erythroblast,erythroblast,CL:0000765,69,0.0007888418886475363
+GSE303823,final_level_labels,Skeletal muscle myoblast,skeletal muscle myoblast,CL:0000515,68,0.0007774093975077169
+GSE303823,final_level_labels,LYVE1 macrophage,macrophage:LYVE1,CL:0000235,66,0.0007545444152280782
+GSE303823,final_level_labels,Tissue resident macrophage,tissue-resident macrophage,CL:0000864,66,0.0007545444152280782
+GSE303823,final_level_labels,Podocyte,podocyte,CL:0000653,65,0.0007431119240882588
+GSE303823,final_level_labels,Merkel cell carcinoma enriched epithelial cell,Merkel cell,CL:0000242,57,0.0006516519949697039
+GSE303823,final_level_labels,Inhibitory neuron,neuron:inhibitory,CL:0000540,46,0.0005258945924316909
+GSE303823,final_level_labels,Neuron,neuron,CL:0000540,45,0.0005144621012918715
+GSE303823,final_level_labels,SCN7A fibroblast,fibroblast:SCN7A,CL:0000057,35,0.00040013718989367783
+GSE303823,final_level_labels,KRT6B mammary basal cell,basal-myoepithelial cell of mammary gland:KRT6B,CL:0002324,34,0.00038870469875385846
+GSE303823,final_level_labels,Mammary basal cell,basal-myoepithelial cell of mammary gland,CL:0002324,30,0.000342974734194581
+GSE303823,final_level_labels,Excitatory neuron,neuron:excitatory,CL:0000540,28,0.00032010975191494226
+GSE303823,final_level_labels,Late hemoglobin+ erythroblast,erythroblast:late hemoglobin+,CL:0000765,24,0.0002743797873556648
+GSE303823,final_level_labels,T cell,T cell,CL:0000084,24,0.0002743797873556648
+GSE303823,final_level_labels,DIAPH3+ macrophage,macrophage:DIAPH3+,CL:0000235,23,0.00026294729621584545
+GSE303823,final_level_labels,Hippocampal excitatory neurons,neuron:hippocampal excitatory,CL:0000540,23,0.00026294729621584545
+GSE303823,final_level_labels,IL1RAPL1+ Leyding cell,Leydig cell:IL1RAPL1+,CL:0000178,23,0.00026294729621584545
+GSE303823,final_level_labels,Deep-layer excitatory neuron,neuron:deep-layer excitatory,CL:0000540,20,0.00022864982279638732
+GSE303823,final_level_labels,Midbrain-derived inhibitory neuron,midbrain-derived inhibitory neuron,CL:4023079,20,0.00022864982279638732
+GSE303823,final_level_labels,Plasma cell,plasma cell,CL:0000786,20,0.00022864982279638732
+GSE303823,final_level_labels,Amygdala excitatory neuron,amygdala excitatory neuron,CL:4023039,19,0.00021721733165656798
+GSE303823,final_level_labels,Cerebellar inhibitory neuron,neuron:cerebellar inhibitory,CL:0000540,19,0.00021721733165656798
+GSE303823,final_level_labels,Glial cell of brain,glial cell:brain,CL:0000125,19,0.00021721733165656798
+GSE303823,final_level_labels,Hippocampal dentate gyrus neuron,neuron:hippocampal dentate gyrus excitatory,CL:0000540,18,0.0002057848405167486
+GSE303823,final_level_labels,Melanocyte,melanocyte:gingiva,CL:0000148,18,0.0002057848405167486
+GSE303823,final_level_labels,M1 macrophage,inflammatory macrophage,CL:0000863,17,0.00019435234937692923
+GSE303823,final_level_labels,Supporting-like PAX8+ cell,epithelial cell:testis supporting-like PAX8+ cell,CL:0000066,17,0.00019435234937692923
+GSE303823,final_level_labels,B cell,B cell,CL:0000236,16,0.00018291985823710985
+GSE303823,final_level_labels,Mesothelial cell,mesothelial cell,CL:0000077,16,0.00018291985823710985
+GSE303823,final_level_labels,ProB cell,pro-B cell,CL:0000826,16,0.00018291985823710985
+GSE303823,final_level_labels,MT2A+ granulosa cell,granulosa cell:MT2A+,CL:0000501,14,0.00016005487595747113
+GSE303823,final_level_labels,PAX2 inhibitory neuron,neuron:PAX2 cerebellar inhibitory,CL:0000540,14,0.00016005487595747113
+GSE303823,final_level_labels,cDC2,CD1c-positive myeloid dendritic cell,CL:0002399,14,0.00016005487595747113
+GSE303823,final_level_labels,Hippocampal CA1-3 neuron,neuron:hippocampal CA1-3 excitatory,CL:0000540,13,0.00014862238481765176
+GSE303823,final_level_labels,Neuron of retina,retinal cell:neuron,CL:0009004,13,0.00014862238481765176
+GSE303823,final_level_labels,Upper rhombic lip-derived neuron,neuron:upper rhombic lip-derived,CL:0000540,13,0.00014862238481765176
+GSE303823,final_level_labels,Venous EC,vein endothelial cell,CL:0002543,13,0.00014862238481765176
+GSE303823,final_level_labels,Erythrocyte/Megakaryocyte,myeloid cell:erythrocyte/megakaryocyte,CL:0000763,12,0.0001371898936778324
+GSE303823,final_level_labels,Upper-layer excitatory neuron,neuron:upper-layer excitatory,CL:0000540,12,0.0001371898936778324
+GSE303823,final_level_labels,CGE-derived inhibitory neuron,caudal ganglionic eminence derived cortical interneuron,CL:4023064,11,0.00012575740253801304
+GSE303823,final_level_labels,CLDN3+ epithelial cell,epithelial cell:CLDN3+ ovary,CL:0000066,11,0.00012575740253801304
+GSE303823,final_level_labels,Epithelial cell of breast,mammary gland epithelial cell,CL:0002327,11,0.00012575740253801304
+GSE303823,final_level_labels,Ganglion cell,retinal ganglion cell,CL:0000740,10,0.00011432491139819366
+GSE303823,final_level_labels,Horizontal cell,retina horizontal cell,CL:0000745,10,0.00011432491139819366
+GSE303823,final_level_labels,PCP4L1+ bipolar cell,retinal bipolar neuron:PCP4L1+,CL:0000748,9,0.0001028924202583743
+GSE303823,final_level_labels,Unassigned,unmapped,unmapped,9,0.0001028924202583743
+GSE303823,final_level_labels,Glial cell,glial cell,CL:0000125,8,9.145992911855493e-05
+GSE303823,final_level_labels,Capillary EC,capillary endothelial cell,CL:0002144,7,8.002743797873557e-05
+GSE303823,final_level_labels,NK cell,natural killer cell,CL:0000623,7,8.002743797873557e-05
+GSE303823,final_level_labels,Neuron of brain,neuron:brain,CL:0000540,7,8.002743797873557e-05
+GSE303823,final_level_labels,Perivascular cell,perivascular cell,CL:4033054,7,8.002743797873557e-05
+GSE303823,final_level_labels,Bipolar cell,retinal bipolar neuron,CL:0000748,6,6.85949468389162e-05
+GSE303823,final_level_labels,Cycling macrophage,cycling macrophage,CL:4033076,6,6.85949468389162e-05
+GSE303823,final_level_labels,Memory CD4 T cell,"CD4-positive, alpha-beta memory T cell",CL:0000897,6,6.85949468389162e-05
+GSE303823,final_level_labels,Renal intercalated cell,renal intercalated cell,CL:0005010,6,6.85949468389162e-05
+GSE303823,final_level_labels,AFP+ epithelial cell,epithelial cell:AFP+ ovary,CL:0000066,5,5.716245569909683e-05
+GSE303823,final_level_labels,Epithelial cell,epithelial cell,CL:0000066,5,5.716245569909683e-05
+GSE303823,final_level_labels,Epithelial cell of eye,epithelial cell:liver,CL:0000066,5,5.716245569909683e-05
+GSE303823,final_level_labels,Hippocampal CA4 neuron,neuron:hippocampal CA4 excitatory,CL:0000540,5,5.716245569909683e-05
+GSE303823,final_level_labels,Lower rhombic lip-derived neuron,neuron:lower rhombic lip-derived,CL:0000540,5,5.716245569909683e-05
+GSE303823,final_level_labels,NR4A3 fibroblast,fibroblast:NR4A3,CL:0000057,4,4.572996455927746e-05
+GSE303823,final_level_labels,B cell precursor,precursor B cell,CL:0000817,3,3.42974734194581e-05
+GSE303823,final_level_labels,Fibroblast,fibroblast,CL:0000057,3,3.42974734194581e-05
+GSE303823,final_level_labels,HSC,hematopoietic stem cell,CL:0000037,3,3.42974734194581e-05
+GSE303823,final_level_labels,Immune cell,leukocyte,CL:0000738,3,3.42974734194581e-05
+GSE303823,final_level_labels,Lymphoid cell,lymphocyte,CL:0000542,3,3.42974734194581e-05
+GSE303823,final_level_labels,Multiciliated cell,lung multiciliated epithelial cell,CL:1000271,3,3.42974734194581e-05
+GSE303823,final_level_labels,PreB cell,precursor B cell:preB,CL:0000817,3,3.42974734194581e-05
+GSE303823,final_level_labels,Pyramidal neuron,pyramidal neuron,CL:0000598,3,3.42974734194581e-05
+GSE303823,final_level_labels,ROBO2+ fetal Sertoli cell,Sertoli cell:ROBO2+ fetal,CL:0000216,3,3.42974734194581e-05
+GSE303823,final_level_labels,Secretoglobin mammary luminal cell,luminal hormone-sensing cell of mammary gland:Secretoglobin,CL:4033058,3,3.42974734194581e-05
+GSE303823,final_level_labels,T/NK cell,lymphocyte:T/NK,CL:0000542,3,3.42974734194581e-05
+GSE303823,final_level_labels,Club cell,club cell:lung,CL:0000158,2,2.286498227963873e-05
+GSE303823,final_level_labels,Endocrine cell,endocrine cell,CL:0000163,2,2.286498227963873e-05
+GSE303823,final_level_labels,Epithelial cell of skin,epithelial cell:skin,CL:0000066,2,2.286498227963873e-05
+GSE303823,final_level_labels,Fetal MHC- Collagen+ arterial EC,fetal artery endothelial cell:MHC- collagen+,CL:4047006,2,2.286498227963873e-05
+GSE303823,final_level_labels,Leydig cell,Leydig cell,CL:0000178,2,2.286498227963873e-05
+GSE303823,final_level_labels,Medium spiny neurons,medium spiny neuron,CL:1001474,2,2.286498227963873e-05
+GSE303823,final_level_labels,Myeloid cell,myeloid cell,CL:0000763,2,2.286498227963873e-05
+GSE303823,final_level_labels,Naive CD4 T cell,"naive thymus-derived CD4-positive, alpha-beta T cell",CL:0000895,2,2.286498227963873e-05
+GSE303823,final_level_labels,PIP mammary luminal cell,luminal hormone-sensing cell of mammary gland:PIP,CL:4033058,2,2.286498227963873e-05
+GSE303823,final_level_labels,SCGN inhibitory neuron,neuron:SCGN cerebellar inhibitory,CL:0000540,2,2.286498227963873e-05
+GSE303823,final_level_labels,SLAMF1+XCL- ILC,innate lymphoid cell:SLAMF1+ XCL-,CL:0001065,2,2.286498227963873e-05
+GSE303823,final_level_labels,Skeletal muscle cell,cell of skeletal muscle,CL:0000188,2,2.286498227963873e-05
+GSE303823,final_level_labels,Tuft cell,intestinal tuft cell,CL:0019032,2,2.286498227963873e-05
+GSE303823,final_level_labels,AT1,pulmonary alveolar type 1 cell,CL:0002062,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Adipocyte,adipocyte,CL:0000136,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Agonist T cell,T cell:agonist,CL:0000084,1,1.1432491139819366e-05
+GSE303823,final_level_labels,CD16 monocyte,monocyte:CD16,CL:0000576,1,1.1432491139819366e-05
+GSE303823,final_level_labels,CD4 T cell,"CD4-positive, alpha-beta T cell",CL:0000624,1,1.1432491139819366e-05
+GSE303823,final_level_labels,CREB+MT1A+ vascular smooth muscle cell,vascular associated smooth muscle cell:CREB+MT1A+,CL:0000359,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Cone-ON-bipolar cell,ON-bipolar cell:cone,CL:0000749,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Cycling glial cell,cycling glial cell:intestine,CL:4047002,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Cytotrophoblast,trophoblast cell:cytotrophoblast,CL:0000351,1,1.1432491139819366e-05
+GSE303823,final_level_labels,DKK1+MMP1+ basal cell of bladder,basal cell:DKK1+MMP1+ bladder,CL:0000646,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Early SOX4+ erythroblast,erythroblast:early SOX4+,CL:0000765,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Endocardial cell,endocardial cell,CL:0002350,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Enteroendocrine cell,enteroendocrine cell:intestinal,CL:0000164,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Epithelial cell of ovary,epithelial cell:ovary,CL:0000066,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Epithelial cell of testis,epithelial cell:testis,CL:0000066,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Granulosa cell,granulosa cell,CL:0000501,1,1.1432491139819366e-05
+GSE303823,final_level_labels,IGFBP6+APOD+ fibroblast,fibroblast:IGFBP6+APOD+,CL:0000057,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Immature medullary thymic epithelial cell,medullary thymic epithelial cell:immature,CL:0002365,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Lymphatic EC,endothelial cell of lymphatic vessel,CL:0002138,1,1.1432491139819366e-05
+GSE303823,final_level_labels,MGE-derived inhibitory neuron,medial ganglionic eminence derived GABAergic cortical interneuron,CL:4023069,1,1.1432491139819366e-05
+GSE303823,final_level_labels,MPP,hematopoietic multipotent progenitor cell,CL:0000837,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Mammary luminal progenitor,luminal adaptive secretory precursor cell of mammary gland,CL:4033057,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Mast cell,mast cell,CL:0000097,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Mesodermal cell,mesodermal cell,CL:0000222,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Metallothionein+ smooth muscle cell,vascular associated smooth muscle cell:Metallothionein+,CL:0000359,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Muller glia,Mueller cell,CL:0000636,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Renal epithelial cell - Loop of Henle,kidney loop of Henle epithelial cell,CL:1000909,1,1.1432491139819366e-05
+GSE303823,final_level_labels,SCGB3A1 mammary luminal progenitor,luminal adaptive secretory precursor cell of mammary gland:SCGB3A1,CL:4033057,1,1.1432491139819366e-05
+GSE303823,final_level_labels,SLC13A4+ Syncytiotrophoblast,syncytiotrophoblast cell:SLC13A4+,CL:0000525,1,1.1432491139819366e-05
+GSE303823,final_level_labels,SPINK1+SGMS2+ cholangiocyte,cholangiocyte:SPINK1+SGMS2+,CL:1000488,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Spermatogonial stem cell,spermatogonium,CL:0000020,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Type B intercalated cell,renal beta-intercalated cell,CL:0002201,1,1.1432491139819366e-05
+GSE303823,final_level_labels,Villous cytotrophoblast,placental villous trophoblast:cytotrophoblast,CL:2000060,1,1.1432491139819366e-05
+GSE303823,final_level_labels,abT (entry) cell,alpha-beta T cell,CL:0000789,1,1.1432491139819366e-05
+GSE303823,final_level_labels,mregDC,dendritic cell:mature dendritic cell enriched in immunoregulatory molecules,CL:0000451,1,1.1432491139819366e-05
+GSE303823,level_1_labels,Neuron,neuron,CL:0000540,42772,0.48899051103235397
+GSE303823,level_1_labels,Glial cell,glial cell,CL:0000125,36748,0.4201211844060821
+GSE303823,level_1_labels,Epithelial cell,epithelial cell,CL:0000066,3885,0.04441522807819824
+GSE303823,level_1_labels,Immune cell,leukocyte,CL:0000738,3064,0.03502915285240654
+GSE303823,level_1_labels,Endothelial cell,endothelial cell,CL:0000115,506,0.0057848405167486
+GSE303823,level_1_labels,Perivascular cell,perivascular cell,CL:4033054,269,0.0030753401166114095
+GSE303823,level_1_labels,Fibroblast,fibroblast,CL:0000057,185,0.002115010860866583
+GSE303823,level_1_labels,Muscle cell,muscle cell,CL:0000187,19,0.00021721733165656798
+GSE303823,level_1_labels,Unassigned,unmapped,unmapped,17,0.00019435234937692923
+GSE303823,level_1_labels,Embryonic cell,embryonic cell (metazoa),CL:0002321,4,4.572996455927746e-05
+GSE303823,level_1_labels,Adipocyte,adipocyte,CL:0000136,1,1.1432491139819366e-05
+GSE303823,level_2_labels,Glial cell of brain,glial cell:brain,CL:0000125,40511,0.4631416485652224
+GSE303823,level_2_labels,Neuron of brain,neuron:brain,CL:0000540,38909,0.44482679775923173
+GSE303823,level_2_labels,Myeloid cell,myeloid cell,CL:0000763,3004,0.034343203384017376
+GSE303823,level_2_labels,Epithelial cell of eye,epithelial cell:liver,CL:0000066,1749,0.01999542700354407
+GSE303823,level_2_labels,Epithelial cell of kidney,kidney epithelial cell,CL:0002518,648,0.007408254258602949
+GSE303823,level_2_labels,Neuron of retina,retinal cell:neuron,CL:0009004,423,0.004835943752143592
+GSE303823,level_2_labels,NA,unmapped,unmapped,385,0.0044015090888304565
+GSE303823,level_2_labels,Epithelial cell of breast,mammary gland epithelial cell,CL:0002327,298,0.0034068823596661714
+GSE303823,level_2_labels,Erythrocyte/Megakaryocyte,myeloid cell:erythrocyte/megakaryocyte,CL:0000763,288,0.0032925574482679776
+GSE303823,level_2_labels,Pericyte,pericyte,CL:0000669,213,0.002435120612781525
+GSE303823,level_2_labels,Epithelial cell of testis,epithelial cell:testis,CL:0000066,204,0.0023322281925231506
+GSE303823,level_2_labels,Arterial EC,endothelial cell of artery,CL:1000413,149,0.0017034411798330857
+GSE303823,level_2_labels,Epithelial cell of ovary,epithelial cell:ovary,CL:0000066,134,0.001531953812735795
+GSE303823,level_2_labels,CFD+MGP+ fibroblast,fibroblast:CFD+MGP+,CL:0000057,120,0.001371898936778324
+GSE303823,level_2_labels,Vascular smooth muscle cell,vascular associated smooth muscle cell,CL:0000359,83,0.0009488967646050074
+GSE303823,level_2_labels,Skeletal muscle cell,cell of skeletal muscle,CL:0000188,79,0.0009031668000457299
+GSE303823,level_2_labels,Lymphoid cell,lymphocyte,CL:0000542,70,0.0008002743797873557
+GSE303823,level_2_labels,Epithelial cell of skin,epithelial cell:skin,CL:0000066,47,0.0005373270835715103
+GSE303823,level_2_labels,SCN7A fibroblast,fibroblast:SCN7A,CL:0000057,37,0.0004230021721733166
+GSE303823,level_2_labels,Mesothelial cell,mesothelial cell,CL:0000077,30,0.000342974734194581
+GSE303823,level_2_labels,Epithelial cell of lung,epithelial cell of lung,CL:0000082,23,0.00026294729621584545
+GSE303823,level_2_labels,Venous EC,vein endothelial cell,CL:0002543,13,0.00014862238481765176
+GSE303823,level_2_labels,Endocrine cell,endocrine cell,CL:0000163,10,0.00011432491139819366
+GSE303823,level_2_labels,Capillary EC,capillary endothelial cell,CL:0002144,9,0.0001028924202583743
+GSE303823,level_2_labels,GREB1+ fibroblast,fibroblast:GREB1+,CL:0000057,9,0.0001028924202583743
+GSE303823,level_2_labels,Muller glia,Mueller cell,CL:0000636,5,5.716245569909683e-05
+GSE303823,level_2_labels,Mesodermal cell,mesodermal cell,CL:0000222,4,4.572996455927746e-05
+GSE303823,level_2_labels,NR4A3 fibroblast,fibroblast:NR4A3,CL:0000057,4,4.572996455927746e-05
+GSE303823,level_2_labels,Epithelial cell of gingiva,gingival epithelial cell,CL:0002621,3,3.42974734194581e-05
+GSE303823,level_2_labels,Trophoblast,trophoblast cell,CL:0000351,2,2.286498227963873e-05
+GSE303823,level_2_labels,ANGPTL7+NRP2+ fibroblast,fibroblast:ANGPTL7+NRP2+,CL:0000057,1,1.1432491139819366e-05
+GSE303823,level_2_labels,Endocardial cell,endocardial cell,CL:0002350,1,1.1432491139819366e-05
+GSE303823,level_2_labels,Epithelial cell of liver,epithelial cell:liver,CL:0000066,1,1.1432491139819366e-05
+GSE303823,level_2_labels,Hematopoietic precursor cell,hematopoietic precursor cell,CL:0008001,1,1.1432491139819366e-05
+GSE303823,level_2_labels,IGFBP6+APOD+ fibroblast,fibroblast:IGFBP6+APOD+,CL:0000057,1,1.1432491139819366e-05
+GSE303823,level_2_labels,Lymphatic EC,endothelial cell of lymphatic vessel,CL:0002138,1,1.1432491139819366e-05
+GSE303823,level_2_labels,Spermatocyte,spermatocyte,CL:0000017,1,1.1432491139819366e-05
+GSE303823,level_3_labels,Oligodendrocyte,oligodendrocyte:brain,CL:0000128,32585,0.37252772379101406
+GSE303823,level_3_labels,Inhibitory neuron,neuron:inhibitory,CL:0000540,18199,0.20805990625357265
+GSE303823,level_3_labels,Excitatory neuron,neuron:excitatory,CL:0000540,18151,0.20751114667886134
+GSE303823,level_3_labels,Astrocyte,astrocyte:brain,CL:0000127,8147,0.09314050531610837
+GSE303823,level_3_labels,Macrophage,macrophage,CL:0000235,2961,0.03385160626500514
+GSE303823,level_3_labels,Miscellaneous neuron,neuron:miscellaneous,CL:0000540,1972,0.022544872527723792
+GSE303823,level_3_labels,Ciliary body cell,epithelial cell:ciliary body,CL:0000066,1692,0.019343775008574367
+GSE303823,level_3_labels,NA,unmapped,unmapped,1089,0.01244998285126329
+GSE303823,level_3_labels,Eye melanocyte,melanocyte:eye,CL:0000148,889,0.010163484623299418
+GSE303823,level_3_labels,Renal epithelial cell - proximal tubules,epithelial cell of proximal tubule,CL:0002306,415,0.004744483823025037
+GSE303823,level_3_labels,Red blood cell,erythrocyte,CL:0000232,336,0.003841317022979307
+GSE303823,level_3_labels,Mammary basal cell,basal-myoepithelial cell of mammary gland,CL:0002324,212,0.0024236881216417056
+GSE303823,level_3_labels,Luminal cell,epithelial cell:testis luminal,CL:0000066,211,0.0024122556305018862
+GSE303823,level_3_labels,Amacrine cell,amacrine cell,CL:0000561,118,0.0013490339544986853
+GSE303823,level_3_labels,Skeletal muscle myoblast,skeletal muscle myoblast,CL:0000515,71,0.000811706870927175
+GSE303823,level_3_labels,Merkel cell carcinoma enriched epithelial cell,Merkel cell,CL:0000242,66,0.0007545444152280782
+GSE303823,level_3_labels,Dendritic cell,dendritic cell,CL:0000451,62,0.0007088144506688008
+GSE303823,level_3_labels,B cell,B cell,CL:0000236,47,0.0005373270835715103
+GSE303823,level_3_labels,Renal intercalated cell,renal intercalated cell,CL:0005010,44,0.0005030296101520521
+GSE303823,level_3_labels,T/NK cell,lymphocyte:T/NK,CL:0000542,38,0.00043443466331313595
+GSE303823,level_3_labels,Supporting-like PAX8+ cell,epithelial cell:testis supporting-like PAX8+ cell,CL:0000066,30,0.000342974734194581
+GSE303823,level_3_labels,Bipolar cell,retinal bipolar neuron,CL:0000748,23,0.00026294729621584545
+GSE303823,level_3_labels,Melanocyte,melanocyte:gingiva,CL:0000148,18,0.0002057848405167486
+GSE303823,level_3_labels,Horizontal cell,retina horizontal cell,CL:0000745,13,0.00014862238481765176
+GSE303823,level_3_labels,CLDN3+ epithelial cell,epithelial cell:CLDN3+ ovary,CL:0000066,11,0.00012575740253801304
+GSE303823,level_3_labels,Leydig cell,Leydig cell,CL:0000178,11,0.00012575740253801304
+GSE303823,level_3_labels,Ganglion cell,retinal ganglion cell,CL:0000740,10,0.00011432491139819366
+GSE303823,level_3_labels,Mammary luminal cell,luminal hormone-sensing cell of mammary gland,CL:4033058,8,9.145992911855493e-05
+GSE303823,level_3_labels,Granulosa cell,granulosa cell,CL:0000501,6,6.85949468389162e-05
+GSE303823,level_3_labels,AFP+ epithelial cell,epithelial cell:AFP+ ovary,CL:0000066,5,5.716245569909683e-05
+GSE303823,level_3_labels,Cytotrophoblast,trophoblast cell:cytotrophoblast,CL:0000351,3,3.42974734194581e-05
+GSE303823,level_3_labels,HSC,hematopoietic stem cell,CL:0000037,3,3.42974734194581e-05
+GSE303823,level_3_labels,Multiciliated cell,lung multiciliated epithelial cell,CL:1000271,3,3.42974734194581e-05
+GSE303823,level_3_labels,Renal epithelial cell - distal tubules,epithelial cell of distal tubule,CL:0002305,3,3.42974734194581e-05
+GSE303823,level_3_labels,Club cell,club cell:lung,CL:0000158,2,2.286498227963873e-05
+GSE303823,level_3_labels,Tuft cell,intestinal tuft cell,CL:0019032,2,2.286498227963873e-05
+GSE303823,level_3_labels,cholangiocyte,cholangiocyte,CL:1000488,2,2.286498227963873e-05
+GSE303823,level_3_labels,Basal cell of bladder,basal cell:bladder,CL:0000646,1,1.1432491139819366e-05
+GSE303823,level_3_labels,CREB+MT1A+ vascular smooth muscle cell,vascular associated smooth muscle cell:CREB+MT1A+,CL:0000359,1,1.1432491139819366e-05
+GSE303823,level_3_labels,Cycling glial cell,cycling glial cell:intestine,CL:4047002,1,1.1432491139819366e-05
+GSE303823,level_3_labels,Enteroendocrine cell,enteroendocrine cell:intestinal,CL:0000164,1,1.1432491139819366e-05
+GSE303823,level_3_labels,Keratinocyte,keratinocyte,CL:0000312,1,1.1432491139819366e-05
+GSE303823,level_3_labels,MPP,hematopoietic multipotent progenitor cell,CL:0000837,1,1.1432491139819366e-05
+GSE303823,level_3_labels,Mammary luminal progenitor,luminal adaptive secretory precursor cell of mammary gland,CL:4033057,1,1.1432491139819366e-05
+GSE303823,level_3_labels,Metallothionein+ smooth muscle cell,vascular associated smooth muscle cell:Metallothionein+,CL:0000359,1,1.1432491139819366e-05
+GSE303823,level_3_labels,Monocyte,monocyte,CL:0000576,1,1.1432491139819366e-05
+GSE303823,level_3_labels,Renal epithelial cell - Loop of Henle,kidney loop of Henle epithelial cell,CL:1000909,1,1.1432491139819366e-05
+GSE303823,level_3_labels,Sertoli cell,Sertoli cell,CL:0000216,1,1.1432491139819366e-05
+GSE303823,level_3_labels,Spermatogonial stem cell,spermatogonium,CL:0000020,1,1.1432491139819366e-05
+GSE303823,level_4_labels,NA,unmapped,unmapped,33696,0.3852292214473534
+GSE303823,level_4_labels,Cortical excitatory neuron,neuron:cortical excitatory,CL:0000540,13537,0.15476163255973477
+GSE303823,level_4_labels,Medium spiny neurons,medium spiny neuron,CL:1001474,10995,0.12570024008231392
+GSE303823,level_4_labels,Fibrous astrocyte,fibrous astrocyte:brain,CL:4042008,6503,0.07434548988224535
+GSE303823,level_4_labels,PLCH1 L4/5 excitatory neuron,neuron:PLCH1 L4/5 excitatory,CL:0000540,4380,0.05007431119240883
+GSE303823,level_4_labels,Oligodendrocyte progenitor cell,oligodendrocyte precursor cell,CL:0002453,3626,0.04145421287298502
+GSE303823,level_4_labels,CGE-derived inhibitory neuron,caudal ganglionic eminence derived cortical interneuron,CL:4023064,3063,0.03501772036126672
+GSE303823,level_4_labels,Tissue resident macrophage,tissue-resident macrophage,CL:0000864,2460,0.028123928203955643
+GSE303823,level_4_labels,Protoplasmic astrocyte,protoplasmic astrocyte:brain,CL:4042007,2068,0.02364239167714645
+GSE303823,level_4_labels,Splatter neuron,neuron:splatter,CL:0000540,1949,0.022281925231507946
+GSE303823,level_4_labels,PVALB inhibitory neuron,neuron:PVALB inhibitory,CL:0000540,1739,0.01988110209214588
+GSE303823,level_4_labels,MGE-derived inhibitory neuron,medial ganglionic eminence derived GABAergic cortical interneuron,CL:4023069,1178,0.013467474562707214
+GSE303823,level_4_labels,CXCL14 inhibitory neuron,neuron:CXCL14 inhibitory,CL:0000540,1116,0.012758660112038413
+GSE303823,level_4_labels,CCSER1 mammary basal cell,basal-myoepithelial cell of mammary gland:CCSER1,CL:0002324,224,0.002560878015319538
+GSE303823,level_4_labels,cDC,conventional dendritic cell,CL:0000990,217,0.0024808505773408025
+GSE303823,level_4_labels,Erythroblast,erythroblast,CL:0000765,90,0.001028924202583743
+GSE303823,level_4_labels,Thalamic excitatory neuron,thalamic excitatory neuron,CL:4023068,90,0.001028924202583743
+GSE303823,level_4_labels,LYVE1 macrophage,macrophage:LYVE1,CL:0000235,70,0.0008002743797873557
+GSE303823,level_4_labels,Podocyte,podocyte,CL:0000653,65,0.0007431119240882588
+GSE303823,level_4_labels,Hippocampal excitatory neurons,neuron:hippocampal excitatory,CL:0000540,56,0.0006402195038298845
+GSE303823,level_4_labels,KRT6B mammary basal cell,basal-myoepithelial cell of mammary gland:KRT6B,CL:0002324,36,0.0004115696810334972
+GSE303823,level_4_labels,T cell,T cell,CL:0000084,35,0.00040013718989367783
+GSE303823,level_4_labels,Cerebellar inhibitory neuron,neuron:cerebellar inhibitory,CL:0000540,32,0.0003658397164742197
+GSE303823,level_4_labels,DIAPH3+ macrophage,macrophage:DIAPH3+,CL:0000235,28,0.00032010975191494226
+GSE303823,level_4_labels,Amygdala excitatory neuron,amygdala excitatory neuron,CL:4023039,25,0.00028581227849548414
+GSE303823,level_4_labels,IL1RAPL1+ Leyding cell,Leydig cell:IL1RAPL1+,CL:0000178,23,0.00026294729621584545
+GSE303823,level_4_labels,Midbrain-derived inhibitory neuron,midbrain-derived inhibitory neuron,CL:4023079,22,0.00025151480507602607
+GSE303823,level_4_labels,Plasma cell,plasma cell,CL:0000786,21,0.0002400823139362067
+GSE303823,level_4_labels,B cell precursor,precursor B cell,CL:0000817,20,0.00022864982279638732
+GSE303823,level_4_labels,M1 macrophage,inflammatory macrophage,CL:0000863,19,0.00021721733165656798
+GSE303823,level_4_labels,MT2A+ granulosa cell,granulosa cell:MT2A+,CL:0000501,14,0.00016005487595747113
+GSE303823,level_4_labels,Upper rhombic lip-derived neuron,neuron:upper rhombic lip-derived,CL:0000540,13,0.00014862238481765176
+GSE303823,level_4_labels,PCP4L1+ bipolar cell,retinal bipolar neuron:PCP4L1+,CL:0000748,9,0.0001028924202583743
+GSE303823,level_4_labels,NK cell,natural killer cell,CL:0000623,7,8.002743797873557e-05
+GSE303823,level_4_labels,Cycling macrophage,cycling macrophage,CL:4033076,6,6.85949468389162e-05
+GSE303823,level_4_labels,Lower rhombic lip-derived neuron,neuron:lower rhombic lip-derived,CL:0000540,6,6.85949468389162e-05
+GSE303823,level_4_labels,Pyramidal neuron,pyramidal neuron,CL:0000598,5,5.716245569909683e-05
+GSE303823,level_4_labels,ILC,innate lymphoid cell,CL:0001065,3,3.42974734194581e-05
+GSE303823,level_4_labels,PIP mammary luminal cell,luminal hormone-sensing cell of mammary gland:PIP,CL:4033058,3,3.42974734194581e-05
+GSE303823,level_4_labels,ROBO2+ fetal Sertoli cell,Sertoli cell:ROBO2+ fetal,CL:0000216,3,3.42974734194581e-05
+GSE303823,level_4_labels,Secretoglobin mammary luminal cell,luminal hormone-sensing cell of mammary gland:Secretoglobin,CL:4033058,3,3.42974734194581e-05
+GSE303823,level_4_labels,Fetal MHC- Collagen+ arterial EC,fetal artery endothelial cell:MHC- collagen+,CL:4047006,2,2.286498227963873e-05
+GSE303823,level_4_labels,AT1,pulmonary alveolar type 1 cell,CL:0002062,1,1.1432491139819366e-05
+GSE303823,level_4_labels,CD16 monocyte,monocyte:CD16,CL:0000576,1,1.1432491139819366e-05
+GSE303823,level_4_labels,Cone-ON-bipolar cell,ON-bipolar cell:cone,CL:0000749,1,1.1432491139819366e-05
+GSE303823,level_4_labels,DKK1+MMP1+ basal cell of bladder,basal cell:DKK1+MMP1+ bladder,CL:0000646,1,1.1432491139819366e-05
+GSE303823,level_4_labels,Immature medullary thymic epithelial cell,medullary thymic epithelial cell:immature,CL:0002365,1,1.1432491139819366e-05
+GSE303823,level_4_labels,Mammillary body neuron,mammillary body neuron,CL:4023074,1,1.1432491139819366e-05
+GSE303823,level_4_labels,Mast cell,mast cell,CL:0000097,1,1.1432491139819366e-05
+GSE303823,level_4_labels,SCGB3A1 mammary luminal progenitor,luminal adaptive secretory precursor cell of mammary gland:SCGB3A1,CL:4033057,1,1.1432491139819366e-05
+GSE303823,level_4_labels,SLC13A4+ Syncytiotrophoblast,syncytiotrophoblast cell:SLC13A4+,CL:0000525,1,1.1432491139819366e-05
+GSE303823,level_4_labels,SPINK1+SGMS2+ cholangiocyte,cholangiocyte:SPINK1+SGMS2+,CL:1000488,1,1.1432491139819366e-05
+GSE303823,level_4_labels,Type B intercalated cell,renal beta-intercalated cell,CL:0002201,1,1.1432491139819366e-05
+GSE303823,level_4_labels,Villous cytotrophoblast,placental villous trophoblast:cytotrophoblast,CL:2000060,1,1.1432491139819366e-05
+GSE303823,level_4_labels,mregDC,dendritic cell:mature dendritic cell enriched in immunoregulatory molecules,CL:0000451,1,1.1432491139819366e-05
+GSE303823,level_5_labels,NA,unmapped,unmapped,56110,0.6414770778552646
+GSE303823,level_5_labels,Upper-layer excitatory neuron,neuron:upper-layer excitatory,CL:0000540,7590,0.086772607751229
+GSE303823,level_5_labels,Deep-layer excitatory neuron,neuron:deep-layer excitatory,CL:0000540,5964,0.0681833771578827
+GSE303823,level_5_labels,D2 medium spiny neuron,indirect pathway medium spiny neuron,CL:4023029,5677,0.06490225220075455
+GSE303823,level_5_labels,D1 medium spiny neuron,direct pathway medium spiny neuron,CL:4023026,4268,0.04879387218474906
+GSE303823,level_5_labels,Microglia,microglial cell,CL:0000129,2422,0.027689493540642506
+GSE303823,level_5_labels,VIP inhibitory neuron,VIP GABAergic cortical interneuron,CL:4023016,2095,0.023951068937921573
+GSE303823,level_5_labels,SST inhibitory neuron,sst GABAergic cortical interneuron,CL:4023017,1186,0.01355893449182577
+GSE303823,level_5_labels,Eccentric medium spiny neuron,eccentric medium spiny neuron,CL:4030057,1054,0.012049845661369612
+GSE303823,level_5_labels,SV2C inhibitory neuron,caudal ganglionic eminence derived cortical interneuron:SV2C,CL:4023064,980,0.01120384131702298
+GSE303823,level_5_labels,Late hemoglobin+ erythroblast,erythroblast:late hemoglobin+,CL:0000765,24,0.0002743797873556648
+GSE303823,level_5_labels,Hippocampal dentate gyrus neuron,neuron:hippocampal dentate gyrus excitatory,CL:0000540,18,0.0002057848405167486
+GSE303823,level_5_labels,ProB cell,pro-B cell,CL:0000826,16,0.00018291985823710985
+GSE303823,level_5_labels,Hippocampal CA1-3 neuron,neuron:hippocampal CA1-3 excitatory,CL:0000540,14,0.00016005487595747113
+GSE303823,level_5_labels,PAX2 inhibitory neuron,neuron:PAX2 cerebellar inhibitory,CL:0000540,14,0.00016005487595747113
+GSE303823,level_5_labels,cDC2,CD1c-positive myeloid dendritic cell,CL:0002399,14,0.00016005487595747113
+GSE303823,level_5_labels,CD4 T cell,"CD4-positive, alpha-beta T cell",CL:0000624,9,0.0001028924202583743
+GSE303823,level_5_labels,Hippocampal CA4 neuron,neuron:hippocampal CA4 excitatory,CL:0000540,5,5.716245569909683e-05
+GSE303823,level_5_labels,PreB cell,precursor B cell:preB,CL:0000817,3,3.42974734194581e-05
+GSE303823,level_5_labels,SCGN inhibitory neuron,neuron:SCGN cerebellar inhibitory,CL:0000540,2,2.286498227963873e-05
+GSE303823,level_5_labels,SLAMF1+XCL- ILC,innate lymphoid cell:SLAMF1+ XCL-,CL:0001065,2,2.286498227963873e-05
+GSE303823,level_5_labels,Agonist T cell,T cell:agonist,CL:0000084,1,1.1432491139819366e-05
+GSE303823,level_5_labels,Early SOX4+ erythroblast,erythroblast:early SOX4+,CL:0000765,1,1.1432491139819366e-05
+GSE303823,level_5_labels,abT (entry) cell,alpha-beta T cell,CL:0000789,1,1.1432491139819366e-05
+GSE303823,level_6_labels,NA,unmapped,unmapped,73934,0.845249799931405
+GSE303823,level_6_labels,L2/3 excitatory neuron,neuron:L2/3 excitatory,CL:0000540,7815,0.08934491825768835
+GSE303823,level_6_labels,L4 excitatory neuron,neuron:L4 excitatory,CL:0000540,1912,0.02185892305933463
+GSE303823,level_6_labels,TSHZ2 L4/5 excitatory neuron,neuron:TSHZ2 L4/5 excitatory,CL:0000540,1842,0.021058648679547272
+GSE303823,level_6_labels,L5/6 excitatory neuron,neuron:l5/6 excitatory,CL:0000540,974,0.011135246370184064
+GSE303823,level_6_labels,L6 excitatory neuron,neuron:L6 excitatory,CL:0000540,619,0.007076712015548188
+GSE303823,level_6_labels,L5b excitatory neuron,neuron:L5b excitatory,CL:0000540,272,0.0031096375900308676
+GSE303823,level_6_labels,L5 excitatory neuron,neuron:L5 excitatory,CL:0000540,94,0.0010746541671430205
+GSE303823,level_6_labels,Memory CD4 T cell,"CD4-positive, alpha-beta memory T cell",CL:0000897,6,6.85949468389162e-05
+GSE303823,level_6_labels,Naive CD4 T cell,"naive thymus-derived CD4-positive, alpha-beta T cell",CL:0000895,2,2.286498227963873e-05
+GSE303823,level_7_labels,NA,unmapped,unmapped,87470,1.0
+GSE303823,level_8_labels,NA,unmapped,unmapped,87470,1.0

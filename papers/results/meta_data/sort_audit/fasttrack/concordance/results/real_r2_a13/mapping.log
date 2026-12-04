@@ -1,0 +1,167 @@
+[21 s] custom_curated
+[24 s] custom_mmc
+[27 s] fable
+[29 s] clawbio
+[33 s] azimuth
+[36 s] f2_mmc
+{
+  "cells": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/harvest/cells.tsv.gz",
+  "n_cells": 891195,
+  "f2": {
+    "labels": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/labels.tsv.gz",
+    "matched": 424528,
+    "unmatched_f2_rows": 0
+  },
+  "f2_class_rule": {
+    "rule": "F1's (as in harvest cus_mmc_broad: subclass, with the supertype deciding where it names another class)",
+    "f2_pairs_not_seen_in_custom_kept_f2_class": 0,
+    "cells_where_f1_rule_differs_from_f2_mmc_broad": 0,
+    "cells_whose_class_changes_under_f2_subclass_only_rule": 702,
+    "by_supertype": {
+      "SMC-SEAAD": 397,
+      "Pericyte_1": 106,
+      "Monocyte": 74,
+      "Pericyte_2-SEAAD": 70,
+      "Lymphocyte": 55
+    }
+  },
+  "classes": "a13",
+  "a13": {
+    "tables": {
+      "label_to_class/panhuman_azimuth/label_to_class.tsv": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/concordance/code/decisions/label_to_class/panhuman_azimuth/label_to_class.tsv",
+      "label_to_class/seaad_mtg/label_to_class.tsv": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/concordance/code/decisions/label_to_class/seaad_mtg/label_to_class.tsv",
+      "label_to_class/team_labels/label_to_class.tsv": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/concordance/code/decisions/label_to_class/team_labels/label_to_class.tsv",
+      "author_labels/author_labels.tsv": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/concordance/code/decisions/author_labels/author_labels.tsv"
+    },
+    "az_class": {
+      "table": "azimuth",
+      "levels": [
+        "_az_l7",
+        "_az_l6",
+        "_az_l5",
+        "_az_l4",
+        "_az_l3",
+        "_az_l2",
+        "_az_l1"
+      ],
+      "cells_with_a_value_not_in_the_table": 0,
+      "distinct_combinations_with_unknown": 0,
+      "cells_class_differs_from_f1": 3964
+    },
+    "cus_mmc_broad": {
+      "table": "seaad",
+      "levels": [
+        "cus_mmc_supertype",
+        "cus_mmc_subclass",
+        "cus_mmc_class"
+      ],
+      "cells_with_a_value_not_in_the_table": 0,
+      "distinct_combinations_with_unknown": 0,
+      "cells_class_differs_from_f1": 6702
+    },
+    "cus_class": {
+      "table": "custom",
+      "levels": [
+        "cus_cell_state",
+        "cus_cell_type",
+        "cus_cell_class"
+      ],
+      "cells_with_a_value_not_in_the_table": 0,
+      "distinct_combinations_with_unknown": 0,
+      "cells_class_differs_from_f1": 154
+    },
+    "fab_class": {
+      "table": "fable",
+      "levels": [
+        "fab_fine",
+        "fab_type",
+        "fab_coarse"
+      ],
+      "cells_with_a_value_not_in_the_table": 0,
+      "distinct_combinations_with_unknown": 0,
+      "cells_class_differs_from_f1": 0
+    },
+    "mmc_broad_f1rule": {
+      "table": "seaad",
+      "levels": [
+        "mmc_supertype",
+        "mmc_subclass",
+        "mmc_class"
+      ],
+      "cells_with_a_value_not_in_the_table": 0,
+      "distinct_combinations_with_unknown": 0,
+      "cells_class_differs_from_f1": 212
+    },
+    "authors": {
+      "kept": "F1's author_class",
+      "cells_where_A13_C8_class_differs": 0
+    }
+  },
+  "sources": {
+    "custom_curated": {
+      "kind": "team",
+      "class_column": "cus_class",
+      "label": "cus_cell_type",
+      "label_coarse": "cus_cell_class",
+      "presence": "cus_in_final",
+      "n_with_class": 788493
+    },
+    "custom_mmc": {
+      "kind": "team",
+      "class_column": "cus_mmc_broad",
+      "label": "cus_mmc_supertype",
+      "label_coarse": "cus_mmc_subclass",
+      "presence": "cus_in_final",
+      "n_with_class": 831505
+    },
+    "fable": {
+      "kind": "team",
+      "class_column": "fab_class",
+      "label": "fab_fine",
+      "label_coarse": "fab_type",
+      "presence": "fab_in_final",
+      "n_with_class": 767481
+    },
+    "clawbio": {
+      "kind": "team",
+      "class_column": "cla_class",
+      "label": "cla_fine",
+      "label_coarse": "cla_major",
+      "presence": "cla_in_final",
+      "n_with_class": 747746
+    },
+    "azimuth": {
+      "kind": "ours",
+      "class_column": "az_class",
+      "label": "az_final",
+      "label_coarse": null,
+      "presence": "azimuth",
+      "n_with_class": 634486
+    },
+    "f2_mmc": {
+      "kind": "ours",
+      "class_column": "mmc_broad_f1rule",
+      "label": "mmc_supertype",
+      "label_coarse": "mmc_subclass",
+      "presence": "f2",
+      "n_with_class": 424528
+    }
+  },
+  "analysis_state_changed_vs_f1": {
+    "custom_curated": 154,
+    "custom_mmc": 6702,
+    "fable": 0,
+    "azimuth": 3920,
+    "f2_mmc": 212
+  },
+  "azimuth_unplaced_with_class": 126881,
+  "mapped_order": [
+    "custom_curated",
+    "fable",
+    "clawbio",
+    "custom_mmc",
+    "f2_mmc",
+    "azimuth"
+  ],
+  "seconds": 38.0
+}

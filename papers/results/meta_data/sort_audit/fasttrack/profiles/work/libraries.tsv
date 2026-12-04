@@ -1,0 +1,311 @@
+sample_id	study	donor	fraction	chemistry	chem_family	region	region_group	n_cells	source_of_metadata
+GSE138852_AD1_AD2	GSE138852	GSE138852_AD1_AD2	unsorted	10x_3p_v2	10x	Entorhinal cortex	entorhinal	3028	harvest
+GSE138852_AD3_AD4	GSE138852	GSE138852_AD3_AD4	unsorted	10x_3p_v2	10x	Entorhinal cortex	entorhinal	2605	harvest
+GSE138852_AD5_AD6	GSE138852	GSE138852_AD5_AD6	unsorted	10x_3p_v2	10x	Entorhinal cortex	entorhinal	1040	harvest
+GSE138852_Ct1_Ct2	GSE138852	GSE138852_Ct1_Ct2	unsorted	10x_3p_v2	10x	Entorhinal cortex	entorhinal	1122	harvest
+GSE138852_Ct3_Ct4	GSE138852	GSE138852_Ct3_Ct4	unsorted	10x_3p_v2	10x	Entorhinal cortex	entorhinal	3043	harvest
+GSE138852_Ct5_Ct6	GSE138852	GSE138852_Ct5_Ct6	unsorted	10x_3p_v2	10x	Entorhinal cortex	entorhinal	2376	harvest
+GSE243292_S1	GSE243292	GSE243292_D1	unsorted	10x_3p_unknown	10x	Prefrontal cortex (DLPFC)	frontal	10057	harvest
+GSE243292_S10	GSE243292	GSE243292_D10	unsorted	10x_3p_unknown	10x	Prefrontal cortex (DLPFC)	frontal	10233	harvest
+GSE243292_S11	GSE243292	GSE243292_D11	unsorted	10x_3p_unknown	10x	Prefrontal cortex (DLPFC)	frontal	3336	harvest
+GSE243292_S12	GSE243292	GSE243292_D12	unsorted	10x_3p_unknown	10x	Prefrontal cortex (DLPFC)	frontal	7284	harvest
+GSE243292_S13	GSE243292	GSE243292_D13	unsorted	10x_3p_unknown	10x	Prefrontal cortex (DLPFC)	frontal	4697	harvest
+GSE243292_S14	GSE243292	GSE243292_D14	unsorted	10x_3p_unknown	10x	Prefrontal cortex (DLPFC)	frontal	2570	harvest
+GSE243292_S15	GSE243292	GSE243292_D15	unsorted	10x_3p_unknown	10x	Prefrontal cortex (DLPFC)	frontal	10250	harvest
+GSE243292_S2	GSE243292	GSE243292_D2	unsorted	10x_3p_unknown	10x	Prefrontal cortex (DLPFC)	frontal	9835	harvest
+GSE243292_S3	GSE243292	GSE243292_D3	unsorted	10x_3p_unknown	10x	Prefrontal cortex (DLPFC)	frontal	10189	harvest
+GSE243292_S4	GSE243292	GSE243292_D4	unsorted	10x_3p_unknown	10x	Prefrontal cortex (DLPFC)	frontal	6398	harvest
+GSE243292_S5	GSE243292	GSE243292_D5	unsorted	10x_3p_unknown	10x	Prefrontal cortex (DLPFC)	frontal	8227	harvest
+GSE243292_S6	GSE243292	GSE243292_D6	unsorted	10x_3p_unknown	10x	Prefrontal cortex (DLPFC)	frontal	10181	harvest
+GSE243292_S7	GSE243292	GSE243292_D7	unsorted	10x_3p_unknown	10x	Prefrontal cortex (DLPFC)	frontal	6167	harvest
+GSE243292_S8	GSE243292	GSE243292_D8	unsorted	10x_3p_unknown	10x	Prefrontal cortex (DLPFC)	frontal	12654	harvest
+GSE243292_S9	GSE243292	GSE243292_D9	unsorted	10x_3p_unknown	10x	Prefrontal cortex (DLPFC)	frontal	10528	harvest
+GSE263468_C0017	GSE263468	GSE263468_D50	neun_sorted	10x_3p_v2	10x	Prefrontal cortex (BA9)	frontal	6591	harvest
+GSE263468_C0018	GSE263468	GSE263468_D50	unsorted	10x_3p_v2	10x	Prefrontal cortex (BA9)	frontal	3010	harvest
+GSE263468_C0019	GSE263468	GSE263468_D60	neun_sorted	10x_3p_v2	10x	Prefrontal cortex (BA9)	frontal	4398	harvest
+GSE263468_C0020	GSE263468	GSE263468_D60	unsorted	10x_3p_v2	10x	Prefrontal cortex (BA9)	frontal	2534	harvest
+GSE263468_C0023	GSE263468	GSE263468_D45	neun_sorted	10x_3p_v2	10x	Prefrontal cortex (BA9)	frontal	4762	harvest
+GSE263468_C0024	GSE263468	GSE263468_D45	unsorted	10x_3p_v2	10x	Prefrontal cortex (BA9)	frontal	3492	harvest
+GSE263468_C0025	GSE263468	GSE263468_D49	neun_sorted	10x_3p_v2	10x	Prefrontal cortex (BA9)	frontal	8244	harvest
+GSE263468_C0026	GSE263468	GSE263468_D49	unsorted	10x_3p_v2	10x	Prefrontal cortex (BA9)	frontal	5088	harvest
+GSE263468_C0029	GSE263468	GSE263468_D30	neun_sorted	10x_3p_v2	10x	Prefrontal cortex (BA9)	frontal	4353	harvest
+GSE263468_C0030	GSE263468	GSE263468_D30	unsorted	10x_3p_v2	10x	Prefrontal cortex (BA9)	frontal	4443	harvest
+GSE263468_C0031	GSE263468	GSE263468_D103	neun_sorted	10x_3p_v2	10x	Prefrontal cortex (BA9)	frontal	4227	harvest
+GSE263468_C0032	GSE263468	GSE263468_D103	unsorted	10x_3p_v2	10x	Prefrontal cortex (BA9)	frontal	2517	harvest
+GSE263468_C0037	GSE263468	GSE263468_D92	unsorted	10x_3p_v2	10x	Prefrontal cortex (BA9)	frontal	4104	harvest
+GSE263468_C0040	GSE263468	GSE263468_D57	unsorted	10x_3p_v2	10x	Prefrontal cortex (BA9)	frontal	4110	harvest
+GSE263468_C0057	GSE263468	GSE263468_D18	neun_sorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	7949	harvest
+GSE263468_C0058	GSE263468	GSE263468_D18	unsorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	8470	harvest
+GSE263468_C0059	GSE263468	GSE263468_D19	neun_sorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	6872	harvest
+GSE263468_C0060	GSE263468	GSE263468_D19	unsorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	5653	harvest
+GSE263468_C0065	GSE263468	GSE263468_D35	neun_sorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	7085	harvest
+GSE263468_C0066	GSE263468	GSE263468_D35	unsorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	9029	harvest
+GSE263468_C0069	GSE263468	GSE263468_D114	neun_sorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	8754	harvest
+GSE263468_C0070	GSE263468	GSE263468_D114	unsorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	8462	harvest
+GSE263468_C0071	GSE263468	GSE263468_D124	neun_sorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	11522	harvest
+GSE263468_C0072	GSE263468	GSE263468_D124	unsorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	10024	harvest
+GSE263468_C0081	GSE263468	GSE263468_D75	neun_sorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	3865	harvest
+GSE263468_C0082	GSE263468	GSE263468_D75	unsorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	3639	harvest
+GSE263468_C0083	GSE263468	GSE263468_D14	neun_sorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	6636	harvest
+GSE263468_C0084	GSE263468	GSE263468_D111	neun_sorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	8368	harvest
+GSE263468_C0085	GSE263468	GSE263468_D108	neun_sorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	9611	harvest
+GSE263468_C0086	GSE263468	GSE263468_D112	neun_sorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	7552	harvest
+GSE263468_C0087	GSE263468	GSE263468_D112	unsorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	3828	harvest
+GSE263468_C0088	GSE263468	GSE263468_D117	neun_sorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	7027	harvest
+GSE263468_C0089	GSE263468	GSE263468_D44	neun_sorted	10x_3p_v3	10x	Precuneus (BA7)	parietal	5073	harvest
+GSE263468_C0090	GSE263468	GSE263468_D44	unsorted	10x_3p_v3	10x	Precuneus (BA7)	parietal	4453	harvest
+GSE263468_C0091	GSE263468	GSE263468_D103	neun_sorted	10x_3p_v3	10x	Precuneus (BA7)	parietal	1807	harvest
+GSE263468_C0092	GSE263468	GSE263468_D103	unsorted	10x_3p_v3	10x	Precuneus (BA7)	parietal	3263	harvest
+GSE263468_C0095	GSE263468	GSE263468_D32	neun_sorted	10x_3p_v3	10x	Precuneus (BA7)	parietal	4311	harvest
+GSE263468_C0096	GSE263468	GSE263468_D32	unsorted	10x_3p_v3	10x	Precuneus (BA7)	parietal	2042	harvest
+GSE263468_C0097	GSE263468	GSE263468_D76	neun_sorted	10x_3p_v3	10x	Primary visual cortex (BA17)	occipital	3629	harvest
+GSE263468_C0098	GSE263468	GSE263468_D76	unsorted	10x_3p_v3	10x	Primary visual cortex (BA17)	occipital	2772	harvest
+GSE263468_C0099	GSE263468	GSE263468_D50	neun_sorted	10x_3p_v3	10x	Primary visual cortex (BA17)	occipital	4368	harvest
+GSE263468_C0100	GSE263468	GSE263468_D50	unsorted	10x_3p_v3	10x	Primary visual cortex (BA17)	occipital	1481	harvest
+GSE263468_C0101	GSE263468	GSE263468_D137	neun_sorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	5096	harvest
+GSE263468_C0102	GSE263468	GSE263468_D137	unsorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	3471	harvest
+GSE263468_C0103	GSE263468	GSE263468_D137	neun_sorted	10x_3p_v3	10x	Precuneus (BA7)	parietal	5463	harvest
+GSE263468_C0104	GSE263468	GSE263468_D137	unsorted	10x_3p_v3	10x	Precuneus (BA7)	parietal	3193	harvest
+GSE263468_C0105	GSE263468	GSE263468_D140	neun_sorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	4294	harvest
+GSE263468_C0106	GSE263468	GSE263468_D140	neun_sorted	10x_3p_v3	10x	Precuneus (BA7)	parietal	5110	harvest
+GSE263468_C0107	GSE263468	GSE263468_D140	unsorted	10x_3p_v3	10x	Precuneus (BA7)	parietal	3097	harvest
+GSE263468_C0108	GSE263468	GSE263468_D146	neun_sorted	10x_3p_v3	10x	Primary visual cortex (BA17)	occipital	3494	harvest
+GSE263468_C0109	GSE263468	GSE263468_D146	unsorted	10x_3p_v3	10x	Primary visual cortex (BA17)	occipital	3219	harvest
+GSE263468_C0110	GSE263468	GSE263468_D145	neun_sorted	10x_3p_v3	10x	Primary visual cortex (BA17)	occipital	1678	harvest
+GSE263468_C0111	GSE263468	GSE263468_D145	unsorted	10x_3p_v3	10x	Primary visual cortex (BA17)	occipital	2256	harvest
+GSE263468_C0112	GSE263468	GSE263468_D146	neun_sorted	10x_3p_v3	10x	Precuneus (BA7)	parietal	4622	harvest
+GSE263468_C0113	GSE263468	GSE263468_D146	unsorted	10x_3p_v3	10x	Precuneus (BA7)	parietal	3428	harvest
+GSE263468_C0114	GSE263468	GSE263468_D145	neun_sorted	10x_3p_v3	10x	Precuneus (BA7)	parietal	4957	harvest
+GSE263468_C0115	GSE263468	GSE263468_D145	unsorted	10x_3p_v3	10x	Precuneus (BA7)	parietal	3235	harvest
+GSE263468_C0116	GSE263468	GSE263468_D91	neun_sorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	3681	harvest
+GSE263468_C0117	GSE263468	GSE263468_D91	unsorted	10x_3p_v3	10x	Prefrontal cortex (BA9)	frontal	2511	harvest
+GSE263468_D0001	GSE263468	GSE263468_D57	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	161	harvest
+GSE263468_D0002	GSE263468	GSE263468_D57	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	384	harvest
+GSE263468_D0003	GSE263468	GSE263468_D68	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	467	harvest
+GSE263468_D0004	GSE263468	GSE263468_D71	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	281	harvest
+GSE263468_D0005	GSE263468	GSE263468_D71	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	177	harvest
+GSE263468_D0006	GSE263468	GSE263468_D71	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	232	harvest
+GSE263468_D0007	GSE263468	GSE263468_D71	unsorted	dropseq	dropseq	Precuneus (BA7)	parietal	149	harvest
+GSE263468_D0008	GSE263468	GSE263468_D71	neun_sorted	dropseq	dropseq	Precuneus (BA7)	parietal	281	harvest
+GSE263468_D0009	GSE263468	GSE263468_D46	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	304	harvest
+GSE263468_D0010	GSE263468	GSE263468_D46	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	660	harvest
+GSE263468_D0011	GSE263468	GSE263468_D50	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	691	harvest
+GSE263468_D0012	GSE263468	GSE263468_D50	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	267	harvest
+GSE263468_D0013	GSE263468	GSE263468_D57	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	297	harvest
+GSE263468_D0014	GSE263468	GSE263468_D57	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	389	harvest
+GSE263468_D0015	GSE263468	GSE263468_D68	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	353	harvest
+GSE263468_D0016	GSE263468	GSE263468_D68	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	491	harvest
+GSE263468_D0017	GSE263468	GSE263468_D24	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	371	harvest
+GSE263468_D0018	GSE263468	GSE263468_D24	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	458	harvest
+GSE263468_D0019	GSE263468	GSE263468_D30	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	176	harvest
+GSE263468_D0020	GSE263468	GSE263468_D30	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	357	harvest
+GSE263468_D0021	GSE263468	GSE263468_D32	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	181	harvest
+GSE263468_D0022	GSE263468	GSE263468_D32	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	606	harvest
+GSE263468_D0023	GSE263468	GSE263468_D42	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	319	harvest
+GSE263468_D0024	GSE263468	GSE263468_D42	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	334	harvest
+GSE263468_D0025	GSE263468	GSE263468_D24	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	238	harvest
+GSE263468_D0026	GSE263468	GSE263468_D30	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	300	harvest
+GSE263468_D0027	GSE263468	GSE263468_D30	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	231	harvest
+GSE263468_D0028	GSE263468	GSE263468_D33	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	557	harvest
+GSE263468_D0029	GSE263468	GSE263468_D59	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	281	harvest
+GSE263468_D0031	GSE263468	GSE263468_D69	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	540	harvest
+GSE263468_D0032	GSE263468	GSE263468_D24	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1102	harvest
+GSE263468_D0033	GSE263468	GSE263468_D24	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	504	harvest
+GSE263468_D0034	GSE263468	GSE263468_D46	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	120	harvest
+GSE263468_D0035	GSE263468	GSE263468_D46	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1184	harvest
+GSE263468_D0036	GSE263468	GSE263468_D50	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	965	harvest
+GSE263468_D0037	GSE263468	GSE263468_D50	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	2177	harvest
+GSE263468_D0038	GSE263468	GSE263468_D68	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	946	harvest
+GSE263468_D0039	GSE263468	GSE263468_D68	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	913	harvest
+GSE263468_D0040	GSE263468	GSE263468_D69	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1169	harvest
+GSE263468_D0041	GSE263468	GSE263468_D69	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1909	harvest
+GSE263468_D0042	GSE263468	GSE263468_D14	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	364	harvest
+GSE263468_D0043	GSE263468	GSE263468_D14	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	918	harvest
+GSE263468_D0044	GSE263468	GSE263468_D73	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	696	harvest
+GSE263468_D0045	GSE263468	GSE263468_D73	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1249	harvest
+GSE263468_D0046	GSE263468	GSE263468_D92	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	448	harvest
+GSE263468_D0047	GSE263468	GSE263468_D92	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	891	harvest
+GSE263468_D0048	GSE263468	GSE263468_D12	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	807	harvest
+GSE263468_D0050	GSE263468	GSE263468_D18	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	533	harvest
+GSE263468_D0051	GSE263468	GSE263468_D18	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1192	harvest
+GSE263468_D0052	GSE263468	GSE263468_D52	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	564	harvest
+GSE263468_D0053	GSE263468	GSE263468_D52	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1213	harvest
+GSE263468_D0054	GSE263468	GSE263468_D68	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	394	harvest
+GSE263468_D0055	GSE263468	GSE263468_D68	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	918	harvest
+GSE263468_D0056	GSE263468	GSE263468_D74	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	496	harvest
+GSE263468_D0057	GSE263468	GSE263468_D74	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1003	harvest
+GSE263468_D0058	GSE263468	GSE263468_D76	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	536	harvest
+GSE263468_D0059	GSE263468	GSE263468_D76	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	995	harvest
+GSE263468_D0060	GSE263468	GSE263468_D24	unsorted	dropseq	dropseq	Precuneus (BA7)	parietal	858	harvest
+GSE263468_D0061	GSE263468	GSE263468_D24	neun_sorted	dropseq	dropseq	Precuneus (BA7)	parietal	1174	harvest
+GSE263468_D0062	GSE263468	GSE263468_D30	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	656	harvest
+GSE263468_D0063	GSE263468	GSE263468_D30	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1126	harvest
+GSE263468_D0064	GSE263468	GSE263468_D30	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	915	harvest
+GSE263468_D0065	GSE263468	GSE263468_D30	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	1201	harvest
+GSE263468_D0066	GSE263468	GSE263468_D32	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	822	harvest
+GSE263468_D0067	GSE263468	GSE263468_D32	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1145	harvest
+GSE263468_D0068	GSE263468	GSE263468_D42	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	464	harvest
+GSE263468_D0069	GSE263468	GSE263468_D42	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	727	harvest
+GSE263468_D0070	GSE263468	GSE263468_D73	unsorted	dropseq	dropseq	Precuneus (BA7)	parietal	866	harvest
+GSE263468_D0071	GSE263468	GSE263468_D73	neun_sorted	dropseq	dropseq	Precuneus (BA7)	parietal	1262	harvest
+GSE263468_D0072	GSE263468	GSE263468_D30	unsorted	dropseq	dropseq	Precuneus (BA7)	parietal	543	harvest
+GSE263468_D0073	GSE263468	GSE263468_D30	neun_sorted	dropseq	dropseq	Precuneus (BA7)	parietal	1268	harvest
+GSE263468_D0074	GSE263468	GSE263468_D49	unsorted	dropseq	dropseq	Precuneus (BA7)	parietal	542	harvest
+GSE263468_D0075	GSE263468	GSE263468_D57	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	404	harvest
+GSE263468_D0076	GSE263468	GSE263468_D57	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1214	harvest
+GSE263468_D0077	GSE263468	GSE263468_D71	unsorted	dropseq	dropseq	Precuneus (BA7)	parietal	485	harvest
+GSE263468_D0078	GSE263468	GSE263468_D71	neun_sorted	dropseq	dropseq	Precuneus (BA7)	parietal	1185	harvest
+GSE263468_D0079	GSE263468	GSE263468_D19	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	853	harvest
+GSE263468_D0080	GSE263468	GSE263468_D19	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1745	harvest
+GSE263468_D0081	GSE263468	GSE263468_D49	unsorted	dropseq	dropseq	Precuneus (BA7)	parietal	650	harvest
+GSE263468_D0082	GSE263468	GSE263468_D60	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	903	harvest
+GSE263468_D0083	GSE263468	GSE263468_D60	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1760	harvest
+GSE263468_D0084	GSE263468	GSE263468_D92	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	538	harvest
+GSE263468_D0085	GSE263468	GSE263468_D92	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	966	harvest
+GSE263468_D0086	GSE263468	GSE263468_D44	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	687	harvest
+GSE263468_D0087	GSE263468	GSE263468_D45	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	502	harvest
+GSE263468_D0088	GSE263468	GSE263468_D45	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1021	harvest
+GSE263468_D0089	GSE263468	GSE263468_D49	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1053	harvest
+GSE263468_D0090	GSE263468	GSE263468_D35	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	358	harvest
+GSE263468_D0091	GSE263468	GSE263468_D35	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1115	harvest
+GSE263468_D0092	GSE263468	GSE263468_D35	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	689	harvest
+GSE263468_D0093	GSE263468	GSE263468_D35	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	1066	harvest
+GSE263468_D0094	GSE263468	GSE263468_D45	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	1144	harvest
+GSE263468_D0095	GSE263468	GSE263468_D46	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	595	harvest
+GSE263468_D0096	GSE263468	GSE263468_D74	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	685	harvest
+GSE263468_D0097	GSE263468	GSE263468_D24	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	475	harvest
+GSE263468_D0098	GSE263468	GSE263468_D24	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	698	harvest
+GSE263468_D0099	GSE263468	GSE263468_D42	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	1038	harvest
+GSE263468_D0100	GSE263468	GSE263468_D42	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	953	harvest
+GSE263468_D0101	GSE263468	GSE263468_D44	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	524	harvest
+GSE263468_D0102	GSE263468	GSE263468_D44	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	510	harvest
+GSE263468_D0103	GSE263468	GSE263468_D45	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	840	harvest
+GSE263468_D0104	GSE263468	GSE263468_D14	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	443	harvest
+GSE263468_D0105	GSE263468	GSE263468_D14	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1337	harvest
+GSE263468_D0106	GSE263468	GSE263468_D60	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	574	harvest
+GSE263468_D0107	GSE263468	GSE263468_D60	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1436	harvest
+GSE263468_D0108	GSE263468	GSE263468_D68	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	479	harvest
+GSE263468_D0109	GSE263468	GSE263468_D76	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	729	harvest
+GSE263468_D0118	GSE263468	GSE263468_D30	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	516	harvest
+GSE263468_D0119	GSE263468	GSE263468_D32	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1008	harvest
+GSE263468_D0120	GSE263468	GSE263468_D44	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	460	harvest
+GSE263468_D0121	GSE263468	GSE263468_D44	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	295	harvest
+GSE263468_D0122	GSE263468	GSE263468_D45	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	952	harvest
+GSE263468_D0123	GSE263468	GSE263468_D45	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	1042	harvest
+GSE263468_D0129	GSE263468	GSE263468_D19	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	543	harvest
+GSE263468_D0130	GSE263468	GSE263468_D19	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	821	harvest
+GSE263468_D0131	GSE263468	GSE263468_D57	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	368	harvest
+GSE263468_D0132	GSE263468	GSE263468_D92	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	734	harvest
+GSE263468_D0133	GSE263468	GSE263468_D92	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	502	harvest
+GSE263468_D0134	GSE263468	GSE263468_D92	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	673	harvest
+GSE263468_D0136	GSE263468	GSE263468_D44	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	724	harvest
+GSE263468_D0138	GSE263468	GSE263468_D46	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	163	harvest
+GSE263468_D0140	GSE263468	GSE263468_D68	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	899	harvest
+GSE263468_D0143	GSE263468	GSE263468_D30	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	552	harvest
+GSE263468_D0144	GSE263468	GSE263468_D30	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	801	harvest
+GSE263468_D0145	GSE263468	GSE263468_D30	unsorted	dropseq	dropseq	Precuneus (BA7)	parietal	328	harvest
+GSE263468_D0146	GSE263468	GSE263468_D30	neun_sorted	dropseq	dropseq	Precuneus (BA7)	parietal	881	harvest
+GSE263468_D0147	GSE263468	GSE263468_D46	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	825	harvest
+GSE263468_D0148	GSE263468	GSE263468_D18	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	816	harvest
+GSE263468_D0149	GSE263468	GSE263468_D18	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	1340	harvest
+GSE263468_D0150	GSE263468	GSE263468_D49	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	698	harvest
+GSE263468_D0151	GSE263468	GSE263468_D49	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	809	harvest
+GSE263468_D0152	GSE263468	GSE263468_D59	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	977	harvest
+GSE263468_D0153	GSE263468	GSE263468_D59	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	1223	harvest
+GSE263468_D0154	GSE263468	GSE263468_D59	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	958	harvest
+GSE263468_D0155	GSE263468	GSE263468_D59	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1731	harvest
+GSE263468_D0156	GSE263468	GSE263468_D50	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	564	harvest
+GSE263468_D0157	GSE263468	GSE263468_D50	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	1078	harvest
+GSE263468_D0158	GSE263468	GSE263468_D94	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	567	harvest
+GSE263468_D0159	GSE263468	GSE263468_D94	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	777	harvest
+GSE263468_D0160	GSE263468	GSE263468_D124	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	400	harvest
+GSE263468_D0161	GSE263468	GSE263468_D124	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	976	harvest
+GSE263468_D0162	GSE263468	GSE263468_D24	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	484	harvest
+GSE263468_D0163	GSE263468	GSE263468_D69	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	1003	harvest
+GSE263468_D0164	GSE263468	GSE263468_D69	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	1551	harvest
+GSE263468_D0165	GSE263468	GSE263468_D92	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1122	harvest
+GSE263468_D0166	GSE263468	GSE263468_D18	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	403	harvest
+GSE263468_D0167	GSE263468	GSE263468_D42	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	908	harvest
+GSE263468_D0168	GSE263468	GSE263468_D44	unsorted	dropseq	dropseq	Precuneus (BA7)	parietal	290	harvest
+GSE263468_D0169	GSE263468	GSE263468_D44	neun_sorted	dropseq	dropseq	Precuneus (BA7)	parietal	345	harvest
+GSE263468_D0170	GSE263468	GSE263468_D46	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	815	harvest
+GSE263468_D0171	GSE263468	GSE263468_D76	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	604	harvest
+GSE263468_D0173	GSE263468	GSE263468_D103	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	57	harvest
+GSE263468_D0174	GSE263468	GSE263468_D115	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	542	harvest
+GSE263468_D0175	GSE263468	GSE263468_D115	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1035	harvest
+GSE263468_D0176	GSE263468	GSE263468_D35	unsorted	dropseq	dropseq	Precuneus (BA7)	parietal	799	harvest
+GSE263468_D0177	GSE263468	GSE263468_D35	neun_sorted	dropseq	dropseq	Precuneus (BA7)	parietal	599	harvest
+GSE263468_D0178	GSE263468	GSE263468_D126	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	610	harvest
+GSE263468_D0179	GSE263468	GSE263468_D126	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1019	harvest
+GSE263468_D0180	GSE263468	GSE263468_D73	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	374	harvest
+GSE263468_D0181	GSE263468	GSE263468_D74	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	538	harvest
+GSE263468_D0182	GSE263468	GSE263468_D95	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	185	harvest
+GSE263468_D0183	GSE263468	GSE263468_D95	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	221	harvest
+GSE263468_D0184	GSE263468	GSE263468_D12	unsorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	1219	harvest
+GSE263468_D0185	GSE263468	GSE263468_D32	unsorted	dropseq	dropseq	Precuneus (BA7)	parietal	436	harvest
+GSE263468_D0186	GSE263468	GSE263468_D32	neun_sorted	dropseq	dropseq	Precuneus (BA7)	parietal	664	harvest
+GSE263468_D0187	GSE263468	GSE263468_D35	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	1248	harvest
+GSE263468_D0190	GSE263468	GSE263468_D110	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	297	harvest
+GSE263468_D0191	GSE263468	GSE263468_D110	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	696	harvest
+GSE263468_D0192	GSE263468	GSE263468_D114	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	327	harvest
+GSE263468_D0193	GSE263468	GSE263468_D114	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	605	harvest
+GSE263468_D0194	GSE263468	GSE263468_D42	unsorted	dropseq	dropseq	Precuneus (BA7)	parietal	406	harvest
+GSE263468_D0195	GSE263468	GSE263468_D42	neun_sorted	dropseq	dropseq	Precuneus (BA7)	parietal	437	harvest
+GSE263468_D0196	GSE263468	GSE263468_D117	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	178	harvest
+GSE263468_D0197	GSE263468	GSE263468_D123	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	260	harvest
+GSE263468_D0198	GSE263468	GSE263468_D24	neun_sorted	dropseq	dropseq	Precuneus (BA7)	parietal	1330	harvest
+GSE263468_D0199	GSE263468	GSE263468_D35	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	482	harvest
+GSE263468_D0200	GSE263468	GSE263468_D73	unsorted	dropseq	dropseq	Precuneus (BA7)	parietal	675	harvest
+GSE263468_D0201	GSE263468	GSE263468_D76	neun_sorted	dropseq	dropseq	Primary visual cortex (BA17)	occipital	533	harvest
+GSE263468_D0202	GSE263468	GSE263468_D116	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	940	harvest
+GSE263468_D0203	GSE263468	GSE263468_D116	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1015	harvest
+GSE263468_D0204	GSE263468	GSE263468_D74	unsorted	dropseq	dropseq	Precuneus (BA7)	parietal	540	harvest
+GSE263468_D0205	GSE263468	GSE263468_D74	neun_sorted	dropseq	dropseq	Precuneus (BA7)	parietal	1041	harvest
+GSE263468_D0206	GSE263468	GSE263468_D94	unsorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	482	harvest
+GSE263468_D0207	GSE263468	GSE263468_D94	neun_sorted	dropseq	dropseq	Prefrontal cortex (BA9)	frontal	1027	harvest
+GSE284141_S01	GSE284141	GSE284141_D01	unsorted	10x_3p_v3	10x	Frontal cortex	frontal	8272	harvest
+GSE284141_S02	GSE284141	GSE284141_D02	unsorted	10x_3p_v3	10x	Frontal cortex	frontal	7005	harvest
+GSE284141_S03	GSE284141	GSE284141_D03	unsorted	10x_3p_v3	10x	Frontal cortex	frontal	13283	harvest
+GSE284141_S04	GSE284141	GSE284141_D04	unsorted	10x_3p_v3	10x	Frontal cortex	frontal	10807	harvest
+GSE284141_S05	GSE284141	GSE284141_D05	unsorted	10x_3p_v3	10x	Frontal cortex	frontal	10770	harvest
+GSE284141_S06	GSE284141	GSE284141_D06	unsorted	10x_3p_v3	10x	Frontal cortex	frontal	16775	harvest
+GSE284141_S07	GSE284141	GSE284141_D07	unsorted	10x_3p_v3	10x	Frontal cortex	frontal	9824	harvest
+GSE284141_S08	GSE284141	GSE284141_D08	unsorted	10x_3p_v3	10x	Frontal cortex	frontal	11849	harvest
+GSE284141_S09	GSE284141	GSE284141_D09	unsorted	10x_3p_v3	10x	Frontal cortex	frontal	17275	harvest
+GSE284141_S10	GSE284141	GSE284141_D10	unsorted	10x_3p_v3	10x	Frontal cortex	frontal	9199	harvest
+GSE284141_S11	GSE284141	GSE284141_D11	unsorted	10x_3p_v3	10x	Frontal cortex	frontal	9496	harvest
+GSE284141_S12	GSE284141	GSE284141_D12	unsorted	10x_3p_v3	10x	Frontal cortex	frontal	14221	harvest
+GSE284141_S13	GSE284141	GSE284141_D13	unsorted	10x_3p_v3	10x	Frontal cortex	frontal	13205	harvest
+GSE284141_S14	GSE284141	GSE284141_D14	unsorted	10x_3p_v3	10x	Frontal cortex	frontal	12921	harvest
+GSE284141_S15	GSE284141	GSE284141_D15	unsorted	10x_3p_v3	10x	Frontal cortex	frontal	10047	harvest
+GSE284141_S16	GSE284141	GSE284141_D16	unsorted	10x_3p_v3	10x	Frontal cortex	frontal	3457	harvest
+GSE287652_AD1	GSE287652	GSE287652_AD1	unsorted	10x_3p_v3	10x	Entorhinal cortex	entorhinal	2011	harvest
+GSE287652_AD2b	GSE287652	GSE287652_AD2b	unsorted	10x_3p_v3	10x	Entorhinal cortex	entorhinal	1140	harvest
+GSE287652_AD3b	GSE287652	GSE287652_AD3b	unsorted	10x_3p_v3	10x	Entorhinal cortex	entorhinal	2809	harvest
+GSE287652_AD4	GSE287652	GSE287652_AD4	unsorted	10x_3p_v3	10x	Entorhinal cortex	entorhinal	5124	harvest
+GSE287652_AD5	GSE287652	GSE287652_AD5	unsorted	10x_3p_v3	10x	Entorhinal cortex	entorhinal	2785	harvest
+GSE287652_C1	GSE287652	GSE287652_C1	unsorted	10x_3p_v3	10x	Entorhinal cortex	entorhinal	2054	harvest
+GSE287652_C2	GSE287652	GSE287652_C2	unsorted	10x_3p_v3	10x	Entorhinal cortex	entorhinal	1278	harvest
+GSE287652_C3	GSE287652	GSE287652_C3	unsorted	10x_3p_v3	10x	Entorhinal cortex	entorhinal	1700	harvest
+GSE287652_C4	GSE287652	GSE287652_C4	unsorted	10x_3p_v3	10x	Entorhinal cortex	entorhinal	2094	harvest
+GSE287652_C5	GSE287652	GSE287652_C5	unsorted	10x_3p_v3	10x	Entorhinal cortex	entorhinal	6711	harvest
+GSE303823_ADD_4	GSE303823	GSE303823_ADD_4	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	10796	harvest
+GSE303823_ADD_5	GSE303823	GSE303823_ADD_5	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	5985	harvest
+GSE303823_ADD_6	GSE303823	GSE303823_ADD_6	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	9511	harvest
+GSE303823_ADD_7	GSE303823	GSE303823_ADD_7	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	7200	harvest
+GSE303823_CTRL_4	GSE303823	GSE303823_CTRL_4	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	7804	harvest
+GSE303823_CTRL_5	GSE303823	GSE303823_CTRL_5	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	3642	harvest
+GSE303823_CTRL_6	GSE303823	GSE303823_CTRL_6	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	9568	harvest
+GSE303823_CTRL_7	GSE303823	GSE303823_CTRL_7	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	1121	harvest
+GSE303823_DLB_2	GSE303823	GSE303823_DLB_2	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	6783	harvest
+GSE303823_DLB_4	GSE303823	GSE303823_DLB_4	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	281	harvest
+GSE303823_DLB_5	GSE303823	GSE303823_DLB_5	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	848	harvest
+GSE303823_DLB_6	GSE303823	GSE303823_DLB_6	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	4883	harvest
+GSE303823_DLB_7	GSE303823	GSE303823_DLB_7	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	4987	harvest
+GSE303823_DLB_8	GSE303823	GSE303823_DLB_8	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	3882	harvest
+GSE303823_PDD_1	GSE303823	GSE303823_PDD_1	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	390	harvest
+GSE303823_PDD_2	GSE303823	GSE303823_PDD_2	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	303	harvest
+GSE303823_PDD_4	GSE303823	GSE303823_PDD_4	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	327	harvest
+GSE303823_PDD_5	GSE303823	GSE303823_PDD_5	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	3060	harvest
+GSE303823_PDD_7	GSE303823	GSE303823_PDD_7	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	2051	harvest
+GSE303823_PDD_9	GSE303823	GSE303823_PDD_9	unsorted	10x_3p_v3	10x	Prefrontal cortex	frontal	4048	harvest

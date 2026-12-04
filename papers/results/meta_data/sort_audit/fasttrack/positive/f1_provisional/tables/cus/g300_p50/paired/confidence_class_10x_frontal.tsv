@@ -1,0 +1,3 @@
+level	stratum	label	n_donors	mean_prob_sorted	mean_prob_unsorted	diff	diff_lo	diff_hi	lowprob_frac_sorted	lowprob_frac_unsorted	lowprob_diff	lowprob_diff_lo	lowprob_diff_hi
+class	10x_frontal	excitatory_neuron	15	0.9813946174424252	0.9827260381722477	-0.0013314207298225744	-0.003311933159699524	0.000649091700054375	0.0	0.0	0.0	0.0	0.0
+class	10x_frontal	inhibitory_neuron	15	0.9928430880412921	0.9916690391772538	0.001174048864038202	-0.0026926890372520607	0.005040786765328465	0.0	0.0	0.0	0.0	0.0

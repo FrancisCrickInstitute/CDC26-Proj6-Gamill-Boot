@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+python skills/celltype-ontology-mapper/celltype_ontology_mapper.py --input /Users/mj/Documents/Opencode/cdc26-sort-audit/decisions/author_labels/request/mapper_crosscheck_input.tsv --ontology /private/var/folders/bz/mcd91b7943dgjb_pkmry9wtc0000gn/T/opencode/a13/cl/cl-basic.obo --top-k 5 --output /Users/mj/Documents/Opencode/cdc26-sort-audit/decisions/author_labels/response/mapper_crosscheck

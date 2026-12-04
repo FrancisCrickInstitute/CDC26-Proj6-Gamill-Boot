@@ -1,0 +1,25 @@
+166 rows
+   ('class', 'excitatory_neuron') 1
+   ('class', 'inhibitory_neuron') 1
+   ('class', 'outside_vocabulary') 1
+   ('subclass', 'astrocyte') 1
+   ('subclass', 'endothelial') 1
+   ('subclass', 'excitatory_neuron') 9
+   ('subclass', 'inhibitory_neuron') 9
+   ('subclass', 'oligodendrocyte') 1
+   ('subclass', 'oligodendrocyte_precursor') 1
+   ('subclass', 'outside_vocabulary') 2
+   ('supertype', 'astrocyte') 6
+   ('supertype', 'endothelial') 3
+   ('supertype', 'excitatory_neuron') 42
+   ('supertype', 'fibroblast') 1
+   ('supertype', 'inhibitory_neuron') 67
+   ('supertype', 'lymphoid') 1
+   ('supertype', 'microglia') 5
+   ('supertype', 'mural') 3
+   ('supertype', 'oligodendrocyte') 5
+   ('supertype', 'oligodendrocyte_precursor') 4
+   ('supertype', 'other_myeloid') 2
+classes with no label at any level: ['ependymal']
+classes with no subclass of their own: ['microglia', 'other_myeloid', 'lymphoid', 'mural', 'fibroblast', 'ependymal']
+off-graph: [('SMC-SEAAD', 'CL:0000359')]

@@ -1,0 +1,57 @@
+study	source	n_cells	excitatory_neuron	inhibitory_neuron	astrocyte	oligodendrocyte	oligodendrocyte_precursor	microglia	other_myeloid	lymphoid	endothelial	mural	fibroblast	ependymal	outside_vocabulary	no_label	absent	classes_used	n_donors
+GSE138852	authors	13214	0	0	2171	7432	1078	449	0	0	98	0	0	0	1986	0	0	astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,endothelial	6
+GSE138852	custom_curated	13214	114	406	2246	7001	1335	512	0	6	27	110	3	7	500	0	947	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,lymphoid,endothelial,mural,fibroblast,ependymal	6
+GSE138852	custom_mmc	13214	197	659	2185	7145	1400	467	7	13	33	86	75	0	0	0	947	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast	6
+GSE138852	fable	13214	68	447	2289	7431	1265	442	39	9	135	53	36	5	198	0	797	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast,ependymal	6
+GSE138852	clawbio	13214	331	587	2355	7584	1339	518	0	0	32	35	66	0	0	0	367	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,endothelial,mural,fibroblast	6
+GSE138852	azimuth	13214	0	0	0	0	0	0	0	0	0	0	0	0	0	0	13214		6
+GSE138852	f2_mmc	13214	0	0	0	0	0	0	0	0	0	0	0	0	0	0	13214		6
+GSE138852	mapped	13214	210	495	2415	7800	1362	543	1	7	126	111	3	7	0	0	134	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast,ependymal	6
+GSE243292	authors	122606	39176	12286	15683	44182	6853	3982	0	0	444	0	0	0	0	0	0	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,endothelial	15
+GSE243292	custom_curated	122606	37511	11426	13916	43624	6662	3806	0	3	420	582	11	7	3725	0	913	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,lymphoid,endothelial,mural,fibroblast,ependymal	15
+GSE243292	custom_mmc	122606	37673	12497	13861	47286	6002	3112	27	13	392	553	277	0	0	0	913	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast	15
+GSE243292	fable	122606	32855	10282	12290	41830	5679	2640	197	16	327	275	152	8	1802	0	14253	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast,ependymal	15
+GSE243292	clawbio	122606	36318	10858	13035	43430	5974	3361	0	0	397	211	225	0	0	0	8797	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,endothelial,mural,fibroblast	15
+GSE243292	azimuth	122606	40030	12608	16537	38910	6715	2880	406	90	367	257	116	0	3690	0	0	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast	15
+GSE243292	f2_mmc	122606	0	0	0	0	0	0	0	0	0	0	0	0	0	0	122606		15
+GSE243292	mapped	122606	39274	11735	14791	45183	6718	3818	0	3	420	588	11	7	0	0	58	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,lymphoid,endothelial,mural,fibroblast,ependymal	15
+GSE263468	authors	424528	282930	79294	14691	36589	5770	5071	0	0	28	133	22	0	0	0	0	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,endothelial,mural,fibroblast	46
+GSE263468	custom_curated	424528	250500	72954	14548	35792	5734	4823	0	9	78	97	2	5	9807	0	30179	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,lymphoid,endothelial,mural,fibroblast,ependymal	46
+GSE263468	custom_mmc	424528	250355	80809	14943	36195	6263	4768	37	83	255	405	236	0	0	0	30179	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast	46
+GSE263468	fable	424528	246071	70993	14108	34977	5631	4665	262	19	59	52	25	9	9528	0	38129	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast,ependymal	46
+GSE263468	clawbio	424528	259587	71037	14146	35749	5725	4943	0	0	59	18	41	0	0	0	33223	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,endothelial,mural,fibroblast	46
+GSE263468	azimuth	424528	273244	79498	13788	24472	3804	3038	1857	797	61	43	34	0	23892	0	0	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast	46
+GSE263468	f2_mmc	424528	271978	87502	15281	36703	6722	5115	74	55	306	573	219	0	0	0	0	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast	46
+GSE263468	mapped	424528	281752	80195	14774	36552	5854	5109	17	12	107	128	23	5	0	0	0	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast,ependymal	46
+GSE284141	authors	178406	21171	9451	10573	27089	6398	7730	0	384	3831	2330	692	0	0	0	88757	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,lymphoid,endothelial,mural,fibroblast	16
+GSE284141	custom_curated	178406	42039	18650	12821	47133	7386	8229	0	210	3431	2338	16	4	10024	0	26125	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,lymphoid,endothelial,mural,fibroblast,ependymal	16
+GSE284141	custom_mmc	178406	42520	22303	13806	53476	7400	6904	57	255	2408	2482	670	0	0	0	26125	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast	16
+GSE284141	fable	178406	36700	16911	13662	51176	6275	7523	358	264	4283	1990	395	7	7699	0	31163	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast,ependymal	16
+GSE284141	clawbio	178406	35695	16386	13359	50374	6633	8330	0	286	6169	1922	671	0	0	0	38581	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,lymphoid,endothelial,mural,fibroblast	16
+GSE284141	azimuth	178406	52714	25358	16433	40713	8041	6629	1134	4159	2933	2196	305	0	17791	0	0	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast	16
+GSE284141	f2_mmc	178406	0	0	0	0	0	0	0	0	0	0	0	0	0	0	178406		16
+GSE284141	mapped	178406	49832	21087	16225	55758	7862	9727	43	782	6284	3221	102	5	0	0	7478	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast,ependymal	16
+GSE287652	authors	27706	0	0	0	0	0	0	0	0	0	0	0	0	0	27706	0		10
+GSE287652	custom_curated	27706	7193	2354	2336	7153	1160	1409	0	33	307	441	2	15	4624	0	679	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,lymphoid,endothelial,mural,fibroblast,ependymal	10
+GSE287652	custom_mmc	27706	8352	3762	2714	8090	1526	1440	48	55	379	472	189	0	0	0	679	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast	10
+GSE287652	fable	27706	6109	2153	2379	7472	1052	1265	64	33	933	242	94	10	2131	0	3769	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast,ependymal	10
+GSE287652	clawbio	27706	3975	1995	2381	6934	1120	1409	0	55	321	280	167	0	0	0	9069	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,lymphoid,endothelial,mural,fibroblast	10
+GSE287652	azimuth	27706	0	0	0	0	0	0	0	0	0	0	0	0	0	0	27706		10
+GSE287652	f2_mmc	27706	0	0	0	0	0	0	0	0	0	0	0	0	0	0	27706		10
+GSE287652	mapped	27706	9205	2911	2860	8071	1312	1521	13	43	813	517	30	16	0	0	394	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast,ependymal	10
+GSE303823	authors	87470	17671	19215	8905	32021	3852	3620	0	0	1047	0	0	1139	0	0	0	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,endothelial,ependymal	20
+GSE303823	custom_curated	87470	17651	7126	8589	30544	3835	3446	0	32	528	493	296	1097	13293	0	540	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,lymphoid,endothelial,mural,fibroblast,ependymal	20
+GSE303823	custom_mmc	87470	24337	11983	9988	32760	3789	2988	10	38	452	368	217	0	0	0	540	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast	20
+GSE303823	fable	87470	22578	7808	7772	30735	3594	2607	145	37	458	280	156	1071	5146	0	5083	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast,ependymal	20
+GSE303823	clawbio	87470	14858	6443	5154	23025	2207	1943	0	0	253	181	104	0	0	0	33302	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,endothelial,mural,fibroblast	20
+GSE303823	azimuth	87470	18144	18292	9020	29019	3624	2422	675	85	475	298	152	0	5264	0	0	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast	20
+GSE303823	f2_mmc	87470	0	0	0	0	0	0	0	0	0	0	0	0	0	0	87470		20
+GSE303823	mapped	87470	26815	9945	8663	32023	3895	3459	2	35	692	500	302	1106	0	0	33	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast,ependymal	20
+GSE327289	authors	37265	0	0	0	0	0	0	7240	6999	10653	6107	3751	0	2515	0	0	other_myeloid,lymphoid,endothelial,mural,fibroblast	71
+GSE327289	custom_curated	37265	2	4	555	45	2	7655	0	6079	10715	7935	2893	34	1039	0	307	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,lymphoid,endothelial,mural,fibroblast,ependymal	71
+GSE327289	custom_mmc	37265	3	21	764	69	17	7193	433	7265	11057	6243	3893	0	0	0	307	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast	71
+GSE327289	fable	37265	0	7	1251	222	1	3740	3703	6501	9757	5176	2890	1	1996	0	2020	inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast,ependymal	71
+GSE327289	clawbio	37265	0	50	855	121	0	333	2353	3349	6876	1980	1238	0	0	0	20110	inhibitory_neuron,astrocyte,oligodendrocyte,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast	71
+GSE327289	azimuth	37265	0	0	0	0	0	0	0	0	0	0	0	0	0	0	37265		71
+GSE327289	f2_mmc	37265	0	0	0	0	0	0	0	0	0	0	0	0	0	0	37265		71
+GSE327289	mapped	37265	2	7	611	132	2	7738	22	6981	10757	7958	2940	34	0	0	81	excitatory_neuron,inhibitory_neuron,astrocyte,oligodendrocyte,oligodendrocyte_precursor,microglia,other_myeloid,lymphoid,endothelial,mural,fibroblast,ependymal	71

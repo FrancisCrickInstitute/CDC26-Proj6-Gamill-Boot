@@ -1,0 +1,65 @@
+{
+  "status": "proposed",
+  "record": "decisions/label_to_class/panhuman_azimuth",
+  "made_by": {
+    "agent": "A13 (label-to-class tables)",
+    "model": "Claude Opus 5.5 (anthropic/claude-opus-5-5)",
+    "harness": "OpenCode",
+    "orchestrating_session": "ses_e2fcd48cbffePcRb3ZwQo0Jd83"
+  },
+  "made_at": "2026-11-13T12:04Z",
+  "accepted_by": null,
+  "accepted_at": null,
+  "brief": {
+    "path": "docs/prompts/dispatched/1957-a13-label-to-class-tables.md",
+    "sha256": "18f973fedb34d22ac7d347ae0892462dd6b04c29ad33f178c152abb4921c7446"
+  },
+  "cell_ontology": {
+    "release": "cl/releases/2026-06-08",
+    "file": "cl-basic.obo",
+    "url": "http://purl.obolibrary.org/obo/cl/releases/2026-06-08/cl-basic.obo",
+    "sha256": "73996c6349283e7a8cbd8183367a1cb810d0077e9c291ae0c72bd31e869f8c1c",
+    "parser": "celltype-ontology-mapper 0.2.2 (worktree commit 09e2c611), load_ontology, imported read-only"
+  },
+  "files_sha256": {
+    "request/README.md": "69d4b84437168ada02d9ef6fe67587a05129abd8c2c528cc51772aeae90d6b54",
+    "request/build_table.py": "d724702594611274f17c2681415fee5b1f2482ce5e029a4e6ce4247d17759bdc",
+    "request/extract_vocabulary.py": "5ae4eb1488f64d66b6eeefef1fb1cd7518af7218d81a113b4d1a839be2a33ccd",
+    "request/package_files/ANNotate.py": "a8fd0b271ec5edcbfb6b3448615a4e3c11fd735536442783680ddf5a812be5ab",
+    "request/package_files/ANNotate_tools.py": "25eebaa7357eaf176b9a6b808496471eeb74fcd99665ee5fce335e5a6a20bbed",
+    "request/package_files/cell_ontology_map.csv": "b8eb0668a4faedf806fc4f225c31bc038cddb8dc86bdc777173c89a32d3d30f7",
+    "request/package_files/inference_encoders.pkl": "9e652bd5b044472d4b7a81b525ff9004d32802acfa3fada8105b130e3999f779",
+    "request/package_files/panhuman_annotate_broad.csv": "8429a45878c20e4ceaaaaddd2c8dfd67d98e2b71d582857e33c65704b43cfc10",
+    "request/package_files/panhuman_annotate_fine.csv": "a1ed56b80746edeeb113ce9ee3f620e95b9ea9d533357529d6802c11027112b3",
+    "request/package_files/panhuman_annotate_medium.csv": "697e082c45e1d4f24284194f7d8d41de6fa09bf56dd2ffb8ca647e9319c6e47a",
+    "request/vocabulary_by_level.tsv": "083af64ccb38f574da1bcfe0e69748a4a29be813f8cfd1eb5d936073b9ee210d",
+    "response/build_output.txt": "5646f495e4ddfe702643e4ee8b7ecd65e91464ea5da7864945ae0c6ec9958957",
+    "response/test_output.txt": "aa3d545f6d4ccfc2ff7e0e1c41329a1b8ca0b4a08bdb1765695158477c5ce6db",
+    "decision.tsv": "30e1e6e4ea94d4c9a9f098ebefa6a153536864dbc8323de835d94ed3b0b136f7",
+    "label_to_class.tsv": "30e1e6e4ea94d4c9a9f098ebefa6a153536864dbc8323de835d94ed3b0b136f7",
+    "DECISION.md": "334f938e154f5a41a25fb692b2dcb68f895a89ada7a2669a78f0152ed00154d8"
+  },
+  "updated_at": "2026-11-13T13:24Z",
+  "classifier": {
+    "name": "panhumanpy",
+    "version": "1.0.0",
+    "model_version": "v1",
+    "weights_sha256": "fcbe1ecea36acf95e4189991bb5b6c1ace573b23c0e91b43499021fa0f7a8434"
+  },
+  "vocabulary_source": "package label encoders (inference_encoders.pkl), not data",
+  "data_used": "none; the run catalogue was used only for a membership cross-check in the tests",
+  "accepted_parts": [
+    {
+      "part": "Call 1, neuron labels: stay outside_vocabulary; NeuN-gate reading rule counts them on-target",
+      "accepted_by": "Mrinal Joshi (relayed by the orchestrating agent)",
+      "accepted_at": "2026-11-13",
+      "options_offered": "on-target / not on-target (unresolved)"
+    },
+    {
+      "part": "Call 6: other-tissue labels do not veto; the parent decides (C8 as written)",
+      "accepted_by": "Mrinal Joshi (relayed by the orchestrating agent)",
+      "accepted_at": "2026-11-13",
+      "options_offered": "no veto (C8 as written) / veto value with a contract change"
+    }
+  ]
+}

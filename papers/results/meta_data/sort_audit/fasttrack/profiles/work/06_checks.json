@@ -1,0 +1,8 @@
+{
+ "capture_reimplementation_max_abs_diff": 1.1102230246251565e-16,
+ "score_recompute_max_abs_diff": 0.0003550662310942698,
+ "boot": 2000,
+ "perm": 100000,
+ "seed": 20261113,
+ "g263_donors_resampled": 23
+}

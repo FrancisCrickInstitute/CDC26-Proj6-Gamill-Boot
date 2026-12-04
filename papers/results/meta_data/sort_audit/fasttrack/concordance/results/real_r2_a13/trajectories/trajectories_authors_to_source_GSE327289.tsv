@@ -1,0 +1,1376 @@
+study	author_label	author_class	source	source_level	value	n_cells	n_author_cells	share
+GSE327289	Unknown	[authors: outside_vocabulary]	azimuth	class	[missing: not_in_object]	2515	2515	1.000000
+GSE327289	Unknown	[authors: outside_vocabulary]	azimuth	fine	[missing: not_in_object]	2515	2515	1.000000
+GSE327289	Unknown	[authors: outside_vocabulary]	azimuth	relation	missing	2515	2515	1.000000
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	class	[missing: not_in_object]	963	2515	0.382903
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	class	astrocyte	810	2515	0.322068
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	class	other_myeloid	218	2515	0.086680
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	class	endothelial	139	2515	0.055268
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	class	oligodendrocyte	116	2515	0.046123
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	class	[missing: dropped_by_qc]	88	2515	0.034990
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	class	lymphoid	57	2515	0.022664
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	class	fibroblast	52	2515	0.020676
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	class	inhibitory_neuron	46	2515	0.018290
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	class	mural	23	2515	0.009145
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	class	microglia	3	2515	0.001193
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	coarse	[missing: not_in_object]	963	2515	0.382903
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	coarse	Astro	810	2515	0.322068
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	coarse	PVM	218	2515	0.086680
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	coarse	Endo	139	2515	0.055268
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	coarse	Oligo	116	2515	0.046123
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	coarse	[missing: dropped_by_qc]	88	2515	0.034990
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	coarse	T_NK	57	2515	0.022664
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	coarse	Fibro	52	2515	0.020676
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	coarse	Inh	46	2515	0.018290
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	coarse	Pericyte	18	2515	0.007157
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	coarse	SMC	5	2515	0.001988
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	coarse	Micro	3	2515	0.001193
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	[missing: not_in_object]	963	2515	0.382903
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Astro AQP4 SLC1A2	260	2515	0.103380
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Astro AQP4 OSMR	237	2515	0.094235
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Astro_unresolved	235	2515	0.093439
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Myeloid LSP1 LYZ	197	2515	0.078330
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Endo CLDN5 SLC7A5	118	2515	0.046918
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Oligo_unresolved	103	2515	0.040954
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	[missing: dropped_by_qc]	88	2515	0.034990
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Astro GFAP AQP1	66	2515	0.026243
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	T SKAP1 CD247	46	2515	0.018290
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	VLMC SLC47A1 SLC4A4	40	2515	0.015905
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Inh_unresolved	39	2515	0.015507
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Macro F13A1 COLEC12	16	2515	0.006362
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Astro GFAP FABP7	12	2515	0.004771
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Endo_unresolved	12	2515	0.004771
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	PC P2RY14 GRM8	12	2515	0.004771
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Oligo MOG OPALIN	11	2515	0.004374
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	T_NK_unresolved	11	2515	0.004374
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Endo CLDN5 IL1R1	8	2515	0.003181
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Pericyte_unresolved	6	2515	0.002386
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	PVM_unresolved	5	2515	0.001988
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	VLMC COL1A2 VLMCA8	5	2515	0.001988
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	VLMC COL1A2 SLC13A3	4	2515	0.001590
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Fibro_unresolved	3	2515	0.001193
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Micro_unresolved	3	2515	0.001193
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	SMC ACTA2 CNN1	3	2515	0.001193
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Oligo MOG GSN	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	SMC_unresolved	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	Endo CLDN5 DKK2	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	InN ADARB2 FAM19A1	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	InN PVALB ANOS1	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	InN PVALB HPSE	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	InN PVALB PDE3A	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	InN SST THSD7B	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	InN VIP CLSTN2	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	fine	InN VIP HS3ST3B1	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	relation	not_comparable (authors_outside_vocabulary)	1464	2515	0.582107
+GSE327289	Unknown	[authors: outside_vocabulary]	clawbio	relation	missing	1051	2515	0.417893
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	class	mural	1270	2515	0.504970
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	class	microglia	513	2515	0.203976
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	class	endothelial	240	2515	0.095427
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	class	lymphoid	139	2515	0.055268
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	class	astrocyte	119	2515	0.047316
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	class	[missing: dropped_by_qc]	114	2515	0.045328
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	class	oligodendrocyte	36	2515	0.014314
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	class	ependymal	34	2515	0.013519
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	class	fibroblast	32	2515	0.012724
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	class	[missing: outside_vocabulary]	10	2515	0.003976
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	class	inhibitory_neuron	4	2515	0.001590
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	class	excitatory_neuron	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	class	oligodendrocyte_precursor	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	coarse	Vascular	1542	2515	0.613121
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	coarse	Immune	652	2515	0.259245
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	coarse	Glia	191	2515	0.075944
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	coarse	[missing: dropped_by_qc]	114	2515	0.045328
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	coarse	[missing: outside_vocabulary]	10	2515	0.003976
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	coarse	Neuron (GABAergic)	4	2515	0.001590
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	coarse	Neuron (glutamatergic)	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	fine	SMC	1203	2515	0.478330
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	fine	Microglia-PVM	513	2515	0.203976
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	fine	Endothelial	240	2515	0.095427
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	fine	Lymphocyte (T/NK)	139	2515	0.055268
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	fine	Astrocyte	119	2515	0.047316
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	fine	[missing: dropped_by_qc]	114	2515	0.045328
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	fine	Pericyte	67	2515	0.026640
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	fine	Oligodendrocyte	36	2515	0.014314
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	fine	Ependymal-like	34	2515	0.013519
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	fine	VLMC	32	2515	0.012724
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	fine	[missing: outside_vocabulary]	10	2515	0.003976
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	fine	L2/3 IT	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	fine	OPC	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	fine	Vip	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	fine	Pvalb	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	fine	Sst	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	relation	not_comparable (authors_outside_vocabulary)	2391	2515	0.950696
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_curated	relation	missing	124	2515	0.049304
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	class	astrocyte	726	2515	0.288668
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	class	other_myeloid	464	2515	0.184493
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	class	endothelial	459	2515	0.182505
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	class	lymphoid	253	2515	0.100596
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	class	fibroblast	218	2515	0.086680
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	class	mural	140	2515	0.055666
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	class	[missing: dropped_by_qc]	114	2515	0.045328
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	class	oligodendrocyte	65	2515	0.025845
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	class	microglia	48	2515	0.019085
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	class	inhibitory_neuron	18	2515	0.007157
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	class	oligodendrocyte_precursor	10	2515	0.003976
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	coarse	Microglia-PVM	765	2515	0.304175
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	coarse	Astrocyte	726	2515	0.288668
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	coarse	Endothelial	459	2515	0.182505
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	coarse	VLMC	358	2515	0.142346
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	coarse	[missing: dropped_by_qc]	114	2515	0.045328
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	coarse	Oligodendrocyte	65	2515	0.025845
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	coarse	OPC	10	2515	0.003976
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	coarse	Sst	5	2515	0.001988
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	coarse	Vip	4	2515	0.001590
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	coarse	Pvalb	3	2515	0.001193
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	coarse	Sncg	3	2515	0.001193
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	coarse	Chandelier	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	coarse	Sst Chodl	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Monocyte	388	2515	0.154274
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Endo_2	294	2515	0.116899
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Astro_2	272	2515	0.108151
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Lymphocyte	253	2515	0.100596
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	VLMC_1	218	2515	0.086680
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Astro_6-SEAAD	217	2515	0.086282
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	[missing: dropped_by_qc]	114	2515	0.045328
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Astro_1	104	2515	0.041352
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Endo_3	86	2515	0.034195
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Astro_3	81	2515	0.032207
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Endo_1	79	2515	0.031412
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Micro-PVM_1	76	2515	0.030219
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Pericyte_1	73	2515	0.029026
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	SMC-SEAAD	43	2515	0.017097
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Astro_4	34	2515	0.013519
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Pericyte_2-SEAAD	24	2515	0.009543
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_2_1-SEAAD	23	2515	0.009145
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_4	20	2515	0.007952
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Astro_5	18	2515	0.007157
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Micro-PVM_2_3-SEAAD	18	2515	0.007157
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_1	12	2515	0.004771
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Micro-PVM_4-SEAAD	11	2515	0.004374
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Micro-PVM_3-SEAAD	10	2515	0.003976
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Micro-PVM_2_1-SEAAD	6	2515	0.002386
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	OPC_2_2-SEAAD	6	2515	0.002386
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_3	6	2515	0.002386
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Oligo_2	4	2515	0.001590
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Micro-PVM_2	3	2515	0.001193
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	OPC_2_1-SEAAD	3	2515	0.001193
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Chandelier_1	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_15	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Sncg_8	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Sst_19	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Vip_11	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	OPC_1	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Pvalb_12	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Sncg_6	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Sst Chodl_1	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Sst_2	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Sst_20	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Sst_3	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Vip_6	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	fine	Vip_9	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	relation	not_comparable (authors_outside_vocabulary)	2401	2515	0.954672
+GSE327289	Unknown	[authors: outside_vocabulary]	custom_mmc	relation	missing	114	2515	0.045328
+GSE327289	Unknown	[authors: outside_vocabulary]	f2_mmc	class	[missing: not_in_object]	2515	2515	1.000000
+GSE327289	Unknown	[authors: outside_vocabulary]	f2_mmc	coarse	[missing: not_in_object]	2515	2515	1.000000
+GSE327289	Unknown	[authors: outside_vocabulary]	f2_mmc	fine	[missing: not_in_object]	2515	2515	1.000000
+GSE327289	Unknown	[authors: outside_vocabulary]	f2_mmc	relation	missing	2515	2515	1.000000
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	class	[missing: outside_vocabulary]	798	2515	0.317296
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	class	[missing: dropped_by_qc]	464	2515	0.184493
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	class	astrocyte	354	2515	0.140755
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	class	microglia	202	2515	0.080318
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	class	other_myeloid	202	2515	0.080318
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	class	lymphoid	191	2515	0.075944
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	class	endothelial	147	2515	0.058449
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	class	mural	96	2515	0.038171
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	class	oligodendrocyte	35	2515	0.013917
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	class	fibroblast	18	2515	0.007157
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	class	inhibitory_neuron	7	2515	0.002783
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	class	oligodendrocyte_precursor	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	coarse	[missing: outside_vocabulary]	798	2515	0.317296
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	coarse	[missing: dropped_by_qc]	464	2515	0.184493
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	coarse	Astrocyte	354	2515	0.140755
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	coarse	Perivascular macrophage	202	2515	0.080318
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	coarse	T cell (T/NK not separable)	191	2515	0.075944
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	coarse	Microglia	175	2515	0.069583
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	coarse	Endothelial cell	147	2515	0.058449
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	coarse	Vascular smooth muscle cell	65	2515	0.025845
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	coarse	Oligodendrocyte	35	2515	0.013917
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	coarse	Microglia (PVM-like, CD163+/F13A1+)	27	2515	0.010736
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	coarse	Mural cell (pericyte/SMC mixed)	24	2515	0.009543
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	coarse	Fibroblast/VLMC	18	2515	0.007157
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	coarse	Inhibitory neuron	7	2515	0.002783
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	coarse	Pericyte	7	2515	0.002783
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	coarse	Oligodendrocyte precursor cell	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	[missing: outside_vocabulary]	798	2515	0.317296
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	[missing: dropped_by_qc]	464	2515	0.184493
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	Astrocyte	354	2515	0.140755
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	Perivascular macrophage	202	2515	0.080318
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	T cell (T/NK not separable)	191	2515	0.075944
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	Microglia	175	2515	0.069583
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	Endothelial cell	147	2515	0.058449
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	Vascular smooth muscle cell	65	2515	0.025845
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	Oligodendrocyte	35	2515	0.013917
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	Microglia (PVM-like, CD163+/F13A1+)	27	2515	0.010736
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	Mural cell (pericyte/SMC mixed)	24	2515	0.009543
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	Fibroblast/VLMC	18	2515	0.007157
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	Pericyte	7	2515	0.002783
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	Pvalb	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	Sst	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	Vip	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	Lamp5	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	fine	Oligodendrocyte precursor cell	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	relation	missing	1262	2515	0.501789
+GSE327289	Unknown	[authors: outside_vocabulary]	fable	relation	not_comparable (authors_outside_vocabulary)	1253	2515	0.498211
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	class	mural	1276	2515	0.507356
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	class	microglia	514	2515	0.204374
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	class	endothelial	240	2515	0.095427
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	class	astrocyte	173	2515	0.068787
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	class	lymphoid	145	2515	0.057654
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	class	oligodendrocyte	45	2515	0.017893
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	class	[missing: no_source_gives_a_class]	43	2515	0.017097
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	class	ependymal	34	2515	0.013519
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	class	fibroblast	34	2515	0.013519
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	class	inhibitory_neuron	7	2515	0.002783
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	class	excitatory_neuron	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	class	oligodendrocyte_precursor	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	custom_curated:SMC	1203	2515	0.478330
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	custom_curated:Microglia-PVM	513	2515	0.203976
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	custom_curated:Endothelial	240	2515	0.095427
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	custom_curated:Lymphocyte (T/NK)	139	2515	0.055268
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	custom_curated:Astrocyte	119	2515	0.047316
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	custom_curated:Pericyte	67	2515	0.026640
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	[missing: no_source_gives_a_class]	43	2515	0.017097
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	custom_curated:Oligodendrocyte	36	2515	0.014314
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	custom_curated:Ependymal-like	34	2515	0.013519
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	custom_curated:VLMC	32	2515	0.012724
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	clawbio:Astro_unresolved	17	2515	0.006759
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	clawbio:Astro AQP4 SLC1A2	16	2515	0.006362
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	clawbio:Astro AQP4 OSMR	7	2515	0.002783
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	clawbio:Astro GFAP AQP1	7	2515	0.002783
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	fable:Astrocyte	7	2515	0.002783
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	clawbio:Oligo_unresolved	5	2515	0.001988
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	fable:T cell (T/NK not separable)	4	2515	0.001590
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	fable:Vascular smooth muscle cell	4	2515	0.001590
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	fable:Oligodendrocyte	3	2515	0.001193
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	custom_curated:L2/3 IT	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	custom_curated:OPC	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	custom_curated:Vip	2	2515	0.000795
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	clawbio:Inh_unresolved	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	clawbio:Micro_unresolved	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	clawbio:Oligo MOG OPALIN	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	clawbio:T SKAP1 CD247	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	clawbio:T_NK_unresolved	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	clawbio:VLMC COL1A2 SLC13A3	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	clawbio:VLMC SLC47A1 SLC4A4	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	custom_curated:Pvalb	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	custom_curated:Sst	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	fable:Lamp5	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	fable:Mural cell (pericyte/SMC mixed)	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	fable:Pericyte	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	fine	fable:Pvalb	1	2515	0.000398
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	relation	not_comparable (authors_outside_vocabulary)	2472	2515	0.982903
+GSE327289	Unknown	[authors: outside_vocabulary]	mapped	relation	missing	43	2515	0.017097
+GSE327289	Arterial EC	endothelial	azimuth	class	[missing: not_in_object]	565	565	1.000000
+GSE327289	Arterial EC	endothelial	azimuth	fine	[missing: not_in_object]	565	565	1.000000
+GSE327289	Arterial EC	endothelial	azimuth	relation	missing	565	565	1.000000
+GSE327289	Arterial EC	endothelial	clawbio	class	[missing: not_in_object]	329	565	0.582301
+GSE327289	Arterial EC	endothelial	clawbio	class	endothelial	222	565	0.392920
+GSE327289	Arterial EC	endothelial	clawbio	class	[missing: dropped_by_qc]	14	565	0.024779
+GSE327289	Arterial EC	endothelial	clawbio	coarse	[missing: not_in_object]	329	565	0.582301
+GSE327289	Arterial EC	endothelial	clawbio	coarse	Endo	222	565	0.392920
+GSE327289	Arterial EC	endothelial	clawbio	coarse	[missing: dropped_by_qc]	14	565	0.024779
+GSE327289	Arterial EC	endothelial	clawbio	fine	[missing: not_in_object]	329	565	0.582301
+GSE327289	Arterial EC	endothelial	clawbio	fine	Endo CLDN5 DKK2	145	565	0.256637
+GSE327289	Arterial EC	endothelial	clawbio	fine	Endo CLDN5 SLC7A5	72	565	0.127434
+GSE327289	Arterial EC	endothelial	clawbio	fine	[missing: dropped_by_qc]	14	565	0.024779
+GSE327289	Arterial EC	endothelial	clawbio	fine	Endo CLDN5 IL1R1	4	565	0.007080
+GSE327289	Arterial EC	endothelial	clawbio	fine	Endo_unresolved	1	565	0.001770
+GSE327289	Arterial EC	endothelial	clawbio	relation	missing	343	565	0.607080
+GSE327289	Arterial EC	endothelial	clawbio	relation	not_comparable (both_subtypes_of_endothelial_no_crosswalk)	221	565	0.391150
+GSE327289	Arterial EC	endothelial	clawbio	relation	coarser	1	565	0.001770
+GSE327289	Arterial EC	endothelial	custom_curated	class	endothelial	525	565	0.929204
+GSE327289	Arterial EC	endothelial	custom_curated	class	mural	34	565	0.060177
+GSE327289	Arterial EC	endothelial	custom_curated	class	[missing: dropped_by_qc]	4	565	0.007080
+GSE327289	Arterial EC	endothelial	custom_curated	class	astrocyte	1	565	0.001770
+GSE327289	Arterial EC	endothelial	custom_curated	class	oligodendrocyte	1	565	0.001770
+GSE327289	Arterial EC	endothelial	custom_curated	coarse	Vascular	559	565	0.989381
+GSE327289	Arterial EC	endothelial	custom_curated	coarse	[missing: dropped_by_qc]	4	565	0.007080
+GSE327289	Arterial EC	endothelial	custom_curated	coarse	Glia	2	565	0.003540
+GSE327289	Arterial EC	endothelial	custom_curated	fine	Endothelial	525	565	0.929204
+GSE327289	Arterial EC	endothelial	custom_curated	fine	SMC	34	565	0.060177
+GSE327289	Arterial EC	endothelial	custom_curated	fine	[missing: dropped_by_qc]	4	565	0.007080
+GSE327289	Arterial EC	endothelial	custom_curated	fine	Astrocyte	1	565	0.001770
+GSE327289	Arterial EC	endothelial	custom_curated	fine	Oligodendrocyte	1	565	0.001770
+GSE327289	Arterial EC	endothelial	custom_curated	relation	coarser	525	565	0.929204
+GSE327289	Arterial EC	endothelial	custom_curated	relation	different	36	565	0.063717
+GSE327289	Arterial EC	endothelial	custom_curated	relation	missing	4	565	0.007080
+GSE327289	Arterial EC	endothelial	custom_mmc	class	endothelial	559	565	0.989381
+GSE327289	Arterial EC	endothelial	custom_mmc	class	[missing: dropped_by_qc]	4	565	0.007080
+GSE327289	Arterial EC	endothelial	custom_mmc	class	astrocyte	1	565	0.001770
+GSE327289	Arterial EC	endothelial	custom_mmc	class	microglia	1	565	0.001770
+GSE327289	Arterial EC	endothelial	custom_mmc	coarse	Endothelial	559	565	0.989381
+GSE327289	Arterial EC	endothelial	custom_mmc	coarse	[missing: dropped_by_qc]	4	565	0.007080
+GSE327289	Arterial EC	endothelial	custom_mmc	coarse	Astrocyte	1	565	0.001770
+GSE327289	Arterial EC	endothelial	custom_mmc	coarse	Microglia-PVM	1	565	0.001770
+GSE327289	Arterial EC	endothelial	custom_mmc	fine	Endo_1	544	565	0.962832
+GSE327289	Arterial EC	endothelial	custom_mmc	fine	Endo_2	8	565	0.014159
+GSE327289	Arterial EC	endothelial	custom_mmc	fine	Endo_3	7	565	0.012389
+GSE327289	Arterial EC	endothelial	custom_mmc	fine	[missing: dropped_by_qc]	4	565	0.007080
+GSE327289	Arterial EC	endothelial	custom_mmc	fine	Astro_5	1	565	0.001770
+GSE327289	Arterial EC	endothelial	custom_mmc	fine	Micro-PVM_4-SEAAD	1	565	0.001770
+GSE327289	Arterial EC	endothelial	custom_mmc	relation	not_comparable (both_subtypes_of_endothelial_no_crosswalk)	559	565	0.989381
+GSE327289	Arterial EC	endothelial	custom_mmc	relation	missing	4	565	0.007080
+GSE327289	Arterial EC	endothelial	custom_mmc	relation	different	2	565	0.003540
+GSE327289	Arterial EC	endothelial	f2_mmc	class	[missing: not_in_object]	565	565	1.000000
+GSE327289	Arterial EC	endothelial	f2_mmc	coarse	[missing: not_in_object]	565	565	1.000000
+GSE327289	Arterial EC	endothelial	f2_mmc	fine	[missing: not_in_object]	565	565	1.000000
+GSE327289	Arterial EC	endothelial	f2_mmc	relation	missing	565	565	1.000000
+GSE327289	Arterial EC	endothelial	fable	class	endothelial	421	565	0.745133
+GSE327289	Arterial EC	endothelial	fable	class	[missing: outside_vocabulary]	98	565	0.173451
+GSE327289	Arterial EC	endothelial	fable	class	[missing: dropped_by_qc]	42	565	0.074336
+GSE327289	Arterial EC	endothelial	fable	class	astrocyte	2	565	0.003540
+GSE327289	Arterial EC	endothelial	fable	class	other_myeloid	2	565	0.003540
+GSE327289	Arterial EC	endothelial	fable	coarse	Endothelial cell	421	565	0.745133
+GSE327289	Arterial EC	endothelial	fable	coarse	[missing: outside_vocabulary]	98	565	0.173451
+GSE327289	Arterial EC	endothelial	fable	coarse	[missing: dropped_by_qc]	42	565	0.074336
+GSE327289	Arterial EC	endothelial	fable	coarse	Astrocyte	2	565	0.003540
+GSE327289	Arterial EC	endothelial	fable	coarse	Perivascular macrophage	2	565	0.003540
+GSE327289	Arterial EC	endothelial	fable	fine	Endothelial cell	421	565	0.745133
+GSE327289	Arterial EC	endothelial	fable	fine	[missing: outside_vocabulary]	98	565	0.173451
+GSE327289	Arterial EC	endothelial	fable	fine	[missing: dropped_by_qc]	42	565	0.074336
+GSE327289	Arterial EC	endothelial	fable	fine	Astrocyte	2	565	0.003540
+GSE327289	Arterial EC	endothelial	fable	fine	Perivascular macrophage	2	565	0.003540
+GSE327289	Arterial EC	endothelial	fable	relation	coarser	421	565	0.745133
+GSE327289	Arterial EC	endothelial	fable	relation	missing	140	565	0.247788
+GSE327289	Arterial EC	endothelial	fable	relation	different	4	565	0.007080
+GSE327289	Arterial EC	endothelial	mapped	class	endothelial	527	565	0.932743
+GSE327289	Arterial EC	endothelial	mapped	class	mural	34	565	0.060177
+GSE327289	Arterial EC	endothelial	mapped	class	[missing: no_source_gives_a_class]	2	565	0.003540
+GSE327289	Arterial EC	endothelial	mapped	class	astrocyte	1	565	0.001770
+GSE327289	Arterial EC	endothelial	mapped	class	oligodendrocyte	1	565	0.001770
+GSE327289	Arterial EC	endothelial	mapped	fine	custom_curated:Endothelial	525	565	0.929204
+GSE327289	Arterial EC	endothelial	mapped	fine	custom_curated:SMC	34	565	0.060177
+GSE327289	Arterial EC	endothelial	mapped	fine	[missing: no_source_gives_a_class]	2	565	0.003540
+GSE327289	Arterial EC	endothelial	mapped	fine	clawbio:Endo CLDN5 DKK2	1	565	0.001770
+GSE327289	Arterial EC	endothelial	mapped	fine	custom_curated:Astrocyte	1	565	0.001770
+GSE327289	Arterial EC	endothelial	mapped	fine	custom_curated:Oligodendrocyte	1	565	0.001770
+GSE327289	Arterial EC	endothelial	mapped	fine	fable:Endothelial cell	1	565	0.001770
+GSE327289	Arterial EC	endothelial	mapped	relation	coarser	526	565	0.930973
+GSE327289	Arterial EC	endothelial	mapped	relation	different	36	565	0.063717
+GSE327289	Arterial EC	endothelial	mapped	relation	missing	2	565	0.003540
+GSE327289	Arterial EC	endothelial	mapped	relation	not_comparable (both_subtypes_of_endothelial_no_crosswalk)	1	565	0.001770
+GSE327289	Capillary EC	endothelial	azimuth	class	[missing: not_in_object]	8654	8654	1.000000
+GSE327289	Capillary EC	endothelial	azimuth	fine	[missing: not_in_object]	8654	8654	1.000000
+GSE327289	Capillary EC	endothelial	azimuth	relation	missing	8654	8654	1.000000
+GSE327289	Capillary EC	endothelial	clawbio	class	endothelial	5688	8654	0.657268
+GSE327289	Capillary EC	endothelial	clawbio	class	[missing: not_in_object]	2931	8654	0.338687
+GSE327289	Capillary EC	endothelial	clawbio	class	[missing: dropped_by_qc]	22	8654	0.002542
+GSE327289	Capillary EC	endothelial	clawbio	class	astrocyte	8	8654	0.000924
+GSE327289	Capillary EC	endothelial	clawbio	class	microglia	2	8654	0.000231
+GSE327289	Capillary EC	endothelial	clawbio	class	oligodendrocyte	2	8654	0.000231
+GSE327289	Capillary EC	endothelial	clawbio	class	inhibitory_neuron	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	clawbio	coarse	Endo	5688	8654	0.657268
+GSE327289	Capillary EC	endothelial	clawbio	coarse	[missing: not_in_object]	2931	8654	0.338687
+GSE327289	Capillary EC	endothelial	clawbio	coarse	[missing: dropped_by_qc]	22	8654	0.002542
+GSE327289	Capillary EC	endothelial	clawbio	coarse	Astro	8	8654	0.000924
+GSE327289	Capillary EC	endothelial	clawbio	coarse	Micro	2	8654	0.000231
+GSE327289	Capillary EC	endothelial	clawbio	coarse	Oligo	2	8654	0.000231
+GSE327289	Capillary EC	endothelial	clawbio	coarse	Inh	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	clawbio	fine	Endo CLDN5 SLC7A5	5527	8654	0.638664
+GSE327289	Capillary EC	endothelial	clawbio	fine	[missing: not_in_object]	2931	8654	0.338687
+GSE327289	Capillary EC	endothelial	clawbio	fine	Endo CLDN5 IL1R1	149	8654	0.017217
+GSE327289	Capillary EC	endothelial	clawbio	fine	[missing: dropped_by_qc]	22	8654	0.002542
+GSE327289	Capillary EC	endothelial	clawbio	fine	Endo_unresolved	12	8654	0.001387
+GSE327289	Capillary EC	endothelial	clawbio	fine	Astro_unresolved	8	8654	0.000924
+GSE327289	Capillary EC	endothelial	clawbio	fine	Micro_unresolved	2	8654	0.000231
+GSE327289	Capillary EC	endothelial	clawbio	fine	Oligo_unresolved	2	8654	0.000231
+GSE327289	Capillary EC	endothelial	clawbio	fine	Inh_unresolved	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	clawbio	relation	not_comparable (both_subtypes_of_endothelial_no_crosswalk)	5676	8654	0.655882
+GSE327289	Capillary EC	endothelial	clawbio	relation	missing	2953	8654	0.341229
+GSE327289	Capillary EC	endothelial	clawbio	relation	different	13	8654	0.001502
+GSE327289	Capillary EC	endothelial	clawbio	relation	coarser	12	8654	0.001387
+GSE327289	Capillary EC	endothelial	custom_curated	class	endothelial	8581	8654	0.991565
+GSE327289	Capillary EC	endothelial	custom_curated	class	mural	52	8654	0.006009
+GSE327289	Capillary EC	endothelial	custom_curated	class	[missing: dropped_by_qc]	19	8654	0.002196
+GSE327289	Capillary EC	endothelial	custom_curated	class	oligodendrocyte	2	8654	0.000231
+GSE327289	Capillary EC	endothelial	custom_curated	coarse	Vascular	8633	8654	0.997573
+GSE327289	Capillary EC	endothelial	custom_curated	coarse	[missing: dropped_by_qc]	19	8654	0.002196
+GSE327289	Capillary EC	endothelial	custom_curated	coarse	Glia	2	8654	0.000231
+GSE327289	Capillary EC	endothelial	custom_curated	fine	Endothelial	8581	8654	0.991565
+GSE327289	Capillary EC	endothelial	custom_curated	fine	SMC	44	8654	0.005084
+GSE327289	Capillary EC	endothelial	custom_curated	fine	[missing: dropped_by_qc]	19	8654	0.002196
+GSE327289	Capillary EC	endothelial	custom_curated	fine	Pericyte	8	8654	0.000924
+GSE327289	Capillary EC	endothelial	custom_curated	fine	Oligodendrocyte	2	8654	0.000231
+GSE327289	Capillary EC	endothelial	custom_curated	relation	coarser	8581	8654	0.991565
+GSE327289	Capillary EC	endothelial	custom_curated	relation	different	54	8654	0.006240
+GSE327289	Capillary EC	endothelial	custom_curated	relation	missing	19	8654	0.002196
+GSE327289	Capillary EC	endothelial	custom_mmc	class	endothelial	8606	8654	0.994453
+GSE327289	Capillary EC	endothelial	custom_mmc	class	[missing: dropped_by_qc]	19	8654	0.002196
+GSE327289	Capillary EC	endothelial	custom_mmc	class	mural	17	8654	0.001964
+GSE327289	Capillary EC	endothelial	custom_mmc	class	astrocyte	5	8654	0.000578
+GSE327289	Capillary EC	endothelial	custom_mmc	class	other_myeloid	3	8654	0.000347
+GSE327289	Capillary EC	endothelial	custom_mmc	class	fibroblast	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	custom_mmc	class	lymphoid	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	custom_mmc	class	microglia	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	custom_mmc	class	oligodendrocyte	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	custom_mmc	coarse	Endothelial	8606	8654	0.994453
+GSE327289	Capillary EC	endothelial	custom_mmc	coarse	[missing: dropped_by_qc]	19	8654	0.002196
+GSE327289	Capillary EC	endothelial	custom_mmc	coarse	VLMC	18	8654	0.002080
+GSE327289	Capillary EC	endothelial	custom_mmc	coarse	Astrocyte	5	8654	0.000578
+GSE327289	Capillary EC	endothelial	custom_mmc	coarse	Microglia-PVM	5	8654	0.000578
+GSE327289	Capillary EC	endothelial	custom_mmc	coarse	Oligodendrocyte	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	custom_mmc	fine	Endo_2	7385	8654	0.853363
+GSE327289	Capillary EC	endothelial	custom_mmc	fine	Endo_1	659	8654	0.076150
+GSE327289	Capillary EC	endothelial	custom_mmc	fine	Endo_3	562	8654	0.064941
+GSE327289	Capillary EC	endothelial	custom_mmc	fine	[missing: dropped_by_qc]	19	8654	0.002196
+GSE327289	Capillary EC	endothelial	custom_mmc	fine	SMC-SEAAD	8	8654	0.000924
+GSE327289	Capillary EC	endothelial	custom_mmc	fine	Pericyte_2-SEAAD	5	8654	0.000578
+GSE327289	Capillary EC	endothelial	custom_mmc	fine	Pericyte_1	4	8654	0.000462
+GSE327289	Capillary EC	endothelial	custom_mmc	fine	Astro_4	3	8654	0.000347
+GSE327289	Capillary EC	endothelial	custom_mmc	fine	Astro_6-SEAAD	2	8654	0.000231
+GSE327289	Capillary EC	endothelial	custom_mmc	fine	Monocyte	2	8654	0.000231
+GSE327289	Capillary EC	endothelial	custom_mmc	fine	Lymphocyte	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	custom_mmc	fine	Micro-PVM_1	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	custom_mmc	fine	Micro-PVM_4-SEAAD	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	custom_mmc	fine	Oligo_3	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	custom_mmc	fine	VLMC_1	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	custom_mmc	relation	not_comparable (both_subtypes_of_endothelial_no_crosswalk)	8606	8654	0.994453
+GSE327289	Capillary EC	endothelial	custom_mmc	relation	different	29	8654	0.003351
+GSE327289	Capillary EC	endothelial	custom_mmc	relation	missing	19	8654	0.002196
+GSE327289	Capillary EC	endothelial	f2_mmc	class	[missing: not_in_object]	8654	8654	1.000000
+GSE327289	Capillary EC	endothelial	f2_mmc	coarse	[missing: not_in_object]	8654	8654	1.000000
+GSE327289	Capillary EC	endothelial	f2_mmc	fine	[missing: not_in_object]	8654	8654	1.000000
+GSE327289	Capillary EC	endothelial	f2_mmc	relation	missing	8654	8654	1.000000
+GSE327289	Capillary EC	endothelial	fable	class	endothelial	7897	8654	0.912526
+GSE327289	Capillary EC	endothelial	fable	class	[missing: outside_vocabulary]	595	8654	0.068754
+GSE327289	Capillary EC	endothelial	fable	class	[missing: dropped_by_qc]	159	8654	0.018373
+GSE327289	Capillary EC	endothelial	fable	class	astrocyte	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	fable	class	lymphoid	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	fable	class	mural	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	fable	coarse	Endothelial cell	7897	8654	0.912526
+GSE327289	Capillary EC	endothelial	fable	coarse	[missing: outside_vocabulary]	595	8654	0.068754
+GSE327289	Capillary EC	endothelial	fable	coarse	[missing: dropped_by_qc]	159	8654	0.018373
+GSE327289	Capillary EC	endothelial	fable	coarse	Astrocyte	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	fable	coarse	Mural cell (pericyte/SMC mixed)	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	fable	coarse	T cell (T/NK not separable)	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	fable	fine	Endothelial cell	7897	8654	0.912526
+GSE327289	Capillary EC	endothelial	fable	fine	[missing: outside_vocabulary]	595	8654	0.068754
+GSE327289	Capillary EC	endothelial	fable	fine	[missing: dropped_by_qc]	159	8654	0.018373
+GSE327289	Capillary EC	endothelial	fable	fine	Astrocyte	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	fable	fine	Mural cell (pericyte/SMC mixed)	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	fable	fine	T cell (T/NK not separable)	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	fable	relation	coarser	7897	8654	0.912526
+GSE327289	Capillary EC	endothelial	fable	relation	missing	754	8654	0.087127
+GSE327289	Capillary EC	endothelial	fable	relation	different	3	8654	0.000347
+GSE327289	Capillary EC	endothelial	mapped	class	endothelial	8593	8654	0.992951
+GSE327289	Capillary EC	endothelial	mapped	class	mural	52	8654	0.006009
+GSE327289	Capillary EC	endothelial	mapped	class	[missing: no_source_gives_a_class]	7	8654	0.000809
+GSE327289	Capillary EC	endothelial	mapped	class	oligodendrocyte	2	8654	0.000231
+GSE327289	Capillary EC	endothelial	mapped	fine	custom_curated:Endothelial	8581	8654	0.991565
+GSE327289	Capillary EC	endothelial	mapped	fine	custom_curated:SMC	44	8654	0.005084
+GSE327289	Capillary EC	endothelial	mapped	fine	fable:Endothelial cell	11	8654	0.001271
+GSE327289	Capillary EC	endothelial	mapped	fine	custom_curated:Pericyte	8	8654	0.000924
+GSE327289	Capillary EC	endothelial	mapped	fine	[missing: no_source_gives_a_class]	7	8654	0.000809
+GSE327289	Capillary EC	endothelial	mapped	fine	custom_curated:Oligodendrocyte	2	8654	0.000231
+GSE327289	Capillary EC	endothelial	mapped	fine	clawbio:Endo CLDN5 SLC7A5	1	8654	0.000116
+GSE327289	Capillary EC	endothelial	mapped	relation	coarser	8592	8654	0.992836
+GSE327289	Capillary EC	endothelial	mapped	relation	different	54	8654	0.006240
+GSE327289	Capillary EC	endothelial	mapped	relation	missing	7	8654	0.000809
+GSE327289	Capillary EC	endothelial	mapped	relation	not_comparable (both_subtypes_of_endothelial_no_crosswalk)	1	8654	0.000116
+GSE327289	Venous EC	endothelial	azimuth	class	[missing: not_in_object]	1434	1434	1.000000
+GSE327289	Venous EC	endothelial	azimuth	fine	[missing: not_in_object]	1434	1434	1.000000
+GSE327289	Venous EC	endothelial	azimuth	relation	missing	1434	1434	1.000000
+GSE327289	Venous EC	endothelial	clawbio	class	endothelial	823	1434	0.573919
+GSE327289	Venous EC	endothelial	clawbio	class	[missing: not_in_object]	602	1434	0.419805
+GSE327289	Venous EC	endothelial	clawbio	class	[missing: dropped_by_qc]	5	1434	0.003487
+GSE327289	Venous EC	endothelial	clawbio	class	astrocyte	3	1434	0.002092
+GSE327289	Venous EC	endothelial	clawbio	class	microglia	1	1434	0.000697
+GSE327289	Venous EC	endothelial	clawbio	coarse	Endo	823	1434	0.573919
+GSE327289	Venous EC	endothelial	clawbio	coarse	[missing: not_in_object]	602	1434	0.419805
+GSE327289	Venous EC	endothelial	clawbio	coarse	[missing: dropped_by_qc]	5	1434	0.003487
+GSE327289	Venous EC	endothelial	clawbio	coarse	Astro	3	1434	0.002092
+GSE327289	Venous EC	endothelial	clawbio	coarse	Micro	1	1434	0.000697
+GSE327289	Venous EC	endothelial	clawbio	fine	[missing: not_in_object]	602	1434	0.419805
+GSE327289	Venous EC	endothelial	clawbio	fine	Endo CLDN5 IL1R1	597	1434	0.416318
+GSE327289	Venous EC	endothelial	clawbio	fine	Endo CLDN5 SLC7A5	225	1434	0.156904
+GSE327289	Venous EC	endothelial	clawbio	fine	[missing: dropped_by_qc]	5	1434	0.003487
+GSE327289	Venous EC	endothelial	clawbio	fine	Astro_unresolved	3	1434	0.002092
+GSE327289	Venous EC	endothelial	clawbio	fine	Endo_unresolved	1	1434	0.000697
+GSE327289	Venous EC	endothelial	clawbio	fine	Micro_unresolved	1	1434	0.000697
+GSE327289	Venous EC	endothelial	clawbio	relation	not_comparable (both_subtypes_of_endothelial_no_crosswalk)	822	1434	0.573222
+GSE327289	Venous EC	endothelial	clawbio	relation	missing	607	1434	0.423291
+GSE327289	Venous EC	endothelial	clawbio	relation	different	4	1434	0.002789
+GSE327289	Venous EC	endothelial	clawbio	relation	coarser	1	1434	0.000697
+GSE327289	Venous EC	endothelial	custom_curated	class	endothelial	1361	1434	0.949093
+GSE327289	Venous EC	endothelial	custom_curated	class	mural	40	1434	0.027894
+GSE327289	Venous EC	endothelial	custom_curated	class	[missing: dropped_by_qc]	31	1434	0.021618
+GSE327289	Venous EC	endothelial	custom_curated	class	oligodendrocyte	2	1434	0.001395
+GSE327289	Venous EC	endothelial	custom_curated	coarse	Vascular	1401	1434	0.976987
+GSE327289	Venous EC	endothelial	custom_curated	coarse	[missing: dropped_by_qc]	31	1434	0.021618
+GSE327289	Venous EC	endothelial	custom_curated	coarse	Glia	2	1434	0.001395
+GSE327289	Venous EC	endothelial	custom_curated	fine	Endothelial	1361	1434	0.949093
+GSE327289	Venous EC	endothelial	custom_curated	fine	SMC	40	1434	0.027894
+GSE327289	Venous EC	endothelial	custom_curated	fine	[missing: dropped_by_qc]	31	1434	0.021618
+GSE327289	Venous EC	endothelial	custom_curated	fine	Oligodendrocyte	2	1434	0.001395
+GSE327289	Venous EC	endothelial	custom_curated	relation	coarser	1361	1434	0.949093
+GSE327289	Venous EC	endothelial	custom_curated	relation	different	42	1434	0.029289
+GSE327289	Venous EC	endothelial	custom_curated	relation	missing	31	1434	0.021618
+GSE327289	Venous EC	endothelial	custom_mmc	class	endothelial	1401	1434	0.976987
+GSE327289	Venous EC	endothelial	custom_mmc	class	[missing: dropped_by_qc]	31	1434	0.021618
+GSE327289	Venous EC	endothelial	custom_mmc	class	fibroblast	1	1434	0.000697
+GSE327289	Venous EC	endothelial	custom_mmc	class	mural	1	1434	0.000697
+GSE327289	Venous EC	endothelial	custom_mmc	coarse	Endothelial	1401	1434	0.976987
+GSE327289	Venous EC	endothelial	custom_mmc	coarse	[missing: dropped_by_qc]	31	1434	0.021618
+GSE327289	Venous EC	endothelial	custom_mmc	coarse	VLMC	2	1434	0.001395
+GSE327289	Venous EC	endothelial	custom_mmc	fine	Endo_3	1208	1434	0.842399
+GSE327289	Venous EC	endothelial	custom_mmc	fine	Endo_2	189	1434	0.131799
+GSE327289	Venous EC	endothelial	custom_mmc	fine	[missing: dropped_by_qc]	31	1434	0.021618
+GSE327289	Venous EC	endothelial	custom_mmc	fine	Endo_1	4	1434	0.002789
+GSE327289	Venous EC	endothelial	custom_mmc	fine	Pericyte_1	1	1434	0.000697
+GSE327289	Venous EC	endothelial	custom_mmc	fine	VLMC_1	1	1434	0.000697
+GSE327289	Venous EC	endothelial	custom_mmc	relation	not_comparable (both_subtypes_of_endothelial_no_crosswalk)	1401	1434	0.976987
+GSE327289	Venous EC	endothelial	custom_mmc	relation	missing	31	1434	0.021618
+GSE327289	Venous EC	endothelial	custom_mmc	relation	different	2	1434	0.001395
+GSE327289	Venous EC	endothelial	f2_mmc	class	[missing: not_in_object]	1434	1434	1.000000
+GSE327289	Venous EC	endothelial	f2_mmc	coarse	[missing: not_in_object]	1434	1434	1.000000
+GSE327289	Venous EC	endothelial	f2_mmc	fine	[missing: not_in_object]	1434	1434	1.000000
+GSE327289	Venous EC	endothelial	f2_mmc	relation	missing	1434	1434	1.000000
+GSE327289	Venous EC	endothelial	fable	class	endothelial	1290	1434	0.899582
+GSE327289	Venous EC	endothelial	fable	class	[missing: outside_vocabulary]	71	1434	0.049512
+GSE327289	Venous EC	endothelial	fable	class	[missing: dropped_by_qc]	70	1434	0.048815
+GSE327289	Venous EC	endothelial	fable	class	astrocyte	2	1434	0.001395
+GSE327289	Venous EC	endothelial	fable	class	mural	1	1434	0.000697
+GSE327289	Venous EC	endothelial	fable	coarse	Endothelial cell	1290	1434	0.899582
+GSE327289	Venous EC	endothelial	fable	coarse	[missing: outside_vocabulary]	71	1434	0.049512
+GSE327289	Venous EC	endothelial	fable	coarse	[missing: dropped_by_qc]	70	1434	0.048815
+GSE327289	Venous EC	endothelial	fable	coarse	Astrocyte	2	1434	0.001395
+GSE327289	Venous EC	endothelial	fable	coarse	Mural cell (pericyte/SMC mixed)	1	1434	0.000697
+GSE327289	Venous EC	endothelial	fable	fine	Endothelial cell	1290	1434	0.899582
+GSE327289	Venous EC	endothelial	fable	fine	[missing: outside_vocabulary]	71	1434	0.049512
+GSE327289	Venous EC	endothelial	fable	fine	[missing: dropped_by_qc]	70	1434	0.048815
+GSE327289	Venous EC	endothelial	fable	fine	Astrocyte	2	1434	0.001395
+GSE327289	Venous EC	endothelial	fable	fine	Mural cell (pericyte/SMC mixed)	1	1434	0.000697
+GSE327289	Venous EC	endothelial	fable	relation	coarser	1290	1434	0.899582
+GSE327289	Venous EC	endothelial	fable	relation	missing	141	1434	0.098326
+GSE327289	Venous EC	endothelial	fable	relation	different	3	1434	0.002092
+GSE327289	Venous EC	endothelial	mapped	class	endothelial	1389	1434	0.968619
+GSE327289	Venous EC	endothelial	mapped	class	mural	40	1434	0.027894
+GSE327289	Venous EC	endothelial	mapped	class	[missing: no_source_gives_a_class]	3	1434	0.002092
+GSE327289	Venous EC	endothelial	mapped	class	oligodendrocyte	2	1434	0.001395
+GSE327289	Venous EC	endothelial	mapped	fine	custom_curated:Endothelial	1361	1434	0.949093
+GSE327289	Venous EC	endothelial	mapped	fine	custom_curated:SMC	40	1434	0.027894
+GSE327289	Venous EC	endothelial	mapped	fine	fable:Endothelial cell	28	1434	0.019526
+GSE327289	Venous EC	endothelial	mapped	fine	[missing: no_source_gives_a_class]	3	1434	0.002092
+GSE327289	Venous EC	endothelial	mapped	fine	custom_curated:Oligodendrocyte	2	1434	0.001395
+GSE327289	Venous EC	endothelial	mapped	relation	coarser	1389	1434	0.968619
+GSE327289	Venous EC	endothelial	mapped	relation	different	42	1434	0.029289
+GSE327289	Venous EC	endothelial	mapped	relation	missing	3	1434	0.002092
+GSE327289	Fibroblasts	fibroblast	azimuth	class	[missing: not_in_object]	3751	3751	1.000000
+GSE327289	Fibroblasts	fibroblast	azimuth	fine	[missing: not_in_object]	3751	3751	1.000000
+GSE327289	Fibroblasts	fibroblast	azimuth	relation	missing	3751	3751	1.000000
+GSE327289	Fibroblasts	fibroblast	clawbio	class	[missing: not_in_object]	2543	3751	0.677953
+GSE327289	Fibroblasts	fibroblast	clawbio	class	fibroblast	1186	3751	0.316182
+GSE327289	Fibroblasts	fibroblast	clawbio	class	[missing: dropped_by_qc]	17	3751	0.004532
+GSE327289	Fibroblasts	fibroblast	clawbio	class	astrocyte	3	3751	0.000800
+GSE327289	Fibroblasts	fibroblast	clawbio	class	microglia	2	3751	0.000533
+GSE327289	Fibroblasts	fibroblast	clawbio	coarse	[missing: not_in_object]	2543	3751	0.677953
+GSE327289	Fibroblasts	fibroblast	clawbio	coarse	Fibro	1186	3751	0.316182
+GSE327289	Fibroblasts	fibroblast	clawbio	coarse	[missing: dropped_by_qc]	17	3751	0.004532
+GSE327289	Fibroblasts	fibroblast	clawbio	coarse	Astro	3	3751	0.000800
+GSE327289	Fibroblasts	fibroblast	clawbio	coarse	Micro	2	3751	0.000533
+GSE327289	Fibroblasts	fibroblast	clawbio	fine	[missing: not_in_object]	2543	3751	0.677953
+GSE327289	Fibroblasts	fibroblast	clawbio	fine	VLMC COL1A2 VLMCA8	765	3751	0.203946
+GSE327289	Fibroblasts	fibroblast	clawbio	fine	VLMC COL1A2 SLC13A3	396	3751	0.105572
+GSE327289	Fibroblasts	fibroblast	clawbio	fine	Fibro_unresolved	25	3751	0.006665
+GSE327289	Fibroblasts	fibroblast	clawbio	fine	[missing: dropped_by_qc]	17	3751	0.004532
+GSE327289	Fibroblasts	fibroblast	clawbio	fine	Astro_unresolved	3	3751	0.000800
+GSE327289	Fibroblasts	fibroblast	clawbio	fine	Micro_unresolved	2	3751	0.000533
+GSE327289	Fibroblasts	fibroblast	clawbio	relation	missing	2560	3751	0.682485
+GSE327289	Fibroblasts	fibroblast	clawbio	relation	finer	1161	3751	0.309517
+GSE327289	Fibroblasts	fibroblast	clawbio	relation	same	25	3751	0.006665
+GSE327289	Fibroblasts	fibroblast	clawbio	relation	different	5	3751	0.001333
+GSE327289	Fibroblasts	fibroblast	custom_curated	class	fibroblast	2861	3751	0.762730
+GSE327289	Fibroblasts	fibroblast	custom_curated	class	astrocyte	425	3751	0.113303
+GSE327289	Fibroblasts	fibroblast	custom_curated	class	mural	414	3751	0.110371
+GSE327289	Fibroblasts	fibroblast	custom_curated	class	[missing: dropped_by_qc]	49	3751	0.013063
+GSE327289	Fibroblasts	fibroblast	custom_curated	class	microglia	2	3751	0.000533
+GSE327289	Fibroblasts	fibroblast	custom_curated	coarse	Vascular	3275	3751	0.873101
+GSE327289	Fibroblasts	fibroblast	custom_curated	coarse	Glia	425	3751	0.113303
+GSE327289	Fibroblasts	fibroblast	custom_curated	coarse	[missing: dropped_by_qc]	49	3751	0.013063
+GSE327289	Fibroblasts	fibroblast	custom_curated	coarse	Immune	2	3751	0.000533
+GSE327289	Fibroblasts	fibroblast	custom_curated	fine	VLMC	2861	3751	0.762730
+GSE327289	Fibroblasts	fibroblast	custom_curated	fine	Astrocyte	425	3751	0.113303
+GSE327289	Fibroblasts	fibroblast	custom_curated	fine	Pericyte	409	3751	0.109038
+GSE327289	Fibroblasts	fibroblast	custom_curated	fine	[missing: dropped_by_qc]	49	3751	0.013063
+GSE327289	Fibroblasts	fibroblast	custom_curated	fine	SMC	5	3751	0.001333
+GSE327289	Fibroblasts	fibroblast	custom_curated	fine	Microglia-PVM	2	3751	0.000533
+GSE327289	Fibroblasts	fibroblast	custom_curated	relation	same	2861	3751	0.762730
+GSE327289	Fibroblasts	fibroblast	custom_curated	relation	different	841	3751	0.224207
+GSE327289	Fibroblasts	fibroblast	custom_curated	relation	missing	49	3751	0.013063
+GSE327289	Fibroblasts	fibroblast	custom_mmc	class	fibroblast	3667	3751	0.977606
+GSE327289	Fibroblasts	fibroblast	custom_mmc	class	[missing: dropped_by_qc]	49	3751	0.013063
+GSE327289	Fibroblasts	fibroblast	custom_mmc	class	astrocyte	13	3751	0.003466
+GSE327289	Fibroblasts	fibroblast	custom_mmc	class	mural	9	3751	0.002399
+GSE327289	Fibroblasts	fibroblast	custom_mmc	class	oligodendrocyte_precursor	6	3751	0.001600
+GSE327289	Fibroblasts	fibroblast	custom_mmc	class	excitatory_neuron	2	3751	0.000533
+GSE327289	Fibroblasts	fibroblast	custom_mmc	class	endothelial	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	class	inhibitory_neuron	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	class	microglia	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	class	oligodendrocyte	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	class	other_myeloid	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	coarse	VLMC	3676	3751	0.980005
+GSE327289	Fibroblasts	fibroblast	custom_mmc	coarse	[missing: dropped_by_qc]	49	3751	0.013063
+GSE327289	Fibroblasts	fibroblast	custom_mmc	coarse	Astrocyte	13	3751	0.003466
+GSE327289	Fibroblasts	fibroblast	custom_mmc	coarse	OPC	6	3751	0.001600
+GSE327289	Fibroblasts	fibroblast	custom_mmc	coarse	L5 IT	2	3751	0.000533
+GSE327289	Fibroblasts	fibroblast	custom_mmc	coarse	Microglia-PVM	2	3751	0.000533
+GSE327289	Fibroblasts	fibroblast	custom_mmc	coarse	Endothelial	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	coarse	Oligodendrocyte	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	coarse	Vip	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	VLMC_1	3667	3751	0.977606
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	[missing: dropped_by_qc]	49	3751	0.013063
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	Pericyte_2-SEAAD	8	3751	0.002133
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	Astro_2	5	3751	0.001333
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	Astro_1	4	3751	0.001066
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	Astro_3	3	3751	0.000800
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	OPC_2_2-SEAAD	3	3751	0.000800
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	OPC_1	2	3751	0.000533
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	Astro_6-SEAAD	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	Endo_3	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	L5 IT_1	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	L5 IT_2	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	Micro-PVM_2_3-SEAAD	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	Monocyte	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	OPC_2_1-SEAAD	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	Oligo_2_1-SEAAD	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	SMC-SEAAD	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	fine	Vip_21	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	custom_mmc	relation	same	3667	3751	0.977606
+GSE327289	Fibroblasts	fibroblast	custom_mmc	relation	missing	49	3751	0.013063
+GSE327289	Fibroblasts	fibroblast	custom_mmc	relation	different	35	3751	0.009331
+GSE327289	Fibroblasts	fibroblast	f2_mmc	class	[missing: not_in_object]	3751	3751	1.000000
+GSE327289	Fibroblasts	fibroblast	f2_mmc	coarse	[missing: not_in_object]	3751	3751	1.000000
+GSE327289	Fibroblasts	fibroblast	f2_mmc	fine	[missing: not_in_object]	3751	3751	1.000000
+GSE327289	Fibroblasts	fibroblast	f2_mmc	relation	missing	3751	3751	1.000000
+GSE327289	Fibroblasts	fibroblast	fable	class	fibroblast	2714	3751	0.723540
+GSE327289	Fibroblasts	fibroblast	fable	class	astrocyte	876	3751	0.233538
+GSE327289	Fibroblasts	fibroblast	fable	class	[missing: dropped_by_qc]	84	3751	0.022394
+GSE327289	Fibroblasts	fibroblast	fable	class	[missing: outside_vocabulary]	70	3751	0.018662
+GSE327289	Fibroblasts	fibroblast	fable	class	mural	6	3751	0.001600
+GSE327289	Fibroblasts	fibroblast	fable	class	ependymal	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	fable	coarse	Fibroblast/VLMC	2714	3751	0.723540
+GSE327289	Fibroblasts	fibroblast	fable	coarse	Astrocyte	850	3751	0.226606
+GSE327289	Fibroblasts	fibroblast	fable	coarse	[missing: dropped_by_qc]	84	3751	0.022394
+GSE327289	Fibroblasts	fibroblast	fable	coarse	[missing: outside_vocabulary]	70	3751	0.018662
+GSE327289	Fibroblasts	fibroblast	fable	coarse	Astrocyte (GFAP-high)	26	3751	0.006931
+GSE327289	Fibroblasts	fibroblast	fable	coarse	Mural cell (pericyte/SMC mixed)	4	3751	0.001066
+GSE327289	Fibroblasts	fibroblast	fable	coarse	Ependymal cell	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	fable	coarse	Pericyte	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	fable	coarse	Vascular smooth muscle cell	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	fable	fine	Fibroblast/VLMC	2714	3751	0.723540
+GSE327289	Fibroblasts	fibroblast	fable	fine	Astrocyte	850	3751	0.226606
+GSE327289	Fibroblasts	fibroblast	fable	fine	[missing: dropped_by_qc]	84	3751	0.022394
+GSE327289	Fibroblasts	fibroblast	fable	fine	[missing: outside_vocabulary]	70	3751	0.018662
+GSE327289	Fibroblasts	fibroblast	fable	fine	Astrocyte (GFAP-high)	26	3751	0.006931
+GSE327289	Fibroblasts	fibroblast	fable	fine	Mural cell (pericyte/SMC mixed)	4	3751	0.001066
+GSE327289	Fibroblasts	fibroblast	fable	fine	Ependymal cell	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	fable	fine	Pericyte	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	fable	fine	Vascular smooth muscle cell	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	fable	relation	same	2714	3751	0.723540
+GSE327289	Fibroblasts	fibroblast	fable	relation	different	883	3751	0.235404
+GSE327289	Fibroblasts	fibroblast	fable	relation	missing	154	3751	0.041056
+GSE327289	Fibroblasts	fibroblast	mapped	class	fibroblast	2906	3751	0.774727
+GSE327289	Fibroblasts	fibroblast	mapped	class	astrocyte	425	3751	0.113303
+GSE327289	Fibroblasts	fibroblast	mapped	class	mural	414	3751	0.110371
+GSE327289	Fibroblasts	fibroblast	mapped	class	[missing: no_source_gives_a_class]	4	3751	0.001066
+GSE327289	Fibroblasts	fibroblast	mapped	class	microglia	2	3751	0.000533
+GSE327289	Fibroblasts	fibroblast	mapped	fine	custom_curated:VLMC	2861	3751	0.762730
+GSE327289	Fibroblasts	fibroblast	mapped	fine	custom_curated:Astrocyte	425	3751	0.113303
+GSE327289	Fibroblasts	fibroblast	mapped	fine	custom_curated:Pericyte	409	3751	0.109038
+GSE327289	Fibroblasts	fibroblast	mapped	fine	fable:Fibroblast/VLMC	44	3751	0.011730
+GSE327289	Fibroblasts	fibroblast	mapped	fine	custom_curated:SMC	5	3751	0.001333
+GSE327289	Fibroblasts	fibroblast	mapped	fine	[missing: no_source_gives_a_class]	4	3751	0.001066
+GSE327289	Fibroblasts	fibroblast	mapped	fine	custom_curated:Microglia-PVM	2	3751	0.000533
+GSE327289	Fibroblasts	fibroblast	mapped	fine	clawbio:VLMC COL1A2 SLC13A3	1	3751	0.000267
+GSE327289	Fibroblasts	fibroblast	mapped	relation	same	2905	3751	0.774460
+GSE327289	Fibroblasts	fibroblast	mapped	relation	different	841	3751	0.224207
+GSE327289	Fibroblasts	fibroblast	mapped	relation	missing	4	3751	0.001066
+GSE327289	Fibroblasts	fibroblast	mapped	relation	finer	1	3751	0.000267
+GSE327289	CD4 T	lymphoid	azimuth	class	[missing: not_in_object]	1241	1241	1.000000
+GSE327289	CD4 T	lymphoid	azimuth	fine	[missing: not_in_object]	1241	1241	1.000000
+GSE327289	CD4 T	lymphoid	azimuth	relation	missing	1241	1241	1.000000
+GSE327289	CD4 T	lymphoid	clawbio	class	[missing: not_in_object]	768	1241	0.618856
+GSE327289	CD4 T	lymphoid	clawbio	class	lymphoid	469	1241	0.377921
+GSE327289	CD4 T	lymphoid	clawbio	class	[missing: dropped_by_qc]	2	1241	0.001612
+GSE327289	CD4 T	lymphoid	clawbio	class	microglia	2	1241	0.001612
+GSE327289	CD4 T	lymphoid	clawbio	coarse	[missing: not_in_object]	768	1241	0.618856
+GSE327289	CD4 T	lymphoid	clawbio	coarse	T_NK	469	1241	0.377921
+GSE327289	CD4 T	lymphoid	clawbio	coarse	Micro	2	1241	0.001612
+GSE327289	CD4 T	lymphoid	clawbio	coarse	[missing: dropped_by_qc]	2	1241	0.001612
+GSE327289	CD4 T	lymphoid	clawbio	fine	[missing: not_in_object]	768	1241	0.618856
+GSE327289	CD4 T	lymphoid	clawbio	fine	T SKAP1 CD247	469	1241	0.377921
+GSE327289	CD4 T	lymphoid	clawbio	fine	Micro_unresolved	2	1241	0.001612
+GSE327289	CD4 T	lymphoid	clawbio	fine	[missing: dropped_by_qc]	2	1241	0.001612
+GSE327289	CD4 T	lymphoid	clawbio	relation	missing	770	1241	0.620467
+GSE327289	CD4 T	lymphoid	clawbio	relation	not_comparable (both_subtypes_of_lymphoid_no_crosswalk)	469	1241	0.377921
+GSE327289	CD4 T	lymphoid	clawbio	relation	different	2	1241	0.001612
+GSE327289	CD4 T	lymphoid	custom_curated	class	lymphoid	1127	1241	0.908139
+GSE327289	CD4 T	lymphoid	custom_curated	class	[missing: outside_vocabulary]	111	1241	0.089444
+GSE327289	CD4 T	lymphoid	custom_curated	class	mural	3	1241	0.002417
+GSE327289	CD4 T	lymphoid	custom_curated	coarse	Immune	1127	1241	0.908139
+GSE327289	CD4 T	lymphoid	custom_curated	coarse	[missing: outside_vocabulary]	111	1241	0.089444
+GSE327289	CD4 T	lymphoid	custom_curated	coarse	Vascular	3	1241	0.002417
+GSE327289	CD4 T	lymphoid	custom_curated	fine	Lymphocyte (T/NK)	1127	1241	0.908139
+GSE327289	CD4 T	lymphoid	custom_curated	fine	[missing: outside_vocabulary]	111	1241	0.089444
+GSE327289	CD4 T	lymphoid	custom_curated	fine	SMC	3	1241	0.002417
+GSE327289	CD4 T	lymphoid	custom_curated	relation	coarser	1127	1241	0.908139
+GSE327289	CD4 T	lymphoid	custom_curated	relation	missing	111	1241	0.089444
+GSE327289	CD4 T	lymphoid	custom_curated	relation	different	3	1241	0.002417
+GSE327289	CD4 T	lymphoid	custom_mmc	class	lymphoid	1241	1241	1.000000
+GSE327289	CD4 T	lymphoid	custom_mmc	coarse	Microglia-PVM	1241	1241	1.000000
+GSE327289	CD4 T	lymphoid	custom_mmc	fine	Lymphocyte	1241	1241	1.000000
+GSE327289	CD4 T	lymphoid	custom_mmc	relation	coarser	1241	1241	1.000000
+GSE327289	CD4 T	lymphoid	f2_mmc	class	[missing: not_in_object]	1241	1241	1.000000
+GSE327289	CD4 T	lymphoid	f2_mmc	coarse	[missing: not_in_object]	1241	1241	1.000000
+GSE327289	CD4 T	lymphoid	f2_mmc	fine	[missing: not_in_object]	1241	1241	1.000000
+GSE327289	CD4 T	lymphoid	f2_mmc	relation	missing	1241	1241	1.000000
+GSE327289	CD4 T	lymphoid	fable	class	lymphoid	1111	1241	0.895246
+GSE327289	CD4 T	lymphoid	fable	class	[missing: outside_vocabulary]	47	1241	0.037873
+GSE327289	CD4 T	lymphoid	fable	class	oligodendrocyte	41	1241	0.033038
+GSE327289	CD4 T	lymphoid	fable	class	microglia	22	1241	0.017728
+GSE327289	CD4 T	lymphoid	fable	class	[missing: dropped_by_qc]	20	1241	0.016116
+GSE327289	CD4 T	lymphoid	fable	coarse	T cell (T/NK not separable)	1111	1241	0.895246
+GSE327289	CD4 T	lymphoid	fable	coarse	[missing: outside_vocabulary]	47	1241	0.037873
+GSE327289	CD4 T	lymphoid	fable	coarse	Oligodendrocyte	41	1241	0.033038
+GSE327289	CD4 T	lymphoid	fable	coarse	Microglia	22	1241	0.017728
+GSE327289	CD4 T	lymphoid	fable	coarse	[missing: dropped_by_qc]	20	1241	0.016116
+GSE327289	CD4 T	lymphoid	fable	fine	T cell (T/NK not separable)	1111	1241	0.895246
+GSE327289	CD4 T	lymphoid	fable	fine	[missing: outside_vocabulary]	47	1241	0.037873
+GSE327289	CD4 T	lymphoid	fable	fine	Oligodendrocyte	41	1241	0.033038
+GSE327289	CD4 T	lymphoid	fable	fine	Microglia	22	1241	0.017728
+GSE327289	CD4 T	lymphoid	fable	fine	[missing: dropped_by_qc]	20	1241	0.016116
+GSE327289	CD4 T	lymphoid	fable	relation	coarser	1111	1241	0.895246
+GSE327289	CD4 T	lymphoid	fable	relation	missing	67	1241	0.053989
+GSE327289	CD4 T	lymphoid	fable	relation	different	63	1241	0.050766
+GSE327289	CD4 T	lymphoid	mapped	class	lymphoid	1217	1241	0.980661
+GSE327289	CD4 T	lymphoid	mapped	class	oligodendrocyte	15	1241	0.012087
+GSE327289	CD4 T	lymphoid	mapped	class	microglia	6	1241	0.004835
+GSE327289	CD4 T	lymphoid	mapped	class	mural	3	1241	0.002417
+GSE327289	CD4 T	lymphoid	mapped	fine	custom_curated:Lymphocyte (T/NK)	1127	1241	0.908139
+GSE327289	CD4 T	lymphoid	mapped	fine	fable:T cell (T/NK not separable)	78	1241	0.062853
+GSE327289	CD4 T	lymphoid	mapped	fine	fable:Oligodendrocyte	15	1241	0.012087
+GSE327289	CD4 T	lymphoid	mapped	fine	custom_mmc:Lymphocyte	7	1241	0.005641
+GSE327289	CD4 T	lymphoid	mapped	fine	fable:Microglia	6	1241	0.004835
+GSE327289	CD4 T	lymphoid	mapped	fine	clawbio:T SKAP1 CD247	5	1241	0.004029
+GSE327289	CD4 T	lymphoid	mapped	fine	custom_curated:SMC	3	1241	0.002417
+GSE327289	CD4 T	lymphoid	mapped	relation	coarser	1212	1241	0.976632
+GSE327289	CD4 T	lymphoid	mapped	relation	different	24	1241	0.019339
+GSE327289	CD4 T	lymphoid	mapped	relation	not_comparable (both_subtypes_of_lymphoid_no_crosswalk)	5	1241	0.004029
+GSE327289	CD8 T	lymphoid	azimuth	class	[missing: not_in_object]	3188	3188	1.000000
+GSE327289	CD8 T	lymphoid	azimuth	fine	[missing: not_in_object]	3188	3188	1.000000
+GSE327289	CD8 T	lymphoid	azimuth	relation	missing	3188	3188	1.000000
+GSE327289	CD8 T	lymphoid	clawbio	class	lymphoid	1644	3188	0.515684
+GSE327289	CD8 T	lymphoid	clawbio	class	[missing: not_in_object]	1531	3188	0.480238
+GSE327289	CD8 T	lymphoid	clawbio	class	microglia	10	3188	0.003137
+GSE327289	CD8 T	lymphoid	clawbio	class	[missing: dropped_by_qc]	3	3188	0.000941
+GSE327289	CD8 T	lymphoid	clawbio	coarse	T_NK	1644	3188	0.515684
+GSE327289	CD8 T	lymphoid	clawbio	coarse	[missing: not_in_object]	1531	3188	0.480238
+GSE327289	CD8 T	lymphoid	clawbio	coarse	Micro	10	3188	0.003137
+GSE327289	CD8 T	lymphoid	clawbio	coarse	[missing: dropped_by_qc]	3	3188	0.000941
+GSE327289	CD8 T	lymphoid	clawbio	fine	T SKAP1 CD247	1644	3188	0.515684
+GSE327289	CD8 T	lymphoid	clawbio	fine	[missing: not_in_object]	1531	3188	0.480238
+GSE327289	CD8 T	lymphoid	clawbio	fine	Micro_unresolved	10	3188	0.003137
+GSE327289	CD8 T	lymphoid	clawbio	fine	[missing: dropped_by_qc]	3	3188	0.000941
+GSE327289	CD8 T	lymphoid	clawbio	relation	not_comparable (both_subtypes_of_lymphoid_no_crosswalk)	1644	3188	0.515684
+GSE327289	CD8 T	lymphoid	clawbio	relation	missing	1534	3188	0.481179
+GSE327289	CD8 T	lymphoid	clawbio	relation	different	10	3188	0.003137
+GSE327289	CD8 T	lymphoid	custom_curated	class	lymphoid	2505	3188	0.785759
+GSE327289	CD8 T	lymphoid	custom_curated	class	[missing: outside_vocabulary]	662	3188	0.207654
+GSE327289	CD8 T	lymphoid	custom_curated	class	mural	11	3188	0.003450
+GSE327289	CD8 T	lymphoid	custom_curated	class	microglia	7	3188	0.002196
+GSE327289	CD8 T	lymphoid	custom_curated	class	oligodendrocyte	3	3188	0.000941
+GSE327289	CD8 T	lymphoid	custom_curated	coarse	Immune	2512	3188	0.787955
+GSE327289	CD8 T	lymphoid	custom_curated	coarse	[missing: outside_vocabulary]	662	3188	0.207654
+GSE327289	CD8 T	lymphoid	custom_curated	coarse	Vascular	11	3188	0.003450
+GSE327289	CD8 T	lymphoid	custom_curated	coarse	Glia	3	3188	0.000941
+GSE327289	CD8 T	lymphoid	custom_curated	fine	Lymphocyte (T/NK)	2505	3188	0.785759
+GSE327289	CD8 T	lymphoid	custom_curated	fine	[missing: outside_vocabulary]	662	3188	0.207654
+GSE327289	CD8 T	lymphoid	custom_curated	fine	SMC	11	3188	0.003450
+GSE327289	CD8 T	lymphoid	custom_curated	fine	Microglia-PVM	7	3188	0.002196
+GSE327289	CD8 T	lymphoid	custom_curated	fine	Oligodendrocyte	3	3188	0.000941
+GSE327289	CD8 T	lymphoid	custom_curated	relation	coarser	2505	3188	0.785759
+GSE327289	CD8 T	lymphoid	custom_curated	relation	missing	662	3188	0.207654
+GSE327289	CD8 T	lymphoid	custom_curated	relation	different	21	3188	0.006587
+GSE327289	CD8 T	lymphoid	custom_mmc	class	lymphoid	3187	3188	0.999686
+GSE327289	CD8 T	lymphoid	custom_mmc	class	astrocyte	1	3188	0.000314
+GSE327289	CD8 T	lymphoid	custom_mmc	coarse	Microglia-PVM	3187	3188	0.999686
+GSE327289	CD8 T	lymphoid	custom_mmc	coarse	Astrocyte	1	3188	0.000314
+GSE327289	CD8 T	lymphoid	custom_mmc	fine	Lymphocyte	3187	3188	0.999686
+GSE327289	CD8 T	lymphoid	custom_mmc	fine	Astro_1	1	3188	0.000314
+GSE327289	CD8 T	lymphoid	custom_mmc	relation	coarser	3187	3188	0.999686
+GSE327289	CD8 T	lymphoid	custom_mmc	relation	different	1	3188	0.000314
+GSE327289	CD8 T	lymphoid	f2_mmc	class	[missing: not_in_object]	3188	3188	1.000000
+GSE327289	CD8 T	lymphoid	f2_mmc	coarse	[missing: not_in_object]	3188	3188	1.000000
+GSE327289	CD8 T	lymphoid	f2_mmc	fine	[missing: not_in_object]	3188	3188	1.000000
+GSE327289	CD8 T	lymphoid	f2_mmc	relation	missing	3188	3188	1.000000
+GSE327289	CD8 T	lymphoid	fable	class	lymphoid	2843	3188	0.891782
+GSE327289	CD8 T	lymphoid	fable	class	[missing: outside_vocabulary]	136	3188	0.042660
+GSE327289	CD8 T	lymphoid	fable	class	oligodendrocyte	103	3188	0.032309
+GSE327289	CD8 T	lymphoid	fable	class	microglia	79	3188	0.024780
+GSE327289	CD8 T	lymphoid	fable	class	[missing: dropped_by_qc]	27	3188	0.008469
+GSE327289	CD8 T	lymphoid	fable	coarse	T cell (T/NK not separable)	2843	3188	0.891782
+GSE327289	CD8 T	lymphoid	fable	coarse	[missing: outside_vocabulary]	136	3188	0.042660
+GSE327289	CD8 T	lymphoid	fable	coarse	Oligodendrocyte	103	3188	0.032309
+GSE327289	CD8 T	lymphoid	fable	coarse	Microglia	79	3188	0.024780
+GSE327289	CD8 T	lymphoid	fable	coarse	[missing: dropped_by_qc]	27	3188	0.008469
+GSE327289	CD8 T	lymphoid	fable	fine	T cell (T/NK not separable)	2843	3188	0.891782
+GSE327289	CD8 T	lymphoid	fable	fine	[missing: outside_vocabulary]	136	3188	0.042660
+GSE327289	CD8 T	lymphoid	fable	fine	Oligodendrocyte	103	3188	0.032309
+GSE327289	CD8 T	lymphoid	fable	fine	Microglia	79	3188	0.024780
+GSE327289	CD8 T	lymphoid	fable	fine	[missing: dropped_by_qc]	27	3188	0.008469
+GSE327289	CD8 T	lymphoid	fable	relation	coarser	2843	3188	0.891782
+GSE327289	CD8 T	lymphoid	fable	relation	different	182	3188	0.057089
+GSE327289	CD8 T	lymphoid	fable	relation	missing	163	3188	0.051129
+GSE327289	CD8 T	lymphoid	mapped	class	lymphoid	3087	3188	0.968319
+GSE327289	CD8 T	lymphoid	mapped	class	oligodendrocyte	54	3188	0.016939
+GSE327289	CD8 T	lymphoid	mapped	class	microglia	35	3188	0.010979
+GSE327289	CD8 T	lymphoid	mapped	class	mural	11	3188	0.003450
+GSE327289	CD8 T	lymphoid	mapped	class	astrocyte	1	3188	0.000314
+GSE327289	CD8 T	lymphoid	mapped	fine	custom_curated:Lymphocyte (T/NK)	2505	3188	0.785759
+GSE327289	CD8 T	lymphoid	mapped	fine	fable:T cell (T/NK not separable)	526	3188	0.164994
+GSE327289	CD8 T	lymphoid	mapped	fine	fable:Oligodendrocyte	51	3188	0.015997
+GSE327289	CD8 T	lymphoid	mapped	fine	custom_mmc:Lymphocyte	41	3188	0.012861
+GSE327289	CD8 T	lymphoid	mapped	fine	fable:Microglia	28	3188	0.008783
+GSE327289	CD8 T	lymphoid	mapped	fine	clawbio:T SKAP1 CD247	15	3188	0.004705
+GSE327289	CD8 T	lymphoid	mapped	fine	custom_curated:SMC	11	3188	0.003450
+GSE327289	CD8 T	lymphoid	mapped	fine	custom_curated:Microglia-PVM	7	3188	0.002196
+GSE327289	CD8 T	lymphoid	mapped	fine	custom_curated:Oligodendrocyte	3	3188	0.000941
+GSE327289	CD8 T	lymphoid	mapped	fine	custom_mmc:Astro_1	1	3188	0.000314
+GSE327289	CD8 T	lymphoid	mapped	relation	coarser	3072	3188	0.963614
+GSE327289	CD8 T	lymphoid	mapped	relation	different	101	3188	0.031681
+GSE327289	CD8 T	lymphoid	mapped	relation	not_comparable (both_subtypes_of_lymphoid_no_crosswalk)	15	3188	0.004705
+GSE327289	NK	lymphoid	azimuth	class	[missing: not_in_object]	868	868	1.000000
+GSE327289	NK	lymphoid	azimuth	fine	[missing: not_in_object]	868	868	1.000000
+GSE327289	NK	lymphoid	azimuth	relation	missing	868	868	1.000000
+GSE327289	NK	lymphoid	clawbio	class	lymphoid	496	868	0.571429
+GSE327289	NK	lymphoid	clawbio	class	[missing: not_in_object]	371	868	0.427419
+GSE327289	NK	lymphoid	clawbio	class	microglia	1	868	0.001152
+GSE327289	NK	lymphoid	clawbio	coarse	T_NK	496	868	0.571429
+GSE327289	NK	lymphoid	clawbio	coarse	[missing: not_in_object]	371	868	0.427419
+GSE327289	NK	lymphoid	clawbio	coarse	Micro	1	868	0.001152
+GSE327289	NK	lymphoid	clawbio	fine	T SKAP1 CD247	496	868	0.571429
+GSE327289	NK	lymphoid	clawbio	fine	[missing: not_in_object]	371	868	0.427419
+GSE327289	NK	lymphoid	clawbio	fine	Micro_unresolved	1	868	0.001152
+GSE327289	NK	lymphoid	clawbio	relation	not_comparable (both_subtypes_of_lymphoid_no_crosswalk)	496	868	0.571429
+GSE327289	NK	lymphoid	clawbio	relation	missing	371	868	0.427419
+GSE327289	NK	lymphoid	clawbio	relation	different	1	868	0.001152
+GSE327289	NK	lymphoid	custom_curated	class	lymphoid	817	868	0.941244
+GSE327289	NK	lymphoid	custom_curated	class	[missing: outside_vocabulary]	47	868	0.054147
+GSE327289	NK	lymphoid	custom_curated	class	microglia	2	868	0.002304
+GSE327289	NK	lymphoid	custom_curated	class	mural	1	868	0.001152
+GSE327289	NK	lymphoid	custom_curated	class	oligodendrocyte	1	868	0.001152
+GSE327289	NK	lymphoid	custom_curated	coarse	Immune	819	868	0.943548
+GSE327289	NK	lymphoid	custom_curated	coarse	[missing: outside_vocabulary]	47	868	0.054147
+GSE327289	NK	lymphoid	custom_curated	coarse	Glia	1	868	0.001152
+GSE327289	NK	lymphoid	custom_curated	coarse	Vascular	1	868	0.001152
+GSE327289	NK	lymphoid	custom_curated	fine	Lymphocyte (T/NK)	817	868	0.941244
+GSE327289	NK	lymphoid	custom_curated	fine	[missing: outside_vocabulary]	47	868	0.054147
+GSE327289	NK	lymphoid	custom_curated	fine	Microglia-PVM	2	868	0.002304
+GSE327289	NK	lymphoid	custom_curated	fine	Oligodendrocyte	1	868	0.001152
+GSE327289	NK	lymphoid	custom_curated	fine	SMC	1	868	0.001152
+GSE327289	NK	lymphoid	custom_curated	relation	coarser	817	868	0.941244
+GSE327289	NK	lymphoid	custom_curated	relation	missing	47	868	0.054147
+GSE327289	NK	lymphoid	custom_curated	relation	different	4	868	0.004608
+GSE327289	NK	lymphoid	custom_mmc	class	lymphoid	868	868	1.000000
+GSE327289	NK	lymphoid	custom_mmc	coarse	Microglia-PVM	868	868	1.000000
+GSE327289	NK	lymphoid	custom_mmc	fine	Lymphocyte	868	868	1.000000
+GSE327289	NK	lymphoid	custom_mmc	relation	coarser	868	868	1.000000
+GSE327289	NK	lymphoid	f2_mmc	class	[missing: not_in_object]	868	868	1.000000
+GSE327289	NK	lymphoid	f2_mmc	coarse	[missing: not_in_object]	868	868	1.000000
+GSE327289	NK	lymphoid	f2_mmc	fine	[missing: not_in_object]	868	868	1.000000
+GSE327289	NK	lymphoid	f2_mmc	relation	missing	868	868	1.000000
+GSE327289	NK	lymphoid	fable	class	lymphoid	779	868	0.897465
+GSE327289	NK	lymphoid	fable	class	[missing: outside_vocabulary]	40	868	0.046083
+GSE327289	NK	lymphoid	fable	class	microglia	26	868	0.029954
+GSE327289	NK	lymphoid	fable	class	[missing: dropped_by_qc]	13	868	0.014977
+GSE327289	NK	lymphoid	fable	class	oligodendrocyte	10	868	0.011521
+GSE327289	NK	lymphoid	fable	coarse	T cell (T/NK not separable)	779	868	0.897465
+GSE327289	NK	lymphoid	fable	coarse	[missing: outside_vocabulary]	40	868	0.046083
+GSE327289	NK	lymphoid	fable	coarse	Microglia	25	868	0.028802
+GSE327289	NK	lymphoid	fable	coarse	[missing: dropped_by_qc]	13	868	0.014977
+GSE327289	NK	lymphoid	fable	coarse	Oligodendrocyte	10	868	0.011521
+GSE327289	NK	lymphoid	fable	coarse	Microglia (PVM-like, CD163+/F13A1+)	1	868	0.001152
+GSE327289	NK	lymphoid	fable	fine	T cell (T/NK not separable)	779	868	0.897465
+GSE327289	NK	lymphoid	fable	fine	[missing: outside_vocabulary]	40	868	0.046083
+GSE327289	NK	lymphoid	fable	fine	Microglia	25	868	0.028802
+GSE327289	NK	lymphoid	fable	fine	[missing: dropped_by_qc]	13	868	0.014977
+GSE327289	NK	lymphoid	fable	fine	Oligodendrocyte	10	868	0.011521
+GSE327289	NK	lymphoid	fable	fine	Microglia (PVM-like, CD163+/F13A1+)	1	868	0.001152
+GSE327289	NK	lymphoid	fable	relation	coarser	779	868	0.897465
+GSE327289	NK	lymphoid	fable	relation	missing	53	868	0.061060
+GSE327289	NK	lymphoid	fable	relation	different	36	868	0.041475
+GSE327289	NK	lymphoid	mapped	class	lymphoid	856	868	0.986175
+GSE327289	NK	lymphoid	mapped	class	microglia	7	868	0.008065
+GSE327289	NK	lymphoid	mapped	class	oligodendrocyte	4	868	0.004608
+GSE327289	NK	lymphoid	mapped	class	mural	1	868	0.001152
+GSE327289	NK	lymphoid	mapped	fine	custom_curated:Lymphocyte (T/NK)	817	868	0.941244
+GSE327289	NK	lymphoid	mapped	fine	fable:T cell (T/NK not separable)	34	868	0.039171
+GSE327289	NK	lymphoid	mapped	fine	fable:Microglia	5	868	0.005760
+GSE327289	NK	lymphoid	mapped	fine	custom_mmc:Lymphocyte	3	868	0.003456
+GSE327289	NK	lymphoid	mapped	fine	fable:Oligodendrocyte	3	868	0.003456
+GSE327289	NK	lymphoid	mapped	fine	clawbio:T SKAP1 CD247	2	868	0.002304
+GSE327289	NK	lymphoid	mapped	fine	custom_curated:Microglia-PVM	2	868	0.002304
+GSE327289	NK	lymphoid	mapped	fine	custom_curated:Oligodendrocyte	1	868	0.001152
+GSE327289	NK	lymphoid	mapped	fine	custom_curated:SMC	1	868	0.001152
+GSE327289	NK	lymphoid	mapped	relation	coarser	854	868	0.983871
+GSE327289	NK	lymphoid	mapped	relation	different	12	868	0.013825
+GSE327289	NK	lymphoid	mapped	relation	not_comparable (both_subtypes_of_lymphoid_no_crosswalk)	2	868	0.002304
+GSE327289	other T	lymphoid	azimuth	class	[missing: not_in_object]	1702	1702	1.000000
+GSE327289	other T	lymphoid	azimuth	fine	[missing: not_in_object]	1702	1702	1.000000
+GSE327289	other T	lymphoid	azimuth	relation	missing	1702	1702	1.000000
+GSE327289	other T	lymphoid	clawbio	class	[missing: not_in_object]	1016	1702	0.596945
+GSE327289	other T	lymphoid	clawbio	class	lymphoid	683	1702	0.401293
+GSE327289	other T	lymphoid	clawbio	class	[missing: dropped_by_qc]	3	1702	0.001763
+GSE327289	other T	lymphoid	clawbio	coarse	[missing: not_in_object]	1016	1702	0.596945
+GSE327289	other T	lymphoid	clawbio	coarse	T_NK	683	1702	0.401293
+GSE327289	other T	lymphoid	clawbio	coarse	[missing: dropped_by_qc]	3	1702	0.001763
+GSE327289	other T	lymphoid	clawbio	fine	[missing: not_in_object]	1016	1702	0.596945
+GSE327289	other T	lymphoid	clawbio	fine	T SKAP1 CD247	683	1702	0.401293
+GSE327289	other T	lymphoid	clawbio	fine	[missing: dropped_by_qc]	3	1702	0.001763
+GSE327289	other T	lymphoid	clawbio	relation	missing	1019	1702	0.598707
+GSE327289	other T	lymphoid	clawbio	relation	not_comparable (both_subtypes_of_lymphoid_no_crosswalk)	683	1702	0.401293
+GSE327289	other T	lymphoid	custom_curated	class	lymphoid	1490	1702	0.875441
+GSE327289	other T	lymphoid	custom_curated	class	[missing: outside_vocabulary]	208	1702	0.122209
+GSE327289	other T	lymphoid	custom_curated	class	mural	4	1702	0.002350
+GSE327289	other T	lymphoid	custom_curated	coarse	Immune	1490	1702	0.875441
+GSE327289	other T	lymphoid	custom_curated	coarse	[missing: outside_vocabulary]	208	1702	0.122209
+GSE327289	other T	lymphoid	custom_curated	coarse	Vascular	4	1702	0.002350
+GSE327289	other T	lymphoid	custom_curated	fine	Lymphocyte (T/NK)	1490	1702	0.875441
+GSE327289	other T	lymphoid	custom_curated	fine	[missing: outside_vocabulary]	208	1702	0.122209
+GSE327289	other T	lymphoid	custom_curated	fine	SMC	4	1702	0.002350
+GSE327289	other T	lymphoid	custom_curated	relation	coarser	1490	1702	0.875441
+GSE327289	other T	lymphoid	custom_curated	relation	missing	208	1702	0.122209
+GSE327289	other T	lymphoid	custom_curated	relation	different	4	1702	0.002350
+GSE327289	other T	lymphoid	custom_mmc	class	lymphoid	1702	1702	1.000000
+GSE327289	other T	lymphoid	custom_mmc	coarse	Microglia-PVM	1702	1702	1.000000
+GSE327289	other T	lymphoid	custom_mmc	fine	Lymphocyte	1702	1702	1.000000
+GSE327289	other T	lymphoid	custom_mmc	relation	coarser	1702	1702	1.000000
+GSE327289	other T	lymphoid	f2_mmc	class	[missing: not_in_object]	1702	1702	1.000000
+GSE327289	other T	lymphoid	f2_mmc	coarse	[missing: not_in_object]	1702	1702	1.000000
+GSE327289	other T	lymphoid	f2_mmc	fine	[missing: not_in_object]	1702	1702	1.000000
+GSE327289	other T	lymphoid	f2_mmc	relation	missing	1702	1702	1.000000
+GSE327289	other T	lymphoid	fable	class	lymphoid	1537	1702	0.903055
+GSE327289	other T	lymphoid	fable	class	[missing: outside_vocabulary]	60	1702	0.035253
+GSE327289	other T	lymphoid	fable	class	microglia	37	1702	0.021739
+GSE327289	other T	lymphoid	fable	class	[missing: dropped_by_qc]	36	1702	0.021152
+GSE327289	other T	lymphoid	fable	class	oligodendrocyte	32	1702	0.018801
+GSE327289	other T	lymphoid	fable	coarse	T cell (T/NK not separable)	1537	1702	0.903055
+GSE327289	other T	lymphoid	fable	coarse	[missing: outside_vocabulary]	60	1702	0.035253
+GSE327289	other T	lymphoid	fable	coarse	Microglia	37	1702	0.021739
+GSE327289	other T	lymphoid	fable	coarse	[missing: dropped_by_qc]	36	1702	0.021152
+GSE327289	other T	lymphoid	fable	coarse	Oligodendrocyte	32	1702	0.018801
+GSE327289	other T	lymphoid	fable	fine	T cell (T/NK not separable)	1537	1702	0.903055
+GSE327289	other T	lymphoid	fable	fine	[missing: outside_vocabulary]	60	1702	0.035253
+GSE327289	other T	lymphoid	fable	fine	Microglia	37	1702	0.021739
+GSE327289	other T	lymphoid	fable	fine	[missing: dropped_by_qc]	36	1702	0.021152
+GSE327289	other T	lymphoid	fable	fine	Oligodendrocyte	32	1702	0.018801
+GSE327289	other T	lymphoid	fable	relation	coarser	1537	1702	0.903055
+GSE327289	other T	lymphoid	fable	relation	missing	96	1702	0.056404
+GSE327289	other T	lymphoid	fable	relation	different	69	1702	0.040541
+GSE327289	other T	lymphoid	mapped	class	lymphoid	1675	1702	0.984136
+GSE327289	other T	lymphoid	mapped	class	microglia	14	1702	0.008226
+GSE327289	other T	lymphoid	mapped	class	oligodendrocyte	9	1702	0.005288
+GSE327289	other T	lymphoid	mapped	class	mural	4	1702	0.002350
+GSE327289	other T	lymphoid	mapped	fine	custom_curated:Lymphocyte (T/NK)	1490	1702	0.875441
+GSE327289	other T	lymphoid	mapped	fine	fable:T cell (T/NK not separable)	161	1702	0.094595
+GSE327289	other T	lymphoid	mapped	fine	custom_mmc:Lymphocyte	18	1702	0.010576
+GSE327289	other T	lymphoid	mapped	fine	fable:Microglia	14	1702	0.008226
+GSE327289	other T	lymphoid	mapped	fine	fable:Oligodendrocyte	9	1702	0.005288
+GSE327289	other T	lymphoid	mapped	fine	clawbio:T SKAP1 CD247	6	1702	0.003525
+GSE327289	other T	lymphoid	mapped	fine	custom_curated:SMC	4	1702	0.002350
+GSE327289	other T	lymphoid	mapped	relation	coarser	1669	1702	0.980611
+GSE327289	other T	lymphoid	mapped	relation	different	27	1702	0.015864
+GSE327289	other T	lymphoid	mapped	relation	not_comparable (both_subtypes_of_lymphoid_no_crosswalk)	6	1702	0.003525
+GSE327289	Pericytes	mural	azimuth	class	[missing: not_in_object]	5161	5161	1.000000
+GSE327289	Pericytes	mural	azimuth	fine	[missing: not_in_object]	5161	5161	1.000000
+GSE327289	Pericytes	mural	azimuth	relation	missing	5161	5161	1.000000
+GSE327289	Pericytes	mural	clawbio	class	[missing: not_in_object]	3181	5161	0.616353
+GSE327289	Pericytes	mural	clawbio	class	mural	1781	5161	0.345088
+GSE327289	Pericytes	mural	clawbio	class	[missing: dropped_by_qc]	190	5161	0.036815
+GSE327289	Pericytes	mural	clawbio	class	astrocyte	3	5161	0.000581
+GSE327289	Pericytes	mural	clawbio	class	endothelial	2	5161	0.000388
+GSE327289	Pericytes	mural	clawbio	class	inhibitory_neuron	2	5161	0.000388
+GSE327289	Pericytes	mural	clawbio	class	microglia	1	5161	0.000194
+GSE327289	Pericytes	mural	clawbio	class	oligodendrocyte	1	5161	0.000194
+GSE327289	Pericytes	mural	clawbio	coarse	[missing: not_in_object]	3181	5161	0.616353
+GSE327289	Pericytes	mural	clawbio	coarse	Pericyte	1780	5161	0.344894
+GSE327289	Pericytes	mural	clawbio	coarse	[missing: dropped_by_qc]	190	5161	0.036815
+GSE327289	Pericytes	mural	clawbio	coarse	Astro	3	5161	0.000581
+GSE327289	Pericytes	mural	clawbio	coarse	Endo	2	5161	0.000388
+GSE327289	Pericytes	mural	clawbio	coarse	Inh	2	5161	0.000388
+GSE327289	Pericytes	mural	clawbio	coarse	Micro	1	5161	0.000194
+GSE327289	Pericytes	mural	clawbio	coarse	Oligo	1	5161	0.000194
+GSE327289	Pericytes	mural	clawbio	coarse	SMC	1	5161	0.000194
+GSE327289	Pericytes	mural	clawbio	fine	[missing: not_in_object]	3181	5161	0.616353
+GSE327289	Pericytes	mural	clawbio	fine	PC P2RY14 GRM8	1769	5161	0.342763
+GSE327289	Pericytes	mural	clawbio	fine	[missing: dropped_by_qc]	190	5161	0.036815
+GSE327289	Pericytes	mural	clawbio	fine	Pericyte_unresolved	11	5161	0.002131
+GSE327289	Pericytes	mural	clawbio	fine	Astro_unresolved	2	5161	0.000388
+GSE327289	Pericytes	mural	clawbio	fine	Inh_unresolved	2	5161	0.000388
+GSE327289	Pericytes	mural	clawbio	fine	Astro AQP4 OSMR	1	5161	0.000194
+GSE327289	Pericytes	mural	clawbio	fine	Endo CLDN5 SLC7A5	1	5161	0.000194
+GSE327289	Pericytes	mural	clawbio	fine	Endo_unresolved	1	5161	0.000194
+GSE327289	Pericytes	mural	clawbio	fine	Micro_unresolved	1	5161	0.000194
+GSE327289	Pericytes	mural	clawbio	fine	Oligo_unresolved	1	5161	0.000194
+GSE327289	Pericytes	mural	clawbio	fine	SMC_unresolved	1	5161	0.000194
+GSE327289	Pericytes	mural	clawbio	relation	missing	3371	5161	0.653168
+GSE327289	Pericytes	mural	clawbio	relation	not_comparable (both_subtypes_of_mural_no_crosswalk)	1769	5161	0.342763
+GSE327289	Pericytes	mural	clawbio	relation	coarser	12	5161	0.002325
+GSE327289	Pericytes	mural	clawbio	relation	different	9	5161	0.001744
+GSE327289	Pericytes	mural	custom_curated	class	mural	5123	5161	0.992637
+GSE327289	Pericytes	mural	custom_curated	class	[missing: dropped_by_qc]	24	5161	0.004650
+GSE327289	Pericytes	mural	custom_curated	class	astrocyte	7	5161	0.001356
+GSE327289	Pericytes	mural	custom_curated	class	endothelial	6	5161	0.001163
+GSE327289	Pericytes	mural	custom_curated	class	[missing: outside_vocabulary]	1	5161	0.000194
+GSE327289	Pericytes	mural	custom_curated	coarse	Vascular	5129	5161	0.993800
+GSE327289	Pericytes	mural	custom_curated	coarse	[missing: dropped_by_qc]	24	5161	0.004650
+GSE327289	Pericytes	mural	custom_curated	coarse	Glia	7	5161	0.001356
+GSE327289	Pericytes	mural	custom_curated	coarse	[missing: outside_vocabulary]	1	5161	0.000194
+GSE327289	Pericytes	mural	custom_curated	fine	Pericyte	4968	5161	0.962604
+GSE327289	Pericytes	mural	custom_curated	fine	SMC	155	5161	0.030033
+GSE327289	Pericytes	mural	custom_curated	fine	[missing: dropped_by_qc]	24	5161	0.004650
+GSE327289	Pericytes	mural	custom_curated	fine	Astrocyte	7	5161	0.001356
+GSE327289	Pericytes	mural	custom_curated	fine	Endothelial	6	5161	0.001163
+GSE327289	Pericytes	mural	custom_curated	fine	[missing: outside_vocabulary]	1	5161	0.000194
+GSE327289	Pericytes	mural	custom_curated	relation	same	4968	5161	0.962604
+GSE327289	Pericytes	mural	custom_curated	relation	not_comparable (both_subtypes_of_mural_no_crosswalk)	155	5161	0.030033
+GSE327289	Pericytes	mural	custom_curated	relation	missing	25	5161	0.004844
+GSE327289	Pericytes	mural	custom_curated	relation	different	13	5161	0.002519
+GSE327289	Pericytes	mural	custom_mmc	class	mural	5128	5161	0.993606
+GSE327289	Pericytes	mural	custom_mmc	class	[missing: dropped_by_qc]	24	5161	0.004650
+GSE327289	Pericytes	mural	custom_mmc	class	astrocyte	5	5161	0.000969
+GSE327289	Pericytes	mural	custom_mmc	class	fibroblast	2	5161	0.000388
+GSE327289	Pericytes	mural	custom_mmc	class	endothelial	1	5161	0.000194
+GSE327289	Pericytes	mural	custom_mmc	class	inhibitory_neuron	1	5161	0.000194
+GSE327289	Pericytes	mural	custom_mmc	coarse	VLMC	5130	5161	0.993993
+GSE327289	Pericytes	mural	custom_mmc	coarse	[missing: dropped_by_qc]	24	5161	0.004650
+GSE327289	Pericytes	mural	custom_mmc	coarse	Astrocyte	5	5161	0.000969
+GSE327289	Pericytes	mural	custom_mmc	coarse	Endothelial	1	5161	0.000194
+GSE327289	Pericytes	mural	custom_mmc	coarse	Sncg	1	5161	0.000194
+GSE327289	Pericytes	mural	custom_mmc	fine	Pericyte_1	4317	5161	0.836466
+GSE327289	Pericytes	mural	custom_mmc	fine	Pericyte_2-SEAAD	485	5161	0.093974
+GSE327289	Pericytes	mural	custom_mmc	fine	SMC-SEAAD	326	5161	0.063166
+GSE327289	Pericytes	mural	custom_mmc	fine	[missing: dropped_by_qc]	24	5161	0.004650
+GSE327289	Pericytes	mural	custom_mmc	fine	Astro_5	2	5161	0.000388
+GSE327289	Pericytes	mural	custom_mmc	fine	VLMC_1	2	5161	0.000388
+GSE327289	Pericytes	mural	custom_mmc	fine	Astro_1	1	5161	0.000194
+GSE327289	Pericytes	mural	custom_mmc	fine	Astro_2	1	5161	0.000194
+GSE327289	Pericytes	mural	custom_mmc	fine	Astro_6-SEAAD	1	5161	0.000194
+GSE327289	Pericytes	mural	custom_mmc	fine	Endo_2	1	5161	0.000194
+GSE327289	Pericytes	mural	custom_mmc	fine	Sncg_4	1	5161	0.000194
+GSE327289	Pericytes	mural	custom_mmc	relation	not_comparable (both_subtypes_of_mural_no_crosswalk)	5128	5161	0.993606
+GSE327289	Pericytes	mural	custom_mmc	relation	missing	24	5161	0.004650
+GSE327289	Pericytes	mural	custom_mmc	relation	different	9	5161	0.001744
+GSE327289	Pericytes	mural	f2_mmc	class	[missing: not_in_object]	5161	5161	1.000000
+GSE327289	Pericytes	mural	f2_mmc	coarse	[missing: not_in_object]	5161	5161	1.000000
+GSE327289	Pericytes	mural	f2_mmc	fine	[missing: not_in_object]	5161	5161	1.000000
+GSE327289	Pericytes	mural	f2_mmc	relation	missing	5161	5161	1.000000
+GSE327289	Pericytes	mural	fable	class	mural	4509	5161	0.873668
+GSE327289	Pericytes	mural	fable	class	[missing: dropped_by_qc]	461	5161	0.089324
+GSE327289	Pericytes	mural	fable	class	fibroblast	154	5161	0.029839
+GSE327289	Pericytes	mural	fable	class	[missing: outside_vocabulary]	24	5161	0.004650
+GSE327289	Pericytes	mural	fable	class	astrocyte	10	5161	0.001938
+GSE327289	Pericytes	mural	fable	class	microglia	3	5161	0.000581
+GSE327289	Pericytes	mural	fable	coarse	Pericyte	3619	5161	0.701221
+GSE327289	Pericytes	mural	fable	coarse	Mural cell (pericyte/SMC mixed)	734	5161	0.142220
+GSE327289	Pericytes	mural	fable	coarse	[missing: dropped_by_qc]	461	5161	0.089324
+GSE327289	Pericytes	mural	fable	coarse	Vascular smooth muscle cell	156	5161	0.030227
+GSE327289	Pericytes	mural	fable	coarse	Fibroblast/VLMC	154	5161	0.029839
+GSE327289	Pericytes	mural	fable	coarse	[missing: outside_vocabulary]	24	5161	0.004650
+GSE327289	Pericytes	mural	fable	coarse	Astrocyte	9	5161	0.001744
+GSE327289	Pericytes	mural	fable	coarse	Microglia	3	5161	0.000581
+GSE327289	Pericytes	mural	fable	coarse	Astrocyte (GFAP-high)	1	5161	0.000194
+GSE327289	Pericytes	mural	fable	fine	Pericyte	3619	5161	0.701221
+GSE327289	Pericytes	mural	fable	fine	Mural cell (pericyte/SMC mixed)	734	5161	0.142220
+GSE327289	Pericytes	mural	fable	fine	[missing: dropped_by_qc]	461	5161	0.089324
+GSE327289	Pericytes	mural	fable	fine	Vascular smooth muscle cell	156	5161	0.030227
+GSE327289	Pericytes	mural	fable	fine	Fibroblast/VLMC	154	5161	0.029839
+GSE327289	Pericytes	mural	fable	fine	[missing: outside_vocabulary]	24	5161	0.004650
+GSE327289	Pericytes	mural	fable	fine	Astrocyte	9	5161	0.001744
+GSE327289	Pericytes	mural	fable	fine	Microglia	3	5161	0.000581
+GSE327289	Pericytes	mural	fable	fine	Astrocyte (GFAP-high)	1	5161	0.000194
+GSE327289	Pericytes	mural	fable	relation	same	3619	5161	0.701221
+GSE327289	Pericytes	mural	fable	relation	not_comparable (both_subtypes_of_mural_no_crosswalk)	890	5161	0.172447
+GSE327289	Pericytes	mural	fable	relation	missing	485	5161	0.093974
+GSE327289	Pericytes	mural	fable	relation	different	167	5161	0.032358
+GSE327289	Pericytes	mural	mapped	class	mural	5140	5161	0.995931
+GSE327289	Pericytes	mural	mapped	class	[missing: no_source_gives_a_class]	8	5161	0.001550
+GSE327289	Pericytes	mural	mapped	class	astrocyte	7	5161	0.001356
+GSE327289	Pericytes	mural	mapped	class	endothelial	6	5161	0.001163
+GSE327289	Pericytes	mural	mapped	fine	custom_curated:Pericyte	4968	5161	0.962604
+GSE327289	Pericytes	mural	mapped	fine	custom_curated:SMC	155	5161	0.030033
+GSE327289	Pericytes	mural	mapped	fine	fable:Pericyte	16	5161	0.003100
+GSE327289	Pericytes	mural	mapped	fine	[missing: no_source_gives_a_class]	8	5161	0.001550
+GSE327289	Pericytes	mural	mapped	fine	custom_curated:Astrocyte	7	5161	0.001356
+GSE327289	Pericytes	mural	mapped	fine	custom_curated:Endothelial	6	5161	0.001163
+GSE327289	Pericytes	mural	mapped	fine	fable:Mural cell (pericyte/SMC mixed)	1	5161	0.000194
+GSE327289	Pericytes	mural	mapped	relation	same	4984	5161	0.965704
+GSE327289	Pericytes	mural	mapped	relation	not_comparable (both_subtypes_of_mural_no_crosswalk)	156	5161	0.030227
+GSE327289	Pericytes	mural	mapped	relation	different	13	5161	0.002519
+GSE327289	Pericytes	mural	mapped	relation	missing	8	5161	0.001550
+GSE327289	SMC	mural	azimuth	class	[missing: not_in_object]	946	946	1.000000
+GSE327289	SMC	mural	azimuth	fine	[missing: not_in_object]	946	946	1.000000
+GSE327289	SMC	mural	azimuth	relation	missing	946	946	1.000000
+GSE327289	SMC	mural	clawbio	class	[missing: not_in_object]	682	946	0.720930
+GSE327289	SMC	mural	clawbio	class	mural	176	946	0.186047
+GSE327289	SMC	mural	clawbio	class	[missing: dropped_by_qc]	87	946	0.091966
+GSE327289	SMC	mural	clawbio	class	endothelial	1	946	0.001057
+GSE327289	SMC	mural	clawbio	coarse	[missing: not_in_object]	682	946	0.720930
+GSE327289	SMC	mural	clawbio	coarse	SMC	147	946	0.155391
+GSE327289	SMC	mural	clawbio	coarse	[missing: dropped_by_qc]	87	946	0.091966
+GSE327289	SMC	mural	clawbio	coarse	Pericyte	29	946	0.030655
+GSE327289	SMC	mural	clawbio	coarse	Endo	1	946	0.001057
+GSE327289	SMC	mural	clawbio	fine	[missing: not_in_object]	682	946	0.720930
+GSE327289	SMC	mural	clawbio	fine	SMC ACTA2 CNN1	130	946	0.137421
+GSE327289	SMC	mural	clawbio	fine	[missing: dropped_by_qc]	87	946	0.091966
+GSE327289	SMC	mural	clawbio	fine	Pericyte_unresolved	18	946	0.019027
+GSE327289	SMC	mural	clawbio	fine	SMC_unresolved	15	946	0.015856
+GSE327289	SMC	mural	clawbio	fine	PC P2RY14 GRM8	11	946	0.011628
+GSE327289	SMC	mural	clawbio	fine	Endo_unresolved	1	946	0.001057
+GSE327289	SMC	mural	clawbio	fine	SMC ACTA2 CRISPLD2	1	946	0.001057
+GSE327289	SMC	mural	clawbio	fine	SMC ACTA2 CYP1B1	1	946	0.001057
+GSE327289	SMC	mural	clawbio	relation	missing	769	946	0.812896
+GSE327289	SMC	mural	clawbio	relation	not_comparable (both_subtypes_of_mural_no_crosswalk)	143	946	0.151163
+GSE327289	SMC	mural	clawbio	relation	coarser	33	946	0.034884
+GSE327289	SMC	mural	clawbio	relation	different	1	946	0.001057
+GSE327289	SMC	mural	custom_curated	class	mural	941	946	0.994715
+GSE327289	SMC	mural	custom_curated	class	astrocyte	3	946	0.003171
+GSE327289	SMC	mural	custom_curated	class	microglia	2	946	0.002114
+GSE327289	SMC	mural	custom_curated	coarse	Vascular	941	946	0.994715
+GSE327289	SMC	mural	custom_curated	coarse	Glia	3	946	0.003171
+GSE327289	SMC	mural	custom_curated	coarse	Immune	2	946	0.002114
+GSE327289	SMC	mural	custom_curated	fine	Pericyte	631	946	0.667019
+GSE327289	SMC	mural	custom_curated	fine	SMC	310	946	0.327696
+GSE327289	SMC	mural	custom_curated	fine	Astrocyte	3	946	0.003171
+GSE327289	SMC	mural	custom_curated	fine	Microglia-PVM	2	946	0.002114
+GSE327289	SMC	mural	custom_curated	relation	not_comparable (both_subtypes_of_mural_no_crosswalk)	631	946	0.667019
+GSE327289	SMC	mural	custom_curated	relation	same	310	946	0.327696
+GSE327289	SMC	mural	custom_curated	relation	different	5	946	0.005285
+GSE327289	SMC	mural	custom_mmc	class	mural	937	946	0.990486
+GSE327289	SMC	mural	custom_mmc	class	astrocyte	2	946	0.002114
+GSE327289	SMC	mural	custom_mmc	class	endothelial	2	946	0.002114
+GSE327289	SMC	mural	custom_mmc	class	microglia	2	946	0.002114
+GSE327289	SMC	mural	custom_mmc	class	excitatory_neuron	1	946	0.001057
+GSE327289	SMC	mural	custom_mmc	class	fibroblast	1	946	0.001057
+GSE327289	SMC	mural	custom_mmc	class	inhibitory_neuron	1	946	0.001057
+GSE327289	SMC	mural	custom_mmc	coarse	VLMC	938	946	0.991543
+GSE327289	SMC	mural	custom_mmc	coarse	Astrocyte	2	946	0.002114
+GSE327289	SMC	mural	custom_mmc	coarse	Endothelial	2	946	0.002114
+GSE327289	SMC	mural	custom_mmc	coarse	Microglia-PVM	2	946	0.002114
+GSE327289	SMC	mural	custom_mmc	coarse	L6b	1	946	0.001057
+GSE327289	SMC	mural	custom_mmc	coarse	Sst	1	946	0.001057
+GSE327289	SMC	mural	custom_mmc	fine	SMC-SEAAD	935	946	0.988372
+GSE327289	SMC	mural	custom_mmc	fine	Endo_3	2	946	0.002114
+GSE327289	SMC	mural	custom_mmc	fine	Astro_1	1	946	0.001057
+GSE327289	SMC	mural	custom_mmc	fine	Astro_2	1	946	0.001057
+GSE327289	SMC	mural	custom_mmc	fine	L6b_5	1	946	0.001057
+GSE327289	SMC	mural	custom_mmc	fine	Micro-PVM_2_3-SEAAD	1	946	0.001057
+GSE327289	SMC	mural	custom_mmc	fine	Micro-PVM_3-SEAAD	1	946	0.001057
+GSE327289	SMC	mural	custom_mmc	fine	Pericyte_1	1	946	0.001057
+GSE327289	SMC	mural	custom_mmc	fine	Pericyte_2-SEAAD	1	946	0.001057
+GSE327289	SMC	mural	custom_mmc	fine	Sst_4	1	946	0.001057
+GSE327289	SMC	mural	custom_mmc	fine	VLMC_1	1	946	0.001057
+GSE327289	SMC	mural	custom_mmc	relation	not_comparable (both_subtypes_of_mural_no_crosswalk)	937	946	0.990486
+GSE327289	SMC	mural	custom_mmc	relation	different	9	946	0.009514
+GSE327289	SMC	mural	f2_mmc	class	[missing: not_in_object]	946	946	1.000000
+GSE327289	SMC	mural	f2_mmc	coarse	[missing: not_in_object]	946	946	1.000000
+GSE327289	SMC	mural	f2_mmc	fine	[missing: not_in_object]	946	946	1.000000
+GSE327289	SMC	mural	f2_mmc	relation	missing	946	946	1.000000
+GSE327289	SMC	mural	fable	class	mural	563	946	0.595137
+GSE327289	SMC	mural	fable	class	[missing: dropped_by_qc]	328	946	0.346723
+GSE327289	SMC	mural	fable	class	[missing: outside_vocabulary]	43	946	0.045455
+GSE327289	SMC	mural	fable	class	astrocyte	5	946	0.005285
+GSE327289	SMC	mural	fable	class	fibroblast	4	946	0.004228
+GSE327289	SMC	mural	fable	class	endothelial	2	946	0.002114
+GSE327289	SMC	mural	fable	class	other_myeloid	1	946	0.001057
+GSE327289	SMC	mural	fable	coarse	[missing: dropped_by_qc]	328	946	0.346723
+GSE327289	SMC	mural	fable	coarse	Mural cell (pericyte/SMC mixed)	281	946	0.297040
+GSE327289	SMC	mural	fable	coarse	Vascular smooth muscle cell	268	946	0.283298
+GSE327289	SMC	mural	fable	coarse	[missing: outside_vocabulary]	43	946	0.045455
+GSE327289	SMC	mural	fable	coarse	Pericyte	14	946	0.014799
+GSE327289	SMC	mural	fable	coarse	Astrocyte	5	946	0.005285
+GSE327289	SMC	mural	fable	coarse	Fibroblast/VLMC	4	946	0.004228
+GSE327289	SMC	mural	fable	coarse	Endothelial cell	2	946	0.002114
+GSE327289	SMC	mural	fable	coarse	Perivascular macrophage	1	946	0.001057
+GSE327289	SMC	mural	fable	fine	[missing: dropped_by_qc]	328	946	0.346723
+GSE327289	SMC	mural	fable	fine	Mural cell (pericyte/SMC mixed)	281	946	0.297040
+GSE327289	SMC	mural	fable	fine	Vascular smooth muscle cell	268	946	0.283298
+GSE327289	SMC	mural	fable	fine	[missing: outside_vocabulary]	43	946	0.045455
+GSE327289	SMC	mural	fable	fine	Pericyte	14	946	0.014799
+GSE327289	SMC	mural	fable	fine	Astrocyte	5	946	0.005285
+GSE327289	SMC	mural	fable	fine	Fibroblast/VLMC	4	946	0.004228
+GSE327289	SMC	mural	fable	fine	Endothelial cell	2	946	0.002114
+GSE327289	SMC	mural	fable	fine	Perivascular macrophage	1	946	0.001057
+GSE327289	SMC	mural	fable	relation	not_comparable (both_subtypes_of_mural_no_crosswalk)	563	946	0.595137
+GSE327289	SMC	mural	fable	relation	missing	371	946	0.392178
+GSE327289	SMC	mural	fable	relation	different	12	946	0.012685
+GSE327289	SMC	mural	mapped	class	mural	941	946	0.994715
+GSE327289	SMC	mural	mapped	class	astrocyte	3	946	0.003171
+GSE327289	SMC	mural	mapped	class	microglia	2	946	0.002114
+GSE327289	SMC	mural	mapped	fine	custom_curated:Pericyte	631	946	0.667019
+GSE327289	SMC	mural	mapped	fine	custom_curated:SMC	310	946	0.327696
+GSE327289	SMC	mural	mapped	fine	custom_curated:Astrocyte	3	946	0.003171
+GSE327289	SMC	mural	mapped	fine	custom_curated:Microglia-PVM	2	946	0.002114
+GSE327289	SMC	mural	mapped	relation	not_comparable (both_subtypes_of_mural_no_crosswalk)	631	946	0.667019
+GSE327289	SMC	mural	mapped	relation	same	310	946	0.327696
+GSE327289	SMC	mural	mapped	relation	different	5	946	0.005285
+GSE327289	PVM	other_myeloid	azimuth	class	[missing: not_in_object]	7240	7240	1.000000
+GSE327289	PVM	other_myeloid	azimuth	fine	[missing: not_in_object]	7240	7240	1.000000
+GSE327289	PVM	other_myeloid	azimuth	relation	missing	7240	7240	1.000000
+GSE327289	PVM	other_myeloid	clawbio	class	[missing: not_in_object]	4736	7240	0.654144
+GSE327289	PVM	other_myeloid	clawbio	class	other_myeloid	2135	7240	0.294890
+GSE327289	PVM	other_myeloid	clawbio	class	microglia	311	7240	0.042956
+GSE327289	PVM	other_myeloid	clawbio	class	astrocyte	28	7240	0.003867
+GSE327289	PVM	other_myeloid	clawbio	class	[missing: dropped_by_qc]	26	7240	0.003591
+GSE327289	PVM	other_myeloid	clawbio	class	oligodendrocyte	2	7240	0.000276
+GSE327289	PVM	other_myeloid	clawbio	class	endothelial	1	7240	0.000138
+GSE327289	PVM	other_myeloid	clawbio	class	inhibitory_neuron	1	7240	0.000138
+GSE327289	PVM	other_myeloid	clawbio	coarse	[missing: not_in_object]	4736	7240	0.654144
+GSE327289	PVM	other_myeloid	clawbio	coarse	PVM	2135	7240	0.294890
+GSE327289	PVM	other_myeloid	clawbio	coarse	Micro	311	7240	0.042956
+GSE327289	PVM	other_myeloid	clawbio	coarse	Astro	28	7240	0.003867
+GSE327289	PVM	other_myeloid	clawbio	coarse	[missing: dropped_by_qc]	26	7240	0.003591
+GSE327289	PVM	other_myeloid	clawbio	coarse	Oligo	2	7240	0.000276
+GSE327289	PVM	other_myeloid	clawbio	coarse	Endo	1	7240	0.000138
+GSE327289	PVM	other_myeloid	clawbio	coarse	Inh	1	7240	0.000138
+GSE327289	PVM	other_myeloid	clawbio	fine	[missing: not_in_object]	4736	7240	0.654144
+GSE327289	PVM	other_myeloid	clawbio	fine	Macro F13A1 COLEC12	2117	7240	0.292403
+GSE327289	PVM	other_myeloid	clawbio	fine	Micro_unresolved	200	7240	0.027624
+GSE327289	PVM	other_myeloid	clawbio	fine	Micro P2RY12 APBB1IP	58	7240	0.008011
+GSE327289	PVM	other_myeloid	clawbio	fine	Micro P2RY12 GLDN	48	7240	0.006630
+GSE327289	PVM	other_myeloid	clawbio	fine	Astro_unresolved	27	7240	0.003729
+GSE327289	PVM	other_myeloid	clawbio	fine	[missing: dropped_by_qc]	26	7240	0.003591
+GSE327289	PVM	other_myeloid	clawbio	fine	PVM_unresolved	15	7240	0.002072
+GSE327289	PVM	other_myeloid	clawbio	fine	Micro P2RY12 CCL3	5	7240	0.000691
+GSE327289	PVM	other_myeloid	clawbio	fine	Myeloid LSP1 LYZ	3	7240	0.000414
+GSE327289	PVM	other_myeloid	clawbio	fine	Oligo_unresolved	2	7240	0.000276
+GSE327289	PVM	other_myeloid	clawbio	fine	Astro AQP4 SLC1A2	1	7240	0.000138
+GSE327289	PVM	other_myeloid	clawbio	fine	Endo_unresolved	1	7240	0.000138
+GSE327289	PVM	other_myeloid	clawbio	fine	Inh_unresolved	1	7240	0.000138
+GSE327289	PVM	other_myeloid	clawbio	relation	missing	4762	7240	0.657735
+GSE327289	PVM	other_myeloid	clawbio	relation	finer	2120	7240	0.292818
+GSE327289	PVM	other_myeloid	clawbio	relation	different	343	7240	0.047376
+GSE327289	PVM	other_myeloid	clawbio	relation	same	15	7240	0.002072
+GSE327289	PVM	other_myeloid	custom_curated	class	microglia	6975	7240	0.963398
+GSE327289	PVM	other_myeloid	custom_curated	class	other_myeloid	154	7240	0.021271
+GSE327289	PVM	other_myeloid	custom_curated	class	[missing: dropped_by_qc]	66	7240	0.009116
+GSE327289	PVM	other_myeloid	custom_curated	class	mural	42	7240	0.005801
+GSE327289	PVM	other_myeloid	custom_curated	class	endothelial	2	7240	0.000276
+GSE327289	PVM	other_myeloid	custom_curated	class	lymphoid	1	7240	0.000138
+GSE327289	PVM	other_myeloid	custom_curated	coarse	Immune	7130	7240	0.984807
+GSE327289	PVM	other_myeloid	custom_curated	coarse	[missing: dropped_by_qc]	66	7240	0.009116
+GSE327289	PVM	other_myeloid	custom_curated	coarse	Vascular	44	7240	0.006077
+GSE327289	PVM	other_myeloid	custom_curated	fine	Microglia-PVM	7129	7240	0.984669
+GSE327289	PVM	other_myeloid	custom_curated	fine	[missing: dropped_by_qc]	66	7240	0.009116
+GSE327289	PVM	other_myeloid	custom_curated	fine	SMC	41	7240	0.005663
+GSE327289	PVM	other_myeloid	custom_curated	fine	Endothelial	2	7240	0.000276
+GSE327289	PVM	other_myeloid	custom_curated	fine	Lymphocyte (T/NK)	1	7240	0.000138
+GSE327289	PVM	other_myeloid	custom_curated	fine	Pericyte	1	7240	0.000138
+GSE327289	PVM	other_myeloid	custom_curated	relation	different	7020	7240	0.969613
+GSE327289	PVM	other_myeloid	custom_curated	relation	same	154	7240	0.021271
+GSE327289	PVM	other_myeloid	custom_curated	relation	missing	66	7240	0.009116
+GSE327289	PVM	other_myeloid	custom_mmc	class	other_myeloid	5738	7240	0.792541
+GSE327289	PVM	other_myeloid	custom_mmc	class	microglia	1367	7240	0.188812
+GSE327289	PVM	other_myeloid	custom_mmc	class	[missing: dropped_by_qc]	66	7240	0.009116
+GSE327289	PVM	other_myeloid	custom_mmc	class	endothelial	28	7240	0.003867
+GSE327289	PVM	other_myeloid	custom_mmc	class	lymphoid	13	7240	0.001796
+GSE327289	PVM	other_myeloid	custom_mmc	class	astrocyte	11	7240	0.001519
+GSE327289	PVM	other_myeloid	custom_mmc	class	mural	11	7240	0.001519
+GSE327289	PVM	other_myeloid	custom_mmc	class	fibroblast	3	7240	0.000414
+GSE327289	PVM	other_myeloid	custom_mmc	class	oligodendrocyte	2	7240	0.000276
+GSE327289	PVM	other_myeloid	custom_mmc	class	oligodendrocyte_precursor	1	7240	0.000138
+GSE327289	PVM	other_myeloid	custom_mmc	coarse	Microglia-PVM	7118	7240	0.983149
+GSE327289	PVM	other_myeloid	custom_mmc	coarse	[missing: dropped_by_qc]	66	7240	0.009116
+GSE327289	PVM	other_myeloid	custom_mmc	coarse	Endothelial	28	7240	0.003867
+GSE327289	PVM	other_myeloid	custom_mmc	coarse	VLMC	14	7240	0.001934
+GSE327289	PVM	other_myeloid	custom_mmc	coarse	Astrocyte	11	7240	0.001519
+GSE327289	PVM	other_myeloid	custom_mmc	coarse	Oligodendrocyte	2	7240	0.000276
+GSE327289	PVM	other_myeloid	custom_mmc	coarse	OPC	1	7240	0.000138
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Micro-PVM_1	5696	7240	0.786740
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Micro-PVM_3-SEAAD	741	7240	0.102348
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Micro-PVM_2_3-SEAAD	281	7240	0.038812
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Micro-PVM_2	212	7240	0.029282
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Micro-PVM_4-SEAAD	125	7240	0.017265
+GSE327289	PVM	other_myeloid	custom_mmc	fine	[missing: dropped_by_qc]	66	7240	0.009116
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Monocyte	42	7240	0.005801
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Endo_2	17	7240	0.002348
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Lymphocyte	13	7240	0.001796
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Micro-PVM_2_1-SEAAD	8	7240	0.001105
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Endo_1	6	7240	0.000829
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Astro_6-SEAAD	5	7240	0.000691
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Endo_3	5	7240	0.000691
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Astro_2	4	7240	0.000552
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Pericyte_1	4	7240	0.000552
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Pericyte_2-SEAAD	4	7240	0.000552
+GSE327289	PVM	other_myeloid	custom_mmc	fine	SMC-SEAAD	3	7240	0.000414
+GSE327289	PVM	other_myeloid	custom_mmc	fine	VLMC_1	3	7240	0.000414
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Astro_1	2	7240	0.000276
+GSE327289	PVM	other_myeloid	custom_mmc	fine	OPC_2_2-SEAAD	1	7240	0.000138
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Oligo_2_1-SEAAD	1	7240	0.000138
+GSE327289	PVM	other_myeloid	custom_mmc	fine	Oligo_3	1	7240	0.000138
+GSE327289	PVM	other_myeloid	custom_mmc	relation	finer	5738	7240	0.792541
+GSE327289	PVM	other_myeloid	custom_mmc	relation	different	1436	7240	0.198343
+GSE327289	PVM	other_myeloid	custom_mmc	relation	missing	66	7240	0.009116
+GSE327289	PVM	other_myeloid	f2_mmc	class	[missing: not_in_object]	7240	7240	1.000000
+GSE327289	PVM	other_myeloid	f2_mmc	coarse	[missing: not_in_object]	7240	7240	1.000000
+GSE327289	PVM	other_myeloid	f2_mmc	fine	[missing: not_in_object]	7240	7240	1.000000
+GSE327289	PVM	other_myeloid	f2_mmc	relation	missing	7240	7240	1.000000
+GSE327289	PVM	other_myeloid	fable	class	other_myeloid	3498	7240	0.483149
+GSE327289	PVM	other_myeloid	fable	class	microglia	3371	7240	0.465608
+GSE327289	PVM	other_myeloid	fable	class	[missing: dropped_by_qc]	316	7240	0.043646
+GSE327289	PVM	other_myeloid	fable	class	lymphoid	39	7240	0.005387
+GSE327289	PVM	other_myeloid	fable	class	[missing: outside_vocabulary]	14	7240	0.001934
+GSE327289	PVM	other_myeloid	fable	class	astrocyte	1	7240	0.000138
+GSE327289	PVM	other_myeloid	fable	class	oligodendrocyte	1	7240	0.000138
+GSE327289	PVM	other_myeloid	fable	coarse	Perivascular macrophage	3498	7240	0.483149
+GSE327289	PVM	other_myeloid	fable	coarse	Microglia	2281	7240	0.315055
+GSE327289	PVM	other_myeloid	fable	coarse	Microglia (PVM-like, CD163+/F13A1+)	1090	7240	0.150552
+GSE327289	PVM	other_myeloid	fable	coarse	[missing: dropped_by_qc]	316	7240	0.043646
+GSE327289	PVM	other_myeloid	fable	coarse	T cell (T/NK not separable)	39	7240	0.005387
+GSE327289	PVM	other_myeloid	fable	coarse	[missing: outside_vocabulary]	14	7240	0.001934
+GSE327289	PVM	other_myeloid	fable	coarse	Astrocyte	1	7240	0.000138
+GSE327289	PVM	other_myeloid	fable	coarse	Oligodendrocyte	1	7240	0.000138
+GSE327289	PVM	other_myeloid	fable	fine	Perivascular macrophage	3498	7240	0.483149
+GSE327289	PVM	other_myeloid	fable	fine	Microglia	2281	7240	0.315055
+GSE327289	PVM	other_myeloid	fable	fine	Microglia (PVM-like, CD163+/F13A1+)	1090	7240	0.150552
+GSE327289	PVM	other_myeloid	fable	fine	[missing: dropped_by_qc]	316	7240	0.043646
+GSE327289	PVM	other_myeloid	fable	fine	T cell (T/NK not separable)	39	7240	0.005387
+GSE327289	PVM	other_myeloid	fable	fine	[missing: outside_vocabulary]	14	7240	0.001934
+GSE327289	PVM	other_myeloid	fable	fine	Astrocyte	1	7240	0.000138
+GSE327289	PVM	other_myeloid	fable	fine	Oligodendrocyte	1	7240	0.000138
+GSE327289	PVM	other_myeloid	fable	relation	same	3498	7240	0.483149
+GSE327289	PVM	other_myeloid	fable	relation	different	3412	7240	0.471271
+GSE327289	PVM	other_myeloid	fable	relation	missing	330	7240	0.045580
+GSE327289	PVM	other_myeloid	mapped	class	microglia	7004	7240	0.967403
+GSE327289	PVM	other_myeloid	mapped	class	other_myeloid	176	7240	0.024309
+GSE327289	PVM	other_myeloid	mapped	class	mural	42	7240	0.005801
+GSE327289	PVM	other_myeloid	mapped	class	[missing: no_source_gives_a_class]	14	7240	0.001934
+GSE327289	PVM	other_myeloid	mapped	class	endothelial	2	7240	0.000276
+GSE327289	PVM	other_myeloid	mapped	class	astrocyte	1	7240	0.000138
+GSE327289	PVM	other_myeloid	mapped	class	lymphoid	1	7240	0.000138
+GSE327289	PVM	other_myeloid	mapped	fine	custom_curated:Microglia-PVM	7129	7240	0.984669
+GSE327289	PVM	other_myeloid	mapped	fine	custom_curated:SMC	41	7240	0.005663
+GSE327289	PVM	other_myeloid	mapped	fine	fable:Perivascular macrophage	21	7240	0.002901
+GSE327289	PVM	other_myeloid	mapped	fine	fable:Microglia	15	7240	0.002072
+GSE327289	PVM	other_myeloid	mapped	fine	[missing: no_source_gives_a_class]	14	7240	0.001934
+GSE327289	PVM	other_myeloid	mapped	fine	clawbio:Micro_unresolved	8	7240	0.001105
+GSE327289	PVM	other_myeloid	mapped	fine	fable:Microglia (PVM-like, CD163+/F13A1+)	6	7240	0.000829
+GSE327289	PVM	other_myeloid	mapped	fine	custom_curated:Endothelial	2	7240	0.000276
+GSE327289	PVM	other_myeloid	mapped	fine	clawbio:Astro_unresolved	1	7240	0.000138
+GSE327289	PVM	other_myeloid	mapped	fine	clawbio:Macro F13A1 COLEC12	1	7240	0.000138
+GSE327289	PVM	other_myeloid	mapped	fine	custom_curated:Lymphocyte (T/NK)	1	7240	0.000138
+GSE327289	PVM	other_myeloid	mapped	fine	custom_curated:Pericyte	1	7240	0.000138
+GSE327289	PVM	other_myeloid	mapped	relation	different	7050	7240	0.973757
+GSE327289	PVM	other_myeloid	mapped	relation	same	175	7240	0.024171
+GSE327289	PVM	other_myeloid	mapped	relation	missing	14	7240	0.001934
+GSE327289	PVM	other_myeloid	mapped	relation	finer	1	7240	0.000138

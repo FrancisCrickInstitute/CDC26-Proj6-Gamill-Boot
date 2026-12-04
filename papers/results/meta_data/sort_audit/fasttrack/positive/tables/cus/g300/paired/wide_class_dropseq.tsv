@@ -1,0 +1,109 @@
+donor	region	chemistry	fraction	target_total	excitatory_neuron	inhibitory_neuron
+GSE263468_D110	Prefrontal cortex (BA9)	dropseq	neun_sorted	677.0	530.0	147.0
+GSE263468_D110	Prefrontal cortex (BA9)	dropseq	unsorted	260.0	201.0	59.0
+GSE263468_D114	Prefrontal cortex (BA9)	dropseq	neun_sorted	583.0	453.0	130.0
+GSE263468_D114	Prefrontal cortex (BA9)	dropseq	unsorted	277.0	209.0	68.0
+GSE263468_D115	Prefrontal cortex (BA9)	dropseq	neun_sorted	1001.0	752.0	249.0
+GSE263468_D115	Prefrontal cortex (BA9)	dropseq	unsorted	392.0	305.0	87.0
+GSE263468_D116	Prefrontal cortex (BA9)	dropseq	neun_sorted	990.0	728.0	262.0
+GSE263468_D116	Prefrontal cortex (BA9)	dropseq	unsorted	558.0	391.0	167.0
+GSE263468_D12	Primary visual cortex (BA17)	dropseq	neun_sorted	778.0	666.0	112.0
+GSE263468_D12	Primary visual cortex (BA17)	dropseq	unsorted	930.0	708.0	222.0
+GSE263468_D124	Prefrontal cortex (BA9)	dropseq	neun_sorted	944.0	682.0	262.0
+GSE263468_D124	Prefrontal cortex (BA9)	dropseq	unsorted	322.0	259.0	63.0
+GSE263468_D126	Prefrontal cortex (BA9)	dropseq	neun_sorted	976.0	712.0	264.0
+GSE263468_D126	Prefrontal cortex (BA9)	dropseq	unsorted	439.0	304.0	135.0
+GSE263468_D14	Prefrontal cortex (BA9)	dropseq	neun_sorted	2175.0	1635.0	540.0
+GSE263468_D14	Prefrontal cortex (BA9)	dropseq	unsorted	544.0	367.0	177.0
+GSE263468_D18	Prefrontal cortex (BA9)	dropseq	neun_sorted	1153.0	867.0	286.0
+GSE263468_D18	Prefrontal cortex (BA9)	dropseq	unsorted	761.0	494.0	267.0
+GSE263468_D18	Primary visual cortex (BA17)	dropseq	neun_sorted	1184.0	783.0	401.0
+GSE263468_D18	Primary visual cortex (BA17)	dropseq	unsorted	533.0	358.0	175.0
+GSE263468_D19	Prefrontal cortex (BA9)	dropseq	neun_sorted	2512.0	1879.0	633.0
+GSE263468_D19	Prefrontal cortex (BA9)	dropseq	unsorted	974.0	640.0	334.0
+GSE263468_D24	Precuneus (BA7)	dropseq	neun_sorted	2452.0	1879.0	573.0
+GSE263468_D24	Precuneus (BA7)	dropseq	unsorted	557.0	403.0	154.0
+GSE263468_D24	Prefrontal cortex (BA9)	dropseq	neun_sorted	946.0	728.0	218.0
+GSE263468_D24	Prefrontal cortex (BA9)	dropseq	unsorted	917.0	668.0	249.0
+GSE263468_D24	Primary visual cortex (BA17)	dropseq	neun_sorted	1380.0	1123.0	257.0
+GSE263468_D24	Primary visual cortex (BA17)	dropseq	unsorted	410.0	316.0	94.0
+GSE263468_D30	Precuneus (BA7)	dropseq	neun_sorted	1832.0	1495.0	337.0
+GSE263468_D30	Precuneus (BA7)	dropseq	unsorted	464.0	326.0	138.0
+GSE263468_D30	Prefrontal cortex (BA9)	dropseq	neun_sorted	1443.0	1087.0	356.0
+GSE263468_D30	Prefrontal cortex (BA9)	dropseq	unsorted	1073.0	806.0	267.0
+GSE263468_D30	Primary visual cortex (BA17)	dropseq	neun_sorted	2095.0	1808.0	287.0
+GSE263468_D30	Primary visual cortex (BA17)	dropseq	unsorted	1339.0	1066.0	273.0
+GSE263468_D32	Precuneus (BA7)	dropseq	neun_sorted	615.0	518.0	97.0
+GSE263468_D32	Precuneus (BA7)	dropseq	unsorted	289.0	220.0	69.0
+GSE263468_D32	Prefrontal cortex (BA9)	dropseq	neun_sorted	2558.0	1828.0	730.0
+GSE263468_D32	Prefrontal cortex (BA9)	dropseq	unsorted	675.0	453.0	222.0
+GSE263468_D35	Precuneus (BA7)	dropseq	neun_sorted	578.0	416.0	162.0
+GSE263468_D35	Precuneus (BA7)	dropseq	unsorted	625.0	465.0	160.0
+GSE263468_D35	Prefrontal cortex (BA9)	dropseq	neun_sorted	1527.0	1119.0	408.0
+GSE263468_D35	Prefrontal cortex (BA9)	dropseq	unsorted	301.0	228.0	73.0
+GSE263468_D35	Primary visual cortex (BA17)	dropseq	neun_sorted	2221.0	1725.0	496.0
+GSE263468_D35	Primary visual cortex (BA17)	dropseq	unsorted	641.0	531.0	110.0
+GSE263468_D42	Precuneus (BA7)	dropseq	neun_sorted	408.0	344.0	64.0
+GSE263468_D42	Precuneus (BA7)	dropseq	unsorted	304.0	233.0	71.0
+GSE263468_D42	Prefrontal cortex (BA9)	dropseq	neun_sorted	945.0	733.0	212.0
+GSE263468_D42	Prefrontal cortex (BA9)	dropseq	unsorted	391.0	261.0	130.0
+GSE263468_D42	Primary visual cortex (BA17)	dropseq	neun_sorted	1779.0	1368.0	411.0
+GSE263468_D42	Primary visual cortex (BA17)	dropseq	unsorted	710.0	539.0	171.0
+GSE263468_D44	Precuneus (BA7)	dropseq	neun_sorted	337.0	268.0	69.0
+GSE263468_D44	Precuneus (BA7)	dropseq	unsorted	272.0	217.0	55.0
+GSE263468_D44	Primary visual cortex (BA17)	dropseq	neun_sorted	784.0	626.0	158.0
+GSE263468_D44	Primary visual cortex (BA17)	dropseq	unsorted	954.0	771.0	183.0
+GSE263468_D45	Prefrontal cortex (BA9)	dropseq	neun_sorted	996.0	753.0	243.0
+GSE263468_D45	Prefrontal cortex (BA9)	dropseq	unsorted	386.0	278.0	108.0
+GSE263468_D45	Primary visual cortex (BA17)	dropseq	neun_sorted	2074.0	1647.0	427.0
+GSE263468_D45	Primary visual cortex (BA17)	dropseq	unsorted	1476.0	1165.0	311.0
+GSE263468_D46	Prefrontal cortex (BA9)	dropseq	neun_sorted	1795.0	1307.0	488.0
+GSE263468_D46	Prefrontal cortex (BA9)	dropseq	unsorted	288.0	210.0	78.0
+GSE263468_D46	Primary visual cortex (BA17)	dropseq	neun_sorted	1584.0	1248.0	336.0
+GSE263468_D46	Primary visual cortex (BA17)	dropseq	unsorted	713.0	532.0	181.0
+GSE263468_D49	Primary visual cortex (BA17)	dropseq	neun_sorted	772.0	618.0	154.0
+GSE263468_D49	Primary visual cortex (BA17)	dropseq	unsorted	568.0	456.0	112.0
+GSE263468_D50	Prefrontal cortex (BA9)	dropseq	neun_sorted	2783.0	2070.0	713.0
+GSE263468_D50	Prefrontal cortex (BA9)	dropseq	unsorted	827.0	565.0	262.0
+GSE263468_D50	Primary visual cortex (BA17)	dropseq	neun_sorted	1021.0	817.0	204.0
+GSE263468_D50	Primary visual cortex (BA17)	dropseq	unsorted	471.0	367.0	104.0
+GSE263468_D52	Prefrontal cortex (BA9)	dropseq	neun_sorted	1183.0	940.0	243.0
+GSE263468_D52	Prefrontal cortex (BA9)	dropseq	unsorted	486.0	371.0	115.0
+GSE263468_D57	Prefrontal cortex (BA9)	dropseq	neun_sorted	1524.0	1029.0	495.0
+GSE263468_D57	Prefrontal cortex (BA9)	dropseq	unsorted	613.0	386.0	227.0
+GSE263468_D57	Primary visual cortex (BA17)	dropseq	neun_sorted	365.0	271.0	94.0
+GSE263468_D57	Primary visual cortex (BA17)	dropseq	unsorted	215.0	160.0	55.0
+GSE263468_D59	Prefrontal cortex (BA9)	dropseq	neun_sorted	1652.0	1308.0	344.0
+GSE263468_D59	Prefrontal cortex (BA9)	dropseq	unsorted	639.0	522.0	117.0
+GSE263468_D59	Primary visual cortex (BA17)	dropseq	neun_sorted	1076.0	797.0	279.0
+GSE263468_D59	Primary visual cortex (BA17)	dropseq	unsorted	759.0	520.0	239.0
+GSE263468_D60	Prefrontal cortex (BA9)	dropseq	neun_sorted	3089.0	2295.0	794.0
+GSE263468_D60	Prefrontal cortex (BA9)	dropseq	unsorted	865.0	623.0	242.0
+GSE263468_D68	Prefrontal cortex (BA9)	dropseq	neun_sorted	2216.0	1559.0	657.0
+GSE263468_D68	Prefrontal cortex (BA9)	dropseq	unsorted	700.0	502.0	198.0
+GSE263468_D68	Primary visual cortex (BA17)	dropseq	neun_sorted	1310.0	1110.0	200.0
+GSE263468_D68	Primary visual cortex (BA17)	dropseq	unsorted	977.0	791.0	186.0
+GSE263468_D69	Prefrontal cortex (BA9)	dropseq	neun_sorted	2372.0	1856.0	516.0
+GSE263468_D69	Prefrontal cortex (BA9)	dropseq	unsorted	850.0	637.0	213.0
+GSE263468_D69	Primary visual cortex (BA17)	dropseq	neun_sorted	1304.0	890.0	414.0
+GSE263468_D69	Primary visual cortex (BA17)	dropseq	unsorted	600.0	386.0	214.0
+GSE263468_D71	Precuneus (BA7)	dropseq	neun_sorted	1410.0	1060.0	350.0
+GSE263468_D71	Precuneus (BA7)	dropseq	unsorted	509.0	357.0	152.0
+GSE263468_D73	Precuneus (BA7)	dropseq	neun_sorted	1125.0	874.0	251.0
+GSE263468_D73	Precuneus (BA7)	dropseq	unsorted	1169.0	840.0	329.0
+GSE263468_D73	Prefrontal cortex (BA9)	dropseq	neun_sorted	1223.0	880.0	343.0
+GSE263468_D73	Prefrontal cortex (BA9)	dropseq	unsorted	652.0	433.0	219.0
+GSE263468_D74	Precuneus (BA7)	dropseq	neun_sorted	994.0	848.0	146.0
+GSE263468_D74	Precuneus (BA7)	dropseq	unsorted	368.0	294.0	74.0
+GSE263468_D74	Prefrontal cortex (BA9)	dropseq	neun_sorted	802.0	634.0	168.0
+GSE263468_D74	Prefrontal cortex (BA9)	dropseq	unsorted	688.0	522.0	166.0
+GSE263468_D76	Prefrontal cortex (BA9)	dropseq	neun_sorted	1674.0	1120.0	554.0
+GSE263468_D76	Prefrontal cortex (BA9)	dropseq	unsorted	673.0	410.0	263.0
+GSE263468_D92	Prefrontal cortex (BA9)	dropseq	neun_sorted	2678.0	1942.0	736.0
+GSE263468_D92	Prefrontal cortex (BA9)	dropseq	unsorted	378.0	263.0	115.0
+GSE263468_D92	Primary visual cortex (BA17)	dropseq	neun_sorted	1578.0	1265.0	313.0
+GSE263468_D92	Primary visual cortex (BA17)	dropseq	unsorted	863.0	617.0	246.0
+GSE263468_D94	Prefrontal cortex (BA9)	dropseq	neun_sorted	989.0	767.0	222.0
+GSE263468_D94	Prefrontal cortex (BA9)	dropseq	unsorted	342.0	245.0	97.0
+GSE263468_D94	Primary visual cortex (BA17)	dropseq	neun_sorted	738.0	577.0	161.0
+GSE263468_D94	Primary visual cortex (BA17)	dropseq	unsorted	468.0	358.0	110.0

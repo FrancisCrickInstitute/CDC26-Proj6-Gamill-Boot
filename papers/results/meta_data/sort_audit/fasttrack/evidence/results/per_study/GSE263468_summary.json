@@ -1,0 +1,52 @@
+{
+  "study": "GSE263468",
+  "input": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1n2/data_prep/GSE263468/GSE263468_prepared.h5ad",
+  "panel": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/evidence/scripts/marker_panels.tsv",
+  "read_seconds": 48.9,
+  "n_cells": 424528,
+  "n_genes_in_matrix": 61541,
+  "non_integer_values": 0,
+  "negative_values": 0,
+  "mt_genes_found": [
+    "MT-ND1",
+    "MT-ND2",
+    "MT-CO1",
+    "MT-CO2",
+    "MT-ATP8",
+    "MT-ATP6",
+    "MT-CO3",
+    "MT-ND3",
+    "MT-ND4L",
+    "MT-ND4",
+    "MT-ND5",
+    "MT-ND6",
+    "MT-CYB"
+  ],
+  "n_mt_genes_found": 13,
+  "cells_zero_counts": 0,
+  "scrublet_seconds": 323.9,
+  "scrublet_status_counts": {
+    "scored": 242,
+    "not_scored_too_small": 1
+  },
+  "cells_with_doublet_score": 424471,
+  "cells_with_doublet_flag": 424471,
+  "cells_flagged": 969,
+  "panel_genes_absent": [],
+  "panel_genes_matched_by_symbol": [],
+  "panel_genes_pruned": [
+    "AQP4",
+    "PLP1",
+    "PDGFRA",
+    "TMEM119",
+    "NKG7",
+    "CLDN5",
+    "ACTA2",
+    "LUM",
+    "COL1A2",
+    "FOXJ1"
+  ],
+  "classes_without_kept_gene": [],
+  "n_libraries": 243,
+  "seconds": 378.4
+}

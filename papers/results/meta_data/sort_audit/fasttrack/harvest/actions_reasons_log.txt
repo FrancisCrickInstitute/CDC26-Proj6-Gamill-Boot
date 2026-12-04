@@ -1,0 +1,69 @@
+F1 harvest: actions and reasons
+NEMO folder: /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/harvest  (= $OUT)
+Scripts: $OUT/scripts/ (copied with rsync from /Users/mj/Documents/Opencode/cdc26-sort-audit/fasttrack/harvest/)
+Every job: cd $OUT && BABS_DOTENV=<proj>/env/.env BABS_PROJECT_ROOT=<proj> BABS_CMD=bash sbatch --parsable
+  --account=u_datachallenge --partition=ncpu --job-name=f1_<label> --cpus-per-task=C --mem=M --time=T
+  --output=logs/%x-%j.out <proj>/env/R-4.6.0 scripts/run_step.sh <script> [args]     (wrapper: scripts/submit.sh)
+Python: results/azimuth_panhuman/env/venv/bin/python, read-only use (pandas 2.2.3, h5py 3.13.0, numpy 1.26.4).
+Caches and HOME of the jobs: $OUT/.home. Nothing is written outside $OUT.
+
+[2026-11-13T11:43Z] STEP 0 - read plan, context, R5 sections 3-6; checked NEMO.
+  results/sort_audit did not exist; created $OUT/{scripts,logs,inspect} (mkdir -p).
+  clawbio seven-study final object data/final/TIER1_TIER2_annotated.h5ad absent; jobs 63966502 (running),
+  63966503 (pending, Dependency). Decision: use data/ATLAS/08_combined_counts.h5ad (see STEP 3).
+
+[2026-11-13T11:45Z] STEP 1 - inspect every source object's obs, matrix layout and var (SLURM job 63971381)
+  Script : scripts/00_inspect_objects.py (h5py only, obs and var; never the matrix data)
+  Request: 2 CPU, 32G, 1h.  Inputs: the seven TIER1n2 prepared objects, TIER1n2_annotated.h5ad,
+           fable5.1 TIER1_TIER2/objects/06_annotated.h5ad, clawbio ATLAS/08_combined_counts.h5ad,
+           clawbio GSE327289/07_final_annotated.h5ad.
+  Result : COMPLETED 11:48. Output logs/f1_inspect-63971381.out. Findings used below: prepared and custom obs
+           carry orig_barcode; prepared X is raw CSR counts with var['symbol']; fable and clawbio IDs are
+           <study>:<barcode>; clawbio 08 carries major_celltype, fine_celltype, meta_sort.
+  Reading obs of the 35 GB custom object took 77 s.
+
+[2026-11-13T11:50Z] STEP 2 - per-cell n_counts, n_genes, pct_mito from the prepared objects
+  Script : scripts/02_counts.py via scripts/run_counts.sh (streams X in 20,000-row chunks)
+  Jobs   : 63971500 (GSE263468; 2 CPU, 24G, 2h), 63971501 (the other six in turn; 2 CPU, 16G, 2h)
+  Result : both COMPLETED by 11:53 (GSE263468 58 s). counts/<GSE>_counts.tsv.gz and .json.
+           All obs names = <GSE>_<orig_barcode>; keys unique; integer counts; medians equal prepare_summary.json.
+           MT genes found of the 13 protein-coding: 13 in five studies, 11 in GSE138852 (MT-ATP8, MT-ND4L
+           absent), 0 in GSE327289 (pct_mito left empty).
+
+[2026-11-13T11:56Z] STEP 3 - build the table (SLURM job 63971584; 4 CPU, 64G, 1h)
+  Script : scripts/01_build_table.py --out-dir $OUT/build1 --ref-dir $OUT/scripts/ref
+           --sources custom,authors,azimuth,fable,clawbio --counts-dir $OUT/counts
+           (mapping rules: scripts/vocab.py; refs: cell_types_top4.tsv and cell_types_top4_with_cl.tsv from
+           repository branch cell-type-ontology-mapping, config/ingest/author_label_values.tsv)
+  Why all sources at once: the counts jobs had finished and reading the fable5.1 and clawbio obs takes under a
+           minute, so nothing was held up by including them; the plan's two-step order was meant to keep the
+           label columns from waiting on the counts.
+  Result : COMPLETED 11:58 (68 s). 891,195 rows x 45 columns. Every source row joined (0 unmatched, 0
+           duplicates, in every source and study). GSE284141 cluster numbers -> names: 38 of 38 exact by
+           per-diagnosis counts. Authors' label counts agree with config/ingest in 307 of 307 rows, and with
+           fable5.1's author_cell_type in 100% of shared cells. Fraction consistent with all three teams' sort
+           fields. pathology_group identical to the custom team's ad_path_stage. 0 unmapped vocabulary values.
+  Installed: cp -p build1/{cells.tsv.gz, vocab_to_class.tsv, match_counts.tsv, ...} $OUT/ (md5 equal).
+
+[2026-11-13T12:03Z] STEP 5 - version 2: add the finest labels and the teams' per-cell CellTypist labels (SLURM job 63971750)
+  Why    : Mrinal wants, for every cell, what the paper says and what each cell typing says, at the level of the
+           actual labels. Version 1 lacked the custom team's cell_state, GSE138852's authors' subclusters, and the
+           CellTypist labels (Adult_Human_MTG, Adult_Human_PrefrontalCortex) each team had stored per cell.
+  Script : scripts/01_build_table.py (extra columns, a stated-QC-rule check on dropped cells, read-back check),
+           scripts/vocab.py (ct_mtg, ct_pfc rules). Output build2/.
+  Result : COMPLETED; [FAILURE of a check] 6 PFC-model values unmapped ('COP GPR17 SOX4', 'RB HBA1 HBB' in each
+           team). Not installed.
+  Fix    : vocab.ct_pfc: COP -> oligodendrocyte_precursor (committed oligodendrocyte precursor, ambiguous),
+           RB -> outside_vocabulary (red blood cell). No other rule changed.
+
+[2026-11-13T12:51Z] STEP 6 - version 2 rebuilt (SLURM job 63972913; 4 CPU, 96G, 1h). Output build3/.
+  Result : COMPLETED 12:53. 891,195 x 65. 0 unmapped; all boolean checks pass; the file read back with
+           dtype=str, keep_default_na=False is identical to what was meant to be written. Match counts identical
+           to version 1. Custom team's stated QC rule on our counts: 100% of absent and 0% of kept cells fail it
+           in six studies; GSE263468 68.5% of absent (the rest is the team's all-MT-gene mitochondrial cap).
+
+[2026-11-13T12:55Z] STEP 7 - compare version 2 with version 1 (SLURM job 63972938; 1 CPU, 8G)
+  Script : scripts/03_compare_versions.py build1/cells.tsv.gz build3/cells.tsv.gz
+  Result : UNCHANGED: same rows in the same order; the 45 version-1 columns are a prefix of version 2 and equal
+           in every cell; 20 columns added.
+  Installed build3 outputs into $OUT with cp -p; README.md updated; READY rewritten (version 2).

@@ -1,0 +1,161 @@
+classifier	level	label	broad_class	cl_id	cl_label	basis	column	cl_predicate	reason	team_cl_id	neuron_no_transmitter
+team_custom	level_2	L2/3 IT	excitatory_neuron	CL:4030059	L2/3 intratelencephalic projecting glutamatergic neuron	SEA-AD subclass name L2/3 IT (term as in the SEA-AD table).	cell_type	skos:exactMatch	class		false
+team_custom	level_2	Oligodendrocyte	oligodendrocyte	CL:0000128	oligodendrocyte	Oligodendrocyte.	cell_type	skos:exactMatch	class		false
+team_custom	level_2	Astrocyte	astrocyte	CL:0000127	astrocyte	Astrocyte.	cell_type	skos:exactMatch	class		false
+team_custom	level_2	L4 IT	excitatory_neuron	CL:4030063	L4 intratelencephalic projecting glutamatergic neuron	SEA-AD subclass name L4 IT (term as in the SEA-AD table).	cell_type	skos:exactMatch	class		false
+team_custom	level_2	L5 IT	excitatory_neuron	CL:4030064	L5 intratelencephalic projecting glutamatergic neuron	SEA-AD subclass name L5 IT (term as in the SEA-AD table).	cell_type	skos:exactMatch	class		false
+team_custom	level_2	Vip	inhibitory_neuron	CL:4023016	VIP GABAergic interneuron	SEA-AD subclass name Vip (term as in the SEA-AD table).	cell_type	skos:exactMatch	class		false
+team_custom	level_2	Pvalb	inhibitory_neuron	CL:4023018	pvalb GABAergic interneuron	SEA-AD subclass name Pvalb (term as in the SEA-AD table).	cell_type	skos:exactMatch	class		false
+team_custom	level_2	Microglia-PVM	outside_vocabulary	CL:0000878	central nervous system macrophage	SEA-AD subclass name the team gives both to microglia (cluster 17) and to perivascular macrophages (cluster 18, F13A1/COLEC12): spans microglia and other_myeloid, so the cell_state decides. CL term: central nervous system macrophage, the parent of both.	cell_type	skos:broadMatch	general		false
+team_custom	level_2	L6 IT	excitatory_neuron	CL:4030065	L6 intratelencephalic projecting glutamatergic neuron	SEA-AD subclass name L6 IT (term as in the SEA-AD table).	cell_type	skos:exactMatch	class		false
+team_custom	level_2	OPC	oligodendrocyte_precursor	CL:0002453	oligodendrocyte precursor cell	Oligodendrocyte precursor cell.	cell_type	skos:exactMatch	class		false
+team_custom	level_2	Low-quality / mixed	outside_vocabulary			QC label: low-complexity, mixed-lineage cluster.	cell_type	sssom:NoTermFound	not_cell_type		false
+team_custom	level_2	Sst	inhibitory_neuron	CL:4023017	sst GABAergic interneuron	SEA-AD subclass name Sst (term as in the SEA-AD table).	cell_type	skos:exactMatch	class		false
+team_custom	level_2	Lamp5	inhibitory_neuron	CL:4023011	lamp5 GABAergic interneuron	SEA-AD subclass name Lamp5 (term as in the SEA-AD table).	cell_type	skos:exactMatch	class		false
+team_custom	level_2	Endothelial	endothelial	CL:0000115	endothelial cell	Endothelial cell.	cell_type	skos:exactMatch	class		false
+team_custom	level_2	L6 CT	excitatory_neuron	CL:4023042	L6 corticothalamic-projecting glutamatergic cortical neuron	SEA-AD subclass name L6 CT (term as in the SEA-AD table).	cell_type	skos:exactMatch	class		false
+team_custom	level_2	L6b	excitatory_neuron	CL:4023038	L6b glutamatergic cortical neuron	SEA-AD subclass name L6b (term as in the SEA-AD table).	cell_type	skos:exactMatch	class		false
+team_custom	level_2	Neuron, unresolved (study-specific)	outside_vocabulary	CL:0000540	neuron	GSE303823 neurons the team could not integrate or place (mixed subclasses); no transmitter named.	cell_type	skos:broadMatch	general		true
+team_custom	level_2	Pericyte	mural	CL:0000669	pericyte	Pericyte (SEA-AD supertype Pericyte_1, pericyte markers); mural.	cell_type	skos:exactMatch	class		false
+team_custom	level_2	L5/6 NP	excitatory_neuron	CL:4030067	L5/6 near-projecting glutamatergic neuron	SEA-AD subclass name L5/6 NP (term as in the SEA-AD table).	cell_type	skos:exactMatch	class		false
+team_custom	level_2	L6 IT Car3	excitatory_neuron	CL:4030068	L6 intratelencephalic projecting Car3 glutamatergic neuron	SEA-AD subclass name L6 IT Car3 (term as in the SEA-AD table).	cell_type	skos:exactMatch	class		false
+team_custom	level_2	Lymphocyte (T/NK)	lymphoid	CL:0000542	lymphocyte	T and NK cells (T-cell markers; SEA-AD supertype Lymphocyte); lymphoid.	cell_type	skos:broadMatch	class		false
+team_custom	level_2	Doublet (neuron-glia)	outside_vocabulary			Doublet cluster (Scrublet flag).	cell_type	sssom:NoTermFound	not_cell_type		false
+team_custom	level_2	Chandelier	inhibitory_neuron	CL:4023036	pvalb chandelier GABAergic interneuron	SEA-AD subclass name Chandelier (term as in the SEA-AD table).	cell_type	skos:exactMatch	class		false
+team_custom	level_2	Doublet (astro-oligo)	outside_vocabulary			Doublet cluster (Scrublet flag).	cell_type	sssom:NoTermFound	not_cell_type		false
+team_custom	level_2	VLMC	fibroblast	CL:4023051	vascular leptomeningeal cell	Vascular leptomeningeal cell; fibroblast (spec 6.2).	cell_type	skos:exactMatch	class		false
+team_custom	level_2	SMC	mural	CL:0000359	vascular associated smooth muscle cell	Smooth muscle cell of a vascular-enriched sort (SEA-AD supertype SMC); mural (spec 6.2).	cell_type	skos:closeMatch	class		false
+team_custom	level_2	Ependymal-like	ependymal	CL:0000065	ependymal cell	Ependymal/choroid-plexus marker programme (team log STEP 7, cluster 12). Choroid plexus epithelial cell is_a ependymal cell in CL, so both readings are ependymal. '-like' and GFAP/FABP7-high: could be astrocyte-like; judgement call.	cell_type	skos:broadMatch	class		false
+team_custom	level_1	Neuron (glutamatergic)	excitatory_neuron	CL:0000679	glutamatergic neuron	Glutamatergic neurons.	cell_class	skos:exactMatch	class		false
+team_custom	level_1	Glia	outside_vocabulary	CL:0000125	glial cell	Spans astrocytes, oligodendrocytes, precursors, microglia (team class); the cell_type decides.	cell_class	skos:broadMatch	general		false
+team_custom	level_1	Neuron (GABAergic)	inhibitory_neuron	CL:0000617	GABAergic neuron	GABAergic neurons.	cell_class	skos:exactMatch	class		false
+team_custom	level_1	Immune	outside_vocabulary	CL:0000738	leukocyte	Spans microglia, perivascular macrophages and lymphocytes; the cell_type or cell_state decides.	cell_class	skos:broadMatch	general		false
+team_custom	level_1	Exclude (QC)	outside_vocabulary			The team's QC exclusion class (low quality, doublets).	cell_class	sssom:NoTermFound	not_cell_type		false
+team_custom	level_1	Vascular	outside_vocabulary	CL:4023072	brain vascular cell	Spans endothelial, mural and fibroblast-like cells; the cell_type decides.	cell_class	skos:broadMatch	general		false
+team_custom	level_1	Neuron (unresolved)	outside_vocabulary	CL:0000540	neuron	Neurons the team could not place as glutamatergic or GABAergic.	cell_class	skos:broadMatch	general		true
+team_custom	level_3	Oligodendrocyte (low depth)	oligodendrocyte	CL:0000128	oligodendrocyte	Oligodendrocyte, low-depth state.	cell_state	skos:broadMatch	class		false
+team_custom	level_3	Oligodendrocyte	oligodendrocyte	CL:0000128	oligodendrocyte	Oligodendrocyte.	cell_state	skos:exactMatch	class		false
+team_custom	level_3	L2/3 IT	excitatory_neuron	CL:4030059	L2/3 intratelencephalic projecting glutamatergic neuron	SEA-AD subclass name L2/3 IT (term as in the SEA-AD table).	cell_state	skos:exactMatch	class		false
+team_custom	level_3	L2/3 IT (SEA-AD supertype L2/3 IT_5)	excitatory_neuron	CL:4030059	L2/3 intratelencephalic projecting glutamatergic neuron	SEA-AD subclass name L2/3 IT (term as in the SEA-AD table); the state text qualifies it.	cell_state	skos:broadMatch	class		false
+team_custom	level_3	Astrocyte	astrocyte	CL:0000127	astrocyte	Astrocyte.	cell_state	skos:exactMatch	class		false
+team_custom	level_3	L4 IT	excitatory_neuron	CL:4030063	L4 intratelencephalic projecting glutamatergic neuron	SEA-AD subclass name L4 IT (term as in the SEA-AD table).	cell_state	skos:exactMatch	class		false
+team_custom	level_3	L5 IT	excitatory_neuron	CL:4030064	L5 intratelencephalic projecting glutamatergic neuron	SEA-AD subclass name L5 IT (term as in the SEA-AD table).	cell_state	skos:exactMatch	class		false
+team_custom	level_3	Vip	inhibitory_neuron	CL:4023016	VIP GABAergic interneuron	SEA-AD subclass name Vip (term as in the SEA-AD table).	cell_state	skos:exactMatch	class		false
+team_custom	level_3	Pvalb	inhibitory_neuron	CL:4023018	pvalb GABAergic interneuron	SEA-AD subclass name Pvalb (term as in the SEA-AD table).	cell_state	skos:exactMatch	class		false
+team_custom	level_3	Low-complexity IT neurons (mixed IT subclasses, 861 genes)	excitatory_neuron	CL:4023008	intratelencephalic-projecting glutamatergic cortical neuron	Intratelencephalic excitatory neurons of mixed subclass (cell_type L2/3 IT).	cell_state	skos:broadMatch	class		false
+team_custom	level_3	Microglia	microglia	CL:0000129	microglial cell	Microglia (the microglial cluster of cell_type Microglia-PVM).	cell_state	skos:exactMatch	class		false
+team_custom	level_3	L6 IT	excitatory_neuron	CL:4030065	L6 intratelencephalic projecting glutamatergic neuron	SEA-AD subclass name L6 IT (term as in the SEA-AD table).	cell_state	skos:exactMatch	class		false
+team_custom	level_3	OPC	oligodendrocyte_precursor	CL:0002453	oligodendrocyte precursor cell	Oligodendrocyte precursor cell.	cell_state	skos:exactMatch	class		false
+team_custom	level_3	L2-4 IT CUX2/RORB (96% GSE263468; CellTypist MTG L4 IT)	excitatory_neuron	CL:4023040	L2/3-6 intratelencephalic projecting glutamatergic neuron	IT excitatory neurons spanning L2-4 (cell_type L2/3 IT); L2/3-6 IT projecting glutamatergic neuron.	cell_state	skos:broadMatch	class		false
+team_custom	level_3	Low complexity (851 genes), mixed lineage, MapMyCells agreement 0.24	outside_vocabulary			QC state (cell_type Low-quality / mixed).	cell_state	sssom:NoTermFound	not_cell_type		false
+team_custom	level_3	Sst	inhibitory_neuron	CL:4023017	sst GABAergic interneuron	SEA-AD subclass name Sst (term as in the SEA-AD table).	cell_state	skos:exactMatch	class		false
+team_custom	level_3	Lamp5	inhibitory_neuron	CL:4023011	lamp5 GABAergic interneuron	SEA-AD subclass name Lamp5 (term as in the SEA-AD table).	cell_state	skos:exactMatch	class		false
+team_custom	level_3	Endothelial	endothelial	CL:0000115	endothelial cell	Endothelial cell.	cell_state	skos:exactMatch	class		false
+team_custom	level_3	L6 CT	excitatory_neuron	CL:4023042	L6 corticothalamic-projecting glutamatergic cortical neuron	SEA-AD subclass name L6 CT (term as in the SEA-AD table).	cell_state	skos:exactMatch	class		false
+team_custom	level_3	L6b	excitatory_neuron	CL:4023038	L6b glutamatergic cortical neuron	SEA-AD subclass name L6b (term as in the SEA-AD table).	cell_state	skos:exactMatch	class		false
+team_custom	level_3	Pericyte (SEA-AD subclass VLMC, supertype Pericyte_1; markers + CellTypist pericyte)	mural	CL:0000669	pericyte	Pericyte; mural.	cell_state	skos:exactMatch	class		false
+team_custom	level_3	100% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	outside_vocabulary	CL:0000540	neuron	State of 'Neuron, unresolved (study-specific)'; no transmitter named.	cell_state	skos:broadMatch	general		true
+team_custom	level_3	L5/6 NP	excitatory_neuron	CL:4030067	L5/6 near-projecting glutamatergic neuron	SEA-AD subclass name L5/6 NP (term as in the SEA-AD table).	cell_state	skos:exactMatch	class		false
+team_custom	level_3	L6 IT Car3	excitatory_neuron	CL:4030068	L6 intratelencephalic projecting Car3 glutamatergic neuron	SEA-AD subclass name L6 IT Car3 (term as in the SEA-AD table).	cell_state	skos:exactMatch	class		false
+team_custom	level_3	T cells (CD247/SKAP1); SEA-AD subclass Microglia-PVM, supertype Lymphocyte; 95% GSE327289	lymphoid	CL:0000084	T cell	T cells (CD247, SKAP1); lymphoid.	cell_state	skos:exactMatch	class		false
+team_custom	level_3	Mixed neuronal + oligodendrocyte programmes, high Scrublet score (cluster flag)	outside_vocabulary			Doublet state (cell_type Doublet (neuron-glia)).	cell_state	sssom:NoTermFound	not_cell_type		false
+team_custom	level_3	Chandelier	inhibitory_neuron	CL:4023036	pvalb chandelier GABAergic interneuron	SEA-AD subclass name Chandelier (term as in the SEA-AD table).	cell_state	skos:exactMatch	class		false
+team_custom	level_3	Astro+oligo programmes, high Scrublet score (cluster flag)	outside_vocabulary			Doublet state (cell_type Doublet (astro-oligo)).	cell_state	sssom:NoTermFound	not_cell_type		false
+team_custom	level_3	VLMC / fibroblast-like	fibroblast	CL:4023051	vascular leptomeningeal cell	Vascular leptomeningeal cell; fibroblast.	cell_state	skos:closeMatch	class		false
+team_custom	level_3	L2/3 IT (sample-biased: GSE263468 10x v3 / GSE284141)	excitatory_neuron	CL:4030059	L2/3 intratelencephalic projecting glutamatergic neuron	SEA-AD subclass name L2/3 IT (term as in the SEA-AD table); the state text qualifies it.	cell_state	skos:broadMatch	class		false
+team_custom	level_3	96% GSE303823, mixed subclasses (see mmc_subclass per nucleus)	outside_vocabulary	CL:0000540	neuron	State of 'Neuron, unresolved (study-specific)'; no transmitter named.	cell_state	skos:broadMatch	general		true
+team_custom	level_3	Smooth muscle cell (SEA-AD supertype SMC; astrocyte signal mixed in; 99% GSE327289)	mural	CL:0000359	vascular associated smooth muscle cell	Vascular smooth muscle (team notes astrocyte signal mixed in); mural.	cell_state	skos:closeMatch	class		false
+team_custom	level_3	GFAP/FABP7-high, ependymal/choroid markers; MapMyCells nearest Astrocyte (no ependymal type in MTG taxonomy); 94% GSE303823	ependymal	CL:0000065	ependymal cell	State of 'Ependymal-like': ependymal/choroid markers; see that row (judgement call).	cell_state	skos:broadMatch	class		false
+team_custom	level_3	Pvalb (GSE263468 10x v3, 5 samples)	inhibitory_neuron	CL:4023018	pvalb GABAergic interneuron	SEA-AD subclass name Pvalb (term as in the SEA-AD table); the state text qualifies it.	cell_state	skos:broadMatch	class		false
+team_custom	level_3	L2/3 IT high-depth (7.3k genes; 97% GSE287652; possible neuron doublets)	excitatory_neuron	CL:4030059	L2/3 intratelencephalic projecting glutamatergic neuron	L2/3 IT state the team flags as possibly neuron-neuron doublets; any doublet is of neurons, so the class is unaffected.	cell_state	skos:broadMatch	class		false
+team_custom	level_3	Perivascular macrophage (F13A1/COLEC12; 100% GSE327289)	other_myeloid	CL:0000881	perivascular macrophage	Perivascular macrophage by the team's own markers (F13A1, COLEC12); other_myeloid (spec 6.2).	cell_state	skos:exactMatch	class		false
+team_custom	level_3	Oligodendrocyte (minor, 99% GSE303823)	oligodendrocyte	CL:0000128	oligodendrocyte	Oligodendrocyte, study-biased cluster.	cell_state	skos:broadMatch	class		false
+team_fable5.1	level_1	Astrocyte	astrocyte	CL:0000127	astrocyte	Astrocyte.	cell_type_coarse	skos:exactMatch	class	CL:0000127	false
+team_fable5.1	level_1	Endothelial cell	endothelial	CL:0000115	endothelial cell	Endothelial cell.	cell_type_coarse	skos:exactMatch	class	CL:0000115	false
+team_fable5.1	level_1	Ependymal cell	ependymal	CL:0000065	ependymal cell	Ependymal cell.	cell_type_coarse	skos:exactMatch	class	CL:0000065	false
+team_fable5.1	level_1	Excitatory neuron	excitatory_neuron	CL:0000679	glutamatergic neuron	Excitatory neuron (team CL:0000679).	cell_type_coarse	skos:exactMatch	class	CL:0000679	false
+team_fable5.1	level_1	Fibroblast/VLMC	fibroblast	CL:0000057	fibroblast	Fibroblasts with VLMC; fibroblast (spec 6.2).	cell_type_coarse	skos:exactMatch	class	CL:0000057	false
+team_fable5.1	level_1	Inhibitory neuron	inhibitory_neuron	CL:0000617	GABAergic neuron	Inhibitory neuron (team CL:0000617).	cell_type_coarse	skos:exactMatch	class	CL:0000617	false
+team_fable5.1	level_1	Low quality	outside_vocabulary			QC class.	cell_type_coarse	sssom:NoTermFound	not_cell_type		false
+team_fable5.1	level_1	Microglia	microglia	CL:0000129	microglial cell	Microglia.	cell_type_coarse	skos:exactMatch	class	CL:0000129	false
+team_fable5.1	level_1	Mural cell	mural	CL:0008034	mural cell	Mural cell.	cell_type_coarse	skos:exactMatch	class	CL:0008034	false
+team_fable5.1	level_1	Neuron (unresolved)	outside_vocabulary	CL:0000540	neuron	Team's unresolved neurons (team CL:0000540 neuron); no transmitter named.	cell_type_coarse	skos:broadMatch	general	CL:0000540	true
+team_fable5.1	level_1	OPC	oligodendrocyte_precursor	CL:0002453	oligodendrocyte precursor cell	Oligodendrocyte precursor cell.	cell_type_coarse	skos:exactMatch	class	CL:0002453	false
+team_fable5.1	level_1	Oligodendrocyte	oligodendrocyte	CL:0000128	oligodendrocyte	Oligodendrocyte.	cell_type_coarse	skos:exactMatch	class	CL:0000128	false
+team_fable5.1	level_1	Pericyte	mural	CL:0000669	pericyte	Pericyte.	cell_type_coarse	skos:exactMatch	class	CL:0000669	false
+team_fable5.1	level_1	Perivascular macrophage	other_myeloid	CL:0000881	perivascular macrophage	Perivascular macrophage; other_myeloid.	cell_type_coarse	skos:exactMatch	class	CL:0000881	false
+team_fable5.1	level_1	Smooth muscle cell	mural	CL:0000359	vascular associated smooth muscle cell	Team term CL:0000359 vascular associated smooth muscle cell; mural (spec 6.2).	cell_type_coarse	skos:closeMatch	class	CL:0000359	false
+team_fable5.1	level_1	T cell	lymphoid	CL:0000084	T cell	T cell; lymphoid.	cell_type_coarse	skos:exactMatch	class	CL:0000084	false
+team_fable5.1	level_1	Unresolved	outside_vocabulary			Team's class for doublet or mixed clusters.	cell_type_coarse	sssom:NoTermFound	not_cell_type		false
+team_fable5.1	level_3	Chandelier	inhibitory_neuron	CL:4023036	pvalb chandelier GABAergic interneuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	L2/3 IT	excitatory_neuron	CL:4030059	L2/3 intratelencephalic projecting glutamatergic neuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	L4 IT	excitatory_neuron	CL:4030063	L4 intratelencephalic projecting glutamatergic neuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	L5 ET	excitatory_neuron	CL:4023041	L5 extratelencephalic projecting glutamatergic cortical neuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	L5 IT	excitatory_neuron	CL:4030064	L5 intratelencephalic projecting glutamatergic neuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	L5/6 NP	excitatory_neuron	CL:4030067	L5/6 near-projecting glutamatergic neuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	L6 CT	excitatory_neuron	CL:4023042	L6 corticothalamic-projecting glutamatergic cortical neuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	L6 IT	excitatory_neuron	CL:4030065	L6 intratelencephalic projecting glutamatergic neuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	L6 IT Car3	excitatory_neuron	CL:4030068	L6 intratelencephalic projecting Car3 glutamatergic neuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	L6b	excitatory_neuron	CL:4023038	L6b glutamatergic cortical neuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	Lamp5	inhibitory_neuron	CL:4023011	lamp5 GABAergic interneuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	Lamp5 Lhx6	inhibitory_neuron	CL:4042013	Lamp5 Lhx6 neuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	Pax6	inhibitory_neuron	CL:4042032	PAX6 GABAergic interneuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	Pvalb	inhibitory_neuron	CL:4023018	pvalb GABAergic interneuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	Sncg	inhibitory_neuron	CL:4023015	sncg GABAergic interneuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	Sst	inhibitory_neuron	CL:4023017	sst GABAergic interneuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	Sst Chodl	inhibitory_neuron	CL:4023121	sst chodl GABAergic interneuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	Vip	inhibitory_neuron	CL:4023016	VIP GABAergic interneuron	Allen MTG subclass name (CellTypist Adult_Human_MTG majority); term as in the SEA-AD table.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	Excitatory neuron (subclass unassigned)	excitatory_neuron	CL:0000679	glutamatergic neuron	Excitatory neuron without a consistent MTG subclass.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_3	Inhibitory neuron (subclass unassigned)	inhibitory_neuron	CL:0000617	GABAergic neuron	Inhibitory neuron without a consistent MTG subclass.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_2	Ambient/mixed (oligodendrocyte-astrocyte)	outside_vocabulary			Ambient or mixed.	cell_type	sssom:NoTermFound	not_cell_type		false
+team_fable5.1	level_3	Ambient/mixed (oligodendrocyte-astrocyte)	outside_vocabulary			Ambient or mixed.	cell_type_fine	sssom:NoTermFound	not_cell_type		false
+team_fable5.1	level_2	Astrocyte	astrocyte	CL:0000127	astrocyte	Astrocyte.	cell_type	skos:exactMatch	class	CL:0000127	false
+team_fable5.1	level_3	Astrocyte	astrocyte	CL:0000127	astrocyte	Astrocyte.	cell_type_fine	skos:exactMatch	class	CL:0000127	false
+team_fable5.1	level_2	Astrocyte (GFAP-high)	astrocyte	CL:0000127	astrocyte	Astrocyte, GFAP-high state.	cell_type	skos:broadMatch	class		false
+team_fable5.1	level_3	Astrocyte (GFAP-high)	astrocyte	CL:0000127	astrocyte	Astrocyte, GFAP-high state.	cell_type_fine	skos:broadMatch	class		false
+team_fable5.1	level_2	Endothelial cell	endothelial	CL:0000115	endothelial cell	Endothelial cell.	cell_type	skos:exactMatch	class	CL:0000115	false
+team_fable5.1	level_3	Endothelial cell	endothelial	CL:0000115	endothelial cell	Endothelial cell.	cell_type_fine	skos:exactMatch	class	CL:0000115	false
+team_fable5.1	level_2	Endothelial-astrocyte mixed	outside_vocabulary			Doublet or mixed.	cell_type	sssom:NoTermFound	not_cell_type		false
+team_fable5.1	level_3	Endothelial-astrocyte mixed	outside_vocabulary			Doublet or mixed.	cell_type_fine	sssom:NoTermFound	not_cell_type		false
+team_fable5.1	level_2	Endothelial-mural doublet/mixed	outside_vocabulary			Doublet or mixed.	cell_type	sssom:NoTermFound	not_cell_type		false
+team_fable5.1	level_3	Endothelial-mural doublet/mixed	outside_vocabulary			Doublet or mixed.	cell_type_fine	sssom:NoTermFound	not_cell_type		false
+team_fable5.1	level_2	Ependymal cell	ependymal	CL:0000065	ependymal cell	Ependymal cell.	cell_type	skos:exactMatch	class	CL:0000065	false
+team_fable5.1	level_3	Ependymal cell	ependymal	CL:0000065	ependymal cell	Ependymal cell.	cell_type_fine	skos:exactMatch	class	CL:0000065	false
+team_fable5.1	level_2	Excitatory neuron	excitatory_neuron	CL:0000679	glutamatergic neuron	Excitatory neuron (team CL:0000679).	cell_type	skos:exactMatch	class	CL:0000679	false
+team_fable5.1	level_3	Excitatory neuron	excitatory_neuron	CL:0000679	glutamatergic neuron	Excitatory neuron (team CL:0000679).	cell_type_fine	skos:exactMatch	class	CL:0000679	false
+team_fable5.1	level_2	Fibroblast/VLMC	fibroblast	CL:0000057	fibroblast	Fibroblasts with VLMC; fibroblast (spec 6.2).	cell_type	skos:exactMatch	class	CL:0000057	false
+team_fable5.1	level_3	Fibroblast/VLMC	fibroblast	CL:0000057	fibroblast	Fibroblasts with VLMC; fibroblast (spec 6.2).	cell_type_fine	skos:exactMatch	class	CL:0000057	false
+team_fable5.1	level_2	Inhibitory neuron	inhibitory_neuron	CL:0000617	GABAergic neuron	Inhibitory neuron (team CL:0000617).	cell_type	skos:exactMatch	class	CL:0000617	false
+team_fable5.1	level_3	Inhibitory neuron	inhibitory_neuron	CL:0000617	GABAergic neuron	Inhibitory neuron (team CL:0000617).	cell_type_fine	skos:exactMatch	class	CL:0000617	false
+team_fable5.1	level_2	Low quality (neuronal ambient, low genes, raised mito/stress)	outside_vocabulary			QC label.	cell_type	sssom:NoTermFound	not_cell_type		false
+team_fable5.1	level_3	Low quality (neuronal ambient, low genes, raised mito/stress)	outside_vocabulary			QC label.	cell_type_fine	sssom:NoTermFound	not_cell_type		false
+team_fable5.1	level_2	Microglia	microglia	CL:0000129	microglial cell	Microglia.	cell_type	skos:exactMatch	class	CL:0000129	false
+team_fable5.1	level_3	Microglia	microglia	CL:0000129	microglial cell	Microglia.	cell_type_fine	skos:exactMatch	class	CL:0000129	false
+team_fable5.1	level_2	Microglia (PVM-like, CD163+/F13A1+)	outside_vocabulary	CL:0000878	central nervous system macrophage	Named microglia by the team but defined by perivascular-macrophage markers (CD163, F13A1), and kept apart from the team's 'Perivascular macrophage' subclusters: spans microglia and other_myeloid. CL term: central nervous system macrophage. Under C8 a cell with this label takes its coarse label's class (Microglia).	cell_type	skos:broadMatch	general		false
+team_fable5.1	level_3	Microglia (PVM-like, CD163+/F13A1+)	outside_vocabulary	CL:0000878	central nervous system macrophage	Named microglia by the team but defined by perivascular-macrophage markers (CD163, F13A1), and kept apart from the team's 'Perivascular macrophage' subclusters: spans microglia and other_myeloid. CL term: central nervous system macrophage. Under C8 a cell with this label takes its coarse label's class (Microglia).	cell_type_fine	skos:broadMatch	general		false
+team_fable5.1	level_2	Microglia-oligodendrocyte doublet/mixed	outside_vocabulary			Doublet or mixed.	cell_type	sssom:NoTermFound	not_cell_type		false
+team_fable5.1	level_3	Microglia-oligodendrocyte doublet/mixed	outside_vocabulary			Doublet or mixed.	cell_type_fine	sssom:NoTermFound	not_cell_type		false
+team_fable5.1	level_2	Mixed vascular/astrocyte (doublet-enriched)	outside_vocabulary			Doublet-enriched mixed cluster.	cell_type	sssom:NoTermFound	not_cell_type		false
+team_fable5.1	level_3	Mixed vascular/astrocyte (doublet-enriched)	outside_vocabulary			Doublet-enriched mixed cluster.	cell_type_fine	sssom:NoTermFound	not_cell_type		false
+team_fable5.1	level_2	Mural cell	mural	CL:0008034	mural cell	Mural cell.	cell_type	skos:exactMatch	class	CL:0008034	false
+team_fable5.1	level_3	Mural cell	mural	CL:0008034	mural cell	Mural cell.	cell_type_fine	skos:exactMatch	class	CL:0008034	false
+team_fable5.1	level_2	Mural cell (pericyte/SMC mixed)	mural	CL:0008034	mural cell	Pericytes and smooth muscle together: both mural.	cell_type	skos:exactMatch	class		false
+team_fable5.1	level_3	Mural cell (pericyte/SMC mixed)	mural	CL:0008034	mural cell	Pericytes and smooth muscle together: both mural.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_2	Neuron FOXP2+/PDE10A+ (GSE303823-specific)	outside_vocabulary	CL:0000540	neuron	Study-specific neurons the team left unresolved (team CL:0000540). FOXP2 and PDE10A are striatal medium-spiny-neuron markers, so these are probably GABAergic, but the team did not say so; kept outside as the team defined it. Judgement call.	cell_type	skos:broadMatch	general		true
+team_fable5.1	level_3	Neuron FOXP2+/PDE10A+ (GSE303823-specific)	outside_vocabulary	CL:0000540	neuron	Study-specific neurons the team left unresolved (team CL:0000540). FOXP2 and PDE10A are striatal medium-spiny-neuron markers, so these are probably GABAergic, but the team did not say so; kept outside as the team defined it. Judgement call.	cell_type_fine	skos:broadMatch	general		true
+team_fable5.1	level_2	Oligodendrocyte	oligodendrocyte	CL:0000128	oligodendrocyte	Oligodendrocyte.	cell_type	skos:exactMatch	class	CL:0000128	false
+team_fable5.1	level_3	Oligodendrocyte	oligodendrocyte	CL:0000128	oligodendrocyte	Oligodendrocyte.	cell_type_fine	skos:exactMatch	class	CL:0000128	false
+team_fable5.1	level_2	Oligodendrocyte precursor cell	oligodendrocyte_precursor	CL:0002453	oligodendrocyte precursor cell	Oligodendrocyte precursor cell.	cell_type	skos:exactMatch	class		false
+team_fable5.1	level_3	Oligodendrocyte precursor cell	oligodendrocyte_precursor	CL:0002453	oligodendrocyte precursor cell	Oligodendrocyte precursor cell.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_2	Pericyte	mural	CL:0000669	pericyte	Pericyte.	cell_type	skos:exactMatch	class	CL:0000669	false
+team_fable5.1	level_3	Pericyte	mural	CL:0000669	pericyte	Pericyte.	cell_type_fine	skos:exactMatch	class	CL:0000669	false
+team_fable5.1	level_2	Perivascular macrophage	other_myeloid	CL:0000881	perivascular macrophage	Perivascular macrophage; other_myeloid.	cell_type	skos:exactMatch	class	CL:0000881	false
+team_fable5.1	level_3	Perivascular macrophage	other_myeloid	CL:0000881	perivascular macrophage	Perivascular macrophage; other_myeloid.	cell_type_fine	skos:exactMatch	class	CL:0000881	false
+team_fable5.1	level_2	T cell	lymphoid	CL:0000084	T cell	T cell; lymphoid.	cell_type	skos:exactMatch	class	CL:0000084	false
+team_fable5.1	level_3	T cell	lymphoid	CL:0000084	T cell	T cell; lymphoid.	cell_type_fine	skos:exactMatch	class	CL:0000084	false
+team_fable5.1	level_2	T cell (T/NK not separable)	lymphoid	CL:0000542	lymphocyte	T and NK cells not separated: lymphocyte; lymphoid.	cell_type	skos:broadMatch	class		false
+team_fable5.1	level_3	T cell (T/NK not separable)	lymphoid	CL:0000542	lymphocyte	T and NK cells not separated: lymphocyte; lymphoid.	cell_type_fine	skos:broadMatch	class		false
+team_fable5.1	level_2	Vascular smooth muscle cell	mural	CL:0000359	vascular associated smooth muscle cell	Vascular smooth muscle; mural.	cell_type	skos:exactMatch	class		false
+team_fable5.1	level_3	Vascular smooth muscle cell	mural	CL:0000359	vascular associated smooth muscle cell	Vascular smooth muscle; mural.	cell_type_fine	skos:exactMatch	class		false
+team_fable5.1	level_2	Vascular-oligodendrocyte doublet/mixed	outside_vocabulary			Doublet or mixed.	cell_type	sssom:NoTermFound	not_cell_type		false
+team_fable5.1	level_3	Vascular-oligodendrocyte doublet/mixed	outside_vocabulary			Doublet or mixed.	cell_type_fine	sssom:NoTermFound	not_cell_type		false

@@ -1,0 +1,73 @@
+F7 per-cell marker evidence: actions and reasons
+=================================================
+Local scripts: /Users/mj/Documents/Opencode/cdc26-sort-audit/fasttrack/evidence/
+NEMO folder:   /nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/evidence/
+Times are UTC.
+
+2026-11-13T11:50Z  Read fast-track brief, project context, nemo-facts, spec 4.4/6.2/6.3/6.4, briefs A04 and A12, R2 section 3.
+2026-11-13T11:52Z  Team draft panel: not found at evals/tech_eval_test/technical_evals/marker_panel.json on NEMO (evals/ now holds only smoke-2; a
+                   find over the 2026 project tree to depth 6 found no marker_panel.json). Found on GitHub, branch evals-technical,
+                   technical_evals/marker_panel.json, commit a1b92391e127e89fb05df1c6ae8b65488789b2a2 (2026-11-13T09:31:58Z, "Added
+                   technical_evals folder"). Copied to ref/. Content matches the example quoted in R5 section 7.
+2026-11-13T11:53Z  Teammate's table copied to ref/skill_custom_markers_human_brain.csv.
+2026-11-13T11:55Z  Panels written: panel_spec.tsv (by hand, from the three sources + two literature references), panel_excluded.tsv
+                   (genes offered and left out, with reasons). No data opened. Reason for each choice in PANELS_AND_RULES.md.
+2026-11-13T11:56Z  00_resolve_panel.py -> marker_panels.tsv (Ensembl REST, GRCh38.p14, release 116; 75 genes, 12 panels, 4-8 genes
+                   each, every symbol resolved to one ENSG on a primary chromosome).
+2026-11-13T11:56Z  PANELS FIXED. SHA-256, recorded before any count matrix was read:
+  e36daadf0d28670f01fb50c44b576c8cd58ff0fdca66c579c22166c8c62ee502  marker_panels.tsv
+  21da2a49dff288ebe0f89cf46ab4691e312cfa71774ddd8b7b89ea7b82c6259c  panel_spec.tsv
+  f5f3172f208579169aace2879718a72e222b24b3e82703327c764f8edc482c5d  panel_excluded.tsv
+  0f2fcd04beb0f63de824a90ec6b92b6fc2ee66eea0ca0fcd1c539b5a11f40711  PANELS_AND_RULES.md   (pruning rule made exact, Scrublet settings)
+  991bdae1eafe046ad1d4a1f7210ec328017083319ac078487154d43ed9a8eb11  00_resolve_panel.py
+  2061aeb40bd483a0847ceeb0d7e5dffbcde0ffc6551a5f955889f2dbfe9197a0  ref/skill_custom_markers_human_brain.csv
+  30d6f64fb6a2841bcfae5158f215fd5ee2646bb1f5519278e304835925673b1a  ref/team_marker_panel_evals-technical_a1b9239.json
+2026-11-13T11:58Z  Wrote 01_evidence.py (per-study evidence, streaming X in 20,000-row chunks; reads obs study, orig_barcode,
+                   sample_id, chemistry only), 02_assemble.py (append-only gzip members in fixed study order + READY),
+                   03_check_against_f1.py (compare n_counts/n_genes/pct_mito with F1's harvest/counts). h5obs.py copied
+                   unchanged from F1 (fasttrack/harvest/h5obs.py) so obs is read the same way.
+2026-11-13T12:00Z  Synthetic test on the Mac (tests/test_evidence.py; uv venv, scanpy 1.12.5): planted PLP1 and AQP4 gaps both
+                   pruned and nothing else; absent CFAP43 reported absent; MS4A1 under another ID matched by symbol; every
+                   per-cell number equals a dense recomputation; library of 60 nuclei unscored; planted neuron+oligo doublets
+                   mean score 0.204 vs singlets 0.045. 02_assemble tested: append order enforced, repeat refused.
+2026-11-13T12:02Z  Rule added by the orchestrator: never read/list/open/copy META_DATA.xlsx at the project root without asking
+                   Mrinal; never write under analyses/ or results/sort_audit/analyses/. Before this arrived F7 had run one
+                   `ls` of the project root (output: data env evals results) and a `find -name marker_panel.json` over the
+                   2026 tree; neither opened that file.
+2026-11-13T12:03Z  rsync of the local folder to $OUT/scripts/ (marker_panels.tsv sha256 on NEMO = e36daadf... matches).
+                   Job 63971690 f7_setup (4 CPU, 16G, 1h): uv venv from /usr/bin/python3 (3.12.3) in $OUT/env/venv,
+                   packages from requirements_frozen.txt via the shared cache env/caches/uv, then the synthetic test.
+2026-11-13T12:02Z  Job 63971690 COMPLETED (1 min 6 s). Env: scanpy 1.12.5, anndata 0.13.4, h5py 3.16.0, scikit-image 0.26.0
+                   ($OUT/env/requirements_installed.txt). Synthetic test passed on the cluster with the same numbers as on the
+                   Mac (doublets 0.204 vs singlets 0.045). Output in $OUT/test_synthetic/.
+2026-11-13T12:03Z  Submitted (RUNNER=run_studies.sh bash scripts/submit.sh <label> <cpus> <mem> <time> -- <threads> <GSE...>):
+                   63971738 f7_ev_gse263468 16 CPU 64G 4h  GSE263468
+                   63971739 f7_ev_gse327289  8 CPU 32G 2h  GSE327289
+                   63971740 f7_ev_unsorted1 16 CPU 64G 4h  GSE243292 GSE303823 GSE138852
+                   63971741 f7_ev_unsorted2 16 CPU 64G 4h  GSE284141 GSE287652
+                   Four jobs = the limit; assembly (02_assemble.py) is submitted when GSE263468 and GSE327289 are done.
+2026-11-13T12:10Z  All four evidence jobs COMPLETED: 63971738 GSE263468 6 min 26 s; 63971739 GSE327289 1 min 32 s; 63971740
+                   GSE243292+GSE303823+GSE138852 6 min 27 s; 63971741 GSE284141+GSE287652 4 min 55 s. Logs in logs/f7_ev_*.
+                   Note: inside the container `nproc` printed 1 although Slurm allocated 16 CPUs (sacct TotalCPU not
+                   recorded). The Scrublet pool still finished GSE263468's 243 libraries in 324 s. Not investigated further.
+2026-11-13T12:56Z  (F7 was paused by a provider rate limit between ~12:10 and 12:56.) On resume: re-checked sacct (all four
+                   COMPLETED, exit 0) and per_study/ (35 files, every study with all five outputs) before using anything.
+                   Checked GSE263468 and GSE327289 summaries: 424,528 and 37,265 nuclei, 0 non-integer, 0 negative, keys
+                   unique, 0 zero-count nuclei; Scrublet scored 242/243 and 76/76 libraries, every scored library got a
+                   threshold. Panels NOT changed after seeing results.
+2026-11-13T13:00Z  63973101 f7_assemble1 (02_assemble.py --studies GSE263468 GSE327289): COMPLETED 8 s. READY written at
+                   13:00:20Z with 461,793 nuclei and the five unsorted studies listed as still to come;
+                   evidence.tsv.gz sha256 at that point 62267a082286b2e8fb0f81287dd8511efd9625a0e6d85dcde224bac76d4a2dfd.
+2026-11-13T13:00Z  63973102 f7_assemble2 (--dependency=afterok:63973101; the five unsorted studies): COMPLETED 7 s. READY
+                   updated 13:00:29Z: all seven studies, 891,195 nuclei;
+                   evidence.tsv.gz sha256 33b268cb78ebc7f2eca6fb558471866a5e570868dc352d4398a473c4697b830f.
+2026-11-13T13:01Z  63973148 f7_checkf1 (03_check_against_f1.py vs harvest/counts/): n_counts, n_genes, pct_mito equal for
+                   every nucleus of all seven studies (check_against_f1.tsv).
+2026-11-13T13:04Z  63973168 f7_verify (04_verify.py): 891,195 rows, cell_key unique, study order as the manifest, all fractions
+                   and scores in [0,1]. Only empty fields: 57 nuclei of one GSE263468 library (doublet columns; <100 nuclei)
+                   and pct_mito for all of GSE327289. verify_evidence.tsv.
+2026-11-13T13:06Z  Pruned (per study): GSE263468 AQP4, PLP1, PDGFRA, TMEM119, NKG7, CLDN5, ACTA2, LUM, COL1A2, FOXJ1;
+                   GSE327289 CBLN2, TMEM119 (+16 absent); GSE243292 FCN1, LUM, FOXJ1; GSE303823 FCN1, S100A9, MS4A1, LUM,
+                   FOXJ1; GSE284141 TMEM119, MS4A1, CNN1, LUM, FOXJ1; GSE138852 none (21 absent; 11 of 13 MT genes);
+                   GSE287652 LUM, FOXJ1. README.md updated with these and the caveats. Small tables copied to the Mac
+                   (fasttrack/evidence/results/).

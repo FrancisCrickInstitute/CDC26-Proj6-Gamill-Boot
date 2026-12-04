@@ -1,0 +1,33 @@
+[2026-11-12 22:00] STEP 7 - label curation  [DATA-DRIVEN; marker gene sets = PRIOR KNOWLEDGE]
+  EVIDENCE per leiden_r1 cluster: MapMyCells SEA-AD subclass majority + agreement + bootstrap prob, supertype, marker-set z-scores
+        (assets/markers_human_brain.csv), CellTypist MTG/PFC majority labels, mean genes, doublet score, sample spread, study
+        composition (tables/06_batch_assessment/integrated_leiden_r1_x_study_fraction.csv).
+  RULE (skill): default = MapMyCells subclass when confident and cluster-consistent; markers are the final arbiter; overrides documented.
+  CONSISTENT (MapMyCells agreement 0.73-1.00, prob >= 0.95, CellTypist concordant): 0 Endothelial, 1 Astrocyte, 2 VLMC, 6/19
+        Oligodendrocyte, 9/28 L4 IT, 10 L5 IT, 13/14 L2/3 IT, 16 Pvalb, 17 Microglia-PVM, 21 OPC, 23 L6 CT, 24 Vip, 25 Lamp5,
+        26 L6 IT, 27 Sst, 29 L6b, 31 L6 IT Car3, 32 L5/6 NP, 33 Chandelier.
+  OVERRIDES / SPECIAL CASES:
+        11 -> Lymphocyte (T/NK): MapMyCells subclass Microglia-PVM but supertype Lymphocyte; T-cell markers z 5.9; CellTypist T cells.
+        20 -> Pericyte: MapMyCells subclass VLMC but supertype Pericyte_1; pericyte markers; CellTypist PC.
+        12 -> Ependymal-like: ependymal/choroid markers z 5.9; MTG taxonomy has no ependymal type (MapMyCells nearest Astrocyte); 94 % GSE303823.
+        3  -> SMC: MapMyCells supertype SMC, CellTypist SMC; mixed astrocyte signal; 99 % GSE327289 (vascular-enriched sort).
+        18 -> Microglia-PVM / perivascular macrophage (F13A1, COLEC12; 154 nuclei, 100 % GSE327289).
+        22 -> L2/3 IT (state L2-4 IT CUX2/RORB): MapMyCells L2/3 IT 0.52, CellTypist MTG L4 IT; 96 % GSE263468.
+        8  -> L2/3 IT, state low-complexity IT (861 genes, mixed IT subclasses).
+        30, 37 -> "Neuron, unresolved (study-specific)": 96-100 % GSE303823, mixed subclasses = GSE303823 neurons not integrated by
+              Harmony; per-nucleus MapMyCells subclass kept in obs mmc_subclass.
+        7, 34, 35, 36 -> subclass label kept (single clean subclass) with sample/study bias noted in cell_state.
+  QC EXCLUSIONS (flag, not delete; cell_class "Exclude (QC)"):
+        4 low-quality/mixed (851 genes, MapMyCells agreement 0.24); 5 astro-oligo doublets (doublet flag, 51 % GSE243292 + 42 % GSE284141,
+        the two studies with highest Scrublet rates); 15 neuron-glia doublets (doublet flag, 64 % GSE284141).
+        WHY flag: skill "flag before filter"; nuclei stay in the h5ad so users can apply the filter explicitly.
+  Small clusters (< 1 % outlier rule): kept when a coherent marker programme exists (T cells, PVM, SMC, ependymal-like, Chandelier, ...).
+  CONFIG: annotation.cluster_labels (38 clusters) in config/config.yaml.
+  [RERUN] 07 curated: 07_annotate.py --output final/TIER1n2_annotated.h5ad (job 63954338) -> 09_finalise.py (summaries, figures).
+
+[2026-11-12 22:10] STEP 7 curated - job 63954338 COMPLETED (16 min): curated labels applied to 38/38 clusters (cell_class, cell_type, cell_state);
+        MapMyCells (per study), marker scores and CellTypist recomputed in the same run.
+  OUTPUT: final/TIER1n2_annotated.h5ad (831,505 x 45,019; 35 GB, lzf); tables/07_annotate/* updated; figures/07_annotate/*.
+  RESULT: 27 labels. Classes: Neuron (glutamatergic) 355,010; Glia 253,586; Neuron (GABAergic) 112,920; Immune 36,252; Vascular 30,725;
+        Neuron (unresolved) 11,680; Exclude (QC) 31,332 (flagged, kept in object).
+

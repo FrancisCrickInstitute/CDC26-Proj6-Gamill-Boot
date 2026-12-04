@@ -1,0 +1,46 @@
+{
+  "study": "GSE303823",
+  "input": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1n2/data_prep/GSE303823/GSE303823_prepared.h5ad",
+  "panel": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/evidence/scripts/marker_panels.tsv",
+  "read_seconds": 12.8,
+  "n_cells": 87470,
+  "n_genes_in_matrix": 33492,
+  "non_integer_values": 0,
+  "negative_values": 0,
+  "mt_genes_found": [
+    "MT-ND1",
+    "MT-ND2",
+    "MT-CO1",
+    "MT-CO2",
+    "MT-ATP8",
+    "MT-ATP6",
+    "MT-CO3",
+    "MT-ND3",
+    "MT-ND4L",
+    "MT-ND4",
+    "MT-ND5",
+    "MT-ND6",
+    "MT-CYB"
+  ],
+  "n_mt_genes_found": 13,
+  "cells_zero_counts": 0,
+  "scrublet_seconds": 116.8,
+  "scrublet_status_counts": {
+    "scored": 20
+  },
+  "cells_with_doublet_score": 87470,
+  "cells_with_doublet_flag": 87470,
+  "cells_flagged": 73,
+  "panel_genes_absent": [],
+  "panel_genes_matched_by_symbol": [],
+  "panel_genes_pruned": [
+    "FCN1",
+    "S100A9",
+    "MS4A1",
+    "LUM",
+    "FOXJ1"
+  ],
+  "classes_without_kept_gene": [],
+  "n_libraries": 20,
+  "seconds": 130.9
+}

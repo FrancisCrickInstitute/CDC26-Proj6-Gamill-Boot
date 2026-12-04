@@ -1,0 +1,49 @@
+{
+ "script": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/negative/scripts/f3_status.py",
+ "elapsed_s": 2450.1,
+ "inputs": {
+  "cells": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/harvest/cells.tsv.gz",
+  "evidence": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/evidence/evidence.tsv.gz",
+  "f2": {
+   "f2_path": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/labels.tsv.gz",
+   "f2_present": true,
+   "f2_rows": 424528,
+   "f2_matched": 424528
+  },
+  "vocab": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/harvest/vocab_to_class.tsv"
+ },
+ "panels": {
+  "excitatory_neuron": "marker_frac__excitatory_neuron",
+  "inhibitory_neuron": "marker_frac__inhibitory_neuron",
+  "astrocyte": "marker_frac__astrocyte",
+  "oligodendrocyte": "marker_frac__oligodendrocyte",
+  "oligodendrocyte_precursor": "marker_frac__oligodendrocyte_precursor",
+  "microglia": "marker_frac__microglia",
+  "other_myeloid": "marker_frac__other_myeloid",
+  "lymphoid": "marker_frac__lymphoid",
+  "endothelial": "marker_frac__endothelial",
+  "mural": "marker_frac__mural",
+  "fibroblast": "marker_frac__fibroblast",
+  "ependymal": "marker_frac__ependymal"
+ },
+ "evidence_matched": 891195,
+ "n_rows": 891195,
+ "class_tables": "A13 a13",
+ "mmc_for_reference": "f2_mmc",
+ "min_reference_cells": 50,
+ "quantile_sets": {
+  "q05_95": [
+   0.05,
+   0.95
+  ],
+  "q01_99": [
+   0.01,
+   0.99
+  ],
+  "q10_90": [
+   0.1,
+   0.9
+  ]
+ },
+ "warnings": []
+}

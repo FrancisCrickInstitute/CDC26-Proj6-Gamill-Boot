@@ -1,0 +1,157 @@
+reference	class	chemistry	level	n_ref	qlo	qhi	own_lo	on_hi	on_lo
+internal_GSE263468|GSE263468|primary	excitatory_neuron	10x_3p_unknown	family	45252	0.05	0.95	0.00227141	0.00814754	
+internal_GSE263468|GSE263468|primary	excitatory_neuron	10x_3p_v2	chemistry	11405	0.05	0.95	0.00182088	0.00863183	
+internal_GSE263468|GSE263468|primary	excitatory_neuron	10x_3p_v3	chemistry	33847	0.05	0.95	0.0024951	0.00800483	
+internal_GSE263468|GSE263468|primary	excitatory_neuron	dropseq	chemistry	16987	0.05	0.95	0.00159872	0.00822257	
+internal_GSE263468|GSE263468|primary	inhibitory_neuron	10x_3p_unknown	family	16226	0.05	0.95	0	0.0112273	
+internal_GSE263468|GSE263468|primary	inhibitory_neuron	10x_3p_v2	chemistry	4462	0.05	0.95	0	0.00896366	
+internal_GSE263468|GSE263468|primary	inhibitory_neuron	10x_3p_v3	chemistry	11764	0.05	0.95	0	0.0118632	
+internal_GSE263468|GSE263468|primary	inhibitory_neuron	dropseq	chemistry	5670	0.05	0.95	0	0.00769164	
+internal_GSE263468|GSE263468|primary	astrocyte	10x_3p_unknown	family	7187	0.05	0.95	0.00451712	0.00102998	
+internal_GSE263468|GSE263468|primary	astrocyte	10x_3p_v2	chemistry	1626	0.05	0.95	0.0034575	0.0011774	
+internal_GSE263468|GSE263468|primary	astrocyte	10x_3p_v3	chemistry	5561	0.05	0.95	0.005	0.000928505	
+internal_GSE263468|GSE263468|primary	astrocyte	dropseq	chemistry	1849	0.05	0.95	0.00247831	0.00158529	
+internal_GSE263468|GSE263468|primary	oligodendrocyte	10x_3p_unknown	family	10840	0.05	0.95	0.00538853	0.00135598	
+internal_GSE263468|GSE263468|primary	oligodendrocyte	10x_3p_v2	chemistry	2899	0.05	0.95	0.00455823	0.00174866	
+internal_GSE263468|GSE263468|primary	oligodendrocyte	10x_3p_v3	chemistry	7941	0.05	0.95	0.00588865	0.0011976	
+internal_GSE263468|GSE263468|primary	oligodendrocyte	dropseq	chemistry	1597	0.05	0.95	0.00377263	0.00200348	
+internal_GSE263468|GSE263468|primary	oligodendrocyte_precursor	10x_3p_unknown	family	556	0.05	0.95	0.00480051	0.00355273	
+internal_GSE263468|GSE263468|primary	oligodendrocyte_precursor	10x_3p_v2	chemistry	182	0.05	0.95	0.00411242	0.00395189	
+internal_GSE263468|GSE263468|primary	oligodendrocyte_precursor	10x_3p_v3	chemistry	374	0.05	0.95	0.00493497	0.00333918	
+internal_GSE263468|GSE263468|primary	oligodendrocyte_precursor	dropseq	chemistry	187	0.05	0.95	0.00188878	0.00296253	
+internal_GSE263468|GSE263468|primary	microglia	10x_3p_unknown	family	2138	0.05	0.95	0.00110227	0.0011542	
+internal_GSE263468|GSE263468|primary	microglia	10x_3p_v2	chemistry	305	0.05	0.95	0.00150831	0.00183285	
+internal_GSE263468|GSE263468|primary	microglia	10x_3p_v3	chemistry	1833	0.05	0.95	0.00107383	0.00102438	
+internal_GSE263468|GSE263468|primary	microglia	dropseq	chemistry	278	0.05	0.95	0	0.00267712	
+internal_GSE263468|GSE263468|primary	other_myeloid	10x_3p_unknown	too_few	33	0.05	0.95	0.000774528	0.00153247	
+internal_GSE263468|GSE263468|primary	other_myeloid	10x_3p_v2	too_few	33	0.05	0.95	0.000774528	0.00153247	
+internal_GSE263468|GSE263468|primary	other_myeloid	10x_3p_v3	too_few	33	0.05	0.95	0.000774528	0.00153247	
+internal_GSE263468|GSE263468|primary	other_myeloid	dropseq	too_few	33	0.05	0.95	0.000774528	0.00153247	
+internal_GSE263468|GSE263468|primary	lymphoid	10x_3p_unknown	too_few	6	0.05	0.95			
+internal_GSE263468|GSE263468|primary	lymphoid	10x_3p_v2	too_few	6	0.05	0.95			
+internal_GSE263468|GSE263468|primary	lymphoid	10x_3p_v3	too_few	6	0.05	0.95			
+internal_GSE263468|GSE263468|primary	lymphoid	dropseq	too_few	6	0.05	0.95			
+internal_GSE263468|GSE263468|primary	endothelial	10x_3p_unknown	too_few	42	0.05	0.95	0.00384904	0.00202871	
+internal_GSE263468|GSE263468|primary	endothelial	10x_3p_v2	too_few	42	0.05	0.95	0.00384904	0.00202871	
+internal_GSE263468|GSE263468|primary	endothelial	10x_3p_v3	too_few	42	0.05	0.95	0.00384904	0.00202871	
+internal_GSE263468|GSE263468|primary	endothelial	dropseq	too_few	42	0.05	0.95	0.00384904	0.00202871	
+internal_GSE263468|GSE263468|primary	mural	10x_3p_unknown	too_few	31	0.05	0.95	0	0.00254374	
+internal_GSE263468|GSE263468|primary	mural	10x_3p_v2	too_few	31	0.05	0.95	0	0.00254374	
+internal_GSE263468|GSE263468|primary	mural	10x_3p_v3	too_few	31	0.05	0.95	0	0.00254374	
+internal_GSE263468|GSE263468|primary	mural	dropseq	too_few	31	0.05	0.95	0	0.00254374	
+internal_GSE263468|GSE263468|primary	fibroblast	10x_3p_unknown	too_few	10	0.05	0.95	0.00182821	0.0010577	
+internal_GSE263468|GSE263468|primary	fibroblast	10x_3p_v2	too_few	10	0.05	0.95	0.00182821	0.0010577	
+internal_GSE263468|GSE263468|primary	fibroblast	10x_3p_v3	too_few	10	0.05	0.95	0.00182821	0.0010577	
+internal_GSE263468|GSE263468|primary	fibroblast	dropseq	too_few	10	0.05	0.95	0.00182821	0.0010577	
+internal_GSE263468|GSE263468|primary	ependymal	10x_3p_unknown	too_few	0	0.05	0.95			
+internal_GSE263468|GSE263468|primary	ependymal	10x_3p_v2	too_few	0	0.05	0.95			
+internal_GSE263468|GSE263468|primary	ependymal	10x_3p_v3	too_few	0	0.05	0.95			
+internal_GSE263468|GSE263468|primary	ependymal	dropseq	too_few	0	0.05	0.95			
+internal_GSE263468|GSE263468|primary	on_target	10x_3p_unknown	family	61478	0.05	0.95			0.000898009
+internal_GSE263468|GSE263468|primary	on_target	10x_3p_v2	chemistry	15867	0.05	0.95			0.000909091
+internal_GSE263468|GSE263468|primary	on_target	10x_3p_v3	chemistry	45611	0.05	0.95			0.000894969
+internal_GSE263468|GSE263468|primary	on_target	dropseq	chemistry	22657	0.05	0.95			0.000768049
+pool_unsorted_studies|GSE327289|primary	excitatory_neuron	10x_3p_unknown	chemistry	32051	0.05	0.95	0.00198751	0.000631712	
+pool_unsorted_studies|GSE327289|primary	excitatory_neuron	10x_3p_v2	family	86414	0.05	0.95	0.0021692	0.000610128	
+pool_unsorted_studies|GSE327289|primary	excitatory_neuron	10x_3p_v3	chemistry	54363	0.05	0.95	0.00231191	0.000596623	
+pool_unsorted_studies|GSE327289|primary	excitatory_neuron	dropseq	all	86414	0.05	0.95	0.0021692	0.000610128	
+pool_unsorted_studies|GSE327289|primary	inhibitory_neuron	10x_3p_unknown	chemistry	9998	0.05	0.95	0	0.000860067	
+pool_unsorted_studies|GSE327289|primary	inhibitory_neuron	10x_3p_v2	family	37778	0.05	0.95	0	0.000731301	
+pool_unsorted_studies|GSE327289|primary	inhibitory_neuron	10x_3p_v3	chemistry	27780	0.05	0.95	7.64923e-05	0.000683068	
+pool_unsorted_studies|GSE327289|primary	inhibitory_neuron	dropseq	all	37778	0.05	0.95	0	0.000731301	
+pool_unsorted_studies|GSE327289|primary	astrocyte	10x_3p_unknown	chemistry	11320	0.05	0.95	0.00521349	0.00129959	
+pool_unsorted_studies|GSE327289|primary	astrocyte	10x_3p_v2	family	28021	0.05	0.95	0.00572246	0.00107933	
+pool_unsorted_studies|GSE327289|primary	astrocyte	10x_3p_v3	chemistry	16701	0.05	0.95	0.0062477	0.000865801	
+pool_unsorted_studies|GSE327289|primary	astrocyte	dropseq	all	28021	0.05	0.95	0.00572246	0.00107933	
+pool_unsorted_studies|GSE327289|primary	oligodendrocyte	10x_3p_unknown	chemistry	31533	0.05	0.95	0.00891644	0.00105932	
+pool_unsorted_studies|GSE327289|primary	oligodendrocyte	10x_3p_v2	family	87358	0.05	0.95	0.00923077	0.0008285	
+pool_unsorted_studies|GSE327289|primary	oligodendrocyte	10x_3p_v3	chemistry	55825	0.05	0.95	0.00942557	0.000693963	
+pool_unsorted_studies|GSE327289|primary	oligodendrocyte	dropseq	all	87358	0.05	0.95	0.00923077	0.0008285	
+pool_unsorted_studies|GSE327289|primary	oligodendrocyte_precursor	10x_3p_unknown	chemistry	2149	0.05	0.95	0.00456955	0.00064834	
+pool_unsorted_studies|GSE327289|primary	oligodendrocyte_precursor	10x_3p_v2	family	5072	0.05	0.95	0.00488508	0.000533049	
+pool_unsorted_studies|GSE327289|primary	oligodendrocyte_precursor	10x_3p_v3	chemistry	2923	0.05	0.95	0.00519659	0.000420646	
+pool_unsorted_studies|GSE327289|primary	oligodendrocyte_precursor	dropseq	all	5072	0.05	0.95	0.00488508	0.000533049	
+pool_unsorted_studies|GSE327289|primary	microglia	10x_3p_unknown	chemistry	2148	0.05	0.95	0	0.00288725	
+pool_unsorted_studies|GSE327289|primary	microglia	10x_3p_v2	family	9023	0.05	0.95	0.000644954	0.00253298	
+pool_unsorted_studies|GSE327289|primary	microglia	10x_3p_v3	chemistry	6875	0.05	0.95	0.00085063	0.00242219	
+pool_unsorted_studies|GSE327289|primary	microglia	dropseq	all	9023	0.05	0.95	0.000644954	0.00253298	
+pool_unsorted_studies|GSE327289|primary	other_myeloid	10x_3p_unknown	family	121	0.05	0.95	0.000447227	0.017288	
+pool_unsorted_studies|GSE327289|primary	other_myeloid	10x_3p_v2	family	121	0.05	0.95	0.000447227	0.017288	
+pool_unsorted_studies|GSE327289|primary	other_myeloid	10x_3p_v3	chemistry	93	0.05	0.95	0.000468886	0.0157948	
+pool_unsorted_studies|GSE327289|primary	other_myeloid	dropseq	all	121	0.05	0.95	0.000447227	0.017288	
+pool_unsorted_studies|GSE327289|primary	lymphoid	10x_3p_unknown	family	197	0.05	0.95	0	0.00840632	
+pool_unsorted_studies|GSE327289|primary	lymphoid	10x_3p_v2	family	197	0.05	0.95	0	0.00840632	
+pool_unsorted_studies|GSE327289|primary	lymphoid	10x_3p_v3	chemistry	197	0.05	0.95	0	0.00840632	
+pool_unsorted_studies|GSE327289|primary	lymphoid	dropseq	all	197	0.05	0.95	0	0.00840632	
+pool_unsorted_studies|GSE327289|primary	endothelial	10x_3p_unknown	chemistry	262	0.05	0.95	0.0053075	0.025379	
+pool_unsorted_studies|GSE327289|primary	endothelial	10x_3p_v2	family	2088	0.05	0.95	0.00346206	0.0250651	
+pool_unsorted_studies|GSE327289|primary	endothelial	10x_3p_v3	chemistry	1826	0.05	0.95	0.00330787	0.0248818	
+pool_unsorted_studies|GSE327289|primary	endothelial	dropseq	all	2088	0.05	0.95	0.00346206	0.0250651	
+pool_unsorted_studies|GSE327289|primary	mural	10x_3p_unknown	chemistry	163	0.05	0.95	0	0.00639756	
+pool_unsorted_studies|GSE327289|primary	mural	10x_3p_v2	family	1690	0.05	0.95	0	0.00932117	
+pool_unsorted_studies|GSE327289|primary	mural	10x_3p_v3	chemistry	1527	0.05	0.95	0	0.00960369	
+pool_unsorted_studies|GSE327289|primary	mural	dropseq	all	1690	0.05	0.95	0	0.00932117	
+pool_unsorted_studies|GSE327289|primary	fibroblast	10x_3p_unknown	family	272	0.05	0.95	0.00105544	0.0205434	
+pool_unsorted_studies|GSE327289|primary	fibroblast	10x_3p_v2	family	272	0.05	0.95	0.00105544	0.0205434	
+pool_unsorted_studies|GSE327289|primary	fibroblast	10x_3p_v3	chemistry	229	0.05	0.95	0.00110374	0.0213401	
+pool_unsorted_studies|GSE327289|primary	fibroblast	dropseq	all	272	0.05	0.95	0.00105544	0.0205434	
+pool_unsorted_studies|GSE327289|primary	ependymal	10x_3p_unknown	too_few	0	0.05	0.95			
+pool_unsorted_studies|GSE327289|primary	ependymal	10x_3p_v2	too_few	0	0.05	0.95			
+pool_unsorted_studies|GSE327289|primary	ependymal	10x_3p_v3	too_few	0	0.05	0.95			
+pool_unsorted_studies|GSE327289|primary	ependymal	dropseq	too_few	0	0.05	0.95			
+pool_unsorted_studies|GSE327289|primary	on_target	10x_3p_unknown	chemistry	496	0.05	0.95			0.00116724
+pool_unsorted_studies|GSE327289|primary	on_target	10x_3p_v2	family	4368	0.05	0.95			0.000960771
+pool_unsorted_studies|GSE327289|primary	on_target	10x_3p_v3	chemistry	3872	0.05	0.95			0.000933867
+pool_unsorted_studies|GSE327289|primary	on_target	dropseq	all	4368	0.05	0.95			0.000960771
+pool_unsorted_studies|GSE327289|secondary	excitatory_neuron	10x_3p_unknown	chemistry	32051	0.05	0.95	0.00198751	0.000651254	
+pool_unsorted_studies|GSE327289|secondary	excitatory_neuron	10x_3p_v2	family	86414	0.05	0.95	0.0021692	0.000629198	
+pool_unsorted_studies|GSE327289|secondary	excitatory_neuron	10x_3p_v3	chemistry	54363	0.05	0.95	0.00231191	0.000612548	
+pool_unsorted_studies|GSE327289|secondary	excitatory_neuron	dropseq	all	86414	0.05	0.95	0.0021692	0.000629198	
+pool_unsorted_studies|GSE327289|secondary	inhibitory_neuron	10x_3p_unknown	chemistry	9998	0.05	0.95	0	0.000901023	
+pool_unsorted_studies|GSE327289|secondary	inhibitory_neuron	10x_3p_v2	family	37778	0.05	0.95	0	0.000764526	
+pool_unsorted_studies|GSE327289|secondary	inhibitory_neuron	10x_3p_v3	chemistry	27780	0.05	0.95	7.64923e-05	0.000718397	
+pool_unsorted_studies|GSE327289|secondary	inhibitory_neuron	dropseq	all	37778	0.05	0.95	0	0.000764526	
+pool_unsorted_studies|GSE327289|secondary	astrocyte	10x_3p_unknown	chemistry	11320	0.05	0.95	0.00521349	0.00134962	
+pool_unsorted_studies|GSE327289|secondary	astrocyte	10x_3p_v2	family	28021	0.05	0.95	0.00572246	0.00115207	
+pool_unsorted_studies|GSE327289|secondary	astrocyte	10x_3p_v3	chemistry	16701	0.05	0.95	0.0062477	0.000935891	
+pool_unsorted_studies|GSE327289|secondary	astrocyte	dropseq	all	28021	0.05	0.95	0.00572246	0.00115207	
+pool_unsorted_studies|GSE327289|secondary	oligodendrocyte	10x_3p_unknown	chemistry	31533	0.05	0.95	0.00891644	0.00111359	
+pool_unsorted_studies|GSE327289|secondary	oligodendrocyte	10x_3p_v2	family	87358	0.05	0.95	0.00923077	0.000893655	
+pool_unsorted_studies|GSE327289|secondary	oligodendrocyte	10x_3p_v3	chemistry	55825	0.05	0.95	0.00942557	0.000745656	
+pool_unsorted_studies|GSE327289|secondary	oligodendrocyte	dropseq	all	87358	0.05	0.95	0.00923077	0.000893655	
+pool_unsorted_studies|GSE327289|secondary	oligodendrocyte_precursor	10x_3p_unknown	chemistry	2149	0.05	0.95	0.00456955	0.000802955	
+pool_unsorted_studies|GSE327289|secondary	oligodendrocyte_precursor	10x_3p_v2	family	5072	0.05	0.95	0.00488508	0.000676992	
+pool_unsorted_studies|GSE327289|secondary	oligodendrocyte_precursor	10x_3p_v3	chemistry	2923	0.05	0.95	0.00519659	0.000532992	
+pool_unsorted_studies|GSE327289|secondary	oligodendrocyte_precursor	dropseq	all	5072	0.05	0.95	0.00488508	0.000676992	
+pool_unsorted_studies|GSE327289|secondary	microglia	10x_3p_unknown	chemistry	2148	0.05	0.95	0	0.00847925	
+pool_unsorted_studies|GSE327289|secondary	microglia	10x_3p_v2	family	9023	0.05	0.95	0.000644954	0.00805369	
+pool_unsorted_studies|GSE327289|secondary	microglia	10x_3p_v3	chemistry	6875	0.05	0.95	0.00085063	0.00796504	
+pool_unsorted_studies|GSE327289|secondary	microglia	dropseq	all	9023	0.05	0.95	0.000644954	0.00805369	
+pool_unsorted_studies|GSE327289|secondary	other_myeloid	10x_3p_unknown	family	121	0.05	0.95	0.000447227	0.017288	
+pool_unsorted_studies|GSE327289|secondary	other_myeloid	10x_3p_v2	family	121	0.05	0.95	0.000447227	0.017288	
+pool_unsorted_studies|GSE327289|secondary	other_myeloid	10x_3p_v3	chemistry	93	0.05	0.95	0.000468886	0.0157948	
+pool_unsorted_studies|GSE327289|secondary	other_myeloid	dropseq	all	121	0.05	0.95	0.000447227	0.017288	
+pool_unsorted_studies|GSE327289|secondary	lymphoid	10x_3p_unknown	family	197	0.05	0.95	0	0.00840632	
+pool_unsorted_studies|GSE327289|secondary	lymphoid	10x_3p_v2	family	197	0.05	0.95	0	0.00840632	
+pool_unsorted_studies|GSE327289|secondary	lymphoid	10x_3p_v3	chemistry	197	0.05	0.95	0	0.00840632	
+pool_unsorted_studies|GSE327289|secondary	lymphoid	dropseq	all	197	0.05	0.95	0	0.00840632	
+pool_unsorted_studies|GSE327289|secondary	endothelial	10x_3p_unknown	chemistry	262	0.05	0.95	0.0053075	0.025379	
+pool_unsorted_studies|GSE327289|secondary	endothelial	10x_3p_v2	family	2088	0.05	0.95	0.00346206	0.0250651	
+pool_unsorted_studies|GSE327289|secondary	endothelial	10x_3p_v3	chemistry	1826	0.05	0.95	0.00330787	0.0248818	
+pool_unsorted_studies|GSE327289|secondary	endothelial	dropseq	all	2088	0.05	0.95	0.00346206	0.0250651	
+pool_unsorted_studies|GSE327289|secondary	mural	10x_3p_unknown	chemistry	163	0.05	0.95	0	0.00639756	
+pool_unsorted_studies|GSE327289|secondary	mural	10x_3p_v2	family	1690	0.05	0.95	0	0.00932117	
+pool_unsorted_studies|GSE327289|secondary	mural	10x_3p_v3	chemistry	1527	0.05	0.95	0	0.00960369	
+pool_unsorted_studies|GSE327289|secondary	mural	dropseq	all	1690	0.05	0.95	0	0.00932117	
+pool_unsorted_studies|GSE327289|secondary	fibroblast	10x_3p_unknown	family	272	0.05	0.95	0.00105544	0.0205434	
+pool_unsorted_studies|GSE327289|secondary	fibroblast	10x_3p_v2	family	272	0.05	0.95	0.00105544	0.0205434	
+pool_unsorted_studies|GSE327289|secondary	fibroblast	10x_3p_v3	chemistry	229	0.05	0.95	0.00110374	0.0213401	
+pool_unsorted_studies|GSE327289|secondary	fibroblast	dropseq	all	272	0.05	0.95	0.00105544	0.0205434	
+pool_unsorted_studies|GSE327289|secondary	ependymal	10x_3p_unknown	too_few	0	0.05	0.95			
+pool_unsorted_studies|GSE327289|secondary	ependymal	10x_3p_v2	too_few	0	0.05	0.95			
+pool_unsorted_studies|GSE327289|secondary	ependymal	10x_3p_v3	too_few	0	0.05	0.95			
+pool_unsorted_studies|GSE327289|secondary	ependymal	dropseq	too_few	0	0.05	0.95			
+pool_unsorted_studies|GSE327289|secondary	on_target	10x_3p_unknown	chemistry	2644	0.05	0.95			0
+pool_unsorted_studies|GSE327289|secondary	on_target	10x_3p_v2	family	13391	0.05	0.95			0.000969932
+pool_unsorted_studies|GSE327289|secondary	on_target	10x_3p_v3	chemistry	10747	0.05	0.95			0.00101729
+pool_unsorted_studies|GSE327289|secondary	on_target	dropseq	all	13391	0.05	0.95			0.000969932

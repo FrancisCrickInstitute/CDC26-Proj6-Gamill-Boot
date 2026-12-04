@@ -1,0 +1,144 @@
+comparison	group	n_flagged_A_vs_B	n_flagged_halves_A_median	n_cells_A	n_flagged_halves_B_median	n_cells_B
+within_paired_10x	Chandelier	1	25.0	595	22.0	621
+within_paired_10x	L2/3 IT	0	3.0	42437	10.0	18853
+within_paired_10x	L4 IT	0	5.0	17467	6.0	7643
+within_paired_10x	L5 ET	1132	1793.0	98	3658.0	45
+within_paired_10x	L5 IT	0	1.0	13437	3.0	5792
+within_paired_10x	L5/6 NP	0	2.0	2343	5.0	931
+within_paired_10x	L6 CT	0	4.0	4092	5.0	1680
+within_paired_10x	L6 IT	0	2.0	7984	3.0	3135
+within_paired_10x	L6 IT Car3	0	12.0	2313	32.0	945
+within_paired_10x	L6b	0	2.0	3955	1.0	1677
+within_paired_10x	Lamp5	0	9.0	3522	13.0	1646
+within_paired_10x	Lamp5 Lhx6	0	13.0	1621	16.0	716
+within_paired_10x	Pax6	2	18.0	660	34.0	346
+within_paired_10x	Pvalb	0	6.0	9139	6.0	4247
+within_paired_10x	Sncg	0	3.0	1302	9.0	654
+within_paired_10x	Sst	0	8.0	5113	16.0	2997
+within_paired_10x	Sst Chodl	69	443.0	166	599.0	82
+within_paired_10x	Vip	0	3.0	6512	5.0	3481
+cross_frontal_vs_U263	Chandelier	1	23.0	634	28.0	548
+cross_frontal_vs_U263	L2/3 IT	0	7.0	36166	8.0	12765
+cross_frontal_vs_U263	L4 IT	0	0.0	15341	8.0	4833
+cross_frontal_vs_U263	L5 IT	0	2.0	13310	3.0	4440
+cross_frontal_vs_U263	L5/6 NP	0	7.0	2459	11.0	773
+cross_frontal_vs_U263	L6 CT	0	2.0	3939	14.0	1216
+cross_frontal_vs_U263	L6 IT	0	4.0	8741	6.0	2587
+cross_frontal_vs_U263	L6 IT Car3	0	6.0	2322	13.0	661
+cross_frontal_vs_U263	L6b	0	1.0	4523	9.0	1481
+cross_frontal_vs_U263	Lamp5	0	11.0	3559	17.0	1422
+cross_frontal_vs_U263	Lamp5 Lhx6	0	10.0	1598	32.0	573
+cross_frontal_vs_U263	Pax6	2	33.0	691	49.0	301
+cross_frontal_vs_U263	Pvalb	0	4.0	8755	13.0	3188
+cross_frontal_vs_U263	Sncg	0	5.0	1380	33.0	574
+cross_frontal_vs_U263	Sst	0	5.0	5007	12.0	2290
+cross_frontal_vs_U263	Sst Chodl	82	471.0	162	843.0	68
+cross_frontal_vs_U263	Vip	0	3.0	6485	10.0	2772
+cross_frontal_vs_U243292	Chandelier	531	31.0	634	145.0	658
+cross_frontal_vs_U243292	L2/3 IT	281	1.0	36166	1.0	14442
+cross_frontal_vs_U243292	L4 IT	364	4.0	15341	1.0	8092
+cross_frontal_vs_U243292	L5 ET	1426	1804.0	88	1211.0	249
+cross_frontal_vs_U243292	L5 IT	307	1.0	13310	2.0	5041
+cross_frontal_vs_U243292	L5/6 NP	241	2.0	2459	5.0	1094
+cross_frontal_vs_U243292	L6 CT	213	7.0	3939	2.0	1761
+cross_frontal_vs_U243292	L6 IT	263	1.0	8741	3.0	3170
+cross_frontal_vs_U243292	L6 IT Car3	294	3.0	2322	2.0	1121
+cross_frontal_vs_U243292	L6b	288	0.0	4523	5.0	1709
+cross_frontal_vs_U243292	Lamp5	330	9.0	3559	13.0	1434
+cross_frontal_vs_U243292	Lamp5 Lhx6	369	4.0	1598	78.0	657
+cross_frontal_vs_U243292	Pax6	381	14.0	691	363.0	435
+cross_frontal_vs_U243292	Pvalb	255	6.0	8755	2.0	3172
+cross_frontal_vs_U243292	Sncg	331	4.0	1380	293.0	581
+cross_frontal_vs_U243292	Sst	230	4.0	5007	9.0	1956
+cross_frontal_vs_U243292	Sst Chodl	828	490.0	162	2275.0	113
+cross_frontal_vs_U243292	Vip	388	1.0	6485	3.0	3195
+cross_frontal_vs_U303823	Chandelier	185	17.0	634	161.0	332
+cross_frontal_vs_U303823	L2/3 IT	114	1.0	36166	22.0	11406
+cross_frontal_vs_U303823	L4 IT	106	3.0	15341	16.0	2895
+cross_frontal_vs_U303823	L5 ET	1722	1604.0	88	28.0	1323
+cross_frontal_vs_U303823	L5 IT	107	1.0	13310	6.0	1938
+cross_frontal_vs_U303823	L5/6 NP	554	2.0	2459	19.0	3464
+cross_frontal_vs_U303823	L6 CT	277	7.0	3939	21.0	1030
+cross_frontal_vs_U303823	L6 IT	106	5.0	8741	20.0	969
+cross_frontal_vs_U303823	L6 IT Car3	177	2.0	2322	49.0	670
+cross_frontal_vs_U303823	L6b	130	2.0	4523	36.0	568
+cross_frontal_vs_U303823	Lamp5	117	12.0	3559	15.0	941
+cross_frontal_vs_U303823	Lamp5 Lhx6	146	16.0	1598	12.0	359
+cross_frontal_vs_U303823	Pax6	389	62.0	691	166.0	538
+cross_frontal_vs_U303823	Pvalb	259	5.0	8755	10.0	2020
+cross_frontal_vs_U303823	Sncg	607	5.0	1380	26.0	1338
+cross_frontal_vs_U303823	Sst	558	3.0	5007	31.0	3289
+cross_frontal_vs_U303823	Sst Chodl	613	499.0	162	86.0	372
+cross_frontal_vs_U303823	Vip	142	4.0	6485	84.0	2763
+cross_frontal_vs_U284141	Chandelier	137	18.0	634	13.0	759
+cross_frontal_vs_U284141	L2/3 IT	82	1.0	36166	18.0	16006
+cross_frontal_vs_U284141	L4 IT	66	1.0	15341	5.0	9157
+cross_frontal_vs_U284141	L5 ET	1367	1901.0	88	1090.0	232
+cross_frontal_vs_U284141	L5 IT	71	11.0	13310	11.0	6101
+cross_frontal_vs_U284141	L5/6 NP	89	1.0	2459	10.0	1099
+cross_frontal_vs_U284141	L6 CT	83	4.0	3939	34.0	1406
+cross_frontal_vs_U284141	L6 IT	69	2.0	8741	24.0	3443
+cross_frontal_vs_U284141	L6 IT Car3	84	2.0	2322	30.0	1364
+cross_frontal_vs_U284141	L6b	83	2.0	4523	23.0	1665
+cross_frontal_vs_U284141	Lamp5	115	7.0	3559	8.0	2475
+cross_frontal_vs_U284141	Lamp5 Lhx6	123	4.0	1598	29.0	770
+cross_frontal_vs_U284141	Pax6	122	16.0	691	18.0	742
+cross_frontal_vs_U284141	Pvalb	99	6.0	8755	14.0	4690
+cross_frontal_vs_U284141	Sncg	93	7.0	1380	6.0	1169
+cross_frontal_vs_U284141	Sst	71	2.0	5007	10.0	4359
+cross_frontal_vs_U284141	Sst Chodl	339	507.0	162	647.0	173
+cross_frontal_vs_U284141	Vip	91	2.0	6485	7.0	4803
+cross_allregions_vs_U243292	Chandelier	505	9.0	772	164.0	658
+cross_allregions_vs_U243292	L2/3 IT	295	8.0	51742	1.0	14442
+cross_allregions_vs_U243292	L4 IT	332	1.0	22109	1.0	8092
+cross_allregions_vs_U243292	L5 ET	1330	1490.0	109	1221.0	249
+cross_allregions_vs_U243292	L5 IT	297	0.0	17272	1.0	5041
+cross_allregions_vs_U243292	L5/6 NP	232	0.0	3050	3.0	1094
+cross_allregions_vs_U243292	L6 CT	231	2.0	5133	2.0	1761
+cross_allregions_vs_U243292	L6 IT	259	2.0	10587	3.0	3170
+cross_allregions_vs_U243292	L6 IT Car3	300	5.0	3063	6.0	1121
+cross_allregions_vs_U243292	L6b	276	0.0	5194	3.0	1709
+cross_allregions_vs_U243292	Lamp5	334	5.0	4429	15.0	1434
+cross_allregions_vs_U243292	Lamp5 Lhx6	372	6.0	2013	97.0	657
+cross_allregions_vs_U243292	Pax6	379	9.0	813	355.0	435
+cross_allregions_vs_U243292	Pvalb	318	4.0	11407	5.0	3172
+cross_allregions_vs_U243292	Sncg	333	1.0	1650	358.0	581
+cross_allregions_vs_U243292	Sst	265	6.0	6540	3.0	1956
+cross_allregions_vs_U243292	Sst Chodl	718	298.0	196	2243.0	113
+cross_allregions_vs_U243292	Vip	411	0.0	8206	6.0	3195
+cross_allregions_vs_U303823	Chandelier	147	10.0	772	125.0	332
+cross_allregions_vs_U303823	L2/3 IT	120	2.0	51742	49.0	11406
+cross_allregions_vs_U303823	L4 IT	154	3.0	22109	14.0	2895
+cross_allregions_vs_U303823	L5 ET	1591	1473.0	109	28.0	1323
+cross_allregions_vs_U303823	L5 IT	117	1.0	17272	11.0	1938
+cross_allregions_vs_U303823	L5/6 NP	523	0.0	3050	13.0	3464
+cross_allregions_vs_U303823	L6 CT	243	2.0	5133	271.0	1030
+cross_allregions_vs_U303823	L6 IT	97	1.0	10587	14.0	969
+cross_allregions_vs_U303823	L6 IT Car3	183	2.0	3063	50.0	670
+cross_allregions_vs_U303823	L6b	108	0.0	5194	35.0	568
+cross_allregions_vs_U303823	Lamp5	115	6.0	4429	66.0	941
+cross_allregions_vs_U303823	Lamp5 Lhx6	135	6.0	2013	14.0	359
+cross_allregions_vs_U303823	Pax6	371	5.0	813	108.0	538
+cross_allregions_vs_U303823	Pvalb	264	6.0	11407	17.0	2020
+cross_allregions_vs_U303823	Sncg	541	1.0	1650	33.0	1338
+cross_allregions_vs_U303823	Sst	450	6.0	6540	31.0	3289
+cross_allregions_vs_U303823	Sst Chodl	510	296.0	196	78.0	372
+cross_allregions_vs_U303823	Vip	128	5.0	8206	36.0	2763
+cross_allregions_vs_U284141	Chandelier	129	8.0	772	14.0	759
+cross_allregions_vs_U284141	L2/3 IT	95	5.0	51742	17.0	16006
+cross_allregions_vs_U284141	L4 IT	109	0.0	22109	5.0	9157
+cross_allregions_vs_U284141	L5 ET	1221	1609.0	109	1215.0	232
+cross_allregions_vs_U284141	L5 IT	81	1.0	17272	8.0	6101
+cross_allregions_vs_U284141	L5/6 NP	95	1.0	3050	9.0	1099
+cross_allregions_vs_U284141	L6 CT	111	3.0	5133	36.0	1406
+cross_allregions_vs_U284141	L6 IT	87	1.0	10587	20.0	3443
+cross_allregions_vs_U284141	L6 IT Car3	101	3.0	3063	29.0	1364
+cross_allregions_vs_U284141	L6b	97	1.0	5194	11.0	1665
+cross_allregions_vs_U284141	Lamp5	127	4.0	4429	12.0	2475
+cross_allregions_vs_U284141	Lamp5 Lhx6	128	3.0	2013	45.0	770
+cross_allregions_vs_U284141	Pax6	134	6.0	813	26.0	742
+cross_allregions_vs_U284141	Pvalb	118	2.0	11407	16.0	4690
+cross_allregions_vs_U284141	Sncg	97	1.0	1650	7.0	1169
+cross_allregions_vs_U284141	Sst	82	6.0	6540	6.0	4359
+cross_allregions_vs_U284141	Sst Chodl	315	323.0	196	677.0	173
+cross_allregions_vs_U284141	Vip	101	1.0	8206	4.0	4803

@@ -1,0 +1,3 @@
+level	label	log2_rc_10x	log2_rc_dropseq	diff	p	verdict_10x	verdict_dropseq	q_bh	opposite_verdicts
+class	excitatory_neuron	0.0	0.0	-2.0568864072296428e-17	0.9999999999999996	captured	captured	0.9999999999999996	False
+class	inhibitory_neuron	-0.36619679307764497	-0.29158372277053357	-0.07461307030711134	0.08799534732484585	captured	captured	0.1759906946496917	False

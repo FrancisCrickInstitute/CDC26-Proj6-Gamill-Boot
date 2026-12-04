@@ -1,0 +1,156 @@
+ACTIONS & REASONS LOG - F6, the correlation mapper (spec 7.9): expression profiles of NeuN-sorted
+GSE263468 neurons against unsorted neurons, subtype by subtype
+=====================================================================================================
+Project root : /nemo/project/proj-datachallenge/2026/proj6-gamill-boot   (<proj>)
+Output root  : <proj>/results/sort_audit/fasttrack/profiles               ($OUT; the only place written)
+Local copy   : /Users/mj/Documents/Opencode/cdc26-sort-audit/fasttrack/profiles/ (scripts, config, tables, report)
+Inputs (read): <proj>/results/skills_custom/TIER1n2/data_prep/<GSE>/<GSE>_prepared.h5ad (raw counts)
+               <proj>/results/skills_custom/TIER1n2/final/TIER1n2_annotated.h5ad (obs only: labels)
+               <proj>/results/sort_audit/fasttrack/harvest/ (F1's table, once READY)
+Python       : <proj>/results/azimuth_panhuman/env/venv (read-only use; numpy 1.26.4, pandas 2.2.3,
+               scipy 1.15.2, h5py 3.13.0, anndata 0.11.3). Nothing installed on NEMO.
+Compute      : Slurm only, account u_datachallenge, partition ncpu, through <proj>/env/R-4.6.0
+               (BABS_CMD=bash), scripts/submit.sh. Login node: listing, small text files, sbatch.
+Not touched  : META_DATA.xlsx (rule added 12:25 UTC), analyses/ and results/sort_audit/analyses/
+               (Track B), env/.env*, anyone else's files.
+Tags         : [DECISION] [FIXED] threshold fixed before its result was seen; [FAILURE]; [DEVIATION];
+               [PRIOR-KNOWLEDGE] from domain knowledge, not computed.
+
+-----------------------------------------------------------------------------------------------------
+[2026-11-13T11:44Z] STEP 0 - Read the brief, the fast-track plan, project-context, nemo-facts, spec
+  4.4 / 7.1 / 7.9 (and 7.2 / 7.3 / 7.8 / 7.10 for context), R3 4.4 and 6, F1 and F5 briefs.
+  Checked NEMO: harvest/ not READY; prepared objects present for all seven studies.
+
+[2026-11-13T11:48Z] STEP 00 - Inspect inputs (obs/var metadata, matrix encodings; no counts read)
+  Command: bash scripts/submit.sh inspect 2 16G 00:30:00 -- scripts/00_inspect.py --out work/00_inspect.json
+  Job    : 63971431 (11 s)
+  Result : all seven prepared X are CSR float32 raw counts; var index Ensembl, var['symbol'];
+           RBFOX3 present once in every study. Cell IDs in the prepared objects are identical to the
+           custom team's object (GSE263468_<barcode>-<library>): 831,505 of 831,505 custom cells found
+           (GSE263468 394,349; GSE243292 121,693; GSE303823 86,930; GSE284141 152,281; GSE138852 12,267;
+           GSE287652 27,027; GSE327289 36,958). Custom obs has mmc_class / mmc_subclass (24 values) /
+           cell_class (incl. 'Exclude (QC)', 31,332 cells).
+
+[2026-11-13T12:20Z] STEP FIX - Thresholds fixed in config/f6_config.json before any profile was computed [FIXED]
+  T = 100,000 counts (over the analysis gene universe) for every subtype profile; 20 thinning replicates;
+  profile needs >= 30 cells and >= 3 donors with cells; donor-level T = 20,000 with >= 10 cells;
+  >= 300 genes per nucleus (sensitivity 500); custom 'Exclude (QC)' cells left out on both sides;
+  detection floors D1 (pooled unsorted-neuron CPM >= 5 in every study) and D2 (not depleted > 10-fold
+  vs the median of the other studies where that median >= 5 CPM); non-neuronal marker = >= 4x pooled
+  neuronal CPM and >= 20 CPM in some non-neuronal class, in >= half the unsorted studies; 50 markers per
+  subtype with min-over-selection-studies log2FC >= 1; flagged genes need |log2FC| >= 1 and beyond every
+  unsorted pair's |log2FC|. Full list and reasons in REPORT.md section 1.
+  [DECISION] Labels for pseudobulks are read directly from the custom object (identical IDs) so the
+           counting pass can run while F1 finishes; when F1's table is READY every cell's label,
+           library, donor, fraction, chemistry and region are checked against it, and the pass is re-run
+           from F1's table if anything disagrees.
+
+[2026-11-13T12:24Z] STEP 01 - Pseudobulk pass per study (streaming X in 40M-nnz row chunks)
+  Tested first on synthetic data (tests/make_synthetic.py; sums verified equal to per-cell totals).
+  Command: bash scripts/submit.sh pb_<GSE> <cpu> <mem> <time> -- scripts/01_pseudobulk.py --study <GSE>
+           --labels custom --outdir work/pb/<GSE>
+  Jobs   : 63971722 GSE263468 (4 CPU, 96G); 63971723 GSE243292; 63971724 GSE303823; 63971725 GSE284141;
+           63971726 GSE138852 (after 723); 63971727 GSE287652 (after 724)
+  Result : all six COMPLETED (GSE263468 2 min 41 s; others 10-41 s). Outputs work/pb/<GSE>/. Labels in
+           this pass: custom object mmc_subclass for every cell (non-neurons at subclass level).
+
+[2026-11-13T12:02Z] F1 wrote harvest/READY (table v1, 891,195 rows, 45 columns, md5 d78803b5...). Read its
+  README: cus_mmc_broad uses the SEA-AD supertype inside VLMC (Pericyte/SMC -> mural) and Microglia-PVM
+  (Lymphocyte -> lymphoid, Monocyte -> other_myeloid). Our first pass grouped non-neurons by subclass.
+  [DECISION] Re-run the pseudobulk pass with labels from F1's table (the brief's source of labels):
+           group = cus_mmc_subclass for neurons, cus_mmc_broad otherwise; excl = cus_cell_class
+           'Exclude (QC)'. The first pass (work/pb/) is kept and every cell is compared with F1's table.
+
+[2026-11-13T12:00Z] Reference download (kept in ref/, git-ignored):
+  https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt
+  fetched 2026-11-13 12:00 UTC, sha256 86cc190fcae1abcd77a13ddba9a34327150477f4e3c6bcadd7f445b26dd31246.
+  [PRIOR-KNOWLEDGE] config/ieg_stress_genes.tsv: 38 immediate-early / stress / heat-shock genes written
+  from memory of Tyssowski 2018 (Neuron) and van den Brink 2017 (Nat Methods); not downloaded.
+
+[2026-11-13T13:00Z] Synthetic tests (tests/make_synthetic.py, Mac only), planted answers:
+  - label swap of L5 IT / L6 IT in the sorted fraction -> both 'does not match', each the reciprocal best
+    match of the other label: FOUND
+  - 30 genes under-counted 30-fold in GSE263468 -> D2 floor drops exactly those 30 there: FOUND
+  - glial ambient in unsorted, neuronal in sorted -> glial markers excluded from the similarity genes and
+    flagged as 'non_neuronal_ambient' in the genes-that-differ table: FOUND
+  - study-wide bias in GSE303823 -> centring kept (median margin 0.34 centred vs 0.19 uncentred)
+  - 4x shift in 20 genes of sorted Sst -> 18 of 20 genes flagged in step 8 with no false 'other' genes for
+    Sst; the similarity point estimate falls below the unsorted range but its jackknife interval does not,
+    so the verdict stays 'matches'. Recorded as a limit: a shift in 20 of ~200 genes does not move a rank
+    correlation much.
+  - leakage: sorted-fraction counts scrambled (own random stream; unsorted files byte-identical) ->
+    gene universe and every discriminating gene set byte-identical: PASS.
+  [DECISION, before real data] Verdict 'matches with a shift' requires the whole 95% jackknife interval below
+  the unsorted range (the synthetic run showed point estimates alone call noise a shift); a column
+  point_below_normal_range shows where the point alone is below.
+  [FIX] 'mutual' now means reciprocal best match (A's g -> B's j and B's j -> A's g), whatever the names.
+
+[2026-11-13T13:05Z] STEP 02 - pass 2 and analyses
+  Command: bash scripts/submit.sh pass2 4 96G 02:00:00 -- scripts/run_pass2.sh
+           (00b_harvest_labels -> 01_pseudobulk x 6 with --labels-tsv -> 00c_library_table --harvest
+            -> 00d_gene_categories)
+           bash scripts/submit.sh analyses 4 64G 03:00:00 --dependency=afterok:<pass2> -- scripts/run_analyses.sh
+           (02_profiles: main, dropseq, entorhinal, main_500genes)
+  Jobs   : 63973082 (pass2), 63973083 (analyses)
+  Result : pass2 COMPLETED 4 min 38 s (MaxRSS 3.1 GB). Label check against the custom object, every cell
+           of six studies: subclass, Exclude-(QC) flag, library and n_genes identical (0 differences); the only
+           changes are F1's supertype rule for non-neurons (e.g. VLMC -> mural / fibroblast, Microglia-PVM ->
+           microglia / lymphoid / other_myeloid). Library table: 0 disagreements with F1 (work/libraries_report.json).
+           Paired 10x units of GSE263468: 26 units, 21 donors (as R3 counted). Drop-seq: 56 units, 33 donors.
+           Gene categories: 63,089 IDs, 42,230 matched to HGNC on Ensembl, 116 on symbol, 20,743 unmatched
+           (mostly unnamed lncRNA; treated as not sex-linked / not ribosomal).
+           analyses COMPLETED 4 min 11 s. main: 25,757 genes measured in all four frontal studies; U = 7,467
+           after floors and exclusions; discriminating sets 437-588 genes. Centring kept (median margin 0.266
+           centred vs 0.095 uncentred, between unsorted studies). D2 floor: 891 genes fail in GSE263468 (814 only
+           there), including SNAP25 (10 CPM vs 803-973 elsewhere), PLP1, AQP4, GFAP, SCN1A, THY1, LRRTM3.
+
+[2026-11-13T13:08Z] STEP 03 - rbfox3_by_subtype.tsv written (local 03_summarise run on synced tables, then
+  copied to NEMO $OUT/ and $OUT/tables/). Chandelier ranks 18 of 18 (centred log2 CPM -2.45; -3.29 to -1.76
+  over the four frontal studies). Delivered first at the orchestrator's request (F5 found chandelier cells
+  under-captured). The ranking rule and code were fixed before F5's result reached F6.
+
+[2026-11-13T13:10Z] [DECISION, after seeing the first real genes-that-differ table] Two descriptive additions,
+  no threshold changed: (1) the flag rule applied to random halves of one side's donors
+  (genes_differ_flag_null.tsv), because L5 ET and Sst Chodl (45-166 nuclei) carried almost all flags;
+  (2) for a sorted side against another study, the same log2FC between GSE263468's own unsorted fraction and
+  that study, with category 'study_difference(...)' when it has the same sign and is >= 1, because a
+  GSE263468-specific difference also present in its unsorted fraction exceeds the 'max over unsorted pairs'
+  about half the time by chance. Own random stream (seed + 1) so the main results are unchanged.
+  Job 63973256 (first submission) cancelled by me before it wrote anything; resubmitted as 63973263
+  (main, entorhinal): matches, ceilings, baselines, donor-level and RBFOX3 tables byte-identical to run 1.
+  Job 63973277: 03_summarise on NEMO -> rbfox3_by_subtype.tsv, similarity_matrix.tsv, verdicts_by_subtype.tsv.
+
+[2026-11-13T13:16Z] Third descriptive addition: shift of whole gene categories (glial markers, mito/ribo, ...)
+  between sides, every expressed gene counted, flagged or not (gene_category_shift.tsv).
+  Jobs 63973319 (analyses: main, dropseq, entorhinal), 63973320 (summarise, after 319).
+
+[2026-11-13T13:20Z] CORRECTION of earlier times in this log. The times above were my estimates. File birth
+  times (UTC) are: config/f6_config.json 11:57:45; scripts/02_profiles.py 11:59:54 (its RBFOX3 block was in
+  the first version); scripts/03_summarise.py 13:00:20 (the ranking rule: median over the four frontal 10x
+  unsorted studies of centred log2 CPM); first analyses job 63973083 started 13:04:15. F5's
+  headline_paired_subclass.tsv was written at 13:01:20 UTC. F6 first opened any F5 output at about 13:35 UTC,
+  after the orchestrator's message. So the ranking code and rule were fixed before F5's result existed, and
+  the ranking table was produced before F6 had seen F5's result.
+
+[2026-11-13T13:24Z] STEP 05 - per-nucleus RBFOX3 for all seven studies, classes through A13's tables
+  A13 tables copied to config/a13/ (team_labels sha256 e9b508fe..., seaad_mtg sha256 36c316e6...).
+  Reader as A13 STATUS.md: deepest label naming one of the twelve wins; custom via cell_state -> cell_type ->
+  cell_class (cell_state read from the custom object; cell_type checked equal to F1's for every cell); SEA-AD
+  via supertype -> subclass -> class (Micro-PVM_1 -> other_myeloid per A13 / Mrinal).
+  Command: bash scripts/submit.sh rbfox3cells 4 96G 01:30:00 -- scripts/05_rbfox3_cells.py --studies <7>
+           --per-cell-out rbfox3_per_cell.tsv.gz
+  Job    : 63973378 (1 min 43 s). Every label value mapped (no unmapped values). $OUT/rbfox3_per_cell.tsv.gz:
+           891,195 rows (cell_key, study, rbfox3_count, total_counts_U0, total_counts_all, n_genes); U0 = the
+           9,784 genes of the main analysis' floor universe (8,004 present in GSE138852, 9,515 in GSE327289).
+
+[2026-11-13T13:27Z] STEP 06 - RBFOX3 vs F5's capture (A), by class (B), sorted vs unsorted (C)
+  Command: bash scripts/submit.sh rbfox3tab 4 48G 01:00:00 -- scripts/06_rbfox3_tables.py
+  Job    : 63973401. Checks: F5's paired estimator re-implemented and reproduced to 1e-16; prespecified
+           score re-computed from cells to 4e-4 (the table is written to 4 significant figures).
+  Result : COMPLETED 3 min 46 s. rbfox3_by_class.tsv, rbfox3_sorted_vs_unsorted.tsv, rbfox3_vs_capture.tsv,
+           rbfox3_vs_capture_by_subclass.tsv written to $OUT. Prespecified Spearman 0.35 over 17 subclasses,
+           one-sided permutation p = 0.083; without Chandelier 0.22 (p 0.20). Sorted chandelier nuclei carry
+           2x the RBFOX3 transcript of unsorted ones (paired log2 +0.89, 95% 0.43 to 1.36, 14 of 15 donors).
+
+[2026-11-13T13:36Z] STEP 07 - REPORT.md written (local and $OUT), with rbfox3_per_cell.README.md and
+  rbfox3_by_subtype.README.md. All small tables copied to the local folder.

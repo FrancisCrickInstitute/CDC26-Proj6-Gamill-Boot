@@ -1,0 +1,86 @@
+F4 concordance (fast track) - actions and reasons
+NEMO folder: results/sort_audit/fasttrack/concordance/   Local: cdc26-sort-audit/fasttrack/concordance/
+Times are UTC.
+
+11:43  Read docs/plan/2026-11-13-fasttrack.md, docs/context/project-context.md, nemo-facts.md, user-requests.md,
+       docs/prompts/briefs/celltype-concordance-skill-brief.md, spec sections 1-4, 6.4-6.5, 7.2-7.10, R5 sections 3-9.
+       Checked NEMO: results/sort_audit/fasttrack/ did not exist yet; harvest/READY absent.
+11:47  Python for jobs: results/azimuth_panhuman/env/venv (read-only): python 3.12.3, numpy 1.26.4, pandas 2.2.3,
+       scipy 1.15.2, scikit-learn 1.6.0. No pytest there, so the tests also run as a plain script.
+       Local venv with the same pins in the session temp folder for development.
+11:50  Verified the verdict threshold's source myself: fpc::clusterboot documentation (v2.2-12, Hennig):
+       "a valid, stable cluster should yield a mean Jaccard similarity value of 0.75 or more"; 0.85 "highly stable".
+11:55  ANALYSIS_PLAN.md written: every rule and threshold fixed before any real label was read.
+11:55  Copied the celltype-concordance skill's statistics module unchanged:
+       ClawBio-worktrees/celltype-concordance/skills/celltype-concordance/celltype_concordance_stats.py,
+       last changed in commit 1480b17 (worktree HEAD a0dc927c), sha256 5f40f8c6...2d9d. The worktree was not edited.
+11:58  Wrote f4_concordance.py, make_synthetic.py (F1's format, planted swap rates, QC drops, a study whose authors
+       use only seven classes, a pooled-library study), test_f4_concordance.py (count-table results checked against
+       brute-force cell-level recomputation, including every leave-one-donor-out value, and against sklearn's
+       kappa/ARI/AMI). Locally: 11 passed.
+11:57  NEMO: created results/sort_audit/fasttrack/concordance/{code,logs,runs}; rsync'd code/ (never pasted).
+       Job 63971583 (code/scripts/submit.sh tests 4 16G 00:30:00 -- code/scripts/00_tests.sh t1 4):
+       COMPLETED in 1 min 20 s. 11 passed, 0 failed, with the Azimuth venv's Python 3.12.3. Synthetic demo 14.5 s.
+12:03  Read F1's draft (harvest/build1/: header, vocab_to_class.tsv, build_summary.json; not READY yet).
+       Header matches the plan plus diagnosis, pathology_basis, author_in_object, author_cluster.
+       Found: GSE287652 authors give cluster numbers only (no class) -> no author pair possible there;
+       GSE138852 authors' 'neuron' -> outside_vocabulary; GSE284141 cells outside the authors' object have
+       author_in_object=false. clawbio's final object exists (747,746 cells) and is in the table.
+12:05  Addendum to ANALYSIS_PLAN.md (before any result): authors are 'absent' where author_in_object=false.
+       Code and synthetic data updated; new test for it. Locally 12 passed.
+12:07  Job 63971657: tests again (t2). Job 63971658: dry run on F1's draft build1 table, a format and timing
+       check only (05_dryrun_draft.sh build1 8 ...; 8 CPUs, 64 GB, 1 h). Its numbers are not reported.
+12:08  Mrinal (via orchestrator): the cell-by-cell mapping is the core deliverable; distributions and Jaccard are
+       built on it. Rule: never read, list, open or copy the project root's META_DATA.xlsx (never touched; the
+       project root has not been listed by F4).
+12:10  Job 63971658 (dry run on build1) FAILED in 4 s: /usr/bin/time is not in the container. Not re-run: F1's
+       harvest/READY appeared meanwhile, so the real run replaces it.
+12:10-12:55  Paused (provider rate limit).
+12:55  Mrinal: teams' labels primary, ours secondary (fill cells no team labels; mark which source supplied
+       each cell's label); verdict threshold stays 0.75; CL-hierarchy-only disagreements counted separately.
+       F2 READY (12:06). F2's labels.tsv.gz mmc_broad already follows F1's rule (supertype decides for
+       Pericyte/SMC/Monocyte/Lymphocyte); F2's vocab_to_class.tsv has the subclass-only alternative.
+       F1's vocabulary maps every label by meaning; only 2 rows mention the ontology (fable's GSE303823
+       'Neuron FOXP2+/PDE10A+', 4,887 cells, outside_vocabulary because the team gave the generic CL 'neuron').
+13:00  New: f4_cell_mapping.py (the mapping, README), f4_trajectories.py (author label <-> every source's
+       labels, full distributions), f4_concordance.py now reads only the mapping (+ --az-unplaced keep for the
+       pre-planned sensitivity analysis). ANALYSIS_PLAN.md addendum 13:05 records the decisions.
+       Locally 16 tests passed (brute-force cell-level checks, sklearn checks, relation rules, best-available
+       precedence, team agreement, trajectories against the mapping).
+13:12  Jobs: 63973156 tests3 (00_tests.sh t3 4; 4 CPUs, 16 GB, 30 min);
+       63973157 real (10_concordance.sh r1 16; 16 CPUs, 96 GB, 2 h): mapping -> trajectories -> statistics ->
+       sensitivity (Azimuth unplaced kept) -> report tables; mapping and README copied to the folder top.
+13:02  (corrects the 13:12 entry above: NEMO's clock) Job 63973156 tests3 COMPLETED 1 min 16 s: 16 passed, 0 failed.
+       Job 63973157 real r1 COMPLETED 2 min 34 s, peak 2.4 GB: cell_mapping.tsv.gz (891,195 rows), trajectories,
+       274 comparisons, 87 contrasts, sensitivity (Azimuth unplaced kept: 125,974 cells), report_auto.md.
+       Its code_sha256.txt lists the f4_report.py of 13:02; f4_report.py was updated (ordering, labels) and
+       rsync'd at 13:03, before its step 5 ran, so report_auto.md was made by the updated script.
+13:06  Copied small result tables to the Mac (results/real_r1/, mapping itself not copied).
+13:08  f4_tidy.py (reshape only, no new numbers; run on the Mac on the copied tables, then rsync'd here):
+       cell_mapping_summary.tsv, transitions_author_label.tsv, transitions_labelling_to_author.tsv,
+       per_class_jaccard_vs_authors.tsv, summary_metrics_vs_authors.tsv, summary_metrics_between_labellings.tsv,
+       contrasts_vs_authors.tsv, cell_accounting_vs_authors.tsv, sensitivity_azimuth_unplaced_kept_summary.tsv.
+13:10  REPORT.md written (hand interpretation of the tables), copied here.
+13:15  A13's definitive label-to-class tables arrived (decisions/; read STATUS.md, differences_summary.md and all four
+       DECISION.md). Mrinal: Micro-PVM_1 -> other myeloid; other-tissue labels do not veto (C8); neurons with no
+       excitatory/inhibitory label stay outside_vocabulary for F4. F1's harvest is version 2 since 12:56 (65 columns,
+       cus_cell_state is column 47); run r1 (13:02) already read version 2, whose first 45 columns are unchanged.
+13:20  Code: f4_cell_mapping.py --classes a13 --decisions DIR reads A13's tables by C8 (Azimuth along az_path; SEA-AD
+       supertype > subclass > class for custom and F2; custom cell_state > cell_type > cell_class; fable fine > type >
+       coarse; clawbio keeps F1's class, no A13 table; authors keep F1's class and A13's is checked against it). Each
+       source's provisional state is kept in <source>_state_f1. New f4_diff.py (before/after tables). Tests: 18 passed
+       locally (new: C8 reader; A13 mode end to end).
+13:22  Provisional results preserved: on the Mac moved to f1_provisional/; here copied (cp -a; the team rule forbids
+       mv on the share) to f1_provisional/ with README.md; runs/real_r1/ left in place. A13 tables copied to
+       code/decisions/ (sha256 recorded in the run folder).
+13:23  Job 63973402: code/scripts/submit.sh real2 16 96G 01:00:00 -- code/scripts/10_concordance.sh r2_a13 16 a13 r1
+       (mapping with A13 -> trajectories -> statistics -> sensitivity -> tidy -> diff against r1 -> report tables).
+13:30  Job 63973402 COMPLETED 3 min 19 s (2.9 GB). Every label value found in A13's tables; authors' classes equal F1's
+       (0 cells). Cells whose analysis class changed: custom MapMyCells 6,702; Azimuth 2,011 (plus 1,909 that only
+       switched outside <-> unplaced); F2 212; custom curated 154; fable5.1 0; clawbio 0 (no A13 table).
+       diff: 14 verdicts changed (3 at whole-study both-labelled level, all GSE327289 other myeloid).
+13:31  Tables copied to the Mac top level as they landed: tidy tables, diff_vs_f1_provisional.tsv,
+       diff_summary_vs_f1_provisional.tsv, class_changes.tsv, cell_mapping_README.md; run tables to results/real_r2_a13/.
+13:33  Job 63973452 (20_microglia_readings.sh r2_a13; 2 CPUs, 16 GB): microglia per GSE263468 fraction under the
+       subclass-only, F1 and A13 readings, for F5's positive control -> microglia_readings.tsv. 12 s.
+13:36  REPORT.md rewritten for the A13 run, with section 0 "What moved"; copied here.

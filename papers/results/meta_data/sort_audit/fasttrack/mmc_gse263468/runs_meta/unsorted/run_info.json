@@ -1,0 +1,9 @@
+{"query": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/query/query_unsorted.h5ad", "run_dir": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/runs/unsorted", "host": "cn084", "job_id": "unknown",
+ "n_processors": 16, "rng_seed": 0, "tmp_dir": "/tmp", "exit_code": 0,
+ "seconds_mapper": 175, "end": "2026-11-13T11:57:02Z",
+ "cgroup_peak_at_end": "none", "max_summed_rss_kb_10s_samples": 0,
+ "settings": {"module": "cell_type_mapper.cli.map_to_on_the_fly_markers", "precomputed_stats": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/skills_custom/TIER1/env/references/mapmycells/precomputed_stats.20231120.sea_ad.MTG.h5",
+   "normalization": "raw", "bootstrap_iteration": 100, "bootstrap_factor": 0.9,
+   "query_markers.n_per_utility": 15, "reference_markers.log2_fold_min_th": 0.5,
+   "algorithm": "hierarchical (default)", "chunk_size": "10000 (default; capped at ceil(n_cells/n_processors))",
+   "verbose_csv": true}}

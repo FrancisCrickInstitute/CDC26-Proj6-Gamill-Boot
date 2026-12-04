@@ -1,0 +1,110 @@
+level	stratum	label	freq_present_sorted	freq_present_unsorted	n_sorted	n_unsorted	call
+supertype	dropseq	Chandelier_1	0.0	0.0	241.0	207.0	neither
+supertype	dropseq	Chandelier_2	0.0	0.0	183.0	107.0	neither
+supertype	dropseq	L2/3 IT_1	1.0	1.0	6421.0	2807.0	both
+supertype	dropseq	L2/3 IT_10	1.0	1.0	1877.0	783.0	both
+supertype	dropseq	L2/3 IT_12	0.92	0.77	1432.0	519.0	both
+supertype	dropseq	L2/3 IT_13	1.0	1.0	2997.0	1465.0	both
+supertype	dropseq	L2/3 IT_2	0.1	0.0	1156.0	516.0	neither
+supertype	dropseq	L2/3 IT_3	1.0	1.0	2005.0	956.0	both
+supertype	dropseq	L2/3 IT_5	1.0	1.0	4045.0	1803.0	both
+supertype	dropseq	L2/3 IT_6	0.0	0.0	749.0	330.0	neither
+supertype	dropseq	L2/3 IT_7	0.69	0.6	1292.0	544.0	both
+supertype	dropseq	L2/3 IT_8	0.12	0.01	848.0	328.0	neither
+supertype	dropseq	L4 IT_1	1.0	1.0	2317.0	1122.0	both
+supertype	dropseq	L4 IT_2	1.0	1.0	3244.0	1453.0	both
+supertype	dropseq	L4 IT_3	1.0	1.0	3841.0	1676.0	both
+supertype	dropseq	L4 IT_4	1.0	0.99	1890.0	742.0	both
+supertype	dropseq	L5 ET_1	0.0	0.0	544.0	239.0	neither
+supertype	dropseq	L5 ET_2	0.0	0.0	439.0	226.0	neither
+supertype	dropseq	L5 IT_1	0.0	0.0	859.0	356.0	neither
+supertype	dropseq	L5 IT_2	1.0	1.0	2311.0	898.0	both
+supertype	dropseq	L5 IT_3	0.0	0.0	808.0	337.0	neither
+supertype	dropseq	L5 IT_5	1.0	0.55	1607.0	567.0	both
+supertype	dropseq	L5 IT_6	0.0	0.0	689.0	287.0	neither
+supertype	dropseq	L5 IT_7	0.33	0.01	1162.0	389.0	neither
+supertype	dropseq	L5/6 NP_1	0.0	0.0	391.0	163.0	neither
+supertype	dropseq	L5/6 NP_2	0.0	0.0	476.0	194.0	neither
+supertype	dropseq	L5/6 NP_3	0.0	0.0	320.0	146.0	neither
+supertype	dropseq	L5/6 NP_4	0.0	0.0	333.0	135.0	neither
+supertype	dropseq	L5/6 NP_6	0.0	0.0	300.0	114.0	neither
+supertype	dropseq	L6 CT_1	0.0	0.0	674.0	284.0	neither
+supertype	dropseq	L6 CT_2	1.0	0.96	1768.0	699.0	both
+supertype	dropseq	L6 CT_3	0.0	0.0	621.0	272.0	neither
+supertype	dropseq	L6 CT_4	0.0	0.0	402.0	209.0	neither
+supertype	dropseq	L6 IT Car3_1	0.0	0.0	496.0	192.0	neither
+supertype	dropseq	L6 IT Car3_2	0.0	0.0	489.0	172.0	neither
+supertype	dropseq	L6 IT Car3_3	0.05	0.0	1074.0	431.0	neither
+supertype	dropseq	L6 IT_1	0.03	0.0	954.0	393.0	neither
+supertype	dropseq	L6 IT_2	1.0	1.0	2694.0	1134.0	both
+supertype	dropseq	L6b_1	0.0	0.0	210.0	84.0	neither
+supertype	dropseq	L6b_2	0.0	0.0	377.0	190.0	neither
+supertype	dropseq	L6b_3	0.0	0.0	154.0	94.0	neither
+supertype	dropseq	L6b_4	0.0	0.0	88.0	28.0	neither
+supertype	dropseq	L6b_5	0.0	0.0	362.0	144.0	neither
+supertype	dropseq	L6b_6	0.99	0.87	1489.0	659.0	both
+supertype	dropseq	Lamp5_1	0.0	0.0	407.0	208.0	neither
+supertype	dropseq	Lamp5_2	0.0	0.0	810.0	341.0	neither
+supertype	dropseq	Lamp5_3	0.0	0.0	214.0	84.0	neither
+supertype	dropseq	Lamp5_4	0.0	0.0	92.0	50.0	neither
+supertype	dropseq	Lamp5_5	0.0	0.0	209.0	113.0	neither
+supertype	dropseq	Lamp5_6	0.0	0.0	111.0	58.0	neither
+supertype	dropseq	Lamp5_Lhx6_1	0.0	0.02	813.0	381.0	neither
+supertype	dropseq	Pax6_1	0.0	0.0	125.0	83.0	neither
+supertype	dropseq	Pax6_2	0.0	0.0	143.0	73.0	neither
+supertype	dropseq	Pax6_3	0.0	0.0	74.0	39.0	neither
+supertype	dropseq	Pax6_4	0.0	0.0	144.0	83.0	neither
+supertype	dropseq	Pvalb_1	0.0	0.0	292.0	102.0	neither
+supertype	dropseq	Pvalb_10	0.0	0.0	431.0	190.0	neither
+supertype	dropseq	Pvalb_12	0.0	0.0	299.0	124.0	neither
+supertype	dropseq	Pvalb_13	0.0	0.0	157.0	67.0	neither
+supertype	dropseq	Pvalb_14	0.0	0.0	437.0	194.0	neither
+supertype	dropseq	Pvalb_15	0.05	0.04	1096.0	549.0	neither
+supertype	dropseq	Pvalb_2	0.0	0.0	743.0	313.0	neither
+supertype	dropseq	Pvalb_3	0.0	0.0	260.0	123.0	neither
+supertype	dropseq	Pvalb_5	0.0	0.0	391.0	178.0	neither
+supertype	dropseq	Pvalb_6	0.0	0.0	608.0	279.0	neither
+supertype	dropseq	Pvalb_7	0.0	0.0	178.0	78.0	neither
+supertype	dropseq	Pvalb_8	0.0	0.0	279.0	114.0	neither
+supertype	dropseq	Pvalb_9	0.0	0.0	314.0	102.0	neither
+supertype	dropseq	Sncg_1	0.0	0.0	279.0	138.0	neither
+supertype	dropseq	Sncg_2	0.0	0.0	208.0	84.0	neither
+supertype	dropseq	Sncg_3	0.0	0.0	237.0	120.0	neither
+supertype	dropseq	Sncg_4	0.0	0.0	156.0	98.0	neither
+supertype	dropseq	Sncg_5	0.0	0.0	94.0	47.0	neither
+supertype	dropseq	Sncg_6	0.0	0.0	164.0	74.0	neither
+supertype	dropseq	Sncg_8	0.0	0.0	208.0	80.0	neither
+supertype	dropseq	Sst Chodl_1	0.0	0.0	102.0	70.0	neither
+supertype	dropseq	Sst Chodl_2	0.0	0.0	203.0	95.0	neither
+supertype	dropseq	Sst_1	0.0	0.0	326.0	154.0	neither
+supertype	dropseq	Sst_10	0.0	0.0	317.0	141.0	neither
+supertype	dropseq	Sst_11	0.0	0.0	66.0	40.0	neither
+supertype	dropseq	Sst_12	0.0	0.0	381.0	158.0	neither
+supertype	dropseq	Sst_13	0.0	0.0	295.0	165.0	neither
+supertype	dropseq	Sst_19	0.0	0.0	423.0	271.0	neither
+supertype	dropseq	Sst_2	0.0	0.0	268.0	135.0	neither
+supertype	dropseq	Sst_20	0.0	0.0	95.0	62.0	neither
+supertype	dropseq	Sst_22	0.0	0.0	69.0	25.0	neither
+supertype	dropseq	Sst_23	0.0	0.0	117.0	60.0	neither
+supertype	dropseq	Sst_25	0.0	0.0	206.0	119.0	neither
+supertype	dropseq	Sst_3	0.0	0.0	389.0	233.0	neither
+supertype	dropseq	Sst_4	0.0	0.0	134.0	70.0	neither
+supertype	dropseq	Sst_5	0.0	0.0	170.0	65.0	neither
+supertype	dropseq	Sst_7	0.0	0.0	114.0	53.0	neither
+supertype	dropseq	Sst_9	0.0	0.0	159.0	87.0	neither
+supertype	dropseq	Vip_1	0.0	0.0	156.0	105.0	neither
+supertype	dropseq	Vip_11	0.0	0.0	298.0	141.0	neither
+supertype	dropseq	Vip_12	0.0	0.0	156.0	68.0	neither
+supertype	dropseq	Vip_13	0.0	0.0	223.0	137.0	neither
+supertype	dropseq	Vip_14	0.0	0.0	93.0	34.0	neither
+supertype	dropseq	Vip_15	0.0	0.0	207.0	80.0	neither
+supertype	dropseq	Vip_16	0.0	0.0	104.0	52.0	neither
+supertype	dropseq	Vip_18	0.0	0.0	148.0	100.0	neither
+supertype	dropseq	Vip_19	0.0	0.0	305.0	176.0	neither
+supertype	dropseq	Vip_2	0.0	0.0	287.0	152.0	neither
+supertype	dropseq	Vip_21	0.0	0.0	209.0	107.0	neither
+supertype	dropseq	Vip_23	0.0	0.0	196.0	128.0	neither
+supertype	dropseq	Vip_4	0.0	0.0	305.0	178.0	neither
+supertype	dropseq	Vip_5	0.0	0.0	91.0	55.0	neither
+supertype	dropseq	Vip_6	0.0	0.0	125.0	88.0	neither
+supertype	dropseq	Vip_9	0.0	0.0	321.0	177.0	neither

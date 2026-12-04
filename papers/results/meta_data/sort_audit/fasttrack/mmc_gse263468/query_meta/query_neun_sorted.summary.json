@@ -1,0 +1,37 @@
+{
+  "query": "/nemo/project/proj-datachallenge/2026/proj6-gamill-boot/results/sort_audit/fasttrack/mmc_gse263468/query/query_neun_sorted.h5ad",
+  "fraction": "neun_sorted",
+  "n_nuclei_in_fraction": 259454,
+  "subset_n": null,
+  "subset_seed": null,
+  "n_cells": 259454,
+  "n_genes": 61541,
+  "n_genes_prepared": 61541,
+  "nnz": 550013600,
+  "dtype": "float32",
+  "median_counts_per_cell": 3315.0,
+  "integer_counts_checked_on": 1000000,
+  "stored_groups": {
+    "top_level": [
+      "X",
+      "layers",
+      "obs",
+      "obsm",
+      "obsp",
+      "uns",
+      "var",
+      "varm",
+      "varp"
+    ],
+    "obs": [
+      "_index"
+    ],
+    "var": [
+      "_index"
+    ],
+    "X_encoding": "csr_matrix"
+  },
+  "md5": "b9ee26bdb6e041c5ee3b238883c1344c",
+  "seconds_read_X": 29.7,
+  "seconds_total": 47.4
+}

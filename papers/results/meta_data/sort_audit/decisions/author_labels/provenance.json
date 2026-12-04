@@ -1,0 +1,58 @@
+{
+  "status": "proposed",
+  "record": "decisions/author_labels",
+  "made_by": {
+    "agent": "A13 (label-to-class tables)",
+    "model": "Claude Opus 5.5 (anthropic/claude-opus-5-5)",
+    "harness": "OpenCode",
+    "orchestrating_session": "ses_e2fcd48cbffePcRb3ZwQo0Jd83"
+  },
+  "made_at": "2026-11-13T13:06Z",
+  "accepted_by": null,
+  "accepted_at": null,
+  "brief": {
+    "path": "docs/prompts/dispatched/1957-a13-label-to-class-tables.md",
+    "sha256": "18f973fedb34d22ac7d347ae0892462dd6b04c29ad33f178c152abb4921c7446"
+  },
+  "cell_ontology": {
+    "release": "cl/releases/2026-06-08",
+    "file": "cl-basic.obo",
+    "url": "http://purl.obolibrary.org/obo/cl/releases/2026-06-08/cl-basic.obo",
+    "sha256": "73996c6349283e7a8cbd8183367a1cb810d0077e9c291ae0c72bd31e869f8c1c",
+    "parser": "celltype-ontology-mapper 0.2.2 (worktree commit 09e2c611), load_ontology, imported read-only"
+  },
+  "files_sha256": {
+    "request/README.md": "0d02372897b0e97446eedbcfbb4570383954d848810ce54129d23c07908b4fc5",
+    "request/author_label_values_A14_provisional.tsv": "9ea60adb2f7a4d6f31d9c9e15c0525a6aebe5bec342d2238209ad0268d1e2727",
+    "request/build_table.py": "c1eb8d1a9c4f1533d7825a5348d1dcf1a5a0e4ad1df8d96379e59c2cf04cdd41",
+    "request/cell_types_top4_with_cl.tsv": "30d9bf9c46b5fba974f2c0ba291abe8498154b0d53409fbae95660b610435ba8",
+    "request/curations.tsv": "9da3663a83f06cd6a142c66604da9602b3b2f1ec0b13b1ef8306e309da942973",
+    "request/gse284141_cluster_names_from_F1.tsv": "9b3d2339b777da13e2fa708dfa6cd578586ca012c7d0d9db5535c0085e20b5b0",
+    "request/mapper_crosscheck_input.tsv": "e026d3a195db3f1a30e5f447a5d20eff8d3fc25840d5105dd3ccc92d5445bbef",
+    "request/pr8_branch_sha.txt": "861cf42fc1f83abee772d150a3617c5b83e4123b13890f5e13416d00b1c579f6",
+    "request/tissue_context.tsv": "4492f5ead10ab7bd2f82f4bbde81f186f62db8bf090984f9c3e9226f6dd85eb6",
+    "response/build_output.txt": "8eacab58f9fa7f9c1fc98959ef62899d001dd9fab0fc68dbfafdcfea37ac6017",
+    "response/mapper_crosscheck/report.md": "995e06363915d37f114882e824935e5a41aee9f92ed0ce0c18ec8cb2271f8968",
+    "response/mapper_crosscheck/reproducibility/checksums.sha256": "119c15ded0ea58461db470b1a2e66cfaa912957c7792ebb6b7b27a635a9b4841",
+    "response/mapper_crosscheck/reproducibility/commands.sh": "c6b0a3eaf5a655273db96aab599e6f4d1c1cb817303fd55dc41ab6f59e41e0a6",
+    "response/mapper_crosscheck/reproducibility/environment.yml": "9aa9c0605a8587bc3d693ef9bfc7a606dd75f9b75debf281e7a2a1dfde16f915",
+    "response/mapper_crosscheck/result.json": "8063fd600f6ad9a079648e9685c1594368f4e17244f18bc45b5d34b372febb67",
+    "response/mapper_crosscheck/tables/candidates.tsv": "6f9894b03b7d5efe0aa03743d54f804b8380dcd6b0caf3990115e475b5a009d7",
+    "response/mapper_crosscheck/tables/consistency_issues.tsv": "1065d8f6f19309441ddf60ce45132945b970e47d044988cd64b173b8e167c2fd",
+    "response/mapper_crosscheck/tables/mapping.sssom.tsv": "d324acfe647e7295ef11d2632f6346184d1d609f24d85ab3c88c1f995693fb37",
+    "response/mapper_crosscheck/tables/mappings.tsv": "f31f32f48a06ebeff6ed086651712b8c9131b8fc1b929be6362ac61bcca67238",
+    "response/mapper_crosscheck_review.md": "85c8bdad7f249ade7e5db4d161b44b781d7799ede5c805aa3c89f854f5273e19",
+    "response/test_output.txt": "ea1e061c27e6d298c1d2880db333e777f6b97cea348da885a5aca09ce6f354a2",
+    "decision.tsv": "876a98745d25745a4f3240c2ec41d4e0f0b7eb4d8d21611e34c9b0f00170185b",
+    "DECISION.md": "f9126d14721907874def5bbab3e9ad4ac4ecc2c910a4196aa1c028373ed6dbb5"
+  },
+  "updated_at": "2026-11-13T13:24Z",
+  "inputs_status": "author_label_values.tsv is A14's provisional file (from teammate sidecars, not yet checked against the deposits)",
+  "pr8": {
+    "repository": "FrancisCrickInstitute/CDC26-Proj6-Gamill-Boot",
+    "branch": "cell-type-ontology-mapping",
+    "path": "papers/results/meta_data/cell_types/ontology/"
+  },
+  "mapper_skill": "celltype-ontology-mapper 0.2.2 run once as a cross-check (response/mapper_crosscheck)",
+  "data_used": "none (no classifier output; label counts not used)"
+}

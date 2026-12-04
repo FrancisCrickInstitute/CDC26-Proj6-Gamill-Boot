@@ -1,0 +1,25 @@
+source	study	fraction	team_sort_value	n_cells
+custom	GSE138852	unsorted	Unsorted	12267
+custom	GSE243292	unsorted	Unsorted	121693
+custom	GSE263468	neun_sorted	NeuN+ (FANS)	238902
+custom	GSE263468	unsorted	All nuclei	155447
+custom	GSE284141	unsorted	Unsorted	152281
+custom	GSE287652	unsorted	Unsorted (nuclei, DNA-dye sorted in some samples)	27027
+custom	GSE303823	unsorted	Unsorted	86930
+custom	GSE327289	depletion_sorted	NeuN-/OLIG2- (vascular/immune enriched)	36958
+fable	GSE138852	unsorted	All nuclei	12417
+fable	GSE243292	unsorted	All nuclei	108353
+fable	GSE263468	neun_sorted	NeuN+ sorted	233700
+fable	GSE263468	unsorted	All nuclei	152699
+fable	GSE284141	unsorted	All nuclei	147243
+fable	GSE287652	unsorted	All nuclei	23937
+fable	GSE303823	unsorted	All nuclei	82387
+fable	GSE327289	depletion_sorted	NeuN-/OLIG2- sorted (vascular/immune enriched)	35245
+clawbio	GSE138852	unsorted		12847
+clawbio	GSE243292	unsorted		113809
+clawbio	GSE263468	neun_sorted	NeuN	236156
+clawbio	GSE263468	unsorted	All Nuclei	155149
+clawbio	GSE284141	unsorted		139825
+clawbio	GSE287652	unsorted		18637
+clawbio	GSE303823	unsorted		54168
+clawbio	GSE327289	depletion_sorted		17155
