@@ -1,0 +1,8 @@
+# SYNTHETIC demo anchor list: six broad classes present in the bundled CL 2026-06-08 subset
+cl_id	cl_name
+CL:0000679	glutamatergic neuron
+CL:0011005	GABAergic interneuron
+CL:0000127	astrocyte
+CL:0000129	microglial cell
+CL:0000128	oligodendrocyte
+CL:0002453	oligodendrocyte precursor cell

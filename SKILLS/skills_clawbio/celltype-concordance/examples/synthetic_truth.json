@@ -1,0 +1,135 @@
+{
+  "author_cells": 963,
+  "our_cells": 950,
+  "our_cells_not_in_author": 5,
+  "status": {
+    "compared": 935,
+    "no_author_label": 1,
+    "author_label_not_a_cell_type": 2,
+    "removed_by_our_qc": 18,
+    "our_doublet_or_low_quality": 4,
+    "no_cl_term_ours": 3
+  },
+  "swap": {
+    "author": "Oligodendrocytes",
+    "ours": "OPC",
+    "cells": 32,
+    "of": 320
+  },
+  "fine_both_labelled": {
+    "CL:0000127": [
+      156,
+      156
+    ],
+    "CL:0000129": [
+      71,
+      71
+    ],
+    "CL:0000128": [
+      288,
+      320
+    ],
+    "CL:0002453": [
+      80,
+      112
+    ],
+    "CL:4023017": [
+      48,
+      48
+    ],
+    "CL:4023018": [
+      32,
+      32
+    ],
+    "CL:0000679": [
+      228,
+      228
+    ]
+  },
+  "fine_all_author_labelled": {
+    "CL:0000127": [
+      156,
+      160
+    ],
+    "CL:0000129": [
+      71,
+      80
+    ],
+    "CL:0000128": [
+      288,
+      320
+    ],
+    "CL:0002453": [
+      80,
+      112
+    ],
+    "CL:4023017": [
+      48,
+      48
+    ],
+    "CL:4023018": [
+      32,
+      32
+    ],
+    "CL:0000679": [
+      228,
+      240
+    ]
+  },
+  "broad_both_labelled": {
+    "CL:0000127": [
+      156,
+      156
+    ],
+    "CL:0000129": [
+      71,
+      71
+    ],
+    "CL:0000128": [
+      288,
+      320
+    ],
+    "CL:0002453": [
+      80,
+      112
+    ],
+    "CL:0011005": [
+      80,
+      80
+    ],
+    "CL:0000679": [
+      228,
+      228
+    ]
+  },
+  "agreement_both_labelled": [
+    903,
+    935
+  ],
+  "agreement_all_author_labelled": [
+    903,
+    960
+  ],
+  "agreement_accepted_mappings_only": [
+    871,
+    903
+  ],
+  "oligodendrocyte_per_donor": {
+    "agree": [
+      38,
+      34,
+      72,
+      36,
+      70,
+      38
+    ],
+    "union": [
+      40,
+      40,
+      80,
+      40,
+      80,
+      40
+    ]
+  }
+}

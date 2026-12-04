@@ -1,0 +1,109 @@
+From 09e2c61142fac3a86bb4929f44c579330218176e Mon Sep 17 00:00:00 2001
+From: Mrinal Joshi <mj@Mrinals-MacBook-Pro.local>
+Date: Thu, 12 Nov 2026 15:03:47 +0000
+Subject: [PATCH 4/4] fix(celltype-ontology-mapper): 0.2.2, keep label
+ normalisation idempotent
+
+Hypothesis found an input ('<&\x1bS') where singularising stripped the
+token's only letter, so a second normalisation pass dropped the token.
+Only plain lower-case words are now singularised. The failing input is
+pinned with @example. The published 141-label mapping is unchanged.
+---
+ skills.html                                                    | 2 +-
+ skills/catalog.json                                            | 2 +-
+ skills/celltype-ontology-mapper/SKILL.md                       | 2 +-
+ skills/celltype-ontology-mapper/celltype_ontology_mapper.py    | 3 ++-
+ .../tests/test_celltype_ontology_mapper.py                     | 3 ++-
+ skills/directory.json                                          | 2 +-
+ 6 files changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/skills.html b/skills.html
+index a66cd45d..64c427ed 100644
+--- a/skills.html
++++ b/skills.html
+@@ -54,7 +54,7 @@ article{display:flex;flex-direction:column;min-width:0;background:var(--panel);b
+ <article id="biostudies-fetch" data-search-keywords="BioStudies S-BSST S-BIAD BioImage Archive supplementary study data EBI EBI study metadata"><div class="skill-info"><h2 class="name">biostudies-fetch</h2><span class="badge">v0.1.0</span><span class="license">Licence: MIT</span><span class="description">Query metadata and download data from EMBL-EBI BioStudies, the database that describes biological studies and links their data across collections (ArrayExpress, BioImages, BioModels, EGA-linked studies and standalone submissions). Fetch study metadata by accession, list and download attached files, search across collections, and write a harmonised metadata.tsv.</span><span class="keywords"><span class="keyword">biostudies</span><span class="keyword">embl-ebi</span><span class="keyword">data-retrieval</span><span class="keyword">metadata</span><span class="keyword">public-archives</span></span></div><div class="detail"><a aria-label="Documentation for biostudies-fetch" href="https://github.com/ClawBio/ClawBio/blob/main/skills/biostudies-fetch/SKILL.md">Documentation ↗</a></div></article>
+ <article id="busco-assessor" data-search-keywords="genome completeness BUSCO score BUSCO assessment assembly quality check my assembly BUSCO genome mode completeness metrics assembly QC transcriptome completeness protein set completeness auto-lineage busco -m genome how complete is my genome BUSCO bacteria run BUSCO"><div class="skill-info"><h2 class="name">busco-assessor</h2><span class="badge">v0.1.0</span><span class="license">Licence: MIT</span><span class="description">Genome, transcriptome, and protein completeness assessment via BUSCO v6. Agentic lineage routing from organism description, all three BUSCO modes, auto-lineage support, and full demo mode without the BUSCO binary.</span><span class="keywords"><span class="keyword">busco</span><span class="keyword">genome-completeness</span><span class="keyword">assembly-qc</span><span class="keyword">transcriptome</span><span class="keyword">lineage</span><span class="keyword">orthodb</span><span class="keyword">hmmer</span><span class="keyword">prokaryote</span><span class="keyword">eukaryote</span></span></div><div class="detail"><a aria-label="Documentation for busco-assessor" href="https://github.com/ClawBio/ClawBio/blob/main/skills/busco-assessor/SKILL.md">Documentation ↗</a></div></article>
+ <article id="cell-detection" data-search-keywords="cellpose cpsam cell segmentation nucleus segmentation fluorescence microscopy microscopy image image segmentation cell counting segmentation mask"><div class="skill-info"><h2 class="name">cell-detection</h2><span class="badge">v0.1.0</span><span class="license">Licence: MIT</span><span class="description">Cell segmentation in fluorescence microscopy images. Supports Cellpose/cpsam (Cellpose 4.0) with additional backends planned. Produces segmentation masks, per-cell morphology metrics (area, diameter, centroid, eccentricity), overlay figures, and a report.md.</span><span class="keywords"><span class="keyword">microscopy</span><span class="keyword">segmentation</span><span class="keyword">cellpose</span><span class="keyword">fluorescence</span><span class="keyword">imaging</span><span class="keyword">cell-biology</span></span></div><div class="detail"><a aria-label="Documentation for cell-detection" href="https://github.com/ClawBio/ClawBio/blob/main/skills/cell-detection/SKILL.md">Documentation ↗</a></div></article>
+-<article id="celltype-ontology-mapper" data-search-keywords="map cell types to the cell ontology cell ontology mapping CL term for this cell type harmonise cell type labels SSSOM cell type mapping assign CL IDs to clusters"><div class="skill-info"><h2 class="name">celltype-ontology-mapper</h2><span class="badge">v0.2.1</span><span class="license">Licence: MIT</span><span class="description">Map author cell-type labels (cluster names, subtypes, marker-gene labels) to Cell Ontology (CL) terms and write an SSSOM mapping set, using CL names, synonyms, definitions, abbreviations, marker genes and the is_a hierarchy.</span><span class="keywords"><span class="keyword">cell-ontology</span><span class="keyword">ontology-mapping</span><span class="keyword">sssom</span><span class="keyword">cell-type-annotation</span><span class="keyword">single-cell</span><span class="keyword">harmonisation</span></span></div><div class="detail"><a aria-label="Documentation for celltype-ontology-mapper" href="https://github.com/ClawBio/ClawBio/blob/main/skills/celltype-ontology-mapper/SKILL.md">Documentation ↗</a></div></article>
++<article id="celltype-ontology-mapper" data-search-keywords="map cell types to the cell ontology cell ontology mapping CL term for this cell type harmonise cell type labels SSSOM cell type mapping assign CL IDs to clusters"><div class="skill-info"><h2 class="name">celltype-ontology-mapper</h2><span class="badge">v0.2.2</span><span class="license">Licence: MIT</span><span class="description">Map author cell-type labels (cluster names, subtypes, marker-gene labels) to Cell Ontology (CL) terms and write an SSSOM mapping set, using CL names, synonyms, definitions, abbreviations, marker genes and the is_a hierarchy.</span><span class="keywords"><span class="keyword">cell-ontology</span><span class="keyword">ontology-mapping</span><span class="keyword">sssom</span><span class="keyword">cell-type-annotation</span><span class="keyword">single-cell</span><span class="keyword">harmonisation</span></span></div><div class="detail"><a aria-label="Documentation for celltype-ontology-mapper" href="https://github.com/ClawBio/ClawBio/blob/main/skills/celltype-ontology-mapper/SKILL.md">Documentation ↗</a></div></article>
+ <article id="celltype-specificity-profiler" data-search-keywords="cell-type specificity cell type specificity specificity index tau index tau specificity bimodality bimodality coefficient cell-type-specific expression expression specificity marker gene specificity"><div class="skill-info"><h2 class="name">celltype-specificity-profiler</h2><span class="badge">v0.1.0</span><span class="license">Licence: MIT</span><span class="description">Given a gene and a single-cell atlas, compute how cell-type-specific its expression is — the tau specificity index, Sarle&#x27;s expression bimodality coefficient, and the cell types that drive the signal; a pure analytic transform that chains downstream of scrna-embedding.</span><span class="keywords"><span class="keyword">scrna</span><span class="keyword">single-cell</span><span class="keyword">specificity</span><span class="keyword">tau</span><span class="keyword">bimodality</span><span class="keyword">target-prioritization</span><span class="keyword">marker-gene</span><span class="keyword">h5ad</span></span></div><div class="detail"><a aria-label="Documentation for celltype-specificity-profiler" href="https://github.com/ClawBio/ClawBio/blob/main/skills/celltype-specificity-profiler/SKILL.md">Documentation ↗</a></div></article>
+ <article id="claw-amplicon-qc" data-search-keywords="16S amplicon QC 16S primer trimming amplicon preprocessing amplicon QC cutadapt primer trimming DADA2 preprocessing remove primers from FASTQ 18S amplicon QC microbiome QC rRNA amplicon preprocessing"><div class="skill-info"><h2 class="name">claw-amplicon-qc</h2><span class="badge">v0.2.2</span><span class="license">Licence: MIT</span><span class="description">16S/18S rRNA amplicon preprocessing — from raw paired-end FASTQ files through N removal and primer trimming, producing outputs ready for DADA2 quality filtering and denoising. Deliberately stops before quality-filtering decisions that require researcher judgment.</span><span class="keywords"><span class="keyword">amplicon</span><span class="keyword">16S</span><span class="keyword">18S</span><span class="keyword">DADA2</span><span class="keyword">cutadapt</span><span class="keyword">quality-control</span><span class="keyword">environmental</span><span class="keyword">microbiome</span></span></div><div class="detail"><a aria-label="Documentation for claw-amplicon-qc" href="https://github.com/ClawBio/ClawBio/blob/main/skills/claw-amplicon-qc/SKILL.md">Documentation ↗</a></div></article>
+ <article id="claw-ancestry-pca" data-search-keywords=""><div class="skill-info"><h2 class="name">claw-ancestry-pca</h2><span class="badge">v0.1.0</span><span class="license">Licence: MIT</span><span class="description">Ancestry decomposition PCA against the Simons Genome Diversity Project</span><span class="keywords"><span class="keyword">population-genetics</span><span class="keyword">PCA</span><span class="keyword">ancestry</span><span class="keyword">SGDP</span><span class="keyword">global-diversity</span></span></div><div class="detail"><a aria-label="Documentation for claw-ancestry-pca" href="https://github.com/ClawBio/ClawBio/blob/main/skills/claw-ancestry-pca/SKILL.md">Documentation ↗</a></div></article>
+diff --git a/skills/catalog.json b/skills/catalog.json
+index 21c9df6d..db005626 100644
+--- a/skills/catalog.json
++++ b/skills/catalog.json
+@@ -653,7 +653,7 @@
+       "name": "celltype-ontology-mapper",
+       "cli_alias": "celltype-map",
+       "description": "Map author cell-type labels (cluster names, subtypes, marker-gene labels) to Cell Ontology (CL) terms and write an SSSOM mapping set, using CL names, synonyms, definitions, abbreviations, marker genes and the is_a hierarchy.",
+-      "version": "0.2.1",
++      "version": "0.2.2",
+       "status": "planned",
+       "maturity_tier": "cli-registered",
+       "maturity_evidence": {
+diff --git a/skills/celltype-ontology-mapper/SKILL.md b/skills/celltype-ontology-mapper/SKILL.md
+index a22c998c..1ff822ae 100644
+--- a/skills/celltype-ontology-mapper/SKILL.md
++++ b/skills/celltype-ontology-mapper/SKILL.md
+@@ -6,7 +6,7 @@ description: >-
+   synonyms, definitions, abbreviations, marker genes and the is_a hierarchy.
+ license: MIT
+ metadata:
+-  version: "0.2.1"
++  version: "0.2.2"
+   author: Mrinal Joshi
+   domain: single-cell
+   tags:
+diff --git a/skills/celltype-ontology-mapper/celltype_ontology_mapper.py b/skills/celltype-ontology-mapper/celltype_ontology_mapper.py
+index 037b9c36..d676f881 100644
+--- a/skills/celltype-ontology-mapper/celltype_ontology_mapper.py
++++ b/skills/celltype-ontology-mapper/celltype_ontology_mapper.py
+@@ -268,7 +268,8 @@ _PUNCT = re.compile(r"[-_|:;,+.()\[\]{}\"'`]")
+ 
+ 
+ def _singular(token: str) -> str:
+-    if any(ch.isdigit() for ch in token) or len(token) <= 3:
++    # Only plain words are pluralised; touching anything else can strip its only letter.
++    if not re.fullmatch(r"[a-z]+", token) or len(token) <= 3:
+         return token
+     if token.endswith("ytes"):
+         return token[:-1]
+diff --git a/skills/celltype-ontology-mapper/tests/test_celltype_ontology_mapper.py b/skills/celltype-ontology-mapper/tests/test_celltype_ontology_mapper.py
+index b44298bf..6cc95022 100644
+--- a/skills/celltype-ontology-mapper/tests/test_celltype_ontology_mapper.py
++++ b/skills/celltype-ontology-mapper/tests/test_celltype_ontology_mapper.py
+@@ -19,7 +19,7 @@ import sys
+ from pathlib import Path
+ 
+ import pytest
+-from hypothesis import given, settings
++from hypothesis import example, given, settings
+ from hypothesis import strategies as st
+ 
+ SKILL_DIR = Path(__file__).resolve().parents[1]
+@@ -143,6 +143,7 @@ def test_property_ancestors_are_transitive_and_exclude_self(terms):
+ 
+ 
+ @given(st.text(max_size=60))
++@example("<&\x1bS")  # singularising removed the token's only letter, so a second pass dropped it
+ def test_property_normalise_is_idempotent(text):
+     once = m.normalise_label(text)
+     assert m.normalise_label(once) == once
+diff --git a/skills/directory.json b/skills/directory.json
+index 0224c93e..cd1aac70 100644
+--- a/skills/directory.json
++++ b/skills/directory.json
+@@ -364,7 +364,7 @@
+       "slug": "celltype-ontology-mapper",
+       "license": "MIT",
+       "description": "Map author cell-type labels (cluster names, subtypes, marker-gene labels) to Cell Ontology (CL) terms and write an SSSOM mapping set, using CL names, synonyms, definitions, abbreviations, marker genes and the is_a hierarchy.",
+-      "version": "0.2.1",
++      "version": "0.2.2",
+       "trigger_keywords": [
+         "map cell types to the cell ontology",
+         "cell ontology mapping",
+-- 
+2.50.1 (Apple Git-155)
+

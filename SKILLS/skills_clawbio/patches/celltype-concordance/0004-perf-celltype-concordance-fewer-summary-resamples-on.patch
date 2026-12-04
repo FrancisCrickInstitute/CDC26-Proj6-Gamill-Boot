@@ -1,0 +1,96 @@
+From baabdb4498e57dff53f89e5e221646e5bd1ce0f1 Mon Sep 17 00:00:00 2001
+From: Mrinal Joshi <mj@Mrinals-MacBook-Pro.local>
+Date: Fri, 13 Nov 2026 10:27:10 +0000
+Subject: [PATCH 4/5] perf(celltype-concordance): fewer summary resamples on
+ large tables, number recorded
+
+Each bootstrap or naive resample of a summary measure recomputes the adjusted mutual
+information, which costs about 0.2 to 0.4 s at 424,000 cells and 30 to 60 labels.
+Above 5 million cells x labels the resamples for those two cross-check intervals are
+reduced in proportion (never below 50) and summary_metrics.tsv records the number
+used. The primary intervals and the per-class bootstrap are unaffected.
+---
+ .../celltype_concordance.py                   | 22 ++++++++++++++-----
+ .../tests/test_celltype_concordance.py        | 12 ++++++++++
+ 2 files changed, 29 insertions(+), 5 deletions(-)
+
+diff --git a/skills/celltype-concordance/celltype_concordance.py b/skills/celltype-concordance/celltype_concordance.py
+index 31dd7cc9..ca6c9a52 100644
+--- a/skills/celltype-concordance/celltype_concordance.py
++++ b/skills/celltype-concordance/celltype_concordance.py
+@@ -79,6 +79,11 @@ THRESHOLD_SOURCE = ("Hennig's guideline for bootstrap cluster stability (fpc::cl
+                     "Hennig 2007, Comput Stat Data Anal 52:258, doi:10.1016/j.csda.2006.11.025): a mean Jaccard "
+                     "of 0.75 or more marks a valid, stable cluster")
+ 
++# Each resample of a summary measure recomputes the adjusted mutual information, whose cost grows with
++# cells x labels. Above this size the bootstrap and naive resamples (cross-checks only) are reduced in
++# proportion, never below 50, and the number used is written beside every interval.
++RESAMPLE_BUDGET = 5_000_000
++
+ _stats = None
+ 
+ 
+@@ -687,9 +692,13 @@ def evaluate_pair(cells: pd.DataFrame, onto, anchors, args, *, n_boot: int, acol
+             classes = class_sets[level]
+             counts, ours_mat, unresolved, labels = build_level(pairs, donors, classes, onto, level, anchors)
+             levels[(level, den)] = (counts, labels)
+-            for row in st.summarise_level(counts, n_boot=n_boot, seed=rng_seed, alpha=args.alpha,
+-                                          zero_variance=args.zero_variance, n_naive=n_naive):
+-                summary.append({"level": level, "denominator": den, **row})
++            size = float(counts.pair_counts.sum()) * max(len(labels), 1)
++            scale = min(1.0, RESAMPLE_BUDGET / size) if size else 1.0
++            nb = max(50, int(n_boot * scale)) if n_boot and scale < 1 else n_boot
++            nn = max(50, int(n_naive * scale)) if n_naive and scale < 1 else n_naive
++            for row in st.summarise_level(counts, n_boot=nb, seed=rng_seed, alpha=args.alpha,
++                                          zero_variance=args.zero_variance, n_naive=nn):
++                summary.append({"level": level, "denominator": den, **row, "n_boot": nb, "n_naive": nn})
+             inter, union, author_n = counts.inter, counts.union, counts.author_n
+             ours_n, unres_n = counts.pair_counts @ ours_mat, counts.pair_counts @ unresolved
+             rng = np.random.default_rng(rng_seed)
+@@ -1332,7 +1341,10 @@ def build_report(ctx: dict) -> str:
+               f"- Zero variance estimate (for example a class that agrees perfectly in every donor): the "
+               f"effective sample size is the number of **{args.zero_variance}**.",
+               "- Donors with no cell of a class do not count towards that class's degrees of freedom.",
+-              f"- Bootstrap resamples: {args.n_boot}; permutations: {args.n_perm}; seed: {args.seed}.",
++              f"- Bootstrap resamples: {args.n_boot}; permutations: {args.n_perm}; seed: {args.seed}." + (
++                  " The summary measures used fewer resamples for the bootstrap and naive intervals, because "
++                  "the table is large (numbers in `tables/summary_metrics.tsv`); the primary intervals are "
++                  "unaffected." if any(r["n_boot"] < args.n_boot for r in res.summary) else ""),
+               "- Sources and the coverage simulation behind these choices: `references/interval_design.md` in "
+               "the skill.", "",
+               f"A Slurm script that repeats this run was written to `slurm/celltype_concordance.sbatch`. It was "
+@@ -1565,7 +1577,7 @@ def run(args, argv: list[str]) -> int:
+                   "donor_min_jaccard", "verdict", "note"]
+     written.append(write_tsv(tables_dir / "jaccard_per_class.tsv", class_cols, res.per_class))
+     sum_cols = ["level", "denominator", "metric", "estimate", "primary_method", "primary_lo", "primary_hi",
+-                "bootstrap_lo", "bootstrap_hi", "naive_lo", "naive_hi", "n_donors", "n_cells"]
++                "bootstrap_lo", "bootstrap_hi", "naive_lo", "naive_hi", "n_donors", "n_cells", "n_boot", "n_naive"]
+     written.append(write_tsv(tables_dir / "summary_metrics.tsv", sum_cols, res.summary))
+ 
+     donor_rows = []
+diff --git a/skills/celltype-concordance/tests/test_celltype_concordance.py b/skills/celltype-concordance/tests/test_celltype_concordance.py
+index 93834e7b..02c21653 100644
+--- a/skills/celltype-concordance/tests/test_celltype_concordance.py
++++ b/skills/celltype-concordance/tests/test_celltype_concordance.py
+@@ -307,6 +307,18 @@ class TestSmallStudy:
+                      "raw_label_jaccard.tsv", "transitions.tsv"):
+             assert (tmp_path / "o1" / "tables" / name).read_text() == (tmp_path / "o2" / "tables" / name).read_text()
+ 
++    def test_summary_resamples_are_cut_for_large_tables_and_the_number_is_recorded(self, tmp_path, monkeypatch):
++        args = _study(tmp_path, _cells(14))
++        _run(args, tmp_path / "plain")
++        rows = _read(tmp_path / "plain" / "tables" / "summary_metrics.tsv")
++        assert {r["n_boot"] for r in rows} == {"40"} and {r["n_naive"] for r in rows} == {"200"}
++        monkeypatch.setattr(c, "RESAMPLE_BUDGET", 300)  # cells x labels; this study is 5 donors x 60 cells
++        _run([*args, "--n-boot", "400"], tmp_path / "capped")
++        rows = _read(tmp_path / "capped" / "tables" / "summary_metrics.tsv")
++        assert all(50 <= int(r["n_boot"]) < 400 and 50 <= int(r["n_naive"]) < 200 for r in rows)
++        assert all(r["bootstrap_lo"] != "" for r in rows if r["metric"] == "agreement")
++        assert "fewer resamples" in (tmp_path / "capped" / "report.md").read_text()
++
+     def test_raw_label_matrix_needs_no_ontology(self, tmp_path):
+         cells = [(f"c{i}", f"d{i % 4}", "Astrocyte" if i < 30 else "Microglia", "astro" if i < 27 else "mic")
+                  for i in range(50)]
+-- 
+2.50.1 (Apple Git-155)
+

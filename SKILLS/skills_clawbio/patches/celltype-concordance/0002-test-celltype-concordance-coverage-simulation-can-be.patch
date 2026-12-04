@@ -1,0 +1,160 @@
+From f93ed8fa162b55256d251addcbfd52bc622f8c87 Mon Sep 17 00:00:00 2001
+From: Mrinal Joshi <mj@Mrinals-MacBook-Pro.local>
+Date: Fri, 13 Nov 2026 10:09:21 +0000
+Subject: [PATCH 2/5] test(celltype-concordance): coverage simulation can be
+ split over jobs and merged
+
+The full grid does not fit one job of an hour on eight cores. --part and --donors
+run a piece of the grid, --merge combines the pieces; seeds are drawn for the whole
+grid first, so a split run gives the numbers an unsplit one would. Summary scenarios
+are cut into chunks of replicates so no single task is long. An interval a method
+cannot compute where the primary one can is counted as a miss.
+---
+ .../tests/test_celltype_concordance_stats.py  | 22 ++++++++
+ .../validation/coverage_simulation.py         | 51 ++++++++++++-------
+ 2 files changed, 56 insertions(+), 17 deletions(-)
+
+diff --git a/skills/celltype-concordance/tests/test_celltype_concordance_stats.py b/skills/celltype-concordance/tests/test_celltype_concordance_stats.py
+index dbad1c28..50697af4 100644
+--- a/skills/celltype-concordance/tests/test_celltype_concordance_stats.py
++++ b/skills/celltype-concordance/tests/test_celltype_concordance_stats.py
+@@ -461,3 +461,25 @@ def test_primary_interval_covers_near_nominal_in_a_small_simulation():
+         r = s.clustered_proportion(y, m)
+         hits += r["wilson_lo"] <= truth <= r["wilson_hi"]
+     assert 0.90 <= hits / reps <= 0.99
++
++
++# --------------------------------------------------------------------------- the simulation script
++
++
++def test_coverage_simulation_split_over_jobs_merges_to_the_unsplit_result(tmp_path):
++    spec = importlib.util.spec_from_file_location("coverage_simulation",
++                                                  SKILL_DIR / "validation" / "coverage_simulation.py")
++    sim = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(sim)
++    assert sim.main(["--output", str(tmp_path / "whole"), "--grid", "tiny", "--n-boot", "50"]) == 0
++    parts = {"a": ["--part", "A"], "b8": ["--part", "B", "--donors", "8"], "b20": ["--part", "B", "--donors", "20"]}
++    for name, extra in parts.items():
++        assert sim.main(["--output", str(tmp_path / name), "--grid", "tiny", "--n-boot", "50", *extra]) == 0
++        assert not (tmp_path / name / "coverage_report.md").exists(), "a partial run must not write a report"
++    assert sim.main(["--output", str(tmp_path / "merged"), "--merge", *(str(tmp_path / n) for n in parts)]) == 0
++    for name in ("coverage_per_class.tsv", "coverage_summary_metrics.tsv"):
++        assert (tmp_path / "merged" / name).read_text() == (tmp_path / "whole" / name).read_text()
++    report = (tmp_path / "merged" / "coverage_report.md").read_text()
++    assert "Where the primary interval" in report and "0.925 to 0.975" in report
++    with pytest.raises(SystemExit):
++        sim.main(["--output", str(tmp_path / "bad"), "--merge", str(tmp_path / "a"), str(tmp_path / "b8")])
+diff --git a/skills/celltype-concordance/validation/coverage_simulation.py b/skills/celltype-concordance/validation/coverage_simulation.py
+index 85f9f69e..ca0437b1 100644
+--- a/skills/celltype-concordance/validation/coverage_simulation.py
++++ b/skills/celltype-concordance/validation/coverage_simulation.py
+@@ -54,12 +54,12 @@ METHODS_A = ("wilson", "wilson_zero_cells", "clopper_pearson", "donor_unit", "wi
+ GRIDS = {
+     "full": {"donors": (8, 15, 20, 46), "jaccard": (0.6, 0.75, 0.9, 0.95, 0.99), "icc": (0.005, 0.02, 0.1, 0.3),
+              "size": ("small", "medium", "large"), "reps_a": 2000, "accuracy": (0.8, 0.9, 0.97),
+-             "icc_b": (0.01, 0.1), "reps_b": 500, "n_boot_b": 200, "cells_b": 500},
++             "icc_b": (0.01, 0.1), "reps_b": 500, "chunk_b": 100, "n_boot_b": 200, "cells_b": 500},
+     "reduced": {"donors": (8, 15, 20, 46), "jaccard": (0.6, 0.75, 0.9, 0.95, 0.99), "icc": (0.005, 0.02, 0.1, 0.3),
+                 "size": ("small", "medium", "large"), "reps_a": 1000, "accuracy": (0.9, 0.97),
+-                "icc_b": (0.01, 0.1), "reps_b": 150, "n_boot_b": 100, "cells_b": 300},
++                "icc_b": (0.01, 0.1), "reps_b": 150, "chunk_b": 50, "n_boot_b": 100, "cells_b": 300},
+     "tiny": {"donors": (8, 20), "jaccard": (0.9, 0.99), "icc": (0.02, 0.3), "size": ("medium",), "reps_a": 60,
+-             "accuracy": (0.9,), "icc_b": (0.1,), "reps_b": 8, "n_boot_b": 30, "cells_b": 150},
++             "accuracy": (0.9,), "icc_b": (0.1,), "reps_b": 8, "chunk_b": 5, "n_boot_b": 30, "cells_b": 150},
+ }
+ SIZE_MEDIAN = {"small": 30, "medium": 300, "large": 3000}
+ PREVALENCE = np.array([0.36, 0.30, 0.12, 0.10, 0.06, 0.04, 0.02])
+@@ -160,7 +160,8 @@ def draw_table(rng, donors: int, accuracy: float, icc: float, cells: int) -> np.
+     return out
+ 
+ 
+-def run_cell_b(task: dict) -> list[dict]:
++def run_cell_b(task: dict) -> dict:
++    """One chunk of replicates for one summary scenario: raw tallies, added up by collect_b."""
+     st = _stats()
+     rng = np.random.default_rng(task["seed"])
+     pop = population_table(task["accuracy"])
+@@ -180,10 +181,23 @@ def run_cell_b(task: dict) -> list[dict]:
+                 t[1] += lo <= truth[row["metric"]] <= hi
+                 t[2] += hi - lo
+                 t[3] += hi < truth[row["metric"]]
+-    return [{"donors": task["donors"], "accuracy": task["accuracy"], "icc": task["icc"], "metric": metric,
+-             "interval": kind if kind != "primary" else method, "truth": truth[metric], "reps": n,
++    return {"key": (task["donors"], task["accuracy"], task["icc"]), "truth": truth, "tally": tally}
++
++
++def collect_b(chunks: list[dict]) -> list[dict]:
++    total: dict = {}
++    truth: dict = {}
++    for c in chunks:
++        truth[c["key"]] = c["truth"]
++        for k, v in c["tally"].items():
++            t = total.setdefault((c["key"], k), [0, 0, 0.0, 0])
++            for i in range(4):
++                t[i] += v[i]
++    rows = [{"donors": key[0], "accuracy": key[1], "icc": key[2], "metric": metric,
++             "interval": kind if kind != "primary" else method, "truth": truth[key][metric], "reps": n,
+              "coverage": hits / n, "width": width / n, "below_truth": below / n}
+-            for (metric, kind, method), (n, hits, width, below) in sorted(tally.items())]
++            for (key, (metric, kind, method)), (n, hits, width, below) in total.items()]
++    return sorted(rows, key=lambda r: (r["donors"], r["accuracy"], r["icc"], r["metric"], r["interval"]))
+ 
+ 
+ def _write(path: Path, rows: list[dict]) -> None:
+@@ -352,11 +366,14 @@ def main(argv: list[str] | None = None) -> int:
+                  "n_boot": args.n_boot, "seed": next(seeds)}
+                 for d, j, s in itertools.product(grid["donors"], [x for x in grid["jaccard"] if x >= 0.9],
+                                                  grid["size"])]
+-    tasks_b = [{"donors": d, "accuracy": a, "icc": i, "reps": grid["reps_b"], "n_boot": grid["n_boot_b"],
+-                "cells": grid["cells_b"], "seed": next(seeds)}
+-               for d, a, i in itertools.product(grid["donors"], grid["accuracy"], grid["icc_b"])]
++    # Summary scenarios are cut into chunks of replicates so that no single task is long.
++    chunk = grid["chunk_b"]
++    tasks_b = [{"donors": d, "accuracy": a, "icc": i, "reps": min(chunk, grid["reps_b"] - c * chunk),
++                "n_boot": grid["n_boot_b"], "cells": grid["cells_b"], "seed": next(seeds)}
++               for d, a, i in itertools.product(grid["donors"], grid["accuracy"], grid["icc_b"])
++               for c in range(math.ceil(grid["reps_b"] / chunk))]
+     # Seeds were drawn for the whole grid above, so a split run gives the numbers an unsplit one would.
+-    full = len(tasks_a), len(tasks_b)
++    full = len(tasks_a), len({(t["donors"], t["accuracy"], t["icc"]) for t in tasks_b})
+     tasks_a = [t for t in tasks_a if args.part in ("all", "A") and (not only or t["donors"] in only)]
+     tasks_b = [t for t in tasks_b if args.part in ("all", "B") and (not only or t["donors"] in only)]
+     tasks_b.sort(key=lambda t: -t["donors"])  # longest first, so the pool balances
+@@ -366,16 +383,16 @@ def main(argv: list[str] | None = None) -> int:
+         with ctx.Pool(args.workers) as pool:
+             rows_a = pool.map(run_cell_a, tasks_a, chunksize=1)
+             print(f"part A done: {len(rows_a)} scenarios in {time.time() - start:.0f}s", flush=True)
+-            rows_b = [r for part in pool.map(run_cell_b, tasks_b, chunksize=1) for r in part]
++            rows_b = collect_b(pool.map(run_cell_b, tasks_b, chunksize=1))
+     else:
+         rows_a = [run_cell_a(t) for t in tasks_a]
+         print(f"part A done: {len(rows_a)} scenarios in {time.time() - start:.0f}s", flush=True)
+-        rows_b = [r for t in tasks_b for r in run_cell_b(t)]
+-    rows_b.sort(key=lambda r: (r["donors"], r["accuracy"], r["icc"], r["metric"], r["interval"]))
++        rows_b = collect_b([run_cell_b(t) for t in tasks_b])
++    n_b = len({(t["donors"], t["accuracy"], t["icc"]) for t in tasks_b})
+     cfg = {"grid": args.grid, "seed": args.seed, "workers": args.workers, "n_boot_a": args.n_boot,
+            "reps_a": grid["reps_a"], "reps_b": grid["reps_b"], "n_boot_b": grid["n_boot_b"],
+            "cells_b": grid["cells_b"], "part": args.part, "donors": sorted(only) or list(grid["donors"]),
+-           "scenarios_a": len(tasks_a), "scenarios_b": len(tasks_b), "scenarios_a_full": full[0],
++           "scenarios_a": len(tasks_a), "scenarios_b": n_b, "scenarios_a_full": full[0],
+            "scenarios_b_full": full[1], "seconds": round(time.time() - start, 1),
+            "bradley_liberal_range": BRADLEY}
+     if rows_a:
+@@ -383,11 +400,11 @@ def main(argv: list[str] | None = None) -> int:
+     if rows_b:
+         _write(args.output / "coverage_summary_metrics.tsv", rows_b)
+     (args.output / "coverage_config.json").write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+-    if (len(tasks_a), len(tasks_b)) == full:
++    if (len(tasks_a), n_b) == full:
+         (args.output / "coverage_report.md").write_text(report(rows_a, rows_b, cfg), encoding="utf-8")
+         print(f"done in {cfg['seconds']}s: {args.output / 'coverage_report.md'}")
+     else:
+-        print(f"partial run done in {cfg['seconds']}s ({len(tasks_a)} of {full[0]} per-class and {len(tasks_b)} of "
++        print(f"partial run done in {cfg['seconds']}s ({len(tasks_a)} of {full[0]} per-class and {n_b} of "
+               f"{full[1]} summary scenarios); combine the parts with --merge")
+     return 0
+ 
+-- 
+2.50.1 (Apple Git-155)
+

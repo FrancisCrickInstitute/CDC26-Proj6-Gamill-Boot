@@ -1,0 +1,121 @@
+{
+  "grid": "full",
+  "seed": 20261112,
+  "workers": 8,
+  "n_boot_a": 500,
+  "reps_a": 2000,
+  "reps_b": 500,
+  "n_boot_b": 200,
+  "cells_b": 500,
+  "part": "merged",
+  "donors": [
+    8,
+    15,
+    20,
+    46
+  ],
+  "scenarios_a": 276,
+  "scenarios_b": 24,
+  "scenarios_a_full": 276,
+  "scenarios_b_full": 24,
+  "seconds": 4655.6,
+  "bradley_liberal_range": [
+    0.925,
+    0.975
+  ],
+  "merged_from": [
+    "part_A",
+    "part_B_d8",
+    "part_B_d15",
+    "part_B_d20",
+    "part_B_d46_acc0.8",
+    "part_B_d46_acc0.9",
+    "part_B_d46_acc0.97"
+  ],
+  "pieces": {
+    "part_A": {
+      "part": "A",
+      "donors": [
+        8,
+        15,
+        20,
+        46
+      ],
+      "workers": 8,
+      "seconds": 164.3
+    },
+    "part_B_d15": {
+      "part": "B",
+      "donors": [
+        15
+      ],
+      "accuracy": [
+        0.8,
+        0.9,
+        0.97
+      ],
+      "workers": 8,
+      "seconds": 642.6
+    },
+    "part_B_d20": {
+      "part": "B",
+      "donors": [
+        20
+      ],
+      "accuracy": [
+        0.8,
+        0.9,
+        0.97
+      ],
+      "workers": 8,
+      "seconds": 855.5
+    },
+    "part_B_d46_acc0.8": {
+      "part": "B",
+      "donors": [
+        46
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "workers": 8,
+      "seconds": 880.6
+    },
+    "part_B_d46_acc0.9": {
+      "part": "B",
+      "donors": [
+        46
+      ],
+      "accuracy": [
+        0.9
+      ],
+      "workers": 8,
+      "seconds": 881.1
+    },
+    "part_B_d46_acc0.97": {
+      "part": "B",
+      "donors": [
+        46
+      ],
+      "accuracy": [
+        0.97
+      ],
+      "workers": 8,
+      "seconds": 867.2
+    },
+    "part_B_d8": {
+      "part": "B",
+      "donors": [
+        8
+      ],
+      "accuracy": [
+        0.8,
+        0.9,
+        0.97
+      ],
+      "workers": 8,
+      "seconds": 364.3
+    }
+  },
+  "note": "Run as eight Slurm jobs of at most 8 CPUs and one hour in a container (Python 3.12.3, numpy 2.4.6, scipy 1.17.1, scikit-learn 1.9.1), then merged. Seeds are drawn for the whole grid before it is cut into pieces, so the result equals a single run."
+}
